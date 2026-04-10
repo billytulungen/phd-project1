@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc -l \"/Users/billytulungen/Downloads/PhD Project/2. paper 1/1. dofiles\"/*/*.do)",
+      "Bash(find \"/Users/billytulungen/Downloads/PhD Project/2. paper 1/1. dofiles\" -type f -name \"*.do\" -exec wc -l {} +)",
+      "Bash(ls -1d \"/Users/billytulungen/Downloads/PhD Project/2. paper 1/00. rawdata\"/*)",
+      "Bash(unzip -p \"/Users/billytulungen/Downloads/PhD Project/2. paper 1/00. rawdata/PODES/PODES 2014/Layout Data Podes 2014.xlsx\" \"xl/sharedStrings.xml\")",
+      "Bash(unzip -p \"/Users/billytulungen/Downloads/PhD Project/2. paper 1/00. rawdata/PODES/PODES 2005/Layout_Podes_SE_2005.xls\" \"Workbook\")",
+      "Bash(grep -n \"tempfile\\\\|save \\\\`\\\\|year =\")",
+      "Bash(tr -cd '{')",
+      "Bash(tr -cd '}')",
+      "Bash(awk 'NR>=9293 && NR<=9687' \"/Users/billytulungen/Downloads/PhD Project/2. paper 1/1. dofiles/clean_raw/clean_podes_0024.do\")",
+      "Bash(find \"/Users/billytulungen/Downloads/PhD Project/2. paper 1/00. rawdata/PODES\" -type f -exec ls -lhS {} +)",
+      "Bash(while read file)",
+      "Bash(do ls -lh \"$file\")",
+      "Read(//Users/billytulungen/Downloads/PhD Project/**)",
+      "Bash(done)",
+      "Bash(sort -k2)",
+      "Bash(/Applications/Stata/StataSE.app/Contents/MacOS/stata-se -b do /tmp/audit_names2.do)",
+      "Bash(\"/Applications/StataNow/StataMP.app/Contents/MacOS/stata-mp\" -b do /tmp/audit_names2.do)",
+      "Bash(echo \"Done: $?\")",
+      "Bash(pip3 install xlrd openpyxl)",
+      "Bash(python3 -c \"import geopandas; print\\(''geopandas version:'', geopandas.__version__\\)\")",
+      "Bash(LOG=\"/Users/billytulungen/Downloads/PhD Project/2. paper 1/run_podes.log\")",
+      "Read(//Users/billytulungen/Downloads/PhD Project/2. paper 1/**)",
+      "Bash(python3 -c \":*)",
+      "Bash(cd \"/Users/billytulungen/Downloads/PhD Project/2. paper 1/\" sed -n '12697,12748p' \"1. dofiles/clean_raw/clean_podes.do\")",
+      "Bash(python3:*)",
+      "Bash(unzip -l \"/Users/billytulungen/Downloads/shape.zip\")"
+    ]
+  }
+}

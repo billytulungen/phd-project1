@@ -1,0 +1,111 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 2-core network, expiring 31 Mar 2026
+Serial number: 501909306700
+  Licensed to: Billy Tulungen
+               FEB UI
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do /tmp/check_coords.do 
+
+. cd "/Users/billytulungen/Downloads/PhD Project/2. paper 1"
+/Users/billytulungen/Downloads/PhD Project/2. paper 1
+
+. use "00. rawdata/PODES/PODES 2021/podes21_desa_1.dta", clear
+
+. 
+. * Cek value label r307b1_la0 (direction indicator: LU/LS)
+. di "=== Value labels r307b1_la0 ==="
+=== Value labels r307b1_la0 ===
+
+. label list
+
+. di ""
+
+
+. di "=== Distribusi r307b1_la0 (1=LU/N, 2=LS/S?) ==="
+=== Distribusi r307b1_la0 (1=LU/N, 2=LS/S?) ===
+
+. tab r307b1_la0
+
+ r307b1_la0 |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          1 |     20,904       24.86       24.86
+          2 |     63,192       75.14      100.00
+------------+-----------------------------------
+      Total |     84,096      100.00
+
+. 
+. di ""
+
+
+. di "=== Sample 15 obs ==="
+=== Sample 15 obs ===
+
+. list r101 r102 r307b1_lat r307b1_la0 r307b1_lon in 1/15, noobs clean
+
+    r101   r102   r307b1~t   r307b1~0   r307b1~n  
+      11     01    2.35639          1    96.4425  
+      11     01   2.395411          1   96.48882  
+      11     01   2.344167          1   96.36533  
+      11     01   2.439365          1   96.46279  
+      11     01   2.456929          1   96.45683  
+      11     01   2.474618          1    96.4346  
+      11     01   2.332221          1   96.42944  
+      11     01   2.346366          1   96.37023  
+      34     01    7.79619          2   110.1553  
+      34     01   7.868721          2   110.0613  
+      34     01   7.870189          2   110.1109  
+      34     01   7.816046          2   110.1164  
+      34     01   7.828443          2   110.0822  
+      34     01   7.809834          2   110.1081  
+      34     01   7.752816          2   110.1231  
+
+. 
+. di ""
+
+
+. di "=== Cek konsistensi: 2024 lat sudah signed, 2021 perlu flip? ==="
+=== Cek konsistensi: 2024 lat sudah signed, 2021 perlu flip? ===
+
+. di "2021 r307b1_la0 == 2 artinya LS (selatan) = lat negatif"
+2021 r307b1_la0 == 2 artinya LS (selatan) = lat negatif
+
+. di "Range 2021 lat (raw): " 
+Range 2021 lat (raw): 
+
+. sum r307b1_lat if r307b1_lat > 0, detail
+
+                         r307b1_lat
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%      .136667       .0002586
+ 5%     .5395691       .0003211
+10%     .9090323       .0003612       Obs              84,088
+25%     2.390475       .0004192       Sum of wgt.      84,088
+
+50%     4.438984                      Mean           4.603133
+                        Largest       Std. dev.      2.636992
+75%     7.056364        10.9014
+90%     7.872115       10.90297       Variance       6.953724
+95%     8.461903       10.91983       Skewness      -.0104742
+99%     9.674002       10.92688       Kurtosis       1.810194
+
+. 
+end of do-file

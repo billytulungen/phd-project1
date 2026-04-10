@@ -1,0 +1,82 @@
+# =============================================================
+# PhD Project — .gitignore
+# TRACK: dofiles, paper (LaTeX), CLAUDE.md, PIPELINE.md
+# IGNORE: semua data, output besar, temp files
+# =============================================================
+
+# -----------------------------------------------
+# DATA — jangan pernah commit (size + lisensi)
+# -----------------------------------------------
+0. dataset/
+*/00. rawdata/
+*/4. cleandata/
+*/3. temp/
+*/2. log/
+
+# Literature PDFs (kelola via Zotero)
+*.pdf
+
+# Data file types
+*.dta
+*.dta.gz
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+*.geojson
+*.gpkg
+*.tif
+*.tiff
+
+# -----------------------------------------------
+# OUTPUT — figures & tables besar
+# -----------------------------------------------
+*/5. output/figures/
+*/5. output/drafts/
+# Tables (.tex) boleh di-commit — kecil & berguna
+# Uncomment baris berikut kalau tidak mau commit tables:
+# */5. output/tables/
+
+# -----------------------------------------------
+# PYTHON
+# -----------------------------------------------
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# -----------------------------------------------
+# STATA
+# -----------------------------------------------
+*.smcl
+*.sthlp
+*.stsem
+
+# -----------------------------------------------
+# MACOS
+# -----------------------------------------------
+.DS_Store
+**/.DS_Store
+~$*
+*.lock
+Thumbs.db
+
+# -----------------------------------------------
+# JSON DATA BESAR (BPS scraping results)
+# -----------------------------------------------
+1. data management/1. do/bps_desa_all_periods.json
+1. data management/1. do/bps_kecamatan_all_periods.json
+
+# -----------------------------------------------
+# MISC
+# -----------------------------------------------
+untitled folder/
+*.tmp
+*.bak

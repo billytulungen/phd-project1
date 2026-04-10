@@ -1,0 +1,219 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 2-core network, expiring 31 Mar 2026
+Serial number: 501909306700
+  Licensed to: Billy Tulungen
+               FEB UI
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do /tmp/audit_names5.do 
+
+. version 19
+
+. set more off
+
+. capture log close
+
+. log using "2. log/audit_names5.log", replace text
+(file /Users/billytulungen/Downloads/PhD Project/2. paper 1/2.
+    log/audit_names5.log not found)
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  /Users/billytulungen/Downloads/PhD Project/2. paper 1/2. log/audit
+> _names5.log
+  log type:  text
+ opened on:  19 Mar 2026, 20:20:56
+
+. 
+. local PDS "00. rawdata/PODES"
+
+. 
+. di "=== PODES 2014 r10xn ==="
+=== PODES 2014 r10xn ===
+
+. use "`PDS'/PODES 2014/podes14", clear
+
+. list r101 r101n r102 r102n r103 r103n r104 r104n in 1/3, clean noobs
+
+    r101   r101n   r102      r102n   r103            r103n   r104           r10
+> 4n  
+      11    ACEH     01   SIMEULUE    010   TEUPAH SELATAN    001         LATIU
+> NG  
+      11    ACEH     01   SIMEULUE    010   TEUPAH SELATAN    002   LABUHAN BAJ
+> AU  
+      11    ACEH     01   SIMEULUE    010   TEUPAH SELATAN    003    SUAK LAMAT
+> AN  
+
+. count if r104n == "" | r104n == "."
+  0
+
+. di "  empty r104n: " r(N)
+  empty r104n: 0
+
+. 
+. di "=== PODES 2018 r10xn ==="
+=== PODES 2018 r10xn ===
+
+. use "`PDS'/PODES 2018/podes18", clear
+
+. list r101 r101n r102 r102n r103 r103n r104 r104n in 1/3, clean noobs
+
+    r101   r101n   r102      r102n   r103            r103n   r104           r10
+> 4n  
+      11    ACEH     01   SIMEULUE    010   TEUPAH SELATAN    001         LATIU
+> NG  
+      11    ACEH     01   SIMEULUE    010   TEUPAH SELATAN    002   LABUHAN BAJ
+> AU  
+      11    ACEH     01   SIMEULUE    010   TEUPAH SELATAN    003    SUAK LAMAT
+> AN  
+
+. count if r104n == "" | r104n == "."
+  0
+
+. di "  empty r104n: " r(N)
+  empty r104n: 0
+
+. 
+. di "=== PODES 2021 r10xn ==="
+=== PODES 2021 r10xn ===
+
+. use "`PDS'/PODES 2021/podes21_desa_1", clear
+
+. list r101 r101n r102 r102n r103 r103n r104 r104n in 1/3, clean noobs
+
+    r101   r101n   r102      r102n   r103            r103n   r104           r10
+> 4n  
+      11    Aceh     01   Simeulue    010   Teupah Selatan    001         Latiu
+> ng  
+      11    Aceh     01   Simeulue    010   Teupah Selatan    002   Labuhan Baj
+> au  
+      11    Aceh     01   Simeulue    010   Teupah Selatan    003    Suak Lamat
+> an  
+
+. count if r104n == "" | r104n == "."
+  0
+
+. di "  empty r104n: " r(N)
+  empty r104n: 0
+
+. 
+. di "=== podes03 — prop kab values ==="
+=== podes03 — prop kab values ===
+
+. use "`PDS'/PODES 2003/podes03", clear
+
+. list prop kab kec desa nama in 1/5, clean noobs
+
+    prop   kab   kec   desa            nama  
+      13    02   090    001          PAINAN  
+      11    01   010    001         LATIUNG  
+      11    01   010    002   LABUHAN BAJAU  
+      11    01   010    003    SUAK LAMATAN  
+      11    01   010    004          ANA AO  
+
+. count if nama == "" | nama == "."
+  0
+
+. di "  empty nama: " r(N)
+  empty nama: 0
+
+. 
+. di "=== podes05 — first 12 vars, first 5 rows ==="
+=== podes05 — first 12 vars, first 5 rows ===
+
+. use "`PDS'/PODES 2005/podes05", clear
+
+. list r101b r102b r103b r104b in 1/5, clean noobs
+
+    r101b   r102b   r103b   r104b  
+       11      01     010     001  
+       11      01     010     002  
+       11      01     010     003  
+       11      01     010     004  
+       11      01     010     005  
+
+. count if r104b == "" | r104b == "."
+  0
+
+. di "  empty r104b: " r(N)
+  empty r104b: 0
+
+. describe r101b r102b r103b r104b
+
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+-------------------------------------------------------------------------------
+r101b           str2    %2s                   kode propinsi saat pencacahan
+r102b           str2    %2s                   kode kabupaten saat pencacahan
+r103b           str3    %3s                   kode kecamatan saat pencacahan
+r104b           str3    %3s                   kode desa saat pencacahan
+
+. 
+. di "=== podes08 — prop kab kec desa values ==="
+=== podes08 — prop kab kec desa values ===
+
+. use "`PDS'/PODES 2008/podes08", clear
+
+. list prop kab kec desa in 1/5, clean noobs
+
+    prop   kab   kec   desa  
+      11    01   010    001  
+      11    01   010    002  
+      11    01   010    003  
+      11    01   010    004  
+      11    01   010    005  
+
+. 
+. di "=== iddesa_gab 2003 — sample rows ==="
+=== iddesa_gab 2003 — sample rows ===
+
+. use "`PDS'/PODES 2003/podes2003_iddesa_gab", clear
+
+. list in 1/5, clean noobs
+
+    id_prov   id_kab   id_kec   id_desa         nm_desa   nm_prov   nm_kab   nm
+> _kec   iddesa_gab  
+         13       02      090       001          PAINAN                        
+>        1302090001  
+         11       01      010       001         LATIUNG                        
+>        1101010001  
+         11       01      010       002   LABUHAN BAJAU                        
+>        1101010002  
+         11       01      010       003    SUAK LAMATAN                        
+>        1101010003  
+         11       01      010       004          ANA AO                        
+>        1101010004  
+
+. count if nm_kec == ""
+  68,816
+
+. di "  empty nm_kec: " r(N)
+  empty nm_kec: 68816
+
+. 
+. log close
+      name:  <unnamed>
+       log:  /Users/billytulungen/Downloads/PhD Project/2. paper 1/2. log/audit
+> _names5.log
+  log type:  text
+ closed on:  19 Mar 2026, 20:20:57
+-------------------------------------------------------------------------------
+
+. 
+end of do-file

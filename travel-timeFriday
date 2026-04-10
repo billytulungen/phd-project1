@@ -1,0 +1,505 @@
+"""
+Travel Time Collector — Jalan Protokol 5 Kota Indonesia
+========================================================
+Pull travel time dari Google Maps Distance Matrix API
+setiap 2-3 jam.
+
+Setup:
+    pip install googlemaps schedule pandas
+
+Jalankan:
+    python travel_time_collector.py
+
+Output:
+    travel_time_data.csv  — data mentah semua pull
+"""
+
+import googlemaps
+import pandas as pd
+import schedule
+import time
+import os
+from datetime import datetime
+
+# ─────────────────────────────────────────
+# KONFIGURASI — ISI API KEY DI SINI
+# ─────────────────────────────────────────
+API_KEY = "AIzaSyDQPMNY3A9Rq6rwBOd7ny01JeoK48dheBk"
+OUTPUT_FILE = "travel_time_data.csv"
+
+# ─────────────────────────────────────────
+# OD PAIRS — JALAN PROTOKOL 5 KOTA
+# Logika: ujung barat/selatan → ujung timur/utara
+# Merepresentasikan ruas komuter ASN & swasta pagi & sore
+# Mencakup: koridor pemerintahan, CBD komersial,
+#           kawasan industri, dan office park swasta
+# ─────────────────────────────────────────
+OD_PAIRS = [
+
+    # ── JAKARTA ──────────────────────────────────────────────────────
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. Sudirman (Semanggi → Bundaran HI)",
+        "origin_lat": -6.2270, "origin_lon": 106.8027,   # Semanggi
+        "dest_lat":   -6.1944, "dest_lon":   106.8229,   # Bundaran HI
+    },
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. Thamrin (Bundaran HI → Gambir)",
+        "origin_lat": -6.1944, "origin_lon": 106.8229,   # Bundaran HI
+        "dest_lat":   -6.1764, "dest_lon":   106.8306,   # Gambir
+    },
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. Gatot Subroto (Semanggi → Kuningan)",
+        "origin_lat": -6.2270, "origin_lon": 106.8027,   # Semanggi
+        "dest_lat":   -6.2335, "dest_lon":   106.8310,   # Kuningan
+    },
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. HR Rasuna Said (Kuningan → Casablanca)",
+        "origin_lat": -6.2335, "origin_lon": 106.8310,   # Kuningan
+        "dest_lat":   -6.2195, "dest_lon":   106.8452,   # Casablanca
+    },
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. MT Haryono (Pancoran → Cawang)",
+        "origin_lat": -6.2375, "origin_lon": 106.8394,   # Pancoran
+        "dest_lat":   -6.2426, "dest_lon":   106.8607,   # Cawang
+    },
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. S. Parman (Tol Tomang → Slipi)",
+        "origin_lat": -6.1815, "origin_lon": 106.7970,   # Tol Tomang
+        "dest_lat":   -6.1960, "dest_lon":   106.8100,   # Slipi
+    },
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. Pramuka (Matraman → Pramuka)",
+        "origin_lat": -6.2090, "origin_lon": 106.8524,   # Matraman
+        "dest_lat":   -6.1985, "dest_lon":   106.8650,   # Pramuka
+    },
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. Veteran (Gambir → Harmoni)",
+        "origin_lat": -6.1764, "origin_lon": 106.8306,   # Gambir
+        "dest_lat":   -6.1680, "dest_lon":   106.8173,   # Harmoni
+    },
+    # Koridor swasta/office park Jakarta
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. TB Simatupang (Ragunan → Lebak Bulus)",
+        "origin_lat": -6.2950, "origin_lon": 106.8200,   # Ragunan (office park selatan)
+        "dest_lat":   -6.2890, "dest_lon":   106.7740,   # Lebak Bulus
+    },
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. Yos Sudarso (Sunter → Tanjung Priok)",
+        "origin_lat": -6.1450, "origin_lon": 106.8660,   # Sunter (kawasan industri)
+        "dest_lat":   -6.1000, "dest_lon":   106.8800,   # Tanjung Priok
+    },
+    {
+        "kota": "Jakarta",
+        "ruas": "Jl. Raya Bekasi (Cawang → Jatinegara)",
+        "origin_lat": -6.2426, "origin_lon": 106.8607,   # Cawang
+        "dest_lat":   -6.2163, "dest_lon":   106.8700,   # Jatinegara (koridor timur industri)
+    },
+
+    # ── BANDUNG ──────────────────────────────────────────────────────
+    {
+        "kota": "Bandung",
+        "ruas": "Jl. Asia Afrika (Alun-alun → Gedung Merdeka)",
+        "origin_lat": -6.9218, "origin_lon": 107.6064,   # Alun-alun
+        "dest_lat":   -6.9175, "dest_lon":   107.6098,   # Gedung Merdeka
+    },
+    {
+        "kota": "Bandung",
+        "ruas": "Jl. Diponegoro (Gedung Sate → Gasibu)",
+        "origin_lat": -6.9024, "origin_lon": 107.6191,   # Gedung Sate
+        "dest_lat":   -6.8984, "dest_lon":   107.6204,   # Gasibu
+    },
+    {
+        "kota": "Bandung",
+        "ruas": "Jl. Pasteur (Tol Pasteur → Sukajadi)",
+        "origin_lat": -6.8908, "origin_lon": 107.5873,   # Gerbang Tol Pasteur
+        "dest_lat":   -6.8975, "dest_lon":   107.5965,   # Sukajadi
+    },
+    {
+        "kota": "Bandung",
+        "ruas": "Jl. Soekarno-Hatta (Kopo → Buah Batu)",
+        "origin_lat": -6.9487, "origin_lon": 107.5832,   # Kopo
+        "dest_lat":   -6.9472, "dest_lon":   107.6400,   # Buah Batu
+    },
+    {
+        "kota": "Bandung",
+        "ruas": "Jl. BKR (Lengkong → Moh. Toha)",
+        "origin_lat": -6.9310, "origin_lon": 107.6180,   # Lengkong
+        "dest_lat":   -6.9450, "dest_lon":   107.6100,   # Moh. Toha
+    },
+    {
+        "kota": "Bandung",
+        "ruas": "Jl. Setiabudi (Pasteur → Isola)",
+        "origin_lat": -6.8908, "origin_lon": 107.5873,   # Pasteur
+        "dest_lat":   -6.8630, "dest_lon":   107.5980,   # Isola
+    },
+    # Koridor swasta/industri Bandung
+    {
+        "kota": "Bandung",
+        "ruas": "Jl. Dago (ITB → Dago Atas)",
+        "origin_lat": -6.8943, "origin_lon": 107.6100,   # ITB (tech/startup hub)
+        "dest_lat":   -6.8720, "dest_lon":   107.6130,   # Dago Atas
+    },
+    {
+        "kota": "Bandung",
+        "ruas": "Jl. Raya Cimahi (Leuwigajah → Cimahi Tengah)",
+        "origin_lat": -6.9270, "origin_lon": 107.5330,   # Leuwigajah (kawasan industri)
+        "dest_lat":   -6.9120, "dest_lon":   107.5430,   # Cimahi Tengah
+    },
+
+    # ── SURABAYA ─────────────────────────────────────────────────────
+    {
+        "kota": "Surabaya",
+        "ruas": "Jl. Ahmad Yani (Bundaran Waru → Wonokromo)",
+        "origin_lat": -7.3667, "origin_lon": 112.7376,   # Bundaran Waru
+        "dest_lat":   -7.3020, "dest_lon":   112.7322,   # Wonokromo
+    },
+    {
+        "kota": "Surabaya",
+        "ruas": "Jl. Basuki Rahmat (Tunjungan → Embong Malang)",
+        "origin_lat": -7.2575, "origin_lon": 112.7378,   # Tunjungan Plaza
+        "dest_lat":   -7.2570, "dest_lon":   112.7320,   # Embong Malang
+    },
+    {
+        "kota": "Surabaya",
+        "ruas": "Jl. Darmo (Wonokromo → Polda Jatim)",
+        "origin_lat": -7.3020, "origin_lon": 112.7322,   # Wonokromo
+        "dest_lat":   -7.2760, "dest_lon":   112.7340,   # Polda Jatim
+    },
+    {
+        "kota": "Surabaya",
+        "ruas": "Jl. Mayjend Sungkono (Pakuwon → HR Muhammad)",
+        "origin_lat": -7.2893, "origin_lon": 112.6973,   # Pakuwon
+        "dest_lat":   -7.2838, "dest_lon":   112.7219,   # HR Muhammad
+    },
+    {
+        "kota": "Surabaya",
+        "ruas": "Jl. Raya Gubeng (Stasiun Gubeng → Ngagel)",
+        "origin_lat": -7.2651, "origin_lon": 112.7520,   # Stasiun Gubeng
+        "dest_lat":   -7.2770, "dest_lon":   112.7550,   # Ngagel
+    },
+    {
+        "kota": "Surabaya",
+        "ruas": "Jl. Diponegoro (Tegalsari → Dukuh Kupang)",
+        "origin_lat": -7.2650, "origin_lon": 112.7290,   # Tegalsari
+        "dest_lat":   -7.2720, "dest_lon":   112.7140,   # Dukuh Kupang
+    },
+    # Koridor swasta/industri Surabaya
+    {
+        "kota": "Surabaya",
+        "ruas": "Jl. Rungkut Industri (Rungkut Raya → SIER)",
+        "origin_lat": -7.3220, "origin_lon": 112.7650,   # Rungkut Raya
+        "dest_lat":   -7.3350, "dest_lon":   112.7950,   # SIER (kawasan industri)
+    },
+    {
+        "kota": "Surabaya",
+        "ruas": "Jl. MERR (Kenjeran → ITS)",
+        "origin_lat": -7.2380, "origin_lon": 112.7780,   # Kenjeran
+        "dest_lat":   -7.2770, "dest_lon":   112.7950,   # ITS/Sukolilo (koridor timur swasta)
+    },
+
+    # ── MEDAN ────────────────────────────────────────────────────────
+    {
+        "kota": "Medan",
+        "ruas": "Jl. Gatot Subroto (Ring Road → Simpang Pos)",
+        "origin_lat": 3.5952,  "origin_lon": 98.6722,    # Ring Road
+        "dest_lat":   3.5720,  "dest_lon":   98.6742,    # Simpang Pos
+    },
+    {
+        "kota": "Medan",
+        "ruas": "Jl. Sudirman (Lapangan Merdeka → Olympia)",
+        "origin_lat": 3.5870,  "origin_lon": 98.6796,    # Lapangan Merdeka
+        "dest_lat":   3.5780,  "dest_lon":   98.6835,    # Olympia
+    },
+    {
+        "kota": "Medan",
+        "ruas": "Jl. Imam Bonjol (Simpang Riau → Waspada)",
+        "origin_lat": 3.5953,  "origin_lon": 98.6625,    # Simpang Riau
+        "dest_lat":   3.5810,  "dest_lon":   98.6700,    # Waspada
+    },
+    {
+        "kota": "Medan",
+        "ruas": "Jl. Sisingamangaraja (Balai Kota → Simpang Limun)",
+        "origin_lat": 3.5870,  "origin_lon": 98.6830,    # Balai Kota
+        "dest_lat":   3.5670,  "dest_lon":   98.6840,    # Simpang Limun
+    },
+    {
+        "kota": "Medan",
+        "ruas": "Jl. Iskandar Muda (Petisah → Sei Sekambing)",
+        "origin_lat": 3.5925,  "origin_lon": 98.6690,    # Petisah
+        "dest_lat":   3.5950,  "dest_lon":   98.6470,    # Sei Sekambing
+    },
+    {
+        "kota": "Medan",
+        "ruas": "Jl. Jend. Ahmad Yani (Simpang Poltabes → Krakatau)",
+        "origin_lat": 3.5870,  "origin_lon": 98.6923,    # Simpang Poltabes
+        "dest_lat":   3.6020,  "dest_lon":   98.6980,    # Krakatau
+    },
+    # Koridor swasta/industri Medan
+    {
+        "kota": "Medan",
+        "ruas": "Jl. Yos Sudarso (Amplas → KIM)",
+        "origin_lat": 3.5500,  "origin_lon": 98.6900,    # Amplas
+        "dest_lat":   3.6180,  "dest_lon":   98.7050,    # KIM (Kawasan Industri Medan)
+    },
+    {
+        "kota": "Medan",
+        "ruas": "Jl. Brigjen Katamso (Marendal → Pasar Merah)",
+        "origin_lat": 3.5580,  "origin_lon": 98.6880,    # Marendal (selatan)
+        "dest_lat":   3.5760,  "dest_lon":   98.6870,    # Pasar Merah (trade district)
+    },
+
+    # ── MAKASSAR ─────────────────────────────────────────────────────
+    {
+        "kota": "Makassar",
+        "ruas": "Jl. Sudirman (Karebosi → Pantai Losari)",
+        "origin_lat": -5.1357, "origin_lon": 119.4182,   # Karebosi
+        "dest_lat":   -5.1425, "dest_lon":   119.4063,   # Pantai Losari
+    },
+    {
+        "kota": "Makassar",
+        "ruas": "Jl. AP Pettarani (Panakkukang → Hertasning)",
+        "origin_lat": -5.1467, "origin_lon": 119.4327,   # Panakkukang
+        "dest_lat":   -5.1614, "dest_lon":   119.4467,   # Hertasning
+    },
+    {
+        "kota": "Makassar",
+        "ruas": "Jl. Urip Sumoharjo (Karunrung → Pettarani)",
+        "origin_lat": -5.1354, "origin_lon": 119.4320,   # Karunrung
+        "dest_lat":   -5.1467, "dest_lon":   119.4327,   # Pettarani
+    },
+    {
+        "kota": "Makassar",
+        "ruas": "Jl. Perintis Kemerdekaan (Tello → Tamalanrea)",
+        "origin_lat": -5.1350, "origin_lon": 119.4490,   # Tello
+        "dest_lat":   -5.1073, "dest_lon":   119.4863,   # Tamalanrea/Unhas
+    },
+    {
+        "kota": "Makassar",
+        "ruas": "Jl. Sultan Alauddin (Balaikota → Sungguminasa)",
+        "origin_lat": -5.1357, "origin_lon": 119.4182,   # Balaikota
+        "dest_lat":   -5.1850, "dest_lon":   119.4220,   # Sungguminasa
+    },
+    {
+        "kota": "Makassar",
+        "ruas": "Jl. Rappocini Raya (Hertasning → Mappala)",
+        "origin_lat": -5.1614, "origin_lon": 119.4467,   # Hertasning
+        "dest_lat":   -5.1820, "dest_lon":   119.4380,   # Mappala
+    },
+    # Koridor swasta/industri Makassar
+    {
+        "kota": "Makassar",
+        "ruas": "Jl. Kapasa Raya (Biringkanaya → KIMA)",
+        "origin_lat": -5.0850, "origin_lon": 119.4850,   # Biringkanaya
+        "dest_lat":   -5.0680, "dest_lon":   119.5010,   # KIMA (Kawasan Industri Makassar)
+    },
+    {
+        "kota": "Makassar",
+        "ruas": "Jl. Metro Tanjung Bunga (Losari → GTC)",
+        "origin_lat": -5.1425, "origin_lon": 119.4063,   # Pantai Losari
+        "dest_lat":   -5.1560, "dest_lon":   119.3913,   # GTC (CBD baru/komersial)
+    },
+]
+
+# ─────────────────────────────────────────
+# FUNGSI UTAMA
+# ─────────────────────────────────────────
+
+def pull_travel_times():
+    """Pull travel time untuk semua OD pairs dan simpan ke CSV."""
+
+    gmaps = googlemaps.Client(key=API_KEY)
+    now   = datetime.now()
+    hasil = []
+
+    print(f"\n[{now.strftime('%Y-%m-%d %H:%M:%S')}] Mulai pull data ({len(OD_PAIRS)} ruas × 2 arah = {len(OD_PAIRS)*2} request)...")
+
+    for od in OD_PAIRS:
+        # Pull 2 arah sekaligus: inbound (→ CBD) dan outbound (← dari CBD)
+        arah_list = [
+            {
+                "arah": "inbound",
+                "orig": (od["origin_lat"], od["origin_lon"]),
+                "dest": (od["dest_lat"],   od["dest_lon"]),
+                "label": od["ruas"],
+            },
+            {
+                "arah": "outbound",
+                "orig": (od["dest_lat"],   od["dest_lon"]),
+                "dest": (od["origin_lat"], od["origin_lon"]),
+                "label": od["ruas"].replace("→", "←"),
+            },
+        ]
+
+        for arah in arah_list:
+            try:
+                result = gmaps.distance_matrix(  # type: ignore[attr-defined]
+                    origins      = [arah["orig"]],
+                    destinations = [arah["dest"]],
+                    mode         = "driving",
+                    departure_time = "now",
+                    traffic_model  = "best_guess",
+                )
+
+                element = result["rows"][0]["elements"][0]
+
+                if element["status"] == "OK":
+                    dur_traffic = element.get("duration_in_traffic", {}).get("value")
+                    dur_normal  = element["duration"]["value"]
+                    distance_m  = element["distance"]["value"]
+
+                    hasil.append({
+                        "timestamp":          now.strftime("%Y-%m-%d %H:%M:%S"),
+                        "tanggal":            now.strftime("%Y-%m-%d"),
+                        "jam":                now.strftime("%H:%M"),
+                        "hari":               now.strftime("%A"),
+                        "hari_id":            now.weekday(),
+                        "is_friday":          int(now.weekday() == 4),
+                        "is_weekend":         int(now.weekday() >= 5),
+                        "kota":               od["kota"],
+                        "ruas":               od["ruas"],
+                        "arah":               arah["arah"],   # inbound / outbound
+                        "duration_traffic_s": dur_traffic,
+                        "duration_normal_s":  dur_normal,
+                        "duration_traffic_min": round(dur_traffic / 60, 2) if dur_traffic else None,
+                        "duration_normal_min":  round(dur_normal  / 60, 2),
+                        "distance_km":        round(distance_m / 1000, 3),
+                        "speed_kmh":          round((distance_m / 1000) / (dur_traffic / 3600), 1)
+                                              if dur_traffic else None,
+                        "status":             "OK",
+                    })
+                    print(f"  ✓ {od['kota']:10} | {arah['label'][:38]:38} | "
+                          f"{arah['arah']:8} | "
+                          f"{round(dur_traffic/60, 1) if dur_traffic else 'N/A':>5} menit")
+                else:
+                    hasil.append({
+                        "timestamp": now.strftime("%Y-%m-%d %H:%M:%S"),
+                        "kota": od["kota"], "ruas": od["ruas"],
+                        "arah": arah["arah"], "status": element["status"],
+                    })
+                    print(f"  ✗ {od['kota']} | {arah['label']} | {arah['arah']} | {element['status']}")
+
+                time.sleep(0.1)   # hindari rate limit
+
+            except Exception as e:
+                print(f"  ERROR {od['kota']} | {arah['label']} | {arah['arah']}: {e}")
+                hasil.append({
+                    "timestamp": now.strftime("%Y-%m-%d %H:%M:%S"),
+                    "kota": od["kota"], "ruas": od["ruas"],
+                    "arah": arah["arah"], "status": f"ERROR: {e}",
+                })
+
+    # Simpan ke CSV — append kalau file sudah ada
+    df_baru = pd.DataFrame(hasil)
+    if os.path.exists(OUTPUT_FILE):
+        df_baru.to_csv(OUTPUT_FILE, mode="a", header=False, index=False)
+    else:
+        df_baru.to_csv(OUTPUT_FILE, mode="w", header=True,  index=False)
+
+    print(f"  → Tersimpan ke {OUTPUT_FILE} ({len(hasil)} baris)")
+    print(f"  → Pull berikutnya dalam ~2 jam")
+
+
+# ─────────────────────────────────────────
+# SCHEDULER — PULL SETIAP 2 JAM
+# Sesuaikan jam sesuai kebutuhan
+# ─────────────────────────────────────────
+
+def jalankan_scheduler():
+    # Pull langsung saat script dijalankan
+    pull_travel_times()
+
+    # Lalu jadwalkan setiap 2 jam
+    # Sesuaikan jam ini — fokus ke peak & off-peak
+    jam_pull = [
+        "09:00",   # akhir peak pagi
+        "12:00",   # tengah hari (off-peak)
+        "15:00",   # awal peak sore
+        "17:00",   # peak sore
+        "19:00",   # akhir peak sore
+        "21:00",   # malam (falsification)
+    ]
+
+    for jam in jam_pull:
+        schedule.every().day.at(jam).do(pull_travel_times)
+
+    print("\n=== Scheduler aktif ===")
+    print(f"Jam pull: {', '.join(jam_pull)}")
+    print(f"Output  : {OUTPUT_FILE}")
+    print(f"Tekan Ctrl+C untuk berhenti\n")
+
+    while True:
+        schedule.run_pending()
+        time.sleep(30)
+
+
+# ─────────────────────────────────────────
+# EKSPOR KE STATA
+# Jalankan fungsi ini setelah selesai collect
+# ─────────────────────────────────────────
+
+def ekspor_stata():
+    """
+    Bersihkan data dan siapkan untuk STATA.
+    Jalankan setelah selesai collect data.
+    """
+    df = pd.read_csv(OUTPUT_FILE)
+
+    # Filter hanya baris OK
+    df_clean = df[df["status"] == "OK"].copy()
+
+    # Buat variabel untuk STATA
+    df_clean["peak_pagi"]  = df_clean["jam"].apply(
+        lambda x: 1 if x in ["09:00"] else 0)
+    df_clean["peak_sore"]  = df_clean["jam"].apply(
+        lambda x: 1 if x in ["15:00","17:00","19:00"] else 0)
+    df_clean["peak"]       = ((df_clean["peak_pagi"] == 1) |
+                               (df_clean["peak_sore"] == 1)).astype(int)
+
+    # ID numerik untuk FE di STATA
+    df_clean["ruas_id"]    = pd.factorize(df_clean["ruas"])[0] + 1
+    df_clean["kota_id"]    = pd.factorize(df_clean["kota"])[0] + 1
+
+    output_stata = OUTPUT_FILE.replace(".csv", "_stata.csv")
+    df_clean.to_csv(output_stata, index=False)
+    print(f"File STATA siap: {output_stata}")
+    print(f"Total observasi : {len(df_clean)}")
+    print(f"Periode         : {df_clean['tanggal'].min()} s/d {df_clean['tanggal'].max()}")
+    print(f"\nContoh kode STATA:")
+    print("""
+    import delimited "travel_time_data_stata.csv", clear
+    
+    * Encode categorical
+    encode kota, gen(kota_fe)
+    encode ruas, gen(ruas_fe)
+    
+    * DiD sederhana: Jumat × Peak
+    gen friday_peak = is_friday * peak
+    
+    * Regresi dengan FE
+    reghdfe duration_traffic_min friday_peak ///
+        i.hari_id i.kota_fe, ///
+        absorb(ruas_fe) ///
+        cluster(ruas_fe)
+    """)
+    return df_clean
+
+
+# ─────────────────────────────────────────
+# MAIN
+# ─────────────────────────────────────────
+
+if __name__ == "__main__":
+    if API_KEY == "MASUKKAN_API_KEY_ANDA_DI_SINI":
+        print("ERROR: Masukkan API key Google Maps dulu di bagian atas script!")
+    else:
+        jalankan_scheduler()

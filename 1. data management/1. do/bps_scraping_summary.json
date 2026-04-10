@@ -1,0 +1,23 @@
+{
+  "scraping_time": "1:21:33",
+  "total_requests": 46923,
+  "successful_requests": 46923,
+  "failed_requests": 0,
+  "average_rate": "9.6 req/sec",
+  "records_by_level": {
+    "provinsi": 220,
+    "kabupaten": 3084,
+    "kecamatan": 43605,
+    "desa": 505314
+  },
+  "total_records": 552223,
+  "periods_processed": [
+    "2019_1.2019",
+    "2020_1.2020",
+    "2023_1.2022",
+    "2024_1.2022",
+    "2024_1.2025",
+    "2025_1.2025"
+  ],
+  "provinces_processed": 38
+}

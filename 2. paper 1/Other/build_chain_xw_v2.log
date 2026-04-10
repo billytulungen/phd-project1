@@ -1,0 +1,1893 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 2-core network, expiring 31 Mar 2026
+Serial number: 501909306700
+  Licensed to: Billy Tulungen
+               FEB UI
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do /tmp/build_chain_xw_v2.do 
+
+. *****************************************************************************
+> ***
+. * build_chain_crosswalk.do
+. * Membangun chain crosswalk: semua wave PODES -> ID desa 2003 (parent boundar
+> y)
+. *
+. * Menggantikan sepenuhnya build_chain_crosswalk.py -- full Stata implementati
+> on.
+. *
+. * Sumber crosswalk BPS MFD:
+. *   Step 1: village_crosswalk_1998_2013/ (dbf)  -> 2005, 2008, 2011, map_2013
+> _to_2003
+. *   Step 2: village_crosswalk_2010_2015/ (dbf)  -> 2011 suplemen, 2014
+. *   Step 3: histori 2014-2021 + hirarki_desa   -> 2018, 2021 (chain 7 langkah
+> )
+. *   Step 4: MFD name-bridge (2024->pre-2022) + 2021 chain -> 2024
+. *   Step 5: 2003 self-mapping + direct-stable fallback
+. *
+. * Output: 3. temp/chain_crosswalk_to_2003.csv
+. *   Kolom: wave_id (10-digit str), id_parent_2003 (10-digit str),
+. *           year_podes (int), match_method (str)
+. *
+. * CATATAN KRITIS -- nama desa yang kosong:
+. *   - PODES 2005 CSV: nm_desa, nm_kec, nm_kab, nm_prov SEMUA KOSONG
+. *     -> reclink2 (Tier 3-5) tidak akan bekerja untuk 2005 unmatched
+. *     -> Kita derive nama/konteks dari kode ID (digit parsing)
+. *   - PODES 2008/2011 beberapa provinsi juga punya nama parsial kosong
+. *     -> Gunakan digit parsing sebagai fallback untuk nm_kec/nm_kab
+. *   - Tier 6 export: selalu isi nm_prov/nm_kab/nm_kec dari kode kalau kosong
+. *****************************************************************************
+> ***
+. 
+. version 19
+
+. set more off
+
+. * Log ditangani oleh batch mode (-b) -- tidak perlu log using internal
+. * Output akan masuk ke run_crosswalk.log (atau log yang ditentukan caller)
+. 
+. cd "/Users/billytulungen/Downloads/PhD Project/2. paper 1/"
+/Users/billytulungen/Downloads/PhD Project/2. paper 1
+
+. 
+. * -- Folder shortcuts -------------------------------------------------------
+> ---
+. local CW98  "00. rawdata/Crosswalks/village_crosswalk_1998_2013/"
+
+. local CW10  "00. rawdata/Crosswalks/village_crosswalk_2010_2015/"
+
+. local CW14  "00. rawdata/Crosswalks/village_crosswalk_2014_2021/"
+
+. local HIST  `"00. rawdata/Crosswalks/village_crosswalk_2014_2021/Histori desa
+>  2014 2021/"'
+
+. local CW20  "00. rawdata/Crosswalks/village_crosswalk_2020_2024/"
+
+. local PDS   "00. rawdata/PODES"
+
+. 
+. di ""
+
+
+. di "================================================================"
+================================================================
+
+. di "BUILD CHAIN CROSSWALK (full Stata) -- dimulai: $S_TIME"
+BUILD CHAIN CROSSWALK (full Stata) -- dimulai: 19:29:42
+
+. di "================================================================"
+================================================================
+
+. 
+. 
+. *****************************************************************************
+> ***
+. **# STEP 1: village_crosswalk_1998_2013 -- semua 35 province DBFs
+. * Kolom yang dibutuhkan: ID2003, ID2005, IDPODES (2008), IDPODES11/ID_PODES11
+>  (2011),
+. *                         ID2013_1 (untuk map ke langkah berikutnya)
+. *
+. * CATATAN kolom PODES 2011:
+. *   - 27 province files: pakai IDPODES11 (tanpa underscore)
+. *   - 8 province files (12,14,15,16,19,21,31 + lainnya): pakai ID_PODES11
+. *   - 1 file (13_2005_2013_1.dbf = Sumbar): tidak ada kolom podes11 sama seka
+> li
+. *   - Setelah append dengan force, normalize: gabungkan kedua kolom ke idpode
+> s11
+. *****************************************************************************
+> ***
+. 
+. di ""
+
+
+. di "STEP 1: Loading village_crosswalk_1998_2013..."
+STEP 1: Loading village_crosswalk_1998_2013...
+
+. 
+. local files_98_13 : dir "`CW98'" files "*.dbf"
+
+. di "  Ditemukan `: word count `files_98_13'' DBF files"
+  Ditemukan 34 DBF files
+
+. 
+. local isfirst = 1
+
+. foreach f of local files_98_13 {
+  2.     qui import dbase "`CW98'`f'", clear case(lower)
+  3. 
+.     * Normalize PODES-2011 column: rename id_podes11 -> idpodes11 jika ada un
+> derscore
+.     capture rename id_podes11 idpodes11
+  4. 
+.     if `isfirst' {
+  5.         tempfile raw_98_13
+  6.         qui save `raw_98_13'
+  7.         local isfirst = 0
+  8.     }
+  9.     else {
+ 10.         * force: kolom yang tidak ada di salah satu file -> diisi missing
+.         qui append using `raw_98_13', force
+ 11.         qui save `raw_98_13', replace
+ 12.     }
+ 13. }
+variable u_r2001 already defined
+(72 vars, 1,660 obs)
+
+. 
+. use `raw_98_13', clear
+
+. di "  Total record setelah append: " _N
+  Total record setelah append: 88445
+
+. 
+. * Setelah append dengan force: bisa ada kolom id_podes11 SEKALIGUS idpodes11
+. * (tergantung urutan file yang di-append). Gabungkan ke satu kolom idpodes11.
+. capture confirm variable id_podes11
+
+. if !_rc {
+.     capture confirm variable idpodes11
+.     if !_rc {
+.         * Kedua kolom ada -- isi idpodes11 dari id_podes11 jika masih kosong
+.         replace idpodes11 = id_podes11 ///
+>             if (mi(idpodes11) | idpodes11 == "" | idpodes11 == "0000000000") 
+> ///
+>             & !mi(id_podes11) & id_podes11 != "" & id_podes11 != "0000000000"
+.     }
+.     else {
+.         * Hanya id_podes11 yang ada (tidak ada idpodes11) -- rename
+.         rename id_podes11 idpodes11
+.     }
+.     capture drop id_podes11
+. }
+
+. 
+. * Jika kolom idpodes11 belum ada sama sekali (edge case), buat kosong
+. capture confirm variable idpodes11
+
+. if _rc gen idpodes11 = ""
+
+. 
+. * Filter ke desa-level berdasarkan ID2003
+. * is_village: panjang 10 karakter, posisi 8-10 bukan "000" (bukan kecamatan)
+. *             posisi 5-10 bukan "000000" (bukan provinsi-level)
+. keep if strlen(id2003) == 10
+(2,677 observations deleted)
+
+. keep if substr(id2003, 8, 3) != "000"
+(7,278 observations deleted)
+
+. keep if substr(id2003, 5, 6) != "000000"
+(0 observations deleted)
+
+. di "  Record desa-level: " _N
+  Record desa-level: 78490
+
+. 
+. * Simpan hanya kolom yang dibutuhkan
+. keep id2003 id2005 idpodes idpodes11 id2013_1
+
+. tempfile master_98_13
+
+. save `master_98_13'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000002 saved
+    as .dta format
+
+. 
+. * -- xw_2005: ID2005 -> ID2003 ----------------------------------------------
+> ---
+. preserve
+
+.     keep id2003 id2005
+
+.     rename id2005 wave_id
+
+.     rename id2003 id_parent_2003
+
+.     * Filter: wave_id harus valid desa-level
+.     keep if strlen(wave_id) == 10
+(3 observations deleted)
+
+.     keep if substr(wave_id, 8, 3) != "000"
+(23 observations deleted)
+
+.     keep if !mi(wave_id) & wave_id != "" & wave_id != "0000000000"
+(0 observations deleted)
+
+.     gen int year_podes = 2005
+
+.     gen str20 match_method = "chain_bps"
+
+.     * Deduplicate: satu wave_id -> satu parent (keep first = paling awal di D
+> BF)
+.     bysort wave_id (id_parent_2003): keep if _n == 1
+(9,428 observations deleted)
+
+.     tempfile xw_2005
+
+.     save `xw_2005'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000004 saved
+    as .dta format
+
+.     di "  2005 mappings: " _N
+  2005 mappings: 69036
+
+. restore
+
+. 
+. * -- xw_2008: IDPODES -> ID2003 ---------------------------------------------
+> ---
+. preserve
+
+.     keep id2003 idpodes
+
+.     rename idpodes wave_id
+
+.     rename id2003 id_parent_2003
+
+.     keep if strlen(wave_id) == 10
+(1,022 observations deleted)
+
+.     keep if substr(wave_id, 8, 3) != "000"
+(26 observations deleted)
+
+.     keep if !mi(wave_id) & wave_id != "" & wave_id != "0000000000"
+(0 observations deleted)
+
+.     gen int year_podes = 2008
+
+.     gen str20 match_method = "chain_bps"
+
+.     bysort wave_id (id_parent_2003): keep if _n == 1
+(4,864 observations deleted)
+
+.     tempfile xw_2008
+
+.     save `xw_2008'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000006 saved
+    as .dta format
+
+.     di "  2008 mappings (dari 1998-2013 IDPODES): " _N
+  2008 mappings (dari 1998-2013 IDPODES): 72578
+
+. restore
+
+. 
+. * -- xw_2011_a: IDPODES11 -> ID2003 -----------------------------------------
+> --
+. preserve
+
+.     keep id2003 idpodes11
+
+.     rename idpodes11 wave_id
+
+.     rename id2003 id_parent_2003
+
+.     keep if strlen(wave_id) == 10
+(25 observations deleted)
+
+.     keep if substr(wave_id, 8, 3) != "000"
+(29 observations deleted)
+
+.     keep if !mi(wave_id) & wave_id != "" & wave_id != "0000000000"
+(0 observations deleted)
+
+.     gen int year_podes = 2011
+
+.     gen str20 match_method = "chain_bps"
+
+.     bysort wave_id (id_parent_2003): keep if _n == 1
+(2,560 observations deleted)
+
+.     tempfile xw_2011_a
+
+.     save `xw_2011_a'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000008 saved
+    as .dta format
+
+.     di "  2011 mappings (IDPODES11/ID_PODES11): " _N
+  2011 mappings (IDPODES11/ID_PODES11): 75876
+
+. restore
+
+. 
+. * -- map_2013_to_2003: lookup table ID2013_1 -> ID2003 ----------------------
+> --
+. * Digunakan sebagai jembatan di Step 2 (2011-suplemen & 2014)
+. preserve
+
+.     keep id2003 id2013_1
+
+.     keep if strlen(id2013_1) == 10
+(23 observations deleted)
+
+.     keep if substr(id2013_1, 8, 3) != "000"
+(29 observations deleted)
+
+.     keep if !mi(id2013_1) & id2013_1 != "" & id2013_1 != "0000000000"
+(0 observations deleted)
+
+.     rename id2013_1 key
+
+.     rename id2003   val
+
+.     bysort key (val): keep if _n == 1
+(867 observations deleted)
+
+.     tempfile map_2013_to_2003
+
+.     save `map_2013_to_2003'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000a saved
+    as .dta format
+
+.     di "  map_2013_to_2003: " _N " entri"
+  map_2013_to_2003: 77571 entri
+
+. restore
+
+. 
+. 
+. *****************************************************************************
+> ***
+. **# STEP 2: village_crosswalk_2010_2015 -- 35 province DBFs
+. * Build:
+. *   xw_2011_b  : ID2011_1 -> ID2013_1 -> ID2003 (suplemen untuk 2011)
+. *   xw_2014    : IDPODES14 -> ID2013_1 -> ID2003
+. *   map_p14_to_2003 : lookup PODES14 -> 2003 (dipakai di Step 3)
+. *****************************************************************************
+> ***
+. 
+. di ""
+
+
+. di "STEP 2: Loading village_crosswalk_2010_2015..."
+STEP 2: Loading village_crosswalk_2010_2015...
+
+. 
+. local files_10_15 : dir "`CW10'" files "*.dbf"
+
+. di "  Ditemukan `: word count `files_10_15'' DBF files"
+  Ditemukan 34 DBF files
+
+. 
+. local isfirst = 1
+
+. foreach f of local files_10_15 {
+  2.     qui import dbase "`CW10'`f'", clear case(lower)
+  3.     if `isfirst' {
+  4.         tempfile raw_10_15
+  5.         qui save `raw_10_15'
+  6.         local isfirst = 0
+  7.     }
+  8.     else {
+  9.         qui append using `raw_10_15', force
+ 10.         qui save `raw_10_15', replace
+ 11.     }
+ 12. }
+
+. 
+. use `raw_10_15', clear
+
+. di "  Total record: " _N
+  Total record: 91137
+
+. 
+. * Filter ke desa-level pada ID2013_1
+. keep if strlen(id2013_1) == 10
+(674 observations deleted)
+
+. keep if substr(id2013_1, 8, 3) != "000"
+(7,648 observations deleted)
+
+. keep if !mi(id2013_1) & id2013_1 != "" & id2013_1 != "0000000000"
+(0 observations deleted)
+
+. di "  Record desa-level: " _N
+  Record desa-level: 82815
+
+. 
+. keep id2011_1 id2013_1 idpodes14
+
+. tempfile master_10_15
+
+. save `master_10_15'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000c saved
+    as .dta format
+
+. 
+. * -- xw_2011_b: ID2011_1 -> ID2013_1 -> ID2003 ------------------------------
+> ---
+. preserve
+
+.     keep id2011_1 id2013_1
+
+.     keep if strlen(id2011_1) == 10 & substr(id2011_1, 8, 3) != "000"
+(14 observations deleted)
+
+.     keep if !mi(id2011_1) & id2011_1 != "" & id2011_1 != "0000000000"
+(0 observations deleted)
+
+.     * Merge ke map_2013_to_2003 untuk dapat ID2003
+.     rename id2013_1 key
+
+.     merge m:1 key using `map_2013_to_2003', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,457
+        from master                     2,457  
+        from using                          0  
+
+    Matched                            80,344  
+    -----------------------------------------
+
+.     * Fallback: jika id2013_1 tidak ada di map -> pakai id2013_1 sendiri seba
+> gai parent
+.     replace val = key if mi(val) | val == ""
+(2,457 real changes made)
+
+.     rename id2011_1 wave_id
+
+.     rename val      id_parent_2003
+
+.     drop key
+
+.     keep wave_id id_parent_2003
+
+.     drop if mi(id_parent_2003) | id_parent_2003 == ""
+(0 observations deleted)
+
+.     gen int year_podes = 2011
+
+.     gen str20 match_method = "chain_bps"
+
+.     bysort wave_id (id_parent_2003): keep if _n == 1
+(4,593 observations deleted)
+
+.     tempfile xw_2011_b
+
+.     save `xw_2011_b'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000e saved
+    as .dta format
+
+.     di "  2011 suplemen (2010-2015 via 2013->2003): " _N
+  2011 suplemen (2010-2015 via 2013->2003): 78208
+
+. restore
+
+. 
+. * -- xw_2014: IDPODES14 -> ID2013_1 -> ID2003 -------------------------------
+> --
+. use `master_10_15', clear
+
+. keep idpodes14 id2013_1
+
+. keep if strlen(idpodes14) == 10 & substr(idpodes14, 8, 3) != "000"
+(40 observations deleted)
+
+. keep if !mi(idpodes14) & idpodes14 != "" & idpodes14 != "0000000000"
+(0 observations deleted)
+
+. rename id2013_1 key
+
+. merge m:1 key using `map_2013_to_2003', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,463
+        from master                     2,463  
+        from using                          0  
+
+    Matched                            80,312  
+    -----------------------------------------
+
+. replace val = key if mi(val) | val == ""
+(2,463 real changes made)
+
+. rename idpodes14 wave_id
+
+. rename val       id_parent_2003
+
+. drop key
+
+. keep wave_id id_parent_2003
+
+. drop if mi(id_parent_2003) | id_parent_2003 == ""
+(0 observations deleted)
+
+. gen int year_podes = 2014
+
+. gen str20 match_method = "chain_bps"
+
+. bysort wave_id (id_parent_2003): keep if _n == 1
+(1,289 observations deleted)
+
+. tempfile xw_2014
+
+. save `xw_2014'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000f saved
+    as .dta format
+
+. di "  2014 mappings (PODES14->2013->2003): " _N
+  2014 mappings (PODES14->2013->2003): 81486
+
+. 
+. * -- map_p14_to_2003: lookup IDPODES14 -> ID2003 ----------------------------
+> --
+. use `xw_2014', clear
+
+. rename wave_id key
+
+. rename id_parent_2003 val
+
+. keep key val
+
+. bysort key (val): keep if _n == 1
+(0 observations deleted)
+
+. tempfile map_p14_to_2003
+
+. save `map_p14_to_2003'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000g saved
+    as .dta format
+
+. 
+. * -- Gabungkan xw_2011: prioritaskan xw_2011_a, suplemen dengan xw_2011_b ---
+> -
+. use `xw_2011_a', clear
+
+. append using `xw_2011_b'
+
+. * Prioritas: chain_bps dari file 1998-2013 (xw_2011_a) didahulukan
+. bysort wave_id (year_podes): keep if _n == 1
+(75,608 observations deleted)
+
+. tempfile xw_2011
+
+. save `xw_2011'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000h saved
+    as .dta format
+
+. di "  2011 GABUNGAN: " _N
+  2011 GABUNGAN: 78476
+
+. 
+. 
+. *****************************************************************************
+> ***
+. **# STEP 3: histori 2014-2021 + hirarki_desa files
+. * Bangun lookup maps individual (masing-masing disimpan sebagai tempfile):
+. *   map_2018_to_2014 : DESA2018_1 -> DESA2014_2     (dari histori)
+. *   map_18_2_to_18_1 : DESA2018_2 -> DESA2018_1     (dari histori)
+. *   map_19_2_to_18_2 : DESA2019_2 -> DESA2018_2     (dari histori)
+. *   map_20_1_to_19_2 : DESA2020_1 -> DESA2019_2     (dari hirarki_2019_2020)
+. *   map_20_2_to_20_1 : DESA2020_2 -> DESA2020_1     (dari hirarki_2020)
+. *   map_21_1_to_20_2 : DESA2021_1 -> DESA2020_2     (dari hirarki_2021)
+. *
+. * Kemudian build xw_2018 dan xw_2021 menggunakan sequential merge.
+. *
+. * CATATAN: histori Excel memiliki semua nama desa (NMDS*) -- tidak ada masala
+> h
+. * nama kosong di file ini. Yang kosong hanya di PODES CSV.
+. *****************************************************************************
+> ***
+. 
+. di ""
+
+
+. di "STEP 3: Loading histori + hirarki files..."
+STEP 3: Loading histori + hirarki files...
+
+. 
+. * -- Load histori Excel: DESA2014_2, DESA2018_1, DESA2018_2, DESA2019_2 -----
+> -
+. import excel `"`HIST'data_histori_2014_2_hingga_2019_2.xlsx"', ///
+>     firstrow case(upper) clear
+(22 vars, 84,407 obs)
+
+. 
+. * Pastikan semua kolom ID adalah string 10-digit
+. foreach v in DESA2014_2 DESA2018_1 DESA2018_2 DESA2019_2 {
+  2.     capture confirm variable `v'
+  3.     if !_rc {
+  4.         capture tostring `v', replace force
+  5.         replace `v' = string(real(`v'), "%010.0f") ///
+>             if !mi(real(`v')) & strlen(`v') < 10
+  6.         replace `v' = "" if `v' == "." | `v' == "nan" | `v' == "0000000000
+> "
+  7.     }
+  8.     else {
+  9.         gen str10 `v' = ""
+ 10.     }
+ 11. }
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+
+. 
+. * Filter: DESA2014_2 harus valid desa-level
+. keep if strlen(DESA2014_2) == 10
+(670 observations deleted)
+
+. keep if substr(DESA2014_2, 8, 3) != "000"
+(0 observations deleted)
+
+. keep if DESA2014_2 != "" & !mi(DESA2014_2)
+(0 observations deleted)
+
+. di "  Histori record (desa-level): " _N
+  Histori record (desa-level): 83737
+
+. 
+. keep DESA2014_2 DESA2018_1 DESA2018_2 DESA2019_2
+
+. tempfile histori_full
+
+. save `histori_full'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000i saved
+    as .dta format
+
+. 
+. * -- Map 1: DESA2018_1 -> DESA2014_2 ----------------------------------------
+> --
+. use `histori_full', clear
+
+. keep DESA2014_2 DESA2018_1
+
+. keep if strlen(DESA2018_1) == 10 & substr(DESA2018_1, 8, 3) != "000"
+(7 observations deleted)
+
+. keep if !mi(DESA2018_1) & DESA2018_1 != ""
+(0 observations deleted)
+
+. rename DESA2018_1 key
+
+. rename DESA2014_2 val
+
+. bysort key (val): keep if _n == 1
+(297 observations deleted)
+
+. tempfile map_2018_to_2014
+
+. save `map_2018_to_2014'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000j saved
+    as .dta format
+
+. di "  map_2018->2014: " _N " entri"
+  map_2018->2014: 83433 entri
+
+. 
+. * -- Map 2: DESA2018_2 -> DESA2018_1 ----------------------------------------
+> --
+. use `histori_full', clear
+
+. keep DESA2018_1 DESA2018_2
+
+. keep if strlen(DESA2018_2) == 10 & substr(DESA2018_2, 8, 3) != "000"
+(14 observations deleted)
+
+. keep if !mi(DESA2018_2) & DESA2018_2 != ""
+(0 observations deleted)
+
+. rename DESA2018_2 key
+
+. rename DESA2018_1 val
+
+. bysort key (val): keep if _n == 1
+(223 observations deleted)
+
+. tempfile map_18_2_to_18_1
+
+. save `map_18_2_to_18_1'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000k saved
+    as .dta format
+
+. di "  map_18_2->18_1: " _N " entri"
+  map_18_2->18_1: 83500 entri
+
+. 
+. * -- Map 3: DESA2019_2 -> DESA2018_2 ----------------------------------------
+> --
+. use `histori_full', clear
+
+. keep DESA2018_2 DESA2019_2
+
+. keep if strlen(DESA2019_2) == 10 & substr(DESA2019_2, 8, 3) != "000"
+(232 observations deleted)
+
+. keep if !mi(DESA2019_2) & DESA2019_2 != ""
+(0 observations deleted)
+
+. rename DESA2019_2 key
+
+. rename DESA2018_2 val
+
+. bysort key (val): keep if _n == 1
+(186 observations deleted)
+
+. tempfile map_19_2_to_18_2
+
+. save `map_19_2_to_18_2'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000l saved
+    as .dta format
+
+. di "  map_19_2->18_2: " _N " entri"
+  map_19_2->18_2: 83319 entri
+
+. 
+. * -- Map 4: DESA2020_1 -> DESA2019_2 (hirarki_2019_2020) --------------------
+> --
+. import dbase "`CW14'hirarki_desa_2019_2020.dbf", clear case(lower)
+(4 vars, 83,979 obs)
+
+. keep desa2020_1 desa2019_2
+
+. keep if strlen(desa2020_1) == 10 & substr(desa2020_1, 8, 3) != "000"
+(0 observations deleted)
+
+. keep if !mi(desa2020_1) & desa2020_1 != ""
+(0 observations deleted)
+
+. rename desa2020_1 key
+
+. rename desa2019_2 val
+
+. bysort key (val): keep if _n == 1
+(9 observations deleted)
+
+. tempfile map_20_1_to_19_2
+
+. save `map_20_1_to_19_2'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000m saved
+    as .dta format
+
+. di "  map_20_1->19_2: " _N " entri"
+  map_20_1->19_2: 83970 entri
+
+. 
+. * -- Map 5: DESA2020_2 -> DESA2020_1 (hirarki_2020) -------------------------
+> --
+. import dbase "`CW14'hirarki_desa_2020.dbf", clear case(lower)
+(4 vars, 84,060 obs)
+
+. keep desa2020_2 desa2020_1
+
+. keep if strlen(desa2020_2) == 10 & substr(desa2020_2, 8, 3) != "000"
+(0 observations deleted)
+
+. keep if !mi(desa2020_2) & desa2020_2 != ""
+(0 observations deleted)
+
+. rename desa2020_2 key
+
+. rename desa2020_1 val
+
+. bysort key (val): keep if _n == 1
+(16 observations deleted)
+
+. tempfile map_20_2_to_20_1
+
+. save `map_20_2_to_20_1'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000n saved
+    as .dta format
+
+. di "  map_20_2->20_1: " _N " entri"
+  map_20_2->20_1: 84044 entri
+
+. 
+. * -- Map 6: DESA2021_1 -> DESA2020_2 (hirarki_2021) -------------------------
+> --
+. import dbase "`CW14'hirarki_desa_2021.dbf", clear case(lower)
+(5 vars, 84,118 obs)
+
+. keep desa2021_1 desa2020_2
+
+. keep if strlen(desa2021_1) == 10 & substr(desa2021_1, 8, 3) != "000"
+(0 observations deleted)
+
+. keep if !mi(desa2021_1) & desa2021_1 != ""
+(0 observations deleted)
+
+. rename desa2021_1 key
+
+. rename desa2020_2 val
+
+. bysort key (val): keep if _n == 1
+(5 observations deleted)
+
+. tempfile map_21_1_to_20_2
+
+. save `map_21_1_to_20_2'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000o saved
+    as .dta format
+
+. di "  map_21_1->20_2: " _N " entri"
+  map_21_1->20_2: 84113 entri
+
+. 
+. * -- xw_2018: DESA2018_1 -> 2014_2 -> IDPODES14 -> ID2003 -------------------
+> ---
+. use `map_2018_to_2014', clear     // key=DESA2018_1, val=DESA2014_2
+
+. rename key wave_id
+
+. rename val key                     // key = DESA2014_2 = IDPODES14 untuk merg
+> e
+
+. merge m:1 key using `map_p14_to_2003', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         1,271
+        from master                     1,271  
+        from using                          0  
+
+    Matched                            82,162  
+    -----------------------------------------
+
+. rename val id_parent_2003
+
+. drop key
+
+. drop if mi(id_parent_2003) | id_parent_2003 == ""
+(1,271 observations deleted)
+
+. gen int year_podes = 2018
+
+. gen str20 match_method = "chain_bps"
+
+. bysort wave_id (id_parent_2003): keep if _n == 1
+(0 observations deleted)
+
+. tempfile xw_2018
+
+. save `xw_2018'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000p saved
+    as .dta format
+
+. di "  2018 mappings (2018->2014->2013->2003): " _N
+  2018 mappings (2018->2014->2013->2003): 82162
+
+. 
+. * -- xw_2021: Full 7-step chain DESA2021_1 -> ... -> ID2003 -----------------
+> ---
+. * Mulai dari semua DESA2021_1 dalam hirarki_desa_2021.dbf
+. 
+. import dbase "`CW14'hirarki_desa_2021.dbf", clear case(lower)
+(5 vars, 84,118 obs)
+
+. keep desa2021_1
+
+. keep if strlen(desa2021_1) == 10 & substr(desa2021_1, 8, 3) != "000"
+(0 observations deleted)
+
+. keep if !mi(desa2021_1) & desa2021_1 != ""
+(0 observations deleted)
+
+. rename desa2021_1 wave_id
+
+. bysort wave_id: keep if _n == 1
+(5 observations deleted)
+
+. di "  Total 2021 IDs (dari hirarki): " _N
+  Total 2021 IDs (dari hirarki): 84113
+
+. 
+. * -- Chain Step 1: wave_id (=DESA2021_1) -> DESA2020_2 --
+. gen str10 key = wave_id
+
+. merge m:1 key using `map_21_1_to_20_2', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            84,113  
+    -----------------------------------------
+
+. rename val s_2020_2
+
+. drop key
+
+. 
+. * -- Chain Step 2: s_2020_2 -> DESA2020_1 --
+. gen str10 key = s_2020_2
+
+. merge m:1 key using `map_20_2_to_20_1', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            84,113  
+    -----------------------------------------
+
+. rename val s_2020_1
+
+. drop key
+
+. 
+. * -- Chain Step 3: s_2020_1 -> DESA2019_2 --
+. gen str10 key = s_2020_1
+
+. merge m:1 key using `map_20_1_to_19_2', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            84,113  
+    -----------------------------------------
+
+. rename val s_2019_2
+
+. drop key
+
+. 
+. * -- Chain Step 4: s_2019_2 -> DESA2018_2 --
+. gen str10 key = s_2019_2
+
+. merge m:1 key using `map_19_2_to_18_2', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           635
+        from master                       635  
+        from using                          0  
+
+    Matched                            83,478  
+    -----------------------------------------
+
+. rename val s_2018_2
+
+. drop key
+
+. 
+. * -- Chain Step 5: s_2018_2 -> DESA2018_1 --
+. gen str10 key = s_2018_2
+(635 missing values generated)
+
+. merge m:1 key using `map_18_2_to_18_1', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           635
+        from master                       635  
+        from using                          0  
+
+    Matched                            83,478  
+    -----------------------------------------
+
+. rename val s_2018_1
+
+. drop key
+
+. 
+. * -- Chain Step 6: s_2018_1 -> DESA2014_2 --
+. gen str10 key = s_2018_1
+(635 missing values generated)
+
+. merge m:1 key using `map_2018_to_2014', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           635
+        from master                       635  
+        from using                          0  
+
+    Matched                            83,478  
+    -----------------------------------------
+
+. rename val s_2014_2
+
+. drop key
+
+. 
+. * -- Chain Step 7: s_2014_2 -> ID2003 (via map_p14_to_2003) --
+. gen str10 key = s_2014_2
+(635 missing values generated)
+
+. merge m:1 key using `map_p14_to_2003', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         1,897
+        from master                     1,897  
+        from using                          0  
+
+    Matched                            82,216  
+    -----------------------------------------
+
+. rename val id_parent_2003
+
+. drop key s_2020_2 s_2020_1 s_2019_2 s_2018_2 s_2018_1 s_2014_2
+
+. 
+. * Simpan full-chain results dulu
+. drop if mi(id_parent_2003) | id_parent_2003 == ""
+(1,897 observations deleted)
+
+. gen int year_podes = 2021
+
+. gen str20 match_method = "chain_bps"
+
+. bysort wave_id (id_parent_2003): keep if _n == 1
+(0 observations deleted)
+
+. tempfile xw_2021_full
+
+. save `xw_2021_full'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000q saved
+    as .dta format
+
+. di "  2021 full-chain: " _N
+  2021 full-chain: 82216
+
+. 
+. * -- Fallback 2021: asumsikan DESA2021_1 = DESA2018_1 untuk yang belum resolv
+> e -
+. * Banyak desa yang kode 2021 = kode 2018 (stable, tidak mekar).
+. * Rantai lengkap seringkali putus di hirarki karena ketidaklengkapan file BPS
+> ,
+. * padahal desanya sebenarnya sama. Strategi: coba 2021 -> 2018 langsung.
+. 
+. import dbase "`CW14'hirarki_desa_2021.dbf", clear case(lower)
+(5 vars, 84,118 obs)
+
+. keep desa2021_1
+
+. keep if strlen(desa2021_1) == 10 & substr(desa2021_1, 8, 3) != "000"
+(0 observations deleted)
+
+. keep if !mi(desa2021_1) & desa2021_1 != ""
+(0 observations deleted)
+
+. rename desa2021_1 wave_id
+
+. bysort wave_id: keep if _n == 1
+(5 observations deleted)
+
+. 
+. * Exclude yang sudah di-resolve oleh full-chain
+. merge m:1 wave_id using `xw_2021_full', keepusing(id_parent_2003) keep(1 3) n
+> ogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         1,897
+        from master                     1,897  
+        from using                          0  
+
+    Matched                            82,216  
+    -----------------------------------------
+
+. keep if mi(id_parent_2003)   // hanya yang belum resolved
+(82,216 observations deleted)
+
+. drop id_parent_2003
+
+. 
+. * Coba: wave_id (2021) = DESA2018_1 -> DESA2014_2 -> ID2003
+. gen str10 key = wave_id
+
+. merge m:1 key using `map_2018_to_2014', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           522
+        from master                       522  
+        from using                          0  
+
+    Matched                             1,375  
+    -----------------------------------------
+
+. rename val key2
+
+. drop key
+
+. rename key2 key
+
+. merge m:1 key using `map_p14_to_2003', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         1,775
+        from master                     1,775  
+        from using                          0  
+
+    Matched                               122  
+    -----------------------------------------
+
+. rename val id_parent_2003
+
+. drop key
+
+. 
+. drop if mi(id_parent_2003) | id_parent_2003 == ""
+(1,775 observations deleted)
+
+. gen int year_podes = 2021
+
+. gen str20 match_method = "chain_bps_fallback"
+
+. bysort wave_id (id_parent_2003): keep if _n == 1
+(0 observations deleted)
+
+. di "  2021 fallback (asumsikan = 2018): +" _N " desa"
+  2021 fallback (asumsikan = 2018): +122 desa
+
+. 
+. * Gabungkan: full-chain didahulukan
+. append using `xw_2021_full'
+
+. bysort wave_id (match_method): keep if _n == 1   // chain_bps < chain_bps_fal
+> lback (alpha)
+(0 observations deleted)
+
+. * Balik: prioritaskan chain_bps (full) atas chain_bps_fallback
+. gen _pri = (match_method == "chain_bps")
+
+. bysort wave_id (_pri): keep if _n == _N
+(0 observations deleted)
+
+. drop _pri
+
+. tempfile xw_2021
+
+. save `xw_2021'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000r saved
+    as .dta format
+
+. di "  2021 FINAL: " _N
+  2021 FINAL: 82338
+
+. 
+. * Buat map_2021_to_2003 untuk dipakai di Step 4
+. use `xw_2021', clear
+
+. rename wave_id key
+
+. rename id_parent_2003 val
+
+. keep key val
+
+. bysort key (val): keep if _n == 1
+(0 observations deleted)
+
+. tempfile map_2021_to_2003
+
+. save `map_2021_to_2003'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000s saved
+    as .dta format
+
+. 
+. 
+. *****************************************************************************
+> ***
+. **# STEP 4: Build 2024 crosswalk
+. * Metode: MFD name-bridge (2024 -> pre-2022 stable ID) -> 2021 chain -> ID200
+> 3
+. *
+. * MASALAH kab-level recode lama (Papua 9xxx -> 9xxx):
+. *   Recode hanya ganti 4 digit pertama (prov+kab) tapi kec/desa suffix
+. *   di provinsi baru BERBEDA total dari kab induk -> mismatch 100%.
+. *   Contoh: 9201010001 -> recode -> 9108010001, tapi kec "010" tidak ada di k
+> ab 9108.
+. *
+. * SOLUSI: gunakan MFD name-based bridge
+. *   1. Stable IDs (ada di MFD2022 langsung) -> langsung ke map_2021_to_2003
+. *   2. Changed IDs (Papua baru, pemekaran lain) -> lookup MFD2024 names
+. *      -> match names ke MFD2022 -> dapat old ID -> ke map_2021_to_2003
+. *   3. Kalimantan Utara (6501-6571): bridge returns same 65xx ID (stable seja
+> k 2012)
+. *      -> tidak perlu recode terpisah
+. *
+. * File pre-generated oleh Python (00. rawdata/Crosswalks/village_crosswalk_20
+> 20_2024/):
+. *   mfd_namexw_2024_to_stable.csv  -> id2024 (10dig) | id_stable (10dig)
+. *
+. * Coverage setelah fix: 99.1% (vs 93.1% dengan kab-level recode lama)
+. * Sisa 0.9% (~773 desa) = desa benar-benar baru post-2022 (pemekaran baru)
+. *****************************************************************************
+> ***
+. 
+. di ""
+
+
+. di "STEP 4: Building 2024 crosswalk..."
+STEP 4: Building 2024 crosswalk...
+
+. 
+. * -- 4a: Load PODES 2024 iddesa_gab -----------------------------------------
+> -
+. import delimited "`PDS'/PODES 2024/podes2024_iddesa_gab.csv", ///
+>     clear varnames(1) stringcols(_all)
+(encoding automatically selected: ISO-8859-1)
+(9 vars, 84,276 obs)
+
+. cap rename iddesa_gab wave_id
+
+. replace wave_id = string(real(wave_id), "%010.0f") ///
+>     if !mi(real(wave_id)) & strlen(wave_id) < 10
+(0 real changes made)
+
+. keep if strlen(wave_id) == 10
+(0 observations deleted)
+
+. keep if substr(wave_id, 8, 3) != "000"
+(0 observations deleted)
+
+. keep if !mi(wave_id) & wave_id != ""
+(0 observations deleted)
+
+. keep wave_id
+
+. bysort wave_id: keep if _n == 1
+(0 observations deleted)
+
+. di "  2024 IDs dari iddesa_gab: " _N
+  2024 IDs dari iddesa_gab: 84276
+
+. 
+. * -- 4b: MFD name-bridge (Papua baru & semua provinsi changed ID) -----------
+> ---
+. * File pre-generated: id2024 -> id_stable (pre-2022 stable code via name matc
+> h)
+. * Hanya untuk ID yang NOT sudah dalam MFD 2022 stable stock.
+. preserve
+
+.     import delimited "`CW20'mfd_namexw_2024_to_stable.csv", ///
+>         clear varnames(1) stringcols(_all)
+(encoding automatically selected: ISO-8859-9)
+(5 vars, 84,181 obs)
+
+.     * Pastikan 10-digit
+.     foreach v of varlist id2024 id_stable {
+  2.         replace `v' = string(real(`v'), "%010.0f") ///
+>             if !mi(real(`v')) & strlen(`v') < 10
+  3.     }
+(0 real changes made)
+(0 real changes made)
+
+.     keep if !mi(id2024) & !mi(id_stable)
+(3,295 observations deleted)
+
+.     keep if strlen(id2024) == 10 & strlen(id_stable) == 10
+(0 observations deleted)
+
+.     bysort id2024: keep if _n == 1
+(0 observations deleted)
+
+.     rename id2024    key
+
+.     rename id_stable val_stable
+
+.     tempfile mfd_name_bridge
+
+.     save `mfd_name_bridge'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000u saved
+    as .dta format
+
+. restore
+
+. 
+. * Merge name-bridge: wave_id -> val_stable (old stable ID)
+. rename wave_id key
+
+. merge m:1 key using `mfd_name_bridge', keepusing(val_stable) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         3,441
+        from master                     3,441  
+        from using                          0  
+
+    Matched                            80,835  
+    -----------------------------------------
+
+. * Gunakan: val_stable jika tersedia, else key (sudah stable langsung)
+. gen str10 id_for_chain = val_stable
+(3,441 missing values generated)
+
+. replace  id_for_chain = key if mi(id_for_chain) | id_for_chain == ""
+(3,441 real changes made)
+
+. rename key wave_id
+
+. drop val_stable
+
+. 
+. * -- 4d: Chain ke map_2021_to_2003 ------------------------------------------
+> -
+. rename id_for_chain key
+
+. merge m:1 key using `map_2021_to_2003', keepusing(val) keep(1 3) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,254
+        from master                     2,254  
+        from using                          0  
+
+    Matched                            82,022  
+    -----------------------------------------
+
+. rename val id_parent_2003
+
+. drop key
+
+. 
+. count if mi(id_parent_2003)
+  2,254
+
+. di "  2024 unmatched setelah MFD-bridge+chain: " r(N)
+  2024 unmatched setelah MFD-bridge+chain: 2254
+
+. 
+. drop if mi(id_parent_2003) | id_parent_2003 == ""
+(2,254 observations deleted)
+
+. gen int year_podes = 2024
+
+. gen str20 match_method = "chain_bps"
+
+. bysort wave_id (id_parent_2003): keep if _n == 1
+(0 observations deleted)
+
+. tempfile xw_2024
+
+. save `xw_2024'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000v saved
+    as .dta format
+
+. di "  2024 FINAL (dari MFD-bridge+chain 2021->2003): " _N
+  2024 FINAL (dari MFD-bridge+chain 2021->2003): 82022
+
+. 
+. * -- 4e: Suplemen sisa unmatched via MFD2021 extended map -------------------
+> --
+. * Desa yang benar-benar baru (post-2022, ~773 desa) -- coba via MFD2021 sebag
+> ai
+. * safety net terakhir.
+. capture {
+
+. 
+. 
+. *****************************************************************************
+> ***
+. **# STEP 5: 2003 self-mapping + direct-stable fallback
+. * 5a: Semua ID di PODES 2003 -> map ke diri sendiri
+. * 5b: Wave ID yang sama dengan ID 2003 (desa stable, tidak mekar) tapi
+. *     belum masuk chain -> tambahkan sebagai "direct_stable"
+. *****************************************************************************
+> ***
+. 
+. di ""
+
+
+. di "STEP 5: 2003 self-mapping + direct-stable fallback..."
+STEP 5: 2003 self-mapping + direct-stable fallback...
+
+. 
+. * -- 5a: PODES 2003 self-mapping --------------------------------------------
+> --
+. import delimited "`PDS'/PODES 2003/podes2003_iddesa_gab.csv", ///
+>     clear varnames(1) stringcols(_all)
+(encoding automatically selected: ISO-8859-9)
+(9 vars, 68,816 obs)
+
+. cap rename iddesa_gab wave_id
+
+. replace wave_id = string(real(wave_id), "%010.0f") ///
+>     if !mi(real(wave_id)) & strlen(wave_id) < 10
+(0 real changes made)
+
+. keep if strlen(wave_id) == 10 & substr(wave_id, 8, 3) != "000"
+(0 observations deleted)
+
+. keep if !mi(wave_id) & wave_id != ""
+(0 observations deleted)
+
+. keep wave_id
+
+. bysort wave_id: keep if _n == 1
+(0 observations deleted)
+
+. gen str10 id_parent_2003 = wave_id
+
+. gen int year_podes = 2003
+
+. gen str20 match_method = "self_2003"
+
+. tempfile xw_2003
+
+. save `xw_2003'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000w saved
+    as .dta format
+
+. di "  2003 self-mapping: " _N
+  2003 self-mapping: 68816
+
+. 
+. * Simpan universe ID 2003
+. keep wave_id
+
+. bysort wave_id: keep if _n == 1
+(0 observations deleted)
+
+. tempfile universe_2003
+
+. save `universe_2003'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.00000x saved
+    as .dta format
+
+. 
+. * -- Combine awal sebelum Step 5b -------------------------------------------
+> --
+. use `xw_2003', clear
+
+. foreach yr in 2005 2008 2011 2014 2018 2021 2024 {
+  2.     append using `xw_`yr''
+  3. }
+
+. duplicates drop wave_id year_podes, force
+
+Duplicates in terms of wave_id year_podes
+
+(0 observations are duplicates)
+
+. tempfile all_xw_pre5b
+
+. save `all_xw_pre5b'
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000010 saved
+    as .dta format
+
+. 
+. * -- 5b: Direct-stable fallback ---------------------------------------------
+> --
+. * Untuk setiap wave: cari ID yang (1) sama dengan ID di universe 2003
+. * dan (2) belum masuk crosswalk untuk wave itu -> tambahkan sebagai stable
+. 
+. foreach yr in 2005 2008 2011 2014 2018 2021 2024 {
+  2. 
+.     * Load semua IDs dari iddesa_gab CSV wave ini
+.     import delimited "`PDS'/PODES `yr'/podes`yr'_iddesa_gab.csv", ///
+>         clear varnames(1) stringcols(_all)
+  3. 
+.     * Cari kolom iddesa_gab (nama kolom bisa sedikit beda antar wave)
+.     cap rename iddesa_gab wave_id
+  4.     capture confirm variable wave_id
+  5.     if _rc {
+  6.         * Fallback: kolom pertama yang mengandung "iddesa" atau "id_desa"
+.         ds
+  7.         foreach v of varlist * {
+  8.             local vl = lower("`v'")
+  9.             if strpos("`vl'", "iddesa") | strpos("`vl'", "id_desa") {
+ 10.                 rename `v' wave_id
+ 11.                 continue, break
+ 12.             }
+ 13.         }
+ 14.     }
+ 15. 
+.     * Pastikan string 10-digit
+.     cap tostring wave_id, replace force
+ 16.     replace wave_id = string(real(wave_id), "%010.0f") ///
+>         if !mi(real(wave_id)) & strlen(wave_id) < 10
+ 17. 
+.     keep if strlen(wave_id) == 10 & substr(wave_id, 8, 3) != "000"
+ 18.     keep if !mi(wave_id) & wave_id != ""
+ 19.     keep wave_id
+ 20.     bysort wave_id: keep if _n == 1
+ 21. 
+.     * Cek apakah wave_id ada di universe 2003 (stable village)
+.     merge m:1 wave_id using `universe_2003', keep(3) nogen
+ 22.     * ini adalah desa yang ID-nya sama dengan ID 2003
+. 
+.     * Exclude yang sudah ada di crosswalk untuk wave ini
+.     gen int year_podes = `yr'
+ 23.     merge m:1 wave_id year_podes using `all_xw_pre5b', ///
+>         keepusing(id_parent_2003) keep(1 3) nogen
+ 24.     keep if mi(id_parent_2003)  // hanya yang belum ada
+ 25.     drop id_parent_2003
+ 26. 
+.     if _N > 0 {
+ 27.         gen str10 id_parent_2003 = wave_id  // stable: parent = self
+ 28.         gen str20 match_method = "direct_stable"
+ 29.         di "  `yr': +" _N " stable villages added (ID = ID 2003)"
+ 30.         append using `all_xw_pre5b'
+ 31.         bysort wave_id year_podes: keep if _n == 1
+ 32.         save `all_xw_pre5b', replace
+ 33.     }
+ 34.     else {
+ 35.         di "  `yr': 0 stable villages baru (semua sudah covered chain)"
+ 36.     }
+ 37. }
+(encoding automatically selected: ISO-8859-1)
+(9 vars, 68,637 obs)
+(2 real changes made)
+(0 observations deleted)
+(0 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            55,914  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,618
+        from master                     2,618  
+        from using                          0  
+
+    Matched                            53,296  
+    -----------------------------------------
+(53,296 observations deleted)
+  2005: +2618 stable villages added (ID = ID 2003)
+(0 observations deleted)
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000010 saved
+    as .dta format
+(encoding automatically selected: ISO-8859-1)
+(9 vars, 75,378 obs)
+(0 real changes made)
+(0 observations deleted)
+(0 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            50,099  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           986
+        from master                       986  
+        from using                          0  
+
+    Matched                            49,113  
+    -----------------------------------------
+(49,113 observations deleted)
+  2008: +986 stable villages added (ID = ID 2003)
+(0 observations deleted)
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000010 saved
+    as .dta format
+(encoding automatically selected: ISO-8859-1)
+(9 vars, 77,961 obs)
+(0 real changes made)
+(0 observations deleted)
+(0 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            47,729  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                            25
+        from master                        25  
+        from using                          0  
+
+    Matched                            47,704  
+    -----------------------------------------
+(47,704 observations deleted)
+  2011: +25 stable villages added (ID = ID 2003)
+(0 observations deleted)
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000010 saved
+    as .dta format
+(encoding automatically selected: ISO-8859-1)
+(9 vars, 82,190 obs)
+(0 real changes made)
+(0 observations deleted)
+(0 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            46,578  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             2
+        from master                         2  
+        from using                          0  
+
+    Matched                            46,576  
+    -----------------------------------------
+(46,576 observations deleted)
+  2014: +2 stable villages added (ID = ID 2003)
+(0 observations deleted)
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000010 saved
+    as .dta format
+(encoding automatically selected: ISO-8859-1)
+(9 vars, 83,931 obs)
+(0 real changes made)
+(0 observations deleted)
+(0 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            46,220  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                            45
+        from master                        45  
+        from using                          0  
+
+    Matched                            46,175  
+    -----------------------------------------
+(46,175 observations deleted)
+  2018: +45 stable villages added (ID = ID 2003)
+(0 observations deleted)
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000010 saved
+    as .dta format
+(encoding automatically selected: ISO-8859-1)
+(9 vars, 84,096 obs)
+(0 real changes made)
+(0 observations deleted)
+(0 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            46,053  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                            42
+        from master                        42  
+        from using                          0  
+
+    Matched                            46,011  
+    -----------------------------------------
+(46,011 observations deleted)
+  2021: +42 stable villages added (ID = ID 2003)
+(0 observations deleted)
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000010 saved
+    as .dta format
+(encoding automatically selected: ISO-8859-1)
+(9 vars, 84,276 obs)
+(0 real changes made)
+(0 observations deleted)
+(0 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            45,839  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                            46
+        from master                        46  
+        from using                          0  
+
+    Matched                            45,793  
+    -----------------------------------------
+(45,793 observations deleted)
+  2024: +46 stable villages added (ID = ID 2003)
+(0 observations deleted)
+file /var/folders/nq/7yzxvcv502n5npynmltzmv_w0000gn/T//St23572.000010 saved
+    as .dta format
+
+. 
+. use `all_xw_pre5b', clear
+
+. duplicates drop wave_id year_podes, force
+
+Duplicates in terms of wave_id year_podes
+
+(0 observations are duplicates)
+
+. 
+. 
+. *****************************************************************************
+> ***
+. **# STEP 6: Diagnostics + Save CSV
+. *****************************************************************************
+> ***
+. 
+. di ""
+
+
+. di "STEP 6: Diagnostics dan save output..."
+STEP 6: Diagnostics dan save output...
+
+. di "  Total rows crosswalk: " _N
+  Total rows crosswalk: 620678
+
+. 
+. * -- Distribusi per wave ----------------------------------------------------
+> ---
+. tab year_podes
+
+ year_podes |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       2003 |     68,816       11.09       11.09
+       2005 |     71,654       11.54       22.63
+       2008 |     73,564       11.85       34.48
+       2011 |     78,501       12.65       47.13
+       2014 |     81,488       13.13       60.26
+       2018 |     82,207       13.24       73.51
+       2021 |     82,380       13.27       86.78
+       2024 |     82,068       13.22      100.00
+------------+-----------------------------------
+      Total |    620,678      100.00
+
+. 
+. * -- Match method distribution ----------------------------------------------
+> ---
+. tab match_method
+
+        match_method |      Freq.     Percent        Cum.
+---------------------+-----------------------------------
+           chain_bps |    547,976       88.29       88.29
+  chain_bps_fallback |        122        0.02       88.31
+       direct_stable |      3,764        0.61       88.91
+           self_2003 |     68,816       11.09      100.00
+---------------------+-----------------------------------
+               Total |    620,678      100.00
+
+. 
+. * -- Balanced panel check ---------------------------------------------------
+> --
+. * Berapa id_parent_2003 yang muncul di semua 8 wave?
+. bysort id_parent_2003: gen n_waves = _N
+
+. bysort id_parent_2003 (year_podes): gen _first = (_n == 1)
+
+. 
+. * Load ukuran base 2003
+. use `xw_2003', clear
+
+. count
+  68,816
+
+. local base_2003 = r(N)
+
+. di "  Base 2003 (podes2003_iddesa_gab): `base_2003' desa"
+  Base 2003 (podes2003_iddesa_gab): 68816 desa
+
+. 
+. use `all_xw_pre5b', clear
+
+. bysort id_parent_2003: gen n_waves = _N
+
+. bysort id_parent_2003 (year_podes): gen _first = (_n == 1)
+
+. count if n_waves == 8 & _first
+  51,473
+
+. local n_balanced = r(N)
+
+. di ""
+
+
+. di "=== BALANCED PANEL DIAGNOSTICS ==="
+=== BALANCED PANEL DIAGNOSTICS ===
+
+. di "  Parents n_waves==8: `n_balanced' (" ///
+>     string(`n_balanced'/`base_2003'*100, "%5.1f") "% of 2003 base)"
+  Parents n_waves==8: 51473 (74.8% of 2003 base)
+
+. count if n_waves < 8 & _first
+  19,150
+
+. di "  Parents n_waves<8 : " r(N)
+  Parents n_waves<8 : 19150
+
+. count if n_waves == 1 & _first
+  8,996
+
+. di "  Parents n_waves==1 : " r(N)
+  Parents n_waves==1 : 8996
+
+. drop n_waves _first
+
+. 
+. * -- Save crosswalk CSV -----------------------------------------------------
+> ---
+. sort year_podes wave_id
+
+. order wave_id id_parent_2003 year_podes match_method
+
+. 
+. export delimited "3. temp/chain_crosswalk_to_2003.csv", replace
+file 3. temp/chain_crosswalk_to_2003.csv saved
+
+. di ""
+
+
+. di "Crosswalk saved: 3. temp/chain_crosswalk_to_2003.csv"
+Crosswalk saved: 3. temp/chain_crosswalk_to_2003.csv
+
+. di "Baris total: " _N
+Baris total: 620678
+
+. 
+. di ""
+
+
+. di "================================================================"
+================================================================
+
+. di "BUILD CHAIN CROSSWALK SELESAI: $S_TIME"
+BUILD CHAIN CROSSWALK SELESAI: 19:31:13
+
+. di "================================================================"
+================================================================
+
+. 
+. 
+. *****************************************************************************
+> ***
+. **# LAMPIRAN: Catatan nama desa kosong per wave
+. * PODES 2005: nm_desa, nm_kec, nm_kab, nm_prov SEMUA KOSONG di CSV
+. *   Implikasi: reclink2 Tier 3-5 di Stage 1 tidak bisa memakai nama 2005
+. *   Solusi di Stage 1: derive konteks dari ID (digit parsing)
+. *
+. * PODES 2008: nm_kec dan nm_kab umumnya terisi, nm_desa kadang ada
+. *
+. * Untuk Tier 6 manual export (di clean_podes_0024.do Stage 1):
+. *   Nama yang kosong -> isi dengan kode numerik sebagai proxy:
+. *     nm_prov_proxy = substr(id_raw_str, 1, 2)
+. *     nm_kab_proxy  = substr(id_raw_str, 1, 4)
+. *     nm_kec_proxy  = substr(id_raw_str, 1, 7)
+. *   Ini memungkinkan grouping geografis meskipun nama teks tidak tersedia.
+. *****************************************************************************
+> ***
+. 
+end of do-file

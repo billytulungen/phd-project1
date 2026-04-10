@@ -1,0 +1,466 @@
+version 19
+unicode encoding set "utf-8"
+set more off
+capture log close
+log using "2. log/04_mmi_merge.log", replace text
+
+* ==============================================================================
+* 04_mmi_merge.do
+* Purpose : (A) Export crosswalk CSVs for QGIS dissolve step (GIS_PIPELINE B1)
+*           (B) Import MMI treatment panel and merge into PODES baselines
+*           (C) Construct lagged treatment variables (unequally-spaced panel)
+*           (D) Merge KRB seismic hazard flag; define in_sample restriction
+*
+* Input   : 4. cleandata/podes_panel_harmonized.dta          → baseline 2003
+*           4. cleandata/podes_panel_b{y}_harmonized.dta     → baselines 2005/2008/2011
+*           3. temp/chain_crosswalk_to_2003.csv              → for QGIS crosswalk export
+*           4. cleandata/mmi_annual_raster_only.csv          → Python output (04a_mmi_spatial_join.py)
+*                Columns: id_parent_2003, year, mmi_mean, D_mmi6,
+*                         n_events_with_mmi, window_start, window_end
+*                Note: mmi_mean = MAX across events within calendar year (aggregated in Python)
+*                      D_mmi6   = 1 if mmi_mean >= 6.0
+*                      Villages with no earthquake in a year are NOT in this CSV (MMI=0 by absence)
+*                      Lags L1/L2/L3 are assigned relative to field_year (actual enumeration year)
+*           4. cleandata/krb_flag_b{y}.csv                   → QGIS output (GIS Part B3)
+*
+* Output  : 3. temp/crosswalk_b{y}.csv                       → feed into QGIS (Part B1)
+*           4. cleandata/podes_mmi_b{y}.dta                  → final panel; ready for 06_analysis
+*
+* GIS pipeline reference : 1. dofiles/gis/GIS_PIPELINE.md
+* CLAUDE.md rule         : MMI = mean within event → max across events within calendar year
+*                          Aggregation (mean→max) is done in 04a_mmi_spatial_join.py
+*                          Lags L1/L2/L3 defined relative to field_year (actual enumeration year)
+*                          L1 = short-term (~1 yr), L2 = medium-term (~2 yr), L3 = long-term (~3 yr)
+*                          Sample restricted to KRB Medium + High seismic hazard zones
+* ==============================================================================
+
+di as text _newline(2) _dup(60) "="
+di as text "04_mmi_merge.do  START  $S_DATE  $S_TIME"
+di as text _dup(60) "="
+
+
+* ==============================================================================
+* PART A: Export crosswalk CSVs for QGIS dissolve (GIS_PIPELINE Section B1)
+*
+* QGIS needs: desa_id_2011 (= KODE_DESA in Peta Desa 2011) → id_b{year}
+* For all baselines the village geometry anchor is id_parent_2003, so the
+* crosswalk columns are identical across baselines — only the header differs.
+*
+* Source: 3. temp/chain_crosswalk_to_2003.csv  (output of build_chain_crosswalk.py)
+*   Columns: year_podes | wave_id | id_parent_2003
+*   → filter year_podes == 2011; wave_id = desa_id_2011
+* ==============================================================================
+
+di as text _newline "--- PART A: Exporting QGIS crosswalk CSVs ---"
+
+local xwalk_src "3. temp/chain_crosswalk_to_2003.csv"
+capture confirm file "`xwalk_src'"
+
+if _rc != 0 {
+    di as error "WARNING: `xwalk_src' not found."
+    di as error "Run build_chain_crosswalk.py first to generate the chain crosswalk."
+    di as error "Skipping Part A — QGIS crosswalk export."
+}
+else {
+    import delimited "`xwalk_src'", clear varnames(1) stringcols(_all)
+
+    * Keep only 2011-wave rows: wave_id = KODE_DESA in Peta Desa 2011
+    keep if year_podes == "2011"
+    rename wave_id      desa_id_2011
+    rename id_parent_2003 anchor
+
+    * Validate uniqueness: each desa_id_2011 must map to one parent
+    duplicates report desa_id_2011
+    duplicates drop desa_id_2011, force
+
+    di as text "  Unique desa_id_2011 → id_parent_2003 mappings: " _N
+
+    * Export one CSV per baseline — column header only differs (id_b{year})
+    foreach base_year in 2003 2005 2008 2011 {
+        preserve
+            rename anchor id_b`base_year'
+            keep desa_id_2011 id_b`base_year'
+            export delimited using "3. temp/crosswalk_b`base_year'.csv", replace
+            di as text "  Exported: 3. temp/crosswalk_b`base_year'.csv (" _N " rows)"
+        restore
+    }
+}
+
+
+* ==============================================================================
+* PART B: Main loop — merge MMI, construct lags, merge KRB flag
+*
+* Note on lag construction:
+*   Lags are calendar-year based (L1 = field_year-1, L2 = field_year-2, L3 = field_year-3).
+*   DO NOT use Stata L.var / xtset — PODES waves are unequally spaced and L.var
+*   assigns missing for any gap ≠ 1. Instead: use frlink against annual MMI frame.
+*
+* MMI CSV is imported ONCE here (outside loop) and reused for all baselines.
+* This avoids re-parsing the same large CSV 4 times and makes the flow explicit.
+* ==============================================================================
+
+* ── Pre-loop: import MMI CSV once and load into a persistent frame ──────────
+
+local mmi_file "4. cleandata/mmi_annual_raster_only.csv"
+local mmi_ok = 0                           // flag: 1 if MMI data available
+
+capture confirm file "`mmi_file'"
+if _rc != 0 {
+    di as error "WARNING: `mmi_file' not found."
+    di as error "Run 04a_mmi_spatial_join.py first. All lag variables will be missing."
+}
+else {
+    preserve
+        import delimited "`mmi_file'", clear varnames(1) stringcols(_all)
+        destring mmi_mean D_mmi6 n_events_with_mmi year, replace force
+
+        * id_parent_2003: ensure string, zero-padded to 10 chars
+        gen str10 id_p2003 = string(real(id_parent_2003), "%010.0f")
+        replace id_parent_2003 = id_p2003
+        drop id_p2003
+
+        keep id_parent_2003 year mmi_mean D_mmi6 n_events_with_mmi
+
+        di as text "Annual MMI CSV: " _N " village-year obs (loaded once for all baselines)"
+        duplicates report id_parent_2003 year
+        duplicates drop id_parent_2003 year, force
+
+        save "3. temp/_mmi_annual_temp.dta", replace
+    restore
+
+    capture frame drop _mmi_annual
+    frame create _mmi_annual
+    frame _mmi_annual {
+        use "3. temp/_mmi_annual_temp.dta", clear
+    }
+
+    local mmi_ok = 1
+    di as text "MMI frame '_mmi_annual' ready."
+}
+
+* ── Coverage bounds for lag validity check ───────────────────────────────────
+local WINDOW_MIN = 2000
+local WINDOW_MAX = 2024
+
+di as text _dup(60) "="
+
+foreach base_year in 2003 2005 2008 2011 {
+
+    di as text _newline(2) _dup(60) "="
+    di as text "BASELINE `base_year'"
+    di as text _dup(60) "="
+
+    * ------------------------------------------------------------------
+    * B1. Load PODES panel
+    * ------------------------------------------------------------------
+
+    if `base_year' == 2003 {
+        local panel_file "4. cleandata/podes_panel_harmonized.dta"
+    }
+    else {
+        local panel_file "4. cleandata/podes_panel_b`base_year'_harmonized.dta"
+    }
+
+    capture confirm file "`panel_file'"
+    if _rc != 0 {
+        di as error "  ERROR: `panel_file' not found — skipping baseline `base_year'"
+        continue
+    }
+
+    use "`panel_file'", clear
+    local N0 = _N
+    di as text "  Loaded: `panel_file'  (`N0' obs)"
+
+    * ------------------------------------------------------------------
+    * B2. Import annual MMI panel + construct L1/L2/L3 lags
+    *
+    * Python output: mmi_annual_raster_only.csv (one row per village × calendar year)
+    * CSV columns:
+    *   id_parent_2003    village ID (10-digit string)
+    *   year              calendar year (2000–2024)
+    *   mmi_mean          MAX MMI across events in that calendar year
+    *   D_mmi6            =1 if mmi_mean >= 6.0 (MMI VI "Strong")
+    *   n_events_with_mmi number of events where ShakeMap intersected village
+    *
+    * field_year = actual enumeration year (NOT PODES label year):
+    *   PODES 2003 → field_year 2002  (enumerated August 2002)
+    *   All others → field_year = year_podes
+    *
+    * Lags relative to field_year (calendar-year based):
+    *   L1_mmi_mean = mmi_mean[field_year - 1]  → short-term  (~1 yr before)
+    *   L2_mmi_mean = mmi_mean[field_year - 2]  → medium-term (~2 yr before)
+    *   L3_mmi_mean = mmi_mean[field_year - 3]  → long-term   (~3 yr before)
+    *
+    * Example — PODES 2024 (field May 2024, field_year=2024):
+    *   L1 = max MMI in 2023, L2 = max MMI in 2022, L3 = max MMI in 2021
+    *
+    * Villages absent from CSV in a given year → no earthquake → MMI = 0.
+    * ------------------------------------------------------------------
+
+    * --- field_year: actual enumeration year ---
+    * PODES label 2003 = enumerated August 2002 (see CLAUDE.md PODES wave table)
+    gen int field_year = year_podes
+    replace field_year = 2002 if year_podes == 2003
+    la var field_year "Actual enumeration year (PODES 2003 label = 2002 field)"
+
+    if `mmi_ok' == 0 {
+        * MMI file not found — create all lag variables as missing placeholders
+        di as error "  WARNING: MMI data unavailable — lag variables set to missing."
+        foreach lag in 1 2 3 {
+            gen double L`lag'_mmi_mean = .
+            gen byte   L`lag'_D_mmi6   = .
+            gen int    L`lag'_n_events = .
+        }
+    }
+    else {
+        * --- Three lags via frlink against pre-loaded _mmi_annual frame ---
+        * Master: (id_parent_2003, _lookup_L#)  ↔  Frame: (id_parent_2003, year)
+        *
+        * CRITICAL — two reasons for unmatched frlink:
+        *   (a) Lookup year WITHIN coverage (2000–2024) + no earthquake → fill MMI = 0
+        *   (b) Lookup year OUTSIDE coverage (< 2000)   + data unknown  → leave MMI = .
+        *       Only case (b) affected: PODES 2003, L3 → lookup year 1999
+        foreach lag in 1 2 3 {
+            gen int _lookup_L`lag' = field_year - `lag'
+
+            frlink m:1 id_parent_2003 _lookup_L`lag', ///
+                frame(_mmi_annual, key(id_parent_2003 year)) ///
+                generate(_lnk_L`lag')
+
+            frget L`lag'_mmi_mean = mmi_mean,          from(_lnk_L`lag')
+            frget L`lag'_D_mmi6   = D_mmi6,            from(_lnk_L`lag')
+            frget L`lag'_n_events = n_events_with_mmi, from(_lnk_L`lag')
+
+            * Case (a): in coverage window, unmatched → no earthquake → MMI = 0
+            replace L`lag'_mmi_mean = 0 if missing(L`lag'_mmi_mean) ///
+                & _lookup_L`lag' >= `WINDOW_MIN' & _lookup_L`lag' <= `WINDOW_MAX'
+            replace L`lag'_D_mmi6   = 0 if missing(L`lag'_D_mmi6) ///
+                & _lookup_L`lag' >= `WINDOW_MIN' & _lookup_L`lag' <= `WINDOW_MAX'
+            replace L`lag'_n_events = 0 if missing(L`lag'_n_events) ///
+                & _lookup_L`lag' >= `WINDOW_MIN' & _lookup_L`lag' <= `WINDOW_MAX'
+
+            * Case (b): outside coverage → remains missing — log for transparency
+            quietly count if missing(L`lag'_mmi_mean) & !missing(field_year)
+            if r(N) > 0 {
+                di as text "  NOTE: L`lag'_mmi_mean=. for " r(N) ///
+                    " obs (lookup year < 2000; correctly left missing)"
+            }
+
+            drop _lnk_L`lag' _lookup_L`lag'
+        }
+
+        * --- Labels ---
+        la var L1_mmi_mean "MMI lag 1: max MMI in (field_year-1) — short-term"
+        la var L1_D_mmi6   "Dummy lag 1: =1 if MMI>=VI in (field_year-1)"
+        la var L1_n_events "N events with ShakeMap in (field_year-1)"
+        la var L2_mmi_mean "MMI lag 2: max MMI in (field_year-2) — medium-term"
+        la var L2_D_mmi6   "Dummy lag 2: =1 if MMI>=VI in (field_year-2)"
+        la var L2_n_events "N events with ShakeMap in (field_year-2)"
+        la var L3_mmi_mean "MMI lag 3: max MMI in (field_year-3) — long-term (. if year<2000)"
+        la var L3_D_mmi6   "Dummy lag 3: =1 if MMI>=VI in (field_year-3) (. if year<2000)"
+        la var L3_n_events "N events with ShakeMap in (field_year-3) (. if year<2000)"
+
+        * --- Diagnostic: treatment share by wave ---
+        di as text _newline "  L1_D_mmi6 by wave (1 = treated, 0 = no earthquake in field_year-1):"
+        tab year_podes L1_D_mmi6, missing
+    }
+
+    drop field_year
+
+    * ------------------------------------------------------------------
+    * B4. KRB seismic hazard flag (sample restriction, GIS_PIPELINE B3)
+    *
+    * Source: 4. cleandata/krb_flag_b{year}.csv  (QGIS attribute table export)
+    * Expected columns:
+    *   id_b{year} OR id_parent_2003   — village ID
+    *   krb_medium_high                — =1 if KRB Medium or High (PVMBG)
+    *   KRB_LEVEL                      — raw level string (optional, for audit)
+    *
+    * If file absent: in_sample = missing; proceed — analyst flags in log.
+    * Sample restriction is applied at regression step (06_analysis_main.do),
+    * not by dropping obs here. Preserving full dataset enables robustness checks.
+    * ------------------------------------------------------------------
+
+    local krb_file "4. cleandata/krb_flag_b`base_year'.csv"
+    capture confirm file "`krb_file'"
+
+    if _rc != 0 {
+        di as text _newline "  NOTE: `krb_file' not found."
+        di as text "  in_sample = missing. Run QGIS Part B3 before final analysis."
+        gen byte in_sample = .
+    }
+    else {
+        preserve
+            import delimited "`krb_file'", clear varnames(1)
+
+            * Normalise ID column name
+            capture rename id_b`base_year' id_parent_2003
+            * (if column is already id_parent_2003 the rename silently errors — fine)
+
+            * Accept: (a) pre-computed krb_medium_high binary, OR
+            *         (b) krb_kelas_num numeric (from 04b_krb_spatial_join.py), OR
+            *         (c) krb_kelas / KRB_LEVEL string
+            * Threshold: kelas_num >= 3 (Menengah + Tinggi) per CLAUDE.md
+            capture confirm variable krb_medium_high
+            if _rc != 0 {
+                * Option (b): numeric kelas from 04b_krb_spatial_join.py
+                capture confirm variable krb_kelas_num
+                if _rc == 0 {
+                    gen byte krb_medium_high = (krb_kelas_num >= 3) ///
+                        if !missing(krb_kelas_num)
+                }
+                else {
+                    * Option (c): string level (QGIS export or legacy)
+                    local str_var ""
+                    capture confirm variable krb_kelas
+                    if _rc == 0 local str_var "krb_kelas"
+                    capture confirm variable KRB_LEVEL
+                    if _rc == 0 local str_var "KRB_LEVEL"
+                    if "`str_var'" == "" {
+                        di as error "  ERROR: KRB CSV membutuhkan kolom krb_medium_high, krb_kelas_num, krb_kelas, atau KRB_LEVEL"
+                        exit 1
+                    }
+                    * Indonesian: Menengah/Sedang = medium; Tinggi = high
+                    gen byte krb_medium_high = ///
+                        inlist(upper(`str_var'), ///
+                            "MENENGAH", "MEDIUM", "SEDANG", ///
+                            "TINGGI",   "HIGH",   "TINGGI SEKALI")
+                }
+            }
+
+            capture destring krb_medium_high, replace force
+
+            * Zero-pad id_parent_2003 to 10 chars (consistent with MMI and PODES panel)
+            capture confirm string variable id_parent_2003
+            if _rc == 0 {
+                gen str10 _id_tmp = string(real(id_parent_2003), "%010.0f")
+                replace id_parent_2003 = _id_tmp if !missing(real(id_parent_2003))
+                drop _id_tmp
+            }
+
+            keep id_parent_2003 krb_medium_high
+            duplicates drop id_parent_2003, force
+
+            save "3. temp/_krb_b`base_year'_temp.dta", replace
+            di as text "  KRB file: " _N " unique villages loaded"
+        restore
+
+        merge m:1 id_parent_2003 using "3. temp/_krb_b`base_year'_temp.dta", ///
+            keepusing(krb_medium_high) gen(_m_krb)
+
+        di as text _newline "  KRB merge (_m_krb):"
+        tab _m_krb
+
+        * _m_krb == 2: KRB record not in panel → likely dissolved boundary mismatch
+        count if _m_krb == 2
+        if r(N) > 0 {
+            di as error "  WARNING: " r(N) " KRB records unmatched to PODES panel"
+        }
+        drop if _m_krb == 2
+        drop _m_krb
+
+        gen byte in_sample = (krb_medium_high == 1)
+        replace  in_sample = . if missing(krb_medium_high)
+    }
+
+    la var in_sample "=1 if village in KRB Medium or High seismic hazard zone (PVMBG 2010)"
+
+    * ------------------------------------------------------------------
+    * B5. Treatment distribution check
+    * ------------------------------------------------------------------
+
+    di as text _newline "  Treatment distribution — L1 (short-term, in_sample==1):"
+    tab year_podes L1_D_mmi6  if in_sample == 1, missing
+    di as text _newline "  MMI summary by lag (in_sample==1):"
+    foreach lag in 1 2 3 {
+        quietly sum L`lag'_mmi_mean if in_sample == 1, detail
+        di as text "  L`lag'_mmi_mean: mean=" %5.2f r(mean) "  p50=" %5.2f r(p50) ///
+            "  max=" %5.2f r(max) "  N=" r(N)
+    }
+
+    * Confirm panel is set correctly (village_code is sequential int from clean step)
+    xtset village_code year_podes
+
+    * ------------------------------------------------------------------
+    * B6. Save final output
+    * ------------------------------------------------------------------
+
+    compress
+    save "4. cleandata/podes_mmi_b`base_year'.dta", replace
+    di as text _newline "  SAVED: 4. cleandata/podes_mmi_b`base_year'.dta"
+    di as text "  Obs: " _N "  |  Variables: " c(k)
+    di as text _dup(60) "="
+}
+
+* Drop persistent MMI frame after loop completes
+capture frame drop _mmi_annual
+
+
+* ==============================================================================
+* PART C: Quality check summary (GIS_PIPELINE F3)
+* ==============================================================================
+
+di as text _newline(2) _dup(60) "="
+di as text "PART C: Quality Check Summary"
+di as text _dup(60) "="
+
+foreach base_year in 2003 2005 2008 2011 {
+
+    local fname "4. cleandata/podes_mmi_b`base_year'.dta"
+    capture confirm file "`fname'"
+    if _rc != 0 {
+        di as text "  Baseline `base_year': FILE NOT FOUND"
+        continue
+    }
+
+    use "`fname'", clear
+
+    quietly xtset village_code year_podes
+    local n_obs = _N
+
+    * N unique villages
+    quietly bysort village_code: gen _tmp_v = (_n == 1)
+    quietly count if _tmp_v == 1
+    local n_vill = r(N)
+    drop _tmp_v
+
+    * In-sample obs
+    quietly count if in_sample == 1
+    local n_insample = r(N)
+
+    * Treatment share by lag (in-sample, non-missing only)
+    quietly sum L1_D_mmi6 if in_sample == 1 & !missing(L1_D_mmi6)
+    local share_L1 = `r(mean)' * 100
+    local n_L1     = r(N)
+    quietly sum L2_D_mmi6 if in_sample == 1 & !missing(L2_D_mmi6)
+    local share_L2 = `r(mean)' * 100
+    quietly sum L3_D_mmi6 if in_sample == 1 & !missing(L3_D_mmi6)
+    local share_L3 = `r(mean)' * 100
+    local n_L3     = r(N)
+
+    quietly sum L1_mmi_mean if in_sample == 1 & !missing(L1_mmi_mean)
+    local mean_L1 = r(mean)
+
+    * Count expected missing: L3 for PODES 2003 (lookup 1999, before coverage)
+    quietly count if missing(L3_mmi_mean) & in_sample == 1
+    local n_L3_miss = r(N)
+
+    di as text ""
+    di as text "  --- Baseline `base_year' ---"
+    di as text "  N obs             : `n_obs'"
+    di as text "  N villages        : `n_vill'"
+    di as text "  In-sample obs     : `n_insample'"
+    di as text "  L1_D_mmi6=1 share : " %5.1f `share_L1' "% (N=`n_L1'; short-term)"
+    di as text "  L2_D_mmi6=1 share : " %5.1f `share_L2' "% (medium-term)"
+    di as text "  L3_D_mmi6=1 share : " %5.1f `share_L3' "% (long-term)"
+    di as text "  L3_mmi_mean=.     : `n_L3_miss' obs (expected: PODES 2003 wave only, lookup 1999)"
+    di as text "  L1_mmi_mean mean  : " %5.2f `mean_L1' "  (in-sample, non-missing)"
+    di as text ""
+    tab year_podes L1_D_mmi6 if in_sample == 1
+}
+
+di as text _newline(2) _dup(60) "="
+di as text "04_mmi_merge.do  END  $S_DATE  $S_TIME"
+di as text _dup(60) "="
+
+log close
