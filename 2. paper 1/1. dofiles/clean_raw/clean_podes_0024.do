@@ -17253,6 +17253,50 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     local n_unm_chain = r(N)
     di "Wave `yr': Tier 1+2 — `n_unm_chain' obs tidak match crosswalk chain"
 
+    * ---- PODES 2005 name enrichment dari Cassidy spine ----
+    * Masalah: nm_desa di PODES 2005 CSV semuanya kosong → reclink2 Tier 3-5 tidak jalan.
+    * Solusi: ambil nm2005 dari spine_1998_2024.dta (Cassidy BPS crosswalk) menggunakan
+    *         id2005 (numeric 10-digit) sebagai kunci, lalu isi variabel desa yang kosong.
+    * Ini memungkinkan Tier 3 (reclink desa+kec+kab) berjalan untuk 2005 unmatched.
+    * Note: spine punya nm2005 dari BPS .dbf — bukan dari PODES CSV yang kosong.
+    if "`yr'" == "2005" & `n_unm_chain' > 0 {
+        cap confirm file "3. temp/spine_1998_2024.dta"
+        if _rc == 0 {
+            preserve
+                use "3. temp/spine_1998_2024.dta", clear
+                keep id2005 nm2005 nm2008_1
+                drop if mi(id2005)
+                gen id_raw_str = string(id2005, "%010.0f")
+                * Fallback nama: gunakan nm2008_1 jika nm2005 juga kosong
+                gen nm_spine = strupper(strtrim(nm2005))
+                replace nm_spine = strupper(strtrim(nm2008_1)) ///
+                    if (nm_spine == "" | mi(nm_spine)) & !mi(nm2008_1)
+                drop if nm_spine == "" | mi(nm_spine)
+                keep id_raw_str nm_spine
+                duplicates drop id_raw_str, force
+                tempfile spine_nm2005
+                save `spine_nm2005'
+                local n_spine = _N
+            restore
+            di "  2005 spine names loaded: `n_spine' entries"
+            * Update desa (nama desa) dari spine untuk obs yang nama-nya kosong
+            merge m:1 id_raw_str using `spine_nm2005', keepusing(nm_spine) nogen
+            foreach v in desa {
+                cap confirm variable `v'
+                if !_rc {
+                    replace `v' = nm_spine ///
+                        if ((`v' == "" | mi(`v')) | `v' == ".") & !mi(nm_spine) ///
+                        & mi(id_parent_2003)
+                }
+            }
+            drop nm_spine
+        }
+        else {
+            di as text "  spine_1998_2024.dta tidak ditemukan — 2005 names tetap kosong."
+            di as text "  Jalankan build_crosswalk_cassidy.do terlebih dahulu."
+        }
+    }
+
     * ====================================================================
     * TIER 3–6: Fuzzy fallback sesuai crosswalk_protocol.md
     * Dijalankan hanya jika ada unmatched DAN bukan wave 2003
@@ -17262,10 +17306,11 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     *   Jika belum tersedia: ssc install reclink2
     *   Tanpa reclink2, Tier 3–5 di-skip (cap noi reclink2 → _rc≠0 → empty fallback)
     * ====================================================================
-    * DIAGNOSTIC RUN: Tier 3-5 dinonaktifkan sementara untuk mendapat match rate
-    * dasar dari Tier 1+2 saja (chain crosswalk). Jalankan cepat (~3 menit).
-    * Setelah angka dasar confirmed, aktifkan kembali dengan: if `n_unm_chain' > 0 & `yr' != 2003
-    if 0 {
+    * Tier 3-5 AKTIF: reclink2 fuzzy fallback untuk semua wave dengan unmatched obs.
+    * Untuk PODES 2005 (nama kosong): obs tanpa nm_desa auto-skip ke Tier 6 via guard
+    * `desa != "" & !mi(desa)` di dalam blok Tier 3-5.
+    * DEPENDENCY: ssc install reclink2  (jika belum ada; cap noi → graceful skip)
+    if `n_unm_chain' > 0 & "`yr'" != "2003" {
 
         di ""
         di "--- Wave `yr': Menjalankan Tier 3–6 fuzzy matching ---"
