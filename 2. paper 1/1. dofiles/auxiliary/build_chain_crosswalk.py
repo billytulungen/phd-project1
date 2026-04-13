@@ -657,6 +657,9 @@ if orphan_remap:
 print("\n" + "=" * 60)
 print("STEP 5d: Fixing residual orphaned parents (ID-based, no names)...")
 
+# valid_2003_set = df_2003_ids_set from Step 5b (universe of 2003 village IDs)
+valid_2003_set = df_2003_ids_set
+
 # Build prov+kec+desa → unique 2003 ID lookup
 # Key = prov([:2]) + kec+desa([4:]) — 8 chars
 # Only keep entries with exactly ONE match in the 2003 universe.
