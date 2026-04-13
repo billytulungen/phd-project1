@@ -632,6 +632,88 @@ if orphan_remap:
     all_xw.loc[mask_5c, 'match_method'] = 'name_recovery_5c'
     all_xw = all_xw.drop_duplicates(subset=['wave_id','year_podes'], keep='first')
 
+# ================================================================
+# STEP 5d: Fix residual orphaned parents via ID-based matching
+# ----------------------------------------------------------------
+# Step 5c uses name matching but fails for waves with empty nm_desa
+# (notably PODES 2005). This step recovers additional cases using
+# two ID-only strategies:
+#
+#   5d-i:  wave_id IS a valid 2003 ID but chain_bps assigned a wrong
+#          (orphaned) parent. Override: wave_id → wave_id (direct).
+#          Cause: .dbf assigned a pre-pemekaran ID2003 for a village
+#          whose actual 2003 code matched the 2005 code (stable village).
+#
+#   5d-ii: prov+kec+desa suffix of wave_id uniquely identifies ONE
+#          village in the 2003 universe (different kab prefix).
+#          Cause: kab code changed between 2003 and 2005 (pemekaran kab)
+#          but kec+desa codes were preserved within the new kab.
+#          Accepts only unique matches to avoid false positives.
+#
+# Target: primarily PODES 2005 (~10k orphaned chain_bps entries due to
+# discrepancy between .dbf's historical ID2003 and podes2003_iddesa_gab.csv).
+# Also applied to 2008 as a safety net.
+# ================================================================
+print("\n" + "=" * 60)
+print("STEP 5d: Fixing residual orphaned parents (ID-based, no names)...")
+
+# Build prov+kec+desa → unique 2003 ID lookup
+# Key = prov([:2]) + kec+desa([4:]) — 8 chars
+# Only keep entries with exactly ONE match in the 2003 universe.
+_suffix_uniq = {}   # key → id_parent_2003 (only if unique)
+_suffix_seen = set()
+for _id03 in valid_2003_set:
+    _key = _id03[:2] + _id03[4:]
+    if _key in _suffix_seen:
+        _suffix_uniq.pop(_key, None)   # ambiguous — remove
+    else:
+        _suffix_uniq[_key] = _id03
+        _suffix_seen.add(_key)
+
+for yr in [2005, 2008]:
+    yr_int = int(yr)
+    mask_yr   = all_xw['year_podes'].astype(int) == yr_int
+    mask_orph = ~all_xw['id_parent_2003'].isin(valid_2003_set)
+    mask_both = mask_yr & mask_orph
+
+    n_orph = int(mask_both.sum())
+    if n_orph == 0:
+        print(f"  {yr}: no orphaned entries remaining — skip")
+        continue
+
+    # ---- 5d-i: wave_id itself is a valid 2003 ID ----
+    mask_5di = mask_both & all_xw['wave_id'].isin(valid_2003_set)
+    all_xw.loc[mask_5di, 'id_parent_2003'] = all_xw.loc[mask_5di, 'wave_id']
+    all_xw.loc[mask_5di, 'match_method']   = 'direct_override_5d'
+    n_5di = int(mask_5di.sum())
+
+    # ---- 5d-ii: prov+suffix unique match ----
+    mask_rem = mask_both & ~mask_5di
+    if mask_rem.sum() > 0:
+        suffix_series = all_xw.loc[mask_rem, 'wave_id'].apply(
+            lambda x: x[:2] + x[4:])
+        new_parents = suffix_series.map(_suffix_uniq)   # NaN if ambiguous/absent
+        has_match   = new_parents.notna()
+        upd_idx     = all_xw.loc[mask_rem].index[has_match.values]
+        all_xw.loc[upd_idx, 'id_parent_2003'] = new_parents[has_match].values
+        all_xw.loc[upd_idx, 'match_method']   = 'suffix_remap_5d'
+        n_5dii = int(has_match.sum())
+    else:
+        n_5dii = 0
+
+    print(f"  {yr}: {n_orph:,} orphaned → fixed {n_5di:,} direct_override "
+          f"+ {n_5dii:,} suffix_remap  (remaining orphaned: {n_orph-n_5di-n_5dii:,})")
+
+all_xw = all_xw.drop_duplicates(subset=['wave_id', 'year_podes'], keep='first')
+
+# Post-Step 5d: count parents now in valid 2003 set per wave
+print(f"\nAfter Step 5d — orphaned parents remaining per wave:")
+for yr in [2005, 2008, 2011, 2014, 2018, 2021, 2024]:
+    yr_int = int(yr)
+    sub = all_xw[all_xw['year_podes'].astype(int) == yr_int]
+    n_orph = (~sub['id_parent_2003'].isin(valid_2003_set)).sum()
+    print(f"  {yr}: {n_orph:,} orphaned of {len(sub):,} total entries")
+
 # --- Post-Step 5c stats ---
 parent_nw_5c = all_xw.groupby('id_parent_2003')['year_podes'].nunique()
 n8_5c  = (parent_nw_5c == 8).sum()
