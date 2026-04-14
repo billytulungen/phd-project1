@@ -1,63 +1,83 @@
 ---
 name: make-tables
-description: Run the Stata→LaTeX→Word table export pipeline. Use when: "export tables", "make tables", "generate LaTeX tables", "export to Word", "run 11_export_tables", "update output tables".
+description: Run the Stata→LaTeX→Word table export pipeline using Stata MCP. Use when: "export tables", "make tables", "generate LaTeX tables", "export to Word", "run 11_export_tables", "update output tables".
 argument-hint: "<paper-folder>"
-allowed-tools: ["Read", "Bash", "Glob"]
+allowed-tools: ["Read", "Bash", "Glob", "mcp__mcp-stata__create_session", "mcp__mcp-stata__run_do_file", "mcp__mcp-stata__find_in_log", "mcp__mcp-stata__get_stored_results", "mcp__mcp-stata__stop_session", "mcp__stata-mcp__stata_do", "mcp__stata-mcp__read_log"]
 ---
 
 # Make Tables Pipeline
 
-Runs `11_export_tables.do` (and `10_figures.do` if needed), verifies LaTeX and Word
-output, and reports what was created.
+Runs `11_export_tables.do` (and `10_figures.do` if needed) via Stata MCP,
+verifies LaTeX and Word output, copies to paper folder, and reports results.
 
 ## Steps
 
-### Step 1: Locate export do-files
-Find in `$0/1. do/` or `$0/1. dofiles/`:
-- `11_export_tables.do` — table export (always run)
-- `10_figures.do` — figure export (run if figures are stale)
-
-### Step 2: Run table export
-```bash
-cd "$0" && /Applications/StataNow/StataMP.app/Contents/MacOS/stata-mp -b do "1. do/11_export_tables.do"
+### Step 1: Create Stata MCP session
+```
+mcp__mcp-stata__create_session → session_id
 ```
 
-### Step 3: Check log
-Read `2. log/11_export_tables.log` for errors.
+### Step 2: Run table export do-file
+```
+mcp__mcp-stata__run_do_file(
+  path="/Users/billytulungen/PhD Project/$0/1. dofiles/11_export_tables.do",
+  session_id=session_id
+)
+```
 
-### Step 4: Verify LaTeX tables
-For each `.tex` file in `5. output/tables/`:
-- Confirm it exists and is non-empty
-- Check it contains `\begin{tabular}` (not truncated)
-- Check significance stars are present (*, **, ***)
-- Check standard errors appear in parentheses
-- Check note line mentions "clustered at village level"
+### Step 3: Check log for errors
+```
+mcp__mcp-stata__find_in_log(session_id=..., search="r(")
+mcp__mcp-stata__find_in_log(session_id=..., search="error")
+```
 
-### Step 5: Verify Word output
-For each `.docx` file in `5. output/drafts/`:
-- Confirm it exists and was recently modified
+### Step 4: Run figures do-file (if figures are stale or missing)
+```
+mcp__mcp-stata__run_do_file(
+  path="/Users/billytulungen/PhD Project/$0/1. dofiles/10_figures.do",
+  session_id=session_id
+)
+```
+
+### Step 5: Verify LaTeX tables
+For each `.tex` in `$0/5. output/tables/`, read and check:
+- Contains `\begin{tabular}` (not truncated)
+- Contains significance stars (`***`, `**`, `*`)
+- Standard errors in parentheses
+- Note line: "Standard errors clustered at village level"
+- FE indicators: "Village FE: Yes, Year FE: Yes"
+- N row present
+
+Report any table failing these checks as CRITICAL.
 
 ### Step 6: Copy to LaTeX paper folder
-If `6. paper/tables/` exists:
-- Copy updated `.tex` files from `5. output/tables/` → `6. paper/tables/`
-- Copy updated `.pdf` figures from `5. output/figures/` → `6. paper/figures/`
-
-### Step 7: Compile LaTeX (if paper exists)
-If `6. paper/main.tex` exists:
 ```bash
-cd "$0/6. paper" && pdflatex main.tex && pdflatex main.tex
+cp "$0/5. output/tables/"*.tex "$0/6. paper/tables/"
+cp "$0/5. output/figures/"*.pdf "$0/6. paper/figures/"
 ```
-Check compile output for `! ` errors.
 
-### Step 8: Report
-List all tables and figures created, with file sizes and modification times.
-Flag any that are empty or look malformed.
+### Step 7: Compile LaTeX (if `6. paper/main.tex` exists)
+```bash
+cd "$0/6. paper" && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+```
+Check for `! ` errors in compile output.
 
-## Checklist for Each Table
+### Step 8: Cleanup
+```
+mcp__mcp-stata__stop_session(session_id=session_id)
+```
+
+### Step 9: Report
+List all tables and figures created with:
+- File name, size, modification time
+- Quality check result (PASS / WARN / FAIL)
+- Overall quality score per quality-gates rubric
+
+## Quality Checklist Per Table
 - [ ] File exists in `5. output/tables/`
-- [ ] Contains booktabs formatting (`\toprule`, `\midrule`, `\bottomrule`)
-- [ ] N (observations) row present
-- [ ] Standard errors in parentheses
-- [ ] Significance stars correct (* 0.1, ** 0.05, *** 0.01)
-- [ ] Note line: "Standard errors clustered at village level"
-- [ ] FE row: "Village FE: Yes, Year FE: Yes"
+- [ ] `\toprule`, `\midrule`, `\bottomrule` (booktabs)
+- [ ] N row present with integer formatting
+- [ ] SE in parentheses
+- [ ] Stars: `* 0.1 ** 0.05 *** 0.01`
+- [ ] Note: "clustered at village level"
+- [ ] No manual edits (modification time matches do-file run time)

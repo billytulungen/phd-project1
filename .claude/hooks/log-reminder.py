@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-Stop hook: tracks response count per session and reminds about session logs.
-Fires after every response. Reminder every 8 responses.
+Stop hook: tracks response count and reminds about session logs.
+Counter is date-scoped (resets daily) to avoid cross-session noise.
+Fires every 8 responses within the day.
 """
 import sys
-import json
 from pathlib import Path
+from datetime import date
 
-COUNTER_FILE = Path.home() / ".claude" / "phd_session_counter.txt"
+TODAY = date.today().isoformat()
+COUNTER_FILE = Path.home() / ".claude" / f"phd_log_counter_{TODAY}.txt"
 REMIND_EVERY = 8
 
 def main():
@@ -23,12 +25,12 @@ def main():
         pass
 
     if count % REMIND_EVERY == 0:
-        msg = (
-            f"\n[SESSION LOG REMINDER — response #{count}]\n"
+        print(
+            f"\n[SESSION LOG REMINDER — response #{count} today]\n"
             "Have you updated quality_reports/session_logs/ recently?\n"
-            "If a key decision was made this session, append it now before context compresses.\n"
+            "If a key decision was made this session, append it now before context compresses.\n",
+            file=sys.stderr
         )
-        print(msg, file=sys.stderr)
 
     sys.exit(0)
 

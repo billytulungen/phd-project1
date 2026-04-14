@@ -58,6 +58,26 @@ __pycache__/
 *.smcl
 *.sthlp
 *.stsem
+*.log
+*.gph
+*.ster
+
+# -----------------------------------------------
+# LATEX GENERATED (commit only .tex source, not compiled files)
+# -----------------------------------------------
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+*.vrb
 
 # -----------------------------------------------
 # MACOS

@@ -2,7 +2,7 @@
 
 **Paper 1 — "Crack Beneath and Between: Earthquakes and Communal Conflict in Indonesia's Seismic Zone"**
 
-Root: `/Users/billytulungen/Downloads/PhD Project/2. paper 1`
+Root: `/Users/billytulungen/PhD Project/2. paper 1`
 
 ---
 
@@ -73,7 +73,7 @@ Sudah pre-installed (per CLAUDE.md):
 ### Jalankan dari terminal:
 
 ```bash
-cd "/Users/billytulungen/Downloads/PhD Project/2. paper 1"
+cd "/Users/billytulungen/PhD Project/2. paper 1"
 python3 "1. dofiles/gis/04a_mmi_spatial_join.py"
 ```
 
@@ -138,7 +138,7 @@ python3 "1. dofiles/gis/04a_mmi_spatial_join.py"
 ### Jalankan dari Stata:
 
 ```stata
-cd "/Users/billytulungen/Downloads/PhD Project/2. paper 1"
+cd "/Users/billytulungen/PhD Project/2. paper 1"
 do "1. dofiles/gis/04a_mmi_overlay.do"
 ```
 
@@ -197,7 +197,7 @@ do "1. dofiles/gis/04a_mmi_overlay.do"
 ### Jalankan dari terminal:
 
 ```bash
-cd "/Users/billytulungen/Downloads/PhD Project/2. paper 1"
+cd "/Users/billytulungen/PhD Project/2. paper 1"
 python3 "1. dofiles/gis/04b_krb_spatial_join.py"
 ```
 
@@ -258,7 +258,7 @@ python3 "1. dofiles/gis/04b_krb_spatial_join.py"
 ### Jalankan dari Stata:
 
 ```stata
-cd "/Users/billytulungen/Downloads/PhD Project/2. paper 1"
+cd "/Users/billytulungen/PhD Project/2. paper 1"
 do "1. dofiles/gis/04b_krb_overlay.do"
 ```
 
@@ -307,7 +307,7 @@ do "1. dofiles/gis/04b_krb_overlay.do"
 ### Jalankan dari Stata:
 
 ```stata
-cd "/Users/billytulungen/Downloads/PhD Project/2. paper 1"
+cd "/Users/billytulungen/PhD Project/2. paper 1"
 do "1. dofiles/gis/05_merge_panel_mmi_krb.do"
 ```
 
@@ -384,14 +384,14 @@ do "1. dofiles/gis/05_merge_panel_mmi_krb.do"
 
 ```bash
 # Terminal
-cd "/Users/billytulungen/Downloads/PhD Project/2. paper 1"
+cd "/Users/billytulungen/PhD Project/2. paper 1"
 python3 "1. dofiles/gis/04a_mmi_spatial_join.py"  # ~10-30 menit
 python3 "1. dofiles/gis/04b_krb_spatial_join.py"  # ~2-5 menit
 ```
 
 ```stata
 // Stata
-cd "/Users/billytulungen/Downloads/PhD Project/2. paper 1"
+cd "/Users/billytulungen/PhD Project/2. paper 1"
 do "1. dofiles/gis/04a_mmi_overlay.do"
 do "1. dofiles/gis/04b_krb_overlay.do"
 do "1. dofiles/gis/05_merge_panel_mmi_krb.do"
@@ -401,7 +401,7 @@ do "1. dofiles/gis/05_merge_panel_mmi_krb.do"
 
 ```stata
 // Stata memanggil Python via shell (sudah terintegrasi di masing-masing do-file)
-cd "/Users/billytulungen/Downloads/PhD Project/2. paper 1"
+cd "/Users/billytulungen/PhD Project/2. paper 1"
 do "1. dofiles/gis/04a_mmi_overlay.do"   // otomatis call Python jika CSV belum ada
 do "1. dofiles/gis/04b_krb_overlay.do"   // otomatis call Python jika CSV belum ada
 do "1. dofiles/gis/05_merge_panel_mmi_krb.do"

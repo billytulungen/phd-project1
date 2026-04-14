@@ -1,72 +1,106 @@
 ---
 name: check-id
-description: Check identification validity for difference-in-differences estimates. Runs pre-trend tests, reviews Oster (2019) stability, and audits the full robustness checklist. Use when: "check identification", "check parallel trends", "validate DiD", "run robustness checks", "check pre-trends", "identification valid?".
+description: Check identification validity for DiD estimates using Stata MCP. Runs pre-trend tests, checks Oster (2019) stability, audits full robustness checklist. Use when: "check identification", "check parallel trends", "validate DiD", "run robustness checks", "check pre-trends", "identification valid?".
 argument-hint: "<paper-folder>"
-allowed-tools: ["Read", "Bash", "Glob"]
+allowed-tools: ["Read", "Bash", "Glob", "mcp__mcp-stata__create_session", "mcp__mcp-stata__run_command", "mcp__mcp-stata__run_do_file", "mcp__mcp-stata__load_data", "mcp__mcp-stata__find_in_log", "mcp__mcp-stata__get_stored_results", "mcp__mcp-stata__describe", "mcp__mcp-stata__stop_session"]
 ---
 
 # Check Identification
 
-Reviews pre-trend tests, coefficient stability, and the full robustness checklist
-for the main estimates in a paper.
+Runs pre-trend tests and audits the full robustness checklist using Stata MCP
+for real-time results (not just static file inspection).
 
 ## Steps
 
-### Step 1: Find event study output
-Look for:
-- Event study figure: `5. output/figures/fig_event_study*.pdf`
-- Event study do-file: `07_analysis_staggered.do` or similar
-- Coefficient table: `5. output/tables/tab_eventstudy*.tex`
-
-### Step 2: Check pre-trends
-Read the event study LaTeX table or log output from `07_analysis_staggered.do`:
-- Pre-period estimates (t = -3, -2, -1): should be near zero and insignificant
-- If ANY pre-period estimate is significant at p < 0.1: FLAG as identification concern
-- Report: max |pre-period β|, p-values for pre-period estimates
-
-### Step 3: Check Oster (2019)
-Look for `psacalc` output in the robustness log (`08_robustness.log`):
-- Find implied δ — if δ >> 1.0, estimate is robust to selection on unobservables
-- If δ < 1.0: Flag as potential concern
-- Report: δ value and interpretation
-
-### Step 4: Check staggered DiD
-Look for `csdid` output alongside TWFE:
-- Are both TWFE and Callaway-Sant'Anna estimates in the same direction?
-- Is the staggered-robust estimate qualitatively similar to TWFE?
-- Flag if they diverge substantially (different sign or magnitude > 2x)
-
-### Step 5: Robustness Checklist
-Check which of these are present in the output files:
-- [ ] Pre-trend test (event study plot ± 3 periods)
-- [ ] Oster (2019) δ reported
-- [ ] KLS bounds computed
-- [ ] Alternative threshold results
-- [ ] Alternative outcome results
-- [ ] Conley SEs reported
-- [ ] Alternative clustering (kabupaten-level)
-
-### Step 6: Report
-Produce identification summary:
+### Step 1: Create Stata MCP session
 ```
-IDENTIFICATION AUDIT — [Paper Name]
-=====================================
-Pre-trend test:    PASS / FAIL / NOT FOUND
-  Max |pre-β| = X.XXX (p = X.XX)
+mcp__mcp-stata__create_session → session_id
+```
 
-Oster (2019):      PASS / FAIL / NOT FOUND
-  δ = X.XX (robust if δ >> 1)
+### Step 2: Load analysis dataset
+```
+mcp__mcp-stata__load_data(
+  session_id=...,
+  path="/Users/billytulungen/PhD Project/$0/4. cleandata/analysis_panel.dta"
+)
+mcp__mcp-stata__describe(session_id=...) → confirm variables: conflict, L1_mmi_mean, village_id, year, in_sample
+```
 
-Staggered DiD:     CONSISTENT / DIVERGENT / NOT FOUND
-  TWFE: β = X.XX | CS: β = X.XX
+### Step 3: Run pre-trend event study (LIVE via MCP)
+```
+mcp__mcp-stata__run_command(session_id=..., command=`
+  keep if in_sample == 1
+  reghdfe conflict L(-3/3).mmi_max_annual $controls, absorb(village_id year) vce(cluster village_id)
+  coefplot, vertical omitted baselevels
+`)
+mcp__mcp-stata__get_stored_results(session_id=...) → b[], se[], p[]
+```
+Extract coefficients for t = -3, -2, -1.
+**Pre-trend PASSES if:** all pre-period p-values > 0.1
 
-Robustness checklist: X/7 items present
+### Step 4: Run Oster (2019) coefficient stability
+```
+mcp__mcp-stata__run_command(session_id=..., command=`
+  psacalc delta L1_mmi_mean, mcontrol($controls) rmax(1.3*e(r2))
+`)
+mcp__mcp-stata__get_stored_results(session_id=...)
+```
+Extract implied δ. **PASSES if δ > 1.0** (robust to selection on unobservables).
 
-Overall: IDENTIFICATION SUPPORTED / CONCERNS FLAGGED / INCOMPLETE
+### Step 5: Check staggered DiD
+Run `07_analysis_staggered.do` if not already done, or check its output:
+```
+mcp__mcp-stata__run_do_file(
+  path="/Users/billytulungen/PhD Project/$0/1. dofiles/07_analysis_staggered.do",
+  session_id=...
+)
+mcp__mcp-stata__find_in_log(session_id=..., search="csdid")
+```
+Compare TWFE vs. Callaway-Sant'Anna β. Flag if direction diverges or magnitude differs >2×.
+
+### Step 6: Audit robustness checklist
+Check which of the 9 robustness checks are present in `$0/5. output/tables/`:
+
+| # | Check | File pattern | Status |
+|---|-------|-------------|--------|
+| 1 | Pre-trend test | `tab_event_study*` | LIVE (just ran) |
+| 2 | Oster (2019) δ | `tab_oster*` or in log | LIVE (just ran) |
+| 3 | KLS bounds | `tab_kls*` | Check file |
+| 4 | Alt threshold MMI≥V/VII | `tab_robust_thresh*` | Check file |
+| 5 | PGA conversion | `tab_robust_pga*` | Check file |
+| 6 | SUTVA placebo | `tab_placebo*` | Check file |
+| 7 | Alt outcome (ACLED) | `tab_acled*` | Check file |
+| 8 | Conley SEs | `tab_conley*` or in main | Check file |
+| 9 | Alt clustering | `tab_cluster*` | Check file |
+
+### Step 7: Cleanup
+```
+mcp__mcp-stata__stop_session(session_id=...)
+```
+
+### Step 8: Report Identification Audit
+```
+IDENTIFICATION AUDIT — Paper 1
+===========================================
+Pre-trend test:    PASS / FAIL
+  t=-3: β=X.XXX (p=X.XX)
+  t=-2: β=X.XXX (p=X.XX)
+  t=-1: β=X.XXX (p=X.XX)
+
+Oster (2019):      PASS / FAIL
+  δ = X.XX (threshold: > 1.0)
+
+Staggered DiD:     CONSISTENT / DIVERGENT
+  TWFE: β=X.XX | CS: β=X.XX
+
+Robustness: X/9 checks present
+
+VERDICT: IDENTIFICATION SUPPORTED / CONCERNS FLAGGED / INCOMPLETE
+Quality score: XX/100
 ```
 
 ## Red Flags (stop and alert user)
-- Pre-trend significant at p < 0.05 in any pre-period
+- Any pre-period p < 0.05
 - Oster δ < 0.5
-- TWFE and CS estimates have opposite signs
-- Fewer than 4/7 robustness checks present
+- TWFE and CS have opposite signs
+- Fewer than 6/9 robustness checks present

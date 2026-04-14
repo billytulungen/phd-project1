@@ -1,3 +1,12 @@
+---
+paths:
+  - "**/*.tex"
+  - "**/6. paper/**"
+  - "**/sections/**"
+  - "**/references.bib"
+  - "**/CLAUDE.md"
+---
+
 # Pre-Built Skills Reference
 
 These skills are installed and available. Invoke them by name when the situation matches.
