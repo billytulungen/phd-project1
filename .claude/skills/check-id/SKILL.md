@@ -23,14 +23,21 @@ mcp__mcp-stata__load_data(
   session_id=...,
   path="/Users/billytulungen/PhD Project/$0/4. cleandata/analysis_panel.dta"
 )
-mcp__mcp-stata__describe(session_id=...) → confirm variables: conflict, L1_mmi_mean, village_id, year, in_sample
+mcp__mcp-stata__describe(session_id=...) → confirm variables: conflict_any, mmi_mean, L_mmi_mean, village_id, year, in_sample
 ```
 
 ### Step 3: Run pre-trend event study (LIVE via MCP)
+
+Controls for Paper 1: population (log), elevation, distance to kabupaten capital — all lagged one period.
+Define before regression:
+```
+mcp__mcp-stata__run_command(session_id=..., command="global controls L.ln_pop L.elevation L.dist_kab_km")
+```
+Then run event study:
 ```
 mcp__mcp-stata__run_command(session_id=..., command=`
   keep if in_sample == 1
-  reghdfe conflict L(-3/3).mmi_max_annual $controls, absorb(village_id year) vce(cluster village_id)
+  reghdfe conflict_any L(-3/3).mmi_mean $controls, absorb(village_id year) vce(cluster village_id)
   coefplot, vertical omitted baselevels
 `)
 mcp__mcp-stata__get_stored_results(session_id=...) → b[], se[], p[]

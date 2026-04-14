@@ -17,6 +17,32 @@ paths:
 ```
 NEVER use `/Downloads/PhD Project/` — that path is outdated.
 
+## Python Environment (REQUIRED for GIS scripts)
+
+All GIS Python scripts require the `gis-env` virtual environment:
+
+```
+Path:    /Users/billytulungen/gis-env/
+Python:  3.11.15 (uv-managed)
+Activate: source /Users/billytulungen/gis-env/bin/activate
+```
+
+**Installed packages:** `geopandas==1.0.1`, `rasterio==1.4.3`, `rasterstats==0.20.0`
+
+**System Python (3.14) does NOT have these packages — scripts will fail silently.**
+
+### Running Python scripts from Bash
+```bash
+source /Users/billytulungen/gis-env/bin/activate && python3 "path/to/script.py"
+```
+
+### Running Python from Stata do-files (KNOWN BUG)
+`04a_mmi_overlay.do` and `04b_krb_overlay.do` call `shell python3 ...` without activating gis-env.
+**Fix pattern** (replace the bare `shell python3` line with):
+```stata
+shell bash -c "source '/Users/billytulungen/gis-env/bin/activate' && python3 '1. dofiles/gis/04a_mmi_spatial_join.py'"
+```
+
 ## Pipeline Order (DO NOT skip steps)
 ```
 Step 1: python3 "1. dofiles/gis/04a_mmi_spatial_join.py"    (~10–30 min)
@@ -44,11 +70,13 @@ Step 5: stata do "1. dofiles/gis/05_merge_panel_mmi_krb.do"
 ### Treatment Lags (construct in Stata after merge)
 ```stata
 tsset id_parent_2003 field_year
-gen L1_mmi_mean = L.mmi_max_annual
-gen L2_mmi_mean = L2.mmi_max_annual
-gen L3_mmi_mean = L3.mmi_max_annual
+gen L1_mmi_mean = L.mmi_mean
+gen L2_mmi_mean = L2.mmi_mean
+gen L3_mmi_mean = L3.mmi_mean
 ```
-NEVER use `mmi_mean` directly in regressions — always the lagged version.
+NEVER use `mmi_mean` directly in regressions — always the lagged version (`L_mmi_mean` or `L1_mmi_mean`).
+
+**Note:** `analysis_panel.dta` already contains pre-constructed `L_mmi_mean` (= L1). The variable `mmi_max_annual` does NOT exist — the correct base variable is `mmi_mean`.
 
 ## Key Files
 

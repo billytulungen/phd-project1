@@ -70,7 +70,7 @@ Use when mcp-stata session creation fails, or for one-off tasks.
 1. mcp__mcp-stata__create_session → session_id
 2. mcp__mcp-stata__load_data(session_id=..., path="4. cleandata/analysis_panel.dta")
 3. mcp__mcp-stata__describe(session_id=...) → variable list, N, obs
-4. mcp__mcp-stata__codebook(session_id=..., variables="conflict mmi_max_annual in_sample")
+4. mcp__mcp-stata__codebook(session_id=..., variables="conflict mmi_mean L_mmi_mean in_sample")
 ```
 
 ## Rules

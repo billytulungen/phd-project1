@@ -9,7 +9,7 @@ Untuk konteks spesifik per paper, lihat CLAUDE.md di folder masing-masing paper.
 
 1. **Plan-first** — masuk plan mode sebelum task non-trivial (> 1 do-file, > 30 mnt)
 2. **Verify-after** — baca log Stata sebelum melaporkan "done"
-3. **Quality gates** — 80 untuk commit, 90 untuk submission-ready
+3. **Quality gates** — 85 untuk commit, 92 untuk submission-ready
 4. **LEARN tags** — setiap koreksi penting → simpan di MEMORY.md sebagai `[LEARN:category]`
 5. **LaTeX = sumber kebenaran** — tabel/figur selalu di-generate dari Stata, jangan edit manual
 
