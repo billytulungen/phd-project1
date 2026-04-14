@@ -155,3 +155,39 @@ Primary channel: **Economic Opportunity-Cost** (Becker 1968; Dube & Vargas 2013)
 Becker (1968), Dube & Vargas (2013), Ray & Esteban (2017), Gignoux & Menéndez (2016),
 Kirchberger (2017), Oster (2019), Kripfganz & Kiviet (2021), Callaway & Sant'Anna (2021),
 Abadie et al. (2023), Wald et al. (1999), De Juan et al. (2020)
+
+---
+
+## 5. Skills & Commands (Paper 1)
+
+| Command | Kapan dipakai |
+|---------|---------------|
+| `/run-analysis "2. paper 1"` | Jalankan do-files 00→11 berurutan, cek log |
+| `/make-tables "2. paper 1"` | Pipeline esttab → LaTeX → Word |
+| `/check-id "2. paper 1"` | Audit pre-trend, Oster δ, robustness checklist |
+| `/commit` | Stage + commit + push |
+| `/review-paper` | 6-agent referee report (gunakan sebelum submission) |
+| `/review-paper-light` | Fast 2-agent check — identification + contribution |
+| `/review-paper-code` | Reproducibility audit: cek kode vs klaim paper |
+| `/econ-write` | Economics writing assistant (Cochrane, McCloskey, Shapiro style) |
+| `/paper-editor` | 7-audit editorial protocol (gunakan sebelum kirim ke journal) |
+
+**GIS pipeline:** Lihat `1. dofiles/gis/GIS_MMI_KRB_PIPELINE.md` untuk detail langkah-langkah.
+Aturan GIS: lihat `.claude/rules/gis-pipeline.md` (path-scoped untuk file Python).
+
+---
+
+## 6. Current Status
+
+| Component | Status | Notes |
+|-----------|--------|-------|
+| PODES cleaning | In progress | `clean_podes_0024.do` |
+| MMI spatial join | Done | `mmi_annual_raster_only.csv` |
+| KRB spatial join | Done | `krb_flag_b{year}.csv` |
+| Panel construction | In progress | `podes_panel_harmonized.dta` |
+| Main regressions | Not started | Waiting on full panel |
+| Staggered DiD | Not started | After main regressions |
+| Robustness checks | Not started | After staggered DiD |
+| Paper draft | Not started | |
+
+*Update this table as you progress.*

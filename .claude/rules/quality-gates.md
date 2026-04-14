@@ -31,9 +31,9 @@ Start at 100. Deduct points for issues:
 
 | Score | Meaning | Action |
 |-------|---------|--------|
-| 90+ | Submission-ready | Can commit + push |
-| 80–89 | Commit-ready | `git commit` OK, flag remaining issues |
-| 70–79 | Needs work | Fix before committing |
+| 92+ | Submission-ready | Can commit + push; target for top journal |
+| 85–91 | Commit-ready | `git commit` OK, flag remaining issues |
+| 70–84 | Needs work | Fix before committing |
 | < 70 | Critical issues | Must fix; do not commit |
 
 ## Mandatory Robustness Checklist (for main results)

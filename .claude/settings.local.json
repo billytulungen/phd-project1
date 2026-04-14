@@ -18,5 +18,30 @@
       "Bash(awk * \"/Users/billytulungen/PhD Project\"/**)",
       "Bash(unzip * \"/Users/billytulungen/PhD Project\"/**)"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"/Users/billytulungen/PhD Project/.claude/hooks/log-reminder.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"/Users/billytulungen/PhD Project/.claude/hooks/verify-reminder.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }
