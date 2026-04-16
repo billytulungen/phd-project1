@@ -16386,11 +16386,69 @@ qui sum hhg_1999_2011 if !mi(n_hh_1999,n_hh_2005,n_hh_2008,n_hh_2011), detail
 
 gen n_hh_2014 = round(n_hh_2011*exp(3*r(p50)))
 
-drop hhg_*	
+drop hhg_*
+
+********************************************************************************
+* MERGE RATE — Paper 1 (Cassidy method, diadaptasi untuk 8 wave: 2003-2024)
+*
+* Definisi (paralel dengan Cassidy):
+*   merge_success_p1   = punya pop di semua 5 core wave wide-format (2002-2014)
+*                        Analog: Cassidy merge_success_14 (wave 1999-2014)
+*   merge_rate_p1      = rata-rata merge_success_p1 per kabupaten (bps_2014)
+*
+* CATATAN: pop_2018/2021/2024 TIDAK tersedia dalam wide format di tahap ini.
+*   Wave 2018-2024 di-track via podes_panel_unbalanced.dta secara terpisah.
+*   merge_success_p1 karena itu hanya mencakup core waves 2002-2014.
+*
+* Exclusion (identik dengan Cassidy): DI Yogyakarta, DKI Jakarta,
+*   Nanggroe Aceh Darussalam, Papua Barat, Papua.
+********************************************************************************
+
+cap drop merge_success_p1 merge_rate_p1 distr_level_p1 excluded_p1
+
+* merge_success_p1: ada pop non-missing & non-zero di semua 5 wave
+gen merge_success_p1 = ///
+    !mi(pop_2002,pop_2005,pop_2008,pop_2011,pop_2014) & ///
+    pop_2002 > 0 & pop_2005 > 0 & pop_2008 > 0 & ///
+    pop_2011 > 0 & pop_2014 > 0
+
+* merge_rate per kabupaten (bps_2014)
+bys bps_2014: egen merge_rate_p1 = mean(merge_success_p1)
+
+* Satu obs per kabupaten untuk summary
+bys bps_2014: gen distr_level_p1 = (_n == 1)
+
+* Excluded provinces (sama persis dengan Cassidy)
+gen excluded_p1 = inrange(bps_2014,3400,3499) | ///  // DI Yogyakarta
+                  inrange(bps_2014,3100,3199) | ///  // DKI Jakarta
+                  inrange(bps_2014,1100,1199) | ///  // Nanggroe Aceh Darussalam
+                  inrange(bps_2014,9100,9199) | ///  // Papua Barat
+                  inrange(bps_2014,9400,9499)        // Papua
+
+* --- Semua kabupaten ---
+di ""
+di "=== MERGE RATE — ALL DISTRICTS (Paper 1, core waves 2002-2014) ==="
+sum merge_rate_p1 if distr_level_p1, detail
+    // catat mean dan median di sini
+
+* --- Analysis sample (tanpa 5 provinsi excluded) ---
+di ""
+di "=== MERGE RATE — ANALYSIS SAMPLE (excl. 5 provinces) ==="
+sum merge_rate_p1 if distr_level_p1 & !excluded_p1, detail
+    // main numbers to report: mean = ?, median = ?
+
+* Distribusi merge rate per kabupaten (analysis sample)
+di "--- Distribusi merge rate per kabupaten ---"
+tab merge_rate_p1 if distr_level_p1 & !excluded_p1
+
+* Kabupaten dengan merge rate nol atau sangat rendah
+list bps_2014 merge_rate_p1 if distr_level_p1 & !excluded_p1 & merge_rate_p1 < .5
+
+drop distr_level_p1
 
 ********************************************************************************
 **# Bookmark #1
-* Convert to panel data 
+* Convert to panel data
 ********************************************************************************
 
 keep if !mi(pop_1999,pop_2002,pop_2005,pop_2008,pop_2011,pop_2014) & ///
