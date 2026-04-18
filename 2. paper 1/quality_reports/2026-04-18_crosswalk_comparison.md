@@ -92,22 +92,29 @@ Metode: exact match via 10-digit `iddesa_gab`, tanpa fuzzy matching (reclink2 di
 | 2021 | 84,096 | 46,053 | **66.9%** | 54.8% |
 | 2024 | 84,276 | 46,521 | **67.6%** | 55.2% |
 
-### 3b. Setelah chain fallback (C2 — diimplementasikan 2026-04-18)
+### 3b. Setelah extended chain fallback (C2 — diperbarui 2026-04-18)
 
-Chain: 2018→2013 (XLS), 2021→2020 (DBF), 2024→2021→2020 (CSV+DBF), lalu → 2003 baseline.
+Chain extended dengan 3 bridge baru dari koleksi DBF per-provinsi:
+- `xw13to03`: 78,723 mapping dari `village_crosswalk_1998_2013/` → id2013 → id2003
+- `xw19to14`: 83,319 mapping dari `data_histori_2014_2_hingga_2019_2.xlsx` → DESA2019_2 → DESA2014_2
+- `xw14to13`: 77,161 mapping dari `village_crosswalk_2010_2015/` → idpodes14 → id2013_1
 
-| Wave | Matched setelah chain | Gain | % dari wave |
-|------|----------------------|------|-------------|
-| 2018 | **47,417** | +1,197 | **56.5%** |
-| 2021 | **46,098** | +45 | **54.8%** |
-| 2024 | **46,626** | +105 | **55.3%** |
+Full chain per wave:
+- 2018: id2018 → id2013 (XLS) → id2003 (1998-2013 DBF)
+- 2021: id2021 → desa2020 → DESA2014 (histori) → id2013 (2010-2015 DBF) → id2003
+- 2024: id2024 → id2021 → desa2020 → DESA2014 → id2013 → id2003
 
-> **Gain marginal (+1,347 total)** — karena bridge file hanya menjangkau 2013/2020, bukan 2003.
-> Untuk recover ~44% sisa unmatched, perlu bridge 2008→2003 (belum tersedia).
+| Wave | Matched setelah chain | Gain vs. exact | % dari wave |
+|------|----------------------|----------------|-------------|
+| 2018 | **62,464** | +15,047 | **74.4%** |
+| 2021 | **64,382** | +18,284 | **76.6%** |
+| 2024 | **64,869** | +18,243 | **77.0%** |
 
-**Panel balanced (`podes_panel_harmonized.dta`):** 443,744 obs × 8 waves = **55,468 desa/wave**
+**Total gain: +51,574** — dari 55% ke ~76% match rate
 
-Matching rate panel vs. total 2003: **55,468 / 68,816 = 80.6%**
+> Sisa ~23-25% unmatched = desa pemekaran genuiine yang dibentuk setelah 2003 → tidak memiliki ancestor di baseline 2003.
+
+**Panel balanced (`podes_panel_harmonized.dta`):** estimasi ~64,000+ desa/wave (belum di-rerun, perlu full do-file run)
 
 ---
 

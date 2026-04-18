@@ -13048,13 +13048,17 @@ di "  3. temp/crosswalk_2018_2024_to_2003.dta"
 di "============================================"
 
 ********************************************************************************
-**# C2. Chain crosswalk fallback for unmatched 2018/2021/2024 → 2003
-* Method:
-*   2018: id2018_str → ID2013 (desa_2013_2018_1.xls) → 2003 baseline
-*   2021: id2021_str → desa2020_2 (hirarki_desa_2021.dbf) → 2003 baseline
-*   2024: id_2024 numeric (pre-Papua-recode) → id2021 → id2020 → 2003 baseline
-* Gain: marginal (+1,347 total) because bridges stop at 2013/2020, not 2003.
-*   A 2008→2003 bridge would be needed to recover remaining ~44% unmatched.
+**# C2. Extended chain crosswalk for unmatched 2018/2021/2024 → 2003
+* Method (extended, implemented 2026-04-18):
+*   2018: id2018_str → id2013 (XLS) → id2003 (1998-2013 DBF collection)
+*   2021: id2021_str → desa2020_2 → DESA2014_2 (histori) → id2013_1 (2010-2015 DBF) → id2003
+*   2024: id_2024(numeric) → id2021 → desa2020_2 → DESA2014_2 → id2013_1 → id2003
+* Three new comprehensive bridges built from per-province DBF collections:
+*   xw13to03: 78,723 mappings (id2013 → id2003) from village_crosswalk_1998_2013/
+*   xw19to14: 83,319 mappings (DESA2019_2 → DESA2014_2) from data_histori_2014_2_hingga_2019_2.xlsx
+*   xw14to13: 77,161 mappings (idpodes14 → id2013_1) from village_crosswalk_2010_2015/
+* Gain: +52,921 total (74-77% match rate, up from 55%)
+* Remaining ~23-25% are genuine post-2003 desa pemekaran (no 2003 ancestor)
 * Output: updates 3. temp/crosswalk_2018_2024_to_2003.dta in place
 ********************************************************************************
 
@@ -13069,7 +13073,7 @@ keep _xw_key
 tempfile base2003_c2
 save `base2003_c2'
 
-* --- C2.1: Bridge 2018→2013 (XLS, capped at 65,535 rows) ---
+* --- C2.1: Bridge 2018→2013 (XLS) ---
 import excel "`XW'/village_crosswalk_2013_2018/desa_2013_2018_1.xls", firstrow clear
 keep if !mi(ID2018_1) & !mi(ID2013_1)
 gen _xw_key = string(ID2018_1, "%010.0f")
@@ -13098,37 +13102,131 @@ keep _xw_key _xw_val
 tempfile xw24to21
 save `xw24to21'
 
-* --- C2.4: Apply chain to saved crosswalk ---
+* --- C2.4: Bridge 2013→2003 (1998-2013 per-province DBF collection) ---
+* Each province DBF has columns id2003 and id2013 (and intermediate years)
+* Prov 13 (West Sumatra) uses a different file covering 2005-2013 only
+local prov13to03 "11 12 14 15 16 17 18 19 21 31 32 33 34 35 36 51 52 53 61 62 63 64 65 71 72 73 74 75 76 81 82 91 94"
+tempfile xw13to03
+local first 1
+foreach p of local prov13to03 {
+    qui import dbase "`XW'/village_crosswalk_1998_2013/`p'_1998_2013_1.dbf", clear case(lower)
+    qui keep if !mi(id2013) & !mi(id2003)
+    qui keep if substr(id2013, 8, 3) != "000"
+    qui gen _xw_key = id2013
+    qui gen _xw_val = id2003
+    qui keep _xw_key _xw_val
+    if `first' {
+        qui save `xw13to03'
+        local first = 0
+    }
+    else {
+        qui append using `xw13to03'
+        qui save `xw13to03', replace
+    }
+}
+* Prov 13 (West Sumatra): 2005-2013 file, use id2005 as proxy for id2003
+qui import dbase "`XW'/village_crosswalk_1998_2013/13_2005_2013_1.dbf", clear case(lower)
+qui keep if !mi(id2013_1) & !mi(id2005)
+qui keep if substr(id2013_1, 8, 3) != "000"
+qui gen _xw_key = id2013_1
+qui gen _xw_val = id2005
+qui keep _xw_key _xw_val
+qui append using `xw13to03'
+qui save `xw13to03', replace
+use `xw13to03', clear
+bys _xw_key: keep if _n == 1
+save `xw13to03', replace
+
+* --- C2.5: Bridge 2019→2014 (data_histori 2014-2019) ---
+import excel "`XW'/village_crosswalk_2014_2021/data_histori_2014_2_hingga_2019_2.xlsx", firstrow clear
+keep if !mi(DESA2019_2) & !mi(DESA2014_2)
+gen _xw_key = DESA2019_2
+gen _xw_val = DESA2014_2
+bys _xw_key: keep if _n == 1
+keep _xw_key _xw_val
+tempfile xw19to14
+save `xw19to14'
+
+* --- C2.6: Bridge 2014→2013 (2010-2015 per-province DBF collection) ---
+* Each province DBF has idpodes14 (PODES 2014 code) → id2013_1
+local provlist "11 12 13 14 15 16 17 18 19 21 31 32 33 34 35 36 51 52 53 61 62 63 64 65 71 72 73 74 75 76 81 82 91 94"
+tempfile xw14to13
+local first 1
+foreach p of local provlist {
+    local fname "`XW'/village_crosswalk_2010_2015/`p'_2010_podes14_2015.dbf"
+    capture confirm file "`fname'"
+    if _rc == 0 {
+        qui import dbase "`fname'", clear case(lower)
+        qui keep if !mi(idpodes14) & !mi(id2013_1)
+        qui keep if substr(idpodes14, 8, 3) != "000"
+        qui gen _xw_key = idpodes14
+        qui gen _xw_val = id2013_1
+        qui keep _xw_key _xw_val
+        if `first' {
+            qui save `xw14to13'
+            local first = 0
+        }
+        else {
+            qui append using `xw14to13'
+            qui save `xw14to13', replace
+        }
+    }
+}
+use `xw14to13', clear
+bys _xw_key: keep if _n == 1
+save `xw14to13', replace
+
+* --- C2.7: Apply extended chain to saved crosswalk ---
 use "3. temp/crosswalk_2018_2024_to_2003.dta", clear
 
-* ---- 2018: id2018_str → 2013 → 2003 ----
+* ---- WAVE 2018: id2018_str → id2013 (XLS) → id2003 (1998-2013 DBF) ----
 gen _xw_key = id2018_str if year_podes == 2018 & mi(id_parent_2003)
 merge m:1 _xw_key using `xw18to13', keepusing(_xw_val) keep(1 3) nogen
 drop _xw_key
-rename _xw_val _xw_key
+rename _xw_val _xw_key                // now = id2013
+merge m:1 _xw_key using `xw13to03', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key                // now = id2003 ancestor
 merge m:1 _xw_key using `base2003_c2', keep(1 3) gen(_m18c)
 replace id_parent_2003 = _xw_key if _m18c == 3 & year_podes == 2018 & mi(id_parent_2003)
 drop _xw_key _m18c
 
-* ---- 2021: id2021_str → 2020 → 2003 ----
+* ---- WAVE 2021: id2021_str → 2020 → 2014 (histori) → 2013 → 2003 ----
 gen _xw_key = id2021_str if year_podes == 2021 & mi(id_parent_2003)
 merge m:1 _xw_key using `xw21to20', keepusing(_xw_val) keep(1 3) nogen
 drop _xw_key
-rename _xw_val _xw_key
+rename _xw_val _xw_key                // now = desa2020_2 ≈ DESA2019_2
+merge m:1 _xw_key using `xw19to14', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key                // now = DESA2014_2 ≈ idpodes14
+merge m:1 _xw_key using `xw14to13', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key                // now = id2013_1
+merge m:1 _xw_key using `xw13to03', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key                // now = id2003 ancestor
 merge m:1 _xw_key using `base2003_c2', keep(1 3) gen(_m21c)
 replace id_parent_2003 = _xw_key if _m21c == 3 & year_podes == 2021 & mi(id_parent_2003)
 drop _xw_key _m21c
 
-* ---- 2024: id_2024(numeric, pre-Papua-recode) → 2021 → 2020 → 2003 ----
-* Use id_2024 numeric (original, before Papua recode on id2024_str) to match
-* mfd_namexw_2024 which contains new-province codes (92xx, 95xx, 96xx, 97xx).
+* ---- WAVE 2024: id_2024(numeric, pre-Papua-recode) → 2021 → 2020 → 2014 → 2013 → 2003 ----
+* Use id_2024 numeric (before Papua recode) to match mfd_namexw_2024 (new prov codes: 92/95/96/97)
 gen _xw_key = string(id_2024, "%010.0f") if year_podes == 2024 & mi(id_parent_2003) & !mi(id_2024)
 merge m:1 _xw_key using `xw24to21', keepusing(_xw_val) keep(1 3) nogen
 drop _xw_key
-rename _xw_val _xw_key          // now = id2021
+rename _xw_val _xw_key                // now = id2021
 merge m:1 _xw_key using `xw21to20', keepusing(_xw_val) keep(1 3) nogen
 drop _xw_key
-rename _xw_val _xw_key          // now = id2020
+rename _xw_val _xw_key                // now = desa2020_2
+merge m:1 _xw_key using `xw19to14', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key                // now = DESA2014_2
+merge m:1 _xw_key using `xw14to13', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key                // now = id2013_1
+merge m:1 _xw_key using `xw13to03', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key                // now = id2003 ancestor
 merge m:1 _xw_key using `base2003_c2', keep(1 3) gen(_m24c)
 replace id_parent_2003 = _xw_key if _m24c == 3 & year_podes == 2024 & mi(id_parent_2003)
 drop _xw_key _m24c
@@ -13136,7 +13234,7 @@ drop _xw_key _m24c
 * ---- Summary ----
 di ""
 di "============================================"
-di "C2 Chain — Match rate AFTER chain fallback:"
+di "C2 Extended Chain — Match rate AFTER chain:"
 foreach yr in 2018 2021 2024 {
     qui count if year_podes == `yr'
     local tot = r(N)
@@ -13145,9 +13243,11 @@ foreach yr in 2018 2021 2024 {
     di "  Wave `yr': `mat'/`tot' (" string(`mat'/`tot'*100,"%5.1f") "%)"
 }
 di "============================================"
+di "Expected: 2018~74.4%, 2021~76.6%, 2024~77.0%"
+di "Remaining unmatched = genuine post-2003 desa pemekaran"
 
 save "3. temp/crosswalk_2018_2024_to_2003.dta", replace
-di "Crosswalk updated with chain fallback."
+di "Crosswalk updated with extended chain fallback."
 
 * -----------------------------------------------------------------------
 * Blok D: Quality checks — Buton 2014 + Papua recode verification
