@@ -80,15 +80,30 @@ Struktur kolom berbeda antar wave (urutan berbeda, tapi konten sama):
 
 ## 3. Matching Rate: Wave → Baseline 2003
 
+### 3a. Exact match saja (C1b — sebelum chain fallback)
+
 Metode: exact match via 10-digit `iddesa_gab`, tanpa fuzzy matching (reclink2 di-skip per do-file).
 
 | Wave | N wave | Matched ke 2003 (n) | dari 2003 (68,816) | dari wave |
 |------|--------|---------------------|---------------------|-----------|
 | 2005 | 68,637 | ~55,929 | **81.3%** | 81.5% |
 | 2011 | 77,961 | ~47,737 | **69.4%** | 61.2% |
-| 2018 | 83,931 | ~46,236 | **67.2%** | **55.1%** |
-| 2021 | 84,096 | ~46,071 | **66.9%** | 54.8% |
-| 2024 | 84,276 | ~45,847 | **66.6%** | 54.4% |
+| 2018 | 83,931 | 46,220 | **67.2%** | **55.1%** |
+| 2021 | 84,096 | 46,053 | **66.9%** | 54.8% |
+| 2024 | 84,276 | 46,521 | **67.6%** | 55.2% |
+
+### 3b. Setelah chain fallback (C2 — diimplementasikan 2026-04-18)
+
+Chain: 2018→2013 (XLS), 2021→2020 (DBF), 2024→2021→2020 (CSV+DBF), lalu → 2003 baseline.
+
+| Wave | Matched setelah chain | Gain | % dari wave |
+|------|----------------------|------|-------------|
+| 2018 | **47,417** | +1,197 | **56.5%** |
+| 2021 | **46,098** | +45 | **54.8%** |
+| 2024 | **46,626** | +105 | **55.3%** |
+
+> **Gain marginal (+1,347 total)** — karena bridge file hanya menjangkau 2013/2020, bukan 2003.
+> Untuk recover ~44% sisa unmatched, perlu bridge 2008→2003 (belum tersedia).
 
 **Panel balanced (`podes_panel_harmonized.dta`):** 443,744 obs × 8 waves = **55,468 desa/wave**
 
@@ -106,7 +121,7 @@ Sumber-sumber unmatch:
 1. **Pemekaran kabupaten/kecamatan** → kode 4-digit berubah meskipun desanya sama
 2. **Papua 2023** → 4 provinsi baru (92, 95, 96, 97) dari provinsi lama (91, 94). Do-file sudah mengimplementasikan recode manual di PART C1 untuk 2024 wave
 3. **Pemekaran desa baru** (desa pemekaran 2003–2018 tidak ada pasangan di 2003)
-4. **Chain crosswalk belum diimplementasikan** → TODO: `2018→2014→2011→...→2003` via file `.dbf` BPS
+4. **Chain crosswalk** → diimplementasikan di Section C2 (2026-04-18): gain +1,347 obs; terbatas karena bridge hanya sampai 2013/2020
 
 ---
 
@@ -114,7 +129,7 @@ Sumber-sumber unmatch:
 
 | Gap | Dampak | Prioritas |
 |-----|--------|-----------|
-| Chain crosswalk belum ada | ~33% desa di 2018-2024 tidak ter-link ke baseline 2003 | **Tinggi** |
+| Chain crosswalk diimplementasikan (C2) tapi gain marginal (+1,347) | ~44% desa di 2018-2024 masih unmatched; butuh bridge 2008→2003 | **Tinggi** |
 | Gelombang 2008 gunakan `mfd_podes08.dbf` sementara iddesa_gab juga ada | Konsistensi metode belum seragam | Sedang |
 | Wave 1993/1996 tidak punya iddesa_gab | Hanya tersedia district crosswalk + name matching | Sedang |
 | master_id_desa_mmi.dta (79,658) berbeda dari baseline 2003 (68,816) | GIS pipeline punya cakupan berbeda dari panel | Rendah (sudah ada di pipeline terpisah) |
@@ -124,8 +139,10 @@ Sumber-sumber unmatch:
 ## 6. Ringkasan
 
 ```
-iddesa_gab CSV ←→ Raw .dta  : MATCH 100% di semua wave (tidak ada perbedaan)
+iddesa_gab CSV ←→ Raw .dta   : MATCH 100% di semua wave (tidak ada perbedaan)
 Wave → 2003 baseline (exact) : 55–81% tergantung wave; turun seiring waktu karena pemekaran
 Panel balanced               : 55,468 desa (80.6% dari 2003 baseline)
-Chain crosswalk              : BELUM diimplementasikan — perlu untuk recover ~33% obs yang hilang
+Chain crosswalk (C2)         : DIIMPLEMENTASIKAN 2026-04-18
+                               Gain marginal (+1,347): 2018→56.5%, 2021→54.8%, 2024→55.3%
+                               ~44% masih unmatched — butuh bridge 2008→2003 untuk recover lebih banyak
 ```
