@@ -13047,6 +13047,108 @@ di "Crosswalk 2018-2024 → 2003 saved to:"
 di "  3. temp/crosswalk_2018_2024_to_2003.dta"
 di "============================================"
 
+********************************************************************************
+**# C2. Chain crosswalk fallback for unmatched 2018/2021/2024 → 2003
+* Method:
+*   2018: id2018_str → ID2013 (desa_2013_2018_1.xls) → 2003 baseline
+*   2021: id2021_str → desa2020_2 (hirarki_desa_2021.dbf) → 2003 baseline
+*   2024: id_2024 numeric (pre-Papua-recode) → id2021 → id2020 → 2003 baseline
+* Gain: marginal (+1,347 total) because bridges stop at 2013/2020, not 2003.
+*   A 2008→2003 bridge would be needed to recover remaining ~44% unmatched.
+* Output: updates 3. temp/crosswalk_2018_2024_to_2003.dta in place
+********************************************************************************
+
+local PDS "00. rawdata/PODES"
+local XW  "00. rawdata/Crosswalks"
+
+* --- C2.0: Base 2003 ---
+import delimited "`PDS'/PODES 2003/podes2003_iddesa_gab.csv", clear varnames(1)
+gen _xw_key = string(iddesa_gab, "%010.0f")
+bys _xw_key: keep if _n == 1
+keep _xw_key
+tempfile base2003_c2
+save `base2003_c2'
+
+* --- C2.1: Bridge 2018→2013 (XLS, capped at 65,535 rows) ---
+import excel "`XW'/village_crosswalk_2013_2018/desa_2013_2018_1.xls", firstrow clear
+keep if !mi(ID2018_1) & !mi(ID2013_1)
+gen _xw_key = string(ID2018_1, "%010.0f")
+gen _xw_val = string(ID2013_1, "%010.0f")
+bys _xw_key: keep if _n == 1
+keep _xw_key _xw_val
+tempfile xw18to13
+save `xw18to13'
+
+* --- C2.2: Bridge 2021→2020 ---
+import dbase "`XW'/village_crosswalk_2014_2021/hirarki_desa_2021.dbf", clear case(lower)
+gen _xw_key = desa2021_1
+gen _xw_val = desa2020_2
+bys _xw_key: keep if _n == 1
+keep _xw_key _xw_val
+tempfile xw21to20
+save `xw21to20'
+
+* --- C2.3: Bridge 2024→2021 ---
+import delimited "`XW'/village_crosswalk_2020_2024/mfd_namexw_2024_to_stable_v2.csv", clear varnames(1)
+keep if !mi(id2021)
+gen _xw_key = id2024
+gen _xw_val = string(id2021, "%010.0f")
+bys _xw_key: keep if _n == 1
+keep _xw_key _xw_val
+tempfile xw24to21
+save `xw24to21'
+
+* --- C2.4: Apply chain to saved crosswalk ---
+use "3. temp/crosswalk_2018_2024_to_2003.dta", clear
+
+* ---- 2018: id2018_str → 2013 → 2003 ----
+gen _xw_key = id2018_str if year_podes == 2018 & mi(id_parent_2003)
+merge m:1 _xw_key using `xw18to13', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key
+merge m:1 _xw_key using `base2003_c2', keep(1 3) gen(_m18c)
+replace id_parent_2003 = _xw_key if _m18c == 3 & year_podes == 2018 & mi(id_parent_2003)
+drop _xw_key _m18c
+
+* ---- 2021: id2021_str → 2020 → 2003 ----
+gen _xw_key = id2021_str if year_podes == 2021 & mi(id_parent_2003)
+merge m:1 _xw_key using `xw21to20', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key
+merge m:1 _xw_key using `base2003_c2', keep(1 3) gen(_m21c)
+replace id_parent_2003 = _xw_key if _m21c == 3 & year_podes == 2021 & mi(id_parent_2003)
+drop _xw_key _m21c
+
+* ---- 2024: id_2024(numeric, pre-Papua-recode) → 2021 → 2020 → 2003 ----
+* Use id_2024 numeric (original, before Papua recode on id2024_str) to match
+* mfd_namexw_2024 which contains new-province codes (92xx, 95xx, 96xx, 97xx).
+gen _xw_key = string(id_2024, "%010.0f") if year_podes == 2024 & mi(id_parent_2003) & !mi(id_2024)
+merge m:1 _xw_key using `xw24to21', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key          // now = id2021
+merge m:1 _xw_key using `xw21to20', keepusing(_xw_val) keep(1 3) nogen
+drop _xw_key
+rename _xw_val _xw_key          // now = id2020
+merge m:1 _xw_key using `base2003_c2', keep(1 3) gen(_m24c)
+replace id_parent_2003 = _xw_key if _m24c == 3 & year_podes == 2024 & mi(id_parent_2003)
+drop _xw_key _m24c
+
+* ---- Summary ----
+di ""
+di "============================================"
+di "C2 Chain — Match rate AFTER chain fallback:"
+foreach yr in 2018 2021 2024 {
+    qui count if year_podes == `yr'
+    local tot = r(N)
+    qui count if year_podes == `yr' & !mi(id_parent_2003)
+    local mat = r(N)
+    di "  Wave `yr': `mat'/`tot' (" string(`mat'/`tot'*100,"%5.1f") "%)"
+}
+di "============================================"
+
+save "3. temp/crosswalk_2018_2024_to_2003.dta", replace
+di "Crosswalk updated with chain fallback."
+
 * -----------------------------------------------------------------------
 * Blok D: Quality checks — Buton 2014 + Papua recode verification
 * -----------------------------------------------------------------------

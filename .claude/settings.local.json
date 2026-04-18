@@ -24,7 +24,8 @@
       "Read(//private/tmp/**)",
       "Bash(ls \"/Users/billytulungen/PhD Project/2. paper 1\"/check_cw*)",
       "Bash(grep -v \"^$\")",
-      "mcp__mcp-stata__create_session"
+      "mcp__mcp-stata__create_session",
+      "mcp__mcp-stata__stop_session"
     ]
   },
   "hooks": {
