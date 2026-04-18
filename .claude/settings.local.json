@@ -18,7 +18,8 @@
       "Bash(awk * \"/Users/billytulungen/PhD Project\"/**)",
       "Bash(unzip * \"/Users/billytulungen/PhD Project\"/**)",
       "mcp__mcp-stata__load_data",
-      "mcp__mcp-stata__run_command"
+      "mcp__mcp-stata__run_command",
+      "Bash(/Applications/StataNow/StataMP.app/Contents/MacOS/stata-mp -e \"use \\\\\"4. cleandata/district_crosswalk.dta\\\\\", clear; describe; list in 1/3\")"
     ]
   },
   "hooks": {
