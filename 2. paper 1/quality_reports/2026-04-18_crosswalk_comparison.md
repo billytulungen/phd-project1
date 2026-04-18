@@ -136,7 +136,8 @@ Sumber-sumber unmatch:
 
 | Gap | Dampak | Prioritas |
 |-----|--------|-----------|
-| Chain crosswalk diimplementasikan (C2) tapi gain marginal (+1,347) | ~44% desa di 2018-2024 masih unmatched; butuh bridge 2008→2003 | **Tinggi** |
+| ~23-25% desa masih unmatched | Desa pemekaran post-2003 genuine — tidak dapat di-recover tanpa mengubah baseline | **Rendah** (by design) |
+| Panel belum di-rerun setelah extended C2 | `podes_panel_harmonized.dta` masih pakai chain lama — perlu full run `clean_podes_0024.do` | **Tinggi** |
 | Gelombang 2008 gunakan `mfd_podes08.dbf` sementara iddesa_gab juga ada | Konsistensi metode belum seragam | Sedang |
 | Wave 1993/1996 tidak punya iddesa_gab | Hanya tersedia district crosswalk + name matching | Sedang |
 | master_id_desa_mmi.dta (79,658) berbeda dari baseline 2003 (68,816) | GIS pipeline punya cakupan berbeda dari panel | Rendah (sudah ada di pipeline terpisah) |
@@ -148,8 +149,12 @@ Sumber-sumber unmatch:
 ```
 iddesa_gab CSV ←→ Raw .dta   : MATCH 100% di semua wave (tidak ada perbedaan)
 Wave → 2003 baseline (exact) : 55–81% tergantung wave; turun seiring waktu karena pemekaran
-Panel balanced               : 55,468 desa (80.6% dari 2003 baseline)
-Chain crosswalk (C2)         : DIIMPLEMENTASIKAN 2026-04-18
-                               Gain marginal (+1,347): 2018→56.5%, 2021→54.8%, 2024→55.3%
-                               ~44% masih unmatched — butuh bridge 2008→2003 untuk recover lebih banyak
+Extended Chain C2 (2026-04-18): DIIMPLEMENTASIKAN di clean_podes_0024.do
+  Bridges baru: xw13to03 (78,723), xw19to14 (83,319), xw14to13 (77,161)
+  2018: exact 46,220 → chain 62,464 (+15,047 | 74.4%)
+  2021: exact 46,053 → chain 64,382 (+18,284 | 76.6%)
+  2024: exact 46,521 → chain 64,869 (+18,243 | 77.0%)
+  Total gain: +51,574 obs
+  ~23-25% sisa = genuine post-2003 desa pemekaran (by design, tidak dapat di-recover)
+Panel balanced               : perlu full rerun setelah extended C2
 ```
