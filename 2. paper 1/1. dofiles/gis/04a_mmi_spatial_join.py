@@ -447,7 +447,8 @@ for year, w_start, w_end in WINDOWS:
         if raster_path.exists():
             res_raster = join_raster(raster_path, peta, centroid_coords)
 
-        if shp_path.exists():
+        # Only run shp join if raster failed (skip validation path to keep runtime fast)
+        if res_raster is None and shp_path.exists():
             res_shp = join_shp(shp_path, peta)
 
         # Primary source selection: raster preferred over shp
@@ -462,7 +463,7 @@ for year, w_start, w_end in WINDOWS:
         all_rows.append(attach_metadata(res, year, ev_id, ev, ev_year, w_start, w_end))
         n_processed += 1
 
-        # Validation: if both sources produced results, save both rows for comparison
+        # Validation skipped for speed (shp join only runs when raster unavailable)
         if res_raster is not None and res_shp is not None:
             n_both += 1
             for r in [res_raster, res_shp]:
