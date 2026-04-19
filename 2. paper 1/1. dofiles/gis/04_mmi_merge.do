@@ -222,35 +222,32 @@ foreach base_year in 2003 2005 2008 2011 {
         *   (b) Lookup year OUTSIDE coverage (< 2000)   + data unknown  → leave MMI = .
         *       Only case (b) affected: PODES 2003, L3 → lookup year 1999
         foreach lag in 1 2 3 {
-            gen int _lookup_L`lag' = field_year - `lag'
+            gen int year = field_year - `lag'
 
-            * frlink requires master variable names to match frame key names
-            rename _lookup_L`lag' year
-            frlink m:1 id_parent_2003 year, ///
-                frame(_mmi_annual) ///
-                generate(_lnk_L`lag')
-            rename year _lookup_L`lag'
+            * Merge annual MMI: village × (field_year-lag) → L{lag} variables
+            merge m:1 id_parent_2003 year using "3. temp/_mmi_annual_temp.dta", ///
+                keep(1 3) keepusing(mmi_mean D_mmi6 n_events_with_mmi) nogen
 
-            frget L`lag'_mmi_mean = mmi_mean,          from(_lnk_L`lag')
-            frget L`lag'_D_mmi6   = D_mmi6,            from(_lnk_L`lag')
-            frget L`lag'_n_events = n_events_with_mmi, from(_lnk_L`lag')
+            rename mmi_mean          L`lag'_mmi_mean
+            rename D_mmi6            L`lag'_D_mmi6
+            rename n_events_with_mmi L`lag'_n_events
 
             * Case (a): in coverage window, unmatched → no earthquake → MMI = 0
             replace L`lag'_mmi_mean = 0 if missing(L`lag'_mmi_mean) ///
-                & _lookup_L`lag' >= `WINDOW_MIN' & _lookup_L`lag' <= `WINDOW_MAX'
+                & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
             replace L`lag'_D_mmi6   = 0 if missing(L`lag'_D_mmi6) ///
-                & _lookup_L`lag' >= `WINDOW_MIN' & _lookup_L`lag' <= `WINDOW_MAX'
+                & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
             replace L`lag'_n_events = 0 if missing(L`lag'_n_events) ///
-                & _lookup_L`lag' >= `WINDOW_MIN' & _lookup_L`lag' <= `WINDOW_MAX'
+                & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
 
-            * Case (b): outside coverage → remains missing — log for transparency
+            * Case (b): outside coverage → remains missing
             quietly count if missing(L`lag'_mmi_mean) & !missing(field_year)
             if r(N) > 0 {
                 di as text "  NOTE: L`lag'_mmi_mean=. for " r(N) ///
                     " obs (lookup year < 2000; correctly left missing)"
             }
 
-            drop _lnk_L`lag' _lookup_L`lag'
+            drop year
         }
 
         * --- Labels ---
