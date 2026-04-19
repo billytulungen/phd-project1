@@ -224,9 +224,12 @@ foreach base_year in 2003 2005 2008 2011 {
         foreach lag in 1 2 3 {
             gen int _lookup_L`lag' = field_year - `lag'
 
-            frlink m:1 id_parent_2003 _lookup_L`lag', ///
-                frame(_mmi_annual, key(id_parent_2003 year)) ///
+            * frlink requires master variable names to match frame key names
+            rename _lookup_L`lag' year
+            frlink m:1 id_parent_2003 year, ///
+                frame(_mmi_annual) ///
                 generate(_lnk_L`lag')
+            rename year _lookup_L`lag'
 
             frget L`lag'_mmi_mean = mmi_mean,          from(_lnk_L`lag')
             frget L`lag'_D_mmi6   = D_mmi6,            from(_lnk_L`lag')
