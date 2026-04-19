@@ -331,12 +331,18 @@ foreach base_year in 2003 2005 2008 2011 {
 
             capture destring krb_medium_high, replace force
 
-            * Zero-pad id_parent_2003 to 10 chars (consistent with MMI and PODES panel)
+            * Zero-pad id_parent_2003 to str10 (handles both string and numeric CSV imports)
             capture confirm string variable id_parent_2003
-            if _rc == 0 {
-                gen str10 _id_tmp = string(real(id_parent_2003), "%010.0f")
-                replace id_parent_2003 = _id_tmp if !missing(real(id_parent_2003))
-                drop _id_tmp
+            if _rc != 0 {
+                * Numeric (e.g. from krb_desa_raw.csv) → convert to zero-padded string
+                tostring id_parent_2003, gen(_id_tmp) format(%010.0f)
+                drop id_parent_2003
+                rename _id_tmp id_parent_2003
+            }
+            else {
+                * Already string — ensure zero-padded
+                replace id_parent_2003 = string(real(id_parent_2003), "%010.0f") ///
+                    if !missing(real(id_parent_2003))
             }
 
             keep id_parent_2003 krb_medium_high
