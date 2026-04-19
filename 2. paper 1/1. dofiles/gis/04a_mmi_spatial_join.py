@@ -372,6 +372,14 @@ if peta.crs is None:
 else:
     peta = cast(gpd.GeoDataFrame, cast(Any, peta).to_crs("EPSG:4326"))
 
+# Pre-compute centroids once — reused for every raster event (fast path)
+peta_centroids = cast(Any, peta.copy())
+peta_centroids["geometry"] = cast(Any, peta.geometry).centroid
+centroid_coords: list[tuple[float, float]] = [
+    (float(geom.x), float(geom.y)) for geom in cast(Any, peta_centroids.geometry)
+]
+log.info(f"Centroids precomputed for {len(centroid_coords):,} villages (fast raster sampling enabled)")
+
 # ── LOAD EARTHQUAKE METADATA ──────────────────────────────────────────────────
 eq_df = pd.read_csv(EQ_CSV, dtype={"id": str})
 eq = cast(pd.DataFrame, eq_df)
@@ -437,7 +445,7 @@ for year, w_start, w_end in WINDOWS:
         res_shp:    Optional[pd.DataFrame] = None
 
         if raster_path.exists():
-            res_raster = join_raster(raster_path, peta)
+            res_raster = join_raster(raster_path, peta, centroid_coords)
 
         if shp_path.exists():
             res_shp = join_shp(shp_path, peta)
