@@ -195,11 +195,19 @@ def find_event_folder(event_id: str, event_year: int) -> Optional[Path]:
     return None
 
 # ── RASTER JOIN ───────────────────────────────────────────────────────────────
-def join_raster(raster_path: Path, peta: gpd.GeoDataFrame) -> Optional[pd.DataFrame]:
+def join_raster(
+    raster_path: Path,
+    peta: gpd.GeoDataFrame,
+    centroid_coords: Optional[list[tuple[float, float]]] = None,
+) -> Optional[pd.DataFrame]:
     """
-    Compute zonal statistics (mean MMI pixel value) per village.
-    n_poly = number of valid pixels (NOT polygons -- not comparable with join_shp).
-    Aggregation is area-weighted by pixel (rasterstats default).
+    Sample MMI raster value at village centroids (fast path) or fall back to
+    zonal_stats on full polygons (slow).
+
+    centroid_coords: pre-computed list of (lon, lat) tuples aligned with peta rows.
+    If provided (recommended), uses rasterio.sample for O(N) point lookup instead
+    of polygon zonal statistics — reduces per-event time from ~100s to <1s.
+    n_poly is set to 1 for centroid samples (no pixel count available).
     """
     with rasterio.open(str(raster_path)) as src_raw:
         src = cast(Any, src_raw)
@@ -207,6 +215,26 @@ def join_raster(raster_path: Path, peta: gpd.GeoDataFrame) -> Optional[pd.DataFr
         crs_obj = src.crs
         epsg = int(crs_obj.to_epsg()) if crs_obj is not None else 4326
 
+    if centroid_coords is not None:
+        # Fast path: point sampling at village centroids
+        with rasterio.open(str(raster_path)) as src_raw:
+            src = cast(Any, src_raw)
+            sampled = list(src.sample(centroid_coords))
+
+        ids   = cast(Any, peta["id_parent_2003"])
+        rows  = []
+        for village_id, vals in zip(ids, sampled):
+            v = float(vals[0])
+            if v != nodata and not np.isnan(v) and v > 0:
+                rows.append({
+                    "id_parent_2003": village_id,
+                    "mmi_mean_event": v,
+                    "n_poly":         1,
+                    "mmi_source":     "raster",
+                })
+        return pd.DataFrame(rows) if rows else None
+
+    # Slow fallback: full polygon zonal statistics
     peta_crs = cast(Any, peta.crs)
     if peta_crs is not None and peta_crs.to_epsg() == epsg:
         peta_proj = peta
@@ -228,7 +256,7 @@ def join_raster(raster_path: Path, peta: gpd.GeoDataFrame) -> Optional[pd.DataFr
             rows.append({
                 "id_parent_2003": i,
                 "mmi_mean_event": float(val_mean),
-                "n_poly":         int(val_count),   # valid pixel count
+                "n_poly":         int(val_count),
                 "mmi_source":     "raster"
             })
 
