@@ -13250,6 +13250,22 @@ save "3. temp/crosswalk_2018_2024_to_2003.dta", replace
 di "Crosswalk updated with extended chain fallback."
 
 * -----------------------------------------------------------------------
+* Drop Nias dari crosswalk_all_waves
+* Alasan: PODES 2005 tidak mencakup Nias (pasca-gempa 2004) sehingga
+*         Nias tidak bisa masuk panel seimbang. Drop di semua wave.
+* Kab: 1201 (Nias), 1203 (Nias Selatan), 1212 (Nias Utara), 1213 (Nias Barat)
+* -----------------------------------------------------------------------
+use "3. temp/crosswalk_all_waves_to_2003.dta", clear
+gen _kab4 = substr(id_raw_str, 1, 4)
+count
+local n_before = r(N)
+drop if inlist(_kab4, "1201", "1203", "1212", "1213")
+count
+di "Nias drop: " `n_before' " → " r(N) " obs (" `n_before' - r(N) " dropped)"
+drop _kab4
+save "3. temp/crosswalk_all_waves_to_2003.dta", replace
+
+* -----------------------------------------------------------------------
 * Blok D: Quality checks — Buton 2014 + Papua recode verification
 * -----------------------------------------------------------------------
 
