@@ -112,6 +112,7 @@ if _rc != 0 {
 else {
     preserve
         import delimited "`mmi_file'", clear varnames(1) stringcols(_all)
+        capture rename d_mmi6 D_mmi6   // import delimited lowercases mixed-case headers
         destring mmi_mean D_mmi6 n_events_with_mmi year, replace force
 
         * id_parent_2003: ensure string, zero-padded to 10 chars
