@@ -6,9 +6,17 @@ log using "2. log/08_robustness_honestdid.log", replace text
 
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 
-global ctrl "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap"
+* honestdid v1.3.4 (Feb 2025) — Rambachan & Roth (2022)
+* pre(1/2)  = indices of km3, km2 in e(b)  (2 pre-treatment periods)
+* post(3/7) = indices of kp0–kp4 in e(b)   (5 post-treatment periods)
+* No omit option needed: we use explicit dummies (no factor-variable notation),
+*   so e(b) contains exactly km3 km2 kp0 kp1 kp2 kp3 kp4 + controls.
+*   Controls come AFTER the event-study dummies → pre/post indices are stable.
 
+global ctrl "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap"
 local baselines "2003 2005 2008 2011"
+
+capture mkdir "5. output/figures"
 
 foreach base of local baselines {
     di ""
@@ -29,7 +37,7 @@ foreach base of local baselines {
 
     gen k = wave_num - fwn if fwn != 9999
     replace k = -3 if !missing(k) & k < -3
-    replace k = 4  if !missing(k) & k > 4
+    replace k =  4 if !missing(k) & k >  4
 
     gen byte km3 = (k == -3) & !missing(k)
     gen byte km2 = (k == -2) & !missing(k)
@@ -39,31 +47,51 @@ foreach base of local baselines {
     gen byte kp3 = (k ==  3) & !missing(k)
     gen byte kp4 = (k ==  4) & !missing(k)
 
-    * Event study regression (k=-1 is implicit reference)
+    * Event study regression — k=-1 is implicit reference (omitted)
     qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl ///
         if !missing(k), absorb(village_code year_podes) vce(cluster village_code)
 
     di "Event Study (Spec A, village+wave FE):"
-    di "  Pre: km3=" %7.4f _b[km3] " (se=" %6.4f _se[km3] ")  km2=" %7.4f _b[km2] " (se=" %6.4f _se[km2] ")"
+    di "  Pre: km3=" %7.4f _b[km3] " (se=" %6.4f _se[km3] ")" ///
+           "  km2=" %7.4f _b[km2] " (se=" %6.4f _se[km2] ")"
     di "  Post: kp0=" %7.4f _b[kp0] "  kp1=" %7.4f _b[kp1] "  kp2=" %7.4f _b[kp2]
 
-    * Standard CI for k=0
     local ci_lo = _b[kp0] - 1.96*_se[kp0]
     local ci_hi = _b[kp0] + 1.96*_se[kp0]
     di "  Standard 95% CI for kp0: [" %7.4f `ci_lo' ", " %7.4f `ci_hi' "]"
-    di "EVST_b`base': kp0=" %7.4f _b[kp0] " se=" %7.4f _se[kp0] " ci_lo=" %7.4f `ci_lo' " ci_hi=" %7.4f `ci_hi'
+    di "EVST_b`base': kp0=" %7.4f _b[kp0] " se=" %7.4f _se[kp0] ///
+       " ci_lo=" %7.4f `ci_lo' " ci_hi=" %7.4f `ci_hi'
 
-    * ---- HonestDiD: Smoothness Deviation ----
+    * ── HonestDiD: Smoothness Deviation (DeltaSD) ─────────────────────────────
+    * M = max change in slope of trend across consecutive periods
+    * FLCI method. mvec(0(0.01)0.05) covers M=0 to M=0.05 in outcome units.
     di ""
-    di "--- HonestDiD Smoothness Deviation (DeltaSD) ---"
-    honestdid, pre(1/2) post(3/7) delta(sd) mvec(0(0.01)0.05) alpha(0.05)
-    di "HDID_SD_b`base': see table above"
+    di "--- HonestDiD: Smoothness Deviation (DeltaSD, FLCI) ---"
+    honestdid, pre(1/2) post(3/7) delta(sd) mvec(0(0.01)0.05) alpha(0.05) ///
+        coefplot                                                             ///
+        xtitle("M (max slope change)", size(small))                         ///
+        ytitle("95% Robust CI: P(Conflict)", size(small))                   ///
+        title("DeltaSD — Baseline `base'", size(medsmall))                  ///
+        yline(0, lcolor(black) lwidth(thin))
+    graph export "5. output/figures/fig_honestdid_sd_b`base'.pdf", replace
+    graph export "5. output/figures/fig_honestdid_sd_b`base'.png", replace width(1600)
+    di "HDID_SD_b`base': figure exported."
 
-    * ---- HonestDiD: Relative Magnitudes ----
+    * ── HonestDiD: Relative Magnitudes (DeltaRM) ──────────────────────────────
+    * M = ratio of max post-treatment violation to max pre-treatment deviation
+    * C-LF method. mvec(0(0.25)2) covers M=0 to M=2 (up to 2× pre-trend size).
+    * M=0: exact post-treatment parallel trends (physically justified for earthquakes).
     di ""
-    di "--- HonestDiD Relative Magnitudes (DeltaRM) ---"
-    honestdid, pre(1/2) post(3/7) delta(rm) mvec(0(0.25)2) alpha(0.05)
-    di "HDID_RM_b`base': see table above"
+    di "--- HonestDiD: Relative Magnitudes (DeltaRM, C-LF) ---"
+    honestdid, pre(1/2) post(3/7) delta(rm) mvec(0(0.25)2) alpha(0.05) ///
+        coefplot                                                          ///
+        xtitle("M-bar (relative magnitude bound)", size(small))          ///
+        ytitle("95% Robust CI: P(Conflict)", size(small))                ///
+        title("DeltaRM — Baseline `base'", size(medsmall))               ///
+        yline(0, lcolor(black) lwidth(thin))
+    graph export "5. output/figures/fig_honestdid_rm_b`base'.pdf", replace
+    graph export "5. output/figures/fig_honestdid_rm_b`base'.png", replace width(1600)
+    di "HDID_RM_b`base': figure exported."
 
     drop wave_num fwn k km3 km2 kp0 kp1 kp2 kp3 kp4
 }
