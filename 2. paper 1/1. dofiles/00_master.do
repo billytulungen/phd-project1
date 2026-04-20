@@ -489,6 +489,28 @@ di as text "  5. output/tables/tab_main.tex"
 di as text "  5. output/tables/tab_descriptive.tex"
 di as text "  5. output/drafts/draft_main.docx"
 di as text ""
-di as text "Next: 07_analysis_staggered.do, 08_robustness.do, 09_mechanisms.do"
+di as text "Next: 07_analysis_staggered.do, 08_robustness_*.do, 09_mechanisms.do"
 
 log close
+
+
+* ==============================================================================
+* [9] ROBUSTNESS CHECKS
+*     Butuh: podes_mmi_b{year}.dta [7]
+*     Sub-files:
+*       [9a] 08_robustness_placebo.do    — Province × Wave FE, dCdH excl. 2008
+*       [9b] 08_robustness_honestdid.do  — HonestDiD (Rambachan & Roth 2023)
+*       [9c] 08_robustness_acled.do      — ACLED panel as alt. outcome
+*     Output: 5. output/tables/tab_fe_robustness.tex
+*             5. output/tables/tab_acled_robustness.tex
+*             2. log/08_robustness_*.log
+* ==============================================================================
+* NOTE: Jalankan do-files ini secara terpisah setelah [8].
+*       Belum dimasukkan ke loop utama karena honestdid & did_multiplegt_dyn
+*       memerlukan manual review hasil sebelum di-commit ke paper.
+*
+*       Cara jalankan manual:
+*         do "1. dofiles/08_robustness_placebo.do"
+*         do "1. dofiles/08_robustness_honestdid.do"
+*         do "1. dofiles/08_robustness_acled.do"   // butuh: 3. temp/acled_village_year.csv
+* ==============================================================================
