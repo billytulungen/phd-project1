@@ -8,15 +8,35 @@ cd "/Users/billytulungen/PhD Project/2. paper 1"
 
 di "============================================================"
 di "PARALLEL TRENDS ROBUSTNESS"
-di "A. MAIN TWFE"
+di "A. Main TWFE"
 di "B. Province x Wave FE (Triple DiD)"
 di "C. dCdH (did_multiplegt_dyn) excl. cohort 2008"
+di "   C1. Main (conservative SE, no same_switchers)"
+di "   C2. Robustness: same_switchers"
+di "   C3. Robustness: trends_nonparam(prov_id_2003)"
+di "   C4. Robustness: less_conservative_se"
 di "D. Event Study Spec A & B"
 di "============================================================"
 
-* IMPORTANT: did_multiplegt_dyn requires an EVENLY SPACED time variable.
+* TIME VARIABLE NOTE:
+* did_multiplegt_dyn requires evenly spaced time.
 * year_podes = {2003,2005,2008,2011,2014,2018,2021,2024} is NOT evenly spaced.
-* We use wave_num = {1,2,3,...,8} instead (generated first in each iteration).
+* → Use wave_num = {1,2,...,N_waves} (ordinal survey wave number).
+* Implication: effects are interpreted as "per PODES survey interval (wave)",
+* NOT per calendar year. This must be stated explicitly in the paper.
+
+* TRENDS_NONPARAM NOTE:
+* trends_nonparam(prov_id_2003) allows province-specific nonparametric trends
+* within the switcher vs. stayer comparison. This is NOT equivalent to
+* province×wave FE in TWFE. It relaxes parallel trends within province
+* but remains a within-dCdH restriction. Do not conflate these in narration.
+
+* LESS_CONSERVATIVE_SE NOTE:
+* Default SE in did_multiplegt_dyn is conservative (robust to complex serial
+* correlation). less_conservative_se is more efficient but riskier when:
+* (a) conflict is highly persistent (serially correlated), or
+* (b) earthquake shocks are spatially clustered.
+* → Main spec uses default (conservative) SE; less_conservative_se = robustness.
 
 global ctrl "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap"
 local baselines "2003 2005 2008 2011"
@@ -31,9 +51,9 @@ foreach base of local baselines {
     clonevar W1_D   = L2_D_mmi6
     clonevar W2_mmi = L3_mmi_mean
 
-    * Wave number (1 to N_waves): evenly spaced → required by did_multiplegt_dyn
+    * wave_num: evenly spaced ordinal time for did_multiplegt_dyn
     bysort id_parent_2003 (year_podes): gen wave_num = _n
-    label var wave_num "Survey wave number (1=first observed wave)"
+    label var wave_num "Survey wave number (evenly spaced; use as T in dCdH)"
 
     * ── A: MAIN TWFE ──────────────────────────────────────────────────────────
     qui reghdfe conflict_any W2_D $ctrl, ///
@@ -53,68 +73,75 @@ foreach base of local baselines {
     if _rc di "B. PROV x WAVE: failed (r=" _rc ")"
 
     * ── C: dCdH (did_multiplegt_dyn) excl. cohort 2008 ──────────────────────
-    * Cohort identification (in year_podes units — for exclusion filter only)
+    * Cohort 2008 excluded: Aceh wave confounded by Helsinki Peace Accord (2005)
     gen byte _tw = (W2_D == 1)
     bysort id_parent_2003 (_tw year_podes): gen _fw = year_podes[_N] if _tw[_N] == 1
     bysort id_parent_2003: egen gvar = min(_fw)
     replace gvar = 0 if missing(gvar)
     drop _tw _fw
-
-    * Cohort 2008 = confounded by Helsinki Peace Accord (Aceh)
     gen byte excl_2008 = (gvar == 2008)
+
     di "C. gvar distribution (year_podes of first W2_D=1):"
     tab gvar
 
-    * did_multiplegt_dyn call — time variable MUST be wave_num (evenly spaced)
-    * Options:
-    *   less_conservative_se : W2_D is non-absorbing (can flip across waves)
-    *   graph_off            : suppress auto-graph; we save_results manually
-    *   same_switchers       : restrict to switchers with all effects estimable
-    *   placebo(2)           : test pre-trend assumption (placebo ≤ effects)
-    di "C. dCdH excl. cohort 2008 (T=wave_num, evenly spaced):"
+    * C1. Main dCdH — conservative SE (default), no same_switchers
+    di "C1. dCdH main (T=wave_num, conservative SE):"
     capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
         if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
-        cluster(village_code) less_conservative_se graph_off same_switchers
+        cluster(village_code) graph_off
     if !_rc {
         mat dcdh_b = e(b)
-        di "  OK (same_switchers). Effects/Placebos:"
         di "  E1=" %7.4f dcdh_b[1,1] " E2=" %7.4f dcdh_b[1,2] " E3=" %7.4f dcdh_b[1,3]
         di "  P1=" %7.4f dcdh_b[1,4] " P2=" %7.4f dcdh_b[1,5]
         di "DCDH_b`base': E1=" %7.4f dcdh_b[1,1] " E2=" %7.4f dcdh_b[1,2] ///
            " E3=" %7.4f dcdh_b[1,3] " P1=" %7.4f dcdh_b[1,4] " P2=" %7.4f dcdh_b[1,5]
     }
-    if _rc di "  dCdH (same_switchers) failed (r=" _rc ") — trying without same_switchers"
+    if _rc di "  C1 failed (r=" _rc ")"
 
-    * Fallback without same_switchers if too few observations
-    if _rc {
-        capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
-            if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
-            cluster(village_code) less_conservative_se graph_off
-        if !_rc {
-            mat dcdh_b = e(b)
-            di "  OK (no same_switchers). E1=" %7.4f dcdh_b[1,1] ///
-               " E2=" %7.4f dcdh_b[1,2] " E3=" %7.4f dcdh_b[1,3]
-            di "DCDH_b`base'_ns: E1=" %7.4f dcdh_b[1,1] " E2=" %7.4f dcdh_b[1,2] ///
-               " E3=" %7.4f dcdh_b[1,3] " P1=" %7.4f dcdh_b[1,4] " P2=" %7.4f dcdh_b[1,5]
-        }
-        if _rc di "  dCdH: both attempts failed (r=" _rc ")"
-    }
-
-    * dCdH robustness: trends_nonparam(prov_id_2003)
-    * Equivalent to province x wave FE within dCdH framework
-    di "C2. dCdH + trends_nonparam(prov_id_2003) [province-specific trends]:"
+    * C2. Robustness: same_switchers (restrict to balanced switcher sample)
+    * Trade-off: avoids compositional change but may shrink sample substantially
+    di "C2. dCdH robustness: same_switchers"
     capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
         if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
-        cluster(village_code) less_conservative_se graph_off ///
-        trends_nonparam(prov_id_2003)
+        cluster(village_code) graph_off same_switchers
     if !_rc {
-        mat dcdh_pxw_b = e(b)
-        di "  OK. E1=" %7.4f dcdh_pxw_b[1,1] " E2=" %7.4f dcdh_pxw_b[1,2] ///
-           " E3=" %7.4f dcdh_pxw_b[1,3]
-        di "DCDH_PXW_b`base': E1=" %7.4f dcdh_pxw_b[1,1] " E2=" %7.4f dcdh_pxw_b[1,2] ///
-           " E3=" %7.4f dcdh_pxw_b[1,3]
+        mat dcdh_sw = e(b)
+        di "  E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] " E3=" %7.4f dcdh_sw[1,3]
+        di "DCDH_SW_b`base': E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] ///
+           " E3=" %7.4f dcdh_sw[1,3]
     }
-    if _rc di "  dCdH+trends_nonparam: failed (r=" _rc ")"
+    if _rc di "  C2 same_switchers failed (r=" _rc ")"
+
+    * C3. Robustness: trends_nonparam(prov_id_2003)
+    * Allows province-specific nonparametric trends within switcher vs. stayer
+    * comparison. NOT equivalent to province×wave FE in TWFE.
+    * Addresses: differential pre-existing trends across provinces (Aceh, Papua, etc.)
+    di "C3. dCdH robustness: trends_nonparam(prov_id_2003)"
+    capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
+        if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
+        cluster(village_code) graph_off trends_nonparam(prov_id_2003)
+    if !_rc {
+        mat dcdh_tnp = e(b)
+        di "  E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] " E3=" %7.4f dcdh_tnp[1,3]
+        di "DCDH_TNP_b`base': E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] ///
+           " E3=" %7.4f dcdh_tnp[1,3]
+    }
+    if _rc di "  C3 trends_nonparam failed (r=" _rc ")"
+
+    * C4. Robustness: less_conservative_se
+    * More efficient but riskier given persistent conflict and clustered shocks.
+    * Report alongside C1 to show SE sensitivity.
+    di "C4. dCdH robustness: less_conservative_se"
+    capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
+        if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
+        cluster(village_code) graph_off less_conservative_se
+    if !_rc {
+        mat dcdh_lc = e(b)
+        di "  E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] " E3=" %7.4f dcdh_lc[1,3]
+        di "DCDH_LC_b`base': E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] ///
+           " E3=" %7.4f dcdh_lc[1,3]
+    }
+    if _rc di "  C4 less_conservative_se failed (r=" _rc ")"
 
     * ── D: Event Study (Spec A & B) ──────────────────────────────────────────
     di "D. Event study:"
@@ -141,7 +168,7 @@ foreach base of local baselines {
         if !missing(k), absorb(village_code year_podes) vce(cluster village_code)
     if !_rc {
         est store evA_`base'
-        di "  Spec A: k=-3=" %7.4f _b[km3] " k=-2=" %7.4f _b[km2] " k=0=" %7.4f _b[kp0]
+        di "  Spec A: km3=" %7.4f _b[km3] " km2=" %7.4f _b[km2] " kp0=" %7.4f _b[kp0]
         di "EVST_A_b`base': km3=" %7.4f _b[km3] " km2=" %7.4f _b[km2] ///
            " kp0=" %7.4f _b[kp0] " kp1=" %7.4f _b[kp1]
     }
@@ -153,7 +180,7 @@ foreach base of local baselines {
         absorb(village_code i.prov_id_2003#i.year_podes) vce(cluster village_code)
     if !_rc {
         est store evB_`base'
-        di "  Spec B: k=-3=" %7.4f _b[km3] " k=-2=" %7.4f _b[km2] " k=0=" %7.4f _b[kp0]
+        di "  Spec B: km3=" %7.4f _b[km3] " km2=" %7.4f _b[km2] " kp0=" %7.4f _b[kp0]
         di "EVST_B_b`base': km3=" %7.4f _b[km3] " km2=" %7.4f _b[km2] ///
            " kp0=" %7.4f _b[kp0] " kp1=" %7.4f _b[kp1]
     }
@@ -162,7 +189,7 @@ foreach base of local baselines {
     drop gvar excl_2008 wave_num fwn k km3 km2 kp0 kp1 kp2 kp3 kp4
 }
 
-* ── Export robustness table (baseline 2011) ───────────────────────────────────
+* ── Export table (baseline 2011) ──────────────────────────────────────────────
 capture esttab m_main_2011 m_pxw_2011 ///
     using "5. output/tables/tab_fe_robustness.tex", replace ///
     booktabs label keep(W2_D) ///
@@ -171,7 +198,7 @@ capture esttab m_main_2011 m_pxw_2011 ///
     stats(N r2_within, fmt(%9.0fc %9.3f) labels("N" "Within R2")) ///
     nonotes addnotes("Clustered SEs at village level." ///
                      "Baseline: PODES 2011. KRB Medium/High." ///
-                     "Province$\times$Wave FE controls for regional shocks (Aceh, Poso)." ///
+                     "Province$\times$Wave FE absorbs regional shocks (Aceh, Poso)." ///
                      "* p<0.1 ** p<0.05 *** p<0.01")
 if !_rc di "Table saved: 5. output/tables/tab_fe_robustness.tex"
 
