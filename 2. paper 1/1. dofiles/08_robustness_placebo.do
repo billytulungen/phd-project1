@@ -109,10 +109,14 @@ foreach base of local baselines {
             if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
             cluster(village_code) graph_off same_switchers
         if !_rc {
-            mat dcdh_sw = e(b)
-            di "  E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] " E3=" %7.4f dcdh_sw[1,3]
-            di "DCDH_SW_b`base': E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] ///
-               " E3=" %7.4f dcdh_sw[1,3]
+            capture mat dcdh_sw = e(b_hat)
+            if _rc capture mat dcdh_sw = e(b)
+            if !_rc {
+                di "  E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] " E3=" %7.4f dcdh_sw[1,3]
+                di "DCDH_SW_b`base': E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] ///
+                   " E3=" %7.4f dcdh_sw[1,3]
+            }
+            else di "  C2 ran but e(b)/e(b_hat) not found — check ereturn list"
         }
         if _rc di "  C2 same_switchers failed (r=" _rc ")"
 
@@ -124,10 +128,14 @@ foreach base of local baselines {
             if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
             cluster(village_code) graph_off trends_nonparam(prov_id_2003)
         if !_rc {
-            mat dcdh_tnp = e(b)
-            di "  E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] " E3=" %7.4f dcdh_tnp[1,3]
-            di "DCDH_TNP_b`base': E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] ///
-               " E3=" %7.4f dcdh_tnp[1,3]
+            capture mat dcdh_tnp = e(b_hat)
+            if _rc capture mat dcdh_tnp = e(b)
+            if !_rc {
+                di "  E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] " E3=" %7.4f dcdh_tnp[1,3]
+                di "DCDH_TNP_b`base': E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] ///
+                   " E3=" %7.4f dcdh_tnp[1,3]
+            }
+            else di "  C3 ran but matrix not found — check ereturn list"
         }
         if _rc di "  C3 trends_nonparam failed (r=" _rc ")"
 
@@ -137,10 +145,14 @@ foreach base of local baselines {
             if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
             cluster(village_code) graph_off less_conservative_se
         if !_rc {
-            mat dcdh_lc = e(b)
-            di "  E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] " E3=" %7.4f dcdh_lc[1,3]
-            di "DCDH_LC_b`base': E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] ///
-               " E3=" %7.4f dcdh_lc[1,3]
+            capture mat dcdh_lc = e(b_hat)
+            if _rc capture mat dcdh_lc = e(b)
+            if !_rc {
+                di "  E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] " E3=" %7.4f dcdh_lc[1,3]
+                di "DCDH_LC_b`base': E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] ///
+                   " E3=" %7.4f dcdh_lc[1,3]
+            }
+            else di "  C4 ran but matrix not found — check ereturn list"
         }
         if _rc di "  C4 less_conservative_se failed (r=" _rc ")"
 
