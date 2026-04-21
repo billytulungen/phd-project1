@@ -54,7 +54,8 @@ local skip_5  = 0   // [5]  spatial join MMI × desa
 local skip_6  = 0   // [6]  spatial join KRB × desa (Python)
 local skip_6b = 0   // [6b] konversi krb_desa_raw.csv → krb_flag_b{year}.csv
 local skip_7  = 0   // [7]  merge MMI ke PODES panel
-local skip_8  = 0   // [8]  analisis utama (regresi)
+local skip_8  = 0   // [8]  analisis utama TWFE (regresi)
+* Note: skip_9 defined inline at [9] block (long-running — separate control)
 
 * KRB threshold: in_sample = 1 jika kelas_num >= KRB_MIN_KELAS
 * 1=Sangat Rendah, 2=Rendah, 3=Menengah, 4=Tinggi
