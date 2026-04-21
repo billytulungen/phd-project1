@@ -7,31 +7,41 @@ log using "2. log/07_analysis_staggered.log", replace text
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 
 di "============================================================"
-di "MAIN STAGGERED DiD — de Chaisemartin & D'Haultfoeuille"
-di "did_multiplegt_dyn: Heterogeneity-robust event-study"
+di "ESTIMATOR COMPARISON: TWFE vs CSDID vs dCdH"
+di ""
+di "TWFE  : reghdfe — two-way fixed effects LPM"
+di "CSDID : Callaway & Sant'Anna (2021) — het.-robust ATT"
+di "dCdH  : de Chaisemartin & D'Haultfoeuille — het.-robust"
 di ""
 di "Baselines: 2003, 2005, 2008, 2011"
-di "Outcome: conflict_any"
 di "Treatment: W2_D = L3_D_mmi6 (MMI >= VI, lagged 3 waves)"
+di "Outcome : conflict_any"
+di "Sample  : in_sample == 1 (KRB Medium/High)"
 di ""
-di "A. Main: all baselines, NO controls (feasible runtime)"
-di "B. Robustness b2011: WITH controls (N ~5k, feasible)"
+di "TIME NOTE: wave_num (1..N_waves) used as T for both CSDID"
+di "and dCdH — evenly spaced, consistent comparison."
+di "Effects = per PODES survey interval, NOT per calendar year."
 di ""
-di "TIME NOTE: wave_num (1..N_waves) used as T — evenly spaced."
-di "Effects interpreted as 'per PODES survey interval', NOT per year."
-di "Cohort 2008 excluded: Helsinki Peace Accord (2005) confounds Aceh."
+di "COHORT 2008: excluded from dCdH (Helsinki Peace Accord)."
+di "             CSDID handles this via ATT(g,t) decomposition."
+di "             TWFE includes all cohorts."
 di "============================================================"
 
 global ctrl "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap"
+local baselines "2003 2005 2008 2011"
 
-* Store results for table export
-* Rows: E1 E2 E3 P1 P2 | Cols: b se
-foreach base in 2003 2005 2008 2011 {
-    matrix DYN_`base'    = J(5, 2, .)  // main (no controls)
-    matrix DYN_C_`base'  = J(5, 2, .)  // with controls (b2011 only)
+* Storage matrices: [E1 E2 E3 P1 P2] x [b se]
+foreach base of local baselines {
+    matrix TWFE_`base'  = J(1, 2, .)   // [b se] for W2_D
+    matrix CSDD_`base'  = J(5, 2, .)   // ATT aggregate + event e(1)..e(3) + pre p(-1) p(-2)
+    matrix DCDH_`base'  = J(5, 2, .)   // E1 E2 E3 P1 P2
 }
 
-foreach base of numlist 2003 2005 2008 2011 {
+capture mkdir "5. output/tables"
+capture mkdir "5. output/figures"
+
+
+foreach base of local baselines {
 
     di ""
     di "============================================================"
@@ -42,204 +52,294 @@ foreach base of numlist 2003 2005 2008 2011 {
     keep if in_sample == 1
     clonevar W2_D = L3_D_mmi6
 
-    * wave_num: ordinal survey index (evenly spaced, required by did_multiplegt_dyn)
+    * wave_num: ordinal survey index (1..N waves), evenly spaced
     bysort id_parent_2003 (year_podes): gen wave_num = _n
-    label var wave_num "Survey wave ordinal (evenly spaced; T for dCdH)"
+    label var wave_num "Survey wave ordinal (evenly spaced)"
 
-    * gvar: year_podes of first treatment wave (0 = never treated)
+    * gvar_wave: wave_num of first treatment (0 = never treated)
+    * Used for: CSDID time variable consistency with dCdH
     gen byte _tw = (W2_D == 1)
-    bysort id_parent_2003 (_tw year_podes): gen _fw = year_podes[_N] if _tw[_N] == 1
-    bysort id_parent_2003: egen gvar = min(_fw)
-    replace gvar = 0 if missing(gvar)
-    drop _tw _fw
+    bysort id_parent_2003 (_tw year_podes): gen _fw_w = wave_num[_N] if _tw[_N] == 1
+    bysort id_parent_2003: egen gvar_wave = min(_fw_w)
+    replace gvar_wave = 0 if missing(gvar_wave)
 
-    * excl_2008: cohort whose first treatment was in PODES 2008 wave
-    gen byte excl_2008 = (gvar == 2008)
+    * gvar_year: year_podes of first treatment (0 = never treated)
+    * Used for: cohort 2008 exclusion in dCdH
+    bysort id_parent_2003 (_tw year_podes): gen _fw_y = year_podes[_N] if _tw[_N] == 1
+    bysort id_parent_2003: egen gvar_year = min(_fw_y)
+    replace gvar_year = 0 if missing(gvar_year)
+    drop _tw _fw_w _fw_y
 
-    di "gvar distribution (first treatment year_podes, 0=never):"
-    tab gvar
+    gen byte excl_2008 = (gvar_year == 2008)
+
+    di "Treatment cohort distribution (wave_num of first W2_D=1, 0=never):"
+    tab gvar_wave
     qui count if excl_2008 == 1
-    di "Cohort 2008 excluded: " r(N) " units"
-
-    * ── A. MAIN: did_multiplegt_dyn, no controls ─────────────────────────────
+    di "Cohort 2008 (excluded from dCdH): " r(N) " units"
     di ""
-    di "A. Main dCdH (no controls):"
+
+    * ── 1. TWFE ─────────────────────────────────────────────────────────────────
+    di "--- TWFE ---"
+    capture qui reghdfe conflict_any W2_D $ctrl, ///
+        absorb(village_code year_podes) vce(cluster village_code)
+    if !_rc {
+        mat TWFE_`base'[1,1] = _b[W2_D]
+        mat TWFE_`base'[1,2] = _se[W2_D]
+        di "  TWFE: b=" %7.4f _b[W2_D] " se=" %7.4f _se[W2_D] " N=" e(N)
+        di "TWFE_b`base': b=" %7.4f _b[W2_D] " se=" %7.4f _se[W2_D]
+    }
+    else {
+        di "  TWFE FAILED (r=" _rc ")"
+    }
+
+    * ── 2. CSDID ────────────────────────────────────────────────────────────────
+    * Uses wave_num as time → consistent with dCdH comparison
+    * notyet: comparison group = not-yet-treated (preferred over never-only)
+    * No controls in main spec (feasibility for large N)
+    di ""
+    di "--- CSDID (Callaway & Sant'Anna) ---"
+    capture csdid conflict_any, ///
+        ivar(village_code) time(wave_num) gvar(gvar_wave) ///
+        notyet
+    if !_rc {
+        * Aggregate ATT
+        capture estat simple
+        if !_rc {
+            mat _cs_agg = r(table)
+            mat CSDD_`base'[1,1] = _cs_agg[1,1]  // b
+            mat CSDD_`base'[1,2] = _cs_agg[2,1]  // se
+            di "  CSDID ATT(simple): b=" %7.4f _cs_agg[1,1] " se=" %7.4f _cs_agg[2,1]
+        }
+        else di "  CSDID estat simple failed (r=" _rc ")"
+
+        * Event-study ATT
+        capture estat event
+        if !_rc {
+            mat _cs_ev = r(table)
+            * r(table): rows=stats, cols=periods. Layout: pre(-k)..post(k)
+            * Stata csdid: negative rel-time = pre, positive = post
+            * Extract what's available
+            local ncols = colsof(_cs_ev)
+            di "  CSDID event: " `ncols' " periods available"
+            forval c = 1/`ncols' {
+                local nm : word `c' of `= r(colnames_long)'
+                capture di "  col " `c' " = " "`nm'" " b=" %7.4f _cs_ev[1,`c']
+            }
+        }
+        else di "  CSDID estat event failed (r=" _rc ")"
+
+        di "CSDD_b`base': ATT=" %7.4f CSDD_`base'[1,1] " se=" %7.4f CSDD_`base'[1,2]
+    }
+    else {
+        di "  CSDID FAILED (r=" _rc ")"
+    }
+
+    * ── 3. dCdH (did_multiplegt_dyn) ───────────────────────────────────────────
+    di ""
+    di "--- dCdH (did_multiplegt_dyn) ---"
     capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
         if !excl_2008, effects(3) placebo(2) ///
         cluster(village_code) graph_off
-
     if !_rc {
-        mat _b = e(b)
-        di "  Stored e(b) — dim: " colsof(_b)
-
-        * did_multiplegt_dyn e(b) layout: E1 E2 E3 [P1 P2] possibly after
-        * Try e(b_hat) first (newer package versions), fall back to e(b)
         capture mat _bh = e(b_hat)
-        if !_rc local bmat "_bh"
-        else     local bmat "_b"
+        if _rc capture mat _bh = e(b)
+        capture mat _Vh = e(V)
 
-        capture {
-            mat DYN_`base'[1,1] = `bmat'[1,1]  // E1
-            mat DYN_`base'[2,1] = `bmat'[1,2]  // E2
-            mat DYN_`base'[3,1] = `bmat'[1,3]  // E3
-            mat DYN_`base'[4,1] = `bmat'[1,4]  // P1
-            mat DYN_`base'[5,1] = `bmat'[1,5]  // P2
-        }
-        capture mat _V = e(V)
         if !_rc {
-            capture {
-                mat DYN_`base'[1,2] = sqrt(_V[1,1])
-                mat DYN_`base'[2,2] = sqrt(_V[2,2])
-                mat DYN_`base'[3,2] = sqrt(_V[3,3])
-                mat DYN_`base'[4,2] = sqrt(_V[4,4])
-                mat DYN_`base'[5,2] = sqrt(_V[5,5])
+            forval i = 1/5 {
+                capture mat DCDH_`base'[`i',1] = _bh[1,`i']
+                if !_rc & !missing(DCDH_`base'[`i',1]) {
+                    capture mat DCDH_`base'[`i',2] = sqrt(_Vh[`i',`i'])
+                }
             }
         }
 
-        di "  E1=" %7.4f DYN_`base'[1,1] " (se=" %6.4f DYN_`base'[1,2] ")"
-        di "  E2=" %7.4f DYN_`base'[2,1] " (se=" %6.4f DYN_`base'[2,2] ")"
-        di "  E3=" %7.4f DYN_`base'[3,1] " (se=" %6.4f DYN_`base'[3,2] ")"
-        di "  P1=" %7.4f DYN_`base'[4,1] " (se=" %6.4f DYN_`base'[4,2] ")"
-        di "  P2=" %7.4f DYN_`base'[5,1] " (se=" %6.4f DYN_`base'[5,2] ")"
-        di "DCDH_MAIN_b`base': E1=" %7.4f DYN_`base'[1,1] ///
-           " E2=" %7.4f DYN_`base'[2,1] " E3=" %7.4f DYN_`base'[3,1] ///
-           " P1=" %7.4f DYN_`base'[4,1] " P2=" %7.4f DYN_`base'[5,1]
+        di "  dCdH E1=" %7.4f DCDH_`base'[1,1] " (se=" %6.4f DCDH_`base'[1,2] ")"
+        di "  dCdH E2=" %7.4f DCDH_`base'[2,1] " (se=" %6.4f DCDH_`base'[2,2] ")"
+        di "  dCdH E3=" %7.4f DCDH_`base'[3,1] " (se=" %6.4f DCDH_`base'[3,2] ")"
+        di "  dCdH P1=" %7.4f DCDH_`base'[4,1] " P2=" %7.4f DCDH_`base'[5,1]
+        di "DCDH_b`base': E1=" %7.4f DCDH_`base'[1,1] ///
+           " E2=" %7.4f DCDH_`base'[2,1] " E3=" %7.4f DCDH_`base'[3,1] ///
+           " P1=" %7.4f DCDH_`base'[4,1] " P2=" %7.4f DCDH_`base'[5,1]
     }
     else {
-        di "  A. did_multiplegt_dyn FAILED (r=" _rc ")"
+        di "  dCdH FAILED (r=" _rc ")"
     }
 
-    * ── B. ROBUSTNESS b2011: with controls ───────────────────────────────────
-    if `base' == 2011 {
-        di ""
-        di "B. Robustness dCdH b2011 (with controls):"
-        capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
-            if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
-            cluster(village_code) graph_off
-
-        if !_rc {
-            capture mat _bh2 = e(b_hat)
-            if !_rc local bmat2 "_bh2"
-            else {
-                capture mat _b2 = e(b)
-                if !_rc local bmat2 "_b2"
-                else    local bmat2 ""
-            }
-
-            if "`bmat2'" != "" {
-                capture {
-                    mat DYN_C_2011[1,1] = `bmat2'[1,1]
-                    mat DYN_C_2011[2,1] = `bmat2'[1,2]
-                    mat DYN_C_2011[3,1] = `bmat2'[1,3]
-                    mat DYN_C_2011[4,1] = `bmat2'[1,4]
-                    mat DYN_C_2011[5,1] = `bmat2'[1,5]
-                }
-                capture mat _V2 = e(V)
-                if !_rc {
-                    capture {
-                        mat DYN_C_2011[1,2] = sqrt(_V2[1,1])
-                        mat DYN_C_2011[2,2] = sqrt(_V2[2,2])
-                        mat DYN_C_2011[3,2] = sqrt(_V2[3,3])
-                        mat DYN_C_2011[4,2] = sqrt(_V2[4,4])
-                        mat DYN_C_2011[5,2] = sqrt(_V2[5,5])
-                    }
-                }
-                di "  E1=" %7.4f DYN_C_2011[1,1] " (se=" %6.4f DYN_C_2011[1,2] ")"
-                di "  E2=" %7.4f DYN_C_2011[2,1] " (se=" %6.4f DYN_C_2011[2,2] ")"
-                di "  E3=" %7.4f DYN_C_2011[3,1] " (se=" %6.4f DYN_C_2011[3,2] ")"
-                di "  P1=" %7.4f DYN_C_2011[4,1] " (se=" %6.4f DYN_C_2011[4,2] ")"
-                di "  P2=" %7.4f DYN_C_2011[5,1] " (se=" %6.4f DYN_C_2011[5,2] ")"
-                di "DCDH_CTRL_b2011: E1=" %7.4f DYN_C_2011[1,1] ///
-                   " E2=" %7.4f DYN_C_2011[2,1] " E3=" %7.4f DYN_C_2011[3,1] ///
-                   " P1=" %7.4f DYN_C_2011[4,1] " P2=" %7.4f DYN_C_2011[5,1]
-            }
-            else {
-                di "  B. ran but matrix not found — check ereturn list"
-            }
-        }
-        else {
-            di "  B. with-controls FAILED (r=" _rc ")"
-        }
-    }
-
-    drop gvar excl_2008 wave_num
+    drop gvar_wave gvar_year excl_2008 wave_num
 }
 
 
-* ── COEFFICIENT SUMMARY ────────────────────────────────────────────────────────
+* ── COMPARISON SUMMARY ─────────────────────────────────────────────────────────
 
 di ""
 di "========================================================"
-di "dCdH COEFFICIENT SUMMARY (main = no controls)"
-di "effects = per PODES survey interval (not per year)"
+di "ESTIMATOR COMPARISON SUMMARY"
+di "TWFE: coefficient on W2_D (all cohorts)"
+di "CSDID: aggregate ATT(g,t) with not-yet-treated comparison"
+di "dCdH: E1 = first post-treatment wave effect"
+di "All: no controls in main spec"
 di "========================================================"
 di ""
-di "Baseline | E1 (se)          E2 (se)          E3 (se)"
-di "---------|--------------------------------------------------"
-foreach base of numlist 2003 2005 2008 2011 {
+di "Baseline | TWFE b (se)         | CSDID ATT (se)      | dCdH E1 (se)"
+di "---------|---------------------|---------------------|-------------------"
+foreach base of local baselines {
     di "b`base'   | " ///
-       %7.4f DYN_`base'[1,1] " (" %6.4f DYN_`base'[1,2] ")   " ///
-       %7.4f DYN_`base'[2,1] " (" %6.4f DYN_`base'[2,2] ")   " ///
-       %7.4f DYN_`base'[3,1] " (" %6.4f DYN_`base'[3,2] ")"
+       %7.4f TWFE_`base'[1,1] " (" %6.4f TWFE_`base'[1,2] ")    | " ///
+       %7.4f CSDD_`base'[1,1] " (" %6.4f CSDD_`base'[1,2] ")    | " ///
+       %7.4f DCDH_`base'[1,1] " (" %6.4f DCDH_`base'[1,2] ")"
+}
+
+di ""
+di "dCdH dynamics (E1 E2 E3 per baseline):"
+foreach base of local baselines {
+    di "b`base': E1=" %7.4f DCDH_`base'[1,1] " E2=" %7.4f DCDH_`base'[2,1] ///
+       " E3=" %7.4f DCDH_`base'[3,1]
 }
 di ""
-di "Placebo (parallel trends test):"
-di "Baseline | P1 (se)          P2 (se)"
-di "---------|----------------------------------"
-foreach base of numlist 2003 2005 2008 2011 {
-    di "b`base'   | " ///
-       %7.4f DYN_`base'[4,1] " (" %6.4f DYN_`base'[4,2] ")   " ///
-       %7.4f DYN_`base'[5,1] " (" %6.4f DYN_`base'[5,2] ")"
+di "dCdH placebo (P1 P2 should be ~0):"
+foreach base of local baselines {
+    di "b`base': P1=" %7.4f DCDH_`base'[4,1] " P2=" %7.4f DCDH_`base'[5,1]
 }
-di ""
-di "b2011 robustness (with controls):"
-di "  E1=" %7.4f DYN_C_2011[1,1] " E2=" %7.4f DYN_C_2011[2,1] ///
-   " E3=" %7.4f DYN_C_2011[3,1]
-di "  P1=" %7.4f DYN_C_2011[4,1] " P2=" %7.4f DYN_C_2011[5,1]
 
 
-* ── Export results table to Excel ─────────────────────────────────────────────
-* Build a dataset with all results for putexcel
-
-capture mkdir "5. output/tables"
+* ── Export comparison table ─────────────────────────────────────────────────────
 
 clear
-qui set obs 25
+qui set obs 24
+
 gen str20 estimator = ""
 gen str10 baseline  = ""
 gen str5  stat      = ""
 gen double b        = .
 gen double se       = .
+gen double lb95     = .
+gen double ub95     = .
 
 local row = 1
-foreach base of numlist 2003 2005 2008 2011 {
-    foreach i of numlist 1/5 {
-        local lbl = cond(`i' <= 3, "E`i'", "P" + string(`i' - 3))
-        qui replace estimator = "dCdH (no controls)"    in `row'
-        qui replace baseline  = "b`base'"               in `row'
-        qui replace stat      = "`lbl'"                 in `row'
-        qui replace b         = DYN_`base'[`i', 1]      in `row'
-        qui replace se        = DYN_`base'[`i', 2]      in `row'
-        local ++row
-    }
-}
-* b2011 with controls
-foreach i of numlist 1/5 {
-    local lbl = cond(`i' <= 3, "E`i'", "P" + string(`i' - 3))
-    qui replace estimator = "dCdH (with controls)" in `row'
-    qui replace baseline  = "b2011"                in `row'
-    qui replace stat      = "`lbl'"                in `row'
-    qui replace b         = DYN_C_2011[`i', 1]     in `row'
-    qui replace se        = DYN_C_2011[`i', 2]     in `row'
+
+* TWFE rows
+foreach base of local baselines {
+    qui replace estimator = "TWFE"         in `row'
+    qui replace baseline  = "b`base'"      in `row'
+    qui replace stat      = "ATT"          in `row'
+    qui replace b         = TWFE_`base'[1,1] in `row'
+    qui replace se        = TWFE_`base'[1,2] in `row'
     local ++row
 }
 
-keep in 1/`=`row' - 1'
-gen double lb95 = b - 1.96 * se
-gen double ub95 = b + 1.96 * se
+* CSDID rows
+foreach base of local baselines {
+    qui replace estimator = "CSDID"        in `row'
+    qui replace baseline  = "b`base'"      in `row'
+    qui replace stat      = "ATT"          in `row'
+    qui replace b         = CSDD_`base'[1,1] in `row'
+    qui replace se        = CSDD_`base'[1,2] in `row'
+    local ++row
+}
 
-export excel using "5. output/tables/tab_dcdh_results.xlsx", ///
+* dCdH rows (E1 E2 E3 P1 P2)
+foreach base of local baselines {
+    local labels "E1 E2 E3 P1 P2"
+    forval i = 1/5 {
+        local lbl : word `i' of `labels'
+        qui replace estimator = "dCdH"         in `row'
+        qui replace baseline  = "b`base'"      in `row'
+        qui replace stat      = "`lbl'"        in `row'
+        qui replace b         = DCDH_`base'[`i',1] in `row'
+        qui replace se        = DCDH_`base'[`i',2] in `row'
+        local ++row
+    }
+}
+
+keep in 1/`=`row' - 1'
+qui replace lb95 = b - 1.96 * se
+qui replace ub95 = b + 1.96 * se
+
+export excel using "5. output/tables/tab_estimator_comparison.xlsx", ///
     firstrow(variables) replace
-di "Results exported: 5. output/tables/tab_dcdh_results.xlsx"
+di ""
+di "Comparison table: 5. output/tables/tab_estimator_comparison.xlsx"
+
+
+* ── LaTeX comparison table (TWFE vs CSDID vs dCdH, b2011 for illustration) ───
+* Shows: baseline 2011, TWFE b, CSDID ATT, dCdH E1/E2/E3
+
+capture file close _tex
+file open _tex using "5. output/tables/tab_estimator_comparison.tex", write replace
+file write _tex "\begin{table}[htbp]" _n
+file write _tex "\centering" _n
+file write _tex "\caption{Estimator Comparison: TWFE, CSDID, and dCdH}" _n
+file write _tex "\label{tab:estimator_comparison}" _n
+file write _tex "\begin{tabular}{lcccc}" _n
+file write _tex "\toprule" _n
+file write _tex " & \multicolumn{4}{c}{Baseline} \\" _n
+file write _tex "\cmidrule(lr){2-5}" _n
+file write _tex "Estimator & 2003 & 2005 & 2008 & 2011 \\" _n
+file write _tex "\midrule" _n
+
+* TWFE
+file write _tex "TWFE ($\hat{\beta}$ on $W_{it}$) &" _n
+foreach base of local baselines {
+    local b_  = string(TWFE_`base'[1,1], "%7.4f")
+    local se_ = string(TWFE_`base'[1,2], "%7.4f")
+    file write _tex " `b_' &"
+}
+file write _tex " \\" _n
+file write _tex " &"
+foreach base of local baselines {
+    local se_ = string(TWFE_`base'[1,2], "%7.4f")
+    file write _tex " (`se_') &"
+}
+file write _tex " \\" _n
+
+file write _tex "\addlinespace" _n
+
+* CSDID
+file write _tex "CSDID (Aggregate ATT) &"
+foreach base of local baselines {
+    local b_  = string(CSDD_`base'[1,1], "%7.4f")
+    file write _tex " `b_' &"
+}
+file write _tex " \\" _n
+file write _tex " &"
+foreach base of local baselines {
+    local se_ = string(CSDD_`base'[1,2], "%7.4f")
+    file write _tex " (`se_') &"
+}
+file write _tex " \\" _n
+
+file write _tex "\addlinespace" _n
+
+* dCdH E1 E2 E3
+foreach stat in E1 E2 E3 {
+    local i = substr("`stat'",2,1)
+    file write _tex "dCdH (`stat') &"
+    foreach base of local baselines {
+        local b_ = string(DCDH_`base'[`i',1], "%7.4f")
+        file write _tex " `b_' &"
+    }
+    file write _tex " \\" _n
+    file write _tex " &"
+    foreach base of local baselines {
+        local se_ = string(DCDH_`base'[`i',2], "%7.4f")
+        file write _tex " (`se_') &"
+    }
+    file write _tex " \\" _n
+    if "`stat'" != "E3" file write _tex "\addlinespace" _n
+}
+
+file write _tex "\midrule" _n
+file write _tex "\multicolumn{5}{l}{\textit{Notes:} Standard errors clustered at village level.} \\" _n
+file write _tex "\multicolumn{5}{l}{TWFE: village + year FE. CSDID: not-yet-treated comparison group.} \\" _n
+file write _tex "\multicolumn{5}{l}{dCdH: cohort 2008 excluded (Helsinki Peace Accord). No controls in main spec.} \\" _n
+file write _tex "\multicolumn{5}{l}{Time unit: PODES survey wave ($T = \text{wave\_num}$). Effects per survey interval.} \\" _n
+file write _tex "\multicolumn{5}{l}{* p$<$0.1 ** p$<$0.05 *** p$<$0.01}" _n
+file write _tex "\bottomrule" _n
+file write _tex "\end{tabular}" _n
+file write _tex "\end{table}" _n
+file close _tex
+
+di "LaTeX table: 5. output/tables/tab_estimator_comparison.tex"
 
 log close
