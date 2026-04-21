@@ -7,7 +7,7 @@ log using "2. log/06_analysis_main.log", replace text
 * ==============================================================================
 * 06_analysis_main.do
 * Purpose : Main TWFE regressions — Linear Probability Model (LPM) + logit FE
-*           Outcome: binary communal conflict (conflict_intergroup from PODES)
+*           Outcome: binary communal conflict (conflict_any from PODES — union all types)
 *           Treatment: MMI lags L1/L2/L3 (short/medium/long-term)
 *
 * Design  : Two-Way Fixed Effects, absorb(village_code year_podes)
@@ -130,11 +130,15 @@ if "`controls_available'" == "" {
 
 di as text _newline "--- PART C: Main regressions (LPM) ---"
 
-* Outcome: conflict_intergroup = any intergroup conflict/mass brawl (PODES)
-* Source: clean_podes_0024.do → podes_panel_harmonized.dta
+* Outcome: conflict_any = union of all communal conflict types (PODES)
+* = max(conflict_intergroup, conflict_warga, conflict_desa, conflict_suku)
+* Defined in clean_podes_0024.do; this is the "outcome utama" per project convention.
+* NOTE: PODES 2003 (field Aug 2002) conflict window = Aug 2001–Aug 2002.
+*       L3_D_mmi6 is missing for PODES 2003 wave (lookup 1999 < WINDOW_MIN).
+*       Specs using L3 automatically drop the 2003 wave for that baseline.
 
 * Spec 1 — Continuous, no controls
-reghdfe conflict_intergroup L1_mmi_mean L2_mmi_mean L3_mmi_mean ///
+reghdfe conflict_any L1_mmi_mean L2_mmi_mean L3_mmi_mean ///
     if in_sample == 1, ///
     absorb(village_code year_podes) ///
     cluster(village_code)
@@ -143,7 +147,7 @@ di as text "  [m1] Continuous, no controls: N=" e(N)
 
 * Spec 2 — Continuous + controls
 if "`controls_available'" != "" {
-    reghdfe conflict_intergroup L1_mmi_mean L2_mmi_mean L3_mmi_mean $controls ///
+    reghdfe conflict_any L1_mmi_mean L2_mmi_mean L3_mmi_mean $controls ///
         if in_sample == 1, ///
         absorb(village_code year_podes) ///
         cluster(village_code)
@@ -151,12 +155,11 @@ if "`controls_available'" != "" {
     di as text "  [m2] Continuous + controls: N=" e(N)
 }
 else {
-    * Store a copy of m1 as m2 placeholder when no controls exist
     estimates store m2_cont_ctrl
 }
 
 * Spec 3 — Dummy, no controls
-reghdfe conflict_intergroup L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 ///
+reghdfe conflict_any L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 ///
     if in_sample == 1, ///
     absorb(village_code year_podes) ///
     cluster(village_code)
@@ -165,7 +168,7 @@ di as text "  [m3] Dummy, no controls: N=" e(N)
 
 * Spec 4 — Dummy + controls
 if "`controls_available'" != "" {
-    reghdfe conflict_intergroup L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 $controls ///
+    reghdfe conflict_any L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 $controls ///
         if in_sample == 1, ///
         absorb(village_code year_podes) ///
         cluster(village_code)
@@ -189,12 +192,12 @@ di as text _newline "--- PART D: Logit FE (complementary) ---"
 
 * clogit drops groups with no within-variation (all 0 or all 1) — expected
 if "`controls_available'" != "" {
-    capture clogit conflict_intergroup L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 $controls ///
+    capture clogit conflict_any L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 $controls ///
         if in_sample == 1, ///
         group(village_code) vce(cluster village_code)
 }
 else {
-    capture clogit conflict_intergroup L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 ///
+    capture clogit conflict_any L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 ///
         if in_sample == 1, ///
         group(village_code) vce(cluster village_code)
 }
@@ -310,7 +313,7 @@ putdocx paragraph, style(Heading1)
 putdocx text ("Table 1: Effect of Earthquake Intensity on Communal Conflict")
 
 putdocx paragraph
-putdocx text ("Main TWFE estimates (LPM). Outcome: conflict_intergroup (PODES). ")
+putdocx text ("Main TWFE estimates (LPM). Outcome: conflict_any (PODES, union all conflict types). ")
 putdocx text ("L1 = short-term, L2 = medium-term, L3 = long-term (calendar-year lags). ")
 putdocx text ("Sample: KRB Medium/High. Village + wave FE. SE clustered at village.")
 
@@ -368,7 +371,7 @@ foreach thresh in 5 7 {
     }
 
     if `has_thresh' {
-        reghdfe conflict_intergroup L1_D_mmi`thresh' L2_D_mmi`thresh' L3_D_mmi`thresh' ///
+        reghdfe conflict_any L1_D_mmi`thresh' L2_D_mmi`thresh' L3_D_mmi`thresh' ///
             if in_sample == 1, ///
             absorb(village_code year_podes) ///
             cluster(village_code)
@@ -427,7 +430,7 @@ di as text _newline "--- PART H: Summary statistics ---"
 
 #delimit ;
 estpost summarize
-    conflict_intergroup
+    conflict_any
     L1_mmi_mean L2_mmi_mean L3_mmi_mean
     L1_D_mmi6   L2_D_mmi6   L3_D_mmi6
     $controls
