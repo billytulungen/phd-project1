@@ -142,17 +142,39 @@ foreach base of local baselines {
         if !excl_2008, effects(3) placebo(2) ///
         cluster(village_code) graph_off
     if !_rc {
-        capture mat _bh = e(b_hat)
-        if _rc capture mat _bh = e(b)
-        capture mat _Vh = e(V)
+        * Diagnostic: show what did_multiplegt_dyn stores
+        di "  ereturn list after did_multiplegt_dyn:"
+        ereturn list
 
+        * Extract b vector — did_multiplegt_dyn stores in e(b), layout:
+        * [Effect_1, Effect_2, ..., Placebo_1, Placebo_2, ...]
+        capture mat _bm = e(b)
         if !_rc {
+            di "  e(b) found — dim=" rowsof(_bm) "x" colsof(_bm)
+            mat list _bm
+            * point estimates
             forval i = 1/5 {
-                capture mat DCDH_`base'[`i',1] = _bh[1,`i']
-                if !_rc & !missing(DCDH_`base'[`i',1]) {
-                    capture mat DCDH_`base'[`i',2] = sqrt(_Vh[`i',`i'])
+                capture mat DCDH_`base'[`i',1] = _bm[1,`i']
+            }
+        }
+        else di "  e(b) not found"
+
+        * SE: try e(se) first (some versions), then sqrt(diag(e(V)))
+        capture mat _sem = e(se)
+        if !_rc {
+            di "  e(se) found"
+            forval i = 1/5 {
+                capture mat DCDH_`base'[`i',2] = _sem[1,`i']
+            }
+        }
+        else {
+            capture mat _Vm = e(V)
+            if !_rc {
+                forval i = 1/5 {
+                    capture mat DCDH_`base'[`i',2] = sqrt(_Vm[`i',`i'])
                 }
             }
+            else di "  Neither e(se) nor e(V) found — SE missing"
         }
 
         di "  dCdH E1=" %7.4f DCDH_`base'[1,1] " (se=" %6.4f DCDH_`base'[1,2] ")"
