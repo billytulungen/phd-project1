@@ -93,45 +93,46 @@ foreach base of local baselines {
     }
 
     * ── 2. CSDID ────────────────────────────────────────────────────────────────
-    * Uses wave_num as time → consistent with dCdH comparison
-    * notyet: comparison group = not-yet-treated (preferred over never-only)
-    * No controls in main spec (feasibility for large N)
+    * CSDID only runs for b2011 (N ~5k feasible).
+    * b2003/2005/2008 (N >37k) too slow — ATT(g,t) computation is O(N * G * T).
+    * Comparison: CSDID (b2011) vs TWFE/dCdH (all baselines) noted in paper.
     di ""
     di "--- CSDID (Callaway & Sant'Anna) ---"
-    capture csdid conflict_any, ///
-        ivar(village_code) time(wave_num) gvar(gvar_wave) ///
-        notyet
-    if !_rc {
-        * Aggregate ATT
-        capture estat simple
+    if "`base'" == "2011" {
+        capture csdid conflict_any, ///
+            ivar(village_code) time(wave_num) gvar(gvar_wave) ///
+            notyet
         if !_rc {
-            mat _cs_agg = r(table)
-            mat CSDD_`base'[1,1] = _cs_agg[1,1]  // b
-            mat CSDD_`base'[1,2] = _cs_agg[2,1]  // se
-            di "  CSDID ATT(simple): b=" %7.4f _cs_agg[1,1] " se=" %7.4f _cs_agg[2,1]
-        }
-        else di "  CSDID estat simple failed (r=" _rc ")"
-
-        * Event-study ATT
-        capture estat event
-        if !_rc {
-            mat _cs_ev = r(table)
-            * r(table): rows=stats, cols=periods. Layout: pre(-k)..post(k)
-            * Stata csdid: negative rel-time = pre, positive = post
-            * Extract what's available
-            local ncols = colsof(_cs_ev)
-            di "  CSDID event: " `ncols' " periods available"
-            forval c = 1/`ncols' {
-                local nm : word `c' of `= r(colnames_long)'
-                capture di "  col " `c' " = " "`nm'" " b=" %7.4f _cs_ev[1,`c']
+            * Aggregate ATT
+            capture estat simple
+            if !_rc {
+                mat _cs_agg = r(table)
+                mat CSDD_`base'[1,1] = _cs_agg[1,1]
+                mat CSDD_`base'[1,2] = _cs_agg[2,1]
+                di "  CSDID ATT(simple): b=" %7.4f _cs_agg[1,1] " se=" %7.4f _cs_agg[2,1]
             }
-        }
-        else di "  CSDID estat event failed (r=" _rc ")"
+            else di "  CSDID estat simple failed (r=" _rc ")"
 
-        di "CSDD_b`base': ATT=" %7.4f CSDD_`base'[1,1] " se=" %7.4f CSDD_`base'[1,2]
+            * Event-study periods
+            capture estat event
+            if !_rc {
+                mat _cs_ev = r(table)
+                local ncols = colsof(_cs_ev)
+                di "  CSDID event periods available: " `ncols'
+                forval c = 1/`ncols' {
+                    capture di "  t=" `c' " b=" %7.4f _cs_ev[1,`c'] " se=" %7.4f _cs_ev[2,`c']
+                }
+            }
+            else di "  CSDID estat event failed (r=" _rc ")"
+
+            di "CSDD_b`base': ATT=" %7.4f CSDD_`base'[1,1] " se=" %7.4f CSDD_`base'[1,2]
+        }
+        else {
+            di "  CSDID FAILED (r=" _rc ")"
+        }
     }
     else {
-        di "  CSDID FAILED (r=" _rc ")"
+        di "  CSDID skipped for b`base' (N too large — see b2011 for comparison)"
     }
 
     * ── 3. dCdH (did_multiplegt_dyn) ───────────────────────────────────────────
