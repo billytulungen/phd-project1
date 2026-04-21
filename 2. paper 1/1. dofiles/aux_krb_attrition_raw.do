@@ -24,11 +24,7 @@ use "00. rawdata/PODES/PODES 2003/podes2003_iddesa_gab.dta", clear
 di "Raw PODES 2003 villages: " _N
 rename iddesa_gab id_parent_2003
 
-* Merge with KRB
-merge 1:1 id_parent_2003 using "3. temp/_krb_raw_temp.dta", nogen
-* (use temp file created below — build it first)
-
-* Actually: load KRB CSV, save as temp, then merge
+* Build KRB temp file, then merge
 preserve
     import delimited "4. cleandata/krb_desa_raw.csv", ///
         clear varnames(1) stringcols(_all)
