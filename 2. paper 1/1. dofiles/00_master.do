@@ -8,22 +8,21 @@ capture log close
 * Purpose : Master runner — jalankan seluruh pipeline dari raw data ke analisis
 *
 * Urutan wajib:
-*   [0] fetch_usgs_catalog.py       → usgs_earthquakes_indonesia.csv
-*   [1] download_shakemap.py        → mmi_mean.flt per event
-*   [2] build_chain_crosswalk.py    → chain_crosswalk_to_2003.csv
-*   [3] clean_podes_0024.do         → podes_panel_harmonized.dta
-*   [4] build_peta_2003.py          → peta_desa_2003.gpkg
-*   [5] 04a_mmi_spatial_join.py     → mmi_annual_raster_only.csv
-*   [6] 04b_krb_spatial_join.py     → krb_desa_raw.csv
-*   [6b] konversi krb (Stata)       → krb_flag_b{year}.csv
-*   [7] 04_mmi_merge.do             → podes_mmi_b{year}.dta
-*   [8] 06_analysis_main.do         → 5. output/tables/, drafts/
-*
-* Cara pakai:
-*   cd "/Users/billytulungen/PhD Project/2. paper 1"
-*   do "1. dofiles/00_master.do"
-*
-*   Lewati step yang sudah ada: set skip_* = 1 di bagian SKIP FLAGS di bawah
+*   [0]  fetch_usgs_catalog.py       → usgs_earthquakes_indonesia.csv
+*   [1]  download_shakemap.py        → mmi_mean.flt per event
+*   [2]  build_chain_crosswalk.py    → chain_crosswalk_to_2003.csv
+*   [3]  clean_podes_0024.do         → podes_panel_harmonized.dta
+*   [4]  build_peta_2003.py          → peta_desa_2003.gpkg
+*   [5]  04a_mmi_spatial_join.py     → mmi_annual_raster_only.csv
+*   [6]  04b_krb_spatial_join.py     → krb_desa_raw.csv
+*   [6b] konversi krb (Stata)        → krb_flag_b{year}.csv
+*   [7]  04_mmi_merge.do             → podes_mmi_b{year}.dta
+*   [8]  06_analysis_main.do         → tab_main.tex, tab_descriptive.tex, draft_main.docx
+*   [9]  07_analysis_staggered.do    → tab_dcdh_results.xlsx, tab_estimator_comparison.tex
+*   [10] 08_robustness_placebo.do    → tab_fe_robustness.tex
+*   [11] 08_robustness_honestdid.do  → fig_honestdid_*.pdf
+*   [12] 08_robustness_acled.do      → tab_acled_robustness.tex
+*   [13] 10_figures_eventstudy.do    → fig_eventstudy.pdf
 * ==============================================================================
 
 * Cara pakai (full replication):
@@ -516,12 +515,136 @@ else {
 
 
 * ==============================================================================
-* [10] ROBUSTNESS CHECKS
-*      do "1. dofiles/08_robustness_placebo.do"   (TWFE + Prov×Wave + Event Study)
-*      do "1. dofiles/08_robustness_honestdid.do"  (HonestDiD sensitivity)
-*      do "1. dofiles/08_robustness_acled.do"      (ACLED outcome)
-*      do "1. dofiles/10_figures_eventstudy.do"    (Event Study 4-panel figure)
+* [10] Robustness — TWFE variants, Province×Wave FE, event study specs A & B
+*      Butuh: podes_mmi_b{year}.dta [7]
+*      Output: 5. output/tables/tab_fe_robustness.tex
+*              2. log/08_robustness_placebo.log
+*
+*      Specs:
+*        A. Baseline TWFE (village + wave FE)
+*        B. Triple DiD: Province × Wave FE (absorb regional trends)
+*        C. dCdH b2011 with controls (feasible N ~5k)
+*        D. Event study ± 3 waves, Specs A & B side by side
 * ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[10] ROBUSTNESS — TWFE VARIANTS + PROVINCE×WAVE FE + EVENT STUDY"
+di as text _dup(70) "-"
+
+capture confirm file "4. cleandata/podes_mmi_b2003.dta"
+if _rc != 0 {
+    di as error "ERROR [10]: podes_mmi_b2003.dta belum ada. Jalankan [7] dulu."
+    exit 1
+}
+
+if `skip_10' {
+    di as text "  SKIPPED (skip_10=1)"
+}
+else {
+    di as text "  Running 08_robustness_placebo.do ..."
+    do "1. dofiles/08_robustness_placebo.do"
+    di as text "  [10] DONE"
+}
+
+
+* ==============================================================================
+* [11] Robustness — HonestDiD sensitivity analysis
+*      Butuh: podes_mmi_b{year}.dta [7] + dCdH results [9]
+*      Output: 5. output/figures/fig_honestdid_{baseline}_{method}.{pdf,png}
+*              2. log/08_robustness_honestdid.log
+*
+*      Methods: DeltaSD (FLCI) and DeltaRM (C-LF) for all 4 baselines
+*      Generates 8 figures (4 baselines × 2 methods), each saved as PDF + PNG
+*
+*      NOTE: Requires did_multiplegt_dyn results from [9]. Run [9] first.
+*            Pre-trend failures (p_jointplacebo significant) motivate this step.
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[11] ROBUSTNESS — HonestDiD SENSITIVITY (Rambachan & Roth 2023)"
+di as text _dup(70) "-"
+
+capture confirm file "4. cleandata/podes_mmi_b2003.dta"
+if _rc != 0 {
+    di as error "ERROR [11]: podes_mmi_b2003.dta belum ada. Jalankan [7] dulu."
+    exit 1
+}
+
+if `skip_11' {
+    di as text "  SKIPPED (skip_11=1)"
+}
+else {
+    di as text "  Running 08_robustness_honestdid.do ..."
+    di as text "  WARNING: Re-runs did_multiplegt_dyn for all 4 baselines (~20-40 mnt)."
+    do "1. dofiles/08_robustness_honestdid.do"
+    di as text "  [11] DONE"
+}
+
+
+* ==============================================================================
+* [12] Robustness — ACLED alternative outcome
+*      Butuh: 3. temp/acled_village_year.csv (ACLED geo-matched ke village level)
+*             podes_mmi_b2018.dta or analysis_panel.dta
+*      Output: 5. output/tables/tab_acled_robustness.tex
+*              2. log/08_robustness_acled.log
+*
+*      Coverage: ACLED available 2015–2024 → overlaps PODES 2018, 2021, 2024 only
+*      NOTE: Pastikan acled_village_year.csv sudah dibuat (geo-match di QGIS/Python)
+*            sebelum menjalankan step ini.
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[12] ROBUSTNESS — ACLED ALTERNATIVE OUTCOME"
+di as text _dup(70) "-"
+
+capture confirm file "3. temp/acled_village_year.csv"
+if _rc != 0 {
+    di as text "  WARNING [12]: acled_village_year.csv belum ada."
+    di as text "  Buat dulu dari ACLED data via geo-match (QGIS/Python)."
+    di as text "  Step ini di-skip otomatis."
+    local skip_12 = 1
+}
+
+if `skip_12' {
+    di as text "  SKIPPED (skip_12=1)"
+}
+else {
+    di as text "  Running 08_robustness_acled.do ..."
+    do "1. dofiles/08_robustness_acled.do"
+    di as text "  [12] DONE"
+}
+
+
+* ==============================================================================
+* [13] Figures — 4-panel event study (Spec A vs Spec B)
+*      Butuh: podes_mmi_b2003.dta [7]
+*      Output: 5. output/figures/fig_eventstudy.pdf
+*              5. output/figures/fig_eventstudy_{spec}_{baseline}.pdf (4 panels)
+*              2. log/10_figures_eventstudy.log
+*
+*      Spec A: village + wave FE (baseline TWFE)
+*      Spec B: village + province×wave FE (absorbs regional trends)
+*      Both: ± 3 wave windows, 95% CI, cohort 2008 excluded
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[13] FIGURES — 4-PANEL EVENT STUDY"
+di as text _dup(70) "-"
+
+capture confirm file "4. cleandata/podes_mmi_b2003.dta"
+if _rc != 0 {
+    di as error "ERROR [13]: podes_mmi_b2003.dta belum ada. Jalankan [7] dulu."
+    exit 1
+}
+
+if `skip_13' {
+    di as text "  SKIPPED (skip_13=1)"
+}
+else {
+    di as text "  Running 10_figures_eventstudy.do ..."
+    do "1. dofiles/10_figures_eventstudy.do"
+    di as text "  [13] DONE"
+}
 
 
 * ==============================================================================
@@ -533,38 +656,33 @@ di as text "PIPELINE SELESAI  $S_DATE  $S_TIME"
 di as text _dup(70) "="
 di as text ""
 di as text "Final datasets:"
-di as text "  4. cleandata/podes_mmi_b2003.dta  ← panel utama (8 waves, siap regresi)"
+di as text "  4. cleandata/podes_mmi_b2003.dta  ← panel utama (8 waves)"
 di as text "  4. cleandata/podes_mmi_b2005.dta"
 di as text "  4. cleandata/podes_mmi_b2008.dta"
 di as text "  4. cleandata/podes_mmi_b2011.dta"
 di as text ""
 di as text "Output tables:"
-di as text "  5. output/tables/tab_main.tex"
-di as text "  5. output/tables/tab_descriptive.tex"
+di as text "  5. output/tables/tab_main.tex                  ← TWFE main results [8]"
+di as text "  5. output/tables/tab_descriptive.tex           ← descriptive stats [8]"
+di as text "  5. output/tables/tab_dcdh_results.xlsx         ← dCdH estimator [9]"
+di as text "  5. output/tables/tab_estimator_comparison.tex  ← TWFE/CSDID/dCdH [9]"
+di as text "  5. output/tables/tab_fe_robustness.tex         ← province×wave FE [10]"
+di as text "  5. output/tables/tab_acled_robustness.tex      ← ACLED outcome [12]"
+di as text ""
+di as text "Output figures:"
+di as text "  5. output/figures/fig_eventstudy.pdf           ← 4-panel event study [13]"
+di as text "  5. output/figures/fig_honestdid_*.pdf          ← HonestDiD bounds [11]"
+di as text ""
+di as text "Drafts:"
 di as text "  5. output/drafts/draft_main.docx"
 di as text ""
-di as text "Next: 07_analysis_staggered.do, 08_robustness_*.do, 09_mechanisms.do"
+di as text "Pipeline steps:"
+di as text "  [0]–[7]  Data & GIS: raw → podes_mmi_b{year}.dta"
+di as text "  [8]      TWFE main analysis"
+di as text "  [9]      Staggered DiD (dCdH MAIN ESTIMATOR + CSDID + TWFE comparison)"
+di as text "  [10]     Robustness: Province×Wave FE, event study specs"
+di as text "  [11]     Robustness: HonestDiD sensitivity"
+di as text "  [12]     Robustness: ACLED outcome (requires acled_village_year.csv)"
+di as text "  [13]     Figures: 4-panel event study"
 
 log close
-
-
-* ==============================================================================
-* [9] ROBUSTNESS CHECKS
-*     Butuh: podes_mmi_b{year}.dta [7]
-*     Sub-files:
-*       [9a] 08_robustness_placebo.do    — Province × Wave FE, dCdH excl. 2008
-*       [9b] 08_robustness_honestdid.do  — HonestDiD (Rambachan & Roth 2023)
-*       [9c] 08_robustness_acled.do      — ACLED panel as alt. outcome
-*     Output: 5. output/tables/tab_fe_robustness.tex
-*             5. output/tables/tab_acled_robustness.tex
-*             2. log/08_robustness_*.log
-* ==============================================================================
-* NOTE: Jalankan do-files ini secara terpisah setelah [8].
-*       Belum dimasukkan ke loop utama karena honestdid & did_multiplegt_dyn
-*       memerlukan manual review hasil sebelum di-commit ke paper.
-*
-*       Cara jalankan manual:
-*         do "1. dofiles/08_robustness_placebo.do"
-*         do "1. dofiles/08_robustness_honestdid.do"
-*         do "1. dofiles/08_robustness_acled.do"   // butuh: 3. temp/acled_village_year.csv
-* ==============================================================================
