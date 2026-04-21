@@ -26,6 +26,14 @@ capture log close
 *   Lewati step yang sudah ada: set skip_* = 1 di bagian SKIP FLAGS di bawah
 * ==============================================================================
 
+* Cara pakai (full replication):
+*   cd "/Users/billytulungen/PhD Project/2. paper 1"
+*   do "1. dofiles/00_master.do"
+*
+*   Untuk skip step yang outputnya sudah ada: set skip_N = 1 di SKIP FLAGS.
+*   Rekomendasi untuk re-run analisis saja: skip_0=1 sampai skip_7=1.
+* ==============================================================================
+
 * ── Root directory ────────────────────────────────────────────────────────────
 local root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`root'"
@@ -55,7 +63,11 @@ local skip_6  = 0   // [6]  spatial join KRB × desa (Python)
 local skip_6b = 0   // [6b] konversi krb_desa_raw.csv → krb_flag_b{year}.csv
 local skip_7  = 0   // [7]  merge MMI ke PODES panel
 local skip_8  = 0   // [8]  analisis utama TWFE (regresi)
-* Note: skip_9 defined inline at [9] block (long-running — separate control)
+local skip_9  = 0   // [9]  staggered DiD — dCdH main estimator
+local skip_10 = 0   // [10] robustness: TWFE variants + Province×Wave FE + event study
+local skip_11 = 0   // [11] robustness: HonestDiD sensitivity (Rambachan & Roth 2023)
+local skip_12 = 0   // [12] robustness: ACLED alternative outcome
+local skip_13 = 0   // [13] figures: 4-panel event study
 
 * KRB threshold: in_sample = 1 jika kelas_num >= KRB_MIN_KELAS
 * 1=Sangat Rendah, 2=Rendah, 3=Menengah, 4=Tinggi
@@ -485,8 +497,6 @@ else {
 di as text _newline(2) _dup(70) "-"
 di as text "[9] STAGGERED DiD (dCdH MAIN ESTIMATOR)"
 di as text _dup(70) "-"
-
-local skip_9 = 0   // set to 1 to skip
 
 capture confirm file "4. cleandata/podes_mmi_b2011.dta"
 if _rc != 0 {
