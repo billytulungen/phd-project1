@@ -158,7 +158,7 @@ foreach base of local baselines {
 
     }
     else {
-        di "C. dCdH skipped for b`base' (N too large — use 08_robustness_dcdh_large.do)"
+        di "C. dCdH skipped for b`base' (N too large for feasible runtime — see b2011 results)"
     }
 
     * ── D: Event Study (Spec A & B) ──────────────────────────────────────────

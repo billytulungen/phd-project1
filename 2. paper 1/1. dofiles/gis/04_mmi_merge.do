@@ -332,7 +332,7 @@ foreach base_year in 2003 2005 2008 2011 {
                     capture confirm variable KRB_LEVEL
                     if _rc == 0 local str_var "KRB_LEVEL"
                     if "`str_var'" == "" {
-                        di as error "  ERROR: KRB CSV membutuhkan kolom krb_medium_high, krb_kelas_num, krb_kelas, atau KRB_LEVEL"
+                        di as error "  ERROR: KRB CSV must contain one of: krb_medium_high, krb_kelas_num, krb_kelas, or KRB_LEVEL"
                         exit 1
                     }
                     * Indonesian: Menengah/Sedang = medium; Tinggi = high
