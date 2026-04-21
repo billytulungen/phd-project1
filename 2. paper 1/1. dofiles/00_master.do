@@ -430,7 +430,7 @@ else {
 
 
 * ==============================================================================
-* [8] Analisis utama — TWFE regresi
+* [8] Analisis utama — TWFE regresi (LPM)
 *     Butuh: podes_mmi_b2003.dta [7]
 *     Output: 5. output/tables/*.tex, 5. output/drafts/*.docx
 *
@@ -468,6 +468,49 @@ else {
     do "1. dofiles/06_analysis_main.do"
     di as text "  [8] DONE"
 }
+
+
+* ==============================================================================
+* [9] Staggered DiD — de Chaisemartin & D'Haultfoeuille (MAIN ESTIMATOR)
+*     Butuh: podes_mmi_b{year}.dta [7]
+*     Output: 5. output/tables/tab_dcdh_results.xlsx, 2. log/07_analysis_staggered.log
+*
+*     NOTE: did_multiplegt_dyn requires evenly-spaced time → wave_num used.
+*           Main spec: no controls (feasible for all baselines, N up to ~260k).
+*           Robustness b2011: with controls (N ~5k, feasible runtime).
+*           Cohort 2008 excluded (Helsinki Peace Accord confounding).
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[9] STAGGERED DiD (dCdH MAIN ESTIMATOR)"
+di as text _dup(70) "-"
+
+local skip_9 = 0   // set to 1 to skip
+
+capture confirm file "4. cleandata/podes_mmi_b2011.dta"
+if _rc != 0 {
+    di as error "ERROR [9]: podes_mmi_b2011.dta belum ada. Jalankan [7] dulu."
+    exit 1
+}
+
+if `skip_9' {
+    di as text "  SKIPPED (skip_9=1)"
+}
+else {
+    di as text "  Running 07_analysis_staggered.do ..."
+    di as text "  WARNING: b2003/2005/2008 tanpa controls ~5-20 mnt per baseline."
+    do "1. dofiles/07_analysis_staggered.do"
+    di as text "  [9] DONE"
+}
+
+
+* ==============================================================================
+* [10] ROBUSTNESS CHECKS
+*      do "1. dofiles/08_robustness_placebo.do"   (TWFE + Prov×Wave + Event Study)
+*      do "1. dofiles/08_robustness_honestdid.do"  (HonestDiD sensitivity)
+*      do "1. dofiles/08_robustness_acled.do"      (ACLED outcome)
+*      do "1. dofiles/10_figures_eventstudy.do"    (Event Study 4-panel figure)
+* ==============================================================================
 
 
 * ==============================================================================
