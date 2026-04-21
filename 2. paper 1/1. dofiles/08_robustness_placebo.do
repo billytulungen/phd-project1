@@ -84,64 +84,70 @@ foreach base of local baselines {
     di "C. gvar distribution (year_podes of first W2_D=1):"
     tab gvar
 
-    * C1. Main dCdH — conservative SE (default), no same_switchers
-    di "C1. dCdH main (T=wave_num, conservative SE):"
-    capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
-        if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
-        cluster(village_code) graph_off
-    if !_rc {
-        mat dcdh_b = e(b)
-        di "  E1=" %7.4f dcdh_b[1,1] " E2=" %7.4f dcdh_b[1,2] " E3=" %7.4f dcdh_b[1,3]
-        di "  P1=" %7.4f dcdh_b[1,4] " P2=" %7.4f dcdh_b[1,5]
-        di "DCDH_b`base': E1=" %7.4f dcdh_b[1,1] " E2=" %7.4f dcdh_b[1,2] ///
-           " E3=" %7.4f dcdh_b[1,3] " P1=" %7.4f dcdh_b[1,4] " P2=" %7.4f dcdh_b[1,5]
-    }
-    if _rc di "  C1 failed (r=" _rc ")"
+    * dCdH: run only for b2011 (N~5k — feasible runtime)
+    * For b2003/2005/2008 (N>37k), did_multiplegt_dyn + controls is too slow.
+    * Results from prior run (placebo_robustness.do) are used for those baselines.
+    if "`base'" == "2011" {
 
-    * C2. Robustness: same_switchers (restrict to balanced switcher sample)
-    * Trade-off: avoids compositional change but may shrink sample substantially
-    di "C2. dCdH robustness: same_switchers"
-    capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
-        if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
-        cluster(village_code) graph_off same_switchers
-    if !_rc {
-        mat dcdh_sw = e(b)
-        di "  E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] " E3=" %7.4f dcdh_sw[1,3]
-        di "DCDH_SW_b`base': E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] ///
-           " E3=" %7.4f dcdh_sw[1,3]
-    }
-    if _rc di "  C2 same_switchers failed (r=" _rc ")"
+        * C1. Main — conservative SE (default)
+        di "C1. dCdH b2011 main (T=wave_num, conservative SE):"
+        capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
+            if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
+            cluster(village_code) graph_off
+        if !_rc {
+            mat dcdh_b = e(b)
+            di "  E1=" %7.4f dcdh_b[1,1] " E2=" %7.4f dcdh_b[1,2] " E3=" %7.4f dcdh_b[1,3]
+            di "  P1=" %7.4f dcdh_b[1,4] " P2=" %7.4f dcdh_b[1,5]
+            di "DCDH_b`base': E1=" %7.4f dcdh_b[1,1] " E2=" %7.4f dcdh_b[1,2] ///
+               " E3=" %7.4f dcdh_b[1,3] " P1=" %7.4f dcdh_b[1,4] " P2=" %7.4f dcdh_b[1,5]
+        }
+        if _rc di "  C1 failed (r=" _rc ")"
 
-    * C3. Robustness: trends_nonparam(prov_id_2003)
-    * Allows province-specific nonparametric trends within switcher vs. stayer
-    * comparison. NOT equivalent to province×wave FE in TWFE.
-    * Addresses: differential pre-existing trends across provinces (Aceh, Papua, etc.)
-    di "C3. dCdH robustness: trends_nonparam(prov_id_2003)"
-    capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
-        if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
-        cluster(village_code) graph_off trends_nonparam(prov_id_2003)
-    if !_rc {
-        mat dcdh_tnp = e(b)
-        di "  E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] " E3=" %7.4f dcdh_tnp[1,3]
-        di "DCDH_TNP_b`base': E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] ///
-           " E3=" %7.4f dcdh_tnp[1,3]
-    }
-    if _rc di "  C3 trends_nonparam failed (r=" _rc ")"
+        * C2. Robustness: same_switchers
+        di "C2. dCdH b2011 robustness: same_switchers"
+        capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
+            if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
+            cluster(village_code) graph_off same_switchers
+        if !_rc {
+            mat dcdh_sw = e(b)
+            di "  E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] " E3=" %7.4f dcdh_sw[1,3]
+            di "DCDH_SW_b`base': E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] ///
+               " E3=" %7.4f dcdh_sw[1,3]
+        }
+        if _rc di "  C2 same_switchers failed (r=" _rc ")"
 
-    * C4. Robustness: less_conservative_se
-    * More efficient but riskier given persistent conflict and clustered shocks.
-    * Report alongside C1 to show SE sensitivity.
-    di "C4. dCdH robustness: less_conservative_se"
-    capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
-        if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
-        cluster(village_code) graph_off less_conservative_se
-    if !_rc {
-        mat dcdh_lc = e(b)
-        di "  E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] " E3=" %7.4f dcdh_lc[1,3]
-        di "DCDH_LC_b`base': E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] ///
-           " E3=" %7.4f dcdh_lc[1,3]
+        * C3. Robustness: trends_nonparam(prov_id_2003)
+        * Province-specific nonparametric trends within switcher vs. stayer comparison.
+        * NOT equivalent to province×wave FE in TWFE — different identification logic.
+        di "C3. dCdH b2011 robustness: trends_nonparam(prov_id_2003)"
+        capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
+            if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
+            cluster(village_code) graph_off trends_nonparam(prov_id_2003)
+        if !_rc {
+            mat dcdh_tnp = e(b)
+            di "  E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] " E3=" %7.4f dcdh_tnp[1,3]
+            di "DCDH_TNP_b`base': E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] ///
+               " E3=" %7.4f dcdh_tnp[1,3]
+        }
+        if _rc di "  C3 trends_nonparam failed (r=" _rc ")"
+
+        * C4. Robustness: less_conservative_se (report alongside C1)
+        di "C4. dCdH b2011 robustness: less_conservative_se"
+        capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
+            if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
+            cluster(village_code) graph_off less_conservative_se
+        if !_rc {
+            mat dcdh_lc = e(b)
+            di "  E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] " E3=" %7.4f dcdh_lc[1,3]
+            di "DCDH_LC_b`base': E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] ///
+               " E3=" %7.4f dcdh_lc[1,3]
+        }
+        if _rc di "  C4 less_conservative_se failed (r=" _rc ")"
+
     }
-    if _rc di "  C4 less_conservative_se failed (r=" _rc ")"
+    else {
+        di "C. dCdH skipped for b`base' (N too large — use 08_robustness_dcdh_large.do)"
+    }
 
     * ── D: Event Study (Spec A & B) ──────────────────────────────────────────
     di "D. Event study:"
