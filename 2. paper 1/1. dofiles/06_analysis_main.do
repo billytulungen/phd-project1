@@ -85,20 +85,15 @@ tab in_sample, missing
 di as text _newline "--- PART B: Define controls ---"
 
 * ── Check which control variables exist in the dataset ───────────────────────
-* Placeholder: expand this list based on actual clean_podes_0024.do output
-* Comment out any variable not present in your panel
+* Variable names match podes_mmi_b{year}.dta (from clean_podes_0024.do + 04_mmi_merge.do)
+* L_ prefix = lagged one period (same as $ctrl in 07_analysis_staggered.do et al.)
 
 local ctrl_candidates ///
-    ln_pop              /// log population
-    pop_density         /// population density (pop/km2)
-    pct_muslim          /// share Muslim population
-    pct_christian       /// share Christian population
-    dist_kota           /// distance to nearest town/kota (km)
-    dist_ibukota_kab    /// distance to kabupaten capital (km)
-    has_electricity     /// =1 if village has electricity grid
-    has_paved_road      /// =1 if village has paved road access
-    has_market          /// =1 if village has regular market
-    share_agri          /// share employed in agriculture
+    L_pop               /// log population (lagged)
+    L_rd_asph           /// paved road access (lagged)
+    L_any_hh_elec       /// household electricity access (lagged)
+    L_n_schl_prm        /// number of primary schools (lagged)
+    L_dist_district_cap /// distance to district capital (lagged)
 
 local controls_available ""
 foreach v of local ctrl_candidates {

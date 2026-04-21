@@ -185,12 +185,26 @@ foreach base_year in 2003 2005 2008 2011 {
     *
     * field_year = actual enumeration year (NOT PODES label year):
     *   PODES 2003 → field_year 2002  (enumerated August 2002)
-    *   All others → field_year = year_podes
+    *   PODES 2005 → field_year 2005  (enumerated April–May 2005)
+    *   PODES 2008+ → field_year = year_podes (enumerated May each year)
     *
-    * Lags relative to field_year (calendar-year based):
+    * CONFLICT WINDOW per wave (PODES question: "konflik setahun terakhir"):
+    *   PODES 2003: conflict window = Aug 2001 – Aug 2002 (12 months before enumeration)
+    *   PODES 2005: conflict window = Apr 2004 – May 2005
+    *   PODES 2008: conflict window = May 2007 – May 2008
+    *   PODES 2011+: conflict window = May (T-1) – May T
+    *
+    * Lags relative to field_year (calendar-year based approximation):
     *   L1_mmi_mean = mmi_mean[field_year - 1]  → short-term  (~1 yr before)
     *   L2_mmi_mean = mmi_mean[field_year - 2]  → medium-term (~2 yr before)
     *   L3_mmi_mean = mmi_mean[field_year - 3]  → long-term   (~3 yr before)
+    *
+    * NOTE on PODES 2003 window alignment:
+    *   field_year = 2002 → L1 = MMI in 2001, L2 = MMI in 2000, L3 = MMI in 1999 (MISSING)
+    *   Conflict window (Aug 2001–Aug 2002) overlaps with L1 (2001) and field_year (2002).
+    *   Earthquakes in Jan–Jul 2002 (within conflict window) are in field_year, NOT in L1.
+    *   Calendar-year aggregation is an approximation — imprecision documented in paper.
+    *   L3 missing for PODES 2003 wave (lookup 1999 < WINDOW_MIN=2000): expected.
     *
     * Example — PODES 2024 (field May 2024, field_year=2024):
     *   L1 = max MMI in 2023, L2 = max MMI in 2022, L3 = max MMI in 2021
