@@ -1,4 +1,5 @@
 version 19
+clear all
 unicode encoding set "utf-8"
 set more off
 capture log close
@@ -51,8 +52,8 @@ di as text _dup(70) "="
 * SKIP FLAGS — set to 1 to skip steps whose outputs already exist
 * ==============================================================================
 
-local skip_0  = 0   // [0]  fetch USGS earthquake catalog
-local skip_1  = 0   // [1]  download ShakeMap rasters
+local skip_0  = 1   // [0]  fetch USGS earthquake catalog
+local skip_1  = 1   // [1]  download ShakeMap rasters
 local skip_2  = 0   // [2]  build village chain crosswalk
 local skip_3  = 0   // [3]  clean and harmonize PODES waves
 local skip_4  = 0   // [4]  build 2003 village boundary file
