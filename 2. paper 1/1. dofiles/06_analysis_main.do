@@ -2,6 +2,7 @@ version 19
 unicode encoding set "utf-8"
 set more off
 capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
 log using "2. log/06_analysis_main.log", replace text
 
 * ==============================================================================
