@@ -618,6 +618,7 @@ if `skip_12' {
 }
 else {
     di as text "  Running 08_robustness_acled.do ..."
+    clear
     do "1. dofiles/08_robustness_acled.do"
     di as text "  [12] DONE"
 }
@@ -650,6 +651,7 @@ if `skip_13' {
 }
 else {
     di as text "  Running 10_figures_eventstudy.do ..."
+    clear
     do "1. dofiles/10_figures_eventstudy.do"
     di as text "  [13] DONE"
 }
