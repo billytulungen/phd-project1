@@ -214,10 +214,16 @@ foreach base_year in 2003 2005 2008 2011 {
     * ------------------------------------------------------------------
 
     * --- field_year: actual enumeration year ---
-    * PODES label 2003 = enumerated August 2002 (see CLAUDE.md PODES wave table)
-    gen int field_year = year_podes
-    replace field_year = 2002 if year_podes == 2003
-    la var field_year "Actual enumeration year (PODES 2003 label = 2002 field)"
+    * Already in panel (set by clean_podes_0024.do):
+    *   PODES 2003 → field_year = 2002  (enumerated August 2002)
+    *   All other waves → field_year = year_podes
+    * If panel pre-dates this fix, re-derive as fallback:
+    capture confirm variable field_year
+    if _rc != 0 {
+        gen int field_year = year_podes
+        replace field_year = 2002 if year_podes == 2003
+        la var field_year "Actual enumeration year (PODES 2003 label = 2002 field)"
+    }
 
     if `mmi_ok' == 0 {
         * MMI file not found — create all lag variables as missing placeholders

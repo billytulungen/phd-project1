@@ -18240,6 +18240,13 @@ replace prev_wave = 2014 if year_podes == 2018
 replace prev_wave = 2018 if year_podes == 2021
 replace prev_wave = 2021 if year_podes == 2024
 
+* Actual enumeration year — PODES label ≠ survey year for the 2003 wave
+* BPS enumerated PODES 2003 in August 2002 (label is release year, not field year)
+* This variable is used by 04_mmi_merge.do to assign MMI lags correctly
+gen int field_year = year_podes
+replace field_year = 2002 if year_podes == 2003
+la var field_year "Actual enumeration year (PODES 2003 surveyed Aug 2002, not 2003)"
+
 * Build lag frame
 frame copy default lag_frame
 frame lag_frame {
