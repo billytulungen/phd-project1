@@ -478,6 +478,7 @@ if `skip_8' {
 }
 else {
     di as text "  Running 06_analysis_main.do ..."
+    clear
     do "1. dofiles/06_analysis_main.do"
     di as text "  [8] DONE"
 }
