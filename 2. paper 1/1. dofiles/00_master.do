@@ -547,6 +547,7 @@ if `skip_10' {
 }
 else {
     di as text "  Running 08_robustness_placebo.do ..."
+    clear
     do "1. dofiles/08_robustness_placebo.do"
     di as text "  [10] DONE"
 }
@@ -581,6 +582,7 @@ if `skip_11' {
 else {
     di as text "  Running 08_robustness_honestdid.do ..."
     di as text "  NOTE: Re-runs did_multiplegt_dyn for all 4 baselines (~20–40 min)."
+    clear
     do "1. dofiles/08_robustness_honestdid.do"
     di as text "  [11] DONE"
 }
