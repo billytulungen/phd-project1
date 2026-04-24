@@ -2,9 +2,8 @@ version 19
 unicode encoding set "utf-8"
 set more off
 capture log close
-log using "2. log/10_figures_eventstudy.log", replace text
-
 cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/10_figures_eventstudy.log", replace text
 
 di "============================================================"
 di "EVENT STUDY PLOTS — Spec A vs Spec B"

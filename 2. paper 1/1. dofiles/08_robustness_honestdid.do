@@ -2,9 +2,8 @@ version 19
 unicode encoding set "utf-8"
 set more off
 capture log close
-log using "2. log/08_robustness_honestdid.log", replace text
-
 cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/08_robustness_honestdid.log", replace text
 
 * honestdid v1.3.4 (Feb 2025) — Rambachan & Roth (2022)
 * pre(1/2)  = indices of km3, km2 in e(b)  (2 pre-treatment periods)
