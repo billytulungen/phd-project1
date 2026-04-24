@@ -513,6 +513,7 @@ if `skip_9' {
 else {
     di as text "  Running 07_analysis_staggered.do ..."
     di as text "  NOTE: Baselines b2003/b2005/b2008 without controls take ~5–20 min each."
+    clear
     do "1. dofiles/07_analysis_staggered.do"
     di as text "  [9] DONE"
 }

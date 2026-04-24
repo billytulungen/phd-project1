@@ -1,0 +1,23 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{3}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+                    &\multicolumn{1}{c}{LPM (1)}&\multicolumn{1}{c}{LPM (2)}&\multicolumn{1}{c}{Clogit (3)}\\
+\midrule
+main                &                     &                     &                     \\
+D(MMI$\geq){t-1}$ (short-term)&      -0.003         &      -0.003\sym{*}  &      -0.180         \\
+                    &     (0.002)         &     (0.002)         &     (0.183)         \\
+D(MMI$\geq){t-2}$ (medium-term)&      -0.007\sym{***}&      -0.007\sym{***}&      -0.186         \\
+                    &     (0.002)         &     (0.002)         &     (0.166)         \\
+D(MMI$\geq){t-3}$ (long-term)&      -0.013\sym{***}&      -0.013\sym{***}&      -0.484\sym{***}\\
+                    &     (0.002)         &     (0.002)         &     (0.121)         \\
+\midrule
+Observations        &     263,620         &     259,140         &      34,861         \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Cols (1)-(2): LPM (reghdfe), clustered SE at village level.}\\
+\multicolumn{4}{l}{\footnotesize Col (3): conditional logit (clogit), village FE via conditional likelihood.}\\
+\multicolumn{4}{l}{\footnotesize Sample: KRB Medium/High hazard zones only.}\\
+\multicolumn{4}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}
