@@ -7,87 +7,91 @@ paths:
   - "**/CLAUDE.md"
 ---
 
-# Pre-Built Skills Reference
+# Slash Commands & Skills Reference
 
-These skills are confirmed installed at `~/.claude/skills/`.
-Invoke by name — Claude auto-detects from context or user request.
-
----
-
-## Paper Review & Editorial
-
-| Skill | Invoke | When to Use |
-|-------|--------|-------------|
-| `/paper-review` | "review this paper" / "summarise this for me" | Structured summary of any academic paper — extracts question, ID strategy, findings with magnitudes, mechanism, threats |
-| `/paper-editor` | "run The Editor" / "audit this draft" | 7-audit editorial review of working paper — abstract, intro, argumentation, prose, citations, holistic. Also handles R&R / referee responses |
-| `/econ-write` | "help me write..." / "rewrite this section" | Full economics writing assistant — drafting, revising, structuring any section (intro, results, conclusion, abstract). Draws on Cochrane, Shapiro, McCloskey, etc. |
-
-**Note:** `/paper-editor` (skill) is finance-oriented. For economics/Indonesia-specific
-editorial review with Referee 2 simulation and journal-fit diagnostics, use the
-`the-editor` agent (project-level, Paper 1 scope) — it is better calibrated to this paper.
+All of these are invoked with `/name`. Commands and skills are both installed —
+the distinction is technical (where they live), but both work the same way.
 
 ---
 
-## Code & Data Quality
+## Commands (in `~/.claude/commands/`) — Multi-Agent Workflows
 
-| Skill | Invoke | When to Use |
-|-------|--------|-------------|
-| `/code-audit` | "audit my code" / "check this script" | Two-phase read-then-run audit for research scripts (Stata, Python, R). Phase 1 static, Phase 2 only with approval. Good for GIS pipeline review |
-| `/data-profiler` | "profile this dataset" / "what's in this data" | Systematic profiling before analysis — unit of observation, panel structure, variable definitions, data quality, descriptive stats. Use when starting with a new PODES wave or dataset |
+These orchestrate multiple agents in parallel and produce formal reports.
 
----
-
-## Writing Quality
-
-| Skill | Invoke | When to Use |
-|-------|--------|-------------|
-| `/deslop` | "deslop this" / "remove AI patterns" | Remove AI writing patterns, predictable tropes, and formulaic phrases from prose. Use before sending any text to advisor or journal |
-| `/econ-write` | (see above) | Also handles prose quality, LaTeX formatting, paragraph structure |
+| Command | When to Use |
+|---------|-------------|
+| `/review-paper` | Pre-submission: 6-agent referee report. Specify target journal: "review my paper targeting AEJ:Applied". Use when draft is near-complete. |
+| `/review-paper-light` | Quick 2-agent check: contribution + identification + causal overclaiming. ~1 minute. Use for early drafts or after major revisions. |
+| `/review-paper-code` | Reproducibility audit: checks that code matches paper's empirical claims. Use before uploading replication package. |
+| `/review-grant` | 6-agent panel review for grant proposals. |
+| `/review-pap` | 6-agent review for pre-analysis plan (PAP) registration. |
 
 ---
 
-## R Code
+## Skills (in `~/.claude/skills/`) — Specialized Workflows
 
-| Skill | Invoke | When to Use |
-|-------|--------|-------------|
-| `/r-empirical-finance` | "write R code for..." / "help with R" | R conventions for panel data, DiD, event studies using `fixest` and `ggplot2`. Use when writing Conley SE estimation or staggered DiD plots in R. Uses `feols` (fixest) — equivalent to `reghdfe` in Stata |
+These are single-agent skills triggered by context or user request.
+
+### Paper Review & Editorial
+
+| Skill | When to Use |
+|-------|-------------|
+| `/paper-review` | Structured summary of any academic paper — extracts question, ID strategy, findings with magnitudes, mechanism, threats. Use when reading literature. |
+| `/paper-editor` | 7-audit editorial review (finance-calibrated). Alternative to `the-editor` agent — covers abstract, intro, argumentation, prose, citations. Also handles R&R. |
+| `/econ-write` | Full economics writing assistant (Cochrane, Shapiro, McCloskey). Drafting, revising, structuring any section. Also handles LaTeX formatting. |
+
+### Code & Data Quality
+
+| Skill | When to Use |
+|-------|-------------|
+| `/code-audit` | Two-phase code review for research scripts (Stata, Python, R). Phase 1 static read-only; Phase 2 execution only with approval. |
+| `/data-profiler` | Systematic dataset profiling before analysis — unit of observation, panel structure, variable definitions, data quality. Use when starting with a new PODES wave or dataset. |
+
+### Writing Quality
+
+| Skill | When to Use |
+|-------|-------------|
+| `/deslop` | Remove AI writing patterns, predictable tropes, and formulaic phrases. Use before sending any text to advisor or journal. |
+
+### R Code
+
+| Skill | When to Use |
+|-------|-------------|
+| `/r-empirical-finance` | R conventions using `fixest` + `ggplot2`. Use when writing Conley SE estimation or staggered DiD plots in R. `feols()` = equivalent of `reghdfe` in Stata. |
+
+### Presentations
+
+| Skill | When to Use |
+|-------|-------------|
+| `/beamer-check` | Compile → inspect → fix loop for LaTeX Beamer slides. Use before any seminar or conference presentation. |
 
 ---
 
-## Presentations
+## When to Use What
 
-| Skill | Invoke | When to Use |
-|-------|--------|-------------|
-| `/beamer-check` | "check my slides" / "fix my beamer" | Compile → inspect → fix loop for LaTeX Beamer slide decks. Use before any presentation |
-
----
-
-## When to Use Skills vs. Project Agents
-
-| Task | Use |
-|------|-----|
-| Stata code quality check | `stata-reviewer` agent (runs actual Stata via MCP) |
-| Econometric spec audit | `econometrics-reviewer` agent (5-lens framework) |
-| Grammar + causal language | `proofreader` agent |
-| Literature paper summary | `literature-reviewer` agent (Paper 1 scope) OR `/paper-review` skill |
-| Pre-submission editorial pass | `the-editor` agent (econ-calibrated) OR `/paper-editor` skill (finance-calibrated) |
-| Full paper writing assistance | `/econ-write` |
-| Dataset exploration before analysis | `/data-profiler` |
-| Code review (Stata/Python/R script) | `/code-audit` |
-| Clean AI prose patterns | `/deslop` |
-| R code for Conley SEs / staggered plots | `/r-empirical-finance` |
+| Task | Best Tool |
+|------|-----------|
+| Stata code quality + run verification | `stata-reviewer` agent (runs Stata MCP) |
+| Econometric specification audit | `econometrics-reviewer` agent (5-lens) |
+| Grammar + causal language check | `proofreader` agent |
+| Literature paper reading | `literature-reviewer` agent OR `/paper-review` |
+| Pre-submission full review (economics) | `the-editor` agent (econ + Indonesia calibrated) |
+| Pre-submission full review (multi-agent) | `/review-paper` command |
+| Quick identification check | `/review-paper-light` command |
+| Replication package check | `/review-paper-code` command |
+| Any writing / drafting | `/econ-write` |
+| New dataset exploration | `/data-profiler` |
+| Code quality review | `/code-audit` |
+| R for Conley SEs / staggered DiD plots | `/r-empirical-finance` |
+| Remove AI writing | `/deslop` |
+| Slides check | `/beamer-check` |
 
 ---
 
-## Skills That Do NOT Exist (do not invoke)
+## Not Installed (do not invoke)
 
-These were previously listed but are NOT installed — do not use:
-
-| Fake skill | What to use instead |
-|------------|---------------------|
-| `/review-paper` | Use `/paper-review` |
-| `/review-paper-light` | Use `econometrics-reviewer` agent |
-| `/review-paper-code` | Use `/code-audit` |
-| `/avoid-ai-writing` | Use `/deslop` |
-| `/review-grant` | Not installed |
-| `/review-pap` | Not installed |
+| Command | Note |
+|---------|------|
+| `/run-analysis` | Does not exist — use `stata-reviewer` agent + orchestrator protocol |
+| `/make-tables` | Does not exist — use `esttab` in Stata directly |
+| `/check-id` | Does not exist — use `econometrics-reviewer` agent |
