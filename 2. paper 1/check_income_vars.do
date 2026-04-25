@@ -2,25 +2,26 @@ version 19
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 log using "2. log/check_income_vars.log", replace text
 
-di "=== PODES 2021 part 1: variable labels for r3xx ==="
-use "00. rawdata/PODES/PODES 2021/podes21_desa_1.dta", clear
-describe r301 r302 r303a r303b r303c r305a r305b r306a r306b r306c r306d
+* Check what income var is in 2018 (we know it's extracted)
+di "=== PODES 2018 income source variable ==="
+use "00. rawdata/PODES/PODES 2018/podes18.dta", clear
+di "2018 dataset variables r3xx:"
+ds r3*
 
+* What's in 2021 part 2 and 3?
 di ""
-di "=== PODES 2021 part 2: check for income source ==="
+di "=== PODES 2021 part 2 vars ==="
 use "00. rawdata/PODES/PODES 2021/podes21_desa_2.dta", clear
-ds r4* r5* r6*
-di "Part 2 N = " _N
+ds
 
 di ""
-di "=== PODES 2024 part 1: variable labels ==="
-use "00. rawdata/PODES/PODES 2024/podes2024_desa_01.dta", clear
-ds r3* r4*
-di "2024 p1 N = " _N
+di "=== PODES 2021 part 3 vars ==="
+use "00. rawdata/PODES/PODES 2021/podes21_desa_3.dta", clear
+ds
 
 di ""
-di "=== PODES 2024 part 2: check ==="
+di "=== PODES 2024 part 2 vars ==="
 use "00. rawdata/PODES/PODES 2024/podes2024_desa_02.dta", clear
-ds r4* r5* r6* r7*
+ds
 
 log close
