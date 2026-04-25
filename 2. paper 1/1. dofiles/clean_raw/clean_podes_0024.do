@@ -1,13 +1,16 @@
 ********************************************************************************
-* Cleans PODES Data
+* clean_podes_0024.do
+* Cleans and harmonizes PODES waves 2003–2024 into a balanced village panel
+* Output: 4. cleandata/podes_panel_harmonized.dta
 ********************************************************************************
 
+version 19
+unicode encoding set "utf-8"    // penting untuk nama desa Indonesia
 clear all
 set more off
 capture log close
-
-* Atur folder utama proyek
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/clean_podes_0024.log", replace text
 
 * Folder with logfile
 local logdir "2. log"
