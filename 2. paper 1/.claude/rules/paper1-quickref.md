@@ -34,12 +34,14 @@ Fast lookup for Paper 1-specific facts. For full conventions, see project-level 
 
 ---
 
-## Confirmed Dataset Sizes (verified via Stata MCP)
+## Confirmed Dataset Sizes (verified via Stata MCP, 2026-04-25)
 
-| File | All obs | in\_sample==1 |
-|------|---------|--------------|
-| `podes_mmi_b2003.dta` | **443,744** | **301,280** |
-| Analysis panel (post step [6]) | TBC | TBC |
+| File | All obs | in\_sample==1 | Variables |
+|------|---------|--------------|-----------|
+| `podes_mmi_b2003.dta` | **443,744** | **301,280** | 62 |
+| `podes_mmi_b2005.dta` | **445,795** | **305,480** | 62 |
+| `podes_mmi_b2008.dta` | **403,620** | **274,386** | 62 |
+| `podes_mmi_b2011.dta` | **340,330** | **231,055** | 62 |
 
 ---
 
@@ -84,11 +86,16 @@ csdid conflict_intergroup $controls, ///
 
 ## Treatment Variable Rules
 
-- Base variable: `mmi_mean` (mean MMI across pixels per earthquake event, then max across events per year)
+- Base variable: `mmi_mean` (mean MMI across pixels per earthquake event, then max across events per year — aggregated in Python)
 - **Never use `mmi_mean` directly in regression** — always lagged
-- Lagged variable: `L_mmi_mean` (pre-constructed in panel, = one PODES wave lag)
-- PODES lags are constructed via **frames** (uneven spacing — never `L.varname`)
-- Dummy: `L_D_mmi6 = 1` if `L_mmi_mean >= 6`
+- **Primary treatment (use in main tables):**
+  - `L_mmi_mean` = alias for `L1_mmi_mean` (1 calendar-year lag = short-term)
+  - `L_D_mmi6` = alias for `L1_D_mmi6` (primary dummy: =1 if `L_mmi_mean` ≥ 6)
+- **Distributed-lag robustness (use L1/L2/L3 directly):**
+  - `L1_mmi_mean`, `L2_mmi_mean`, `L3_mmi_mean` (1-, 2-, 3-year calendar lags)
+  - `L1_D_mmi6`, `L2_D_mmi6`, `L3_D_mmi6` (corresponding dummies)
+- Lags constructed via **merge against annual MMI frame** (never `L.varname` — PODES waves are unequally spaced AND the calendar-year lag is correct here)
+- `L3_mmi_mean` is missing for PODES 2003 wave (lookup year 1999, before coverage window)
 
 ---
 
