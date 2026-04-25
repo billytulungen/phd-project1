@@ -409,6 +409,15 @@ foreach base_year in 2003 2005 2008 2011 {
     * Confirm panel is set correctly (village_code is sequential int from clean step)
     xtset village_code year_podes
 
+    * --- Canonical primary-lag aliases (used in 06_analysis_main.do) ---
+    * L_mmi_mean = L1_mmi_mean: one calendar-year lag = primary treatment
+    * L_D_mmi6   = L1_D_mmi6:  dummy version of primary treatment
+    * Distributed-lag robustness specs use L1_/L2_/L3_ directly.
+    gen double L_mmi_mean = L1_mmi_mean
+    gen byte   L_D_mmi6   = L1_D_mmi6
+    la var L_mmi_mean "Primary treatment: max MMI in (field_year-1) [= L1_mmi_mean]"
+    la var L_D_mmi6   "Primary treatment dummy: =1 if MMI>=VI in (field_year-1) [= L1_D_mmi6]"
+
     * ------------------------------------------------------------------
     * B6. Save final output
     * ------------------------------------------------------------------
