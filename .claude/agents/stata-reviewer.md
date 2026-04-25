@@ -133,45 +133,47 @@ Flag as Minor if frames are not cleaned up.
 
 ---
 
-## Phase 2: Dynamic Verification (Run via MCP)
+## Phase 2: Dynamic Verification (MANDATORY — never skip)
 
-Prefer `stata-mcp` (stateless, more reliable) for running do-files.
+**Every review must include Phase 2. Static code reading alone is never sufficient.**
+**All numbers reported must come from actual MCP tool output, not from reading code.**
 
-### 2.1 Run the do-file
+Use `stata-mcp` (stateless, more reliable):
+
+### 2.1 Run the do-file and read the log
 
 ```
-mcp__stata-mcp__stata_do(path="[absolute path to do-file]")
+Step 1: mcp__stata-mcp__stata_do(dofile_path="[absolute path to do-file]")
+Step 2: mcp__stata-mcp__read_log(file_path="[absolute path to log file]")
 ```
 
-Then read the log:
-```
-mcp__stata-mcp__read_log(path="/Users/billytulungen/PhD Project/2. paper 1/2. log/[filename].log")
-```
+Read the full log and extract:
+- **Exact N** from the log (e.g., output of `count` or regression header)
+- **Exact coefficients and SEs** from regression output
+- **Exact merge counts** from `count if _merge == X`
+- **Any r(NNN)** → flag as Critical, do not proceed
 
-Search for errors:
-- Any `r(NNN)` pattern → Critical
-- Any line containing "error" (case-insensitive) → investigate
-- Check last 30 lines — Stata errors often appear at end
+Never estimate or assume these values — read them directly from the log.
 
 ### 2.2 For Analysis Do-Files (06, 07, 08, 10)
 
-After running, verify:
+After running, extract and report **exact values from the log**:
 
-```stata
-// Expected: N in regression
-// Full panel:    ~300,000–470,000 obs
-// in_sample==1:  ~100,000–200,000 obs
-// After balanced panel restrictions: may be lower — document why
-```
+**N verification** (read from log, do not estimate):
+- Full panel (all villages, all waves): confirmed 443,744 obs
+- in_sample == 1: confirmed 301,280 obs
+- Regression sample may differ — report what the log actually shows
 
-Verify coefficient direction and magnitude:
-- `L_mmi_mean` coefficient on `conflict_intergroup`: expect positive (more shaking → more conflict)
-- Magnitude: LPM coefficient likely 0.001–0.05 range (conflict is rare ~5–15% baseline)
-- Standard errors: should be non-zero; clustered SEs typically larger than robust SEs
+**Coefficient verification** (read from regression output in log):
+- Report exact β for `L_mmi_mean` on `conflict_intergroup`
+- Report exact SE and p-value
+- Expected direction: positive (more shaking → more conflict) — flag if negative
+- Expected LPM magnitude: 0.001–0.05 (conflict baseline ~5–15%)
+- Flag if coefficient is implausibly large (> 0.5) or zero
 
-R² check:
-- Panel LPM with village + year FE: R² typically 0.15–0.45 (FE absorbs much variation)
-- adj. R² may be lower — both should be reported
+**R² verification** (read from log):
+- Panel LPM with village + year FE: R² range 0.15–0.45
+- Flag if outside this range — may indicate wrong FE specification
 
 ### 2.3 For Cleaning Do-Files (clean_podes_*.do)
 
