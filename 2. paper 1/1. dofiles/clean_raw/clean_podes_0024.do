@@ -7772,7 +7772,7 @@ ren r711 eth_code_majority
 *            5 = Perkelahian lainnya (14.20%)
 *   r1202b1 = Korban meninggal; r1202b2 = Korban luka; r1202b3 = Kerugian materi
 *   r1203b = Masalah baru/lama; r1203c = Diselesaikan damai; r1203d = Diselesaikan oleh
-* Pola identik dengan PODES 2003 (v1704a)
+* Pola identik dengan PODES 2003 (v1703)
 * NB: r1203a = jenis PALING SERING — single-type, bukan multiple response
 *     Pakai Opsi B (semua perkelahian massal) sebagai primary definition
 
@@ -18290,6 +18290,7 @@ la var L_internet            "Internet available (t-1)"
 la var L_police              "Police station present (t-1)"
 la var L_n_puskesmas         "# Health centers (t-1)"
 la var L_n_schl_prm          "# Primary schools (t-1)"
+la var L_mblphn              "Mobile phone signal present (t-1)"
 la var L_dist_district_cap   "Distance to district capital (t-1)"
 la var L_conflict_intergroup "Communal conflict (t-1), primary outcome"
 la var L_conflict            "Any communal conflict (t-1), composite binary"
@@ -18312,9 +18313,9 @@ tabstat conflict_intergroup, by(year_podes) stat(mean n)
 count if mi(conflict_intergroup) & year_podes >= 2008
 di " missing conflict_intergroup for 2008+ (should be 0)"
 
-* Q4: Missing lagged pop for non-first wave (should be 0)
-count if mi(L_pop) & year_podes > 2003
-di " missing L_pop for non-2003 waves (should be 0)"
+* Q4: Missing or zero lagged pop for non-first wave (should be 0)
+count if (mi(L_pop) | L_pop == 0) & year_podes > 2003
+di " missing/zero L_pop for non-2003 waves (should be 0)"
 
 * Q5: Conflict variable integrity
 assert conflict_intergroup == 0 | conflict_intergroup == 1 | mi(conflict_intergroup)
