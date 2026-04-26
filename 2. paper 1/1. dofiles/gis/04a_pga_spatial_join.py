@@ -18,7 +18,9 @@ Pipeline:
   5. Save annual raster-only panel (USE THIS IN STATA)
 
 ShakeMap source (per event folder):
-  pga_mean.flt  -> raster Float32, nodata=999.0, units=%g, ~0.008 deg pixel (~1km)
+  pga_mean.flt  -> raster Float32, nodata=999.0, ~0.008 deg pixel (~1km)
+    Units: %g  for pre-~2019 events (ShakeMap v3)
+           ln(%g) for ~2019+ events (ShakeMap v4) — auto-detected per event
 
 No polygon (shp) fallback for PGA — USGS ShakeMap pga polygon files do not carry
 a PARAMVALUE column consistent with the MMI mi.shp structure.
@@ -177,23 +179,35 @@ def join_pga_raster(
     """
     Sample PGA raster at village centroids.
     Returns DataFrame with id_parent_2003 and pga_mean_event (%g), or None.
+
+    Unit handling: USGS ShakeMap changed format around 2019.
+      Pre-2019: pga_mean.flt stores PGA in %g (positive values).
+      2019+:    pga_mean.flt stores PGA in ln(%g) (negative for PGA < 1%g).
+    Detection: if any sampled non-nodata value < -0.5, treat as ln(%g) → exp().
+    The -0.5 threshold is safe: PGA in %g is always positive; ln(%g) for all
+    events affecting Indonesia is well below -0.5 (PGA < exp(-0.5) ≈ 0.6 %g
+    for the vast majority of events at village distances).
     """
     with rasterio.open(str(raster_path)) as src_raw:
         src = cast(Any, src_raw)
         nodata = float(src.nodata) if src.nodata is not None else 999.0
-
-    with rasterio.open(str(raster_path)) as src_raw:
-        src = cast(Any, src_raw)
         sampled = list(src.sample(centroid_coords))
+
+    # Detect scale using sampled values (avoids full raster re-read)
+    raw_vals = [float(v[0]) for v in sampled]
+    non_nodata = [v for v in raw_vals if v != nodata and not np.isnan(v)]
+    is_log_scale = len(non_nodata) > 0 and min(non_nodata) < -0.5
 
     ids = cast(Any, peta["id_parent_2003"])
     rows = []
-    for village_id, vals in zip(ids, sampled):
-        v = float(vals[0])
-        if v != nodata and not np.isnan(v) and v > 0:
+    for village_id, v_raw in zip(ids, raw_vals):
+        if v_raw == nodata or np.isnan(v_raw):
+            continue
+        v = float(np.exp(v_raw)) if is_log_scale else v_raw
+        if v > 0:
             rows.append({
                 "id_parent_2003": village_id,
-                "pga_mean_event": v,       # units: %g
+                "pga_mean_event": v,       # units: %g (after exp if ln-scale)
             })
     return pd.DataFrame(rows) if rows else None
 
