@@ -18107,8 +18107,8 @@ la var conflict "=1 ada konflik komunal/perkelahian massal (alias conflict_any)"
 *   PODES 2008–2024: field May T → window 01may(T-1)–01may(T)
 gen double conflict_start = .
 gen double conflict_end   = .
-replace conflict_start = td(01aug2001) if year_podes == 2003
-replace conflict_end   = td(01aug2002) if year_podes == 2003
+replace conflict_start = td(01aug2001) if year_podes == 2002
+replace conflict_end   = td(01aug2002) if year_podes == 2002
 replace conflict_start = td(01apr2004) if year_podes == 2005
 replace conflict_end   = td(01may2005) if year_podes == 2005
 replace conflict_start = td(01may2007) if year_podes == 2008
@@ -18238,8 +18238,8 @@ la var id_parent_2003  "Village ID in PODES 2003 baseline (10-digit string)"
 * Use prev_wave mapping + frame-based merge for explicit lags.
 
 gen prev_wave = .
-replace prev_wave = .    if year_podes == 2003
-replace prev_wave = 2003 if year_podes == 2005
+replace prev_wave = .    if year_podes == 2002
+replace prev_wave = 2002 if year_podes == 2005
 replace prev_wave = 2005 if year_podes == 2008
 replace prev_wave = 2008 if year_podes == 2011
 replace prev_wave = 2011 if year_podes == 2014
