@@ -17738,14 +17738,16 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
         if r(N) > 0 {
 
             * Inisialisasi tempfile akumulasi hasil Tier 5
+            * Gunakan frame agar tidak menyentuh preserve stack (Stata 19 r(621) fix)
             tempfile t5_`yr'
-            preserve
-                clear           // N=0 setelah clear; gen bisa langsung tanpa set obs
-                gen long   _uid         = .
-                gen str12  id_parent_t5 = ""
-                gen double score_t5     = .
-                save `t5_`yr''
-            restore
+            frame create _t5_init_`yr'
+            frame change _t5_init_`yr'
+            gen long   _uid         = .
+            gen str12  id_parent_t5 = ""
+            gen double score_t5     = .
+            save `t5_`yr''
+            frame change default
+            frame drop _t5_init_`yr'
 
             * Daftar kabupaten dari unmatched (4-digit prefix id_raw_str)
             * levelsof tidak support ekspresi/fungsi langsung -- buat tempvar dulu
