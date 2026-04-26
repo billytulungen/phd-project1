@@ -17528,7 +17528,7 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
 
     * ---- Tier 1+2: Exact + chain crosswalk (MFD BPS) ----
     merge m:1 id_raw_str year_podes using `full_cw_ref', ///
-        keepusing(id_parent_2003) keep(1 3) nogen
+        keepusing(id_parent_2003 match_method) keep(1 3) nogen
     count if mi(id_parent_2003)
     local n_unm_chain = r(N)
     di "Wave `yr': Tier 1+2 — `n_unm_chain' obs tidak match crosswalk chain"
@@ -18054,11 +18054,16 @@ replace id_parent_2003 = id_raw_str if mi(id_parent_2003)
 
 * NOTE: type (village org. type) and bps (BPS code) are categorical identifiers
 *       → use firstnm (take parent's value), NOT max (max of a code is meaningless)
+gen byte _one = 1   // constant: counts raw villages per parent-wave cell in collapse
+* Ensure match_method exists even if crosswalk was built without it
+cap confirm variable match_method
+if _rc gen str20 match_method = ""
 collapse ///
+    (count)  n_raw_villages = _one ///
     (sum)    pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
     (max)    conflict_intergroup conflict_warga conflict_desa conflict_suku ///
              any_hh_elec rd_asph internet mblphn police ///
-    (firstnm) type bps ///
+    (firstnm) type bps match_method ///
              province region kec desa prov_id region_id kec_id desa_id ///
     (min)    dist_district_cap dist_nearest_district_cap ///
     , by(id_parent_2003 year_podes)
@@ -18066,6 +18071,11 @@ collapse ///
 * PODES 2003 was enumerated in August 2002 — use actual field year as panel year.
 * BPS labels the publication "PODES 2003" but the survey was conducted in 2002.
 replace year_podes = 2002 if year_podes == 2003
+
+gen byte had_pemekaran = (n_raw_villages > 1)
+la var n_raw_villages "Number of raw PODES villages collapsed into this parent-wave cell"
+la var had_pemekaran  "=1 if parent-wave had pemekaran (2+ raw villages aggregated)"
+la var match_method   "Crosswalk method used to assign id_parent_2003 (from chain crosswalk)"
 
 * ---- Create composite conflict variables ----
 *
