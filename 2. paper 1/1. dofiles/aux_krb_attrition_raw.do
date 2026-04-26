@@ -74,7 +74,7 @@ di "PART B: Balanced Panel — KRB distribution"
 di _dup(70) "-"
 
 use "4. cleandata/podes_mmi_b2003.dta", clear
-keep if year_podes == 2003
+keep if year_podes == 2002    // PODES 2003 wave stored as year_podes=2002 (Aug 2002 field)
 
 qui count
 local n_bal = r(N)
