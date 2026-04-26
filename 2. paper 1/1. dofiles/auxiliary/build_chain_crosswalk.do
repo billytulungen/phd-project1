@@ -116,8 +116,8 @@ keep if substr(id2003, 8, 3) != "000"
 keep if substr(id2003, 5, 6) != "000000"
 di "  Record desa-level: " _N
 
-* Simpan hanya kolom yang dibutuhkan
-keep id2003 id2005 idpodes idpodes11 id2013_1
+* Simpan hanya kolom yang dibutuhkan (id2002 dibutuhkan oleh Step 1b rescue map)
+keep id2002 id2003 id2005 idpodes idpodes11 id2013_1
 tempfile master_98_13
 save `master_98_13'
 
@@ -185,6 +185,53 @@ preserve
     save `map_2013_to_2003'
     di "  map_2013_to_2003: " _N " entri"
 restore
+
+
+********************************************************************************
+**# STEP 1b: Build rescue map — remap ID2003 ghost parents → ID2002 orphan parents
+* Problem: PODES 2003 surveyed Aug 2002; iddesa_gab uses ID2002 codes.
+*   build_chain_crosswalk uses ID2003 as id_parent_2003 for 2005+ chains.
+*   Villages where ID2002 ≠ ID2003: orphan (id=ID2002, year=2003 only) +
+*   ghost (id=ID2003, year=2005-2024 only) → neither balanced.
+* Fix: remap all ghost entries back to orphan parent after final assembly.
+********************************************************************************
+
+di ""
+di "STEP 1b: Building ID2002-rescue map..."
+
+* Load PODES 2003 raw IDs — these are the canonical id_parent_2003 values
+import delimited "`PDS'/PODES 2003/podes2003_iddesa_gab.csv", ///
+    clear varnames(1) stringcols(_all)
+cap rename iddesa_gab wave_id
+replace wave_id = string(real(wave_id), "%010.0f") ///
+    if !mi(real(wave_id)) & strlen(wave_id) < 10
+keep if strlen(wave_id)==10 & substr(wave_id,8,3)!="000"
+keep if !mi(wave_id) & wave_id!=""
+bysort wave_id: keep if _n==1
+rename wave_id podes2003_raw_id
+tempfile podes2003_raw
+save `podes2003_raw'
+di "  PODES 2003 raw IDs: " _N
+
+* Build rescue map: id2003 (ghost) → id2002 (orphan/PODES-2003-raw)
+use `master_98_13', clear
+keep id2002 id2003
+keep if strlen(id2002)==10 & substr(id2002,8,3)!="000"
+keep if strlen(id2003)==10 & substr(id2003,8,3)!="000"
+keep if id2002 != id2003              // only rows where code changed 2002→2003
+drop if mi(id2002) | id2002 == "" | id2002 == "0000000000"
+drop if mi(id2003) | id2003 == "" | id2003 == "0000000000"
+rename id2002 podes2003_raw_id
+* Keep only where id2002 is an actual PODES 2003 survey ID (confirmed orphan parent)
+merge m:1 podes2003_raw_id using `podes2003_raw', keep(3) nogen
+rename podes2003_raw_id rescue_parent  // correct id_parent_2003 (ID2002)
+rename id2003 id_parent_2003           // ghost to replace
+bysort id_parent_2003: keep if _n==1  // one rescue target per ghost
+keep id_parent_2003 rescue_parent
+qui count
+di "  Rescue map entries (ghost → orphan): " r(N)
+tempfile rescue_map
+save `rescue_map'
 
 
 ********************************************************************************
@@ -846,6 +893,26 @@ foreach yr in 2005 2008 2011 2014 2018 2021 2024 {
 
 use `all_xw_pre5b', clear
 duplicates drop wave_id year_podes, force
+
+
+********************************************************************************
+**# STEP 5c: Apply ID2002-rescue remap (ghost → orphan id_parent_2003)
+* Applies the rescue_map built in Step 1b globally across all years.
+* Ghost parents (ID2003 code, present 2005-2024 only) are remapped to their
+* corresponding orphan parents (ID2002 code, present 2003 only).
+* Result: orphan gains all years from ghost → becomes balanced.
+********************************************************************************
+
+di ""
+di "STEP 5c: Applying rescue remap across all years..."
+merge m:1 id_parent_2003 using `rescue_map', keepusing(rescue_parent) keep(1 3) nogen
+qui count if !mi(rescue_parent)
+di "  Crosswalk entries remapped to correct parent: " r(N)
+replace id_parent_2003 = rescue_parent if !mi(rescue_parent)
+drop rescue_parent
+* Re-deduplicate: ghost and orphan entries may now share wave_id×year after remap
+bysort wave_id year_podes (id_parent_2003): keep if _n==1
+di "  Total crosswalk rows after rescue: " _N
 
 
 ********************************************************************************
