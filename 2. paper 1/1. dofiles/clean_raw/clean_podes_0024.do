@@ -18062,6 +18062,10 @@ collapse ///
     (min)    dist_district_cap dist_nearest_district_cap ///
     , by(id_parent_2003 year_podes)
 
+* PODES 2003 was enumerated in August 2002 — use actual field year as panel year.
+* BPS labels the publication "PODES 2003" but the survey was conducted in 2002.
+replace year_podes = 2002 if year_podes == 2003
+
 * ---- Create composite conflict variables ----
 *
 * conflict_intergroup : pertanyaan utama PODES "ada konflik antar kelompok?" (all waves)
