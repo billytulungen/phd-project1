@@ -17774,13 +17774,16 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
                 frame drop _t5_bl
                 if `n_bl_kab' == 0 continue
 
-                * Step 2: Filter main data and run reclink2 for this kab
+                * Step 2: Count masters for this kab BEFORE preserve (avoid restore-inside-preserve)
+                count if mi(id_parent_2003) & substr(id_raw_str, 1, 4) == "`kab'" ///
+                    & desa != "" & !mi(desa) ///
+                    & !strmatch(desa, "NAN") & !strmatch(desa, ".")
+                if r(N) == 0 continue   // skip preserve entirely — no data for this kab
+
                 preserve
                     keep if mi(id_parent_2003) & substr(id_raw_str, 1, 4) == "`kab'" ///
                         & desa != "" & !mi(desa) ///
                         & !strmatch(desa, "NAN") & !strmatch(desa, ".")
-                    if _N == 0 { restore; continue }
-
                     cap noi reclink2 desa ///
                         using `t5bl_`kab'', ///
                         idmaster(_uid) idusing(id_raw_str_2003) ///
@@ -17798,7 +17801,7 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
                         bysort _uid (score_t5): keep if _n == _N
                         save `t5_`yr'', replace
                     }
-                restore
+                restore   // always reached — no conditional restore inside preserve
             }
 
             merge 1:1 _uid using `t5_`yr'', keepusing(id_parent_t5 score_t5) nogen
