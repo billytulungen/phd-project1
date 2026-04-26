@@ -17352,11 +17352,12 @@ drop if substr(id_raw_str, 5, 6) == "000000"
 drop if substr(id_raw_str, 8, 3) == "000"
 drop if mi(id_parent_2003)
 
-* Clean up: keep only essential columns
-cap drop match_method
-la var id_raw_str     "Desa ID (10-digit string) for that specific PODES wave"
-la var id_parent_2003 "Corresponding parent desa ID in PODES 2003 baseline"
-la var year_podes     "PODES wave year"
+* Fill match_method for fallback/manual entries (chain_cw already has values)
+cap replace match_method = "exact_match" if mi(match_method) | match_method == ""
+cap la var match_method   "Crosswalk method used to assign id_parent_2003"
+la var id_raw_str         "Desa ID (10-digit string) for that specific PODES wave"
+la var id_parent_2003     "Corresponding parent desa ID in PODES 2003 baseline"
+la var year_podes         "PODES wave year"
 
 sort year_podes id_raw_str
 save "3. temp/crosswalk_all_waves_to_2003.dta", replace

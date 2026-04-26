@@ -5,11 +5,12 @@
 * Menggantikan sepenuhnya build_chain_crosswalk.py -- full Stata implementation.
 *
 * Sumber crosswalk BPS MFD:
-*   Step 1: village_crosswalk_1998_2013/ (dbf)  -> 2005, 2008, 2011, map_2013_to_2003
-*   Step 2: village_crosswalk_2010_2015/ (dbf)  -> 2011 suplemen, 2014
-*   Step 3: histori 2014-2021 + hirarki_desa   -> 2018, 2021 (chain 7 langkah)
-*   Step 4: MFD name-bridge (2024->pre-2022) + 2021 chain -> 2024
-*   Step 5: 2003 self-mapping + direct-stable fallback
+*   Step 1:  village_crosswalk_1998_2013/ (dbf)  -> 2005, 2008, 2011, map_2013_to_2003
+*   Step 2:  village_crosswalk_2010_2015/ (dbf)  -> 2011 suplemen, 2014
+*   Step 2b: village_crosswalk_2013_2018/ (xls)  -> 2018 (direct ID2018->ID2013->2003)
+*   Step 3:  histori 2014-2021 + hirarki_desa   -> 2018 suplemen, 2021 (chain 7 langkah)
+*   Step 4:  MFD name-bridge (2024->pre-2022) + 2021 chain -> 2024
+*   Step 5:  2003 self-mapping + direct-stable fallback
 *
 * Output: 3. temp/chain_crosswalk_to_2003.csv
 *   Kolom: wave_id (10-digit str), id_parent_2003 (10-digit str),
@@ -465,7 +466,19 @@ gen str20 match_method = "chain_bps"
 bysort wave_id (id_parent_2003): keep if _n == 1
 tempfile xw_2018
 save `xw_2018'
-di "  2018 mappings (2018->2014->2013->2003): " _N
+di "  2018 mappings via histori (2018->2014->2013->2003): " _N
+
+* -- Supplement xw_2018 with direct 2013-2018 crosswalk -----------------------
+* Priority: chain_bps_2013_2018 (direct XLS, Step 2b) over histori chain
+use `xw_2018_direct', clear
+append using `xw_2018'
+* xw_2018_direct loaded first: for duplicates, keep direct XLS (higher _pri)
+gen _pri = (match_method == "chain_bps_2013_2018")
+bysort wave_id (_pri): keep if _n == _N
+drop _pri
+tempfile xw_2018
+save `xw_2018', replace
+di "  2018 FINAL (direct XLS + histori chain): " _N
 
 * -- xw_2021: Full 7-step chain DESA2021_1 -> ... -> ID2003 --------------------
 * Mulai dari semua DESA2021_1 dalam hirarki_desa_2021.dbf
