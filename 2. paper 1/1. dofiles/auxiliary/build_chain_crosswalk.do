@@ -906,6 +906,9 @@ duplicates drop wave_id year_podes, force
 di ""
 di "STEP 5c: Applying rescue remap across all years..."
 merge m:1 id_parent_2003 using `rescue_map', keepusing(rescue_parent) keep(1 3) nogen
+* Guard: never remap year_podes==2003 entries (self_2003 / direct_stable anchors)
+* Some orphan IDs appear as ghost_ids in other DBF rows → would corrupt baseline.
+replace rescue_parent = "" if year_podes == 2003
 qui count if !mi(rescue_parent)
 di "  Crosswalk entries remapped to correct parent: " r(N)
 replace id_parent_2003 = rescue_parent if !mi(rescue_parent)
