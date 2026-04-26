@@ -45,8 +45,8 @@ stored results. Use `clear all` at the top of each do-file.
 | Concept | Variable Name | Type | Notes |
 |---------|--------------|------|-------|
 | Village fixed effect | `village_code` | long | Numeric BPS code, time-invariant within panel |
-| Year dimension | `year_podes` | int | PODES wave label (2003, 2005, ..., 2024) |
-| Actual field year | `field_year` | int | Enumeration year: 2003→2002, others = label |
+| Year dimension | `year_podes` | int | Actual field year: 2002, 2005, 2008, ..., 2024 (PODES 2003 BPS label → stored as 2002) |
+| Actual field year | `field_year` | int | = year_podes (identical for all waves; kept for downstream compatibility) |
 | Crosswalk key | `id_parent_2003` | str10 | 10-digit string, 2003 BPS boundaries |
 | Sample flag | `in_sample` | byte | 1 = KRB Medium/High seismic zone |
 | Panel declaration | `xtset village_code year_podes` | — | Always use this pair |

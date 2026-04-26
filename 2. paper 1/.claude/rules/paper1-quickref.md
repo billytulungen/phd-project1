@@ -28,7 +28,7 @@ Fast lookup for Paper 1-specific facts. For full conventions, see project-level 
 |----------|------|-------------|
 | `village_code` | long | Numeric BPS village code — panel ID |
 | `year_podes` | int | Actual field year: **2002** 2005 2008 2011 2014 2018 2021 2024 |
-| `field_year` | int | Actual enumeration year — **2003 label → 2002 field** |
+| `field_year` | int | = year_podes (all waves; PODES 2003 BPS label → year_podes=2002) |
 | `id_parent_2003` | str10 | 2003 BPS boundary crosswalk key |
 | `in_sample` | byte | 1 = KRB Medium/High seismic hazard zone |
 
@@ -49,7 +49,7 @@ Fast lookup for Paper 1-specific facts. For full conventions, see project-level 
 
 | Wave Label | Field Month | `field_year` | MMI window |
 |------------|------------|-------------|-----------|
-| PODES 2003 | August | **2002** | Aug 2001 – Aug 2002 |
+| PODES 2003 (BPS label) | August | **2002** → `year_podes=2002` | Aug 2001 – Aug 2002 |
 | PODES 2005 | Apr–May | 2005 | May 2004 – May 2005 |
 | PODES 2008 | May | 2008 | May 2007 – May 2008 |
 | PODES 2011 | May | 2011 | May 2010 – May 2011 |
