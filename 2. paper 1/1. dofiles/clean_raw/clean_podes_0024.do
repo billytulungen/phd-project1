@@ -17757,18 +17757,25 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
             drop `kab_t5'
 
             foreach kab of local kab_list_t5 {
-                preserve
-                    * Inner preserve: ambil baseline yang difilter ke kabupaten ini
-                    * (dalam era 2003, kode kabupaten sudah di-recode Tipe A di atas)
-                    preserve
-                        use `baseline2003_names', clear
-                        keep if substr(id_raw_str_2003, 1, 4) == "`kab'"
-                        if _N == 0 { restore; restore; continue }
-                        tempfile t5bl_`kab'
-                        save `t5bl_`kab''
-                    restore
+                * Step 1: Build kab-level baseline tempfile via frame — NO nested preserve
+                * (Stata does not support nested preserve; use frame to load baseline
+                *  for this kab without touching the preserve stack)
+                cap frame drop _t5_bl
+                frame create _t5_bl
+                frame change _t5_bl
+                use `baseline2003_names', clear
+                keep if substr(id_raw_str_2003, 1, 4) == "`kab'"
+                local n_bl_kab = _N
+                if `n_bl_kab' > 0 {
+                    tempfile t5bl_`kab'
+                    save `t5bl_`kab''
+                }
+                frame change default
+                frame drop _t5_bl
+                if `n_bl_kab' == 0 continue
 
-                    * Outer: filter unmatched ke kabupaten ini
+                * Step 2: Filter main data and run reclink2 for this kab
+                preserve
                     keep if mi(id_parent_2003) & substr(id_raw_str, 1, 4) == "`kab'" ///
                         & desa != "" & !mi(desa) ///
                         & !strmatch(desa, "NAN") & !strmatch(desa, ".")
