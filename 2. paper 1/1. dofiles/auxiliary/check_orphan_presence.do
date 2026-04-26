@@ -95,15 +95,30 @@ keep kec_code wave_id
 tempfile unm2005
 save `unm2005'
 
-* Match orphan kec_code to unmatched 2005 kec_code
+* Count unmatched 2005 desa in orphan kecamatans
+* Step 1: which kec_codes are in the orphan list?
 use `orphans', clear
-merge m:1 kec_code using `unm2005', keep(3) nogen
-bysort id_parent_2003: gen _f = (_n==1)
-qui count if _f
-local n_with_child = r(N)
+bysort kec_code: keep if _n==1
+keep kec_code
+tempfile orphan_kecs
+save `orphan_kecs'
+
+* Step 2: how many unmatched 2005 desa fall in orphan kec_codes?
+use `unm2005', clear
+merge m:1 kec_code using `orphan_kecs', keep(3) nogen
 qui count
 local n_unm_in_kec = r(N)
-drop _f
+
+* Step 3: how many orphan parents have ≥1 unmatched 2005 child in same kec?
+bysort kec_code: keep if _n==1
+keep kec_code
+tempfile kecs_with_unm2005
+save `kecs_with_unm2005'
+
+use `orphans', clear
+merge m:1 kec_code using `kecs_with_unm2005', keep(3) nogen
+qui count
+local n_with_child = r(N)
 di "  Orphans with ≥1 unmatched 2005 desa in same kec: " ///
     `n_with_child' " (" %5.1f `n_with_child'/`n_orphan'*100 "%)"
 di "  Total unmatched 2005 desa in orphan kecamatans: " `n_unm_in_kec'
