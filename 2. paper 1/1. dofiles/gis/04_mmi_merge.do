@@ -11,6 +11,7 @@ log using "2. log/04_mmi_merge.log", replace text
 *           (B) Import MMI treatment panel and merge into PODES baselines
 *           (C) Construct lagged treatment variables (unequally-spaced panel)
 *           (D) Merge KRB seismic hazard flag; define in_sample restriction
+*           (E) Import PGA treatment panel and merge alongside MMI (robustness)
 *
 * Input   : 4. cleandata/podes_panel_harmonized.dta          → baseline 2003
 *           4. cleandata/podes_panel_b{y}_harmonized.dta     → baselines 2005/2008/2011
@@ -22,10 +23,17 @@ log using "2. log/04_mmi_merge.log", replace text
 *                      D_mmi6   = 1 if mmi_mean >= 6.0
 *                      Villages with no earthquake in a year are NOT in this CSV (MMI=0 by absence)
 *                      Lags L1/L2/L3 are assigned relative to field_year (actual enumeration year)
+*           4. cleandata/pga_annual_raster_only.csv          → Python output (04a_pga_spatial_join.py)
+*                Columns: id_parent_2003, year, pga_mean, pga_mmi_wald, D_pga_mmi6,
+*                         n_events_with_pga, window_start, window_end
+*                Note: pga_mean = MAX PGA (%g) across events in year
+*                      pga_mmi_wald = Wald et al. (1999): 3.66*log10(pga_mean*9.80665) - 1.66
+*                      D_pga_mmi6   = 1 if pga_mmi_wald >= 6.0 (robustness check)
 *           4. cleandata/krb_flag_b{y}.csv                   → QGIS output (GIS Part B3)
 *
 * Output  : 3. temp/crosswalk_b{y}.csv                       → feed into QGIS (Part B1)
 *           4. cleandata/podes_mmi_b{y}.dta                  → final panel; ready for 06_analysis
+*                Includes both MMI and PGA lagged variables.
 *
 * GIS pipeline reference : 1. dofiles/gis/GIS_PIPELINE.md
 * CLAUDE.md rule         : MMI = mean within event → max across events within calendar year
@@ -138,6 +146,44 @@ else {
 
     local mmi_ok = 1
     di as text "MMI frame '_mmi_annual' ready."
+}
+
+* ── Pre-loop: import PGA CSV once (same pattern as MMI) ──────────────────────
+
+local pga_file "4. cleandata/pga_annual_raster_only.csv"
+local pga_ok = 0
+
+capture confirm file "`pga_file'"
+if _rc != 0 {
+    di as error "WARNING: `pga_file' not found."
+    di as error "Run 04a_pga_spatial_join.py first. PGA lag variables will be missing."
+}
+else {
+    preserve
+        import delimited "`pga_file'", clear varnames(1) stringcols(_all)
+        capture rename d_pga_mmi6 D_pga_mmi6
+        destring pga_mean pga_mmi_wald D_pga_mmi6 n_events_with_pga year, replace force
+
+        gen str10 id_p2003 = string(real(id_parent_2003), "%010.0f")
+        replace id_parent_2003 = id_p2003
+        drop id_p2003
+
+        keep id_parent_2003 year pga_mean pga_mmi_wald D_pga_mmi6 n_events_with_pga
+
+        di as text "Annual PGA CSV: " _N " village-year obs (loaded once for all baselines)"
+        duplicates drop id_parent_2003 year, force
+
+        save "3. temp/_pga_annual_temp.dta", replace
+    restore
+
+    capture frame drop _pga_annual
+    frame create _pga_annual
+    frame _pga_annual {
+        use "3. temp/_pga_annual_temp.dta", clear
+    }
+
+    local pga_ok = 1
+    di as text "PGA frame '_pga_annual' ready."
 }
 
 * ── Coverage bounds for lag validity check ───────────────────────────────────
@@ -287,6 +333,67 @@ foreach base_year in 2003 2005 2008 2011 {
     drop field_year
 
     * ------------------------------------------------------------------
+    * B3b. PGA lags (robustness: PGA converted to MMI via Wald et al. 1999)
+    *
+    * Mirrors MMI lag construction exactly:
+    *   L1_pga_mean     : max PGA (%g) in (field_year-1)
+    *   L1_pga_mmi_wald : Wald et al. (1999) MMI from L1_pga_mean
+    *   L1_D_pga_mmi6   : =1 if L1_pga_mmi_wald >= 6.0
+    * Same fill rule: in-coverage unmatched → 0; pre-2000 → missing
+    * ------------------------------------------------------------------
+
+    capture confirm variable field_year
+    if _rc != 0 gen int field_year = year_podes
+
+    if `pga_ok' == 0 {
+        di as error "  WARNING: PGA data unavailable — PGA lag variables set to missing."
+        foreach lag in 1 2 3 {
+            gen double L`lag'_pga_mean     = .
+            gen double L`lag'_pga_mmi_wald = .
+            gen byte   L`lag'_D_pga_mmi6   = .
+        }
+    }
+    else {
+        foreach lag in 1 2 3 {
+            gen int year = field_year - `lag'
+
+            merge m:1 id_parent_2003 year using "3. temp/_pga_annual_temp.dta", ///
+                keep(1 3) keepusing(pga_mean pga_mmi_wald D_pga_mmi6) nogen
+
+            rename pga_mean      L`lag'_pga_mean
+            rename pga_mmi_wald  L`lag'_pga_mmi_wald
+            rename D_pga_mmi6    L`lag'_D_pga_mmi6
+
+            * In coverage but no earthquake → PGA = 0, Wald conversion = missing
+            replace L`lag'_pga_mean     = 0 if missing(L`lag'_pga_mean) ///
+                & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
+            replace L`lag'_pga_mmi_wald = . if L`lag'_pga_mean == 0
+            replace L`lag'_D_pga_mmi6   = 0 if missing(L`lag'_D_pga_mmi6) ///
+                & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
+
+            quietly count if missing(L`lag'_pga_mean) & !missing(field_year)
+            if r(N) > 0 {
+                di as text "  NOTE: L`lag'_pga_mean=. for " r(N) ///
+                    " obs (lookup year < 2000; correctly left missing)"
+            }
+
+            drop year
+        }
+
+        la var L1_pga_mean     "PGA lag 1: max PGA (%g) in (field_year-1)"
+        la var L1_pga_mmi_wald "PGA-MMI lag 1: Wald(1999) from L1_pga_mean"
+        la var L1_D_pga_mmi6   "PGA dummy lag 1: =1 if pga_mmi_wald>=VI in (field_year-1)"
+        la var L2_pga_mean     "PGA lag 2: max PGA (%g) in (field_year-2)"
+        la var L2_pga_mmi_wald "PGA-MMI lag 2: Wald(1999) from L2_pga_mean"
+        la var L2_D_pga_mmi6   "PGA dummy lag 2: =1 if pga_mmi_wald>=VI in (field_year-2)"
+        la var L3_pga_mean     "PGA lag 3: max PGA (%g) in (field_year-3)"
+        la var L3_pga_mmi_wald "PGA-MMI lag 3: Wald(1999) from L3_pga_mean (. if year<2000)"
+        la var L3_D_pga_mmi6   "PGA dummy lag 3: =1 if pga_mmi_wald>=VI (. if year<2000)"
+    }
+
+    drop field_year
+
+    * ------------------------------------------------------------------
     * B4. KRB seismic hazard flag (sample restriction, GIS_PIPELINE B3)
     *
     * Source: 4. cleandata/krb_flag_b{year}.csv  (QGIS attribute table export)
@@ -415,6 +522,14 @@ foreach base_year in 2003 2005 2008 2011 {
     la var L_mmi_mean "Primary treatment: max MMI in (field_year-1) [= L1_mmi_mean]"
     la var L_D_mmi6   "Primary treatment dummy: =1 if MMI>=VI in (field_year-1) [= L1_D_mmi6]"
 
+    * --- PGA primary-lag aliases (robustness, Wald et al. 1999) ---
+    cap gen double L_pga_mean     = L1_pga_mean
+    cap gen double L_pga_mmi_wald = L1_pga_mmi_wald
+    cap gen byte   L_D_pga_mmi6   = L1_D_pga_mmi6
+    cap la var L_pga_mean     "PGA primary lag: max PGA (%g) in (field_year-1) [= L1_pga_mean]"
+    cap la var L_pga_mmi_wald "PGA-MMI primary lag: Wald(1999) MMI [= L1_pga_mmi_wald]"
+    cap la var L_D_pga_mmi6   "PGA dummy primary lag: =1 if pga_mmi_wald>=VI [= L1_D_pga_mmi6]"
+
     * ------------------------------------------------------------------
     * B6. Save final output
     * ------------------------------------------------------------------
@@ -426,8 +541,9 @@ foreach base_year in 2003 2005 2008 2011 {
     di as text _dup(60) "="
 }
 
-* Drop persistent MMI frame after loop completes
+* Drop persistent frames after loop completes
 capture frame drop _mmi_annual
+capture frame drop _pga_annual
 
 
 * ==============================================================================
@@ -479,16 +595,27 @@ foreach base_year in 2003 2005 2008 2011 {
     quietly count if missing(L3_mmi_mean) & in_sample == 1
     local n_L3_miss = r(N)
 
+    * PGA diagnostics
+    quietly sum L1_pga_mmi_wald if in_sample == 1 & !missing(L1_pga_mmi_wald)
+    local mean_pga_mmi = r(mean)
+    local n_pga_L1 = r(N)
+    quietly sum L1_D_pga_mmi6 if in_sample == 1 & !missing(L1_D_pga_mmi6)
+    local share_pga = `r(mean)' * 100
+
     di as text ""
     di as text "  --- Baseline `base_year' ---"
     di as text "  N obs             : `n_obs'"
     di as text "  N villages        : `n_vill'"
     di as text "  In-sample obs     : `n_insample'"
+    di as text "  ── MMI (primary treatment) ──"
     di as text "  L1_D_mmi6=1 share : " %5.1f `share_L1' "% (N=`n_L1'; short-term)"
     di as text "  L2_D_mmi6=1 share : " %5.1f `share_L2' "% (medium-term)"
     di as text "  L3_D_mmi6=1 share : " %5.1f `share_L3' "% (long-term)"
     di as text "  L3_mmi_mean=.     : `n_L3_miss' obs (expected: PODES 2003 wave only, lookup 1999)"
     di as text "  L1_mmi_mean mean  : " %5.2f `mean_L1' "  (in-sample, non-missing)"
+    di as text "  ── PGA-MMI (Wald 1999 robustness) ──"
+    di as text "  L1_D_pga_mmi6=1   : " %5.1f `share_pga' "% (N=`n_pga_L1')"
+    di as text "  L1_pga_mmi_wald   : mean=" %5.2f `mean_pga_mmi' "  (in-sample, non-missing)"
     di as text ""
     tab year_podes L1_D_mmi6 if in_sample == 1
 }
