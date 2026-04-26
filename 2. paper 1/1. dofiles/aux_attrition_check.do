@@ -49,7 +49,7 @@ di as text _newline(2) _dup(70) "-"
 di as text "PART B: KRB Restriction — Attrition from PODES 2003 wave"
 di as text _dup(70) "-"
 
-keep if year_podes == 2003
+keep if year_podes == 2002    // PODES 2003 wave stored as year_podes=2002 (Aug 2002 field)
 
 qui count
 local n_total_2003 = r(N)
