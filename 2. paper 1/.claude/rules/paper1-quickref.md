@@ -39,12 +39,14 @@ Fast lookup for Paper 1-specific facts. For full conventions, see project-level 
 
 ## Confirmed Dataset Sizes (verified via Stata MCP, 2026-04-25)
 
+**NOTE:** Obs counts confirmed pre-pipeline-update. Variables count will increase by 3 (n_raw_villages, had_pemekaran, match_method) after next full pipeline re-run.
+
 | File | All obs | in\_sample==1 | Variables |
 |------|---------|--------------|-----------|
-| `podes_mmi_b2003.dta` | **443,744** | **301,280** | 62 |
-| `podes_mmi_b2005.dta` | **445,795** | **305,480** | 62 |
-| `podes_mmi_b2008.dta` | **403,620** | **274,386** | 62 |
-| `podes_mmi_b2011.dta` | **340,330** | **231,055** | 62 |
+| `podes_mmi_b2003.dta` | **443,744** | **301,280** | 62 (TBC after re-run) |
+| `podes_mmi_b2005.dta` | **445,795** | **305,480** | 62 (TBC after re-run) |
+| `podes_mmi_b2008.dta` | **403,620** | **274,386** | 62 (TBC after re-run) |
+| `podes_mmi_b2011.dta` | **340,330** | **231,055** | 62 (TBC after re-run) |
 
 ---
 
