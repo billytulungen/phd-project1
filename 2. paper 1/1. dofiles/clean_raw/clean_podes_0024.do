@@ -18247,12 +18247,10 @@ replace prev_wave = 2014 if year_podes == 2018
 replace prev_wave = 2018 if year_podes == 2021
 replace prev_wave = 2021 if year_podes == 2024
 
-* Actual enumeration year — PODES label ≠ survey year for the 2003 wave
-* BPS enumerated PODES 2003 in August 2002 (label is release year, not field year)
-* This variable is used by 04_mmi_merge.do to assign MMI lags correctly
+* Actual enumeration year — year_podes already equals field year for all waves
+* (PODES 2003 wave now stored as year_podes=2002, matching August 2002 enumeration)
 gen int field_year = year_podes
-replace field_year = 2002 if year_podes == 2003
-la var field_year "Actual enumeration year (PODES 2003 surveyed Aug 2002, not 2003)"
+la var field_year "Actual enumeration year (= year_podes for all waves)"
 
 * Build lag frame
 frame copy default lag_frame
@@ -18276,7 +18274,7 @@ frame lag_frame {
     rename conflict             L_conflict
 }
 
-* Link and retrieve lags (year_podes == 2003 → prev_wave = . → no match → L_* = .)
+* Link and retrieve lags (year_podes == 2002 → prev_wave = . → no match → L_* = .)
 frlink m:1 village_code prev_wave, frame(lag_frame)
 frget L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_mblphn ///
       L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap ///
@@ -18318,8 +18316,8 @@ count if mi(conflict_intergroup) & year_podes >= 2008
 di " missing conflict_intergroup for 2008+ (should be 0)"
 
 * Q4: Missing or zero lagged pop for non-first wave (should be 0)
-count if (mi(L_pop) | L_pop == 0) & year_podes > 2003
-di " missing/zero L_pop for non-2003 waves (should be 0)"
+count if (mi(L_pop) | L_pop == 0) & year_podes > 2002
+di " missing/zero L_pop for non-first wave (should be 0)"
 
 * Q5: Conflict variable integrity
 assert conflict_intergroup == 0 | conflict_intergroup == 1 | mi(conflict_intergroup)

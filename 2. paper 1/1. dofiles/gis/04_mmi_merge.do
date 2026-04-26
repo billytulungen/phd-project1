@@ -214,15 +214,12 @@ foreach base_year in 2003 2005 2008 2011 {
     * ------------------------------------------------------------------
 
     * --- field_year: actual enumeration year ---
-    * Already in panel (set by clean_podes_0024.do):
-    *   PODES 2003 → field_year = 2002  (enumerated August 2002)
-    *   All other waves → field_year = year_podes
-    * If panel pre-dates this fix, re-derive as fallback:
+    * year_podes = 2002 for the PODES 2003 wave (enumerated August 2002).
+    * All waves: year_podes = field_year. Fallback: derive if missing.
     capture confirm variable field_year
     if _rc != 0 {
         gen int field_year = year_podes
-        replace field_year = 2002 if year_podes == 2003
-        la var field_year "Actual enumeration year (PODES 2003 label = 2002 field)"
+        la var field_year "Actual enumeration year (= year_podes for all waves)"
     }
 
     if `mmi_ok' == 0 {
