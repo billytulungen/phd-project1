@@ -31,6 +31,9 @@ Fast lookup for Paper 1-specific facts. For full conventions, see project-level 
 | `field_year` | int | = year_podes (all waves; PODES 2003 BPS label → year_podes=2002) |
 | `id_parent_2003` | str10 | 2003 BPS boundary crosswalk key |
 | `in_sample` | byte | 1 = KRB Medium/High seismic hazard zone |
+| `n_raw_villages` | int | Raw PODES villages collapsed into this parent-wave cell (pemekaran count) |
+| `had_pemekaran` | byte | 1 = ≥2 raw villages collapsed (pemekaran occurred in that parent-wave) |
+| `match_method` | str20 | Crosswalk method: `chain_bps`, `chain_bps_2013_2018`, `self_2003`, `direct_stable`, `exact_match`, `manual_corrections` |
 
 ---
 
