@@ -290,6 +290,50 @@ di "  2011 GABUNGAN: " _N
 
 
 ********************************************************************************
+**# STEP 2b: village_crosswalk_2013_2018 -- ID2018 → ID2013 → ID2003 (DIRECT)
+* Source: 00. rawdata/Crosswalks/village_crosswalk_2013_2018/desa_2013_2018_1.xls
+* 65,535 rows; ID columns numeric — convert to 10-digit zero-padded string.
+* Chain: id2018_1 -> id2013_1 -> map_2013_to_2003 -> id_parent_2003
+* Supplements Step 3 histori chain: broader 2018 coverage.
+********************************************************************************
+
+local CW13  "00. rawdata/Crosswalks/village_crosswalk_2013_2018/"
+
+di ""
+di "STEP 2b: Loading village_crosswalk_2013_2018..."
+
+import excel "`CW13'desa_2013_2018_1.xls", firstrow clear case(lower)
+di "  Loaded: " _N " rows"
+
+* Convert numeric IDs to 10-digit zero-padded string
+gen str10 id2018_str = string(id2018_1, "%010.0f") if !mi(id2018_1) & id2018_1 > 0
+gen str10 id2013_str = string(id2013_1, "%010.0f") if !mi(id2013_1) & id2013_1 > 0
+
+* Filter to desa-level (not prov/kab/kec aggregates)
+keep if strlen(id2018_str) == 10 & substr(id2018_str, 8, 3) != "000"
+keep if !mi(id2013_str) & id2013_str != "" & id2013_str != "0000000000"
+di "  Desa-level records: " _N
+
+* Bridge: id2013_1 -> id_parent_2003 via map_2013_to_2003
+rename id2013_str key
+merge m:1 key using `map_2013_to_2003', keepusing(val) keep(1 3) nogen
+* Fallback: id2013_1 itself is already a 2003-boundary ID -> use directly
+replace val = key if mi(val) | val == ""
+rename id2018_str wave_id
+rename val        id_parent_2003
+drop key
+
+keep wave_id id_parent_2003
+drop if mi(id_parent_2003) | id_parent_2003 == "" | id_parent_2003 == "0000000000"
+gen int   year_podes   = 2018
+gen str20 match_method = "chain_bps_2013_2018"
+bysort wave_id (id_parent_2003): keep if _n == 1
+tempfile xw_2018_direct
+save `xw_2018_direct'
+di "  2018 direct (via 2013-2018 XLS): " _N
+
+
+********************************************************************************
 **# STEP 3: histori 2014-2021 + hirarki_desa files
 * Bangun lookup maps individual (masing-masing disimpan sebagai tempfile):
 *   map_2018_to_2014 : DESA2018_1 -> DESA2014_2     (dari histori)
