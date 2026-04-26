@@ -917,6 +917,10 @@ drop rescue_parent
 bysort wave_id year_podes (id_parent_2003): keep if _n==1
 di "  Total crosswalk rows after rescue: " _N
 
+* Save post-rescue data so Step 6 exports the correct (rescued) crosswalk
+tempfile post_rescue
+save `post_rescue'
+
 
 ********************************************************************************
 **# STEP 6: Diagnostics + Save CSV
@@ -934,16 +938,15 @@ tab match_method
 
 * -- Balanced panel check -----------------------------------------------------
 * Berapa id_parent_2003 yang muncul di semua 8 wave?
-bysort id_parent_2003: gen n_waves = _N
-bysort id_parent_2003 (year_podes): gen _first = (_n == 1)
 
-* Load ukuran base 2003
+* Get base 2003 size from self-mapping tempfile
 use `xw_2003', clear
 count
 local base_2003 = r(N)
 di "  Base 2003 (podes2003_iddesa_gab): `base_2003' desa"
 
-use `all_xw_pre5b', clear
+* Use post-rescue data (NOT all_xw_pre5b) for diagnostics and export
+use `post_rescue', clear
 bysort id_parent_2003: gen n_waves = _N
 bysort id_parent_2003 (year_podes): gen _first = (_n == 1)
 count if n_waves == 8 & _first
