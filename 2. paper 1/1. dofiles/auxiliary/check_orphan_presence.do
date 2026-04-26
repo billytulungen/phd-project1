@@ -1,12 +1,6 @@
 ********************************************************************************
 * check_orphan_presence.do
-* Untuk 8,979 "orphaned" 2003 parents (hadir di 2003, tidak terdeteksi di
-* wave mana pun sesudahnya): apakah mereka sebenarnya ADA di data PODES?
-*
-* Tiga skenario:
-*   A. ID 2003-nya muncul langsung di iddesa_gab wave lain (stable, missed)
-*   B. Ada desa di wave lain dengan kecamatan yang sama (child pemekaran)
-*   C. Genuinely absent — tidak ada jejak sama sekali
+* Untuk 8,979 "orphaned" 2003 parents: apakah sebenarnya ada di data PODES?
 ********************************************************************************
 version 19
 set more off
@@ -16,190 +10,141 @@ log using "2. log/check_orphan_presence.log", replace text
 
 local PDS "00. rawdata/PODES"
 
-di _dup(70) "="
-di "ORPHAN 2003 PARENT PRESENCE CHECK"
-di _dup(70) "="
-
-* ---- Load crosswalk, build flag per parent ----
+* ---- Build orphan list ----
 import delimited "3. temp/chain_crosswalk_to_2003.csv", clear varnames(1) ///
     stringcols(1 2 4)
 destring year_podes, replace force
-
 foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     gen byte has_`yr' = (year_podes == `yr')
 }
-collapse (max) has_2003 has_2005 has_2008 has_2011 has_2014 has_2018 has_2021 has_2024, ///
-    by(id_parent_2003)
-
-gen byte n_waves_present = has_2003 + has_2005 + has_2008 + has_2011 ///
-                         + has_2014 + has_2018 + has_2021 + has_2024
-
-* Restrict: orphaned parents — ada di 2003, tidak ada di wave lain mana pun
-keep if has_2003 == 1 & n_waves_present == 1
+collapse (max) has_2003 has_2005 has_2008 has_2011 has_2014 ///
+               has_2018 has_2021 has_2024, by(id_parent_2003)
+gen byte n_waves_present = has_2003+has_2005+has_2008+has_2011 ///
+                          +has_2014+has_2018+has_2021+has_2024
+keep if has_2003==1 & n_waves_present==1
 qui count
 local n_orphan = r(N)
 di "Orphaned 2003 parents (only wave 2003): " `n_orphan'
-
-* Extract kec-level code (first 7 digits) for geographic matching
 gen kec_code = substr(id_parent_2003, 1, 7)
-gen kab_code = substr(id_parent_2003, 1, 4)
-
-keep id_parent_2003 kec_code kab_code
+keep id_parent_2003 kec_code
 tempfile orphans
 save `orphans'
 
+* ---- Helper: standardize iddesa_gab ----
+cap program drop stdid
+program stdid
+    cap rename iddesa_gab wave_id
+    cap tostring wave_id, replace force
+    replace wave_id = string(real(wave_id), "%010.0f") ///
+        if !mi(real(wave_id)) & strlen(wave_id) < 10
+    keep if strlen(wave_id)==10 & substr(wave_id,8,3)!="000"
+    keep if !mi(wave_id) & wave_id!=""
+    bysort wave_id: keep if _n==1
+end
+
+
+* ===========================================================================
+* SCENARIO A: ID muncul langsung di iddesa_gab wave lain
+* ===========================================================================
 di _newline _dup(70) "-"
-di "SCENARIO A: ID muncul langsung di raw iddesa_gab wave lain"
-di "(direct stable match yang terlewat)"
+di "SCENARIO A: Exact ID match di raw iddesa_gab (desa stabil, terlewat crosswalk)"
 di _dup(70) "-"
 
 foreach yr in 2005 2008 2011 2014 2018 2021 2024 {
-
-    local pds_file "`PDS'/PODES `yr'/podes`yr'_iddesa_gab.csv"
-    capture confirm file "`pds_file'"
-    if _rc { di "  Wave `yr': file not found — skip"; continue }
-
-    import delimited "`pds_file'", clear varnames(1) stringcols(_all)
-    cap rename iddesa_gab wave_id
-    capture confirm variable wave_id
-    if _rc {
-        foreach v of varlist * {
-            local vl = lower("`v'")
-            if strpos("`vl'", "iddesa") | strpos("`vl'", "id_desa") {
-                rename `v' wave_id
-                continue, break
-            }
-        }
-    }
-    cap tostring wave_id, replace force
-    replace wave_id = string(real(wave_id), "%010.0f") ///
-        if !mi(real(wave_id)) & strlen(wave_id) < 10
-    keep if strlen(wave_id) == 10 & substr(wave_id, 8, 3) != "000"
-    keep if !mi(wave_id) & wave_id != ""
-    bysort wave_id: keep if _n == 1
-
-    * Check: orphan ID appears directly in this wave
+    import delimited "`PDS'/PODES `yr'/podes`yr'_iddesa_gab.csv", ///
+        clear varnames(1) stringcols(_all)
+    stdid
     rename wave_id id_parent_2003
     merge m:1 id_parent_2003 using `orphans', keep(3) nogen
     qui count
-    local n_direct = r(N)
-    local pct = `n_direct' / `n_orphan' * 100
-    di "  Wave `yr': " `n_direct' " orphans found by exact ID (" %5.1f `pct' "%)"
+    local nd = r(N)
+    di "  Wave `yr': " `nd' " orphans found exact (" %5.1f `nd'/`n_orphan'*100 "%)"
 }
 
-di _newline _dup(70) "-"
-di "SCENARIO B: Desa di wave lain punya kecamatan yang sama"
-di "(kemungkinan anak pemekaran — kec_code 7-digit match)"
-di _dup(70) "-"
-di "  (di antara 4,234 PODES 2005 yang tidak ter-match crosswalk)"
 
-* Get unmatched 2005 villages (not in crosswalk)
+* ===========================================================================
+* SCENARIO B: Unmatched 2005 desa di kecamatan yang sama (pemekaran children)
+* ===========================================================================
+di _newline _dup(70) "-"
+di "SCENARIO B: Unmatched 2005 desa punya kecamatan sama dengan orphan 2003"
+di "(→ kemungkinan anak pemekaran yang link-nya hilang di crosswalk)"
+di _dup(70) "-"
+
+* List of 2005 wave_ids already in crosswalk
 import delimited "3. temp/chain_crosswalk_to_2003.csv", clear varnames(1) ///
     stringcols(1 2 4)
 destring year_podes, replace force
-keep if year_podes == 2005
-keep wave_id
-rename wave_id id_raw_str
-tempfile cw_2005_matched
-save `cw_2005_matched'
+keep if year_podes==2005
+rename wave_id matched_2005
+keep matched_2005
+tempfile cw2005
+save `cw2005'
 
-local pds_file "`PDS'/PODES 2005/podes2005_iddesa_gab.csv"
-import delimited "`pds_file'", clear varnames(1) stringcols(_all)
-cap rename iddesa_gab wave_id
-cap tostring wave_id, replace force
-replace wave_id = string(real(wave_id), "%010.0f") ///
-    if !mi(real(wave_id)) & strlen(wave_id) < 10
-keep if strlen(wave_id) == 10 & substr(wave_id, 8, 3) != "000"
-keep if !mi(wave_id) & wave_id != ""
-bysort wave_id: keep if _n == 1
-rename wave_id id_raw_str
-merge m:1 id_raw_str using `cw_2005_matched', keep(1) nogen  // keep UNmatched only
+* Load 2005 raw, find unmatched
+import delimited "`PDS'/PODES 2005/podes2005_iddesa_gab.csv", ///
+    clear varnames(1) stringcols(_all)
+stdid
+rename wave_id matched_2005
+merge m:1 matched_2005 using `cw2005', keep(1) nogen
 qui count
-local n_unm2005 = r(N)
-di "  Unmatched PODES 2005 villages: " `n_unm2005'
+local n_unm05 = r(N)
+di "  Unmatched PODES 2005 villages: " `n_unm05'
+rename matched_2005 wave_id
+gen kec_code = substr(wave_id, 1, 7)
+keep kec_code wave_id
+tempfile unm2005
+save `unm2005'
 
-gen kec_code = substr(id_raw_str, 1, 7)
-keep kec_code id_raw_str
-tempfile unmatched_2005
-save `unmatched_2005'
-
-* For each orphan kec_code: how many unmatched 2005 desa are in same kecamatan?
+* Match orphan kec_code to unmatched 2005 kec_code
 use `orphans', clear
-merge m:m kec_code using `unmatched_2005', keep(3) nogen
-qui count if !mi(id_parent_2003)
-local n_kec_match = r(N)   // unmatched 2005 desa in orphan kecamatans
+merge m:1 kec_code using `unm2005', keep(3) nogen
+bysort id_parent_2003: gen _f = (_n==1)
+qui count if _f
+local n_with_child = r(N)
+qui count
+local n_unm_in_kec = r(N)
+drop _f
+di "  Orphans with ≥1 unmatched 2005 desa in same kec: " ///
+    `n_with_child' " (" %5.1f `n_with_child'/`n_orphan'*100 "%)"
+di "  Total unmatched 2005 desa in orphan kecamatans: " `n_unm_in_kec'
+di "  → ini kemungkinan anak pemekaran yang crosswalk tidak bisa trace"
 
-* How many orphan kecamatans have at least one unmatched 2005 desa?
-bysort kec_code: gen _first = (_n == 1)
-qui count if _first
-local n_kec_with = r(N)
-drop _first
 
-di "  Orphan kec_codes that have ≥1 unmatched 2005 desa: " `n_kec_with' ///
-   " (of " `n_orphan' " orphan kec-areas)"
-di "  Unmatched 2005 desa in orphan kecamatans: " `n_kec_match'
-
-* Estimate: orphan parents with a plausible 2005 child
-use `orphans', clear
-merge m:1 kec_code using `unmatched_2005', keep(3) nogen
-bysort id_parent_2003: gen _first = (_n == 1)
-qui count if _first
-local n_orphan_with_child = r(N)
-local pct_with = `n_orphan_with_child' / `n_orphan' * 100
-di "  Orphan 2003 parents with a plausible 2005 child (same kec): " ///
-   `n_orphan_with_child' " (" %5.1f `pct_with' "% of orphans)"
-
+* ===========================================================================
+* SCENARIO C: Kecamatan muncul lagi di wave 2008-2024
+* ===========================================================================
 di _newline _dup(70) "-"
-di "SCENARIO C: Orphans that reappear in later waves via kec match"
-di "(present in 2008/2011/... iddesa_gab at same kecamatan — pemekaran delayed)"
+di "SCENARIO C: Kecamatan orphan muncul di wave 2008-2024 (reappear as split)"
 di _dup(70) "-"
 
 foreach yr in 2008 2011 2014 2018 2021 2024 {
-
-    local pds_file "`PDS'/PODES `yr'/podes`yr'_iddesa_gab.csv"
-    capture confirm file "`pds_file'"
-    if _rc { di "  Wave `yr': file not found — skip"; continue }
-
-    import delimited "`pds_file'", clear varnames(1) stringcols(_all)
-    cap rename iddesa_gab wave_id
-    capture confirm variable wave_id
-    if _rc {
-        foreach v of varlist * {
-            local vl = lower("`v'")
-            if strpos("`vl'", "iddesa") | strpos("`vl'", "id_desa") {
-                rename `v' wave_id
-                continue, break
-            }
-        }
-    }
-    cap tostring wave_id, replace force
-    replace wave_id = string(real(wave_id), "%010.0f") ///
-        if !mi(real(wave_id)) & strlen(wave_id) < 10
-    keep if strlen(wave_id) == 10 & substr(wave_id, 8, 3) != "000"
-    keep if !mi(wave_id) & wave_id != ""
+    import delimited "`PDS'/PODES `yr'/podes`yr'_iddesa_gab.csv", ///
+        clear varnames(1) stringcols(_all)
+    stdid
     gen kec_code = substr(wave_id, 1, 7)
-    bysort kec_code: keep if _n == 1   // one per kec, just for kec presence check
     keep kec_code
-    tempfile kec_`yr'
-    save `kec_`yr''
+    bysort kec_code: keep if _n==1
+    tempfile kec`yr'
+    save `kec`yr''
 
     use `orphans', clear
-    merge m:1 kec_code using `kec_`yr'', keep(3) nogen
+    merge m:1 kec_code using `kec`yr'', keep(3) nogen
     qui count
-    local n_kec_hit = r(N)
-    local pct = `n_kec_hit' / `n_orphan' * 100
-    di "  Wave `yr': " `n_kec_hit' " orphan parents have ≥1 desa in same kecamatan (" %5.1f `pct' "%)"
+    local nh = r(N)
+    di "  Wave `yr': " `nh' " orphan kecs reappear (" %5.1f `nh'/`n_orphan'*100 "%)"
 }
 
+
+* ===========================================================================
+* SUMMARY
+* ===========================================================================
 di _newline _dup(70) "="
-di "SUMMARY"
-di _dup(70) "="
-di "Total orphaned 2003 parents: " `n_orphan'
-di ""
-di "These villages are very likely present in later PODES waves — just under"
-di "different IDs (pemekaran) that the current crosswalk cannot trace back."
-di "The kecamatan-level presence check above shows how many have geographic"
-di "neighbors in later waves that are plausibly their split children."
+di "INTERPRETASI:"
+di "  Jika Scenario A tinggi → direct_stable gap (fixable — tambah ke crosswalk)"
+di "  Jika Scenario B tinggi → anak pemekaran ADA tapi link crosswalk hilang"
+di "     → improve: name-based fuzzy match atau kec-level assignment"
+di "  Jika Scenario C tinggi → desa muncul lagi di wave berikut (bukan hilang)"
+di "  Jika semua rendah → genuinely merged/removed dari PODES survey"
 di _dup(70) "="
 
 log close
