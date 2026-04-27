@@ -896,38 +896,70 @@ duplicates drop wave_id year_podes, force
 
 
 ********************************************************************************
-**# STEP 5c: Apply ID2002-rescue remap — REVERSE: remap 2003 orphan → ghost parent
-* Safer approach: only touch year_podes==2003 entries.
-* Problem:  orphan entries have id_parent_2003=ID2002 (2003 only);
-*           ghost entries have id_parent_2003=ID2003 (2005-2024 only).
-* Original approach (remap ghost 2005+ → ID2002): was too broad — disrupted
-*   already-balanced parents whose id_parent_2003=ID2003 was legitimate.
-* Fixed approach: remap ONLY year_podes==2003 entries from ID2002 → ID2003.
-*   2005+ entries unchanged → cannot break any existing balanced parent.
-*   Result: ID2003 gains the 2003 wave; ID2002 orphan disappears → balanced.
+**# STEP 5c: Targeted rescue — confirmed orphan 2003 entries only
+* Both forward (remap all ghost 2005+) and reverse (remap all 2003 orphans)
+* approaches disrupted already-balanced parents. The fix: derive true orphans
+* and true ghosts DIRECTLY from the assembled crosswalk, then only rescue
+* confirmed pairs where: (a) the 2003 parent is TRULY 2003-only (n_waves==1),
+* and (b) the linked ghost parent is TRULY absent from 2003.
+* Only the 2003 entry gets remapped → 2005+ entries stay untouched.
 ********************************************************************************
 
 di ""
-di "STEP 5c: Applying rescue remap (reverse: 2003 orphan entries only)..."
+di "STEP 5c: Computing targeted rescue from assembled crosswalk..."
 
-* Build reverse rescue map: ID2002 (rescue_parent) → ID2003 (id_parent_2003)
+* A: True orphans = id_parent_2003 with ONLY year_podes==2003 (n_waves==1)
+bysort id_parent_2003 (year_podes): gen int _nw  = _N
+bysort id_parent_2003 (year_podes): gen int _yr1 = year_podes[1]
+
 preserve
-    use `rescue_map', clear
-    rename id_parent_2003 id2003_target  // ghost = correct unified parent
-    rename rescue_parent   id_parent_2003 // ID2002 = current orphan id in 2003 entries
-    bysort id_parent_2003: keep if _n==1  // one target per orphan
-    tempfile reverse_rescue
-    save `reverse_rescue'
+    keep if _yr1 == 2003 & _nw == 1
+    keep id_parent_2003
+    duplicates drop id_parent_2003, force
+    rename id_parent_2003 rescue_parent      // orphan ID (ID2002)
+    tempfile true_orphans
+    save `true_orphans'
+    qui count
+    di "  True orphans (2003-only parents): " r(N)
 restore
 
-* Apply ONLY to year_podes==2003 entries
-merge m:1 id_parent_2003 using `reverse_rescue', ///
+* B: True ghosts = id_parent_2003 with NO year_podes==2003 entry at all
+preserve
+    keep if _yr1 > 2003
+    keep id_parent_2003
+    duplicates drop id_parent_2003, force
+    rename id_parent_2003 ghost_check       // ghost ID (ID2003)
+    tempfile true_ghosts
+    save `true_ghosts'
+    qui count
+    di "  True ghosts (no 2003 entry): " r(N)
+restore
+
+drop _nw _yr1
+
+* C: Filter DBF rescue_map to confirmed orphan→ghost pairs
+preserve
+    use `rescue_map', clear               // rescue_parent=ID2002, id_parent_2003=ID2003
+    merge m:1 rescue_parent using `true_orphans', keep(3) nogen   // orphan must be true orphan
+    rename id_parent_2003 ghost_check
+    merge m:1 ghost_check using `true_ghosts', keep(3) nogen      // ghost must be true ghost
+    rename ghost_check    id2003_target   // confirmed ghost = new unified parent
+    rename rescue_parent  id_parent_2003  // orphan ID = current id in 2003 crosswalk entries
+    bysort id_parent_2003: keep if _n==1
+    tempfile targeted_rescue
+    save `targeted_rescue'
+    qui count
+    di "  Targeted rescue pairs (confirmed orphan→ghost): " r(N)
+restore
+
+* D: Remap ONLY year_podes==2003 entries that are true orphans
+merge m:1 id_parent_2003 using `targeted_rescue', ///
     keepusing(id2003_target) keep(1 3) nogen
 qui count if !mi(id2003_target) & year_podes == 2003
 di "  2003 orphan entries remapped to ghost parent: " r(N)
 replace id_parent_2003 = id2003_target if !mi(id2003_target) & year_podes == 2003
 drop id2003_target
-* Re-deduplicate: some wave_ids may now overlap under same parent
+* Re-deduplicate: ghost now gains a 2003 wave entry (from remapped orphan)
 bysort wave_id year_podes (id_parent_2003): keep if _n==1
 di "  Total crosswalk rows after rescue: " _N
 
