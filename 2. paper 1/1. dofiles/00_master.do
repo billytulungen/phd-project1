@@ -9,21 +9,22 @@ capture log close
 * Purpose : Executes the full replication pipeline from raw data to final analysis
 *
 * Pipeline order:
-*   [0]  fetch_usgs_catalog.py       → usgs_earthquakes_indonesia.csv
-*   [1]  download_shakemap.py        → mmi_mean.flt per earthquake event
-*   [2]  build_chain_crosswalk.py    → chain_crosswalk_to_2003.csv
-*   [3]  clean_podes_0024.do         → podes_panel_harmonized.dta
-*   [4]  build_peta_2003.py          → peta_desa_2003.gpkg
-*   [5]  04a_mmi_spatial_join.py     → mmi_annual_raster_only.csv
-*   [6]  04b_krb_spatial_join.py     → krb_desa_raw.csv
-*   [6b] convert KRB zones (Stata)   → krb_flag_b{year}.csv
-*   [7]  04_mmi_merge.do             → podes_mmi_b{year}.dta
-*   [8]  06_analysis_main.do         → tab_main.tex, tab_descriptive.tex, draft_main.docx
-*   [9]  07_analysis_staggered.do    → tab_dcdh_results.xlsx, tab_estimator_comparison.tex
-*   [10] 08_robustness_placebo.do    → tab_fe_robustness.tex
-*   [11] 08_robustness_honestdid.do  → fig_honestdid_*.pdf
-*   [12] 08_robustness_acled.do      → tab_acled_robustness.tex
-*   [13] 10_figures_eventstudy.do    → fig_eventstudy.pdf
+*   [0]   fetch_usgs_catalog.py       → usgs_earthquakes_indonesia.csv
+*   [1]   download_shakemap.py        → mmi_mean.flt + pga_mean.flt per event
+*   [2]   build_chain_crosswalk.do    → chain_crosswalk_to_2003.csv  (Stata, not Python)
+*   [3]   clean_podes_0024.do         → podes_panel_harmonized.dta
+*   [4]   build_peta_2003.py          → peta_desa_2003.gpkg
+*   [5]   04a_mmi_spatial_join.py     → mmi_annual_raster_only.csv
+*   [5b]  04a_pga_spatial_join.py     → pga_annual_raster_only.csv
+*   [6]   04b_krb_spatial_join.py     → krb_desa_raw.csv
+*   [6b]  convert KRB zones (Stata)   → krb_flag_b{year}.csv
+*   [7]   04_mmi_merge.do             → podes_mmi_b{year}.dta (MMI + PGA lags)
+*   [8]   06_analysis_main.do         → tab_main.tex, tab_descriptive.tex, draft_main.docx
+*   [9]   07_analysis_staggered.do    → tab_dcdh_results.xlsx, tab_estimator_comparison.tex
+*   [10]  08_robustness_placebo.do    → tab_fe_robustness.tex
+*   [11]  08_robustness_honestdid.do  → fig_honestdid_*.pdf
+*   [12]  08_robustness_acled.do      → tab_acled_robustness.tex
+*   [13]  10_figures_eventstudy.do    → fig_eventstudy.pdf
 *
 * Usage:
 *   cd "/Users/billytulungen/PhD Project/2. paper 1"
@@ -36,6 +37,9 @@ capture log close
 * ── Root directory ────────────────────────────────────────────────────────────
 local root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`root'"
+
+* ── Python interpreter (gis-env — required for all spatial scripts) ───────────
+local GIS_PYTHON "/Users/billytulungen/gis-env/bin/python3"
 
 * ── Log ───────────────────────────────────────────────────────────────────────
 capture mkdir "2. log"
@@ -52,21 +56,22 @@ di as text _dup(70) "="
 * SKIP FLAGS — set to 1 to skip steps whose outputs already exist
 * ==============================================================================
 
-local skip_0  = 1   // [0]  fetch USGS earthquake catalog
-local skip_1  = 1   // [1]  download ShakeMap rasters
-local skip_2  = 0   // [2]  build village chain crosswalk
-local skip_3  = 0   // [3]  clean and harmonize PODES waves
-local skip_4  = 0   // [4]  build 2003 village boundary file
-local skip_5  = 0   // [5]  spatial join: MMI raster × village polygons
-local skip_6  = 0   // [6]  spatial join: KRB seismic zones × villages (Python)
-local skip_6b = 0   // [6b] convert krb_desa_raw.csv → krb_flag_b{year}.csv (Stata)
-local skip_7  = 0   // [7]  merge MMI treatment into PODES panel; construct lags
-local skip_8  = 0   // [8]  main TWFE analysis (LPM)
-local skip_9  = 0   // [9]  staggered DiD — dCdH main estimator
-local skip_10 = 0   // [10] robustness: TWFE variants + Province×Wave FE + event study
-local skip_11 = 0   // [11] robustness: HonestDiD sensitivity (Rambachan & Roth 2023)
-local skip_12 = 0   // [12] robustness: ACLED alternative conflict outcome
-local skip_13 = 0   // [13] figures: 4-panel event study
+local skip_0  = 1   // [0]   fetch USGS earthquake catalog
+local skip_1  = 1   // [1]   download ShakeMap rasters
+local skip_2  = 0   // [2]   build village chain crosswalk (Stata do-file)
+local skip_3  = 0   // [3]   clean and harmonize PODES waves
+local skip_4  = 0   // [4]   build 2003 village boundary file
+local skip_5  = 0   // [5]   spatial join: MMI raster × village polygons
+local skip_5b = 0   // [5b]  spatial join: PGA raster × village polygons
+local skip_6  = 0   // [6]   spatial join: KRB seismic zones × villages (Python)
+local skip_6b = 0   // [6b]  convert krb_desa_raw.csv → krb_flag_b{year}.csv (Stata)
+local skip_7  = 0   // [7]   merge MMI+PGA treatment into PODES panel; construct lags
+local skip_8  = 0   // [8]   main TWFE analysis (LPM)
+local skip_9  = 0   // [9]   staggered DiD — dCdH main estimator
+local skip_10 = 0   // [10]  robustness: TWFE variants + Province×Wave FE + event study
+local skip_11 = 0   // [11]  robustness: HonestDiD sensitivity (Rambachan & Roth 2023)
+local skip_12 = 0   // [12]  robustness: ACLED alternative conflict outcome
+local skip_13 = 0   // [13]  figures: 4-panel event study
 
 * KRB seismic hazard threshold: in_sample = 1 if kelas_num >= KRB_MIN_KELAS
 * Classification: 1 = Very Low, 2 = Low, 3 = Moderate, 4 = High (PVMBG 2010)
@@ -94,7 +99,7 @@ else {
     }
     else {
         di as text "  Running fetch_usgs_catalog.py ..."
-        shell python3 "00. rawdata/Earthquake/fetch_usgs_catalog.py"
+        shell "`GIS_PYTHON'" "00. rawdata/Earthquake/fetch_usgs_catalog.py"
 
         capture confirm file "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv"
         if _rc != 0 {
@@ -109,6 +114,7 @@ else {
 * ==============================================================================
 * [1] Download ShakeMap rasters from USGS
 *     Output: .../gempa bumi exposure/{decade}/{year}/{event_id}/mmi_mean.flt
+*             .../gempa bumi exposure/{decade}/{year}/{event_id}/pga_mean.flt
 *     Runtime: several hours (parallel downloads; can be interrupted and resumed)
 * ==============================================================================
 
@@ -122,7 +128,7 @@ if `skip_1' {
 else {
     di as text "  Running download_shakemap.py ..."
     di as text "  (Events with an existing mmi_mean.flt are skipped automatically.)"
-    shell python3 "00. rawdata/Earthquake/download_shakemap.py"
+    shell "`GIS_PYTHON'" "00. rawdata/Earthquake/download_shakemap.py"
     di as text "  [1] DONE — see 2. log/ for detailed coverage report"
 }
 
@@ -130,6 +136,10 @@ else {
 * ==============================================================================
 * [2] Build village chain crosswalk: any wave → id_parent_2003
 *     Output: 3. temp/chain_crosswalk_to_2003.csv
+*
+*     NOTE: This is a STATA DO-FILE (build_chain_crosswalk.do), not Python.
+*     Includes Step 1b rescue map (ID2002/ID2003 remap for PODES 2003 field year
+*     2002) and Step 5c global remap — these fixes bring panel balance to 94.1%.
 * ==============================================================================
 
 di as text _newline(2) _dup(70) "-"
@@ -145,8 +155,8 @@ else {
         di as text "  chain_crosswalk_to_2003.csv already exists — skipping."
     }
     else {
-        di as text "  Running build_chain_crosswalk.py ..."
-        shell python3 "1. dofiles/auxiliary/build_chain_crosswalk.py"
+        di as text "  Running build_chain_crosswalk.do ..."
+        do "1. dofiles/auxiliary/build_chain_crosswalk.do"
 
         capture confirm file "3. temp/chain_crosswalk_to_2003.csv"
         if _rc != 0 {
@@ -223,7 +233,7 @@ else {
     }
     else {
         di as text "  Running build_peta_2003.py ..."
-        shell python3 "1. dofiles/auxiliary/build_peta_2003.py"
+        shell "`GIS_PYTHON'" "1. dofiles/auxiliary/build_peta_2003.py"
 
         capture confirm file "3. temp/peta_desa_2003.gpkg"
         if _rc != 0 {
@@ -265,7 +275,7 @@ else {
     }
     else {
         di as text "  Running 04a_mmi_spatial_join.py ..."
-        shell python3 "1. dofiles/gis/04a_mmi_spatial_join.py"
+        shell "`GIS_PYTHON'" "1. dofiles/gis/04a_mmi_spatial_join.py"
 
         capture confirm file "4. cleandata/mmi_annual_raster_only.csv"
         if _rc != 0 {
@@ -273,6 +283,53 @@ else {
             exit 1
         }
         di as text "  [5] DONE"
+    }
+}
+
+
+* ==============================================================================
+* [5b] Spatial join: ShakeMap PGA rasters × village polygons → annual village-level PGA
+*      Requires: peta_desa_2003.gpkg [4] + usgs_earthquakes_indonesia.csv [0] + rasters [1]
+*      Output: 4. cleandata/pga_annual_raster_only.csv
+*      Runtime: ~4 min (centroid sampling, faster than MMI polygon overlay)
+*
+*      Conversion: Wald et al. (1999) — PGA (%g) → MMI
+*        pga_mmi_wald = 3.66 × log10(pga_mean × 9.80665) − 1.66
+*      ShakeMap v3 (pre-2019): pga_mean.flt in %g (positive)
+*      ShakeMap v4 (2019+):    pga_mean.flt in ln(%g) (negative) → script applies exp()
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[5b] SPATIAL JOIN: PGA RASTER × VILLAGE POLYGONS"
+di as text _dup(70) "-"
+
+foreach dep5b in "3. temp/peta_desa_2003.gpkg" ///
+                 "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv" {
+    capture confirm file "`dep5b'"
+    if _rc != 0 {
+        di as error "ERROR [5b]: required input not found — `dep5b'"
+        exit 1
+    }
+}
+
+if `skip_5b' {
+    di as text "  SKIPPED (skip_5b=1)"
+}
+else {
+    capture confirm file "4. cleandata/pga_annual_raster_only.csv"
+    if _rc == 0 {
+        di as text "  pga_annual_raster_only.csv already exists — skipping."
+    }
+    else {
+        di as text "  Running 04a_pga_spatial_join.py ..."
+        shell "`GIS_PYTHON'" "1. dofiles/gis/04a_pga_spatial_join.py"
+
+        capture confirm file "4. cleandata/pga_annual_raster_only.csv"
+        if _rc != 0 {
+            di as error "ERROR [5b]: pga_annual_raster_only.csv not found after spatial join."
+            exit 1
+        }
+        di as text "  [5b] DONE"
     }
 }
 
@@ -307,7 +364,7 @@ else {
     }
     else {
         di as text "  Running 04b_krb_spatial_join.py ..."
-        shell python3 "1. dofiles/gis/04b_krb_spatial_join.py"
+        shell "`GIS_PYTHON'" "1. dofiles/gis/04b_krb_spatial_join.py"
 
         capture confirm file "4. cleandata/krb_desa_raw.csv"
         if _rc != 0 {
@@ -387,14 +444,18 @@ else {
 
 
 * ==============================================================================
-* [7] Merge MMI treatment into PODES panel; construct L1/L2/L3 treatment lags
-*     Requires: podes_panel_harmonized.dta [3] + mmi_annual_raster_only.csv [5]
-*               + krb_flag_b{year}.csv [6b]
+* [7] Merge MMI + PGA treatment into PODES panel; construct L1/L2/L3 lags
+*     Requires: podes_panel_harmonized.dta [3]
+*               mmi_annual_raster_only.csv [5]
+*               pga_annual_raster_only.csv [5b]
+*               krb_flag_b{year}.csv [6b]
 *     Output: 4. cleandata/podes_mmi_b{year}.dta (one file per baseline year)
+*             Variables: L1/L2/L3_mmi_mean, L1/L2/L3_D_mmi6,
+*                        L1/L2/L3_pga_mean, L1/L2/L3_pga_mmi_wald, L1/L2/L3_D_pga_mmi6
 * ==============================================================================
 
 di as text _newline(2) _dup(70) "-"
-di as text "[7] MERGE MMI INTO PODES PANEL + CONSTRUCT TREATMENT LAGS"
+di as text "[7] MERGE MMI + PGA INTO PODES PANEL + CONSTRUCT TREATMENT LAGS"
 di as text _dup(70) "-"
 
 foreach dep7 in "4. cleandata/podes_panel_harmonized.dta" ///
@@ -406,6 +467,14 @@ foreach dep7 in "4. cleandata/podes_panel_harmonized.dta" ///
     }
 }
 
+* PGA file is strongly recommended — warn but continue if absent
+capture confirm file "4. cleandata/pga_annual_raster_only.csv"
+if _rc != 0 {
+    di as text "  WARNING [7]: pga_annual_raster_only.csv not found."
+    di as text "  PGA variables (L1/L2/L3_pga_*) will be missing from output."
+    di as text "  Run step [5b] to generate PGA data."
+}
+
 * KRB flag files are optional — step [7] runs but in_sample will be missing
 local krb_warn = 0
 foreach y in 2003 2005 2008 2011 {
@@ -413,7 +482,7 @@ foreach y in 2003 2005 2008 2011 {
     if _rc != 0 local krb_warn = 1
 }
 if `krb_warn' {
-    di as text "  WARNING: One or more krb_flag_b{year}.csv files not found."
+    di as text "  WARNING [7]: One or more krb_flag_b{year}.csv files not found."
     di as text "  in_sample will be missing until steps [6] and [6b] are complete."
     di as text "  Regression results cannot be interpreted as final estimates."
 }
@@ -670,6 +739,12 @@ di as text "  4. cleandata/podes_mmi_b2003.dta  (baseline 2003 — primary panel
 di as text "  4. cleandata/podes_mmi_b2005.dta"
 di as text "  4. cleandata/podes_mmi_b2008.dta"
 di as text "  4. cleandata/podes_mmi_b2011.dta"
+di as text "  (each contains MMI + PGA treatment lags L1/L2/L3)"
+di as text ""
+di as text "Key intermediate files:"
+di as text "  4. cleandata/mmi_annual_raster_only.csv   [5]  ShakeMap MMI, 902,722 rows"
+di as text "  4. cleandata/pga_annual_raster_only.csv   [5b] ShakeMap PGA (Wald 1999), 902,722 rows"
+di as text "  3. temp/chain_crosswalk_to_2003.csv       [2]  94.1% panel balance"
 di as text ""
 di as text "Output tables:"
 di as text "  5. output/tables/tab_main.tex                  [8] TWFE main results"
@@ -687,7 +762,14 @@ di as text "Advisor draft:"
 di as text "  5. output/drafts/draft_main.docx"
 di as text ""
 di as text "Pipeline summary:"
-di as text "  [0]–[7]  Data pipeline: raw inputs → podes_mmi_b{year}.dta"
+di as text "  [0]–[1]  Raw inputs: USGS catalog + ShakeMap rasters (mmi_mean + pga_mean)"
+di as text "  [2]      Village crosswalk: any wave → id_parent_2003 (94.1% balanced)"
+di as text "  [3]      PODES cleaning: 8 waves harmonised → podes_panel_harmonized.dta"
+di as text "  [4]      GIS: 2003 village boundary file"
+di as text "  [5]      GIS: MMI spatial join → mmi_annual_raster_only.csv"
+di as text "  [5b]     GIS: PGA spatial join → pga_annual_raster_only.csv (Wald 1999)"
+di as text "  [6]–[6b] GIS: KRB seismic hazard zones → in_sample flag"
+di as text "  [7]      Panel merge: PODES + MMI + PGA + KRB → podes_mmi_b{year}.dta"
 di as text "  [8]      Main TWFE regressions (LPM, continuous and dummy treatment)"
 di as text "  [9]      Staggered DiD: dCdH (main estimator), CSDID, and TWFE comparison"
 di as text "  [10]     Robustness: Province×Wave FE, triple DiD, event study specifications"
