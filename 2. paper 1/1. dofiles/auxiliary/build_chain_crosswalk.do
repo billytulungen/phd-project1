@@ -896,24 +896,38 @@ duplicates drop wave_id year_podes, force
 
 
 ********************************************************************************
-**# STEP 5c: Apply ID2002-rescue remap (ghost → orphan id_parent_2003)
-* Applies the rescue_map built in Step 1b globally across all years.
-* Ghost parents (ID2003 code, present 2005-2024 only) are remapped to their
-* corresponding orphan parents (ID2002 code, present 2003 only).
-* Result: orphan gains all years from ghost → becomes balanced.
+**# STEP 5c: Apply ID2002-rescue remap — REVERSE: remap 2003 orphan → ghost parent
+* Safer approach: only touch year_podes==2003 entries.
+* Problem:  orphan entries have id_parent_2003=ID2002 (2003 only);
+*           ghost entries have id_parent_2003=ID2003 (2005-2024 only).
+* Original approach (remap ghost 2005+ → ID2002): was too broad — disrupted
+*   already-balanced parents whose id_parent_2003=ID2003 was legitimate.
+* Fixed approach: remap ONLY year_podes==2003 entries from ID2002 → ID2003.
+*   2005+ entries unchanged → cannot break any existing balanced parent.
+*   Result: ID2003 gains the 2003 wave; ID2002 orphan disappears → balanced.
 ********************************************************************************
 
 di ""
-di "STEP 5c: Applying rescue remap across all years..."
-merge m:1 id_parent_2003 using `rescue_map', keepusing(rescue_parent) keep(1 3) nogen
-* Guard: never remap year_podes==2003 entries (self_2003 / direct_stable anchors)
-* Some orphan IDs appear as ghost_ids in other DBF rows → would corrupt baseline.
-replace rescue_parent = "" if year_podes == 2003
-qui count if !mi(rescue_parent)
-di "  Crosswalk entries remapped to correct parent: " r(N)
-replace id_parent_2003 = rescue_parent if !mi(rescue_parent)
-drop rescue_parent
-* Re-deduplicate: ghost and orphan entries may now share wave_id×year after remap
+di "STEP 5c: Applying rescue remap (reverse: 2003 orphan entries only)..."
+
+* Build reverse rescue map: ID2002 (rescue_parent) → ID2003 (id_parent_2003)
+preserve
+    use `rescue_map', clear
+    rename id_parent_2003 id2003_target  // ghost = correct unified parent
+    rename rescue_parent   id_parent_2003 // ID2002 = current orphan id in 2003 entries
+    bysort id_parent_2003: keep if _n==1  // one target per orphan
+    tempfile reverse_rescue
+    save `reverse_rescue'
+restore
+
+* Apply ONLY to year_podes==2003 entries
+merge m:1 id_parent_2003 using `reverse_rescue', ///
+    keepusing(id2003_target) keep(1 3) nogen
+qui count if !mi(id2003_target) & year_podes == 2003
+di "  2003 orphan entries remapped to ghost parent: " r(N)
+replace id_parent_2003 = id2003_target if !mi(id2003_target) & year_podes == 2003
+drop id2003_target
+* Re-deduplicate: some wave_ids may now overlap under same parent
 bysort wave_id year_podes (id_parent_2003): keep if _n==1
 di "  Total crosswalk rows after rescue: " _N
 
