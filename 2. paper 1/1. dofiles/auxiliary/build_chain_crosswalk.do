@@ -894,6 +894,29 @@ foreach yr in 2005 2008 2011 2014 2018 2021 2024 {
 use `all_xw_pre5b', clear
 duplicates drop wave_id year_podes, force
 
+* ── PRE-RESCUE BALANCE DIAGNOSTIC ────────────────────────────────────────────
+di ""
+di "=== PRE-RESCUE BALANCE CHECK (before Step 5c) ==="
+use `xw_2003', clear
+count
+local base_pre = r(N)
+di "  2003 base: " `base_pre'
+use `all_xw_pre5b', clear
+duplicates drop wave_id year_podes, force
+bysort id_parent_2003: gen int _npre = _N
+bysort id_parent_2003 (year_podes): gen _fst = (_n==1)
+count if _npre==8 & _fst
+di "  Pre-rescue n_waves==8: " r(N) " (" ///
+   string(r(N)/`base_pre'*100, "%5.1f") "% of 2003 base)"
+count if _npre==1 & _fst
+di "  Pre-rescue n_waves==1 (orphans): " r(N)
+bysort id_parent_2003 (year_podes): gen int _yr1pre = year_podes[1]
+count if _yr1pre > 2003 & _fst
+di "  Pre-rescue ghosts (no 2003 entry): " r(N)
+drop _npre _fst _yr1pre
+di "=== END PRE-RESCUE DIAGNOSTIC ==="
+di ""
+* ─────────────────────────────────────────────────────────────────────────────
 
 ********************************************************************************
 **# STEP 5c: Targeted rescue — confirmed orphan 2003 entries only
