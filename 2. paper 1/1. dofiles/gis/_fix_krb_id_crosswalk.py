@@ -175,16 +175,44 @@ for _, row in peta_unmatched.iterrows():
 log.info(f"  Resolved via name-match (within kabupaten): {len(resolved_l3):,}")
 still_unmatched -= set(resolved_l3.keys())
 
+# ── LAYER 4: Name-based exact match within province (looser geo scope) ────────
+log.info("\n--- Layer 4: Name-based exact match within province ---")
+
+podes_ext["prov2"] = podes_ext["iddesa_gab"].str[:2]
+podes_prov_lookup: dict = {}
+for _, row in podes_ext[~podes_ext["nm_norm"].eq("")].iterrows():
+    key = (row["prov2"], row["nm_norm"])
+    if key not in podes_prov_lookup:
+        podes_prov_lookup[key] = row["iddesa_gab"]
+    else:
+        podes_prov_lookup[key] = None  # ambiguous within province — skip
+
+peta["prov2"] = peta["kab_kode"].astype(str).str[:2]
+peta_still = peta[peta["id_parent_2003"].isin(still_unmatched)].copy()
+
+resolved_l4: dict = {}
+for _, row in peta_still.iterrows():
+    id3 = row["id_parent_2003"]
+    key = (row["prov2"], row["nm_norm"])
+    id2 = podes_prov_lookup.get(key)
+    if id2 and id2 in podes_ids:
+        resolved_l4[id3] = id2
+
+log.info(f"  Resolved via name-match (within province): {len(resolved_l4):,}")
+still_unmatched -= set(resolved_l4.keys())
+
 # ── Build final ID2003 → correct ID (ID2002 or self if already matched) ───────
 log.info("\n--- Build complete ID remap ---")
 full_remap = {}  # id3 → id2 for the 10,754 unmatched
 full_remap.update(resolved_l1)
 full_remap.update(resolved_l2)
 full_remap.update(resolved_l3)
+full_remap.update(resolved_l4)
 
 log.info(f"  Layer 1 (mfd2k3):           {len(resolved_l1):,}")
 log.info(f"  Layer 2 (province DBF):     {len(resolved_l2):,}")
-log.info(f"  Layer 3 (name match):       {len(resolved_l3):,}")
+log.info(f"  Layer 3 (name match kab):   {len(resolved_l3):,}")
+log.info(f"  Layer 4 (name match prov):  {len(resolved_l4):,}")
 log.info(f"  Total resolved:             {len(full_remap):,} / {len(unmatched_krb):,}")
 log.info(f"  Still unresolved:           {len(still_unmatched):,}")
 
