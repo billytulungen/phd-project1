@@ -894,95 +894,26 @@ foreach yr in 2005 2008 2011 2014 2018 2021 2024 {
 use `all_xw_pre5b', clear
 duplicates drop wave_id year_podes, force
 
-* ── PRE-RESCUE BALANCE DIAGNOSTIC ────────────────────────────────────────────
-di ""
-di "=== PRE-RESCUE BALANCE CHECK (before Step 5c) ==="
-use `xw_2003', clear
-count
-local base_pre = r(N)
-di "  2003 base: " `base_pre'
-use `all_xw_pre5b', clear
-duplicates drop wave_id year_podes, force
-bysort id_parent_2003: gen int _npre = _N
-bysort id_parent_2003 (year_podes): gen _fst = (_n==1)
-count if _npre==8 & _fst
-di "  Pre-rescue n_waves==8: " r(N) " (" ///
-   string(r(N)/`base_pre'*100, "%5.1f") "% of 2003 base)"
-count if _npre==1 & _fst
-di "  Pre-rescue n_waves==1 (orphans): " r(N)
-bysort id_parent_2003 (year_podes): gen int _yr1pre = year_podes[1]
-count if _yr1pre > 2003 & _fst
-di "  Pre-rescue ghosts (no 2003 entry): " r(N)
-drop _npre _fst _yr1pre
-di "=== END PRE-RESCUE DIAGNOSTIC ==="
-di ""
-* ─────────────────────────────────────────────────────────────────────────────
 
 ********************************************************************************
-**# STEP 5c: Targeted rescue — confirmed orphan 2003 entries only
-* Both forward (remap all ghost 2005+) and reverse (remap all 2003 orphans)
-* approaches disrupted already-balanced parents. The fix: derive true orphans
-* and true ghosts DIRECTLY from the assembled crosswalk, then only rescue
-* confirmed pairs where: (a) the 2003 parent is TRULY 2003-only (n_waves==1),
-* and (b) the linked ghost parent is TRULY absent from 2003.
-* Only the 2003 entry gets remapped → 2005+ entries stay untouched.
+**# STEP 5c: Apply ID2002-rescue remap (ghost → orphan id_parent_2003)
+* Ghost parents (ID2003 code, present 2005-2024 only) are remapped to their
+* corresponding orphan parents (ID2002 code, present 2003 only).
+* Result: orphan gains all years from ghost → becomes balanced.
+* NOTE: The diagnostic in Step 6 uses collapse/max (not n_waves==8) to
+*   correctly handle pemekaran (multiple wave_ids per wave for same parent).
 ********************************************************************************
 
 di ""
-di "STEP 5c: Computing targeted rescue from assembled crosswalk..."
-
-* A: True orphans = id_parent_2003 with ONLY year_podes==2003 (n_waves==1)
-bysort id_parent_2003 (year_podes): gen int _nw  = _N
-bysort id_parent_2003 (year_podes): gen int _yr1 = year_podes[1]
-
-preserve
-    keep if _yr1 == 2003 & _nw == 1
-    keep id_parent_2003
-    duplicates drop id_parent_2003, force
-    rename id_parent_2003 rescue_parent      // orphan ID (ID2002)
-    tempfile true_orphans
-    save `true_orphans'
-    qui count
-    di "  True orphans (2003-only parents): " r(N)
-restore
-
-* B: True ghosts = id_parent_2003 with NO year_podes==2003 entry at all
-preserve
-    keep if _yr1 > 2003
-    keep id_parent_2003
-    duplicates drop id_parent_2003, force
-    rename id_parent_2003 ghost_check       // ghost ID (ID2003)
-    tempfile true_ghosts
-    save `true_ghosts'
-    qui count
-    di "  True ghosts (no 2003 entry): " r(N)
-restore
-
-drop _nw _yr1
-
-* C: Filter DBF rescue_map to confirmed orphan→ghost pairs
-preserve
-    use `rescue_map', clear               // rescue_parent=ID2002, id_parent_2003=ID2003
-    merge m:1 rescue_parent using `true_orphans', keep(3) nogen   // orphan must be true orphan
-    rename id_parent_2003 ghost_check
-    merge m:1 ghost_check using `true_ghosts', keep(3) nogen      // ghost must be true ghost
-    rename ghost_check    id2003_target   // confirmed ghost = new unified parent
-    rename rescue_parent  id_parent_2003  // orphan ID = current id in 2003 crosswalk entries
-    bysort id_parent_2003: keep if _n==1
-    tempfile targeted_rescue
-    save `targeted_rescue'
-    qui count
-    di "  Targeted rescue pairs (confirmed orphan→ghost): " r(N)
-restore
-
-* D: Remap ONLY year_podes==2003 entries that are true orphans
-merge m:1 id_parent_2003 using `targeted_rescue', ///
-    keepusing(id2003_target) keep(1 3) nogen
-qui count if !mi(id2003_target) & year_podes == 2003
-di "  2003 orphan entries remapped to ghost parent: " r(N)
-replace id_parent_2003 = id2003_target if !mi(id2003_target) & year_podes == 2003
-drop id2003_target
-* Re-deduplicate: ghost now gains a 2003 wave entry (from remapped orphan)
+di "STEP 5c: Applying rescue remap across all years..."
+merge m:1 id_parent_2003 using `rescue_map', keepusing(rescue_parent) keep(1 3) nogen
+* Guard: never remap year_podes==2003 entries (self_2003 / direct_stable anchors)
+replace rescue_parent = "" if year_podes == 2003
+qui count if !mi(rescue_parent)
+di "  Crosswalk entries remapped to correct parent: " r(N)
+replace id_parent_2003 = rescue_parent if !mi(rescue_parent)
+drop rescue_parent
+* Re-deduplicate: ghost and orphan entries may now share wave_id×year after remap
 bysort wave_id year_podes (id_parent_2003): keep if _n==1
 di "  Total crosswalk rows after rescue: " _N
 
@@ -1005,8 +936,9 @@ tab year_podes
 * -- Match method distribution -------------------------------------------------
 tab match_method
 
-* -- Balanced panel check -----------------------------------------------------
-* Berapa id_parent_2003 yang muncul di semua 8 wave?
+* -- Balanced panel check (collapse/max — correct for pemekaran) ---------------
+* Use collapse to count WAVE PRESENCE per parent (not total entries).
+* n_waves==8 on _N would miss parents with >1 wave_id in any single wave.
 
 * Get base 2003 size from self-mapping tempfile
 use `xw_2003', clear
@@ -1014,23 +946,40 @@ count
 local base_2003 = r(N)
 di "  Base 2003 (podes2003_iddesa_gab): `base_2003' desa"
 
-* Use post-rescue data (NOT all_xw_pre5b) for diagnostics and export
+* Use post-rescue data for diagnostics
 use `post_rescue', clear
-bysort id_parent_2003: gen n_waves = _N
-bysort id_parent_2003 (year_podes): gen _first = (_n == 1)
-count if n_waves == 8 & _first
+* Build wave-presence flags, collapse to one row per parent
+foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
+    gen byte has_`yr' = (year_podes == `yr')
+}
+collapse (max) has_2003 has_2005 has_2008 has_2011 has_2014 has_2018 has_2021 has_2024, ///
+    by(id_parent_2003)
+gen byte n_waves_present = has_2003 + has_2005 + has_2008 + has_2011 ///
+                         + has_2014 + has_2018 + has_2021 + has_2024
+
+qui count if has_2003 == 1
+local n_with2003 = r(N)
+qui count if n_waves_present == 8
 local n_balanced = r(N)
+qui count if n_waves_present < 8 & has_2003 == 1
+local n_partial = r(N)
+qui count if has_2003 == 0
+local n_ghost = r(N)
+qui count if n_waves_present == 1 & has_2003 == 1
+local n_orphan = r(N)
+
 di ""
 di "=== BALANCED PANEL DIAGNOSTICS ==="
-di "  Parents n_waves==8: `n_balanced' (" ///
+di "  Parents in 2003 base:   `n_with2003'"
+di "  Balanced (all 8 waves): `n_balanced' (" ///
     string(`n_balanced'/`base_2003'*100, "%5.1f") "% of 2003 base)"
-count if n_waves < 8 & _first
-di "  Parents n_waves<8 : " r(N)
-count if n_waves == 1 & _first
-di "  Parents n_waves==1 : " r(N)
-drop n_waves _first
+di "  Partial (<8 waves, has 2003): `n_partial'"
+di "  Orphans (2003-only):    `n_orphan'"
+di "  Ghosts (no 2003 entry): `n_ghost'"
 
 * -- Save crosswalk CSV --------------------------------------------------------
+* Restore full post-rescue data (collapsed in diagnostic above)
+use `post_rescue', clear
 sort year_podes wave_id
 order wave_id id_parent_2003 year_podes match_method
 
