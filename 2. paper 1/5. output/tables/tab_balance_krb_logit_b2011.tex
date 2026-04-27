@@ -1,0 +1,57 @@
+\begin{table}[htbp]\centering
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\caption{Logit: KRB Zone Status on Baseline Village Characteristics (Baseline 2011, b2011)}
+\begin{tabular}{l*{1}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}\\
+                    &\multicolumn{1}{c}{=1 if village in KRB Medium or High seismic hazard zone (PVMBG 2010)}\\
+\midrule
+=1 if village in KRB Medium or High seismic hazard zone (PVMBG 2010)&                     \\
+(sum) pop           &       0.000         \\
+                    &     (0.000)         \\
+\addlinespace
+(sum) n\_hh          &      -0.000         \\
+                    &     (0.000)         \\
+\addlinespace
+(max) any\_hh\_elec   &       1.075\sym{***}\\
+                    &     (0.089)         \\
+\addlinespace
+(max) rd\_asph       &      -0.029         \\
+                    &     (0.022)         \\
+\addlinespace
+(max) internet      &       0.117\sym{***}\\
+                    &     (0.024)         \\
+\addlinespace
+(max) police        &      -0.027         \\
+                    &     (0.029)         \\
+\addlinespace
+(sum) n\_puskesmas   &      -0.020         \\
+                    &     (0.017)         \\
+\addlinespace
+(sum) n\_schl\_prm    &      -0.075\sym{***}\\
+                    &     (0.006)         \\
+\addlinespace
+(max) mblphn        &       0.128\sym{***}\\
+                    &     (0.046)         \\
+\addlinespace
+(min) dist\_district\_cap&      -0.002\sym{***}\\
+                    &     (0.000)         \\
+\addlinespace
+(max) conflict\_intergroup&       0.089         \\
+                    &     (0.056)         \\
+\addlinespace
+Constant            &      -0.149\sym{*}  \\
+                    &     (0.088)         \\
+\midrule
+Observations        &      58,048         \\
+LR chi2             &      625.09         \\
+p-value (joint)     &      0.0000         \\
+\bottomrule
+\multicolumn{2}{l}{\footnotesize Standard errors in parentheses}\\
+\multicolumn{2}{l}{\footnotesize Outcome: \texttt{in\\_sample}==1 (KRB Medium/High seismic hazard zone).}\\
+\multicolumn{2}{l}{\footnotesize Baseline 2011; village boundaries harmonized to b2011.}\\
+\multicolumn{2}{l}{\footnotesize A joint p-value $> 0.10$ is consistent with balance on observables.}\\
+\multicolumn{2}{l}{\footnotesize $^*p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}\\
+\multicolumn{2}{l}{\footnotesize \sym{*} \(p<0.1\), \sym{**} \(p<0.05\), \sym{***} \(p<0.01\)}\\
+\end{tabular}
+\end{table}
