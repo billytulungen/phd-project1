@@ -84,17 +84,17 @@ foreach tag of local b_tags {
     bysort id_parent_2003 (year_podes): gen wave_num = _n
     label var wave_num "Survey wave ordinal (evenly spaced T)"
 
-    * gvar_wave: wave_num of first treatment (0 = never treated)
-    gen byte _tw = (W2_D == 1)
-    bysort id_parent_2003 (_tw year_podes): gen _fw_w = wave_num[_N] if _tw[_N] == 1
+    * gvar_wave: wave_num of FIRST treatment wave (0 = never treated)
+    * min() across W2_D==1 rows gives FIRST treatment, not last
+    gen _fw_w = wave_num if W2_D == 1
     bysort id_parent_2003: egen gvar_wave = min(_fw_w)
     replace gvar_wave = 0 if missing(gvar_wave)
 
-    * gvar_year: calendar year of first treatment (for cohort 2008 exclusion)
-    bysort id_parent_2003 (_tw year_podes): gen _fw_y = year_podes[_N] if _tw[_N] == 1
+    * gvar_year: calendar year of FIRST treatment (for cohort 2008 exclusion)
+    gen _fw_y = year_podes if W2_D == 1
     bysort id_parent_2003: egen gvar_year = min(_fw_y)
     replace gvar_year = 0 if missing(gvar_year)
-    drop _tw _fw_w _fw_y
+    drop _fw_w _fw_y
 
     gen byte excl_2008 = (gvar_year == 2008)
 
@@ -117,6 +117,9 @@ foreach tag of local b_tags {
     * ── 2. CSDID (nb2011 only — feasible N ~200k) ────────────────────────────
     di as text _newline "--- CSDID (Callaway & Sant'Anna 2021) ---"
     if "`tag'" == "nb2011" {
+        * NOTE: csdid requires Stata's csdid package AND R's DRDID package.
+        * Install R DRDID: open R, run: install.packages("DRDID")
+        * Python's d2cml-ai/DRDID does NOT enable Stata csdid — it is a separate package.
         capture csdid conflict_any, ///
             ivar(village_code) time(wave_num) gvar(gvar_wave) notyet
         if !_rc {
@@ -277,41 +280,41 @@ file write _tex "\cmidrule(lr){2-5}" _n
 file write _tex "Estimator & nb2005 & nb2008 & nb2011 & b2003 \\" _n
 file write _tex "\midrule" _n
 
-* TWFE row
-file write _tex "TWFE ($\hat{\beta}$, $W_{it}$) &"
+* TWFE row — prefix & before each value (no trailing & before \\)
+file write _tex "TWFE ($\hat{\beta}$, $W_{it}$)"
 foreach tag of local b_tags {
-    file write _tex " " string(TWFE_`tag'[1,1], "%7.4f") " &"
+    file write _tex " & " string(TWFE_`tag'[1,1], "%7.4f")
 }
 file write _tex " \\" _n
-file write _tex " &"
+file write _tex " "
 foreach tag of local b_tags {
-    file write _tex " (" string(TWFE_`tag'[1,2], "%7.4f") ") &"
+    file write _tex " & (" string(TWFE_`tag'[1,2], "%7.4f") ")"
 }
 file write _tex " \\" _n "\addlinespace" _n
 
 * CSDID row
-file write _tex "CS(2021) (Aggregate ATT) &"
+file write _tex "CS(2021) (Aggregate ATT)"
 foreach tag of local b_tags {
-    file write _tex " " string(CSDD_`tag'[1,1], "%7.4f") " &"
+    file write _tex " & " string(CSDD_`tag'[1,1], "%7.4f")
 }
 file write _tex " \\" _n
-file write _tex " &"
+file write _tex " "
 foreach tag of local b_tags {
-    file write _tex " (" string(CSDD_`tag'[1,2], "%7.4f") ") &"
+    file write _tex " & (" string(CSDD_`tag'[1,2], "%7.4f") ")"
 }
 file write _tex " \\" _n "\addlinespace" _n
 
 * dCdH E1 E2 E3 rows
 foreach stat in E1 E2 E3 {
     local i = substr("`stat'", 2, 1)
-    file write _tex "dCdH (`stat') &"
+    file write _tex "dCdH (`stat')"
     foreach tag of local b_tags {
-        file write _tex " " string(DCDH_`tag'[`i',1], "%7.4f") " &"
+        file write _tex " & " string(DCDH_`tag'[`i',1], "%7.4f")
     }
     file write _tex " \\" _n
-    file write _tex " &"
+    file write _tex " "
     foreach tag of local b_tags {
-        file write _tex " (" string(DCDH_`tag'[`i',2], "%7.4f") ") &"
+        file write _tex " & (" string(DCDH_`tag'[`i',2], "%7.4f") ")"
     }
     file write _tex " \\" _n
     if "`stat'" != "E3" file write _tex "\addlinespace" _n
