@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\caption{Balance Test: KRB Medium/High vs.\ KRB Low/None (Baseline 2011, native 2011 boundaries)}
+\label{tab:balance_krb_native_b2011}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{1}{c}{KRB High} & \multicolumn{1}{c}{KRB Low} & \multicolumn{1}{c}{Diff.} & \multicolumn{1}{c}{SE} & \multicolumn{1}{c}{\emph{p}} & \multicolumn{1}{c}{Std.~Diff.} \\
+\midrule
+pop & 3621.727 & 3615.048 & -6.679 & 43.102 & 0.877 & 0.001 \\
+n_hh & 997.201 & 999.822 & 2.621 & 11.306 & 0.817 & -0.002 \\
+any_hh_elec & 0.980 & 0.986 & 0.005*** & 0.001 & 0.000 & -0.040 \\
+rd_asph & 0.710 & 0.686 & -0.024*** & 0.004 & 0.000 & 0.052 \\
+internet & 0.246 & 0.237 & -0.009*** & 0.004 & 0.009 & 0.022 \\
+police & 0.129 & 0.124 & -0.005* & 0.003 & 0.100 & 0.014 \\
+n_puskesmas & 0.467 & 0.448 & -0.020*** & 0.005 & 0.000 & 0.034 \\
+n_schl_prm & 2.451 & 2.548 & 0.097*** & 0.019 & 0.000 & -0.044 \\
+mblphn & 0.926 & 0.939 & 0.013*** & 0.002 & 0.000 & -0.052 \\
+dist_district_cap & 40.940 & 36.626 & -4.315*** & 0.373 & 0.000 & 0.096 \\
+conflict_intergroup & 0.032 & 0.030 & -0.002 & 0.001 & 0.173 & 0.011 \\
+\midrule
+\emph{N} & 39959 & 21408 & & & & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+  \small
+  \item \textit{Notes:} Baseline wave 2011; KRB assignment at native 2011 village boundaries (PVMBG 2010). Village-level PODES characteristics aggregated to 2003 boundaries (see text). KRB High = KRB Medium or High seismic hazard zone; KRB Low = KRB Low or unclassified. For villages with multiple native children spanning different KRB zones, majority rule applied (in\_sample=1 if $\geq$50\% of children are KRB High). Difference = KRB High mean $-$ KRB Low mean. Welch two-sample $-test (unequal variances). Standardized difference $= (\bar{x}_{H} - \bar{x}_{L}) / \sqrt{(s_H^2 + s_L^2)/2}$. $^*p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{table}
