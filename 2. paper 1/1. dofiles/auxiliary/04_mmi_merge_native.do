@@ -148,8 +148,10 @@ forvalues k = 1/3 {
     di "  Step 4b: Import mmi_annual_raster_native_`bdta'.csv → aggregate to id_parent_2003"
     import delimited "3. temp/mmi_annual_raster_native_`bdta'.csv", clear ///
         stringcols(1) varnames(1)
+    capture rename d_mmi5 D_mmi5
     capture rename d_mmi6 D_mmi6
-    destring year mmi_mean D_mmi6 n_events_with_mmi, replace force
+    capture rename d_mmi7 D_mmi7
+    destring year mmi_mean D_mmi5 D_mmi6 D_mmi7 n_events_with_mmi, replace force
 
     * Ensure key is zero-padded string
     gen str10 `nkey'_pad = string(real(`nkey'), "%010.0f")
@@ -171,7 +173,9 @@ forvalues k = 1/3 {
     * D_mmi6  : max  across native children (treated if any child had MMI>=6)
     * n_events: max  across native children
     collapse (mean) mmi_mean_native = mmi_mean ///
+             (max)  D_mmi5_native   = D_mmi5 ///
              (max)  D_mmi6_native   = D_mmi6 ///
+             (max)  D_mmi7_native   = D_mmi7 ///
              (max)  n_events_native  = n_events_with_mmi, ///
         by(id_parent_2003 year)
 
@@ -201,7 +205,9 @@ forvalues k = 1/3 {
 
     * Drop existing MMI lag variables (will reconstruct from native boundaries)
     capture drop L1_mmi_mean L2_mmi_mean L3_mmi_mean
+    capture drop L1_D_mmi5   L2_D_mmi5   L3_D_mmi5
     capture drop L1_D_mmi6   L2_D_mmi6   L3_D_mmi6
+    capture drop L1_D_mmi7   L2_D_mmi7   L3_D_mmi7
     capture drop L1_n_events  L2_n_events  L3_n_events
     capture drop L_mmi_mean   L_D_mmi6
 
@@ -230,16 +236,22 @@ forvalues k = 1/3 {
         rename _lyr year
 
         merge m:1 id_parent_2003 year using `native_mmi_`yr'', ///
-            keep(1 3) keepusing(mmi_mean_native D_mmi6_native n_events_native) nogen
+            keep(1 3) keepusing(mmi_mean_native D_mmi5_native D_mmi6_native D_mmi7_native n_events_native) nogen
 
         rename mmi_mean_native  L`lag'_mmi_mean
+        rename D_mmi5_native    L`lag'_D_mmi5
         rename D_mmi6_native    L`lag'_D_mmi6
+        rename D_mmi7_native    L`lag'_D_mmi7
         rename n_events_native  L`lag'_n_events
 
         * In coverage but no earthquake → MMI = 0 (no shaking)
         replace L`lag'_mmi_mean = 0 if mi(L`lag'_mmi_mean) ///
             & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
+        replace L`lag'_D_mmi5   = 0 if mi(L`lag'_D_mmi5) ///
+            & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
         replace L`lag'_D_mmi6   = 0 if mi(L`lag'_D_mmi6) ///
+            & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
+        replace L`lag'_D_mmi7   = 0 if mi(L`lag'_D_mmi7) ///
             & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
         replace L`lag'_n_events = 0 if mi(L`lag'_n_events) ///
             & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
@@ -261,13 +273,19 @@ forvalues k = 1/3 {
     gen byte   L_D_mmi6   = L1_D_mmi6
 
     label var L1_mmi_mean "MMI lag 1 (native `yr' bdry): max in (field_year-1)"
+    label var L1_D_mmi5   "Dummy lag 1 (native `yr' bdry): =1 if MMI>=V in (field_year-1)"
     label var L1_D_mmi6   "Dummy lag 1 (native `yr' bdry): =1 if MMI>=VI in (field_year-1)"
+    label var L1_D_mmi7   "Dummy lag 1 (native `yr' bdry): =1 if MMI>=VII in (field_year-1)"
     label var L1_n_events "N events with ShakeMap in (field_year-1)"
     label var L2_mmi_mean "MMI lag 2 (native `yr' bdry): max in (field_year-2)"
+    label var L2_D_mmi5   "Dummy lag 2 (native `yr' bdry): =1 if MMI>=V in (field_year-2)"
     label var L2_D_mmi6   "Dummy lag 2 (native `yr' bdry): =1 if MMI>=VI in (field_year-2)"
+    label var L2_D_mmi7   "Dummy lag 2 (native `yr' bdry): =1 if MMI>=VII in (field_year-2)"
     label var L2_n_events "N events with ShakeMap in (field_year-2)"
     label var L3_mmi_mean "MMI lag 3 (native `yr' bdry): max in (field_year-3) (. if pre-2000)"
+    label var L3_D_mmi5   "Dummy lag 3 (native `yr' bdry): =1 if MMI>=V (. if pre-2000)"
     label var L3_D_mmi6   "Dummy lag 3 (native `yr' bdry): =1 if MMI>=VI (. if pre-2000)"
+    label var L3_D_mmi7   "Dummy lag 3 (native `yr' bdry): =1 if MMI>=VII (. if pre-2000)"
     label var L3_n_events "N events with ShakeMap in (field_year-3) (. if pre-2000)"
     label var L_mmi_mean  "Primary: max MMI in (field_year-1) at native `yr' bdry [=L1]"
     label var L_D_mmi6    "Primary dummy: =1 if MMI>=VI in (field_year-1) at native `yr' bdry [=L1]"

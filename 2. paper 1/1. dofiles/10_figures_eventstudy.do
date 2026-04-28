@@ -83,11 +83,10 @@ foreach tag of local b_tags {
 
     * Build event-study dummies (k = -1 is reference, omitted)
     bysort id_parent_2003 (year_podes): gen wave_num = _n
-    gen byte _tw = (W2_D == 1)
-    bysort id_parent_2003 (_tw year_podes): gen _fw = wave_num[_N] if _tw[_N] == 1
+    gen _fw = wave_num if W2_D == 1         // FIRST treatment wave ordinal
     bysort id_parent_2003: egen fwn = min(_fw)
     replace fwn = 9999 if missing(fwn)
-    drop _tw _fw
+    drop _fw
 
     gen k = wave_num - fwn if fwn != 9999
     replace k = -3 if !missing(k) & k < -3
@@ -102,8 +101,8 @@ foreach tag of local b_tags {
     gen byte kp4 = (k ==  4) & !missing(k)
 
     * ── Spec A: village + wave FE ─────────────────────────────────────────────
-    capture qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl ///
-        if !missing(k), absorb(village_code year_podes) vce(cluster village_code)
+    capture qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl, ///
+        absorb(village_code year_podes) vce(cluster village_code)
 
     if !_rc {
         matrix A_`tag' = ( ///
@@ -125,8 +124,7 @@ foreach tag of local b_tags {
     }
 
     * ── Spec B: village + province × wave FE ─────────────────────────────────
-    capture qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl ///
-        if !missing(k), ///
+    capture qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl, ///
         absorb(village_code i.prov_id_2003#i.year_podes) vce(cluster village_code)
 
     if !_rc {

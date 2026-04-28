@@ -898,7 +898,8 @@ else {
 *      Specifications (per baseline):
 *        A. Baseline TWFE (village FE + wave FE)
 *        B. Triple DiD: Province × Wave FE (absorbs regional time trends)
-*        C. Alternative MMI thresholds: MMI ≥ V, MMI ≥ VII (alongside ≥ VI)
+*        C. dCdH variants (nb2011 only): conservative SE, same_switchers,
+*                                         trends_nonparam(prov_id_2003), less_conservative_se
 *        D. Event study ± 3 waves, Specifications A and B side by side
 * ==============================================================================
 
@@ -938,10 +939,10 @@ else {
 *        Robustness: podes_mmi_native_b2008.dta [7b]
 *                    podes_mmi_native_b2011.dta [7b]
 *                    podes_mmi_b2003.dta        [7]   (8-wave comparison)
-*      Also requires: dCdH results from [9]
+*      Note: Re-runs event-study regression independently (no dependency on step [9] output)
 *
 *      Output (per baseline × method):
-*        5. output/figures/fig_honestdid_nb2005_DeltaSD.{pdf,png}   ← PRIMARY
+*        5. output/figures/fig_honestdid_sd_nb2005.{pdf,png}   ← PRIMARY (DeltaSD)
 *        5. output/figures/fig_honestdid_nb2005_DeltaRM.{pdf,png}
 *        5. output/figures/fig_honestdid_nb2008_{method}.{pdf,png}
 *        5. output/figures/fig_honestdid_nb2011_{method}.{pdf,png}

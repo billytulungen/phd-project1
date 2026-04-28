@@ -13,7 +13,7 @@ Output (intermediate — aggregated to id_parent_2003 in Stata):
   - 3. temp/mmi_annual_raster_native_b2005.csv  (id_parent_2005 × year)
   - 3. temp/mmi_annual_raster_native_b2008.csv  (id_parent_2008 × year)
   - 3. temp/mmi_annual_raster_native_b2011.csv  (id_parent_2011 × year)
-  Columns: id_parent_YYYY, year, mmi_mean, D_mmi6, n_events_with_mmi
+  Columns: id_parent_YYYY, year, mmi_mean, D_mmi5, D_mmi6, D_mmi7, n_events_with_mmi
 
 Aggregation rule (same as 04a_mmi_spatial_join.py):
   Step 1: MEAN MMI per village per event (centroid sampling of raster)
@@ -143,8 +143,10 @@ def aggregate_to_annual(event_rows: list[pd.DataFrame], key_col: str) -> pd.Data
         .reset_index()
     )
     agg = agg.merge(n_events, on=[key_col, "year"], how="left")
+    agg["D_mmi5"] = (agg["mmi_mean"] >= 5.0).astype(int)
     agg["D_mmi6"] = (agg["mmi_mean"] >= 6.0).astype(int)
-    return agg[[key_col, "year", "mmi_mean", "D_mmi6", "n_events_with_mmi"]]
+    agg["D_mmi7"] = (agg["mmi_mean"] >= 7.0).astype(int)
+    return agg[[key_col, "year", "mmi_mean", "D_mmi5", "D_mmi6", "D_mmi7", "n_events_with_mmi"]]
 
 
 # ── Load earthquake catalog (once) ────────────────────────────────────────────

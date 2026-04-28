@@ -68,7 +68,7 @@ Output (event-level):
 Output (annual, aggregated -- USE THESE IN STATA):
   4. cleandata/mmi_annual_full.csv         <- max MMI per village-year (all sources)
   4. cleandata/mmi_annual_raster_only.csv  <- max MMI per village-year (raster only) [MAIN]
-    Columns: id_parent_2003, year, mmi_mean, D_mmi6,
+    Columns: id_parent_2003, year, mmi_mean, D_mmi5, D_mmi6, D_mmi7,
              n_events_with_mmi, window_start, window_end
 
 Validation:
@@ -77,7 +77,7 @@ Validation:
 Log: 2. log/mmi_spatial_join.log
 
 Prerequisites (must exist before running):
-  1. peta_desa_2003.gpkg     -- Created by: 1. dofiles/gis/00_prep_peta_desa.py
+  1. peta_desa_2003.gpkg     -- Created by: 1. dofiles/gis/build_peta_2003.py
                                  (dissolve peta desa 2011 ke boundary 2003 via chain crosswalk)
   2. usgs_earthquakes_indonesia.csv -- Created by: 00. rawdata/Earthquake/fetch_usgs_catalog.py
                                  (query USGS ComCat API; bounding box lat[-15,10] lon[90,145]
@@ -535,8 +535,10 @@ else:
 
         agg = cast(pd.DataFrame, agg.merge(n_events, on=["id_parent_2003", "year"], how="left"))
 
-        # D_mmi6: =1 if max MMI >= 6 (MMI VI "Strong")
+        # MMI threshold dummies: ≥V (Moderate), ≥VI (Strong), ≥VII (Very Strong)
+        agg["D_mmi5"] = (cast(Any, agg["mmi_mean"]) >= 5.0).astype(int)
         agg["D_mmi6"] = (cast(Any, agg["mmi_mean"]) >= 6.0).astype(int)
+        agg["D_mmi7"] = (cast(Any, agg["mmi_mean"]) >= 7.0).astype(int)
 
         return agg
 

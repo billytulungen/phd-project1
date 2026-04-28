@@ -78,7 +78,10 @@ foreach tag of local b_tags {
 
     use "`bfile'", clear
     xtset village_code year_podes
-    di as text "  N=" _N "  villages=" r(imax) "  waves=" r(tmax) - r(tmin) + 1
+    local xt_tmin = r(tmin)
+    local xt_tmax = r(tmax)
+    quietly tab village_code   // r(r) = distinct village count
+    di as text "  N=" _N "  villages=" r(r) "  waves=" `xt_tmax' - `xt_tmin' + 1
     quietly count if in_sample == 1
     di as text "  in_sample==1: " r(N) " obs"
 
@@ -98,7 +101,7 @@ foreach tag of local b_tags {
     * Spec 1 — Continuous, no controls
     reghdfe conflict_any L1_mmi_mean L2_mmi_mean L3_mmi_mean ///
         if in_sample == 1, ///
-        absorb(village_code year_podes) cluster(village_code)
+        absorb(village_code year_podes) vce(cluster village_code)
     estimates store m1_`tag'
     di as text "  [m1] Continuous, no ctrl: N=" e(N)
 
@@ -106,15 +109,19 @@ foreach tag of local b_tags {
     if "`controls_available'" != "" {
         reghdfe conflict_any L1_mmi_mean L2_mmi_mean L3_mmi_mean $controls ///
             if in_sample == 1, ///
-            absorb(village_code year_podes) cluster(village_code)
+            absorb(village_code year_podes) vce(cluster village_code)
+        estimates store m2_`tag'
+        di as text "  [m2] Continuous + ctrl: N=" e(N)
     }
-    estimates store m2_`tag'
-    di as text "  [m2] Continuous + ctrl: N=" e(N)
+    else {
+        di as text "  WARNING [m2]: no controls available — storing m1 result as m2 placeholder"
+        estimates store m2_`tag'
+    }
 
     * Spec 3 — Dummy, no controls
     reghdfe conflict_any L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 ///
         if in_sample == 1, ///
-        absorb(village_code year_podes) cluster(village_code)
+        absorb(village_code year_podes) vce(cluster village_code)
     estimates store m3_`tag'
     di as text "  [m3] Dummy, no ctrl: N=" e(N)
 
@@ -122,10 +129,14 @@ foreach tag of local b_tags {
     if "`controls_available'" != "" {
         reghdfe conflict_any L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 $controls ///
             if in_sample == 1, ///
-            absorb(village_code year_podes) cluster(village_code)
+            absorb(village_code year_podes) vce(cluster village_code)
+        estimates store m4_`tag'
+        di as text "  [m4] Dummy + ctrl: N=" e(N)
     }
-    estimates store m4_`tag'
-    di as text "  [m4] Dummy + ctrl: N=" e(N)
+    else {
+        di as text "  WARNING [m4]: no controls available — storing m3 result as m4 placeholder"
+        estimates store m4_`tag'
+    }
 
     * ── Part D: Non-linear (clogit) ──────────────────────────────────────────
 

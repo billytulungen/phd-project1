@@ -273,7 +273,9 @@ foreach base_year in 2003 2005 2008 2011 {
         di as error "  WARNING: MMI data unavailable — lag variables set to missing."
         foreach lag in 1 2 3 {
             gen double L`lag'_mmi_mean = .
+            gen byte   L`lag'_D_mmi5   = .
             gen byte   L`lag'_D_mmi6   = .
+            gen byte   L`lag'_D_mmi7   = .
             gen int    L`lag'_n_events = .
         }
     }
@@ -290,16 +292,22 @@ foreach base_year in 2003 2005 2008 2011 {
 
             * Merge annual MMI: village × (field_year-lag) → L{lag} variables
             merge m:1 id_parent_2003 year using "3. temp/_mmi_annual_temp.dta", ///
-                keep(1 3) keepusing(mmi_mean D_mmi6 n_events_with_mmi) nogen
+                keep(1 3) keepusing(mmi_mean D_mmi5 D_mmi6 D_mmi7 n_events_with_mmi) nogen
 
             rename mmi_mean          L`lag'_mmi_mean
+            rename D_mmi5            L`lag'_D_mmi5
             rename D_mmi6            L`lag'_D_mmi6
+            rename D_mmi7            L`lag'_D_mmi7
             rename n_events_with_mmi L`lag'_n_events
 
             * Case (a): in coverage window, unmatched → no earthquake → MMI = 0
             replace L`lag'_mmi_mean = 0 if missing(L`lag'_mmi_mean) ///
                 & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
+            replace L`lag'_D_mmi5   = 0 if missing(L`lag'_D_mmi5) ///
+                & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
             replace L`lag'_D_mmi6   = 0 if missing(L`lag'_D_mmi6) ///
+                & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
+            replace L`lag'_D_mmi7   = 0 if missing(L`lag'_D_mmi7) ///
                 & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
             replace L`lag'_n_events = 0 if missing(L`lag'_n_events) ///
                 & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
@@ -316,13 +324,19 @@ foreach base_year in 2003 2005 2008 2011 {
 
         * --- Labels ---
         la var L1_mmi_mean "MMI lag 1: max MMI in (field_year-1) — short-term"
+        la var L1_D_mmi5   "Dummy lag 1: =1 if MMI>=V in (field_year-1)"
         la var L1_D_mmi6   "Dummy lag 1: =1 if MMI>=VI in (field_year-1)"
+        la var L1_D_mmi7   "Dummy lag 1: =1 if MMI>=VII in (field_year-1)"
         la var L1_n_events "N events with ShakeMap in (field_year-1)"
         la var L2_mmi_mean "MMI lag 2: max MMI in (field_year-2) — medium-term"
+        la var L2_D_mmi5   "Dummy lag 2: =1 if MMI>=V in (field_year-2)"
         la var L2_D_mmi6   "Dummy lag 2: =1 if MMI>=VI in (field_year-2)"
+        la var L2_D_mmi7   "Dummy lag 2: =1 if MMI>=VII in (field_year-2)"
         la var L2_n_events "N events with ShakeMap in (field_year-2)"
         la var L3_mmi_mean "MMI lag 3: max MMI in (field_year-3) — long-term (. if year<2000)"
+        la var L3_D_mmi5   "Dummy lag 3: =1 if MMI>=V in (field_year-3) (. if year<2000)"
         la var L3_D_mmi6   "Dummy lag 3: =1 if MMI>=VI in (field_year-3) (. if year<2000)"
+        la var L3_D_mmi7   "Dummy lag 3: =1 if MMI>=VII in (field_year-3) (. if year<2000)"
         la var L3_n_events "N events with ShakeMap in (field_year-3) (. if year<2000)"
 
         * --- Diagnostic: treatment share by wave ---

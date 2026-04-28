@@ -92,11 +92,10 @@ foreach tag of local b_tags {
     else di as text "B. PROV×WAVE: failed (rc=" _rc ")"
 
     * ── C: dCdH variants (nb2011 only) ───────────────────────────────────────
-    gen byte _tw = (W2_D == 1)
-    bysort id_parent_2003 (_tw year_podes): gen _fw = year_podes[_N] if _tw[_N] == 1
+    gen _fw = year_podes if W2_D == 1       // FIRST treatment calendar year
     bysort id_parent_2003: egen gvar = min(_fw)
     replace gvar = 0 if missing(gvar)
-    drop _tw _fw
+    drop _fw
     gen byte excl_2008 = (gvar == 2008)
     di as text "C. gvar distribution:"
     tab gvar
@@ -156,11 +155,10 @@ foreach tag of local b_tags {
     * ── D: Event Study (Spec A + Spec B) ─────────────────────────────────────
     di as text "D. Event study:"
 
-    gen byte _tw2 = (W2_D == 1)
-    bysort id_parent_2003 (_tw2 year_podes): gen _fw2 = wave_num[_N] if _tw2[_N] == 1
+    gen _fw2 = wave_num if W2_D == 1        // FIRST treatment wave ordinal
     bysort id_parent_2003: egen fwn = min(_fw2)
     replace fwn = 9999 if missing(fwn)
-    drop _tw2 _fw2
+    drop _fw2
 
     gen k = wave_num - fwn if fwn != 9999
     replace k = -3 if !missing(k) & k < -3
@@ -174,9 +172,9 @@ foreach tag of local b_tags {
     gen byte kp3 = (k ==  3) & !missing(k)
     gen byte kp4 = (k ==  4) & !missing(k)
 
-    * Spec A: village + wave FE
-    capture qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl ///
-        if !missing(k), absorb(village_code year_podes) vce(cluster village_code)
+    * Spec A: village + wave FE — include never-treated (k=.) as control group
+    capture qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl, ///
+        absorb(village_code year_podes) vce(cluster village_code)
     if !_rc {
         est store evA_`tag'
         di as text "  Spec A: km3=" %7.4f _b[km3] "  km2=" %7.4f _b[km2] ///
@@ -184,9 +182,8 @@ foreach tag of local b_tags {
     }
     else di as text "  Spec A failed (rc=" _rc ")"
 
-    * Spec B: village + province × wave FE
-    capture qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl ///
-        if !missing(k), ///
+    * Spec B: village + province × wave FE — include never-treated as control group
+    capture qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl, ///
         absorb(village_code i.prov_id_2003#i.year_podes) vce(cluster village_code)
     if !_rc {
         est store evB_`tag'

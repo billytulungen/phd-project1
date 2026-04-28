@@ -71,11 +71,10 @@ foreach tag of local b_tags {
     clonevar W2_D = L3_D_mmi6
 
     bysort id_parent_2003 (year_podes): gen wave_num = _n
-    gen byte _tw = (W2_D == 1)
-    bysort id_parent_2003 (_tw year_podes): gen _fw = wave_num[_N] if _tw[_N] == 1
+    gen _fw = wave_num if W2_D == 1         // FIRST treatment wave ordinal
     bysort id_parent_2003: egen fwn = min(_fw)
     replace fwn = 9999 if missing(fwn)
-    drop _tw _fw
+    drop _fw
 
     gen k = wave_num - fwn if fwn != 9999
     replace k = -3 if !missing(k) & k < -3
@@ -89,9 +88,9 @@ foreach tag of local b_tags {
     gen byte kp3 = (k ==  3) & !missing(k)
     gen byte kp4 = (k ==  4) & !missing(k)
 
-    * Event study regression — k=-1 is reference (omitted)
-    qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl ///
-        if !missing(k), absorb(village_code year_podes) vce(cluster village_code)
+    * Event study regression — k=-1 is reference; never-treated (k=.) serve as controls
+    qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl, ///
+        absorb(village_code year_podes) vce(cluster village_code)
 
     di as text "Event Study (Spec A):"
     di as text "  Pre:  km3=" %7.4f _b[km3] "  km2=" %7.4f _b[km2]
