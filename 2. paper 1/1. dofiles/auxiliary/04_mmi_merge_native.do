@@ -266,6 +266,58 @@ forvalues k = 1/3 {
         drop year
     }
 
+    * ── B3c: Interval Exposure — Definition 1 (native boundaries) ─────────────
+    * Window rule: year Y in window iff prev_field_year < Y <= field_year - 1
+    * Maximum gap 2011-2018 = 7 yrs; expand(7) + keep filter trims correctly.
+    * Uses native_mmi_`yr' tempfile (id_parent_2003 × year with D_mmi6_native).
+
+    bysort id_parent_2003 (year_podes): gen int _prev_fy = year_podes[_n-1]
+
+    preserve
+        keep id_parent_2003 year_podes _prev_fy
+        keep if !missing(_prev_fy)
+        rename year_podes _wave_year
+
+        expand 7
+        bysort id_parent_2003 _wave_year: gen int _offset = _n
+        gen int _eq_year = _wave_year - _offset
+
+        keep if _eq_year > _prev_fy & _eq_year <= _wave_year - 1
+        rename _eq_year year
+
+        merge m:1 id_parent_2003 year using `native_mmi_`yr'', ///
+            keep(1 3) keepusing(D_mmi6_native D_mmi7_native) nogen
+        replace D_mmi6_native = 0 if missing(D_mmi6_native)
+        replace D_mmi7_native = 0 if missing(D_mmi7_native)
+
+        rename _wave_year year_podes
+        collapse (max)   D_exposure_interval  = D_mmi6_native ///
+                         D_exposure_interval7 = D_mmi7_native ///
+                 (sum)   n_exposed_years      = D_mmi6_native ///
+                 (count) window_length        = year,         ///
+            by(id_parent_2003 year_podes)
+        gen double D_exposure_rate = n_exposed_years / window_length
+
+        tempfile _interval_exposure_native
+        save `_interval_exposure_native'
+    restore
+
+    merge m:1 id_parent_2003 year_podes using `_interval_exposure_native', ///
+        keep(1 3) nogen
+
+    foreach v of varlist D_exposure_interval D_exposure_interval7 ///
+                         n_exposed_years window_length D_exposure_rate {
+        replace `v' = 0 if missing(`v')
+    }
+
+    label var D_exposure_interval  "Def1: =1 if any MMI>=6 in inter-wave window (native `yr' bdry)"
+    label var D_exposure_interval7 "Def1: =1 if any MMI>=7 in inter-wave window (native `yr' bdry)"
+    label var n_exposed_years      "Def1: count of window years with MMI>=6 (native `yr' bdry)"
+    label var window_length        "Def1: total calendar years in earthquake window"
+    label var D_exposure_rate      "Def1: share of window years with MMI>=6 (native `yr' bdry)"
+
+    drop _prev_fy
+
     drop field_year
 
     * Primary aliases (used in 06_analysis_main.do)

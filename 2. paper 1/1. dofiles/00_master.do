@@ -29,6 +29,7 @@ capture log close
 *   [11]  08_robustness_honestdid.do     → fig_honestdid_*.pdf
 *   [12]  08_robustness_acled.do         → tab_acled_robustness.tex
 *   [13]  10_figures_eventstudy.do       → fig_eventstudy.pdf
+*   [14]  10b_figures_eventstudy_year.do → fig_eventstudy_year.pdf (Def 2: calendar-year)
 *
 * PRIMARY ANALYSIS DATASET (post-baseline decision 2026-04-28):
 *   podes_mmi_native_b2005.dta  — native 2005 boundaries, best balance (max|StdDiff|=0.073)
@@ -84,7 +85,8 @@ local skip_9  = 0   // [9]   staggered DiD — dCdH main estimator
 local skip_10 = 0   // [10]  robustness: TWFE variants + Province×Wave FE + event study
 local skip_11 = 0   // [11]  robustness: HonestDiD sensitivity (Rambachan & Roth 2023)
 local skip_12 = 0   // [12]  robustness: ACLED alternative conflict outcome
-local skip_13 = 0   // [13]  figures: 4-panel event study
+local skip_13 = 0   // [13]  figures: 4-panel event study (wave-based k)
+local skip_14 = 0   // [14]  figures: calendar-year event study (Def 2, k_year)
 
 * KRB seismic hazard threshold: in_sample = 1 if kelas_num >= KRB_MIN_KELAS
 * Classification: 1 = Very Low, 2 = Low, 3 = Moderate, 4 = High (PVMBG 2010)
@@ -1086,6 +1088,52 @@ else {
 
 
 * ==============================================================================
+* [14] Figures — calendar-year event study (Definition 2)
+*      Treatment: gvar_year = first calendar year with D_mmi6==1 (annual MMI panel)
+*      k_year = field_year − gvar_year; bins: ≤-6 ... ≥+5 (12 points)
+*      Requires: _mmi_annual_temp.dta [7] + podes_mmi_{baselines}.dta [7/7b]
+*
+*      Output:
+*        5. output/figures/fig_eventstudy_year_{tag}.{pdf,png}  (per baseline)
+*        5. output/figures/fig_eventstudy_year_combined.{pdf,png}
+*        2. log/10b_figures_eventstudy_year.log
+*
+*      Motivation: standard event study (step [13]) uses relative wave-number k.
+*      Def 2 uses calendar-year distance — finer pre-trend resolution,
+*      same time scale as ACLED panel.
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[14] FIGURES — CALENDAR-YEAR EVENT STUDY  (Def 2, all baselines)"
+di as text _dup(70) "-"
+
+* Requires annual MMI temp file (created in step [7])
+capture confirm file "3. temp/_mmi_annual_temp.dta"
+if _rc != 0 {
+    di as text "  WARNING [14]: 3. temp/_mmi_annual_temp.dta not found."
+    di as text "  Run step [7] (04_mmi_merge.do) before step [14]."
+    local skip_14 = 1
+}
+
+if `skip_14' {
+    di as text "  SKIPPED (skip_14=1)"
+}
+else {
+    * Primary dataset (hard stop)
+    capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+    if _rc != 0 {
+        di as error "ERROR [14]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+        exit 1
+    }
+
+    di as text "  Running 10b_figures_eventstudy_year.do (all baselines) ..."
+    clear
+    do "1. dofiles/10b_figures_eventstudy_year.do"
+    di as text "  [14] DONE"
+}
+
+
+* ==============================================================================
 * FINAL SUMMARY
 * ==============================================================================
 
@@ -1121,6 +1169,7 @@ di as text "  5. output/tables/tab_main_nb2005.tex           [8]  TWFE main resu
 di as text "  5. output/tables/tab_main_nb2008.tex           [8]  robustness baseline"
 di as text "  5. output/tables/tab_main_nb2011.tex           [8]  robustness baseline"
 di as text "  5. output/tables/tab_main_b2003.tex            [8]  id_parent_2003 comparison"
+di as text "  5. output/tables/tab_main_expdef_{tag}.tex     [8]  Def0/Def1/Def3 comparison"
 di as text "  5. output/tables/tab_descriptive_nb2005.tex    [8]  descriptive statistics"
 di as text "  5. output/tables/tab_dcdh_nb2005.xlsx          [9]  dCdH estimator (PRIMARY)"
 di as text "  5. output/tables/tab_dcdh_nb{2008,2011}.xlsx   [9]  dCdH robustness"

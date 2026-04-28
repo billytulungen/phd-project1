@@ -266,6 +266,115 @@ foreach tag of local b_tags {
         }
     }
 
+    * ── Part F2: Exposure definition robustness table (Def 0 / Def 1 / Def 3) ──
+    *
+    * Def 0 (main): L1_D_mmi6  — MMI>=VI, lagged 1 PODES wave (calendar-year)
+    * Def 1 (interval): D_exposure_interval — =1 if any year in (prev_wave, field_year-1]
+    *           had MMI>=VI. Earthquake window EXCLUDES the 12-month conflict recall window.
+    * Def 3 (strict): L1_D_mmi7 — MMI>=VII, lagged 1 PODES wave (Wald et al. 1999: structural
+    *           damage widespread only above MMI VII)
+    *
+    * All three use a single treatment variable + controls for fair comparison.
+
+    local has_def1 = 0
+    capture confirm variable D_exposure_interval
+    if _rc == 0 local has_def1 = 1
+
+    local has_def3 = 0
+    capture confirm variable L1_D_mmi7
+    if _rc == 0 local has_def3 = 1
+
+    if `has_def1' | `has_def3' {
+
+        * Def 0: single 1-year lag (for symmetric comparison with Def 1 and Def 3)
+        if "`controls_available'" != "" {
+            reghdfe conflict_any L1_D_mmi6 $controls ///
+                if in_sample == 1, ///
+                absorb(village_code year_podes) vce(cluster village_code)
+        }
+        else {
+            reghdfe conflict_any L1_D_mmi6 ///
+                if in_sample == 1, ///
+                absorb(village_code year_podes) vce(cluster village_code)
+        }
+        estimates store m_def0_`tag'
+        di as text "  [Def0] L1_D_mmi6 (single lag): N=" e(N) ///
+                   "  b=" %7.4f _b[L1_D_mmi6]
+
+        if `has_def1' {
+            if "`controls_available'" != "" {
+                reghdfe conflict_any D_exposure_interval $controls ///
+                    if in_sample == 1, ///
+                    absorb(village_code year_podes) vce(cluster village_code)
+            }
+            else {
+                reghdfe conflict_any D_exposure_interval ///
+                    if in_sample == 1, ///
+                    absorb(village_code year_podes) vce(cluster village_code)
+            }
+            estimates store m_def1_`tag'
+            di as text "  [Def1] D_exposure_interval: N=" e(N) ///
+                       "  b=" %7.4f _b[D_exposure_interval]
+        }
+
+        if `has_def3' {
+            if "`controls_available'" != "" {
+                reghdfe conflict_any L1_D_mmi7 $controls ///
+                    if in_sample == 1, ///
+                    absorb(village_code year_podes) vce(cluster village_code)
+            }
+            else {
+                reghdfe conflict_any L1_D_mmi7 ///
+                    if in_sample == 1, ///
+                    absorb(village_code year_podes) vce(cluster village_code)
+            }
+            estimates store m_def3_`tag'
+            di as text "  [Def3] L1_D_mmi7: N=" e(N) ///
+                       "  b=" %7.4f _b[L1_D_mmi7]
+        }
+
+        * Export definition comparison table
+        if `has_def1' & `has_def3' {
+            local models_expdef "m_def0_`tag' m_def1_`tag' m_def3_`tag'"
+            local mtitles_expdef `""Def 0: Lag-1" "Def 1: Interval" "Def 3: MMI$\geq$VII""'
+        }
+        else if `has_def1' {
+            local models_expdef "m_def0_`tag' m_def1_`tag'"
+            local mtitles_expdef `""Def 0: Lag-1" "Def 1: Interval""'
+        }
+        else {
+            local models_expdef "m_def0_`tag' m_def3_`tag'"
+            local mtitles_expdef `""Def 0: Lag-1" "Def 3: MMI$\geq$VII""'
+        }
+
+        #delimit ;
+        esttab `models_expdef'
+            using "5. output/tables/tab_main_expdef_`tag'.tex", replace
+            booktabs label
+            b(3) se(3) star(* 0.1 ** 0.05 *** 0.01)
+            varlabels(
+                L1_D_mmi6           "D(MMI$\geq$VI)$_{t-1}$ [Def 0]"
+                D_exposure_interval "D(Interval, MMI$\geq$VI) [Def 1]"
+                L1_D_mmi7           "D(MMI$\geq$VII)$_{t-1}$ [Def 3]"
+            )
+            stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R$^2$"))
+            mtitles(`mtitles_expdef')
+            nonotes
+            addnotes(
+                "LPM, village FE + wave FE. SE clustered at village."
+                "Def 0: D(MMI$\geq$VI) lagged 1 PODES wave (calendar year)."
+                "Def 1: =1 if any year in (prev\_wave, field\_year$-$1] had MMI$\geq$VI."
+                "Def 3: D(MMI$\geq$VII) lagged 1 wave; structural damage threshold (Wald 1999)."
+                "Sample: KRB Medium/High. Baseline: `label_`tag''."
+                "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")
+            ;
+        #delimit cr
+        di as text "  Exported: tab_main_expdef_`tag'.tex"
+    }
+    else {
+        di as text "  NOTE [Part F2]: D_exposure_interval and L1_D_mmi7 both absent — skipping"
+    }
+
     * ── Part G: Descriptive stats + Word draft (PRIMARY only) ────────────────
 
     if "`tag'" == "nb2005" {
@@ -330,11 +439,12 @@ di as text "06_analysis_main.do  END  $S_DATE  $S_TIME"
 di as text _dup(60) "="
 di as text ""
 di as text "Outputs (per baseline tag in {nb2005, nb2008, nb2011, b2003}):"
-di as text "  5. output/tables/tab_main_{tag}.tex"
-di as text "  5. output/tables/tab_main_logit_{tag}.tex   (if clogit converged)"
-di as text "  5. output/tables/tab_main_robust_{tag}.tex  (if D_mmi5/D_mmi7 available)"
-di as text "  5. output/tables/tab_descriptive_nb2005.tex (PRIMARY only)"
-di as text "  5. output/drafts/draft_main.docx            (PRIMARY nb2005 only)"
+di as text "  5. output/tables/tab_main_{tag}.tex           (main: Cont+Dummy, 3 lags)"
+di as text "  5. output/tables/tab_main_logit_{tag}.tex     (LPM vs clogit; if converged)"
+di as text "  5. output/tables/tab_main_robust_{tag}.tex    (MMI>=V vs >=VI vs >=VII)"
+di as text "  5. output/tables/tab_main_expdef_{tag}.tex    (Def0 vs Def1-interval vs Def3)"
+di as text "  5. output/tables/tab_descriptive_nb2005.tex   (PRIMARY only)"
+di as text "  5. output/drafts/draft_main.docx              (PRIMARY nb2005 only)"
 di as text ""
 di as text "NEXT: 07_analysis_staggered.do — dCdH + CS2021 + TWFE comparison"
 
