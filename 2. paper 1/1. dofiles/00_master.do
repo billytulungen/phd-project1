@@ -95,6 +95,53 @@ local KRB_MIN_KELAS = 3
 
 
 * ==============================================================================
+* BASELINE SELECTION — choose which boundary variant to run
+*
+* Options:
+*   "full"  (DEFAULT) — run all 4 baselines:
+*               nb2005 (PRIMARY, native 2005 boundaries, max|StdDiff|=0.073)
+*               nb2008 (native 2008 boundaries, robustness)
+*               nb2011 (native 2011 boundaries, robustness)
+*               b2003  (id_parent_2003, 8 waves, historical comparison)
+*             Requires native boundary pipeline [4b]→[7b] to have been run.
+*
+*   "b2003" — run id_parent_2003 baseline ONLY (podes_mmi_b2003.dta).
+*             Uses the full 8-wave panel without native boundary files.
+*             Skips native pipeline steps [4b], [5c], [6c], [7b] automatically.
+*             Use this for: (a) quick validation before native pipeline is ready;
+*                           (b) replication on datasets without 2011 BPS shapefile.
+*
+* All analysis do-files ([8]–[14]) read $B_TAGS_ACTIVE and override their
+* internal b_tags list — no manual edits to individual do-files needed.
+* ==============================================================================
+
+local baseline_mode "full"   // ← CHANGE HERE TO SWITCH MODE: "full" | "b2003"
+
+if "`baseline_mode'" == "b2003" {
+    global B_TAGS_ACTIVE "b2003"
+    di as text _newline "*** BASELINE MODE: b2003 only ***"
+    di as text "    Dataset: podes_mmi_b2003.dta (id_parent_2003, 8 waves)"
+    di as text "    Native pipeline [4b][5c][6c][7b] auto-skipped."
+    * Auto-skip native boundary pipeline — not needed for b2003 only
+    local skip_4b = 1
+    local skip_5c = 1
+    local skip_6c = 1
+    local skip_7b = 1
+    * Primary check file for hard-stop guards in steps [8]–[14]
+    local primary_dta "4. cleandata/podes_mmi_b2003.dta"
+    local primary_step "[7]"
+}
+else {
+    global B_TAGS_ACTIVE "nb2005 nb2008 nb2011 b2003"
+    di as text _newline "*** BASELINE MODE: full ***"
+    di as text "    PRIMARY: nb2005 (native 2005 boundaries)"
+    di as text "    Robustness: nb2008, nb2011, b2003"
+    local primary_dta "4. cleandata/podes_mmi_native_b2005.dta"
+    local primary_step "[7b]"
+}
+
+
+* ==============================================================================
 * [0] Fetch earthquake catalog from USGS API
 *     Output: 00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv
 * ==============================================================================
@@ -1182,10 +1229,12 @@ di as text "  5. output/tables/tab_acled_robustness_nb2005.tex  [12] ACLED outco
 di as text "  5. output/tables/tab_acled_robustness_nb2011.tex  [12] ACLED robustness"
 di as text ""
 di as text "Output figures (per baseline — PRIMARY = nb2005):"
-di as text "  5. output/figures/fig_eventstudy_{tag}.pdf      [13] per-baseline event study"
-di as text "  5. output/figures/fig_eventstudy_combined.pdf  [13] 2×2 combined (PRIMARY nb2005)"
-di as text "  5. output/figures/fig_honestdid_sd_{tag}.pdf   [11] DeltaSD sensitivity"
-di as text "  5. output/figures/fig_honestdid_rm_{tag}.pdf   [11] DeltaRM sensitivity"
+di as text "  5. output/figures/fig_eventstudy_{tag}.pdf             [13] wave-based event study"
+di as text "  5. output/figures/fig_eventstudy_combined.pdf         [13] 2×2 combined"
+di as text "  5. output/figures/fig_eventstudy_year_{tag}.pdf       [14] Def2 calendar-year ES"
+di as text "  5. output/figures/fig_eventstudy_year_combined.pdf    [14] 2×2 combined"
+di as text "  5. output/figures/fig_honestdid_sd_{tag}.pdf          [11] DeltaSD sensitivity"
+di as text "  5. output/figures/fig_honestdid_rm_{tag}.pdf          [11] DeltaRM sensitivity"
 di as text "  tag ∈ {nb2005 (PRIMARY), nb2008, nb2011, b2003}"
 di as text ""
 di as text "Advisor draft:"
@@ -1209,6 +1258,7 @@ di as text "  [9]      Staggered DiD: dCdH + CS2021 + TWFE; all baselines"
 di as text "  [10]     Robustness: Province×Wave FE, alt MMI thresholds; all baselines"
 di as text "  [11]     Robustness: HonestDiD sensitivity (DeltaSD + DeltaRM); all baselines"
 di as text "  [12]     Robustness: ACLED alternative outcome; nb2005 + nb2011 + b2003"
-di as text "  [13]     Figures: event study Spec A vs Spec B; all baselines"
+di as text "  [13]     Figures: wave-based event study Spec A vs Spec B; all baselines"
+di as text "  [14]     Figures: calendar-year event study (Def 2) Spec A vs Spec B"
 
 log close
