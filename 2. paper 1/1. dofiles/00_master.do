@@ -75,6 +75,10 @@ local skip_5b = 0   // [5b]  spatial join: PGA raster × village polygons
 local skip_6  = 0   // [6]   spatial join: KRB seismic zones × villages (Python)
 local skip_6b = 0   // [6b]  convert krb_desa_raw.csv → krb_flag_b{year}.csv (Stata)
 local skip_7  = 0   // [7]   merge MMI+PGA treatment into PODES panel; construct lags
+local skip_4b = 0   // [4b]  build native village boundary files (2005/2008/2011)
+local skip_5c = 0   // [5c]  spatial join: MMI rasters × native village polygons
+local skip_6c = 0   // [6c]  spatial join: KRB × native village polygons
+local skip_7b = 0   // [7b]  merge native KRB + native MMI into PODES panel
 local skip_8  = 0   // [8]   main TWFE analysis (LPM)
 local skip_9  = 0   // [9]   staggered DiD — dCdH main estimator
 local skip_10 = 0   // [10]  robustness: TWFE variants + Province×Wave FE + event study
@@ -255,6 +259,63 @@ else {
 
 
 * ==============================================================================
+* [4b] Build native village boundary files: 2005, 2008, 2011
+*      Requires: BPS 2011 shapefile + DBF crosswalk files (1998-2013)
+*                chain_crosswalk_to_2003.csv [2]
+*      Output: 3. temp/peta_desa_2005.gpkg  (dissolved to 2005 boundaries)
+*              3. temp/peta_desa_2008.gpkg  (dissolved to 2008 boundaries)
+*              3. temp/peta_desa_2011.gpkg  (= 2011 shapefile directly)
+*
+*      Method: dissolve 2011 BPS polygons to each year's boundary definitions
+*        using DBF columns: ID2005 (2005), IDPODES (2008), IDPODES11 (2011)
+*      Runtime: ~3 min
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[4b] BUILD NATIVE VILLAGE BOUNDARY FILES (2005, 2008, 2011)"
+di as text _dup(70) "-"
+
+capture confirm file "3. temp/peta_desa_2003.gpkg"
+if _rc != 0 {
+    di as error "ERROR [4b]: peta_desa_2003.gpkg not found. Run step [4] first."
+    exit 1
+}
+
+if `skip_4b' {
+    di as text "  SKIPPED (skip_4b=1)"
+}
+else {
+    local missing4b = 0
+    foreach yr4b in 2005 2008 2011 {
+        capture confirm file "3. temp/peta_desa_`yr4b'.gpkg"
+        if _rc != 0 local missing4b = 1
+    }
+
+    if !`missing4b' {
+        di as text "  peta_desa_{2005,2008,2011}.gpkg all exist — skipping."
+    }
+    else {
+        di as text "  Running build_peta_native.py ..."
+        shell "`GIS_PYTHON'" "1. dofiles/gis/build_peta_native.py"
+
+        local missing4b_post = 0
+        foreach yr4b in 2005 2008 2011 {
+            capture confirm file "3. temp/peta_desa_`yr4b'.gpkg"
+            if _rc != 0 {
+                di as error "  MISSING: peta_desa_`yr4b'.gpkg"
+                local missing4b_post = 1
+            }
+            else {
+                di as text "  OK: peta_desa_`yr4b'.gpkg"
+            }
+        }
+        if `missing4b_post' exit 1
+        di as text "  [4b] DONE"
+    }
+}
+
+
+* ==============================================================================
 * [5] Spatial join: ShakeMap MMI rasters × village polygons → annual village-level MMI
 *     Requires: peta_desa_2003.gpkg [4] + usgs_earthquakes_indonesia.csv [0] + rasters [1]
 *     Output: 4. cleandata/mmi_annual_raster_only.csv
@@ -339,6 +400,69 @@ else {
             exit 1
         }
         di as text "  [5b] DONE"
+    }
+}
+
+
+* ==============================================================================
+* [5c] Spatial join: ShakeMap MMI rasters × native village polygons (2005/2008/2011)
+*      Requires: peta_desa_{2005,2008,2011}.gpkg [4b]
+*                usgs_earthquakes_indonesia.csv [0] + ShakeMap rasters [1]
+*      Output: 3. temp/mmi_annual_raster_native_b2005.csv
+*              3. temp/mmi_annual_raster_native_b2008.csv
+*              3. temp/mmi_annual_raster_native_b2011.csv
+*      Runtime: ~8 min (centroid sampling, 3 boundary sets × 2000–2024)
+*
+*      Aggregation: MEAN MMI per event, then MAX across events per calendar year.
+*      Unit of key: id_parent_2005, id_parent_2008, id_parent_2011 respectively.
+*      Aggregated back to id_parent_2003 in step [7b] (Stata).
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[5c] SPATIAL JOIN: MMI RASTER × NATIVE VILLAGE POLYGONS (2005/2008/2011)"
+di as text _dup(70) "-"
+
+foreach dep5c in "3. temp/peta_desa_2005.gpkg" ///
+                 "3. temp/peta_desa_2008.gpkg" ///
+                 "3. temp/peta_desa_2011.gpkg" ///
+                 "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv" {
+    capture confirm file "`dep5c'"
+    if _rc != 0 {
+        di as error "ERROR [5c]: required input not found — `dep5c'. Run step [4b] first."
+        exit 1
+    }
+}
+
+if `skip_5c' {
+    di as text "  SKIPPED (skip_5c=1)"
+}
+else {
+    local missing5c = 0
+    foreach yr5c in 2005 2008 2011 {
+        capture confirm file "3. temp/mmi_annual_raster_native_b`yr5c'.csv"
+        if _rc != 0 local missing5c = 1
+    }
+
+    if !`missing5c' {
+        di as text "  mmi_annual_raster_native_b{2005,2008,2011}.csv all exist — skipping."
+    }
+    else {
+        di as text "  Running 04a_mmi_spatial_join_native.py (~8 min) ..."
+        shell "`GIS_PYTHON'" "1. dofiles/gis/04a_mmi_spatial_join_native.py"
+
+        local missing5c_post = 0
+        foreach yr5c in 2005 2008 2011 {
+            capture confirm file "3. temp/mmi_annual_raster_native_b`yr5c'.csv"
+            if _rc != 0 {
+                di as error "  MISSING: mmi_annual_raster_native_b`yr5c'.csv"
+                local missing5c_post = 1
+            }
+            else {
+                di as text "  OK: mmi_annual_raster_native_b`yr5c'.csv"
+            }
+        }
+        if `missing5c_post' exit 1
+        di as text "  [5c] DONE"
     }
 }
 
@@ -453,6 +577,66 @@ else {
 
 
 * ==============================================================================
+* [6c] Spatial join: KRB seismic hazard zones × native village polygons (2005/2008/2011)
+*      Requires: peta_desa_{2005,2008,2011}.gpkg [4b]
+*      Output: 4. cleandata/krb_flag_native_b2005.csv
+*              4. cleandata/krb_flag_native_b2008.csv
+*              4. cleandata/krb_flag_native_b2011.csv
+*      Columns: id_parent_YYYY, krb_level, in_sample (1 = KRB Medium/High)
+*
+*      Method: area-weighted majority — same as [6], applied to native boundaries.
+*      Used to assign in_sample flag at native resolution in step [7b].
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[6c] SPATIAL JOIN: KRB ZONES × NATIVE VILLAGE POLYGONS (2005/2008/2011)"
+di as text _dup(70) "-"
+
+foreach dep6c in "3. temp/peta_desa_2005.gpkg" ///
+                 "3. temp/peta_desa_2008.gpkg" ///
+                 "3. temp/peta_desa_2011.gpkg" {
+    capture confirm file "`dep6c'"
+    if _rc != 0 {
+        di as error "ERROR [6c]: required input not found — `dep6c'. Run step [4b] first."
+        exit 1
+    }
+}
+
+if `skip_6c' {
+    di as text "  SKIPPED (skip_6c=1)"
+}
+else {
+    local missing6c = 0
+    foreach yr6c in 2005 2008 2011 {
+        capture confirm file "4. cleandata/krb_flag_native_b`yr6c'.csv"
+        if _rc != 0 local missing6c = 1
+    }
+
+    if !`missing6c' {
+        di as text "  krb_flag_native_b{2005,2008,2011}.csv all exist — skipping."
+    }
+    else {
+        di as text "  Running 04b_krb_spatial_join_native.py ..."
+        shell "`GIS_PYTHON'" "1. dofiles/gis/04b_krb_spatial_join_native.py"
+
+        local missing6c_post = 0
+        foreach yr6c in 2005 2008 2011 {
+            capture confirm file "4. cleandata/krb_flag_native_b`yr6c'.csv"
+            if _rc != 0 {
+                di as error "  MISSING: krb_flag_native_b`yr6c'.csv"
+                local missing6c_post = 1
+            }
+            else {
+                di as text "  OK: krb_flag_native_b`yr6c'.csv"
+            }
+        }
+        if `missing6c_post' exit 1
+        di as text "  [6c] DONE"
+    }
+}
+
+
+* ==============================================================================
 * [7] Merge MMI + PGA treatment into PODES panel; construct L1/L2/L3 lags
 *     Requires: podes_panel_harmonized.dta [3]
 *               mmi_annual_raster_only.csv [5]
@@ -520,8 +704,75 @@ else {
 
 
 * ==============================================================================
+* [7b] Merge native KRB + native MMI into PODES panel at native boundaries
+*      Requires: podes_mmi_b{year}.dta [7]              (PODES at id_parent_2003)
+*                mmi_annual_raster_native_b{year}.csv [5c] (native MMI from Python)
+*                krb_flag_native_b{year}.csv [6c]         (native KRB assignment)
+*                chain_crosswalk_to_2003.csv [2]
+*      Output: 4. cleandata/podes_mmi_native_b2005.dta  ← PRIMARY ANALYSIS DATASET
+*              4. cleandata/podes_mmi_native_b2008.dta  (robustness)
+*              4. cleandata/podes_mmi_native_b2011.dta  (robustness)
+*
+*      Panel unit: id_parent_2003 throughout; only in_sample and MMI lags
+*        use native YYYY boundaries (finer spatial resolution → more precise treatment)
+*      Balance decision (2026-04-28):
+*        nb2005: max|StdDiff|=0.073, LR chi²=222.91 — best balance across all 7 options
+*        nb2008, nb2011: robustness checks
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[7b] MERGE NATIVE KRB + NATIVE MMI → podes_mmi_native_b{year}.dta"
+di as text _dup(70) "-"
+
+foreach dep7b in "4. cleandata/podes_mmi_b2005.dta" ///
+                 "3. temp/chain_crosswalk_to_2003.csv" {
+    capture confirm file "`dep7b'"
+    if _rc != 0 {
+        di as error "ERROR [7b]: required input not found — `dep7b'"
+        exit 1
+    }
+}
+
+foreach yr7b in 2005 2008 2011 {
+    capture confirm file "3. temp/mmi_annual_raster_native_b`yr7b'.csv"
+    if _rc != 0 {
+        di as text "  WARNING [7b]: mmi_annual_raster_native_b`yr7b'.csv not found."
+        di as text "  Run step [5c] first to generate native MMI data."
+    }
+    capture confirm file "4. cleandata/krb_flag_native_b`yr7b'.csv"
+    if _rc != 0 {
+        di as text "  WARNING [7b]: krb_flag_native_b`yr7b'.csv not found."
+        di as text "  Run step [6c] first to generate native KRB data."
+    }
+}
+
+if `skip_7b' {
+    di as text "  SKIPPED (skip_7b=1)"
+}
+else {
+    di as text "  Running 04_mmi_merge_native.do ..."
+    do "1. dofiles/auxiliary/04_mmi_merge_native.do"
+
+    local missing7b = 0
+    foreach yr in 2005 2008 2011 {
+        capture confirm file "4. cleandata/podes_mmi_native_b`yr'.dta"
+        if _rc != 0 {
+            di as error "  MISSING: podes_mmi_native_b`yr'.dta"
+            local missing7b = 1
+        }
+        else {
+            di as text "  OK: podes_mmi_native_b`yr'.dta"
+        }
+    }
+    if `missing7b' exit 1
+    di as text "  [7b] DONE"
+}
+
+
+* ==============================================================================
 * [8] Main analysis — Two-Way Fixed Effects LPM (reghdfe)
-*     Requires: podes_mmi_b2003.dta [7]
+*     Requires: podes_mmi_native_b2005.dta [7b]   ← PRIMARY ANALYSIS DATASET
+*               (native 2005 boundaries; max|StdDiff|=0.073 — 2026-04-28 decision)
 *     Output: 5. output/tables/tab_main.tex, tab_descriptive.tex, tab_main_logit.tex
 *             5. output/drafts/draft_main.docx
 *
@@ -533,22 +784,22 @@ di as text _newline(2) _dup(70) "-"
 di as text "[8] MAIN ANALYSIS — TWFE LPM"
 di as text _dup(70) "-"
 
-capture confirm file "4. cleandata/podes_mmi_b2003.dta"
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
-    di as error "ERROR [8]: podes_mmi_b2003.dta not found. Run step [7] first."
+    di as error "ERROR [8]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
 }
 
 * Verify that the sample restriction variable is non-empty before proceeding
-use "4. cleandata/podes_mmi_b2003.dta", clear
+use "4. cleandata/podes_mmi_native_b2005.dta", clear
 quietly count if in_sample == 1
 if r(N) == 0 {
     di as text ""
     di as text "  *** WARNING [8]: No observations with in_sample == 1. ***"
-    di as text "  Complete steps [6] and [6b] before interpreting regression output."
+    di as text "  Complete steps [6c] and [7b] before interpreting regression output."
 }
 else {
-    di as text "  in_sample == 1: " r(N) " obs — OK"
+    di as text "  in_sample == 1 (native_b2005): " r(N) " obs — OK"
 }
 
 if `skip_8' {
