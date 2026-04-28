@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\caption{Estimator Comparison: TWFE, CS(2021), and dCdH}
+\label{tab:estimator_comparison}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{4}{c}{Baseline} \\
+\cmidrule(lr){2-5}
+Estimator & nb2005 & nb2008 & nb2011 & b2003 \\
+\midrule
+TWFE ($\hat{\beta}$, {it}$) & -0.0132 \\
+  & (0.0023) \\
+\addlinespace
+CS(2021) (Aggregate ATT) & . \\
+  & (.) \\
+\addlinespace
+dCdH (E1) & -0.0388 \\
+  & (.) \\
+\addlinespace
+dCdH (E2) & -0.0188 \\
+  & (.) \\
+\addlinespace
+dCdH (E3) & 0.0196 \\
+  & (.) \\
+\midrule
+\multicolumn{5}{l}{\textit{Notes:} SE clustered at village level.} \\
+\multicolumn{5}{l}{TWFE: village + year FE. CS(2021): not-yet-treated control.} \\
+\multicolumn{5}{l}{dCdH: cohort 2008 excluded (Helsinki Peace Accord).} \\
+\multicolumn{5}{l}{No controls in main spec. Time: PODES survey wave.} \\
+\multicolumn{5}{l}{nb2005 = native 2005 boundaries (PRIMARY). b2003 = id\_parent\_2003.} \\
+\multicolumn{5}{l}{CS(2021) estimated for nb2011 only (feasible N $\approx$ 200k).} \\
+\multicolumn{5}{l}{* p$<$0.1 ** p$<$0.05 *** p$<$0.01}
+\bottomrule
+\end{tabular}
+\end{table}
