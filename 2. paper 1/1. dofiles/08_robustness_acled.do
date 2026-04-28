@@ -153,17 +153,20 @@ foreach tag of local b_tags {
         gen byte D_mmi6 = .
     }
 
-    * Annual lags via xtset (ACLED panel is evenly spaced annually)
+    * Annual lags via xtset (ACLED panel is evenly spaced annually, so L. is valid here)
+    * NOTE: W2_D = l2.D_mmi6 (2-calendar-year lag) differs from PODES treatment L3_D_mmi6
+    *   (3-PODES-wave lag ≈ 6–9 calendar years). ACLED uses calendar lags; PODES uses
+    *   survey-wave lags. The 2-year calendar lag mirrors natural disaster recovery windows.
     xtset village_code year
 
     gen byte W1_D  = l1.D_mmi6
     gen      W1_mmi = l1.mmi_mean
-    gen byte W2_D  = l2.D_mmi6
+    gen byte W2_D  = l2.D_mmi6        // MAIN ACLED treatment: 2-year calendar lag
     gen      W2_mmi = l2.mmi_mean
     gen byte W3_D  = l3.D_mmi6
     gen      W3_mmi = l3.mmi_mean
     label var W1_D   "MMI>=VI in year t-1"
-    label var W2_D   "MMI>=VI in year t-2 (main treatment)"
+    label var W2_D   "MMI>=VI in year t-2 (main treatment; 2-yr calendar lag)"
     label var W3_D   "MMI>=VI in year t-3"
     label var W2_mmi "Mean MMI in year t-2"
 

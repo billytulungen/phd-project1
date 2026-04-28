@@ -942,16 +942,13 @@ else {
 *      Note: Re-runs event-study regression independently (no dependency on step [9] output)
 *
 *      Output (per baseline × method):
-*        5. output/figures/fig_honestdid_sd_nb2005.{pdf,png}   ← PRIMARY (DeltaSD)
-*        5. output/figures/fig_honestdid_nb2005_DeltaRM.{pdf,png}
-*        5. output/figures/fig_honestdid_nb2008_{method}.{pdf,png}
-*        5. output/figures/fig_honestdid_nb2011_{method}.{pdf,png}
-*        5. output/figures/fig_honestdid_b2003_{method}.{pdf,png}
+*        5. output/figures/fig_honestdid_sd_{tag}.{pdf,png}   ← DeltaSD (8 files)
+*        5. output/figures/fig_honestdid_rm_{tag}.{pdf,png}   ← DeltaRM (8 files)
+*        tag ∈ {nb2005 ← PRIMARY, nb2008, nb2011, b2003}
 *        2. log/08_robustness_honestdid.log
 *
 *      Methods: DeltaSD (Fixed-Length CI) and DeltaRM (C-LF) — 8 figures total
 *      NOTE: Re-runs event-study regression for all baselines (~20–40 min).
-*            Significant p_jointplacebo from step [9] motivates this step.
 * ==============================================================================
 
 di as text _newline(2) _dup(70) "-"
@@ -1048,13 +1045,10 @@ else {
 *                    podes_mmi_native_b2011.dta [7b]
 *                    podes_mmi_b2003.dta        [7]   (8-wave reference)
 *
-*      Output (per baseline):
-*        5. output/figures/fig_eventstudy_nb2005.pdf   ← PRIMARY (combined 2×2 panel)
-*        5. output/figures/fig_eventstudy_nb2008.pdf
-*        5. output/figures/fig_eventstudy_nb2011.pdf
-*        5. output/figures/fig_eventstudy_b2003.pdf
-*        5. output/figures/fig_eventstudy_nb2005_specA.pdf   (individual specs)
-*        5. output/figures/fig_eventstudy_nb2005_specB.pdf
+*      Output:
+*        5. output/figures/fig_eventstudy_{tag}.{pdf,png}   ← per baseline (4 files each)
+*        5. output/figures/fig_eventstudy_combined.{pdf,png} ← 2×2 combined (PRIMARY highlighted)
+*        tag ∈ {nb2005 ← PRIMARY, nb2008, nb2011, b2003}
 *        2. log/10_figures_eventstudy.log
 *
 *      Spec A: village FE + wave FE (baseline TWFE)
@@ -1132,17 +1126,18 @@ di as text "  5. output/tables/tab_dcdh_nb2005.xlsx          [9]  dCdH estimator
 di as text "  5. output/tables/tab_dcdh_nb{2008,2011}.xlsx   [9]  dCdH robustness"
 di as text "  5. output/tables/tab_dcdh_b2003.xlsx           [9]  dCdH 8-wave comparison"
 di as text "  5. output/tables/tab_estimator_comparison.tex  [9]  TWFE / CS2021 / dCdH"
-di as text "  5. output/tables/tab_fe_robustness_nb2005.tex [10]  Province×Wave FE (PRIMARY)"
-di as text "  5. output/tables/tab_fe_robustness_nb{2008,2011,b2003}.tex  [10] robustness"
+di as text "  5. output/tables/tab_fe_robustness_nb2005.tex          [10]  Province×Wave FE (PRIMARY)"
+di as text "  5. output/tables/tab_fe_robustness_nb{2008,2011}.tex     [10]  robustness"
+di as text "  5. output/tables/tab_fe_robustness_b2003.tex             [10]  id_parent_2003"
 di as text "  5. output/tables/tab_acled_robustness_nb2005.tex  [12] ACLED outcome (PRIMARY)"
 di as text "  5. output/tables/tab_acled_robustness_nb2011.tex  [12] ACLED robustness"
 di as text ""
 di as text "Output figures (per baseline — PRIMARY = nb2005):"
-di as text "  5. output/figures/fig_eventstudy_nb2005.pdf   [13] event study (PRIMARY)"
-di as text "  5. output/figures/fig_eventstudy_nb{2008,2011,b2003}.pdf  [13] robustness"
-di as text "  5. output/figures/fig_honestdid_nb2005_DeltaSD.pdf  [11] HonestDiD (PRIMARY)"
-di as text "  5. output/figures/fig_honestdid_nb2005_DeltaRM.pdf  [11]"
-di as text "  5. output/figures/fig_honestdid_nb{2008,2011}_{method}.pdf  [11] robustness"
+di as text "  5. output/figures/fig_eventstudy_{tag}.pdf      [13] per-baseline event study"
+di as text "  5. output/figures/fig_eventstudy_combined.pdf  [13] 2×2 combined (PRIMARY nb2005)"
+di as text "  5. output/figures/fig_honestdid_sd_{tag}.pdf   [11] DeltaSD sensitivity"
+di as text "  5. output/figures/fig_honestdid_rm_{tag}.pdf   [11] DeltaRM sensitivity"
+di as text "  tag ∈ {nb2005 (PRIMARY), nb2008, nb2011, b2003}"
 di as text ""
 di as text "Advisor draft:"
 di as text "  5. output/drafts/draft_main.docx"

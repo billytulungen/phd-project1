@@ -257,6 +257,12 @@ shp_vil.loc[still_missing_05, "ID2005"] = shp_vil.loc[still_missing_05, "KODE201
 
 log.info(f"\n  Final IDPODES coverage : {shp_vil['IDPODES'].notna().sum():,} / {len(shp_vil):,}")
 log.info(f"  Final ID2005 coverage  : {shp_vil['ID2005'].notna().sum():,} / {len(shp_vil):,}")
+
+direct_match_rate = n_direct / len(shp_vil)
+assert direct_match_rate > 0.90, (
+    f"Too many indirect DBF matches: direct rate={direct_match_rate:.1%} "
+    f"(threshold >90%). Check DBF file completeness."
+)
 log.info(f"  Unique KODE2010 (2011) : {shp_vil['KODE2010'].nunique():,}")
 log.info(f"  Unique IDPODES (2008)  : {shp_vil['IDPODES'].nunique():,}")
 log.info(f"  Unique ID2005 (2005)   : {shp_vil['ID2005'].nunique():,}")
