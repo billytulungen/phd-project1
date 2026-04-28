@@ -115,7 +115,9 @@ local KRB_MIN_KELAS = 3
 * internal b_tags list — no manual edits to individual do-files needed.
 * ==============================================================================
 
-local baseline_mode "full"   // ← CHANGE HERE TO SWITCH MODE: "full" | "b2003"
+* Allow override from a wrapper do-file (e.g. 00_master_b2003.do)
+if "$BASELINE_MODE_OVERRIDE" != "" local baseline_mode "$BASELINE_MODE_OVERRIDE"
+else local baseline_mode "full"   // ← default; or set BASELINE_MODE_OVERRIDE before calling
 
 if "`baseline_mode'" == "b2003" {
     global B_TAGS_ACTIVE "b2003"
@@ -138,6 +140,33 @@ else {
     di as text "    Robustness: nb2008, nb2011, b2003"
     local primary_dta "4. cleandata/podes_mmi_native_b2005.dta"
     local primary_step "[7b]"
+}
+
+
+* ==============================================================================
+* SKIP_PIPELINE override — set by 00_master_b2003.do when PIPELINE_DONE=1
+*
+* When active, all data-build steps [2]–[7b] are forced to skip.
+* The wrapper already confirmed that the required output files exist.
+* Analysis steps [8]–[14] run normally.
+* ==============================================================================
+
+if "$SKIP_PIPELINE" == "1" {
+    local skip_2  = 1
+    local skip_3  = 1
+    local skip_4  = 1
+    local skip_4b = 1
+    local skip_5  = 1
+    local skip_5b = 1
+    local skip_5c = 1
+    local skip_6  = 1
+    local skip_6b = 1
+    local skip_6c = 1
+    local skip_7  = 1
+    local skip_7b = 1
+    di as text _newline "*** DATA PIPELINE SKIPPED (SKIP_PIPELINE=1) ***"
+    di as text "    Assumes all cleandata/ files already exist."
+    di as text "    Analysis steps [8]–[14] will run normally."
 }
 
 
