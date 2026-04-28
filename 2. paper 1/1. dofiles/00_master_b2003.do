@@ -18,6 +18,8 @@
 *   Kalau belum pernah run pipeline sama sekali, set PIPELINE_DONE = 0.
 * ==============================================================================
 
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+
 local PIPELINE_DONE = 1   // ← 1 = data sudah ada, langsung analisis
                            //   0 = pipeline dari awal (tetap hanya b2003 untuk analisis)
 
