@@ -227,7 +227,7 @@ foreach tag of local b_tags {
         }
         if `has_thresh' {
             reghdfe conflict_any L1_D_mmi`thresh' L2_D_mmi`thresh' L3_D_mmi`thresh' ///
-                if in_sample == 1, absorb(village_code year_podes) cluster(village_code)
+                if in_sample == 1, absorb(village_code year_podes) vce(cluster village_code)
             estimates store m_thresh`thresh'_`tag'
             di as text "  MMI>= `thresh': N=" e(N)
         }
