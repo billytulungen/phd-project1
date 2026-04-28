@@ -9,22 +9,31 @@ capture log close
 * Purpose : Executes the full replication pipeline from raw data to final analysis
 *
 * Pipeline order:
-*   [0]   fetch_usgs_catalog.py       → usgs_earthquakes_indonesia.csv
-*   [1]   download_shakemap.py        → mmi_mean.flt + pga_mean.flt per event
-*   [2]   build_chain_crosswalk.do    → chain_crosswalk_to_2003.csv  (Stata, not Python)
-*   [3]   clean_podes_0024.do         → podes_panel_harmonized.dta
-*   [4]   build_peta_2003.py          → peta_desa_2003.gpkg
-*   [5]   04a_mmi_spatial_join.py     → mmi_annual_raster_only.csv
-*   [5b]  04a_pga_spatial_join.py     → pga_annual_raster_only.csv
-*   [6]   04b_krb_spatial_join.py     → krb_desa_raw.csv
-*   [6b]  convert KRB zones (Stata)   → krb_flag_b{year}.csv
-*   [7]   04_mmi_merge.do             → podes_mmi_b{year}.dta (MMI + PGA lags)
-*   [8]   06_analysis_main.do         → tab_main.tex, tab_descriptive.tex, draft_main.docx
-*   [9]   07_analysis_staggered.do    → tab_dcdh_results.xlsx, tab_estimator_comparison.tex
-*   [10]  08_robustness_placebo.do    → tab_fe_robustness.tex
-*   [11]  08_robustness_honestdid.do  → fig_honestdid_*.pdf
-*   [12]  08_robustness_acled.do      → tab_acled_robustness.tex
-*   [13]  10_figures_eventstudy.do    → fig_eventstudy.pdf
+*   [0]   fetch_usgs_catalog.py          → usgs_earthquakes_indonesia.csv
+*   [1]   download_shakemap.py           → mmi_mean.flt + pga_mean.flt per event
+*   [2]   build_chain_crosswalk.do       → chain_crosswalk_to_2003.csv  (Stata)
+*   [3]   clean_podes_0024.do            → podes_panel_harmonized.dta
+*   [4]   build_peta_2003.py             → peta_desa_2003.gpkg
+*   [4b]  build_peta_native.py           → peta_desa_{2005,2008,2011}.gpkg
+*   [5]   04a_mmi_spatial_join.py        → mmi_annual_raster_only.csv
+*   [5b]  04a_pga_spatial_join.py        → pga_annual_raster_only.csv
+*   [5c]  04a_mmi_spatial_join_native.py → 3. temp/mmi_annual_raster_native_b{2005,2008,2011}.csv
+*   [6]   04b_krb_spatial_join.py        → krb_desa_raw.csv
+*   [6b]  convert KRB zones (Stata)      → krb_flag_b{year}.csv
+*   [6c]  04b_krb_spatial_join_native.py → krb_flag_native_b{2005,2008,2011}.csv
+*   [7]   04_mmi_merge.do                → podes_mmi_b{year}.dta (id_parent_2003, MMI+PGA lags)
+*   [7b]  04_mmi_merge_native.do         → podes_mmi_native_b{2005,2008,2011}.dta (native KRB+MMI)
+*   [8]   06_analysis_main.do            → tab_main.tex, tab_descriptive.tex, draft_main.docx
+*   [9]   07_analysis_staggered.do       → tab_dcdh_results.xlsx, tab_estimator_comparison.tex
+*   [10]  08_robustness_placebo.do       → tab_fe_robustness.tex
+*   [11]  08_robustness_honestdid.do     → fig_honestdid_*.pdf
+*   [12]  08_robustness_acled.do         → tab_acled_robustness.tex
+*   [13]  10_figures_eventstudy.do       → fig_eventstudy.pdf
+*
+* PRIMARY ANALYSIS DATASET (post-baseline decision 2026-04-28):
+*   podes_mmi_native_b2005.dta  — native 2005 boundaries, best balance (max|StdDiff|=0.073)
+*   podes_mmi_native_b2008.dta  — native 2008 boundaries (robustness)
+*   podes_mmi_native_b2011.dta  — native 2011 boundaries (robustness)
 *
 * Usage:
 *   cd "/Users/billytulungen/PhD Project/2. paper 1"
