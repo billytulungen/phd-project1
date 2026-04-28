@@ -5,165 +5,159 @@ capture log close
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 log using "2. log/08_robustness_placebo.log", replace text
 
-di "============================================================"
-di "PARALLEL TRENDS ROBUSTNESS"
-di "A. Main TWFE"
-di "B. Province x Wave FE (Triple DiD)"
-di "C. dCdH (did_multiplegt_dyn) excl. cohort 2008"
-di "   C1. Main (conservative SE, no same_switchers)"
-di "   C2. Robustness: same_switchers"
-di "   C3. Robustness: trends_nonparam(prov_id_2003)"
-di "   C4. Robustness: less_conservative_se"
-di "D. Event Study Spec A & B"
-di "============================================================"
+* ==============================================================================
+* 08_robustness_placebo.do
+* Purpose : TWFE robustness variants + Province×Wave FE + event study
+*
+* Specs (per baseline):
+*   A. TWFE: village FE + wave FE
+*   B. Triple DiD: Province × Wave FE (absorbs regional time trends)
+*   C. dCdH variants (nb2011 only — feasible N ~200k):
+*      C1. Main (conservative SE)
+*      C2. same_switchers
+*      C3. trends_nonparam(prov_id_2003)
+*      C4. less_conservative_se
+*   D. Event study ± 3 waves, Spec A and Spec B
+*
+* Baselines:
+*   nb2005  podes_mmi_native_b2005.dta  ← PRIMARY
+*   nb2008  podes_mmi_native_b2008.dta
+*   nb2011  podes_mmi_native_b2011.dta
+*   b2003   podes_mmi_b2003.dta
+*
+* Output (per baseline):
+*   5. output/tables/tab_fe_robustness_{tag}.tex
+*   2. log/08_robustness_placebo.log
+* ==============================================================================
 
-* TIME VARIABLE NOTE:
-* did_multiplegt_dyn requires evenly spaced time.
-* year_podes = {2003,2005,2008,2011,2014,2018,2021,2024} is NOT evenly spaced.
-* → Use wave_num = {1,2,...,N_waves} (ordinal survey wave number).
-* Implication: effects are interpreted as "per PODES survey interval (wave)",
-* NOT per calendar year. This must be stated explicitly in the paper.
-
-* TRENDS_NONPARAM NOTE:
-* trends_nonparam(prov_id_2003) allows province-specific nonparametric trends
-* within the switcher vs. stayer comparison. This is NOT equivalent to
-* province×wave FE in TWFE. It relaxes parallel trends within province
-* but remains a within-dCdH restriction. Do not conflate these in narration.
-
-* LESS_CONSERVATIVE_SE NOTE:
-* Default SE in did_multiplegt_dyn is conservative (robust to complex serial
-* correlation). less_conservative_se is more efficient but riskier when:
-* (a) conflict is highly persistent (serially correlated), or
-* (b) earthquake shocks are spatially clustered.
-* → Main spec uses default (conservative) SE; less_conservative_se = robustness.
+di as text _dup(60) "="
+di as text "08_robustness_placebo.do  START  $S_DATE  $S_TIME"
+di as text _dup(60) "="
 
 global ctrl "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap"
-local baselines "2003 2005 2008 2011"
 
-foreach base of local baselines {
-    di ""
-    di "=== BASELINE `base' ==="
+* ── Baseline definitions ──────────────────────────────────────────────────────
+local b_tags  "nb2005 nb2008 nb2011 b2003"
+local file_nb2005 "4. cleandata/podes_mmi_native_b2005.dta"
+local file_nb2008 "4. cleandata/podes_mmi_native_b2008.dta"
+local file_nb2011 "4. cleandata/podes_mmi_native_b2011.dta"
+local file_b2003  "4. cleandata/podes_mmi_b2003.dta"
+local label_nb2005 "Native 2005 (PRIMARY)"
+local label_nb2008 "Native 2008"
+local label_nb2011 "Native 2011"
+local label_b2003  "id\_parent\_2003, 8 waves"
 
-    use "4. cleandata/podes_mmi_b`base'.dta", clear
+capture mkdir "5. output/tables"
+
+
+* ==============================================================================
+* MAIN LOOP
+* ==============================================================================
+
+foreach tag of local b_tags {
+
+    local bfile "`file_`tag''"
+    capture confirm file "`bfile'"
+    if _rc != 0 {
+        di as text _newline "  [`tag'] `bfile' not found — skipping"
+        continue
+    }
+
+    di as text _newline _dup(60) "-"
+    di as text "BASELINE: `tag'  (`label_`tag'')"
+    di as text _dup(60) "-"
+
+    use "`bfile'", clear
     keep if in_sample == 1
     clonevar W2_D   = L3_D_mmi6
     clonevar W1_D   = L2_D_mmi6
     clonevar W2_mmi = L3_mmi_mean
 
-    * wave_num: evenly spaced ordinal time for did_multiplegt_dyn
     bysort id_parent_2003 (year_podes): gen wave_num = _n
-    label var wave_num "Survey wave number (evenly spaced; use as T in dCdH)"
+    label var wave_num "Survey wave ordinal (evenly spaced)"
 
     * ── A: MAIN TWFE ──────────────────────────────────────────────────────────
     qui reghdfe conflict_any W2_D $ctrl, ///
         absorb(village_code year_podes) vce(cluster village_code)
-    est store m_main_`base'
-    di "A. TWFE: b=" %7.4f _b[W2_D] " SE=" %7.4f _se[W2_D] " N=" e(N)
-    di "MAIN_b`base': b=" %7.4f _b[W2_D] " se=" %7.4f _se[W2_D]
+    est store m_main_`tag'
+    di as text "A. TWFE: b=" %7.4f _b[W2_D] "  SE=" %7.4f _se[W2_D] "  N=" e(N)
 
-    * ── B: Province x Wave FE (Triple DiD) ───────────────────────────────────
+    * ── B: Province × Wave FE ─────────────────────────────────────────────────
     capture reghdfe conflict_any W2_D $ctrl, ///
         absorb(village_code i.prov_id_2003#i.year_podes) vce(cluster village_code)
     if !_rc {
-        est store m_pxw_`base'
-        di "B. PROV x WAVE: b=" %7.4f _b[W2_D] " SE=" %7.4f _se[W2_D] " N=" e(N)
-        di "PXW_b`base': b=" %7.4f _b[W2_D] " se=" %7.4f _se[W2_D]
+        est store m_pxw_`tag'
+        di as text "B. PROV×WAVE: b=" %7.4f _b[W2_D] "  SE=" %7.4f _se[W2_D] "  N=" e(N)
     }
-    if _rc di "B. PROV x WAVE: failed (r=" _rc ")"
+    else di as text "B. PROV×WAVE: failed (rc=" _rc ")"
 
-    * ── C: dCdH (did_multiplegt_dyn) excl. cohort 2008 ──────────────────────
-    * Cohort 2008 excluded: Aceh wave confounded by Helsinki Peace Accord (2005)
+    * ── C: dCdH variants (nb2011 only) ───────────────────────────────────────
     gen byte _tw = (W2_D == 1)
     bysort id_parent_2003 (_tw year_podes): gen _fw = year_podes[_N] if _tw[_N] == 1
     bysort id_parent_2003: egen gvar = min(_fw)
     replace gvar = 0 if missing(gvar)
     drop _tw _fw
     gen byte excl_2008 = (gvar == 2008)
-
-    di "C. gvar distribution (year_podes of first W2_D=1):"
+    di as text "C. gvar distribution:"
     tab gvar
 
-    * dCdH: run only for b2011 (N~5k — feasible runtime)
-    * For b2003/2005/2008 (N>37k), did_multiplegt_dyn + controls is too slow.
-    * Results from prior run (placebo_robustness.do) are used for those baselines.
-    if "`base'" == "2011" {
-
-        * C1. Main — conservative SE (default)
-        di "C1. dCdH b2011 main (T=wave_num, conservative SE):"
+    if "`tag'" == "nb2011" {
+        * C1. Main — conservative SE
+        di as text "C1. dCdH nb2011 main:"
         capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
             if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
             cluster(village_code) graph_off
         if !_rc {
             mat dcdh_b = e(b)
-            di "  E1=" %7.4f dcdh_b[1,1] " E2=" %7.4f dcdh_b[1,2] " E3=" %7.4f dcdh_b[1,3]
-            di "  P1=" %7.4f dcdh_b[1,4] " P2=" %7.4f dcdh_b[1,5]
-            di "DCDH_b`base': E1=" %7.4f dcdh_b[1,1] " E2=" %7.4f dcdh_b[1,2] ///
-               " E3=" %7.4f dcdh_b[1,3] " P1=" %7.4f dcdh_b[1,4] " P2=" %7.4f dcdh_b[1,5]
+            di as text "  E1=" %7.4f dcdh_b[1,1] "  E2=" %7.4f dcdh_b[1,2] ///
+                       "  E3=" %7.4f dcdh_b[1,3]
+            di as text "  P1=" %7.4f dcdh_b[1,4] "  P2=" %7.4f dcdh_b[1,5]
         }
-        if _rc di "  C1 failed (r=" _rc ")"
+        else di as text "  C1 failed (rc=" _rc ")"
 
-        * C2. Robustness: same_switchers
-        di "C2. dCdH b2011 robustness: same_switchers"
+        * C2. same_switchers
+        di as text "C2. dCdH nb2011 same_switchers:"
         capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
             if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
             cluster(village_code) graph_off same_switchers
         if !_rc {
-            capture mat dcdh_sw = e(b_hat)
-            if _rc capture mat dcdh_sw = e(b)
-            if !_rc {
-                di "  E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] " E3=" %7.4f dcdh_sw[1,3]
-                di "DCDH_SW_b`base': E1=" %7.4f dcdh_sw[1,1] " E2=" %7.4f dcdh_sw[1,2] ///
-                   " E3=" %7.4f dcdh_sw[1,3]
-            }
-            else di "  C2 ran but e(b)/e(b_hat) not found — check ereturn list"
+            capture mat _sw = e(b_hat)
+            if _rc capture mat _sw = e(b)
+            if !_rc di as text "  E1=" %7.4f _sw[1,1] "  E2=" %7.4f _sw[1,2]
         }
-        if _rc di "  C2 same_switchers failed (r=" _rc ")"
+        else di as text "  C2 same_switchers failed (rc=" _rc ")"
 
-        * C3. Robustness: trends_nonparam(prov_id_2003)
-        * Province-specific nonparametric trends within switcher vs. stayer comparison.
-        * NOT equivalent to province×wave FE in TWFE — different identification logic.
-        di "C3. dCdH b2011 robustness: trends_nonparam(prov_id_2003)"
+        * C3. trends_nonparam(prov_id_2003)
+        di as text "C3. dCdH nb2011 trends_nonparam:"
         capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
             if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
             cluster(village_code) graph_off trends_nonparam(prov_id_2003)
         if !_rc {
-            capture mat dcdh_tnp = e(b_hat)
-            if _rc capture mat dcdh_tnp = e(b)
-            if !_rc {
-                di "  E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] " E3=" %7.4f dcdh_tnp[1,3]
-                di "DCDH_TNP_b`base': E1=" %7.4f dcdh_tnp[1,1] " E2=" %7.4f dcdh_tnp[1,2] ///
-                   " E3=" %7.4f dcdh_tnp[1,3]
-            }
-            else di "  C3 ran but matrix not found — check ereturn list"
+            capture mat _tnp = e(b_hat)
+            if _rc capture mat _tnp = e(b)
+            if !_rc di as text "  E1=" %7.4f _tnp[1,1] "  E2=" %7.4f _tnp[1,2]
         }
-        if _rc di "  C3 trends_nonparam failed (r=" _rc ")"
+        else di as text "  C3 trends_nonparam failed (rc=" _rc ")"
 
-        * C4. Robustness: less_conservative_se (report alongside C1)
-        di "C4. dCdH b2011 robustness: less_conservative_se"
+        * C4. less_conservative_se
+        di as text "C4. dCdH nb2011 less_conservative_se:"
         capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
             if !excl_2008, effects(3) placebo(2) controls($ctrl) ///
             cluster(village_code) graph_off less_conservative_se
         if !_rc {
-            capture mat dcdh_lc = e(b_hat)
-            if _rc capture mat dcdh_lc = e(b)
-            if !_rc {
-                di "  E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] " E3=" %7.4f dcdh_lc[1,3]
-                di "DCDH_LC_b`base': E1=" %7.4f dcdh_lc[1,1] " E2=" %7.4f dcdh_lc[1,2] ///
-                   " E3=" %7.4f dcdh_lc[1,3]
-            }
-            else di "  C4 ran but matrix not found — check ereturn list"
+            capture mat _lc = e(b_hat)
+            if _rc capture mat _lc = e(b)
+            if !_rc di as text "  E1=" %7.4f _lc[1,1] "  E2=" %7.4f _lc[1,2]
         }
-        if _rc di "  C4 less_conservative_se failed (r=" _rc ")"
-
+        else di as text "  C4 less_conservative_se failed (rc=" _rc ")"
     }
-    else {
-        di "C. dCdH skipped for b`base' (N too large for feasible runtime — see b2011 results)"
-    }
+    else di as text "C. dCdH variants: skipped for `tag' (see nb2011)"
 
-    * ── D: Event Study (Spec A & B) ──────────────────────────────────────────
-    di "D. Event study:"
+    * ── D: Event Study (Spec A + Spec B) ─────────────────────────────────────
+    di as text "D. Event study:"
+
     gen byte _tw2 = (W2_D == 1)
-    bysort id_parent_2003 (_tw2 year_podes): gen _fw2 = wave_num[_N] if _tw2[_N]==1
+    bysort id_parent_2003 (_tw2 year_podes): gen _fw2 = wave_num[_N] if _tw2[_N] == 1
     bysort id_parent_2003: egen fwn = min(_fw2)
     replace fwn = 9999 if missing(fwn)
     drop _tw2 _fw2
@@ -172,51 +166,57 @@ foreach base of local baselines {
     replace k = -3 if !missing(k) & k < -3
     replace k =  4 if !missing(k) & k >  4
 
-    gen byte km3 = (k==-3) & !missing(k)
-    gen byte km2 = (k==-2) & !missing(k)
-    gen byte kp0 = (k== 0) & !missing(k)
-    gen byte kp1 = (k== 1) & !missing(k)
-    gen byte kp2 = (k== 2) & !missing(k)
-    gen byte kp3 = (k== 3) & !missing(k)
-    gen byte kp4 = (k== 4) & !missing(k)
+    gen byte km3 = (k == -3) & !missing(k)
+    gen byte km2 = (k == -2) & !missing(k)
+    gen byte kp0 = (k ==  0) & !missing(k)
+    gen byte kp1 = (k ==  1) & !missing(k)
+    gen byte kp2 = (k ==  2) & !missing(k)
+    gen byte kp3 = (k ==  3) & !missing(k)
+    gen byte kp4 = (k ==  4) & !missing(k)
 
     * Spec A: village + wave FE
     capture qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl ///
         if !missing(k), absorb(village_code year_podes) vce(cluster village_code)
     if !_rc {
-        est store evA_`base'
-        di "  Spec A: km3=" %7.4f _b[km3] " km2=" %7.4f _b[km2] " kp0=" %7.4f _b[kp0]
-        di "EVST_A_b`base': km3=" %7.4f _b[km3] " km2=" %7.4f _b[km2] ///
-           " kp0=" %7.4f _b[kp0] " kp1=" %7.4f _b[kp1]
+        est store evA_`tag'
+        di as text "  Spec A: km3=" %7.4f _b[km3] "  km2=" %7.4f _b[km2] ///
+                   "  kp0=" %7.4f _b[kp0]
     }
-    if _rc di "  Spec A: failed (r=" _rc ")"
+    else di as text "  Spec A failed (rc=" _rc ")"
 
-    * Spec B: village + province x wave FE
+    * Spec B: village + province × wave FE
     capture qui reghdfe conflict_any km3 km2 kp0 kp1 kp2 kp3 kp4 $ctrl ///
         if !missing(k), ///
         absorb(village_code i.prov_id_2003#i.year_podes) vce(cluster village_code)
     if !_rc {
-        est store evB_`base'
-        di "  Spec B: km3=" %7.4f _b[km3] " km2=" %7.4f _b[km2] " kp0=" %7.4f _b[kp0]
-        di "EVST_B_b`base': km3=" %7.4f _b[km3] " km2=" %7.4f _b[km2] ///
-           " kp0=" %7.4f _b[kp0] " kp1=" %7.4f _b[kp1]
+        est store evB_`tag'
+        di as text "  Spec B: km3=" %7.4f _b[km3] "  km2=" %7.4f _b[km2] ///
+                   "  kp0=" %7.4f _b[kp0]
     }
-    if _rc di "  Spec B: failed (r=" _rc ")"
+    else di as text "  Spec B failed (rc=" _rc ")"
+
+    * ── Export table per baseline ─────────────────────────────────────────────
+    capture estimates dir m_main_`tag'
+    if _rc == 0 {
+        capture esttab m_main_`tag' m_pxw_`tag' ///
+            using "5. output/tables/tab_fe_robustness_`tag'.tex", replace ///
+            booktabs label keep(W2_D) ///
+            b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
+            mtitles("Village+Wave FE" "Village+Prov$\times$Wave FE") ///
+            stats(N r2_within, fmt(%9.0fc %9.3f) labels("N" "Within R$^2$")) ///
+            nonotes addnotes( ///
+                "Clustered SE at village. KRB Medium/High sample." ///
+                "Baseline: `label_`tag''." ///
+                "Province$\times$Wave FE absorbs regional time trends (incl. Aceh, Poso)." ///
+                "* p$<$0.1 ** p$<$0.05 *** p$<$0.01")
+        if !_rc di as text "  Exported: tab_fe_robustness_`tag'.tex"
+    }
 
     drop gvar excl_2008 wave_num fwn k km3 km2 kp0 kp1 kp2 kp3 kp4
 }
 
-* ── Export table (baseline 2011) ──────────────────────────────────────────────
-capture esttab m_main_2011 m_pxw_2011 ///
-    using "5. output/tables/tab_fe_robustness.tex", replace ///
-    booktabs label keep(W2_D) ///
-    b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
-    mtitles("Village+Wave FE" "Village+Prov{$\times$}Wave FE") ///
-    stats(N r2_within, fmt(%9.0fc %9.3f) labels("N" "Within R2")) ///
-    nonotes addnotes("Clustered SEs at village level." ///
-                     "Baseline: PODES 2011. KRB Medium/High." ///
-                     "Province$\times$Wave FE absorbs regional shocks (Aceh, Poso)." ///
-                     "* p<0.1 ** p<0.05 *** p<0.01")
-if !_rc di "Table saved: 5. output/tables/tab_fe_robustness.tex"
+di as text _newline _dup(60) "="
+di as text "08_robustness_placebo.do  END  $S_DATE  $S_TIME"
+di as text _dup(60) "="
 
 log close
