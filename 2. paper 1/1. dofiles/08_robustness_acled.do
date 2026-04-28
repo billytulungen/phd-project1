@@ -31,6 +31,7 @@ capture mkdir "5. output/tables"
 
 * ── Baseline definitions ──────────────────────────────────────────────────────
 local b_tags  "nb2005 nb2011 b2003"
+if "$B_TAGS_ACTIVE" != "" local b_tags "$B_TAGS_ACTIVE"   // override from 00_master.do
 local file_nb2005 "4. cleandata/podes_mmi_native_b2005.dta"
 local file_nb2011 "4. cleandata/podes_mmi_native_b2011.dta"
 local file_b2003  "4. cleandata/podes_mmi_b2003.dta"

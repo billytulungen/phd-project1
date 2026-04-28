@@ -842,28 +842,30 @@ di as text "[8] MAIN ANALYSIS — TWFE LPM  (all baselines)"
 di as text _dup(70) "-"
 
 * Primary dataset (hard stop)
-capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+capture confirm file "`primary_dta'"
 if _rc != 0 {
-    di as error "ERROR [8]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+    di as error "ERROR [8]: `primary_dta' not found. Run step `primary_step' first."
     exit 1
 }
 
 * Robustness datasets (warn only — step still runs with primary if absent)
-foreach dep8 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
-                "podes_mmi_b2003.dta" {
-    capture confirm file "4. cleandata/`dep8'"
-    if _rc != 0 di as text "  WARNING [8]: 4. cleandata/`dep8' not found — robustness spec skipped."
+if "`baseline_mode'" != "b2003" {
+    foreach dep8 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                    "podes_mmi_b2003.dta" {
+        capture confirm file "4. cleandata/`dep8'"
+        if _rc != 0 di as text "  WARNING [8]: 4. cleandata/`dep8' not found — robustness spec skipped."
+    }
 }
 
 * Verify sample restriction is non-empty (primary dataset)
-use "4. cleandata/podes_mmi_native_b2005.dta", clear
+use "`primary_dta'", clear
 quietly count if in_sample == 1
 if r(N) == 0 {
-    di as text "  *** WARNING [8]: in_sample == 0 for all obs in native_b2005. ***"
-    di as text "  Complete steps [6c] and [7b] before interpreting regression output."
+    di as text "  *** WARNING [8]: in_sample == 0 for all obs in PRIMARY dataset. ***"
+    di as text "  Complete KRB + panel merge steps before interpreting regression output."
 }
 else {
-    di as text "  in_sample == 1 (native_b2005, PRIMARY): " r(N) " obs — OK"
+    di as text "  in_sample == 1 (PRIMARY = `primary_dta'): " r(N) " obs — OK"
 }
 
 if `skip_8' {
@@ -905,17 +907,19 @@ di as text "[9] STAGGERED DiD — dCdH MAIN ESTIMATOR  (all baselines)"
 di as text _dup(70) "-"
 
 * Primary dataset (hard stop)
-capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+capture confirm file "`primary_dta'"
 if _rc != 0 {
-    di as error "ERROR [9]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+    di as error "ERROR [9]: `primary_dta' not found. Run step `primary_step' first."
     exit 1
 }
 
 * Robustness datasets (warn only)
-foreach dep9 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
-                "podes_mmi_b2003.dta" {
-    capture confirm file "4. cleandata/`dep9'"
-    if _rc != 0 di as text "  WARNING [9]: 4. cleandata/`dep9' not found — robustness spec skipped."
+if "`baseline_mode'" != "b2003" {
+    foreach dep9 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                    "podes_mmi_b2003.dta" {
+        capture confirm file "4. cleandata/`dep9'"
+        if _rc != 0 di as text "  WARNING [9]: 4. cleandata/`dep9' not found — robustness spec skipped."
+    }
 }
 
 if `skip_9' {
@@ -957,17 +961,19 @@ di as text "[10] ROBUSTNESS — TWFE VARIANTS + PROVINCE×WAVE FE  (all baseline
 di as text _dup(70) "-"
 
 * Primary dataset (hard stop)
-capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+capture confirm file "`primary_dta'"
 if _rc != 0 {
-    di as error "ERROR [10]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+    di as error "ERROR [10]: `primary_dta' not found. Run step `primary_step' first."
     exit 1
 }
 
 * Robustness datasets (warn only)
-foreach dep10 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
-                 "podes_mmi_b2003.dta" {
-    capture confirm file "4. cleandata/`dep10'"
-    if _rc != 0 di as text "  WARNING [10]: 4. cleandata/`dep10' not found — robustness spec skipped."
+if "`baseline_mode'" != "b2003" {
+    foreach dep10 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                     "podes_mmi_b2003.dta" {
+        capture confirm file "4. cleandata/`dep10'"
+        if _rc != 0 di as text "  WARNING [10]: 4. cleandata/`dep10' not found — robustness spec skipped."
+    }
 }
 
 if `skip_10' {
@@ -1005,17 +1011,19 @@ di as text "[11] ROBUSTNESS — HonestDiD SENSITIVITY (Rambachan & Roth 2023)  (
 di as text _dup(70) "-"
 
 * Primary dataset (hard stop)
-capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+capture confirm file "`primary_dta'"
 if _rc != 0 {
-    di as error "ERROR [11]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+    di as error "ERROR [11]: `primary_dta' not found. Run step `primary_step' first."
     exit 1
 }
 
 * Robustness datasets (warn only)
-foreach dep11 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
-                 "podes_mmi_b2003.dta" {
-    capture confirm file "4. cleandata/`dep11'"
-    if _rc != 0 di as text "  WARNING [11]: 4. cleandata/`dep11' not found — robustness spec skipped."
+if "`baseline_mode'" != "b2003" {
+    foreach dep11 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                     "podes_mmi_b2003.dta" {
+        capture confirm file "4. cleandata/`dep11'"
+        if _rc != 0 di as text "  WARNING [11]: 4. cleandata/`dep11' not found — robustness spec skipped."
+    }
 }
 
 if `skip_11' {
@@ -1063,15 +1071,17 @@ if _rc != 0 {
 
 if !`skip_12' {
     * Primary dataset (hard stop if ACLED is present)
-    capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+    capture confirm file "`primary_dta'"
     if _rc != 0 {
-        di as error "ERROR [12]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+        di as error "ERROR [12]: `primary_dta' not found. Run step `primary_step' first."
         exit 1
     }
     * Robustness datasets (warn only)
-    foreach dep12 in "podes_mmi_native_b2011.dta" "podes_mmi_b2003.dta" {
-        capture confirm file "4. cleandata/`dep12'"
-        if _rc != 0 di as text "  WARNING [12]: 4. cleandata/`dep12' not found — robustness spec skipped."
+    if "`baseline_mode'" != "b2003" {
+        foreach dep12 in "podes_mmi_native_b2011.dta" "podes_mmi_b2003.dta" {
+            capture confirm file "4. cleandata/`dep12'"
+            if _rc != 0 di as text "  WARNING [12]: 4. cleandata/`dep12' not found — robustness spec skipped."
+        }
     }
 }
 
@@ -1110,17 +1120,19 @@ di as text "[13] FIGURES — EVENT STUDY  (all baselines)"
 di as text _dup(70) "-"
 
 * Primary dataset (hard stop)
-capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+capture confirm file "`primary_dta'"
 if _rc != 0 {
-    di as error "ERROR [13]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+    di as error "ERROR [13]: `primary_dta' not found. Run step `primary_step' first."
     exit 1
 }
 
 * Robustness datasets (warn only)
-foreach dep13 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
-                 "podes_mmi_b2003.dta" {
-    capture confirm file "4. cleandata/`dep13'"
-    if _rc != 0 di as text "  WARNING [13]: 4. cleandata/`dep13' not found — this baseline skipped."
+if "`baseline_mode'" != "b2003" {
+    foreach dep13 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                     "podes_mmi_b2003.dta" {
+        capture confirm file "4. cleandata/`dep13'"
+        if _rc != 0 di as text "  WARNING [13]: 4. cleandata/`dep13' not found — this baseline skipped."
+    }
 }
 
 if `skip_13' {
@@ -1167,9 +1179,9 @@ if `skip_14' {
 }
 else {
     * Primary dataset (hard stop)
-    capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+    capture confirm file "`primary_dta'"
     if _rc != 0 {
-        di as error "ERROR [14]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+        di as error "ERROR [14]: `primary_dta' not found. Run step `primary_step' first."
         exit 1
     }
 

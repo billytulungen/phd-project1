@@ -37,6 +37,7 @@ global ctrl "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap"
 
 * ── Baseline definitions ──────────────────────────────────────────────────────
 local b_tags  "nb2005 nb2008 nb2011 b2003"
+if "$B_TAGS_ACTIVE" != "" local b_tags "$B_TAGS_ACTIVE"   // override from 00_master.do
 local file_nb2005 "4. cleandata/podes_mmi_native_b2005.dta"
 local file_nb2008 "4. cleandata/podes_mmi_native_b2008.dta"
 local file_nb2011 "4. cleandata/podes_mmi_native_b2011.dta"
