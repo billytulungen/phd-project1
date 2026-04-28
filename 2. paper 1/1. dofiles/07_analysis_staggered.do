@@ -281,27 +281,31 @@ file write _tex "\cmidrule(lr){2-5}" _n
 file write _tex "Estimator & nb2005 & nb2008 & nb2011 & b2003 \\" _n
 file write _tex "\midrule" _n
 
-* TWFE row — prefix & before each value (no trailing & before \\)
+* TWFE row — file write cannot evaluate expressions; pre-compute into locals first
 file write _tex "TWFE ($\hat{\beta}$, $W_{it}$)"
 foreach tag of local b_tags {
-    file write _tex " & " string(TWFE_`tag'[1,1], "%7.4f")
+    local bval = string(TWFE_`tag'[1,1], "%7.4f")
+    file write _tex " & `bval'"
 }
 file write _tex " \\" _n
 file write _tex " "
 foreach tag of local b_tags {
-    file write _tex " & (" string(TWFE_`tag'[1,2], "%7.4f") ")"
+    local seval = string(TWFE_`tag'[1,2], "%7.4f")
+    file write _tex " & (`seval')"
 }
 file write _tex " \\" _n "\addlinespace" _n
 
 * CSDID row
 file write _tex "CS(2021) (Aggregate ATT)"
 foreach tag of local b_tags {
-    file write _tex " & " string(CSDD_`tag'[1,1], "%7.4f")
+    local bval = string(CSDD_`tag'[1,1], "%7.4f")
+    file write _tex " & `bval'"
 }
 file write _tex " \\" _n
 file write _tex " "
 foreach tag of local b_tags {
-    file write _tex " & (" string(CSDD_`tag'[1,2], "%7.4f") ")"
+    local seval = string(CSDD_`tag'[1,2], "%7.4f")
+    file write _tex " & (`seval')"
 }
 file write _tex " \\" _n "\addlinespace" _n
 
@@ -310,12 +314,14 @@ foreach stat in E1 E2 E3 {
     local i = substr("`stat'", 2, 1)
     file write _tex "dCdH (`stat')"
     foreach tag of local b_tags {
-        file write _tex " & " string(DCDH_`tag'[`i',1], "%7.4f")
+        local bval = string(DCDH_`tag'[`i',1], "%7.4f")
+        file write _tex " & `bval'"
     }
     file write _tex " \\" _n
     file write _tex " "
     foreach tag of local b_tags {
-        file write _tex " & (" string(DCDH_`tag'[`i',2], "%7.4f") ")"
+        local seval = string(DCDH_`tag'[`i',2], "%7.4f")
+        file write _tex " & (`seval')"
     }
     file write _tex " \\" _n
     if "`stat'" != "E3" file write _tex "\addlinespace" _n

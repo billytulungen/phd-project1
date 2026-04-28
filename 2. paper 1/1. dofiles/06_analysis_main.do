@@ -81,8 +81,13 @@ foreach tag of local b_tags {
     xtset village_code year_podes
     local xt_tmin = r(tmin)
     local xt_tmax = r(tmax)
-    quietly tab village_code   // r(r) = distinct village count
-    di as text "  N=" _N "  villages=" r(r) "  waves=" `xt_tmax' - `xt_tmin' + 1
+    qui tab year_podes           // safe: few unique years
+    local n_waves = r(r)
+    qui bysort village_code (year_podes): gen byte _v1 = (_n == 1)
+    qui count if _v1
+    local n_villages = r(N)
+    drop _v1
+    di as text "  N=" _N "  villages=" `n_villages' "  waves=" `n_waves'
     quietly count if in_sample == 1
     di as text "  in_sample==1: " r(N) " obs"
 
