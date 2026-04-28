@@ -1,0 +1,296 @@
+"""
+04a_mmi_spatial_join_native.py
+==============================
+ShakeMap MMI raster → native 2005, 2008, 2011 village boundaries.
+Mirrors 04a_mmi_spatial_join.py but runs against native GeoPackages.
+
+Input:
+  - 3. temp/peta_desa_{2005,2008,2011}.gpkg   (built by build_peta_native.py)
+  - 00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv
+  - ShakeMap rasters (mmi_mean.flt per event folder)
+
+Output (intermediate — aggregated to id_parent_2003 in Stata):
+  - 3. temp/mmi_annual_raster_native_b2005.csv  (id_parent_2005 × year)
+  - 3. temp/mmi_annual_raster_native_b2008.csv  (id_parent_2008 × year)
+  - 3. temp/mmi_annual_raster_native_b2011.csv  (id_parent_2011 × year)
+  Columns: id_parent_YYYY, year, mmi_mean, D_mmi6, n_events_with_mmi
+
+Aggregation rule (same as 04a_mmi_spatial_join.py):
+  Step 1: MEAN MMI per village per event (centroid sampling of raster)
+  Step 2: MAX across events within each calendar year → mmi_mean
+  D_mmi6 = 1 if mmi_mean >= 6.0
+
+Method: centroid-based raster sampling (fast path, same as original script).
+  Native villages are smaller than 2003 dissolves, so centroid is a good
+  representative point (less spatial heterogeneity within polygon).
+  Fallback to ShapeMap polygon join not implemented here (negligible gain
+  for native boundaries given ShakeMap ~1km resolution).
+
+Log: 2. log/mmi_spatial_join_native.log
+"""
+
+import logging
+import os
+import time
+import warnings
+from pathlib import Path
+from datetime import date
+from typing import Optional, cast, Any
+
+import rasterio
+import geopandas as gpd
+import pandas as pd
+import numpy as np
+
+warnings.filterwarnings("ignore")
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+ROOT = Path(
+    os.environ.get("PROJECT_ROOT",
+                   "/Users/billytulungen/PhD Project/2. paper 1")
+)
+ROOT_GIS = Path(
+    os.environ.get("SHAKEMAP_ROOT",
+                   "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure")
+)
+
+EQ_CSV_PRIMARY = ROOT / "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv"
+EQ_CSV_LEGACY  = ROOT / "00. rawdata/Earthquake/usgs_earthquakes_combined.csv"
+
+LOG_FILE = ROOT / "2. log/mmi_spatial_join_native.log"
+LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+NATIVE_SPECS = [
+    {"year": "2005", "bdta": "b2005", "key": "id_parent_2005",
+     "gpkg": ROOT / "3. temp/peta_desa_2005.gpkg", "layer": "peta_desa_2005"},
+    {"year": "2008", "bdta": "b2008", "key": "id_parent_2008",
+     "gpkg": ROOT / "3. temp/peta_desa_2008.gpkg", "layer": "peta_desa_2008"},
+    {"year": "2011", "bdta": "b2011", "key": "id_parent_2011",
+     "gpkg": ROOT / "3. temp/peta_desa_2011.gpkg", "layer": "peta_desa_2011"},
+]
+
+WINDOWS = [
+    (yr, date(yr, 1, 1), date(yr, 12, 31))
+    for yr in range(2000, 2025)
+]
+WINDOW_MIN, WINDOW_MAX = 2000, 2024
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s  %(levelname)-8s  %(message)s",
+    datefmt="%H:%M:%S",
+    handlers=[
+        logging.FileHandler(LOG_FILE, mode="w", encoding="utf-8"),
+        logging.StreamHandler(),
+    ],
+)
+log = logging.getLogger()
+
+
+# ── Helpers ───────────────────────────────────────────────────────────────────
+def find_event_folder(event_id: str, event_year: int) -> Optional[Path]:
+    decade = f"{(event_year // 10) * 10}an"
+    base = ROOT_GIS / decade / str(event_year)
+    if not base.exists():
+        return None
+    for d in base.iterdir():
+        if d.is_dir() and d.name == event_id:
+            return d
+    return None
+
+
+def sample_raster_at_centroids(
+    raster_path: Path,
+    key_col: str,
+    key_vals: list[str],
+    coords: list[tuple[float, float]],
+) -> Optional[pd.DataFrame]:
+    """
+    Point-sample a ShakeMap raster at village centroids.
+    Returns DataFrame(key_col, mmi_mean_event) or None if no valid hits.
+    """
+    with rasterio.open(str(raster_path)) as src_raw:
+        src = cast(Any, src_raw)
+        nodata = float(src.nodata) if src.nodata is not None else 999.0
+        sampled = list(src.sample(coords))
+
+    rows = []
+    for vid, vals in zip(key_vals, sampled):
+        v = float(vals[0])
+        if v != nodata and not np.isnan(v) and v > 0:
+            rows.append({key_col: vid, "mmi_mean_event": v})
+    return pd.DataFrame(rows) if rows else None
+
+
+def aggregate_to_annual(event_rows: list[pd.DataFrame], key_col: str) -> pd.DataFrame:
+    """
+    Collapse event-level MMI rows to village × calendar year via max aggregation.
+    Villages absent in a year have no row (MMI treated as 0 in Stata merge step).
+    """
+    df = pd.concat(event_rows, ignore_index=True)
+
+    n_events = (
+        df.groupby([key_col, "year"])["event_id"]
+        .nunique()
+        .reset_index()
+        .rename(columns={"event_id": "n_events_with_mmi"})
+    )
+
+    agg = (
+        df.groupby([key_col, "year"])
+        .agg(mmi_mean=("mmi_mean_event", "max"))
+        .reset_index()
+    )
+    agg = agg.merge(n_events, on=[key_col, "year"], how="left")
+    agg["D_mmi6"] = (agg["mmi_mean"] >= 6.0).astype(int)
+    return agg[[key_col, "year", "mmi_mean", "D_mmi6", "n_events_with_mmi"]]
+
+
+# ── Load earthquake catalog (once) ────────────────────────────────────────────
+t0 = time.time()
+log.info("=" * 70)
+log.info("04a_mmi_spatial_join_native.py  START")
+log.info("Native MMI overlay: 2005, 2008, 2011 village boundaries")
+log.info("=" * 70)
+
+if EQ_CSV_PRIMARY.exists():
+    EQ_CSV = EQ_CSV_PRIMARY
+    log.info(f"Catalog: {EQ_CSV_PRIMARY.name}")
+elif EQ_CSV_LEGACY.exists():
+    EQ_CSV = EQ_CSV_LEGACY
+    log.warning(f"Using legacy catalog: {EQ_CSV_LEGACY.name}")
+else:
+    log.error(f"No earthquake catalog found at {EQ_CSV_PRIMARY}")
+    raise FileNotFoundError(str(EQ_CSV_PRIMARY))
+
+eq_df = pd.read_csv(EQ_CSV, dtype={"id": str})
+eq_df["event_date"] = pd.to_datetime(eq_df["time"].astype(str).str[:10], errors="coerce")
+eq_df["event_year"] = eq_df["event_date"].dt.year
+log.info(f"Catalog loaded: {len(eq_df):,} events")
+
+
+# ── Main loop: one pass per native boundary set ────────────────────────────────
+for spec in NATIVE_SPECS:
+    yr    = spec["year"]
+    bdta  = spec["bdta"]
+    key   = spec["key"]
+    gpkg  = spec["gpkg"]
+    layer = spec["layer"]
+
+    log.info("")
+    log.info("=" * 70)
+    log.info(f"NATIVE {yr}  ({key})  →  mmi_annual_raster_native_{bdta}.csv")
+    log.info("=" * 70)
+
+    if not gpkg.exists():
+        log.warning(f"  {gpkg.name} not found — run build_peta_native.py first. Skipping.")
+        continue
+
+    # Load native village boundaries
+    peta = cast(gpd.GeoDataFrame, gpd.read_file(gpkg, layer=layer))
+    peta[key] = peta[key].astype(str).str.zfill(10)
+
+    if peta.crs is None:
+        peta = cast(gpd.GeoDataFrame, peta.set_crs("EPSG:4326"))
+    elif peta.crs.to_epsg() != 4326:
+        peta = cast(gpd.GeoDataFrame, peta.to_crs("EPSG:4326"))
+
+    log.info(f"  Villages loaded: {len(peta):,}")
+
+    # Filter out empty/None/invalid geometries before centroid computation
+    valid_mask = (
+        peta.geometry.notna() &
+        ~peta.geometry.is_empty &
+        peta.geometry.is_valid
+    )
+    n_invalid = int((~valid_mask).sum())
+    if n_invalid > 0:
+        log.warning(f"  {n_invalid:,} villages with empty/invalid geometry skipped")
+        peta = cast(gpd.GeoDataFrame, peta[valid_mask].copy())
+
+    # Pre-compute centroids once for all earthquake events
+    centroid_geoms = peta.geometry.centroid
+    # Guard against any residual empty centroids after geometry filtering
+    valid_cent = cast(Any, centroid_geoms).notna() & ~cast(Any, centroid_geoms).is_empty
+    peta = cast(gpd.GeoDataFrame, peta[valid_cent].copy())
+    centroid_geoms = peta.geometry.centroid
+
+    key_vals: list[str] = list(peta[key].astype(str))
+    coords: list[tuple[float, float]] = [
+        (float(g.x), float(g.y)) for g in cast(Any, centroid_geoms)
+    ]
+    log.info(f"  Centroids precomputed for {len(coords):,} villages")
+
+    # ── Loop over annual windows ───────────────────────────────────────────────
+    all_event_rows: list[pd.DataFrame] = []
+    t_spec = time.time()
+
+    for year, w_start, w_end in WINDOWS:
+        mask = (
+            (eq_df["event_date"].dt.date >= w_start) &
+            (eq_df["event_date"].dt.date <= w_end)
+        )
+        eq_wave = eq_df[mask]
+
+        n_total = len(eq_wave)
+        n_proc  = 0
+        n_skip  = 0
+
+        for _, ev in eq_wave.iterrows():
+            ev_id = str(ev["id"])
+            raw_year = ev["event_year"]
+            ev_year = year if pd.isna(raw_year) else int(raw_year)
+
+            folder = find_event_folder(ev_id, ev_year)
+            if folder is None:
+                n_skip += 1
+                continue
+
+            raster_path = folder / "mmi_mean.flt"
+            if not raster_path.exists():
+                n_skip += 1
+                continue
+
+            res = sample_raster_at_centroids(raster_path, key, key_vals, coords)
+            if res is None or res.empty:
+                n_skip += 1
+                continue
+
+            res["year"]     = year
+            res["event_id"] = ev_id
+            all_event_rows.append(res)
+            n_proc += 1
+
+        if n_proc > 0 or n_total > 0:
+            log.info(
+                f"  {yr} | {year}: {n_total} events | {n_proc} processed | {n_skip} skipped"
+            )
+
+    # ── Aggregate to annual and save ───────────────────────────────────────────
+    if not all_event_rows:
+        log.warning(f"  No MMI data processed for native {yr} — check ShakeMap paths.")
+        continue
+
+    annual = aggregate_to_annual(all_event_rows, key)
+
+    out_csv = ROOT / f"3. temp/mmi_annual_raster_native_{bdta}.csv"
+    annual.to_csv(out_csv, index=False, encoding="utf-8")
+
+    elapsed = time.time() - t_spec
+    log.info(f"  Annual rows saved: {len(annual):,} → {out_csv.name}  ({elapsed/60:.1f} min)")
+
+    # Summary: share treated per year (D_mmi6=1)
+    log.info(f"  Year | N villages | D_mmi6=1 | % treated | mean MMI")
+    for y_check in [2003, 2005, 2008, 2010, 2011, 2014, 2018, 2021, 2023]:
+        sub = annual[annual["year"] == y_check]
+        if len(sub) == 0:
+            continue
+        n_t = int((sub["D_mmi6"] == 1).sum())
+        m   = float(sub["mmi_mean"].mean())
+        log.info(f"  {y_check} | {len(sub):>8,} | {n_t:>8,} | {100*n_t/len(sub):>8.1f}% | {m:>8.2f}")
+
+log.info("")
+log.info("=" * 70)
+log.info(f"DONE.  Total time: {(time.time()-t0)/60:.1f} min")
+log.info("=" * 70)
