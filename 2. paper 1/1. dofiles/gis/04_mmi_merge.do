@@ -344,6 +344,91 @@ foreach base_year in 2003 2005 2008 2011 {
         tab year_podes L1_D_mmi6, missing
     }
 
+    * ------------------------------------------------------------------
+    * B3c. Interval Exposure — Definition 1
+    *
+    * D_exposure_interval  : =1 if ANY year in (prev_wave, field_year-1] had MMI>=6
+    * D_exposure_interval7 : =1 if ANY year in (prev_wave, field_year-1] had MMI>=7
+    * window_length        : calendar years in the earthquake window
+    * n_exposed_years      : years in window with D_mmi6=1
+    * D_exposure_rate      : n_exposed_years / window_length (intensity measure)
+    *
+    * Window rule (from PODES 2024/2021 example):
+    *   Year Y is "in window" iff prev_field_year < Y <= field_year - 1
+    *   PODES 2024 (May-24) / PODES 2021 (Jun-21): window = {2022, 2023}
+    *   This EXCLUDES the conflict recall year (field_year-1 to field_year),
+    *   so earthquake window and conflict window do NOT overlap by construction.
+    *
+    *   Maximum inter-wave gap: 2011-2018 = 7 years → earthquake window up to 6 yrs
+    *   expand(7) generates candidates t-1 ... t-7; keep filter trims correctly.
+    * ------------------------------------------------------------------
+
+    bysort id_parent_2003 (year_podes): gen int _prev_fy = year_podes[_n-1]
+
+    capture confirm file "3. temp/_mmi_annual_temp.dta"
+    if _rc == 0 {
+        preserve
+            keep id_parent_2003 year_podes _prev_fy
+            keep if !missing(_prev_fy)      // first wave per village has no previous
+            rename year_podes _wave_year
+
+            * Generate one row per candidate earthquake year per village-wave
+            expand 7
+            bysort id_parent_2003 _wave_year: gen int _offset = _n
+            gen int _eq_year = _wave_year - _offset     // t-1, t-2, ..., t-7
+
+            * Retain only years strictly inside the earthquake window
+            keep if _eq_year > _prev_fy & _eq_year <= _wave_year - 1
+            rename _eq_year year
+
+            merge m:1 id_parent_2003 year using "3. temp/_mmi_annual_temp.dta", ///
+                keep(1 3) keepusing(D_mmi6 D_mmi7) nogen
+            replace D_mmi6 = 0 if missing(D_mmi6)   // in coverage, no event → 0
+            replace D_mmi7 = 0 if missing(D_mmi7)
+
+            rename _wave_year year_podes
+            collapse (max)   D_exposure_interval  = D_mmi6 ///
+                             D_exposure_interval7 = D_mmi7 ///
+                     (sum)   n_exposed_years      = D_mmi6 ///
+                     (count) window_length        = year,  ///
+                by(id_parent_2003 year_podes)
+            gen double D_exposure_rate = n_exposed_years / window_length
+
+            tempfile _interval_exposure
+            save `_interval_exposure'
+        restore
+
+        merge m:1 id_parent_2003 year_podes using `_interval_exposure', ///
+            keep(1 3) nogen
+
+        * First wave has no previous wave → window does not exist → fill 0
+        foreach v of varlist D_exposure_interval D_exposure_interval7 ///
+                             n_exposed_years window_length D_exposure_rate {
+            replace `v' = 0 if missing(`v')
+        }
+
+        la var D_exposure_interval  "Def1: =1 if any MMI>=6 in inter-wave earthquake window"
+        la var D_exposure_interval7 "Def1: =1 if any MMI>=7 in inter-wave earthquake window"
+        la var n_exposed_years      "Def1: count of window years with MMI>=6"
+        la var window_length        "Def1: total calendar years in earthquake window"
+        la var D_exposure_rate      "Def1: share of window years with MMI>=6"
+
+        quietly sum D_exposure_interval if in_sample == 1
+        di as text "  D_exposure_interval (in_sample): mean=" %5.3f r(mean) ///
+                   "  N=" r(N)
+    }
+    else {
+        di as text "  WARNING [B3c]: _mmi_annual_temp.dta not found" ///
+                   " — Def1 interval vars set to missing."
+        gen byte   D_exposure_interval  = .
+        gen byte   D_exposure_interval7 = .
+        gen int    n_exposed_years      = .
+        gen int    window_length        = .
+        gen double D_exposure_rate      = .
+    }
+
+    drop _prev_fy
+
     drop field_year
 
     * ------------------------------------------------------------------
