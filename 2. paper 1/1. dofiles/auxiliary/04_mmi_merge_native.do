@@ -153,7 +153,6 @@ forvalues k = 1/3 {
     * Merge native in_sample
     merge m:1 id_parent_2003 using `native_insample_`yr'', ///
         keep(1 3) keepusing(in_sample_native min_no_krb) nogen
-    qui count if _merge == 2 if 0  // suppress - no _merge retained
     rename in_sample_native in_sample
 
     * Label
