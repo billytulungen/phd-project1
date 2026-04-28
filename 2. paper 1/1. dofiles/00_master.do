@@ -771,42 +771,57 @@ else {
 
 * ==============================================================================
 * [8] Main analysis — Two-Way Fixed Effects LPM (reghdfe)
-*     Requires: podes_mmi_native_b2005.dta [7b]   ← PRIMARY ANALYSIS DATASET
-*               (native 2005 boundaries; max|StdDiff|=0.073 — 2026-04-28 decision)
-*     Output: 5. output/tables/tab_main.tex, tab_descriptive.tex, tab_main_logit.tex
-*             5. output/drafts/draft_main.docx
+*     Baselines (all run by 06_analysis_main.do):
+*       PRIMARY:    podes_mmi_native_b2005.dta [7b]  (max|StdDiff|=0.073)
+*       Robustness: podes_mmi_native_b2008.dta [7b]
+*                   podes_mmi_native_b2011.dta [7b]
+*                   podes_mmi_b2003.dta        [7]   (id_parent_2003, 8 waves)
 *
-*     NOTE: If in_sample is missing (KRB flag not yet merged), regression
-*           estimates cannot be interpreted as final results.
+*     Output (per baseline):
+*       5. output/tables/tab_main_nb2005.tex          ← PRIMARY
+*       5. output/tables/tab_main_nb2008.tex
+*       5. output/tables/tab_main_nb2011.tex
+*       5. output/tables/tab_main_b2003.tex
+*       5. output/tables/tab_descriptive_nb2005.tex
+*       5. output/drafts/draft_main.docx
+*
+*     NOTE: If in_sample is missing, estimates cannot be interpreted as final.
 * ==============================================================================
 
 di as text _newline(2) _dup(70) "-"
-di as text "[8] MAIN ANALYSIS — TWFE LPM"
+di as text "[8] MAIN ANALYSIS — TWFE LPM  (all baselines)"
 di as text _dup(70) "-"
 
+* Primary dataset (hard stop)
 capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
     di as error "ERROR [8]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
 }
 
-* Verify that the sample restriction variable is non-empty before proceeding
+* Robustness datasets (warn only — step still runs with primary if absent)
+foreach dep8 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep8'"
+    if _rc != 0 di as text "  WARNING [8]: 4. cleandata/`dep8' not found — robustness spec skipped."
+}
+
+* Verify sample restriction is non-empty (primary dataset)
 use "4. cleandata/podes_mmi_native_b2005.dta", clear
 quietly count if in_sample == 1
 if r(N) == 0 {
-    di as text ""
-    di as text "  *** WARNING [8]: No observations with in_sample == 1. ***"
+    di as text "  *** WARNING [8]: in_sample == 0 for all obs in native_b2005. ***"
     di as text "  Complete steps [6c] and [7b] before interpreting regression output."
 }
 else {
-    di as text "  in_sample == 1 (native_b2005): " r(N) " obs — OK"
+    di as text "  in_sample == 1 (native_b2005, PRIMARY): " r(N) " obs — OK"
 }
 
 if `skip_8' {
     di as text "  SKIPPED (skip_8=1)"
 }
 else {
-    di as text "  Running 06_analysis_main.do ..."
+    di as text "  Running 06_analysis_main.do (all baselines) ..."
     clear
     do "1. dofiles/06_analysis_main.do"
     di as text "  [8] DONE"
@@ -815,33 +830,50 @@ else {
 
 * ==============================================================================
 * [9] Staggered DiD — de Chaisemartin & D'Haultfoeuille (MAIN ESTIMATOR)
-*     Requires: podes_mmi_b{year}.dta [7]
-*     Output: 5. output/tables/tab_dcdh_results.xlsx
-*             5. output/tables/tab_estimator_comparison.tex
-*             2. log/07_analysis_staggered.log
+*     Baselines (all run by 07_analysis_staggered.do):
+*       PRIMARY:    podes_mmi_native_b2005.dta [7b]  (7 waves: 2005–2024)
+*       Robustness: podes_mmi_native_b2008.dta [7b]  (6 waves)
+*                   podes_mmi_native_b2011.dta [7b]  (5 waves, + controls feasible)
+*                   podes_mmi_b2003.dta        [7]   (8 waves, id_parent_2003)
+*
+*     Output (per baseline):
+*       5. output/tables/tab_dcdh_nb2005.xlsx         ← PRIMARY
+*       5. output/tables/tab_dcdh_nb2008.xlsx
+*       5. output/tables/tab_dcdh_nb2011.xlsx
+*       5. output/tables/tab_dcdh_b2003.xlsx
+*       5. output/tables/tab_estimator_comparison.tex (TWFE / CS2021 / dCdH — all baselines)
+*       2. log/07_analysis_staggered.log
 *
 *     NOTE: did_multiplegt_dyn requires evenly-spaced time → wave_num used.
-*           Main specification: no controls (feasible for all baselines, N up to ~260k).
-*           Robustness b2011: with controls (N ~5k, feasible runtime).
+*           Main spec: no controls (feasible for all baselines, N up to ~260k).
+*           native_b2011 with controls: feasible (N ~200k in_sample).
 *           Cohort 2008 excluded (Helsinki Peace Accord confounding).
+*           Runtime: ~5–20 min per baseline without controls.
 * ==============================================================================
 
 di as text _newline(2) _dup(70) "-"
-di as text "[9] STAGGERED DiD — dCdH MAIN ESTIMATOR"
+di as text "[9] STAGGERED DiD — dCdH MAIN ESTIMATOR  (all baselines)"
 di as text _dup(70) "-"
 
-capture confirm file "4. cleandata/podes_mmi_b2011.dta"
+* Primary dataset (hard stop)
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
-    di as error "ERROR [9]: podes_mmi_b2011.dta not found. Run step [7] first."
+    di as error "ERROR [9]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
+}
+
+* Robustness datasets (warn only)
+foreach dep9 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep9'"
+    if _rc != 0 di as text "  WARNING [9]: 4. cleandata/`dep9' not found — robustness spec skipped."
 }
 
 if `skip_9' {
     di as text "  SKIPPED (skip_9=1)"
 }
 else {
-    di as text "  Running 07_analysis_staggered.do ..."
-    di as text "  NOTE: Baselines b2003/b2005/b2008 without controls take ~5–20 min each."
+    di as text "  Running 07_analysis_staggered.do (all baselines, ~20–80 min total) ..."
     clear
     do "1. dofiles/07_analysis_staggered.do"
     di as text "  [9] DONE"
@@ -850,32 +882,49 @@ else {
 
 * ==============================================================================
 * [10] Robustness — TWFE variants, Province×Wave FE, event study specifications A and B
-*      Requires: podes_mmi_b{year}.dta [7]
-*      Output: 5. output/tables/tab_fe_robustness.tex
-*              2. log/08_robustness_placebo.log
+*      Baselines (all run by 08_robustness_placebo.do):
+*        PRIMARY:    podes_mmi_native_b2005.dta [7b]
+*        Robustness: podes_mmi_native_b2008.dta [7b]
+*                    podes_mmi_native_b2011.dta [7b]
+*                    podes_mmi_b2003.dta        [7]   (8-wave comparison)
 *
-*      Specifications:
+*      Output (per baseline):
+*        5. output/tables/tab_fe_robustness_nb2005.tex   ← PRIMARY
+*        5. output/tables/tab_fe_robustness_nb2008.tex
+*        5. output/tables/tab_fe_robustness_nb2011.tex
+*        5. output/tables/tab_fe_robustness_b2003.tex
+*        2. log/08_robustness_placebo.log
+*
+*      Specifications (per baseline):
 *        A. Baseline TWFE (village FE + wave FE)
 *        B. Triple DiD: Province × Wave FE (absorbs regional time trends)
-*        C. dCdH b2011 with controls (feasible N ~5k)
+*        C. Alternative MMI thresholds: MMI ≥ V, MMI ≥ VII (alongside ≥ VI)
 *        D. Event study ± 3 waves, Specifications A and B side by side
 * ==============================================================================
 
 di as text _newline(2) _dup(70) "-"
-di as text "[10] ROBUSTNESS — TWFE VARIANTS + PROVINCE×WAVE FE + EVENT STUDY"
+di as text "[10] ROBUSTNESS — TWFE VARIANTS + PROVINCE×WAVE FE  (all baselines)"
 di as text _dup(70) "-"
 
-capture confirm file "4. cleandata/podes_mmi_b2003.dta"
+* Primary dataset (hard stop)
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
-    di as error "ERROR [10]: podes_mmi_b2003.dta not found. Run step [7] first."
+    di as error "ERROR [10]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
+}
+
+* Robustness datasets (warn only)
+foreach dep10 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                 "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep10'"
+    if _rc != 0 di as text "  WARNING [10]: 4. cleandata/`dep10' not found — robustness spec skipped."
 }
 
 if `skip_10' {
     di as text "  SKIPPED (skip_10=1)"
 }
 else {
-    di as text "  Running 08_robustness_placebo.do ..."
+    di as text "  Running 08_robustness_placebo.do (all baselines) ..."
     clear
     do "1. dofiles/08_robustness_placebo.do"
     di as text "  [10] DONE"
@@ -883,34 +932,50 @@ else {
 
 
 * ==============================================================================
-* [11] Robustness — HonestDiD sensitivity analysis
-*      Requires: podes_mmi_b{year}.dta [7] + dCdH results from [9]
-*      Output: 5. output/figures/fig_honestdid_{baseline}_{method}.{pdf,png}
-*              2. log/08_robustness_honestdid.log
+* [11] Robustness — HonestDiD sensitivity analysis (Rambachan & Roth 2023)
+*      Baselines (all run by 08_robustness_honestdid.do):
+*        PRIMARY:    podes_mmi_native_b2005.dta [7b]
+*        Robustness: podes_mmi_native_b2008.dta [7b]
+*                    podes_mmi_native_b2011.dta [7b]
+*                    podes_mmi_b2003.dta        [7]   (8-wave comparison)
+*      Also requires: dCdH results from [9]
 *
-*      Methods: DeltaSD (Fixed-Length CI) and DeltaRM (C-LF) for all 4 baselines
-*      Produces 8 figures (4 baselines × 2 methods), each saved as PDF and PNG
+*      Output (per baseline × method):
+*        5. output/figures/fig_honestdid_nb2005_DeltaSD.{pdf,png}   ← PRIMARY
+*        5. output/figures/fig_honestdid_nb2005_DeltaRM.{pdf,png}
+*        5. output/figures/fig_honestdid_nb2008_{method}.{pdf,png}
+*        5. output/figures/fig_honestdid_nb2011_{method}.{pdf,png}
+*        5. output/figures/fig_honestdid_b2003_{method}.{pdf,png}
+*        2. log/08_robustness_honestdid.log
 *
-*      NOTE: Re-runs event-study regression for all 4 baselines (~20–40 min).
-*            Significant p_jointplacebo statistics from step [9] motivate this step.
+*      Methods: DeltaSD (Fixed-Length CI) and DeltaRM (C-LF) — 8 figures total
+*      NOTE: Re-runs event-study regression for all baselines (~20–40 min).
+*            Significant p_jointplacebo from step [9] motivates this step.
 * ==============================================================================
 
 di as text _newline(2) _dup(70) "-"
-di as text "[11] ROBUSTNESS — HonestDiD SENSITIVITY (Rambachan & Roth 2023)"
+di as text "[11] ROBUSTNESS — HonestDiD SENSITIVITY (Rambachan & Roth 2023)  (all baselines)"
 di as text _dup(70) "-"
 
-capture confirm file "4. cleandata/podes_mmi_b2003.dta"
+* Primary dataset (hard stop)
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
-    di as error "ERROR [11]: podes_mmi_b2003.dta not found. Run step [7] first."
+    di as error "ERROR [11]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
+}
+
+* Robustness datasets (warn only)
+foreach dep11 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                 "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep11'"
+    if _rc != 0 di as text "  WARNING [11]: 4. cleandata/`dep11' not found — robustness spec skipped."
 }
 
 if `skip_11' {
     di as text "  SKIPPED (skip_11=1)"
 }
 else {
-    di as text "  Running 08_robustness_honestdid.do ..."
-    di as text "  NOTE: Re-runs did_multiplegt_dyn for all 4 baselines (~20–40 min)."
+    di as text "  Running 08_robustness_honestdid.do (all baselines, ~20–40 min) ..."
     clear
     do "1. dofiles/08_robustness_honestdid.do"
     di as text "  [11] DONE"
@@ -919,19 +984,26 @@ else {
 
 * ==============================================================================
 * [12] Robustness — ACLED alternative conflict outcome
-*      Requires: 3. temp/acled_village_year.csv (ACLED geo-matched to village level)
-*                podes_mmi_b2011.dta (for controls and KRB sample)
-*      Output: 5. output/tables/tab_acled_robustness.tex
-*              2. log/08_robustness_acled.log
+*      Baselines (run by 08_robustness_acled.do — waves 2018/2021/2024 only):
+*        PRIMARY:    podes_mmi_native_b2005.dta [7b]  (PODES panel + controls)
+*        Robustness: podes_mmi_native_b2011.dta [7b]  (shorter panel comparison)
+*                    podes_mmi_b2003.dta        [7]   (id_parent_2003 comparison)
+*      Also requires: 3. temp/acled_village_year.csv
+*
+*      Output (per baseline):
+*        5. output/tables/tab_acled_robustness_nb2005.tex   ← PRIMARY
+*        5. output/tables/tab_acled_robustness_nb2011.tex
+*        5. output/tables/tab_acled_robustness_b2003.tex
+*        2. log/08_robustness_acled.log
 *
 *      Temporal coverage: ACLED available 2015–2024;
-*        overlaps with PODES waves 2018, 2021, and 2024 only.
-*      NOTE: Prepare acled_village_year.csv via geo-matching in QGIS or Python
-*            before running this step. Step is skipped automatically if file absent.
+*        overlaps PODES waves 2018, 2021, 2024 only (3 waves, 3-year window).
+*      NOTE: Prepare acled_village_year.csv via geo-matching (QGIS or Python).
+*            Step skipped automatically if ACLED file absent.
 * ==============================================================================
 
 di as text _newline(2) _dup(70) "-"
-di as text "[12] ROBUSTNESS — ACLED ALTERNATIVE CONFLICT OUTCOME"
+di as text "[12] ROBUSTNESS — ACLED ALTERNATIVE CONFLICT OUTCOME  (all baselines)"
 di as text _dup(70) "-"
 
 capture confirm file "3. temp/acled_village_year.csv"
@@ -942,11 +1014,25 @@ if _rc != 0 {
     local skip_12 = 1
 }
 
+if !`skip_12' {
+    * Primary dataset (hard stop if ACLED is present)
+    capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+    if _rc != 0 {
+        di as error "ERROR [12]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+        exit 1
+    }
+    * Robustness datasets (warn only)
+    foreach dep12 in "podes_mmi_native_b2011.dta" "podes_mmi_b2003.dta" {
+        capture confirm file "4. cleandata/`dep12'"
+        if _rc != 0 di as text "  WARNING [12]: 4. cleandata/`dep12' not found — robustness spec skipped."
+    }
+}
+
 if `skip_12' {
     di as text "  SKIPPED (skip_12=1)"
 }
 else {
-    di as text "  Running 08_robustness_acled.do ..."
+    di as text "  Running 08_robustness_acled.do (all baselines) ..."
     clear
     do "1. dofiles/08_robustness_acled.do"
     di as text "  [12] DONE"
@@ -954,11 +1040,21 @@ else {
 
 
 * ==============================================================================
-* [13] Figures — 4-panel event study (Specification A vs Specification B)
-*      Requires: podes_mmi_b2003.dta [7]
-*      Output: 5. output/figures/fig_eventstudy.pdf (combined 2×2 panel)
-*              5. output/figures/fig_eventstudy_b{year}.pdf (individual panels)
-*              2. log/10_figures_eventstudy.log
+* [13] Figures — event study (Specification A vs Specification B, all baselines)
+*      Baselines (all run by 10_figures_eventstudy.do):
+*        PRIMARY:    podes_mmi_native_b2005.dta [7b]
+*        Robustness: podes_mmi_native_b2008.dta [7b]
+*                    podes_mmi_native_b2011.dta [7b]
+*                    podes_mmi_b2003.dta        [7]   (8-wave reference)
+*
+*      Output (per baseline):
+*        5. output/figures/fig_eventstudy_nb2005.pdf   ← PRIMARY (combined 2×2 panel)
+*        5. output/figures/fig_eventstudy_nb2008.pdf
+*        5. output/figures/fig_eventstudy_nb2011.pdf
+*        5. output/figures/fig_eventstudy_b2003.pdf
+*        5. output/figures/fig_eventstudy_nb2005_specA.pdf   (individual specs)
+*        5. output/figures/fig_eventstudy_nb2005_specB.pdf
+*        2. log/10_figures_eventstudy.log
 *
 *      Spec A: village FE + wave FE (baseline TWFE)
 *      Spec B: village FE + province×wave FE (absorbs regional time trends)
@@ -966,20 +1062,28 @@ else {
 * ==============================================================================
 
 di as text _newline(2) _dup(70) "-"
-di as text "[13] FIGURES — 4-PANEL EVENT STUDY"
+di as text "[13] FIGURES — EVENT STUDY  (all baselines)"
 di as text _dup(70) "-"
 
-capture confirm file "4. cleandata/podes_mmi_b2003.dta"
+* Primary dataset (hard stop)
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
-    di as error "ERROR [13]: podes_mmi_b2003.dta not found. Run step [7] first."
+    di as error "ERROR [13]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
+}
+
+* Robustness datasets (warn only)
+foreach dep13 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                 "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep13'"
+    if _rc != 0 di as text "  WARNING [13]: 4. cleandata/`dep13' not found — this baseline skipped."
 }
 
 if `skip_13' {
     di as text "  SKIPPED (skip_13=1)"
 }
 else {
-    di as text "  Running 10_figures_eventstudy.do ..."
+    di as text "  Running 10_figures_eventstudy.do (all baselines) ..."
     clear
     do "1. dofiles/10_figures_eventstudy.do"
     di as text "  [13] DONE"
