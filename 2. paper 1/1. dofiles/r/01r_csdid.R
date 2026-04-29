@@ -1,7 +1,9 @@
 # ==============================================================================
 # 01r_csdid.R
 # CS2021 Staggered DiD — Effect of MMI >= VI on Communal Conflict
-# Treatment: first PODES wave when village was first hit by MMI >= 6
+# Treatment (Definisi 3): first PODES wave where L3_D_mmi6 == 1
+#   = 3-wave lagged MMI >= 6 dummy (consistent with TWFE event study W2_D)
+#   gvar_podes = 0 for villages where L3_D_mmi6 never == 1 in observed waves
 # Method: Callaway & Sant'Anna (2021) via R `did` package
 #
 # Baselines:
@@ -13,7 +15,7 @@
 # Outputs (per baseline):
 #   5. output/figures/fig_csdid_es_{tag}.pdf     event-study (dynamic)
 #   5. output/figures/fig_csdid_group_{tag}.pdf  group-level ATTs
-#   5. output/tables/tab_csdid_{tag}.csv         ATT(g,t) estimates
+#   5. output/tables/tab_csdid_attgt_{tag}.csv   ATT(g,t) estimates
 #   5. output/tables/tab_csdid_agg_{tag}.csv     aggregated ATTs
 # ==============================================================================
 
@@ -52,34 +54,8 @@ baselines <- list(
   nb2011 = list(file = "podes_mmi_native_b2011.dta", label = "Native 2011")
 )
 
-# ── Compute gvar_year from _mmi_annual_temp.dta (id_parent_2003 level) ─────────
-# First calendar year with MMI >= 6 per village (2003 boundary)
-cat("=== Loading annual MMI panel ===\n")
-mmi_annual <- read_dta(file.path(DIR_TEMP, "_mmi_annual_temp.dta"))
-cat("  Rows:", nrow(mmi_annual), "  Villages:", n_distinct(mmi_annual$id_parent_2003), "\n")
-
-gvar_year_tbl <- mmi_annual %>%
-  filter(D_mmi6 == 1) %>%
-  group_by(id_parent_2003) %>%
-  summarise(gvar_year = min(year, na.rm = TRUE), .groups = "drop")
-
-cat("  Villages ever treated (MMI>=6):", nrow(gvar_year_tbl), "\n")
-
-# Map gvar_year → gvar_podes: first PODES wave year >= gvar_year
-# Never-treated if gvar_year > 2024 or no treatment: gvar_podes = 0
-map_to_podes_wave <- function(yr) {
-  candidates <- PODES_WAVES[PODES_WAVES >= yr]
-  if (length(candidates) == 0L) return(0L)   # first hit after last PODES wave
-  as.integer(min(candidates))
-}
-
-gvar_podes_tbl <- gvar_year_tbl %>%
-  mutate(gvar_podes = vapply(gvar_year, map_to_podes_wave, integer(1L)))
-
-cat("  Distribution of gvar_podes (0 = never treated within panel):\n")
-print(table(gvar_podes_tbl$gvar_podes))
-
 # ── Run CS2021 for each baseline ───────────────────────────────────────────────
+# gvar_podes computed per-baseline from L3_D_mmi6 directly (no external data)
 results <- list()
 
 for (tag in names(baselines)) {
@@ -103,20 +79,31 @@ for (tag in names(baselines)) {
   panel_raw <- panel_raw %>% filter(in_sample == 1)
   cat("  in_sample==1:", nrow(panel_raw), "\n")
 
-  # Attach gvar_podes via id_parent_2003
-  panel <- panel_raw %>%
-    left_join(gvar_podes_tbl %>% select(id_parent_2003, gvar_podes),
-              by = "id_parent_2003") %>%
-    mutate(
-      gvar_podes = as.integer(if_else(is.na(gvar_podes), 0L, as.integer(gvar_podes))),
-      village_code = as.integer(village_code),
-      year_podes   = as.integer(year_podes)
+  # gvar_podes: first PODES wave where L3_D_mmi6 == 1 per village (Definisi 3)
+  # 0 = never-treated (L3_D_mmi6 never observed as 1 within panel waves)
+  gvar_tbl <- panel_raw %>%
+    mutate(village_code = as.integer(village_code),
+           year_podes   = as.integer(year_podes)) %>%
+    group_by(village_code) %>%
+    summarise(
+      gvar_podes = {
+        tw <- year_podes[!is.na(L3_D_mmi6) & L3_D_mmi6 == 1]
+        if (length(tw) == 0L) 0L else as.integer(min(tw))
+      },
+      .groups = "drop"
     )
 
-  n_treated   <- n_distinct(panel$id_parent_2003[panel$gvar_podes > 0])
-  n_untreated <- n_distinct(panel$id_parent_2003[panel$gvar_podes == 0])
-  cat("  Treated groups (ever hit MMI>=6 in panel):", n_treated, "\n")
+  panel <- panel_raw %>%
+    mutate(village_code = as.integer(village_code),
+           year_podes   = as.integer(year_podes)) %>%
+    left_join(gvar_tbl, by = "village_code")
+
+  n_treated   <- n_distinct(panel$village_code[panel$gvar_podes > 0])
+  n_untreated <- n_distinct(panel$village_code[panel$gvar_podes == 0])
+  cat("  Treated (L3_D_mmi6==1 observed in panel):", n_treated, "\n")
   cat("  Never-treated units:", n_untreated, "\n")
+  cat("  gvar_podes distribution:\n")
+  print(table(gvar_tbl$gvar_podes))
 
   # Drop observations with missing controls
   panel_complete <- panel %>%
@@ -240,7 +227,7 @@ for (tag in names(baselines)) {
         title = paste0("CS2021 Event Study — ", bline$label),
         caption = paste0(
           "Callaway & Sant'Anna (2021). Control: not-yet-treated.\n",
-          "Treatment: first PODES wave with MMI ≥ VI. 95% CI.\n",
+          "Treatment (Def. 3): first PODES wave where L3_D_mmi6=1 (3-wave lag MMI≥VI). 95% CI.\n",
           "Baseline: ", tag, ". Clustered SE at village level."
         )
       ) +
