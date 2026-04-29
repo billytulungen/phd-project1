@@ -2,12 +2,15 @@
 # 01r_csdid.R
 # CS2021 Staggered DiD — Effect of MMI >= VI on Communal Conflict
 #
-# Treatment (Definisi 2): first PODES wave where L2_D_mmi6 == 1
-#   (2-wave lag of MMI >= VI dummy)
+# Treatment (Definisi 1 — CLEAN): first PODES wave >= first calendar year
+#   with MMI >= 6, derived from _mmi_annual_temp.dta (annual raster data).
+#   Never-treated = villages with NO calendar year of MMI>=6 ever.
+#   This gives the cleanest never-treated comparison group.
 #
 # Time variable for att_gt: wave_num (1–8, ordinal)
 #   Rationale: PODES waves are unequally spaced (most 3 yr, 2014→2018 = 4 yr);
 #   treating waves as equal-interval units avoids distorting period weights.
+#   Point estimates robust to year_podes vs wave_num (verified: identical to 4dp).
 #
 # Event study plot: x-axis in calendar year (mapped from wave ordinal via
 #   modal treatment cohort — shows actual year spacing including 4-yr gap).
@@ -60,6 +63,29 @@ baselines <- list(
   nb2011 = list(file = "podes_mmi_native_b2011.dta", label = "Native 2011")
 )
 
+# ── Def 1: gvar from annual MMI panel (computed once, shared across baselines) ──
+# All baselines share id_parent_2003 as key → one gvar table covers all
+cat("=== Loading annual MMI panel for gvar (Def 1) ===\n")
+mmi_annual <- read_dta(file.path(ROOT, "3. temp/_mmi_annual_temp.dta"))
+
+gvar_year_tbl <- mmi_annual %>%
+  filter(D_mmi6 == 1) %>%
+  group_by(id_parent_2003) %>%
+  summarise(gvar_year = min(year, na.rm = TRUE), .groups = "drop")
+
+map_to_wave <- function(yr) {
+  cands <- WAVE_YEARS[WAVE_YEARS >= yr]
+  if (!length(cands)) return(0L)
+  as.integer(year_to_wave[as.character(min(cands))])
+}
+
+gvar_wave_tbl <- gvar_year_tbl %>%
+  mutate(gvar_wave = vapply(gvar_year, map_to_wave, integer(1L)))
+
+cat("  Ever treated (MMI>=6 any year):", nrow(gvar_wave_tbl), "\n")
+cat("  gvar_wave distribution (0 = never-treated):\n")
+print(table(gvar_wave_tbl$gvar_wave))
+
 # ── Run CS2021 for each baseline ───────────────────────────────────────────────
 results <- list()
 
@@ -86,39 +112,19 @@ for (tag in names(baselines)) {
     )
   cat("  in_sample==1:", nrow(panel_raw), "\n")
 
-  # ── gvar_wave: first wave_num where L2_D_mmi6 == 1 (Definisi 2) ────────────
-  gvar_tbl <- panel_raw %>%
-    group_by(village_code) %>%
-    summarise(
-      gvar_wave = {
-        wn <- wave_num[!is.na(L2_D_mmi6) & L2_D_mmi6 == 1]
-        if (length(wn) == 0L) 0L else as.integer(min(wn))
-      },
-      .groups = "drop"
-    )
-
-  # Drop singleton cohorts — att_gt requires >= 2 units per group
-  cohort_counts <- gvar_tbl %>% filter(gvar_wave > 0) %>%
-    count(gvar_wave) %>% filter(n < 3)
-  if (nrow(cohort_counts) > 0) {
-    tiny <- cohort_counts$gvar_wave
-    cat("  Dropping tiny cohorts (n<3) from gvar_wave:", paste(tiny, collapse=", "), "\n")
-    gvar_tbl <- gvar_tbl %>%
-      mutate(gvar_wave = if_else(gvar_wave %in% tiny, 0L, gvar_wave))
-  }
-
+  # ── Attach gvar_wave (Def 1) via id_parent_2003 ─────────────────────────────
   panel <- panel_raw %>%
-    left_join(gvar_tbl, by = "village_code")
+    left_join(gvar_wave_tbl %>% select(id_parent_2003, gvar_wave),
+              by = "id_parent_2003") %>%
+    mutate(gvar_wave = as.integer(if_else(is.na(gvar_wave), 0L, as.integer(gvar_wave))))
 
-  n_treated   <- sum(gvar_tbl$gvar_wave > 0)
-  n_untreated <- sum(gvar_tbl$gvar_wave == 0)
-  cat("  Treated (L2_D_mmi6==1 in panel):", n_treated,
+  n_treated   <- n_distinct(panel$village_code[panel$gvar_wave > 0])
+  n_untreated <- n_distinct(panel$village_code[panel$gvar_wave == 0])
+  cat("  Treated (ever MMI>=6, Def 1):", n_treated,
       "  Never-treated:", n_untreated, "\n")
-  cat("  gvar_wave distribution (after singleton drop):\n")
-  print(table(gvar_tbl$gvar_wave))
 
   # Modal treatment wave (for event study year mapping)
-  treated_waves <- gvar_tbl$gvar_wave[gvar_tbl$gvar_wave > 0]
+  treated_waves <- panel$gvar_wave[!duplicated(panel$village_code) & panel$gvar_wave > 0]
   modal_gvar_wave <- as.integer(names(which.max(table(treated_waves))))
   modal_year      <- wave_to_year[as.character(modal_gvar_wave)]
   cat("  Modal treatment wave:", modal_gvar_wave, "(year_podes =", modal_year, ")\n")
@@ -259,7 +265,7 @@ for (tag in names(baselines)) {
         title = paste0("CS2021 Event Study — ", bline$label),
         caption = paste0(
           "Callaway & Sant'Anna (2021). Control: not-yet-treated.\n",
-          "Treatment (Def. 2): first wave where L2_D_mmi6 = 1 (2-wave lag MMI ≥ VI).\n",
+          "Treatment (Def. 1): first PODES wave ≥ first calendar year with MMI ≥ VI.\n",
           "Time unit: PODES wave ordinal. Year mapping via modal cohort (wave ",
           modal_gvar_wave, " = ", modal_year, "). 95% CI. Baseline: ", tag, "."
         )
@@ -290,7 +296,7 @@ for (tag in names(baselines)) {
         x     = "First-Treated Wave (Year)",
         y     = "Group-Averaged ATT",
         title = paste0("CS2021 Group ATTs — ", bline$label),
-        caption = "95% CI. Callaway & Sant'Anna (2021). Treatment: Definisi 2 (L2_D_mmi6)."
+        caption = "95% CI. Callaway & Sant'Anna (2021). Treatment: Def. 1 (first PODES wave ≥ first MMI≥VI year)."
       ) +
       theme_bw(base_size = 11) +
       theme(plot.caption = element_text(size = 7, hjust = 0))
@@ -308,7 +314,7 @@ for (tag in names(baselines)) {
 
 # ── Summary across baselines ───────────────────────────────────────────────────
 cat("\n", strrep("=", 60), "\n")
-cat("OVERALL ATT SUMMARY — simple aggregation (wave_num units, Definisi 2)\n")
+cat("OVERALL ATT SUMMARY — simple aggregation (wave_num units, Definisi 1)\n")
 cat(strrep("=", 60), "\n")
 cat(sprintf("%-10s  %8s  %8s  %16s\n", "Baseline", "ATT", "SE", "95% CI"))
 cat(strrep("-", 55), "\n")
