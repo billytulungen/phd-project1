@@ -41,9 +41,19 @@ ROOT     <- "/Users/billytulungen/PhD Project/2. paper 1"
 DIR_CLEAN <- file.path(ROOT, "4. cleandata")
 DIR_FIG   <- file.path(ROOT, "5. output/figures")
 DIR_TAB   <- file.path(ROOT, "5. output/tables")
+DIR_LOG   <- file.path(ROOT, "2. log")
 
 dir.create(DIR_FIG, showWarnings = FALSE, recursive = TRUE)
 dir.create(DIR_TAB, showWarnings = FALSE, recursive = TRUE)
+dir.create(DIR_LOG, showWarnings = FALSE, recursive = TRUE)
+
+# ── Open log (sink = R equivalent of Stata's log using) ───────────────────────
+log_path <- file.path(DIR_LOG, "01r_csdid.log")
+log_con  <- file(log_path, open = "wt")
+sink(log_con, type = "output")    # redirect stdout
+sink(log_con, type = "message")   # redirect warnings/messages too
+cat("01r_csdid.R  START ", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n")
+cat(strrep("=", 60), "\n\n")
 
 # ── Wave ordinal ↔ calendar year mapping ────────────────────────────────────────
 # PODES waves: 2002, 2005, 2008, 2011, 2014, 2018, 2021, 2024
@@ -156,6 +166,25 @@ for (tag in names(baselines)) {
   if (is.null(out_cs)) next
   cat("  att_gt done. Groups:", length(unique(out_cs$group[out_cs$group > 0])), "\n")
 
+  # ── Detail: ATT(g,t) raw grid ────────────────────────────────────────────────
+  cat("\n--- ATT(g,t) — raw grid (g = treatment wave, t = wave_num) ---\n")
+  attgt_print <- data.frame(
+    g_wave = out_cs$group,
+    g_year = ifelse(out_cs$group > 0, wave_to_year[as.character(out_cs$group)], 0L),
+    t_wave = out_cs$t,
+    t_year = wave_to_year[as.character(out_cs$t)],
+    att    = round(out_cs$att, 5),
+    se     = round(out_cs$se,  5),
+    sig    = ifelse(!is.na(out_cs$att) & abs(out_cs$att / out_cs$se) > 1.96, "*", " ")
+  )
+  cat(sprintf("  %-7s %-6s %-7s %-6s %9s %9s  %s\n",
+              "g_wave","g_yr","t_wave","t_yr","ATT","SE","*"))
+  for (i in seq_len(nrow(attgt_print))) {
+    r <- attgt_print[i, ]
+    cat(sprintf("  %-7s %-6s %-7s %-6s %9.5f %9.5f  %s\n",
+                r$g_wave, r$g_year, r$t_wave, r$t_year, r$att, r$se, r$sig))
+  }
+
   # ── Aggregations ─────────────────────────────────────────────────────────────
   agg_simple  <- tryCatch(aggte(out_cs, type = "simple",   na.rm = TRUE),
                           error = function(e) { cat("  aggte simple ERROR:",  conditionMessage(e), "\n"); NULL })
@@ -164,13 +193,56 @@ for (tag in names(baselines)) {
   agg_group   <- tryCatch(aggte(out_cs, type = "group",    na.rm = TRUE),
                           error = function(e) { cat("  aggte group ERROR:",   conditionMessage(e), "\n"); NULL })
 
-  if (!is.null(agg_simple)) {
-    cat("  ATT (simple):", round(agg_simple$overall.att, 4),
-        " SE:", round(agg_simple$overall.se, 4), "\n")
-  } else {
-    cat("  NOTE: aggte(simple) failed — likely no valid post-treatment ATT(g,t)",
-        "(insufficient pre-treatment periods for this baseline × definition).\n")
+  # ── Detail: dynamic (event study) ────────────────────────────────────────────
+  if (!is.null(agg_dynamic)) {
+    cat("\n--- Dynamic ATT (event study, egt = wave distance from treatment) ---\n")
+    cat(sprintf("  %-8s %-6s %9s %9s %9s %9s  %s\n",
+                "egt_wave","yr_approx","ATT","SE","lb_95","ub_95","*"))
+    for (i in seq_along(agg_dynamic$egt)) {
+      ew    <- agg_dynamic$egt[i]
+      wa    <- modal_gvar_wave + ew
+      yr    <- ifelse(wa >= 1 & wa <= 8, wave_to_year[as.character(wa)], NA)
+      yr_s  <- ifelse(is.na(yr), "  NA", as.character(yr))
+      att_i <- agg_dynamic$att.egt[i]
+      se_i  <- agg_dynamic$se.egt[i]
+      lb    <- att_i - 1.96 * se_i
+      ub    <- att_i + 1.96 * se_i
+      sig   <- ifelse(!is.na(att_i) & abs(att_i / se_i) > 1.96, "*", " ")
+      cat(sprintf("  %-8d %-6s %9.5f %9.5f %9.5f %9.5f  %s\n",
+                  ew, yr_s, att_i, se_i, lb, ub, sig))
+    }
   }
+
+  # ── Detail: group ATT ────────────────────────────────────────────────────────
+  if (!is.null(agg_group)) {
+    cat("\n--- Group ATT (ATT per first-treated cohort) ---\n")
+    cat(sprintf("  %-8s %-6s %9s %9s %9s %9s  %s\n",
+                "g_wave","g_year","ATT","SE","lb_95","ub_95","*"))
+    for (i in seq_along(agg_group$egt)) {
+      gw  <- agg_group$egt[i]
+      gy  <- wave_to_year[as.character(gw)]
+      att_i <- agg_group$att.egt[i]
+      se_i  <- agg_group$se.egt[i]
+      lb    <- att_i - 1.96 * se_i
+      ub    <- att_i + 1.96 * se_i
+      sig   <- ifelse(!is.na(att_i) & abs(att_i / se_i) > 1.96, "*", " ")
+      cat(sprintf("  %-8d %-6s %9.5f %9.5f %9.5f %9.5f  %s\n",
+                  gw, gy, att_i, se_i, lb, ub, sig))
+    }
+  }
+
+  # ── Simple ATT ───────────────────────────────────────────────────────────────
+  cat("\n--- Simple ATT (weighted average across groups and time) ---\n")
+  if (!is.null(agg_simple)) {
+    cat(sprintf("  ATT = %9.5f   SE = %9.5f   95%% CI [%9.5f, %9.5f]%s\n",
+                agg_simple$overall.att, agg_simple$overall.se,
+                agg_simple$overall.att - 1.96 * agg_simple$overall.se,
+                agg_simple$overall.att + 1.96 * agg_simple$overall.se,
+                ifelse(abs(agg_simple$overall.att / agg_simple$overall.se) > 1.96, "  *", "")))
+  } else {
+    cat("  NOTE: aggte(simple) failed — insufficient pre-treatment periods.\n")
+  }
+  cat("\n")
 
   # ── Save ATT(g,t) CSV — g and t in wave_num ─────────────────────────────────
   attgt_df <- data.frame(
@@ -330,3 +402,11 @@ for (tag in names(results)) {
 }
 
 cat("\nDone.\n  Figures: 5. output/figures/fig_csdid_*.pdf/png\n  Tables:  5. output/tables/tab_csdid_*.csv\n")
+cat("\n01r_csdid.R  END ", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n")
+cat(strrep("=", 60), "\n")
+
+# ── Close log ──────────────────────────────────────────────────────────────────
+sink(type = "message")
+sink(type = "output")
+close(log_con)
+message("Log saved: 2. log/01r_csdid.log")
