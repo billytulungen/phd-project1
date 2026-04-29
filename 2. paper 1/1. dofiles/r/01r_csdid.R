@@ -1,10 +1,16 @@
 # ==============================================================================
 # 01r_csdid.R
 # CS2021 Staggered DiD — Effect of MMI >= VI on Communal Conflict
-# Treatment (Definisi 3): first PODES wave where L3_D_mmi6 == 1
-#   = 3-wave lagged MMI >= 6 dummy (consistent with TWFE event study W2_D)
-#   gvar_podes = 0 for villages where L3_D_mmi6 never == 1 in observed waves
-# Method: Callaway & Sant'Anna (2021) via R `did` package
+#
+# Treatment (Definisi 2): first PODES wave where L2_D_mmi6 == 1
+#   (2-wave lag of MMI >= VI dummy)
+#
+# Time variable for att_gt: wave_num (1–8, ordinal)
+#   Rationale: PODES waves are unequally spaced (most 3 yr, 2014→2018 = 4 yr);
+#   treating waves as equal-interval units avoids distorting period weights.
+#
+# Event study plot: x-axis in calendar year (mapped from wave ordinal via
+#   modal treatment cohort — shows actual year spacing including 4-yr gap).
 #
 # Baselines:
 #   b2003   podes_mmi_b2003.dta        (PRIMARY)
@@ -13,10 +19,10 @@
 #   nb2011  podes_mmi_native_b2011.dta
 #
 # Outputs (per baseline):
-#   5. output/figures/fig_csdid_es_{tag}.pdf     event-study (dynamic)
+#   5. output/figures/fig_csdid_es_{tag}.pdf     event-study, x = calendar year
 #   5. output/figures/fig_csdid_group_{tag}.pdf  group-level ATTs
-#   5. output/tables/tab_csdid_attgt_{tag}.csv   ATT(g,t) estimates
-#   5. output/tables/tab_csdid_agg_{tag}.csv     aggregated ATTs
+#   5. output/tables/tab_csdid_attgt_{tag}.csv   ATT(g,t) — g and t in wave_num
+#   5. output/tables/tab_csdid_agg_{tag}.csv     simple/dynamic/group ATTs
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -28,19 +34,19 @@ suppressPackageStartupMessages({
 })
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
-ROOT <- "/Users/billytulungen/PhD Project/2. paper 1"
-setwd(ROOT)
-
-DIR_CLEAN  <- file.path(ROOT, "4. cleandata")
-DIR_TEMP   <- file.path(ROOT, "3. temp")
-DIR_FIG    <- file.path(ROOT, "5. output/figures")
-DIR_TAB    <- file.path(ROOT, "5. output/tables")
+ROOT     <- "/Users/billytulungen/PhD Project/2. paper 1"
+DIR_CLEAN <- file.path(ROOT, "4. cleandata")
+DIR_FIG   <- file.path(ROOT, "5. output/figures")
+DIR_TAB   <- file.path(ROOT, "5. output/tables")
 
 dir.create(DIR_FIG, showWarnings = FALSE, recursive = TRUE)
 dir.create(DIR_TAB, showWarnings = FALSE, recursive = TRUE)
 
-# ── PODES wave years ────────────────────────────────────────────────────────────
-PODES_WAVES <- c(2002L, 2005L, 2008L, 2011L, 2014L, 2018L, 2021L, 2024L)
+# ── Wave ordinal ↔ calendar year mapping ────────────────────────────────────────
+# PODES waves: 2002, 2005, 2008, 2011, 2014, 2018, 2021, 2024
+WAVE_YEARS <- c(2002L, 2005L, 2008L, 2011L, 2014L, 2018L, 2021L, 2024L)
+wave_to_year <- setNames(WAVE_YEARS, as.character(1:8))
+year_to_wave <- setNames(1:8, as.character(WAVE_YEARS))
 
 # ── Controls ────────────────────────────────────────────────────────────────────
 CONTROLS <- c("L_pop", "L_rd_asph", "L_any_hh_elec", "L_n_schl_prm", "L_dist_district_cap")
@@ -55,11 +61,10 @@ baselines <- list(
 )
 
 # ── Run CS2021 for each baseline ───────────────────────────────────────────────
-# gvar_podes computed per-baseline from L3_D_mmi6 directly (no external data)
 results <- list()
 
 for (tag in names(baselines)) {
-  bline <- baselines[[tag]]
+  bline    <- baselines[[tag]]
   dta_path <- file.path(DIR_CLEAN, bline$file)
 
   if (!file.exists(dta_path)) {
@@ -71,115 +76,137 @@ for (tag in names(baselines)) {
   cat("BASELINE:", tag, " (", bline$label, ")\n")
   cat(strrep("=", 60), "\n")
 
-  # Load panel
-  panel_raw <- read_dta(dta_path)
-  cat("  Raw rows:", nrow(panel_raw), "  Variables:", ncol(panel_raw), "\n")
-
-  # Restrict to KRB sample
-  panel_raw <- panel_raw %>% filter(in_sample == 1)
+  # ── Load & restrict ─────────────────────────────────────────────────────────
+  panel_raw <- read_dta(dta_path) %>%
+    filter(in_sample == 1) %>%
+    mutate(
+      village_code = as.integer(village_code),
+      year_podes   = as.integer(year_podes),
+      wave_num     = as.integer(year_to_wave[as.character(year_podes)])
+    )
   cat("  in_sample==1:", nrow(panel_raw), "\n")
 
-  # gvar_podes: first PODES wave where L3_D_mmi6 == 1 per village (Definisi 3)
-  # 0 = never-treated (L3_D_mmi6 never observed as 1 within panel waves)
+  # ── gvar_wave: first wave_num where L2_D_mmi6 == 1 (Definisi 2) ────────────
   gvar_tbl <- panel_raw %>%
-    mutate(village_code = as.integer(village_code),
-           year_podes   = as.integer(year_podes)) %>%
     group_by(village_code) %>%
     summarise(
-      gvar_podes = {
-        tw <- year_podes[!is.na(L3_D_mmi6) & L3_D_mmi6 == 1]
-        if (length(tw) == 0L) 0L else as.integer(min(tw))
+      gvar_wave = {
+        wn <- wave_num[!is.na(L2_D_mmi6) & L2_D_mmi6 == 1]
+        if (length(wn) == 0L) 0L else as.integer(min(wn))
       },
       .groups = "drop"
     )
 
+  # Drop singleton cohorts — att_gt requires >= 2 units per group
+  cohort_counts <- gvar_tbl %>% filter(gvar_wave > 0) %>%
+    count(gvar_wave) %>% filter(n < 3)
+  if (nrow(cohort_counts) > 0) {
+    tiny <- cohort_counts$gvar_wave
+    cat("  Dropping tiny cohorts (n<3) from gvar_wave:", paste(tiny, collapse=", "), "\n")
+    gvar_tbl <- gvar_tbl %>%
+      mutate(gvar_wave = if_else(gvar_wave %in% tiny, 0L, gvar_wave))
+  }
+
   panel <- panel_raw %>%
-    mutate(village_code = as.integer(village_code),
-           year_podes   = as.integer(year_podes)) %>%
     left_join(gvar_tbl, by = "village_code")
 
-  n_treated   <- n_distinct(panel$village_code[panel$gvar_podes > 0])
-  n_untreated <- n_distinct(panel$village_code[panel$gvar_podes == 0])
-  cat("  Treated (L3_D_mmi6==1 observed in panel):", n_treated, "\n")
-  cat("  Never-treated units:", n_untreated, "\n")
-  cat("  gvar_podes distribution:\n")
-  print(table(gvar_tbl$gvar_podes))
+  n_treated   <- sum(gvar_tbl$gvar_wave > 0)
+  n_untreated <- sum(gvar_tbl$gvar_wave == 0)
+  cat("  Treated (L2_D_mmi6==1 in panel):", n_treated,
+      "  Never-treated:", n_untreated, "\n")
+  cat("  gvar_wave distribution (after singleton drop):\n")
+  print(table(gvar_tbl$gvar_wave))
 
-  # Drop observations with missing controls
+  # Modal treatment wave (for event study year mapping)
+  treated_waves <- gvar_tbl$gvar_wave[gvar_tbl$gvar_wave > 0]
+  modal_gvar_wave <- as.integer(names(which.max(table(treated_waves))))
+  modal_year      <- wave_to_year[as.character(modal_gvar_wave)]
+  cat("  Modal treatment wave:", modal_gvar_wave, "(year_podes =", modal_year, ")\n")
+
+  # ── Drop obs with missing controls ──────────────────────────────────────────
   panel_complete <- panel %>%
     filter(if_all(all_of(CONTROLS), ~ !is.na(.)))
   cat("  Obs after dropping missing controls:", nrow(panel_complete),
       "(dropped:", nrow(panel) - nrow(panel_complete), ")\n")
 
-  # ── att_gt ─────────────────────────────────────────────────────────────────
-  cat("  Running att_gt()...\n")
+  # ── att_gt: tname = wave_num, gname = gvar_wave ─────────────────────────────
+  cat("  Running att_gt() ...\n")
   out_cs <- tryCatch(
     att_gt(
       yname         = "conflict_any",
-      tname         = "year_podes",
+      tname         = "wave_num",
       idname        = "village_code",
-      gname         = "gvar_podes",
+      gname         = "gvar_wave",
       xformla       = ctrl_formula,
       data          = panel_complete,
       control_group = "notyettreated",
       est_method    = "reg",
       clustervars   = "village_code",
       anticipation  = 0,
-      pl            = FALSE   # single-core for reproducibility
+      pl            = FALSE
     ),
     error = function(e) { cat("  att_gt ERROR:", conditionMessage(e), "\n"); NULL }
   )
-
   if (is.null(out_cs)) next
-
   cat("  att_gt done. Groups:", length(unique(out_cs$group[out_cs$group > 0])), "\n")
 
-  # ── Aggregations ────────────────────────────────────────────────────────────
-  agg_simple  <- tryCatch(aggte(out_cs, type = "simple",   na.rm = TRUE), error = function(e) { cat("  aggte simple ERROR:", conditionMessage(e), "\n"); NULL })
-  agg_dynamic <- tryCatch(aggte(out_cs, type = "dynamic",  na.rm = TRUE), error = function(e) { cat("  aggte dynamic ERROR:", conditionMessage(e), "\n"); NULL })
-  agg_group   <- tryCatch(aggte(out_cs, type = "group",    na.rm = TRUE), error = function(e) { cat("  aggte group ERROR:", conditionMessage(e), "\n"); NULL })
-  agg_cal     <- tryCatch(aggte(out_cs, type = "calendar", na.rm = TRUE), error = function(e) { cat("  aggte calendar ERROR:", conditionMessage(e), "\n"); NULL })
+  # ── Aggregations ─────────────────────────────────────────────────────────────
+  agg_simple  <- tryCatch(aggte(out_cs, type = "simple",   na.rm = TRUE),
+                          error = function(e) { cat("  aggte simple ERROR:",  conditionMessage(e), "\n"); NULL })
+  agg_dynamic <- tryCatch(aggte(out_cs, type = "dynamic",  na.rm = TRUE),
+                          error = function(e) { cat("  aggte dynamic ERROR:", conditionMessage(e), "\n"); NULL })
+  agg_group   <- tryCatch(aggte(out_cs, type = "group",    na.rm = TRUE),
+                          error = function(e) { cat("  aggte group ERROR:",   conditionMessage(e), "\n"); NULL })
 
   if (!is.null(agg_simple)) {
     cat("  ATT (simple):", round(agg_simple$overall.att, 4),
         " SE:", round(agg_simple$overall.se, 4), "\n")
+  } else {
+    cat("  NOTE: aggte(simple) failed — likely no valid post-treatment ATT(g,t)",
+        "(insufficient pre-treatment periods for this baseline × definition).\n")
   }
 
-  # ── Save ATT(g,t) to CSV ────────────────────────────────────────────────────
+  # ── Save ATT(g,t) CSV — g and t in wave_num ─────────────────────────────────
   attgt_df <- data.frame(
-    group  = out_cs$group,
-    time   = out_cs$t,
-    att    = out_cs$att,
-    se     = out_cs$se,
-    lb_95  = out_cs$att - 1.96 * out_cs$se,
-    ub_95  = out_cs$att + 1.96 * out_cs$se,
-    p_val  = 2 * pnorm(-abs(out_cs$att / out_cs$se))
+    group_wave  = out_cs$group,
+    group_year  = ifelse(out_cs$group > 0,
+                         wave_to_year[as.character(out_cs$group)], 0L),
+    time_wave   = out_cs$t,
+    time_year   = wave_to_year[as.character(out_cs$t)],
+    att         = out_cs$att,
+    se          = out_cs$se,
+    lb_95       = out_cs$att - 1.96 * out_cs$se,
+    ub_95       = out_cs$att + 1.96 * out_cs$se,
+    p_val       = 2 * pnorm(-abs(out_cs$att / out_cs$se))
   )
   write.csv(attgt_df,
             file.path(DIR_TAB, paste0("tab_csdid_attgt_", tag, ".csv")),
             row.names = FALSE)
   cat("  Saved: tab_csdid_attgt_", tag, ".csv (", nrow(attgt_df), " rows)\n", sep = "")
 
-  # ── Save aggregated results to CSV ──────────────────────────────────────────
+  # ── Save aggregated ATTs CSV ─────────────────────────────────────────────────
   agg_rows <- list()
 
   if (!is.null(agg_simple)) {
     agg_rows[["simple"]] <- data.frame(
-      type  = "simple",
-      e     = NA_real_,
-      att   = agg_simple$overall.att,
-      se    = agg_simple$overall.se,
+      type  = "simple",  egt_wave = NA_real_,  egt_year = NA_real_,
+      att   = agg_simple$overall.att,   se = agg_simple$overall.se,
       lb_95 = agg_simple$overall.att - 1.96 * agg_simple$overall.se,
       ub_95 = agg_simple$overall.att + 1.96 * agg_simple$overall.se
     )
   }
 
   if (!is.null(agg_dynamic)) {
+    # egt is in wave_num units; compute approx calendar year via modal cohort
+    egt_wave   <- agg_dynamic$egt
+    wave_abs   <- modal_gvar_wave + egt_wave
+    egt_year   <- ifelse(wave_abs >= 1 & wave_abs <= 8,
+                         wave_to_year[as.character(wave_abs)], NA_integer_)
     agg_rows[["dynamic"]] <- data.frame(
       type  = "dynamic",
-      e     = agg_dynamic$egt,
-      att   = agg_dynamic$att.egt,
-      se    = agg_dynamic$se.egt,
+      egt_wave = egt_wave,
+      egt_year = egt_year,
+      att   = agg_dynamic$att.egt,    se = agg_dynamic$se.egt,
       lb_95 = agg_dynamic$att.egt - 1.96 * agg_dynamic$se.egt,
       ub_95 = agg_dynamic$att.egt + 1.96 * agg_dynamic$se.egt
     )
@@ -188,9 +215,9 @@ for (tag in names(baselines)) {
   if (!is.null(agg_group)) {
     agg_rows[["group"]] <- data.frame(
       type  = "group",
-      e     = agg_group$egt,
-      att   = agg_group$att.egt,
-      se    = agg_group$se.egt,
+      egt_wave = agg_group$egt,
+      egt_year = wave_to_year[as.character(agg_group$egt)],
+      att   = agg_group$att.egt,      se = agg_group$se.egt,
       lb_95 = agg_group$att.egt - 1.96 * agg_group$se.egt,
       ub_95 = agg_group$att.egt + 1.96 * agg_group$se.egt
     )
@@ -204,35 +231,44 @@ for (tag in names(baselines)) {
     cat("  Saved: tab_csdid_agg_", tag, ".csv\n", sep = "")
   }
 
-  # ── Event-study plot (dynamic aggregation) ──────────────────────────────────
+  # ── Event study plot — x-axis in calendar year ──────────────────────────────
   if (!is.null(agg_dynamic)) {
-    dyn_df <- data.frame(
-      e     = agg_dynamic$egt,
-      att   = agg_dynamic$att.egt,
-      se    = agg_dynamic$se.egt,
-      lb_95 = agg_dynamic$att.egt - 1.96 * agg_dynamic$se.egt,
-      ub_95 = agg_dynamic$att.egt + 1.96 * agg_dynamic$se.egt
-    )
+    dyn_df <- agg_rows[["dynamic"]]
+    dyn_df <- dyn_df %>% filter(!is.na(egt_year))   # drop egt outside wave range
 
-    p_es <- ggplot(dyn_df, aes(x = e, y = att)) +
+    # Reference point: egt_wave == -1 (one wave before treatment)
+    # At egt_year this corresponds to the PODES wave before the treatment wave
+    ref_wave <- modal_gvar_wave - 1L
+    ref_year <- if (ref_wave >= 1L) wave_to_year[as.character(ref_wave)] else NA_integer_
+
+    # Year-axis breaks: only actual PODES wave years that appear in the data
+    yr_breaks <- sort(unique(dyn_df$egt_year))
+
+    p_es <- ggplot(dyn_df, aes(x = egt_year, y = att)) +
       geom_hline(yintercept = 0, color = "black", linewidth = 0.4) +
-      geom_vline(xintercept = -0.5, color = "grey60", linetype = "dashed",
-                 linewidth = 0.4) +
+      {if (!is.na(ref_year))
+        geom_vline(xintercept = ref_year + 0.5, color = "grey60",
+                   linetype = "dashed", linewidth = 0.4)} +
       geom_ribbon(aes(ymin = lb_95, ymax = ub_95), fill = "navy", alpha = 0.15) +
-      geom_line(color = "navy", linewidth = 0.8) +
+      geom_line(color  = "navy", linewidth = 0.8) +
       geom_point(color = "navy", size = 2) +
+      scale_x_continuous(breaks = yr_breaks, labels = yr_breaks) +
       labs(
-        x     = "Relative Wave to Treatment (k)",
-        y     = "ATT (Dynamic)",
+        x     = "Calendar Year (PODES Wave)",
+        y     = "ATT — Dynamic Aggregation",
         title = paste0("CS2021 Event Study — ", bline$label),
         caption = paste0(
           "Callaway & Sant'Anna (2021). Control: not-yet-treated.\n",
-          "Treatment (Def. 3): first PODES wave where L3_D_mmi6=1 (3-wave lag MMI≥VI). 95% CI.\n",
-          "Baseline: ", tag, ". Clustered SE at village level."
+          "Treatment (Def. 2): first wave where L2_D_mmi6 = 1 (2-wave lag MMI ≥ VI).\n",
+          "Time unit: PODES wave ordinal. Year mapping via modal cohort (wave ",
+          modal_gvar_wave, " = ", modal_year, "). 95% CI. Baseline: ", tag, "."
         )
       ) +
       theme_bw(base_size = 11) +
-      theme(plot.caption = element_text(size = 7, hjust = 0))
+      theme(
+        axis.text.x     = element_text(angle = 45, hjust = 1),
+        plot.caption    = element_text(size = 7, hjust = 0)
+      )
 
     ggsave(file.path(DIR_FIG, paste0("fig_csdid_es_", tag, ".pdf")),
            plot = p_es, width = 7, height = 4.5)
@@ -241,26 +277,20 @@ for (tag in names(baselines)) {
     cat("  Saved: fig_csdid_es_", tag, ".pdf/png\n", sep = "")
   }
 
-  # ── Group-level ATT plot ─────────────────────────────────────────────────────
+  # ── Group-level ATT plot (x = treatment wave year) ──────────────────────────
   if (!is.null(agg_group)) {
-    grp_df <- data.frame(
-      group = agg_group$egt,
-      att   = agg_group$att.egt,
-      se    = agg_group$se.egt,
-      lb_95 = agg_group$att.egt - 1.96 * agg_group$se.egt,
-      ub_95 = agg_group$att.egt + 1.96 * agg_group$se.egt
-    )
+    grp_df <- agg_rows[["group"]] %>% filter(!is.na(egt_year))
 
-    p_grp <- ggplot(grp_df, aes(x = factor(group), y = att)) +
+    p_grp <- ggplot(grp_df, aes(x = factor(egt_year), y = att)) +
       geom_hline(yintercept = 0, color = "black", linewidth = 0.4) +
-      geom_errorbar(aes(ymin = lb_95, ymax = ub_95), width = 0.2,
-                    color = "maroon", linewidth = 0.7) +
+      geom_errorbar(aes(ymin = lb_95, ymax = ub_95),
+                    width = 0.2, color = "maroon", linewidth = 0.7) +
       geom_point(color = "maroon", size = 2.5) +
       labs(
-        x     = "First-Treated Wave (Group)",
-        y     = "ATT (Group-Averaged)",
+        x     = "First-Treated Wave (Year)",
+        y     = "Group-Averaged ATT",
         title = paste0("CS2021 Group ATTs — ", bline$label),
-        caption = "95% CI. Callaway & Sant'Anna (2021)."
+        caption = "95% CI. Callaway & Sant'Anna (2021). Treatment: Definisi 2 (L2_D_mmi6)."
       ) +
       theme_bw(base_size = 11) +
       theme(plot.caption = element_text(size = 7, hjust = 0))
@@ -276,12 +306,12 @@ for (tag in names(baselines)) {
                          agg_dynamic = agg_dynamic, agg_group = agg_group)
 }
 
-# ── Summary comparison table across baselines ──────────────────────────────────
+# ── Summary across baselines ───────────────────────────────────────────────────
 cat("\n", strrep("=", 60), "\n")
-cat("OVERALL ATT SUMMARY (simple aggregation)\n")
+cat("OVERALL ATT SUMMARY — simple aggregation (wave_num units, Definisi 2)\n")
 cat(strrep("=", 60), "\n")
-cat(sprintf("%-10s  %8s  %8s  %8s\n", "Baseline", "ATT", "SE", "95% CI"))
-cat(strrep("-", 50), "\n")
+cat(sprintf("%-10s  %8s  %8s  %16s\n", "Baseline", "ATT", "SE", "95% CI"))
+cat(strrep("-", 55), "\n")
 
 for (tag in names(results)) {
   agg <- results[[tag]]$agg_simple
@@ -293,4 +323,4 @@ for (tag in names(results)) {
   }
 }
 
-cat("\nDone. Outputs in:\n  5. output/figures/fig_csdid_*.pdf/png\n  5. output/tables/tab_csdid_*.csv\n")
+cat("\nDone.\n  Figures: 5. output/figures/fig_csdid_*.pdf/png\n  Tables:  5. output/tables/tab_csdid_*.csv\n")
