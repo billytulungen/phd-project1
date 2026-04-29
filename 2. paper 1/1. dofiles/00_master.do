@@ -25,6 +25,7 @@ capture log close
 *   [7b]  04_mmi_merge_native.do         → podes_mmi_native_b{2005,2008,2011}.dta (native KRB+MMI)
 *   [8]   06_analysis_main.do            → tab_main.tex, tab_descriptive.tex, draft_main.docx
 *   [9]   07_analysis_staggered.do       → tab_dcdh_results.xlsx, tab_estimator_comparison.tex
+*   [9b]  01r_csdid.R (R)               → tab_csdid_attgt_{tag}.csv, fig_csdid_es_{tag}.pdf
 *   [10]  08_robustness_placebo.do       → tab_fe_robustness.tex
 *   [11]  08_robustness_honestdid.do     → fig_honestdid_*.pdf
 *   [12]  08_robustness_acled.do         → tab_acled_robustness.tex
@@ -82,6 +83,7 @@ local skip_6c = 0   // [6c]  spatial join: KRB × native village polygons
 local skip_7b = 0   // [7b]  merge native KRB + native MMI into PODES panel
 local skip_8  = 0   // [8]   main TWFE analysis (LPM)
 local skip_9  = 0   // [9]   staggered DiD — dCdH main estimator
+local skip_9b = 0   // [9b]  CS2021 via R (01r_csdid.R) — wave_num time, Def 2 treatment
 local skip_10 = 0   // [10]  robustness: TWFE variants + Province×Wave FE + event study
 local skip_11 = 0   // [11]  robustness: HonestDiD sensitivity (Rambachan & Roth 2023)
 local skip_12 = 0   // [12]  robustness: ACLED alternative conflict outcome
@@ -963,6 +965,46 @@ else {
 
 
 * ==============================================================================
+* [9b] CS2021 via R — Callaway & Sant'Anna (2021)
+*      Script : 1. dofiles/r/01r_csdid.R
+*      Treatment: Definisi 2 — first PODES wave where L2_D_mmi6 == 1
+*      Time unit: wave_num (1–8 ordinal, equal spacing across unequal calendar gaps)
+*      Event study plot: x-axis in calendar year (modal cohort mapping)
+*      Baselines: b2003 (PRIMARY), nb2005, nb2008, nb2011
+*      Requires: Rscript on PATH; R packages: haven, dplyr, tidyr, did, ggplot2
+*      Output:
+*        5. output/tables/tab_csdid_attgt_{tag}.csv   ATT(g,t) in wave_num units
+*        5. output/tables/tab_csdid_agg_{tag}.csv     simple / dynamic / group ATTs
+*        5. output/figures/fig_csdid_es_{tag}.pdf     event study (calendar-year x-axis)
+*        5. output/figures/fig_csdid_group_{tag}.pdf  group-level ATTs
+* ==============================================================================
+
+di as text _newline _dup(60) "-"
+di as text "[9b] CS2021 VIA R (Callaway & Sant'Anna 2021)"
+di as text _dup(60) "-"
+
+if `skip_9b' {
+    di as text "  SKIPPED (skip_9b=1)"
+}
+else {
+    di as text "  Running 1. dofiles/r/01r_csdid.R via Rscript ..."
+    shell Rscript "1. dofiles/r/01r_csdid.R"
+
+    * Verify primary output was created
+    capture confirm file "5. output/tables/tab_csdid_agg_b2003.csv"
+    if _rc != 0 {
+        di as error "  WARNING [9b]: tab_csdid_agg_b2003.csv not found."
+        di as error "  Check: (1) Rscript is on PATH, (2) R packages installed."
+        di as error "  To install: Rscript -e ""install.packages(c('haven','dplyr','tidyr','did','ggplot2'))"""
+    }
+    else {
+        di as text "  [9b] CS2021 output confirmed (tab_csdid_agg_b2003.csv exists)."
+        di as text "  [9b] DONE"
+    }
+}
+
+
+* ==============================================================================
 * [10] Robustness — TWFE variants, Province×Wave FE, event study specifications A and B
 *      Baselines (all run by 08_robustness_placebo.do):
 *        PRIMARY:    podes_mmi_native_b2005.dta [7b]
@@ -1270,6 +1312,8 @@ di as text "  5. output/tables/tab_acled_robustness_nb2005.tex  [12] ACLED outco
 di as text "  5. output/tables/tab_acled_robustness_nb2011.tex  [12] ACLED robustness"
 di as text ""
 di as text "Output figures (per baseline — PRIMARY = nb2005):"
+di as text "  5. output/tables/tab_csdid_agg_{tag}.csv              [9b] CS2021 simple/dynamic ATT"
+di as text "  5. output/figures/fig_csdid_es_{tag}.pdf             [9b] CS2021 event study (R)"
 di as text "  5. output/figures/fig_eventstudy_{tag}.pdf             [13] wave-based event study"
 di as text "  5. output/figures/fig_eventstudy_combined.pdf         [13] 2×2 combined"
 di as text "  5. output/figures/fig_eventstudy_year_{tag}.pdf       [14] Def2 calendar-year ES"
@@ -1296,6 +1340,7 @@ di as text "  [7]      Panel merge (2003 boundaries): PODES + MMI + PGA + KRB"
 di as text "  [7b]     Panel merge (native boundaries): PODES + native MMI + native KRB"
 di as text "  [8]      Main TWFE (LPM): all baselines; PRIMARY = native_b2005"
 di as text "  [9]      Staggered DiD: dCdH + CS2021 + TWFE; all baselines"
+di as text "  [9b]     CS2021 via R (did pkg): wave_num time, Def2 treatment; b2003+nb2005+nb2008"
 di as text "  [10]     Robustness: Province×Wave FE, alt MMI thresholds; all baselines"
 di as text "  [11]     Robustness: HonestDiD sensitivity (DeltaSD + DeltaRM); all baselines"
 di as text "  [12]     Robustness: ACLED alternative outcome; nb2005 + nb2011 + b2003"
