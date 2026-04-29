@@ -220,10 +220,10 @@ foreach tag of local b_tags {
                size(small) rows(1) region(lwidth(none))) ///
         note("95% CI. Clustered SE at village. k = -1 is reference (omitted).", size(small)) ///
         scheme(s2color) ///
-        name(g_`tag', replace) nodraw
+        name(g_`tag', replace)
 
-    graph export "5. output/figures/fig_eventstudy_`tag'.pdf", name(g_`tag') replace
-    graph export "5. output/figures/fig_eventstudy_`tag'.png", name(g_`tag') replace width(1600)
+    graph export "5. output/figures/fig_eventstudy_`tag'.pdf", replace
+    graph export "5. output/figures/fig_eventstudy_`tag'.png", replace width(1600)
     di as text "  Exported: fig_eventstudy_`tag'.pdf/png"
 }
 
