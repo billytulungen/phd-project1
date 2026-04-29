@@ -54,7 +54,7 @@ local GIS_PYTHON "/Users/billytulungen/gis-env/bin/python3"
 * ── Log ───────────────────────────────────────────────────────────────────────
 capture mkdir "2. log"
 local logts = subinstr(subinstr("$S_DATE $S_TIME", " ", "_", .), ":", "-", .)
-log using "2. log/00_master_`logts'.log", replace text
+log using "2. log/00_master_`logts'.log", replace text name(master)
 
 di as text _newline(2) _dup(70) "="
 di as text "00_master.do  START  $S_DATE  $S_TIME"
@@ -1302,4 +1302,4 @@ di as text "  [12]     Robustness: ACLED alternative outcome; nb2005 + nb2011 + 
 di as text "  [13]     Figures: wave-based event study Spec A vs Spec B; all baselines"
 di as text "  [14]     Figures: calendar-year event study (Def 2) Spec A vs Spec B"
 
-log close
+capture log close master
