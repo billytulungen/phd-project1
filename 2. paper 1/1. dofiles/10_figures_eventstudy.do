@@ -222,8 +222,8 @@ foreach tag of local b_tags {
         scheme(s2color) ///
         name(g_`tag', replace) nodraw
 
-    graph export "5. output/figures/fig_eventstudy_`tag'.pdf", replace
-    graph export "5. output/figures/fig_eventstudy_`tag'.png", replace width(1600)
+    graph export "5. output/figures/fig_eventstudy_`tag'.pdf", name(g_`tag') replace
+    graph export "5. output/figures/fig_eventstudy_`tag'.png", name(g_`tag') replace width(1600)
     di as text "  Exported: fig_eventstudy_`tag'.pdf/png"
 }
 
