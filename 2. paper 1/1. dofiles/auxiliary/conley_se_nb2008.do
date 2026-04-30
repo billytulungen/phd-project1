@@ -56,13 +56,15 @@ foreach v of local varlist {
 di _newline "=== Conley SE: cutoff = 250 km ==="
 acreg conflict_any_dm L_D_mmi6_dm L_pop_dm L_rd_asph_dm ///
     L_any_hh_elec_dm L_n_schl_prm_dm L_dist_district_cap_dm, ///
-    latitude(lat) longitude(lon) dist(250) lag(0) di "  L_D_mmi6 coef = " _b[L_D_mmi6_dm] "  SE_Conley250 = " _se[L_D_mmi6_dm]
+    latitude(lat) longitude(lon) dist(250) id(village_code) time(year_podes) lag(0)
+di "  L_D_mmi6 coef = " _b[L_D_mmi6_dm] "  SE_Conley250 = " _se[L_D_mmi6_dm]
 
 * ── Conley SE at cutoff = 500 km ─────────────────────────────────────────────
 di _newline "=== Conley SE: cutoff = 500 km ==="
 acreg conflict_any_dm L_D_mmi6_dm L_pop_dm L_rd_asph_dm ///
     L_any_hh_elec_dm L_n_schl_prm_dm L_dist_district_cap_dm, ///
-    latitude(lat) longitude(lon) dist(500) lag(0) di "  L_D_mmi6 coef = " _b[L_D_mmi6_dm] "  SE_Conley500 = " _se[L_D_mmi6_dm]
+    latitude(lat) longitude(lon) dist(500) id(village_code) time(year_podes) lag(0)
+di "  L_D_mmi6 coef = " _b[L_D_mmi6_dm] "  SE_Conley500 = " _se[L_D_mmi6_dm]
 
 * ── Summary comparison ────────────────────────────────────────────────────────
 di _newline "=== Summary: SE comparison for L_D_mmi6 ==="
