@@ -25,17 +25,14 @@ drop if missing(conflict_any) | missing(L_D_mmi6)
 
 di "N obs after drop: " _N
 
-* ── Merge coordinates ─────────────────────────────────────────────────────────
+* ── Merge coordinates (on id_parent_2003) ────────────────────────────────────
 preserve
-import delimited "3. temp/village_centroids_2008.csv", clear varnames(1) stringcols(1)
-rename id_parent_2008 id_parent_2008_str
-tostring id_parent_2008_str, gen(id_parent_2008_key) force
+import delimited "3. temp/village_centroids_2003.csv", clear varnames(1) stringcols(1)
 tempfile coords
 save `coords'
 restore
 
-gen id_parent_2008_key = id_parent_2008
-merge m:1 id_parent_2008_key using `coords', keep(1 3) nogen
+merge m:1 id_parent_2003 using `coords', keep(1 3) nogen
 
 count if missing(lon) | missing(lat)
 di "Obs missing coordinates: " r(N)
@@ -59,15 +56,13 @@ foreach v of local varlist {
 di _newline "=== Conley SE: cutoff = 250 km ==="
 acreg conflict_any_dm L_D_mmi6_dm L_pop_dm L_rd_asph_dm ///
     L_any_hh_elec_dm L_n_schl_prm_dm L_dist_district_cap_dm, ///
-    latitude(lat) longitude(lon) dist(250) lag(0) nocons
-di "  L_D_mmi6 coef = " _b[L_D_mmi6_dm] "  SE_Conley250 = " _se[L_D_mmi6_dm]
+    latitude(lat) longitude(lon) dist(250) lag(0) di "  L_D_mmi6 coef = " _b[L_D_mmi6_dm] "  SE_Conley250 = " _se[L_D_mmi6_dm]
 
 * ── Conley SE at cutoff = 500 km ─────────────────────────────────────────────
 di _newline "=== Conley SE: cutoff = 500 km ==="
 acreg conflict_any_dm L_D_mmi6_dm L_pop_dm L_rd_asph_dm ///
     L_any_hh_elec_dm L_n_schl_prm_dm L_dist_district_cap_dm, ///
-    latitude(lat) longitude(lon) dist(500) lag(0) nocons
-di "  L_D_mmi6 coef = " _b[L_D_mmi6_dm] "  SE_Conley500 = " _se[L_D_mmi6_dm]
+    latitude(lat) longitude(lon) dist(500) lag(0) di "  L_D_mmi6 coef = " _b[L_D_mmi6_dm] "  SE_Conley500 = " _se[L_D_mmi6_dm]
 
 * ── Summary comparison ────────────────────────────────────────────────────────
 di _newline "=== Summary: SE comparison for L_D_mmi6 ==="
