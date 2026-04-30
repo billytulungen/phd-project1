@@ -412,6 +412,38 @@ for (tag in names(baselines)) {
     ggsave(file.path(DIR_FIG, paste0("fig_csdid_es_", tag, ".png")),
            plot = p_es, width = 7, height = 4.5, dpi = 200)
     cat("  Saved: fig_csdid_es_", tag, ".pdf/png\n", sep = "")
+
+    # ── Event study — x-axis in wave distance (egt_wave) ──────────────────────
+    dyn_wave <- agg_rows[["dynamic"]]
+    p_es_wave <- ggplot(dyn_wave, aes(x = egt_wave, y = att)) +
+      geom_hline(yintercept = 0, color = "black", linewidth = 0.4) +
+      geom_vline(xintercept = -0.5, color = "grey60",
+                 linetype = "dashed", linewidth = 0.4) +
+      geom_ribbon(aes(ymin = lb_simult, ymax = ub_simult), fill = "navy", alpha = 0.15) +
+      geom_line(color  = "navy", linewidth = 0.8) +
+      geom_point(color = "navy", size = 2) +
+      scale_x_continuous(breaks = sort(unique(dyn_wave$egt_wave)),
+                         labels = sort(unique(dyn_wave$egt_wave))) +
+      labs(
+        x     = "Wave Distance from First Treatment (egt)",
+        y     = "ATT — Dynamic Aggregation",
+        title = paste0("CS2021 Event Study (wave units) — ", bline$label),
+        caption = paste0(
+          "Callaway & Sant'Anna (2021). Control: not-yet-treated.\n",
+          "Treatment (Def. 1): first PODES wave ≥ first calendar year with MMI ≥ VI.\n",
+          "egt = 0 is first treated wave. ", ci_label, ". Baseline: ", tag, "."
+        )
+      ) +
+      theme_bw(base_size = 11) +
+      theme(
+        axis.text.x  = element_text(angle = 0, hjust = 0.5),
+        plot.caption = element_text(size = 7, hjust = 0)
+      )
+    ggsave(file.path(DIR_FIG, paste0("fig_csdid_es_wave_", tag, ".pdf")),
+           plot = p_es_wave, width = 7, height = 4.5)
+    ggsave(file.path(DIR_FIG, paste0("fig_csdid_es_wave_", tag, ".png")),
+           plot = p_es_wave, width = 7, height = 4.5, dpi = 200)
+    cat("  Saved: fig_csdid_es_wave_", tag, ".pdf/png\n", sep = "")
   }
 
   # ── Group-level ATT plot (x = treatment wave year) ──────────────────────────
