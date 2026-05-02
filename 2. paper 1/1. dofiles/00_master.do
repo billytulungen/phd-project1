@@ -25,12 +25,10 @@ capture log close
 *   [7b]  04_mmi_merge_native.do         → podes_mmi_native_b{2005,2008,2011}.dta (native KRB+MMI)
 *   [8]   06_analysis_main.do            → tab_main.tex, tab_descriptive.tex, draft_main.docx
 *   [9]   07_analysis_staggered.do       → tab_dcdh_results.xlsx, tab_estimator_comparison.tex
-*   [9b]  01r_csdid.R (R)               → tab_csdid_attgt_{tag}.csv, fig_csdid_es_{tag}.pdf
 *   [10]  08_robustness_placebo.do       → tab_fe_robustness.tex
 *   [11]  08_robustness_honestdid.do     → fig_honestdid_*.pdf
 *   [12]  08_robustness_acled.do         → tab_acled_robustness.tex
 *   [13]  10_figures_eventstudy.do       → fig_eventstudy.pdf
-*   [14]  10b_figures_eventstudy_year.do → fig_eventstudy_year.pdf (Def 2: calendar-year)
 *
 * PRIMARY ANALYSIS DATASET (post-baseline decision 2026-04-28):
 *   podes_mmi_native_b2005.dta  — native 2005 boundaries, best balance (max|StdDiff|=0.073)
@@ -55,7 +53,7 @@ local GIS_PYTHON "/Users/billytulungen/gis-env/bin/python3"
 * ── Log ───────────────────────────────────────────────────────────────────────
 capture mkdir "2. log"
 local logts = subinstr(subinstr("$S_DATE $S_TIME", " ", "_", .), ":", "-", .)
-log using "2. log/00_master_`logts'.log", replace text name(master)
+log using "2. log/00_master_`logts'.log", replace text
 
 di as text _newline(2) _dup(70) "="
 di as text "00_master.do  START  $S_DATE  $S_TIME"
@@ -69,107 +67,29 @@ di as text _dup(70) "="
 
 local skip_0  = 1   // [0]   fetch USGS earthquake catalog
 local skip_1  = 1   // [1]   download ShakeMap rasters
-local skip_2  = 0   // [2]   build village chain crosswalk (Stata do-file)
-local skip_3  = 0   // [3]   clean and harmonize PODES waves
-local skip_4  = 0   // [4]   build 2003 village boundary file
-local skip_5  = 0   // [5]   spatial join: MMI raster × village polygons
-local skip_5b = 0   // [5b]  spatial join: PGA raster × village polygons
-local skip_6  = 0   // [6]   spatial join: KRB seismic zones × villages (Python)
-local skip_6b = 0   // [6b]  convert krb_desa_raw.csv → krb_flag_b{year}.csv (Stata)
-local skip_7  = 0   // [7]   merge MMI+PGA treatment into PODES panel; construct lags
-local skip_4b = 0   // [4b]  build native village boundary files (2005/2008/2011)
-local skip_5c = 0   // [5c]  spatial join: MMI rasters × native village polygons
-local skip_6c = 0   // [6c]  spatial join: KRB × native village polygons
-local skip_7b = 0   // [7b]  merge native KRB + native MMI into PODES panel
+local skip_2  = 1   // [2]   build village chain crosswalk (Stata do-file)
+local skip_3  = 1   // [3]   clean and harmonize PODES waves
+local skip_4  = 1   // [4]   build 2003 village boundary file
+local skip_5  = 1   // [5]   spatial join: MMI raster × village polygons
+local skip_5b = 1   // [5b]  spatial join: PGA raster × village polygons
+local skip_6  = 1   // [6]   spatial join: KRB seismic zones × villages (Python)
+local skip_6b = 1   // [6b]  convert krb_desa_raw.csv → krb_flag_b{year}.csv (Stata)
+local skip_7  = 1   // [7]   merge MMI+PGA treatment into PODES panel; construct lags
+local skip_4b = 1   // [4b]  build native village boundary files (2005/2008/2011)
+local skip_5c = 1   // [5c]  spatial join: MMI rasters × native village polygons
+local skip_6c = 1   // [6c]  spatial join: KRB × native village polygons
+local skip_7b = 1   // [7b]  merge native KRB + native MMI into PODES panel
 local skip_8  = 0   // [8]   main TWFE analysis (LPM)
-local skip_9  = 0   // [9]   staggered DiD — dCdH main estimator
-local skip_9b = 0   // [9b]  CS2021 via R (01r_csdid.R) — wave_num time, Def 2 treatment
-local skip_10 = 0   // [10]  robustness: TWFE variants + Province×Wave FE + event study
-local skip_11 = 0   // [11]  robustness: HonestDiD sensitivity (Rambachan & Roth 2023)
-local skip_12 = 0   // [12]  robustness: ACLED alternative conflict outcome
-local skip_13 = 0   // [13]  figures: 4-panel event study (wave-based k)
-local skip_14 = 0   // [14]  figures: calendar-year event study (Def 2, k_year)
+local skip_9  = 1   // [9]   staggered DiD — dCdH main estimator
+local skip_10 = 1   // [10]  robustness: TWFE variants + Province×Wave FE + event study
+local skip_11 = 1   // [11]  robustness: HonestDiD sensitivity (Rambachan & Roth 2023)
+local skip_12 = 1   // [12]  robustness: ACLED alternative conflict outcome
+local skip_13 = 1   // [13]  figures: 4-panel event study
 
 * KRB seismic hazard threshold: in_sample = 1 if kelas_num >= KRB_MIN_KELAS
 * Classification: 1 = Very Low, 2 = Low, 3 = Moderate, 4 = High (PVMBG 2010)
 * Per CLAUDE.md specification: "medium and high seismic hazard zones" = kelas_num >= 3
 local KRB_MIN_KELAS = 3
-
-
-* ==============================================================================
-* BASELINE SELECTION — choose which boundary variant to run
-*
-* Options:
-*   "full"  (DEFAULT) — run all 4 baselines:
-*               nb2005 (PRIMARY, native 2005 boundaries, max|StdDiff|=0.073)
-*               nb2008 (native 2008 boundaries, robustness)
-*               nb2011 (native 2011 boundaries, robustness)
-*               b2003  (id_parent_2003, 8 waves, historical comparison)
-*             Requires native boundary pipeline [4b]→[7b] to have been run.
-*
-*   "b2003" — run id_parent_2003 baseline ONLY (podes_mmi_b2003.dta).
-*             Uses the full 8-wave panel without native boundary files.
-*             Skips native pipeline steps [4b], [5c], [6c], [7b] automatically.
-*             Use this for: (a) quick validation before native pipeline is ready;
-*                           (b) replication on datasets without 2011 BPS shapefile.
-*
-* All analysis do-files ([8]–[14]) read $B_TAGS_ACTIVE and override their
-* internal b_tags list — no manual edits to individual do-files needed.
-* ==============================================================================
-
-* Allow override from a wrapper do-file (e.g. 00_master_b2003.do)
-if "$BASELINE_MODE_OVERRIDE" != "" local baseline_mode "$BASELINE_MODE_OVERRIDE"
-else local baseline_mode "full"   // ← default; or set BASELINE_MODE_OVERRIDE before calling
-
-if "`baseline_mode'" == "b2003" {
-    global B_TAGS_ACTIVE "b2003"
-    di as text _newline "*** BASELINE MODE: b2003 only ***"
-    di as text "    Dataset: podes_mmi_b2003.dta (id_parent_2003, 8 waves)"
-    di as text "    Native pipeline [4b][5c][6c][7b] auto-skipped."
-    * Auto-skip native boundary pipeline — not needed for b2003 only
-    local skip_4b = 1
-    local skip_5c = 1
-    local skip_6c = 1
-    local skip_7b = 1
-    * Primary check file for hard-stop guards in steps [8]–[14]
-    local primary_dta "4. cleandata/podes_mmi_b2003.dta"
-    local primary_step "[7]"
-}
-else {
-    global B_TAGS_ACTIVE "nb2005 nb2008 nb2011 b2003"
-    di as text _newline "*** BASELINE MODE: full ***"
-    di as text "    PRIMARY: nb2005 (native 2005 boundaries)"
-    di as text "    Robustness: nb2008, nb2011, b2003"
-    local primary_dta "4. cleandata/podes_mmi_native_b2005.dta"
-    local primary_step "[7b]"
-}
-
-
-* ==============================================================================
-* SKIP_PIPELINE override — set by 00_master_b2003.do when PIPELINE_DONE=1
-*
-* When active, all data-build steps [2]–[7b] are forced to skip.
-* The wrapper already confirmed that the required output files exist.
-* Analysis steps [8]–[14] run normally.
-* ==============================================================================
-
-if "$SKIP_PIPELINE" == "1" {
-    local skip_2  = 1
-    local skip_3  = 1
-    local skip_4  = 1
-    local skip_4b = 1
-    local skip_5  = 1
-    local skip_5b = 1
-    local skip_5c = 1
-    local skip_6  = 1
-    local skip_6b = 1
-    local skip_6c = 1
-    local skip_7  = 1
-    local skip_7b = 1
-    di as text _newline "*** DATA PIPELINE SKIPPED (SKIP_PIPELINE=1) ***"
-    di as text "    Assumes all cleandata/ files already exist."
-    di as text "    Analysis steps [8]–[14] will run normally."
-}
 
 
 * ==============================================================================
@@ -873,30 +793,28 @@ di as text "[8] MAIN ANALYSIS — TWFE LPM  (all baselines)"
 di as text _dup(70) "-"
 
 * Primary dataset (hard stop)
-capture confirm file "`primary_dta'"
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
-    di as error "ERROR [8]: `primary_dta' not found. Run step `primary_step' first."
+    di as error "ERROR [8]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
 }
 
 * Robustness datasets (warn only — step still runs with primary if absent)
-if "`baseline_mode'" != "b2003" {
-    foreach dep8 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
-                    "podes_mmi_b2003.dta" {
-        capture confirm file "4. cleandata/`dep8'"
-        if _rc != 0 di as text "  WARNING [8]: 4. cleandata/`dep8' not found — robustness spec skipped."
-    }
+foreach dep8 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep8'"
+    if _rc != 0 di as text "  WARNING [8]: 4. cleandata/`dep8' not found — robustness spec skipped."
 }
 
 * Verify sample restriction is non-empty (primary dataset)
-use "`primary_dta'", clear
+use "4. cleandata/podes_mmi_native_b2005.dta", clear
 quietly count if in_sample == 1
 if r(N) == 0 {
-    di as text "  *** WARNING [8]: in_sample == 0 for all obs in PRIMARY dataset. ***"
-    di as text "  Complete KRB + panel merge steps before interpreting regression output."
+    di as text "  *** WARNING [8]: in_sample == 0 for all obs in native_b2005. ***"
+    di as text "  Complete steps [6c] and [7b] before interpreting regression output."
 }
 else {
-    di as text "  in_sample == 1 (PRIMARY = `primary_dta'): " r(N) " obs — OK"
+    di as text "  in_sample == 1 (native_b2005, PRIMARY): " r(N) " obs — OK"
 }
 
 if `skip_8' {
@@ -938,19 +856,17 @@ di as text "[9] STAGGERED DiD — dCdH MAIN ESTIMATOR  (all baselines)"
 di as text _dup(70) "-"
 
 * Primary dataset (hard stop)
-capture confirm file "`primary_dta'"
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
-    di as error "ERROR [9]: `primary_dta' not found. Run step `primary_step' first."
+    di as error "ERROR [9]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
 }
 
 * Robustness datasets (warn only)
-if "`baseline_mode'" != "b2003" {
-    foreach dep9 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
-                    "podes_mmi_b2003.dta" {
-        capture confirm file "4. cleandata/`dep9'"
-        if _rc != 0 di as text "  WARNING [9]: 4. cleandata/`dep9' not found — robustness spec skipped."
-    }
+foreach dep9 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep9'"
+    if _rc != 0 di as text "  WARNING [9]: 4. cleandata/`dep9' not found — robustness spec skipped."
 }
 
 if `skip_9' {
@@ -961,46 +877,6 @@ else {
     clear
     do "1. dofiles/07_analysis_staggered.do"
     di as text "  [9] DONE"
-}
-
-
-* ==============================================================================
-* [9b] CS2021 via R — Callaway & Sant'Anna (2021)
-*      Script : 1. dofiles/r/01r_csdid.R
-*      Treatment: Definisi 2 — first PODES wave where L2_D_mmi6 == 1
-*      Time unit: wave_num (1–8 ordinal, equal spacing across unequal calendar gaps)
-*      Event study plot: x-axis in calendar year (modal cohort mapping)
-*      Baselines: b2003 (PRIMARY), nb2005, nb2008, nb2011
-*      Requires: Rscript on PATH; R packages: haven, dplyr, tidyr, did, ggplot2
-*      Output:
-*        5. output/tables/tab_csdid_attgt_{tag}.csv   ATT(g,t) in wave_num units
-*        5. output/tables/tab_csdid_agg_{tag}.csv     simple / dynamic / group ATTs
-*        5. output/figures/fig_csdid_es_{tag}.pdf     event study (calendar-year x-axis)
-*        5. output/figures/fig_csdid_group_{tag}.pdf  group-level ATTs
-* ==============================================================================
-
-di as text _newline _dup(60) "-"
-di as text "[9b] CS2021 VIA R (Callaway & Sant'Anna 2021)"
-di as text _dup(60) "-"
-
-if `skip_9b' {
-    di as text "  SKIPPED (skip_9b=1)"
-}
-else {
-    di as text "  Running 1. dofiles/r/01r_csdid.R via Rscript ..."
-    shell Rscript "1. dofiles/r/01r_csdid.R"
-
-    * Verify primary output was created
-    capture confirm file "5. output/tables/tab_csdid_agg_b2003.csv"
-    if _rc != 0 {
-        di as error "  WARNING [9b]: tab_csdid_agg_b2003.csv not found."
-        di as error "  Check: (1) Rscript is on PATH, (2) R packages installed."
-        di as error "  To install: Rscript -e ""install.packages(c('haven','dplyr','tidyr','did','ggplot2'))"""
-    }
-    else {
-        di as text "  [9b] CS2021 output confirmed (tab_csdid_agg_b2003.csv exists)."
-        di as text "  [9b] DONE"
-    }
 }
 
 
@@ -1032,19 +908,17 @@ di as text "[10] ROBUSTNESS — TWFE VARIANTS + PROVINCE×WAVE FE  (all baseline
 di as text _dup(70) "-"
 
 * Primary dataset (hard stop)
-capture confirm file "`primary_dta'"
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
-    di as error "ERROR [10]: `primary_dta' not found. Run step `primary_step' first."
+    di as error "ERROR [10]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
 }
 
 * Robustness datasets (warn only)
-if "`baseline_mode'" != "b2003" {
-    foreach dep10 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
-                     "podes_mmi_b2003.dta" {
-        capture confirm file "4. cleandata/`dep10'"
-        if _rc != 0 di as text "  WARNING [10]: 4. cleandata/`dep10' not found — robustness spec skipped."
-    }
+foreach dep10 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                 "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep10'"
+    if _rc != 0 di as text "  WARNING [10]: 4. cleandata/`dep10' not found — robustness spec skipped."
 }
 
 if `skip_10' {
@@ -1068,13 +942,16 @@ else {
 *      Note: Re-runs event-study regression independently (no dependency on step [9] output)
 *
 *      Output (per baseline × method):
-*        5. output/figures/fig_honestdid_sd_{tag}.{pdf,png}   ← DeltaSD (8 files)
-*        5. output/figures/fig_honestdid_rm_{tag}.{pdf,png}   ← DeltaRM (8 files)
-*        tag ∈ {nb2005 ← PRIMARY, nb2008, nb2011, b2003}
+*        5. output/figures/fig_honestdid_sd_nb2005.{pdf,png}   ← PRIMARY (DeltaSD)
+*        5. output/figures/fig_honestdid_nb2005_DeltaRM.{pdf,png}
+*        5. output/figures/fig_honestdid_nb2008_{method}.{pdf,png}
+*        5. output/figures/fig_honestdid_nb2011_{method}.{pdf,png}
+*        5. output/figures/fig_honestdid_b2003_{method}.{pdf,png}
 *        2. log/08_robustness_honestdid.log
 *
 *      Methods: DeltaSD (Fixed-Length CI) and DeltaRM (C-LF) — 8 figures total
 *      NOTE: Re-runs event-study regression for all baselines (~20–40 min).
+*            Significant p_jointplacebo from step [9] motivates this step.
 * ==============================================================================
 
 di as text _newline(2) _dup(70) "-"
@@ -1082,19 +959,17 @@ di as text "[11] ROBUSTNESS — HonestDiD SENSITIVITY (Rambachan & Roth 2023)  (
 di as text _dup(70) "-"
 
 * Primary dataset (hard stop)
-capture confirm file "`primary_dta'"
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
-    di as error "ERROR [11]: `primary_dta' not found. Run step `primary_step' first."
+    di as error "ERROR [11]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
 }
 
 * Robustness datasets (warn only)
-if "`baseline_mode'" != "b2003" {
-    foreach dep11 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
-                     "podes_mmi_b2003.dta" {
-        capture confirm file "4. cleandata/`dep11'"
-        if _rc != 0 di as text "  WARNING [11]: 4. cleandata/`dep11' not found — robustness spec skipped."
-    }
+foreach dep11 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                 "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep11'"
+    if _rc != 0 di as text "  WARNING [11]: 4. cleandata/`dep11' not found — robustness spec skipped."
 }
 
 if `skip_11' {
@@ -1142,17 +1017,15 @@ if _rc != 0 {
 
 if !`skip_12' {
     * Primary dataset (hard stop if ACLED is present)
-    capture confirm file "`primary_dta'"
+    capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
     if _rc != 0 {
-        di as error "ERROR [12]: `primary_dta' not found. Run step `primary_step' first."
+        di as error "ERROR [12]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
         exit 1
     }
     * Robustness datasets (warn only)
-    if "`baseline_mode'" != "b2003" {
-        foreach dep12 in "podes_mmi_native_b2011.dta" "podes_mmi_b2003.dta" {
-            capture confirm file "4. cleandata/`dep12'"
-            if _rc != 0 di as text "  WARNING [12]: 4. cleandata/`dep12' not found — robustness spec skipped."
-        }
+    foreach dep12 in "podes_mmi_native_b2011.dta" "podes_mmi_b2003.dta" {
+        capture confirm file "4. cleandata/`dep12'"
+        if _rc != 0 di as text "  WARNING [12]: 4. cleandata/`dep12' not found — robustness spec skipped."
     }
 }
 
@@ -1175,10 +1048,13 @@ else {
 *                    podes_mmi_native_b2011.dta [7b]
 *                    podes_mmi_b2003.dta        [7]   (8-wave reference)
 *
-*      Output:
-*        5. output/figures/fig_eventstudy_{tag}.{pdf,png}   ← per baseline (4 files each)
-*        5. output/figures/fig_eventstudy_combined.{pdf,png} ← 2×2 combined (PRIMARY highlighted)
-*        tag ∈ {nb2005 ← PRIMARY, nb2008, nb2011, b2003}
+*      Output (per baseline):
+*        5. output/figures/fig_eventstudy_nb2005.pdf   ← PRIMARY (combined 2×2 panel)
+*        5. output/figures/fig_eventstudy_nb2008.pdf
+*        5. output/figures/fig_eventstudy_nb2011.pdf
+*        5. output/figures/fig_eventstudy_b2003.pdf
+*        5. output/figures/fig_eventstudy_nb2005_specA.pdf   (individual specs)
+*        5. output/figures/fig_eventstudy_nb2005_specB.pdf
 *        2. log/10_figures_eventstudy.log
 *
 *      Spec A: village FE + wave FE (baseline TWFE)
@@ -1191,19 +1067,17 @@ di as text "[13] FIGURES — EVENT STUDY  (all baselines)"
 di as text _dup(70) "-"
 
 * Primary dataset (hard stop)
-capture confirm file "`primary_dta'"
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 if _rc != 0 {
-    di as error "ERROR [13]: `primary_dta' not found. Run step `primary_step' first."
+    di as error "ERROR [13]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
     exit 1
 }
 
 * Robustness datasets (warn only)
-if "`baseline_mode'" != "b2003" {
-    foreach dep13 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
-                     "podes_mmi_b2003.dta" {
-        capture confirm file "4. cleandata/`dep13'"
-        if _rc != 0 di as text "  WARNING [13]: 4. cleandata/`dep13' not found — this baseline skipped."
-    }
+foreach dep13 in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                 "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep13'"
+    if _rc != 0 di as text "  WARNING [13]: 4. cleandata/`dep13' not found — this baseline skipped."
 }
 
 if `skip_13' {
@@ -1214,52 +1088,6 @@ else {
     clear
     do "1. dofiles/10_figures_eventstudy.do"
     di as text "  [13] DONE"
-}
-
-
-* ==============================================================================
-* [14] Figures — calendar-year event study (Definition 2)
-*      Treatment: gvar_year = first calendar year with D_mmi6==1 (annual MMI panel)
-*      k_year = field_year − gvar_year; bins: ≤-6 ... ≥+5 (12 points)
-*      Requires: _mmi_annual_temp.dta [7] + podes_mmi_{baselines}.dta [7/7b]
-*
-*      Output:
-*        5. output/figures/fig_eventstudy_year_{tag}.{pdf,png}  (per baseline)
-*        5. output/figures/fig_eventstudy_year_combined.{pdf,png}
-*        2. log/10b_figures_eventstudy_year.log
-*
-*      Motivation: standard event study (step [13]) uses relative wave-number k.
-*      Def 2 uses calendar-year distance — finer pre-trend resolution,
-*      same time scale as ACLED panel.
-* ==============================================================================
-
-di as text _newline(2) _dup(70) "-"
-di as text "[14] FIGURES — CALENDAR-YEAR EVENT STUDY  (Def 2, all baselines)"
-di as text _dup(70) "-"
-
-* Requires annual MMI temp file (created in step [7])
-capture confirm file "3. temp/_mmi_annual_temp.dta"
-if _rc != 0 {
-    di as text "  WARNING [14]: 3. temp/_mmi_annual_temp.dta not found."
-    di as text "  Run step [7] (04_mmi_merge.do) before step [14]."
-    local skip_14 = 1
-}
-
-if `skip_14' {
-    di as text "  SKIPPED (skip_14=1)"
-}
-else {
-    * Primary dataset (hard stop)
-    capture confirm file "`primary_dta'"
-    if _rc != 0 {
-        di as error "ERROR [14]: `primary_dta' not found. Run step `primary_step' first."
-        exit 1
-    }
-
-    di as text "  Running 10b_figures_eventstudy_year.do (all baselines) ..."
-    clear
-    do "1. dofiles/10b_figures_eventstudy_year.do"
-    di as text "  [14] DONE"
 }
 
 
@@ -1299,28 +1127,22 @@ di as text "  5. output/tables/tab_main_nb2005.tex           [8]  TWFE main resu
 di as text "  5. output/tables/tab_main_nb2008.tex           [8]  robustness baseline"
 di as text "  5. output/tables/tab_main_nb2011.tex           [8]  robustness baseline"
 di as text "  5. output/tables/tab_main_b2003.tex            [8]  id_parent_2003 comparison"
-di as text "  5. output/tables/tab_main_expdef_{tag}.tex     [8]  Def0/Def1/Def3 comparison"
 di as text "  5. output/tables/tab_descriptive_nb2005.tex    [8]  descriptive statistics"
 di as text "  5. output/tables/tab_dcdh_nb2005.xlsx          [9]  dCdH estimator (PRIMARY)"
 di as text "  5. output/tables/tab_dcdh_nb{2008,2011}.xlsx   [9]  dCdH robustness"
 di as text "  5. output/tables/tab_dcdh_b2003.xlsx           [9]  dCdH 8-wave comparison"
 di as text "  5. output/tables/tab_estimator_comparison.tex  [9]  TWFE / CS2021 / dCdH"
-di as text "  5. output/tables/tab_fe_robustness_nb2005.tex          [10]  Province×Wave FE (PRIMARY)"
-di as text "  5. output/tables/tab_fe_robustness_nb{2008,2011}.tex     [10]  robustness"
-di as text "  5. output/tables/tab_fe_robustness_b2003.tex             [10]  id_parent_2003"
+di as text "  5. output/tables/tab_fe_robustness_nb2005.tex [10]  Province×Wave FE (PRIMARY)"
+di as text "  5. output/tables/tab_fe_robustness_nb{2008,2011,b2003}.tex  [10] robustness"
 di as text "  5. output/tables/tab_acled_robustness_nb2005.tex  [12] ACLED outcome (PRIMARY)"
 di as text "  5. output/tables/tab_acled_robustness_nb2011.tex  [12] ACLED robustness"
 di as text ""
 di as text "Output figures (per baseline — PRIMARY = nb2005):"
-di as text "  5. output/tables/tab_csdid_agg_{tag}.csv              [9b] CS2021 simple/dynamic ATT"
-di as text "  5. output/figures/fig_csdid_es_{tag}.pdf             [9b] CS2021 event study (R)"
-di as text "  5. output/figures/fig_eventstudy_{tag}.pdf             [13] wave-based event study"
-di as text "  5. output/figures/fig_eventstudy_combined.pdf         [13] 2×2 combined"
-di as text "  5. output/figures/fig_eventstudy_year_{tag}.pdf       [14] Def2 calendar-year ES"
-di as text "  5. output/figures/fig_eventstudy_year_combined.pdf    [14] 2×2 combined"
-di as text "  5. output/figures/fig_honestdid_sd_{tag}.pdf          [11] DeltaSD sensitivity"
-di as text "  5. output/figures/fig_honestdid_rm_{tag}.pdf          [11] DeltaRM sensitivity"
-di as text "  tag ∈ {nb2005 (PRIMARY), nb2008, nb2011, b2003}"
+di as text "  5. output/figures/fig_eventstudy_nb2005.pdf   [13] event study (PRIMARY)"
+di as text "  5. output/figures/fig_eventstudy_nb{2008,2011,b2003}.pdf  [13] robustness"
+di as text "  5. output/figures/fig_honestdid_nb2005_DeltaSD.pdf  [11] HonestDiD (PRIMARY)"
+di as text "  5. output/figures/fig_honestdid_nb2005_DeltaRM.pdf  [11]"
+di as text "  5. output/figures/fig_honestdid_nb{2008,2011}_{method}.pdf  [11] robustness"
 di as text ""
 di as text "Advisor draft:"
 di as text "  5. output/drafts/draft_main.docx"
@@ -1340,11 +1162,9 @@ di as text "  [7]      Panel merge (2003 boundaries): PODES + MMI + PGA + KRB"
 di as text "  [7b]     Panel merge (native boundaries): PODES + native MMI + native KRB"
 di as text "  [8]      Main TWFE (LPM): all baselines; PRIMARY = native_b2005"
 di as text "  [9]      Staggered DiD: dCdH + CS2021 + TWFE; all baselines"
-di as text "  [9b]     CS2021 via R (did pkg): wave_num time, Def2 treatment; b2003+nb2005+nb2008"
 di as text "  [10]     Robustness: Province×Wave FE, alt MMI thresholds; all baselines"
 di as text "  [11]     Robustness: HonestDiD sensitivity (DeltaSD + DeltaRM); all baselines"
 di as text "  [12]     Robustness: ACLED alternative outcome; nb2005 + nb2011 + b2003"
-di as text "  [13]     Figures: wave-based event study Spec A vs Spec B; all baselines"
-di as text "  [14]     Figures: calendar-year event study (Def 2) Spec A vs Spec B"
+di as text "  [13]     Figures: event study Spec A vs Spec B; all baselines"
 
-capture log close master
+log close
