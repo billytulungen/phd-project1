@@ -9,7 +9,7 @@ Pipeline:
        Primary  -> zonal statistics on mmi_mean.flt (raster, ~1km pixel)
        Fallback -> spatial join on mi.shp (polygon) if raster unavailable
   3. Aggregate per CLAUDE.md:
-       Step 1: MEAN MMI per village per event (done via zonal stats)
+       Step 1: MEAN MMI per village per event (area-weighted zonal statistics on raster pixels)
        Step 2: MAX across events within each calendar year (done here)
   4. Save:
     - Event-level dataset (one row per village × event; raster prioritised)
@@ -372,13 +372,7 @@ if peta.crs is None:
 else:
     peta = cast(gpd.GeoDataFrame, cast(Any, peta).to_crs("EPSG:4326"))
 
-# Pre-compute centroids once — reused for every raster event (fast path)
-peta_centroids = cast(Any, peta.copy())
-peta_centroids["geometry"] = cast(Any, peta.geometry).centroid
-centroid_coords: list[tuple[float, float]] = [
-    (float(geom.x), float(geom.y)) for geom in cast(Any, peta_centroids.geometry)
-]
-log.info(f"Centroids precomputed for {len(centroid_coords):,} villages (fast raster sampling enabled)")
+log.info(f"Using zonal statistics (area-weighted mean) for {len(peta):,} villages")
 
 # ── LOAD EARTHQUAKE METADATA ──────────────────────────────────────────────────
 eq_df = pd.read_csv(EQ_CSV, dtype={"id": str})
@@ -445,7 +439,7 @@ for year, w_start, w_end in WINDOWS:
         res_shp:    Optional[pd.DataFrame] = None
 
         if raster_path.exists():
-            res_raster = join_raster(raster_path, peta, centroid_coords)
+            res_raster = join_raster(raster_path, peta)
 
         # Only run shp join if raster failed (skip validation path to keep runtime fast)
         if res_raster is None and shp_path.exists():

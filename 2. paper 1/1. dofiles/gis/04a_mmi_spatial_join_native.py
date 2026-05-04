@@ -16,15 +16,12 @@ Output (intermediate — aggregated to id_parent_2003 in Stata):
   Columns: id_parent_YYYY, year, mmi_mean, D_mmi5, D_mmi6, D_mmi7, n_events_with_mmi
 
 Aggregation rule (same as 04a_mmi_spatial_join.py):
-  Step 1: MEAN MMI per village per event (centroid sampling of raster)
+  Step 1: MEAN MMI per village per event (area-weighted zonal statistics on raster pixels)
   Step 2: MAX across events within each calendar year → mmi_mean
   D_mmi6 = 1 if mmi_mean >= 6.0
 
-Method: centroid-based raster sampling (fast path, same as original script).
-  Native villages are smaller than 2003 dissolves, so centroid is a good
-  representative point (less spatial heterogeneity within polygon).
-  Fallback to ShapeMap polygon join not implemented here (negligible gain
-  for native boundaries given ShakeMap ~1km resolution).
+Method: zonal statistics (area-weighted pixel mean via rasterstats).
+  Each village gets the mean MMI across all raster pixels intersecting its polygon.
 
 Log: 2. log/mmi_spatial_join_native.log
 """
@@ -42,6 +39,7 @@ import rasterio
 import geopandas as gpd
 import pandas as pd
 import numpy as np
+from rasterstats import zonal_stats
 
 warnings.filterwarnings("ignore")
 
@@ -112,26 +110,33 @@ def find_event_folder(event_id: str, event_year: int) -> Optional[Path]:
     return None
 
 
-def sample_raster_at_centroids(
+def sample_raster_zonal_stats(
     raster_path: Path,
     key_col: str,
     key_vals: list[str],
-    coords: list[tuple[float, float]],
+    peta: gpd.GeoDataFrame,
 ) -> Optional[pd.DataFrame]:
     """
-    Point-sample a ShakeMap raster at village centroids.
+    Area-weighted mean MMI across raster pixels intersecting each village polygon.
     Returns DataFrame(key_col, mmi_mean_event) or None if no valid hits.
     """
     with rasterio.open(str(raster_path)) as src_raw:
         src = cast(Any, src_raw)
         nodata = float(src.nodata) if src.nodata is not None else 999.0
-        sampled = list(src.sample(coords))
+
+    stats = cast(list[dict[str, Any]], zonal_stats(
+        cast(Any, peta),
+        str(raster_path),
+        stats=["mean", "count"],
+        nodata=nodata
+    ))
 
     rows = []
-    for vid, vals in zip(key_vals, sampled):
-        v = float(vals[0])
-        if v != nodata and not np.isnan(v) and v > 0:
-            rows.append({key_col: vid, "mmi_mean_event": v})
+    for vid, s in zip(key_vals, stats):
+        val_mean  = s.get("mean")
+        val_count = s.get("count")
+        if val_mean is not None and val_count is not None and int(val_count) > 0:
+            rows.append({key_col: vid, "mmi_mean_event": float(val_mean)})
     return pd.DataFrame(rows) if rows else None
 
 
@@ -212,7 +217,7 @@ for spec in NATIVE_SPECS:
 
     log.info(f"  Villages loaded: {len(peta):,}")
 
-    # Filter out empty/None/invalid geometries before centroid computation
+    # Filter out empty/None/invalid geometries
     valid_mask = (
         peta.geometry.notna() &
         ~peta.geometry.is_empty &
@@ -223,18 +228,8 @@ for spec in NATIVE_SPECS:
         log.warning(f"  {n_invalid:,} villages with empty/invalid geometry skipped")
         peta = cast(gpd.GeoDataFrame, peta[valid_mask].copy())
 
-    # Pre-compute centroids once for all earthquake events
-    centroid_geoms = peta.geometry.centroid
-    # Guard against any residual empty centroids after geometry filtering
-    valid_cent = cast(Any, centroid_geoms).notna() & ~cast(Any, centroid_geoms).is_empty
-    peta = cast(gpd.GeoDataFrame, peta[valid_cent].copy())
-    centroid_geoms = peta.geometry.centroid
-
     key_vals: list[str] = list(peta[key].astype(str))
-    coords: list[tuple[float, float]] = [
-        (float(g.x), float(g.y)) for g in cast(Any, centroid_geoms)
-    ]
-    log.info(f"  Centroids precomputed for {len(coords):,} villages")
+    log.info(f"  Using zonal statistics (area-weighted mean) for {len(peta):,} villages")
 
     # ── Loop over annual windows ───────────────────────────────────────────────
     all_event_rows: list[pd.DataFrame] = []
@@ -266,7 +261,7 @@ for spec in NATIVE_SPECS:
                 n_skip += 1
                 continue
 
-            res = sample_raster_at_centroids(raster_path, key, key_vals, coords)
+            res = sample_raster_zonal_stats(raster_path, key, key_vals, peta)
             if res is None or res.empty:
                 n_skip += 1
                 continue
