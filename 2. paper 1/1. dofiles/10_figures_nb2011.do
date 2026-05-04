@@ -1,0 +1,20 @@
+version 19
+unicode encoding set "utf-8"
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/10_figures_nb2011.log", replace text
+
+di _dup(70) "="
+di "10_figures_nb2011.do  START  $S_DATE  $S_TIME"
+di "Event study figures — nb2011 baseline"
+di _dup(70) "="
+
+global B_TAGS_ACTIVE "nb2011"
+do "1. dofiles/10_figures_eventstudy.do"
+global B_TAGS_ACTIVE ""
+
+di ""
+di "10_figures_nb2011.do  DONE  $S_TIME"
+
+log close
