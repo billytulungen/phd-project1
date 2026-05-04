@@ -39,7 +39,7 @@ capture log close
 *   do "1. dofiles/00_master_nb2008.do"
 *
 *   To skip steps whose outputs already exist: set skip_N = 1 in SKIP FLAGS.
-*   To re-run analysis only (data pipeline complete): set skip_0–skip_7 = 1.
+*   To re-run analysis only (data pipeline complete): set skip_2–skip_7 = 1.
 * ==============================================================================
 
 * ── Root directory ────────────────────────────────────────────────────────────
