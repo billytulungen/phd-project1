@@ -10,8 +10,8 @@ capture log close
 *           Identical to 00_master.do but restricts analysis to b2003.
 *
 * Pipeline order:
-*   [0]   fetch_usgs_catalog.py          → usgs_earthquakes_indonesia.csv
-*   [1]   download_shakemap.py           → mmi_mean.flt + pga_mean.flt per event
+* NOTE: Steps [0] (fetch USGS catalog) and [1] (download ShakeMap rasters) are
+*       shared across all baselines — run them once from 00_master.do only.
 *   [2]   build_chain_crosswalk.do       → chain_crosswalk_to_2003.csv  (Stata)
 *   [3]   clean_podes_0024.do            → podes_panel_harmonized.dta
 *   [4]   build_peta_2003.py             → peta_desa_2003.gpkg
