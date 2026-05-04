@@ -27,6 +27,10 @@
 
 version 19
 set more off
+* Optional arg: baseline_tag (b2003 / nb2005 / nb2008 / nb2011)
+* If supplied, saves an additional filtered CSV: chain_crosswalk_{tag}.csv
+* b2003 = all 8 waves; nb2005 = waves 2005+; nb2008 = 2008+; nb2011 = 2011+
+args baseline_tag
 * Log ditangani oleh batch mode (-b) -- tidak perlu log using internal
 * Output akan masuk ke run_crosswalk.log (atau log yang ditentukan caller)
 
@@ -987,6 +991,25 @@ export delimited "3. temp/chain_crosswalk_to_2003.csv", replace
 di ""
 di "Crosswalk saved: 3. temp/chain_crosswalk_to_2003.csv"
 di "Baris total: " _N
+
+* ── Per-baseline filtered export (when called with a baseline_tag arg) ────────
+if "`baseline_tag'" != "" {
+    if "`baseline_tag'" == "b2003" {
+        * b2003 = full crosswalk; just copy with per-baseline name
+        export delimited "3. temp/chain_crosswalk_b2003.csv", replace
+        qui count
+        di "  chain_crosswalk_b2003.csv: " r(N) " entries (all waves)"
+    }
+    else {
+        local min_wave = cond("`baseline_tag'" == "nb2005", 2005, ///
+                         cond("`baseline_tag'" == "nb2008", 2008, 2011))
+        keep if year_podes >= `min_wave'
+        sort year_podes wave_id
+        export delimited "3. temp/chain_crosswalk_`baseline_tag'.csv", replace
+        qui count
+        di "  chain_crosswalk_`baseline_tag'.csv: " r(N) " entries (waves >= `min_wave')"
+    }
+}
 
 di ""
 di "================================================================"

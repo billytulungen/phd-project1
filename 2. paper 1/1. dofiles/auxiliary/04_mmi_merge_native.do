@@ -42,6 +42,12 @@ clear all
 set more off
 capture log close
 cd "/Users/billytulungen/PhD Project/2. paper 1"
+
+* Optional arg: req_baseline (nb2005 / nb2008 / nb2011)
+* If supplied, process only that single baseline.
+* Omit for full run (all 3 native baselines, backward-compatible).
+args req_baseline
+
 log using "2. log/04_mmi_merge_native.log", replace text
 
 di _dup(70) "="
@@ -50,9 +56,18 @@ di "Native KRB + MMI for baselines b2005, b2008, b2011"
 di _dup(70) "="
 
 * ── Baseline specs ─────────────────────────────────────────────────────────────
-local bases  "b2005 b2008 b2011"
-local yrs    "2005  2008  2011"
-local keys   "id_parent_2005 id_parent_2008 id_parent_2011"
+if "`req_baseline'" != "" {
+    local _req_yr = subinstr("`req_baseline'", "nb", "", 1)
+    local bases  "b`_req_yr'"
+    local yrs    "`_req_yr'"
+    local keys   "id_parent_`_req_yr'"
+    di "  Restricted to: `req_baseline' (year=`_req_yr')"
+}
+else {
+    local bases  "b2005 b2008 b2011"
+    local yrs    "2005  2008  2011"
+    local keys   "id_parent_2005 id_parent_2008 id_parent_2011"
+}
 
 * ── Verify inputs exist ────────────────────────────────────────────────────────
 foreach bdta in b2005 b2008 b2011 {

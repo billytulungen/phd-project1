@@ -43,6 +43,20 @@ log using "2. log/04_mmi_merge.log", replace text
 *                          Sample restricted to KRB Medium + High seismic hazard zones
 * ==============================================================================
 
+* Optional arg: req_baseline (b2003 / b2005 / b2008 / b2011 / nb2005 etc.)
+* If supplied, restricts the main loop to that single baseline.
+* "nb2005" maps to base_year 2005, "b2003" to 2003, etc.
+* Omit for full run (all 4 baselines, backward-compatible).
+args req_baseline
+if "`req_baseline'" != "" {
+    local _req_yr = subinstr(subinstr("`req_baseline'", "nb", "", 1), "b", "", 1)
+    local _baselines "`_req_yr'"
+    di as text "  [04_mmi_merge] Restricted to baseline `req_baseline' (year=`_req_yr')"
+}
+else {
+    local _baselines "2003 2005 2008 2011"
+}
+
 di as text _newline(2) _dup(60) "="
 di as text "04_mmi_merge.do  START  $S_DATE  $S_TIME"
 di as text _dup(60) "="
@@ -192,7 +206,7 @@ local WINDOW_MAX = 2024
 
 di as text _dup(60) "="
 
-foreach base_year in 2003 2005 2008 2011 {
+foreach base_year in `_baselines' {
 
     di as text _newline(2) _dup(60) "="
     di as text "BASELINE `base_year'"
@@ -653,7 +667,7 @@ di as text _newline(2) _dup(60) "="
 di as text "PART C: Quality Check Summary"
 di as text _dup(60) "="
 
-foreach base_year in 2003 2005 2008 2011 {
+foreach base_year in `_baselines' {
 
     local fname "4. cleandata/podes_mmi_b`base_year'.dta"
     capture confirm file "`fname'"

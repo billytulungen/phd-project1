@@ -20,6 +20,7 @@ Notes:
 """
 
 import logging
+import sys
 import time
 import warnings
 from pathlib import Path
@@ -38,11 +39,22 @@ ROOT_KRB = Path("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/kawa
 KRB_GPKG = ROOT_KRB / "00. INDONESIA_kelas.gpkg"
 LOG_FILE = ROOT / "2. log/krb_spatial_join_native.log"
 
-NATIVE_SPECS = [
+_ALL_NATIVE_SPECS = [
     {"year": "2005", "layer": "peta_desa_2005", "key": "id_parent_2005"},
     {"year": "2008", "layer": "peta_desa_2008", "key": "id_parent_2008"},
     {"year": "2011", "layer": "peta_desa_2011", "key": "id_parent_2011"},
 ]
+
+# Optional command-line argument: python script.py 2005  → process only nb2005
+# Accepts "2005", "2008", "2011", or "nb2005", "nb2008", "nb2011"
+if len(sys.argv) > 1:
+    _target = sys.argv[1].replace("nb", "")
+    NATIVE_SPECS = [s for s in _ALL_NATIVE_SPECS if s["year"] == _target]
+    if not NATIVE_SPECS:
+        print(f"ERROR: Unknown baseline year '{sys.argv[1]}'. Use 2005, 2008, or 2011.")
+        sys.exit(1)
+else:
+    NATIVE_SPECS = _ALL_NATIVE_SPECS
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 logging.basicConfig(
