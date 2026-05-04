@@ -1,0 +1,22 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{3}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+                    &\multicolumn{1}{c}{LPM (1)}&\multicolumn{1}{c}{LPM (2)}&\multicolumn{1}{c}{Clogit (3)}\\
+\midrule
+main                &                     &                     &                     \\
+D(MMI$\geq){t-1}$   &      -0.004         &      -0.006         &      -0.296         \\
+                    &     (0.004)         &     (0.005)         &     (0.275)         \\
+D(MMI$\geq){t-2}$   &       0.003         &       0.004         &       0.287\sym{*}  \\
+                    &     (0.003)         &     (0.003)         &     (0.167)         \\
+D(MMI$\geq){t-3}$   &      -0.000         &       0.001         &      -0.010         \\
+                    &     (0.002)         &     (0.002)         &     (0.102)         \\
+\midrule
+Observations        &     260,736         &     214,965         &      26,116         \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Cols (1)-(2): LPM. Col (3): clogit, village FE via conditional likelihood.}\\
+\multicolumn{4}{l}{\footnotesize Baseline: Native 2005 (PRIMARY). Sample: KRB Medium/High.}\\
+\multicolumn{4}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}

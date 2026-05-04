@@ -905,4 +905,4 @@ di as text _dup(70) "="
 * ── Cleanup ───────────────────────────────────────────────────────────────────
 global B_TAGS_ACTIVE ""
 
-log close
+capture log close
