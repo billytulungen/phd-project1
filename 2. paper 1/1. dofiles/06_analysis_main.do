@@ -55,7 +55,7 @@ local label_nb2008 "Native 2008"
 local label_nb2011 "Native 2011"
 local label_b2003  "id\_parent\_2003 (8 waves)"
 
-global ctrl_candidates "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap"
+* ctrl_candidates set per-baseline inside loop (see Part B below)
 
 
 * ==============================================================================
@@ -92,6 +92,16 @@ foreach tag of local b_tags {
     di as text "  in_sample==1: " r(N) " obs"
 
     * ── Part B: Controls ──────────────────────────────────────────────────────
+    * Per-baseline control sets (verified via 99_ctrl_misscheck.do):
+    * L_mblphn excluded from b2003 — PODES 2002 did not track mobile phones,
+    * so L_mblphn is structurally missing for the 2005 wave in that baseline.
+
+    if "`tag'" == "b2003" {
+        global ctrl_candidates "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap L_n_hh L_internet L_police L_n_puskesmas"
+    }
+    else {
+        global ctrl_candidates "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap L_n_hh L_internet L_mblphn L_police L_n_puskesmas"
+    }
 
     local controls_available ""
     foreach v of global ctrl_candidates {
