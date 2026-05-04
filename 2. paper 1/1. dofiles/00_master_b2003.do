@@ -68,8 +68,6 @@ di as text _dup(70) "="
 * SKIP FLAGS — set to 1 to skip steps whose outputs already exist
 * ==============================================================================
 
-local skip_0  = 1   // [0]   fetch USGS earthquake catalog
-local skip_1  = 1   // [1]   download ShakeMap rasters
 local skip_2  = 1   // [2]   build village chain crosswalk (Stata do-file)
 local skip_3  = 1   // [3]   clean and harmonize PODES waves
 local skip_4  = 1   // [4]   build 2003 village boundary file
@@ -95,56 +93,6 @@ local skip_13 = 1   // [13]  figures: 4-panel event study
 local KRB_MIN_KELAS = 3
 
 
-* ==============================================================================
-* [0] Fetch earthquake catalog from USGS API
-*     Output: 00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv
-* ==============================================================================
-
-di as text _newline(2) _dup(70) "-"
-di as text "[0] FETCH USGS EARTHQUAKE CATALOG"
-di as text _dup(70) "-"
-
-if `skip_0' {
-    di as text "  SKIPPED (skip_0=1)"
-}
-else {
-    capture confirm file "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv"
-    if _rc == 0 {
-        di as text "  usgs_earthquakes_indonesia.csv already exists — skipping."
-        di as text "  (Delete file or set skip_0=0 to force re-fetch.)"
-    }
-    else {
-        di as text "  Running fetch_usgs_catalog.py ..."
-        shell "`GIS_PYTHON'" "00. rawdata/Earthquake/fetch_usgs_catalog.py"
-
-        capture confirm file "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv"
-        if _rc != 0 {
-            di as error "ERROR [0]: CSV not found after fetch. Check network connection and Python log."
-            exit 1
-        }
-        di as text "  [0] DONE"
-    }
-}
-
-
-* ==============================================================================
-* [1] Download ShakeMap rasters from USGS
-*     Runtime: several hours (parallel downloads; can be interrupted and resumed)
-* ==============================================================================
-
-di as text _newline(2) _dup(70) "-"
-di as text "[1] DOWNLOAD SHAKEMAP RASTERS"
-di as text _dup(70) "-"
-
-if `skip_1' {
-    di as text "  SKIPPED (skip_1=1)"
-}
-else {
-    di as text "  Running download_shakemap.py ..."
-    di as text "  (Events with an existing mmi_mean.flt are skipped automatically.)"
-    shell "`GIS_PYTHON'" "00. rawdata/Earthquake/download_shakemap.py"
-    di as text "  [1] DONE — see 2. log/ for detailed coverage report"
-}
 
 
 * ==============================================================================
