@@ -1,4 +1,5 @@
 version 19
+clear all
 unicode encoding set "utf-8"
 set more off
 capture log close
