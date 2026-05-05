@@ -118,21 +118,37 @@ def sample_raster_zonal_stats(
 ) -> Optional[pd.DataFrame]:
     """
     Area-weighted mean MMI across raster pixels intersecting each village polygon.
+    Pre-filters to raster bounding box before zonal_stats (ShakeMap covers local area only).
     Returns DataFrame(key_col, mmi_mean_event) or None if no valid hits.
     """
     with rasterio.open(str(raster_path)) as src_raw:
         src = cast(Any, src_raw)
         nodata = float(src.nodata) if src.nodata is not None else 999.0
+        raster_bounds = src.bounds
+
+    # Pre-filter: keep only polygons whose bounding box overlaps the raster extent
+    b = raster_bounds
+    pbounds = cast(Any, peta.geometry).bounds
+    spatial_mask = (
+        (pbounds["maxx"] >= b.left) &
+        (pbounds["minx"] <= b.right) &
+        (pbounds["maxy"] >= b.bottom) &
+        (pbounds["miny"] <= b.top)
+    )
+    peta_local = cast(gpd.GeoDataFrame, peta[spatial_mask])
+    if len(peta_local) == 0:
+        return None
+    key_vals_local = list(peta_local[key_col].astype(str))
 
     stats = cast(list[dict[str, Any]], zonal_stats(
-        cast(Any, peta),
+        cast(Any, peta_local),
         str(raster_path),
         stats=["mean", "count"],
         nodata=nodata
     ))
 
     rows = []
-    for vid, s in zip(key_vals, stats):
+    for vid, s in zip(key_vals_local, stats):
         val_mean  = s.get("mean")
         val_count = s.get("count")
         if val_mean is not None and val_count is not None and int(val_count) > 0:

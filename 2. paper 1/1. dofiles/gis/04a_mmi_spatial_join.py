@@ -214,6 +214,7 @@ def join_raster(
         nodata = float(src.nodata) if src.nodata is not None else 999.0
         crs_obj = src.crs
         epsg = int(crs_obj.to_epsg()) if crs_obj is not None else 4326
+        raster_bounds = src.bounds
 
     if centroid_coords is not None:
         # Fast path: point sampling at village centroids
@@ -234,12 +235,24 @@ def join_raster(
                 })
         return pd.DataFrame(rows) if rows else None
 
-    # Slow fallback: full polygon zonal statistics
-    peta_crs = cast(Any, peta.crs)
+    # Zonal statistics — pre-filter to raster extent first (ShakeMap covers local area only)
+    b = raster_bounds
+    pbounds = cast(Any, peta.geometry).bounds
+    spatial_mask = (
+        (pbounds["maxx"] >= b.left) &
+        (pbounds["minx"] <= b.right) &
+        (pbounds["maxy"] >= b.bottom) &
+        (pbounds["miny"] <= b.top)
+    )
+    peta_local = cast(gpd.GeoDataFrame, peta[spatial_mask])
+    if len(peta_local) == 0:
+        return None
+
+    peta_crs = cast(Any, peta_local.crs)
     if peta_crs is not None and peta_crs.to_epsg() == epsg:
-        peta_proj = peta
+        peta_proj = peta_local
     else:
-        peta_proj = cast(gpd.GeoDataFrame, cast(Any, peta).to_crs(epsg=epsg))
+        peta_proj = cast(gpd.GeoDataFrame, cast(Any, peta_local).to_crs(epsg=epsg))
 
     stats = cast(list[dict[str, Any]], zonal_stats(
         cast(Any, peta_proj),
@@ -249,7 +262,7 @@ def join_raster(
     ))
 
     rows = []
-    for i, s in zip(cast(Any, peta["id_parent_2003"]), stats):
+    for i, s in zip(cast(Any, peta_local["id_parent_2003"]), stats):
         val_mean  = s.get("mean")
         val_count = s.get("count")
         if val_mean is not None and val_count is not None and val_count > 0:
