@@ -1,20 +1,7 @@
-version 19
-unicode encoding set "utf-8"
-set more off
-capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
-log using "2. log/08_analysis_main_nb2011.log", replace text
-
-di _dup(70) "="
-di "08_analysis_main_nb2011.do  START  $S_DATE  $S_TIME"
-di "Main analysis — nb2011 baseline"
-di _dup(70) "="
+* 08_analysis_main_nb2011.do — thin wrapper: set B_TAGS_ACTIVE then call shared script
+* Log management handled by 06_analysis_main.do (log: 2. log/06_analysis_main.log)
+* Safe to run standalone or from 00_master_nb2011.do
 
 global B_TAGS_ACTIVE "nb2011"
 do "1. dofiles/06_analysis_main.do"
 global B_TAGS_ACTIVE ""
-
-di ""
-di "08_analysis_main_nb2011.do  DONE  $S_TIME"
-
-log close
