@@ -135,15 +135,24 @@ if _rc != 0 {
 else {
     preserve
         import delimited "`mmi_file'", clear varnames(1) stringcols(_all)
-        capture rename d_mmi6 D_mmi6   // import delimited lowercases mixed-case headers
-        destring mmi_mean D_mmi6 n_events_with_mmi year, replace force
+        capture rename d_mmi5 D_mmi5   // import delimited lowercases mixed-case headers
+        capture rename d_mmi6 D_mmi6
+        capture rename d_mmi7 D_mmi7
+        destring mmi_mean n_events_with_mmi year, replace force
+        capture destring D_mmi5 D_mmi6 D_mmi7, replace force
+
+        * Generate D_mmi5/D_mmi7 from mmi_mean if absent in CSV
+        capture confirm variable D_mmi5
+        if _rc != 0 gen byte D_mmi5 = (mmi_mean >= 5.0) if !missing(mmi_mean)
+        capture confirm variable D_mmi7
+        if _rc != 0 gen byte D_mmi7 = (mmi_mean >= 7.0) if !missing(mmi_mean)
 
         * id_parent_2003: ensure string, zero-padded to 10 chars
         gen str10 id_p2003 = string(real(id_parent_2003), "%010.0f")
         replace id_parent_2003 = id_p2003
         drop id_p2003
 
-        keep id_parent_2003 year mmi_mean D_mmi6 n_events_with_mmi
+        keep id_parent_2003 year mmi_mean D_mmi5 D_mmi6 D_mmi7 n_events_with_mmi
 
         di as text "Annual MMI CSV: " _N " village-year obs (loaded once for all baselines)"
         duplicates report id_parent_2003 year
