@@ -173,7 +173,89 @@ foreach tag of local b_tags {
     }
     else di as text "  [m5] clogit failed (rc=" _rc ") — skipping"
 
-    * ── Part E: Export main table ─────────────────────────────────────────────
+    * ── Part C2: Secondary outcome — conflict_intergroup ─────────────────────
+    *  Mirrors Part C exactly; estimates stored with ci_ prefix.
+    *  Skipped silently if conflict_intergroup absent (older waves may differ).
+
+    capture confirm variable conflict_intergroup
+    local has_cig = (_rc == 0)
+
+    if `has_cig' {
+
+        reghdfe conflict_intergroup L1_mmi_mean L2_mmi_mean L3_mmi_mean ///
+            if in_sample == 1, ///
+            absorb(village_code year_podes) vce(cluster village_code)
+        estimates store ci_m1_`tag'
+        di as text "  [ci_m1] Intergroup, cont, no ctrl: N=" e(N)
+
+        if "`controls_available'" != "" {
+            reghdfe conflict_intergroup L1_mmi_mean L2_mmi_mean L3_mmi_mean $controls ///
+                if in_sample == 1, ///
+                absorb(village_code year_podes) vce(cluster village_code)
+            estimates store ci_m2_`tag'
+            di as text "  [ci_m2] Intergroup, cont + ctrl: N=" e(N)
+        }
+        else {
+            estimates store ci_m2_`tag'
+        }
+
+        reghdfe conflict_intergroup L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 ///
+            if in_sample == 1, ///
+            absorb(village_code year_podes) vce(cluster village_code)
+        estimates store ci_m3_`tag'
+        di as text "  [ci_m3] Intergroup, dummy, no ctrl: N=" e(N)
+
+        if "`controls_available'" != "" {
+            reghdfe conflict_intergroup L1_D_mmi6 L2_D_mmi6 L3_D_mmi6 $controls ///
+                if in_sample == 1, ///
+                absorb(village_code year_podes) vce(cluster village_code)
+            estimates store ci_m4_`tag'
+            di as text "  [ci_m4] Intergroup, dummy + ctrl: N=" e(N)
+        }
+        else {
+            estimates store ci_m4_`tag'
+        }
+
+    }
+    else {
+        di as text "  NOTE [C2]: conflict_intergroup not found — skipping secondary outcome"
+    }
+
+    * ── Part E2: Export conflict_intergroup table ─────────────────────────────
+
+    if `has_cig' {
+        #delimit ;
+        esttab ci_m1_`tag' ci_m2_`tag' ci_m3_`tag' ci_m4_`tag'
+            using "5. output/tables/tab_main_cig_`tag'.tex", replace
+            booktabs label
+            b(3) se(3) star(* 0.1 ** 0.05 *** 0.01)
+            keep(`keep_cont' `keep_dum')
+            order(`keep_cont' `keep_dum')
+            varlabels(
+                L1_mmi_mean "MMI$_{t-1}$ (short-term)"
+                L2_mmi_mean "MMI$_{t-2}$ (medium-term)"
+                L3_mmi_mean "MMI$_{t-3}$ (long-term)"
+                L1_D_mmi6   "D(MMI$\geq$VI)$_{t-1}$"
+                L2_D_mmi6   "D(MMI$\geq$VI)$_{t-2}$"
+                L3_D_mmi6   "D(MMI$\geq$VI)$_{t-3}$"
+            )
+            stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R$^2$"))
+            mtitles("Cont. (1)" "Cont. (2)" "Dummy (3)" "Dummy (4)")
+            mgroups("Continuous MMI" "Dummy MMI $\geq$ VI",
+                pattern(1 0 1 0) span
+                prefix(\multicolumn{@span}{c}{) suffix(}))
+            nonotes
+            addnotes(
+                "Outcome: intergroup conflict / mass brawl (conflict\_intergroup)."
+                "Baseline: `label_`tag''. SE clustered at village (Abadie et al. 2023)."
+                "Village FE + wave FE (reghdfe). Sample: KRB Medium/High (in\_sample=1)."
+                "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")
+            ;
+        #delimit cr
+        di as text "  Exported: tab_main_cig_`tag'.tex"
+    }
+
+    * ── Part E: Export main table (conflict_any — PRIMARY outcome) ────────────
 
     local keep_cont "L1_mmi_mean L2_mmi_mean L3_mmi_mean"
     local keep_dum  "L1_D_mmi6 L2_D_mmi6 L3_D_mmi6"
