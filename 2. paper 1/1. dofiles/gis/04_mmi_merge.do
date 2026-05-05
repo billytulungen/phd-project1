@@ -436,9 +436,9 @@ foreach base_year in `_baselines' {
         la var window_length        "Def1: total calendar years in earthquake window"
         la var D_exposure_rate      "Def1: share of window years with MMI>=6"
 
-        quietly sum D_exposure_interval if in_sample == 1
-        di as text "  D_exposure_interval (in_sample): mean=" %5.3f r(mean) ///
-                   "  N=" r(N)
+        quietly sum D_exposure_interval
+        di as text "  D_exposure_interval (all obs): mean=" %5.3f r(mean) ///
+                   "  N=" r(N) " (in_sample restricted stats shown in B5)"
     }
     else {
         di as text "  WARNING [B3c]: _mmi_annual_temp.dta not found" ///
