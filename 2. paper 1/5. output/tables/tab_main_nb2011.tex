@@ -1,0 +1,30 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{4}{c}}
+\toprule
+                    &\multicolumn{2}{c}{Continuous MMI}         &\multicolumn{2}{c}{Dummy MMI $\geq$ VI}    \\
+                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}\\
+                    &\multicolumn{1}{c}{Cont. (1)}&\multicolumn{1}{c}{Cont. (2)}&\multicolumn{1}{c}{Dummy (3)}&\multicolumn{1}{c}{Dummy (4)}\\
+\midrule
+MMI{t-1}$ (short-term)&      -0.000         &      -0.000         &                     &                     \\
+                    &     (0.000)         &     (0.000)         &                     &                     \\
+MMI{t-2}$ (medium-term)&      -0.000         &      -0.001\sym{**} &                     &                     \\
+                    &     (0.000)         &     (0.000)         &                     &                     \\
+MMI{t-3}$ (long-term)&       0.001\sym{**} &       0.001\sym{***}&                     &                     \\
+                    &     (0.000)         &     (0.000)         &                     &                     \\
+D(MMI$\geq){t-1}$   &                     &                     &      -0.005         &      -0.002         \\
+                    &                     &                     &     (0.006)         &     (0.009)         \\
+D(MMI$\geq){t-2}$   &                     &                     &       0.008\sym{**} &       0.018\sym{***}\\
+                    &                     &                     &     (0.004)         &     (0.006)         \\
+D(MMI$\geq){t-3}$   &                     &                     &       0.003         &       0.006         \\
+                    &                     &                     &     (0.004)         &     (0.005)         \\
+\midrule
+Observations        &     199,795         &     155,946         &     199,795         &     155,946         \\
+Adj. R$^2$          &       0.101         &       0.111         &       0.101         &       0.110         \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize Baseline: Native 2011. SE clustered at village (Abadie et al. 2023).}\\
+\multicolumn{5}{l}{\footnotesize Village FE + wave FE (reghdfe). Sample: KRB Medium/High (in\\_sample=1).}\\
+\multicolumn{5}{l}{\footnotesize L3 missing for PODES 2003 wave (field 2002; lookup 1999 outside coverage).}\\
+\multicolumn{5}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}

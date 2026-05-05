@@ -1,0 +1,47 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{3}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+                    &\multicolumn{1}{c}{Def 0: Lag-1}&\multicolumn{1}{c}{Def 1: Interval}&\multicolumn{1}{c}{Def 3: MMI$\geq}\\
+\midrule
+D(MMI$\geq){t-1}$ [Def 0]&      -0.005         &                     &                     \\
+                    &     (0.006)         &                     &                     \\
+Population (t-1 PODES wave)&      -0.000         &      -0.000         &      -0.000         \\
+                    &     (0.000)         &     (0.000)         &     (0.000)         \\
+Paved road (t-1)    &       0.002\sym{*}  &       0.002\sym{*}  &       0.002\sym{*}  \\
+                    &     (0.001)         &     (0.001)         &     (0.001)         \\
+Any HH with electricity (t-1)&      -0.019\sym{***}&      -0.019\sym{***}&      -0.019\sym{***}\\
+                    &     (0.006)         &     (0.006)         &     (0.006)         \\
+# Primary schools (t-1)&       0.000         &       0.000         &       0.000         \\
+                    &     (0.000)         &     (0.000)         &     (0.000)         \\
+Distance to district capital (t-1)&       0.000\sym{*}  &       0.000\sym{*}  &       0.000\sym{*}  \\
+                    &     (0.000)         &     (0.000)         &     (0.000)         \\
+# Households (t-1)  &       0.000         &       0.000         &       0.000         \\
+                    &     (0.000)         &     (0.000)         &     (0.000)         \\
+Internet available (t-1)&      -0.002         &      -0.002         &      -0.002         \\
+                    &     (0.001)         &     (0.001)         &     (0.001)         \\
+(max) mblphn        &      -0.003         &      -0.003         &      -0.003         \\
+                    &     (0.003)         &     (0.003)         &     (0.003)         \\
+Police station present (t-1)&      -0.002         &      -0.002         &      -0.002         \\
+                    &     (0.003)         &     (0.003)         &     (0.003)         \\
+# Health centers (t-1)&       0.001         &       0.001         &       0.001         \\
+                    &     (0.001)         &     (0.001)         &     (0.001)         \\
+D(Interval, MMI$\geq) [Def 1]&                     &      -0.002         &                     \\
+                    &                     &     (0.006)         &                     \\
+D(MMI$\geq){t-1}$ [Def 3]&                     &                     &      -0.031         \\
+                    &                     &                     &     (0.020)         \\
+\_cons              &       0.044\sym{***}&       0.044\sym{***}&       0.044\sym{***}\\
+                    &     (0.006)         &     (0.006)         &     (0.006)         \\
+\midrule
+Observations        &     189,456         &     189,456         &     189,456         \\
+Adj. R$^2$          &       0.097         &       0.097         &       0.097         \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize LPM, village FE + wave FE. SE clustered at village.}\\
+\multicolumn{4}{l}{\footnotesize Def 0: D(MMI$\geq) lagged 1 PODES wave (calendar year).}\\
+\multicolumn{4}{l}{\footnotesize Def 1: =1 if any year in (prev\\_wave, field\\_year$-$1] had MMI$\geq.}\\
+\multicolumn{4}{l}{\footnotesize Def 3: D(MMI$\geq) lagged 1 wave; structural damage threshold (Wald 1999).}\\
+\multicolumn{4}{l}{\footnotesize Sample: KRB Medium/High. Baseline: Native 2008.}\\
+\multicolumn{4}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}
