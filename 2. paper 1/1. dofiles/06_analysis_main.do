@@ -223,6 +223,9 @@ foreach tag of local b_tags {
 
     * ── Part E2: Export conflict_intergroup table ─────────────────────────────
 
+    local keep_cont "L1_mmi_mean L2_mmi_mean L3_mmi_mean"
+    local keep_dum  "L1_D_mmi6 L2_D_mmi6 L3_D_mmi6"
+
     if `has_cig' {
         #delimit ;
         esttab ci_m1_`tag' ci_m2_`tag' ci_m3_`tag' ci_m4_`tag'
