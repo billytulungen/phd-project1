@@ -158,7 +158,7 @@ foreach tag of local b_tags {
 
     * Merge first-treatment year from annual MMI
     merge m:1 id_parent_2003 using `_g_year_file', ///
-        nogen keepusing(g_year)
+        nogen keepusing(g_year) keep(master match)
     replace g_year = 0 if missing(g_year)   // never treated
 
     * D_treat: binary staggered treatment indicator for TWFE
