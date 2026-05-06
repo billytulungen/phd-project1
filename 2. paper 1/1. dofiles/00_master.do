@@ -80,7 +80,8 @@ local skip_5c = 1   // [5c]  spatial join: MMI rasters × native village polygon
 local skip_6c = 1   // [6c]  spatial join: KRB × native village polygons
 local skip_7b = 1   // [7b]  merge native KRB + native MMI into PODES panel
 local skip_8  = 0   // [8]   main TWFE analysis (LPM)
-local skip_9  = 1   // [9]   staggered DiD — dCdH main estimator
+local skip_9  = 1   // [9]   staggered DiD — TWFE + CS(2021) (07_analysis_staggered.do)
+local skip_9b = 1   // [9b]  staggered DiD — TWFE + dCdH   (07b_analysis_staggered_dcdh.do)
 local skip_10 = 1   // [10]  robustness: TWFE variants + Province×Wave FE + event study
 local skip_11 = 1   // [11]  robustness: HonestDiD sensitivity (Rambachan & Roth 2023)
 local skip_12 = 1   // [12]  robustness: ACLED alternative conflict outcome
@@ -877,6 +878,65 @@ else {
     clear
     do "1. dofiles/07_analysis_staggered.do"
     di as text "  [9] DONE"
+}
+
+
+* ==============================================================================
+* [9b] Staggered DiD — TWFE + de Chaisemartin & D'Haultfoeuille (2024)
+*      Baselines (all run by 07b_analysis_staggered_dcdh.do):
+*        PRIMARY:    podes_mmi_native_b2005.dta [7b]  (7 waves: 2005–2024)
+*        Robustness: podes_mmi_native_b2008.dta [7b]  (6 waves)
+*                    podes_mmi_native_b2011.dta [7b]  (5 waves)
+*                    podes_mmi_b2003.dta        [7]   (8 waves: 2002–2024)
+*
+*      Treatment: D_interval = 1 if MMI≥VI in [enum(t-1)+1mo, enum(t)−1yr−1mo]
+*        Monthly aggregation from mmi_event_raw.csv (event-level, raster-only)
+*        Non-absorbing: villages can switch 0→1→0 across intervals
+*      Time: wave_num (ordinal 1…N per baseline; required by did_multiplegt_dyn)
+*
+*      Output (per baseline):
+*        5. output/tables/tab_dcdh_nb2005.tex          ← PRIMARY
+*        5. output/tables/tab_dcdh_nb2008.tex
+*        5. output/tables/tab_dcdh_nb2011.tex
+*        5. output/tables/tab_dcdh_b2003.tex
+*        5. output/tables/tab_dcdh_summary.tex         (TWFE + dCdH, all baselines)
+*        5. output/figures/fig_eventstudy_dcdh_nb2005.pdf
+*        2. log/07b_analysis_staggered_dcdh.log
+*
+*      Requires: mmi_event_raw.csv [5] (event-level ShakeMap, 219 MB)
+*      Runtime: ~15–45 min total (Part 0 loads 219 MB CSV; dCdH ~5–10 min/baseline)
+*      NOTE: Run alongside or after step [9] — parallel estimators, not dependent.
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[9b] STAGGERED DiD — TWFE + dCdH  (all baselines)"
+di as text _dup(70) "-"
+
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+if _rc != 0 {
+    di as error "ERROR [9b]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+    exit 1
+}
+capture confirm file "4. cleandata/mmi_event_raw.csv"
+if _rc != 0 {
+    di as error "ERROR [9b]: mmi_event_raw.csv not found. Run step [5] first."
+    exit 1
+}
+
+foreach dep9b in "podes_mmi_native_b2008.dta" "podes_mmi_native_b2011.dta" ///
+                 "podes_mmi_b2003.dta" {
+    capture confirm file "4. cleandata/`dep9b'"
+    if _rc != 0 di as text "  WARNING [9b]: 4. cleandata/`dep9b' not found — robustness spec skipped."
+}
+
+if `skip_9b' {
+    di as text "  SKIPPED (skip_9b=1)"
+}
+else {
+    di as text "  Running 07b_analysis_staggered_dcdh.do (all baselines, ~15–45 min) ..."
+    clear
+    do "1. dofiles/07b_analysis_staggered_dcdh.do"
+    di as text "  [9b] DONE"
 }
 
 
