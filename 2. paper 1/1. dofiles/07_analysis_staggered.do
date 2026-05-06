@@ -1,6 +1,6 @@
 version 19
-clear all
 unicode encoding set "utf-8"
+clear all
 set more off
 capture log close
 cd "/Users/billytulungen/PhD Project/2. paper 1"
@@ -8,27 +8,36 @@ log using "2. log/07_analysis_staggered.log", replace text
 
 * ==============================================================================
 * 07_analysis_staggered.do
-* Purpose : Staggered DiD estimator comparison — TWFE vs CS2021 vs dCdH
+* Purpose : Staggered DiD — CS(2021) with first calendar-year treatment
 *
-* Baselines (PRIMARY first):
+* Treatment definition:
+*   g_year = first calendar year village experienced MMI ≥ VI (D_mmi6 == 1)
+*            from annual ShakeMap rasters (mmi_annual_raster_only.csv)
+*   g_year = 0  → never treated within coverage window 2000–2024
+*
+* Time variable:
+*   year_podes = actual PODES enumeration year (2002, 2005, 2008, …, 2024)
+*   Event study x-axis: year_podes − g_year  (calendar years since first MMI≥VI)
+*   → treatment window is calendar-year based, not PODES-wave based
+*
+* Estimators:
+*   [1] TWFE    — reghdfe with D_treat = 1{year_podes ≥ g_year & g_year > 0}
+*                 (staggered treatment indicator; village + year FE)
+*   [2] CS(2021)— csdid, method(dripw), notyet control group, reps(500)
+*                 Event study via estat event → csdid_plot
+*
+* Sample : in_sample == 1 (KRB Medium/High seismic hazard zone, PVMBG 2010)
+* Outcome: conflict_any (union of all PODES intergroup conflict measures)
+*
+* Baselines:
 *   nb2005  podes_mmi_native_b2005.dta  ← PRIMARY
-*   nb2008  podes_mmi_native_b2008.dta
-*   nb2011  podes_mmi_native_b2011.dta
-*   b2003   podes_mmi_b2003.dta         (8-wave comparison)
-*
-* Treatment: W2_D = L3_D_mmi6 (MMI >= VI, lagged 3 waves)
-* Outcome  : conflict_any
-* Sample   : in_sample == 1 (KRB Medium/High)
-*
-* TIME NOTE: wave_num (1..N_waves) used as T for CSDID and dCdH.
-*   Effects = per PODES survey interval, NOT per calendar year.
-* COHORT 2008: excluded from dCdH (Helsinki Peace Accord).
-* CSDID: run for nb2011 only (N ~200k — feasible runtime).
-*   Other baselines: TWFE + dCdH only.
+*   nb2008  podes_mmi_native_b2008.dta  ← robustness
+*   nb2011  podes_mmi_native_b2011.dta  ← robustness
+*   b2003   podes_mmi_b2003.dta         ← 8-wave comparison
 *
 * Output:
-*   5. output/tables/tab_estimator_comparison.xlsx
-*   5. output/tables/tab_estimator_comparison.tex
+*   5. output/tables/tab_staggered_{tag}.tex
+*   5. output/figures/fig_eventstudy_csdid_{tag}.pdf
 *   2. log/07_analysis_staggered.log
 * ==============================================================================
 
@@ -36,29 +45,94 @@ di as text _dup(60) "="
 di as text "07_analysis_staggered.do  START  $S_DATE  $S_TIME"
 di as text _dup(60) "="
 
-global ctrl "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap"
+capture mkdir "5. output/tables"
+capture mkdir "5. output/figures"
 
-* ── Baseline definitions ──────────────────────────────────────────────────────
-local b_tags  "nb2005 nb2008 nb2011 b2003"
-if "$B_TAGS_ACTIVE" != "" local b_tags "$B_TAGS_ACTIVE"   // override from 00_master.do
+which csdid
+which csdid_plot
+
+
+* ==============================================================================
+* PART 0: Construct g_year — first calendar year with MMI ≥ VI
+*
+* Source priority:
+*   1. 3. temp/_mmi_annual_temp.dta  (pre-processed by 04_mmi_merge.do)
+*   2. 4. cleandata/mmi_annual_raster_only.csv  (raw Python output)
+*
+* Logic:
+*   For each village, g_year = min(year) where D_mmi6 == 1
+*   Villages never experiencing D_mmi6 = 1 → g_year = 0 (never treated)
+* ==============================================================================
+
+di as text _newline "--- Part 0: Constructing g_year from annual MMI raster ---"
+
+capture confirm file "3. temp/_mmi_annual_temp.dta"
+if _rc == 0 {
+    use "3. temp/_mmi_annual_temp.dta", clear
+    di as text "  Source: 3. temp/_mmi_annual_temp.dta"
+}
+else {
+    capture confirm file "4. cleandata/mmi_annual_raster_only.csv"
+    if _rc != 0 {
+        di as error "ERROR: Neither _mmi_annual_temp.dta nor mmi_annual_raster_only.csv found."
+        di as error "  Run 04a_mmi_spatial_join.py and then 04_mmi_merge.do first."
+        exit 1
+    }
+    import delimited "4. cleandata/mmi_annual_raster_only.csv", ///
+        clear varnames(1) stringcols(_all)
+    destring year mmi_mean D_mmi5 D_mmi6 D_mmi7 n_events_with_mmi, replace force
+    gen str10 _id = string(real(id_parent_2003), "%010.0f")
+    replace id_parent_2003 = _id if !missing(real(id_parent_2003))
+    drop _id
+    di as text "  Source: 4. cleandata/mmi_annual_raster_only.csv (raw CSV)"
+}
+
+* Collapse to village-level first-treatment year
+keep if D_mmi6 == 1
+collapse (min) g_year = year, by(id_parent_2003)
+
+quietly count
+di as text "  Villages ever exposed to MMI≥VI (D_mmi6==1, 2000–2024): " r(N)
+di as text ""
+di as text "  First-treatment year distribution (g_year):"
+tab g_year
+
+tempfile _g_year_file
+save `_g_year_file'
+di as text "  g_year tempfile ready."
+
+
+* ==============================================================================
+* BASELINE DEFINITIONS
+* ==============================================================================
+
+local b_tags "nb2005 nb2008 nb2011 b2003"
+if "$B_TAGS_ACTIVE" != "" local b_tags "$B_TAGS_ACTIVE"
+
 local file_nb2005 "4. cleandata/podes_mmi_native_b2005.dta"
 local file_nb2008 "4. cleandata/podes_mmi_native_b2008.dta"
 local file_nb2011 "4. cleandata/podes_mmi_native_b2011.dta"
 local file_b2003  "4. cleandata/podes_mmi_b2003.dta"
+
 local label_nb2005 "Native 2005 (PRIMARY)"
 local label_nb2008 "Native 2008"
 local label_nb2011 "Native 2011"
-local label_b2003  "id\_parent\_2003, 8 waves"
+local label_b2003  "id\_parent\_2003 (8 waves)"
 
-* Storage matrices: [b se]
+* L_mblphn structurally missing in b2003 (PODES 2002 did not track mobile phones)
+local ctrl_nb2005 "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap L_n_hh L_internet L_mblphn L_police L_n_puskesmas"
+local ctrl_nb2008 "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap L_n_hh L_internet L_mblphn L_police L_n_puskesmas"
+local ctrl_nb2011 "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap L_n_hh L_internet L_mblphn L_police L_n_puskesmas"
+local ctrl_b2003  "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap L_n_hh L_internet L_police L_n_puskesmas"
+
+* Storage for summary table
 foreach tag of local b_tags {
-    matrix TWFE_`tag' = J(1, 2, .)
-    matrix CSDD_`tag' = J(5, 2, .)
-    matrix DCDH_`tag' = J(5, 2, .)
+    local b_twfe_`tag'  = .
+    local se_twfe_`tag' = .
+    local N_twfe_`tag'  = .
+    local b_cs_`tag'    = .
+    local se_cs_`tag'   = .
 }
-
-capture mkdir "5. output/tables"
-capture mkdir "5. output/figures"
 
 
 * ==============================================================================
@@ -74,207 +148,197 @@ foreach tag of local b_tags {
         continue
     }
 
-    di as text _newline _dup(60) "-"
+    di as text _newline(2) _dup(60) "="
     di as text "BASELINE: `tag'  (`label_`tag'')"
-    di as text _dup(60) "-"
+    di as text _dup(60) "="
 
+    * ── Load panel and sample restriction ────────────────────────────────────
     use "`bfile'", clear
     keep if in_sample == 1
-    clonevar W2_D = L3_D_mmi6
 
-    * wave_num: ordinal survey index (evenly spaced for CSDID/dCdH)
-    bysort id_parent_2003 (year_podes): gen wave_num = _n
-    label var wave_num "Survey wave ordinal (evenly spaced T)"
+    * Merge first-treatment year from annual MMI
+    merge m:1 id_parent_2003 using `_g_year_file', ///
+        nogen keepusing(g_year)
+    replace g_year = 0 if missing(g_year)   // never treated
 
-    * gvar_wave: wave_num of FIRST treatment wave (0 = never treated)
-    * min() across W2_D==1 rows gives FIRST treatment, not last
-    gen _fw_w = wave_num if W2_D == 1
-    bysort id_parent_2003: egen gvar_wave = min(_fw_w)
-    replace gvar_wave = 0 if missing(gvar_wave)
+    * D_treat: binary staggered treatment indicator for TWFE
+    gen byte D_treat = (year_podes >= g_year & g_year > 0)
 
-    * gvar_year: calendar year of FIRST treatment (for cohort 2008 exclusion)
-    gen _fw_y = year_podes if W2_D == 1
-    bysort id_parent_2003: egen gvar_year = min(_fw_y)
-    replace gvar_year = 0 if missing(gvar_year)
-    drop _fw_w _fw_y
+    * ── Diagnostics ──────────────────────────────────────────────────────────
+    quietly count
+    local N_tot = r(N)
+    quietly bysort village_code (year_podes): gen byte _v1 = (_n == 1)
+    quietly count if _v1
+    local N_vill = r(N)
+    drop _v1
 
-    gen byte excl_2008 = (gvar_year == 2008)
+    quietly count if g_year == 0
+    local N_never_obs = r(N)
+    quietly count if g_year > 0
+    local N_treat_obs = r(N)
 
-    di as text "  Treatment cohort distribution (wave_num of first W2_D=1):"
-    tab gvar_wave
-    quietly count if excl_2008 == 1
-    di as text "  Cohort 2008 (excluded from dCdH): " r(N)
+    di as text ""
+    di as text "  Total obs:                  " `N_tot'
+    di as text "  Villages:                   " `N_vill'
+    di as text "  Never-treated obs (g_year=0): " `N_never_obs'
+    di as text "  Ever-treated obs  (g_year>0): " `N_treat_obs'
+    di as text ""
+    di as text "  g_year cohort distribution (treated only):"
+    tab g_year if g_year > 0
 
-    * ── 1. TWFE ───────────────────────────────────────────────────────────────
-    di as text _newline "--- TWFE ---"
-    capture qui reghdfe conflict_any W2_D $ctrl, ///
+    * Pre-trend note: cohorts with g_year > 2002 have ≥1 pre-period observable
+    quietly count if g_year > 2002 & g_year > 0
+    di as text "  Cohorts with g_year>2002 (have pre-periods for event study): " r(N) " obs"
+
+    * Controls — only include variables present in this dataset
+    local ctrl_raw "`ctrl_`tag''"
+    local ctrl_use ""
+    foreach v of local ctrl_raw {
+        capture confirm variable `v'
+        if _rc == 0 local ctrl_use "`ctrl_use' `v'"
+        else di as text "  NOTE: control `v' not found — excluded"
+    }
+    di as text "  Controls in use: `ctrl_use'"
+
+
+    * ── [1] TWFE — staggered treatment indicator ─────────────────────────────
+    di as text _newline "--- [1] TWFE ---"
+    di as text "  reghdfe conflict_any D_treat + controls"
+    di as text "  absorb(village_code year_podes), cluster(village_code)"
+
+    capture quietly reghdfe conflict_any D_treat `ctrl_use', ///
         absorb(village_code year_podes) vce(cluster village_code)
     if !_rc {
-        mat TWFE_`tag'[1,1] = _b[W2_D]
-        mat TWFE_`tag'[1,2] = _se[W2_D]
-        di as text "  TWFE: b=" %7.4f _b[W2_D] "  se=" %7.4f _se[W2_D] "  N=" e(N)
+        local b_twfe_`tag'  = _b[D_treat]
+        local se_twfe_`tag' = _se[D_treat]
+        local N_twfe_`tag'  = e(N)
+        di as text "  D_treat: b=" %9.6f `b_twfe_`tag'' ///
+                   "  se=" %8.6f `se_twfe_`tag'' ///
+                   "  N=" `N_twfe_`tag''
     }
-    else di as text "  TWFE FAILED (rc=" _rc ")"
+    else {
+        di as error "  TWFE failed (rc=" _rc ")"
+    }
 
-    * ── 2. CSDID (nb2011 only — feasible N ~200k) ────────────────────────────
-    di as text _newline "--- CSDID (Callaway & Sant'Anna 2021) ---"
-    if "`tag'" == "nb2011" {
-        * NOTE: csdid requires Stata's csdid package AND R's DRDID package.
-        * Install R DRDID: open R, run: install.packages("DRDID")
-        * Python's d2cml-ai/DRDID does NOT enable Stata csdid — it is a separate package.
-        capture csdid conflict_any, ///
-            ivar(village_code) time(wave_num) gvar(gvar_wave) notyet
+
+    * ── [2] CS(2021) — csdid with calendar-year time ─────────────────────────
+    di as text _newline "--- [2] CS(2021) csdid ---"
+    di as text "  time(year_podes)  gvar(g_year)  method(dripw)  notyet"
+    di as text "  Event study x-axis: year_podes − g_year (calendar years)"
+
+    set seed 42
+    capture noisily csdid conflict_any `ctrl_use', ///
+        ivar(village_code) time(year_podes) gvar(g_year) ///
+        method(dripw) reps(500) rseed(42) notyet
+
+    if !_rc {
+
+        * Simple aggregate ATT
+        di as text _newline "  [2a] Simple ATT:"
+        capture estat simple
+        if !_rc {
+            mat _s = r(table)
+            local b_cs_`tag'  = _s[1, 1]
+            local se_cs_`tag' = _s[2, 1]
+            di as text "  ATT(simple): b=" %9.6f `b_cs_`tag'' ///
+                       "  se=" %8.6f `se_cs_`tag'' ///
+                       "  95% CI [" %8.6f _s[5,1] ", " %8.6f _s[6,1] "]"
+        }
+        else di as text "  estat simple failed (rc=" _rc ")"
+
+        * ATT by cohort
+        di as text _newline "  [2b] ATT by cohort (g_year):"
+        capture estat group
+        if !_rc di as text "  Cohort ATTs reported above."
+
+        * ATT by calendar period
+        di as text _newline "  [2c] ATT by calendar period:"
+        capture estat calendar
+        if !_rc di as text "  Calendar ATTs reported above."
+
+        * Event study: relative calendar year = year_podes - g_year
+        di as text _newline "  [2d] Event study (x = year_podes − g_year):"
+        capture estat event
+        if !_rc {
+            * Plot
+            capture noisily csdid_plot, ///
+                xtitle("Years since first earthquake (MMI{superscript:≥}VI)") ///
+                ytitle("ATT on P(any conflict)") ///
+                title("Event Study — `label_`tag''") ///
+                note("CS(2021), dripw, notyet control. 95% CI shown. N=" `N_tot' ".") ///
+                yline(0, lcolor(gs8) lpattern(solid)) ///
+                xline(0, lcolor(red) lpattern(dash)) ///
+                graphregion(color(white)) bgcolor(white)
+            if !_rc {
+                graph export ///
+                    "5. output/figures/fig_eventstudy_csdid_`tag'.pdf", replace
+                di as text "  Saved: fig_eventstudy_csdid_`tag'.pdf"
+            }
+            else di as text "  csdid_plot failed — see log for details"
+        }
+        else di as text "  estat event failed (rc=" _rc ")"
+
+    }
+    else {
+        * Fallback: method(drimp) — Stata-only DR estimator, no R required
+        di as text "  dripw failed (rc=" _rc "). Trying method(drimp) fallback..."
+        capture csdid conflict_any `ctrl_use', ///
+            ivar(village_code) time(year_podes) gvar(g_year) ///
+            method(drimp) reps(200) rseed(42) notyet
         if !_rc {
             capture estat simple
             if !_rc {
-                mat _cs = r(table)
-                mat CSDD_`tag'[1,1] = _cs[1,1]
-                mat CSDD_`tag'[1,2] = _cs[2,1]
-                di as text "  CSDID ATT(simple): b=" %7.4f _cs[1,1] "  se=" %7.4f _cs[2,1]
+                mat _s = r(table)
+                local b_cs_`tag'  = _s[1,1]
+                local se_cs_`tag' = _s[2,1]
+                di as text "  ATT(simple, drimp): b=" %9.6f `b_cs_`tag'' ///
+                           "  se=" %8.6f `se_cs_`tag''
             }
-            else di as text "  CSDID estat simple failed (rc=" _rc ")"
-
             capture estat event
             if !_rc {
-                mat _cs_ev = r(table)
-                local ncols = colsof(_cs_ev)
-                di as text "  CSDID event periods: " `ncols'
-                forval c = 1/`ncols' {
-                    capture di as text "  t=" `c' "  b=" %7.4f _cs_ev[1,`c'] "  se=" %7.4f _cs_ev[2,`c']
-                }
+                capture csdid_plot, ///
+                    xtitle("Years since first earthquake (MMI{superscript:≥}VI)") ///
+                    ytitle("ATT on P(any conflict)") ///
+                    title("Event Study [`tag', drimp fallback]") ///
+                    yline(0, lcolor(gs8)) xline(0, lcolor(red) lpattern(dash)) ///
+                    graphregion(color(white))
+                if !_rc graph export ///
+                    "5. output/figures/fig_eventstudy_csdid_`tag'.pdf", replace
             }
         }
-        else di as text "  CSDID FAILED (rc=" _rc ")"
+        else di as text "  drimp also failed. Check csdid installation."
     }
-    else di as text "  Skipped for `tag' (N too large — see nb2011 for CSDID comparison)"
 
-    * ── 3. dCdH (did_multiplegt_dyn) ─────────────────────────────────────────
-    di as text _newline "--- dCdH (did_multiplegt_dyn) ---"
-    capture did_multiplegt_dyn conflict_any village_code wave_num W2_D ///
-        if !excl_2008, effects(3) placebo(2) cluster(village_code) graph_off
-    if !_rc {
-        capture mat _bm = e(b)
-        if !_rc {
-            forval i = 1/5 {
-                capture mat DCDH_`tag'[`i',1] = _bm[1,`i']
-            }
-        }
-        capture mat _sem = e(se)
-        if !_rc {
-            forval i = 1/5 {
-                capture mat DCDH_`tag'[`i',2] = _sem[1,`i']
-            }
-        }
-        else {
-            capture mat _Vm = e(V)
-            if !_rc {
-                forval i = 1/5 {
-                    capture mat DCDH_`tag'[`i',2] = sqrt(_Vm[`i',`i'])
-                }
-            }
-        }
-        di as text "  dCdH E1=" %7.4f DCDH_`tag'[1,1] "  E2=" %7.4f DCDH_`tag'[2,1] ///
-                   "  E3=" %7.4f DCDH_`tag'[3,1]
-        di as text "  dCdH P1=" %7.4f DCDH_`tag'[4,1] "  P2=" %7.4f DCDH_`tag'[5,1]
-    }
-    else di as text "  dCdH FAILED (rc=" _rc ")"
+    drop D_treat
 
-    drop gvar_wave gvar_year excl_2008 wave_num
-}
+}   // end foreach tag
 
 
 * ==============================================================================
-* COMPARISON SUMMARY
+* SUMMARY TABLE (LaTeX)
 * ==============================================================================
 
-di as text _newline _dup(60) "="
-di as text "ESTIMATOR COMPARISON SUMMARY"
-di as text "TWFE: coef on W2_D  |  CSDID: aggregate ATT  |  dCdH: E1"
+di as text _newline(2) _dup(60) "="
+di as text "SUMMARY — Staggered DiD Estimates (all baselines)"
 di as text _dup(60) "="
 di as text ""
-di as text "Tag      | TWFE b (se)         | CSDID ATT (se)      | dCdH E1 (se)"
-di as text "---------|---------------------|---------------------|-------------------"
+di as text "  Baseline   | TWFE D_treat         | CS(2021) ATT(simple)"
+di as text "  -----------|---------------------|--------------------"
 foreach tag of local b_tags {
-    di as text "`tag'  | " ///
-       %7.4f TWFE_`tag'[1,1] " (" %6.4f TWFE_`tag'[1,2] ")  | " ///
-       %7.4f CSDD_`tag'[1,1] " (" %6.4f CSDD_`tag'[1,2] ")  | " ///
-       %7.4f DCDH_`tag'[1,1] " (" %6.4f DCDH_`tag'[1,2] ")"
+    di as text "  `tag'      | " ///
+        %8.5f `b_twfe_`tag'' " (" %7.5f `se_twfe_`tag'' ")  | " ///
+        %8.5f `b_cs_`tag''   " (" %7.5f `se_cs_`tag'' ")"
 }
 
-di as text _newline "dCdH dynamics (E1 E2 E3):"
-foreach tag of local b_tags {
-    di as text "  `tag': E1=" %7.4f DCDH_`tag'[1,1] ///
-               "  E2=" %7.4f DCDH_`tag'[2,1] "  E3=" %7.4f DCDH_`tag'[3,1]
-}
-di as text _newline "dCdH placebo (should be ~0):"
-foreach tag of local b_tags {
-    di as text "  `tag': P1=" %7.4f DCDH_`tag'[4,1] "  P2=" %7.4f DCDH_`tag'[5,1]
-}
-
-
-* ==============================================================================
-* EXPORT — Excel (all baselines)
-* ==============================================================================
-
-clear
-qui set obs 52   // 4 baselines x (1 TWFE + 1 CSDID + 5 dCdH) = 4x7=28; set extra
-
-gen str20 estimator = ""
-gen str10 tag       = ""
-gen str5  stat      = ""
-gen double b        = .
-gen double se       = .
-gen double lb95     = .
-gen double ub95     = .
-
-local row = 1
-
-foreach tag of local b_tags {
-    qui replace estimator = "TWFE"      in `row'
-    qui replace tag       = "`tag'"     in `row'
-    qui replace stat      = "ATT"       in `row'
-    qui replace b         = TWFE_`tag'[1,1] in `row'
-    qui replace se        = TWFE_`tag'[1,2] in `row'
-    local ++row
-
-    qui replace estimator = "CSDID"     in `row'
-    qui replace tag       = "`tag'"     in `row'
-    qui replace stat      = "ATT"       in `row'
-    qui replace b         = CSDD_`tag'[1,1] in `row'
-    qui replace se        = CSDD_`tag'[1,2] in `row'
-    local ++row
-
-    local dcdh_stats "E1 E2 E3 P1 P2"
-    forval i = 1/5 {
-        local lbl : word `i' of `dcdh_stats'
-        qui replace estimator = "dCdH"      in `row'
-        qui replace tag       = "`tag'"     in `row'
-        qui replace stat      = "`lbl'"     in `row'
-        qui replace b         = DCDH_`tag'[`i',1] in `row'
-        qui replace se        = DCDH_`tag'[`i',2] in `row'
-        local ++row
-    }
-}
-
-keep in 1/`=`row' - 1'
-qui replace lb95 = b - 1.96 * se
-qui replace ub95 = b + 1.96 * se
-
-export excel using "5. output/tables/tab_estimator_comparison.xlsx", ///
-    firstrow(variables) replace
-di as text "Excel: 5. output/tables/tab_estimator_comparison.xlsx"
-
-
-* ==============================================================================
-* EXPORT — LaTeX (4 columns: nb2005 nb2008 nb2011 b2003)
-* ==============================================================================
-
+* LaTeX
+local TeX "5. output/tables/tab_staggered.tex"
 capture file close _tex
-file open _tex using "5. output/tables/tab_estimator_comparison.tex", write replace
+file open  _tex using "`TeX'", write replace
+
 file write _tex "\begin{table}[htbp]" _n
 file write _tex "\centering" _n
-file write _tex "\caption{Estimator Comparison: TWFE, CS(2021), and dCdH}" _n
-file write _tex "\label{tab:estimator_comparison}" _n
+file write _tex "\caption{Staggered DiD: Effect of First Earthquake Exposure (MMI$\geq$VI) on Conflict}" _n
+file write _tex "\label{tab:staggered_did}" _n
 file write _tex "\begin{tabular}{lcccc}" _n
 file write _tex "\toprule" _n
 file write _tex " & \multicolumn{4}{c}{Baseline} \\" _n
@@ -282,67 +346,51 @@ file write _tex "\cmidrule(lr){2-5}" _n
 file write _tex "Estimator & nb2005 & nb2008 & nb2011 & b2003 \\" _n
 file write _tex "\midrule" _n
 
-* TWFE row — file write cannot evaluate expressions; pre-compute into locals first
-file write _tex "TWFE ($\hat{\beta}$, $W_{it}$)"
+* TWFE row
+file write _tex "TWFE ($D_{treat}$)"
 foreach tag of local b_tags {
-    local bval = string(TWFE_`tag'[1,1], "%7.4f")
+    local bval = string(`b_twfe_`tag'', "%9.6f")
     file write _tex " & `bval'"
 }
 file write _tex " \\" _n
 file write _tex " "
 foreach tag of local b_tags {
-    local seval = string(TWFE_`tag'[1,2], "%7.4f")
+    local seval = string(`se_twfe_`tag'', "%9.6f")
     file write _tex " & (`seval')"
 }
 file write _tex " \\" _n "\addlinespace" _n
 
-* CSDID row
-file write _tex "CS(2021) (Aggregate ATT)"
+* CS(2021) row
+file write _tex "CS(2021) ATT"
 foreach tag of local b_tags {
-    local bval = string(CSDD_`tag'[1,1], "%7.4f")
+    local bval = string(`b_cs_`tag'', "%9.6f")
     file write _tex " & `bval'"
 }
 file write _tex " \\" _n
 file write _tex " "
 foreach tag of local b_tags {
-    local seval = string(CSDD_`tag'[1,2], "%7.4f")
+    local seval = string(`se_cs_`tag'', "%9.6f")
     file write _tex " & (`seval')"
 }
-file write _tex " \\" _n "\addlinespace" _n
-
-* dCdH E1 E2 E3 rows
-foreach stat in E1 E2 E3 {
-    local i = substr("`stat'", 2, 1)
-    file write _tex "dCdH (`stat')"
-    foreach tag of local b_tags {
-        local bval = string(DCDH_`tag'[`i',1], "%7.4f")
-        file write _tex " & `bval'"
-    }
-    file write _tex " \\" _n
-    file write _tex " "
-    foreach tag of local b_tags {
-        local seval = string(DCDH_`tag'[`i',2], "%7.4f")
-        file write _tex " & (`seval')"
-    }
-    file write _tex " \\" _n
-    if "`stat'" != "E3" file write _tex "\addlinespace" _n
-}
+file write _tex " \\" _n
 
 file write _tex "\midrule" _n
 file write _tex "\multicolumn{5}{l}{\textit{Notes:} SE clustered at village level.} \\" _n
-file write _tex "\multicolumn{5}{l}{TWFE: village + year FE. CS(2021): not-yet-treated control.} \\" _n
-file write _tex "\multicolumn{5}{l}{dCdH: cohort 2008 excluded (Helsinki Peace Accord).} \\" _n
-file write _tex "\multicolumn{5}{l}{No controls in main spec. Time: PODES survey wave.} \\" _n
-file write _tex "\multicolumn{5}{l}{nb2005 = native 2005 boundaries (PRIMARY). b2003 = id\_parent\_2003.} \\" _n
-file write _tex "\multicolumn{5}{l}{CS(2021) estimated for nb2011 only (feasible N $\approx$ 200k).} \\" _n
-file write _tex "\multicolumn{5}{l}{* p$<$0.1 ** p$<$0.05 *** p$<$0.01}" _n
+file write _tex "\multicolumn{5}{l}{Treatment: $g_{year}$ = first calendar year D\textsubscript{mmi6}=1 from annual ShakeMap rasters.} \\" _n
+file write _tex "\multicolumn{5}{l}{TWFE: $D_{treat,it}=\mathbf{1}\{t \geq g_{year,i}\}$; village + year FE.} \\" _n
+file write _tex "\multicolumn{5}{l}{CS(2021): \texttt{csdid}, method(dripw), not-yet-treated control group.} \\" _n
+file write _tex "\multicolumn{5}{l}{Event study in calendar years relative to first MMI$\geq$VI exposure.} \\" _n
+file write _tex "\multicolumn{5}{l}{Sample: KRB Medium/High seismic hazard zones (in\_sample=1).} \\" _n
+file write _tex "\multicolumn{5}{l}{* p$<$0.1, ** p$<$0.05, *** p$<$0.01}" _n
 file write _tex "\bottomrule" _n
 file write _tex "\end{tabular}" _n
 file write _tex "\end{table}" _n
-file close _tex
-di as text "LaTeX: 5. output/tables/tab_estimator_comparison.tex"
 
-di as text _newline _dup(60) "="
+file close _tex
+di as text "LaTeX: `TeX'"
+
+
+di as text _newline(2) _dup(60) "="
 di as text "07_analysis_staggered.do  END  $S_DATE  $S_TIME"
 di as text _dup(60) "="
 
