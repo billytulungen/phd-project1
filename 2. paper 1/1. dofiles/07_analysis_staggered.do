@@ -241,8 +241,7 @@ foreach tag of local b_tags {
             local b_cs_`tag'  = _s[1, 1]
             local se_cs_`tag' = _s[2, 1]
             di as text "  ATT(simple): b=" %9.6f `b_cs_`tag'' ///
-                       "  se=" %8.6f `se_cs_`tag'' ///
-                       "  95% CI [" %8.6f _s[5,1] ", " %8.6f _s[6,1] "]"
+                       "  se=" %8.6f `se_cs_`tag''
         }
         else di as text "  estat simple failed (rc=" _rc ")"
 
