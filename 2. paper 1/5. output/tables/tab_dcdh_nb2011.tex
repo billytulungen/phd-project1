@@ -1,0 +1,19 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{1}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}\\
+                    &\multicolumn{1}{c}{=1 jika ada konflik/perkelahian massal APAPUN jenisnya (union semua tipe)}\\
+\midrule
+1=any MMI≥VI in inter-PODES interval (monthly, non-absorbing)&      -0.030\sym{***}\\
+                    &     (0.007)         \\
+\midrule
+Observations        &     155,946         \\
+Adj. R-squared      &       0.111         \\
+\bottomrule
+\multicolumn{2}{l}{\footnotesize SE clustered at village level.}\\
+\multicolumn{2}{l}{\footnotesize Village and year FE absorbed.}\\
+\multicolumn{2}{l}{\footnotesize D\\_interval: binary, monthly MMI$\geq in [enum(t-1)+1mo, enum(t)$-$1yr$-$1mo].}\\
+\multicolumn{2}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}
