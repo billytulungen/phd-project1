@@ -369,6 +369,74 @@ foreach tag of local b_tags {
     drop L1_D_interval L2_D_interval
 
 
+    * ── [1c] Robustness TWFE DL: Kabupaten Clustering ───────────────────────
+    di as text _newline "--- [1c] Robustness: Kabupaten Cluster ---"
+
+    quietly xtset village_code wave_num
+    quietly gen byte L1_D_interval = L.D_interval
+    quietly gen byte L2_D_interval = L2.D_interval
+
+    capture quietly reghdfe conflict_any D_interval L1_D_interval L2_D_interval `ctrl_use', ///
+        absorb(village_code year_podes) vce(cluster region_id)
+    if !_rc {
+        estimates store twfe_dl_kab_`tag'
+        di as text "  Kabupaten cluster — D_interval: b=" %9.6f _b[D_interval] ///
+                   "  se=" %8.6f _se[D_interval]
+        di as text "  L1: b=" %9.6f _b[L1_D_interval] "  se=" %8.6f _se[L1_D_interval]
+        di as text "  L2: b=" %9.6f _b[L2_D_interval] "  se=" %8.6f _se[L2_D_interval]
+        di as text "  N=" e(N)
+
+        esttab twfe_dl_`tag' twfe_dl_kab_`tag' ///
+            using "5. output/tables/tab_twfe_dl_cluster_`tag'.tex", replace ///
+            booktabs label                                                    ///
+            b(3) se(3) star(* 0.1 ** 0.05 *** 0.01)                        ///
+            keep(D_interval L1_D_interval L2_D_interval)                    ///
+            mtitles("Village Cluster" "Kabupaten Cluster")                  ///
+            stats(N r2_a, fmt(%9.0fc %9.3f)                                 ///
+                  labels("Observations" "Adj. R-squared"))                  ///
+            nonotes addnotes(                                                ///
+                "Cols (1): clustered di level desa. Cols (2): level kabupaten (region\_id)." ///
+                "D\_interval + L1 + L2: TWFE distributed-lag, non-absorbing interval treatment." ///
+                "* p<0.1, ** p<0.05, *** p<0.01")
+        di as text "  Saved: tab_twfe_dl_cluster_`tag'.tex"
+    }
+    else {
+        di as error "  Kabupaten cluster DL failed (rc=" _rc ")"
+    }
+
+    * ── [1d] Robustness TWFE DL: Tanpa Kontrol ──────────────────────────────
+    di as text _newline "--- [1d] Robustness: No Controls ---"
+
+    capture quietly reghdfe conflict_any D_interval L1_D_interval L2_D_interval, ///
+        absorb(village_code year_podes) vce(cluster village_code)
+    if !_rc {
+        estimates store twfe_dl_noctl_`tag'
+        di as text "  No controls — D_interval: b=" %9.6f _b[D_interval] ///
+                   "  se=" %8.6f _se[D_interval]
+        di as text "  L1: b=" %9.6f _b[L1_D_interval] "  se=" %8.6f _se[L1_D_interval]
+        di as text "  L2: b=" %9.6f _b[L2_D_interval] "  se=" %8.6f _se[L2_D_interval]
+
+        esttab twfe_dl_noctl_`tag' twfe_dl_`tag' ///
+            using "5. output/tables/tab_twfe_dl_noctl_`tag'.tex", replace ///
+            booktabs label                                                   ///
+            b(3) se(3) star(* 0.1 ** 0.05 *** 0.01)                       ///
+            keep(D_interval L1_D_interval L2_D_interval)                   ///
+            mtitles("Tanpa Kontrol" "Dengan Kontrol")                      ///
+            stats(N r2_a, fmt(%9.0fc %9.3f)                                ///
+                  labels("Observations" "Adj. R-squared"))                 ///
+            nonotes addnotes(                                               ///
+                "SE clustered di level desa. Village + year FE absorbed."  ///
+                "D\_interval + L1 + L2: TWFE distributed-lag, non-absorbing interval treatment." ///
+                "* p<0.1, ** p<0.05, *** p<0.01")
+        di as text "  Saved: tab_twfe_dl_noctl_`tag'.tex"
+    }
+    else {
+        di as error "  No-controls DL failed (rc=" _rc ")"
+    }
+
+    drop L1_D_interval L2_D_interval
+
+
     * ── [2] dCdH — did_multiplegt_dyn (no controls; main spec) ───────────────
     di as text _newline "--- [2] dCdH (did_multiplegt_dyn) ---"
     di as text "  Y=conflict_any  G=village_code  T=wave_num  D=D_interval"

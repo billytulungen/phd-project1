@@ -409,16 +409,17 @@ else {
     tab g_year if g_year > 0, missing
 
     di as text "  Running bacondecomp..."
-    capture noisily bacondecomp conflict_any D_treat, ///
-        ddetail stub(_bd) ddraw
+    capture noisily bacondecomp conflict_any D_treat, ddetail
     if _rc == 0 {
         di as text "  Bacon decomp complete."
         capture graph export "5. output/figures/fig_bacon_nb2005.pdf", ///
             replace as(pdf)
         if _rc == 0 di as text "  Saved: fig_bacon_nb2005.pdf"
+        else di as text "  (graph export skipped)"
     }
     else {
         di as error "  bacondecomp failed (rc=" _rc ")"
+        di as text "  Try manually: bacondecomp conflict_any D_treat, ddetail"
     }
 }
 
