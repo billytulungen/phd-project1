@@ -1,0 +1,49 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{2}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}\\
+                    &\multicolumn{1}{c}{Unbalanced}&\multicolumn{1}{c}{Balanced (5 waves)}\\
+\midrule
+Primary dummy: =1 if MMI>=VI in (field\_year-1) at native 2011 bdry [=L1]&     -0.0017         &     -0.0017         \\
+                    &    (0.0086)         &    (0.0086)         \\
+\addlinespace
+Population (t-1 PODES wave)&     -0.0000         &     -0.0000         \\
+                    &    (0.0000)         &    (0.0000)         \\
+\addlinespace
+Paved road (t-1)    &      0.0026\sym{*}  &      0.0026\sym{*}  \\
+                    &    (0.0015)         &    (0.0015)         \\
+\addlinespace
+Any HH with electricity (t-1)&     -0.0012         &     -0.0012         \\
+                    &    (0.0071)         &    (0.0071)         \\
+\addlinespace
+# Primary schools (t-1)&      0.0003         &      0.0003         \\
+                    &    (0.0005)         &    (0.0005)         \\
+\addlinespace
+Distance to district capital (t-1)&      0.0001\sym{**} &      0.0001\sym{**} \\
+                    &    (0.0000)         &    (0.0000)         \\
+\addlinespace
+# Households (t-1)  &      0.0000         &      0.0000         \\
+                    &    (0.0000)         &    (0.0000)         \\
+\addlinespace
+Internet available (t-1)&     -0.0030\sym{**} &     -0.0030\sym{**} \\
+                    &    (0.0014)         &    (0.0014)         \\
+\addlinespace
+(max) mblphn        &     -0.0043         &     -0.0043         \\
+                    &    (0.0039)         &    (0.0039)         \\
+\addlinespace
+Police station present (t-1)&     -0.0022         &     -0.0022         \\
+                    &    (0.0030)         &    (0.0030)         \\
+\addlinespace
+# Health centers (t-1)&      0.0020         &      0.0020         \\
+                    &    (0.0013)         &    (0.0013)         \\
+\addlinespace
+Constant            &      0.0270\sym{***}&      0.0270\sym{***}\\
+                    &    (0.0080)         &    (0.0080)         \\
+\midrule
+Observations        &     155,946         &     155,946         \\
+Adj. R$^2$          &       0.110         &       0.110         \\
+\bottomrule
+\multicolumn{3}{l}{\footnotesize SE clustered at village level in parentheses. Village and year FE in all specs. * p$<$0.1 ** p$<$0.05 *** p$<$0.01 Balanced: villages with all 5 waves present.}\\
+\end{tabular}
+}

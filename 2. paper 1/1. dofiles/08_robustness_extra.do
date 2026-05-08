@@ -587,85 +587,49 @@ file write fh "\toprule" _newline
 file write fh "Spesifikasi & \$\hat{\beta}\$ & SE & N & Keterangan \\" _newline
 file write fh "\midrule" _newline
 
-file write fh "\multicolumn{5}{l}{\textit{Panel A: Province \$\times\$ Wave Fixed Effects}} \\" _newline
-foreach row in "Village + Year FE (baseline)" "Village + Prov$\times$Year FE" {
-    if "`row'" == "Village + Year FE (baseline)" {
-        local bb = `b_base_nb2005'
-        local ss = `se_base_nb2005'
-        local nn = `N_base_nb2005'
-        local kk "Spesifikasi utama"
-    }
-    else {
-        local bb = `b_provfe_nb2005'
-        local ss = `se_provfe_nb2005'
-        local nn = `N_provfe_nb2005'
-        local kk "Kontrol shok provinsi"
-    }
-    addstars `bb' `ss'
-    file write fh "`row' & " %6.4f (`bb') r(s) " & (" %6.4f (`ss') ") & " %9.0fc (`nn') " & `kk' \\" _newline
-}
+* Panel A — Province x Wave FE (write rows directly to avoid $ in foreach strings)
+file write fh "\multicolumn{5}{l}{\textit{Panel A: Province \$\times\$ Wave FE}} \\" _newline
 
+addstars `b_base_nb2005' `se_base_nb2005'
+file write fh "Village + Year FE (baseline) & " %6.4f (`b_base_nb2005') r(s) " & (" %6.4f (`se_base_nb2005') ") & " %9.0fc (`N_base_nb2005') " & Spesifikasi utama \\" _newline
+
+addstars `b_provfe_nb2005' `se_provfe_nb2005'
+file write fh "Village + Province\$\times\$Year FE & " %6.4f (`b_provfe_nb2005') r(s) " & (" %6.4f (`se_provfe_nb2005') ") & " %9.0fc (`N_provfe_nb2005') " & Kontrol shok provinsi \\" _newline
+
+* Panel B — Balanced Panel
 file write fh "\addlinespace" _newline
 file write fh "\multicolumn{5}{l}{\textit{Panel B: Panel Seimbang}} \\" _newline
-foreach row in "Unbalanced (baseline)" "Balanced (7 waves)" {
-    if "`row'" == "Unbalanced (baseline)" {
-        local bb = `b_balbase_nb2005'
-        local ss = `se_balbase_nb2005'
-        local nn = `N_balbase_nb2005'
-        local kk "Semua desa"
-    }
-    else {
-        local bb = `b_bal_nb2005'
-        local ss = `se_bal_nb2005'
-        local nn = `N_bal_nb2005'
-        local kk "Hanya desa dengan 7 wave"
-    }
-    addstars `bb' `ss'
-    file write fh "`row' & " %6.4f (`bb') r(s) " & (" %6.4f (`ss') ") & " %9.0fc (`nn') " & `kk' \\" _newline
-}
 
+addstars `b_balbase_nb2005' `se_balbase_nb2005'
+file write fh "Unbalanced (baseline) & " %6.4f (`b_balbase_nb2005') r(s) " & (" %6.4f (`se_balbase_nb2005') ") & " %9.0fc (`N_balbase_nb2005') " & Semua desa \\" _newline
+
+addstars `b_bal_nb2005' `se_bal_nb2005'
+file write fh "Balanced (7 waves) & " %6.4f (`b_bal_nb2005') r(s) " & (" %6.4f (`se_bal_nb2005') ") & " %9.0fc (`N_bal_nb2005') " & Hanya desa 7 wave \\" _newline
+
+* Panel C — Drop Always-Treated
 file write fh "\addlinespace" _newline
 file write fh "\multicolumn{5}{l}{\textit{Panel C: Hilangkan Unit Selalu-Diperlakukan}} \\" _newline
-foreach row in "Semua unit (baseline)" "Hapus selalu-diperlakukan" {
-    if "`row'" == "Semua unit (baseline)" {
-        local bb = `b_atbase_nb2005'
-        local ss = `se_atbase_nb2005'
-        local nn = `N_atbase_nb2005'
-        local kk "Termasuk selalu-diperlakukan"
-    }
-    else {
-        local bb = `b_at_nb2005'
-        local ss = `se_at_nb2005'
-        local nn = `N_at_nb2005'
-        local kk "Hapus g\_year \$\leq\$ 2005"
-    }
-    addstars `bb' `ss'
-    file write fh "`row' & " %6.4f (`bb') r(s) " & (" %6.4f (`ss') ") & " %9.0fc (`nn') " & `kk' \\" _newline
-}
 
+addstars `b_atbase_nb2005' `se_atbase_nb2005'
+file write fh "Semua unit (baseline) & " %6.4f (`b_atbase_nb2005') r(s) " & (" %6.4f (`se_atbase_nb2005') ") & " %9.0fc (`N_atbase_nb2005') " & Termasuk selalu-diperlakukan \\" _newline
+
+addstars `b_at_nb2005' `se_at_nb2005'
+file write fh "Hapus selalu-diperlakukan & " %6.4f (`b_at_nb2005') r(s) " & (" %6.4f (`se_at_nb2005') ") & " %9.0fc (`N_at_nb2005') " & g\_year \$\leq\$ 2005 dibuang \\" _newline
+
+* Panel D — Forward Placebo (if available)
 if `skip_fwd' == 0 {
     file write fh "\addlinespace" _newline
     file write fh "\multicolumn{5}{l}{\textit{Panel D: Plasebo Treatment Masa Depan}} \\" _newline
-    foreach row in "D\_interval (current)" "F1\_D\_interval (future, placebo)" {
-        if regexm("`row'", "current") {
-            local bb = `b_curr_nb2005'
-            local ss = `se_curr_nb2005'
-            local nn = `N_curr_nb2005'
-            local kk "Treatment interval saat ini"
-        }
-        else {
-            local bb = `b_fwd_nb2005'
-            local ss = `se_fwd_nb2005'
-            local nn = `N_fwd_nb2005'
-            local kk "Harus nol (plasebo)"
-        }
-        addstars `bb' `ss'
-        file write fh "`row' & " %6.4f (`bb') r(s) " & (" %6.4f (`ss') ") & " %9.0fc (`nn') " & `kk' \\" _newline
-    }
+
+    addstars `b_curr_nb2005' `se_curr_nb2005'
+    file write fh "D\_interval (current) & " %6.4f (`b_curr_nb2005') r(s) " & (" %6.4f (`se_curr_nb2005') ") & " %9.0fc (`N_curr_nb2005') " & Treatment interval saat ini \\" _newline
+
+    addstars `b_fwd_nb2005' `se_fwd_nb2005'
+    file write fh "F1\_D\_interval (future, placebo) & " %6.4f (`b_fwd_nb2005') r(s) " & (" %6.4f (`se_fwd_nb2005') ") & " %9.0fc (`N_fwd_nb2005') " & Harus nol (plasebo) \\" _newline
 }
 
 file write fh "\midrule" _newline
-file write fh "\multicolumn{5}{p{0.95\textwidth}}{\textit{Catatan:} TWFE LPM dengan village dan year FE (kecuali Panel A yang mengganti year FE dengan province$\times$year FE). Variabel dependen: konflik komunal biner. Sample: KRB Menengah/Tinggi. * p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01} \\" _newline
+file write fh "\multicolumn{5}{p{0.95\textwidth}}{\textit{Catatan:} Baseline: TWFE LPM dengan village dan year FE. Panel A: year FE diganti province\$\times\$year FE. Variabel dependen: konflik komunal. Sample: KRB Menengah/Tinggi. * p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01} \\" _newline
 file write fh "\bottomrule" _newline
 file write fh "\end{tabular}" _newline
 file write fh "\end{table}" _newline
