@@ -184,10 +184,45 @@ komunal yang relatif jarang namun berdampak. Sebanyak 0,5 persen desa-tahun meng
 paparan MMI$\geq$VI pada tahun sebelumnya.
 
 \begin{table}[H]
-  \centering
-  \caption{Statistik Deskriptif --- KRB Medium/Tinggi, Baseline Native 2005}
-  \label{tab:descriptive}
-  \input{../5. output/tables/tab_descriptive_nb2005.tex}
+\centering
+\caption{Statistik Deskriptif --- KRB Medium/Tinggi, Baseline Native 2005 (nb2005)}
+\label{tab:descriptive}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Variabel & Rerata & Std. Dev. & Min & Maks \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Variabel Hasil}} \\
+Konflik komunal (biner) & 0.026 & 0.159 & 0 & 1 \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel B: Treatment --- MMI Rata-rata (Kontinu)}} \\
+MMI lag 1 ($t-1$) & 1.941 & 1.845 & 0 & 8.2 \\
+MMI lag 2 ($t-2$) & 1.988 & 1.900 & 0 & 8.3 \\
+MMI lag 3 ($t-3$) & 1.955 & 1.914 & 0 & 8.5 \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel C: Treatment --- Dummy MMI$\geq$VI (Biner)}} \\
+$D_{mmi6}$ lag 1 & 0.005 & 0.069 & 0 & 1 \\
+$D_{mmi6}$ lag 2 & 0.007 & 0.086 & 0 & 1 \\
+$D_{mmi6}$ lag 3 & 0.015 & 0.123 & 0 & 1 \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel D: Kovariat Kontrol (Dilag Satu Gelombang)}} \\
+Populasi & 1,774.8 & 3,941.5 & 0 & 160,222 \\
+Proporsi jalan beraspal & 0.743 & 0.437 & 0 & 1 \\
+Proporsi RT berelektrisitas & 0.979 & 0.143 & 0 & 1 \\
+Jumlah SD & 2.082 & 2.361 & 0 & 69 \\
+Jarak ke ibu kota kabupaten (km) & 37.508 & 46.201 & 0 & 997 \\
+Jumlah rumah tangga & 468.4 & 1,025.8 & 0 & 43,941 \\
+Internet tersedia & 0.207 & 0.405 & 0 & 1 \\
+Kepemilikan handphone & 0.913 & 0.281 & 0 & 1 \\
+Kehadiran polsek & 0.133 & 0.340 & 0 & 1 \\
+Jumlah puskesmas & 0.333 & 0.567 & 0 & 9 \\
+\bottomrule
+\multicolumn{5}{p{0.9\textwidth}}{\footnotesize Sampel: KRB Medium/Tinggi, gelombang PODES
+2005--2024, baseline native 2005. Total obs.: 260,736 (variabel outcome); kovariat:
+214,965--223,488 karena missing pada beberapa gelombang. MMI lag 3 missing untuk
+gelombang 2002 (lookup 1999, di luar cakupan ShakeMap). Sumber: PODES BPS dan ShakeMap
+USGS (agregasi raster).} \\
+\end{tabular}
 \end{table}
 
 \subsection{Paparan Seismik: ShakeMap USGS}
@@ -371,10 +406,7 @@ secara statistik pada level 5\% untuk spesifikasi lag $t-1$ tunggal (MMI$\geq$VI
 mencerminkan bahwa efek jangka pendek---dibandingkan dengan distributed-lag atau
 spesifikasi staggered---lebih kecil dan lebih tidak presisi.
 
-\begin{table}[H]
-  \centering
-  \input{../5. output/tables/tab_robust_crossbaseline.tex}
-\end{table}
+\input{../5. output/tables/tab_robust_crossbaseline.tex}
 
 %===============================================================================
 \section{Estimator Staggered DiD dan Event Study}
@@ -386,10 +418,7 @@ Tabel~\ref{tab:estimator_comparison} membandingkan TWFE dengan treatment absorbi
 CS(2021), TWFE dengan treatment non-absorbing, dan dCdH secara berdampingan untuk
 keempat baseline.
 
-\begin{table}[H]
-  \centering
-  \input{../5. output/tables/tab_estimator_comparison.tex}
-\end{table}
+\input{../5. output/tables/tab_estimator_comparison.tex}
 
 \paragraph{Panel A: Treatment Absorbing (CS2021 vs.\ TWFE).}
 TWFE dengan $D_{treat}$ (absorbing) menghasilkan estimasi yang lebih besar secara
