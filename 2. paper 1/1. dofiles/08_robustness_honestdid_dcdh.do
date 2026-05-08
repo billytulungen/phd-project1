@@ -197,21 +197,7 @@ foreach tag of local b_tags {
     * Verify expected number of stored coefficients
     local N_stored = colsof(e(b))
     if `N_stored' != `N_tot_hd' {
-        di as text "  WARNING: e(b) has `N_stored' coefficients, expected `N_tot_hd'."
-        di as text "  Adjusting: N_stored=`N_stored'"
-        local N_tot_hd = `N_stored'
-        * Re-determine neff and nplac from stored results
-        * Naming: Effect_1...Effect_k then Placebo_1...Placebo_m
-        local cnames_dcdh : colnames e(b)
-        local neff_actual = 0
-        local nplac_actual = 0
-        foreach cn of local cnames_dcdh {
-            if regexm("`cn'", "^Effect_") local neff_actual = `neff_actual' + 1
-            if regexm("`cn'", "^Placebo_") local nplac_actual = `nplac_actual' + 1
-        }
-        local neff  = `neff_actual'
-        local nplac = `nplac_actual'
-        di as text "  Adjusted: effects=`neff' placebo=`nplac'"
+        di as text "  NOTE: e(b) has `N_stored' cols (includes Av_tot_eff etc.) — using name-based lookup below"
     }
 
     if `nplac' < 1 {
@@ -236,14 +222,27 @@ foreach tag of local b_tags {
     *   [Placebo_nplac (t=-(nplac)), ..., Placebo_1 (t=-1)]  = pre
     *   [Effect_1 (t=0), Effect_2 (t=1), ...]                = post
     *
-    * Build permutation list: original column indices in new order
+    * Build permutation by scanning column names — robust to Av_tot_eff etc.
+    local cnames_all : colnames _B_dcdh
+    local effect_cols ""
+    local placebo_cols ""
+    local _ci = 0
+    foreach cn of local cnames_all {
+        local _ci = `_ci' + 1
+        if regexm("`cn'", "^Effect_[0-9]") local effect_cols "`effect_cols' `_ci'"
+        if regexm("`cn'", "^Placebo_[0-9]") local placebo_cols "`placebo_cols' `_ci'"
+    }
+    local neff  : word count `effect_cols'
+    local nplac : word count `placebo_cols'
+    local N_tot_hd = `neff' + `nplac'
+    di as text "  Confirmed: effects=`neff' cols (`effect_cols'), placebos=`nplac' cols (`placebo_cols')"
 
     local perm ""
     forvalues j = `nplac'(-1)1 {
-        local perm "`perm' `=`neff'+`j''"    // Placebo_j at original col neff+j
+        local perm "`perm' `: word `j' of `placebo_cols''"
     }
-    forvalues j = 1/`neff' {
-        local perm "`perm' `j'"               // Effect_j at original col j
+    foreach c of local effect_cols {
+        local perm "`perm' `c'"
     }
     di as text "  Permutation (original cols in new order): `perm'"
 
