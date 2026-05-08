@@ -339,12 +339,47 @@ lag $t-1$, $t-2$, dan $t-3$ untuk treatment kontinu (MMI rata-rata) dan biner
 (MMI$\geq$VI).
 
 \begin{table}[H]
-  \centering
-  \caption{Hasil Utama: Pengaruh Paparan Gempa Bumi terhadap Konflik Komunal\\
-           \textit{Baseline: Native 2005, Distributed-Lag TWFE}}
-  \label{tab:main_nb2005}
-  \small
-  \input{../5. output/tables/tab_main_nb2005.tex}
+\centering
+\caption{Hasil Utama: Pengaruh Paparan Gempa Bumi terhadap Konflik Komunal\\
+  \textit{Baseline: Native 2005, Distributed-Lag TWFE, $N=214{,}965$}}
+\label{tab:main_nb2005}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{MMI Kontinu} & \multicolumn{2}{c}{Dummy MMI$\geq$VI} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & (1) Tanpa Kontrol & (2) Kontrol & (3) Tanpa Kontrol & (4) Kontrol \\
+\midrule
+$L_1(\text{MMI})$, jangka pendek ($t-1$)
+  & $-0.000^{*}$ & $-0.001^{***}$ & & \\
+  & $(0.000)$ & $(0.000)$ & & \\[3pt]
+$L_2(\text{MMI})$, jangka menengah ($t-2$)
+  & $-0.000$ & $-0.000$ & & \\
+  & $(0.000)$ & $(0.000)$ & & \\[3pt]
+$L_3(\text{MMI})$, jangka panjang ($t-3$)
+  & $0.000^{**}$ & $0.000^{*}$ & & \\
+  & $(0.000)$ & $(0.000)$ & & \\[3pt]
+$L_1(D_{mmi6})$, jangka pendek ($t-1$)
+  & & & $-0.004$ & $-0.005$ \\
+  & & & $(0.004)$ & $(0.005)$ \\[3pt]
+$L_2(D_{mmi6})$, jangka menengah ($t-2$)
+  & & & $0.007^{*}$ & $0.008^{**}$ \\
+  & & & $(0.004)$ & $(0.004)$ \\[3pt]
+$L_3(D_{mmi6})$, jangka panjang ($t-3$)
+  & & & $0.001$ & $0.003$ \\
+  & & & $(0.003)$ & $(0.003)$ \\
+\midrule
+Observasi & 260,736 & 214,965 & 260,736 & 214,965 \\
+Adj.\ $R^2$ & 0.076 & 0.088 & 0.076 & 0.088 \\
+\bottomrule
+\multicolumn{5}{p{0.9\textwidth}}{\footnotesize
+  Baseline: Native 2005 (PRIMARY). SE clustered di level desa (Abadie et al.\ 2023).
+  Semua spec: village FE + wave FE (reghdfe). Sampel: KRB Medium/Tinggi (in\_sample=1).
+  Kontrol (Kolom 2 dan 4): populasi, jalan beraspal, elektrifikasi, sekolah SD, jarak
+  ke ibu kota kabupaten, jumlah RT, internet, handphone, polsek, puskesmas---semua dilag.
+  $L_3$ missing untuk gelombang 2002 (lookup 1999 di luar cakupan ShakeMap).
+  $^{*}p<0{,}1$, $^{**}p<0{,}05$, $^{***}p<0{,}01$.}
+\end{tabular}
 \end{table}
 
 \paragraph{Interpretasi koefisien.} Pada spesifikasi treatment biner dengan kontrol
@@ -375,11 +410,43 @@ Tabel~\ref{tab:main_b2003} menyajikan hasil untuk baseline b2003 (8 gelombang,
 awal 2002 yang memberi cakrawala observasi lebih panjang.
 
 \begin{table}[H]
-  \centering
-  \caption{Hasil Utama: Baseline 2003 (8 Gelombang, 2002--2024)}
-  \label{tab:main_b2003}
-  \small
-  \input{../5. output/tables/tab_main_b2003.tex}
+\centering
+\caption{Hasil Utama: Baseline 2003 (8 Gelombang, 2002--2024, $N=256{,}993$)}
+\label{tab:main_b2003}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{MMI Kontinu} & \multicolumn{2}{c}{Dummy MMI$\geq$VI} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & (1) Tanpa Kontrol & (2) Kontrol & (3) Tanpa Kontrol & (4) Kontrol \\
+\midrule
+$L_1(\text{MMI})$, jangka pendek ($t-1$)
+  & $-0.000^{*}$ & $-0.000^{*}$ & & \\
+  & $(0.000)$ & $(0.000)$ & & \\[3pt]
+$L_2(\text{MMI})$, jangka menengah ($t-2$)
+  & $0.000^{*}$ & $0.000^{**}$ & & \\
+  & $(0.000)$ & $(0.000)$ & & \\[3pt]
+$L_3(\text{MMI})$, jangka panjang ($t-3$)
+  & $-0.000$ & $-0.000$ & & \\
+  & $(0.000)$ & $(0.000)$ & & \\[3pt]
+$L_1(D_{mmi6})$, jangka pendek ($t-1$)
+  & & & $-0.003$ & $-0.003$ \\
+  & & & $(0.004)$ & $(0.004)$ \\[3pt]
+$L_2(D_{mmi6})$, jangka menengah ($t-2$)
+  & & & $-0.009^{***}$ & $-0.008^{**}$ \\
+  & & & $(0.003)$ & $(0.003)$ \\[3pt]
+$L_3(D_{mmi6})$, jangka panjang ($t-3$)
+  & & & $-0.017^{***}$ & $-0.017^{***}$ \\
+  & & & $(0.003)$ & $(0.003)$ \\
+\midrule
+Observasi & 261,366 & 256,993 & 261,366 & 256,993 \\
+Adj.\ $R^2$ & 0.072 & 0.073 & 0.072 & 0.073 \\
+\bottomrule
+\multicolumn{5}{p{0.9\textwidth}}{\footnotesize
+  Baseline: id\_parent\_2003 (8 gelombang, 2002--2024). SE clustered di level desa.
+  Village FE + wave FE. Sampel: KRB Medium/Tinggi. Kontrol lihat Tabel~\ref{tab:main_nb2005}.
+  $^{*}p<0{,}1$, $^{**}p<0{,}05$, $^{***}p<0{,}01$.}
+\end{tabular}
 \end{table}
 
 \paragraph{Interpretasi koefisien.} Pada baseline b2003, pola distributed-lag yang
@@ -406,7 +473,7 @@ secara statistik pada level 5\% untuk spesifikasi lag $t-1$ tunggal (MMI$\geq$VI
 mencerminkan bahwa efek jangka pendek---dibandingkan dengan distributed-lag atau
 spesifikasi staggered---lebih kecil dan lebih tidak presisi.
 
-\input{../5. output/tables/tab_robust_crossbaseline.tex}
+\input{tables/tab_robust_crossbaseline.tex}
 
 %===============================================================================
 \section{Estimator Staggered DiD dan Event Study}
@@ -418,7 +485,7 @@ Tabel~\ref{tab:estimator_comparison} membandingkan TWFE dengan treatment absorbi
 CS(2021), TWFE dengan treatment non-absorbing, dan dCdH secara berdampingan untuk
 keempat baseline.
 
-\input{../5. output/tables/tab_estimator_comparison.tex}
+\input{tables/tab_estimator_comparison.tex}
 
 \paragraph{Panel A: Treatment Absorbing (CS2021 vs.\ TWFE).}
 TWFE dengan $D_{treat}$ (absorbing) menghasilkan estimasi yang lebih besar secara
@@ -541,7 +608,7 @@ dan MMI$\geq$VII sebagai alternatif threshold utama MMI$\geq$VI, untuk baseline 
   \caption{Ketahanan: Threshold MMI Alternatif --- Baseline Native 2005}
   \label{tab:robust_mmi_nb2005}
   \small
-  \input{../5. output/tables/tab_robust_mmi_nb2005.tex}
+  \input{tables/tab_robust_mmi_nb2005.tex}
 \end{table}
 
 \paragraph{MMI$\geq$V ($-0{,}0083^{***}$, SE $= 0{,}0024$).}
@@ -569,7 +636,7 @@ rendah pada baseline tersebut.
   \caption{Ketahanan: PGA-Derived MMI vs.\ ShakeMap --- Baseline Native 2005}
   \label{tab:robust_pga_nb2005}
   \small
-  \input{../5. output/tables/tab_robust_pga_nb2005.tex}
+  \input{tables/tab_robust_pga_nb2005.tex}
 \end{table}
 
 Tabel~\ref{tab:robust_pga_nb2005} membandingkan estimasi ShakeMap (MMI$\geq$VI:
@@ -590,7 +657,7 @@ Tanda negatif konsisten, meskipun estimasi tidak signifikan di semua baseline.
   \caption{Ketahanan: Klusterisasi Kabupaten vs.\ Desa --- Baseline Native 2005}
   \label{tab:robust_cluster_nb2005}
   \small
-  \input{../5. output/tables/tab_robust_cluster_nb2005.tex}
+  \input{tables/tab_robust_cluster_nb2005.tex}
 \end{table}
 
 Panel C di Tabel~\ref{tab:robust_crossbaseline} dan Tabel~\ref{tab:robust_cluster_nb2005}
@@ -618,7 +685,7 @@ sebagai proksi parsial untuk koreksi spasial.
   \caption{Ketahanan: Ukuran Konflik ACLED vs.\ PODES --- Gelombang 2018--2024}
   \label{tab:robust_acled_nb2005}
   \small
-  \input{../5. output/tables/tab_robust_acled_nb2005.tex}
+  \input{tables/tab_robust_acled_nb2005.tex}
 \end{table}
 
 Tabel~\ref{tab:robust_acled_nb2005} membandingkan outcome PODES dan ACLED untuk tiga
@@ -833,49 +900,49 @@ formal untuk batas sensitivitas.
   \centering
   \caption{Robustness: Threshold MMI Alternatif --- Baseline 2003 (b2003)}
   \small
-  \input{../5. output/tables/tab_robust_mmi_b2003.tex}
+  \input{tables/tab_robust_mmi_b2003.tex}
 \end{table}
 
 \begin{table}[H]
   \centering
   \caption{Robustness: Threshold MMI Alternatif --- Baseline Native 2008 (nb2008)}
   \small
-  \input{../5. output/tables/tab_robust_mmi_nb2008.tex}
+  \input{tables/tab_robust_mmi_nb2008.tex}
 \end{table}
 
 \begin{table}[H]
   \centering
   \caption{Robustness: Threshold MMI Alternatif --- Baseline Native 2011 (nb2011)}
   \small
-  \input{../5. output/tables/tab_robust_mmi_nb2011.tex}
+  \input{tables/tab_robust_mmi_nb2011.tex}
 \end{table}
 
 \begin{table}[H]
   \centering
   \caption{Robustness: Klusterisasi Kabupaten --- Baseline Native 2008}
   \small
-  \input{../5. output/tables/tab_robust_cluster_nb2008.tex}
+  \input{tables/tab_robust_cluster_nb2008.tex}
 \end{table}
 
 \begin{table}[H]
   \centering
   \caption{Robustness: Klusterisasi Kabupaten --- Baseline Native 2011}
   \small
-  \input{../5. output/tables/tab_robust_cluster_nb2011.tex}
+  \input{tables/tab_robust_cluster_nb2011.tex}
 \end{table}
 
 \begin{table}[H]
   \centering
   \caption{Robustness: Klusterisasi Kabupaten --- Baseline 2003}
   \small
-  \input{../5. output/tables/tab_robust_cluster_b2003.tex}
+  \input{tables/tab_robust_cluster_b2003.tex}
 \end{table}
 
 \begin{table}[H]
   \centering
   \caption{Robustness: ACLED vs.\ PODES --- Baseline 2003}
   \small
-  \input{../5. output/tables/tab_robust_acled_b2003.tex}
+  \input{tables/tab_robust_acled_b2003.tex}
 \end{table}
 
 \subsection{Event Study TWFE Tambahan}
