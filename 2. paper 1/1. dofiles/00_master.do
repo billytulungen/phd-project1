@@ -82,10 +82,13 @@ local skip_7b = 1   // [7b]  merge native KRB + native MMI into PODES panel
 local skip_8  = 0   // [8]   main TWFE analysis (LPM)
 local skip_9  = 1   // [9]   staggered DiD — TWFE + CS(2021) (07_analysis_staggered.do)
 local skip_9b = 1   // [9b]  staggered DiD — TWFE + dCdH   (07b_analysis_staggered_dcdh.do)
-local skip_10 = 1   // [10]  robustness: TWFE variants + Province×Wave FE + event study
-local skip_11 = 1   // [11]  robustness: HonestDiD sensitivity (Rambachan & Roth 2023)
-local skip_12 = 1   // [12]  robustness: ACLED alternative conflict outcome
-local skip_13 = 1   // [13]  figures: 4-panel event study
+local skip_10  = 1   // [10]   robustness: TWFE variants + Province×Wave FE + event study
+local skip_10b = 1   // [10b]  robustness: extra checks (Province×Wave FE, balanced, drop AT, F-placebo)
+local skip_11  = 1   // [11]   robustness: HonestDiD (L3_D_mmi6 event study, original)
+local skip_11b = 1   // [11b]  robustness: HonestDiD CS2021-aligned (g_year TWFE)
+local skip_11c = 1   // [11c]  robustness: HonestDiD dCdH (did_multiplegt_dyn)
+local skip_12  = 1   // [12]   robustness: ACLED alternative conflict outcome
+local skip_13  = 1   // [13]   figures: 4-panel event study
 
 * KRB seismic hazard threshold: in_sample = 1 if kelas_num >= KRB_MIN_KELAS
 * Classification: 1 = Very Low, 2 = Low, 3 = Moderate, 4 = High (PVMBG 2010)
@@ -1040,6 +1043,94 @@ else {
     clear
     do "1. dofiles/08_robustness_honestdid.do"
     di as text "  [11] DONE"
+}
+
+
+* ==============================================================================
+* [10b] Robustness — Extra checks: Province×Wave FE, balanced panel, drop AT, forward placebo
+*       Output:
+*         5. output/tables/tab_robust_extra_prov_wave_fe_{tag}.tex
+*         5. output/tables/tab_robust_extra_balanced_{tag}.tex
+*         5. output/tables/tab_robust_extra_drop_at_{tag}.tex
+*         5. output/tables/tab_robust_extra_fplacebo_{tag}.tex
+*         5. output/tables/tab_robust_extra_summary.tex
+*         2. log/08_robustness_extra.log
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[10b] ROBUSTNESS — EXTRA CHECKS  (all baselines)"
+di as text _dup(70) "-"
+
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+if _rc != 0 {
+    di as error "ERROR [10b]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+    exit 1
+}
+
+if `skip_10b' {
+    di as text "  SKIPPED (skip_10b=1)"
+}
+else {
+    di as text "  Running 08_robustness_extra.do (all baselines) ..."
+    clear
+    do "1. dofiles/08_robustness_extra.do"
+    di as text "  [10b] DONE"
+}
+
+
+* ==============================================================================
+* [11b] Robustness — HonestDiD CS2021-aligned (g_year TWFE event study)
+*       Output:
+*         5. output/figures/fig_honestdid_{rm,sd}_cs_{nb2005,nb2008,nb2011,b2003}.{pdf,png}
+*         2. log/08_robustness_honestdid_cs.log
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[11b] ROBUSTNESS — HonestDiD CS2021-ALIGNED  (all baselines)"
+di as text _dup(70) "-"
+
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+if _rc != 0 {
+    di as error "ERROR [11b]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+    exit 1
+}
+
+if `skip_11b' {
+    di as text "  SKIPPED (skip_11b=1)"
+}
+else {
+    di as text "  Running 08_robustness_honestdid_cs.do (all baselines) ..."
+    clear
+    do "1. dofiles/08_robustness_honestdid_cs.do"
+    di as text "  [11b] DONE"
+}
+
+
+* ==============================================================================
+* [11c] Robustness — HonestDiD dCdH (did_multiplegt_dyn, interval treatment)
+*       Output:
+*         5. output/figures/fig_honestdid_{rm,sd}_dcdh_{nb2005,nb2008,nb2011,b2003}.{pdf,png}
+*         2. log/08_robustness_honestdid_dcdh.log
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[11c] ROBUSTNESS — HonestDiD dCdH  (all baselines)"
+di as text _dup(70) "-"
+
+capture confirm file "4. cleandata/podes_mmi_native_b2005.dta"
+if _rc != 0 {
+    di as error "ERROR [11c]: podes_mmi_native_b2005.dta not found. Run step [7b] first."
+    exit 1
+}
+
+if `skip_11c' {
+    di as text "  SKIPPED (skip_11c=1)"
+}
+else {
+    di as text "  Running 08_robustness_honestdid_dcdh.do (all baselines) ..."
+    clear
+    do "1. dofiles/08_robustness_honestdid_dcdh.do"
+    di as text "  [11c] DONE"
 }
 
 
