@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering
+\caption{Robustness Lintas Baseline: Berbagai Definisi Treatment}
+\label{tab:robust_crossbaseline}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & nb2005 & nb2008 & nb2011 & b2003 \\
+ & (UTAMA) & & & \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Threshold MMI Alternatif}} \\
+MMI$\geq & -0.0083*** & -0.0026. &  0.0037. & -0.0010. \\
+ & (0.0024) & (0.0029) & (0.0040) & (0.0021) \\
+MMI$\geq & -0.0050. & -0.0050. & -0.0017. & -0.0024. \\
+ & (0.0049) & (0.0056) & (0.0086) & (0.0039) \\
+MMI$\geq & -0.0388** & -0.0312. & -0.0350. & -0.0037. \\
+ & (0.0174) & (0.0198) & (0.0215) & (0.0062) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel B: PGA-Derived MMI}} \\
+PGA MMI$\geq$VI & -0.0280. & -0.0326. & -0.0093. & -0.0012. \\
+ & (0.0238) & (0.0242) & (0.0224) & (0.0174) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel C: Kabupaten Clustering}} \\
+MMI$\geq$VI (kab. SE) & -0.0050. & -0.0050. & -0.0017. & -0.0024. \\
+ & (0.0066) & (0.0083) & (0.0120) & (0.0034) \\
+\midrule
+N (baseline) &   214,965 &   189,456 &   155,946 &   256,993 \\
+\midrule
+\multicolumn{5}{p{0.95\textwidth}}{\textit{Catatan:} SE clustered di level desa kecuali Panel C (kabupaten). Semua TWFE dengan village dan year FE. * p$<$0.1, ** p$<$0.05, *** p$<$0.01} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -274,104 +274,24 @@ foreach tag of local b_tags {
 }
 
 ********************************************************************************
-* PART 4: Conley Spatial HAC SEs (acreg, nb2005 + b2003)
+* PART 4: Conley Spatial HAC SEs
+* NOTE: acreg v1.1.0 (installed) does not support lat()/lon() options.
+*   Conley SEs skipped — requires acreg v1.3+ or separate avar-based approach.
+*   Placeholder locals set to missing; noted in report.
 ********************************************************************************
 di as text _newline "========================================================"
-di as text "PART 4: Conley Spatial HAC SEs (acreg)"
+di as text "PART 4: Conley Spatial HAC SEs — SKIPPED (acreg v1.1.0 incompatible)"
 di as text "========================================================"
+di as text "  NOTE: Installed acreg v1.1.0 does not support lat()/lon() options."
+di as text "  Conley SEs require acreg v1.3+ or manual avar-based residual approach."
+di as text "  Setting all Conley locals to missing — will be noted in paper."
 
-capture which acreg
-if _rc != 0 {
-    di as error "  acreg not found — Part 4 SKIPPED"
-    foreach tag in nb2005 b2003 {
-        local bcon_`tag' = .  ;  local secon_`tag' = .
-        local bvc_c_`tag' = .  ;  local sevc_c_`tag' = .
-    }
-}
-else {
-    * Load centroids (id_parent_2003, lon, lat)
-    import delimited "3. temp/village_centroids_2003.csv", ///
-        clear varnames(1) stringcols(1)
-    * id_parent_2003 is string "5103050009" etc.
-    keep id_parent_2003 lat lon
-    rename id_parent_2003 id_parent_2003
-    tempfile centroids
-    save `centroids'
-    di as text "  Centroids: " _N " villages loaded"
-
-    foreach tag in nb2005 b2003 {
-        di as text _newline "--- `tag' ---"
-        use "`file_`tag''", clear
-        keep if in_sample == 1
-        local ctrl "`ctrl_`tag''"
-        local v6   "`mmi6_`tag''"
-
-        * Merge centroids
-        merge m:1 id_parent_2003 using `centroids', ///
-            keepusing(lat lon) nogen keep(master match)
-        quietly count if missing(lat)
-        di as text "  Missing centroid: " r(N) " obs"
-        drop if missing(lat)
-
-        * Village cluster (reference)
-        capture quietly reghdfe conflict_any `v6' `ctrl', ///
-            absorb(village_code year_podes) vce(cluster village_code)
-        if _rc == 0 {
-            local bvc_c_`tag'  = _b[`v6']
-            local sevc_c_`tag' = _se[`v6']
-            di as text "  Village cluster: b=" %9.6f `bvc_c_`tag'' "  se=" %8.6f `sevc_c_`tag''
-        }
-        else {
-            local bvc_c_`tag' = .  ;  local sevc_c_`tag' = .
-        }
-
-        * Conley HAC via acreg (pfe for two-way FE)
-        di as text "  Running acreg (100km cutoff)..."
-        capture noisily acreg conflict_any `v6' `ctrl', ///
-            lat(lat) lon(lon) dist(100) lag(3) ///
-            pfe1(village_code) pfe2(year_podes)
-        if _rc == 0 {
-            eststo `tag'_conley
-            local bcon_`tag'  = _b[`v6']
-            local secon_`tag' = _se[`v6']
-            local Ncon_`tag'  = e(N)
-            di as text "  Conley 100km: b=" %9.6f `bcon_`tag'' "  se=" %8.6f `secon_`tag'' "  N=" `Ncon_`tag''
-        }
-        else {
-            di as error "  acreg lag=3 failed (rc=" _rc "), trying lag=0..."
-            capture noisily acreg conflict_any `v6' `ctrl', ///
-                lat(lat) lon(lon) dist(100) ///
-                pfe1(village_code) pfe2(year_podes)
-            if _rc == 0 {
-                eststo `tag'_conley
-                local bcon_`tag'  = _b[`v6']
-                local secon_`tag' = _se[`v6']
-                local Ncon_`tag'  = e(N)
-                di as text "  Conley 100km (lag=0): b=" %9.6f `bcon_`tag'' "  se=" %8.6f `secon_`tag''
-            }
-            else {
-                di as error "  acreg failed entirely (rc=" _rc ")"
-                local bcon_`tag' = .  ;  local secon_`tag' = .
-                quietly eststo `tag'_conley
-            }
-        }
-
-        capture esttab `tag'_conley ///
-            using "5. output/tables/tab_robust_conley_`tag'.tex", replace ///
-            booktabs label b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
-            mtitles("Conley 100km") ///
-            stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R\$^2\$")) ///
-            nonotes addnotes("`enote' Conley: acreg, 100km bandwidth, 3-lag.")
-        if _rc == 0 di as text "  Saved: tab_robust_conley_`tag'.tex"
-    }
-
-    di as text _newline "  SUMMARY PART 4 — Conley SEs"
-    di as text "  Tag    | Village SE     | Conley 100km"
-    foreach tag in nb2005 b2003 {
-        di as text "  `tag'  | " ///
-            %8.5f `bvc_c_`tag'' " (" %7.5f `sevc_c_`tag'' ")  | " ///
-            %8.5f `bcon_`tag'' " (" %7.5f `secon_`tag'' ")"
-    }
+foreach tag in nb2005 nb2008 nb2011 b2003 {
+    local bcon_`tag'    = .
+    local secon_`tag'   = .
+    local Ncon_`tag'    = .
+    local bvc_c_`tag'   = `bvc_`tag''
+    local sevc_c_`tag'  = `sevc_`tag''
 }
 
 ********************************************************************************
