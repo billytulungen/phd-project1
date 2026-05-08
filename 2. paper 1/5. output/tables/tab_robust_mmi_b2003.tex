@@ -1,0 +1,52 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{3}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+                    &\multicolumn{1}{c}{MMI$\geq$V}&\multicolumn{1}{c}{MMI$\geq$VI}&\multicolumn{1}{c}{MMI$\geq$VII}\\
+\midrule
+Dummy lag 1: =1 if MMI>=V in (field\_year-1)&     -0.0010         &                     &                     \\
+                    &    (0.0021)         &                     &                     \\
+\addlinespace
+Population (t-1 PODES wave)&     -0.0000\sym{***}&     -0.0000\sym{***}&     -0.0000\sym{***}\\
+                    &    (0.0000)         &    (0.0000)         &    (0.0000)         \\
+\addlinespace
+Paved road (t-1)    &      0.0003         &      0.0003         &      0.0003         \\
+                    &    (0.0009)         &    (0.0009)         &    (0.0009)         \\
+\addlinespace
+Any HH with electricity (t-1)&      0.0045         &      0.0045         &      0.0045         \\
+                    &    (0.0030)         &    (0.0030)         &    (0.0030)         \\
+\addlinespace
+# Primary schools (t-1)&      0.0003         &      0.0003         &      0.0003         \\
+                    &    (0.0004)         &    (0.0004)         &    (0.0004)         \\
+\addlinespace
+Distance to district capital (t-1)&     -0.0000         &     -0.0000         &     -0.0000         \\
+                    &    (0.0000)         &    (0.0000)         &    (0.0000)         \\
+\addlinespace
+# Households (t-1)  &      0.0000\sym{***}&      0.0000\sym{***}&      0.0000\sym{***}\\
+                    &    (0.0000)         &    (0.0000)         &    (0.0000)         \\
+\addlinespace
+Internet available (t-1)&     -0.0007         &     -0.0006         &     -0.0007         \\
+                    &    (0.0011)         &    (0.0011)         &    (0.0011)         \\
+\addlinespace
+Police station present (t-1)&      0.0007         &      0.0007         &      0.0007         \\
+                    &    (0.0020)         &    (0.0020)         &    (0.0020)         \\
+\addlinespace
+# Health centers (t-1)&      0.0012         &      0.0012         &      0.0012         \\
+                    &    (0.0010)         &    (0.0010)         &    (0.0010)         \\
+\addlinespace
+Primary treatment dummy: =1 if MMI>=VI in (field\_year-1) [= L1\_D\_mmi6]&                     &     -0.0024         &                     \\
+                    &                     &    (0.0039)         &                     \\
+\addlinespace
+Dummy lag 1: =1 if MMI>=VII in (field\_year-1)&                     &                     &     -0.0037         \\
+                    &                     &                     &    (0.0062)         \\
+\addlinespace
+Constant            &      0.0202\sym{***}&      0.0202\sym{***}&      0.0202\sym{***}\\
+                    &    (0.0032)         &    (0.0032)         &    (0.0032)         \\
+\midrule
+Observations        &     256,993         &     256,993         &     256,993         \\
+Adj. R$^2$          &       0.073         &       0.073         &       0.073         \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize SE clustered at village level in parentheses. All specs include village and year FE. * p$<$0.1 ** p$<$0.05 *** p$<$0.01}\\
+\end{tabular}
+}
