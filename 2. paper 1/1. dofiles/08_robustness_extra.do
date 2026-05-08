@@ -591,30 +591,36 @@ file write fh "\midrule" _newline
 file write fh "\multicolumn{5}{l}{\textit{Panel A: Province \$\times\$ Wave FE}} \\" _newline
 
 addstars `b_base_nb2005' `se_base_nb2005'
-file write fh "Village + Year FE (baseline) & " %6.4f (`b_base_nb2005') r(s) " & (" %6.4f (`se_base_nb2005') ") & " %9.0fc (`N_base_nb2005') " & Spesifikasi utama \\" _newline
+local star_r = r(s)
+file write fh "Village + Year FE (baseline) & " %6.4f (`b_base_nb2005') "`star_r'" " & (" %6.4f (`se_base_nb2005') ") & " %9.0fc (`N_base_nb2005') " & Spesifikasi utama \\" _newline
 
 addstars `b_provfe_nb2005' `se_provfe_nb2005'
-file write fh "Village + Province\$\times\$Year FE & " %6.4f (`b_provfe_nb2005') r(s) " & (" %6.4f (`se_provfe_nb2005') ") & " %9.0fc (`N_provfe_nb2005') " & Kontrol shok provinsi \\" _newline
+local star_r = r(s)
+file write fh "Village + Province\$\times\$Year FE & " %6.4f (`b_provfe_nb2005') "`star_r'" " & (" %6.4f (`se_provfe_nb2005') ") & " %9.0fc (`N_provfe_nb2005') " & Kontrol shok provinsi \\" _newline
 
 * Panel B — Balanced Panel
 file write fh "\addlinespace" _newline
 file write fh "\multicolumn{5}{l}{\textit{Panel B: Panel Seimbang}} \\" _newline
 
 addstars `b_balbase_nb2005' `se_balbase_nb2005'
-file write fh "Unbalanced (baseline) & " %6.4f (`b_balbase_nb2005') r(s) " & (" %6.4f (`se_balbase_nb2005') ") & " %9.0fc (`N_balbase_nb2005') " & Semua desa \\" _newline
+local star_r = r(s)
+file write fh "Unbalanced (baseline) & " %6.4f (`b_balbase_nb2005') "`star_r'" " & (" %6.4f (`se_balbase_nb2005') ") & " %9.0fc (`N_balbase_nb2005') " & Semua desa \\" _newline
 
 addstars `b_bal_nb2005' `se_bal_nb2005'
-file write fh "Balanced (7 waves) & " %6.4f (`b_bal_nb2005') r(s) " & (" %6.4f (`se_bal_nb2005') ") & " %9.0fc (`N_bal_nb2005') " & Hanya desa 7 wave \\" _newline
+local star_r = r(s)
+file write fh "Balanced (7 waves) & " %6.4f (`b_bal_nb2005') "`star_r'" " & (" %6.4f (`se_bal_nb2005') ") & " %9.0fc (`N_bal_nb2005') " & Hanya desa 7 wave \\" _newline
 
 * Panel C — Drop Always-Treated
 file write fh "\addlinespace" _newline
 file write fh "\multicolumn{5}{l}{\textit{Panel C: Hilangkan Unit Selalu-Diperlakukan}} \\" _newline
 
 addstars `b_atbase_nb2005' `se_atbase_nb2005'
-file write fh "Semua unit (baseline) & " %6.4f (`b_atbase_nb2005') r(s) " & (" %6.4f (`se_atbase_nb2005') ") & " %9.0fc (`N_atbase_nb2005') " & Termasuk selalu-diperlakukan \\" _newline
+local star_r = r(s)
+file write fh "Semua unit (baseline) & " %6.4f (`b_atbase_nb2005') "`star_r'" " & (" %6.4f (`se_atbase_nb2005') ") & " %9.0fc (`N_atbase_nb2005') " & Termasuk selalu-diperlakukan \\" _newline
 
 addstars `b_at_nb2005' `se_at_nb2005'
-file write fh "Hapus selalu-diperlakukan & " %6.4f (`b_at_nb2005') r(s) " & (" %6.4f (`se_at_nb2005') ") & " %9.0fc (`N_at_nb2005') " & g\_year \$\leq\$ 2005 dibuang \\" _newline
+local star_r = r(s)
+file write fh "Hapus selalu-diperlakukan & " %6.4f (`b_at_nb2005') "`star_r'" " & (" %6.4f (`se_at_nb2005') ") & " %9.0fc (`N_at_nb2005') " & g\_year \$\leq\$ 2005 dibuang \\" _newline
 
 * Panel D — Forward Placebo (if available)
 if `skip_fwd' == 0 {
@@ -622,10 +628,12 @@ if `skip_fwd' == 0 {
     file write fh "\multicolumn{5}{l}{\textit{Panel D: Plasebo Treatment Masa Depan}} \\" _newline
 
     addstars `b_curr_nb2005' `se_curr_nb2005'
-    file write fh "D\_interval (current) & " %6.4f (`b_curr_nb2005') r(s) " & (" %6.4f (`se_curr_nb2005') ") & " %9.0fc (`N_curr_nb2005') " & Treatment interval saat ini \\" _newline
+    local star_r = r(s)
+    file write fh "D\_interval (current) & " %6.4f (`b_curr_nb2005') "`star_r'" " & (" %6.4f (`se_curr_nb2005') ") & " %9.0fc (`N_curr_nb2005') " & Treatment interval saat ini \\" _newline
 
     addstars `b_fwd_nb2005' `se_fwd_nb2005'
-    file write fh "F1\_D\_interval (future, placebo) & " %6.4f (`b_fwd_nb2005') r(s) " & (" %6.4f (`se_fwd_nb2005') ") & " %9.0fc (`N_fwd_nb2005') " & Harus nol (plasebo) \\" _newline
+    local star_r = r(s)
+    file write fh "F1\_D\_interval (future, placebo) & " %6.4f (`b_fwd_nb2005') "`star_r'" " & (" %6.4f (`se_fwd_nb2005') ") & " %9.0fc (`N_fwd_nb2005') " & Harus nol (plasebo) \\" _newline
 }
 
 file write fh "\midrule" _newline
