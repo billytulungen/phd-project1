@@ -877,6 +877,108 @@ Gambar~\ref{fig:honestdid_nb2005} menyajikan hasil sensitivi untuk baseline nb20
   \label{fig:honestdid_b2003}
 \end{figure}
 
+\subsection{HonestDiD: CS(2021) Treatment Timing}
+\label{sec:honestdid_cs}
+
+Gambar~\ref{fig:honestdid_cs_nb2005} menyajikan analisis HonestDiD menggunakan
+definisi treatment CS(2021): waktu event diukur relatif terhadap gelombang PODES
+pertama setelah tahun pertama MMI\,$\geq$\,VI (\texttt{g\_year}). Pendekatan ini
+konsisten dengan estimasi \texttt{csdid} pada Bagian~\ref{sec:staggered}.
+Regresi TWFE event study dijalankan dengan \texttt{k=\-1} sebagai referensi;
+desa \textit{never-treated} menjadi kelompok kontrol.
+
+\begin{figure}[H]
+  \centering
+  \subfloat[RM --- nb2005]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_nb2005.pdf}}
+  \hfill
+  \subfloat[SD --- nb2005]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_nb2005.pdf}}\\[4pt]
+  \subfloat[RM --- nb2008]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_nb2008.pdf}}
+  \hfill
+  \subfloat[SD --- nb2008]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_nb2008.pdf}}\\[4pt]
+  \subfloat[RM --- nb2011]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_nb2011.pdf}}
+  \hfill
+  \subfloat[SD --- nb2011]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_nb2011.pdf}}\\[4pt]
+  \subfloat[RM --- b2003]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_b2003.pdf}}
+  \hfill
+  \subfloat[SD --- b2003]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_b2003.pdf}}
+  \caption{HonestDiD CS(2021)-Aligned --- Semua Baseline\\
+    \footnotesize\textit{Catatan:} Kolom kiri: $\Delta^{RM}$ (\textit{relative magnitudes});
+    kolom kanan: $\Delta^{SD}$ (\textit{smooth departures}). Treatment timing dari
+    \texttt{g\_year} (tahun pertama MMI\,$\geq$\,VI), konsisten dengan CS(2021).
+    Sumber: \citet{rambachan_roth2023}.}
+  \label{fig:honestdid_cs_nb2005}
+\end{figure}
+
+\subsection{HonestDiD: de Chaisemartin \& D'Haultfoeuille (2024)}
+\label{sec:honestdid_dcdh}
+
+Gambar~\ref{fig:honestdid_dcdh_nb2005} menyajikan analisis HonestDiD setelah
+estimasi \texttt{did\_multiplegt\_dyn} \citep{dechaisemartin_dhaultfoeuille2024}.
+Treatment bersifat non-absorbing: $D\_interval = 1$ jika ada bulan MMI\,$\geq$\,VI
+dalam interval antar-gelombang, sehingga desa dapat beralih masuk/keluar treatment.
+Matriks $e(b)$ dan $e(V)$ dari \texttt{did\_multiplegt\_dyn} diurutkan ulang
+(\textit{Placebo\_m\ldots{}Placebo\_1, Effect\_1\ldots{}Effect\_n}) sebelum diserahkan
+ke \texttt{honestdid}.
+
+\begin{figure}[H]
+  \centering
+  \subfloat[RM --- nb2005]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_dcdh_nb2005.pdf}}
+  \hfill
+  \subfloat[SD --- nb2005]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_dcdh_nb2005.pdf}}\\[4pt]
+  \subfloat[RM --- nb2008]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_dcdh_nb2008.pdf}}
+  \hfill
+  \subfloat[SD --- nb2008]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_dcdh_nb2008.pdf}}\\[4pt]
+  \subfloat[RM --- nb2011]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_dcdh_nb2011.pdf}}
+  \hfill
+  \subfloat[SD --- nb2011]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_dcdh_nb2011.pdf}}\\[4pt]
+  \subfloat[RM --- b2003]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_dcdh_b2003.pdf}}
+  \hfill
+  \subfloat[SD --- b2003]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_dcdh_b2003.pdf}}
+  \caption{HonestDiD dCdH (2024) --- Semua Baseline\\
+    \footnotesize\textit{Catatan:} Hasil dari \texttt{did\_multiplegt\_dyn} dengan
+    treatment non-absorbing ($D\_interval$). Matriks VCV diurutkan ulang untuk
+    kompatibilitas dengan \texttt{honestdid}. Kolom kiri: $\Delta^{RM}$;
+    kolom kanan: $\Delta^{SD}$.}
+  \label{fig:honestdid_dcdh_nb2005}
+\end{figure}
+
+\subsection{Robustness Tambahan: Province$\times$Wave FE, Panel Seimbang, dan Plasebo}
+\label{sec:robust_extra}
+
+Tabel~\ref{tab:robust_extra_nb2005} merangkum empat uji ketahanan tambahan
+untuk baseline PRIMARY (nb2005):
+
+\begin{enumerate}
+  \item \textbf{Province $\times$ Wave FE}: Menggantikan wave FE dengan interaksi
+    provinsi$\times$gelombang (\texttt{absorb(village\_code \_prov\#year\_podes)})
+    untuk menyerap guncangan temporal yang spesifik-provinsi.
+  \item \textbf{Panel Seimbang}: Membatasi ke desa yang terobservasi di
+    \textit{semua} gelombang, menghilangkan potensi attrisi selektif.
+  \item \textbf{Hapus Always-Treated}: Mengeluarkan desa yang sudah di-treat
+    sejak gelombang awal (tidak ada periode pra-treatment yang terobservasi).
+  \item \textbf{Plasebo Treatment Maju}: Menguji apakah $D\_interval$ satu
+    gelombang ke depan ($F.D\_interval$) memprediksi konflik saat ini ---
+    estimasi tidak signifikan mengkonfirmasi tidak ada anticipatory effects.
+\end{enumerate}
+
+\input{tables/tab_robust_extra_summary.tex}
+
 %===============================================================================
 \section{Interpretasi Ekonomi}
 \label{sec:mechanism}
