@@ -315,6 +315,60 @@ foreach tag of local b_tags {
     }
 
 
+    * ── [1b] TWFE Distributed-Lag — D_interval + L1 + L2 ────────────────────
+    * Strategy: tsset on wave_num (sequential 1..N), then L. operator
+    * L1_D_interval_t = D_interval_{t-1}: shaking in interval one PODES wave ago
+    * L2_D_interval_t = D_interval_{t-2}: shaking in interval two PODES waves ago
+    * Wave 1 → D_interval missing → L1 at wave 2 = missing; L2 at wave 3 = missing
+    * (correct: no prior-interval information for first wave)
+    di as text _newline "--- [1b] TWFE Distributed-Lag (D_interval + L1 + L2) ---"
+
+    quietly xtset village_code wave_num
+    quietly gen byte L1_D_interval = L.D_interval
+    quietly gen byte L2_D_interval = L2.D_interval
+    label var L1_D_interval "L1 D\_interval (one PODES wave lag)"
+    label var L2_D_interval "L2 D\_interval (two PODES waves lag)"
+
+    quietly count if !missing(D_interval)
+    di as text "  D_interval obs (non-missing):    " r(N)
+    quietly count if !missing(L1_D_interval)
+    di as text "  L1_D_interval obs (non-missing): " r(N)
+    quietly count if !missing(L2_D_interval)
+    di as text "  L2_D_interval obs (non-missing): " r(N)
+
+    capture quietly reghdfe conflict_any D_interval L1_D_interval L2_D_interval `ctrl_use', ///
+        absorb(village_code year_podes) vce(cluster village_code)
+    if !_rc {
+        estimates store twfe_dl_`tag'
+        di as text "  D_interval:    b=" %9.6f _b[D_interval] ///
+                   "  se=" %8.6f _se[D_interval]
+        di as text "  L1_D_interval: b=" %9.6f _b[L1_D_interval] ///
+                   "  se=" %8.6f _se[L1_D_interval]
+        di as text "  L2_D_interval: b=" %9.6f _b[L2_D_interval] ///
+                   "  se=" %8.6f _se[L2_D_interval]
+        di as text "  N=" e(N)
+
+        esttab twfe_dl_`tag' using ///
+            "5. output/tables/tab_twfe_dl_interval_`tag'.tex", replace ///
+            booktabs label                                               ///
+            b(3) se(3) star(* 0.1 ** 0.05 *** 0.01)                   ///
+            keep(D_interval L1_D_interval L2_D_interval)               ///
+            stats(N r2_a, fmt(%9.0fc %9.3f)                            ///
+                  labels("Observations" "Adj. R-squared"))             ///
+            nonotes addnotes(                                           ///
+                "SE clustered at village level. Village + year FE absorbed." ///
+                "D\_interval: =1 if MMI>=VI in inter-PODES interval (monthly, non-absorbing)." ///
+                "L1/L2: lagged 1/2 PODES waves via xtset(village\_code wave\_num)." ///
+                "* p<0.1, ** p<0.05, *** p<0.01")
+        di as text "  Saved: tab_twfe_dl_interval_`tag'.tex"
+    }
+    else {
+        di as error "  TWFE DL failed (rc=" _rc ")"
+    }
+
+    drop L1_D_interval L2_D_interval
+
+
     * ── [2] dCdH — did_multiplegt_dyn (no controls; main spec) ───────────────
     di as text _newline "--- [2] dCdH (did_multiplegt_dyn) ---"
     di as text "  Y=conflict_any  G=village_code  T=wave_num  D=D_interval"
@@ -442,6 +496,34 @@ file write _tex "\end{table}" _n
 
 file close _tex
 di as text "LaTeX summary: `TeX'"
+
+
+* ── Summary table: TWFE DL across baselines ─────────────────────────────────
+di as text _newline "--- Summary: TWFE Distributed-Lag (D_interval) ---"
+capture estimates dir twfe_dl_*
+if !_rc {
+    quietly local dl_avail ""
+    foreach tag of local b_tags {
+        capture estimates restore twfe_dl_`tag'
+        if !_rc local dl_avail "`dl_avail' twfe_dl_`tag'"
+    }
+    if "`dl_avail'" != "" {
+        esttab `dl_avail' ///
+            using "5. output/tables/tab_twfe_dl_summary.tex", replace ///
+            booktabs label                                              ///
+            b(3) se(3) star(* 0.1 ** 0.05 *** 0.01)                  ///
+            keep(D_interval L1_D_interval L2_D_interval)              ///
+            mtitles("nb2005" "nb2008" "nb2011" "b2003")               ///
+            stats(N r2_a, fmt(%9.0fc %9.3f)                           ///
+                  labels("Observations" "Adj. R-squared"))            ///
+            nonotes addnotes(                                          ///
+                "SE clustered di level desa. Village + year FE absorbed." ///
+                "D\_interval: =1 jika MMI>=VI dalam interval antar PODES (bulanan, non-absorbing)." ///
+                "L1/L2: dilag 1/2 gelombang PODES via xtset(village\_code wave\_num)." ///
+                "* p<0.1, ** p<0.05, *** p<0.01")
+        di as text "  Saved: tab_twfe_dl_summary.tex"
+    }
+}
 
 
 di as text _newline(2) _dup(60) "="
