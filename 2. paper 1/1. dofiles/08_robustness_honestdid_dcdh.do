@@ -95,7 +95,7 @@ else {
         exit 1
     }
     import delimited "4. cleandata/mmi_event_raw.csv", ///
-        clear varnames(1) stringcols(id_parent_2003 mmi_source event_date)
+        clear varnames(1) stringcols(1 4 8)
     keep if mmi_source == "raster"
     keep id_parent_2003 mmi_mean_event event_date
     destring mmi_mean_event, replace force

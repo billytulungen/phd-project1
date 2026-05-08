@@ -100,7 +100,7 @@ else {
     }
     else {
         import delimited "4. cleandata/mmi_event_raw.csv", ///
-            clear varnames(1) stringcols(id_parent_2003 mmi_source event_date)
+            clear varnames(1) stringcols(1 4 8)
         keep if mmi_source == "raster"
         keep id_parent_2003 mmi_mean_event event_date
         destring mmi_mean_event, replace force
@@ -173,7 +173,8 @@ foreach tag of local b_tags {
     keep if in_sample == 1
 
     * Province ID from first 2 chars of id_parent_2003 (10-digit BPS code)
-    gen int prov_id = int(real(substr(id_parent_2003, 1, 2)))
+    * Use temporary name _prov to avoid conflict with existing prov_id variable
+    gen int _prov = int(real(substr(id_parent_2003, 1, 2)))
 
     local ctrl_raw "`ctrl_`tag''"
     local ctrl_use ""
@@ -200,7 +201,7 @@ foreach tag of local b_tags {
 
     * Province × year FE (replaces year FE with prov_id#year_podes)
     capture quietly reghdfe conflict_any L_D_mmi6 `ctrl_use', ///
-        absorb(village_code prov_id#year_podes) vce(cluster village_code)
+        absorb(village_code _prov#year_podes) vce(cluster village_code)
     if _rc == 0 {
         eststo prov_fe_`tag'
         local b_provfe_`tag'  = _b[L_D_mmi6]
@@ -222,7 +223,7 @@ foreach tag of local b_tags {
         nonotes addnotes("`enote' Prov\$\times\$Year FE absorbs province-specific time shocks.")
     if _rc == 0 di as text "  Saved: tab_robust_provfe_`tag'.tex"
 
-    drop prov_id
+    drop _prov
 
 }
 
@@ -664,7 +665,7 @@ if `skip_fwd' == 0 {
 }
 
 file write fh "\midrule" _newline
-file write fh "\multicolumn{5}{p{0.95\textwidth}}{\textit{Catatan:} TWFE LPM dengan village dan year FE (kecuali Panel A yang mengganti year FE dengan prov\$\times\$year FE). Variabel dependen: konflik komunal biner. Sample: KRB Menengah/Tinggi. * p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01} \\" _newline
+file write fh "\multicolumn{5}{p{0.95\textwidth}}{\textit{Catatan:} TWFE LPM dengan village dan year FE (kecuali Panel A yang mengganti year FE dengan province$\times$year FE). Variabel dependen: konflik komunal biner. Sample: KRB Menengah/Tinggi. * p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01} \\" _newline
 file write fh "\bottomrule" _newline
 file write fh "\end{tabular}" _newline
 file write fh "\end{table}" _newline
