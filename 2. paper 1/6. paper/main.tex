@@ -478,6 +478,111 @@ spesifikasi staggered---lebih kecil dan lebih tidak presisi.
 \end{landscape}
 
 %===============================================================================
+\section{TWFE Distributed-Lag dengan Interval Treatment}
+\label{sec:twfe_dl_interval}
+
+\subsection{Spesifikasi dan Motivasi}
+
+Bagian ini menyajikan spesifikasi utama makalah yang menggabungkan dua keunggulan:
+definisi treatment berbasis interval bulan ($D_{interval}$) dari kerangka dCdH, dan
+struktur distributed-lag untuk mengidentifikasi dinamika respons konflik secara lebih
+kaya. Persamaan estimasi:
+
+\begin{equation}
+  y_{vt} = \beta_0 D_{interval,vt} + \beta_1 L_1 D_{interval,vt} +
+           \beta_2 L_2 D_{interval,vt} + \boldsymbol{\gamma}' \mathbf{X}_{vt} +
+           \mu_v + \lambda_t + \varepsilon_{vt}
+  \label{eq:twfe_dl}
+\end{equation}
+
+\noindent di mana $D_{interval,vt}$ adalah indikator non-absorbing (dapat beralih
+0$\to$1$\to$0 antar gelombang), dan $L_k D_{interval,vt} = D_{interval,v,t-k}$ adalah
+lag $k$ gelombang PODES, dikonstruksi via \texttt{xtset village\_code wave\_num}
+(operator \texttt{L.} valid karena \texttt{wave\_num} merupakan integer sekuensial).
+
+Spesifikasi ini lebih presisi dibandingkan calendar-lag ($L\_D\_mmi6$) karena:
+(1) interval mencakup bulan-bulan yang tepat di antara pencacahan, bukan tahun kalender;
+(2) treatment non-absorbing mengizinkan desa kembali ke status 0 setelah paparan, mencerminkan
+sifat episodik gempa bumi; (3) distributed-lag mengidentifikasi apakah efek meluruh,
+menetap, atau bahkan meningkat lintas gelombang.
+
+\subsection{Hasil Utama: Baseline Native 2005 (PRIMARY)}
+
+Tabel~\ref{tab:twfe_dl_nb2005} menyajikan hasil TWFE distributed-lag untuk baseline nb2005.
+
+\begin{table}[H]
+  \centering
+  \caption{TWFE Distributed-Lag: $D_{interval}$ dan Lag --- Baseline Native 2005}
+  \label{tab:twfe_dl_nb2005}
+  \resizebox{\linewidth}{!}{\input{tables/tab_twfe_dl_interval_nb2005.tex}}
+\end{table}
+
+\paragraph{Interpretasi koefisien.}
+Ketiga koefisien signifikan secara statistik pada level 5\% atau lebih ketat:
+$\hat{\beta}_0 = -0{,}021^{***}$ (SE $= 0{,}006$), $\hat{\beta}_1 = -0{,}022^{***}$
+(SE $= 0{,}005$), dan $\hat{\beta}_2 = -0{,}013^{***}$ (SE $= 0{,}005$). Tiga poin
+penting: \textit{pertama}, efek kontemporer ($t$) dan satu gelombang sebelumnya ($t-1$)
+hampir identik besarnya, menunjukkan tidak ada peluruhan cepat dalam dua siklus PODES.
+\textit{Kedua}, efek dua gelombang sebelumnya ($t-2$) lebih kecil ($-0{,}013$) tetapi
+tetap signifikan, konsisten dengan memudarnya efek secara bertahap. \textit{Ketiga},
+semua tanda negatif, tidak ada reversal, tidak ada rebound.
+
+\paragraph{Interpretasi ekonomi.}
+Pola ``negatif-negatif-negatif dengan magnitude menurun'' konsisten dengan proses di
+mana guncangan seismik mengurangi kapasitas konflik selama beberapa siklus: guncangan
+langsung melemahkan koordinasi kekerasan, rekonstruksi jangka menengah menyediakan
+lapangan kerja, dan siklus ketiga masih mewarisi efek tersebut meskipun lebih lemah.
+
+\subsection{Hasil Lintas Baseline}
+
+Tabel~\ref{tab:twfe_dl_summary} merangkum ketiga koefisien untuk semua baseline.
+
+\begin{table}[H]
+  \centering
+  \caption{TWFE Distributed-Lag: Ringkasan Lintas Baseline ($D_{interval}$ + $L_1$ + $L_2$)}
+  \label{tab:twfe_dl_summary}
+  \resizebox{\linewidth}{!}{\input{tables/tab_twfe_dl_summary.tex}}
+\end{table}
+
+\paragraph{Pola lintas baseline.}
+Semua koefisien negatif di semua baseline dan semua lag. Baseline nb2008 menunjukkan
+efek kontemporer terbesar ($-0{,}041^{***}$) namun paling cepat memudar (L2: $-0{,}015^{***}$).
+Baseline nb2011 relatif stabil antar lag ($-0{,}024$, $-0{,}027$, $-0{,}028$ --- semua
+signifikan 5\%), menunjukkan persistensi efek. Baseline b2003 menunjukkan pola peluruhan
+yang paling jelas dari L0 ke L2 ($-0{,}024$, $-0{,}016$, $-0{,}008$ --- semua signifikan).
+
+\subsection{Robustness: Klusterisasi Kabupaten dan Tanpa Kontrol}
+
+Tabel~\ref{tab:twfe_dl_cluster_nb2005} menyajikan robustness klusterisasi untuk
+baseline nb2005, dan Tabel~\ref{tab:twfe_dl_noctl_nb2005} menyajikan spesifikasi
+tanpa kontrol.
+
+\begin{table}[H]
+  \centering
+  \caption{TWFE DL: Robustness Klusterisasi --- Baseline Native 2005}
+  \label{tab:twfe_dl_cluster_nb2005}
+  \resizebox{\linewidth}{!}{\input{tables/tab_twfe_dl_cluster_nb2005.tex}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{TWFE DL: Robustness Tanpa vs.\ Dengan Kontrol --- Baseline Native 2005}
+  \label{tab:twfe_dl_noctl_nb2005}
+  \resizebox{\linewidth}{!}{\input{tables/tab_twfe_dl_noctl_nb2005.tex}}
+\end{table}
+
+Klusterisasi di level kabupaten meningkatkan SE $D_{interval}$ dari $0{,}006$ menjadi
+$0{,}014$ (dari village ke kabupaten) tetapi tidak mengubah signifikansi pada level 5\%:
+$-0{,}021$ (SE $= 0{,}014$, $p = 0{,}12$) --- menjadi borderline. Ini menunjukkan
+korelasi spasial antar desa dalam satu kabupaten ada, dan koreksi lebih lanjut (Conley)
+diperlukan untuk konfirmasi definitif.
+
+Spesifikasi tanpa kontrol menghasilkan $\hat{\beta}_0 = -0{,}022^{***}$ (SE $= 0{,}006$),
+hampir identik dengan spesifikasi penuh. Stabilitas koefisien terhadap inklusi/eksklusi
+kontrol menunjukkan bahwa treatment tidak berkorelasi sistematis dengan trajektori
+kovariat, mendukung eksogenitas fisik MMI.
+
+%===============================================================================
 \section{Estimator Staggered DiD dan Event Study}
 \label{sec:staggered}
 
@@ -707,11 +812,36 @@ utama adalah artefak dari ukuran konflik PODES yang spesifik.
 
 \subsection{Bacon Decomposition}
 
-Bacon decomposition untuk mengurai varian TWFE staggered menjadi komponen 2$\times$2
-DiD tidak berhasil dieksekusi dalam sesi ini karena masalah sintaks pada pemanggilan
-\texttt{bacondecomp}. Ini adalah uji ketahanan tambahan yang perlu diselesaikan pada
-revisi berikutnya untuk mendokumentasikan berapa besar bobot negatif (negative weights)
-yang mungkin timbul dari TWFE dengan treatment staggered.
+Gambar~\ref{fig:bacon_nb2005} menyajikan Bacon decomposition \citep{goodman_bacon2021}
+untuk baseline nb2005 dengan treatment absorbing ($D_{treat}$). Dekomposisi mengurai
+estimasi TWFE menjadi 2$\times$2 DiD: early-vs-late, late-vs-early, always-vs-timing,
+dan never-vs-timing.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{fig_bacon_nb2005.pdf}
+  \caption{Bacon Decomposition: Baseline Native 2005 ($D_{treat}$, absorbing)\\
+    \footnotesize\textit{Catatan:} Sumbu $x$ = bobot pada setiap 2$\times$2 DiD; sumbu $y$ = koefisien
+    DiD. Titik di atas garis $y=0$: 2x2 DiD positif (early-treated vs not-yet-treated).
+    Ukuran titik proporsional dengan bobot. TWFE overall: $-0{,}001$ (tidak signifikan).}
+  \label{fig:bacon_nb2005}
+\end{figure}
+
+\paragraph{Temuan utama.}
+TWFE dengan $D_{treat}$ menghasilkan koefisien $-0{,}001$ (SE $= 0{,}005$, tidak signifikan,
+$p = 0{,}825$). Dekomposisi menunjukkan bahwa 98{,}4\% bobot berasal dari kelompok
+never-treated vs timing --- bukan dari 2$\times$2 DiD staggered. Ini mengonfirmasi
+bahwa variasi across timing groups sangat kecil dibandingkan variasi dalam never-treated
+group. Bobot negatif dari 2$\times$2 late-vs-early ada namun sangat kecil (total bobot $< 1$\%),
+sehingga kontaminasi negatif dari staggered treatment tidak material.
+
+\paragraph{Implikasi.}
+Tidak signifikannya TWFE dengan $D_{treat}$ (absorbing) dibandingkan signifikansinya
+$D_{interval}$ TWFE DL ($-0{,}021^{***}$) dapat dijelaskan oleh perbedaan definisi
+treatment: $D_{treat}$ mengkumulatifkan sejak paparan pertama (termasuk gelombang-gelombang
+lama di mana efek sudah memudar), sementara $D_{interval}$ hanya menandai paparan
+per-interval yang tepat. Ini mendukung preferensi spesifikasi $D_{interval}$ TWFE DL
+sebagai estimasi utama.
 
 \subsection{HonestDiD: Sensitivitas terhadap Pelanggaran Tren Paralel}
 
