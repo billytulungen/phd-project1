@@ -1,5 +1,5 @@
 {
-\def\sym\#1{\ifmmode^{\#1}\else\(^{\#1}\)\fi}
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{l*{2}{c}}
 \toprule
                     &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}\\
@@ -44,6 +44,6 @@ Constant            &      0.0270\sym{***}&      0.0270\sym{**} \\
 Observations        &     155,946         &     155,946         \\
 Adj. R$^2$          &       0.110         &       0.110         \\
 \bottomrule
-\multicolumn{3}{l}{\footnotesize SE clustered at village level in parentheses. All specs include village and year FE. * p$<$0.1 ** p$<$0.05 *** p$<$0.01 Alternative: kabupaten cluster (region\\_id).}\\
+\multicolumn{3}{l}{\footnotesize SE clustered at village level in parentheses. All specs include village and year FE. * p$<$0.1 ** p$<$0.05 *** p$<$0.01 Alternative: kabupaten cluster (region\_id).}\\
 \end{tabular}
 }
