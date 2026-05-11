@@ -488,6 +488,11 @@ foreach tag of local b_tags {
         if _rc di as text "  Graph export failed (rc=" _rc ")"
     }
 	
+	
+    else {
+        di as text "  dCdH failed (rc=" _rc "). Check N_switchers and package version."
+    }
+	
 	* --- [3] CS(2021) CSDID (Universal Baseline t-1) ---
     di as text _newline "--- [3] CS(2021) CSDID (Long Difference) ---"
     
@@ -520,10 +525,6 @@ foreach tag of local b_tags {
         if !_rc graph export "5. output/figures/fig_honest_csdid_`tag'.pdf", replace	
         }
     }
-    else {
-        di as text "  dCdH failed (rc=" _rc "). Check N_switchers and package version."
-    }
-	
         
     * --- [4] BJS (2023) did_imputation ---
      di as text _newline "--- [4] BJS (2023) did_imputation ---"
@@ -541,14 +542,14 @@ foreach tag of local b_tags {
                 xtitle("Waves since earthquake") ytitle("ATT")) ///
                 stub_lag(tau#) stub_lead(pre#) together
             graph export "5. output/figures/fig_eventstudy_bjs_`tag'.pdf", replace
-        }
+       
 		* --- Honest DiD for BJS ---
         * Indeks: pre1-pre2 (1-2), tau0-tau3 (3-6)
         capture noisily honestdid, pre(1/2) post(3/6) mvec(0.5(0.5)2.0) ///
             delta(rm) coefplot xtitle("M-bar (BJS)")
         if !_rc graph export "5. output/figures/fig_honest_bjs_`tag'.pdf", replace
         replace g_wave = 0 if missing(g_wave) // Kembalikan ke 0 untuk CSDID di iterasi berikutnya
-	
+		 }
 
 
     * ── Export TWFE table (per baseline) ────────────────────────────────────
