@@ -207,6 +207,8 @@ foreach tag of local b_tags {
     local b_dcdh_`tag'  = .
     local se_dcdh_`tag' = .
     local N_dcdh_`tag'  = .
+	local b_cs_`tag'    = .
+    local se_cs_`tag'   = .
 }
 
 
@@ -258,6 +260,14 @@ foreach tag of local b_tags {
     label var D_interval "1=any MMI≥VI in inter-PODES interval (monthly, non-absorbing)"
 
     * ── Diagnostics ──────────────────────────────────────────────────────────
+	* --- [0b] Construct First Exposure Cohort (g_wave) ---
+    * Identify the first wave where a village experienced MMI>=VI
+    gen _w_temp = wave_num if D_interval == 1
+    bysort village_code: egen g_wave = min(_w_temp)
+    replace g_wave = 0 if missing(g_wave)
+    label var g_wave "Cohort: Wave of first MMI>=VI exposure"
+    drop _w_temp
+	
     quietly count
     local N_tot = r(N)
     quietly bysort village_code (wave_num): gen byte _v1 = (_n == 1)
@@ -469,6 +479,34 @@ foreach tag of local b_tags {
         }
         if _rc di as text "  Graph export failed (rc=" _rc ")"
     }
+	
+	* --- [3] CS(2021) CSDID (Universal Baseline t-1) ---
+    di as text _newline "--- [3] CS(2021) CSDID (Long Difference) ---"
+    
+    set seed 42
+    capture noisily csdid conflict_any `ctrl_use', ///
+        ivar(village_code) time(wave_num) gvar(g_wave) ///
+        method(dripw) reps(500) rseed(42) notyet long2
+
+    if !_rc {
+        * Save Simple ATT for the summary table
+        capture estat simple
+        if !_rc {
+            mat _s = r(table)
+            local b_cs_`tag'  = _s[1, 1]
+            local se_cs_`tag' = _s[2, 1]
+        }
+
+        * Event study plot (Falsification check)
+        capture estat event
+        if !_rc {
+            csdid_plot, title("Event Study: `label_`tag'' (First Exposure)") ///
+                xtitle("Waves relative to first earthquake") ///
+                ytitle("ATT on P(any conflict)") ///
+                name(csdid_`tag', replace)
+            graph export "5. output/figures/fig_eventstudy_csdid_`tag'.pdf", replace
+        }
+    }
     else {
         di as text "  dCdH failed (rc=" _rc "). Check N_switchers and package version."
     }
@@ -556,6 +594,21 @@ foreach tag of local b_tags {
 }
 file write _tex " \\" _n
 
+file write _tex " \\" _n "\addlinespace" _n
+
+* CS(2021) row
+file write _tex "CS(2021) Simple ATT"
+foreach tag of local b_tags {
+    local bval = string(`b_cs_`tag'', "%9.6f")
+    file write _tex " & `bval'"
+}
+file write _tex " \\" _n
+file write _tex " "
+foreach tag of local b_tags {
+    local seval = string(`se_cs_`tag'', "%9.6f")
+    file write _tex " & (`seval')"
+}
+
 file write _tex "\midrule" _n
 file write _tex "\multicolumn{5}{p{0.9\textwidth}}{\textit{Notes:} SE clustered at village level. $D_{interval,it}=1$ if village experienced MMI$\geq$VI in [enum$(t{-}1)+1$mo, enum$(t)-1$yr$-1$mo]. Monthly aggregation from event-level ShakeMap rasters (mmi\_event\_raw.csv, raster-only). Wave 1 per baseline: $D_{interval}=0$ (no prior interval). TWFE: village + year FE; controls included. dCdH: \texttt{did\_multiplegt\_dyn}, non-absorbing treatment, no controls (main spec); \texttt{wave\_num} as time. Effect$_1$ = ATT 1 wave after first switch. Sample: KRB Medium/High seismic hazard zones (in\_sample=1). * p$<$0.1, ** p$<$0.05, *** p$<$0.01} \\" _n
 file write _tex "\bottomrule" _n
@@ -592,6 +645,8 @@ if !_rc {
         di as text "  Saved: tab_twfe_dl_summary.tex"
     }
 }
+
+drop wave_num D_interval g_wave
 
 
 di as text _newline(2) _dup(60) "="
