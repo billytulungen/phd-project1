@@ -450,106 +450,76 @@ foreach tag of local b_tags {
     drop L1_D_interval L2_D_interval
 
 
-    * ── [2] dCdH — did_multiplegt_dyn (no controls; main spec) ───────────────
+	* --- [2] dCdH — did_multiplegt_dyn ---
     di as text _newline "--- [2] dCdH (did_multiplegt_dyn) ---"
-    di as text "  Y=conflict_any  G=village_code  T=wave_num  D=D_interval"
-    di as text "  effects(" `eff_`tag'' ")  placebo(" `plac_`tag'' ")  cluster(village_code)"
-    di as text "  Treatment: non-absorbing (D_interval can switch 0→1→0)"
-
     set seed 42
     capture noisily did_multiplegt_dyn conflict_any village_code wave_num D_interval, ///
         effects(`eff_`tag'') placebo(`plac_`tag'') cluster(village_code)
 
     if !_rc {
-        * Extract Effect_1 (ATT 1 wave after first switch-on)
-        capture {
-            matrix _b_dcdh  = e(b)
-            matrix _V_dcdh  = e(V)
-            local b_dcdh_`tag'  = el(_b_dcdh, 1, 1)
-            local se_dcdh_`tag' = sqrt(el(_V_dcdh, 1, 1))
-            local N_dcdh_`tag'  = e(N)
-        }
-        if _rc di as text "  WARNING: could not extract Effect_1 from e(b)"
-        di as text "  Effect_1: b=" %9.6f `b_dcdh_`tag'' ///
-                   "  se=" %8.6f `se_dcdh_`tag'' ///
-                   "  N=" `N_dcdh_`tag''
+        matrix _b_dcdh = e(b)
+        matrix _V_dcdh = e(V)
+        local b_dcdh_`tag'  = el(_b_dcdh, 1, 1)
+        local se_dcdh_`tag' = sqrt(el(_V_dcdh, 1, 1))
+        local N_dcdh_`tag'  = e(N)
 
-        * Export event study graph (graph created automatically unless graph_off used)
-        capture {
-            graph export ///
-                "5. output/figures/fig_eventstudy_dcdh_`tag'.pdf", replace
-            di as text "  Saved: fig_eventstudy_dcdh_`tag'.pdf"
-		* --- Honest DiD untuk dCdH (Halaman 13) ---
-        * Indeks: Placebo (1-2), Effects (3-5)
+        graph export "5. output/figures/fig_eventstudy_dcdh_`tag'.pdf", replace
+        
+        * Honest DiD untuk dCdH (Pindah ke dalam blok sukses)
         capture noisily honestdid, pre(1/2) post(3/5) mvec(0.5(0.5)2.0) ///
             delta(rm) coefplot xtitle("M-bar (dCdH)")
         if !_rc graph export "5. output/figures/fig_honest_dcdh_`tag'.pdf", replace
-        }
-        if _rc di as text "  Graph export failed (rc=" _rc ")"
     }
-	
-	
     else {
-        di as text "  dCdH failed (rc=" _rc "). Check N_switchers and package version."
+        di as text "dCdH failed (rc=" _rc ")."
     }
 	
-	* --- [3] CS(2021) CSDID (Universal Baseline t-1) ---
+	
+	* --- [3] CS(2021) CSDID --- (Dipindahkan ke luar blok dCdH)
     di as text _newline "--- [3] CS(2021) CSDID (Long Difference) ---"
-    
     set seed 42
     capture noisily csdid conflict_any `ctrl_use', ///
         ivar(village_code) time(wave_num) gvar(g_wave) ///
         method(dripw) reps(500) rseed(42) notyet long2
 
     if !_rc {
-        * Save Simple ATT for the summary table
         capture estat simple
         if !_rc {
             mat _s = r(table)
             local b_cs_`tag'  = _s[1, 1]
             local se_cs_`tag' = _s[2, 1]
         }
-
-        * Event study plot (Falsification check)
         capture estat event
         if !_rc {
-            csdid_plot, title("Event Study: `label_`tag'' (First Exposure)") ///
-                xtitle("Waves relative to first earthquake") ///
-                ytitle("ATT on P(any conflict)") ///
-                name(csdid_`tag', replace)
+            csdid_plot, title("Event Study: `label_`tag''") name(csdid_`tag', replace)
             graph export "5. output/figures/fig_eventstudy_csdid_`tag'.pdf", replace
-		* --- Honest DiD untuk CSDID (Halaman 13) ---
-        * Indeks disesuaikan dengan hasil estat event
-        capture noisily honestdid, pre(1/4) post(5/8) mvec(0.5(0.5)2.0) ///
-            delta(rm) coefplot xtitle("M-bar (CSDID)")
-        if !_rc graph export "5. output/figures/fig_honest_csdid_`tag'.pdf", replace	
+            
+            * Honest DiD untuk CSDID
+            capture noisily honestdid, pre(1/4) post(5/8) mvec(0.5(0.5)2.0) ///
+                delta(rm) coefplot xtitle("M-bar (CSDID)")
+            if !_rc graph export "5. output/figures/fig_honest_csdid_`tag'.pdf", replace
         }
     }
         
-    * --- [4] BJS (2023) did_imputation ---
-     di as text _newline "--- [4] BJS (2023) did_imputation ---"
-        replace g_wave = . if g_wave == 0 // Menyesuaikan format Ei untuk BJS
+  * --- [4] BJS (2023) did_imputation --- (Dipindahkan ke luar)
+    di as text _newline "--- [4] BJS (2023) did_imputation ---"
+    replace g_wave = . if g_wave == 0 
+    capture noisily did_imputation conflict_any village_code wave_num g_wave, ///
+        horizons(0/3) pretrends(2) autosample cluster(village_code)
+
+    if !_rc {
+        local b_bjs_`tag' = _b[tau]
+        local se_bjs_`tag' = _se[tau]
         
-        capture noisily did_imputation conflict_any village_code wave_num g_wave, ///
-            horizons(0/3) pretrends(2) autosample cluster(village_code)
-            
-        if !_rc {
-            local b_bjs_`tag' = _b[tau]
-            local se_bjs_`tag' = _se[tau]
-            
-            * Grafik Event Study BJS
-            event_plot, default_look graph_opt(title("BJS: `label_`tag''") ///
-                xtitle("Waves since earthquake") ytitle("ATT")) ///
-                stub_lag(tau#) stub_lead(pre#) together
-            graph export "5. output/figures/fig_eventstudy_bjs_`tag'.pdf", replace
-       
-		* --- Honest DiD for BJS ---
-        * Indeks: pre1-pre2 (1-2), tau0-tau3 (3-6)
+        event_plot, default_look stub_lag(tau#) stub_lead(pre#) together
+        graph export "5. output/figures/fig_eventstudy_bjs_`tag'.pdf", replace
+
+        * Honest DiD untuk BJS
         capture noisily honestdid, pre(1/2) post(3/6) mvec(0.5(0.5)2.0) ///
             delta(rm) coefplot xtitle("M-bar (BJS)")
         if !_rc graph export "5. output/figures/fig_honest_bjs_`tag'.pdf", replace
-		 }
-        replace g_wave = 0 if missing(g_wave) 
+    }
+    replace g_wave = 0 if missing(g_wave) // Reset untuk iterasi baseline berikutnya
 
     * ── Export TWFE table (per baseline) ────────────────────────────────────
     capture {
