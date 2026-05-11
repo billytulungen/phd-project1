@@ -20,10 +20,10 @@
 * g_wave   = cohort indicator (wave of first MMI >= VI exposure)
 *
 * Estimators:
-* [1] TWFE Standard — reghdfe, village + year FE, village cluster
-* [2] dCdH (2024)   — did_multiplegt_dyn, non-absorbing treatment
-* [3] CS (2021)     — csdid, doubly-robust IPW (dripw), universal baseline t-1
-* [4] BJS (2023)    — did_imputation, efficient counterfactual estimation
+* [1] TWFE  — Standard Two-Way Fixed Effects with controls. 
+* [2] dCdH  — de Chaisemartin & D'Haultfoeuille (2024) for switching treatment. 
+* [3] CSDID — Callaway & Sant'Anna (2021) doubly-robust estimator. 
+* [4] BJS   — Borusyak, Jaravel, & Spiess (2024) imputation estimator. 
 *
 * Robustness & Sensitivity:
 * - Distributed Lag: Testing persistence (L1, L2) across all baselines
@@ -165,7 +165,7 @@ di as text "  D_interval distribution:"
 tab D_interval year_podes, missing
 
 tempfile _D_interval_file
-save `_D_interval_file'
+save `yau
 di as text "  D_interval tempfile ready."
 
 
@@ -517,8 +517,8 @@ foreach tag of local b_tags {
         horizons(0/3) pretrends(2) autosample cluster(village_code)
 
     if !_rc {
-        local b_bjs_`tag' = _b[tau]
-        local se_bjs_`tag' = _se[tau]
+        local b_bjs_`tag' = _b[tau0]
+        local se_bjs_`tag' = _se[tau0]
         
         event_plot, default_look stub_lag(tau#) stub_lead(pre#) together
         graph export "5. output/figures/fig_eventstudy_bjs_`tag'.pdf", replace
