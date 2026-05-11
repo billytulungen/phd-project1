@@ -650,7 +650,7 @@ drop wave_num D_interval g_wave
 
 
 di as text _newline(2) _dup(60) "="
-di as text "07b_analysis_staggered_dcdh.do  END  $S_DATE  $S_TIME"
+di as text "07b_analysis_staggered_dcdh-csdd.do  END  $S_DATE  $S_TIME"
 di as text _dup(60) "="
 
 log close
