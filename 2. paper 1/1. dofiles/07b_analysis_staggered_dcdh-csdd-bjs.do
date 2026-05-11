@@ -1,44 +1,53 @@
 ********************************************************************************
 * 07b_analysis_staggered_dcdh-csdd-bjs.do
-* Staggered DiD — TWFE + de Chaisemartin & D'Haultfoeuille (2024) dCdH estimator
+* Staggered DiD — Multi-Estimator Framework (TWFE, dCdH, CSDID, BJS)
 *
 * Treatment definition (Definition 1 — non-absorbing interval exposure):
-*   D_interval_{i,t} = 1 if village i experienced MMI ≥ VI in the inter-PODES
-*                        interval [enum_date(t-1)+1mo, enum_date(t)−1yr−1mo]
-*                      0 otherwise (including wave 1, no prior interval exists)
+* D_interval_{i,t} = 1 if village i experienced MMI >= VI in the inter-PODES
+* interval [enum_date(t-1)+1mo, enum_date(t)-1yr-1mo]
+* 0 otherwise (including wave 1, no prior interval exists)
 *
-* Source for D_interval: mmi_event_raw.csv (event-level, raster-only) → monthly
-* Bulan enumerasi: PODES 2002=Agustus, PODES 2005=Mei, PODES 2008–2024=Mei
+* Source for D_interval: mmi_event_raw.csv (event-level, raster-only) -> monthly
+* Bulan enumerasi: PODES 2002=Agustus, PODES 2005=Mei, PODES 2008-2024=Mei
 * Boundary months EXCLUDED to avoid straddle:
-*   Wave 2008: Jun2005–Apr2007 (23 mo) | Wave 2011: Jun2008–Apr2010 (23 mo)
-*   Wave 2014: Jun2011–Apr2013 (23 mo) | Wave 2018: Jun2014–Apr2017 (35 mo)
-*   Wave 2021: Jun2018–Apr2020 (23 mo) | Wave 2024: Jun2021–Apr2023 (23 mo)
-*   Wave 2005 (b2003 only): Sep2002–Apr2004 (20 mo)
+* Wave 2008: Jun2005-Apr2007 (23 mo) | Wave 2011: Jun2008-Apr2010 (23 mo)
+* Wave 2014: Jun2011-Apr2013 (23 mo) | Wave 2018: Jun2014-Apr2017 (35 mo)
+* Wave 2021: Jun2018-Apr2020 (23 mo) | Wave 2024: Jun2021-Apr2023 (23 mo)
+* Wave 2005 (b2003 only): Sep2002-Apr2004 (20 mo)
 *
-* Time variable:
-*   wave_num = ordinal wave counter (1…N per baseline) — required by did_multiplegt_dyn
+* Time & Cohort variables:
+* wave_num = ordinal wave counter (1...N per baseline)
+* g_wave   = cohort indicator (wave of first MMI >= VI exposure)
 *
 * Estimators:
-*   [1] TWFE  — reghdfe, D_interval, absorb(village_code year_podes), cluster(village_code)
-*   [2] dCdH  — did_multiplegt_dyn, wave_num, cluster(village_code), no bootstrap needed
+* [1] TWFE Standard — reghdfe, village + year FE, village cluster
+* [2] dCdH (2024)   — did_multiplegt_dyn, non-absorbing treatment
+* [3] CS (2021)     — csdid, doubly-robust IPW (dripw), universal baseline t-1
+* [4] BJS (2023)    — did_imputation, efficient counterfactual estimation
 *
-* Annual MMI lags (L_mmi_mean, L_D_mmi6) remain in dataset — do not drop
+* Robustness & Sensitivity:
+* - Distributed Lag: Testing persistence (L1, L2) across all baselines
+* - Spatial Robustness: Comparison between village and Kabupaten cluster SE
+* - Honest DiD (2023): Sensitivity analysis (Relative Magnitude & Smoothness)
+* applied individually to dCdH, CSDID, and BJS
 *
 * Sample : in_sample == 1 (KRB Medium/High seismic hazard zone, PVMBG 2010)
 * Outcome: conflict_any (union of all PODES intergroup conflict measures)
 *
 * Baselines:
-*   nb2005  podes_mmi_native_b2005.dta  ← PRIMARY (7 waves: 2005–2024)
-*   nb2008  podes_mmi_native_b2008.dta  (6 waves: 2008–2024)
-*   nb2011  podes_mmi_native_b2011.dta  (5 waves: 2011–2024)
-*   b2003   podes_mmi_b2003.dta         (8 waves: 2002–2024)
+* nb2005  podes_mmi_native_b2005.dta  (7 waves: 2005-2024)
+* nb2008  podes_mmi_native_b2008.dta  (6 waves: 2008-2024)
+* nb2011  podes_mmi_native_b2011.dta  (5 waves: 2011-2024)
+* b2003   podes_mmi_b2003.dta         (8 waves: 2002-2024)
 *
 * Output:
-*   5. output/tables/tab_dcdh_{tag}.tex
-*   5. output/tables/tab_dcdh_summary.tex
-*   5. output/figures/fig_eventstudy_dcdh_{tag}.pdf
-*   2. log/07b_analysis_staggered_dcdh-csdd-bjs.log
+* 5. output/tables/tab_dcdh_summary.tex (Main multi-estimator comparison)
+* 5. output/tables/tab_twfe_dl_summary.tex (Lag persistence results)
+* 5. output/figures/fig_eventstudy_{estimator}_{tag}.pdf
+* 5. output/figures/fig_honest_{estimator}_{tag}.pdf
+* 2. log/07b_analysis_staggered_dcdh-csdd-bjs.log
 ********************************************************************************
+
 version 19
 unicode encoding set "utf-8"
 clear all
@@ -172,10 +181,10 @@ local file_nb2008 "4. cleandata/podes_mmi_native_b2008.dta"
 local file_nb2011 "4. cleandata/podes_mmi_native_b2011.dta"
 local file_b2003  "4. cleandata/podes_mmi_b2003.dta"
 
-local label_nb2005 "Native 2005 (PRIMARY)"
-local label_nb2008 "Native 2008"
-local label_nb2011 "Native 2011"
-local label_b2003  "id\_parent\_2003 (8 waves)"
+local label_nb2005 "Baseline 2005"
+local label_nb2008 "Baseline 2008"
+local label_nb2011 "Baseline 2011"
+local label_b2003  "Baseline 2003"
 
 * Wave sequences per baseline (space-separated, used for wave_num generation)
 local waves_nb2005 "2005 2008 2011 2014 2018 2021 2024"        // N=7
@@ -465,7 +474,7 @@ foreach tag of local b_tags {
 
         graph export "5. output/figures/fig_eventstudy_dcdh_`tag'.pdf", replace
         
-        * Honest DiD untuk dCdH (Pindah ke dalam blok sukses)
+        * Honest DiD for dCdH 
         capture noisily honestdid, pre(1/2) post(3/5) mvec(0.5(0.5)2.0) ///
             delta(rm) coefplot xtitle("M-bar (dCdH)")
         if !_rc graph export "5. output/figures/fig_honest_dcdh_`tag'.pdf", replace
@@ -475,7 +484,7 @@ foreach tag of local b_tags {
     }
 	
 	
-	* --- [3] CS(2021) CSDID --- (Dipindahkan ke luar blok dCdH)
+	* --- [3] CS(2021) CSDID --- 
     di as text _newline "--- [3] CS(2021) CSDID (Long Difference) ---"
     set seed 42
     capture noisily csdid conflict_any `ctrl_use', ///
@@ -494,14 +503,14 @@ foreach tag of local b_tags {
             csdid_plot, title("Event Study: `label_`tag''") name(csdid_`tag', replace)
             graph export "5. output/figures/fig_eventstudy_csdid_`tag'.pdf", replace
             
-            * Honest DiD untuk CSDID
+            * Honest DiD for CSDID
             capture noisily honestdid, pre(1/4) post(5/8) mvec(0.5(0.5)2.0) ///
                 delta(rm) coefplot xtitle("M-bar (CSDID)")
             if !_rc graph export "5. output/figures/fig_honest_csdid_`tag'.pdf", replace
         }
     }
         
-  * --- [4] BJS (2023) did_imputation --- (Dipindahkan ke luar)
+  * --- [4] BJS (2023) did_imputation --- 
     di as text _newline "--- [4] BJS (2023) did_imputation ---"
     replace g_wave = . if g_wave == 0 
     capture noisily did_imputation conflict_any village_code wave_num g_wave, ///
@@ -514,12 +523,12 @@ foreach tag of local b_tags {
         event_plot, default_look stub_lag(tau#) stub_lead(pre#) together
         graph export "5. output/figures/fig_eventstudy_bjs_`tag'.pdf", replace
 
-        * Honest DiD untuk BJS
+        * Honest DiD for BJS
         capture noisily honestdid, pre(1/2) post(3/6) mvec(0.5(0.5)2.0) ///
             delta(rm) coefplot xtitle("M-bar (BJS)")
         if !_rc graph export "5. output/figures/fig_honest_bjs_`tag'.pdf", replace
     }
-    replace g_wave = 0 if missing(g_wave) // Reset untuk iterasi baseline berikutnya
+    replace g_wave = 0 if missing(g_wave) 
 
     * ── Export TWFE table (per baseline) ────────────────────────────────────
     capture {
