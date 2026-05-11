@@ -479,6 +479,11 @@ foreach tag of local b_tags {
             graph export ///
                 "5. output/figures/fig_eventstudy_dcdh_`tag'.pdf", replace
             di as text "  Saved: fig_eventstudy_dcdh_`tag'.pdf"
+		* --- Honest DiD untuk dCdH (Halaman 13) ---
+        * Indeks: Placebo (1-2), Effects (3-5)
+        capture noisily honestdid, pre(1/2) post(3/5) mvec(0.5(0.5)2.0) ///
+            delta(rm) coefplot xtitle("M-bar (dCdH)")
+        if !_rc graph export "5. output/figures/fig_honest_dcdh_`tag'.pdf", replace
         }
         if _rc di as text "  Graph export failed (rc=" _rc ")"
     }
@@ -508,6 +513,11 @@ foreach tag of local b_tags {
                 ytitle("ATT on P(any conflict)") ///
                 name(csdid_`tag', replace)
             graph export "5. output/figures/fig_eventstudy_csdid_`tag'.pdf", replace
+		* --- Honest DiD untuk CSDID (Halaman 13) ---
+        * Indeks disesuaikan dengan hasil estat event
+        capture noisily honestdid, pre(1/4) post(5/8) mvec(0.5(0.5)2.0) ///
+            delta(rm) coefplot xtitle("M-bar (CSDID)")
+        if !_rc graph export "5. output/figures/fig_honest_csdid_`tag'.pdf", replace	
         }
     }
     else {
@@ -532,6 +542,11 @@ foreach tag of local b_tags {
                 stub_lag(tau#) stub_lead(pre#) together
             graph export "5. output/figures/fig_eventstudy_bjs_`tag'.pdf", replace
         }
+		* --- Honest DiD for BJS ---
+        * Indeks: pre1-pre2 (1-2), tau0-tau3 (3-6)
+        capture noisily honestdid, pre(1/2) post(3/6) mvec(0.5(0.5)2.0) ///
+            delta(rm) coefplot xtitle("M-bar (BJS)")
+        if !_rc graph export "5. output/figures/fig_honest_bjs_`tag'.pdf", replace
         replace g_wave = 0 if missing(g_wave) // Kembalikan ke 0 untuk CSDID di iterasi berikutnya
 	
 
