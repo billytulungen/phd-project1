@@ -13,7 +13,10 @@ TWFE ({interval}$) & -0.013436 & -0.015574 & -0.030426 & -0.018429 \\
 \addlinespace
 dCdH Effect$ & -0.021801 & -0.021676 & -0.027213 & -0.019118 \\
   & (0.006860) & (0.007897) & (0.010253) & (0.004186) \\
-\midrule
+ \\
+\addlinespace
+CS(2021) Simple ATT & -0.024218 & -0.022988 & -0.028069 & -0.015803 \\
+  & (0.008034) & (0.010271) & (0.009699) & (0.005409)\midrule
 \multicolumn{5}{p{0.9\textwidth}}{\textit{Notes:} SE clustered at village level. {interval,it}=1$ if village experienced MMI$\geq in [enum$(t{-}1)+1, enum$(t)-1$-1]. Monthly aggregation from event-level ShakeMap rasters (mmi\_event\_raw.csv, raster-only). Wave 1 per baseline: {interval}=0$ (no prior interval). TWFE: village + year FE; controls included. dCdH: \texttt{did\_multiplegt\_dyn}, non-absorbing treatment, no controls (main spec); \texttt{wave\_num} as time. Effect$ = ATT 1 wave after first switch. Sample: KRB Medium/High seismic hazard zones (in\_sample=1). * p$<$0.1, ** p$<$0.05, *** p$<$0.01} \\
 \bottomrule
 \end{tabular}
