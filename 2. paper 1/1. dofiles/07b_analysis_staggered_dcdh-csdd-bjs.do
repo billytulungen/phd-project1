@@ -548,9 +548,8 @@ foreach tag of local b_tags {
         capture noisily honestdid, pre(1/2) post(3/6) mvec(0.5(0.5)2.0) ///
             delta(rm) coefplot xtitle("M-bar (BJS)")
         if !_rc graph export "5. output/figures/fig_honest_bjs_`tag'.pdf", replace
-        replace g_wave = 0 if missing(g_wave) // Kembalikan ke 0 untuk CSDID di iterasi berikutnya
 		 }
-
+        replace g_wave = 0 if missing(g_wave) 
 
     * ── Export TWFE table (per baseline) ────────────────────────────────────
     capture {
