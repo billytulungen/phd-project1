@@ -1173,6 +1173,161 @@ def source_files_df() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+SOCIAL_CAPITAL_PATTERNS = [
+    (
+        "collective_action",
+        "high",
+        r"gotong|royong|swadaya|inisiatif warga|pemberdayaan masyarakat",
+        "Direct proxy for collective action / civic cooperation.",
+    ),
+    (
+        "civic_association",
+        "high",
+        r"karang taruna|pkk|pramuka|majelis|taklim|pengajian|kebaktian|organisasi|institusi sosial|kegiatan kemasyarakatan",
+        "Direct proxy for civic associations and associational life.",
+    ),
+    (
+        "local_governance_participation",
+        "high",
+        r"badan permusyawaratan|lembaga musyawarah|musyawarah desa|musyawarah kelurahan|lkmd|lpmd|bpd",
+        "Proxy for participatory local governance and village deliberation.",
+    ),
+    (
+        "collective_security",
+        "high",
+        r"pos keamanan|pos kamling|poskamling|hansip|linmas|siskamling|regu keamanan|keamanan lingkungan|ronda|memeriksa orang asing",
+        "Proxy for collective monitoring / informal community enforcement.",
+    ),
+    (
+        "economic_association",
+        "medium",
+        r"koperasi|kud|kelompok tani|kelompok usaha|kube|bum desa|badan usaha milik desa|kelompok pertokoan|simpan pinjam|bmt|ldkp",
+        "Proxy for economic networks and cooperative organization.",
+    ),
+    (
+        "religious_community",
+        "medium",
+        r"masjid|mushola|gereja|pura|vihara|klenteng|tempat ibadah|pondok pesantren|agama|kepercayaan",
+        "Proxy for religious/community meeting infrastructure; also captures composition.",
+    ),
+    (
+        "conflict_resolution",
+        "medium",
+        r"diselesaikan secara damai|didamaikan|penyelesaian perkelahian|penengah|upaya penyelesaian",
+        "Proxy for dispute-resolution capacity; only observed conditional on conflict.",
+    ),
+    (
+        "negative_social_cohesion",
+        "caution",
+        r"konflik|perkelahian|kejahatan|pencurian|narkoba|kriminal|korban|kerusuhan|penganiayaan",
+        "Negative proxy for social cohesion / social order; avoid using conflict outcomes as controls in main conflict regressions.",
+    ),
+    (
+        "political_organization",
+        "caution",
+        r"partai|politik|pemilu|kepengurusan partai",
+        "Proxy for political organization; may capture polarization or electoral competition rather than social capital.",
+    ),
+    (
+        "social_services_network",
+        "low",
+        r"posyandu|panti asuhan|panti wreda|panti jompo|panti cacat|stunting",
+        "Proxy for social service networks; weaker as pure social capital.",
+    ),
+    (
+        "ethnic_religious_diversity",
+        "caution",
+        r"suku|etnis|mayoritas agama|agama/kepercayaan|kelompok kepercayaan",
+        "Better interpreted as diversity/composition control, not social capital itself.",
+    ),
+]
+
+
+def classify_social_capital(text: str) -> tuple[str, str, str] | None:
+    t = text.lower()
+    for dimension, priority, pattern, rationale in SOCIAL_CAPITAL_PATTERNS:
+        if re.search(pattern, t):
+            return dimension, priority, rationale
+    return None
+
+
+def suggested_social_transform(label: str, raw_name: str) -> str:
+    kind = transform_kind(label, [raw_name])
+    if kind is None:
+        return "review raw/categorical coding before constructing proxy"
+    prefix, rule, _ = kind
+    if prefix == "any":
+        return "binary indicator: 1 if present/yes"
+    if prefix == "count":
+        return "count variable; optionally convert to any/count per 1,000 population"
+    if prefix == "distance":
+        return "distance/access variable; lower distance can proxy easier access to institution"
+    if prefix == "categorical":
+        return "categorical item; create dummies only after auditing categories"
+    if prefix == "area":
+        return "area/scale variable; weak social-capital proxy unless tied to shared/community asset"
+    return rule
+
+
+def social_capital_candidates_df(raw: pd.DataFrame) -> pd.DataFrame:
+    rows: list[dict[str, Any]] = []
+    seen: set[tuple[int, str]] = set()
+    for _, r in raw.iterrows():
+        wave = int(r["wave"])
+        raw_name = str(r["raw_name_norm"] or "")
+        label = str(r["label"] or "")
+        text = f"{raw_name} {label}"
+        cls = classify_social_capital(text)
+        if cls is None or (wave, raw_name) in seen:
+            continue
+        seen.add((wave, raw_name))
+        dimension, priority, rationale = cls
+        rows.append(
+            {
+                "priority": priority,
+                "social_capital_dimension": dimension,
+                "wave": wave,
+                "raw_variable": raw_name,
+                "label": label,
+                "suggested_transform": suggested_social_transform(label, raw_name),
+                "rationale": rationale,
+                "main_use": social_capital_use(dimension),
+                "source_trace": (
+                    str(r.get("layout_source_file") or "")
+                    if bool(r.get("in_layout"))
+                    else str(r.get("dta_source_file") or "")
+                ),
+                "in_raw_dta": bool(r.get("in_raw_dta")),
+                "in_layout": bool(r.get("in_layout")),
+            }
+        )
+    if not rows:
+        return pd.DataFrame()
+    priority_order = {"high": 1, "medium": 2, "low": 3, "caution": 4}
+    df = pd.DataFrame(rows)
+    df["_priority_order"] = df["priority"].map(priority_order).fillna(9)
+    return (
+        df.sort_values(["_priority_order", "social_capital_dimension", "wave", "raw_variable"])
+        .drop(columns=["_priority_order"])
+        .reset_index(drop=True)
+    )
+
+
+def social_capital_use(dimension: str) -> str:
+    if dimension in {
+        "collective_action",
+        "civic_association",
+        "local_governance_participation",
+        "collective_security",
+    }:
+        return "best candidate for social-capital proxy"
+    if dimension in {"economic_association", "religious_community", "conflict_resolution"}:
+        return "usable proxy with interpretation caveat"
+    if dimension in {"negative_social_cohesion", "political_organization", "ethnic_religious_diversity"}:
+        return "use as robustness/control or negative proxy, not primary social capital"
+    return "weak/secondary proxy"
+
+
 def write_workbook(sheets: dict[str, pd.DataFrame]) -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(OUT, engine="openpyxl") as writer:
@@ -1218,6 +1373,7 @@ def main() -> None:
     ].copy()
     issues = issues_df(layout_issues, concepts)
     summary = build_summary(raw, concepts, layout_issues)
+    social_capital = social_capital_candidates_df(raw)
 
     sheets = {
         "Summary": summary,
@@ -1227,6 +1383,7 @@ def main() -> None:
         "Base2005 Consistent": base2005,
         "Generated Variables": generated,
         "Auto Generated Candidates": auto_generated,
+        "Social Capital Candidates": social_capital,
         "Issues": issues,
         "Source Files": source_files_df(),
     }
