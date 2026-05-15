@@ -176,6 +176,8 @@ def parse_layout_table(df: pd.DataFrame, wave: int, rel: str, sheet: str) -> lis
             raw_name = clean_cell(row.iloc[mapping["var"]])
             if not raw_name or raw_name.lower() in {"nan", "-2", "(2)", "variabel"}:
                 continue
+            if raw_name.lower().replace("\n", " ") in {"nama variabel", "kode variabel"}:
+                continue
             # Skip serial numbers accidentally picked as variable names.
             if re.fullmatch(r"-?\d+(\.\d+)?", raw_name):
                 continue
@@ -199,7 +201,7 @@ def parse_layout_table(df: pd.DataFrame, wave: int, rel: str, sheet: str) -> lis
                     "label_norm": norm_label(label),
                 }
             )
-        if len(rows) > 10:
+        if len(rows) > 10 and pd.Series([r["raw_name_norm"] for r in rows]).nunique() > 3:
             return rows
 
     # Some 2014 layout pages are PDF-like text dumped into the first column.
@@ -765,6 +767,182 @@ def status_for(source_by_wave: dict[int, list[str]], waves: list[int], vars_by_w
     return "strict_consistent"
 
 
+def source_validation(source_by_wave: dict[int, list[str]], vars_by_wave: dict[int, set[str]]) -> tuple[str, str]:
+    missing: list[str] = []
+    checked = 0
+    for wave, sources in source_by_wave.items():
+        for src in sources:
+            # These are generated intermediate names documented elsewhere in the same workbook.
+            if src.startswith("conflict_") or src in {"n_puskesmas", "n_poliklinik"}:
+                continue
+            checked += 1
+            if not var_exists(src, vars_by_wave[wave]):
+                missing.append(f"{wave}:{src}")
+    if missing:
+        return "needs_manual_review", "; ".join(missing)
+    if checked == 0:
+        return "not_checked_intermediate_components", ""
+    return "all_listed_raw_sources_found", ""
+
+
+def slugify(text: str, max_len: int = 60) -> str:
+    text = norm_label(text)
+    text = re.sub(r"[^a-z0-9]+", "_", text).strip("_")
+    return text[:max_len].strip("_") or "unnamed"
+
+
+def transform_kind(label: str, raw_names: list[str]) -> tuple[str, str, str] | None:
+    """Infer a conservative generated-variable transform from label/code text."""
+    t = (" ".join(raw_names) + " " + label).lower()
+    if not label.strip():
+        return None
+    if any(k in t for k in ["nama ", "kode ", "nomor ", "id ", "identitas"]):
+        return None
+    if any(k in t for k in ["jumlah", "jml", "banyak", "berapa", "count", "#"]):
+        return (
+            "count",
+            "Clean special missing codes where documented; keep as count/stock variable.",
+            "review_auto_count",
+        )
+    if any(k in t for k in ["adakah", "ada/tidak", "ada tdk", "keberadaan", "pernah", "tersedia"]):
+        return (
+            "any",
+            "Generate binary indicator from yes/no item, usually ==1 for present/yes.",
+            "review_auto_indicator",
+        )
+    if any(k in t for k in ["jarak", "distance"]):
+        return (
+            "distance",
+            "Clean special missing codes where documented; keep as continuous distance.",
+            "review_auto_distance",
+        )
+    if any(k in t for k in ["luas", "area"]):
+        return (
+            "area",
+            "Clean special missing codes where documented; keep as area/size variable.",
+            "review_auto_area",
+        )
+    if any(k in t for k in ["jenis", "sumber", "status", "tipe", "kategori", "klasifikasi"]):
+        return (
+            "categorical",
+            "Keep categorical code and optionally expand to dummies after auditing category labels.",
+            "review_auto_categorical",
+        )
+    if any(k in t for k in ["korban", "meninggal", "luka", "kerugian"]):
+        return (
+            "count",
+            "Clean special missing codes where documented; keep as count/severity variable.",
+            "review_auto_count",
+        )
+    return None
+
+
+def auto_generated_concepts(raw: pd.DataFrame, vars_by_wave: dict[int, set[str]]) -> list[dict[str, Any]]:
+    """Generate many traceable candidate variables from repeated labels/codes.
+
+    These are deliberately marked review_auto_* because the workbook is an
+    inventory, not a final econometric harmonisation decision.
+    """
+    rows: list[dict[str, Any]] = []
+    seen_names: set[str] = set()
+
+    # Candidate groups by normalized label: strongest signal that codes changed
+    # but the questionnaire concept is similar.
+    usable = raw[(raw["label_norm"] != "") & (raw["in_raw_dta"] | raw["in_layout"])].copy()
+    for label_norm, grp in usable.groupby("label_norm"):
+        waves = sorted(grp["wave"].unique().tolist())
+        if len(waves) < 2:
+            continue
+        labels = [x for x in grp["label"].dropna().astype(str).tolist() if x]
+        label = labels[0] if labels else label_norm
+        by_wave = {
+            wave: sorted(set(grp.loc[grp["wave"] == wave, "raw_name_norm"].dropna().tolist()))[:8]
+            for wave in WAVES
+        }
+        raw_names = sorted(set(grp["raw_name_norm"].dropna().tolist()))
+        kind = transform_kind(label, raw_names)
+        if kind is None:
+            continue
+        prefix, rule, rec = kind
+        name = f"auto_{prefix}_{slugify(label_norm)}"
+        if name in seen_names:
+            continue
+        seen_names.add(name)
+        rows.append(
+            concept(
+                name,
+                label,
+                infer_domain(label),
+                "generated",
+                f"Auto candidate: {rule}",
+                by_wave,
+                recommended=rec,
+                notes=f"Auto-generated from repeated normalized label across {len(waves)} waves; manual review required.",
+            )
+        )
+
+    # Candidate groups by exact code across waves. This catches DTA variables
+    # with sparse labels and stable code names.
+    for raw_name, grp in raw[raw["in_raw_dta"]].groupby("raw_name_norm"):
+        waves = sorted(grp["wave"].unique().tolist())
+        if len(waves) < 3:
+            continue
+        label = next((x for x in grp["label"].dropna().astype(str).tolist() if x), f"Raw variable {raw_name}")
+        kind = transform_kind(label, [raw_name])
+        if kind is None:
+            continue
+        prefix, rule, rec = kind
+        src = {wave: [raw_name] if wave in waves else [] for wave in WAVES}
+        name = f"auto_{prefix}_raw_{raw_name}"
+        if name in seen_names:
+            continue
+        seen_names.add(name)
+        rows.append(
+            concept(
+                name,
+                label,
+                infer_domain(raw_name + " " + label),
+                "generated",
+                f"Auto exact-code candidate: {rule}",
+                src,
+                recommended=rec,
+                notes=f"Exact raw variable code appears in {len(waves)} waves; manual review required.",
+            )
+        )
+
+    # Within-wave source variables can also generate useful wave-specific audit
+    # features. Keep only variables with labels and generated transform signals.
+    # They are not cross-wave consistent by themselves, but help ensure we do not
+    # miss potentially useful questionnaire items.
+    for _, row in raw[raw["in_raw_dta"]].iterrows():
+        label = str(row["label"] or "")
+        raw_name = str(row["raw_name_norm"] or "")
+        kind = transform_kind(label, [raw_name])
+        if kind is None:
+            continue
+        prefix, rule, rec = kind
+        wave = int(row["wave"])
+        src = {w: ([raw_name] if w == wave else []) for w in WAVES}
+        name = f"auto_{prefix}_{wave}_{raw_name}"
+        if name in seen_names:
+            continue
+        seen_names.add(name)
+        rows.append(
+            concept(
+                name,
+                label or f"Raw variable {raw_name}",
+                infer_domain(raw_name + " " + label),
+                "generated",
+                f"Wave-specific generated audit candidate: {rule}",
+                src,
+                recommended=rec,
+                notes="Wave-specific candidate; not cross-wave consistent unless matched to other rows.",
+            )
+        )
+
+    return rows
+
+
 def build_concept_crosswalk(raw: pd.DataFrame, vars_by_wave: dict[int, set[str]]) -> pd.DataFrame:
     rows: list[dict[str, Any]] = []
 
@@ -776,6 +954,7 @@ def build_concept_crosswalk(raw: pd.DataFrame, vars_by_wave: dict[int, set[str]]
             base2003 = "generated_consistent"
         if c["source_type"] == "generated" and base2005 == "strict_consistent":
             base2005 = "generated_consistent"
+        validation, missing_sources = source_validation(src, vars_by_wave)
         rows.append(
             {
                 "harmonized_name": c["harmonized_name"],
@@ -786,6 +965,8 @@ def build_concept_crosswalk(raw: pd.DataFrame, vars_by_wave: dict[int, set[str]]
                 "base2003_status": base2003,
                 "base2005_status": base2005,
                 "recommended_for_analysis": c["recommended_for_analysis"],
+                "source_validation": validation,
+                "missing_source_variables": missing_sources,
                 "source_variables_by_wave": source_json(src),
                 "notes": c["notes"],
                 **{f"wave_{wave}": ", ".join(src.get(wave, [])) for wave in WAVES},
@@ -812,6 +993,8 @@ def build_concept_crosswalk(raw: pd.DataFrame, vars_by_wave: dict[int, set[str]]
                 "base2003_status": b2003,
                 "base2005_status": b2005,
                 "recommended_for_analysis": "review",
+                "source_validation": "all_listed_raw_sources_found",
+                "missing_source_variables": "",
                 "source_variables_by_wave": source_json(src),
                 "notes": "Auto-detected exact-code candidate; verify questionnaire meaning before use.",
                 **{f"wave_{wave}": ", ".join(src.get(wave, [])) for wave in WAVES},
@@ -844,9 +1027,42 @@ def build_concept_crosswalk(raw: pd.DataFrame, vars_by_wave: dict[int, set[str]]
                 "base2003_status": b2003,
                 "base2005_status": b2005,
                 "recommended_for_analysis": "review",
+                "source_validation": "all_listed_raw_sources_found",
+                "missing_source_variables": "",
                 "source_variables_by_wave": source_json(by_wave),
                 "notes": "Auto label-group candidate; manual review required before analysis.",
                 **{f"wave_{wave}": ", ".join(by_wave.get(wave, [])) for wave in WAVES},
+            }
+        )
+
+    existing = {r["harmonized_name"] for r in rows}
+    for c in auto_generated_concepts(raw, vars_by_wave):
+        if c["harmonized_name"] in existing:
+            continue
+        existing.add(c["harmonized_name"])
+        src = c["source_by_wave"]
+        base2003 = status_for(src, BASE2003, vars_by_wave)
+        base2005 = status_for(src, BASE2005, vars_by_wave)
+        if base2003 == "strict_consistent":
+            base2003 = "generated_consistent"
+        if base2005 == "strict_consistent":
+            base2005 = "generated_consistent"
+        validation, missing_sources = source_validation(src, vars_by_wave)
+        rows.append(
+            {
+                "harmonized_name": c["harmonized_name"],
+                "concept_label": c["concept_label"],
+                "paper1_domain": c["paper1_domain"],
+                "source_type": c["source_type"],
+                "generation_rule": c["generation_rule"],
+                "base2003_status": base2003,
+                "base2005_status": base2005,
+                "recommended_for_analysis": c["recommended_for_analysis"],
+                "source_validation": validation,
+                "missing_source_variables": missing_sources,
+                "source_variables_by_wave": source_json(src),
+                "notes": c["notes"],
+                **{f"wave_{wave}": ", ".join(src.get(wave, [])) for wave in WAVES},
             }
         )
 
@@ -997,6 +1213,9 @@ def main() -> None:
         concepts["base2005_status"].isin(["strict_consistent", "generated_consistent"])
     ].copy()
     generated = concepts[concepts["source_type"] == "generated"].copy()
+    auto_generated = generated[
+        generated["recommended_for_analysis"].astype(str).str.startswith("review_auto")
+    ].copy()
     issues = issues_df(layout_issues, concepts)
     summary = build_summary(raw, concepts, layout_issues)
 
@@ -1007,6 +1226,7 @@ def main() -> None:
         "Base2003 Consistent": base2003,
         "Base2005 Consistent": base2005,
         "Generated Variables": generated,
+        "Auto Generated Candidates": auto_generated,
         "Issues": issues,
         "Source Files": source_files_df(),
     }
