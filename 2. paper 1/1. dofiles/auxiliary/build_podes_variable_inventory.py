@@ -1328,6 +1328,205 @@ def social_capital_use(dimension: str) -> str:
     return "weak/secondary proxy"
 
 
+def sc_source_json(src: dict[int, list[str]]) -> str:
+    return source_json(src)
+
+
+def social_capital_generated_variables_df(vars_by_wave: dict[int, set[str]]) -> pd.DataFrame:
+    """Recommended harmonized social-capital variables to generate from PODES."""
+    specs = [
+        {
+            "generated_name": "sc_gotong_royong",
+            "component": "collective_action",
+            "priority": "primary",
+            "definition": "Indicator/score for village-level gotong royong or tradition of mutual help.",
+            "formula": "Use the wave-specific gotong royong item; code higher social capital when present/strong/frequent. For categorical items, create binary high/strong after auditing value labels.",
+            "source_by_wave": {
+                2003: ["b8r802b2"],
+                2005: ["r707"],
+                2008: ["r515a3"],
+                2011: ["603a3"],
+                2014: [],
+                2018: [],
+                2021: ["r808a", "r808b"],
+                2024: ["r808a", "r808b"],
+            },
+            "notes": "Best substantive proxy, but not available in 2014/2018 based on current inventory.",
+        },
+        {
+            "generated_name": "sc_civic_assoc",
+            "component": "civic_association",
+            "priority": "primary",
+            "definition": "Associational life: youth/women/religious/community organizations.",
+            "formula": "Sum standardized indicators/counts for civic associations; also keep binary any_civic_assoc = (sum > 0).",
+            "source_by_wave": {
+                2003: ["b8r802a1", "b8r802a2", "b8r802a3", "b8r802a4", "b9r908"],
+                2005: ["r704b1k2", "r704b3k2"],
+                2008: ["r7041_2", "r7042_2", "r7044_2"],
+                2011: ["804ak2", "804bk2", "804dk2", "804ek2", "804fk2", "804gk2"],
+                2014: [],
+                2018: [],
+                2021: ["r809a", "r809b"],
+                2024: ["r809a", "r809b"],
+            },
+            "notes": "Good proxy, but concept changes from presence in early waves to counts/types in later waves.",
+        },
+        {
+            "generated_name": "sc_collective_security",
+            "component": "collective_security",
+            "priority": "primary",
+            "definition": "Community-led informal monitoring/enforcement: poskamling, regu keamanan, hansip/linmas, citizen initiative.",
+            "formula": "Sum indicators for community security efforts plus scaled hansip/linmas counts; keep subcomponents separately.",
+            "source_by_wave": {
+                2003: ["b17r1707a", "b17r1707b", "b17r1707c", "b17r1708a2", "b17r1709"],
+                2005: ["r1206a", "r1206b", "r1206c", "r1207ak2", "r1208"],
+                2008: ["r1206a", "r1206b", "r1206c", "r1207a", "r1208a"],
+                2011: [],
+                2014: [],
+                2018: [],
+                2021: ["r1304a", "r1304b", "r1304c", "r1304e", "r1305"],
+                2024: ["r1304a", "r1304b", "r1304c", "r1304e", "r1305"],
+            },
+            "notes": "Strong proxy for informal collective action; may respond to crime/conflict, so prefer lagged values.",
+        },
+        {
+            "generated_name": "sc_local_governance",
+            "component": "local_governance_participation",
+            "priority": "secondary",
+            "definition": "Participatory village governance: LPMD/LKMD/BPD and musyawarah desa.",
+            "formula": "Indicator/count for local deliberative institutions and musyawarah activity.",
+            "source_by_wave": {
+                2003: ["b3r305"],
+                2005: ["r1301ck2", "r1301dk2"],
+                2008: [],
+                2011: [],
+                2014: [],
+                2018: [],
+                2021: ["r1603a", "r1603c"],
+                2024: ["r1603a", "r1603c"],
+            },
+            "notes": "Good conceptually but sparse across waves; use in partial-wave analysis or as robustness.",
+        },
+        {
+            "generated_name": "sc_economic_assoc",
+            "component": "economic_association",
+            "priority": "secondary",
+            "definition": "Economic networks: cooperatives, KUD, farmer groups, KUBE, BUMDes-related facilities.",
+            "formula": "Sum counts/indicators for cooperatives and producer/economic groups; optionally standardize by population.",
+            "source_by_wave": {
+                2003: ["b15r1516a", "b15r1516b", "b8r802c2"],
+                2005: ["r1121", "r1121a", "r1121b", "r1121c", "r1121d"],
+                2008: ["r1112", "r1112a", "r1112b", "r1112c", "r1112d"],
+                2011: ["1701a", "1701b1", "1701b2", "1701b3", "1701b4", "1701b5", "1701b6", "1701b7"],
+                2014: [],
+                2018: [],
+                2021: ["r1206a2", "r1206a3", "r1206a4", "r1208d", "r809d"],
+                2024: ["r1206a1", "r1206a2", "r1206a3", "r1206a4", "r1207d", "r809d"],
+            },
+            "notes": "More economic organization than trust; useful mechanism/control candidate.",
+        },
+        {
+            "generated_name": "sc_religious_infra",
+            "component": "religious_community",
+            "priority": "secondary",
+            "definition": "Religious/community meeting infrastructure.",
+            "formula": "Sum places of worship and/or religious association indicators; optionally per 1,000 population.",
+            "source_by_wave": {
+                2003: ["b8r801a", "b8r801c", "b8r801d", "b8r801e", "b8r801f", "b8r801g", "b8r802a4"],
+                2005: ["r702a", "r702b", "r704b1k2"],
+                2008: ["r701", "r7041_2", "r7042_2"],
+                2011: [],
+                2014: [],
+                2018: [],
+                2021: [],
+                2024: [],
+            },
+            "notes": "Interpret carefully: may capture diversity/urbanization as much as social capital.",
+        },
+        {
+            "generated_name": "sc_conflict_resolution",
+            "component": "conflict_resolution",
+            "priority": "caution",
+            "definition": "Capacity to resolve/damper mass conflict peacefully.",
+            "formula": "Indicator that conflict was resolved peacefully or by community/institutional mediators, conditional on conflict occurrence.",
+            "source_by_wave": {
+                2003: [],
+                2005: ["r1203c", "r1203d"],
+                2008: ["r1202b"],
+                2011: [],
+                2014: [],
+                2018: [],
+                2021: ["r1302a", "r1302b"],
+                2024: ["r1302a", "r1302b"],
+            },
+            "notes": "Conditioned on having conflict; do not use as ordinary control in main outcome regression.",
+        },
+        {
+            "generated_name": "sc_negative_cohesion",
+            "component": "negative_social_cohesion",
+            "priority": "caution",
+            "definition": "Negative proxy: crime, mass conflict, or social disorder.",
+            "formula": "Construct separately from crime/conflict items; higher values mean weaker cohesion/social order.",
+            "source_by_wave": {
+                2003: ["b17r1703", "b17r170512", "b17r170572"],
+                2005: ["r1202a", "r1204ak2", "r1204gk2", "r1204hk2"],
+                2008: ["r1201a", "r1203a01", "r1203a12", "r1203a14"],
+                2011: ["r1301a", "r1201a"],
+                2014: ["r1301a", "r1201a"],
+                2018: ["r1301a", "r1201a"],
+                2021: ["r1301a", "r1303a1k3", "r1303a7k3"],
+                2024: ["r1301a", "r1303a1k3", "r1303a7k3"],
+            },
+            "notes": "Do not use conflict-derived versions as controls when conflict is the outcome.",
+        },
+        {
+            "generated_name": "sc_index_primary",
+            "component": "composite_index",
+            "priority": "primary_index",
+            "definition": "Composite z-score/PCA index using primary social-capital components.",
+            "formula": "For each wave, standardize available primary components (gotong_royong, civic_assoc, collective_security), average non-missing standardized components; also report components separately.",
+            "source_by_wave": {y: ["sc_gotong_royong", "sc_civic_assoc", "sc_collective_security"] for y in WAVES},
+            "notes": "Best as exploratory mechanism; use lagged value and show component-level robustness.",
+        },
+        {
+            "generated_name": "sc_index_broad",
+            "component": "composite_index",
+            "priority": "broad_index",
+            "definition": "Broad social-capital index adding secondary components.",
+            "formula": "Average z-scores of primary components plus local_governance and economic_assoc when available; keep missingness indicators.",
+            "source_by_wave": {y: ["sc_index_primary", "sc_local_governance", "sc_economic_assoc"] for y in WAVES},
+            "notes": "More coverage but less conceptually pure; report as robustness.",
+        },
+    ]
+
+    rows = []
+    for spec in specs:
+        src = spec["source_by_wave"]
+        validation, missing = source_validation(src, vars_by_wave)
+        b2003 = status_for(src, BASE2003, vars_by_wave)
+        b2005 = status_for(src, BASE2005, vars_by_wave)
+        if validation == "not_checked_intermediate_components":
+            b2003 = "generated_from_components"
+            b2005 = "generated_from_components"
+        rows.append(
+            {
+                "generated_name": spec["generated_name"],
+                "component": spec["component"],
+                "priority": spec["priority"],
+                "definition": spec["definition"],
+                "formula": spec["formula"],
+                "base2003_status": b2003,
+                "base2005_status": b2005,
+                "source_validation": validation,
+                "missing_source_variables": missing,
+                "source_variables_by_wave": sc_source_json(src),
+                "notes": spec["notes"],
+                **{f"wave_{wave}": ", ".join(src.get(wave, [])) for wave in WAVES},
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def write_workbook(sheets: dict[str, pd.DataFrame]) -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(OUT, engine="openpyxl") as writer:
@@ -1374,6 +1573,7 @@ def main() -> None:
     issues = issues_df(layout_issues, concepts)
     summary = build_summary(raw, concepts, layout_issues)
     social_capital = social_capital_candidates_df(raw)
+    social_capital_generated = social_capital_generated_variables_df(vars_by_wave)
 
     sheets = {
         "Summary": summary,
@@ -1384,6 +1584,7 @@ def main() -> None:
         "Generated Variables": generated,
         "Auto Generated Candidates": auto_generated,
         "Social Capital Candidates": social_capital,
+        "SC Generated Variables": social_capital_generated,
         "Issues": issues,
         "Source Files": source_files_df(),
     }
