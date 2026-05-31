@@ -158,7 +158,70 @@ Abadie et al. (2023), Wald et al. (1999), De Juan et al. (2020)
 
 ---
 
-## 5. Skills & Commands (Paper 1)
+## 5. Writing Standard for International Top Journals
+
+Use Marc F. Bellemare's *Doing Economics* (2022), especially the chapter on writing papers, as the Paper 1 writing standard. This is a **paper-level rule** for `6. paper/main.tex`, all sections, tables, captions, and presentation narrative.
+
+### Bellemare-Calibrated Paper Structure
+Paper 1 should follow the standard applied-economics structure unless a specific journal format requires otherwise:
+
+1. Title
+2. Abstract
+3. Introduction
+4. Background and Theory of Change
+5. Data and Descriptive Statistics
+6. Empirical Framework
+7. Results and Discussion
+8. Mechanisms
+9. Robustness
+10. Conclusion
+11. References
+12. Appendix
+
+### One-Question Rule
+- The paper's central question is: **Do strong earthquakes affect communal conflict in Indonesia, and through what mechanisms?**
+- Keep the paper tightly focused on earthquake exposure, communal conflict, and mechanisms that can be tested with PODES/Susenas.
+- Do not let the paper become a general paper on disasters, social capital, Indonesian decentralization, or conflict unless that material directly supports identification, mechanism, or interpretation.
+
+### Theory of Change Rule
+- The conceptual framework must generate a clear prediction of the form: `MMI -> mechanism m -> conflict`.
+- Because the current reduced-form result is negative, the mechanism section must explicitly distinguish:
+  - conflict-reducing channels: disruption of contact opportunities; emergency coordination/monitoring; social order;
+  - conflict-increasing countervailing channels: resource stress, welfare loss, lower opportunity cost of violence.
+- Do not claim that the opportunity-cost channel dominates if the mechanism estimates do not support it. If the reduced-form effect is negative, explain whether opportunity-cost stress is absent, delayed, or offset by stronger disruption/coordination channels.
+
+### Data Section Rule
+- The data section must answer, in the text and table notes, all questions a skeptical reader will ask:
+  - why PODES conflict is a credible proxy for mass fighting;
+  - how PODES 2003 maps to the 2002 field year;
+  - how village boundary changes and pemekaran are handled;
+  - how MMI is assigned using actual field timing, not only wave labels;
+  - why KRB Medium/High is the main sample;
+  - how PODES, MMI, KRB, ACLED, and Susenas are merged or aligned;
+  - what is missing or unavailable, especially for Susenas mechanisms.
+- Every variable used in regressions must be defined once clearly and then used consistently.
+
+### Introduction Rule
+- The introduction must state the main result and magnitude early, not only at the end.
+- It must explain why a negative effect of earthquakes on conflict is economically interesting rather than awkward: the shock can reduce realized mass fighting by reducing interaction opportunities or increasing monitoring even if it raises stress.
+- Literature positioning should be a contribution story:
+  1. conflict and economic opportunity cost;
+  2. natural disasters and welfare/labor-market disruption;
+  3. local conflict and Indonesian village data;
+  4. causal inference with physical shocks.
+
+### Results and Mechanisms Rule
+- Report signs, magnitudes, baseline means, and economic interpretation.
+- Mechanism outcomes must be time-varying under village fixed effects. Avoid treating near-invariant variables as primary mechanism outcomes.
+- Mechanism tables must separate:
+  - primary mechanisms: contact opportunity, state capacity/social order, opportunity-cost/service access;
+  - countervailing mechanisms: resource stress and deprivation;
+  - diagnostics: component counts and coverage.
+- Mechanism regressions should not be oversold as mediation unless timing and assumptions justify it. Phrase as "evidence consistent with channels."
+
+---
+
+## 6. Skills & Commands (Paper 1)
 
 | Command | Kapan dipakai |
 |---------|---------------|
@@ -177,7 +240,7 @@ Aturan GIS: lihat `.claude/rules/gis-pipeline.md` (path-scoped untuk file Python
 
 ---
 
-## 6. Current Status
+## 7. Current Status
 
 | Component | Status | Notes |
 |-----------|--------|-------|

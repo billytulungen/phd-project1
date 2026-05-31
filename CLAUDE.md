@@ -114,3 +114,35 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 - **Causal language:** Hindari "proves", "shows causality". Gunakan "consistent with", "suggests", "provides evidence that"
 - **Math:** LaTeX always.
 - **Detail rules:** `.claude/rules/` (stata-conventions, quality-gates, verification-protocol, replication-protocol)
+
+---
+
+## 9. High-Prestige Journal Writing Standard
+
+Use Marc F. Bellemare's *Doing Economics* (2022), especially chapter 2 on writing papers, as a standing writing standard together with `/econ-write`.
+
+### Core Rules
+- Write the paper around **one central research question** and one central contribution. Anything not serving that contribution should be cut, moved to appendix, or framed as robustness.
+- Use the standard applied-economics structure unless there is a strong reason not to: title, abstract, introduction, conceptual/theoretical framework, data and descriptive statistics, empirical framework, results and discussion, conclusion, references, appendix.
+- The paper must tell a story: what question is asked, why it matters, how it is answered, how the answer is checked, and what economics learns from it.
+- The theory/conceptual framework must generate the testable prediction actually estimated in the empirical section. Do not include mechanisms or predictions that are not tested or explicitly acknowledged as untested.
+- Prefer a clear verbal conceptual framework over a weak formal model. A formal model is included only if it clarifies the mechanism and disciplines the empirical tests.
+
+### Introduction Standard
+- State the research question, identification strategy, data, and main result early. Do not bury the lead.
+- The introduction must include magnitudes, not only signs or statistical significance.
+- Literature discussion should be a contribution story, not an annotated bibliography: what prior work answers, what remains unknown, and what this paper adds.
+- For top journals, the contribution must be framed in terms of economics: identification, mechanism, external validity, or theory, not merely "new data" or "new context."
+
+### Data Section Standard
+- The data section must answer the reader's questions before they ask: source, provider, coverage, unit, sampling/coverage, merge procedure, sample restrictions, missing data, attrition, variable construction, and limitations.
+- Introduce only variables that are used in the paper or appendix. Do not list unused data features.
+- Every key proxy must be justified: what concept it measures, why it is credible, what it misses, and whether measurement error likely attenuates or biases estimates.
+
+### Results Standard
+- Results sections must interpret economic magnitudes and baseline means, not only coefficients.
+- Every robustness table must answer a threat to identification or interpretation. Avoid decorative robustness.
+- Mechanism results must be tied back to the theory of change and timing. If mechanisms are ambiguous or countervailing, say so explicitly.
+
+### Conclusion Standard
+- The conclusion should restate the finding in fresh language, discuss implications within the design's limits, and identify one or two concrete next steps. Do not overclaim policy relevance beyond the evidence.
