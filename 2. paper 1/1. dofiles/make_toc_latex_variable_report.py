@@ -329,6 +329,8 @@ def build_tex() -> str:
 \titleformat{{\section}}{{\Large\bfseries}}{{\thesection}}{{0.7em}}{{}}
 \titleformat{{\subsection}}{{\large\bfseries}}{{\thesubsection}}{{0.7em}}{{}}
 \newcolumntype{{P}}[1]{{>{{\RaggedRight\arraybackslash}}p{{#1}}}}
+\setlength{{\tabcolsep}}{{2.5pt}}
+\renewcommand{{\arraystretch}}{{1.05}}
 \newcommand{{\statusnote}}{{\textit{{BELUM TERVERIFIKASI - perlu cek kuesioner/codebook/raw data jika field sumber belum tersedia.}}}}
 
 \title{{Theory of Change dan Katalog Variabel\\Efek Gempa Bumi terhadap Konflik}}
@@ -588,16 +590,16 @@ Appendix ini memuat {full_count} kandidat variabel dari output Stage 1--8. Kolom
         "Full variable catalog: questionnaire traceability and panelability",
         "tab:fullcatalog_trace",
         [
-            ("ID", "P{0.05\\linewidth}"),
-            ("Dataset", "P{0.08\\linewidth}"),
-            ("Years", "P{0.12\\linewidth}"),
-            ("Analysis variable", "P{0.12\\linewidth}"),
-            ("TOC", "P{0.08\\linewidth}"),
-            ("Module/block", "P{0.10\\linewidth}"),
-            ("Question no.", "P{0.07\\linewidth}"),
-            ("Question text/status", "P{0.20\\linewidth}"),
-            ("Panelizable?", "P{0.09\\linewidth}"),
-            ("Panel status", "P{0.09\\linewidth}"),
+            ("ID", "P{0.047\\linewidth}"),
+            ("Dataset", "P{0.065\\linewidth}"),
+            ("Years", "P{0.095\\linewidth}"),
+            ("Analysis variable", "P{0.105\\linewidth}"),
+            ("TOC", "P{0.065\\linewidth}"),
+            ("Module/block", "P{0.080\\linewidth}"),
+            ("Question no.", "P{0.055\\linewidth}"),
+            ("Question text/status", "P{0.185\\linewidth}"),
+            ("Panelizable?", "P{0.075\\linewidth}"),
+            ("Panel status", "P{0.075\\linewidth}"),
         ],
         full_trace_rows,
         r"\tiny",
@@ -609,13 +611,13 @@ Appendix ini memuat {full_count} kandidat variabel dari output Stage 1--8. Kolom
         "Full variable catalog: raw variables, answer codes, and generation rules",
         "tab:fullcatalog_code",
         [
-            ("ID", "P{0.06\\linewidth}"),
-            ("Analysis variable", "P{0.14\\linewidth}"),
-            ("Answer codes", "P{0.18\\linewidth}"),
-            ("Raw variable", "P{0.18\\linewidth}"),
-            ("Generated variable", "P{0.13\\linewidth}"),
-            ("Generate rule", "P{0.23\\linewidth}"),
-            ("Missing value rule", "P{0.08\\linewidth}"),
+            ("ID", "P{0.055\\linewidth}"),
+            ("Analysis variable", "P{0.125\\linewidth}"),
+            ("Answer codes", "P{0.160\\linewidth}"),
+            ("Raw variable", "P{0.160\\linewidth}"),
+            ("Generated variable", "P{0.115\\linewidth}"),
+            ("Generate rule", "P{0.210\\linewidth}"),
+            ("Missing value rule", "P{0.075\\linewidth}"),
         ],
         full_code_rows,
         r"\tiny",
