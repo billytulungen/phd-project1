@@ -493,7 +493,7 @@ Kehadiran aparat, pos keamanan, dan kapasitas monitoring dapat menekan konflik. 
 
 Ringkasan mechanism candidates:
 
-{md_table(tables["stage7_table3_mechanism_candidate_variables.csv"], max_rows=25)}
+{md_table(tables["stage7_table3_mechanism_candidate_variables.csv"], cols=["Mechanism pathway", "Candidate variables", "Dataset", "Number of candidate rows"], max_rows=25, width=80)}
 
 # 8. Heterogeneity Framework
 
@@ -501,7 +501,7 @@ Heterogeneity framework bertujuan menentukan kondisi awal atau konteks yang memb
 
 Prinsip penting: heterogeneity variables sebaiknya baseline atau pre-treatment. Variabel pascagempa seperti bantuan, pekerjaan, migrasi, atau social cohesion setelah shock lebih tepat sebagai mechanism outcome, bukan moderator awal tanpa justifikasi timing.
 
-{md_table(tables["stage7_table4_heterogeneity_candidate_variables.csv"], max_rows=25)}
+{md_table(tables["stage7_table4_heterogeneity_candidate_variables.csv"], cols=["Heterogeneity dimension", "Candidate variables", "Dataset", "Number of candidate rows"], max_rows=25, width=80)}
 
 # 9. Dataset Overview
 
@@ -531,7 +531,7 @@ PODES layak diprioritaskan sebagai sumber utama outcome konflik karena menyediak
 
 Potensi panel PODES bergantung pada crosswalk kode wilayah dan harmonisasi pemekaran. Jika desa-panel terlalu noisy, district-level aggregation dapat dibahas sebagai fallback dengan promotor. Risiko utama adalah perubahan wording, response categories, recall period, module/block, raw variable names, dan universe/responden.
 
-{md_table(tables["stage7_table7_podes_suitability_summary.csv"], max_rows=20)}
+{md_table(tables["stage7_table7_podes_suitability_summary.csv"], cols=["Dataset", "Variable group", "Candidate use", "Suitability classification", "Number of candidate rows"], max_rows=20, width=70)}
 
 # 11. SUSENAS Data Suitability Review
 
@@ -539,13 +539,13 @@ SUSENAS sangat berpotensi sebagai data mechanism dan heterogeneity. Variabel yan
 
 Karena pengguna menyatakan SUSENAS memiliki ID desa, linkage ke data gempa berpotensi kuat. Namun, sebelum estimasi, perlu verifikasi raw microdata, format ID desa, weights, PSU, strata, module comparability, dan jumlah observasi per desa/tahun jika ingin agregasi ke village-level.
 
-{md_table(tables["stage7_table8_susenas_suitability_summary.csv"], max_rows=20)}
+{md_table(tables["stage7_table8_susenas_suitability_summary.csv"], cols=["Dataset", "Variable group", "Candidate use", "Suitability classification", "Number of candidate rows"], max_rows=20, width=70)}
 
 # 12. IFLS Data Suitability Review
 
 IFLS berpotensi memberi panel individu/rumah tangga dan mekanisme yang lebih kaya, terutama welfare, health, employment, migration, assets, dan social capital. IFLS juga bisa menjadi validation atau supplementary analysis. Namun, coverage, attrition, geocode/coordinates, panel identifiers, dan linkage ke exposure gempa perlu diverifikasi sebelum IFLS dimasukkan sebagai desain utama.
 
-{md_table(tables["stage7_table9_ifls_suitability_summary.csv"], max_rows=20)}
+{md_table(tables["stage7_table9_ifls_suitability_summary.csv"], cols=["Dataset", "Variable group", "Candidate use", "Suitability classification", "Number of candidate rows"], max_rows=20, width=70)}
 
 # 13. Spatial Earthquake Data Suitability Review
 
@@ -553,7 +553,7 @@ Data spasial gempa adalah kandidat treatment/exposure utama. Penggunaan MMI coco
 
 Processing yang perlu diverifikasi meliputi CRS/projection, overlay ke desa/kecamatan/kabupaten, aggregation rule, exposure window, lag convention, field-month alignment PODES, dan administrative boundary crosswalk. Risiko mismatch spasial harus dicatat sebagai risiko utama.
 
-{md_table(tables["stage7_table10_spatial_data_suitability_summary.csv"], max_rows=20)}
+{md_table(tables["stage7_table10_spatial_data_suitability_summary.csv"], cols=["Dataset", "Variable group", "Candidate use", "Suitability classification", "Number of candidate rows"], max_rows=20, width=70)}
 
 # 14. Variable Mapping Framework
 
@@ -565,25 +565,25 @@ Kolom penting yang dipertahankan dalam master catalog adalah dataset, year/wave,
 
 Outcome konflik utama yang layak diprioritaskan adalah PODES `conflict_any`, dengan type-specific conflict sebagai robustness. ACLED dapat digunakan untuk validation/robustness pada periode overlap setelah event filtering dan spatial matching.
 
-{md_table(tables["stage7_table5_conflict_outcome_candidates.csv"], max_rows=25)}
+{md_table(tables["stage7_table5_conflict_outcome_candidates.csv"], cols=["Conflict outcome candidate", "Dataset", "Year/wave", "Panel feasibility", "Strength", "Recommendation"], max_rows=25, width=70)}
 
 # 16. Candidate Earthquake Exposure Variables
 
 Exposure utama yang layak dipertimbangkan adalah `mmi_mean`, `D_mmi6`, dan lagged exposure seperti `L_D_mmi6` atau `L1_mmi_mean`. Robustness dapat menggunakan `D_mmi5`, `D_mmi7`, `pga_mean`, `pga_mmi_wald`, dan `D_pga_mmi6`.
 
-{md_table(tables["stage7_table6_earthquake_exposure_candidates.csv"], max_rows=25)}
+{md_table(tables["stage7_table6_earthquake_exposure_candidates.csv"], cols=["Exposure candidate", "Spatial data source", "Time dimension", "Strength", "Required processing"], max_rows=25, width=70)}
 
 # 17. Candidate Mechanism Variables
 
 Mechanism variables perlu diposisikan sebagai mechanism outcomes. Untuk tahap awal, PODES mechanisms paling feasible karena berada pada unit desa dan lebih dekat dengan outcome konflik. SUSENAS lebih cocok untuk welfare/opportunity-cost mechanisms setelah raw data diverifikasi. IFLS dapat dipakai sebagai supplementary evidence jika linkage memungkinkan.
 
-{md_table(tables["stage7_table3_mechanism_candidate_variables.csv"], max_rows=30)}
+{md_table(tables["stage7_table3_mechanism_candidate_variables.csv"], cols=["Mechanism pathway", "Candidate variables", "Dataset", "Number of candidate rows"], max_rows=30, width=80)}
 
 # 18. Candidate Heterogeneity Variables
 
 Heterogeneity variables harus baseline atau pre-treatment jika digunakan sebagai moderator. Dimensi paling relevan adalah poverty/welfare, baseline conflict, state capacity, social cohesion, aid access, urban-rural, population density, infrastructure quality, public service access, housing vulnerability, livelihood structure, earthquake intensity, dan remoteness.
 
-{md_table(tables["stage7_table4_heterogeneity_candidate_variables.csv"], max_rows=30)}
+{md_table(tables["stage7_table4_heterogeneity_candidate_variables.csv"], cols=["Heterogeneity dimension", "Candidate variables", "Dataset", "Number of candidate rows"], max_rows=30, width=80)}
 
 # 19. Candidate Controls and Contextual Variables
 
@@ -593,39 +593,39 @@ Controls yang paling aman adalah variabel pre-treatment atau slow-moving context
 
 PODES + spatial earthquake data berpotensi menjadi village/district spatial panel atau repeated village cross-section. SUSENAS lebih cocok untuk repeated cross-section atau pseudo-panel/cohort-region-year. IFLS berpotensi sebagai individual/household panel jika coverage dan geocode sesuai. Spatial data sendiri dapat menjadi exposure panel setelah linked ke harmonized geography.
 
-{md_table(tables["stage7_table11_panel_feasibility_summary.csv"], max_rows=30)}
+{md_table(tables["stage7_table11_panel_feasibility_summary.csv"], cols=["Dataset", "Panel feasibility status", "Suitability classification", "Count"], max_rows=30, width=70)}
 
 # 21. Wording Change and Harmonization Issues
 
 Wording change masih menjadi keterbatasan utama. Perubahan wording yang kecil mungkin dapat diharmonisasi jika konstruk substantif tetap sama. Perubahan yang mengubah construct, recall period, universe/responden, skip pattern, atau response categories harus diklasifikasikan sebagai partially comparable atau not comparable. Rule awal adalah menggunakan kategori paling kasar yang masih mempertahankan makna sama lintas tahun dan tidak mengubah skip/not applicable menjadi nol tanpa dukungan kuesioner.
 
-{md_table(tables["stage7_table12_wording_harmonization_issues.csv"], max_rows=25)}
+{md_table(tables["stage7_table12_wording_harmonization_issues.csv"], cols=["Analysis variable name", "Dataset", "Wording change summary", "Response category change summary"], max_rows=25, width=75)}
 
 # 22. Geographic Linkage Feasibility
 
 Semua desain inti membutuhkan kode wilayah dan crosswalk yang jelas. Linkage PODES-spatial earthquake data memerlukan harmonized village ID, peta desa, dan rule overlay. Linkage SUSENAS-spatial earthquake data memerlukan ID desa yang konsisten dan survey design. Linkage IFLS-spatial earthquake data memerlukan geocode/coordinates dan aturan exposure assignment. Risiko utama adalah pemekaran, perubahan batas administrasi, dan mismatch antar-level desa/kecamatan/kabupaten.
 
-{md_table(tables["stage7_table13_geographic_linkage_requirements.csv"], max_rows=25)}
+{md_table(tables["stage7_table13_geographic_linkage_requirements.csv"], cols=["Analysis variable name", "Dataset", "Geographic boundary issue", "Panel feasibility status"], max_rows=25, width=75)}
 
 # 23. Dataset Suitability Matrix
 
-{md_table(tables["stage7_table1_dataset_suitability_matrix.csv"], max_rows=10)}
+{md_table(tables["stage7_table1_dataset_suitability_matrix.csv"], cols=["Dataset", "Potential role in research", "Main strengths", "Main limitations", "Recommendation for promoter discussion"], max_rows=10, width=80)}
 
 # 24. Data Gaps and Missing Documents
 
 Data gap utama mencakup PODES conflict question text/value labels per wave, PODES social capital/gotong royong items, SUSENAS raw microdata with ID desa, SUSENAS weights/PSU/strata, IFLS geocode/panel identifiers, spatial CRS/overlay metadata, administrative boundary crosswalk, dan ACLED spatial validation.
 
-{md_table(tables["stage7_table14_data_gaps_missing_documents.csv"], max_rows=20)}
+{md_table(tables["stage7_table14_data_gaps_missing_documents.csv"], cols=["Data/variable needed", "Current status", "Missing component", "Priority", "Recommended action"], max_rows=20, width=80)}
 
 # 25. Recommended Data Strategy for Promoter Discussion
 
 Rekomendasi data disusun bertahap. Pertama, PODES berpotensi menjadi kandidat utama conflict outcome pada level desa/wilayah jika variabel konflik dan kode wilayah konsisten. Kedua, data spasial gempa menjadi kandidat utama treatment/exposure melalui MMI, PGA/PGA-implied MMI, distance, event timing, atau KRB/risk zone. Ketiga, SUSENAS menjadi kandidat utama mechanism dan heterogeneity pada household/individual welfare channels setelah raw data dan survey design diverifikasi. Keempat, IFLS menjadi supplementary source untuk mechanism, household/individual panel, validation, atau social capital/migration analysis jika coverage dan linkage memungkinkan.
 
-{md_table(tables["stage7_table15_recommended_data_strategy.csv"], max_rows=20)}
+{md_table(tables["stage7_table15_recommended_data_strategy.csv"], cols=["Strategy area", "Recommended position", "Dataset priority", "Priority"], max_rows=20, width=80)}
 
 # 26. Key Questions for Promoters
 
-{md_table(tables["stage7_table16_questions_for_promoters.csv"], max_rows=20)}
+{md_table(tables["stage7_table16_questions_for_promoters.csv"], cols=["Issue", "Recommended position", "Question for promoter"], max_rows=20, width=80)}
 
 # 27. Recommended Next Steps
 
@@ -642,7 +642,7 @@ Appendix penuh tersedia sebagai CSV di folder `5. output/tables/`. Tabel penuh t
 
 ## Appendix A. Theory of Change to Data Mapping
 
-{md_table(tables["stage7_table2_toc_to_data_mapping.csv"], max_rows=20)}
+{md_table(tables["stage7_table2_toc_to_data_mapping.csv"], cols=["Theory of Change component", "Position", "Candidate variables/concepts", "Potential datasets", "Current suitability"], max_rows=20, width=80)}
 
 ## Appendix B. Full Variable Catalog Location
 
