@@ -64,6 +64,23 @@ def compact_status(text: str) -> str:
     return text
 
 
+def panelizable_flag(text: str) -> str:
+    status = (text or "").lower()
+    if "panel-comparable" in status or "panel comparable" in status:
+        if "harmonization" in status:
+            return "Yes - after harmonization"
+        return "Yes"
+    if "repeated cross-section" in status or "repeated cross section" in status:
+        return "Repeated CS"
+    if "not" in status and ("panel" in status or "comparable" in status):
+        return "No / not comparable"
+    if "manual" in status or "review" in status or "verify" in status:
+        return "Needs review"
+    if not status.strip():
+        return "Needs review"
+    return "Needs review"
+
+
 def longtable(caption: str, label: str, columns: list[tuple[str, str]], rows: list[list[str]], fontsize: str = r"\scriptsize") -> str:
     colspec = "@{}" + "".join(spec for _, spec in columns) + "@{}"
     header = " & ".join(tex_escape(name) for name, _ in columns) + r" \\"
@@ -176,6 +193,8 @@ def build_tex() -> str:
     dataset = read_csv("stage7_table1_dataset_suitability_matrix.csv")
     gaps = read_csv("stage8_data_gap_priority_table.csv")
     full = make_full_catalog()
+    if not full.empty:
+        full["Panelizable?"] = full["Panel feasibility status"].map(panelizable_flag)
     write_summary_csv(full)
 
     exposure_rows = table_rows(
@@ -239,6 +258,23 @@ def build_tex() -> str:
             ("Recommended action", 100),
         ],
     )
+    if full.empty:
+        panel_summary_rows = [[tex_escape("File not found / no rows"), tex_escape(""), tex_escape("")]]
+    else:
+        panel_summary = (
+            full.groupby(["Dataset", "Panelizable?"], dropna=False)
+            .size()
+            .reset_index(name="N")
+            .sort_values(["Dataset", "Panelizable?"])
+        )
+        panel_summary_rows = [
+            [
+                tex_escape(r.get("Dataset", ""), 35),
+                tex_escape(r.get("Panelizable?", ""), 30),
+                tex_escape(r.get("N", "")),
+            ]
+            for _, r in panel_summary.iterrows()
+        ]
 
     full_rows = []
     # Full catalog. Keep source traceability but truncate long strings so the PDF remains usable.
@@ -257,9 +293,11 @@ def build_tex() -> str:
                 tex_escape(r.get("Questionnaire module/block", ""), 35),
                 tex_escape(r.get("Question number", ""), 26),
                 tex_escape(qtext, 70),
+                tex_escape(r.get("Original answer categories", ""), 45),
                 tex_escape(r.get("Raw variable name", ""), 45),
+                tex_escape(r.get("Generated variable name", ""), 34),
                 tex_escape(r.get("Generation rule", ""), 55),
-                tex_escape(compact_status(source), 55),
+                tex_escape(r.get("Panelizable?", ""), 28),
                 tex_escape(r.get("Panel feasibility status", ""), 38),
             ]
         )
@@ -329,36 +367,42 @@ di mana $H_{{v,0}}$ sebaiknya baseline atau pre-treatment heterogeneity, bukan v
 \resizebox{{0.98\textwidth}}{{!}}{{%
 \begin{{tikzpicture}}[
   node distance=1cm and 1cm,
-  shock/.style={{rectangle, rounded corners=2pt, draw=black!70, fill=black!4, line width=0.8pt, align=center, text width=2.35cm, minimum height=0.95cm, font=\small}},
-  exposure/.style={{rectangle, rounded corners=2pt, draw=blue!65!black, fill=blue!7, line width=0.9pt, align=center, text width=2.55cm, minimum height=0.95cm, font=\small}},
-  impact/.style={{rectangle, rounded corners=2pt, draw=violet!65!black, fill=violet!7, line width=0.9pt, align=center, text width=2.75cm, minimum height=0.95cm, font=\small}},
-  pospath/.style={{rectangle, rounded corners=2pt, draw=red!65!black, fill=red!7, line width=0.85pt, align=center, minimum width=4.2cm, minimum height=1.12cm, font=\small}},
-  negpath/.style={{rectangle, rounded corners=2pt, draw=teal!65!black, fill=teal!8, line width=0.85pt, align=center, minimum width=4.2cm, minimum height=1.12cm, font=\small}},
-  outcome/.style={{rectangle, rounded corners=2pt, draw=black!75, fill=gray!8, line width=1pt, align=center, text width=3.1cm, minimum height=1.2cm, font=\small}},
-  mod/.style={{rectangle, rounded corners=2pt, draw=green!45!black, fill=green!8, line width=0.8pt, align=center, minimum width=5.85cm, minimum height=0.85cm, font=\small}},
+  shock/.style={{rectangle, rounded corners=2pt, draw=black!70, fill=black!4, line width=0.8pt, align=center, text width=2.25cm, minimum height=0.95cm, font=\small}},
+  exposure/.style={{rectangle, rounded corners=2pt, draw=blue!65!black, fill=blue!7, line width=0.9pt, align=center, text width=2.50cm, minimum height=0.95cm, font=\small}},
+  impact/.style={{rectangle, rounded corners=2pt, draw=violet!65!black, fill=violet!7, line width=0.9pt, align=center, text width=2.65cm, minimum height=0.95cm, font=\small}},
+  pospath/.style={{rectangle, rounded corners=2pt, draw=red!65!black, fill=red!7, line width=0.85pt, align=center, text width=4.0cm, minimum height=1.25cm, font=\small}},
+  negpath/.style={{rectangle, rounded corners=2pt, draw=teal!65!black, fill=teal!8, line width=0.85pt, align=center, text width=4.0cm, minimum height=1.25cm, font=\small}},
+  outcome/.style={{rectangle, rounded corners=2pt, draw=black!75, fill=gray!8, line width=1pt, align=center, text width=3.00cm, minimum height=1.15cm, font=\small}},
+  mod/.style={{rectangle, rounded corners=2pt, draw=green!45!black, fill=green!8, line width=0.8pt, align=center, text width=6.1cm, minimum height=0.85cm, font=\small}},
+  datanote/.style={{font=\scriptsize, align=center, text=black!65}},
+  junction/.style={{circle, fill=black!65, inner sep=1.3pt}},
   arrow/.style={{-{{Latex[length=2.8mm,width=2mm]}}, line width=0.8pt, draw=black!75, shorten >=1.8pt, shorten <=1.8pt}},
   laneup/.style={{-{{Latex[length=2.8mm,width=2mm]}}, line width=0.9pt, draw=red!65!black, shorten >=2.2pt, shorten <=2.2pt}},
   lanedown/.style={{-{{Latex[length=2.8mm,width=2mm]}}, line width=0.9pt, draw=teal!65!black, shorten >=2.2pt, shorten <=2.2pt}},
   dasharrow/.style={{-{{Latex[length=2.3mm,width=1.6mm]}}, line width=0.65pt, draw=black!48, dashed, shorten >=2pt, shorten <=2pt}}
 ]
 \node[shock] (shock) at (0,0) {{Gempa bumi\\event parameters}};
-\node[exposure] (exposure) at (3.35,0) {{Exposure\\MMI, PGA/PGV, distance}};
-\node[impact] (impact) at (6.95,0) {{Immediate impact\\damage and disruption}};
-\node[pospath] (positive) at (11.1,1.65) {{\textbf{{+ pressure}}\\economic grievance, resource competition,\\service/security disruption}};
-\node[negpath] (negative) at (11.1,-1.65) {{\textbf{{- pressure}}\\solidarity/gotong royong, aid response,\\reduced mobility/opportunity}};
-\node[outcome] (conflict) at (15.9,0) {{Conflict outcomes\\PODES; ACLED robustness}};
-\node[mod] (hetero) at (8.9,-3.35) {{Baseline heterogeneity: poverty, social capital, state capacity, infrastructure, KRB risk}};
+\node[exposure] (exposure) at (3.15,0) {{Exposure\\MMI, PGA/PGV, distance}};
+\node[impact] (impact) at (6.55,0) {{Immediate impact\\damage and disruption}};
+\node[junction] (split) at (8.45,0) {{}};
+\node[pospath] (positive) at (11.35,1.65) {{\textbf{{Conflict-increasing pressure}}\\grievance, competition,\\service/security disruption}};
+\node[negpath] (negative) at (11.35,-1.75) {{\textbf{{Conflict-dampening pressure}}\\gotong royong, aid response,\\reduced mobility/opportunity}};
+\node[junction] (merge) at (14.25,0) {{}};
+\node[outcome] (conflict) at (16.3,0) {{Conflict outcomes\\PODES; ACLED robustness}};
+\node[mod] (hetero) at (9.3,-3.55) {{Baseline moderators: poverty, social capital, state capacity, infrastructure, KRB risk}};
+\node[datanote] at (3.15,-0.86) {{USGS ShakeMap/GIS}};
+\node[datanote] at (16.3,-0.86) {{PODES; ACLED}};
 
 \begin{{scope}}[on background layer]
 \draw[arrow] (shock.east) -- (exposure.west);
 \draw[arrow] (exposure.east) -- (impact.west);
-\draw[laneup] (impact.east) -- ++(0.55,0) |- (positive.west);
-\draw[lanedown] (impact.east) -- ++(0.55,0) |- (negative.west);
-\draw[laneup] (positive.east) -- ++(0.6,0) |- (conflict.north west);
-\draw[lanedown] (negative.east) -- ++(0.6,0) |- (conflict.south west);
-\draw[dasharrow] (hetero.north west) -- ++(-0.9,1.25) -- (impact.south);
-\draw[dasharrow] (hetero.north) -- ++(0,0.75) -| (positive.south);
-\draw[dasharrow] (hetero.north east) -- ++(0.7,0.9) -| (negative.south);
+\draw[arrow] (impact.east) -- (split.west);
+\draw[laneup] (split) |- (positive.west);
+\draw[lanedown] (split) |- (negative.west);
+\draw[laneup] (positive.east) -| (merge);
+\draw[lanedown] (negative.east) -| (merge);
+\draw[arrow] (merge.east) -- (conflict.west);
+\draw[dasharrow] (hetero.north) -- (split.south);
 \end{{scope}}
 \end{{tikzpicture}}
 }}
@@ -416,6 +460,18 @@ PODES berpotensi menjadi sumber utama outcome konflik dan variabel konteks desa.
             ("Recommendation", "P{0.21\\linewidth}"),
         ],
         dataset_rows,
+        r"\footnotesize",
+    )}
+
+{longtable(
+        "Panelability summary by dataset from Stage 6/8",
+        "tab:panelability",
+        [
+            ("Dataset", "P{0.45\\linewidth}"),
+            ("Panelizable?", "P{0.35\\linewidth}"),
+            ("N variables", "P{0.15\\linewidth}"),
+        ],
+        panel_summary_rows,
         r"\footnotesize",
     )}
 
@@ -527,16 +583,18 @@ Appendix ini memuat {full_count} kandidat variabel dari output Stage 1--8. Kolom
         [
             ("ID", "P{0.05\\linewidth}"),
             ("Dataset", "P{0.07\\linewidth}"),
-            ("Years", "P{0.11\\linewidth}"),
-            ("Variable", "P{0.10\\linewidth}"),
+            ("Years", "P{0.10\\linewidth}"),
+            ("Analysis variable", "P{0.09\\linewidth}"),
             ("TOC", "P{0.08\\linewidth}"),
-            ("Module", "P{0.08\\linewidth}"),
-            ("Question no.", "P{0.07\\linewidth}"),
-            ("Question text/status", "P{0.16\\linewidth}"),
-            ("Raw variable", "P{0.10\\linewidth}"),
-            ("Generate rule", "P{0.12\\linewidth}"),
-            ("Source status", "P{0.12\\linewidth}"),
-            ("Panel status", "P{0.09\\linewidth}"),
+            ("Module/block", "P{0.07\\linewidth}"),
+            ("Question no.", "P{0.055\\linewidth}"),
+            ("Question text/status", "P{0.13\\linewidth}"),
+            ("Answer codes", "P{0.08\\linewidth}"),
+            ("Raw variable", "P{0.08\\linewidth}"),
+            ("Generated variable", "P{0.08\\linewidth}"),
+            ("Generate rule", "P{0.10\\linewidth}"),
+            ("Panelizable?", "P{0.07\\linewidth}"),
+            ("Panel status", "P{0.08\\linewidth}"),
         ],
         full_rows,
         r"\tiny",
