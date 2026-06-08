@@ -372,33 +372,29 @@ di mana $H_{{v,0}}$ sebaiknya baseline atau pre-treatment heterogeneity, bukan v
 \resizebox{{0.92\textwidth}}{{!}}{{%
 \begin{{tikzpicture}}[
   node distance=0.8cm and 1cm,
-  root/.style={{rectangle, rounded corners=2pt, draw=black!70, fill=black!4, line width=0.9pt, align=center, minimum width=3.1cm, minimum height=0.8cm, font=\small}},
-  posbox/.style={{rectangle, rounded corners=2pt, draw=red!65!black, fill=red!7, line width=0.8pt, align=center, minimum width=3.8cm, minimum height=0.72cm, font=\small}},
-  negbox/.style={{rectangle, rounded corners=2pt, draw=teal!65!black, fill=teal!8, line width=0.8pt, align=center, minimum width=3.8cm, minimum height=0.72cm, font=\small}},
-  endbox/.style={{rectangle, rounded corners=2pt, draw=black!70, fill=gray!8, line width=0.9pt, align=center, minimum width=4.0cm, minimum height=0.9cm, font=\small}},
-  arrow/.style={{-{{Latex[length=2.5mm,width=1.8mm]}}, line width=0.75pt, draw=black!70, shorten >=1.8pt, shorten <=1.8pt}}
+  root/.style={{rectangle, rounded corners=2pt, draw=black!70, fill=black!4, line width=0.9pt, align=center, text width=3.0cm, minimum height=0.9cm, font=\small}},
+  posbox/.style={{rectangle, rounded corners=2pt, draw=red!65!black, fill=red!7, line width=0.85pt, align=left, text width=4.65cm, minimum height=1.55cm, inner sep=6pt, font=\small}},
+  negbox/.style={{rectangle, rounded corners=2pt, draw=teal!65!black, fill=teal!8, line width=0.85pt, align=left, text width=4.65cm, minimum height=1.55cm, inner sep=6pt, font=\small}},
+  endbox/.style={{rectangle, rounded corners=2pt, draw=black!70, fill=gray!8, line width=0.9pt, align=center, text width=3.8cm, minimum height=1.1cm, font=\small}},
+  arrow/.style={{-{{Latex[length=2.5mm,width=1.8mm]}}, line width=0.78pt, draw=black!70, shorten >=2pt, shorten <=2pt}},
+  posarrow/.style={{-{{Latex[length=2.5mm,width=1.8mm]}}, line width=0.9pt, draw=red!65!black, shorten >=2pt, shorten <=2pt}},
+  negarrow/.style={{-{{Latex[length=2.5mm,width=1.8mm]}}, line width=0.9pt, draw=teal!65!black, shorten >=2pt, shorten <=2pt}}
 ]
 \node[root] (e) at (0,0) {{Earthquake exposure}};
-\node[posbox] (p1) at (4,1.45) {{Economic grievance}};
-\node[posbox] (p2) at (4,0.45) {{Resource competition}};
-\node[posbox] (p3) at (4,-0.55) {{Service/security disruption}};
-\node[negbox] (n1) at (4,-1.95) {{Social solidarity/gotong royong}};
-\node[negbox] (n2) at (4,-2.95) {{Aid and reconstruction}};
-\node[negbox] (n3) at (4,-3.95) {{Reduced mobility/opportunity}};
-\node[endbox] (y) at (9.0,-1.25) {{Conflict outcome\\positive, negative, null, or heterogeneous}};
+\node[posbox] (pos) at (4.5,1.25) {{\centering\textbf{{Conflict-increasing mechanisms}}\\[-1pt]
+Economic grievance\\
+Resource competition\\
+Service/security disruption}};
+\node[negbox] (neg) at (4.5,-1.25) {{\centering\textbf{{Conflict-dampening mechanisms}}\\[-1pt]
+Social solidarity/gotong royong\\
+Aid and reconstruction\\
+Reduced mobility/opportunity}};
+\node[endbox] (y) at (9.6,0) {{Conflict outcome\\positive, negative, null, or heterogeneous}};
 \begin{{scope}}[on background layer]
-\draw[arrow] (e.east) -- ++(0.8,0) |- (p1.west);
-\draw[arrow] (e.east) -- ++(0.8,0) |- (p2.west);
-\draw[arrow] (e.east) -- ++(0.8,0) |- (p3.west);
-\draw[arrow] (e.east) -- ++(0.8,0) |- (n1.west);
-\draw[arrow] (e.east) -- ++(0.8,0) |- (n2.west);
-\draw[arrow] (e.east) -- ++(0.8,0) |- (n3.west);
-\draw[arrow] (p1.east) -- ++(0.7,0) |- (y.north west);
-\draw[arrow] (p2.east) -- (y.west);
-\draw[arrow] (p3.east) -- ++(0.7,0) |- (y.west);
-\draw[arrow] (n1.east) -- ++(0.7,0) |- (y.south west);
-\draw[arrow] (n2.east) -- ++(0.7,0) |- (y.south west);
-\draw[arrow] (n3.east) -- ++(0.7,0) |- (y.south west);
+\draw[arrow] (e.east) -- ++(0.7,0) |- (pos.west);
+\draw[arrow] (e.east) -- ++(0.7,0) |- (neg.west);
+\draw[posarrow] (pos.east) -- ++(0.75,0) |- (y.north west);
+\draw[negarrow] (neg.east) -- ++(0.75,0) |- (y.south west);
 \end{{scope}}
 \end{{tikzpicture}}
 }}
