@@ -274,7 +274,7 @@ def build_tex() -> str:
 \usepackage{{booktabs,longtable,array,ragged2e,pdflscape}}
 \usepackage{{graphicx}}
 \usepackage{{tikz}}
-\usetikzlibrary{{arrows.meta,positioning,shapes.geometric,fit,calc}}
+\usetikzlibrary{{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}}
 \usepackage{{xcolor}}
 \usepackage{{hyperref}}
 \hypersetup{{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}}
@@ -326,31 +326,40 @@ di mana $H_{{v,0}}$ sebaiknya baseline atau pre-treatment heterogeneity, bukan v
 
 \begin{{figure}}[htbp]
 \centering
-\resizebox{{\textwidth}}{{!}}{{%
+\resizebox{{0.98\textwidth}}{{!}}{{%
 \begin{{tikzpicture}}[
-  node distance=1.25cm and 1.4cm,
-  box/.style={{rectangle, rounded corners, draw=black!60, fill=blue!8, very thick, align=center, minimum width=3.0cm, minimum height=1.0cm}},
-  mech/.style={{rectangle, rounded corners, draw=black!60, fill=orange!12, thick, align=center, minimum width=3.2cm, minimum height=0.85cm}},
-  outcome/.style={{rectangle, rounded corners, draw=black!70, fill=red!10, very thick, align=center, minimum width=3.2cm, minimum height=1.0cm}},
-  mod/.style={{rectangle, rounded corners, draw=black!60, fill=green!10, thick, align=center, minimum width=3.1cm, minimum height=0.85cm}},
-  arrow/.style={{-{{Latex[length=3mm]}}, very thick}}
+  node distance=1cm and 1cm,
+  shock/.style={{rectangle, rounded corners=2pt, draw=black!70, fill=black!4, line width=0.8pt, align=center, text width=2.35cm, minimum height=0.95cm, font=\small}},
+  exposure/.style={{rectangle, rounded corners=2pt, draw=blue!65!black, fill=blue!7, line width=0.9pt, align=center, text width=2.55cm, minimum height=0.95cm, font=\small}},
+  impact/.style={{rectangle, rounded corners=2pt, draw=violet!65!black, fill=violet!7, line width=0.9pt, align=center, text width=2.75cm, minimum height=0.95cm, font=\small}},
+  pospath/.style={{rectangle, rounded corners=2pt, draw=red!65!black, fill=red!7, line width=0.85pt, align=center, minimum width=4.2cm, minimum height=1.12cm, font=\small}},
+  negpath/.style={{rectangle, rounded corners=2pt, draw=teal!65!black, fill=teal!8, line width=0.85pt, align=center, minimum width=4.2cm, minimum height=1.12cm, font=\small}},
+  outcome/.style={{rectangle, rounded corners=2pt, draw=black!75, fill=gray!8, line width=1pt, align=center, text width=3.1cm, minimum height=1.2cm, font=\small}},
+  mod/.style={{rectangle, rounded corners=2pt, draw=green!45!black, fill=green!8, line width=0.8pt, align=center, minimum width=5.85cm, minimum height=0.85cm, font=\small}},
+  arrow/.style={{-{{Latex[length=2.8mm,width=2mm]}}, line width=0.8pt, draw=black!75, shorten >=1.8pt, shorten <=1.8pt}},
+  laneup/.style={{-{{Latex[length=2.8mm,width=2mm]}}, line width=0.9pt, draw=red!65!black, shorten >=2.2pt, shorten <=2.2pt}},
+  lanedown/.style={{-{{Latex[length=2.8mm,width=2mm]}}, line width=0.9pt, draw=teal!65!black, shorten >=2.2pt, shorten <=2.2pt}},
+  dasharrow/.style={{-{{Latex[length=2.3mm,width=1.6mm]}}, line width=0.65pt, draw=black!48, dashed, shorten >=2pt, shorten <=2pt}}
 ]
-\node[box] (shock) {{Gempa bumi\\event, magnitude, depth}};
-\node[box, right=of shock] (exposure) {{Exposure\\MMI, PGA, KRB, distance}};
-\node[box, right=of exposure] (impact) {{Immediate impact\\kerusakan, disrupsi, mobilitas}};
-\node[mech, above right=0.4cm and 1.2cm of impact] (positive) {{Conflict-increasing\\grievance, competition, disruption}};
-\node[mech, below right=0.4cm and 1.2cm of impact] (negative) {{Conflict-dampening\\solidarity, aid, state response}};
-\node[outcome, right=4.2cm of impact] (conflict) {{Outcome konflik\\PODES conflict, ACLED robustness}};
-\node[mod, below=1.5cm of impact] (hetero) {{Heterogeneity\\poverty, social capital, state capacity, KRB}};
-\draw[arrow] (shock) -- (exposure);
-\draw[arrow] (exposure) -- (impact);
-\draw[arrow] (impact) -- (positive);
-\draw[arrow] (impact) -- (negative);
-\draw[arrow] (positive) -- node[above, sloped] {{+ / ambiguous}} (conflict);
-\draw[arrow] (negative) -- node[below, sloped] {{- / null}} (conflict);
-\draw[arrow] (hetero) -- (positive);
-\draw[arrow] (hetero) -- (negative);
-\draw[arrow] (hetero.east) -- ++(2.6,0) |- (conflict.south);
+\node[shock] (shock) at (0,0) {{Gempa bumi\\event parameters}};
+\node[exposure] (exposure) at (3.35,0) {{Exposure\\MMI, PGA/PGV, distance}};
+\node[impact] (impact) at (6.95,0) {{Immediate impact\\damage and disruption}};
+\node[pospath] (positive) at (11.1,1.65) {{\textbf{{+ pressure}}\\economic grievance, resource competition,\\service/security disruption}};
+\node[negpath] (negative) at (11.1,-1.65) {{\textbf{{- pressure}}\\solidarity/gotong royong, aid response,\\reduced mobility/opportunity}};
+\node[outcome] (conflict) at (15.9,0) {{Conflict outcomes\\PODES; ACLED robustness}};
+\node[mod] (hetero) at (8.9,-3.35) {{Baseline heterogeneity: poverty, social capital, state capacity, infrastructure, KRB risk}};
+
+\begin{{scope}}[on background layer]
+\draw[arrow] (shock.east) -- (exposure.west);
+\draw[arrow] (exposure.east) -- (impact.west);
+\draw[laneup] (impact.east) -- ++(0.55,0) |- (positive.west);
+\draw[lanedown] (impact.east) -- ++(0.55,0) |- (negative.west);
+\draw[laneup] (positive.east) -- ++(0.6,0) |- (conflict.north west);
+\draw[lanedown] (negative.east) -- ++(0.6,0) |- (conflict.south west);
+\draw[dasharrow] (hetero.north west) -- ++(-0.9,1.25) -- (impact.south);
+\draw[dasharrow] (hetero.north) -- ++(0,0.75) -| (positive.south);
+\draw[dasharrow] (hetero.north east) -- ++(0.7,0.9) -| (negative.south);
+\end{{scope}}
 \end{{tikzpicture}}
 }}
 \caption{{Theory of Change efek gempa terhadap konflik. Diagram ini bersifat konseptual dan belum menunjukkan hasil empiris.}}
@@ -362,28 +371,35 @@ di mana $H_{{v,0}}$ sebaiknya baseline atau pre-treatment heterogeneity, bukan v
 \centering
 \resizebox{{0.92\textwidth}}{{!}}{{%
 \begin{{tikzpicture}}[
-  node distance=0.85cm and 1.15cm,
-  box/.style={{rectangle, rounded corners, draw=black!55, fill=gray!7, align=center, minimum width=3.1cm, minimum height=0.75cm}},
-  posbox/.style={{rectangle, rounded corners, draw=red!60!black, fill=red!8, align=center, minimum width=3.5cm, minimum height=0.75cm}},
-  negbox/.style={{rectangle, rounded corners, draw=teal!70!black, fill=teal!8, align=center, minimum width=3.5cm, minimum height=0.75cm}},
-  arrow/.style={{-{{Latex[length=2.5mm]}}, thick}}
+  node distance=0.8cm and 1cm,
+  root/.style={{rectangle, rounded corners=2pt, draw=black!70, fill=black!4, line width=0.9pt, align=center, minimum width=3.1cm, minimum height=0.8cm, font=\small}},
+  posbox/.style={{rectangle, rounded corners=2pt, draw=red!65!black, fill=red!7, line width=0.8pt, align=center, minimum width=3.8cm, minimum height=0.72cm, font=\small}},
+  negbox/.style={{rectangle, rounded corners=2pt, draw=teal!65!black, fill=teal!8, line width=0.8pt, align=center, minimum width=3.8cm, minimum height=0.72cm, font=\small}},
+  endbox/.style={{rectangle, rounded corners=2pt, draw=black!70, fill=gray!8, line width=0.9pt, align=center, minimum width=4.0cm, minimum height=0.9cm, font=\small}},
+  arrow/.style={{-{{Latex[length=2.5mm,width=1.8mm]}}, line width=0.75pt, draw=black!70, shorten >=1.8pt, shorten <=1.8pt}}
 ]
-\node[box] (e) {{Earthquake exposure}};
-\node[posbox, below left=of e] (p1) {{Economic grievance}};
-\node[posbox, below=of p1] (p2) {{Resource competition}};
-\node[posbox, below=of p2] (p3) {{Service/security disruption}};
-\node[negbox, below right=of e] (n1) {{Social solidarity/gotong royong}};
-\node[negbox, below=of n1] (n2) {{Aid and reconstruction}};
-\node[negbox, below=of n2] (n3) {{Reduced mobility/opportunity}};
-\node[box, below right=1.2cm and 1.0cm of p3] (y) {{Conflict outcome\\positive, negative, null, or heterogeneous}};
-\draw[arrow] (e) -- (p1);
-\draw[arrow] (e) -- (n1);
-\draw[arrow] (p1) -- (y);
-\draw[arrow] (p2) -- (y);
-\draw[arrow] (p3) -- (y);
-\draw[arrow] (n1) -- (y);
-\draw[arrow] (n2) -- (y);
-\draw[arrow] (n3) -- (y);
+\node[root] (e) at (0,0) {{Earthquake exposure}};
+\node[posbox] (p1) at (4,1.45) {{Economic grievance}};
+\node[posbox] (p2) at (4,0.45) {{Resource competition}};
+\node[posbox] (p3) at (4,-0.55) {{Service/security disruption}};
+\node[negbox] (n1) at (4,-1.95) {{Social solidarity/gotong royong}};
+\node[negbox] (n2) at (4,-2.95) {{Aid and reconstruction}};
+\node[negbox] (n3) at (4,-3.95) {{Reduced mobility/opportunity}};
+\node[endbox] (y) at (9.0,-1.25) {{Conflict outcome\\positive, negative, null, or heterogeneous}};
+\begin{{scope}}[on background layer]
+\draw[arrow] (e.east) -- ++(0.8,0) |- (p1.west);
+\draw[arrow] (e.east) -- ++(0.8,0) |- (p2.west);
+\draw[arrow] (e.east) -- ++(0.8,0) |- (p3.west);
+\draw[arrow] (e.east) -- ++(0.8,0) |- (n1.west);
+\draw[arrow] (e.east) -- ++(0.8,0) |- (n2.west);
+\draw[arrow] (e.east) -- ++(0.8,0) |- (n3.west);
+\draw[arrow] (p1.east) -- ++(0.7,0) |- (y.north west);
+\draw[arrow] (p2.east) -- (y.west);
+\draw[arrow] (p3.east) -- ++(0.7,0) |- (y.west);
+\draw[arrow] (n1.east) -- ++(0.7,0) |- (y.south west);
+\draw[arrow] (n2.east) -- ++(0.7,0) |- (y.south west);
+\draw[arrow] (n3.east) -- ++(0.7,0) |- (y.south west);
+\end{{scope}}
 \end{{tikzpicture}}
 }}
 \caption{{Competing mechanisms. Tanda total effect bergantung pada mekanisme mana yang dominan dan pada heterogeneity lokal.}}
