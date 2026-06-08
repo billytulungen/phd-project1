@@ -221,7 +221,96 @@ Paper 1 should follow the standard applied-economics structure unless a specific
 
 ---
 
-## 6. Skills & Commands (Paper 1)
+## 6. Agentic Workflow Protocol
+
+For large Paper 1 tasks, use a **fan-out -> adversarial verification -> synthesis** workflow. This is especially important for work that is long-running, parallel, source-heavy, or easy to bias, such as questionnaire/layout audits, mechanism validation, literature claim checks, Stata log review, and referee-style paper review.
+
+### When to Use Sub-Agents
+Use sub-agents for:
+
+1. **PODES layout audit by wave**
+   - Audit PODES 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024.
+   - Record raw variable names, labels, coding, and whether each item is village-level, kecamatan-level, or conditional.
+   - Priority domains: conflict, gotong royong, social capital, local order/security, health, electricity, connectivity, aid, disaster preparedness, village programs.
+
+2. **Susenas mechanism audit by module**
+   - Audit Kor and KP/consumption modules for welfare, labor, health, aid, social/religious spending, local public-good fees, and service use.
+   - Use village identifiers when available, aggregate household/individual outcomes to village-year with weights, then merge to PODES/MMI.
+
+3. **IFLS coordinate/social-capital audit**
+   - Use only after local IFLS files/layouts are available.
+   - Audit coordinates, community participation, meetings, volunteering, arisan, trust/help measures, health-information networks, and other direct social-capital outcomes.
+   - Treat IFLS as validation/appendix unless it can be harmonized cleanly to the main design.
+
+4. **Literature claim verification**
+   - Verify every mechanism claim against the closest literature.
+   - Core anchors: Becker (1968), Dube & Vargas (2013), Gignoux & Menéndez (2016), Kirchberger (2017), De Juan et al. (2020), Bai & Li (2021), Civelli et al. (2023), Wald et al. (1999), Worden et al. (2012).
+
+5. **Stata do-file review**
+   - Review do-files for wrong lags, wave-label vs field-year mistakes, merge losses, duplicate IDs, unbalanced panels, sample restrictions, and variable-definition drift.
+   - Always check whether `mmi_mean` is lagged before regression.
+
+6. **Results interpretation and referee-style critique**
+   - Read regression logs and tables.
+   - Interpret signs, magnitudes, baseline means, and mechanism consistency.
+   - Have a separate verifier challenge whether the interpretation is too strong.
+
+### Required Output from Mechanism Agents
+Every proposed mechanism variable must report:
+
+- `dataset`: PODES, Susenas, IFLS, ACLED, MMI, or KRB
+- `raw_source_variable`: exact raw variable name(s)
+- `wave_or_year`: survey wave/year and field year where relevant
+- `generated_variable`: harmonized/generated variable name
+- `construction_rule`: explicit formula or recoding rule
+- `unit`: village-year, household-year, individual-year, kecamatan-year, or cross-section
+- `time_variation`: whether it varies within village under village fixed effects
+- `empirical_feasibility`: main, appendix, cross-sectional validation, or literature-only
+- `citation_logic`: why the variable is theoretically credible
+- `risk_or_limitation`: comparability, endogeneity, conditional sample, missing waves, or weak proxy concerns
+
+### Mechanism Classification Rule
+Classify all mechanism variables as:
+
+| Class | Rule |
+|-------|------|
+| **Main mechanism** | Repeated over enough PODES/Susenas waves, conceptually stable, mergeable to village-year MMI, and time-varying under village fixed effects |
+| **Appendix mechanism** | Valid concept but limited to selected waves, selected modules, later years, or conditional samples |
+| **Cross-sectional validation** | Direct mechanism measure exists but only one wave/cross-section; use to validate proxy logic |
+| **Literature-only** | Theoretically important but no repeated direct variable exists in audited PODES/Susenas/IFLS |
+
+### Preferred Workflow Shapes
+
+1. **Variable audit workflow**
+   - Fan out: PODES agent, Susenas agent, IFLS agent, literature agent.
+   - Verify: separate adversarial agent checks each proposed variable.
+   - Synthesize: produce one crosswalk table with construction rules and feasibility status.
+
+2. **Mechanism validation workflow**
+   - Generate candidate variables.
+   - Filter by data availability, time variation, conceptual fit, and citation logic.
+   - Keep only variables that survive verifier challenge.
+
+3. **Do-file/log review workflow**
+   - Fan out by do-file or table.
+   - Verify lags, merges, sample restrictions, and interpretation.
+   - Synthesize a prioritized bug/risk list before editing code.
+
+4. **Paper/referee workflow**
+   - Fan out: identification referee, data referee, mechanisms referee, writing referee, robustness referee.
+   - Synthesize into a top-journal style revision plan.
+
+### Guardrails
+
+- Do not use sub-agents for small edits or one-file changes.
+- Always set a token budget for large workflows.
+- Use a separate verifier for factual claims, mechanism classifications, and interpretation of negative earthquake-conflict effects.
+- Do not let unverified generated variables enter the main mechanism table.
+- Keep Paper 1 focused: earthquake exposure -> tested mechanism -> communal conflict.
+
+---
+
+## 7. Skills & Commands (Paper 1)
 
 | Command | Kapan dipakai |
 |---------|---------------|
@@ -240,7 +329,7 @@ Aturan GIS: lihat `.claude/rules/gis-pipeline.md` (path-scoped untuk file Python
 
 ---
 
-## 7. Current Status
+## 8. Current Status
 
 | Component | Status | Notes |
 |-----------|--------|-------|
