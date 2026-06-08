@@ -255,6 +255,22 @@ Use sub-agents for:
    - Interpret signs, magnitudes, baseline means, and mechanism consistency.
    - Have a separate verifier challenge whether the interpretation is too strong.
 
+### Available Paper 1 Agents
+
+Permanent agent definitions are stored in `/Users/billytulungen/PhD Project/.claude/agents/`.
+
+| Agent | Role |
+|-------|------|
+| `paper1-orchestrator` | Coordinates fan-out, verification, and synthesis for large Paper 1 workflows |
+| `podes-layout-auditor` | Audits PODES layouts/questionnaires by wave and constructs variable feasibility maps |
+| `susenas-mechanism-auditor` | Audits Susenas Kor/KP mechanism variables and village-year aggregation rules |
+| `ifls-social-capital-auditor` | Audits IFLS coordinate-linked social-capital outcomes when local IFLS files are available |
+| `mechanism-literature-verifier` | Checks whether each mechanism variable has credible literature support |
+| `mechanism-synthesis-verifier` | Adversarially challenges mechanism classification, source traceability, and overclaims |
+| `stata-reviewer` | Reviews and verifies Stata do-files using Stata MCP where available |
+| `econometrics-reviewer` | Reviews identification, estimands, robustness, and mechanism logic |
+| `proofreader` | Reviews paper text, causal language, notation, citations, and grammar |
+
 ### Required Output from Mechanism Agents
 Every proposed mechanism variable must report:
 
