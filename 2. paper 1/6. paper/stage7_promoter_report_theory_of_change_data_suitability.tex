@@ -1,0 +1,2572 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  indonesian,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off,provide=*]{babel}
+\else
+\usepackage[bidi=default,shorthands=off,provide=*]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Theory of Change dan Data Suitability Review},
+  pdflang={id},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Theory of Change dan Data Suitability Review}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Efek Gempa Bumi terhadap Konflik Menggunakan PODES, SUSENAS,
+IFLS, dan Data Spasial Gempa Bumi}
+\author{}
+\date{2026-06-08 15:00}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Cover Page}\label{cover-page}
+
+\textbf{Judul dokumen:} Theory of Change dan Data Suitability Review:
+Efek Gempa Bumi terhadap Konflik Menggunakan PODES, SUSENAS, IFLS, dan
+Data Spasial Gempa Bumi
+
+\textbf{Nama penelitian:} Crack Beneath and Between: Earthquakes and
+Communal Conflict in Indonesia's Seismic Zone
+
+\textbf{Tujuan dokumen:} Menyusun bahan diskusi promotor mengenai Theory
+of Change, kelayakan data, peta variabel, status verifikasi, feasibility
+panel/repeated cross-section/pseudo-panel/spatial panel, data gap, dan
+strategi data.
+
+\textbf{Status:} data suitability review, not preliminary results.
+
+\textbf{Catatan penting:} Dokumen ini belum memuat estimasi, belum
+membuat preliminary result, dan tidak menyimpulkan arah efek empiris
+gempa bumi terhadap konflik. Seluruh klaim variabel bersifat preliminary
+mapping kecuali sudah ditandai verified dari output Stage 4-6.
+
+\section{1. Executive Summary}\label{executive-summary}
+
+Dokumen ini bertujuan menyusun laporan akademik lengkap untuk tim
+promotor mengenai kesiapan data dan Theory of Change penelitian efek
+paparan gempa bumi terhadap konflik. Research question utama adalah
+apakah paparan gempa bumi berpotensi memengaruhi konflik komunal atau
+perkelahian massal, serta melalui mekanisme apa efek tersebut dapat
+muncul.
+
+Theory of Change yang digunakan tidak mengasumsikan satu arah efek.
+Gempa dapat meningkatkan konflik melalui economic grievance, resource
+competition, displacement/social tension, public service disruption,
+weakened state capacity, unequal aid allocation, dan security
+disruption. Namun gempa juga dapat menurunkan atau menetralkan konflik
+melalui social solidarity, gotong royong, common threat, increased state
+presence, aid/reconstruction, opportunity suppression, dan reduced
+conflict opportunity during recovery.
+
+Dataset yang dievaluasi adalah PODES, SUSENAS, IFLS, data spasial gempa
+bumi, peta administrasi desa, dan KRB. PODES berpotensi menjadi sumber
+utama outcome konflik karena menyediakan kandidat variabel
+konflik/keamanan pada level desa. Data spasial gempa berpotensi menjadi
+sumber utama treatment/exposure melalui MMI, MMI \textgreater= VI,
+PGA/PGA-implied MMI, exposure window, dan KRB. SUSENAS berpotensi
+menjadi sumber utama mechanism dan heterogeneity berbasis welfare,
+konsumsi, pekerjaan, perumahan, bantuan sosial, dan demografi setelah
+raw microdata dengan ID desa dan survey design diverifikasi. IFLS
+berpotensi menjadi supplementary source untuk panel rumah
+tangga/individu, social capital, migrasi, kesehatan, aset, dan validasi
+jika geocode dan panel identifiers tersedia.
+
+Status variable mapping saat ini masih bersifat preliminary. Stage 6
+menilai 2,143 kandidat variabel. Ringkasannya:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Suitability classification & Count \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Good candidate with verification needed & 1085 \\
+Not recommended for now & 688 \\
+Limited candidate & 281 \\
+Strong candidate & 89 \\
+\end{longtable}
+}
+
+Status panel/repeated cross-section feasibility:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Panel feasibility status & Count \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Partially comparable & 1072 \\
+Not comparable & 688 \\
+Requires manual verification & 281 \\
+Panel-comparable with harmonization & 102 \\
+\end{longtable}
+}
+
+Distribusi dataset:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Dataset & Count \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SUSENAS & 1072 \\
+PODES & 1037 \\
+spatial earthquake data & 14 \\
+IFLS & 6 \\
+SUSENAS/PODES & 4 \\
+KRB & 2 \\
+PODES/BPS map & 2 \\
+ACLED & 1 \\
+PODES/ACLED & 1 \\
+PODES/IFLS & 1 \\
+PODES/SUSENAS/BPS map & 1 \\
+PODES/spatial data & 1 \\
+SUSENAS/IFLS & 1 \\
+\end{longtable}
+}
+
+Rekomendasi utama untuk diskusi promotor adalah memulai desain inti dari
+PODES + spatial earthquake data, kemudian menambahkan SUSENAS dan IFLS
+secara bertahap setelah dokumen dan raw data yang diperlukan lengkap.
+
+\section{2. Current Research Status}\label{current-research-status}
+
+Penelitian masih berada pada tahap pemetaan data, Theory of Change,
+variable catalog, dan data suitability review. Data belum final,
+estimasi belum dilakukan dalam Stage 7, dan belum ada preliminary result
+yang disusun dari Stage 7. Tujuan dokumen ini adalah meminta masukan
+promotor mengenai pilihan dataset, pilihan variabel, prioritas
+mekanisme, unit analisis, dan feasibility panel/spatial linkage.
+
+\section{3. Research Question and
+Motivation}\label{research-question-and-motivation}
+
+Pertanyaan utama penelitian adalah: apakah paparan gempa bumi
+memengaruhi konflik komunal atau perkelahian massal? Pertanyaan
+turunannya adalah apakah efek tersebut berjalan melalui welfare shock,
+opportunity cost, public service disruption, state capacity, aid
+allocation, social cohesion, atau security/law enforcement.
+
+Gempa bumi menarik untuk causal inference karena paparan fisiknya
+terutama ditentukan oleh proses geologi, lokasi episenter, kedalaman,
+magnitudo, dan karakteristik propagasi guncangan. Namun, penggunaan
+exposure tetap memerlukan audit serius atas timing, intensitas, spatial
+overlay, CRS, dan batas administrasi. Konflik sebagai outcome penting
+karena dapat menangkap perubahan ketegangan sosial, keamanan lokal, dan
+kemampuan komunitas mempertahankan ketertiban setelah shock.
+
+PODES relevan karena tersedia pada level desa/wilayah dan memuat
+kandidat variabel konflik serta karakteristik desa. SUSENAS relevan
+karena dapat menangkap welfare, konsumsi, pekerjaan, bantuan, housing,
+dan demografi. IFLS relevan sebagai potensi data panel individu/rumah
+tangga dan social-capital validation. Data spasial gempa relevan sebagai
+treatment/exposure yang dapat digabungkan ke unit wilayah.
+
+\section{4. Theory of Change: Earthquake Exposure to
+Conflict}\label{theory-of-change-earthquake-exposure-to-conflict}
+
+Shock awal dalam Theory of Change adalah gempa bumi. Shock ini
+dioperasionalisasi sebagai exposure/treatment, misalnya MMI, MMI
+\textgreater= VI, PGA/PGA-implied MMI, distance to epicenter, event
+timing, exposure window, dan KRB/risk zone. Immediate impacts dapat
+berupa kerusakan rumah, gangguan aset, gangguan layanan publik,
+perubahan mobilitas, tekanan ekonomi, kebutuhan bantuan, dan perubahan
+kehadiran aparat atau komunitas.
+
+Mechanism pathways menghubungkan exposure dengan outcome konflik. Dalam
+desain ini, mechanism variables sebaiknya diperlakukan sebagai mechanism
+outcomes dalam analisis mekanisme, bukan sebagai control otomatis dalam
+model total effect. Jika variabel pascagempa seperti bantuan, pekerjaan,
+migrasi, social cohesion, atau keamanan dimasukkan sebagai control dalam
+model utama, ia dapat menjadi bad control.
+
+Outcome konflik utama yang layak diprioritaskan adalah kandidat PODES
+seperti \texttt{conflict\_any} dan jenis konflik terkait. ACLED dapat
+dipertimbangkan sebagai robustness/validation untuk periode overlap
+setelah spatial matching dan event filtering diverifikasi.
+
+\section{5. Direction of Effect
+Framework}\label{direction-of-effect-framework}
+
+\subsection{5.1 Positive-effect
+pathways}\label{positive-effect-pathways}
+
+Efek positif terhadap konflik dapat muncul bila gempa meningkatkan
+economic grievance, memperbesar kompetisi atas sumber daya, menimbulkan
+displacement dan social tension, mengganggu layanan publik, melemahkan
+state capacity, menciptakan persepsi ketidakadilan bantuan, atau
+mengurangi kapasitas keamanan lokal.
+
+\subsection{5.2 Negative-effect
+pathways}\label{negative-effect-pathways}
+
+Efek negatif atau penurunan konflik dapat muncul bila gempa menciptakan
+common threat, memperkuat solidaritas dan gotong royong, meningkatkan
+state presence, mempercepat bantuan dan rekonstruksi, menekan mobilitas
+dan opportunity for conflict, atau mengubah prioritas komunitas ke
+pemulihan.
+
+\subsection{5.3 Null or ambiguous
+effect}\label{null-or-ambiguous-effect}
+
+Efek null dapat terjadi jika mekanisme positif dan negatif saling
+menetralkan, outcome konflik jarang atau noisy, timing survei tidak
+sesuai dengan exposure window, unit analisis terlalu agregat, atau
+variasi exposure tidak cukup.
+
+\subsection{5.4 Heterogeneous effect}\label{heterogeneous-effect}
+
+Efek dapat berbeda menurut poverty, baseline conflict, state capacity,
+social cohesion, aid access, infrastructure quality, urban-rural,
+population density, public service access, housing vulnerability,
+livelihood structure, earthquake intensity, dan remoteness.
+
+\subsection{5.5 Implications for data
+needs}\label{implications-for-data-needs}
+
+Data perlu mampu membedakan outcome konflik, exposure gempa, mechanism
+outcomes, heterogeneity variables, dan contextual controls. Setiap
+variabel harus traceable ke dataset, tahun/wave, modul/blok, pertanyaan
+atau metadata, raw variable, dan status verifikasi.
+
+\section{6. Logic Model Diagram}\label{logic-model-diagram}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Earthquake exposure}
+\NormalTok{  {-}\textgreater{} Immediate damage/disruption}
+\NormalTok{  {-}\textgreater{} Mechanism pathways}
+\NormalTok{       {-}\textgreater{} economic grievance}
+\NormalTok{       {-}\textgreater{} resource competition}
+\NormalTok{       {-}\textgreater{} displacement/social tension}
+\NormalTok{       {-}\textgreater{} public service disruption}
+\NormalTok{       {-}\textgreater{} state capacity/security}
+\NormalTok{       {-}\textgreater{} aid allocation}
+\NormalTok{       {-}\textgreater{} social cohesion/gotong royong}
+\NormalTok{       {-}\textgreater{} opportunity cost}
+\NormalTok{  {-}\textgreater{} Conflict outcomes}
+
+\NormalTok{Competing pathway:}
+\NormalTok{Earthquake exposure}
+\NormalTok{  {-}\textgreater{} social solidarity / state response / aid / reduced mobility}
+\NormalTok{  {-}\textgreater{} reduced conflict pressure or null net effect}
+\end{Highlighting}
+\end{Shaded}
+
+Diagram files are saved under \texttt{5.\ output/figures/} as Mermaid
+and SVG files.
+
+\section{7. Mechanism Pathways}\label{mechanism-pathways}
+
+Setiap mechanism pathway di bawah ini belum diperlakukan sebagai hasil
+empiris. Ia adalah peta kebutuhan data dan kandidat variabel.
+
+\subsection{7.1 Economic grievance}\label{economic-grievance}
+
+Logikanya adalah gempa dapat menurunkan welfare, konsumsi, pendapatan,
+aset, kualitas rumah, atau akses pekerjaan. Hal ini berpotensi
+meningkatkan grievance. Variabel yang dibutuhkan meliputi
+consumption/expenditure, poverty, employment, housing quality, asset
+ownership, dan bantuan. Dataset potensial adalah SUSENAS dan IFLS,
+dengan PODES sebagai proxy wilayah. Keterbatasan utama adalah raw
+SUSENAS dengan ID desa, weights, PSU/strata, dan module comparability
+belum sepenuhnya diverifikasi.
+
+\subsection{7.2 Resource competition}\label{resource-competition}
+
+Gempa dapat menciptakan kompetisi atas bantuan, air, listrik, fasilitas
+umum, transportasi, atau pekerjaan pemulihan. PODES dan SUSENAS
+berpotensi menyediakan proxy akses layanan dan bantuan. Namun perceived
+injustice belum terverifikasi secara langsung.
+
+\subsection{7.3 Displacement and social
+tension}\label{displacement-and-social-tension}
+
+Displacement dapat mengubah komposisi sosial, kepadatan, atau tekanan
+antar-kelompok. IFLS dan SUSENAS berpotensi menyediakan migrasi atau
+lokasi rumah tangga, sedangkan PODES/BPS map dapat memberi konteks
+populasi. Feasibility masih terbatas karena geocode, panel IDs, dan raw
+microdata perlu diverifikasi.
+
+\subsection{7.4 Public service
+disruption}\label{public-service-disruption}
+
+Gangguan layanan publik dapat meningkatkan tekanan sosial, tetapi
+pemulihan layanan juga dapat menekan konflik. PODES relatif kuat untuk
+fasilitas kesehatan, pendidikan, jalan, listrik, internet/sinyal, dan
+akses transportasi. Variabel ini perlu dicek komponen per wave dan tidak
+boleh langsung dijadikan control pascagempa dalam model total effect.
+
+\subsection{7.5 State capacity}\label{state-capacity}
+
+State capacity dapat menentukan apakah shock direspons dengan bantuan,
+keamanan, dan koordinasi. PODES berpotensi menyediakan police/security
+post, village institution, local governance, dan fasilitas pemerintah.
+Namun wording dan value labels tetap perlu audit.
+
+\subsection{7.6 Aid allocation and perceived
+injustice}\label{aid-allocation-and-perceived-injustice}
+
+Bantuan dapat menurunkan tekanan ekonomi tetapi juga memicu kompetisi
+atau persepsi ketidakadilan. SUSENAS dan PODES dapat berpotensi memuat
+bantuan sosial atau akses program. Perceived injustice belum ditemukan
+sebagai variabel langsung yang siap pakai.
+
+\subsection{7.7 Social cohesion}\label{social-cohesion}
+
+Social cohesion dapat memperkuat gotong royong dan monitoring sosial,
+sehingga menekan konflik, tetapi juga dapat memperkuat eksklusi
+antar-kelompok. PODES, IFLS, dan sebagian modul SUSENAS berpotensi
+memuat proxy seperti gotong royong, organisasi, kegiatan
+sosial/keagamaan, atau conflict resolution. Ini prioritas audit
+kuesioner karena belum boleh diklaim final.
+
+\subsection{7.8 Opportunity cost}\label{opportunity-cost}
+
+Opportunity cost dapat bergerak dua arah. Hilangnya pekerjaan dapat
+menurunkan opportunity cost of violence, sedangkan rekonstruksi dan
+kerja pemulihan dapat meningkatkan opportunity cost konflik. SUSENAS dan
+IFLS lebih cocok untuk pekerjaan dan welfare; PODES menyediakan proxy
+wilayah seperti sekolah, puskesmas, jalan, listrik, dan akses.
+
+\subsection{7.9 Security and law
+enforcement}\label{security-and-law-enforcement}
+
+Kehadiran aparat, pos keamanan, dan kapasitas monitoring dapat menekan
+konflik. PODES berpotensi menjadi sumber utama, tetapi perlu verifikasi
+wording/value labels dan apakah variabel tersebut pre-treatment,
+time-varying mechanism, atau outcome keamanan.
+
+Ringkasan mechanism candidates:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Mechanism pathway
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Candidate variables
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Year/wave
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel/repeated cross-section feasibility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recommendation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Number of candidate rows
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+aid and reconstruction / state response & aid\_access\_baseline;
+auto\_count\_pemberi\_bantuan\_yang\_paling\_banyak\_berperan;
+auto\_count\_keluarga\_yang\_menerima\_blt\_ti\ldots{} & SUSENAS/PODES;
+PODES; SUSENAS; IFLS & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024;
+2008 s.d. 2011; 2021 s.d. 2024; 2011; 2008; 2014; 2021, 2023; 2018;
+2\ldots{} & Requires manual verification; Not comparable; Partially
+comparable & Verify component items by wave, value labels, and whether
+variable is pre/post-treatment.; Locate raw microdata with \ldots{} &
+179 \\
+conflict outcome, not mechanism & sc\_collective\_security;
+sc\_conflict\_resolution; sc\_negative\_cohesion; conflict\_any;
+conflict\_desa; conflict\_intergrou\ldots{} & PODES & 2003, 2005, 2008,
+2021, 2024; 2005, 2008, 2021, 2024; 2003, 2005, 2008, 2011, 2014, 2018,
+2021, 2024; 2008, 2011, 201\ldots{} & Requires manual verification;
+Panel-comparable with harmonization; Not comparable & Verify component
+items by wave, value labels, and whether variable is pre/post-treatment.
+& 144 \\
+demographic pressure/context & urban\_rural\_status;
+population\_density; mech\_ln\_pop; mech\_contact\_opportunity; pop;
+auto\_count\_keluarga\_pengguna\_list\ldots{} & PODES/SUSENAS/BPS map;
+PODES/BPS map; PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024;
+2003, 2005, 2008, 2011; 2005, 2008, 2011; 2005, 2008, 2011, 2014,
+201\ldots{} & Requires manual verification; Panel-comparable with
+harmonization & Verify component items by wave, value labels, and
+whether variable is pre/post-treatment. & 193 \\
+earthquake exposure/context & sc\_candidate\_2005\_r1301ck4;
+sc\_candidate\_2005\_r1301dk4; sc\_candidate\_2008\_r51409\_3;
+sc\_candidate\_2008\_r515b9; sc\_cand\ldots{} & PODES & 2005; 2008;
+2003; 2011 & Not comparable & Verify component items by wave, value
+labels, and whether variable is pre/post-treatment. & 20 \\
+economic welfare / opportunity cost & sc\_economic\_assoc;
+susenas\_b2r5; susenas\_b5dr23a1; susenas\_b5dr24; susenas\_b5dr25;
+susenas\_b5dr27; susenas\_b5dr29b; s\ldots{} & PODES; SUSENAS; IFLS &
+2003, 2005, 2008, 2011, 2021, 2024; 2014; 2005; 2008; 2003; 2018; 2021,
+2023; 2023; 2021; 2018, 2021, 2023; 2018, 202\ldots{} & Requires manual
+verification; Partially comparable & Verify component items by wave,
+value labels, and whether variable is pre/post-treatment.; Locate raw
+microdata with \ldots{} & 319 \\
+general mechanism/context - needs manual Theory of Change assignment &
+mech\_opp\_overall; stress\_mech\_opp\_connectivity;
+stress\_mech\_opp\_overall; susenas\_generation\_status & PODES; SUSENAS
+& 2003, 2005, 2008, 2011; 2003, 2005, 2008, 2011, 2014, 2018, 2021,
+2024; 2005, 2008, 2011; 2005, 2008, 2011, 2014, 201\ldots{} &
+Panel-comparable with harmonization; Partially comparable & Verify
+component items by wave, value labels, and whether variable is
+pre/post-treatment.; Locate raw microdata with \ldots{} & 7 \\
+infrastructure and basic services & sc\_religious\_infra; internet;
+any\_hh\_elec; rd\_asph; rd\_pass; share\_hh\_elec; raw\_r502a;
+raw\_r502b & PODES & 2003 s.d. 2008; 2003, 2005, 2008; 2003, 2005, 2008,
+2011, 2014, 2018, 2021, 2024; 2005, 2008, 2011, 2014, 2018,
+2021,\ldots{} & Requires manual verification; Panel-comparable with
+harmonization; Not comparable & Verify component items by wave, value
+labels, and whether variable is pre/post-treatment. & 15 \\
+public service disruption/access & baseline\_infrastructure\_index;
+remoteness\_accessibility; education\_baseline;
+female\_headed\_household\_share; mech\_ln\_h\ldots{} & PODES;
+PODES/spatial data; SUSENAS/PODES; SUSENAS/IFLS; SUSENAS & 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024; 2003, 2005, 2008, 2011; 2003, 2005,
+2008, 2011, 2014, 2018, 2021; 200\ldots{} & Requires manual
+verification; Panel-comparable with harmonization; Partially comparable;
+Not comparable & Verify component items by wave, value labels, and
+whether variable is pre/post-treatment.; Locate raw microdata with
+\ldots{} & 703 \\
+social capital / cohesion & baseline\_social\_capital\_index;
+mech\_dist\_district\_cap; stress\_mech\_opp\_human\_capital;
+sc\_civic\_assoc; sc\_gotong\_royon\ldots{} & PODES/IFLS; PODES; IFLS &
+2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024; 2003, 2005, 2008, 2011;
+2005, 2008, 2011, 2014, 2018, 2021, 2024; 200\ldots{} & Requires manual
+verification; Panel-comparable with harmonization; Not comparable &
+Verify component items by wave, value labels, and whether variable is
+pre/post-treatment.; Locate IFLS raw files, pan\ldots{} & 440 \\
+state capacity and security presence & baseline\_state\_capacity\_index;
+mech\_has\_police; mech\_state\_capacity; mech\_social\_order\_proxy;
+police; sc\_index\_broad;\ldots{} & PODES & 2003, 2005, 2008, 2011,
+2014, 2018, 2021, 2024; 2005, 2008, 2011, 2014, 2018, 2021, 2024; 2003
+s.d. 2024; 2003, 2005,\ldots{} & Requires manual verification;
+Panel-comparable with harmonization; Not comparable & Verify component
+items by wave, value labels, and whether variable is pre/post-treatment.
+& 59 \\
+\end{longtable}
+}
+
+\section{8. Heterogeneity Framework}\label{heterogeneity-framework}
+
+Heterogeneity framework bertujuan menentukan kondisi awal atau konteks
+yang membuat efek gempa berbeda antar wilayah. Dimensi utama meliputi
+poverty/baseline welfare, baseline conflict, state capacity, social
+cohesion, aid access, urban-rural, population density, infrastructure
+quality, public service access, housing vulnerability, livelihood
+structure, earthquake intensity, dan remoteness.
+
+Prinsip penting: heterogeneity variables sebaiknya baseline atau
+pre-treatment. Variabel pascagempa seperti bantuan, pekerjaan, migrasi,
+atau social cohesion setelah shock lebih tepat sebagai mechanism
+outcome, bukan moderator awal tanpa justifikasi timing.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Heterogeneity dimension
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Candidate variables
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Year/wave
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel/repeated cross-section feasibility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Limitation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Number of candidate rows
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+baseline conflict history & conflict\_any; conflict\_intergroup;
+conflict\_warga; conflict\_desa; conflict\_suku; fight\_sec;
+fight\_state; conflict\_acled & PODES; ACLED; PODES/ACLED & 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024; 2015-2024; usable with PODES overlap
+2018, 2021, 2024; 2003 s.d. 2024\ldots{} & Panel-comparable with
+harmonization; Requires manual verification; Not comparable & medium:
+self-reporting, recall-window timing, and wording/type changes
+\textbar{} Requires manual verification; exact wording \ldots{} & 44 \\
+baseline infrastructure/service access &
+baseline\_infrastructure\_index; female\_headed\_household\_share;
+mech\_ln\_hh; mech\_hh\_size; mech\_puskesmas\_pc10k; mech\_pr\ldots{} &
+PODES; SUSENAS/IFLS; SUSENAS & 2003, 2005, 2008, 2011, 2014, 2018, 2021,
+2024; 2003, 2005, 2008, 2011; 2003, 2005, 2008, 2011, 2014, 2018, 2021;
+200\ldots{} & Requires manual verification; Panel-comparable with
+harmonization; Partially comparable & high until source verified
+\textbar{} Requires manual verification; exact wording was not extracted
+in Stage 4. \textbar{} Requires man\ldots{} & 566 \\
+baseline poverty/welfare & baseline\_poverty; susenas\_b41k10;
+susenas\_b41k5; susenas\_b41k6; susenas\_b41k7; susenas\_b41k8;
+susenas\_b41k9; susenas\_\ldots{} & SUSENAS/PODES; SUSENAS; IFLS & 2003,
+2005, 2008, 2011, 2014, 2018, 2021, 2024; 2018; 2023; 2021; 2005; 2014;
+2008; 2003; 2018, 2021, 2023; 2018, 202\ldots{} & Requires manual
+verification; Partially comparable & high until raw data/survey design
+verified \textbar{} Requires manual verification; exact wording was not
+extracted in Stage 4\ldots{} & 270 \\
+baseline social cohesion & baseline\_social\_capital\_index;
+remoteness\_accessibility; aid\_access\_baseline; education\_baseline;
+mech\_dist\_district\_\ldots{} & PODES/IFLS; PODES/spatial data;
+SUSENAS/PODES; PODES; SUSENAS; IFLS & 2003, 2005, 2008, 2011, 2014,
+2018, 2021, 2024; 2003, 2005, 2008, 2011; 2005, 2008, 2011, 2014, 2018,
+2021, 2024; 200\ldots{} & Requires manual verification; Panel-comparable
+with harmonization; Partially comparable; Not comparable & unknown
+\textbar{} Requires manual verification; exact wording was not extracted
+in Stage 4. \textbar{} Requires manual verification; v\ldots{} & 965 \\
+baseline state capacity & baseline\_state\_capacity\_index;
+mech\_has\_police; mech\_state\_capacity; police; sc\_local\_governance
+& PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024; 2005, 2008,
+2011, 2014, 2018, 2021, 2024; 2003 s.d. 2024; 2003, 2005,\ldots{} &
+Requires manual verification; Panel-comparable with harmonization & high
+until source verified \textbar{} Requires manual verification; exact
+wording was not extracted in Stage 4. \textbar{} Requires man\ldots{} &
+7 \\
+earthquake hazard/intensity & mmi\_mean; D\_mmi6; D\_mmi5; D\_mmi7;
+L1\_mmi\_mean; L2\_mmi\_mean; L3\_mmi\_mean; L\_D\_mmi6 & spatial
+earthquake data; KRB; PODES & 2000-2024 annual exposure; mapped to PODES
+waves 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024; 2003, 2005, 2008,
+20\ldots{} & Panel-comparable with harmonization; Requires manual
+verification & medium: spatial overlay, calendar-year approximation, and
+boundary-crosswalk error \textbar{} Requires manual verification;
+ex\ldots{} & 30 \\
+settlement structure & urban\_rural\_status; population\_density;
+mech\_ln\_pop; pop; sc\_economic\_assoc & PODES/SUSENAS/BPS map;
+PODES/BPS map; PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024;
+2003, 2005, 2008, 2011; 2005, 2008, 2011; 2003 s.d. 2024; 2003,
+2005,\ldots{} & Requires manual verification; Panel-comparable with
+harmonization & high until raw data/survey design verified \textbar{}
+Requires manual verification; exact wording was not extracted in Stage
+4\ldots{} & 6 \\
+\end{longtable}
+}
+
+\section{9. Dataset Overview}\label{dataset-overview}
+
+\subsection{9.1 PODES}\label{podes}
+
+PODES berpotensi menjadi sumber utama outcome konflik dan sumber pertama
+untuk village-level mechanisms/context. Unit observasi potensial adalah
+desa/wilayah per wave. Waves utama untuk desain ini adalah 2003, 2005,
+2008, 2011, 2014, 2018, 2021, dan 2024. Kekuatan utamanya adalah
+conflict/security items, infrastruktur, fasilitas layanan, akses, dan
+kode wilayah. Keterbatasan utamanya adalah perubahan wording, raw
+variable name, value labels, recall period, dan kode wilayah akibat
+pemekaran.
+
+\subsection{9.2 SUSENAS}\label{susenas}
+
+SUSENAS berpotensi untuk mechanism dan heterogeneity berbasis rumah
+tangga: welfare, konsumsi/pengeluaran, kemiskinan, pekerjaan,
+pendidikan, kesehatan, perumahan, bantuan sosial, air/listrik/sanitasi,
+teknologi informasi, demografi, dan urban/rural. Dengan ID desa, SUSENAS
+berpotensi ditautkan ke exposure gempa, tetapi Stage 2-6 belum
+memverifikasi raw microdata, weights, PSU/strata, dan format village ID.
+
+\subsection{9.3 IFLS}\label{ifls}
+
+IFLS berpotensi sebagai household/individual panel untuk welfare,
+health, employment, migration, assets, social capital, dan validation.
+Keterbatasannya adalah coverage wilayah, attrition, akses
+geocode/coordinates, dan linkage ke exposure gempa. Pada tahap ini, IFLS
+lebih aman sebagai supplementary source.
+
+\subsection{9.4 Spatial earthquake data}\label{spatial-earthquake-data}
+
+Data spasial gempa adalah kandidat treatment/exposure utama. Variabel
+potensial mencakup MMI, MMI \textgreater= VI, PGA/PGA-implied MMI,
+distance to epicenter, magnitude, depth, event timing, exposure window,
+buffer/spatial overlay, dan KRB risk. Keterbatasan utamanya adalah
+CRS/projection, aggregation rule, timing, administrative boundary
+mismatch, dan crosswalk ke unit survei.
+
+\subsection{9.5 Administrative village map and
+KRB}\label{administrative-village-map-and-krb}
+
+Peta administrasi desa dan KRB penting untuk spatial linkage,
+sample/context, dan hazard heterogeneity. Semua penggunaan memerlukan
+audit CRS, kode wilayah, dan konsistensi batas administrasi.
+
+\section{10. PODES Data Suitability
+Review}\label{podes-data-suitability-review}
+
+PODES layak diprioritaskan sebagai sumber utama outcome konflik karena
+menyediakan kandidat conflict outcome di level desa. Kandidat utama
+adalah \texttt{conflict\_any}, dengan type-specific conflict sebagai
+robustness atau appendix setelah wording/value labels diverifikasi.
+PODES juga berpotensi menyediakan variabel bencana, infrastruktur,
+fasilitas pendidikan, fasilitas kesehatan, akses transportasi,
+pemerintahan desa, kelembagaan sosial, keamanan lokal, dan kode wilayah
+desa.
+
+Potensi panel PODES bergantung pada crosswalk kode wilayah dan
+harmonisasi pemekaran. Jika desa-panel terlalu noisy, district-level
+aggregation dapat dibahas sebagai fallback dengan promotor. Risiko utama
+adalah perubahan wording, response categories, recall period,
+module/block, raw variable names, dan universe/responden.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variable group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Candidate use
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitability classification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel feasibility status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Number of candidate rows
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PODES & social cohesion & mechanism/mediator candidate & Not recommended
+for now & Not comparable & 688 \\
+PODES & demographic controls & control/contextual candidate & Limited
+candidate & Requires manual verification & 189 \\
+PODES & public service disruption & mechanism/mediator candidate &
+Strong candidate & Panel-comparable with harmonization & 32 \\
+PODES & social cohesion & mechanism/mediator candidate & Limited
+candidate & Requires manual verification & 24 \\
+PODES & conflict outcome & outcome candidate & Limited candidate &
+Requires manual verification & 18 \\
+PODES & social cohesion & mechanism/mediator candidate & Strong
+candidate & Panel-comparable with harmonization & 17 \\
+PODES & earthquake exposure & treatment/exposure candidate & Limited
+candidate & Requires manual verification & 14 \\
+PODES & housing and basic services & mechanism/mediator candidate &
+Strong candidate & Panel-comparable with harmonization & 10 \\
+PODES & conflict outcome & outcome candidate & Strong candidate &
+Panel-comparable with harmonization & 10 \\
+PODES & contextual variable & mechanism/mediator candidate & Strong
+candidate & Panel-comparable with harmonization & 10 \\
+PODES & public service disruption & mechanism/mediator candidate &
+Limited candidate & Requires manual verification & 7 \\
+PODES & aid and social protection & mechanism/mediator candidate &
+Limited candidate & Requires manual verification & 5 \\
+PODES & demographic controls & mechanism/mediator candidate & Strong
+candidate & Panel-comparable with harmonization & 4 \\
+PODES & governance and state capacity & mechanism/mediator candidate &
+Strong candidate & Panel-comparable with harmonization & 2 \\
+PODES & security and law enforcement & mechanism/mediator candidate &
+Strong candidate & Panel-comparable with harmonization & 2 \\
+PODES & geographic and spatial linkage & mechanism/mediator candidate &
+Strong candidate & Panel-comparable with harmonization & 2 \\
+PODES/IFLS & social cohesion & descriptive/contextual candidate &
+Limited candidate & Requires manual verification & 1 \\
+SUSENAS/PODES & earthquake exposure & treatment/exposure candidate &
+Limited candidate & Requires manual verification & 1 \\
+SUSENAS/PODES & economic mechanism & descriptive/contextual candidate &
+Limited candidate & Requires manual verification & 1 \\
+SUSENAS/PODES & demographic controls & control/contextual candidate &
+Limited candidate & Requires manual verification & 1 \\
+\end{longtable}
+}
+
+\section{11. SUSENAS Data Suitability
+Review}\label{susenas-data-suitability-review}
+
+SUSENAS sangat berpotensi sebagai data mechanism dan heterogeneity.
+Variabel yang perlu diprioritaskan adalah konsumsi/pengeluaran,
+poverty/welfare, employment, pendidikan, kesehatan, perumahan, bantuan
+sosial, air/listrik/sanitasi, teknologi informasi, demografi,
+urban/rural, dan survey design variables. SUSENAS tidak cocok sebagai
+outcome konflik utama jika conflict outcome tidak tersedia.
+
+Karena pengguna menyatakan SUSENAS memiliki ID desa, linkage ke data
+gempa berpotensi kuat. Namun, sebelum estimasi, perlu verifikasi raw
+microdata, format ID desa, weights, PSU, strata, module comparability,
+dan jumlah observasi per desa/tahun jika ingin agregasi ke
+village-level.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variable group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Candidate use
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitability classification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel feasibility status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Number of candidate rows
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SUSENAS & public service disruption & mechanism/mediator candidate &
+Good candidate with verification needed & Partially comparable & 353 \\
+SUSENAS & economic mechanism & mechanism/mediator candidate & Good
+candidate with verification needed & Partially comparable & 324 \\
+SUSENAS & housing and basic services & mechanism/mediator candidate &
+Good candidate with verification needed & Partially comparable & 166 \\
+SUSENAS & social cohesion & mechanism/mediator candidate & Good
+candidate with verification needed & Partially comparable & 144 \\
+SUSENAS & demographic controls & control/contextual candidate & Good
+candidate with verification needed & Partially comparable & 81 \\
+SUSENAS & aid and social protection & mechanism/mediator candidate &
+Good candidate with verification needed & Partially comparable & 2 \\
+PODES/SUSENAS/BPS map & contextual variable & control/contextual
+candidate & Limited candidate & Requires manual verification & 1 \\
+SUSENAS & contextual variable & mechanism/mediator candidate & Good
+candidate with verification needed & Partially comparable & 1 \\
+SUSENAS & demographic controls & mechanism/mediator candidate & Good
+candidate with verification needed & Partially comparable & 1 \\
+SUSENAS/IFLS & housing and basic services & descriptive/contextual
+candidate & Limited candidate & Requires manual verification & 1 \\
+SUSENAS/PODES & demographic controls & control/contextual candidate &
+Limited candidate & Requires manual verification & 1 \\
+SUSENAS/PODES & earthquake exposure & treatment/exposure candidate &
+Limited candidate & Requires manual verification & 1 \\
+SUSENAS/PODES & economic mechanism & descriptive/contextual candidate &
+Limited candidate & Requires manual verification & 1 \\
+SUSENAS/PODES & social cohesion & descriptive/contextual candidate &
+Limited candidate & Requires manual verification & 1 \\
+\end{longtable}
+}
+
+\section{12. IFLS Data Suitability
+Review}\label{ifls-data-suitability-review}
+
+IFLS berpotensi memberi panel individu/rumah tangga dan mekanisme yang
+lebih kaya, terutama welfare, health, employment, migration, assets, dan
+social capital. IFLS juga bisa menjadi validation atau supplementary
+analysis. Namun, coverage, attrition, geocode/coordinates, panel
+identifiers, dan linkage ke exposure gempa perlu diverifikasi sebelum
+IFLS dimasukkan sebagai desain utama.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variable group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Candidate use
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitability classification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel feasibility status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Number of candidate rows
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+IFLS & social cohesion & mechanism/mediator candidate & Limited
+candidate & Requires manual verification & 3 \\
+IFLS & economic mechanism & mechanism/mediator candidate & Limited
+candidate & Requires manual verification & 2 \\
+IFLS & earthquake exposure & treatment/exposure candidate & Limited
+candidate & Requires manual verification & 1 \\
+PODES/IFLS & social cohesion & descriptive/contextual candidate &
+Limited candidate & Requires manual verification & 1 \\
+SUSENAS/IFLS & housing and basic services & descriptive/contextual
+candidate & Limited candidate & Requires manual verification & 1 \\
+\end{longtable}
+}
+
+\section{13. Spatial Earthquake Data Suitability
+Review}\label{spatial-earthquake-data-suitability-review}
+
+Data spasial gempa adalah kandidat treatment/exposure utama. Penggunaan
+MMI cocok untuk merepresentasikan intensitas guncangan yang dialami
+lokasi, sedangkan PGA/PGA-implied MMI dapat menjadi robustness jika
+metadata dan conversion rule terdokumentasi. Distance to epicenter,
+magnitude, depth, dan event timing juga berguna untuk robustness atau
+konstruksi exposure.
+
+Processing yang perlu diverifikasi meliputi CRS/projection, overlay ke
+desa/kecamatan/kabupaten, aggregation rule, exposure window, lag
+convention, field-month alignment PODES, dan administrative boundary
+crosswalk. Risiko mismatch spasial harus dicatat sebagai risiko utama.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variable group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Candidate use
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitability classification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel feasibility status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Number of candidate rows
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+spatial earthquake data & earthquake exposure & treatment/exposure
+candidate & Good candidate with verification needed & Panel-comparable
+with harmonization & 11 \\
+spatial earthquake data & earthquake exposure & treatment/exposure
+candidate & Limited candidate & Requires manual verification & 3 \\
+PODES/spatial data & public service disruption & descriptive/contextual
+candidate & Limited candidate & Requires manual verification & 1 \\
+KRB & earthquake exposure & treatment/exposure candidate & Good
+candidate with verification needed & Panel-comparable with harmonization
+& 2 \\
+\end{longtable}
+}
+
+\section{14. Variable Mapping
+Framework}\label{variable-mapping-framework}
+
+Metode mapping bergerak dari Theory of Change ke candidate variables,
+lalu ke dataset, questionnaire/codebook/raw data, status verification,
+panel feasibility, harmonization, dan suitability. Variabel tidak hanya
+treatment dan outcome, tetapi juga mechanism, mediator, moderator,
+heterogeneity, control, confounder, contextual, fixed effect, survey
+design, robustness, placebo, dan validation.
+
+Kolom penting yang dipertahankan dalam master catalog adalah dataset,
+year/wave, analysis variable name, conceptual construct, position in
+Theory of Change, source question/codebook/raw data status, panel
+feasibility, harmonization status, geographic linkage status,
+suitability classification, main limitation, dan recommended next step.
+
+\section{15. Candidate Conflict Outcome
+Variables}\label{candidate-conflict-outcome-variables}
+
+Outcome konflik utama yang layak diprioritaskan adalah PODES
+\texttt{conflict\_any}, dengan type-specific conflict sebagai
+robustness. ACLED dapat digunakan untuk validation/robustness pada
+periode overlap setelah event filtering dan spatial matching.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Conflict outcome candidate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Year/wave
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source question status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unit of observation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recall period
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel feasibility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strength
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Limitation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recommendation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+conflict\_any & PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024 &
+yes - wording/value labels per wave \textbar{} harmonize conflict items
+to binary any conflict and type-specific dummies \textbar{} Req\ldots{}
+& village-year / event-year where applicable & Requires wave-specific
+recall-period audit. & Panel-comparable with harmonization & Strong
+candidate & medium: self-reporting, recall-window timing, and
+wording/type changes \textbar{} Requires manual verification; exact
+wording \ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+conflict\_intergroup & PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021,
+2024 & yes - wording/value labels per wave \textbar{} harmonize conflict
+items to binary any conflict and type-specific dummies \textbar{}
+Req\ldots{} & village-year / event-year where applicable & Requires
+wave-specific recall-period audit. & Panel-comparable with harmonization
+& Strong candidate & medium: self-reporting, recall-window timing, and
+wording/type changes \textbar{} Requires manual verification; exact
+wording \ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+conflict\_warga & PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024
+& yes - wording/value labels per wave \textbar{} harmonize conflict
+items to binary any conflict and type-specific dummies \textbar{}
+Req\ldots{} & village-year / event-year where applicable & Requires
+wave-specific recall-period audit. & Panel-comparable with harmonization
+& Strong candidate & medium: self-reporting, recall-window timing, and
+wording/type changes \textbar{} Requires manual verification; exact
+wording \ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+conflict\_desa & PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024
+& yes - wording/value labels per wave \textbar{} harmonize conflict
+items to binary any conflict and type-specific dummies \textbar{}
+Req\ldots{} & village-year / event-year where applicable & Requires
+wave-specific recall-period audit. & Panel-comparable with harmonization
+& Strong candidate & medium: self-reporting, recall-window timing, and
+wording/type changes \textbar{} Requires manual verification; exact
+wording \ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+conflict\_suku & PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024
+& yes - wording/value labels per wave \textbar{} harmonize conflict
+items to binary any conflict and type-specific dummies \textbar{}
+Req\ldots{} & village-year / event-year where applicable & Requires
+wave-specific recall-period audit. & Panel-comparable with harmonization
+& Strong candidate & medium: self-reporting, recall-window timing, and
+wording/type changes \textbar{} Requires manual verification; exact
+wording \ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+fight\_sec & PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024 &
+yes \textbar{} defer until question wording/value labels/geographic IDs
+are verified \textbar{} Requires manual verification; exact wor\ldots{}
+& village-year / event-year where applicable & Requires wave-specific
+recall-period audit. & Requires manual verification & Limited candidate
+& high if used before manual verification \textbar{} Requires manual
+verification; exact wording was not extracted in Stage 4.
+\textbar\ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+fight\_state & PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024 &
+yes \textbar{} defer until question wording/value labels/geographic IDs
+are verified \textbar{} Requires manual verification; exact wor\ldots{}
+& village-year / event-year where applicable & Requires wave-specific
+recall-period audit. & Requires manual verification & Limited candidate
+& high if used before manual verification \textbar{} Requires manual
+verification; exact wording was not extracted in Stage 4.
+\textbar\ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+conflict\_acled & ACLED & 2015-2024; usable with PODES overlap 2018,
+2021, 2024 & yes \textbar{} defer until question wording/value
+labels/geographic IDs are verified \textbar{} Requires manual
+verification; exact wor\ldots{} & village-year / event-year where
+applicable & Requires wave-specific recall-period audit. & Requires
+manual verification & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & Confirm source
+documentation and geographic linkage. \\
+baseline\_conflict\_history & PODES/ACLED & 2003, 2005, 2008, 2011,
+2014, 2018, 2021, 2024 & yes \textbar{} use only if measured
+pre-treatment/baseline \textbar{} Requires manual verification; exact
+wording was not extracted in \ldots{} & village-year / event-year where
+applicable & Requires wave-specific recall-period audit. & Requires
+manual verification & Limited candidate & high until source verified
+\textbar{} Requires manual verification; exact wording was not extracted
+in Stage 4. \textbar{} Requires man\ldots{} & Extract exact question
+wording, recall period, answer codes, and raw names for all PODES
+waves. \\
+conflict\_any & PODES & 2003 s.d. 2024 & yes - wording/value labels per
+wave \textbar{} harmonize conflict items to binary any conflict and
+type-specific dummies \textbar{} Req\ldots{} & village-year / event-year
+where applicable & Requires wave-specific recall-period audit. &
+Panel-comparable with harmonization & Strong candidate & medium:
+self-reporting, recall-window timing, and wording/type changes
+\textbar{} Requires manual verification; exact wording \ldots{} &
+Extract exact question wording, recall period, answer codes, and raw
+names for all PODES waves. \\
+conflict\_intergroup & PODES & 2003 s.d. 2024 & yes - wording/value
+labels per wave \textbar{} harmonize conflict items to binary any
+conflict and type-specific dummies \textbar{} Req\ldots{} & village-year
+/ event-year where applicable & Requires wave-specific recall-period
+audit. & Panel-comparable with harmonization & Strong candidate &
+medium: self-reporting, recall-window timing, and wording/type changes
+\textbar{} Requires manual verification; exact wording \ldots{} &
+Extract exact question wording, recall period, answer codes, and raw
+names for all PODES waves. \\
+conflict\_suku & PODES & 2003 s.d. 2024 & yes - wording/value labels per
+wave \textbar{} harmonize conflict items to binary any conflict and
+type-specific dummies \textbar{} Req\ldots{} & village-year / event-year
+where applicable & Requires wave-specific recall-period audit. &
+Panel-comparable with harmonization & Strong candidate & medium:
+self-reporting, recall-window timing, and wording/type changes
+\textbar{} Requires manual verification; exact wording \ldots{} &
+Extract exact question wording, recall period, answer codes, and raw
+names for all PODES waves. \\
+conflict\_warga & PODES & 2003 s.d. 2024 & yes - wording/value labels
+per wave \textbar{} harmonize conflict items to binary any conflict and
+type-specific dummies \textbar{} Req\ldots{} & village-year / event-year
+where applicable & Requires wave-specific recall-period audit. &
+Panel-comparable with harmonization & Strong candidate & medium:
+self-reporting, recall-window timing, and wording/type changes
+\textbar{} Requires manual verification; exact wording \ldots{} &
+Extract exact question wording, recall period, answer codes, and raw
+names for all PODES waves. \\
+sc\_negative\_cohesion & PODES & 2003 s.d. 2024 & yes \textbar{} defer
+until question wording/value labels/geographic IDs are verified
+\textbar{} Requires manual verification; exact wor\ldots{} &
+village-year / event-year where applicable & Requires wave-specific
+recall-period audit. & Requires manual verification & Limited candidate
+& high if used before manual verification \textbar{} Requires manual
+verification; exact wording was not extracted in Stage 4.
+\textbar\ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+conflict\_desa & PODES & 2008 s.d. 2024 & yes - wording/value labels per
+wave \textbar{} harmonize conflict items to binary any conflict and
+type-specific dummies \textbar{} Req\ldots{} & village-year / event-year
+where applicable & Requires wave-specific recall-period audit. &
+Panel-comparable with harmonization & Strong candidate & medium:
+self-reporting, recall-window timing, and wording/type changes
+\textbar{} Requires manual verification; exact wording \ldots{} &
+Extract exact question wording, recall period, answer codes, and raw
+names for all PODES waves. \\
+sc\_conflict\_resolution & PODES & 2005, 2008, 2021, 2024 & yes
+\textbar{} defer until question wording/value labels/geographic IDs are
+verified \textbar{} Requires manual verification; exact wor\ldots{} &
+village-year / event-year where applicable & Requires wave-specific
+recall-period audit. & Requires manual verification & Limited candidate
+& high if used before manual verification \textbar{} Requires manual
+verification; exact wording was not extracted in Stage 4.
+\textbar\ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+auto\_any\_raw\_r1202a & PODES & 2005 s.d. 2021 & yes \textbar{} defer
+until question wording/value labels/geographic IDs are verified
+\textbar{} Requires manual verification; exact wor\ldots{} &
+village-year / event-year where applicable & Requires wave-specific
+recall-period audit. & Requires manual verification & Limited candidate
+& high if used before manual verification \textbar{} Requires manual
+verification; exact wording was not extracted in Stage 4.
+\textbar\ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+auto\_any\_raw\_r1201a & PODES & 2008 s.d. 2021 & yes \textbar{} defer
+until question wording/value labels/geographic IDs are verified
+\textbar{} Requires manual verification; exact wor\ldots{} &
+village-year / event-year where applicable & Requires wave-specific
+recall-period audit. & Requires manual verification & Limited candidate
+& high if used before manual verification \textbar{} Requires manual
+verification; exact wording was not extracted in Stage 4.
+\textbar\ldots{} & Extract exact question wording, recall period, answer
+codes, and raw names for all PODES waves. \\
+auto\_count\_kejadian\_perkelahian\_massal\_antar\_kelompok\_masyarakat
+& PODES & 2021 s.d. 2024 & yes \textbar{} defer until question
+wording/value labels/geographic IDs are verified \textbar{} Requires
+manual verification; exact wor\ldots{} & village-year / event-year where
+applicable & Requires wave-specific recall-period audit. & Requires
+manual verification & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & Extract exact question
+wording, recall period, answer codes, and raw names for all PODES
+waves. \\
+auto\_count\_kejadian\_perkelahian\_massal\_antar\_suku & PODES & 2021
+s.d. 2024 & yes \textbar{} defer until question wording/value
+labels/geographic IDs are verified \textbar{} Requires manual
+verification; exact wor\ldots{} & village-year / event-year where
+applicable & Requires wave-specific recall-period audit. & Requires
+manual verification & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & Extract exact question
+wording, recall period, answer codes, and raw names for all PODES
+waves. \\
+auto\_count\_kejadian\_perkelahian\_massal\_kelompok\_masyarakat\_dengan\_apara
+& PODES & 2021 s.d. 2024 & yes \textbar{} defer until question
+wording/value labels/geographic IDs are verified \textbar{} Requires
+manual verification; exact wor\ldots{} & village-year / event-year where
+applicable & Requires wave-specific recall-period audit. & Requires
+manual verification & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & Extract exact question
+wording, recall period, answer codes, and raw names for all PODES
+waves. \\
+auto\_count\_kejadian\_perkelahian\_massal\_lainnya & PODES & 2021 s.d.
+2024 & yes \textbar{} defer until question wording/value
+labels/geographic IDs are verified \textbar{} Requires manual
+verification; exact wor\ldots{} & village-year / event-year where
+applicable & Requires wave-specific recall-period audit. & Requires
+manual verification & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & Extract exact question
+wording, recall period, answer codes, and raw names for all PODES
+waves. \\
+auto\_count\_korban\_lukaluka\_akibat\_perkelahian\_massal\_antar\_kelompok\_mas
+& PODES & 2021 s.d. 2024 & yes \textbar{} defer until question
+wording/value labels/geographic IDs are verified \textbar{} Requires
+manual verification; exact wor\ldots{} & village-year / event-year where
+applicable & Requires wave-specific recall-period audit. & Requires
+manual verification & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & Extract exact question
+wording, recall period, answer codes, and raw names for all PODES
+waves. \\
+auto\_count\_korban\_lukaluka\_akibat\_perkelahian\_massal\_antar\_suku
+& PODES & 2021 s.d. 2024 & yes \textbar{} defer until question
+wording/value labels/geographic IDs are verified \textbar{} Requires
+manual verification; exact wor\ldots{} & village-year / event-year where
+applicable & Requires wave-specific recall-period audit. & Requires
+manual verification & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & Extract exact question
+wording, recall period, answer codes, and raw names for all PODES
+waves. \\
+auto\_count\_korban\_lukaluka\_akibat\_perkelahian\_massal\_kelompok\_masyaraka
+& PODES & 2021 s.d. 2024 & yes \textbar{} defer until question
+wording/value labels/geographic IDs are verified \textbar{} Requires
+manual verification; exact wor\ldots{} & village-year / event-year where
+applicable & Requires wave-specific recall-period audit. & Requires
+manual verification & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & Extract exact question
+wording, recall period, answer codes, and raw names for all PODES
+waves. \\
+\end{longtable}
+}
+
+\section{16. Candidate Earthquake Exposure
+Variables}\label{candidate-earthquake-exposure-variables}
+
+Exposure utama yang layak dipertimbangkan adalah \texttt{mmi\_mean},
+\texttt{D\_mmi6}, dan lagged exposure seperti \texttt{L\_D\_mmi6} atau
+\texttt{L1\_mmi\_mean}. Robustness dapat menggunakan \texttt{D\_mmi5},
+\texttt{D\_mmi7}, \texttt{pga\_mean}, \texttt{pga\_mmi\_wald}, dan
+\texttt{D\_pga\_mmi6}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Exposure candidate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Spatial data source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time dimension
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Geographic linkage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Required processing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strength
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Limitation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recommendation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+mmi\_mean & spatial earthquake data & village-year exposure / hazard
+context & 2000-2024 annual exposure; mapped to PODES waves 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Audit CRS, village
+crosswalk, exposure window, and lag convention before estimation. & Good
+candidate with verification needed & medium: spatial overlay,
+calendar-year approximation, and boundary-crosswalk error \textbar{}
+Requires manual verification; ex\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+D\_mmi6 & spatial earthquake data & village-year exposure / hazard
+context & 2000-2024 annual exposure; mapped to PODES waves 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Audit CRS, village
+crosswalk, exposure window, and lag convention before estimation. & Good
+candidate with verification needed & medium: spatial overlay,
+calendar-year approximation, and boundary-crosswalk error \textbar{}
+Requires manual verification; ex\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+D\_mmi5 & spatial earthquake data & village-year exposure / hazard
+context & 2000-2024 annual exposure; mapped to PODES waves 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Audit CRS, village
+crosswalk, exposure window, and lag convention before estimation. & Good
+candidate with verification needed & medium: spatial overlay,
+calendar-year approximation, and boundary-crosswalk error \textbar{}
+Requires manual verification; ex\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+D\_mmi7 & spatial earthquake data & village-year exposure / hazard
+context & 2000-2024 annual exposure; mapped to PODES waves 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Audit CRS, village
+crosswalk, exposure window, and lag convention before estimation. & Good
+candidate with verification needed & medium: spatial overlay,
+calendar-year approximation, and boundary-crosswalk error \textbar{}
+Requires manual verification; ex\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+L1\_mmi\_mean & spatial earthquake data & village-year exposure / hazard
+context & 2000-2024 annual exposure; mapped to PODES waves 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Audit CRS, village
+crosswalk, exposure window, and lag convention before estimation. & Good
+candidate with verification needed & medium: spatial overlay,
+calendar-year approximation, and boundary-crosswalk error \textbar{}
+Requires manual verification; ex\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+L2\_mmi\_mean & spatial earthquake data & village-year exposure / hazard
+context & 2000-2024 annual exposure; mapped to PODES waves 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Audit CRS, village
+crosswalk, exposure window, and lag convention before estimation. & Good
+candidate with verification needed & medium: spatial overlay,
+calendar-year approximation, and boundary-crosswalk error \textbar{}
+Requires manual verification; ex\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+L3\_mmi\_mean & spatial earthquake data & village-year exposure / hazard
+context & 2000-2024 annual exposure; mapped to PODES waves 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Audit CRS, village
+crosswalk, exposure window, and lag convention before estimation. & Good
+candidate with verification needed & medium: spatial overlay,
+calendar-year approximation, and boundary-crosswalk error \textbar{}
+Requires manual verification; ex\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+L\_D\_mmi6 & spatial earthquake data & village-year exposure / hazard
+context & 2000-2024 annual exposure; mapped to PODES waves 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Audit CRS, village
+crosswalk, exposure window, and lag convention before estimation. & Good
+candidate with verification needed & medium: spatial overlay,
+calendar-year approximation, and boundary-crosswalk error \textbar{}
+Requires manual verification; ex\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+D\_exposure\_interval & spatial earthquake data & village-year exposure
+/ hazard context & 2000-2024 annual exposure; mapped to PODES waves
+2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Audit CRS,
+village crosswalk, exposure window, and lag convention before
+estimation. & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+n\_exposed\_years & spatial earthquake data & village-year exposure /
+hazard context & 2000-2024 annual exposure; mapped to PODES waves 2003,
+2005, 2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Audit CRS,
+village crosswalk, exposure window, and lag convention before
+estimation. & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+pga\_mean & spatial earthquake data & village-year exposure / hazard
+context & 2000-2024 annual exposure; mapped to PODES waves 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Audit CRS, village
+crosswalk, exposure window, and lag convention before estimation. & Good
+candidate with verification needed & medium: spatial overlay,
+calendar-year approximation, and boundary-crosswalk error \textbar{}
+Requires manual verification; ex\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+pga\_mmi\_wald & spatial earthquake data & village-year exposure /
+hazard context & 2000-2024 annual exposure; mapped to PODES waves 2003,
+2005, 2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Audit CRS,
+village crosswalk, exposure window, and lag convention before
+estimation. & Good candidate with verification needed & medium: spatial
+overlay, calendar-year approximation, and boundary-crosswalk error
+\textbar{} Requires manual verification; ex\ldots{} & Core
+treatment/exposure family for Paper 1. \\
+D\_pga\_mmi6 & spatial earthquake data & village-year exposure / hazard
+context & 2000-2024 annual exposure; mapped to PODES waves 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Audit CRS, village
+crosswalk, exposure window, and lag convention before estimation. & Good
+candidate with verification needed & medium: spatial overlay,
+calendar-year approximation, and boundary-crosswalk error \textbar{}
+Requires manual verification; ex\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+in\_sample & KRB & village-year exposure / hazard context & 2000-2024
+annual exposure; mapped to PODES waves 2003, 2005, 2008, 2011, 2014,
+2018, 2021, 2024 & Village-code crosswalk required; pemekaran/boundary
+changes must be handled. & Confirm source documentation and geographic
+linkage. & Good candidate with verification needed & medium: CRS/class
+coding and boundary mismatch \textbar{} Requires manual verification;
+exact wording was not extracted in Sta\ldots{} & Core treatment/exposure
+family for Paper 1. \\
+baseline\_poverty & SUSENAS/PODES & village-year exposure / hazard
+context & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024 & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. & Verify
+component items by wave, value labels, and whether variable is
+pre/post-treatment. & Limited candidate & high until raw data/survey
+design verified \textbar{} Requires manual verification; exact wording
+was not extracted in Stage 4\ldots{} & \\
+krb\_risk\_zone & KRB & village-year exposure / hazard context & 2003,
+2005, 2008, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Confirm source
+documentation and geographic linkage. & Good candidate with verification
+needed & medium: CRS/class coding and boundary mismatch \textbar{}
+Requires manual verification; exact wording was not extracted in
+Sta\ldots{} & \\
+high\_mmi\_exposure\_history & spatial earthquake data & village-year
+exposure / hazard context & 2003, 2005, 2008, 2011, 2014, 2018, 2021,
+2024 & Village-code crosswalk required; pemekaran/boundary changes must
+be handled. & Audit CRS, village crosswalk, exposure window, and lag
+convention before estimation. & Limited candidate & high until source
+verified \textbar{} Requires manual verification; exact wording was not
+extracted in Stage 4. \textbar{} Requires man\ldots{} & \\
+auto\_categorical\_raw\_r301 & PODES & village-year exposure / hazard
+context & 2005 s.d. 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Verify component items by
+wave, value labels, and whether variable is pre/post-treatment. &
+Limited candidate & high if used before manual verification \textbar{}
+Requires manual verification; exact wording was not extracted in Stage
+4. \textbar\ldots{} & \\
+auto\_categorical\_raw\_r502b & PODES & village-year exposure / hazard
+context & 2005 s.d. 2024 & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Verify component items by
+wave, value labels, and whether variable is pre/post-treatment. &
+Limited candidate & high if used before manual verification \textbar{}
+Requires manual verification; exact wording was not extracted in Stage
+4. \textbar\ldots{} & \\
+auto\_categorical\_raw\_r1203a & PODES & village-year exposure / hazard
+context & 2005, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Verify component
+items by wave, value labels, and whether variable is pre/post-treatment.
+& Limited candidate & high if used before manual verification \textbar{}
+Requires manual verification; exact wording was not extracted in Stage
+4. \textbar\ldots{} & \\
+auto\_categorical\_raw\_r403a & PODES & village-year exposure / hazard
+context & 2005, 2011, 2014, 2018, 2021, 2024 & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Verify component
+items by wave, value labels, and whether variable is pre/post-treatment.
+& Limited candidate & high if used before manual verification \textbar{}
+Requires manual verification; exact wording was not extracted in Stage
+4. \textbar\ldots{} & \\
+auto\_categorical\_status\_pemerintahan\_desa & PODES & village-year
+exposure / hazard context & 2003 s.d. 2005 & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Verify component
+items by wave, value labels, and whether variable is pre/post-treatment.
+& Limited candidate & high if used before manual verification \textbar{}
+Requires manual verification; exact wording was not extracted in Stage
+4. \textbar\ldots{} & \\
+auto\_categorical\_jenis\_kelamin\_kepala\_desalurah & PODES &
+village-year exposure / hazard context & 2005, 2024 & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. & Verify
+component items by wave, value labels, and whether variable is
+pre/post-treatment. & Limited candidate & high if used before manual
+verification \textbar{} Requires manual verification; exact wording was
+not extracted in Stage 4. \textbar\ldots{} & \\
+auto\_categorical\_jenis\_kelamin\_sekretaris\_desasekretaris\_kelurahan
+& PODES & village-year exposure / hazard context & 2005, 2024 &
+Village-code crosswalk required; pemekaran/boundary changes must be
+handled. & Verify component items by wave, value labels, and whether
+variable is pre/post-treatment. & Limited candidate & high if used
+before manual verification \textbar{} Requires manual verification;
+exact wording was not extracted in Stage 4. \textbar\ldots{} & \\
+auto\_categorical\_air\_sungai\_tercemar\_limbah\_sumber\_limbah\_berasal\_dari\_lainny
+& PODES & village-year exposure / hazard context & 2021 s.d. 2024 &
+Village-code crosswalk required; pemekaran/boundary changes must be
+handled. & Verify component items by wave, value labels, and whether
+variable is pre/post-treatment. & Limited candidate & high if used
+before manual verification \textbar{} Requires manual verification;
+exact wording was not extracted in Stage 4. \textbar\ldots{} & \\
+\end{longtable}
+}
+
+\section{17. Candidate Mechanism
+Variables}\label{candidate-mechanism-variables}
+
+Mechanism variables perlu diposisikan sebagai mechanism outcomes. Untuk
+tahap awal, PODES mechanisms paling feasible karena berada pada unit
+desa dan lebih dekat dengan outcome konflik. SUSENAS lebih cocok untuk
+welfare/opportunity-cost mechanisms setelah raw data diverifikasi. IFLS
+dapat dipakai sebagai supplementary evidence jika linkage memungkinkan.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Mechanism pathway
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Candidate variables
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Year/wave
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel/repeated cross-section feasibility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recommendation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Number of candidate rows
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+aid and reconstruction / state response & aid\_access\_baseline;
+auto\_count\_pemberi\_bantuan\_yang\_paling\_banyak\_berperan;
+auto\_count\_keluarga\_yang\_menerima\_blt\_ti\ldots{} & SUSENAS/PODES;
+PODES; SUSENAS; IFLS & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024;
+2008 s.d. 2011; 2021 s.d. 2024; 2011; 2008; 2014; 2021, 2023; 2018;
+2\ldots{} & Requires manual verification; Not comparable; Partially
+comparable & Verify component items by wave, value labels, and whether
+variable is pre/post-treatment.; Locate raw microdata with \ldots{} &
+179 \\
+conflict outcome, not mechanism & sc\_collective\_security;
+sc\_conflict\_resolution; sc\_negative\_cohesion; conflict\_any;
+conflict\_desa; conflict\_intergrou\ldots{} & PODES & 2003, 2005, 2008,
+2021, 2024; 2005, 2008, 2021, 2024; 2003, 2005, 2008, 2011, 2014, 2018,
+2021, 2024; 2008, 2011, 201\ldots{} & Requires manual verification;
+Panel-comparable with harmonization; Not comparable & Verify component
+items by wave, value labels, and whether variable is pre/post-treatment.
+& 144 \\
+demographic pressure/context & urban\_rural\_status;
+population\_density; mech\_ln\_pop; mech\_contact\_opportunity; pop;
+auto\_count\_keluarga\_pengguna\_list\ldots{} & PODES/SUSENAS/BPS map;
+PODES/BPS map; PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024;
+2003, 2005, 2008, 2011; 2005, 2008, 2011; 2005, 2008, 2011, 2014,
+201\ldots{} & Requires manual verification; Panel-comparable with
+harmonization & Verify component items by wave, value labels, and
+whether variable is pre/post-treatment. & 193 \\
+earthquake exposure/context & sc\_candidate\_2005\_r1301ck4;
+sc\_candidate\_2005\_r1301dk4; sc\_candidate\_2008\_r51409\_3;
+sc\_candidate\_2008\_r515b9; sc\_cand\ldots{} & PODES & 2005; 2008;
+2003; 2011 & Not comparable & Verify component items by wave, value
+labels, and whether variable is pre/post-treatment. & 20 \\
+economic welfare / opportunity cost & sc\_economic\_assoc;
+susenas\_b2r5; susenas\_b5dr23a1; susenas\_b5dr24; susenas\_b5dr25;
+susenas\_b5dr27; susenas\_b5dr29b; s\ldots{} & PODES; SUSENAS; IFLS &
+2003, 2005, 2008, 2011, 2021, 2024; 2014; 2005; 2008; 2003; 2018; 2021,
+2023; 2023; 2021; 2018, 2021, 2023; 2018, 202\ldots{} & Requires manual
+verification; Partially comparable & Verify component items by wave,
+value labels, and whether variable is pre/post-treatment.; Locate raw
+microdata with \ldots{} & 319 \\
+general mechanism/context - needs manual Theory of Change assignment &
+mech\_opp\_overall; stress\_mech\_opp\_connectivity;
+stress\_mech\_opp\_overall; susenas\_generation\_status & PODES; SUSENAS
+& 2003, 2005, 2008, 2011; 2003, 2005, 2008, 2011, 2014, 2018, 2021,
+2024; 2005, 2008, 2011; 2005, 2008, 2011, 2014, 201\ldots{} &
+Panel-comparable with harmonization; Partially comparable & Verify
+component items by wave, value labels, and whether variable is
+pre/post-treatment.; Locate raw microdata with \ldots{} & 7 \\
+infrastructure and basic services & sc\_religious\_infra; internet;
+any\_hh\_elec; rd\_asph; rd\_pass; share\_hh\_elec; raw\_r502a;
+raw\_r502b & PODES & 2003 s.d. 2008; 2003, 2005, 2008; 2003, 2005, 2008,
+2011, 2014, 2018, 2021, 2024; 2005, 2008, 2011, 2014, 2018,
+2021,\ldots{} & Requires manual verification; Panel-comparable with
+harmonization; Not comparable & Verify component items by wave, value
+labels, and whether variable is pre/post-treatment. & 15 \\
+public service disruption/access & baseline\_infrastructure\_index;
+remoteness\_accessibility; education\_baseline;
+female\_headed\_household\_share; mech\_ln\_h\ldots{} & PODES;
+PODES/spatial data; SUSENAS/PODES; SUSENAS/IFLS; SUSENAS & 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024; 2003, 2005, 2008, 2011; 2003, 2005,
+2008, 2011, 2014, 2018, 2021; 200\ldots{} & Requires manual
+verification; Panel-comparable with harmonization; Partially comparable;
+Not comparable & Verify component items by wave, value labels, and
+whether variable is pre/post-treatment.; Locate raw microdata with
+\ldots{} & 703 \\
+social capital / cohesion & baseline\_social\_capital\_index;
+mech\_dist\_district\_cap; stress\_mech\_opp\_human\_capital;
+sc\_civic\_assoc; sc\_gotong\_royon\ldots{} & PODES/IFLS; PODES; IFLS &
+2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024; 2003, 2005, 2008, 2011;
+2005, 2008, 2011, 2014, 2018, 2021, 2024; 200\ldots{} & Requires manual
+verification; Panel-comparable with harmonization; Not comparable &
+Verify component items by wave, value labels, and whether variable is
+pre/post-treatment.; Locate IFLS raw files, pan\ldots{} & 440 \\
+state capacity and security presence & baseline\_state\_capacity\_index;
+mech\_has\_police; mech\_state\_capacity; mech\_social\_order\_proxy;
+police; sc\_index\_broad;\ldots{} & PODES & 2003, 2005, 2008, 2011,
+2014, 2018, 2021, 2024; 2005, 2008, 2011, 2014, 2018, 2021, 2024; 2003
+s.d. 2024; 2003, 2005,\ldots{} & Requires manual verification;
+Panel-comparable with harmonization; Not comparable & Verify component
+items by wave, value labels, and whether variable is pre/post-treatment.
+& 59 \\
+\end{longtable}
+}
+
+\section{18. Candidate Heterogeneity
+Variables}\label{candidate-heterogeneity-variables}
+
+Heterogeneity variables harus baseline atau pre-treatment jika digunakan
+sebagai moderator. Dimensi paling relevan adalah poverty/welfare,
+baseline conflict, state capacity, social cohesion, aid access,
+urban-rural, population density, infrastructure quality, public service
+access, housing vulnerability, livelihood structure, earthquake
+intensity, dan remoteness.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Heterogeneity dimension
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Candidate variables
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Year/wave
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel/repeated cross-section feasibility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Limitation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Number of candidate rows
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+baseline conflict history & conflict\_any; conflict\_intergroup;
+conflict\_warga; conflict\_desa; conflict\_suku; fight\_sec;
+fight\_state; conflict\_acled & PODES; ACLED; PODES/ACLED & 2003, 2005,
+2008, 2011, 2014, 2018, 2021, 2024; 2015-2024; usable with PODES overlap
+2018, 2021, 2024; 2003 s.d. 2024\ldots{} & Panel-comparable with
+harmonization; Requires manual verification; Not comparable & medium:
+self-reporting, recall-window timing, and wording/type changes
+\textbar{} Requires manual verification; exact wording \ldots{} & 44 \\
+baseline infrastructure/service access &
+baseline\_infrastructure\_index; female\_headed\_household\_share;
+mech\_ln\_hh; mech\_hh\_size; mech\_puskesmas\_pc10k; mech\_pr\ldots{} &
+PODES; SUSENAS/IFLS; SUSENAS & 2003, 2005, 2008, 2011, 2014, 2018, 2021,
+2024; 2003, 2005, 2008, 2011; 2003, 2005, 2008, 2011, 2014, 2018, 2021;
+200\ldots{} & Requires manual verification; Panel-comparable with
+harmonization; Partially comparable & high until source verified
+\textbar{} Requires manual verification; exact wording was not extracted
+in Stage 4. \textbar{} Requires man\ldots{} & 566 \\
+baseline poverty/welfare & baseline\_poverty; susenas\_b41k10;
+susenas\_b41k5; susenas\_b41k6; susenas\_b41k7; susenas\_b41k8;
+susenas\_b41k9; susenas\_\ldots{} & SUSENAS/PODES; SUSENAS; IFLS & 2003,
+2005, 2008, 2011, 2014, 2018, 2021, 2024; 2018; 2023; 2021; 2005; 2014;
+2008; 2003; 2018, 2021, 2023; 2018, 202\ldots{} & Requires manual
+verification; Partially comparable & high until raw data/survey design
+verified \textbar{} Requires manual verification; exact wording was not
+extracted in Stage 4\ldots{} & 270 \\
+baseline social cohesion & baseline\_social\_capital\_index;
+remoteness\_accessibility; aid\_access\_baseline; education\_baseline;
+mech\_dist\_district\_\ldots{} & PODES/IFLS; PODES/spatial data;
+SUSENAS/PODES; PODES; SUSENAS; IFLS & 2003, 2005, 2008, 2011, 2014,
+2018, 2021, 2024; 2003, 2005, 2008, 2011; 2005, 2008, 2011, 2014, 2018,
+2021, 2024; 200\ldots{} & Requires manual verification; Panel-comparable
+with harmonization; Partially comparable; Not comparable & unknown
+\textbar{} Requires manual verification; exact wording was not extracted
+in Stage 4. \textbar{} Requires manual verification; v\ldots{} & 965 \\
+baseline state capacity & baseline\_state\_capacity\_index;
+mech\_has\_police; mech\_state\_capacity; police; sc\_local\_governance
+& PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024; 2005, 2008,
+2011, 2014, 2018, 2021, 2024; 2003 s.d. 2024; 2003, 2005,\ldots{} &
+Requires manual verification; Panel-comparable with harmonization & high
+until source verified \textbar{} Requires manual verification; exact
+wording was not extracted in Stage 4. \textbar{} Requires man\ldots{} &
+7 \\
+earthquake hazard/intensity & mmi\_mean; D\_mmi6; D\_mmi5; D\_mmi7;
+L1\_mmi\_mean; L2\_mmi\_mean; L3\_mmi\_mean; L\_D\_mmi6 & spatial
+earthquake data; KRB; PODES & 2000-2024 annual exposure; mapped to PODES
+waves 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024; 2003, 2005, 2008,
+20\ldots{} & Panel-comparable with harmonization; Requires manual
+verification & medium: spatial overlay, calendar-year approximation, and
+boundary-crosswalk error \textbar{} Requires manual verification;
+ex\ldots{} & 30 \\
+settlement structure & urban\_rural\_status; population\_density;
+mech\_ln\_pop; pop; sc\_economic\_assoc & PODES/SUSENAS/BPS map;
+PODES/BPS map; PODES & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024;
+2003, 2005, 2008, 2011; 2005, 2008, 2011; 2003 s.d. 2024; 2003,
+2005,\ldots{} & Requires manual verification; Panel-comparable with
+harmonization & high until raw data/survey design verified \textbar{}
+Requires manual verification; exact wording was not extracted in Stage
+4\ldots{} & 6 \\
+\end{longtable}
+}
+
+\section{19. Candidate Controls and Contextual
+Variables}\label{candidate-controls-and-contextual-variables}
+
+Controls yang paling aman adalah variabel pre-treatment atau slow-moving
+context: demografi, geografi, baseline welfare, baseline infrastructure,
+baseline public service access, urban/rural, fixed effects, dan survey
+design variables. Post-treatment variables seperti aid, migration,
+employment, consumption, social cohesion, dan security response tidak
+boleh dijadikan control dalam total-effect specification tanpa alasan
+desain yang eksplisit.
+
+\section{20. Panel and Repeated Cross-Section
+Feasibility}\label{panel-and-repeated-cross-section-feasibility}
+
+PODES + spatial earthquake data berpotensi menjadi village/district
+spatial panel atau repeated village cross-section. SUSENAS lebih cocok
+untuk repeated cross-section atau pseudo-panel/cohort-region-year. IFLS
+berpotensi sebagai individual/household panel jika coverage dan geocode
+sesuai. Spatial data sendiri dapat menjadi exposure panel setelah linked
+ke harmonized geography.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel feasibility status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitability classification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Count
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SUSENAS & Partially comparable & Good candidate with verification needed
+& 1072 \\
+PODES & Not comparable & Not recommended for now & 688 \\
+PODES & Requires manual verification & Limited candidate & 260 \\
+PODES & Panel-comparable with harmonization & Strong candidate & 89 \\
+spatial earthquake data & Panel-comparable with harmonization & Good
+candidate with verification needed & 11 \\
+IFLS & Requires manual verification & Limited candidate & 6 \\
+SUSENAS/PODES & Requires manual verification & Limited candidate & 4 \\
+spatial earthquake data & Requires manual verification & Limited
+candidate & 3 \\
+KRB & Panel-comparable with harmonization & Good candidate with
+verification needed & 2 \\
+PODES/BPS map & Requires manual verification & Limited candidate & 2 \\
+ACLED & Requires manual verification & Limited candidate & 1 \\
+PODES/ACLED & Requires manual verification & Limited candidate & 1 \\
+PODES/IFLS & Requires manual verification & Limited candidate & 1 \\
+PODES/SUSENAS/BPS map & Requires manual verification & Limited candidate
+& 1 \\
+PODES/spatial data & Requires manual verification & Limited candidate &
+1 \\
+SUSENAS/IFLS & Requires manual verification & Limited candidate & 1 \\
+\end{longtable}
+}
+
+\section{21. Wording Change and Harmonization
+Issues}\label{wording-change-and-harmonization-issues}
+
+Wording change masih menjadi keterbatasan utama. Perubahan wording yang
+kecil mungkin dapat diharmonisasi jika konstruk substantif tetap sama.
+Perubahan yang mengubah construct, recall period, universe/responden,
+skip pattern, atau response categories harus diklasifikasikan sebagai
+partially comparable atau not comparable. Rule awal adalah menggunakan
+kategori paling kasar yang masih mempertahankan makna sama lintas tahun
+dan tidak mengubah skip/not applicable menjadi nol tanpa dukungan
+kuesioner.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Analysis variable name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Wording change summary
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Response category change summary
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recall period change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Universe/respondent change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Skip pattern change
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+mmi\_mean & spatial earthquake data & Requires manual verification;
+exact wording was not extracted in Stage 4. & Requires manual
+verification; value labels/categories not fully extracted. & Requires
+manual verification. & Requires manual verification. & Requires manual
+verification. \\
+D\_mmi6 & spatial earthquake data & Requires manual verification; exact
+wording was not extracted in Stage 4. & Requires manual verification;
+value labels/categories not fully extracted. & Requires manual
+verification. & Requires manual verification. & Requires manual
+verification. \\
+D\_mmi5 & spatial earthquake data & Requires manual verification; exact
+wording was not extracted in Stage 4. & Requires manual verification;
+value labels/categories not fully extracted. & Requires manual
+verification. & Requires manual verification. & Requires manual
+verification. \\
+D\_mmi7 & spatial earthquake data & Requires manual verification; exact
+wording was not extracted in Stage 4. & Requires manual verification;
+value labels/categories not fully extracted. & Requires manual
+verification. & Requires manual verification. & Requires manual
+verification. \\
+L1\_mmi\_mean & spatial earthquake data & Requires manual verification;
+exact wording was not extracted in Stage 4. & Requires manual
+verification; value labels/categories not fully extracted. & Requires
+manual verification. & Requires manual verification. & Requires manual
+verification. \\
+L2\_mmi\_mean & spatial earthquake data & Requires manual verification;
+exact wording was not extracted in Stage 4. & Requires manual
+verification; value labels/categories not fully extracted. & Requires
+manual verification. & Requires manual verification. & Requires manual
+verification. \\
+L3\_mmi\_mean & spatial earthquake data & Requires manual verification;
+exact wording was not extracted in Stage 4. & Requires manual
+verification; value labels/categories not fully extracted. & Requires
+manual verification. & Requires manual verification. & Requires manual
+verification. \\
+L\_D\_mmi6 & spatial earthquake data & Requires manual verification;
+exact wording was not extracted in Stage 4. & Requires manual
+verification; value labels/categories not fully extracted. & Requires
+manual verification. & Requires manual verification. & Requires manual
+verification. \\
+D\_exposure\_interval & spatial earthquake data & Requires manual
+verification; exact wording was not extracted in Stage 4. & Requires
+manual verification; value labels/categories not fully extracted. &
+Requires manual verification. & Requires manual verification. & Requires
+manual verification. \\
+n\_exposed\_years & spatial earthquake data & Requires manual
+verification; exact wording was not extracted in Stage 4. & Requires
+manual verification; value labels/categories not fully extracted. &
+Requires manual verification. & Requires manual verification. & Requires
+manual verification. \\
+pga\_mean & spatial earthquake data & Requires manual verification;
+exact wording was not extracted in Stage 4. & Requires manual
+verification; value labels/categories not fully extracted. & Requires
+manual verification. & Requires manual verification. & Requires manual
+verification. \\
+pga\_mmi\_wald & spatial earthquake data & Requires manual verification;
+exact wording was not extracted in Stage 4. & Requires manual
+verification; value labels/categories not fully extracted. & Requires
+manual verification. & Requires manual verification. & Requires manual
+verification. \\
+D\_pga\_mmi6 & spatial earthquake data & Requires manual verification;
+exact wording was not extracted in Stage 4. & Requires manual
+verification; value labels/categories not fully extracted. & Requires
+manual verification. & Requires manual verification. & Requires manual
+verification. \\
+in\_sample & KRB & Requires manual verification; exact wording was not
+extracted in Stage 4. & Requires manual verification; value
+labels/categories not fully extracted. & Requires manual verification. &
+Requires manual verification. & Requires manual verification. \\
+conflict\_any & PODES & Requires manual verification; exact wording was
+not extracted in Stage 4. & Requires manual verification; value
+labels/categories not fully extracted. & PODES conflict recall is
+approximately last 12 months per project notes; exact wave wording still
+needs manual audit. & Requires manual verification. & Requires manual
+verification. \\
+conflict\_intergroup & PODES & Requires manual verification; exact
+wording was not extracted in Stage 4. & Requires manual verification;
+value labels/categories not fully extracted. & PODES conflict recall is
+approximately last 12 months per project notes; exact wave wording still
+needs manual audit. & Requires manual verification. & Requires manual
+verification. \\
+conflict\_warga & PODES & Requires manual verification; exact wording
+was not extracted in Stage 4. & Requires manual verification; value
+labels/categories not fully extracted. & PODES conflict recall is
+approximately last 12 months per project notes; exact wave wording still
+needs manual audit. & Requires manual verification. & Requires manual
+verification. \\
+conflict\_desa & PODES & Requires manual verification; exact wording was
+not extracted in Stage 4. & Requires manual verification; value
+labels/categories not fully extracted. & PODES conflict recall is
+approximately last 12 months per project notes; exact wave wording still
+needs manual audit. & Requires manual verification. & Requires manual
+verification. \\
+conflict\_suku & PODES & Requires manual verification; exact wording was
+not extracted in Stage 4. & Requires manual verification; value
+labels/categories not fully extracted. & PODES conflict recall is
+approximately last 12 months per project notes; exact wave wording still
+needs manual audit. & Requires manual verification. & Requires manual
+verification. \\
+fight\_sec & PODES & Requires manual verification; exact wording was not
+extracted in Stage 4. & Requires manual verification; value
+labels/categories not fully extracted. & PODES conflict recall is
+approximately last 12 months per project notes; exact wave wording still
+needs manual audit. & Requires manual verification. & Requires manual
+verification. \\
+fight\_state & PODES & Requires manual verification; exact wording was
+not extracted in Stage 4. & Requires manual verification; value
+labels/categories not fully extracted. & PODES conflict recall is
+approximately last 12 months per project notes; exact wave wording still
+needs manual audit. & Requires manual verification. & Requires manual
+verification. \\
+conflict\_acled & ACLED & Requires manual verification; exact wording
+was not extracted in Stage 4. & Requires manual verification; value
+labels/categories not fully extracted. & PODES conflict recall is
+approximately last 12 months per project notes; exact wave wording still
+needs manual audit. & Requires manual verification. & Requires manual
+verification. \\
+baseline\_poverty & SUSENAS/PODES & Requires manual verification; exact
+wording was not extracted in Stage 4. & Requires manual verification;
+value labels/categories not fully extracted. & Requires manual
+verification. & Requires manual verification. & Requires manual
+verification. \\
+baseline\_infrastructure\_index & PODES & Requires manual verification;
+exact wording was not extracted in Stage 4. & Requires manual
+verification; value labels/categories not fully extracted. & Requires
+manual verification. & Requires manual verification. & Requires manual
+verification. \\
+baseline\_social\_capital\_index & PODES/IFLS & Requires manual
+verification; exact wording was not extracted in Stage 4. & Requires
+manual verification; value labels/categories not fully extracted. &
+Requires manual verification. & Requires manual verification. & Requires
+manual verification. \\
+\end{longtable}
+}
+
+\section{22. Geographic Linkage
+Feasibility}\label{geographic-linkage-feasibility}
+
+Semua desain inti membutuhkan kode wilayah dan crosswalk yang jelas.
+Linkage PODES-spatial earthquake data memerlukan harmonized village ID,
+peta desa, dan rule overlay. Linkage SUSENAS-spatial earthquake data
+memerlukan ID desa yang konsisten dan survey design. Linkage
+IFLS-spatial earthquake data memerlukan geocode/coordinates dan aturan
+exposure assignment. Risiko utama adalah pemekaran, perubahan batas
+administrasi, dan mismatch antar-level desa/kecamatan/kabupaten.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Analysis variable name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Geographic level
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Geographic boundary issue
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Panel feasibility status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recommended empirical use
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+mmi\_mean & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Main spatial panel variable \\
+D\_mmi6 & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Main spatial panel variable \\
+D\_mmi5 & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Robustness variable \\
+D\_mmi7 & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Robustness variable \\
+L1\_mmi\_mean & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Main spatial panel variable \\
+L2\_mmi\_mean & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Robustness variable \\
+L3\_mmi\_mean & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Robustness variable \\
+L\_D\_mmi6 & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Main spatial panel variable \\
+D\_exposure\_interval & spatial earthquake data & village/desa &
+Village-code crosswalk required; pemekaran/boundary changes must be
+handled. & Requires manual verification & Requires manual
+verification \\
+n\_exposed\_years & spatial earthquake data & village/desa &
+Village-code crosswalk required; pemekaran/boundary changes must be
+handled. & Requires manual verification & Requires manual
+verification \\
+pga\_mean & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Robustness variable \\
+pga\_mmi\_wald & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Robustness variable \\
+D\_pga\_mmi6 & spatial earthquake data & village/desa & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Panel-comparable with harmonization & Robustness variable \\
+in\_sample & KRB & village/desa & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Panel-comparable with
+harmonization & Fixed sample restriction/contextual variable \\
+conflict\_any & PODES & village/desa & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Panel-comparable with
+harmonization & Main panel variable \\
+conflict\_intergroup & PODES & village/desa & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Panel-comparable
+with harmonization & Robustness variable \\
+conflict\_warga & PODES & village/desa & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Panel-comparable
+with harmonization & Robustness variable \\
+conflict\_desa & PODES & village/desa & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Panel-comparable with
+harmonization & Robustness variable \\
+conflict\_suku & PODES & village/desa & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Panel-comparable with
+harmonization & Robustness variable \\
+fight\_sec & PODES & village/desa & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Requires manual
+verification & Requires manual verification \\
+fight\_state & PODES & village/desa & Village-code crosswalk required;
+pemekaran/boundary changes must be handled. & Requires manual
+verification & Requires manual verification \\
+conflict\_acled & ACLED & village/desa & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Requires manual
+verification & Requires manual verification \\
+baseline\_poverty & SUSENAS/PODES & village/desa; some SUSENAS variables
+may aggregate from household/individual & Village-code crosswalk
+required; pemekaran/boundary changes must be handled. & Requires manual
+verification & Requires manual verification \\
+baseline\_infrastructure\_index & PODES & village/desa; some SUSENAS
+variables may aggregate from household/individual & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Requires manual verification & Requires manual verification \\
+baseline\_social\_capital\_index & PODES/IFLS & village/desa; some
+SUSENAS variables may aggregate from household/individual & Village-code
+crosswalk required; pemekaran/boundary changes must be handled. &
+Requires manual verification & Requires manual verification \\
+\end{longtable}
+}
+
+\section{23. Dataset Suitability
+Matrix}\label{dataset-suitability-matrix}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0769}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Potential role in research
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitable for outcome?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitable for exposure?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitable for mechanism?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitable for heterogeneity?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitable for controls?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitable for panel/repeated cross-section?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Geographic linkage potential
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main strengths
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main limitations
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Readiness status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recommendation for promoter discussion
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PODES & Primary conflict outcome; village-level mechanisms/context;
+state capacity, services, infrastructure, social cohesion\ldots{} & Yes
+- strongest candidate for conflict outcome after wording/value-label
+audit. & No direct earthquake intensity; can host merged spatial
+exposure. & Yes - good candidate with verification needed. & Yes -
+baseline village characteristics if measured pre-treatment. & Yes,
+cautiously; avoid post-treatment bad controls. & Potential
+village/district panel after code-boundary crosswalk. & High, but
+pemekaran and base-geography harmonization are first-order issues. &
+Conflict/security items and village infrastructure/services across PODES
+waves. & Question wording, response categories, recall periods, and raw
+names change across waves. & Good candidate with verification needed. &
+Prioritize PODES as primary outcome source and first mechanism/context
+source. \\
+SUSENAS & Household welfare, consumption, employment, poverty, housing,
+basic services, education, health, assistance. & No for conflict outcome
+unless conflict modules are found; not primary conflict source. & No
+direct exposure; can be linked to spatial exposure via ID desa if
+verified. & Yes - promising for welfare/opportunity-cost mechanisms. &
+Yes - baseline welfare/demographic/service heterogeneity if geography
+and weights verified. & Yes for pre-treatment/contextual aggregates; use
+survey design correctly. & Repeated cross-section or pseudo-panel; not
+household panel. & Potentially high because user has ID desa, but raw
+microdata and survey design are not yet verified in Stage 2-5. & Rich
+household welfare and demographic measures. & Raw microdata with village
+ID, weights, PSU/strata, and comparable module/year coverage still need
+verification. & Good candidate with verification needed. & Use as
+mechanism/heterogeneity source after raw-data verification, not as
+initial conflict outcome source. \\
+IFLS & Supplementary household/individual panel mechanisms, health,
+work, migration, assets, social capital, validation. & Limited for main
+conflict outcome; potentially supplementary outcomes if modules/geocode
+verified. & No direct exposure; can be linked with coordinates/geocode
+if available. & Potentially yes, but currently exploratory. &
+Potentially yes; limited by coverage and attrition. & Supplementary only
+at this stage. & Household/individual panel if IDs, tracking, and
+geocode are available. & Potential through coordinates, but files must
+be located and access conditions verified. & Longitudinal
+household/individual data and richer social-capital style measures. &
+Coverage, attrition, geocode availability, and linkage to earthquake
+exposure are not yet verified. & Limited candidate. & Hold as
+supplementary mechanism/validation source, not core design at this
+stage. \\
+Spatial earthquake data & Primary earthquake exposure/treatment: MMI,
+PGA/PGV if available, distance, event timing, KRB risk. & No. & Yes -
+strongest exposure family. & No, except exposure intensity/context. &
+Yes for hazard/intensity categories and exposure history. & Contextual
+hazard variables only; avoid conditioning on post-treatment damage. &
+Spatial panel once linked to harmonized geography. & High if CRS,
+overlay rule, and village crosswalk are documented. & Physical exposure
+plausibly exogenous conditional on geography and timing. &
+CRS/projection, exposure-window timing, aggregation rule, and boundary
+mismatch must be audited. & Strong candidate after spatial
+metadata/crosswalk audit. & Use MMI as main exposure; PGA-implied
+MMI/PGA as robustness if available and documented. \\
+\end{longtable}
+}
+
+\section{24. Data Gaps and Missing
+Documents}\label{data-gaps-and-missing-documents}
+
+Data gap utama mencakup PODES conflict question text/value labels per
+wave, PODES social capital/gotong royong items, SUSENAS raw microdata
+with ID desa, SUSENAS weights/PSU/strata, IFLS geocode/panel
+identifiers, spatial CRS/overlay metadata, administrative boundary
+crosswalk, dan ACLED spatial validation.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Data/variable needed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Why needed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Current status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Missing component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Priority
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recommended action
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PODES conflict question text/value labels by wave & Needed to justify
+conflict outcome comparability. & Partially verified from
+metadata/layout only. & Exact question numbers, wording, response
+categories, recall period. & High & Manual extraction from
+questionnaires/layouts for 2003-2024. \\
+PODES social capital/gotong royong items & Needed for social-cohesion
+mechanism or moderator. & Promising but not fully verified. & Question
+wording, raw names, value labels, wave coverage. & High & Audit PODES
+questionnaires/layouts before using as mechanism. \\
+SUSENAS raw microdata with ID desa & Needed to aggregate
+welfare/mechanism variables and link exposure. & User reports ID desa
+exists; Stage 2 did not locate raw files. & Raw files, weights,
+PSU/strata, village ID format. & High & Locate files and run
+source-level inventory. \\
+SUSENAS module comparability by year & Needed for repeated cross-section
+or pseudo-panel mechanisms. & Layout candidates visible; raw coverage
+not verified. & Question wording, module changes, weights and geography.
+& High & Build SUSENAS-specific crosswalk after raw files are
+located. \\
+IFLS raw/geocode/panel identifiers & Needed for supplementary panel and
+social-capital mechanisms. & Not ready in Stage 4-5. & Raw files, panel
+IDs, coordinates/geocodes, wave questionnaires. & Medium & Use IFLS only
+after geocode access and coverage audit. \\
+Spatial CRS and overlay rule & Needed for credible exposure assignment.
+& Exposure files visible and partly verified. & CRS/projection metadata,
+overlay method, village base map crosswalk. & High & Document
+mean-then-max rule and match to PODES field dates. \\
+Administrative boundary crosswalk & Needed for all village-panel work. &
+Recognized as first-order issue. & BPS master file / 2011 base
+harmonization and pemekaran treatment. & High & Finalize base geography
+and many-to-one/one-to-many rules. \\
+ACLED spatial validation & Needed for robustness outcome after 2015. &
+Exploratory only. & Event filtering, actor coding, spatial join to desa,
+timing. & Medium & Use only as robustness once linkage is audited. \\
+\end{longtable}
+}
+
+\section{25. Recommended Data Strategy for Promoter
+Discussion}\label{recommended-data-strategy-for-promoter-discussion}
+
+Rekomendasi data disusun bertahap. Pertama, PODES berpotensi menjadi
+kandidat utama conflict outcome pada level desa/wilayah jika variabel
+konflik dan kode wilayah konsisten. Kedua, data spasial gempa menjadi
+kandidat utama treatment/exposure melalui MMI, PGA/PGA-implied MMI,
+distance, event timing, atau KRB/risk zone. Ketiga, SUSENAS menjadi
+kandidat utama mechanism dan heterogeneity pada household/individual
+welfare channels setelah raw data dan survey design diverifikasi.
+Keempat, IFLS menjadi supplementary source untuk mechanism,
+household/individual panel, validation, atau social capital/migration
+analysis jika coverage dan linkage memungkinkan.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Strategy area
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recommended position
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dataset priority
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Condition before use
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Priority
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Core outcome & Prioritize PODES conflict\_any and type-specific conflict
+as robustness. & PODES & Requires wording/value-label and code crosswalk
+audit. & High \\
+Core exposure & Use MMI continuous and MMI \textgreater= VI as main
+exposure candidates. & Spatial earthquake data & Requires CRS, overlay,
+exposure-window, and lag audit. & High \\
+Exposure robustness & Use PGA/PGA-implied MMI and alternative MMI
+thresholds. & Spatial earthquake data & Requires conversion rule and
+metadata audit. & Medium \\
+First mechanism layer & Use PODES public service, infrastructure, state
+capacity, and local security proxies. & PODES & Requires component-level
+verification by wave. & High \\
+Second mechanism layer & Use SUSENAS welfare, consumption, employment,
+housing, assistance, and demography. & SUSENAS & Requires raw microdata
+with ID desa, weights, PSU/strata. & High \\
+Supplementary mechanisms & Use IFLS for household/individual panel and
+social-capital validation if feasible. & IFLS & Requires geocode, panel
+IDs, raw data, and attrition audit. & Medium \\
+Heterogeneity & Use baseline poverty, conflict history, social cohesion,
+state capacity, infrastructure, KRB risk. & PODES; SUSENAS; KRB & Use
+baseline/pre-treatment values only. & High \\
+Panel construction & Start with PODES + spatial exposure; add
+SUSENAS/IFLS after verification. & All & Village crosswalk and survey
+design must be documented. & High \\
+\end{longtable}
+}
+
+\section{26. Key Questions for
+Promoters}\label{key-questions-for-promoters}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Issue
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Why it matters
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Options
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recommended position
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Question for promoter
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Primary outcome source & Conflict must be observed consistently. & PODES
+main; ACLED robustness only. & Use PODES conflict as primary candidate
+after wording audit. & Apakah promotor setuju PODES menjadi outcome
+utama meski berbasis laporan desa? \\
+Exposure metric & Treatment definition drives identification. & MMI
+continuous; MMI\textgreater=VI; PGA-implied MMI robustness. & Use MMI
+and D\_mmi6 main; PGA/PGA-implied MMI as robustness. & Apakah MMI lebih
+diterima sebagai exposure utama, dengan PGA sebagai robustness? \\
+Mechanism data source & Mechanisms need richer
+welfare/service/social-capital variables. & PODES first; SUSENAS after
+raw verification; IFLS supplementary. & Prioritize PODES mechanisms,
+then add SUSENAS if ID desa and weights verified. & Apakah mechanism
+utama cukup PODES dulu atau langsung gabung SUSENAS? \\
+Social capital channel & Can explain negative or dampening conflict
+effect through solidarity/common threat. & Potential PODES/IFLS/SUSENAS
+proxies but not fully verified. & Treat as candidate mechanism/moderator
+requiring source audit. & Apakah social capital diposisikan sebagai
+mechanism, moderator, atau paper terpisah? \\
+Panel construction level & Village IDs change across waves. & Village
+panel possible but crosswalk risk high. & Use harmonized village or
+aggregate to district if village match is weak. & Apakah promotor
+menerima district-level fallback jika desa-panel terlalu noisy? \\
+SUSENAS use & Useful for welfare/opportunity-cost mechanisms. & Raw
+microdata not verified in inventory. & Do not estimate until raw files,
+ID desa, and survey design are checked. & Apakah promotor ingin SUSENAS
+sebagai core mechanism or supplementary evidence? \\
+IFLS use & Panel mechanisms and geocoded exposure possible. &
+Exploratory; coverage/attrition/geocode uncertain. & Keep as
+supplementary validation, not core design. & Apakah IFLS perlu masuk
+Paper 1 atau disimpan untuk appendix/paper lain? \\
+Timing and lags & Earthquake timing must precede survey
+outcomes/mechanisms. & Rulebook notes lag convention but field-date
+audit remains. & Use lagged exposure and PODES field months; avoid
+contemporaneous bad controls. & Apakah promotor setuju semua treatment
+utama dilag sesuai field-date survey? \\
+\end{longtable}
+}
+
+\section{27. Recommended Next Steps}\label{recommended-next-steps}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Lengkapi dan audit dokumen kuesioner, codebook, raw data, metadata
+  spasial, dan crosswalk wilayah.
+\item
+  Verifikasi variabel prioritas: PODES conflict, MMI/PGA exposure, PODES
+  mechanisms, SUSENAS welfare/employment/assistance, dan IFLS
+  geocode/panel variables.
+\item
+  Finalisasi variable catalog dengan raw variable, question text, value
+  labels, missing codes, dan generation rules.
+\item
+  Finalisasi geographic crosswalk untuk desa/kecamatan/kabupaten dan
+  exposure assignment.
+\item
+  Putuskan dataset utama dan supplementary bersama promotor.
+\item
+  Setelah promotor menyetujui arah data, baru masuk tahap konstruksi
+  data dan estimasi.
+\end{enumerate}
+
+\section{28. Appendices}\label{appendices}
+
+Appendix penuh tersedia sebagai CSV di folder
+\texttt{5.\ output/tables/}. Tabel penuh tidak seluruhnya dimasukkan ke
+body agar report tetap terbaca.
+
+\subsection{Appendix A. Theory of Change to Data
+Mapping}\label{appendix-a.-theory-of-change-to-data-mapping}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Theory of Change component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Position
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Candidate variables/concepts
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Potential datasets
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Likely data structure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Current suitability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verification note
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Earthquake exposure & Treatment/exposure & MMI, MMI \textgreater= VI,
+PGA/PGA-implied MMI, exposure window, KRB risk & spatial earthquake
+data; KRB & Village/spatial panel & Good candidate with verification
+needed & CRS, exposure window, lag convention, and village crosswalk
+must be audited. \\
+Immediate damage/disruption & Intermediate impact & Damage, service
+disruption, road/electricity/health/education access & PODES; SUSENAS;
+IFLS & Village panel or repeated cross-section & Good candidate with
+verification needed & Use as mechanism outcome, not as post-treatment
+control in total-effect model. \\
+Economic grievance & Mechanism & Consumption, expenditure, poverty,
+income/assets, housing quality & SUSENAS; IFLS; PODES proxies & Repeated
+cross-section or pseudo-panel & Good candidate with verification needed
+& SUSENAS raw data with ID desa and survey design must be verified. \\
+Opportunity cost & Mechanism & Employment, hours, sector,
+school/health/service access, reconstruction proxy & SUSENAS; PODES;
+IFLS & Repeated cross-section; PODES village panel for proxies & Good
+candidate with verification needed & Mechanism sign is theoretically
+ambiguous; needs data audit before estimation. \\
+Resource competition & Mechanism & Aid access,
+water/electricity/sanitation, market/service access & PODES; SUSENAS &
+Village panel or repeated cross-section & Limited candidate & Perceived
+injustice is not yet directly verified. \\
+Displacement and social tension & Mechanism & Migration, population
+change, mover status, density & IFLS; SUSENAS; PODES/BPS map & IFLS
+panel or repeated cross-section & Limited candidate & IFLS geocode/panel
+IDs and SUSENAS village linkage need verification. \\
+State capacity/security & Mechanism/moderator & Police/security post,
+local government capacity, village institutions & PODES & Village panel
+with harmonization & Good candidate with verification needed & Exact
+PODES wording and value labels need audit. \\
+Social cohesion/gotong royong & Mechanism/moderator & Gotong royong,
+organizations, social/religious activities, conflict resolution & PODES;
+IFLS; SUSENAS modules & Mostly requires manual verification & Limited
+candidate & High priority for questionnaire audit; do not claim final
+construct yet. \\
+Conflict outcome & Outcome & Any communal conflict/mass fighting,
+type-specific conflict, ACLED validation & PODES; ACLED robustness &
+Village/spatial panel if harmonized & Strong/Good candidate with
+verification needed & PODES is primary candidate; ACLED is robustness
+only after spatial matching. \\
+\end{longtable}
+}
+
+\subsection{Appendix B. Full Variable Catalog
+Location}\label{appendix-b.-full-variable-catalog-location}
+
+Master variable suitability table:
+\texttt{5.\ output/tables/stage6\_variable\_suitability\_master.csv}.
+
+Stage 7 summary tables: \texttt{5.\ output/tables/stage7\_table1\_*.csv}
+sampai \texttt{stage7\_table16\_*.csv}.
+
+\subsection{Appendix C. Internal Quality
+Check}\label{appendix-c.-internal-quality-check}
+
+\begin{itemize}
+\tightlist
+\item
+  Dokumen menyatakan belum ada estimasi: yes.
+\item
+  Theory of Change menjelaskan efek positif, negatif, null, dan
+  heterogen: yes.
+\item
+  Mechanism variables dijelaskan dengan sumber data: yes, preliminary
+  mapping.
+\item
+  Heterogeneity variables dijelaskan dengan sumber data: yes,
+  preliminary mapping.
+\item
+  PODES, SUSENAS, IFLS, dan data spasial punya peran jelas: yes.
+\item
+  Conflict outcome candidate dijelaskan: yes.
+\item
+  Earthquake exposure candidate dijelaskan: yes.
+\item
+  Panel/repeated cross-section feasibility dijelaskan: yes.
+\item
+  Data gaps ditampilkan secara jujur: yes.
+\item
+  Pertanyaan untuk promotor jelas: yes.
+\item
+  Tidak ada klaim empiris tanpa estimasi: yes.
+\item
+  Setiap klaim variabel diberi status verifikasi atau catatan
+  kehati-hatian: yes.
+\end{itemize}
+
+\textbf{Needs follow-up before promoter meeting:} audit PODES question
+wording/value labels, SUSENAS raw microdata and survey design, IFLS
+geocode/panel IDs, spatial CRS/crosswalk, and final decision about unit
+of analysis.
+
+\end{document}
