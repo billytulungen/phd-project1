@@ -276,14 +276,14 @@ def build_tex() -> str:
             for _, r in panel_summary.iterrows()
         ]
 
-    full_rows = []
+    full_trace_rows = []
+    full_code_rows = []
     # Full catalog. Keep source traceability but truncate long strings so the PDF remains usable.
     for _, r in full.iterrows():
-        source = r.get("Source question/codebook/raw data status", "")
         qtext = r.get("Original question text", "")
         if "NOT FOUND" in str(qtext) or "BELUM" in str(qtext) or not str(qtext).strip():
             qtext = "BELUM TERVERIFIKASI - perlu cek kuesioner/codebook/raw data"
-        full_rows.append(
+        full_trace_rows.append(
             [
                 tex_escape(r.get("Variable ID", ""), 18),
                 tex_escape(r.get("Dataset", ""), 22),
@@ -293,16 +293,23 @@ def build_tex() -> str:
                 tex_escape(r.get("Questionnaire module/block", ""), 35),
                 tex_escape(r.get("Question number", ""), 26),
                 tex_escape(qtext, 70),
-                tex_escape(r.get("Original answer categories", ""), 45),
-                tex_escape(r.get("Raw variable name", ""), 45),
-                tex_escape(r.get("Generated variable name", ""), 34),
-                tex_escape(r.get("Generation rule", ""), 55),
                 tex_escape(r.get("Panelizable?", ""), 28),
                 tex_escape(r.get("Panel feasibility status", ""), 38),
             ]
         )
+        full_code_rows.append(
+            [
+                tex_escape(r.get("Variable ID", ""), 18),
+                tex_escape(r.get("Analysis variable name", ""), 34),
+                tex_escape(r.get("Original answer categories", ""), 55),
+                tex_escape(r.get("Raw variable name", ""), 55),
+                tex_escape(r.get("Generated variable name", ""), 40),
+                tex_escape(r.get("Generation rule", ""), 80),
+                tex_escape(r.get("Missing value codes", ""), 45),
+            ]
+        )
 
-    full_count = len(full_rows)
+    full_count = len(full_trace_rows)
 
     tex = rf"""\documentclass[10pt]{{article}}
 \usepackage[a4paper,margin=0.7in]{{geometry}}
@@ -578,25 +585,39 @@ Appendix ini memuat {full_count} kandidat variabel dari output Stage 1--8. Kolom
 
 \begin{{landscape}}
 {longtable(
-        "Full variable catalog with source and questionnaire traceability status",
-        "tab:fullcatalog",
+        "Full variable catalog: questionnaire traceability and panelability",
+        "tab:fullcatalog_trace",
         [
             ("ID", "P{0.05\\linewidth}"),
-            ("Dataset", "P{0.07\\linewidth}"),
-            ("Years", "P{0.10\\linewidth}"),
-            ("Analysis variable", "P{0.09\\linewidth}"),
+            ("Dataset", "P{0.08\\linewidth}"),
+            ("Years", "P{0.12\\linewidth}"),
+            ("Analysis variable", "P{0.12\\linewidth}"),
             ("TOC", "P{0.08\\linewidth}"),
-            ("Module/block", "P{0.07\\linewidth}"),
-            ("Question no.", "P{0.055\\linewidth}"),
-            ("Question text/status", "P{0.13\\linewidth}"),
-            ("Answer codes", "P{0.08\\linewidth}"),
-            ("Raw variable", "P{0.08\\linewidth}"),
-            ("Generated variable", "P{0.08\\linewidth}"),
-            ("Generate rule", "P{0.10\\linewidth}"),
-            ("Panelizable?", "P{0.07\\linewidth}"),
-            ("Panel status", "P{0.08\\linewidth}"),
+            ("Module/block", "P{0.10\\linewidth}"),
+            ("Question no.", "P{0.07\\linewidth}"),
+            ("Question text/status", "P{0.20\\linewidth}"),
+            ("Panelizable?", "P{0.09\\linewidth}"),
+            ("Panel status", "P{0.09\\linewidth}"),
         ],
-        full_rows,
+        full_trace_rows,
+        r"\tiny",
+    )}
+\end{{landscape}}
+
+\begin{{landscape}}
+{longtable(
+        "Full variable catalog: raw variables, answer codes, and generation rules",
+        "tab:fullcatalog_code",
+        [
+            ("ID", "P{0.06\\linewidth}"),
+            ("Analysis variable", "P{0.14\\linewidth}"),
+            ("Answer codes", "P{0.18\\linewidth}"),
+            ("Raw variable", "P{0.18\\linewidth}"),
+            ("Generated variable", "P{0.13\\linewidth}"),
+            ("Generate rule", "P{0.23\\linewidth}"),
+            ("Missing value rule", "P{0.08\\linewidth}"),
+        ],
+        full_code_rows,
         r"\tiny",
     )}
 \end{{landscape}}
