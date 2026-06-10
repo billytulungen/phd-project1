@@ -192,6 +192,8 @@ def build_tex() -> str:
     hetero = read_csv("stage7_table4_heterogeneity_candidate_variables.csv")
     dataset = read_csv("stage7_table1_dataset_suitability_matrix.csv")
     gaps = read_csv("stage8_data_gap_priority_table.csv")
+    q_audit_summary = read_csv("questionnaire_content_audit_summary_podes_susenas.csv")
+    q_refined = read_csv("questionnaire_refined_candidate_examples_podes_susenas.csv")
     full = make_full_catalog()
     if not full.empty:
         full["Panelizable?"] = full["Panel feasibility status"].map(panelizable_flag)
@@ -257,6 +259,31 @@ def build_tex() -> str:
             ("Needed before estimation?", 12),
             ("Recommended action", 100),
         ],
+    )
+    q_audit_rows = table_rows(
+        q_audit_summary,
+        [
+            ("dataset", 12),
+            ("year", 8),
+            ("domain", 36),
+            ("n_hits", 8),
+            ("n_sources", 8),
+        ],
+        max_rows=120,
+    )
+    q_refined_rows = table_rows(
+        q_refined,
+        [
+            ("candidate_domain", 30),
+            ("dataset", 12),
+            ("year", 8),
+            ("source_file", 65),
+            ("page_or_sheet", 22),
+            ("question_number_guess", 24),
+            ("snippet", 110),
+            ("status", 60),
+        ],
+        max_rows=80,
     )
     if full.empty:
         panel_summary_rows = [[tex_escape("File not found / no rows"), tex_escape(""), tex_escape("")]]
@@ -483,6 +510,52 @@ PODES berpotensi menjadi sumber utama outcome konflik dan variabel konteks desa.
         panel_summary_rows,
         r"\footnotesize",
     )}
+
+\section{{Audit Ulang Kuesioner PODES dan SUSENAS}}
+
+Audit ulang membaca langsung kuesioner PDF dan layout/metadata Excel lokal untuk PODES dan SUSENAS. Audit ini memperkuat traceability, tetapi tetap bukan final variable dictionary: sebuah variabel baru boleh dianggap siap hanya jika raw variable name, nomor/teks pertanyaan, kode jawaban, missing value, dan comparability lintas tahun sudah cocok.
+
+Implikasi awal dari audit:
+\begin{{itemize}}
+\item PODES adalah sumber paling kuat untuk outcome konflik, social cohesion/gotong royong, state/security capacity, bencana, dan infrastruktur/layanan desa.
+\item SUSENAS lebih tepat untuk mekanisme welfare/konsumsi, pekerjaan/pendapatan, bantuan sosial, perumahan, dan layanan dasar rumah tangga, terutama jika ID desa, bobot, strata/PSU, dan desain survei tersedia di raw data.
+\item IFLS tetap berguna sebagai validasi/supplement untuk social capital dan mekanisme rumah tangga, tetapi tidak menggantikan PODES/SUSENAS untuk panel utama desa-tahun.
+\end{{itemize}}
+
+\begin{{landscape}}
+{longtable(
+        "Questionnaire content audit coverage by dataset-year-domain",
+        "tab:q_audit_summary",
+        [
+            ("Dataset", "P{0.09\\linewidth}"),
+            ("Year", "P{0.06\\linewidth}"),
+            ("Domain", "P{0.35\\linewidth}"),
+            ("Hits", "P{0.07\\linewidth}"),
+            ("Sources", "P{0.07\\linewidth}"),
+        ],
+        q_audit_rows,
+        r"\scriptsize",
+    )}
+\end{{landscape}}
+
+\begin{{landscape}}
+{longtable(
+        "Refined questionnaire-backed candidate examples",
+        "tab:q_refined_examples",
+        [
+            ("Domain", "P{0.13\\linewidth}"),
+            ("Dataset", "P{0.06\\linewidth}"),
+            ("Year", "P{0.05\\linewidth}"),
+            ("Source file", "P{0.20\\linewidth}"),
+            ("Page/sheet", "P{0.09\\linewidth}"),
+            ("Question guess", "P{0.08\\linewidth}"),
+            ("Extracted snippet", "P{0.27\\linewidth}"),
+            ("Status", "P{0.12\\linewidth}"),
+        ],
+        q_refined_rows,
+        r"\tiny",
+    )}
+\end{{landscape}}
 
 \section{{Variabel Exposure Gempa}}
 
