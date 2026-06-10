@@ -388,7 +388,6 @@ di mana \(M^k_{{v,t}}\) adalah mekanisme ke-\(k\), \(E_{{v,t-\ell}}\) adalah MMI
 \draw[arr] (sc.east) -- ([yshift=-11mm]conflict.west);
 
 \draw[darr] (moderator.north) -- (conflict.south);
-\draw[darr] (moderator.west) -- ++(-20mm,0) |- (sc.south);
 \node[box, fill=white, draw=black!25, align=left, font=\scriptsize\sffamily, below=7mm of sc, minimum width=120mm, inner sep=4pt] (legend) {{\textbf{{Ekspektasi arah:}} A menaikkan konflik jika disrupsi dominan. B menurunkan konflik jika pendapatan/kerja naik, tetapi menaikkan konflik jika welfare jatuh.\\ C menurunkan konflik jika relief efektif, tetapi bisa menaikkan konflik jika distribusi bantuan memicu grievance. D menurunkan konflik jika koordinasi/gotong royong naik.}};
 
 \begin{{scope}}[on background layer]
