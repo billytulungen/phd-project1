@@ -207,32 +207,77 @@ def write_csv(rows: list[dict[str, str]], out: Path) -> None:
         writer.writerows(rows)
 
 
+def placement_decision(variable: str) -> tuple[str, str]:
+    """Return conservative causal placement and recommendation."""
+    if variable in {
+        "ln_pc_exp",
+        "food_share",
+        "employment_rate / working_share",
+        "aid_any / food_aid_any / pkh_any",
+        "sc_gotong_any / sc_gotong_high",
+        "housing_quality_index",
+        "basic_services_index",
+    }:
+        return (
+            "Mekanisme utama",
+            "Layak diuji sebagai outcome mekanisme: regresikan variabel ini pada MMI lagged. Jangan masukkan sebagai kontrol utama ketika mengestimasi total effect konflik.",
+        )
+    if variable in {"market_access / road_quality", "disaster_earthquake_reported"}:
+        return (
+            "Mekanisme sekunder / validasi dampak",
+            "Masuk akal sebagai jalur disrupsi fisik, tetapi rawan measurement error dan perubahan definisi. Gunakan sebagai uji tambahan atau validasi dampak, bukan klaim mekanisme inti.",
+        )
+    if variable in {"mitigation_any / preparedness_any"}:
+        return (
+            "Moderator atau respons, bukan mekanisme inti",
+            "Jika diukur sebelum gempa, ini moderator kesiapsiagaan. Jika diukur setelah gempa, bisa menjadi respons institusional. Karena timing PODES tidak selalu jelas, jangan jadikan mekanisme utama.",
+        )
+    if variable in {"state_capacity_index"}:
+        return (
+            "Moderator/konteks",
+            "Lebih tepat sebagai kapasitas awal yang memoderasi efek gempa atau sebagai kontrol baseline. Hanya menjadi mekanisme jika dapat dibuktikan berubah karena gempa.",
+        )
+    if variable in {"sc_security_collective"}:
+        return (
+            "Mekanisme parsial / social order",
+            "Bisa diuji untuk 2003-2008 sebagai keamanan swadaya, tetapi tidak cukup untuk panel panjang. Jangan menggantikannya dengan BPD/linmas tanpa justifikasi konsep.",
+        )
+    return ("Perlu evaluasi", "Belum cukup kuat untuk ditempatkan sebagai mekanisme utama.")
+
+
+def evaluated_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    out = []
+    for row in rows:
+        row = dict(row)
+        placement, recommendation = placement_decision(row["variable"])
+        row["causal_placement"] = placement
+        row["recommendation"] = recommendation
+        out.append(row)
+    return out
+
+
 def longtable(rows: list[dict[str, str]]) -> str:
     cols = [
-        ("Cluster", r">{\RaggedRight\arraybackslash}p{0.10\linewidth}"),
-        ("Variabel analisis", r">{\RaggedRight\arraybackslash}p{0.10\linewidth}"),
-        ("Data dan tahun", r">{\RaggedRight\arraybackslash}p{0.13\linewidth}"),
-        ("Pertanyaan kuesioner yang terlacak", r">{\RaggedRight\arraybackslash}p{0.24\linewidth}"),
-        ("Cara generate", r">{\RaggedRight\arraybackslash}p{0.17\linewidth}"),
-        ("Arah dan kelayakan", r">{\RaggedRight\arraybackslash}p{0.15\linewidth}"),
+        ("Penempatan kausal", r">{\RaggedRight\arraybackslash}p{0.105\linewidth}"),
+        ("Variabel analisis", r">{\RaggedRight\arraybackslash}p{0.105\linewidth}"),
+        ("Data dan pertanyaan", r">{\RaggedRight\arraybackslash}p{0.245\linewidth}"),
+        ("Cara generate", r">{\RaggedRight\arraybackslash}p{0.16\linewidth}"),
+        ("Arah ekspektasi", r">{\RaggedRight\arraybackslash}p{0.105\linewidth}"),
+        ("Evaluasi penggunaan", r">{\RaggedRight\arraybackslash}p{0.19\linewidth}"),
     ]
     header = " & ".join(tex_escape(c[0]) for c in cols) + r" \\"
     body = []
     for r in rows:
-        direction = (
-            f"MMI -> M: {r['expected_mmi_to_mechanism']}; "
-            f"M -> konflik: {r['expected_mechanism_to_conflict']}. "
-            + r["feasibility"]
-            + " "
-            + r["panel"]
-        )
+        direction = f"MMI -> M: {r['expected_mmi_to_mechanism']}; M -> konflik: {r['expected_mechanism_to_conflict']}."
+        data_question = f"{r['dataset']}; {r['years']}. Pertanyaan: {r['question']}"
+        evaluation = f"{r['recommendation']} {r['feasibility']} {r['panel']}"
         vals = [
-            r["cluster"],
+            r["causal_placement"],
             r["variable"],
-            f"{r['dataset']}; {r['years']}",
-            r["question"],
+            data_question,
             r["generated"],
             direction,
+            evaluation,
         ]
         body.append(" & ".join(tex_escape(v) for v in vals) + r" \\")
     return rf"""
