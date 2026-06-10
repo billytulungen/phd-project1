@@ -341,6 +341,8 @@ def tex_document(rows: list[dict[str, str]]) -> str:
 \section*{{Pesan Utama}}
 Penelitian ini menguji apakah paparan guncangan gempa, diukur dengan intensitas MMI lagged pada level desa, memengaruhi probabilitas konflik komunal yang diukur dari PODES. Efek total gempa terhadap konflik dapat bernilai positif atau negatif. Tanda negatif konsisten dengan mekanisme solidaritas, bantuan, rekonstruksi, dan peningkatan koordinasi komunitas setelah bencana. Tanda positif konsisten dengan mekanisme kerusakan aset, penurunan kesejahteraan, gangguan pekerjaan, melemahnya layanan publik, atau ketegangan distribusi bantuan.
 
+Evaluasi ulang dilakukan dengan aturan ketat: sebuah variabel hanya ditempatkan sebagai \emph{mechanism variable} jika secara konseptual berada setelah paparan gempa dan dapat berubah sebagai akibat gempa. Variabel yang mencerminkan kondisi awal desa, seperti kapasitas negara awal, baseline modal sosial, remoteness, KRB/hazard zone, dan kepadatan penduduk, ditempatkan sebagai moderator/konteks atau kontrol baseline, bukan transmisi utama.
+
 Secara empiris, mekanisme harus diuji sebagai outcome antara:
 \[
 M^k_{{v,t}} = \theta_k E_{{v,t-\ell}} + \mu_v + \lambda_t + X'_{{v,t-\ell}}\delta_k + u^k_{{v,t}},
@@ -366,14 +368,14 @@ di mana \(M^k_{{v,t}}\) adalah mekanisme ke-\(k\), \(E_{{v,t-\ell}}\) adalah MMI
 ]
 \node[input] (eq) {{\shortstack{{\textbf{{Earthquake exposure}}\\MMI mean/max, \(D(MMI\geq VI)\)\\\scriptsize USGS ShakeMap, desa-year\\\scriptsize lag \(t-1,t-2,t-3\)}}};
 
-\node[mech, right=19mm of eq, yshift=32mm] (damage) {{\shortstack{{\textbf{{A. Kerusakan fisik \& layanan}}\\housing quality, listrik, air, sanitasi,\\jalan, pasar, fasilitas kesehatan/sekolah}}};
-\node[mech, right=19mm of eq, yshift=10mm] (opp) {{\shortstack{{\textbf{{B. Opportunity cost ekonomi}}\\konsumsi per kapita, food share,\\bekerja, upah/pendapatan}}};
-\node[mech, right=19mm of eq, yshift=-12mm] (aid) {{\shortstack{{\textbf{{C. Bantuan \& rekonstruksi}}\\bantuan pangan/PKH/KIS/KIP,\\mitigasi, respons bencana}}};
-\node[mech, right=19mm of eq, yshift=-34mm] (sc) {{\shortstack{{\textbf{{D. Modal sosial \& koordinasi}}\\gotong royong, keamanan swadaya,\\BPD/LMK/linmas}}};
+\node[mech, right=19mm of eq, yshift=32mm] (damage) {{\shortstack{{\textbf{{A. Disrupsi fisik \& layanan}}\\rumah, listrik, air, sanitasi,\\jalan/pasar, sekolah/puskesmas}}};
+\node[mech, right=19mm of eq, yshift=10mm] (opp) {{\shortstack{{\textbf{{B. Opportunity cost}}\\konsumsi per kapita, food share,\\bekerja, upah/pendapatan}}};
+\node[mech, right=19mm of eq, yshift=-12mm] (aid) {{\shortstack{{\textbf{{C. Relief \& rekonstruksi}}\\bantuan pangan/PKH/KIS/KIP,\\pemulihan konsumsi/kerja}}};
+\node[mech, right=19mm of eq, yshift=-34mm] (sc) {{\shortstack{{\textbf{{D. Social cohesion}}\\gotong royong, koordinasi warga,\\keamanan swadaya parsial}}};
 
 \node[outcome, right=22mm of opp, yshift=3mm] (conflict) {{\shortstack{{\textbf{{Conflict outcome}}\\perkelahian massal\\antar warga/desa/suku\\\scriptsize PODES 2003-2024}}};
 
-\node[box, fill=orange!8, draw=orange!90!black, below=21mm of conflict, minimum width=52mm] (moderator) {{\shortstack{{\textbf{{Moderator/context}}\\baseline social capital,\\state capacity, remoteness,\\hazard zone, population density}}};
+\node[box, fill=orange!8, draw=orange!90!black, below=21mm of conflict, minimum width=55mm] (moderator) {{\shortstack{{\textbf{{Moderator / konteks}}\\state capacity awal, baseline social capital,\\remoteness, KRB, population density}}};
 
 \draw[arr] (eq.east) -- (damage.west);
 \draw[arr] (eq.east) -- (opp.west);
@@ -387,10 +389,10 @@ di mana \(M^k_{{v,t}}\) adalah mekanisme ke-\(k\), \(E_{{v,t-\ell}}\) adalah MMI
 
 \draw[darr] (moderator.north) -- (conflict.south);
 \draw[darr] (moderator.west) -- ++(-20mm,0) |- (sc.south);
-\node[box, fill=white, draw=black!25, align=left, font=\scriptsize\sffamily, below=7mm of sc, minimum width=118mm, inner sep=4pt] (legend) {{\textbf{{Ekspektasi arah:}} A: \(MMI\rightarrow\) kerusakan \(+\), konflik \(+\) jika disrupsi / \(-\) jika pemulihan. \quad B: \(MMI\rightarrow\) opportunity cost \(+/-\), konflik \(-\).\\ C: \(MMI\rightarrow\) bantuan \(+\), konflik \(-\) jika relief / \(+\) jika grievance. \quad D: \(MMI\rightarrow\) modal sosial \(+/-\), konflik \(-\) jika koordinasi naik.}};
+\node[box, fill=white, draw=black!25, align=left, font=\scriptsize\sffamily, below=7mm of sc, minimum width=120mm, inner sep=4pt] (legend) {{\textbf{{Ekspektasi arah:}} A menaikkan konflik jika disrupsi dominan. B menurunkan konflik jika pendapatan/kerja naik, tetapi menaikkan konflik jika welfare jatuh.\\ C menurunkan konflik jika relief efektif, tetapi bisa menaikkan konflik jika distribusi bantuan memicu grievance. D menurunkan konflik jika koordinasi/gotong royong naik.}};
 
 \begin{{scope}}[on background layer]
-\node[draw=teal!25, fill=teal!3, rounded corners=5pt, fit=(damage)(opp)(aid)(sc), inner sep=7pt, label={{[font=\bfseries\sffamily\small, text=teal!60!black]above:Transmission mechanisms \(M^k_{{v,t}}\)}}] {{}};
+\node[draw=teal!25, fill=teal!3, rounded corners=5pt, fit=(damage)(opp)(aid)(sc), inner sep=7pt, label={{[font=\bfseries\sffamily\small, text=teal!60!black]above:Mekanisme yang diuji sebagai outcome \(M^k_{{v,t}}\)}}] {{}};
 \end{{scope}}
 \end{{tikzpicture}}%
 }
@@ -425,11 +427,13 @@ Jika \(\beta<0\), mekanisme yang paling konsisten adalah: \(E\) menaikkan bantua
 %%LONGTABLE%%
 
 \section*{{Prioritas Variabel Mekanisme untuk Paper 1}}
-\textbf{{Prioritas 1 - paling feasible untuk diuji:}} konsumsi per kapita, food share, working share, bantuan sosial, housing/basic services dari SUSENAS dengan ID desa; gotong royong dan konflik dari PODES.
+\textbf{{Prioritas 1 - mekanisme utama paling feasible:}} \(ln\_pc\_exp\), \(food\_share\), \(working\_share\), \(aid\_any\), \(housing\_quality\_index\), \(basic\_services\_index\), dan \(sc\_gotong\_any/sc\_gotong\_high\). Ini adalah outcome antara yang dapat diregresikan langsung pada MMI lagged.
 
-\textbf{{Prioritas 2 - feasible setelah crosswalk raw variable dikunci:}} road quality, market access, puskesmas/sekolah, electricity share, disaster damage, mitigation, BPD/LMK/linmas dari PODES.
+\textbf{{Prioritas 2 - mekanisme sekunder atau validasi dampak:}} \(market\_access/road\_quality\), \(disaster\_earthquake\_reported\), dan fasilitas desa PODES. Ini berguna untuk menunjukkan disrupsi fisik, tetapi raw variable dan perubahan wording harus dikunci.
 
-\textbf{{Prioritas 3 - gunakan sebagai narasi/literatur atau robustness parsial:}} distribusi bantuan yang tidak adil, trauma/psikologis, trust interpersonal, religious coping, dan displacement individual jika tidak tersedia konsisten dalam PODES/SUSENAS.
+\textbf{{Bukan mekanisme utama:}} \(state\_capacity\_index\), baseline social capital, remoteness, KRB/hazard zone, dan population density. Variabel ini lebih tepat sebagai moderator, konteks, heterogeneity variable, atau baseline control. Ia baru menjadi mekanisme jika dapat ditunjukkan berubah karena gempa.
+
+\textbf{{Gunakan sebagai narasi/literatur atau robustness parsial:}} distribusi bantuan yang tidak adil, trauma/psikologis, trust interpersonal, religious coping, dan displacement individual jika tidak tersedia konsisten dalam PODES/SUSENAS.
 
 \section*{{Interpretasi Tanda}}
 \begin{{itemize}}
@@ -453,7 +457,7 @@ Dokumen ini menggunakan hasil audit kuesioner/layout PODES dan SUSENAS yang suda
 def main() -> None:
     DRAFTS.mkdir(parents=True, exist_ok=True)
     TABLES.mkdir(parents=True, exist_ok=True)
-    rows = mechanism_rows()
+    rows = evaluated_rows(mechanism_rows())
     csv_path = TABLES / "toc_mechanism_variables_podes_susenas_id.csv"
     tex_path = DRAFTS / "toc_mechanism_earthquake_conflict_podes_susenas_id.tex"
     pdf_path = DRAFTS / "toc_mechanism_earthquake_conflict_podes_susenas_id.pdf"
