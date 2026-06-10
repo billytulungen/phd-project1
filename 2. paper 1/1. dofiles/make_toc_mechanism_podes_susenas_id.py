@@ -209,22 +209,22 @@ def write_csv(rows: list[dict[str, str]], out: Path) -> None:
 
 def longtable(rows: list[dict[str, str]]) -> str:
     cols = [
-        ("Cluster", "p{0.12\\linewidth}"),
-        ("Variabel analisis", "p{0.12\\linewidth}"),
-        ("Data dan tahun", "p{0.15\\linewidth}"),
-        ("Pertanyaan kuesioner yang terlacak", "p{0.27\\linewidth}"),
-        ("Cara generate", "p{0.18\\linewidth}"),
-        ("Arah dan kelayakan", "p{0.16\\linewidth}"),
+        ("Cluster", r">{\RaggedRight\arraybackslash}p{0.10\linewidth}"),
+        ("Variabel analisis", r">{\RaggedRight\arraybackslash}p{0.10\linewidth}"),
+        ("Data dan tahun", r">{\RaggedRight\arraybackslash}p{0.13\linewidth}"),
+        ("Pertanyaan kuesioner yang terlacak", r">{\RaggedRight\arraybackslash}p{0.24\linewidth}"),
+        ("Cara generate", r">{\RaggedRight\arraybackslash}p{0.17\linewidth}"),
+        ("Arah dan kelayakan", r">{\RaggedRight\arraybackslash}p{0.15\linewidth}"),
     ]
     header = " & ".join(tex_escape(c[0]) for c in cols) + r" \\"
     body = []
     for r in rows:
         direction = (
-            rf"$MMI \rightarrow M$: {tex_escape(r['expected_mmi_to_mechanism'])}; "
-            rf"$M \rightarrow konflik$: {tex_escape(r['expected_mechanism_to_conflict'])}. "
-            + tex_escape(r["feasibility"])
+            f"MMI -> M: {r['expected_mmi_to_mechanism']}; "
+            f"M -> konflik: {r['expected_mechanism_to_conflict']}. "
+            + r["feasibility"]
             + " "
-            + tex_escape(r["panel"])
+            + r["panel"]
         )
         vals = [
             r["cluster"],
@@ -237,7 +237,9 @@ def longtable(rows: list[dict[str, str]]) -> str:
         body.append(" & ".join(tex_escape(v) for v in vals) + r" \\")
     return rf"""
 \begin{{landscape}}
-\scriptsize
+\tiny
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.08}
 \begin{{longtable}}{{@{{}}{''.join(c[1] for c in cols)}@{{}}}}
 \caption{{Katalog mekanisme yang dapat diuji dari PODES dan SUSENAS}}\label{{tab:mechanism-catalog}}\\
 \toprule
@@ -317,29 +319,30 @@ di mana \(M^k_{{v,t}}\) adalah mekanisme ke-\(k\), \(E_{{v,t-\ell}}\) adalah MMI
   darr/.style={{-{{Latex[length=2.4mm,width=1.8mm]}}, line width=0.75pt, draw=black!55, dashed}},
   sign/.style={{font=\scriptsize\sffamily, fill=white, inner sep=1.5pt, text=black!75}}
 ]
-\node[input] (eq) {{\bfseries Earthquake exposure}\\MMI mean/max, \(D(MMI\geq VI)\)\\\scriptsize USGS ShakeMap, desa-year\\\scriptsize lag \(t-1,t-2,t-3\)}};
+\node[input] (eq) {{\shortstack{{\textbf{{Earthquake exposure}}\\MMI mean/max, \(D(MMI\geq VI)\)\\\scriptsize USGS ShakeMap, desa-year\\\scriptsize lag \(t-1,t-2,t-3\)}}};
 
-\node[mech, right=19mm of eq, yshift=32mm] (damage) {{\bfseries A. Kerusakan fisik \& layanan}\\housing quality, listrik, air, sanitasi,\\jalan, pasar, fasilitas kesehatan/sekolah};
-\node[mech, right=19mm of eq, yshift=10mm] (opp) {{\bfseries B. Opportunity cost ekonomi}\\konsumsi per kapita, food share,\\bekerja, upah/pendapatan};
-\node[mech, right=19mm of eq, yshift=-12mm] (aid) {{\bfseries C. Bantuan \& rekonstruksi}\\bantuan pangan/PKH/KIS/KIP,\\mitigasi, respons bencana};
-\node[mech, right=19mm of eq, yshift=-34mm] (sc) {{\bfseries D. Modal sosial \& koordinasi}\\gotong royong, keamanan swadaya,\\BPD/LMK/linmas};
+\node[mech, right=19mm of eq, yshift=32mm] (damage) {{\shortstack{{\textbf{{A. Kerusakan fisik \& layanan}}\\housing quality, listrik, air, sanitasi,\\jalan, pasar, fasilitas kesehatan/sekolah}}};
+\node[mech, right=19mm of eq, yshift=10mm] (opp) {{\shortstack{{\textbf{{B. Opportunity cost ekonomi}}\\konsumsi per kapita, food share,\\bekerja, upah/pendapatan}}};
+\node[mech, right=19mm of eq, yshift=-12mm] (aid) {{\shortstack{{\textbf{{C. Bantuan \& rekonstruksi}}\\bantuan pangan/PKH/KIS/KIP,\\mitigasi, respons bencana}}};
+\node[mech, right=19mm of eq, yshift=-34mm] (sc) {{\shortstack{{\textbf{{D. Modal sosial \& koordinasi}}\\gotong royong, keamanan swadaya,\\BPD/LMK/linmas}}};
 
-\node[outcome, right=22mm of opp, yshift=3mm] (conflict) {{\bfseries Conflict outcome}\\perkelahian massal\\antar warga/desa/suku\\\scriptsize PODES 2003-2024};
+\node[outcome, right=22mm of opp, yshift=3mm] (conflict) {{\shortstack{{\textbf{{Conflict outcome}}\\perkelahian massal\\antar warga/desa/suku\\\scriptsize PODES 2003-2024}}};
 
-\node[box, fill=orange!8, draw=orange!90!black, below=21mm of conflict, minimum width=52mm] (moderator) {{\bfseries Moderator/context}\\baseline social capital,\\state capacity, remoteness,\\hazard zone, population density};
+\node[box, fill=orange!8, draw=orange!90!black, below=21mm of conflict, minimum width=52mm] (moderator) {{\shortstack{{\textbf{{Moderator/context}}\\baseline social capital,\\state capacity, remoteness,\\hazard zone, population density}}};
 
-\draw[arr] (eq.east) -- node[sign, above, sloped] {\(+\) atau \(-\)} (damage.west);
-\draw[arr] (eq.east) -- node[sign, above, sloped] {\(+\) atau \(-\)} (opp.west);
-\draw[arr] (eq.east) -- node[sign, above, sloped] {\(+\)} (aid.west);
-\draw[arr] (eq.east) -- node[sign, below, sloped] {\(+\) atau \(-\)} (sc.west);
+\draw[arr] (eq.east) -- (damage.west);
+\draw[arr] (eq.east) -- (opp.west);
+\draw[arr] (eq.east) -- (aid.west);
+\draw[arr] (eq.east) -- (sc.west);
 
-\draw[arr] (damage.east) -- node[sign, above, sloped] {\(+\) jika disrupsi; \(-\) jika pemulihan} (conflict.west);
-\draw[arr] (opp.east) -- node[sign, above, sloped] {\(-\): opportunity cost} (conflict.west);
-\draw[arr] (aid.east) -- node[sign, below, sloped] {\(-\) relief; \(+\) grievance distribusi} (conflict.west);
-\draw[arr] (sc.east) -- node[sign, below, sloped] {\(-\): koordinasi/solidaritas} (conflict.west);
+\draw[arr] (damage.east) -- ([yshift=10mm]conflict.west);
+\draw[arr] (opp.east) -- ([yshift=3mm]conflict.west);
+\draw[arr] (aid.east) -- ([yshift=-4mm]conflict.west);
+\draw[arr] (sc.east) -- ([yshift=-11mm]conflict.west);
 
 \draw[darr] (moderator.north) -- (conflict.south);
-\draw[darr] (moderator.west) -- ++(-20mm,0) |- (eq.south);
+\draw[darr] (moderator.west) -- ++(-20mm,0) |- (sc.south);
+\node[box, fill=white, draw=black!25, align=left, font=\scriptsize\sffamily, below=7mm of sc, minimum width=118mm, inner sep=4pt] (legend) {{\textbf{{Ekspektasi arah:}} A: \(MMI\rightarrow\) kerusakan \(+\), konflik \(+\) jika disrupsi / \(-\) jika pemulihan. \quad B: \(MMI\rightarrow\) opportunity cost \(+/-\), konflik \(-\).\\ C: \(MMI\rightarrow\) bantuan \(+\), konflik \(-\) jika relief / \(+\) jika grievance. \quad D: \(MMI\rightarrow\) modal sosial \(+/-\), konflik \(-\) jika koordinasi naik.}};
 
 \begin{{scope}}[on background layer]
 \node[draw=teal!25, fill=teal!3, rounded corners=5pt, fit=(damage)(opp)(aid)(sc), inner sep=7pt, label={{[font=\bfseries\sffamily\small, text=teal!60!black]above:Transmission mechanisms \(M^k_{{v,t}}\)}}] {{}};
