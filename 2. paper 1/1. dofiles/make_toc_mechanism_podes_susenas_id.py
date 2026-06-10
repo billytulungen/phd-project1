@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""
+Create an Indonesian Theory of Change report for Paper 1:
+earthquake exposure -> mechanisms -> communal conflict.
+
+The report is intentionally conservative. It only states questionnaire
+wording that has been found in the audit outputs; when raw variable names
+or exact labels still need locking, the report says so explicitly.
+"""
+
+from __future__ import annotations
+
+import csv
+import subprocess
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PAPER = ROOT / "2. paper 1"
+TABLES = PAPER / "5. output" / "tables"
+DRAFTS = PAPER / "5. output" / "drafts"
+
+
+def tex_escape(x: object) -> str:
+    s = "" if x is None else str(x)
+    repl = {
+        "\\": r"\textbackslash{}",
+        "&": r"\&",
+        "%": r"\%",
+        "$": r"\$",
+        "#": r"\#",
+        "_": r"\_",
+        "{": r"\{",
+        "}": r"\}",
+        "~": r"\textasciitilde{}",
+        "^": r"\textasciicircum{}",
+    }
+    return "".join(repl.get(ch, ch) for ch in s)
+
+
+def mechanism_rows() -> list[dict[str, str]]:
+    return [
+        {
+            "cluster": "A. Kerusakan fisik dan disrupsi layanan",
+            "variable": "disaster_earthquake_reported",
+            "dataset": "PODES",
+            "years": "2003, 2005/SE 2005, 2008, 2011, 2014, 2018, 2021, 2024",
+            "question": "Blok bencana alam. Contoh terverifikasi: PODES 2003 R514 'Bencana alam dalam 3 tahun terakhir'; PODES 2014/2018/2024 R601 'Kejadian/bencana alam ... yang terjadi selama 3 tahun terakhir/terjadi', termasuk jenis bencana seperti gempa bumi pada wave yang menyediakan kategori tersebut.",
+            "generated": "disaster_earthquake_reported = 1 jika item jenis bencana gempa bumi berkode ada/terjadi; 0 jika tidak. Untuk wave tanpa jenis gempa yang jelas, tandai missing dan jangan imputasi.",
+            "expected_mmi_to_mechanism": "+",
+            "expected_mechanism_to_conflict": "+/-",
+            "interpretation": "MMI yang lebih tinggi seharusnya menaikkan laporan bencana/kerusakan. Dampaknya ke konflik bisa positif jika kerusakan menimbulkan tekanan, atau negatif jika shock menciptakan solidaritas/koordinasi bantuan.",
+            "feasibility": "Feasible sebagai mekanisme/konteks PODES, tetapi bukan treatment utama karena self-reported dan dapat dipengaruhi kapasitas pelaporan.",
+            "panel": "Panel panjang hanya untuk indikator kasar; detail kerusakan/korban berbeda antar wave.",
+        },
+        {
+            "cluster": "A. Kerusakan fisik dan disrupsi layanan",
+            "variable": "housing_quality_index",
+            "dataset": "SUSENAS KOR/KP",
+            "years": "2003, 2005, 2008, 2011, 2014, 2018, 2021, 2022, 2023; gunakan tahun yang dapat dicocokkan ke wave PODES",
+            "question": "Blok perumahan/fasilitas rumah tangga. Contoh terverifikasi: 2005/2008/2011 R230-R260 'Perumahan dan Fasilitas Rumah Tangga'; 2014 B6R5 'Jenis atap terluas'; metadata 2022/2023 Blok 42 'Perumahan dan fasilitas rumah tangga'.",
+            "generated": "Standarkan material atap/dinding/lantai ke indikator kualitas baik; housing_quality_index = rata-rata indikator material baik, listrik, air layak, sanitasi layak.",
+            "expected_mmi_to_mechanism": "-",
+            "expected_mechanism_to_conflict": "-",
+            "interpretation": "Gempa dapat menurunkan kualitas rumah/living conditions. Kondisi rumah yang lebih baik menurunkan tekanan ekonomi dan displacement, sehingga konflik cenderung turun.",
+            "feasibility": "Feasible jika SUSENAS dengan ID desa tersedia; agregasikan berbobot ke desa-tahun.",
+            "panel": "Comparable jika kategori material disederhanakan; detail kode bahan harus direcode per tahun.",
+        },
+        {
+            "cluster": "A. Kerusakan fisik dan disrupsi layanan",
+            "variable": "basic_services_index",
+            "dataset": "SUSENAS dan PODES",
+            "years": "SUSENAS: 2003, 2005, 2008, 2011, 2014, 2018, 2021+; PODES: 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024",
+            "question": "SUSENAS: blok perumahan/fasilitas mencakup listrik, sumber air minum, sanitasi/jamban. PODES: audit menemukan item listrik, air minum, puskesmas, sekolah, jalan, pasar dalam domain infrastruktur dan layanan.",
+            "generated": "basic_services_index = mean(electricity_access, safe_water_access, sanitation_access, health_access, education_access), setelah tiap komponen dibuat biner comparable.",
+            "expected_mmi_to_mechanism": "-",
+            "expected_mechanism_to_conflict": "-",
+            "interpretation": "Gempa bisa merusak akses layanan. Layanan yang lebih baik menurunkan grievance dan biaya pemulihan, sehingga konflik cenderung turun.",
+            "feasibility": "Feasible parsial. Komponen rumah tangga lebih kuat di SUSENAS; fasilitas desa lebih kuat di PODES.",
+            "panel": "Bisa dipanelkan sebagai indeks kasar; jangan bandingkan kategori rinci yang wording/kode berubah.",
+        },
+        {
+            "cluster": "B. Opportunity cost ekonomi",
+            "variable": "ln_pc_exp",
+            "dataset": "SUSENAS KP/KOR",
+            "years": "2003, 2005, 2008, 2011, 2014, 2018, 2021, 2022, 2023; cocokkan ke PODES 2003, 2005, 2008, 2011, 2014, 2018, 2021",
+            "question": "Modul konsumsi/pengeluaran. Contoh terverifikasi: 2005 'Keterangan konsumsi/pengeluaran dan pendapatan rumah tangga'; 2011 'Pengeluaran konsumsi makanan-bukan makanan dan pendapatan/penerimaan rumah tangga'; 2014 B42K6 'Pengeluaran total selama 3 bulan'; 2022/2023 B41K5 'Banyaknya konsumsi seminggu ... dari pembelian (makanan)'.",
+            "generated": "pc_exp = total_pengeluaran_rt / jumlah_art; ln_pc_exp = ln(pc_exp). Deflate dengan CPI regional/tahun bila tersedia.",
+            "expected_mmi_to_mechanism": "+/-",
+            "expected_mechanism_to_conflict": "-",
+            "interpretation": "Kerusakan awal dapat menurunkan konsumsi, tetapi bantuan dan rekonstruksi dapat menaikkannya. Secara teori opportunity-cost, konsumsi/pendapatan lebih tinggi menaikkan biaya ikut konflik, sehingga konflik turun.",
+            "feasibility": "Sangat feasible dengan ID desa dan bobot SUSENAS; agregasikan ke desa-tahun.",
+            "panel": "Feasible sebagai repeated cross-section/pseudo panel; item konsumsi rinci berubah, total pengeluaran lebih stabil.",
+        },
+        {
+            "cluster": "B. Opportunity cost ekonomi",
+            "variable": "food_share",
+            "dataset": "SUSENAS KP/KOR",
+            "years": "2003, 2005, 2008, 2011, 2014, 2018, 2021, 2022, 2023",
+            "question": "Modul makanan dan bukan makanan; 2011 judul modul menyebut 'makanan-bukan makanan'; 2022/2023 B41K5 mencatat konsumsi makanan dari pembelian.",
+            "generated": "food_share = food_exp / total_exp. Naik food_share dibaca sebagai tekanan kesejahteraan/Engel effect.",
+            "expected_mmi_to_mechanism": "+/-",
+            "expected_mechanism_to_conflict": "+",
+            "interpretation": "Jika gempa memperburuk kesejahteraan, food_share naik. Food_share tinggi menunjukkan ruang konsumsi non-makanan menyempit, yang dapat meningkatkan tekanan sosial.",
+            "feasibility": "Feasible dan kuat untuk mekanisme kesejahteraan.",
+            "panel": "Comparable sebagai share besar; komponen rinci tidak perlu dipanelkan satu per satu.",
+        },
+        {
+            "cluster": "B. Opportunity cost ekonomi",
+            "variable": "employment_rate / working_share",
+            "dataset": "SUSENAS KOR",
+            "years": "2005, 2008, 2011, 2014, 2018, 2021, 2022, 2023",
+            "question": "Blok kegiatan/pekerjaan. Contoh terverifikasi: 2014 B2R5 'Banyaknya ART umur 10 tahun ke atas yang bekerja 3 bulan terakhir'; 2018 Pertanyaan 801 'Selama seminggu terakhir, apa saja kegiatan yang dilakukan (nama)?'; 2021 Pertanyaan 702 dengan wording serupa.",
+            "generated": "working_share = jumlah_art_bekerja / jumlah_art_usia_kerja. Definisi usia dan recall period harus disamakan atau dibuat versi wave-specific.",
+            "expected_mmi_to_mechanism": "+/-",
+            "expected_mechanism_to_conflict": "-",
+            "interpretation": "Gempa dapat menurunkan kerja reguler, tetapi rekonstruksi dapat menaikkan kesempatan kerja. Working_share lebih tinggi meningkatkan opportunity cost konflik.",
+            "feasibility": "Feasible, tetapi harmonisasi recall period sangat penting.",
+            "panel": "Gunakan indikator agregat; jangan campur definisi 3 bulan dan seminggu terakhir tanpa dummy wave/robustness.",
+        },
+        {
+            "cluster": "C. Bantuan, rekonstruksi, dan respons negara",
+            "variable": "aid_any / food_aid_any / pkh_any",
+            "dataset": "SUSENAS KOR dan PODES",
+            "years": "SUSENAS: terutama 2011, 2014, 2018, 2021, 2022, 2023; PODES: item bantuan/bencana muncul di beberapa wave",
+            "question": "SUSENAS contoh terverifikasi: 2014 B7R1A 'Apakah rumah tangga pernah menerima/membeli beras miskin (raskin)'; 2018/2021 memuat contoh pengisian Raskin/Rastra/Bantuan Pangan; audit menemukan item bantuan pada PODES di domain bencana/bantuan.",
+            "generated": "aid_any = max(food_aid_any, pkh_any, health_aid_any, education_aid_any). Di tingkat desa: aid_share_village = weighted mean(aid_any).",
+            "expected_mmi_to_mechanism": "+",
+            "expected_mechanism_to_conflict": "+/-",
+            "interpretation": "Gempa dapat memicu bantuan. Bantuan menurunkan konflik jika meredam kebutuhan; tetapi dapat menaikkan konflik jika distribusi dianggap tidak adil.",
+            "feasibility": "Feasible untuk SUSENAS; PODES dipakai sebagai konteks jika item bantuan bencana tersedia.",
+            "panel": "Tidak fully comparable karena nama program berubah; gunakan kategori luas bantuan sosial.",
+        },
+        {
+            "cluster": "C. Bantuan, rekonstruksi, dan respons negara",
+            "variable": "mitigation_any / preparedness_any",
+            "dataset": "PODES",
+            "years": "2005/SE 2005, 2008, 2011, 2014, 2018, 2021, 2024, tergantung item mitigasi",
+            "question": "Blok bencana/mitigasi. Contoh terverifikasi: 2006 'VB. Antisipasi dan Kejadian Bencana Alam'; 2014/2018/2024 Blok VI 'Bencana Alam dan Mitigasi Bencana Alam'; 2021 kab/kota R801 menyebut fasilitas/upaya antisipasi/mitigasi bencana alam.",
+            "generated": "mitigation_any = 1 jika ada pelatihan kesiapsiagaan, peringatan dini, jalur evakuasi, perlengkapan keselamatan, atau sistem mitigasi lain yang terverifikasi per wave.",
+            "expected_mmi_to_mechanism": "+/-",
+            "expected_mechanism_to_conflict": "-",
+            "interpretation": "Mitigasi dapat muncul karena risiko historis atau respons pascagempa. Jika efektif, mitigasi menurunkan chaos dan konflik.",
+            "feasibility": "Feasible sebagai mekanisme/kesiapan, tetapi hati-hati karena bisa pre-existing risk atau post-treatment response.",
+            "panel": "Panel parsial; komponen mitigasi berubah antar wave.",
+        },
+        {
+            "cluster": "D. Modal sosial dan koordinasi komunitas",
+            "variable": "sc_gotong_any / sc_gotong_high",
+            "dataset": "PODES",
+            "years": "2003, 2005/SE 2005, 2011, 2014, 2018, 2021, 2024",
+            "question": "2003: 'Kegiatan Kemasyarakatan: Arisan; Gotong royong; Pengumpulan zakat/infak/sedekah' dengan kode Ada/Tidak. 2005 R707: 'Penduduk desa mempunyai tradisi gotong royong kuat'. 2011 layout: 'kegiatan kerja bakti'. 2014 R807a-b: 'Kebiasaan gotong royong' dan 'Kegiatan gotong royong warga'. 2018 R809/2021-2024 R808a: 'Kebiasaan dan keterlibatan warga dalam kegiatan gotong royong ... seperti kerja bakti, siskamling, pesta rakyat'.",
+            "generated": "Panel panjang: sc_gotong_any = 1 jika ada kebiasaan/kegiatan gotong royong. Panel pendek 2018+: sc_gotong_high = 1 jika sebagian besar warga terlibat.",
+            "expected_mmi_to_mechanism": "+/-",
+            "expected_mechanism_to_conflict": "-",
+            "interpretation": "Gempa bisa menaikkan solidaritas/gotong royong, sehingga konflik turun. Namun jika gotong royong melemah karena displacement, konflik dapat naik.",
+            "feasibility": "Paling cocok untuk channel social capital dari PODES.",
+            "panel": "Binary any bisa dipanelkan dengan caveat; intensitas hanya kuat untuk 2018-2024.",
+        },
+        {
+            "cluster": "D. Modal sosial dan koordinasi komunitas",
+            "variable": "sc_security_collective",
+            "dataset": "PODES",
+            "years": "2003, 2005/SE 2005, 2008",
+            "question": "2003 R1707, 2005/2008 R1206: 'Upaya warga menjaga keamanan selama setahun terakhir', termasuk membangun pos keamanan lingkungan dan membentuk regu penjaga keamanan lingkungan.",
+            "generated": "sc_security_collective = max(pos_keamanan, regu_penjaga_keamanan), dengan komponen = 1 jika Ya/Ada.",
+            "expected_mmi_to_mechanism": "+/-",
+            "expected_mechanism_to_conflict": "-",
+            "interpretation": "Keamanan swadaya dapat meningkat sebagai respons atas shock dan menekan konflik; tetapi bisa juga meningkat karena ancaman sosial sudah naik.",
+            "feasibility": "Feasible untuk base awal, tetapi bukan panel penuh sampai 2024.",
+            "panel": "Hanya panel pendek 2003-2008; untuk wave baru perlu proksi state/security lain seperti linmas/BPD/LMK jika terverifikasi.",
+        },
+        {
+            "cluster": "E. Kapasitas negara dan akses institusi",
+            "variable": "state_capacity_index",
+            "dataset": "PODES",
+            "years": "2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024",
+            "question": "PODES memuat kelembagaan dan keamanan. Contoh terverifikasi: 2014 R302 'Badan Permusyawaratan Desa/Lembaga Musyawarah Kelurahan'; 2018 R302a-b BPD/LMK dan jumlah anggota; 2011 layout memuat jumlah anggota linmas.",
+            "generated": "state_capacity_index = mean(BPD/LMK ada, jumlah linmas per penduduk, kantor/pelayanan desa, pos keamanan/polisi terdekat), hanya komponen yang terverifikasi per wave.",
+            "expected_mmi_to_mechanism": "+/-",
+            "expected_mechanism_to_conflict": "-",
+            "interpretation": "Gempa dapat melemahkan kapasitas lokal atau memicu respons institusional. Kapasitas lebih kuat seharusnya meredam konflik.",
+            "feasibility": "Feasible sebagai indeks parsial; komponen harus transparan per wave.",
+            "panel": "Panel penuh hanya jika dibuat indeks dengan common denominator yang hati-hati; komponen rinci tidak selalu comparable.",
+        },
+        {
+            "cluster": "F. Akses ekonomi dan pasar",
+            "variable": "market_access / road_quality",
+            "dataset": "PODES",
+            "years": "2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024",
+            "question": "Audit PODES menemukan item pasar, jalan, dan transportasi dalam domain infrastruktur dan layanan. Nomor pertanyaan spesifik perlu dikunci dari layout per wave sebelum final.",
+            "generated": "road_quality = indikator permukaan jalan utama baik/aspal; road_passable = dapat dilalui sepanjang tahun; market_access = ada pasar atau jarak/waktu ke pasar lebih rendah.",
+            "expected_mmi_to_mechanism": "-",
+            "expected_mechanism_to_conflict": "-",
+            "interpretation": "Kerusakan akses jalan/pasar menurunkan aktivitas ekonomi dan bantuan. Akses lebih baik menurunkan tekanan dan konflik.",
+            "feasibility": "Feasible setelah raw variable per wave dikunci; jangan klaim final sebelum crosswalk.",
+            "panel": "Kemungkinan panel dengan harmonisasi kasar; wording/kategori jalan harus dicek per wave.",
+        },
+    ]
+
+
+def write_csv(rows: list[dict[str, str]], out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def longtable(rows: list[dict[str, str]]) -> str:
+    cols = [
+        ("Cluster", "p{0.12\\linewidth}"),
+        ("Variabel analisis", "p{0.12\\linewidth}"),
+        ("Data dan tahun", "p{0.15\\linewidth}"),
+        ("Pertanyaan kuesioner yang terlacak", "p{0.27\\linewidth}"),
+        ("Cara generate", "p{0.18\\linewidth}"),
+        ("Arah dan kelayakan", "p{0.16\\linewidth}"),
+    ]
+    header = " & ".join(tex_escape(c[0]) for c in cols) + r" \\"
+    body = []
+    for r in rows:
+        direction = (
+            rf"$MMI \rightarrow M$: {tex_escape(r['expected_mmi_to_mechanism'])}; "
+            rf"$M \rightarrow konflik$: {tex_escape(r['expected_mechanism_to_conflict'])}. "
+            + tex_escape(r["feasibility"])
+            + " "
+            + tex_escape(r["panel"])
+        )
+        vals = [
+            r["cluster"],
+            r["variable"],
+            f"{r['dataset']}; {r['years']}",
+            r["question"],
+            r["generated"],
+            direction,
+        ]
+        body.append(" & ".join(tex_escape(v) for v in vals) + r" \\")
+    return rf"""
+\begin{{landscape}}
+\scriptsize
+\begin{{longtable}}{{@{{}}{''.join(c[1] for c in cols)}@{{}}}}
+\caption{{Katalog mekanisme yang dapat diuji dari PODES dan SUSENAS}}\label{{tab:mechanism-catalog}}\\
+\toprule
+{header}
+\midrule
+\endfirsthead
+\caption[]{{Katalog mekanisme yang dapat diuji dari PODES dan SUSENAS (lanjutan)}}\\
+\toprule
+{header}
+\midrule
+\endhead
+\midrule
+\multicolumn{{6}}{{r}}{{Bersambung ke halaman berikutnya}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+{chr(10).join(body)}
+\end{{longtable}}
+\normalsize
+\end{{landscape}}
+"""
+
+
+def tex_document(rows: list[dict[str, str]]) -> str:
+    return rf"""
+\documentclass[11pt,a4paper]{{article}}
+\usepackage[margin=0.75in]{{geometry}}
+\usepackage{{pdflscape}}
+\usepackage{{booktabs}}
+\usepackage{{longtable}}
+\usepackage{{array}}
+\usepackage{{ragged2e}}
+\usepackage{{xcolor}}
+\usepackage{{tikz}}
+\usepackage{{amsmath,amssymb}}
+\usepackage{{hyperref}}
+\usetikzlibrary{{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}}
+\hypersetup{{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black}}
+\definecolor{{navy}}{{HTML}}{{14365D}}
+\definecolor{{teal}}{{HTML}}{{0B7285}}
+\definecolor{{green}}{{HTML}}{{2B8A3E}}
+\definecolor{{orange}}{{HTML}}{{E67700}}
+\definecolor{{red}}{{HTML}}{{C92A2A}}
+\definecolor{{graybox}}{{HTML}}{{F5F7FA}}
+\newcommand{{\tight}}{{\setlength{{\parskip}}{{2pt}}\setlength{{\parindent}}{{0pt}}}}
+\begin{{document}}
+\tight
+\begin{{center}}
+{{\Large\bfseries Theory of Change: Efek Gempa terhadap Konflik Komunal}}\\[3pt]
+{{\large Paper 1 - PODES dan SUSENAS sebagai sumber mekanisme empiris}}\\[2pt]
+{{\small Dibuat dari audit kuesioner/layout PODES dan SUSENAS. Jika raw variable belum dikunci, tabel menandainya secara eksplisit.}}
+\end{{center}}
+
+\section*{{Pesan Utama}}
+Penelitian ini menguji apakah paparan guncangan gempa, diukur dengan intensitas MMI lagged pada level desa, memengaruhi probabilitas konflik komunal yang diukur dari PODES. Efek total gempa terhadap konflik dapat bernilai positif atau negatif. Tanda negatif konsisten dengan mekanisme solidaritas, bantuan, rekonstruksi, dan peningkatan koordinasi komunitas setelah bencana. Tanda positif konsisten dengan mekanisme kerusakan aset, penurunan kesejahteraan, gangguan pekerjaan, melemahnya layanan publik, atau ketegangan distribusi bantuan.
+
+Secara empiris, mekanisme harus diuji sebagai outcome antara:
+\[
+M^k_{{v,t}} = \theta_k E_{{v,t-\ell}} + \mu_v + \lambda_t + X'_{{v,t-\ell}}\delta_k + u^k_{{v,t}},
+\]
+di mana \(M^k_{{v,t}}\) adalah mekanisme ke-\(k\), \(E_{{v,t-\ell}}\) adalah MMI atau indikator MMI \(\geq VI\) yang dilag, \(\mu_v\) adalah fixed effect desa, dan \(\lambda_t\) adalah fixed effect tahun/wave. Hubungan dengan konflik dibaca sebagai bukti mekanisme, bukan sebagai mediasi kausal penuh, kecuali desain dan timing datanya mendukung.
+
+\section*{{Diagram Theory of Change}}
+\begin{{landscape}}
+\begin{{figure}}[p]
+\centering
+\resizebox{{1.35\textwidth}}{{!}}{{%
+\begin{{tikzpicture}}[
+  font=\sffamily,
+  node distance=8mm and 10mm,
+  box/.style={{draw=navy!70, rounded corners=3pt, fill=white, line width=0.8pt, align=center, inner sep=5pt, minimum width=35mm, minimum height=14mm}},
+  input/.style={{box, fill=navy!8, draw=navy, minimum width=42mm}},
+  mech/.style={{box, fill=graybox, draw=teal!80!black, minimum width=55mm}},
+  outcome/.style={{box, fill=red!7, draw=red!80!black, minimum width=44mm}},
+  data/.style={{font=\scriptsize\sffamily, align=center, text=black!75}},
+  arr/.style={{-{Latex[length=3mm,width=2mm]}, line width=0.9pt, draw=navy!80}},
+  darr/.style={{-{Latex[length=2.4mm,width=1.8mm]}, line width=0.75pt, draw=black!55, dashed}},
+  sign/.style={{font=\scriptsize\sffamily, fill=white, inner sep=1.5pt, text=black!75}}
+]
+\node[input] (eq) {{\bfseries Earthquake exposure}\\MMI mean/max, \(D(MMI\geq VI)\)\\\scriptsize USGS ShakeMap, desa-year\\\scriptsize lag \(t-1,t-2,t-3\)}};
+
+\node[mech, right=19mm of eq, yshift=32mm] (damage) {{\bfseries A. Kerusakan fisik \& layanan}\\housing quality, listrik, air, sanitasi,\\jalan, pasar, fasilitas kesehatan/sekolah};
+\node[mech, right=19mm of eq, yshift=10mm] (opp) {{\bfseries B. Opportunity cost ekonomi}\\konsumsi per kapita, food share,\\bekerja, upah/pendapatan};
+\node[mech, right=19mm of eq, yshift=-12mm] (aid) {{\bfseries C. Bantuan \& rekonstruksi}\\bantuan pangan/PKH/KIS/KIP,\\mitigasi, respons bencana};
+\node[mech, right=19mm of eq, yshift=-34mm] (sc) {{\bfseries D. Modal sosial \& koordinasi}\\gotong royong, keamanan swadaya,\\BPD/LMK/linmas};
+
+\node[outcome, right=22mm of opp, yshift=3mm] (conflict) {{\bfseries Conflict outcome}\\perkelahian massal\\antar warga/desa/suku\\\scriptsize PODES 2003-2024};
+
+\node[box, fill=orange!8, draw=orange!90!black, below=21mm of conflict, minimum width=52mm] (moderator) {{\bfseries Moderator/context}\\baseline social capital,\\state capacity, remoteness,\\hazard zone, population density};
+
+\draw[arr] (eq.east) -- node[sign, above, sloped] {\(+\) atau \(-\)} (damage.west);
+\draw[arr] (eq.east) -- node[sign, above, sloped] {\(+\) atau \(-\)} (opp.west);
+\draw[arr] (eq.east) -- node[sign, above, sloped] {\(+\)} (aid.west);
+\draw[arr] (eq.east) -- node[sign, below, sloped] {\(+\) atau \(-\)} (sc.west);
+
+\draw[arr] (damage.east) -- node[sign, above, sloped] {\(+\) jika disrupsi; \(-\) jika pemulihan} (conflict.west);
+\draw[arr] (opp.east) -- node[sign, above, sloped] {\(-\): opportunity cost} (conflict.west);
+\draw[arr] (aid.east) -- node[sign, below, sloped] {\(-\) relief; \(+\) grievance distribusi} (conflict.west);
+\draw[arr] (sc.east) -- node[sign, below, sloped] {\(-\): koordinasi/solidaritas} (conflict.west);
+
+\draw[darr] (moderator.north) -- (conflict.south);
+\draw[darr] (moderator.west) -- ++(-20mm,0) |- (eq.south);
+
+\begin{{scope}}[on background layer]
+\node[draw=teal!25, fill=teal!3, rounded corners=5pt, fit=(damage)(opp)(aid)(sc), inner sep=7pt, label={{[font=\bfseries\sffamily\small, text=teal!60!black]above:Transmission mechanisms \(M^k_{{v,t}}\)}}] {{}};
+\end{{scope}}
+\end{{tikzpicture}}%
+}
+\caption{{Theory of Change efek gempa terhadap konflik. Diagram menekankan bahwa tanda total effect tidak harus positif: gempa dapat menaikkan konflik melalui kerusakan dan tekanan ekonomi, tetapi juga dapat menurunkan konflik melalui solidaritas, bantuan, rekonstruksi, dan koordinasi komunitas.}}
+\end{{figure}}
+\end{{landscape}}
+
+\section*{{Variabel Utama dan Persamaan Empiris}}
+Outcome konflik utama:
+\[
+Y_{{v,t}} = \mathbb{{1}}\{\text{{perkelahian massal antar warga/desa/suku di desa }}v\text{{ pada wave }}t\}.
+\]
+Spesifikasi total effect:
+\[
+Y_{{v,t}} = \beta E_{{v,t-\ell}} + \mu_v + \lambda_t + X'_{{v,t-\ell}}\gamma + \varepsilon_{{v,t}}.
+\]
+Spesifikasi mekanisme:
+\[
+M^k_{{v,t}} = \theta_k E_{{v,t-\ell}} + \mu_v + \lambda_t + X'_{{v,t-\ell}}\delta_k + u^k_{{v,t}}.
+\]
+Jika \(\beta<0\), mekanisme yang paling konsisten adalah: \(E\) menaikkan bantuan/rekonstruksi atau modal sosial, dan mekanisme tersebut menurunkan konflik; atau \(E\) menaikkan kesempatan kerja rekonstruksi/konsumsi sehingga opportunity cost konflik naik.
+
+\section*{{Aturan Penggunaan Jika Pertanyaan Berbeda antar Tahun}}
+\begin{{enumerate}}
+\item Jika wording berbeda tetapi konsep inti sama, gunakan variabel yang lebih kasar. Contoh: gotong royong 2003/2005/2014/2018+ lebih aman sebagai \(sc\_gotong\_any\), bukan intensitas.
+\item Jika recall period berbeda, buat versi harmonisasi dan versi robustness. Contoh: bekerja 3 bulan terakhir versus seminggu terakhir tidak boleh dicampur tanpa dummy wave dan robustness.
+\item Jika kategori program berubah, gunakan kategori luas. Contoh: Raskin/Rastra/Bantuan Pangan/PKH/KKS/KIP/KIS dibuat \(aid\_any\) atau subkategori bantuan pangan/kesehatan/pendidikan.
+\item Jika item hanya ada pada sebagian wave, gunakan sebagai mekanisme parsial, bukan balanced panel. Contoh: \(sc\_security\_collective\) kuat untuk 2003-2008, tetapi tidak boleh dipaksa sampai 2024.
+\item Jangan menggunakan variabel pascagempa sebagai kontrol utama dalam total effect karena berisiko menjadi bad control. Gunakan sebagai outcome mekanisme.
+\end{{enumerate}}
+
+{longtable(rows)}
+
+\section*{{Prioritas Variabel Mekanisme untuk Paper 1}}
+\textbf{{Prioritas 1 - paling feasible untuk diuji:}} konsumsi per kapita, food share, working share, bantuan sosial, housing/basic services dari SUSENAS dengan ID desa; gotong royong dan konflik dari PODES.
+
+\textbf{{Prioritas 2 - feasible setelah crosswalk raw variable dikunci:}} road quality, market access, puskesmas/sekolah, electricity share, disaster damage, mitigation, BPD/LMK/linmas dari PODES.
+
+\textbf{{Prioritas 3 - gunakan sebagai narasi/literatur atau robustness parsial:}} distribusi bantuan yang tidak adil, trauma/psikologis, trust interpersonal, religious coping, dan displacement individual jika tidak tersedia konsisten dalam PODES/SUSENAS.
+
+\section*{{Interpretasi Tanda}}
+\begin{{itemize}}
+\item \(MMI \rightarrow konflik >0\): konsisten dengan kerusakan aset, shock pendapatan, gangguan layanan, dan grievance distribusi bantuan.
+\item \(MMI \rightarrow konflik <0\): konsisten dengan solidaritas sosial, gotong royong, bantuan/rekonstruksi, peningkatan kerja rekonstruksi, dan koordinasi lokal yang lebih kuat.
+\item Karena hasil utama Bapak menunjukkan tanda negatif, uji mekanisme yang paling penting adalah: apakah \(MMI\) menaikkan \(sc\_gotong\_any/sc\_gotong\_high\), \(aid\_any\), \(working\_share\), atau konsumsi; dan apakah mekanisme itu secara teoritis bergerak ke arah penurunan konflik.
+\end{{itemize}}
+
+\section*{{Rujukan Teoretis yang Mendukung Mekanisme}}
+Opportunity cost mengikuti Becker (1968) dan Dube and Vargas (2013): ketika pendapatan atau kesempatan kerja naik, biaya ikut konflik naik. Jalur pasar kerja dan rekonstruksi mengikuti Kirchberger (2017) dan Gignoux and Menendez (2016): bencana dapat merusak aset tetapi juga memicu rekonstruksi dan pemulihan ekonomi. Jalur modal sosial mengikuti Bai and Li (2021): bencana dapat meningkatkan keterlibatan sosial. Jalur bantuan dan grievance mengikuti De Juan et al. (2020): bantuan pascabencana dapat menurunkan kebutuhan tetapi juga memicu konflik jika distribusinya dipersepsikan tidak adil.
+
+\section*{{Catatan Audit}}
+Dokumen ini menggunakan hasil audit kuesioner/layout PODES dan SUSENAS yang sudah dibuat di folder output. Pertanyaan yang telah terlihat dalam teks kuesioner disebutkan langsung. Jika nama raw variable atau kategori nilai belum dikunci dari microdata/layout, dokumen menandai kebutuhan tersebut dan tidak memaksakan status final.
+
+\end{{document}}
+"""
+
+
+def main() -> None:
+    DRAFTS.mkdir(parents=True, exist_ok=True)
+    TABLES.mkdir(parents=True, exist_ok=True)
+    rows = mechanism_rows()
+    csv_path = TABLES / "toc_mechanism_variables_podes_susenas_id.csv"
+    tex_path = DRAFTS / "toc_mechanism_earthquake_conflict_podes_susenas_id.tex"
+    pdf_path = DRAFTS / "toc_mechanism_earthquake_conflict_podes_susenas_id.pdf"
+    write_csv(rows, csv_path)
+    tex_path.write_text(tex_document(rows), encoding="utf-8")
+    for _ in range(2):
+        subprocess.run(
+            ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", tex_path.name],
+            cwd=DRAFTS,
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+    print(f"PDF: {pdf_path}")
+    print(f"TeX: {tex_path}")
+    print(f"CSV: {csv_path}")
+
+
+if __name__ == "__main__":
+    main()
