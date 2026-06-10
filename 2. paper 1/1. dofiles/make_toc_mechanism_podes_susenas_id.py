@@ -262,7 +262,7 @@ def longtable(rows: list[dict[str, str]]) -> str:
 
 
 def tex_document(rows: list[dict[str, str]]) -> str:
-    return rf"""
+    template = r"""
 \documentclass[11pt,a4paper]{{article}}
 \usepackage[margin=0.75in]{{geometry}}
 \usepackage{{pdflscape}}
@@ -313,8 +313,8 @@ di mana \(M^k_{{v,t}}\) adalah mekanisme ke-\(k\), \(E_{{v,t-\ell}}\) adalah MMI
   mech/.style={{box, fill=graybox, draw=teal!80!black, minimum width=55mm}},
   outcome/.style={{box, fill=red!7, draw=red!80!black, minimum width=44mm}},
   data/.style={{font=\scriptsize\sffamily, align=center, text=black!75}},
-  arr/.style={{-{Latex[length=3mm,width=2mm]}, line width=0.9pt, draw=navy!80}},
-  darr/.style={{-{Latex[length=2.4mm,width=1.8mm]}, line width=0.75pt, draw=black!55, dashed}},
+  arr/.style={{-{{Latex[length=3mm,width=2mm]}}, line width=0.9pt, draw=navy!80}},
+  darr/.style={{-{{Latex[length=2.4mm,width=1.8mm]}}, line width=0.75pt, draw=black!55, dashed}},
   sign/.style={{font=\scriptsize\sffamily, fill=white, inner sep=1.5pt, text=black!75}}
 ]
 \node[input] (eq) {{\bfseries Earthquake exposure}\\MMI mean/max, \(D(MMI\geq VI)\)\\\scriptsize USGS ShakeMap, desa-year\\\scriptsize lag \(t-1,t-2,t-3\)}};
@@ -374,7 +374,7 @@ Jika \(\beta<0\), mekanisme yang paling konsisten adalah: \(E\) menaikkan bantua
 \item Jangan menggunakan variabel pascagempa sebagai kontrol utama dalam total effect karena berisiko menjadi bad control. Gunakan sebagai outcome mekanisme.
 \end{{enumerate}}
 
-{longtable(rows)}
+%%LONGTABLE%%
 
 \section*{{Prioritas Variabel Mekanisme untuk Paper 1}}
 \textbf{{Prioritas 1 - paling feasible untuk diuji:}} konsumsi per kapita, food share, working share, bantuan sosial, housing/basic services dari SUSENAS dengan ID desa; gotong royong dan konflik dari PODES.
@@ -398,6 +398,8 @@ Dokumen ini menggunakan hasil audit kuesioner/layout PODES dan SUSENAS yang suda
 
 \end{{document}}
 """
+    template = template.replace("{{", "{").replace("}}", "}")
+    return template.replace("%%LONGTABLE%%", longtable(rows))
 
 
 def main() -> None:
