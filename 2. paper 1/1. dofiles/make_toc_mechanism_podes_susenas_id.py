@@ -29,7 +29,7 @@ def tex_escape(x: object) -> str:
         "%": r"\%",
         "$": r"\$",
         "#": r"\#",
-        "_": r"\_",
+        "_": r"\_\allowbreak{}",
         "{": r"\{",
         "}": r"\}",
         "~": r"\textasciitilde{}",
@@ -238,8 +238,8 @@ def longtable(rows: list[dict[str, str]]) -> str:
     return rf"""
 \begin{{landscape}}
 \tiny
-\setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{1.08}
+\setlength{{\tabcolsep}}{{2.5pt}}
+\renewcommand{{\arraystretch}}{{1.08}}
 \begin{{longtable}}{{@{{}}{''.join(c[1] for c in cols)}@{{}}}}
 \caption{{Katalog mekanisme yang dapat diuji dari PODES dan SUSENAS}}\label{{tab:mechanism-catalog}}\\
 \toprule
