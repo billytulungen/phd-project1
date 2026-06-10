@@ -171,6 +171,32 @@ def mechanism_rows() -> list[dict[str, str]]:
             "panel": "Hanya panel pendek 2003-2008; untuk wave baru perlu proksi state/security lain seperti linmas/BPD/LMK jika terverifikasi.",
         },
         {
+            "cluster": "E. Contact opportunity dan mobilitas",
+            "variable": "contact_opportunity_index",
+            "dataset": "PODES",
+            "years": "2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024; komponen spesifik tergantung crosswalk per wave",
+            "question": "PDF TOC lama menekankan channel 'Contact Opportunity Falls'. Audit PODES menemukan kandidat jalan, pasar, internet, sinyal telepon/komunikasi, jarak/akses ke ibu kota, dan jumlah penduduk/kepadatan. Nomor pertanyaan harus dikunci dari layout per wave sebelum estimasi.",
+            "generated": "contact_opportunity_index = mean(z(connectivity), z(population_density/contact_scale), z(market_access), z(road_passable), z(internet_or_mobile_access)); versi stress memakai tanda berlawanan untuk isolation/no_access.",
+            "expected_mmi_to_mechanism": "-",
+            "expected_mechanism_to_conflict": "+",
+            "interpretation": "Jika gempa menurunkan mobilitas dan kesempatan berkumpul/bertemu, peluang eskalasi menjadi perkelahian massal bisa turun. Ini channel mekanis yang berbeda dari social capital: konflik turun karena kesempatan kontak turun, bukan karena kohesi naik.",
+            "feasibility": "Feasible sebagai mekanisme sekunder PODES setelah raw variable konektivitas dikunci. Jangan dicampur dengan opportunity-cost ekonomi.",
+            "panel": "Kemungkinan panel panjang dengan indeks kasar; komponen digital lebih pendek karena internet/mobile tidak tersedia penuh di wave awal.",
+        },
+        {
+            "cluster": "E. Contact opportunity dan mobilitas",
+            "variable": "connectivity_stress_index",
+            "dataset": "PODES",
+            "years": "2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024; tergantung komponen jalan/transportasi/digital",
+            "question": "Kandidat dari PDF lama: no internet, no mobile signal, no asphalt road, road access disruption, distance-to-capital. Audit PODES menunjukkan item jalan, pasar, listrik, internet/sinyal, dan transportasi perlu dikunci per wave.",
+            "generated": "connectivity_stress_index = mean(z(no_asphalt_or_bad_road), z(no_internet), z(no_mobile_signal), z(distance_to_capital), -z(road_passable)). Nilai tinggi berarti akses lebih buruk.",
+            "expected_mmi_to_mechanism": "+",
+            "expected_mechanism_to_conflict": "-/+",
+            "interpretation": "Akses buruk bisa menurunkan realisasi mass fighting melalui contact disruption, tetapi juga bisa menaikkan grievance dan menghambat bantuan. Karena tanda ambigu, gunakan sebagai channel competing forces, bukan bukti tunggal.",
+            "feasibility": "Feasible setelah harmonisasi PODES; sangat berguna untuk menjelaskan efek negatif bila MMI menaikkan isolation dan konflik turun.",
+            "panel": "Panel parsial/panjang tergantung komponen. Pisahkan index akses fisik dari index akses digital.",
+        },
+        {
             "cluster": "E. Kapasitas negara dan akses institusi",
             "variable": "state_capacity_index",
             "dataset": "PODES",
@@ -195,6 +221,19 @@ def mechanism_rows() -> list[dict[str, str]]:
             "interpretation": "Kerusakan akses jalan/pasar menurunkan aktivitas ekonomi dan bantuan. Akses lebih baik menurunkan tekanan dan konflik.",
             "feasibility": "Feasible setelah raw variable per wave dikunci; jangan klaim final sebelum crosswalk.",
             "panel": "Kemungkinan panel dengan harmonisasi kasar; wording/kategori jalan harus dicek per wave.",
+        },
+        {
+            "cluster": "G. Benchmark social capital langsung",
+            "variable": "ifls_social_capital_benchmark",
+            "dataset": "IFLS / Bai and Li (2021); benchmark literatur, bukan panel utama PODES",
+            "years": "IFLS2 1997/98, IFLS3 2000, IFLS4 2007/08, IFLS5 2014/15 bila geocode/linkage tersedia",
+            "question": "PDF TOC lama mencatat Bai and Li (2021) memakai IFLS untuk community meetings, volunteering, voting, dan arisan. Civelli et al. (2023) memakai Susenas 2012 social capital module untuk trust, community participation, social insurance, dan intergroup tolerance.",
+            "generated": "Benchmark index = mean standardized components: community meetings, volunteering, voting, arisan, civic organization density. Jika IFLS geocode tersedia, regresikan komponen/indeks pada PGA/MMI sebagai supplementary analysis.",
+            "expected_mmi_to_mechanism": "+",
+            "expected_mechanism_to_conflict": "-",
+            "interpretation": "Ini sumber paling dekat untuk social capital langsung. Ia membantu menjustifikasi bahwa gempa dapat menaikkan keterlibatan sosial, tetapi tidak menggantikan PODES/SUSENAS untuk panel desa-tahun utama.",
+            "feasibility": "Gunakan sebagai benchmark/literature bridge kecuali linkage IFLS-geocode ke exposure gempa sudah dibangun.",
+            "panel": "Tidak menjadi panel utama PODES; cocok untuk supplementary or validation analysis.",
         },
     ]
 
@@ -226,6 +265,16 @@ def placement_decision(variable: str) -> tuple[str, str]:
         return (
             "Mekanisme sekunder / validasi dampak",
             "Masuk akal sebagai jalur disrupsi fisik, tetapi rawan measurement error dan perubahan definisi. Gunakan sebagai uji tambahan atau validasi dampak, bukan klaim mekanisme inti.",
+        )
+    if variable in {"contact_opportunity_index", "connectivity_stress_index"}:
+        return (
+            "Mekanisme sekunder yang relevan untuk efek negatif",
+            "Ini menguji apakah gempa menurunkan kesempatan kontak/mobilitas yang memungkinkan perkelahian massal. Jangan tafsirkan sebagai social capital atau welfare.",
+        )
+    if variable in {"ifls_social_capital_benchmark"}:
+        return (
+            "Benchmark literatur / supplementary",
+            "Sumber ini paling dekat dengan social capital langsung, tetapi bukan panel utama PODES-SUSENAS. Gunakan untuk menambatkan interpretasi pada Bai and Li dan Civelli et al.",
         )
     if variable in {"mitigation_any / preparedness_any"}:
         return (
@@ -282,6 +331,21 @@ def argument_and_citation(row: dict[str, str]) -> str:
             "Upaya warga menjaga keamanan menangkap kapasitas koordinasi lokal dan social order, bukan trust murni. Ia dekat dengan community collective action "
             "tetapi juga bisa reaktif terhadap ancaman. Maka posisinya parsial: cocok sebagai mekanisme social order pada 2003-2008, bukan indeks social capital umum."
         )
+    if variable == "contact_opportunity_index":
+        return (
+            "PDF TOC lama benar menempatkan 'contact opportunity falls' sebagai jalur tersendiri. Untuk outcome perkelahian massal, kontak fisik, mobilitas, pasar, jalan, dan keramaian adalah prasyarat eskalasi. "
+            "Jika MMI menurunkan contact opportunity, konflik dapat turun meskipun latent tension naik. Ini sangat relevan untuk menjelaskan reduced-form negatif."
+        )
+    if variable == "connectivity_stress_index":
+        return (
+            "Connectivity stress adalah versi negatif dari akses. Ia bukan opportunity cost dalam arti Becker/Dube-Vargas, melainkan friksi mobilitas dan akses bantuan. "
+            "Tanda ke konflik ambiguous: isolasi dapat menurunkan kontak konfrontatif, tetapi juga dapat menaikkan keluhan dan memperlambat bantuan."
+        )
+    if variable == "ifls_social_capital_benchmark":
+        return (
+            "Bai and Li (2021) menjadi benchmark karena memakai data Indonesia dan PGA untuk menunjukkan peningkatan pertemuan komunitas, volunteering, voting, dan arisan. "
+            "Civelli et al. (2023) membantu struktur multidimensi social capital. Gunakan IFLS untuk validasi konsep, bukan untuk mengganti panel PODES."
+        )
     if variable == "housing_quality_index":
         return (
             "Kualitas rumah menangkap destruction/recovery channel. Gempa menurunkan kualitas tempat tinggal atau memicu perbaikan. Gignoux and Menendez (2016) "
@@ -328,6 +392,16 @@ def construction_guidance(row: dict[str, str]) -> str:
         return (
             "Ikuti prinsip indeks terstandardisasi bila menggabungkan beberapa komponen welfare/labor: arahkan semua komponen agar nilai tinggi berarti opportunity cost lebih tinggi, "
             "standardisasi per wave, lalu rata-rata. Contoh opportunity_cost_index = mean(z(ln_pc_exp), -z(food_share), z(working_share), z(wage_income_pc))."
+        )
+    if variable in {"contact_opportunity_index", "connectivity_stress_index"}:
+        return (
+            "Pisahkan dua indeks: physical_access_index untuk jalan/pasar/jarak, dan digital_access_index untuk internet/mobile signal. "
+            "Untuk contact_opportunity, nilai tinggi berarti peluang kontak lebih tinggi; untuk connectivity_stress, nilai tinggi berarti isolasi lebih tinggi. Jangan mencampur keduanya dalam satu arah tanpa recoding."
+        )
+    if variable == "ifls_social_capital_benchmark":
+        return (
+            "Ikuti prinsip Civelli/Bai-Li: kelompokkan komponen menjadi participation, mutual assistance/arisan, political participation, dan organization density. "
+            "Standardisasi komponen, lalu rata-rata. Laporkan sebagai supplementary benchmark karena coverage IFLS tidak sama dengan PODES."
         )
     if variable == "basic_services_index":
         return (
@@ -474,12 +548,13 @@ di mana \(M^k_{{v,t}}\) adalah mekanisme ke-\(k\), \(E_{{v,t-\ell}}\) adalah MMI
 ]
 \node[input] (eq) {{\shortstack{{\textbf{{Earthquake exposure}}\\MMI mean/max, \(D(MMI\geq VI)\)\\\scriptsize USGS ShakeMap, desa-year\\\scriptsize lag \(t-1,t-2,t-3\)}}};
 
-\node[mech, right=19mm of eq, yshift=32mm] (damage) {{\shortstack{{\textbf{{A. Disrupsi fisik \& layanan}}\\rumah, listrik, air, sanitasi,\\jalan/pasar, sekolah/puskesmas}}};
-\node[mech, right=19mm of eq, yshift=10mm] (opp) {{\shortstack{{\textbf{{B. Opportunity cost}}\\konsumsi per kapita, food share,\\bekerja, upah/pendapatan}}};
-\node[mech, right=19mm of eq, yshift=-12mm] (aid) {{\shortstack{{\textbf{{C. Relief \& rekonstruksi}}\\bantuan pangan/PKH/KIS/KIP,\\pemulihan konsumsi/kerja}}};
-\node[mech, right=19mm of eq, yshift=-34mm] (sc) {{\shortstack{{\textbf{{D. Social cohesion}}\\gotong royong, koordinasi warga,\\keamanan swadaya parsial}}};
+\node[mech, right=19mm of eq, yshift=40mm] (damage) {{\shortstack{{\textbf{{A. Disrupsi fisik \& layanan}}\\rumah, listrik, air, sanitasi,\\jalan/pasar, sekolah/puskesmas}}};
+\node[mech, right=19mm of eq, yshift=20mm] (opp) {{\shortstack{{\textbf{{B. Opportunity cost}}\\konsumsi per kapita, food share,\\bekerja, upah/pendapatan}}};
+\node[mech, right=19mm of eq, yshift=0mm] (aid) {{\shortstack{{\textbf{{C. Relief \& rekonstruksi}}\\bantuan pangan/PKH/KIS/KIP,\\pemulihan konsumsi/kerja}}};
+\node[mech, right=19mm of eq, yshift=-20mm] (sc) {{\shortstack{{\textbf{{D. Social cohesion}}\\gotong royong, koordinasi warga,\\keamanan swadaya parsial}}};
+\node[mech, right=19mm of eq, yshift=-40mm] (contact) {{\shortstack{{\textbf{{E. Contact opportunity}}\\mobilitas, jalan/pasar, keramaian,\\internet/sinyal sebagai akses}}};
 
-\node[outcome, right=22mm of opp, yshift=3mm] (conflict) {{\shortstack{{\textbf{{Conflict outcome}}\\perkelahian massal\\antar warga/desa/suku\\\scriptsize PODES 2003-2024}}};
+\node[outcome, right=22mm of aid, yshift=0mm] (conflict) {{\shortstack{{\textbf{{Conflict outcome}}\\perkelahian massal\\antar warga/desa/suku\\\scriptsize PODES 2003-2024}}};
 
 \node[box, fill=orange!8, draw=orange!90!black, below=21mm of conflict, minimum width=55mm] (moderator) {{\shortstack{{\textbf{{Moderator / konteks}}\\state capacity awal, baseline social capital,\\remoteness, KRB, population density}}};
 
@@ -487,17 +562,19 @@ di mana \(M^k_{{v,t}}\) adalah mekanisme ke-\(k\), \(E_{{v,t-\ell}}\) adalah MMI
 \draw[arr] (eq.east) -- (opp.west);
 \draw[arr] (eq.east) -- (aid.west);
 \draw[arr] (eq.east) -- (sc.west);
+\draw[arr] (eq.east) -- (contact.west);
 
-\draw[arr] (damage.east) -- ([yshift=10mm]conflict.west);
-\draw[arr] (opp.east) -- ([yshift=3mm]conflict.west);
-\draw[arr] (aid.east) -- ([yshift=-4mm]conflict.west);
-\draw[arr] (sc.east) -- ([yshift=-11mm]conflict.west);
+\draw[arr] (damage.east) -- ([yshift=14mm]conflict.west);
+\draw[arr] (opp.east) -- ([yshift=7mm]conflict.west);
+\draw[arr] (aid.east) -- (conflict.west);
+\draw[arr] (sc.east) -- ([yshift=-7mm]conflict.west);
+\draw[arr] (contact.east) -- ([yshift=-14mm]conflict.west);
 
 \draw[darr] (moderator.north) -- (conflict.south);
-\node[box, fill=white, draw=black!25, align=left, font=\scriptsize\sffamily, below=7mm of sc, minimum width=120mm, inner sep=4pt] (legend) {{\textbf{{Ekspektasi arah:}} A menaikkan konflik jika disrupsi dominan. B menurunkan konflik jika pendapatan/kerja naik, tetapi menaikkan konflik jika welfare jatuh.\\ C menurunkan konflik jika relief efektif, tetapi bisa menaikkan konflik jika distribusi bantuan memicu grievance. D menurunkan konflik jika koordinasi/gotong royong naik.}};
+\node[box, fill=white, draw=black!25, align=left, font=\scriptsize\sffamily, below=7mm of contact, minimum width=126mm, inner sep=4pt] (legend) {{\textbf{{Ekspektasi arah:}} A konflik \(+\) jika disrupsi dominan. B konflik \(-\) jika pendapatan/kerja naik, tetapi \(+\) jika welfare jatuh.\\ C konflik \(-\) jika relief efektif, \(+\) jika grievance distribusi. D konflik \(-\) jika koordinasi naik. E konflik \(-\) jika kesempatan kontak/mobilitas turun.}};
 
 \begin{{scope}}[on background layer]
-\node[draw=teal!25, fill=teal!3, rounded corners=5pt, fit=(damage)(opp)(aid)(sc), inner sep=7pt, label={{[font=\bfseries\sffamily\small, text=teal!60!black]above:Mekanisme yang diuji sebagai outcome \(M^k_{{v,t}}\)}}] {{}};
+\node[draw=teal!25, fill=teal!3, rounded corners=5pt, fit=(damage)(opp)(aid)(sc)(contact), inner sep=7pt, label={{[font=\bfseries\sffamily\small, text=teal!60!black]above:Mekanisme yang diuji sebagai outcome \(M^k_{{v,t}}\)}}] {{}};
 \end{{scope}}
 \end{{tikzpicture}}%
 }
@@ -518,7 +595,7 @@ Spesifikasi mekanisme:
 \[
 M^k_{{v,t}} = \theta_k E_{{v,t-\ell}} + \mu_v + \lambda_t + X'_{{v,t-\ell}}\delta_k + u^k_{{v,t}}.
 \]
-Jika \(\beta<0\), mekanisme yang paling konsisten adalah: \(E\) menaikkan bantuan/rekonstruksi atau modal sosial, dan mekanisme tersebut menurunkan konflik; atau \(E\) menaikkan kesempatan kerja rekonstruksi/konsumsi sehingga opportunity cost konflik naik.
+Jika \(\beta<0\), mekanisme yang paling konsisten adalah: \(E\) menaikkan bantuan/rekonstruksi atau modal sosial, \(E\) menaikkan kesempatan kerja rekonstruksi/konsumsi sehingga opportunity cost konflik naik, atau \(E\) menurunkan kesempatan kontak/mobilitas sehingga peluang perkelahian massal turun. Channel terakhir penting karena ia menjelaskan konflik turun tanpa harus mengklaim bahwa latent tension juga turun.
 
 \section*{{Aturan Penggunaan Jika Pertanyaan Berbeda antar Tahun}}
 \begin{{enumerate}}
@@ -564,7 +641,7 @@ Nilai tinggi berarti disrupsi layanan lebih rendah atau pemulihan lebih baik.
 \section*{{Prioritas Variabel Mekanisme untuk Paper 1}}
 \textbf{{Prioritas 1 - mekanisme utama paling feasible:}} \(ln\_pc\_exp\), \(food\_share\), \(working\_share\), \(aid\_any\), \(housing\_quality\_index\), \(basic\_services\_index\), dan \(sc\_gotong\_any/sc\_gotong\_high\). Ini adalah outcome antara yang dapat diregresikan langsung pada MMI lagged.
 
-\textbf{{Prioritas 2 - mekanisme sekunder atau validasi dampak:}} \(market\_access/road\_quality\), \(disaster\_earthquake\_reported\), dan fasilitas desa PODES. Ini berguna untuk menunjukkan disrupsi fisik, tetapi raw variable dan perubahan wording harus dikunci.
+\textbf{{Prioritas 2 - mekanisme sekunder atau validasi dampak:}} \(contact\_opportunity\_index\), \(connectivity\_stress\_index\), \(market\_access/road\_quality\), \(disaster\_earthquake\_reported\), dan fasilitas desa PODES. Ini berguna untuk menunjukkan disrupsi fisik dan turunnya kesempatan kontak, tetapi raw variable dan perubahan wording harus dikunci.
 
 \textbf{{Bukan mekanisme utama:}} \(state\_capacity\_index\), baseline social capital, remoteness, KRB/hazard zone, dan population density. Variabel ini lebih tepat sebagai moderator, konteks, heterogeneity variable, atau baseline control. Ia baru menjadi mekanisme jika dapat ditunjukkan berubah karena gempa.
 
@@ -574,7 +651,7 @@ Nilai tinggi berarti disrupsi layanan lebih rendah atau pemulihan lebih baik.
 \begin{{itemize}}
 \item \(MMI \rightarrow konflik >0\): konsisten dengan kerusakan aset, shock pendapatan, gangguan layanan, dan grievance distribusi bantuan.
 \item \(MMI \rightarrow konflik <0\): konsisten dengan solidaritas sosial, gotong royong, bantuan/rekonstruksi, peningkatan kerja rekonstruksi, dan koordinasi lokal yang lebih kuat.
-\item Karena hasil utama Bapak menunjukkan tanda negatif, uji mekanisme yang paling penting adalah: apakah \(MMI\) menaikkan \(sc\_gotong\_any/sc\_gotong\_high\), \(aid\_any\), \(working\_share\), atau konsumsi; dan apakah mekanisme itu secara teoritis bergerak ke arah penurunan konflik.
+\item Karena hasil utama Bapak menunjukkan tanda negatif, uji mekanisme yang paling penting adalah: apakah \(MMI\) menaikkan \(sc\_gotong\_any/sc\_gotong\_high\), \(aid\_any\), \(working\_share\), atau konsumsi; dan apakah \(MMI\) menurunkan \(contact\_opportunity\_index\) atau menaikkan \(connectivity\_stress\_index\). Mekanisme terakhir menjelaskan turunnya konflik melalui berkurangnya peluang konfrontasi massal.
 \end{{itemize}}
 
 \section*{{Rujukan Teoretis yang Mendukung Mekanisme}}
