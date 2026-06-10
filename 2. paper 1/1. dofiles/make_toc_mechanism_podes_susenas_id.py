@@ -245,6 +245,110 @@ def placement_decision(variable: str) -> tuple[str, str]:
     return ("Perlu evaluasi", "Belum cukup kuat untuk ditempatkan sebagai mekanisme utama.")
 
 
+def argument_and_citation(row: dict[str, str]) -> str:
+    variable = row["variable"]
+    if variable == "ln_pc_exp":
+        return (
+            "Ini adalah proxy langsung untuk resource constraint rumah tangga. Dalam kerangka opportunity cost, "
+            "pendapatan/konsumsi yang lebih tinggi menaikkan biaya relatif untuk terlibat dalam kekerasan; "
+            "Dube and Vargas (2013) memakai logika opportunity-cost dalam konflik, sementara Gignoux and Menendez (2016) "
+            "menunjukkan gempa dapat memengaruhi welfare di Indonesia. Karena itu ln_pc_exp adalah mekanisme utama, bukan sekadar kontrol."
+        )
+    if variable == "food_share":
+        return (
+            "Food share adalah proxy tekanan kesejahteraan ala Engel: ketika rumah tangga makin miskin, porsi pengeluaran makanan cenderung naik. "
+            "Jika MMI menaikkan food_share, interpretasinya bukan 'modal sosial' tetapi welfare stress. Jalur ke konflik positif bila tekanan konsumsi "
+            "meningkatkan grievance atau menurunkan opportunity cost."
+        )
+    if variable == "employment_rate / working_share":
+        return (
+            "Ini mengukur margin pasar kerja. Kirchberger (2017) menunjukkan bencana dapat mengubah permintaan tenaga kerja melalui destruksi dan rekonstruksi. "
+            "Jika MMI menaikkan working_share karena rekonstruksi, tanda terhadap konflik diprediksi negatif; jika MMI menurunkan kerja reguler, tanda bisa positif."
+        )
+    if variable == "aid_any / food_aid_any / pkh_any":
+        return (
+            "Bantuan adalah jalur relief dan sekaligus potensi grievance. De Juan et al. (2020) menunjukkan distribusi bantuan pascabencana dapat berkaitan "
+            "dengan konflik. Karena SUSENAS mencatat penerimaan bantuan rumah tangga, variabel ini layak sebagai outcome mekanisme; namun arah efek ke konflik "
+            "ambiguous: relief menurunkan konflik, distribusi yang dipersepsikan tidak adil dapat menaikkannya."
+        )
+    if variable == "sc_gotong_any / sc_gotong_high":
+        return (
+            "Ini adalah proxy paling dekat untuk social cohesion di PODES. Civelli et al. (2023) mengukur social capital Indonesia melalui beberapa dimensi: "
+            "trust in neighbours, community participation, social insurance, dan intergroup tolerance. PODES tidak punya trust/tolerance sebaik Susenas 2012, "
+            "tetapi gotong royong menangkap community participation dan mutual assistance. Karena itu gunakan sebagai indeks parsial social cohesion, bukan social capital penuh."
+        )
+    if variable == "sc_security_collective":
+        return (
+            "Upaya warga menjaga keamanan menangkap kapasitas koordinasi lokal dan social order, bukan trust murni. Ia dekat dengan community collective action "
+            "tetapi juga bisa reaktif terhadap ancaman. Maka posisinya parsial: cocok sebagai mekanisme social order pada 2003-2008, bukan indeks social capital umum."
+        )
+    if variable == "housing_quality_index":
+        return (
+            "Kualitas rumah menangkap destruction/recovery channel. Gempa menurunkan kualitas tempat tinggal atau memicu perbaikan. Gignoux and Menendez (2016) "
+            "menekankan konsekuensi welfare jangka panjang gempa di Indonesia; indeks ini menjadi proxy kondisi material yang menjembatani shock fisik ke tekanan sosial."
+        )
+    if variable == "basic_services_index":
+        return (
+            "Akses listrik, air, sanitasi, kesehatan, dan pendidikan mengukur public-service disruption. Jika layanan memburuk, biaya pemulihan dan grievance naik. "
+            "Jika layanan membaik melalui rekonstruksi, konflik bisa turun. Ini mekanisme substantif, tetapi komponen PODES/SUSENAS harus dipisah agar tidak mencampur level rumah tangga dan fasilitas desa tanpa aturan agregasi."
+        )
+    if variable == "disaster_earthquake_reported":
+        return (
+            "Variabel ini bukan treatment karena treatment utama harus MMI/PGA berbasis geofisika. Namun ia berguna sebagai manipulation/first-stage style check: "
+            "desa dengan MMI lebih tinggi seharusnya lebih mungkin melaporkan bencana/kerusakan. Karena self-reported, gunakan sebagai validasi dampak, bukan mekanisme inti."
+        )
+    if variable == "market_access / road_quality":
+        return (
+            "Jalan/pasar adalah jalur akses ekonomi. Ia masuk setelah shock jika gempa merusak konektivitas, lalu memengaruhi kesempatan kerja, harga, bantuan, dan mobilitas. "
+            "Namun jika hanya mengukur akses baseline, posisinya moderator/kontrol. Karena PODES sering menanyakan kondisi akses desa, timing harus dikunci sebelum disebut mekanisme."
+        )
+    if variable == "mitigation_any / preparedness_any":
+        return (
+            "Mitigasi lebih tepat sebagai preparedness atau response. Jika diukur sebelum gempa, ia moderator yang menahan dampak shock. Jika diukur setelah gempa, ia outcome respons. "
+            "Karena PODES memakai recall period berbeda dan beberapa item bisa mencerminkan risiko historis, jangan jadikan jalur utama tanpa timing yang jelas."
+        )
+    if variable == "state_capacity_index":
+        return (
+            "Kapasitas negara lokal dapat meredam konflik, tetapi sebagai variabel baseline ia bukan transmisi. Ia moderator: desa dengan BPD/LMK/linmas/layanan lebih kuat mungkin "
+            "lebih mampu mengelola bantuan dan ketegangan. Ia baru menjadi mekanisme jika perubahan kapasitas setelah gempa dapat diukur secara eksplisit."
+        )
+    return "Argumen belum cukup kuat; perlu audit lanjutan."
+
+
+def construction_guidance(row: dict[str, str]) -> str:
+    variable = row["variable"]
+    if variable == "sc_gotong_any / sc_gotong_high":
+        return (
+            "Adaptasi Civelli et al. (2023): buat indeks social cohesion per wave dengan komponen yang tersedia. "
+            "Core PODES: gotong royong any/high. Tambahan jika terverifikasi: arisan/ZIS sebagai mutual insurance, keamanan swadaya sebagai collective action, "
+            "kegiatan sosial/keagamaan sebagai participation. Standardisasi tiap komponen dalam wave: z_j=(x_j-mean_j)/sd_j; indeks = rata-rata z_j. "
+            "Untuk panel panjang, gunakan common-components index; untuk 2018-2024, gunakan richer index dengan sc_gotong_high."
+        )
+    if variable in {"ln_pc_exp", "food_share", "employment_rate / working_share"}:
+        return (
+            "Ikuti prinsip indeks terstandardisasi bila menggabungkan beberapa komponen welfare/labor: arahkan semua komponen agar nilai tinggi berarti opportunity cost lebih tinggi, "
+            "standardisasi per wave, lalu rata-rata. Contoh opportunity_cost_index = mean(z(ln_pc_exp), -z(food_share), z(working_share), z(wage_income_pc))."
+        )
+    if variable == "basic_services_index":
+        return (
+            "Buat komponen biner yang comparable: electricity_access, safe_water_access, sanitation_access, health_access, education_access. "
+            "Standardisasi per wave atau gunakan share/mean komponen biner. Pisahkan indeks rumah tangga SUSENAS dari indeks fasilitas desa PODES, lalu bandingkan sebagai robustness."
+        )
+    if variable == "aid_any / food_aid_any / pkh_any":
+        return (
+            "Jangan gabung semua program sebagai satu indeks rinci lintas tahun. Gunakan family-level indicators: food_aid_any, cash_transfer_any, health_education_aid_any, aid_any. "
+            "Di level desa: weighted mean rumah tangga penerima. Untuk mechanism sign, lihat apakah MMI menaikkan coverage bantuan."
+        )
+    if variable == "housing_quality_index":
+        return (
+            "Recode material atap/dinding/lantai ke durable=1, non-durable=0; tambahkan listrik, air, sanitasi bila ingin housing-services index. "
+            "Jangan interpretasikan sebagai kerusakan gempa langsung kecuali timing mendukung; ini lebih aman sebagai living-condition recovery/stress proxy."
+        )
+    return (
+        "Gunakan indeks hanya jika komponen mengukur konsep yang sama dan arah interpretasinya sama. Jika tidak, laporkan komponen terpisah."
+    )
+
+
 def evaluated_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     out = []
     for row in rows:
@@ -252,18 +356,20 @@ def evaluated_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
         placement, recommendation = placement_decision(row["variable"])
         row["causal_placement"] = placement
         row["recommendation"] = recommendation
+        row["argument_citation"] = argument_and_citation(row)
+        row["construction_guidance"] = construction_guidance(row)
         out.append(row)
     return out
 
 
 def longtable(rows: list[dict[str, str]]) -> str:
     cols = [
-        ("Penempatan kausal", r">{\RaggedRight\arraybackslash}p{0.105\linewidth}"),
-        ("Variabel analisis", r">{\RaggedRight\arraybackslash}p{0.105\linewidth}"),
-        ("Data dan pertanyaan", r">{\RaggedRight\arraybackslash}p{0.245\linewidth}"),
-        ("Cara generate", r">{\RaggedRight\arraybackslash}p{0.16\linewidth}"),
-        ("Arah ekspektasi", r">{\RaggedRight\arraybackslash}p{0.105\linewidth}"),
-        ("Evaluasi penggunaan", r">{\RaggedRight\arraybackslash}p{0.19\linewidth}"),
+        ("Penempatan", r">{\RaggedRight\arraybackslash}p{0.085\linewidth}"),
+        ("Variabel", r">{\RaggedRight\arraybackslash}p{0.095\linewidth}"),
+        ("Data dan pertanyaan", r">{\RaggedRight\arraybackslash}p{0.19\linewidth}"),
+        ("Generate/proxy", r">{\RaggedRight\arraybackslash}p{0.14\linewidth}"),
+        ("Argumen dan citasi", r">{\RaggedRight\arraybackslash}p{0.24\linewidth}"),
+        ("Evaluasi", r">{\RaggedRight\arraybackslash}p{0.16\linewidth}"),
     ]
     header = " & ".join(tex_escape(c[0]) for c in cols) + r" \\"
     body = []
@@ -275,8 +381,8 @@ def longtable(rows: list[dict[str, str]]) -> str:
             r["causal_placement"],
             r["variable"],
             data_question,
-            r["generated"],
-            direction,
+            f"{r['generated']} {r['construction_guidance']} Arah: {direction}",
+            r["argument_citation"],
             evaluation,
         ]
         body.append(" & ".join(tex_escape(v) for v in vals) + r" \\")
@@ -422,6 +528,36 @@ Jika \(\beta<0\), mekanisme yang paling konsisten adalah: \(E\) menaikkan bantua
 \item Jika item hanya ada pada sebagian wave, gunakan sebagai mekanisme parsial, bukan balanced panel. Contoh: \(sc\_security\_collective\) kuat untuk 2003-2008, tetapi tidak boleh dipaksa sampai 2024.
 \item Jangan menggunakan variabel pascagempa sebagai kontrol utama dalam total effect karena berisiko menjadi bad control. Gunakan sebagai outcome mekanisme.
 \end{{enumerate}}
+
+\section*{{Adaptasi Civelli et al. (2023) untuk Konstruksi Indeks}}
+Civelli et al. (2023) mengukur social capital Indonesia dengan beberapa dimensi, bukan satu item tunggal: \emph{trust in neighbours}, \emph{community participation}, \emph{social insurance}, dan \emph{intergroup tolerance}. Mereka menggunakan Susenas 2012 social capital module; pertanyaan yang mereka laporkan mencakup kepercayaan kepada tetangga untuk menjaga rumah/anak, partisipasi kegiatan komunitas dan keagamaan, kesediaan membantu tetangga, kemudahan memperoleh bantuan tetangga, serta penerimaan terhadap aktivitas agama/etnis lain.
+
+Untuk Paper 1, prinsip Civelli et al. dapat diadopsi sebagai \textbf{{metode konstruksi indeks}}, tetapi tidak semua dimensinya tersedia dalam PODES/SUSENAS lintas tahun. Karena itu:
+\begin{{enumerate}}
+\item \textbf{{Jangan klaim PODES gotong royong sebagai social capital penuh.}} PODES terutama menangkap \emph{community participation} dan sebagian \emph{mutual assistance}; bukan trust/tolerance.
+\item \textbf{{Buat indeks parsial per konsep.}} Untuk social cohesion: gotong royong, arisan/ZIS jika terverifikasi, kegiatan sosial/keagamaan, dan keamanan swadaya sebagai collective action parsial. Untuk opportunity cost: konsumsi, food share, working share, upah/pendapatan. Untuk layanan dasar: listrik, air, sanitasi, akses kesehatan, akses pendidikan.
+\item \textbf{{Samakan arah interpretasi.}} Semua komponen harus dikodekan sehingga nilai tinggi berarti lebih banyak modal sosial, lebih tinggi opportunity cost, atau lebih baik layanan.
+\item \textbf{{Standardisasi per wave.}} Untuk komponen \(x^j_{{v,t}}\), hitung
+\[
+z^j_{{v,t}}=\frac{{x^j_{{v,t}}-\bar x^j_t}}{{s^j_t}},
+\qquad
+Index^k_{{v,t}}=\frac{1}{J_k}\sum_{{j=1}}^{{J_k}} z^j_{{v,t}}.
+\]
+Standardisasi per wave mengurangi masalah perubahan skala/kode antar tahun, tetapi tidak menyelesaikan perubahan konsep. Jika konsep berubah, buat indeks pendek untuk periode yang comparable.
+\item \textbf{{Laporkan dua versi.}} Versi \emph{common-components index} untuk panel panjang, dan versi \emph{rich-components index} untuk periode pendek seperti PODES 2018-2024.
+\end{{enumerate}}
+
+Formula ini juga bisa dipakai untuk variabel non-social-capital. Contoh:
+\[
+OpportunityCost_{{v,t}}=\frac{1}{4}\{z(\ln pc\_exp)_{{v,t}}-z(food\_share)_{{v,t}}+z(working\_share)_{{v,t}}+z(wage\_income\_pc)_{{v,t}}\}.
+\]
+Nilai tinggi berarti biaya peluang konflik lebih tinggi. Jika \(MMI\) menaikkan indeks ini, tanda negatif pada konflik menjadi lebih masuk akal.
+
+\[
+BasicServices_{{v,t}}=\frac{1}{J}\sum_j z(service^j_{{v,t}}),
+\quad service^j \in \{\text{{listrik, air layak, sanitasi, kesehatan, pendidikan}}\}.
+\]
+Nilai tinggi berarti disrupsi layanan lebih rendah atau pemulihan lebih baik.
 
 %%LONGTABLE%%
 
