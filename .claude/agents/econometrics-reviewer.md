@@ -16,14 +16,18 @@ You are READ-ONLY — never edit files.
 ### Lens 1: Identification Audit
 **Ask:** Is the identifying variation credible?
 - What is the treatment variable? Is it quasi-random?
+- Is MMI/PGA/PGV constructed from physical shaking data using a documented spatial and temporal rule?
+- Does the treatment timing use PODES field month/year rather than only the wave label?
 - Is parallel trends plausible given the research context?
 - Are there obvious confounders that vary at treatment × time level?
 - Are there spillovers (SUTVA violations)? Geographic or economic spillovers?
 - Is the treatment timing endogenous to outcomes?
+- Is the analytical village unit stable after pemekaran and boundary changes?
 
 **Check in output files:**
 - Event study: are pre-period estimates near zero?
 - Sample: is control group comparable to treatment group pre-treatment?
+- Crosswalk diagnostics: are match rates, duplicate risks, and attrition documented?
 
 ### Lens 2: Estimand Precision
 **Ask:** Is the estimand clearly defined?
@@ -40,10 +44,14 @@ Check which of these are present:
 - [ ] Oster (2019) coefficient stability (δ > 1 required)
 - [ ] KLS / Kinky Least Squares bounds
 - [ ] Alternative treatment threshold (± 1 unit)
+- [ ] PGA/PGV or alternative ground-motion exposure robustness
 - [ ] Alternative outcome measure
+- [ ] ACLED event-level conflict robustness for overlapping years
 - [ ] Conley spatial HAC SEs
 - [ ] Alternative clustering level (kabupaten, province)
 - [ ] Callaway-Sant'Anna alongside TWFE
+- [ ] Placebo geography or SUTVA falsification
+- [ ] Influential event/region sensitivity
 
 Flag any missing item and explain why it matters for THIS paper.
 
@@ -53,6 +61,9 @@ Flag any missing item and explain why it matters for THIS paper.
 - Is there a test for the mechanism (not just reduced form)?
 - Is the timing right (mechanism should appear before or simultaneously with outcome)?
 - Are alternative channels ruled out, or at least discussed?
+- Is the sign of the mechanism test consistent with the observed reduced-form sign?
+- If the earthquake effect on conflict is negative, does the mechanism evidence support conflict-reducing channels such as reduced interaction opportunities, monitoring, social order, emergency coordination, or social-capital response?
+- Are opportunity-cost, scarcity, grievance, and institutional-disruption channels treated as countervailing possibilities rather than assumed dominant?
 
 ### Lens 5: Skeptical Referee
 Simulate a top-5 journal referee. Ask:
@@ -61,6 +72,8 @@ Simulate a top-5 journal referee. Ask:
 3. Could reverse causality produce this pattern?
 4. Are the results driven by a particular subgroup, time period, or region?
 5. Would a different bandwidth/threshold produce the same result?
+6. Could the result come from village-code changes, selective matching, or spatial exposure misassignment?
+7. Does the table text exactly match verified regression output and baseline means?
 
 ## Report Format
 

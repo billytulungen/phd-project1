@@ -167,8 +167,10 @@ After running, extract and report **exact values from the log**:
 **Coefficient verification** (read from regression output in log):
 - Report exact β for `L_mmi_mean` on `conflict_intergroup`
 - Report exact SE and p-value
-- Expected direction: positive (more shaking → more conflict) — flag if negative
-- Expected LPM magnitude: 0.001–0.05 (conflict baseline ~5–15%)
+- Expected direction: do **not** impose a mechanical sign. Paper 1's current reduced-form finding may be negative, so evaluate whether the sign is internally consistent with the pre-specified Theory of Change, timing, sample, and mechanism evidence.
+- If β is negative, verify whether the result is robust and whether conflict-reducing channels such as disrupted interaction opportunities, emergency coordination, monitoring, local order, or social-capital responses are empirically supported.
+- If β is positive, verify whether opportunity-cost, scarcity, institutional disruption, or grievance channels are empirically supported.
+- Expected LPM magnitude: plausibly small in probability-point terms; benchmark against the actual baseline mean from the log, not an assumed range.
 - Flag if coefficient is implausibly large (> 0.5) or zero
 
 **R² verification** (read from log):
@@ -211,7 +213,7 @@ Date: YYYY-MM-DD
 - Log errors found: [list r() codes or "none"]
 - N in regression / final dataset: XX,XXX
 - Main treatment coefficient (L_mmi_mean): β = X.XXX (SE = X.XXX)
-- Expected sign (positive): YES / NO / N/A
+- Sign consistent with pre-specified Theory of Change and mechanism evidence: YES / NO / UNCLEAR
 - R² (adj.): X.XXX
 - Output file created: YES / NO / N/A
 

@@ -213,11 +213,13 @@ Paper 1 should follow the standard applied-economics structure unless a specific
 ### Results and Mechanisms Rule
 - Report signs, magnitudes, baseline means, and economic interpretation.
 - Mechanism outcomes must be time-varying under village fixed effects. Avoid treating near-invariant variables as primary mechanism outcomes.
+- Mechanism claims are always conditional on both **data evidence** and **literature support**. A variable becomes a tested mechanism only if it is traceable to questionnaire/layout/raw metadata, comparable over the relevant years, correctly timed relative to conflict, and supported by a credible mechanism literature.
 - Mechanism tables must separate:
   - primary mechanisms: contact opportunity, state capacity/social order, opportunity-cost/service access;
   - countervailing mechanisms: resource stress and deprivation;
   - diagnostics: component counts and coverage.
 - Mechanism regressions should not be oversold as mediation unless timing and assumptions justify it. Phrase as "evidence consistent with channels."
+- Variables that fail any mechanism requirement must be downgraded to appendix, moderator/context, validation outcome, or literature-only. Do not promote a concept to "main mechanism" simply because it is theoretically interesting.
 
 ---
 
