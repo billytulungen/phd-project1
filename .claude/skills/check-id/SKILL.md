@@ -1,113 +1,206 @@
 ---
 name: check-id
-description: Check identification validity for DiD estimates using Stata MCP. Runs pre-trend tests, checks Oster (2019) stability, audits full robustness checklist. Use when: "check identification", "check parallel trends", "validate DiD", "run robustness checks", "check pre-trends", "identification valid?".
-argument-hint: "<paper-folder>"
-allowed-tools: ["Read", "Bash", "Glob", "mcp__mcp-stata__create_session", "mcp__mcp-stata__run_command", "mcp__mcp-stata__run_do_file", "mcp__mcp-stata__load_data", "mcp__mcp-stata__find_in_log", "mcp__mcp-stata__get_stored_results", "mcp__mcp-stata__describe", "mcp__mcp-stata__stop_session"]
+description: Check Paper 1 identification validity and robustness readiness using verified Stata logs/tables where possible. Use when: "check identification", "check parallel trends", "validate DiD", "run robustness checks", "check pre-trends", "identification valid?".
+argument-hint: "<paper-folder> [base: b2003|b2005|b2008|b2011]"
+allowed-tools: ["Read", "Bash", "Glob", "mcp__mcp-stata__create_session", "mcp__mcp-stata__run_command", "mcp__mcp-stata__run_do_file", "mcp__mcp-stata__load_data", "mcp__mcp-stata__find_in_log", "mcp__mcp-stata__get_stored_results", "mcp__mcp-stata__describe", "mcp__mcp-stata__stop_session", "mcp__stata-mcp__stata_do", "mcp__stata-mcp__read_log", "mcp__stata-mcp__get_data_info"]
 ---
 
 # Check Identification
 
-Runs pre-trend tests and audits the full robustness checklist using Stata MCP
-for real-time results (not just static file inspection).
+Audit identification validity for Paper 1. This skill is designed for the actual
+Paper 1 file structure and variable names:
 
-## Steps
+- `village_code`
+- `year_podes`
+- `field_year`
+- `id_parent_2003`
+- `in_sample`
+- `conflict_intergroup`
+- `conflict_any`
+- `L_mmi_mean`
+- `L_D_mmi6`
 
-### Step 1: Create Stata MCP session
-```
-mcp__mcp-stata__create_session → session_id
+Do not report any N, coefficient, p-value, or match rate unless it comes from a
+Stata log, stored result, table, or dataset metadata call.
+
+---
+
+## Inputs
+
+- `$0`: paper folder, usually `2. paper 1`
+- `$1`: optional base suffix, default `b2003`
+  - allowed examples: `b2003`, `b2005`, `b2008`, `b2011`
+
+Main analysis datasets commonly live at:
+
+```text
+/Users/billytulungen/PhD Project/$0/4. cleandata/podes_mmi_$1.dta
 ```
 
-### Step 2: Load analysis dataset
-```
-mcp__mcp-stata__load_data(
-  session_id=...,
-  path="/Users/billytulungen/PhD Project/$0/4. cleandata/analysis_panel.dta"
+If this file is not found, search `4. cleandata/` for `podes_mmi_*.dta` and ask
+the user which base to audit.
+
+---
+
+## Step 1: Confirm Dataset Metadata
+
+Prefer stateless `stata-mcp` when available:
+
+```text
+mcp__stata-mcp__get_data_info(
+  path="/Users/billytulungen/PhD Project/$0/4. cleandata/podes_mmi_$1.dta"
 )
-mcp__mcp-stata__describe(session_id=...) → confirm variables: conflict_any, mmi_mean, L_mmi_mean, village_id, year, in_sample
 ```
 
-### Step 3: Run pre-trend event study (LIVE via MCP)
+Confirm these variables exist:
 
-Controls for Paper 1: population (log), elevation, distance to kabupaten capital — all lagged one period.
-Define before regression:
-```
-mcp__mcp-stata__run_command(session_id=..., command="global controls L.ln_pop L.elevation L.dist_kab_km")
-```
-Then run event study:
-```
-mcp__mcp-stata__run_command(session_id=..., command=`
-  keep if in_sample == 1
-  reghdfe conflict_any L(-3/3).mmi_mean $controls, absorb(village_id year) vce(cluster village_id)
-  coefplot, vertical omitted baselevels
-`)
-mcp__mcp-stata__get_stored_results(session_id=...) → b[], se[], p[]
-```
-Extract coefficients for t = -3, -2, -1.
-**Pre-trend PASSES if:** all pre-period p-values > 0.1
+- `village_code`
+- `year_podes`
+- `field_year`
+- `id_parent_2003`
+- `in_sample`
+- `conflict_intergroup` or `conflict_any`
+- `L_mmi_mean`
+- `L_D_mmi6` where threshold regressions are expected
 
-### Step 4: Run Oster (2019) coefficient stability
-```
-mcp__mcp-stata__run_command(session_id=..., command=`
-  psacalc delta L1_mmi_mean, mcontrol($controls) rmax(1.3*e(r2))
-`)
-mcp__mcp-stata__get_stored_results(session_id=...)
-```
-Extract implied δ. **PASSES if δ > 1.0** (robust to selection on unobservables).
+Flag as Critical if:
 
-### Step 5: Check staggered DiD
-Run `07_analysis_staggered.do` if not already done, or check its output:
+- `mmi_mean` is present but lagged exposure is missing;
+- `year`/`village_id` are used instead of canonical names without a documented
+  compatibility layer;
+- `year_podes == 2003` is used as field year instead of 2002.
+
+---
+
+## Step 2: Inspect Existing Identification Outputs
+
+Before running anything, inventory existing outputs:
+
+```bash
+ls "$0/5. output/tables"/tab_*event* "$0/5. output/tables"/tab_*staggered* "$0/5. output/tables"/tab_*robust* 2>/dev/null
+ls "$0/2. log"/*.log 2>/dev/null
 ```
-mcp__mcp-stata__run_do_file(
-  path="/Users/billytulungen/PhD Project/$0/1. dofiles/07_analysis_staggered.do",
-  session_id=...
+
+Look for:
+
+- event-study/pre-trend output;
+- TWFE main tables;
+- CS(2021)/staggered DiD tables;
+- DCDH/staggered alternatives if used;
+- PGA/MMI robustness;
+- ACLED robustness;
+- placebo/falsification;
+- clustering and Conley/spatial HAC.
+
+---
+
+## Step 3: Run or Re-run Identification Do-files Only When Appropriate
+
+If logs/tables are stale or missing, run the relevant do-file via MCP. Prefer
+the project's own do-files over ad hoc commands:
+
+```text
+mcp__stata-mcp__stata_do(
+  dofile_path="/Users/billytulungen/PhD Project/$0/1. dofiles/07_analysis_staggered.do"
 )
-mcp__mcp-stata__find_in_log(session_id=..., search="csdid")
-```
-Compare TWFE vs. Callaway-Sant'Anna β. Flag if direction diverges or magnitude differs >2×.
-
-### Step 6: Audit robustness checklist
-Check which of the 9 robustness checks are present in `$0/5. output/tables/`:
-
-| # | Check | File pattern | Status |
-|---|-------|-------------|--------|
-| 1 | Pre-trend test | `tab_event_study*` | LIVE (just ran) |
-| 2 | Oster (2019) δ | `tab_oster*` or in log | LIVE (just ran) |
-| 3 | KLS bounds | `tab_kls*` | Check file |
-| 4 | Alt threshold MMI≥V/VII | `tab_robust_thresh*` | Check file |
-| 5 | PGA conversion | `tab_robust_pga*` | Check file |
-| 6 | SUTVA placebo | `tab_placebo*` | Check file |
-| 7 | Alt outcome (ACLED) | `tab_acled*` | Check file |
-| 8 | Conley SEs | `tab_conley*` or in main | Check file |
-| 9 | Alt clustering | `tab_cluster*` | Check file |
-
-### Step 7: Cleanup
-```
-mcp__mcp-stata__stop_session(session_id=...)
+mcp__stata-mcp__read_log(
+  file_path="/Users/billytulungen/PhD Project/$0/2. log/07_analysis_staggered.log"
+)
 ```
 
-### Step 8: Report Identification Audit
+If the project uses a differently named identification do-file, locate it first
+with `Glob`/`Bash` and report the exact file used.
+
+Do not create a new event-study specification unless the user asks. If a quick
+ad hoc check is necessary, use a temporary do-file and clearly label it as a
+diagnostic, not a production result.
+
+---
+
+## Step 4: Required Identification Audit
+
+Report each item as `PASS`, `FAIL`, `MISSING`, or `BELUM TERVERIFIKASI`.
+
+| Check | Required evidence |
+|---|---|
+| Lagged treatment | Regression uses `L_mmi_mean` or `L_D_mmi6`, not contemporaneous `mmi_mean`. |
+| Field timing | PODES 2003 is treated as field year 2002; MMI window follows field timing. |
+| Fixed effects | Main LPM absorbs `village_code` and `year_podes`. |
+| Clustering | Baseline clusters at `village_code`; alternatives documented. |
+| Pre-trend/event study | Leads are reported and interpreted; do not assume pass without coefficients/p-values. |
+| Staggered DiD | TWFE compared with CS(2021), DCDH, or other staggered-robust estimator where relevant. |
+| Alternative exposure | MMI continuous and MMI threshold; PGA/PGV or PGA-implied MMI robustness if available. |
+| Alternative outcome | ACLED robustness for 2018/2021/2024 overlap if available. |
+| SUTVA/placebo | Placebo geography, low-risk zone, volcanic hazard, or neighbor/spillover test if available. |
+| Geographic crosswalk | `id_parent_2003`, match rates, and pemekaran risks documented. |
+| Mechanism timing | Mechanisms are estimated as outcomes, not included as bad post-treatment controls. |
+
+---
+
+## Step 5: Robustness Inventory
+
+Check the following expected file patterns. Report exact files found and missing.
+
+| Robustness | Pattern examples |
+|---|---|
+| Main TWFE | `tab_main*.tex` |
+| MMI threshold/exposure definition | `tab_main_expdef*.tex`, `tab_robust_mmi*.tex` |
+| PGA/PGA-implied MMI | `tab_robust_pga*.tex` |
+| Staggered DiD | `tab_staggered*.tex`, `tab_csdid*.csv`, `tab_dcdh*.tex` |
+| ACLED | `tab_acled*.tex`, `tab_robust_acled*.tex` |
+| Balanced/drop attrition | `tab_robust_balanced*.tex`, `tab_robust_dropat*.tex` |
+| Alternative clustering | `tab_robust_cluster*.tex` |
+| Placebo/forward placebo | `tab_robust_fwdplacebo*.tex`, `tab_placebo*.tex` |
+| Conley/spatial HAC | `tab_conley*.tex` or log evidence |
+
+---
+
+## Step 6: Report Format
+
+```markdown
+# Identification Audit: Paper 1
+
+## Dataset Checked
+- Dataset:
+- Metadata source:
+- Variables present:
+- Critical missing variables:
+
+## Core Identification
+| Check | Status | Evidence | Risk/Fix |
+|---|---|---|---|
+
+## Robustness Inventory
+| Robustness | Status | Files/logs checked |
+|---|---|---|
+
+## Main Concerns
+Critical:
+1. ...
+
+Major:
+1. ...
+
+Minor:
+1. ...
+
+## Verdict
+IDENTIFICATION SUPPORTED / INCOMPLETE / CONCERNS FLAGGED
+
+All numbers reported above are from verified logs/tables/metadata. Anything not
+verified is explicitly marked `BELUM TERVERIFIKASI`.
 ```
-IDENTIFICATION AUDIT — Paper 1
-===========================================
-Pre-trend test:    PASS / FAIL
-  t=-3: β=X.XXX (p=X.XX)
-  t=-2: β=X.XXX (p=X.XX)
-  t=-1: β=X.XXX (p=X.XX)
 
-Oster (2019):      PASS / FAIL
-  δ = X.XX (threshold: > 1.0)
+---
 
-Staggered DiD:     CONSISTENT / DIVERGENT
-  TWFE: β=X.XX | CS: β=X.XX
+## Red Flags
 
-Robustness: X/9 checks present
+Stop and alert the user if:
 
-VERDICT: IDENTIFICATION SUPPORTED / CONCERNS FLAGGED / INCOMPLETE
-Quality score: XX/100
-```
+- any main regression uses contemporaneous `mmi_mean`;
+- PODES 2003 is treated as calendar year 2003 for field timing;
+- `L.varname` is used naively for unequally spaced PODES-wave lags;
+- TWFE and staggered-robust estimators have opposite signs without discussion;
+- mechanism variables are included as controls in total-effect regressions;
+- fewer than the core robustness categories are documented.
 
-## Red Flags (stop and alert user)
-- Any pre-period p < 0.05
-- Oster δ < 0.5
-- TWFE and CS have opposite signs
-- Fewer than 6/9 robustness checks present

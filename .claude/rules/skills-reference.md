@@ -7,63 +7,57 @@ paths:
   - "**/CLAUDE.md"
 ---
 
-# Slash Commands & Skills Reference
+# Slash Commands, Skills, and Agents Reference
 
-All of these are invoked with `/name`. Commands and skills are both installed —
-the distinction is technical (where they live), but both work the same way.
+This file lists the workflows that are actually installed in this project. Do not
+invoke commands or skills that are not listed here as installed.
 
 ---
 
-## Commands (in `~/.claude/commands/`) — Multi-Agent Workflows
+## Installed Commands (in `.claude/commands/`)
 
 These orchestrate multiple agents in parallel and produce formal reports.
 
 | Command | When to Use |
 |---------|-------------|
-| `/review-paper` | Pre-submission: 6-agent referee report. Specify target journal: "review my paper targeting AEJ:Applied". Use when draft is near-complete. |
-| `/review-paper-light` | Quick 2-agent check: contribution + identification + causal overclaiming. ~1 minute. Use for early drafts or after major revisions. |
-| `/review-paper-code` | Reproducibility audit: checks that code matches paper's empirical claims. Use before uploading replication package. |
-| `/review-grant` | 6-agent panel review for grant proposals. |
-| `/review-pap` | 6-agent review for pre-analysis plan (PAP) registration. |
+| `/review-paper` | Full Paper 1 referee-style review using the orchestrator and specialist agents: data provenance, exposure, crosswalk, ACLED, identification, falsification, Stata, tables, replication, and writing. |
 
 ---
 
-## Skills (in `~/.claude/skills/`) — Specialized Workflows
+## Installed Skills (in `.claude/skills/`)
 
 These are single-agent skills triggered by context or user request.
-
-### Paper Review & Editorial
-
-| Skill | When to Use |
-|-------|-------------|
-| `/paper-review` | Structured summary of any academic paper — extracts question, ID strategy, findings with magnitudes, mechanism, threats. Use when reading literature. |
-| `/paper-editor` | 7-audit editorial review (finance-calibrated). Alternative to `the-editor` agent — covers abstract, intro, argumentation, prose, citations. Also handles R&R. |
-| `/econ-write` | Full economics writing assistant (Cochrane, Shapiro, McCloskey). Drafting, revising, structuring any section. Also handles LaTeX formatting. |
 
 ### Code & Data Quality
 
 | Skill | When to Use |
 |-------|-------------|
-| `/code-audit` | Two-phase code review for research scripts (Stata, Python, R). Phase 1 static read-only; Phase 2 execution only with approval. |
-| `/data-profiler` | Systematic dataset profiling before analysis — unit of observation, panel structure, variable definitions, data quality. Use when starting with a new PODES wave or dataset. |
+| `/run-analysis` | Run numbered Stata do-files for a paper, check logs, and report verified results. |
+| `/make-tables` | Run the Stata to LaTeX/Word table pipeline, check logs, and verify outputs. |
+| `/check-id` | Check identification validity for Paper 1/Paper folders: pre-trends, Oster, staggered DiD, and robustness inventory. |
+| `/commit` | Stage, commit, and optionally push appropriate source files after showing status/diff summary. |
 
-### Writing Quality
+## Installed Agents (in `.claude/agents/` and `2. paper 1/.claude/agents/`)
 
-| Skill | When to Use |
+| Agent | When to Use |
 |-------|-------------|
-| `/deslop` | Remove AI writing patterns, predictable tropes, and formulaic phrases. Use before sending any text to advisor or journal. |
-
-### R Code
-
-| Skill | When to Use |
-|-------|-------------|
-| `/r-empirical-finance` | R conventions using `fixest` + `ggplot2`. Use when writing Conley SE estimation or staggered DiD plots in R. `feols()` = equivalent of `reghdfe` in Stata. |
-
-### Presentations
-
-| Skill | When to Use |
-|-------|-------------|
-| `/beamer-check` | Compile → inspect → fix loop for LaTeX Beamer slides. Use before any seminar or conference presentation. |
+| `paper1-orchestrator` | Coordinate large Paper 1 tasks using fan-out, adversarial verification, and synthesis. |
+| `podes-layout-auditor` | Audit PODES questionnaires/layouts and variable traceability by wave. |
+| `susenas-mechanism-auditor` | Audit Susenas Kor/KP mechanisms and village-year aggregation rules. |
+| `ifls-social-capital-auditor` | Audit IFLS coordinate-linked social-capital validation when local files are available. |
+| `earthquake-exposure-auditor` | Audit MMI/PGA/PGV exposure construction, timing, thresholds, and measurement error. |
+| `village-crosswalk-auditor` | Audit pemekaran, parent crosswalks, match rates, and attrition. |
+| `acled-conflict-auditor` | Audit ACLED event filters, spatial join, and comparability with PODES conflict. |
+| `falsification-placebo-auditor` | Audit pre-trends, placebo tests, SUTVA, alternative windows, and sensitivity checks. |
+| `results-table-auditor` | Audit tables, figures, captions, baseline means, and text-output consistency. |
+| `replication-package-auditor` | Audit one-command reproducibility, logs, data lineage, and restricted-data documentation. |
+| `econometrics-reviewer` | Review identification, estimands, robustness, and mechanism logic. |
+| `mechanism-literature-verifier` | Verify mechanism claims against the disaster/conflict/social-capital literature. |
+| `mechanism-synthesis-verifier` | Challenge mechanism classification, source traceability, and overclaims. |
+| `stata-reviewer` | Review and verify Stata do-files using Stata MCP where available. |
+| `proofreader` | Check academic prose, notation, causal language, and citations. |
+| `literature-reviewer` | Read and critically summarize literature in `0. literature/`. |
+| `the-editor` | Senior adversarial editorial review for economics papers. |
 
 ---
 
@@ -74,17 +68,14 @@ These are single-agent skills triggered by context or user request.
 | Stata code quality + run verification | `stata-reviewer` agent (runs Stata MCP) |
 | Econometric specification audit | `econometrics-reviewer` agent (5-lens) |
 | Grammar + causal language check | `proofreader` agent |
-| Literature paper reading | `literature-reviewer` agent OR `/paper-review` |
+| Literature paper reading | `literature-reviewer` agent |
 | Pre-submission full review (economics) | `the-editor` agent (econ + Indonesia calibrated) |
 | Pre-submission full review (multi-agent) | `/review-paper` command |
-| Quick identification check | `/review-paper-light` command |
-| Replication package check | `/review-paper-code` command |
-| Any writing / drafting | `/econ-write` |
-| New dataset exploration | `/data-profiler` |
-| Code quality review | `/code-audit` |
-| R for Conley SEs / staggered DiD plots | `/r-empirical-finance` |
-| Remove AI writing | `/deslop` |
-| Slides check | `/beamer-check` |
+| Quick identification check | `/check-id` skill |
+| Replication package check | `replication-package-auditor` agent |
+| Run full analysis pipeline | `/run-analysis` skill |
+| Generate tables | `/make-tables` skill |
+| Commit source changes | `/commit` skill |
 
 ---
 
@@ -92,6 +83,15 @@ These are single-agent skills triggered by context or user request.
 
 | Command | Note |
 |---------|------|
-| `/run-analysis` | Does not exist — use `stata-reviewer` agent + orchestrator protocol |
-| `/make-tables` | Does not exist — use `esttab` in Stata directly |
-| `/check-id` | Does not exist — use `econometrics-reviewer` agent |
+| `/review-paper-light` | Not currently installed. Use `/review-paper` or `econometrics-reviewer` + `the-editor` manually. |
+| `/review-paper-code` | Not currently installed. Use `replication-package-auditor` + `results-table-auditor`. |
+| `/review-grant` | Not currently installed. |
+| `/review-pap` | Not currently installed. |
+| `/paper-review` | Not currently installed. Use `literature-reviewer`. |
+| `/paper-editor` | Not currently installed. Use `the-editor`. |
+| `/econ-write` | Not installed in `.claude/skills`; may exist in Codex skills, but not in Claude project skills. |
+| `/code-audit` | Not currently installed. Use `stata-reviewer` for Stata or project rules for Python/R. |
+| `/data-profiler` | Not currently installed. Use relevant dataset auditor agents. |
+| `/deslop` | Not currently installed. Use `proofreader`. |
+| `/r-empirical-finance` | Not currently installed. |
+| `/beamer-check` | Not currently installed. |

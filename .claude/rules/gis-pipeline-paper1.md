@@ -68,11 +68,35 @@ Step 5: stata do "1. dofiles/gis/05_merge_panel_mmi_krb.do"
 - DO NOT drop kelas_num < 3 villages — just mark `in_sample = 0`
 
 ### Treatment Lags (construct in Stata after merge)
+
+PODES waves are unequally spaced. Do **not** use Stata time-series operators
+such as `L.mmi_mean` after `tsset` unless the dataset has an explicitly
+constructed consecutive wave index and the code documents that choice.
+
+Preferred pattern: build a `prev_wave` mapping and merge/frame-link the previous
+PODES wave's exposure.
+
 ```stata
-tsset id_parent_2003 field_year
-gen L1_mmi_mean = L.mmi_mean
-gen L2_mmi_mean = L2.mmi_mean
-gen L3_mmi_mean = L3.mmi_mean
+gen prev_wave = .
+replace prev_wave = 2002 if year_podes == 2005
+replace prev_wave = 2005 if year_podes == 2008
+replace prev_wave = 2008 if year_podes == 2011
+replace prev_wave = 2011 if year_podes == 2014
+replace prev_wave = 2014 if year_podes == 2018
+replace prev_wave = 2018 if year_podes == 2021
+replace prev_wave = 2021 if year_podes == 2024
+
+preserve
+    keep id_parent_2003 year_podes mmi_mean D_mmi6
+    rename year_podes prev_wave
+    rename mmi_mean L_mmi_mean
+    rename D_mmi6 L_D_mmi6
+    tempfile lagged_mmi
+    save `lagged_mmi'
+restore
+
+merge m:1 id_parent_2003 prev_wave using `lagged_mmi', keep(master match) nogen
+drop prev_wave
 ```
 NEVER use `mmi_mean` directly in regressions — always the lagged version (`L_mmi_mean` or `L1_mmi_mean`).
 

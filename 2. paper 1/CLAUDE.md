@@ -328,22 +328,24 @@ Classify all mechanism variables as:
 
 ---
 
-## 7. Skills & Commands (Paper 1)
+## 7. Installed Skills, Commands, and Agents (Paper 1)
 
-| Command | Kapan dipakai |
+| Tool | Kapan dipakai |
 |---------|---------------|
 | `/run-analysis "2. paper 1"` | Jalankan do-files 00→11 berurutan, cek log |
 | `/make-tables "2. paper 1"` | Pipeline esttab → LaTeX → Word |
 | `/check-id "2. paper 1"` | Audit pre-trend, Oster δ, robustness checklist |
 | `/commit` | Stage + commit + push |
-| `/review-paper` | 6-agent referee report (gunakan sebelum submission) |
-| `/review-paper-light` | Fast 2-agent check — identification + contribution |
-| `/review-paper-code` | Reproducibility audit: cek kode vs klaim paper |
-| `/econ-write` | Economics writing assistant (Cochrane, McCloskey, Shapiro style) |
-| `/paper-editor` | 7-audit editorial protocol (gunakan sebelum kirim ke journal) |
+| `/review-paper` | Full multi-agent referee report: data, exposure, crosswalk, ACLED, identification, robustness, replication, writing |
+| `paper1-orchestrator` | Koordinasi sub-agent untuk tugas besar Paper 1 |
+| `econometrics-reviewer` | Audit identification, estimand, robustness, dan mechanism logic |
+| `stata-reviewer` | Review dan verifikasi do-file Stata dengan MCP/log |
+| `replication-package-auditor` | Audit reproducibility, data lineage, logs, dan restricted-data documentation |
+| `the-editor` | Editorial/referee-style review sebelum dikirim ke promotor/jurnal |
+| `proofreader` | Cek grammar, notation, causal language, dan citation accuracy |
 
 **GIS pipeline:** Lihat `1. dofiles/gis/GIS_MMI_KRB_PIPELINE.md` untuk detail langkah-langkah.
-Aturan GIS: lihat `.claude/rules/gis-pipeline.md` (path-scoped untuk file Python).
+Aturan GIS: lihat `.claude/rules/gis-pipeline-paper1.md` (path-scoped untuk file Python/GIS Paper 1).
 
 ---
 
