@@ -106,6 +106,11 @@ catalog audits. It stores:
 Use this database for fast queries, QA checks, and traceability review. Do not
 store confidential raw microdata or confidential BPS ID-desa files in it.
 
+If `source_text` has zero rows, the database was built from the manifest and
+catalog CSVs but MarkItDown conversion has not yet been run beyond dry-run mode.
+Do not use keyword counts or text-search conclusions until real Markdown cache
+files exist.
+
 ---
 
 ## Confidential Data Rule

@@ -286,7 +286,10 @@ Use sub-agents for:
 
 ### Available Paper 1 Agents
 
-Permanent agent definitions are stored in `/Users/billytulungen/PhD Project/.claude/agents/`.
+Permanent agent definitions are stored in:
+
+- `/Users/billytulungen/PhD Project/.claude/agents/` for project-wide research agents.
+- `/Users/billytulungen/PhD Project/2. paper 1/.claude/agents/` for Paper 1-local editorial/literature agents.
 
 | Agent | Role |
 |-------|------|
@@ -365,6 +368,10 @@ Classify all mechanism variables as:
 ---
 
 ## 7. Installed Skills, Commands, and Agents (Paper 1)
+
+This is the short operational list. The full installed-tool reference is
+`.claude/rules/skills-reference.md`; keep that file synchronized when adding or
+removing skills, commands, or agents.
 
 | Tool | Kapan dipakai |
 |---------|---------------|
