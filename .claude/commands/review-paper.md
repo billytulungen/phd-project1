@@ -35,6 +35,9 @@ Required checks:
 
 - if searchable source text is missing or stale, run MarkItDown ingestion first:
   `python3 "2. paper 1/1. dofiles/00_ingest_source_documents_markitdown.py" --group all`;
+- after ingestion or catalog updates, rebuild the queryable audit database:
+  `python3 "2. paper 1/1. dofiles/00_build_research_catalog_database.py"`;
+- use `3. temp/research_database/paper1_research_catalog.sqlite` as the reusable source/variable audit database;
 - use `3. temp/markitdown/` only as a source-text cache, not as authoritative evidence;
 - every mechanism variable is traceable to questionnaire/layout/raw metadata;
 - PODES field years are correct, especially PODES 2003 = field year 2002;

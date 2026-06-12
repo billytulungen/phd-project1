@@ -78,6 +78,36 @@ the original questionnaire/layout/PDF/raw metadata.
 
 ---
 
+## Structured Research Database
+
+After Markdown ingestion, build the queryable audit database:
+
+```bash
+cd "/Users/billytulungen/PhD Project"
+python3 "2. paper 1/1. dofiles/00_build_research_catalog_database.py"
+```
+
+Output:
+
+```text
+2. paper 1/3. temp/research_database/paper1_research_catalog.sqlite
+2. paper 1/5. output/tables/research_catalog_database_qa.csv
+```
+
+The database is the reusable research asset for source-document and variable
+catalog audits. It stores:
+
+- `source_documents`: MarkItDown manifest and conversion status;
+- `source_text`: searchable Markdown text cache;
+- `source_keyword_counts`: quick counts for conflict, earthquake, social
+  capital, opportunity-cost, aid/state, and public-good terms;
+- `catalog_*`: existing variable and mechanism catalog CSVs loaded as tables.
+
+Use this database for fast queries, QA checks, and traceability review. Do not
+store confidential raw microdata or confidential BPS ID-desa files in it.
+
+---
+
 ## Confidential Data Rule
 
 Do **not** run MarkItDown on confidential raw SUSENAS/PODES/IFLS microdata or any
