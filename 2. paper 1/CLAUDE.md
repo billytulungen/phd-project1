@@ -229,6 +229,17 @@ Paper 1 should follow the standard applied-economics structure unless a specific
 - Mechanism regressions should not be oversold as mediation unless timing and assumptions justify it. Phrase as "evidence consistent with channels."
 - Variables that fail any mechanism requirement must be downgraded to appendix, moderator/context, validation outcome, or literature-only. Do not promote a concept to "main mechanism" simply because it is theoretically interesting.
 
+### AI-Assisted Writing Rule
+- Use AI primarily as an editor, referee, and organizer of revision tasks, not as a substitute for the author's thinking.
+- For important prose in `6. paper/`, prefer **comments-first editing**: identify unclear logic, weak causal language, missing evidence, bad transitions, or buried results before rewriting.
+- Direct rewrites are allowed only after the author has a clear argument, table/result, or paragraph-level target. Preserve the author's intended voice and contribution.
+- Maintain a living writing/style guide for Paper 1 if enough author-written text exists. A style guide is a constraint list, not a perfect voice clone; it must be curated by the author.
+- Separate banal writing from intellectual writing:
+  - OK to automate first-pass table notes, replication notes, log summaries, meeting memos, and routine documentation.
+  - Do not outsource the core contribution, identification argument, interpretation of mechanisms, or response to major referee concerns.
+- For referee reports or promotor feedback, convert comments into a structured revision plan with priorities, dependencies, conflicts, and collateral risks before editing the paper.
+- Every revision plan should distinguish: empirical work, data construction, identification/robustness, writing/clarification, citation/literature, and editorial polish.
+
 ---
 
 ## 6. Agentic Workflow Protocol

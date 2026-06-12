@@ -119,6 +119,8 @@ Required checks:
 - causal language is appropriate;
 - figures and tables are cited and explained;
 - paper is honest about data limitations and mechanism interpretation.
+- use comments-first editing for important prose: flag unclear logic and weak evidence before rewriting;
+- preserve the author's voice and argument ownership; do not replace core reasoning with generic prose.
 
 ---
 
@@ -137,7 +139,13 @@ Create a report with these sections:
 9. Identification and falsification audit.
 10. Code, table, and replication audit.
 11. Writing/editorial audit.
-12. Recommended next 10 actions in priority order.
+12. Strategic revision plan:
+    - discrete tasks;
+    - priority;
+    - dependency or blocker;
+    - task type: empirical, data, identification, robustness, mechanism, writing, literature, or editorial;
+    - collateral risks.
+13. Recommended next 10 actions in priority order.
 
 Use exact file references where possible. If something is not verified, write:
 
