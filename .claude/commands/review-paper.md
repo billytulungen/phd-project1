@@ -22,7 +22,7 @@ questionnaire text, variable names, or match rates.
 
 Use `paper1-orchestrator` to coordinate the workflow.
 
-### Stage 1: Data Provenance and Variable Traceability
+### Review Block A: Data Provenance and Variable Traceability
 
 Use:
 
@@ -41,7 +41,7 @@ Required checks:
 - generated variables have explicit formulas;
 - variables are classified as main, appendix, cross-sectional validation, or literature-only.
 
-### Stage 2: Treatment and Unit Construction
+### Review Block B: Treatment and Unit Construction
 
 Use:
 
@@ -56,7 +56,7 @@ Required checks:
 - lags are used in regressions;
 - village crosswalk, pemekaran, match rates, and attrition are documented.
 
-### Stage 3: Outcome and Robustness Data
+### Review Block C: Outcome and Robustness Data
 
 Use:
 
@@ -69,7 +69,7 @@ Required checks:
 - ACLED is used only as robustness unless explicitly justified otherwise;
 - ACLED event filters, spatial joins, and timing are documented.
 
-### Stage 4: Identification and Falsification
+### Review Block D: Identification and Falsification
 
 Use:
 
@@ -85,7 +85,7 @@ Required checks:
 - placebo, SUTVA, alternative threshold, PGA/PGV, and clustering checks are assessed;
 - negative or positive reduced-form signs are interpreted through tested channels, not assumed.
 
-### Stage 5: Code, Tables, and Replication
+### Review Block E: Code, Tables, and Replication
 
 Use:
 
@@ -101,7 +101,7 @@ Required checks:
 - every text claim matches output;
 - pipeline can be reproduced from documented inputs.
 
-### Stage 6: Writing and Editorial Review
+### Review Block F: Writing and Editorial Review
 
 Use:
 

@@ -18,10 +18,10 @@ econometric/Stata analysis pipeline.
 
 MarkItDown belongs between:
 
-1. **Stage 2: Source registry**
-2. **Stage 3: Raw item extraction**
+1. **Source registry**
+2. **Raw item extraction**
 
-Call this step **Stage 2.5: Source text extraction**.
+Call this step **source text extraction**.
 
 Purpose:
 
@@ -127,4 +127,3 @@ Example:
 rg -n -i "gotong|royong|perkelahian|konflik|gempa|bantuan|pengeluaran|bekerja" \
   "2. paper 1/3. temp/markitdown"
 ```
-
