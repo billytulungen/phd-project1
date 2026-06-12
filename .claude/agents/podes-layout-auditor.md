@@ -46,6 +46,14 @@ Paper 1 folder:
 
 `/Users/billytulungen/PhD Project/2. paper 1`
 
+Markdown extraction cache, if available:
+
+`/Users/billytulungen/PhD Project/2. paper 1/3. temp/markitdown/podes`
+
+Use the Markdown cache for keyword search and first-pass source discovery. Always
+verify final question numbers, wording, answer codes, and raw variable names
+against the original questionnaire/layout/raw metadata.
+
 ---
 
 ## Domains to Audit
@@ -138,6 +146,24 @@ For every variable candidate, report:
 
 ---
 
+## MarkItDown Use
+
+If questionnaire PDFs or Office layouts are hard to search, first run:
+
+```bash
+cd "/Users/billytulungen/PhD Project"
+python3 "2. paper 1/1. dofiles/00_ingest_source_documents_markitdown.py" --group podes
+```
+
+Then search:
+
+```bash
+rg -n -i "gotong|royong|perkelahian|konflik|bencana|gempa|bantuan" \
+  "2. paper 1/3. temp/markitdown/podes"
+```
+
+Do not treat a Markdown hit as a final variable. It is only an extraction aid.
+
 ## Classification Rules
 
 - `gotong_royong_any` and `gotong_intensity` are the preferred PODES social-capital proxies when traceable.
@@ -157,4 +183,3 @@ Use case-insensitive search over text/PDF-extracted text/Excel cells:
 `keagamaan`, `kemanusiaan`, `swadaya`, `pos keamanan`, `poskamling`,
 `regu keamanan`, `siskamling`, `perkelahian`, `konflik`, `bantuan`,
 `bencana`, `mitigasi`, `puskesmas`, `listrik`, `sinyal`, `internet`.
-

@@ -230,6 +230,12 @@ For large Paper 1 tasks, use a **fan-out -> adversarial verification -> synthesi
 ### When to Use Sub-Agents
 Use sub-agents for:
 
+0. **Document ingestion / source-text extraction**
+   - Use `markitdown` before source-heavy questionnaire/layout/literature audits when documents are PDF/DOCX/PPTX/XLS/XLSX and need searchable Markdown.
+   - Run `1. dofiles/00_ingest_source_documents_markitdown.py` to create Markdown cache files under `3. temp/markitdown/` and a manifest at `5. output/tables/markitdown_source_manifest.csv`.
+   - Treat Markdown outputs as extraction aids only. The authoritative source remains the original questionnaire/layout/codebook/raw metadata.
+   - Do **not** run this on confidential raw SUSENAS/PODES/IFLS microdata or BPS ID-desa files.
+
 1. **PODES layout audit by wave**
    - Audit PODES 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024.
    - Record raw variable names, labels, coding, and whether each item is village-level, kecamatan-level, or conditional.
@@ -300,6 +306,7 @@ Classify all mechanism variables as:
 ### Preferred Workflow Shapes
 
 1. **Variable audit workflow**
+   - Pre-step: run MarkItDown document ingestion if searchable source text is missing or stale.
    - Fan out: PODES agent, Susenas agent, IFLS agent, literature agent.
    - Verify: separate adversarial agent checks each proposed variable.
    - Synthesize: produce one crosswalk table with construction rules and feasibility status.
