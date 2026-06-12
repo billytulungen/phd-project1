@@ -201,7 +201,9 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \draw[arr] (coord.east) -- (conflict.west) node[pos=0.62, below, sloped] {$-$};
 \draw[arr] (aid.east) -- (conflict.west) node[pos=0.62, below, sloped] {$\pm$};
 
-\draw[darr] (exposure.north east) to[bend left=43] node[midway, above] {reduced form $\beta$} (conflict.north west);
+\draw[darr] (exposure.east) .. controls (3.8,5.55) and (9.6,5.55) ..
+  node[midway, above, fill=white, inner sep=1.5pt] {reduced form $\beta$}
+  (conflict.north west);
 
 \node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=12.6cm] at (6.1,-5.65) {\textbf{Interpretasi tanda:} Efek total $\beta$ dapat negatif jika channel contact disruption dan koordinasi/monitoring lebih kuat daripada resource stress. Karena itu mekanisme harus diuji sebagai outcome antara, bukan diasumsikan dari tanda reduced-form saja.};
 
@@ -214,7 +216,9 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \section{Data Utama dan Periode}
 """)
 
-    lines.append(r"\begin{longtable}{P{0.16\textwidth}P{0.21\textwidth}P{0.23\textwidth}P{0.25\textwidth}P{0.10\textwidth}}")
+    lines.append(r"\small")
+    lines.append(r"\setlength{\tabcolsep}{3pt}")
+    lines.append(r"\begin{longtable}{P{0.13\textwidth}P{0.18\textwidth}P{0.20\textwidth}P{0.25\textwidth}P{0.13\textwidth}}")
     lines.append(r"\toprule")
     lines.append(r"\textbf{Posisi TOC} & \textbf{Variabel/proksi} & \textbf{Data} & \textbf{Cara konstruksi} & \textbf{Periode}\\")
     lines.append(r"\midrule\endfirsthead")
