@@ -164,12 +164,11 @@ m_{v,t} = \theta \, \mathrm{MMI}_{v,t-1} + \eta'X_{v,t-1} + \mu_v + \lambda_t + 
 \]
 Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan klaim mediasi penuh kecuali timing, exclusion, dan measurement assumptions cukup kuat.
 
-\clearpage
 \begin{landscape}
 \section{Diagram Theory of Change}
 
 \begin{center}
-\resizebox{0.96\linewidth}{!}{%
+\resizebox{0.82\linewidth}{!}{%
 \begin{tikzpicture}[
   font=\scriptsize,
   box/.style={draw=navy, rounded corners=2pt, thick, align=center, fill=white, text width=3.8cm, minimum height=0.95cm},
@@ -204,7 +203,7 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 
 \draw[darr] (exposure.north east) to[bend left=43] node[midway, above] {reduced form $\beta$} (conflict.north west);
 
-\node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=12.6cm] at (6.1,-5.85) {\textbf{Interpretasi tanda:} Efek total $\beta$ dapat negatif jika channel contact disruption dan koordinasi/monitoring lebih kuat daripada resource stress. Karena itu mekanisme harus diuji sebagai outcome antara, bukan diasumsikan dari tanda reduced-form saja.};
+\node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=12.6cm] at (6.1,-5.65) {\textbf{Interpretasi tanda:} Efek total $\beta$ dapat negatif jika channel contact disruption dan koordinasi/monitoring lebih kuat daripada resource stress. Karena itu mekanisme harus diuji sebagai outcome antara, bukan diasumsikan dari tanda reduced-form saja.};
 
 \end{tikzpicture}}
 \captionof{figure}{Theory of Change efek gempa terhadap konflik komunal.}
