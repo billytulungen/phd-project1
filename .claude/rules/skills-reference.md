@@ -69,6 +69,18 @@ These are single-agent skills triggered by context or user request.
 
 ---
 
+## Key Project Rules
+
+| Rule | Purpose |
+|------|---------|
+| `permissions-sandboxing-data-governance.md` | Separates folder access, tool access, sandboxing, and restricted-data governance; forbids YOLO-style work on confidential raw data. |
+| `structured-data-engineering.md` | Defines database/metadata/QA patterns for source-heavy and large-data workflows. |
+| `document-ingestion-markitdown.md` | Governs MarkItDown use for non-confidential source-document extraction. |
+| `skill-governance.md` | Defines when project skills should be created or installed. |
+| `writing-ai-assistance.md` | Defines comments-first editing, author voice, and strategic revision planning. |
+
+---
+
 ## When to Use What
 
 | Task | Best Tool |

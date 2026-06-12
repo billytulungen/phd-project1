@@ -136,6 +136,14 @@ Primary channel: **Economic Opportunity-Cost** (Becker 1968; Dube & Vargas 2013)
 - Never store confidential raw SUSENAS/PODES/IFLS microdata or confidential BPS village-ID files in non-restricted audit databases.
 - Before constructing complex classifications or mechanism variables, first document feasibility: required source files, identifiers, coverage years, format breaks, and unverifiable pieces.
 
+### Permissions, Sandboxing, and Restricted Data Rules
+- Treat folder access and tool access as separate permissions. Broad tool access is only acceptable when visible folders and data exposure are constrained.
+- Sandboxing prevents filesystem damage but does **not** make confidential data safe to send to a remote model. Data governance is separate from sandboxing.
+- Do not use YOLO/skip-permissions workflows on the live PhD project, raw BPS data, SUSENAS/PODES/IFLS confidential files, BPS ID-desa files, or precise confidential geocodes.
+- For autonomous or long-running agents, use a restricted scratch/container/sandbox with narrow mounts, no secrets, no raw confidential data, and a clearly defined output folder.
+- Keep confidential raw-data work local/restricted. Only aggregate, anonymized, or analysis-ready outputs should enter general project outputs.
+- Before broad automated edits or long agent runs, inspect `git status`; keep source code and paper text recoverable through git.
+
 ### ACLED-Specific Notes (Robustness Only)
 - Filter to Indonesia only, event types: "Riots", "Violence against civilians", "Battles" where actor involves civilian groups
 - Geo-match to village using BPS boundary shapefile (spatial join in QGIS/Python)
