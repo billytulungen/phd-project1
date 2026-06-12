@@ -164,56 +164,54 @@ m_{v,t} = \theta \, \mathrm{MMI}_{v,t-1} + \eta'X_{v,t-1} + \mu_v + \lambda_t + 
 \]
 Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan klaim mediasi penuh kecuali timing, exclusion, dan measurement assumptions cukup kuat.
 
+\clearpage
+\begin{landscape}
 \section{Diagram Theory of Change}
 
 \begin{figure}[!ht]
 \centering
-\resizebox{\textwidth}{!}{%
+\resizebox{0.96\linewidth}{!}{%
 \begin{tikzpicture}[
   font=\small,
-  node distance=1.45cm and 1.1cm,
-  box/.style={draw=navy, rounded corners=2pt, thick, align=center, fill=white, minimum width=3.2cm, minimum height=1.0cm},
-  data/.style={draw=teal, rounded corners=2pt, thick, align=center, fill=teal!8, minimum width=3.2cm, minimum height=0.85cm},
-  mechpos/.style={draw=redsoft, rounded corners=2pt, thick, align=left, fill=redsoft!5, text width=4.1cm, minimum height=1.0cm},
-  mechneg/.style={draw=teal, rounded corners=2pt, thick, align=left, fill=teal!6, text width=4.1cm, minimum height=1.0cm},
-  neutral/.style={draw=amber, rounded corners=2pt, thick, align=left, fill=amber!8, text width=4.1cm, minimum height=1.0cm},
+  box/.style={draw=navy, rounded corners=2pt, thick, align=center, fill=white, text width=4.2cm, minimum height=1.05cm},
+  data/.style={draw=teal, rounded corners=2pt, thick, align=center, fill=teal!8, text width=4.2cm, minimum height=0.85cm},
+  mechpos/.style={draw=redsoft, rounded corners=2pt, thick, align=left, fill=redsoft!5, text width=4.8cm, minimum height=1.10cm},
+  mechneg/.style={draw=teal, rounded corners=2pt, thick, align=left, fill=teal!6, text width=4.8cm, minimum height=1.10cm},
+  neutral/.style={draw=amber, rounded corners=2pt, thick, align=left, fill=amber!8, text width=4.8cm, minimum height=1.10cm},
   arr/.style={-{Latex[length=3mm]}, thick, draw=navy},
   darr/.style={-{Latex[length=3mm]}, thick, dashed, draw=linegray}
 ]
 
-\node[data] (exdata) {Data exposure\\USGS ShakeMap + GIS desa};
-\node[box, below=0.25cm of exdata] (exposure) {Paparan gempa\\\(\mathrm{MMI}_{v,t-1}\), \(D(\mathrm{MMI}\geq VI)\)\\PGA/PGV robustness};
+\node[data] (exdata) at (0,1.25) {Data exposure\\USGS ShakeMap + GIS desa};
+\node[box] (exposure) at (0,0) {Paparan gempa\\$\mathrm{MMI}_{v,t-1}$, $D(\mathrm{MMI}\geq VI)$\\PGA/PGV robustness};
 
-\node[mechpos, right=1.0cm of exposure, yshift=2.25cm] (stress) {\textbf{Resource stress / opportunity cost}\\
-\(\downarrow\) konsumsi, \(\uparrow\) food share, \(\downarrow\) kerja\\Ekspektasi ke konflik: \(+\)};
-\node[mechneg, right=1.0cm of exposure, yshift=0.75cm] (contact) {\textbf{Contact opportunity falls}\\
-\(\downarrow\) mobilitas, akses pasar/jalan/sinyal\\Ekspektasi ke konflik: \(-\) jika peluang bertemu turun};
-\node[mechneg, right=1.0cm of exposure, yshift=-0.75cm] (coord) {\textbf{Coordination / social order}\\
-\(\uparrow\) gotong royong, monitoring, respons negara\\Ekspektasi ke konflik: \(-\)};
-\node[neutral, right=1.0cm of exposure, yshift=-2.25cm] (aid) {\textbf{Aid and reconstruction}\\
-\(\uparrow\) bantuan dan pemulihan\\Ekspektasi: \(-\) jika meredam tekanan; \(+\) jika distribusi memicu grievance};
+\node[mechpos] (stress) at (6.0,3.3) {\textbf{Resource stress / opportunity cost}\\$\downarrow$ konsumsi, $\uparrow$ food share, $\downarrow$ kerja\\Ekspektasi ke konflik: $+$};
+\node[mechneg] (contact) at (6.0,1.1) {\textbf{Contact opportunity falls}\\$\downarrow$ mobilitas, akses pasar/jalan/sinyal\\Ekspektasi ke konflik: $-$ jika peluang bertemu turun};
+\node[mechneg] (coord) at (6.0,-1.1) {\textbf{Coordination / social order}\\$\uparrow$ gotong royong, monitoring, respons negara\\Ekspektasi ke konflik: $-$};
+\node[neutral] (aid) at (6.0,-3.3) {\textbf{Aid and reconstruction}\\$\uparrow$ bantuan dan pemulihan\\Ekspektasi: $-$ jika meredam tekanan; $+$ jika distribusi memicu grievance};
 
-\node[box, right=1.2cm of contact, yshift=-0.75cm] (conflict) {Outcome konflik\\PODES perkelahian massal / konflik antarkelompok\\\(y_{v,t}\)};
-\node[data, below=0.25cm of conflict] (outdata) {PODES 2003--2024\\ACLED 2018--2024 robustness};
+\node[box, text width=5.2cm] (conflict) at (12.4,0) {Outcome konflik\\PODES perkelahian massal / konflik antarkelompok\\$y_{v,t}$};
+\node[data, text width=5.2cm] (outdata) at (12.4,-1.35) {PODES 2003--2024\\ACLED 2018--2024 robustness};
 
-\draw[arr] (exposure.east) -- (stress.west) node[midway, above, sloped] {\(\theta_s\)};
-\draw[arr] (exposure.east) -- (contact.west) node[midway, above, sloped] {\(\theta_c\)};
-\draw[arr] (exposure.east) -- (coord.west) node[midway, above, sloped] {\(\theta_g\)};
-\draw[arr] (exposure.east) -- (aid.west) node[midway, below, sloped] {\(\theta_a\)};
+\draw[arr] (exposure.east) -- (stress.west) node[pos=0.45, above, sloped] {$\theta_s$};
+\draw[arr] (exposure.east) -- (contact.west) node[pos=0.45, above, sloped] {$\theta_c$};
+\draw[arr] (exposure.east) -- (coord.west) node[pos=0.45, below, sloped] {$\theta_g$};
+\draw[arr] (exposure.east) -- (aid.west) node[pos=0.45, below, sloped] {$\theta_a$};
 
-\draw[arr] (stress.east) -- (conflict.west) node[midway, above, sloped] {\(+\)};
-\draw[arr] (contact.east) -- (conflict.west) node[midway, above, sloped] {\(-\)};
-\draw[arr] (coord.east) -- (conflict.west) node[midway, above, sloped] {\(-\)};
-\draw[arr] (aid.east) -- (conflict.west) node[midway, below, sloped] {\(\pm\)};
+\draw[arr] (stress.east) -- (conflict.west) node[pos=0.62, above, sloped] {$+$};
+\draw[arr] (contact.east) -- (conflict.west) node[pos=0.62, above, sloped] {$-$};
+\draw[arr] (coord.east) -- (conflict.west) node[pos=0.62, below, sloped] {$-$};
+\draw[arr] (aid.east) -- (conflict.west) node[pos=0.62, below, sloped] {$\pm$};
 
-\draw[darr] (exposure) to[bend left=8] node[midway, above] {reduced form \(\beta\)} (conflict);
+\draw[darr] (exposure.north east) to[bend left=20] node[midway, above] {reduced form $\beta$} (conflict.north west);
 
-\node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=11.8cm, below=1.0cm of aid, xshift=3.1cm] (note) {
-\textbf{Interpretasi tanda:} Efek total \(\beta\) dapat negatif jika channel contact disruption dan koordinasi/monitoring lebih kuat daripada resource stress. Karena itu mekanisme harus diuji sebagai outcome antara, bukan diasumsikan dari tanda reduced-form saja.};
+\node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=13.2cm] at (6.1,-5.0) {\textbf{Interpretasi tanda:} Efek total $\beta$ dapat negatif jika channel contact disruption dan koordinasi/monitoring lebih kuat daripada resource stress. Karena itu mekanisme harus diuji sebagai outcome antara, bukan diasumsikan dari tanda reduced-form saja.};
 
 \end{tikzpicture}}
 \caption{Theory of Change efek gempa terhadap konflik komunal.}
 \end{figure}
+\end{landscape}
+\clearpage
 
 \section{Data Utama dan Periode}
 """)
@@ -235,22 +233,22 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 Tabel berikut merangkum proksi yang paling relevan untuk uji mekanisme. Kolom \(E[M \rightarrow m]\) menunjukkan arah ekspektasi paparan gempa terhadap mechanism outcome. Kolom \(E[m \rightarrow y]\) menunjukkan arah konseptual mechanism terhadap konflik. Tanda \(\pm\) berarti teori membolehkan dua arah dan harus diputuskan secara empiris.
 
 \begin{landscape}
-\small
-\begin{longtable}{P{0.13\linewidth}P{0.16\linewidth}P{0.15\linewidth}P{0.20\linewidth}P{0.08\linewidth}P{0.055\linewidth}P{0.055\linewidth}P{0.18\linewidth}}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{P{0.15\linewidth}P{0.18\linewidth}P{0.14\linewidth}P{0.24\linewidth}P{0.075\linewidth}P{0.055\linewidth}P{0.055\linewidth}}
 \toprule
-\textbf{Variabel} & \textbf{Cluster mekanisme} & \textbf{Dataset} & \textbf{Periode tersedia} & \textbf{Feas.} & \(\boldsymbol{E[M\to m]}\) & \(\boldsymbol{E[m\to y]}\) & \textbf{Catatan panel/empiris}\\
+\textbf{Variabel} & \textbf{Cluster mekanisme} & \textbf{Dataset} & \textbf{Periode tersedia} & \textbf{Feas.} & \(\boldsymbol{E[M\to m]}\) & \(\boldsymbol{E[m\to y]}\)\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Variabel} & \textbf{Cluster mekanisme} & \textbf{Dataset} & \textbf{Periode tersedia} & \textbf{Feas.} & \(\boldsymbol{E[M\to m]}\) & \(\boldsymbol{E[m\to y]}\) & \textbf{Catatan panel/empiris}\\
+\textbf{Variabel} & \textbf{Cluster mekanisme} & \textbf{Dataset} & \textbf{Periode tersedia} & \textbf{Feas.} & \(\boldsymbol{E[M\to m]}\) & \(\boldsymbol{E[m\to y]}\)\\
 \midrule
 \endhead
 """)
     for variable, cluster, dataset, years, feas, mmi_to_m, m_to_y in mechanism_overview:
         row = (
             f"{tex_escape(variable)} & {tex_escape(cluster)} & {tex_escape(dataset)} & "
-            f"{compact_years(years)} & {tex_escape(feas)} & {plusminus(mmi_to_m)} & {plusminus(m_to_y)} & "
-            f"{tex_escape(next((r.get('panel','') for r in rows if r.get('variable') == variable), ''))}\\\\"
+            f"{compact_years(years)} & {tex_escape(feas)} & {plusminus(mmi_to_m)} & {plusminus(m_to_y)}\\\\"
         )
         lines.append(row)
     lines.append(r"\bottomrule\end{longtable}\end{landscape}")
