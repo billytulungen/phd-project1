@@ -37,6 +37,14 @@ These are single-agent skills triggered by context or user request.
 | `/check-id` | Check identification validity for Paper 1/Paper folders: pre-trends, Oster, staggered DiD, and robustness inventory. |
 | `/commit` | Stage, commit, and optionally push appropriate source files after showing status/diff summary. |
 
+### Research Thinking & Writing
+
+| Skill | When to Use |
+|-------|-------------|
+| `/paper-summary` | Summarize economics papers, seminar papers, or literature PDFs with data, design, results, mechanisms, limitations, and relevance for Paper 1. |
+| `/demanding-adviser` | Stress-test a research idea, TOC, mechanism choice, identification design, or Paper 1 framing as a tough adviser/discussant. |
+| `/strategic-revision` | Turn promotor, seminar, referee, or editor feedback into a prioritized dependency-aware revision plan. |
+
 ## Installed Agents (in `.claude/agents/` and `2. paper 1/.claude/agents/`)
 
 | Agent | When to Use |
@@ -69,6 +77,9 @@ These are single-agent skills triggered by context or user request.
 | Econometric specification audit | `econometrics-reviewer` agent (5-lens) |
 | Grammar + causal language check | `proofreader` agent |
 | Literature paper reading | `literature-reviewer` agent |
+| Fast literature summary | `/paper-summary` skill |
+| Tough idea/adviser critique | `/demanding-adviser` skill |
+| Promotor/referee revision planning | `/strategic-revision` skill |
 | Pre-submission full review (economics) | `the-editor` agent (econ + Indonesia calibrated) |
 | Pre-submission full review (multi-agent) | `/review-paper` command |
 | Quick identification check | `/check-id` skill |

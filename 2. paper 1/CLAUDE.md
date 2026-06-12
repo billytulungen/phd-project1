@@ -373,6 +373,9 @@ Classify all mechanism variables as:
 | `/check-id "2. paper 1"` | Audit pre-trend, Oster δ, robustness checklist |
 | `/commit` | Stage + commit + push |
 | `/review-paper` | Full multi-agent referee report: data, exposure, crosswalk, ACLED, identification, robustness, replication, writing |
+| `/paper-summary` | Ringkas paper/literatur ekonomi dengan fokus data, desain, hasil, mekanisme, limitasi, dan relevansi untuk Paper 1 |
+| `/demanding-adviser` | Stress-test ide riset, TOC, mekanisme, identification, dan framing seperti promotor/discussant yang ketat |
+| `/strategic-revision` | Ubah komentar promotor/referee/seminar menjadi revision plan dengan prioritas, dependency, konflik, dan collateral risks |
 | `paper1-orchestrator` | Koordinasi sub-agent untuk tugas besar Paper 1 |
 | `econometrics-reviewer` | Audit identification, estimand, robustness, dan mechanism logic |
 | `stata-reviewer` | Review dan verifikasi do-file Stata dengan MCP/log |
