@@ -233,7 +233,9 @@ Use sub-agents for:
 0. **Document ingestion / source-text extraction**
    - Use `markitdown` before source-heavy questionnaire/layout/literature audits when documents are PDF/DOCX/PPTX/XLS/XLSX and need searchable Markdown.
    - Run `1. dofiles/00_ingest_source_documents_markitdown.py` to create Markdown cache files under `3. temp/markitdown/` and a manifest at `5. output/tables/markitdown_source_manifest.csv`.
+   - Run `1. dofiles/00_build_research_catalog_database.py` after ingestion to create a queryable source/variable catalog database at `3. temp/research_database/paper1_research_catalog.sqlite`.
    - Treat Markdown outputs as extraction aids only. The authoritative source remains the original questionnaire/layout/codebook/raw metadata.
+   - Treat the catalog database as the reusable audit asset for source documents, extracted text, keyword counts, and variable-catalog CSVs. It is not an econometric dataset.
    - Do **not** run this on confidential raw SUSENAS/PODES/IFLS microdata or BPS ID-desa files.
 
 1. **PODES layout audit by wave**
