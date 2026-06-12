@@ -18,6 +18,14 @@ mechanism outcomes and merged to PODES/MMI.
 
 `/Users/billytulungen/PhD Project/0. dataset/kuesioner/Susenas Kor (Individu & RT) + Modul Konsumsi`
 
+Markdown extraction cache, if available:
+
+`/Users/billytulungen/PhD Project/2. paper 1/3. temp/markitdown/susenas`
+
+Use the Markdown cache for keyword search and first-pass source discovery. Always
+verify final raw variable names, survey year, module, question wording, answer
+codes, weights, and village ID availability against original layout/raw metadata.
+
 ---
 
 ## Mechanism Domains
@@ -158,6 +166,27 @@ Do not treat Susenas variables as village-level without aggregation.
 
 ---
 
+## MarkItDown Use
+
+If Susenas PDF/Excel/Office metadata is hard to search, first run:
+
+```bash
+cd "/Users/billytulungen/PhD Project"
+python3 "2. paper 1/1. dofiles/00_ingest_source_documents_markitdown.py" --group susenas
+```
+
+Then search:
+
+```bash
+rg -n -i "pengeluaran|konsumsi|bekerja|pekerjaan|bantuan|raskin|pkh|lantai|dinding|atap|listrik|air minum|jamban" \
+  "2. paper 1/3. temp/markitdown/susenas"
+```
+
+Do not run MarkItDown on confidential raw SUSENAS microdata or BPS ID-desa files.
+Use it for questionnaires, layouts, metadata, and documentation only.
+
+---
+
 ## Required Output
 
 For every variable candidate, report:
@@ -184,4 +213,3 @@ For every variable candidate, report:
 - Aid variables are strongest from later years and should often be appendix/period-specific.
 - Social/religious spending is not pure religiosity; classify as social coping/local public-good contribution unless the item is explicitly religious.
 - Direct social-capital modules are cross-sectional validation unless repeated over time.
-

@@ -33,6 +33,9 @@ Use:
 
 Required checks:
 
+- if searchable source text is missing or stale, run MarkItDown ingestion first:
+  `python3 "2. paper 1/1. dofiles/00_ingest_source_documents_markitdown.py" --group all`;
+- use `3. temp/markitdown/` only as a source-text cache, not as authoritative evidence;
 - every mechanism variable is traceable to questionnaire/layout/raw metadata;
 - PODES field years are correct, especially PODES 2003 = field year 2002;
 - generated variables have explicit formulas;
@@ -136,4 +139,3 @@ Create a report with these sections:
 Use exact file references where possible. If something is not verified, write:
 
 `BELUM TERVERIFIKASI — perlu cek file/log/data sumber.`
-
