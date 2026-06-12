@@ -128,6 +128,14 @@ Primary channel: **Economic Opportunity-Cost** (Becker 1968; Dube & Vargas 2013)
 - Missing values: document explicitly (`.` vs `.a`, `.b`) — do NOT silently drop
 - 2011 peta desa is the spatial base; aggregate to earlier waves using concordance table
 
+### Structured Data Engineering Rules
+- Treat structured databases and metadata tables as reusable research assets, not just temporary engineering output.
+- For document-heavy source audits, use: source documents -> MarkItDown cache -> queryable audit database -> QA report -> variable catalog/PDF.
+- For large tabular microdata that may not fit in RAM, prefer efficient storage/query layers such as Parquet + DuckDB when available; SQLite is acceptable for smaller audit catalogs.
+- Every database must include metadata documenting tables, columns, source files, units, years/waves, value labels/coding notes, and confidentiality status.
+- Never store confidential raw SUSENAS/PODES/IFLS microdata or confidential BPS village-ID files in non-restricted audit databases.
+- Before constructing complex classifications or mechanism variables, first document feasibility: required source files, identifiers, coverage years, format breaks, and unverifiable pieces.
+
 ### ACLED-Specific Notes (Robustness Only)
 - Filter to Indonesia only, event types: "Riots", "Violence against civilians", "Battles" where actor involves civilian groups
 - Geo-match to village using BPS boundary shapefile (spatial join in QGIS/Python)

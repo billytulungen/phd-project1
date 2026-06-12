@@ -15,6 +15,10 @@ confidential raw microdata or confidential BPS village-ID files.
 Outputs:
   - 2. paper 1/3. temp/research_database/paper1_research_catalog.sqlite
   - 2. paper 1/5. output/tables/research_catalog_database_qa.csv
+
+Design principle:
+  - The database should be self-documenting. Future sessions should be able to
+    query table/column metadata without rereading this script or the raw files.
 """
 
 from __future__ import annotations
@@ -57,6 +61,41 @@ KEYWORDS = {
     "opportunity_cost": ["bekerja", "pekerjaan", "pengangguran", "pendapatan", "pengeluaran"],
     "aid_state": ["bantuan", "program", "pos keamanan", "polisi", "babinsa"],
     "public_goods": ["jalan", "listrik", "air", "sekolah", "puskesmas", "pasar"],
+}
+
+CORE_TABLE_METADATA = {
+    "source_documents": {
+        "description": "Manifest of non-confidential source documents considered for text extraction.",
+        "source": str(MANIFEST),
+        "unit": "one row per source document",
+    },
+    "source_text": {
+        "description": "Markdown text cache extracted from non-confidential source documents.",
+        "source": str(MARKITDOWN_ROOT),
+        "unit": "one row per Markdown cache file",
+    },
+    "source_keyword_counts": {
+        "description": "Keyword counts by document for fast audit searches.",
+        "source": "derived from source_text",
+        "unit": "one row per document-keyword pair with positive count",
+    },
+}
+
+CORE_COLUMN_DESCRIPTIONS = {
+    "document_id": "Stable hash identifier for the source document or Markdown cache file.",
+    "source_group": "Document group, e.g. PODES, SUSENAS, literature, or IFLS.",
+    "source_file": "Original source file path.",
+    "source_suffix": "Original source file extension.",
+    "output_md": "Markdown cache path produced by MarkItDown.",
+    "status": "Conversion/discovery status from the ingestion manifest.",
+    "note": "Diagnostic note from ingestion or conversion.",
+    "output_exists": "Indicator that the Markdown cache file exists on disk.",
+    "char_count": "Number of characters in extracted Markdown text.",
+    "word_count": "Number of whitespace-delimited tokens in extracted Markdown text.",
+    "text": "Extracted Markdown text; an audit aid, not authoritative evidence.",
+    "keyword_group": "Keyword dictionary family, e.g. conflict or social_capital.",
+    "keyword": "Keyword searched in extracted Markdown text.",
+    "count": "Number of literal keyword occurrences in extracted Markdown text.",
 }
 
 
@@ -102,6 +141,48 @@ def insert_rows(conn: sqlite3.Connection, table: str, fields: list[str], rows: l
     conn.executemany(sql, [[row.get(field, "") for field in fields] for row in rows])
 
 
+def init_metadata(conn: sqlite3.Connection) -> None:
+    conn.execute("DROP TABLE IF EXISTS database_metadata")
+    conn.execute(
+        """
+        CREATE TABLE database_metadata (
+            table_name TEXT,
+            column_name TEXT,
+            description TEXT,
+            source_file TEXT,
+            unit TEXT,
+            value_notes TEXT,
+            confidentiality TEXT
+        )
+        """
+    )
+
+
+def add_table_metadata(
+    conn: sqlite3.Connection,
+    table: str,
+    fields: list[str],
+    description: str,
+    source_file: str,
+    unit: str,
+    value_notes: str = "",
+    confidentiality: str = "non-confidential audit metadata only",
+) -> None:
+    for field in fields:
+        conn.execute(
+            "INSERT INTO database_metadata VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (
+                table,
+                field,
+                CORE_COLUMN_DESCRIPTIONS.get(field, f"Column `{field}` loaded from source table `{table}`."),
+                source_file,
+                unit,
+                value_notes or description,
+                confidentiality,
+            ),
+        )
+
+
 def load_manifest(conn: sqlite3.Connection) -> int:
     conn.execute("DROP TABLE IF EXISTS source_documents")
     conn.execute(
@@ -117,6 +198,14 @@ def load_manifest(conn: sqlite3.Connection) -> int:
             output_exists INTEGER
         )
         """
+    )
+    add_table_metadata(
+        conn,
+        "source_documents",
+        ["document_id", "source_group", "source_file", "source_suffix", "output_md", "status", "note", "output_exists"],
+        CORE_TABLE_METADATA["source_documents"]["description"],
+        CORE_TABLE_METADATA["source_documents"]["source"],
+        CORE_TABLE_METADATA["source_documents"]["unit"],
     )
     if not MANIFEST.exists():
         return 0
@@ -160,6 +249,15 @@ def load_markdown_text(conn: sqlite3.Connection, max_chars: int | None) -> int:
         )
         """
     )
+    add_table_metadata(
+        conn,
+        "source_text",
+        ["document_id", "source_group", "output_md", "char_count", "word_count", "text"],
+        CORE_TABLE_METADATA["source_text"]["description"],
+        CORE_TABLE_METADATA["source_text"]["source"],
+        CORE_TABLE_METADATA["source_text"]["unit"],
+        confidentiality="non-confidential extracted source text only",
+    )
     conn.execute("DROP TABLE IF EXISTS source_keyword_counts")
     conn.execute(
         """
@@ -170,6 +268,14 @@ def load_markdown_text(conn: sqlite3.Connection, max_chars: int | None) -> int:
             count INTEGER
         )
         """
+    )
+    add_table_metadata(
+        conn,
+        "source_keyword_counts",
+        ["document_id", "keyword_group", "keyword", "count"],
+        CORE_TABLE_METADATA["source_keyword_counts"]["description"],
+        CORE_TABLE_METADATA["source_keyword_counts"]["source"],
+        CORE_TABLE_METADATA["source_keyword_counts"]["unit"],
     )
 
     count = 0
@@ -208,17 +314,32 @@ def load_catalogs(conn: sqlite3.Connection) -> list[tuple[str, int]]:
         rows = [{"catalog_source_file": str(path), **row} for row in rows]
         create_table(conn, table, fields)
         insert_rows(conn, table, fields, rows)
+        add_table_metadata(
+            conn,
+            table,
+            fields,
+            "Variable/mechanism catalog loaded from project CSV output.",
+            str(path),
+            "one row per catalog variable/concept/source row",
+            value_notes="Column meanings follow the source CSV header; verify questionnaire claims against original source files.",
+        )
         loaded.append((table, len(rows)))
     return loaded
 
 
-def write_qa(manifest_rows: int, markdown_rows: int, loaded_catalogs: list[tuple[str, int]]) -> None:
+def write_qa(
+    manifest_rows: int,
+    markdown_rows: int,
+    metadata_rows: int,
+    loaded_catalogs: list[tuple[str, int]],
+) -> None:
     QA_PATH.parent.mkdir(parents=True, exist_ok=True)
     with QA_PATH.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["asset", "rows", "note"])
         writer.writeheader()
         writer.writerow({"asset": "source_documents", "rows": manifest_rows, "note": str(MANIFEST)})
         writer.writerow({"asset": "source_text", "rows": markdown_rows, "note": str(MARKITDOWN_ROOT)})
+        writer.writerow({"asset": "database_metadata", "rows": metadata_rows, "note": "self-documenting table/column metadata"})
         for table, rows in loaded_catalogs:
             writer.writerow({"asset": table, "rows": rows, "note": "variable/mechanism catalog CSV"})
         writer.writerow({"asset": "database", "rows": "", "note": str(DB_PATH)})
@@ -237,20 +358,23 @@ def main() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     try:
+        init_metadata(conn)
         manifest_rows = load_manifest(conn)
         markdown_rows = load_markdown_text(conn, args.max_text_chars or None)
         loaded_catalogs = load_catalogs(conn)
         conn.execute("CREATE INDEX IF NOT EXISTS idx_source_group ON source_documents(source_group)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_keyword_group ON source_keyword_counts(keyword_group)")
+        metadata_rows = conn.execute("SELECT COUNT(*) FROM database_metadata").fetchone()[0]
         conn.commit()
     finally:
         conn.close()
 
-    write_qa(manifest_rows, markdown_rows, loaded_catalogs)
+    write_qa(manifest_rows, markdown_rows, metadata_rows, loaded_catalogs)
     print(f"Database: {DB_PATH}")
     print(f"QA report: {QA_PATH}")
     print(f"source_documents: {manifest_rows}")
     print(f"source_text: {markdown_rows}")
+    print(f"database_metadata: {metadata_rows}")
     for table, rows in loaded_catalogs:
         print(f"{table}: {rows}")
 
