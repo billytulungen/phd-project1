@@ -273,11 +273,19 @@ Permanent agent definitions are stored in `/Users/billytulungen/PhD Project/.cla
 | `podes-layout-auditor` | Audits PODES layouts/questionnaires by wave and constructs variable feasibility maps |
 | `susenas-mechanism-auditor` | Audits Susenas Kor/KP mechanism variables and village-year aggregation rules |
 | `ifls-social-capital-auditor` | Audits IFLS coordinate-linked social-capital outcomes when local IFLS files are available |
+| `earthquake-exposure-auditor` | Audits MMI/PGA/PGV construction, field timing, thresholds, and measurement error |
+| `village-crosswalk-auditor` | Audits PODES village IDs, pemekaran, parent crosswalks, match rates, and attrition |
+| `acled-conflict-auditor` | Audits ACLED robustness outcome, event filters, spatial joins, and PODES comparability |
+| `falsification-placebo-auditor` | Audits pre-trends, placebo tests, SUTVA, alternative exposure windows, and sensitivity checks |
+| `results-table-auditor` | Audits tables, figures, captions, baseline means, and text-output consistency |
+| `replication-package-auditor` | Audits one-command reproducibility, logs, data lineage, and restricted-data documentation |
 | `mechanism-literature-verifier` | Checks whether each mechanism variable has credible literature support |
 | `mechanism-synthesis-verifier` | Adversarially challenges mechanism classification, source traceability, and overclaims |
 | `stata-reviewer` | Reviews and verifies Stata do-files using Stata MCP where available |
 | `econometrics-reviewer` | Reviews identification, estimands, robustness, and mechanism logic |
 | `proofreader` | Reviews paper text, causal language, notation, citations, and grammar |
+| `literature-reviewer` | Critically reads literature papers and extracts question, design, findings, mechanisms, threats, and contribution |
+| `the-editor` | Senior editorial/referee-style review of paper structure, contribution, identification, prose, and journal readiness |
 
 ### Required Output from Mechanism Agents
 Every proposed mechanism variable must report:
