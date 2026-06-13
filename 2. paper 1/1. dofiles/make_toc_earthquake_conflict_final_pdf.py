@@ -243,22 +243,22 @@ Interpretasinya: bila \(\theta_k\) bergerak ke arah yang konsisten dengan teori 
 ]
 
 \node[band, text width=4.8cm] at (0,5.35) {Treatment};
-\node[band, text width=5.5cm] at (6.0,5.35) {Transmission mechanisms};
+\node[band, text width=5.5cm] at (6.0,5.35) {Mekanisme transmisi};
 \node[band, text width=5.0cm] at (12.2,5.35) {Outcome};
 
-\node[source] (sourced) at (0,4.20) {USGS ShakeMap\\MMI main; PGA/PGV robustness\\mean pixels within desa, max by year/window};
-\node[shock] (D) at (0,2.75) {\textbf{Earthquake exposure}\\\(\mathrm{MMI}_{v,t-1}\), \(D(\mathrm{MMI}\ge VI)\)\\lagged by field timing};
-\node[note, text width=4.25cm] (field) at (0,1.15) {PODES field timing: 2003 wave is field 2002; later waves use actual survey months.};
+\node[source] (sourced) at (0,4.20) {USGS ShakeMap\\MMI utama; PGA/PGV robustness\\rata-rata piksel dalam desa, maksimum per tahun/window};
+\node[shock] (D) at (0,2.75) {\textbf{Paparan gempa}\\\(\mathrm{MMI}_{v,t-1}\), \(D(\mathrm{MMI}\ge VI)\)\\lagged sesuai waktu pencacahan};
+\node[note, text width=4.25cm] (field) at (0,1.15) {Timing PODES: wave 2003 adalah field 2002; wave lain memakai bulan survei aktual.};
 
-\node[plus] (stress) at (6.0,4.35) {\textbf{A. Resource stress}\\\(\downarrow\) consumption/income; \(\uparrow\) food share; \(\downarrow\) services\\Expected \(M\to Y: +\)};
-\node[minus] (labor) at (6.0,2.85) {\textbf{B. Reconstruction labor}\\\(\uparrow\) construction work, hours, wages, recovery activity\\Expected \(M\to Y: -\)};
-\node[minus] (soc) at (6.0,1.35) {\textbf{C. Social capital and order}\\\(\uparrow\) gotong royong, organizations, siskamling/linmas\\Expected \(M\to Y: -\)};
-\node[amb] (aid) at (6.0,-0.15) {\textbf{D. Aid and public response}\\effective aid/recovery \((-)\); unequal allocation/grievance \((+)\)};
-\node[amb] (access) at (6.0,-1.65) {\textbf{E. Access and contact}\\less contact may reduce fights \((-)\); weaker market/state reach may raise tensions \((+)\)};
+\node[plus] (stress) at (6.0,4.35) {\textbf{A. Tekanan sumber daya}\\\(\downarrow\) konsumsi/pendapatan; \(\uparrow\) food share; \(\downarrow\) layanan\\Ekspektasi \(M\to Y: +\)};
+\node[minus] (labor) at (6.0,2.85) {\textbf{B. Tenaga kerja rekonstruksi}\\\(\uparrow\) kerja konstruksi, jam kerja, upah, pemulihan ekonomi\\Ekspektasi \(M\to Y: -\)};
+\node[minus] (soc) at (6.0,1.35) {\textbf{C. Social capital dan social order}\\\(\uparrow\) gotong royong, organisasi, siskamling/linmas\\Ekspektasi \(M\to Y: -\)};
+\node[amb] (aid) at (6.0,-0.15) {\textbf{D. Bantuan dan respons publik}\\bantuan efektif/pemulihan \((-)\); alokasi timpang/grievance \((+)\)};
+\node[amb] (access) at (6.0,-1.65) {\textbf{E. Akses dan kontak}\\kontak lebih rendah dapat menekan perkelahian \((-)\); market/state reach lemah dapat menaikkan tensi \((+)\)};
 
-\node[outbox] (Y) at (12.2,2.15) {\textbf{PODES conflict outcome}\\mass fighting / communal conflict\\2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024};
-\node[source, text width=4.7cm] (robust) at (12.2,0.65) {ACLED robustness: 2018, 2021, 2024 overlap only};
-\node[note, text width=4.7cm] (read) at (12.2,-0.95) {If \(\hat\beta<0\), pacifying channels dominate resource-stress channels in the reduced form.};
+\node[outbox] (Y) at (12.2,2.15) {\textbf{Outcome konflik PODES}\\perkelahian massal / konflik komunal\\2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024};
+\node[source, text width=4.7cm] (robust) at (12.2,0.65) {ACLED robustness: hanya overlap 2018, 2021, 2024};
+\node[note, text width=4.7cm] (read) at (12.2,-0.95) {Jika \(\hat\beta<0\), channel penurun konflik mendominasi channel tekanan sumber daya dalam reduced form.};
 
 \draw[arr] (D.east) -- ++(0.8,0) |- (stress.west);
 \draw[arr] (D.east) -- ++(0.8,0) |- (labor.west);
@@ -274,7 +274,7 @@ Interpretasinya: bila \(\theta_k\) bergerak ke arah yang konsisten dengan teori 
 \draw[ambarr] (access.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(\pm\)};
 \draw[arr] (hub) -- (Y.west);
 
-\node[draw=linegray, fill=light, rounded corners=2pt, align=left, text width=15.2cm] at (6.2,-3.25) {\textbf{Empirical discipline:} mechanism variables are outcomes \(M^k_{v,t}\). They should not be inserted as post-treatment controls in the main total-effect regression. Channels that cannot be traced to questionnaire/raw metadata are written as literature-backed mechanisms only.};
+\node[draw=linegray, fill=light, rounded corners=2pt, align=left, text width=15.2cm] at (6.2,-3.25) {\textbf{Disiplin empiris:} variabel mekanisme adalah outcome \(M^k_{v,t}\). Variabel ini tidak dimasukkan sebagai post-treatment control dalam regresi total effect utama. Channel yang tidak traceable ke kuesioner/raw metadata hanya ditulis sebagai literature-backed mechanisms.};
 
 \end{tikzpicture}}
 \captionof{figure}{Theory of Change final: earthquake exposure, competing transmission mechanisms, and communal conflict.}
@@ -292,11 +292,11 @@ Interpretasinya: bila \(\theta_k\) bergerak ke arah yang konsisten dengan teori 
 \textbf{Komponen} & \textbf{Dataset} & \textbf{Konstruksi} & \textbf{Periode}\\
 \midrule
 \endhead
-Treatment & USGS ShakeMap & MMI/PGA/PGV event-level, mean over pixels intersecting desa, maximum over events within year/window, then lagged. & Event-year matched to PODES/SUSENAS timing\\
-Outcome conflict & PODES & Harmonized indicator of conflict/mass fighting. 2003 is broader conflict; 2005+ more directly mass fighting. & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024\\
-Economic mechanisms & SUSENAS KOR/KP with confidential village ID & Household/individual variables aggregated to desa-year with weights where sampled. & Match to PODES waves; not all desa observed each year\\
-Social/infrastructure mechanisms & PODES & Village-level questions on gotong royong, security, organizations, roads, electricity, disaster, aid/mitigation. & PODES waves above\\
-External construct support & IFLS & Social capital and welfare proxies with coordinates; useful as supporting evidence/subsample, not full national desa panel. & IFLS waves as available\\
+Treatment & USGS ShakeMap & MMI/PGA/PGV level event, rata-rata piksel yang beririsan dengan desa, maksimum antar event dalam tahun/window, lalu dibuat lag. & Event-year dicocokkan ke timing PODES/SUSENAS\\
+Outcome konflik & PODES & Indikator harmonized untuk konflik/perkelahian massal. Wave 2003 lebih luas (konflik); 2005+ lebih langsung pada perkelahian massal. & 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024\\
+Mekanisme ekonomi & SUSENAS KOR/KP dengan ID desa confidential & Variabel rumah tangga/individu diagregasi ke desa-year menggunakan bobot pada desa yang tersampel. & Dicocokkan ke wave PODES; tidak semua desa terobservasi setiap tahun\\
+Mekanisme sosial/infrastruktur & PODES & Pertanyaan level desa tentang gotong royong, keamanan, organisasi, jalan, listrik, bencana, bantuan/mitigasi. & Wave PODES di atas\\
+Dukungan konstruk eksternal & IFLS & Proksi social capital dan welfare dengan koordinat; berguna sebagai supporting evidence/subsample, bukan panel desa nasional penuh. & Wave IFLS sesuai ketersediaan\\
 \bottomrule
 \end{longtable}
 
