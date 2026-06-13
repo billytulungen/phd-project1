@@ -81,7 +81,7 @@ def compact_years(years: str) -> str:
 def write_tex(rows: list[dict[str, str]]) -> None:
     DRAFTS.mkdir(parents=True, exist_ok=True)
     selected_main = [
-        ("Exposure", "MMI/PGA/PGV", "USGS ShakeMap + GIS desa", "Event-level mean across pixels, then annual/window maximum; lagged by actual PODES field timing.", "2002/2005/2008/2011/2014/2018/2021/2024 windows"),
+        ("Exposure", "MMI/PGA/PGV", "USGS ShakeMap + GIS desa", "Event-level mean across pixels, then annual/window maximum; lagged by actual PODES field timing.", "Field windows: 2002, 2005, 2008, 2011, 2014, 2018, 2021, 2024"),
         ("Outcome", "conflict_any / conflict_intergroup", "PODES", "Binary indicator for mass fighting/intergroup conflict, harmonized by wave from PODES questionnaire/layout.", "PODES 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024"),
         ("Sample", "in_sample", "KRB + village boundary", "Villages in medium/high seismic hazard zones; village-year panel harmonized to base boundaries.", "All PODES waves after crosswalk"),
         ("Robustness outcome", "conflict_acled", "ACLED", "Any geocoded communal event matched to village; robustness only.", "2018, 2021, 2024 overlap"),
@@ -201,9 +201,8 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \draw[arr] (coord.east) -- (conflict.west) node[pos=0.62, below, sloped] {$-$};
 \draw[arr] (aid.east) -- (conflict.west) node[pos=0.62, below, sloped] {$\pm$};
 
-\draw[darr] (exposure.east) .. controls (3.8,5.55) and (9.6,5.55) ..
-  node[midway, above, fill=white, inner sep=1.5pt] {reduced form $\beta$}
-  (conflict.north west);
+\node[draw=linegray, rounded corners=2pt, align=center, fill=graybg, text width=4.0cm]
+  at (12.7,1.45) {Reduced form $\beta$\\total effect of exposure on conflict};
 
 \node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=12.6cm] at (6.1,-5.65) {\textbf{Interpretasi tanda:} Efek total $\beta$ dapat negatif jika channel contact disruption dan koordinasi/monitoring lebih kuat daripada resource stress. Karena itu mekanisme harus diuji sebagai outcome antara, bukan diasumsikan dari tanda reduced-form saja.};
 
@@ -218,7 +217,7 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 
     lines.append(r"\small")
     lines.append(r"\setlength{\tabcolsep}{3pt}")
-    lines.append(r"\begin{longtable}{P{0.13\textwidth}P{0.18\textwidth}P{0.20\textwidth}P{0.25\textwidth}P{0.13\textwidth}}")
+    lines.append(r"\begin{longtable}{P{0.13\textwidth}P{0.18\textwidth}P{0.19\textwidth}P{0.22\textwidth}P{0.17\textwidth}}")
     lines.append(r"\toprule")
     lines.append(r"\textbf{Posisi TOC} & \textbf{Variabel/proksi} & \textbf{Data} & \textbf{Cara konstruksi} & \textbf{Periode}\\")
     lines.append(r"\midrule\endfirsthead")
@@ -230,6 +229,35 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
     lines.append(r"\bottomrule\end{longtable}")
 
     lines.append(r"""
+\section{Standar Interpretasi Mekanisme}
+
+Mengikuti semangat \emph{Credibility Revolution} dalam applied microeconomics (Angrist dan Pischke, 2010), bagian mekanisme tidak boleh berubah menjadi latihan ``determinants of'' yang hanya membaca korelasi sebagai kausalitas. Pertanyaan utama paper tetap:
+\[
+  \text{apakah } D_{v,t-1} \text{ menyebabkan perubahan } y_{v,t},
+\]
+dengan \(D_{v,t-1}\) sebagai paparan gempa dan \(y_{v,t}\) sebagai konflik. Mekanisme menjawab pertanyaan lanjutan:
+\[
+  \text{melalui channel apa efek tersebut mungkin terjadi?}
+\]
+
+Dalam kasus ideal, mekanisme diuji melalui mediasi kausal yang mengidentifikasi jalur
+\[
+  D_{v,t-1} \rightarrow m_{v,t} \rightarrow y_{v,t}.
+\]
+Namun untuk paper ini, banyak kandidat \(m_{v,t}\) berasal dari PODES dan SUSENAS dengan keterbatasan periode, perubahan wording, dan kemungkinan measurement error. Karena itu dokumen ini membedakan tiga tingkat bukti:
+
+\begin{enumerate}
+  \item \textbf{Mechanism outcome yang feasible}: variabel \(m_{v,t}\) dapat diregresikan pada \(\mathrm{MMI}_{v,t-1}\) dengan fixed effects yang sama seperti persamaan utama. Ini memberi bukti apakah gempa menggerakkan channel yang diprediksi teori.
+  \item \textbf{Proxy parsial}: variabel tersedia tetapi wording, periode, atau unit observasinya tidak sepenuhnya konsisten. Hasilnya lebih cocok untuk appendix atau robustness, bukan klaim mekanisme utama.
+  \item \textbf{Literature-only mechanism}: channel secara teoritis relevan tetapi tidak punya proxy yang traceable atau comparable dalam data. Channel ini boleh dibahas sebagai interpretasi literatur, tetapi tidak boleh diklaim telah diuji empiris.
+\end{enumerate}
+
+Konsekuensi empirisnya penting. Jika efek reduced form \(\beta\) negatif, kita tidak langsung menyimpulkan bahwa semua mekanisme menurunkan konflik. Efek total dapat negatif karena beberapa channel menekan konflik, sementara channel lain justru menaikkan konflik. Karena itu setiap \(m_{v,t}\) harus diuji sebagai outcome antara:
+\[
+  m_{v,t} = \theta \, \mathrm{MMI}_{v,t-1} + \eta'X_{v,t-1} + \mu_v + \lambda_t + u_{v,t}.
+\]
+Kita kemudian membaca tanda \(\theta\) bersama teori tentang \(E[m \rightarrow y]\). Mekanisme tidak dimasukkan sebagai kontrol dalam spesifikasi utama karena sebagian besar \(m_{v,t}\) bersifat post-treatment dan dapat mengubah estimand total effect.
+
 \section{Kandidat Variabel Mekanisme yang Dapat Diuji}
 
 Tabel berikut merangkum proksi yang paling relevan untuk uji mekanisme. Kolom \(E[M \rightarrow m]\) menunjukkan arah ekspektasi paparan gempa terhadap mechanism outcome. Kolom \(E[m \rightarrow y]\) menunjukkan arah konseptual mechanism terhadap konflik. Tanda \(\pm\) berarti teori membolehkan dua arah dan harus diputuskan secara empiris.
