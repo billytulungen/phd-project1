@@ -440,15 +440,28 @@ __DETAIL_SECTIONS__
 Trust, perceived aid fairness, grievance, dan mental stress tidak boleh diklaim diuji dengan PODES/SUSENAS long panel bila raw question belum terverifikasi. Gunakan sebagai literature-backed mechanisms atau uji IFLS terpisah bila module dan koordinat memungkinkan.
 
 \section{Literatur yang Menopang TOC}
-\begin{itemize}
-\item Becker (1968) dan Dube and Vargas (2013): opportunity cost dan konflik.
-\item Kirchberger (2017): gempa Yogyakarta, reconstruction, labor shifts, dan wages.
-\item Gignoux and Menendez (2016): dampak kesejahteraan gempa di Indonesia.
-\item De Juan et al. (2020): gempa dapat menurunkan konflik sosial, tetapi aid distribution dapat melemahkan efek damai.
-\item Bai and Li (2021): social capital akibat seismic disasters; konstruk social capital mencakup meeting, volunteering, arisan, participation, dan organization density.
-\item Murillo et al. (2024): crime/conflict setelah gempa punya channel positif dan negatif.
-\item Barone and Mocetti (2014): disaster outcomes tergantung institusi dan kualitas recovery/aid.
-\end{itemize}
+
+\subsection{Mengapa efek gempa terhadap konflik dapat positif atau negatif}
+Literatur tidak memberi satu prediksi tanda yang mekanis. Gempa dapat menaikkan konflik bila shock fisik menurunkan konsumsi, menghancurkan aset, mengganggu pekerjaan, melemahkan layanan dasar, atau menciptakan kompetisi atas bantuan. Namun gempa juga dapat menurunkan konflik bila ancaman bersama meningkatkan koordinasi warga, memperkuat informal social control, mempercepat bantuan pemulihan, atau menciptakan permintaan tenaga kerja rekonstruksi yang menaikkan opportunity cost untuk terlibat dalam kekerasan. Karena itu TOC paper ini dibangun sebagai \emph{competing mechanisms}, bukan rantai kausal satu arah.
+
+\subsection{Opportunity cost dan pasar tenaga kerja}
+Becker (1968) memberi dasar bahwa keputusan terlibat dalam aktivitas ilegal/kekerasan bergantung pada payoff relatif: ketika return pekerjaan legal turun, opportunity cost kekerasan turun; ketika return pekerjaan legal naik, opportunity cost kekerasan naik. Dube and Vargas (2013) menerapkan intuisi ini pada konflik: shock ekonomi dapat mengubah insentif partisipasi dalam kekerasan melalui perubahan pendapatan dan kesempatan kerja. Untuk gempa, prediksinya dua arah. Jika MMI menurunkan konsumsi dan pekerjaan, konflik dapat naik. Tetapi Kirchberger (2017) menunjukkan pada gempa Yogyakarta bahwa rekonstruksi dapat menggeser tenaga kerja ke konstruksi dan memengaruhi upah; ini memberi dasar kuat bagi channel penurun konflik melalui labor absorption. Maka variabel SUSENAS seperti \(\ln\) pengeluaran per kapita, working share, hours worked, construction labor share, dan wage/income bila tersedia adalah mechanism outcomes inti.
+
+\subsection{Welfare, resource stress, dan basic services}
+Gignoux and Menendez (2016) menunjukkan bahwa gempa di Indonesia memiliki konsekuensi welfare dan aset rumah tangga. Ini membenarkan penggunaan pengeluaran per kapita, food share, housing/service indicators, listrik, air, sanitasi, dan akses layanan sebagai proksi disrupsi/pemulihan. Food share dan food insecurity menangkap resource stress: jika porsi makanan naik atau rumah tangga mengalami kekurangan pangan, tekanan kebutuhan dasar meningkat. Channel ini memprediksi konflik naik bila scarcity meningkatkan grievance atau kompetisi. Sebaliknya, pemulihan layanan dasar dapat menurunkan konflik melalui penurunan stress dan normalisasi ekonomi. Karena itu tanda empirisnya harus diuji, bukan diasumsikan.
+
+\subsection{Social capital, gotong royong, dan informal guardianship}
+Bai and Li (2021) relevan bukan hanya karena topiknya seismic disasters, tetapi karena cara konstruksi social capital-nya: mereka memakai beberapa indikator partisipasi dan organisasi, seperti community meeting, volunteering, arisan, political participation, dan organization density. Prinsip yang dapat diadopsi adalah membangun indeks dari beberapa komponen yang arahnya disejajarkan, distandardisasi per wave, dan hanya memakai item yang traceable. Untuk PODES, item gotong royong, organisasi komunitas, pos keamanan, regu keamanan, hansip/linmas, dan pelaporan pendatang menangkap collective action dan informal social control. De Juan et al. (2020) memberi dasar teoritis bahwa shared disaster dapat memperkuat cooperation; Murillo et al. (2024) menekankan guardianship/cooperation sebagai channel yang dapat menurunkan crime/conflict setelah gempa. Karena itu gotong_royong_index dan collective_security_index adalah proksi yang kuat, tetapi harus diberi label tepat: collective action/local guardianship, bukan trust psikologis murni.
+
+\subsection{Aid, institutions, dan alasan tidak overclaim}
+De Juan et al. (2020) menunjukkan bahwa bantuan pascabencana dapat melemahkan efek damai gempa bila distribusinya memicu ketidakpuasan atau cleavage. Barone and Mocetti (2014) menekankan bahwa konsekuensi bencana tergantung kualitas institusi dan recovery response. Maka social assistance, disaster aid, BPD/musyawarah, dan governance variables perlu diperlakukan hati-hati. Mereka dapat menjadi mechanism outcomes atau moderators, tetapi tidak boleh langsung ditafsirkan sebagai bukti fairness bantuan kecuali data mengukur fairness secara eksplisit. Jika PODES/SUSENAS tidak memiliki item trust, grievance, perceived fairness, atau mental stress yang traceable, channel tersebut ditulis sebagai \emph{literature-backed mechanisms} dan limitation, bukan sebagai hasil mekanisme empiris.
+
+\subsection{Implikasi untuk penulisan empirical mechanisms}
+Mengikuti prinsip mekanisme dalam applied micro, bagian mekanisme sebaiknya muncul setelah main results dan tidak mengklaim mediasi kausal penuh kecuali ada desain khusus untuk \(D \rightarrow M \rightarrow Y\). Estimasi yang paling defensible adalah mengganti outcome konflik dengan mechanism outcome:
+\[
+M^k_{v,t}=\theta_k MMI_{v,t-1}+\delta_k'X_{v,t-1}+\mu_v+\lambda_t+u^k_{v,t}.
+\]
+Bila \(\theta_k\) bergerak sesuai prediksi dan konsisten dengan tanda reduced form \(\beta\), hasil tersebut disebut \emph{suggestive mechanism evidence}. Jika proksi hanya parsial atau tidak comparable antar tahun, gunakan bahasa ``consistent with'', bukan ``proves''.
 
 \section{Aturan Penulisan Paper}
 
