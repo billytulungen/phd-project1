@@ -115,6 +115,28 @@ def id_text(s: object) -> str:
         "descriptive evidence": "descriptive evidence",
         "style items vary by year": "berubah antar tahun",
         "with confidential village id": "dengan ID desa confidential",
+        "Layout 2003 has b7r26-b7r28; 2022/2023 KP metadata has detailed expenditure items.": "Layout 2003 memuat b7r26-b7r28; metadata KP 2022/2023 memuat item pengeluaran yang lebih rinci.",
+        "SUSENAS labor block asks whether working, temporarily not working, main industry, work status, and hours.": "Blok ketenagakerjaan SUSENAS menanyakan apakah bekerja, sementara tidak bekerja, lapangan usaha utama, status pekerjaan, dan jam kerja.",
+        "PODES R403A asks main source of livelihood of most residents by industry including construction in recent waves.": "PODES R403A menanyakan sumber penghidupan utama sebagian besar penduduk menurut lapangan usaha, termasuk konstruksi pada wave terbaru.",
+        "PODES 2003 lists arisan, gotong royong, ZIS;": "PODES 2003 mencantumkan arisan, gotong royong, ZIS;",
+        "asks strong tradition of gotong royong for public facilities": "menanyakan kuat/tidaknya tradisi gotong royong untuk fasilitas umum",
+        "asks gotong royong for public interest and helping residents hit by misfortune": "menanyakan gotong royong untuk kepentingan umum dan membantu warga yang terkena musibah",
+        "PODES asks upaya warga menjaga keamanan:": "PODES menanyakan upaya warga menjaga keamanan:",
+        "checking/reporting outsiders/overnight guests in several waves.": "pemeriksaan/pelaporan pendatang atau tamu menginap pada beberapa wave.",
+        "PODES community organization items include farmer groups, religious/community organizations, youth/women groups in some waves.": "Item organisasi komunitas PODES mencakup kelompok tani, organisasi keagamaan/kemasyarakatan, serta kelompok pemuda/perempuan pada beberapa wave.",
+        "IFLS can support meeting, volunteering, arisan, and civic participation": "IFLS dapat mendukung pengukuran meeting, volunteering, arisan, dan civic participation",
+        "SUSENAS includes Raskin/Rastra/PKH/social assistance questions in several waves.": "SUSENAS memuat pertanyaan Raskin/Rastra/PKH/bantuan sosial pada beberapa wave.",
+        "asks source/type of disaster assistance after disaster": "menanyakan sumber/jenis bantuan bencana setelah bencana",
+        "recent KOR asks PKH and assistance use.": "KOR terbaru menanyakan PKH dan penggunaan bantuan.",
+        "PODES road/transport blocks ask road surface, passability by four-wheel vehicle all year, transport to subdistrict/city, and in recent waves transport from production center to main village road.": "Blok jalan/transportasi PODES menanyakan permukaan jalan, dapat dilalui kendaraan roda empat sepanjang tahun, transportasi ke kecamatan/kota, dan pada wave terbaru transportasi dari sentra produksi ke jalan utama desa.",
+        "PODES asks number/share of families using electricity and public lighting.": "PODES menanyakan jumlah/share keluarga pengguna listrik dan penerangan jalan umum.",
+        "SUSENAS KOR asks household electricity, water, sanitation, and housing facilities.": "SUSENAS KOR menanyakan listrik rumah tangga, air, sanitasi, dan fasilitas perumahan.",
+        "Consumption module separates food/non-food expenditure.": "Modul konsumsi memisahkan pengeluaran makanan dan non-makanan.",
+        "Recent KOR metadata includes": "Metadata KOR terbaru memuat",
+        "food insecurity questions: worried about food, unable to eat healthy food, skipped meals, ran out of food, hungry but did not eat, etc.": "pertanyaan food insecurity: khawatir tidak punya makanan, tidak mampu makan sehat, melewatkan makan, kehabisan makanan, lapar tetapi tidak makan, dan seterusnya.",
+        "PODES recent waves include BPD/LMK and village meeting/musyawarah counts; earlier governance questions differ.": "Wave PODES terbaru memuat BPD/LMK dan jumlah rapat/musyawarah desa; pertanyaan governance pada wave lebih awal berbeda.",
+        "No fully verified": "Belum ada",
+        "in the current audit": "dalam audit saat ini",
         "Ambiguous": "Ambigu",
         "depends on construct": "tergantung konstruk",
     }
@@ -265,15 +287,14 @@ def build_tex(rows: list[dict[str, str]]) -> str:
 \setlist[enumerate]{leftmargin=1.4em,itemsep=0.2em,topsep=0.2em}
 
 \title{\textbf{Theory of Change Final}\\Efek Gempa Bumi terhadap Konflik Komunal di Indonesia}
-\author{Paper 1: Earthquake Exposure, Mechanisms, and Mass Fighting}
+\author{Paper 1: Paparan Gempa, Mekanisme, dan Perkelahian Massal}
 \date{\today}
 
 \begin{document}
 \maketitle
 
-\begin{abstract}
+\section*{Abstrak}
 Dokumen ini meregenerasi Theory of Change Paper 1 berdasarkan diskusi sebelumnya, audit literatur dengan MarkItDown, serta audit kuesioner/layout PODES dan SUSENAS. Treatment utama adalah paparan guncangan gempa berbasis MMI, dengan PGA/PGV sebagai robustness. Outcome utama adalah perkelahian massal/konflik komunal dari PODES. Mekanisme diperlakukan sebagai \emph{mechanism outcomes}, bukan sebagai kontrol pasca-treatment dalam estimasi total effect. Dokumen ini juga membedakan mekanisme yang feasible diuji empiris, parsial, dan hanya dapat dibahas melalui literatur.
-\end{abstract}
 
 \section{Narasi Utama}
 
@@ -351,7 +372,7 @@ Interpretasinya: bila \(\theta_k\) bergerak ke arah yang konsisten dengan teori 
 \node[draw=linegray, fill=light, rounded corners=2pt, align=left, text width=15.2cm] at (6.2,-3.25) {\textbf{Disiplin empiris:} variabel mekanisme adalah outcome \(M^k_{v,t}\). Variabel ini tidak dimasukkan sebagai post-treatment control dalam regresi total effect utama. Channel yang tidak traceable ke kuesioner/raw metadata hanya ditulis sebagai literature-backed mechanisms.};
 
 \end{tikzpicture}}
-\captionof{figure}{Theory of Change final: earthquake exposure, competing transmission mechanisms, and communal conflict.}
+\captionof{figure}{Theory of Change final: paparan gempa, mekanisme transmisi yang saling berlawanan, dan konflik komunal.}
 \end{center}
 \end{landscape}
 
@@ -380,11 +401,11 @@ Dukungan konstruk eksternal & IFLS & Proksi social capital dan welfare dengan ko
 \scriptsize
 \begin{longtable}{P{2.6cm}P{3.4cm}P{3.1cm}P{4.8cm}P{3.3cm}P{2.1cm}}
 \toprule
-\textbf{Cluster} & \textbf{Variabel} & \textbf{Dataset} & \textbf{Periode} & \textbf{Posisi TOC} & \textbf{Status}\\
+\textbf{Klaster} & \textbf{Variabel} & \textbf{Dataset} & \textbf{Periode} & \textbf{Posisi TOC} & \textbf{Status}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Cluster} & \textbf{Variabel} & \textbf{Dataset} & \textbf{Periode} & \textbf{Posisi TOC} & \textbf{Status}\\
+\textbf{Klaster} & \textbf{Variabel} & \textbf{Dataset} & \textbf{Periode} & \textbf{Posisi TOC} & \textbf{Status}\\
 \midrule
 \endhead
 __SUMMARY_ROWS__
