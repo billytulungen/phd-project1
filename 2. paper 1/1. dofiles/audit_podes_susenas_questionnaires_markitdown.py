@@ -13,6 +13,7 @@ import csv
 import re
 from pathlib import Path
 
+import pandas as pd
 from markitdown import MarkItDown
 
 
@@ -104,13 +105,33 @@ def convert_doc(md: MarkItDown, path: Path) -> tuple[str, str]:
     out_md = OUT / f"{slug(path)}.md"
     if out_md.exists() and out_md.stat().st_size > 0:
         return out_md.read_text(encoding="utf-8", errors="replace"), ""
+    if path.suffix.lower() in {".xls", ".xlsx"}:
+        try:
+            pieces = []
+            sheets = pd.read_excel(path, sheet_name=None, dtype=str, header=None)
+            for sheet_name, df in sheets.items():
+                df = df.dropna(how="all").dropna(axis=1, how="all")
+                if df.empty:
+                    continue
+                pieces.append(f"# Sheet: {sheet_name}")
+                pieces.append(df.fillna("").to_csv(index=False, header=False))
+            text = "\n\n".join(pieces)
+            out_md.write_text(text, encoding="utf-8")
+            return text, ""
+        except Exception as exc:  # noqa: BLE001
+            # Fall back to MarkItDown below; some legacy workbooks need a different engine.
+            excel_error = repr(exc)
+        else:
+            excel_error = ""
+    else:
+        excel_error = ""
     try:
         result = md.convert(str(path))
         text = result.text_content or ""
         out_md.write_text(text, encoding="utf-8")
         return text, ""
     except Exception as exc:  # noqa: BLE001
-        return "", repr(exc)
+        return "", excel_error or repr(exc)
 
 
 def snippets(text: str, words: list[str], n: int = 5) -> list[str]:
