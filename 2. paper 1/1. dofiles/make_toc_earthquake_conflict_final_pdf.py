@@ -23,8 +23,44 @@ TEX_OUT = DRAFTS / "toc_earthquake_conflict_final.tex"
 PDF_OUT = DRAFTS / "toc_earthquake_conflict_final.pdf"
 
 
-def esc(s: object) -> str:
+def id_text(s: object) -> str:
     txt = "" if s is None else str(s)
+    replacements = {
+        "event-year, aggregated to PODES/SUSENAS years": "event-year, diagregasi ke tahun/wave PODES/SUSENAS",
+        "Primary treatment; geophysical, not self-reported.": "Treatment utama; berbasis geofisika, bukan laporan subjektif responden.",
+        "Strongly feasible if SUSENAS village id and weights are available.": "Sangat feasible jika ID desa confidential dan bobot SUSENAS tersedia.",
+        "Strongly feasible in SUSENAS; PODES R403A is only majority livelihood context, not a worker share.": "Sangat feasible di SUSENAS; PODES R403A hanya konteks sumber penghidupan mayoritas, bukan share pekerja.",
+        "Feasible and strongly traceable.": "Feasible dan sangat traceable ke kuesioner/layout.",
+        "Not feasible as primary mechanism with current PODES/SUSENAS evidence.": "Tidak feasible sebagai mekanisme utama dengan bukti PODES/SUSENAS saat ini.",
+        "Treatment / intervention shock": "Treatment / shock intervensi alamiah",
+        "Final outcome": "Outcome akhir",
+        "Validation outcome": "Outcome validasi",
+        "Mechanism outcome": "Outcome mekanisme",
+        "Literature-backed mechanism / limitation": "Mekanisme berbasis literatur / keterbatasan data",
+        "Do not call this social capital alone. Label as informal social control/local guardianship.": "Jangan sebut ini social capital murni. Label yang lebih tepat adalah informal social control/local guardianship.",
+        "Use food_share for long mechanism panel; use food insecurity as recent robustness/descriptive evidence.": "Gunakan food_share untuk panel mekanisme panjang; gunakan food insecurity sebagai robustness/descriptive evidence untuk periode terbaru.",
+        "Do not generate for main panel unless raw questions are verified.": "Jangan generate untuk panel utama kecuali pertanyaan raw sudah terverifikasi.",
+        "Mention explicitly as untested mechanism rather than overclaim with weak proxies.": "Sebutkan eksplisit sebagai mekanisme yang belum diuji, bukan overclaim memakai proksi lemah.",
+        "Ambiguous": "Ambigu",
+        "depends on construct": "tergantung konstruk",
+    }
+    for old, new in replacements.items():
+        txt = txt.replace(old, new)
+    return txt
+
+
+def esc(s: object) -> str:
+    txt = id_text(s)
+    tokens = {
+        r"\(\rightarrow\)": "__MATH_ARROW__",
+        r"$\geq$": "__MATH_GEQ__",
+        r"$\leq$": "__MATH_LEQ__",
+    }
+    txt = txt.replace(">=", r"$\geq$")
+    txt = txt.replace("<=", r"$\leq$")
+    txt = txt.replace("->", r"\(\rightarrow\)")
+    for latex, token in tokens.items():
+        txt = txt.replace(latex, token)
     repl = {
         "\\": r"\textbackslash{}",
         "&": r"\&",
@@ -38,7 +74,12 @@ def esc(s: object) -> str:
         "^": r"\textasciicircum{}",
         "/": r"/\allowbreak{}",
     }
-    return "".join(repl.get(ch, ch) for ch in txt)
+    escaped = "".join(repl.get(ch, ch) for ch in txt)
+    return (
+        escaped.replace("__MATH_ARROW__", r"\(\rightarrow\)")
+        .replace("__MATH_GEQ__", r"$\geq$")
+        .replace("__MATH_LEQ__", r"$\leq$")
+    )
 
 
 def read_rows() -> list[dict[str, str]]:
@@ -62,10 +103,10 @@ def sign_tex(s: str) -> str:
 def status_group(row: dict[str, str]) -> str:
     status = (row.get("empirical_status", "") + " " + row.get("panel_feasible", "")).lower()
     var = row.get("variable", "")
-    if "primary" in status or "treatment" in row.get("toc_position", "").lower():
-        return "Utama"
     if "not feasible" in status or "literature-backed" in status or var.startswith("aid_fairness"):
         return "Tidak utama"
+    if "primary" in status or "treatment" in row.get("toc_position", "").lower():
+        return "Utama"
     if "partial" in status or "recent" in status or "weaker" in status:
         return "Parsial"
     if "strong" in status or "feasible" in status or "yes" in status:

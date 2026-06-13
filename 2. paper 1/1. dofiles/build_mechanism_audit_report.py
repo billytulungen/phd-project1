@@ -248,7 +248,53 @@ def write_csv() -> None:
         writer.writerows(VARIABLES)
 
 
+def id_text(s: object) -> str:
+    txt = "" if s is None else str(s)
+    replacements = {
+        "Primary treatment; geophysical, not self-reported.": "Treatment utama; berbasis geofisika, bukan laporan subjektif responden.",
+        "Strongly feasible if SUSENAS village id and weights are available.": "Sangat feasible jika ID desa confidential dan bobot SUSENAS tersedia.",
+        "Strongly feasible in SUSENAS; PODES R403A is only majority livelihood context, not a worker share.": "Sangat feasible di SUSENAS; PODES R403A hanya konteks sumber penghidupan mayoritas, bukan share pekerja.",
+        "Feasible and strongly traceable.": "Feasible dan sangat traceable ke kuesioner/layout.",
+        "Not feasible as primary mechanism with current PODES/SUSENAS evidence.": "Tidak feasible sebagai mekanisme utama dengan bukti PODES/SUSENAS saat ini.",
+        "Mechanism outcome": "Outcome mekanisme",
+        "Validation outcome": "Outcome validasi",
+        "Final outcome": "Outcome akhir",
+        "Treatment / intervention shock": "Treatment / shock intervensi alamiah",
+        "Literature-backed mechanism / limitation": "Mekanisme berbasis literatur / keterbatasan data",
+        "event-year, aggregated to PODES/SUSENAS years": "event-year, diagregasi ke tahun/wave PODES/SUSENAS",
+        "Bukan kuesioner. Exposure": "Bukan kuesioner. Paparan",
+        "mean within desa, then annual max": "rata-rata dalam desa, lalu maksimum tahunan",
+        "Lagged exposure": "Paparan lagged",
+        "robustness": "robustness",
+        "sensitivity": "sensitivity",
+        "not exact identical item": "bukan item yang identik sempurna",
+        "Do not call this social capital alone. Label as informal social control/local guardianship.": "Jangan sebut ini social capital murni. Label yang lebih tepat adalah informal social control/local guardianship.",
+        "Use food_share for long mechanism panel; use food insecurity as recent robustness/descriptive evidence.": "Gunakan food_share untuk panel mekanisme panjang; gunakan food insecurity sebagai robustness/descriptive evidence untuk periode terbaru.",
+        "Do not generate for main panel unless raw questions are verified.": "Jangan generate untuk panel utama kecuali pertanyaan raw sudah terverifikasi.",
+        "Mention explicitly as untested mechanism rather than overclaim with weak proxies.": "Sebutkan eksplisit sebagai mekanisme yang belum diuji, bukan overclaim memakai proksi lemah.",
+        "depends on construct": "tergantung konstruk",
+        "Ambiguous": "Ambigu",
+        "positive": "positif",
+        "negative": "negatif",
+        "expected": "diprediksi",
+    }
+    for old, new in replacements.items():
+        txt = txt.replace(old, new)
+    return txt
+
+
 def esc(s: str) -> str:
+    s = id_text(s)
+    tokens = {
+        r"\(\rightarrow\)": "__MATH_ARROW__",
+        r"$\geq$": "__MATH_GEQ__",
+        r"$\leq$": "__MATH_LEQ__",
+    }
+    s = s.replace(">=", r"$\geq$")
+    s = s.replace("<=", r"$\leq$")
+    s = s.replace("->", r"\(\rightarrow\)")
+    for latex, token in tokens.items():
+        s = s.replace(latex, token)
     replacements = {
         "\\": r"\textbackslash{}",
         "&": r"\&",
@@ -262,7 +308,12 @@ def esc(s: str) -> str:
         "^": r"\textasciicircum{}",
         "/": r"/\allowbreak{}",
     }
-    return "".join(replacements.get(ch, ch) for ch in str(s))
+    escaped = "".join(replacements.get(ch, ch) for ch in str(s))
+    return (
+        escaped.replace("__MATH_ARROW__", r"\(\rightarrow\)")
+        .replace("__MATH_GEQ__", r"$\geq$")
+        .replace("__MATH_LEQ__", r"$\leq$")
+    )
 
 
 def longcell(s: str) -> str:
