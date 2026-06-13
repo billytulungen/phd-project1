@@ -32,6 +32,7 @@ def id_text(s: object) -> str:
         "Strongly feasible in SUSENAS; PODES R403A is only majority livelihood context, not a worker share.": "Sangat feasible di SUSENAS; PODES R403A hanya konteks sumber penghidupan mayoritas, bukan share pekerja.",
         "Feasible and strongly traceable.": "Feasible dan sangat traceable ke kuesioner/layout.",
         "Not feasible as primary mechanism with current PODES/SUSENAS evidence.": "Tidak feasible sebagai mekanisme utama dengan bukti PODES/SUSENAS saat ini.",
+        "Panel feasible as harmonized ordinal/binary index; exact comparability weaker than conflict outcome.": "Panel feasible sebagai indeks ordinal/biner harmonized; comparability persisnya lebih lemah daripada outcome konflik.",
         "Treatment / intervention shock": "Treatment / shock intervensi alamiah",
         "Final outcome": "Outcome akhir",
         "Validation outcome": "Outcome validasi",

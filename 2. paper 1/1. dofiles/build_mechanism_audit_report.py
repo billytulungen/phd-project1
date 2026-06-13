@@ -268,6 +268,7 @@ def id_text(s: object) -> str:
         "robustness": "robustness",
         "sensitivity": "sensitivity",
         "not exact identical item": "bukan item yang identik sempurna",
+        "Panel feasible as harmonized ordinal/binary index; exact comparability weaker than conflict outcome.": "Panel feasible sebagai indeks ordinal/biner harmonized; comparability persisnya lebih lemah daripada outcome konflik.",
         "Do not call this social capital alone. Label as informal social control/local guardianship.": "Jangan sebut ini social capital murni. Label yang lebih tepat adalah informal social control/local guardianship.",
         "Use food_share for long mechanism panel; use food insecurity as recent robustness/descriptive evidence.": "Gunakan food_share untuk panel mekanisme panjang; gunakan food insecurity sebagai robustness/descriptive evidence untuk periode terbaru.",
         "Do not generate for main panel unless raw questions are verified.": "Jangan generate untuk panel utama kecuali pertanyaan raw sudah terverifikasi.",
