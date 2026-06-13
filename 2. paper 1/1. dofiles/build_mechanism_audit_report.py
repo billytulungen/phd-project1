@@ -255,11 +255,12 @@ def esc(s: str) -> str:
         "%": r"\%",
         "$": r"\$",
         "#": r"\#",
-        "_": r"\_",
+        "_": r"\_\allowbreak{}",
         "{": r"\{",
         "}": r"\}",
         "~": r"\textasciitilde{}",
         "^": r"\textasciicircum{}",
+        "/": r"/\allowbreak{}",
     }
     return "".join(replacements.get(ch, ch) for ch in str(s))
 
@@ -361,7 +362,7 @@ def build_tex() -> str:
         outcome/.style={box, fill=red!8, draw=red!75!black, minimum width=3.4cm},
         arr/.style={-{Latex[length=3mm,width=2mm]}, line width=0.8pt, draw=navy!75},
         neg/.style={-{Latex[length=3mm,width=2mm]}, line width=0.8pt, draw=green!65!black},
-        pos/.style={-{Latex[length=3mm,width=2mm]}, line width=0.8pt, draw=red!70!black},
+        posarr/.style={-{Latex[length=3mm,width=2mm]}, line width=0.8pt, draw=red!70!black},
         amb/.style={-{Latex[length=3mm,width=2mm]}, line width=0.8pt, draw=gold!85!black, dashed}
     ]
     \node[treat] (mmi) {\bf Earthquake exposure\\\(MMI/PGA/PGV\)\\lagged};
@@ -378,7 +379,7 @@ def build_tex() -> str:
     \draw[arr] (mmi.east) -- (aid.west);
     \draw[arr] (mmi.east) -- (access.west);
 
-    \draw[pos] (stress.east) -- node[above,sloped] {\scriptsize \(+\)} (conflict.west);
+    \draw[posarr] (stress.east) -- node[above,sloped] {\scriptsize \(+\)} (conflict.west);
     \draw[neg] (labor.east) -- node[above,sloped] {\scriptsize \(-\)} (conflict.west);
     \draw[neg] (sc.east) -- node[above,sloped] {\scriptsize \(-\)} (conflict.west);
     \draw[amb] (aid.east) -- node[above,sloped] {\scriptsize \(+/-\)} (conflict.west);
