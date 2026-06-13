@@ -217,12 +217,12 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \draw[arrow] (D.east) -- ++(0.75,0) |- (aid.west);
 \draw[arrow] (D.east) -- ++(0.75,0) |- (access.west);
 
-\coordinate (hub) at (9.55,1.85);
-\draw[parrow] (stress.east) -- ++(0.55,0) |- (hub) node[pos=0.18, above] {\(+\)};
-\draw[narrow] (recon.east) -- ++(0.55,0) |- (hub) node[pos=0.18, above] {\(-\)};
-\draw[narrow] (soc.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(-\)};
-\draw[aarrow] (aid.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(\pm\)};
-\draw[aarrow] (access.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(\pm\)};
+\coordinate (hub) at (8.78,1.85);
+\draw[thick, draw=redsoft] (stress.east) -- ++(0.55,0) |- (hub) node[pos=0.18, above] {\(+\)};
+\draw[thick, draw=teal] (recon.east) -- ++(0.55,0) |- (hub) node[pos=0.18, above] {\(-\)};
+\draw[thick, draw=teal] (soc.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(-\)};
+\draw[thick, draw=amber] (aid.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(\pm\)};
+\draw[thick, draw=amber] (access.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(\pm\)};
 \draw[arrow] (hub) -- (Y.west);
 
 \draw[softline] (id.east) -- (D.south east);
