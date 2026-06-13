@@ -186,7 +186,7 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \node[mechpos] (stress) at (6.1,4.1) {\textbf{Resource stress / opportunity cost}\\$\downarrow$ konsumsi, $\uparrow$ food share, $\downarrow$ kerja\\Ekspektasi ke konflik: $+$};
 \node[mechneg] (contact) at (6.1,1.35) {\textbf{Contact opportunity falls}\\$\downarrow$ mobilitas, akses pasar/jalan/sinyal\\Ekspektasi ke konflik: $-$ jika peluang bertemu turun};
 \node[mechneg] (coord) at (6.1,-1.35) {\textbf{Coordination / social order}\\$\uparrow$ gotong royong, monitoring, respons negara\\Ekspektasi ke konflik: $-$};
-\node[neutral] (aid) at (6.1,-4.1) {\textbf{Aid and reconstruction}\\$\uparrow$ bantuan dan pemulihan\\Ekspektasi: $-$ jika meredam tekanan; $+$ jika distribusi memicu grievance};
+\node[neutral] (aid) at (6.1,-4.1) {\textbf{Aid, reconstruction, labor}\\$\uparrow$ bantuan, konstruksi, kerja\\Ekspektasi: $-$ jika menyerap tenaga kerja; $+$ jika distribusi memicu grievance};
 
 \node[box, text width=4.9cm] (conflict) at (12.7,0) {Outcome konflik\\PODES perkelahian massal / konflik antarkelompok\\$y_{v,t}$};
 \node[data, text width=4.9cm] (outdata) at (12.7,-1.25) {PODES 2003--2024\\ACLED 2018--2024 robustness};
@@ -320,7 +320,7 @@ Bagian ini menjabarkan setiap kandidat mekanisme: pertanyaan atau blok sumber ya
 Kandidat utama adalah variabel yang paling dekat dengan jalur teoritis, relatif time-varying, dan memiliki peluang harmonisasi antar wave:
 \begin{itemize}
   \item PODES: \texttt{sc\_gotong\_any}, \texttt{contact\_opportunity\_index}, \texttt{connectivity\_stress\_index}, \texttt{state\_capacity\_index}, \texttt{disaster\_earthquake\_reported}.
-  \item SUSENAS dengan ID desa: \texttt{ln\_pc\_exp}, \texttt{food\_share}, \texttt{working\_share}, \texttt{housing\_quality\_index}, \texttt{basic\_services\_index}, \texttt{aid\_any}.
+  \item SUSENAS dengan ID desa: \texttt{ln\_pc\_exp}, \texttt{food\_share}, \texttt{working\_share}, \texttt{construction\_labor\_share}, \texttt{housing\_quality\_index}, \texttt{basic\_services\_index}, \texttt{aid\_any}.
 \end{itemize}
 
 \subsection{Kandidat Appendix atau Validasi}
@@ -337,7 +337,7 @@ Urutan uji yang disarankan:
   \item Estimasi mechanism outcome \(m_{v,t}\) pada \(\mathrm{MMI}_{v,t-1}\) untuk setiap cluster.
   \item Bandingkan tanda \(\theta\) dengan tanda teoritis \(E[m\to y]\).
   \item Jangan memasukkan post-treatment mechanism sebagai kontrol dalam persamaan total effect utama.
-  \item Gunakan mechanism table untuk menjelaskan apakah efek negatif gempa terhadap konflik lebih konsisten dengan contact disruption, koordinasi sosial/negara, atau offset terhadap resource stress.
+  \item Gunakan mechanism table untuk menjelaskan apakah efek negatif gempa terhadap konflik lebih konsisten dengan contact disruption, koordinasi sosial/negara, atau reconstruction-labor channel yang menaikkan opportunity cost dan menyerap tenaga kerja.
 \end{enumerate}
 
 \section{Caveats}
