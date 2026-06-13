@@ -190,10 +190,10 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \node[data] (exdata) at (0,3.85) {Data exposure\\USGS ShakeMap + GIS desa};
 \node[box] (exposure) at (0,2.45) {Paparan gempa\\$\mathrm{MMI}_{v,t-1}$, $D(\mathrm{MMI}\geq VI)$\\PGA/PGV robustness};
 
-\node[mechpos] (stress) at (5.4,3.85) {\textbf{1. Resource stress}\\$\downarrow$ konsumsi, $\uparrow$ food share, $\downarrow$ kerja reguler\\\(E[m\to y]:+\)};
+\node[mechpos] (stress) at (5.4,3.85) {\textbf{1. Opportunity cost falls}\\resource stress: $\downarrow$ konsumsi, $\uparrow$ food share, $\downarrow$ kerja reguler\\\(E[m\to y]:+\)};
 \node[mechneg] (contact) at (5.4,1.45) {\textbf{2. Contact opportunity falls}\\$\downarrow$ mobilitas, akses pasar/jalan/sinyal\\\(E[m\to y]:-\)};
 \node[mechneg] (coord) at (5.4,-0.95) {\textbf{3. Coordination / social order}\\$\uparrow$ gotong royong, monitoring, respons negara\\\(E[m\to y]:-\)};
-\node[neutral] (aid) at (5.4,-3.35) {\textbf{4. Reconstruction labor / aid}\\$\uparrow$ konstruksi, kerja, bantuan\\\(E[m\to y]:-\) jika menyerap kerja; \(+\) jika grievance};
+\node[neutral] (aid) at (5.4,-3.35) {\textbf{4. Opportunity cost rises}\\reconstruction labor: $\uparrow$ konstruksi, kerja, upah\\\(E[m\to y]:-\); aid grievance: \(+\)};
 
 \node[box, text width=4.65cm, minimum height=1.25cm] (conflict) at (10.8,0.25) {Outcome konflik\\PODES perkelahian massal / konflik antarkelompok\\$y_{v,t}$};
 \node[data, text width=4.65cm] (outdata) at (10.8,-1.25) {PODES 2003--2024\\ACLED 2018--2024 robustness};
@@ -215,7 +215,7 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \draw[bus] (aid.east) -| (rightbus) node[pos=0.25, below] {$\pm$};
 \draw[faint] (rf.south) -- (conflict.north);
 
-\node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=12.1cm] at (5.4,-5.0) {\textbf{Interpretasi tanda:} Efek total \(\beta\) dapat negatif jika contact disruption, koordinasi sosial/negara, atau reconstruction labor channel lebih kuat daripada resource stress. Mekanisme diuji sebagai outcome antara, bukan diasumsikan dari tanda reduced-form.};
+\node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=12.1cm] at (5.4,-5.0) {\textbf{Interpretasi tanda:} Opportunity cost dapat bekerja dua arah. Konflik naik jika opportunity cost turun akibat resource stress; konflik turun jika opportunity cost naik lewat kerja/upah/rekonstruksi. Efek total \(\beta\) negatif bila channel penurun konflik lebih kuat.};
 
 \end{tikzpicture}}
 \captionof{figure}{Theory of Change efek gempa terhadap konflik komunal.}
@@ -268,6 +268,8 @@ Konsekuensi empirisnya penting. Jika efek reduced form \(\beta\) negatif, kita t
   m_{v,t} = \theta \, \mathrm{MMI}_{v,t-1} + \eta'X_{v,t-1} + \mu_v + \lambda_t + u_{v,t}.
 \]
 Kita kemudian membaca tanda \(\theta\) bersama teori tentang \(E[m \rightarrow y]\). Mekanisme tidak dimasukkan sebagai kontrol dalam spesifikasi utama karena sebagian besar \(m_{v,t}\) bersifat post-treatment dan dapat mengubah estimand total effect.
+
+Secara khusus, \textbf{opportunity cost channel tidak memiliki satu tanda tunggal}. Jika gempa menurunkan konsumsi, pekerjaan, atau upah, maka opportunity cost untuk ikut kekerasan turun dan konflik diprediksi naik. Tetapi jika gempa memicu permintaan tenaga kerja rekonstruksi, program kerja, atau pemulihan pendapatan, maka opportunity cost naik dan konflik diprediksi turun. Literatur konflik ekonomi menekankan ambiguitas ini: income shock yang labor-intensive dapat menurunkan konflik melalui upah/pekerjaan, sedangkan rent atau aid yang dapat diperebutkan dapat menaikkan konflik melalui rapacity, sabotage, atau grievance distribusi.
 
 \section{Kandidat Variabel Mekanisme yang Dapat Diuji}
 
