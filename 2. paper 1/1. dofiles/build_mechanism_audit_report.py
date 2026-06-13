@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+"""
+Build a concise audit report for Paper 1 mechanism variables.
+
+Inputs are the MarkItDown questionnaire/literature audit artifacts already
+generated in `5. output/drafts`. The output is an audited mechanism table and
+a LaTeX/PDF report that separates empirically testable mechanisms from
+literature-only channels.
+"""
+
+from __future__ import annotations
+
+import csv
+import subprocess
+import textwrap
+from pathlib import Path
+
+
+ROOT = Path("/Users/billytulungen/PhD Project")
+OUT_DRAFTS = ROOT / "2. paper 1/5. output/drafts"
+OUT_TABLES = ROOT / "2. paper 1/5. output/tables"
+AUDIT_DIR = OUT_DRAFTS / "questionnaire_audit_markitdown"
+OUT_TABLES.mkdir(parents=True, exist_ok=True)
+
+CSV_OUT = OUT_TABLES / "toc_mechanism_variables_audit_status.csv"
+TEX_OUT = OUT_DRAFTS / "toc_mechanism_audit_report.tex"
+PDF_OUT = OUT_DRAFTS / "toc_mechanism_audit_report.pdf"
+
+
+VARIABLES = [
+    {
+        "cluster": "Treatment",
+        "variable": "mmi_mean, D_mmi6, pga, pgv",
+        "dataset": "USGS ShakeMap / ground-motion raster",
+        "years": "event-year, aggregated to PODES/SUSENAS years",
+        "question_or_source": "Bukan kuesioner. Exposure dibangun dari raster ground motion: MMI/PGA/PGV per event, mean within desa, then annual max.",
+        "raw_variables": "mmi_mean, pga_mean, pgv_mean; D_mmi6 = 1[mmi_mean >= VI]",
+        "generated_variable": "Lagged exposure: L1_mmi_mean, L1_D_mmi6, optional L1_pga_mean/L1_pgv_mean robustness.",
+        "toc_position": "Treatment / intervention shock",
+        "empirical_status": "Primary treatment; geophysical, not self-reported.",
+        "panel_feasible": "Ya, desa-year jika exposure sudah di-spatial join ke desa.",
+        "sign": "MMI/PGA/PGV -> mechanism: tergantung channel; direct reduced-form ke konflik bisa positif atau negatif.",
+        "literature": "Worden et al. (2012) supports relation between MMI and ground-motion parameters; Bai and Li (2021) use seismic intensity/PGA style exposure; applied disaster papers treat earthquake intensity as plausibly exogenous conditional on geography and fixed effects.",
+        "audit_note": "Gunakan MMI sebagai main karena dekat dengan kerusakan yang dirasakan; PGA/PGV sebagai robustness/sensitivity, bukan pengganti wajib.",
+    },
+    {
+        "cluster": "Outcome",
+        "variable": "conflict_any / mass_fight_any",
+        "dataset": "PODES",
+        "years": "2003, 2005/SE2005, 2008, 2011, 2014, 2018, 2021, 2024",
+        "question_or_source": "PODES 2003 R1703 menanyakan konflik desa setahun terakhir; PODES 2005/2008 R1202/R1201 dan PODES 2018/2021/2024 R1301A menanyakan perkelahian massal setahun terakhir.",
+        "raw_variables": "Verified examples: R1703, R1202/R1201, R1301A, R1301B*K2.",
+        "generated_variable": "conflict_any = 1 jika konflik/perkelahian massal terjadi; conflict_count = sum jenis/jumlah kejadian jika tersedia.",
+        "toc_position": "Final outcome",
+        "empirical_status": "Feasible sebagai outcome utama; definisi 2003 lebih luas (konflik), 2005+ lebih dekat perkelahian massal.",
+        "panel_feasible": "Ya, tetapi harmonisasi harus menandai perubahan wording 2003 vs 2005+.",
+        "sign": "Reduced-form hasil riset saat ini negatif: gempa menurunkan konflik, sehingga channel pacifying perlu diuji eksplisit.",
+        "literature": "De Juan et al. (2020) shows earthquake can reduce social conflict; Murillo et al. (2024) emphasizes opposing crime/conflict channels after earthquakes.",
+        "audit_note": "Jangan gunakan sebagai mediator. Ini outcome utama; mekanisme diuji dengan mengganti y menjadi variabel mekanisme.",
+    },
+    {
+        "cluster": "Physical disruption",
+        "variable": "disaster_earthquake_reported",
+        "dataset": "PODES",
+        "years": "2003, 2005/SE2005, 2008, 2011, 2014, 2018, 2021, 2024",
+        "question_or_source": "Blok bencana alam. PODES 2003 R514/R515 memuat gempa; PODES 2005/2008 R512-R513 memuat rawan/kejadian bencana termasuk gempa; PODES 2024 R601 memuat kejadian/bencana alam.",
+        "raw_variables": "Examples: R514/R515, R512/R513, R601*.",
+        "generated_variable": "earthquake_reported = 1 jika item gempa bumi berkode ada/terjadi; missing jika jenis gempa tidak terpisah.",
+        "toc_position": "Validation outcome / physical-disruption mechanism",
+        "empirical_status": "Feasible sebagai first-stage style validation; hati-hati karena self-reported.",
+        "panel_feasible": "Ya untuk indikator kasar; detail korban/kerugian berbeda antar wave.",
+        "sign": "MMI -> reported earthquake/disaster: positif. Reported disruption -> conflict: ambigu.",
+        "literature": "Gignoux and Menendez (2016) and disaster-economics papers link earthquake shocks to welfare/infrastructure consequences.",
+        "audit_note": "Bukan treatment utama. Gunakan untuk menunjukkan MMI berkorelasi dengan laporan dampak, bukan untuk mengganti MMI.",
+    },
+    {
+        "cluster": "Opportunity cost: welfare",
+        "variable": "ln_pc_exp",
+        "dataset": "SUSENAS KP/KOR with confidential village id",
+        "years": "2003/2002 module if usable, 2005, 2008, 2011, 2014, 2018, 2021, 2022, 2023; match to PODES waves where possible",
+        "question_or_source": "Modul konsumsi/pengeluaran: makanan mingguan, non-makanan bulanan/tahunan, total pengeluaran. Layout 2003 has b7r26-b7r28; 2022/2023 KP metadata has detailed expenditure items.",
+        "raw_variables": "Examples: b7r26, b7r27, b7r28; KP expenditure item codes; household size from KOR.",
+        "generated_variable": "pc_exp = total_pengeluaran_rt / jumlah_art; ln_pc_exp = ln(pc_exp), deflated by CPI if available.",
+        "toc_position": "Mechanism outcome: household welfare / opportunity cost",
+        "empirical_status": "Strongly feasible if SUSENAS village id and weights are available.",
+        "panel_feasible": "Repeated cross-section desa-year/pseudo panel; not all desa observed every year, so analyze sample/weighted aggregates carefully.",
+        "sign": "MMI -> ln_pc_exp can be negative (loss) or positive (aid/reconstruction). ln_pc_exp -> conflict expected negative.",
+        "literature": "Becker (1968) and Dube and Vargas (2013) motivate opportunity-cost logic; Gignoux and Menendez (2016) document welfare effects of Indonesian earthquakes.",
+        "audit_note": "This is a core mechanism outcome. Do not add as post-treatment control in the main total-effect regression.",
+    },
+    {
+        "cluster": "Opportunity cost: labor",
+        "variable": "working_share, hours_worked, construction_labor_share",
+        "dataset": "SUSENAS KOR; PODES as village-context supplement",
+        "years": "SUSENAS 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2022, 2023; PODES 2021/2024 layout verifies R403A livelihood sector",
+        "question_or_source": "SUSENAS labor block asks whether working, temporarily not working, main industry, work status, and hours. PODES R403A asks main source of livelihood of most residents by industry including construction in recent waves.",
+        "raw_variables": "Examples: b5r21a1/b5r22/b5r28; b5dr23a1/b5dr24/b5dr30; R702/R703 working; R705/R706 main industry; R707/R708 hours; PODES R403A.",
+        "generated_variable": "working_share = weighted mean(working); construction_labor_share = weighted mean(main_industry == construction); hours_worked = weighted mean(total hours among working-age population).",
+        "toc_position": "Mechanism outcome: reconstruction labor / opportunity cost",
+        "empirical_status": "Strongly feasible in SUSENAS; PODES R403A is only majority livelihood context, not a worker share.",
+        "panel_feasible": "Feasible as desa-year aggregates where SUSENAS samples desa; PODES R403A can be a time-varying context variable.",
+        "sign": "MMI -> construction labor expected positive if reconstruction demand rises; construction labor/hours -> conflict expected negative via higher opportunity cost.",
+        "literature": "Kirchberger (2017) shows the Yogyakarta earthquake shifted labor toward construction and affected wages; this supports a conflict-reducing opportunity-cost pathway.",
+        "audit_note": "This directly addresses the user's point: opportunity cost can reduce conflict when reconstruction absorbs labor.",
+    },
+    {
+        "cluster": "Social capital",
+        "variable": "gotong_royong_index",
+        "dataset": "PODES",
+        "years": "2003, 2005/SE2005, 2008, 2011, 2014, 2018, 2021, 2024",
+        "question_or_source": "PODES 2003 lists arisan, gotong royong, ZIS; PODES 2005/2008 R707 asks strong tradition of gotong royong for public facilities; PODES 2018 R809A/B and 2021/2024 R808A/B ask gotong royong for public interest and helping residents hit by misfortune.",
+        "raw_variables": "Examples: PODES 2003 community activity items; R707; R809A/R809B; R808A/R808B.",
+        "generated_variable": "Align categories so higher means stronger cooperation. Example: gotong_public_high = 1 if most residents involved; gotong_help_high = 1 if most involved; gotong_royong_index = mean(z components).",
+        "toc_position": "Mechanism outcome: collective action / informal social control",
+        "empirical_status": "Feasible, but wording changes require wave-specific harmonization. Treat as index, not exact identical item.",
+        "panel_feasible": "Panel feasible as harmonized ordinal/binary index; exact comparability weaker than conflict outcome.",
+        "sign": "MMI -> gotong can be positive through shared threat; gotong -> conflict expected negative.",
+        "literature": "Bai and Li (2021) measure social capital with community meeting, volunteering, arisan, political participation, and organization density; De Juan et al. (2020) argues shared disaster can raise local cooperation.",
+        "audit_note": "Adopt Civelli-style index logic: align direction, standardize components by wave, average only verified comparable components.",
+    },
+    {
+        "cluster": "Social order",
+        "variable": "collective_security_index",
+        "dataset": "PODES",
+        "years": "2003, 2005/SE2005, 2008, 2011, 2014, 2018, 2021, 2024",
+        "question_or_source": "PODES asks upaya warga menjaga keamanan: pos keamanan lingkungan, regu keamanan, hansip/linmas, checking/reporting outsiders/overnight guests in several waves.",
+        "raw_variables": "Examples: R1707; R1206/R1208; R1304; R1305.",
+        "generated_variable": "collective_security_index = mean(poskamling, regu_keamanan, hansip_linmas, guest_reporting), with higher values indicating stronger local guardianship.",
+        "toc_position": "Mechanism outcome or social-capital-adjacent proxy",
+        "empirical_status": "Feasible, but interpret as informal security capacity, not pure trust.",
+        "panel_feasible": "Feasible with harmonized components; component set changes over time.",
+        "sign": "MMI -> security mobilization can be positive; security mobilization -> conflict expected negative if deterrence/mediation improves.",
+        "literature": "Murillo et al. (2024) discusses guardianship/cooperation channels after earthquakes; social-capital literature links local organization to collective response.",
+        "audit_note": "Do not call this social capital alone. Label as informal social control/local guardianship.",
+    },
+    {
+        "cluster": "Social capital",
+        "variable": "community_org_index",
+        "dataset": "PODES; IFLS as external/individual support",
+        "years": "PODES verified strongly in 2003, 2005/2008, 2018, 2021, 2024; IFLS waves depend on available coordinates and modules",
+        "question_or_source": "PODES community organization items include farmer groups, religious/community organizations, youth/women groups in some waves. IFLS can support meeting, volunteering, arisan, and civic participation if modules are available.",
+        "raw_variables": "PODES organization/facility items; IFLS raw variables require separate questionnaire mapping.",
+        "generated_variable": "community_org_index = count/mean verified organization indicators; IFLS social capital index = mean(z meeting, volunteering, arisan, participation).",
+        "toc_position": "Mechanism outcome / moderator",
+        "empirical_status": "PODES feasible as village organization stock; IFLS feasible for supporting evidence/subsample, not full village panel.",
+        "panel_feasible": "PODES partial panel; IFLS not full national village panel.",
+        "sign": "MMI -> organization/participation can rise or fall; stronger organizations -> conflict expected negative, but aid competition may offset.",
+        "literature": "Bai and Li (2021), Yamamura (2016), and Aldrich-style disaster social-capital work support these proxies.",
+        "audit_note": "Use IFLS to validate construct, not as the main mechanism panel unless sample and geocoding are explicitly modeled.",
+    },
+    {
+        "cluster": "Aid and redistribution",
+        "variable": "social_assistance_any / aid_index",
+        "dataset": "SUSENAS; PODES disaster aid in selected waves",
+        "years": "SUSENAS: Raskin/Rastra/PKH/BPNT style items vary by year; PODES 2008+ has disaster aid/anticipation items in some waves",
+        "question_or_source": "SUSENAS includes Raskin/Rastra/PKH/social assistance questions in several waves. PODES 2008 R514 asks source/type of disaster assistance after disaster; recent KOR asks PKH and assistance use.",
+        "raw_variables": "Examples: Raskin in 2005 KOR; PKH variables R2201-R2204 in 2021-2023 metadata; PODES R514.",
+        "generated_variable": "aid_any = max(program receipt indicators); aid_index = mean(z PKH/Rastra/BPNT/other aid), reported separately by program family.",
+        "toc_position": "Mechanism outcome; also potential mediator that can pacify or inflame",
+        "empirical_status": "Feasible but program names change; use broad family or separate program indicators.",
+        "panel_feasible": "Partial; strong for post-2010 social protection, weaker as disaster-specific aid panel.",
+        "sign": "MMI -> aid likely positive. Aid -> conflict negative if recovery/insurance; positive if distribution perceived unequal.",
+        "literature": "De Juan et al. (2020) finds aid distribution weakened the pacifying effect of earthquake exposure in Nepal; Barone and Mocetti (2014) emphasize aid/institution quality.",
+        "audit_note": "Do not force all aid into one causal claim. Test as mechanism outcome and heterogeneity, and discuss distributional fairness as literature-backed if not directly measured.",
+    },
+    {
+        "cluster": "Infrastructure/access",
+        "variable": "road_access_index",
+        "dataset": "PODES",
+        "years": "2003, 2005/SE2005, 2008, 2011, 2014, 2018, 2021, 2024",
+        "question_or_source": "PODES road/transport blocks ask road surface, passability by four-wheel vehicle all year, transport to subdistrict/city, and in recent waves transport from production center to main village road.",
+        "raw_variables": "Examples: R1001; R901/R902; recent R501-style transport/access items depending on wave.",
+        "generated_variable": "road_good = 1 if asphalt/concrete or hardened; road_passable = 1 if four-wheel passable all year; road_access_index = mean(road_good, road_passable, transport_available).",
+        "toc_position": "Mechanism outcome: access/contact/state reach",
+        "empirical_status": "Feasible and strongly traceable.",
+        "panel_feasible": "Yes as harmonized coarse indicators; exact road question changes location/reference point over time.",
+        "sign": "MMI -> access can worsen; access -> conflict ambiguous: lower contact may reduce mass fights, but weaker state/market access may increase grievance.",
+        "literature": "Bergholt and Lujala (2012) discuss transport/state-reach ambiguity; De Juan et al. (2020) controls/access measures in village-level conflict context.",
+        "audit_note": "Best used as mechanism outcome with explicitly ambiguous sign, not as ex ante control if post-treatment.",
+    },
+    {
+        "cluster": "Basic services",
+        "variable": "electricity_water_sanitation_index",
+        "dataset": "PODES and SUSENAS",
+        "years": "PODES 2003-2024; SUSENAS 2003-2023",
+        "question_or_source": "PODES asks number/share of families using electricity and public lighting. SUSENAS KOR asks household electricity, water, sanitation, and housing facilities.",
+        "raw_variables": "Examples: PODES R501/R502; SUSENAS housing/perumahan variables; 2022/2023 metadata has R1802+ housing and expenditure/utilities items.",
+        "generated_variable": "PODES service index = share households with electricity + lighting + village facilities. SUSENAS service index = household electricity + safe water + sanitation.",
+        "toc_position": "Mechanism outcome: service disruption/recovery",
+        "empirical_status": "Feasible, but keep PODES village service and SUSENAS household service as separate indexes.",
+        "panel_feasible": "Yes as coarse comparable indicators.",
+        "sign": "MMI -> services may fall initially but improve with reconstruction; services -> conflict expected negative through lower grievance/stress.",
+        "literature": "Disaster recovery literature links infrastructure/services to recovery; Gignoux and Menendez (2016) motivates welfare channel in Indonesia.",
+        "audit_note": "Do not average PODES and SUSENAS components in one raw index unless both are first aggregated to a common desa-year construct.",
+    },
+    {
+        "cluster": "Food security",
+        "variable": "food_share / food_insecurity_index",
+        "dataset": "SUSENAS KP/KOR",
+        "years": "food_share broadly available from consumption modules; food insecurity items verified strongly in 2021-2023 metadata",
+        "question_or_source": "Consumption module separates food/non-food expenditure. Recent KOR metadata includes R1701-R1708 food insecurity questions: worried about food, unable to eat healthy food, skipped meals, ran out of food, hungry but did not eat, etc.",
+        "raw_variables": "Examples: b7r26-b7r28; R1701-R1708.",
+        "generated_variable": "food_share = food_exp / total_exp; food_insecurity_index = mean(R1701-R1708 adverse indicators) where available.",
+        "toc_position": "Mechanism outcome: resource stress",
+        "empirical_status": "food_share feasible long panel; food insecurity direct but only recent.",
+        "panel_feasible": "food_share yes; food_insecurity no for full 2003/2005 base.",
+        "sign": "MMI -> food_share/insecurity positive if stress rises; stress -> conflict positive under scarcity/grievance channel.",
+        "literature": "Dube and Vargas (2013) and opportunity-cost/scarcity frameworks motivate resource stress; Bellemare-style mechanism discussion requires labeling recent-only evidence as suggestive.",
+        "audit_note": "Use food_share for long mechanism panel; use food insecurity as recent robustness/descriptive evidence.",
+    },
+    {
+        "cluster": "Institutions/state capacity",
+        "variable": "bpd_musyawarah_index",
+        "dataset": "PODES",
+        "years": "Mostly 2018, 2021, 2024 verified; earlier waves require careful mapping",
+        "question_or_source": "PODES recent waves include BPD/LMK and village meeting/musyawarah counts; earlier governance questions differ.",
+        "raw_variables": "Examples: R1603-style BPD/LMK and meeting variables in recent PODES layouts.",
+        "generated_variable": "bpd_active = 1 if BPD/LMK exists; meeting_intensity = number of meetings; governance_index = mean standardized components.",
+        "toc_position": "Moderator/context; possible mechanism if clearly post-shock and time-varying",
+        "empirical_status": "Feasible for recent waves; weak for full panel.",
+        "panel_feasible": "Partial only.",
+        "sign": "Better local governance -> conflict expected negative; MMI effect on governance ambiguous.",
+        "literature": "Barone and Mocetti (2014) and De Juan et al. (2020) stress institutional quality and aid delivery in disaster consequences.",
+        "audit_note": "Position mainly as moderator/heterogeneity, not core mechanism, unless changes are clearly measured after earthquake.",
+    },
+    {
+        "cluster": "Not directly feasible",
+        "variable": "aid_fairness, trust, perceived grievance, mental stress",
+        "dataset": "Mostly not directly in PODES/SUSENAS; IFLS may have some trust/social participation items",
+        "years": "Depends on IFLS waves; not full PODES/SUSENAS panel",
+        "question_or_source": "No fully verified PODES/SUSENAS long-panel question for fairness of aid, generalized trust, perceived grievance, or mental health in the current audit.",
+        "raw_variables": "BELUM TERVERIFIKASI for PODES/SUSENAS long panel; IFLS separate mapping needed.",
+        "generated_variable": "Do not generate for main panel unless raw questions are verified.",
+        "toc_position": "Literature-backed mechanism / limitation",
+        "empirical_status": "Not feasible as primary mechanism with current PODES/SUSENAS evidence.",
+        "panel_feasible": "No for full village panel.",
+        "sign": "Ambiguous; depends on construct.",
+        "literature": "De Juan et al. (2020) for aid fairness/cleavages; disaster social-capital literature for trust/cohesion; mental stress requires separate health module evidence.",
+        "audit_note": "Mention explicitly as untested mechanism rather than overclaim with weak proxies.",
+    },
+]
+
+
+def write_csv() -> None:
+    with CSV_OUT.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(VARIABLES[0].keys()))
+        writer.writeheader()
+        writer.writerows(VARIABLES)
+
+
+def esc(s: str) -> str:
+    replacements = {
+        "\\": r"\textbackslash{}",
+        "&": r"\&",
+        "%": r"\%",
+        "$": r"\$",
+        "#": r"\#",
+        "_": r"\_",
+        "{": r"\{",
+        "}": r"\}",
+        "~": r"\textasciitilde{}",
+        "^": r"\textasciicircum{}",
+    }
+    return "".join(replacements.get(ch, ch) for ch in str(s))
+
+
+def longcell(s: str) -> str:
+    return r"\parbox[t]{0.44\linewidth}{" + esc(s) + "}"
+
+
+def build_tex() -> str:
+    rows = []
+    for v in VARIABLES:
+        rows.append(
+            " & ".join(
+                [
+                    esc(v["cluster"]),
+                    esc(v["variable"]),
+                    esc(v["dataset"]),
+                    esc(v["years"]),
+                    esc(v["toc_position"]),
+                    esc(v["empirical_status"]),
+                ]
+            )
+            + r" \\"
+        )
+
+    details = []
+    for i, v in enumerate(VARIABLES, 1):
+        details.append(
+            textwrap.dedent(
+                rf"""
+                \subsection*{{{i}. {esc(v["variable"])}}}
+                \textbf{{Posisi TOC:}} {esc(v["toc_position"])}. \textbf{{Status empiris:}} {esc(v["empirical_status"])}
+
+                \begin{{description}}[leftmargin=2.8cm, style=nextline]
+                \item[Dataset/tahun] {esc(v["dataset"])}; {esc(v["years"])}.
+                \item[Pertanyaan/sumber] {esc(v["question_or_source"])}
+                \item[Raw variable] {esc(v["raw_variables"])}
+                \item[Generate] {esc(v["generated_variable"])}
+                \item[Panel] {esc(v["panel_feasible"])}
+                \item[Arah ekspektasi] {esc(v["sign"])}
+                \item[Argumen/literatur] {esc(v["literature"])}
+                \item[Catatan audit] {esc(v["audit_note"])}
+                \end{{description}}
+                """
+            )
+        )
+
+    template = r"""
+    \documentclass[11pt]{article}
+    \usepackage[a4paper,margin=0.8in]{geometry}
+    \usepackage{booktabs,longtable,array,ragged2e}
+    \usepackage{pdflscape}
+    \usepackage{enumitem}
+    \usepackage{tikz}
+    \usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.multipart}
+    \usepackage{xcolor}
+    \usepackage{hyperref}
+    \definecolor{navy}{HTML}{1F3A5F}
+    \definecolor{teal}{HTML}{087E8B}
+    \definecolor{gold}{HTML}{D99A16}
+    \definecolor{red}{HTML}{B23A48}
+    \definecolor{green}{HTML}{2E7D32}
+    \definecolor{light}{HTML}{F5F7FA}
+    \hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal}
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt}
+
+    \begin{document}
+
+    \begin{center}
+    {\Large\bfseries Audit Theory of Change dan Variabel Mekanisme}\\
+    {\large Efek Gempa terhadap Perkelahian Massal/Konflik Komunal}\\
+    \vspace{0.2cm}
+    {\small PODES, SUSENAS, dan Literatur | Dibangun dari audit MarkItDown kuesioner/layout dan 55 PDF literatur terpilih}
+    \end{center}
+
+    \section*{Ringkasan Eksekutif}
+    Audit ulang menunjukkan bahwa mekanisme Paper 1 sebaiknya ditulis sebagai \emph{competing channels}, bukan satu arah tunggal. Gempa dapat menaikkan konflik melalui tekanan konsumsi, kehilangan pekerjaan, kerusakan layanan, dan kontestasi bantuan. Namun gempa juga dapat menurunkan konflik melalui gotong royong, social cohesion, informal guardianship, bantuan efektif, dan terutama penyerapan tenaga kerja rekonstruksi. Dengan hasil reduced-form negatif, channel yang perlu diuji serius adalah channel pacifying: rekonstruksi-labor, social capital/gotong royong, keamanan kolektif, bantuan pemulihan, dan perubahan opportunity cost.
+
+    Secara kausal, variabel mekanisme harus diperlakukan sebagai \emph{mechanism outcomes}:
+    \[
+        M_{v,t} = \theta\, \mathrm{MMI}_{v,t-1} + \mu_v + \lambda_t + \varepsilon_{v,t},
+    \]
+    lalu dibandingkan dengan estimasi utama:
+    \[
+        Y_{v,t} = \beta\, \mathrm{MMI}_{v,t-1} + \mu_v + \lambda_t + \varepsilon_{v,t},
+    \]
+    di mana \(Y_{v,t}\) adalah indikator perkelahian massal/konflik. Jangan memasukkan mediator pasca-gempa sebagai kontrol utama bila tujuan estimasi adalah total effect.
+
+    \section*{Diagram TOC yang Direvisi}
+    \begin{center}
+    \begin{tikzpicture}[
+        font=\sffamily\small,
+        node distance=0.9cm and 0.9cm,
+        box/.style={draw=navy!65, rounded corners=2pt, fill=light, line width=0.6pt, align=center, inner sep=6pt, minimum height=1.05cm},
+        treat/.style={box, fill=navy!8, draw=navy, minimum width=3.0cm},
+        mechpos/.style={box, fill=green!8, draw=green!70!black, minimum width=4.2cm},
+        mechamb/.style={box, fill=gold!12, draw=gold!85!black, minimum width=4.2cm},
+        outcome/.style={box, fill=red!8, draw=red!75!black, minimum width=3.4cm},
+        arr/.style={-{Latex[length=3mm,width=2mm]}, line width=0.8pt, draw=navy!75},
+        neg/.style={-{Latex[length=3mm,width=2mm]}, line width=0.8pt, draw=green!65!black},
+        pos/.style={-{Latex[length=3mm,width=2mm]}, line width=0.8pt, draw=red!70!black},
+        amb/.style={-{Latex[length=3mm,width=2mm]}, line width=0.8pt, draw=gold!85!black, dashed}
+    ]
+    \node[treat] (mmi) {\bf Earthquake exposure\\\(MMI/PGA/PGV\)\\lagged};
+    \node[mechamb, right=1.3cm of mmi, yshift=2.6cm] (stress) {\bf Resource stress\\consumption loss, food share,\\housing/service disruption};
+    \node[mechpos, right=1.3cm of mmi, yshift=1.25cm] (labor) {\bf Reconstruction labor\\construction jobs, hours, wages\\higher opportunity cost};
+    \node[mechpos, right=1.3cm of mmi, yshift=-0.1cm] (sc) {\bf Social capital/order\\gotong royong, community orgs,\\collective security};
+    \node[mechamb, right=1.3cm of mmi, yshift=-1.45cm] (aid) {\bf Aid and public response\\social assistance, disaster aid,\\local governance};
+    \node[mechamb, right=1.3cm of mmi, yshift=-2.8cm] (access) {\bf Access/contact\\roads, transport, electricity,\\market/state reach};
+    \node[outcome, right=1.6cm of sc] (conflict) {\bf Conflict outcome\\PODES perkelahian massal\\/ konflik komunal};
+
+    \draw[arr] (mmi.east) -- (stress.west);
+    \draw[arr] (mmi.east) -- (labor.west);
+    \draw[arr] (mmi.east) -- (sc.west);
+    \draw[arr] (mmi.east) -- (aid.west);
+    \draw[arr] (mmi.east) -- (access.west);
+
+    \draw[pos] (stress.east) -- node[above,sloped] {\scriptsize \(+\)} (conflict.west);
+    \draw[neg] (labor.east) -- node[above,sloped] {\scriptsize \(-\)} (conflict.west);
+    \draw[neg] (sc.east) -- node[above,sloped] {\scriptsize \(-\)} (conflict.west);
+    \draw[amb] (aid.east) -- node[above,sloped] {\scriptsize \(+/-\)} (conflict.west);
+    \draw[amb] (access.east) -- node[above,sloped] {\scriptsize \(+/-\)} (conflict.west);
+
+    \node[align=left, below=0.55cm of access, text width=11.2cm] (note) {\footnotesize \textbf{Interpretasi:} hasil negatif MMI terhadap konflik konsisten dengan dominasi channel pacifying: rekonstruksi menyerap tenaga kerja, gotong royong/keamanan kolektif naik, atau akses fisik mengurangi peluang kontak konflik. Channel positif tetap diuji dan dilaporkan sebagai competing mechanisms.};
+    \end{tikzpicture}
+    \end{center}
+
+    \section*{Aturan Audit dan Harmonisasi}
+    \begin{enumerate}[leftmargin=*]
+    \item Jangan mengarang nomor pertanyaan atau raw variable. Semua variabel di bawah diberi status berdasarkan audit kuesioner/layout; bila belum penuh, dinyatakan parsial.
+    \item Gunakan indeks ala Civelli-style hanya setelah arah komponen disejajarkan: nilai tinggi harus selalu berarti konsep yang sama, misalnya social capital lebih kuat atau opportunity cost lebih tinggi.
+    \item Standardisasi komponen per wave sebelum dirata-ratakan bila skala berubah: \(Z_{kvt}=(X_{kvt}-\bar X_{kt})/s_{kt}\), lalu \(Index_{vt} = K^{-1}\sum_k Z_{kvt}\).
+    \item Untuk SUSENAS dengan id desa tetapi tidak semua desa disampling, gunakan bobot survei dan agregasi desa-year hanya pada desa yang terobservasi; cek seleksi dan precision, jangan memaksa balanced panel desa.
+    \item Mekanisme yang tidak terukur langsung, seperti fairness bantuan, trust, grievance, atau mental stress, harus ditulis sebagai literature-backed channel kecuali IFLS/SUSENAS/PODES raw question terverifikasi.
+    \end{enumerate}
+
+    \begin{landscape}
+    \section*{Status Ringkas Variabel}
+    \scriptsize
+    \begin{longtable}{p{2.3cm}p{3.2cm}p{3.0cm}p{4.0cm}p{3.2cm}p{5.0cm}}
+    \toprule
+    Cluster & Variable & Dataset & Years & TOC position & Empirical status \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Cluster & Variable & Dataset & Years & TOC position & Empirical status \\
+    \midrule
+    \endhead
+    __ROWS__
+    \bottomrule
+    \end{longtable}
+    \end{landscape}
+
+    \section*{Detail Variabel dan Cara Generate}
+    __DETAILS__
+
+    \section*{Keputusan Audit}
+    Variabel yang paling layak diuji secara empiris adalah: \(\ln\) pengeluaran per kapita, food share, status bekerja, jam kerja, construction labor share, gotong royong, collective security, road access, electricity/basic services, dan social assistance. Variabel yang sebaiknya tidak dipaksakan sebagai mekanisme utama adalah trust/perceived fairness/grievance/mental stress, kecuali IFLS atau modul khusus dapat dipetakan secara eksplisit.
+
+    \section*{File Audit Sumber}
+    Audit kuesioner/layout: \texttt{__AUDIT_DIR__}.\\
+    CSV status variabel: \texttt{__CSV_OUT__}.\\
+    Literatur: \texttt{2. paper 1/5. output/drafts/markitdown\_literature\_broad/}.
+
+    \end{document}
+    """
+    return (
+        textwrap.dedent(template)
+        .replace("__ROWS__", "\n".join(rows))
+        .replace("__DETAILS__", "\n".join(details))
+        .replace("__AUDIT_DIR__", esc(str(AUDIT_DIR.relative_to(ROOT))))
+        .replace("__CSV_OUT__", esc(str(CSV_OUT.relative_to(ROOT))))
+    )
+
+
+def build_pdf() -> None:
+    TEX_OUT.write_text(build_tex(), encoding="utf-8")
+    subprocess.run(
+        ["xelatex", "-interaction=nonstopmode", "-halt-on-error", TEX_OUT.name],
+        cwd=TEX_OUT.parent,
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+    subprocess.run(
+        ["xelatex", "-interaction=nonstopmode", "-halt-on-error", TEX_OUT.name],
+        cwd=TEX_OUT.parent,
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+
+
+def main() -> None:
+    write_csv()
+    build_pdf()
+    print(f"Wrote {CSV_OUT}")
+    print(f"Wrote {TEX_OUT}")
+    print(f"Wrote {PDF_OUT}")
+
+
+if __name__ == "__main__":
+    main()
