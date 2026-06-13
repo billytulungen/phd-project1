@@ -40,7 +40,7 @@ VARIABLES = [
         "empirical_status": "Primary treatment; geophysical, not self-reported.",
         "panel_feasible": "Ya, desa-year jika exposure sudah di-spatial join ke desa.",
         "sign": "MMI/PGA/PGV -> mechanism: tergantung channel; direct reduced-form ke konflik bisa positif atau negatif.",
-        "literature": "Worden et al. (2012) supports relation between MMI and ground-motion parameters; Bai and Li (2021) use seismic intensity/PGA style exposure; applied disaster papers treat earthquake intensity as plausibly exogenous conditional on geography and fixed effects.",
+        "literature": "Worden et al. (2012) menunjukkan bahwa MMI berhubungan sistematis dengan parameter ground motion seperti PGA/PGV, sehingga MMI dapat dibaca sebagai ukuran intensitas guncangan yang lebih dekat dengan kerusakan yang dirasakan penduduk. Bai and Li (2021) memakai ukuran intensitas seismik/PGA-style untuk mengidentifikasi dampak sosial gempa. Dalam applied disaster literature, intensitas guncangan diperlakukan plausibly exogenous setelah mengontrol fixed effects lokasi, waktu, dan geografi karena variasi utamanya datang dari lokasi episenter, magnitudo, kedalaman, dan propagasi gelombang, bukan pilihan sosial desa.",
         "audit_note": "Gunakan MMI sebagai main karena dekat dengan kerusakan yang dirasakan; PGA/PGV sebagai robustness/sensitivity, bukan pengganti wajib.",
     },
     {
@@ -55,7 +55,7 @@ VARIABLES = [
         "empirical_status": "Feasible sebagai outcome utama; definisi 2003 lebih luas (konflik), 2005+ lebih dekat perkelahian massal.",
         "panel_feasible": "Ya, tetapi harmonisasi harus menandai perubahan wording 2003 vs 2005+.",
         "sign": "Reduced-form hasil riset saat ini negatif: gempa menurunkan konflik, sehingga channel pacifying perlu diuji eksplisit.",
-        "literature": "De Juan et al. (2020) shows earthquake can reduce social conflict; Murillo et al. (2024) emphasizes opposing crime/conflict channels after earthquakes.",
+        "literature": "De Juan et al. (2020) penting karena menunjukkan bahwa bencana alam tidak selalu menaikkan konflik; gempa Nepal justru dapat menurunkan social conflict ketika ancaman bersama memperkuat cooperation, tetapi efek damai itu melemah ketika distribusi bantuan memicu ketegangan. Murillo et al. (2024) menekankan bahwa crime/conflict setelah gempa memiliki channel berlawanan: disrupsi dan scarcity dapat menaikkan kekerasan, sementara cooperation, guardianship, dan perubahan opportunity cost dapat menurunkannya. Karena itu outcome PODES harus dibaca sebagai reduced-form dari beberapa channel, bukan bukti satu mekanisme tunggal.",
         "audit_note": "Jangan gunakan sebagai mediator. Ini outcome utama; mekanisme diuji dengan mengganti y menjadi variabel mekanisme.",
     },
     {
@@ -70,7 +70,7 @@ VARIABLES = [
         "empirical_status": "Feasible sebagai first-stage style validation; hati-hati karena self-reported.",
         "panel_feasible": "Ya untuk indikator kasar; detail korban/kerugian berbeda antar wave.",
         "sign": "MMI -> reported earthquake/disaster: positif. Reported disruption -> conflict: ambigu.",
-        "literature": "Gignoux and Menendez (2016) and disaster-economics papers link earthquake shocks to welfare/infrastructure consequences.",
+        "literature": "Gignoux and Menendez (2016) memberi konteks Indonesia bahwa gempa dapat memengaruhi kesejahteraan rumah tangga dan aset/infrastruktur, sehingga laporan bencana PODES berguna sebagai validasi bahwa MMI menangkap disrupsi fisik yang relevan secara ekonomi. Namun karena laporan bencana PODES bersifat self-reported dan dapat dipengaruhi kapasitas pelaporan desa, variabel ini lebih tepat sebagai validation outcome atau physical-disruption mechanism, bukan treatment utama.",
         "audit_note": "Bukan treatment utama. Gunakan untuk menunjukkan MMI berkorelasi dengan laporan dampak, bukan untuk mengganti MMI.",
     },
     {
@@ -85,7 +85,7 @@ VARIABLES = [
         "empirical_status": "Strongly feasible if SUSENAS village id and weights are available.",
         "panel_feasible": "Repeated cross-section desa-year/pseudo panel; not all desa observed every year, so analyze sample/weighted aggregates carefully.",
         "sign": "MMI -> ln_pc_exp can be negative (loss) or positive (aid/reconstruction). ln_pc_exp -> conflict expected negative.",
-        "literature": "Becker (1968) and Dube and Vargas (2013) motivate opportunity-cost logic; Gignoux and Menendez (2016) document welfare effects of Indonesian earthquakes.",
+        "literature": "Becker (1968) memberi dasar opportunity-cost model: ketika pendapatan legal atau konsumsi yang dapat dipertahankan turun, biaya relatif untuk terlibat dalam kekerasan dapat turun. Dube and Vargas (2013) menerapkan logika serupa pada konflik: shock ekonomi dapat mengubah insentif partisipasi dalam kekerasan melalui perubahan opportunity cost. Untuk konteks gempa Indonesia, Gignoux and Menendez (2016) menunjukkan bahwa gempa berdampak pada welfare rumah tangga. Karena itu ln pengeluaran per kapita dan food share dari SUSENAS adalah proksi yang tepat untuk menguji apakah MMI menggerakkan margin kesejahteraan yang secara teori dapat meneruskan efek ke konflik.",
         "audit_note": "This is a core mechanism outcome. Do not add as post-treatment control in the main total-effect regression.",
     },
     {
@@ -100,7 +100,7 @@ VARIABLES = [
         "empirical_status": "Strongly feasible in SUSENAS; PODES R403A is only majority livelihood context, not a worker share.",
         "panel_feasible": "Feasible as desa-year aggregates where SUSENAS samples desa; PODES R403A can be a time-varying context variable.",
         "sign": "MMI -> construction labor expected positive if reconstruction demand rises; construction labor/hours -> conflict expected negative via higher opportunity cost.",
-        "literature": "Kirchberger (2017) shows the Yogyakarta earthquake shifted labor toward construction and affected wages; this supports a conflict-reducing opportunity-cost pathway.",
+        "literature": "Kirchberger (2017) sangat relevan karena menunjukkan bahwa gempa Yogyakarta menciptakan permintaan rekonstruksi, menggeser tenaga kerja ke sektor konstruksi, dan memengaruhi upah. Ini memperjelas bahwa channel opportunity cost tidak hanya menaikkan konflik melalui kehilangan pendapatan; ia juga dapat menurunkan konflik bila rekonstruksi menyerap tenaga kerja dan menaikkan return kerja legal. Karena itu working share, hours worked, construction_labor_share, dan wage/income bila tersedia adalah mechanism outcomes yang langsung menguji apakah MMI memicu labor-demand recovery yang konsisten dengan hasil konflik negatif.",
         "audit_note": "This directly addresses the user's point: opportunity cost can reduce conflict when reconstruction absorbs labor.",
     },
     {
@@ -115,7 +115,7 @@ VARIABLES = [
         "empirical_status": "Feasible, but wording changes require wave-specific harmonization. Treat as index, not exact identical item.",
         "panel_feasible": "Panel feasible as harmonized ordinal/binary index; exact comparability weaker than conflict outcome.",
         "sign": "MMI -> gotong can be positive through shared threat; gotong -> conflict expected negative.",
-        "literature": "Bai and Li (2021) measure social capital with community meeting, volunteering, arisan, political participation, and organization density; De Juan et al. (2020) argues shared disaster can raise local cooperation.",
+        "literature": "Bai and Li (2021) memberi template pengukuran social capital setelah seismic disasters: mereka tidak memakai satu item trust saja, tetapi membangun konstruk dari partisipasi komunitas seperti meeting, volunteering, arisan, political participation, dan kepadatan organisasi. Logika ini cocok untuk PODES karena item gotong royong dan aktivitas komunitas menangkap collective action di tingkat desa. De Juan et al. (2020) juga memberi alasan teoritis bahwa shared disaster dapat meningkatkan local cooperation. Maka gotong_royong_index adalah proksi mekanisme yang masuk akal, tetapi harus ditulis sebagai indeks collective action/social capital yang harmonized, bukan ukuran trust murni.",
         "audit_note": "Adopt Civelli-style index logic: align direction, standardize components by wave, average only verified comparable components.",
     },
     {
@@ -130,7 +130,7 @@ VARIABLES = [
         "empirical_status": "Feasible, but interpret as informal security capacity, not pure trust.",
         "panel_feasible": "Feasible with harmonized components; component set changes over time.",
         "sign": "MMI -> security mobilization can be positive; security mobilization -> conflict expected negative if deterrence/mediation improves.",
-        "literature": "Murillo et al. (2024) discusses guardianship/cooperation channels after earthquakes; social-capital literature links local organization to collective response.",
+        "literature": "Murillo et al. (2024) menekankan bahwa setelah gempa, crime/conflict bisa turun bila komunitas meningkatkan guardianship dan cooperation. Dalam literatur social capital dan collective efficacy, organisasi lokal, pos keamanan, regu keamanan, hansip/linmas, dan pelaporan pendatang bukan trust psikologis, tetapi kapasitas koordinasi untuk monitoring dan deterrence. Karena itu collective_security_index sebaiknya diposisikan sebagai informal social control/local guardianship: secara teori ia menurunkan peluang eskalasi konflik massal melalui pengawasan, koordinasi, dan respons cepat warga.",
         "audit_note": "Do not call this social capital alone. Label as informal social control/local guardianship.",
     },
     {
@@ -145,7 +145,7 @@ VARIABLES = [
         "empirical_status": "PODES feasible as village organization stock; IFLS feasible for supporting evidence/subsample, not full village panel.",
         "panel_feasible": "PODES partial panel; IFLS not full national village panel.",
         "sign": "MMI -> organization/participation can rise or fall; stronger organizations -> conflict expected negative, but aid competition may offset.",
-        "literature": "Bai and Li (2021), Yamamura (2016), and Aldrich-style disaster social-capital work support these proxies.",
+        "literature": "Bai and Li (2021) menunjukkan bahwa social capital dapat diukur sebagai paket partisipasi dan kepadatan organisasi, bukan hanya sikap. Yamamura (2016) dan literatur disaster social capital ala Aldrich menekankan bahwa jaringan dan organisasi lokal membantu komunitas memobilisasi informasi, bantuan, dan koordinasi setelah bencana. Dengan basis itu, community_org_index dari PODES menangkap stok organisasi yang memungkinkan collective response. Namun karena organisasi juga dapat menjadi arena kompetisi bantuan atau cleavage, tanda MMI terhadap organisasi dan organisasi terhadap konflik harus diuji, bukan diasumsikan selalu damai.",
         "audit_note": "Use IFLS to validate construct, not as the main mechanism panel unless sample and geocoding are explicitly modeled.",
     },
     {
@@ -160,7 +160,7 @@ VARIABLES = [
         "empirical_status": "Feasible but program names change; use broad family or separate program indicators.",
         "panel_feasible": "Partial; strong for post-2010 social protection, weaker as disaster-specific aid panel.",
         "sign": "MMI -> aid likely positive. Aid -> conflict negative if recovery/insurance; positive if distribution perceived unequal.",
-        "literature": "De Juan et al. (2020) finds aid distribution weakened the pacifying effect of earthquake exposure in Nepal; Barone and Mocetti (2014) emphasize aid/institution quality.",
+        "literature": "De Juan et al. (2020) memberi peringatan penting: bantuan pascabencana dapat memperkuat pemulihan dan cooperation, tetapi distribusi yang dianggap tidak adil dapat melemahkan efek pacifying gempa dan memicu konflik. Barone and Mocetti (2014) menekankan bahwa dampak jangka panjang bencana sangat bergantung pada kualitas institusi dan recovery response. Karena itu aid_index dari SUSENAS/PODES harus diperlakukan sebagai channel ambigu: bantuan efektif dapat menurunkan konflik melalui insurance/recovery, sedangkan alokasi timpang dapat menaikkan konflik melalui grievance dan kompetisi sumber daya.",
         "audit_note": "Do not force all aid into one causal claim. Test as mechanism outcome and heterogeneity, and discuss distributional fairness as literature-backed if not directly measured.",
     },
     {
@@ -175,7 +175,7 @@ VARIABLES = [
         "empirical_status": "Feasible and strongly traceable.",
         "panel_feasible": "Yes as harmonized coarse indicators; exact road question changes location/reference point over time.",
         "sign": "MMI -> access can worsen; access -> conflict ambiguous: lower contact may reduce mass fights, but weaker state/market access may increase grievance.",
-        "literature": "Bergholt and Lujala (2012) discuss transport/state-reach ambiguity; De Juan et al. (2020) controls/access measures in village-level conflict context.",
+        "literature": "Bergholt and Lujala (2012) membantu membaca ambiguitas akses: infrastruktur yang rusak dapat melemahkan state reach dan akses pasar sehingga grievance naik, tetapi juga dapat menurunkan kontak antarkelompok dan peluang mobilisasi konflik. De Juan et al. (2020) memasukkan ukuran akses dalam konteks konflik desa karena akses fisik menentukan interaksi, monitoring, dan penyaluran bantuan. Maka road_access_index adalah mechanism outcome yang penting tetapi tanda teorinya tidak tunggal; ia harus diuji sebagai channel yang dapat menekan atau menaikkan konflik.",
         "audit_note": "Best used as mechanism outcome with explicitly ambiguous sign, not as ex ante control if post-treatment.",
     },
     {
@@ -190,7 +190,7 @@ VARIABLES = [
         "empirical_status": "Feasible, but keep PODES village service and SUSENAS household service as separate indexes.",
         "panel_feasible": "Yes as coarse comparable indicators.",
         "sign": "MMI -> services may fall initially but improve with reconstruction; services -> conflict expected negative through lower grievance/stress.",
-        "literature": "Disaster recovery literature links infrastructure/services to recovery; Gignoux and Menendez (2016) motivates welfare channel in Indonesia.",
+        "literature": "Literatur disaster recovery mengaitkan pemulihan layanan dasar dengan penurunan stress rumah tangga dan percepatan normalisasi ekonomi. Gignoux and Menendez (2016) memberi alasan empiris di Indonesia bahwa gempa memengaruhi welfare dan aset/lingkungan rumah tangga. Listrik, air, sanitasi, dan penerangan publik karenanya bukan sekadar kontrol pembangunan, tetapi mechanism outcomes yang mengukur apakah MMI mengganggu atau justru mempercepat recovery layanan. Prediksi terhadap konflik cenderung negatif bila layanan membaik, tetapi dapat positif bila disrupsi layanan bertahan.",
         "audit_note": "Do not average PODES and SUSENAS components in one raw index unless both are first aggregated to a common desa-year construct.",
     },
     {
@@ -205,7 +205,7 @@ VARIABLES = [
         "empirical_status": "food_share feasible long panel; food insecurity direct but only recent.",
         "panel_feasible": "food_share yes; food_insecurity no for full 2003/2005 base.",
         "sign": "MMI -> food_share/insecurity positive if stress rises; stress -> conflict positive under scarcity/grievance channel.",
-        "literature": "Dube and Vargas (2013) and opportunity-cost/scarcity frameworks motivate resource stress; Bellemare-style mechanism discussion requires labeling recent-only evidence as suggestive.",
+        "literature": "Dube and Vargas (2013) menunjukkan bahwa shock ekonomi dapat bekerja melalui dua sisi: opportunity cost dan contestable resources/scarcity. Dalam konteks gempa, kenaikan food_share atau food_insecurity menunjukkan tekanan sumber daya karena rumah tangga harus mengalokasikan porsi pengeluaran lebih besar untuk kebutuhan dasar atau mengalami kekurangan pangan. Channel ini memprediksi konflik naik jika scarcity meningkatkan grievance dan kompetisi. Namun mengikuti prinsip Bellemare tentang mekanisme, item food insecurity yang hanya tersedia pada wave terbaru harus diberi label suggestive evidence, sementara food_share lebih cocok untuk panel panjang.",
         "audit_note": "Use food_share for long mechanism panel; use food insecurity as recent robustness/descriptive evidence.",
     },
     {
@@ -220,7 +220,7 @@ VARIABLES = [
         "empirical_status": "Feasible for recent waves; weak for full panel.",
         "panel_feasible": "Partial only.",
         "sign": "Better local governance -> conflict expected negative; MMI effect on governance ambiguous.",
-        "literature": "Barone and Mocetti (2014) and De Juan et al. (2020) stress institutional quality and aid delivery in disaster consequences.",
+        "literature": "Barone and Mocetti (2014) menunjukkan bahwa kualitas institusi dan recovery response menentukan apakah bencana menghasilkan pemulihan produktif atau dampak negatif jangka panjang. De Juan et al. (2020) menekankan bahwa aid delivery dan institusi lokal memengaruhi apakah gempa meredakan atau memicu konflik. Karena itu bpd_musyawarah_index lebih kuat sebagai moderator atau contextual variable: desa dengan tata kelola lebih aktif mungkin lebih mampu menyalurkan bantuan dan memediasi ketegangan. Ia hanya menjadi mechanism outcome bila perubahan BPD/musyawarah terukur jelas setelah shock.",
         "audit_note": "Position mainly as moderator/heterogeneity, not core mechanism, unless changes are clearly measured after earthquake.",
     },
     {
@@ -235,7 +235,7 @@ VARIABLES = [
         "empirical_status": "Not feasible as primary mechanism with current PODES/SUSENAS evidence.",
         "panel_feasible": "No for full village panel.",
         "sign": "Ambiguous; depends on construct.",
-        "literature": "De Juan et al. (2020) for aid fairness/cleavages; disaster social-capital literature for trust/cohesion; mental stress requires separate health module evidence.",
+        "literature": "De Juan et al. (2020) menunjukkan pentingnya fairness bantuan dan cleavage sosial dalam menentukan konflik pascabencana, sedangkan literatur disaster social capital menekankan trust dan cohesion sebagai channel potensial. Tetapi tanpa pertanyaan raw yang traceable di PODES/SUSENAS long panel, fairness, trust, grievance, dan mental stress tidak boleh diklaim sebagai mekanisme yang diuji. Variabel ini sebaiknya ditulis sebagai literature-backed mechanisms atau diuji terpisah dengan IFLS/modul kesehatan bila item dan koordinatnya terverifikasi.",
         "audit_note": "Mention explicitly as untested mechanism rather than overclaim with weak proxies.",
     },
 ]

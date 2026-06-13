@@ -269,6 +269,8 @@ def build_tex(rows: list[dict[str, str]]) -> str:
 \usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric}
 \usepackage{caption}
 \usepackage{titlesec}
+\renewcommand{\figurename}{Gambar}
+\captionsetup[figure]{name=Gambar}
 \definecolor{navy}{HTML}{183A59}
 \definecolor{teal}{HTML}{087E8B}
 \definecolor{green}{HTML}{2F7D32}
@@ -288,7 +290,7 @@ def build_tex(rows: list[dict[str, str]]) -> str:
 
 \title{\textbf{Theory of Change Final}\\Efek Gempa Bumi terhadap Konflik Komunal di Indonesia}
 \author{Paper 1: Paparan Gempa, Mekanisme, dan Perkelahian Massal}
-\date{\today}
+\date{13 Juni 2026}
 
 \begin{document}
 \maketitle
