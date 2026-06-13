@@ -535,8 +535,8 @@ def build_tex() -> str:
     \draw[posarr] (stress.east) -- node[above,sloped] {\scriptsize \(+\)} (conflict.west);
     \draw[neg] (labor.east) -- node[above,sloped] {\scriptsize \(-\)} (conflict.west);
     \draw[neg] (sc.east) -- node[above,sloped] {\scriptsize \(-\)} (conflict.west);
-    \draw[amb] (aid.east) -- node[above,sloped] {\scriptsize \(+/-\)} (conflict.west);
-    \draw[amb] (access.east) -- node[above,sloped] {\scriptsize \(+/-\)} (conflict.west);
+    \draw[amb] (aid.east) -- node[above,sloped] {\scriptsize \(\pm\)} (conflict.west);
+    \draw[amb] (access.east) -- node[above,sloped] {\scriptsize \(\pm\)} (conflict.west);
 
     \node[align=left, below=0.55cm of access, text width=11.2cm] (note) {\footnotesize \textbf{Interpretasi:} hasil negatif MMI terhadap konflik konsisten dengan dominasi channel pacifying: rekonstruksi menyerap tenaga kerja, gotong royong/keamanan kolektif naik, atau akses fisik mengurangi peluang kontak konflik. Channel positif tetap diuji dan dilaporkan sebagai competing mechanisms.};
     \end{tikzpicture}
