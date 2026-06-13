@@ -26,8 +26,35 @@ PDF_OUT = DRAFTS / "toc_earthquake_conflict_final.pdf"
 def id_text(s: object) -> str:
     txt = "" if s is None else str(s)
     replacements = {
+        "Treatment": "Treatment",
+        "Outcome": "Outcome",
+        "Physical disruption": "Disrupsi fisik",
+        "Opportunity cost: welfare": "Opportunity cost: kesejahteraan",
+        "Opportunity cost: labor": "Opportunity cost: tenaga kerja",
+        "Social capital": "Social capital",
+        "Social order": "Social order",
+        "Aid and redistribution": "Bantuan dan redistribusi",
+        "Infrastructure/access": "Infrastruktur/akses",
+        "Basic services": "Layanan dasar",
+        "Food security": "Ketahanan pangan",
+        "Institutions/state capacity": "Institusi/kapasitas negara",
+        "Not directly feasible": "Tidak feasible langsung",
+        "USGS ShakeMap / ground-motion raster": "USGS ShakeMap / raster ground motion",
+        "SUSENAS KP/KOR with confidential village id": "SUSENAS KP/KOR dengan ID desa confidential",
+        "SUSENAS KOR; PODES as village-context supplement": "SUSENAS KOR; PODES sebagai pelengkap konteks desa",
+        "PODES; IFLS as external/individual support": "PODES; IFLS sebagai dukungan eksternal/individual",
+        "SUSENAS; PODES disaster aid in selected waves": "SUSENAS; bantuan bencana PODES pada wave tertentu",
+        "Mostly not directly in PODES/SUSENAS; IFLS may have some trust/social participation items": "Sebagian besar tidak tersedia langsung di PODES/SUSENAS; IFLS mungkin memiliki item trust/social participation",
         "event-year, aggregated to PODES/SUSENAS years": "event-year, diagregasi ke tahun/wave PODES/SUSENAS",
+        "Bukan kuesioner. Exposure dibangun dari raster ground motion": "Bukan kuesioner. Paparan dibangun dari raster ground motion",
+        "per event, mean within desa, then annual max": "per event, rata-rata dalam desa, lalu maksimum tahunan",
+        "Verified examples": "Contoh terverifikasi",
+        "Examples": "Contoh",
+        "Lagged exposure": "Paparan lagged",
+        "optional": "opsional",
         "Primary treatment; geophysical, not self-reported.": "Treatment utama; berbasis geofisika, bukan laporan subjektif responden.",
+        "This is a core mechanism outcome. Do not add as post-treatment control in the main total-effect regression.": "Ini adalah outcome mekanisme inti. Jangan masukkan sebagai post-treatment control dalam regresi total effect utama.",
+        "This directly addresses the user's point: opportunity cost can reduce conflict when reconstruction absorbs labor.": "Ini langsung menjawab poin penelitian: opportunity cost dapat menurunkan konflik ketika rekonstruksi menyerap tenaga kerja.",
         "Strongly feasible if SUSENAS village id and weights are available.": "Sangat feasible jika ID desa confidential dan bobot SUSENAS tersedia.",
         "Strongly feasible in SUSENAS; PODES R403A is only majority livelihood context, not a worker share.": "Sangat feasible di SUSENAS; PODES R403A hanya konteks sumber penghidupan mayoritas, bukan share pekerja.",
         "Feasible and strongly traceable.": "Feasible dan sangat traceable ke kuesioner/layout.",
@@ -42,6 +69,52 @@ def id_text(s: object) -> str:
         "Use food_share for long mechanism panel; use food insecurity as recent robustness/descriptive evidence.": "Gunakan food_share untuk panel mekanisme panjang; gunakan food insecurity sebagai robustness/descriptive evidence untuk periode terbaru.",
         "Do not generate for main panel unless raw questions are verified.": "Jangan generate untuk panel utama kecuali pertanyaan raw sudah terverifikasi.",
         "Mention explicitly as untested mechanism rather than overclaim with weak proxies.": "Sebutkan eksplisit sebagai mekanisme yang belum diuji, bukan overclaim memakai proksi lemah.",
+        "PODES feasible as village organization stock; IFLS feasible for supporting evidence/subsample, not full village panel.": "PODES feasible sebagai stok organisasi desa; IFLS feasible sebagai evidence pendukung/subsample, bukan panel desa penuh.",
+        "PODES partial panel; IFLS not full national village panel.": "PODES panel parsial; IFLS bukan panel desa nasional penuh.",
+        "Mostly 2018, 2021, 2024 verified; earlier waves require careful mapping": "Terutama 2018, 2021, 2024 terverifikasi; wave lebih awal perlu mapping hati-hati",
+        "Depends on IFLS waves; not full PODES/SUSENAS panel": "Tergantung wave IFLS; bukan panel penuh PODES/SUSENAS",
+        "No fully verified PODES/SUSENAS long-panel question": "Belum ada pertanyaan long-panel PODES/SUSENAS yang terverifikasi penuh",
+        "for fairness of aid, generalized trust, perceived grievance, or mental health in the current audit.": "untuk fairness bantuan, generalized trust, perceived grievance, atau mental health dalam audit saat ini.",
+        "PODES organization/facility items; IFLS raw variables require separate questionnaire mapping.": "Item organisasi/fasilitas PODES; raw variable IFLS perlu mapping kuesioner terpisah.",
+        "IFLS social capital index": "indeks social capital IFLS",
+        "Use IFLS to validate construct, not as the main mechanism panel unless sample and geocoding are explicitly modeled.": "Gunakan IFLS untuk memvalidasi konstruk, bukan sebagai panel mekanisme utama kecuali sample dan geocoding dimodelkan eksplisit.",
+        "if modules are available": "jika modul tersedia",
+        "supporting evidence/subsample": "evidence pendukung/subsample",
+        "not full village panel": "bukan panel desa penuh",
+        "food_share broadly available from consumption modules; food insecurity items verified strongly in 2021-2023 metadata": "food_share tersedia luas dari modul konsumsi; item food insecurity terverifikasi kuat pada metadata 2021-2023",
+        "food_share feasible long panel; food insecurity direct but only recent.": "food_share feasible untuk panel panjang; food insecurity lebih langsung tetapi hanya periode terbaru.",
+        "food_share yes; food_insecurity no for full 2003/2005 base.": "food_share ya; food_insecurity tidak untuk base penuh 2003/2005.",
+        "Partial only.": "Hanya parsial.",
+        "Yes as harmonized coarse indicators; exact road question changes location/reference point over time.": "Ya sebagai indikator kasar yang diharmonisasi; pertanyaan jalan berubah titik acuan/lokasi antar waktu.",
+        "Feasible with harmonized components; component set changes over time.": "Feasible dengan komponen harmonized; set komponen berubah antar waktu.",
+        "Feasible, but interpret as informal security capacity, not pure trust.": "Feasible, tetapi interpretasikan sebagai kapasitas keamanan informal, bukan trust murni.",
+        "Feasible, but wording changes require wave-specific harmonization. Treat as index, not exact identical item.": "Feasible, tetapi perubahan wording memerlukan harmonisasi per wave. Perlakukan sebagai indeks, bukan item identik sempurna.",
+        "Feasible but program names change; use broad family or separate program indicators.": "Feasible tetapi nama program berubah; gunakan keluarga program luas atau indikator program terpisah.",
+        "Feasible, but keep PODES village service and SUSENAS household service as separate indexes.": "Feasible, tetapi pisahkan indeks layanan desa PODES dan layanan rumah tangga SUSENAS.",
+        "Feasible for recent waves; weak for full panel.": "Feasible untuk wave terbaru; lemah untuk panel penuh.",
+        "direct reduced-form": "reduced form langsung",
+        "channel pacifying": "channel pacifying",
+        "supports relation between MMI and ground-motion parameters": "mendukung relasi antara MMI dan parameter ground motion",
+        "use seismic intensity/PGA style exposure": "menggunakan exposure bergaya seismic intensity/PGA",
+        "applied disaster papers treat earthquake intensity as plausibly exogenous conditional on geography and fixed effects": "literatur applied disaster memperlakukan intensitas gempa sebagai plausibly exogenous setelah conditioning pada geografi dan fixed effects",
+        "shows earthquake can reduce social conflict": "menunjukkan gempa dapat menurunkan social conflict",
+        "emphasizes opposing crime/conflict channels after earthquakes": "menekankan adanya channel crime/conflict yang berlawanan setelah gempa",
+        "motivate opportunity-cost logic": "memotivasi logika opportunity cost",
+        "document welfare effects of Indonesian earthquakes": "mendokumentasikan dampak welfare gempa di Indonesia",
+        "shows the Yogyakarta earthquake shifted labor toward construction and affected wages": "menunjukkan gempa Yogyakarta menggeser tenaga kerja ke konstruksi dan memengaruhi upah",
+        "supports a conflict-reducing opportunity-cost pathway": "mendukung pathway opportunity cost yang menurunkan konflik",
+        "measure social capital with community meeting, volunteering, arisan, political participation, and organization density": "mengukur social capital melalui community meeting, volunteering, arisan, political participation, dan kepadatan organisasi",
+        "argues shared disaster can raise local cooperation": "berargumen bahwa bencana bersama dapat meningkatkan kerja sama lokal",
+        "discusses guardianship/cooperation channels after earthquakes": "membahas channel guardianship/cooperation setelah gempa",
+        "links local organization to collective response": "mengaitkan organisasi lokal dengan respons kolektif",
+        "finds aid distribution weakened the pacifying effect of earthquake exposure in Nepal": "menemukan distribusi bantuan melemahkan efek pacifying paparan gempa di Nepal",
+        "emphasize aid/institution quality": "menekankan kualitas bantuan/institusi",
+        "stress institutional quality and aid delivery": "menekankan kualitas institusi dan penyaluran bantuan",
+        "resource stress": "tekanan sumber daya",
+        "requires separate health module evidence": "memerlukan bukti dari modul kesehatan terpisah",
+        "descriptive evidence": "descriptive evidence",
+        "style items vary by year": "berubah antar tahun",
+        "with confidential village id": "dengan ID desa confidential",
         "Ambiguous": "Ambigu",
         "depends on construct": "tergantung konstruk",
     }
@@ -53,9 +126,9 @@ def id_text(s: object) -> str:
 def esc(s: object) -> str:
     txt = id_text(s)
     tokens = {
-        r"\(\rightarrow\)": "__MATH_ARROW__",
-        r"$\geq$": "__MATH_GEQ__",
-        r"$\leq$": "__MATH_LEQ__",
+        r"\(\rightarrow\)": "@@ARROW@@",
+        r"$\geq$": "@@GEQ@@",
+        r"$\leq$": "@@LEQ@@",
     }
     txt = txt.replace(">=", r"$\geq$")
     txt = txt.replace("<=", r"$\leq$")
@@ -77,9 +150,9 @@ def esc(s: object) -> str:
     }
     escaped = "".join(repl.get(ch, ch) for ch in txt)
     return (
-        escaped.replace("__MATH_ARROW__", r"\(\rightarrow\)")
-        .replace("__MATH_GEQ__", r"$\geq$")
-        .replace("__MATH_LEQ__", r"$\leq$")
+        escaped.replace("@@ARROW@@", r"\(\rightarrow\)")
+        .replace("@@GEQ@@", r"$\geq$")
+        .replace("@@LEQ@@", r"$\leq$")
     )
 
 
