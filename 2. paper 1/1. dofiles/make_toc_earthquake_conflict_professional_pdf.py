@@ -168,7 +168,7 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \section{Diagram Theory of Change}
 
 \begin{center}
-\resizebox{0.90\linewidth}{!}{%
+\resizebox{0.76\linewidth}{!}{%
 \begin{tikzpicture}[
   font=\scriptsize,
   stage/.style={font=\bfseries\small, text=navy, align=center},
@@ -208,11 +208,11 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \draw[arr] (leftbus) |- (coord.west) node[pos=0.32, below] {$\theta_g$};
 \draw[arr] (leftbus) |- (aid.west) node[pos=0.35, below] {$\theta_a$};
 
-\draw[bus] (rightbus) -- (conflict.west);
-\draw[arr] (stress.east) -| (rightbus) node[pos=0.25, above] {$+$};
-\draw[arr] (contact.east) -| (rightbus) node[pos=0.25, above] {$-$};
-\draw[arr] (coord.east) -| (rightbus) node[pos=0.25, below] {$-$};
-\draw[arr] (aid.east) -| (rightbus) node[pos=0.25, below] {$\pm$};
+\draw[arr] (rightbus) -- (conflict.west);
+\draw[bus] (stress.east) -| (rightbus) node[pos=0.25, above] {$+$};
+\draw[bus] (contact.east) -| (rightbus) node[pos=0.25, above] {$-$};
+\draw[bus] (coord.east) -| (rightbus) node[pos=0.25, below] {$-$};
+\draw[bus] (aid.east) -| (rightbus) node[pos=0.25, below] {$\pm$};
 \draw[faint] (rf.south) -- (conflict.north);
 
 \node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=12.1cm] at (5.4,-5.0) {\textbf{Interpretasi tanda:} Efek total \(\beta\) dapat negatif jika contact disruption, koordinasi sosial/negara, atau reconstruction labor channel lebih kuat daripada resource stress. Mekanisme diuji sebagai outcome antara, bukan diasumsikan dari tanda reduced-form.};
