@@ -168,43 +168,54 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \section{Diagram Theory of Change}
 
 \begin{center}
-\resizebox{0.82\linewidth}{!}{%
+\resizebox{0.90\linewidth}{!}{%
 \begin{tikzpicture}[
   font=\scriptsize,
-  box/.style={draw=navy, rounded corners=2pt, thick, align=center, fill=white, text width=3.8cm, minimum height=0.95cm},
-  data/.style={draw=teal, rounded corners=2pt, thick, align=center, fill=teal!8, text width=3.8cm, minimum height=0.78cm},
-  mechpos/.style={draw=redsoft, rounded corners=2pt, thick, align=left, fill=redsoft!5, text width=4.3cm, minimum height=0.95cm},
-  mechneg/.style={draw=teal, rounded corners=2pt, thick, align=left, fill=teal!6, text width=4.3cm, minimum height=0.95cm},
-  neutral/.style={draw=amber, rounded corners=2pt, thick, align=left, fill=amber!8, text width=4.3cm, minimum height=0.95cm},
-  arr/.style={-{Latex[length=3mm]}, thick, draw=navy},
-  darr/.style={-{Latex[length=3mm]}, thick, dashed, draw=linegray}
+  stage/.style={font=\bfseries\small, text=navy, align=center},
+  box/.style={draw=navy, rounded corners=2pt, thick, align=center, fill=white, text width=3.7cm, minimum height=1.05cm},
+  data/.style={draw=teal, rounded corners=2pt, thick, align=center, fill=teal!8, text width=3.7cm, minimum height=0.78cm},
+  mechpos/.style={draw=redsoft, rounded corners=2pt, thick, align=left, fill=redsoft!5, text width=4.55cm, minimum height=1.02cm},
+  mechneg/.style={draw=teal, rounded corners=2pt, thick, align=left, fill=teal!6, text width=4.55cm, minimum height=1.02cm},
+  neutral/.style={draw=amber, rounded corners=2pt, thick, align=left, fill=amber!8, text width=4.55cm, minimum height=1.02cm},
+  note/.style={draw=linegray, rounded corners=2pt, align=center, fill=graybg, text width=4.2cm},
+  arr/.style={-{Latex[length=2.7mm]}, thick, draw=navy},
+  bus/.style={thick, draw=navy},
+  faint/.style={thick, draw=linegray}
 ]
 
-\node[data] (exdata) at (0,1.25) {Data exposure\\USGS ShakeMap + GIS desa};
-\node[box] (exposure) at (0,0) {Paparan gempa\\$\mathrm{MMI}_{v,t-1}$, $D(\mathrm{MMI}\geq VI)$\\PGA/PGV robustness};
+\node[stage] at (0,5.0) {Exposure};
+\node[stage] at (5.4,5.0) {Mechanism outcomes \(m_{v,t}\)};
+\node[stage] at (10.8,5.0) {Conflict outcome};
 
-\node[mechpos] (stress) at (6.1,4.1) {\textbf{Resource stress / opportunity cost}\\$\downarrow$ konsumsi, $\uparrow$ food share, $\downarrow$ kerja\\Ekspektasi ke konflik: $+$};
-\node[mechneg] (contact) at (6.1,1.35) {\textbf{Contact opportunity falls}\\$\downarrow$ mobilitas, akses pasar/jalan/sinyal\\Ekspektasi ke konflik: $-$ jika peluang bertemu turun};
-\node[mechneg] (coord) at (6.1,-1.35) {\textbf{Coordination / social order}\\$\uparrow$ gotong royong, monitoring, respons negara\\Ekspektasi ke konflik: $-$};
-\node[neutral] (aid) at (6.1,-4.1) {\textbf{Aid, reconstruction, labor}\\$\uparrow$ bantuan, konstruksi, kerja\\Ekspektasi: $-$ jika menyerap tenaga kerja; $+$ jika distribusi memicu grievance};
+\node[data] (exdata) at (0,3.85) {Data exposure\\USGS ShakeMap + GIS desa};
+\node[box] (exposure) at (0,2.45) {Paparan gempa\\$\mathrm{MMI}_{v,t-1}$, $D(\mathrm{MMI}\geq VI)$\\PGA/PGV robustness};
 
-\node[box, text width=4.9cm] (conflict) at (12.7,0) {Outcome konflik\\PODES perkelahian massal / konflik antarkelompok\\$y_{v,t}$};
-\node[data, text width=4.9cm] (outdata) at (12.7,-1.25) {PODES 2003--2024\\ACLED 2018--2024 robustness};
+\node[mechpos] (stress) at (5.4,3.85) {\textbf{1. Resource stress}\\$\downarrow$ konsumsi, $\uparrow$ food share, $\downarrow$ kerja reguler\\\(E[m\to y]:+\)};
+\node[mechneg] (contact) at (5.4,1.45) {\textbf{2. Contact opportunity falls}\\$\downarrow$ mobilitas, akses pasar/jalan/sinyal\\\(E[m\to y]:-\)};
+\node[mechneg] (coord) at (5.4,-0.95) {\textbf{3. Coordination / social order}\\$\uparrow$ gotong royong, monitoring, respons negara\\\(E[m\to y]:-\)};
+\node[neutral] (aid) at (5.4,-3.35) {\textbf{4. Reconstruction labor / aid}\\$\uparrow$ konstruksi, kerja, bantuan\\\(E[m\to y]:-\) jika menyerap kerja; \(+\) jika grievance};
 
-\draw[arr] (exposure.east) -- (stress.west) node[pos=0.45, above, sloped] {$\theta_s$};
-\draw[arr] (exposure.east) -- (contact.west) node[pos=0.45, above, sloped] {$\theta_c$};
-\draw[arr] (exposure.east) -- (coord.west) node[pos=0.45, below, sloped] {$\theta_g$};
-\draw[arr] (exposure.east) -- (aid.west) node[pos=0.45, below, sloped] {$\theta_a$};
+\node[box, text width=4.65cm, minimum height=1.25cm] (conflict) at (10.8,0.25) {Outcome konflik\\PODES perkelahian massal / konflik antarkelompok\\$y_{v,t}$};
+\node[data, text width=4.65cm] (outdata) at (10.8,-1.25) {PODES 2003--2024\\ACLED 2018--2024 robustness};
+\node[note] (rf) at (10.8,2.35) {Reduced form \(\beta\)\\total effect of exposure on conflict};
 
-\draw[arr] (stress.east) -- (conflict.west) node[pos=0.62, above, sloped] {$+$};
-\draw[arr] (contact.east) -- (conflict.west) node[pos=0.62, above, sloped] {$-$};
-\draw[arr] (coord.east) -- (conflict.west) node[pos=0.62, below, sloped] {$-$};
-\draw[arr] (aid.east) -- (conflict.west) node[pos=0.62, below, sloped] {$\pm$};
+\coordinate (leftbus) at (2.15,2.45);
+\coordinate (rightbus) at (8.45,0.25);
 
-\node[draw=linegray, rounded corners=2pt, align=center, fill=graybg, text width=4.0cm]
-  at (12.7,1.45) {Reduced form $\beta$\\total effect of exposure on conflict};
+\draw[bus] (exposure.east) -- (leftbus);
+\draw[arr] (leftbus) |- (stress.west) node[pos=0.27, above] {$\theta_s$};
+\draw[arr] (leftbus) |- (contact.west) node[pos=0.29, above] {$\theta_c$};
+\draw[arr] (leftbus) |- (coord.west) node[pos=0.32, below] {$\theta_g$};
+\draw[arr] (leftbus) |- (aid.west) node[pos=0.35, below] {$\theta_a$};
 
-\node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=12.6cm] at (6.1,-5.65) {\textbf{Interpretasi tanda:} Efek total $\beta$ dapat negatif jika channel contact disruption dan koordinasi/monitoring lebih kuat daripada resource stress. Karena itu mekanisme harus diuji sebagai outcome antara, bukan diasumsikan dari tanda reduced-form saja.};
+\draw[bus] (rightbus) -- (conflict.west);
+\draw[arr] (stress.east) -| (rightbus) node[pos=0.25, above] {$+$};
+\draw[arr] (contact.east) -| (rightbus) node[pos=0.25, above] {$-$};
+\draw[arr] (coord.east) -| (rightbus) node[pos=0.25, below] {$-$};
+\draw[arr] (aid.east) -| (rightbus) node[pos=0.25, below] {$\pm$};
+\draw[faint] (rf.south) -- (conflict.north);
+
+\node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=12.1cm] at (5.4,-5.0) {\textbf{Interpretasi tanda:} Efek total \(\beta\) dapat negatif jika contact disruption, koordinasi sosial/negara, atau reconstruction labor channel lebih kuat daripada resource stress. Mekanisme diuji sebagai outcome antara, bukan diasumsikan dari tanda reduced-form.};
 
 \end{tikzpicture}}
 \captionof{figure}{Theory of Change efek gempa terhadap konflik komunal.}
