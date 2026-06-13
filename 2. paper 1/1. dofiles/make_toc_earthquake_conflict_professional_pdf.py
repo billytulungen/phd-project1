@@ -145,6 +145,12 @@ def write_tex(rows: list[dict[str, str]]) -> None:
 Dokumen ini menyusun Theory of Change efek paparan gempa bumi terhadap konflik komunal dengan treatment utama berbasis intensitas guncangan geofisika (MMI, serta PGA/PGV sebagai robustness), outcome utama perkelahian massal/konflik dari PODES, dan kandidat mechanism outcomes dari PODES serta SUSENAS. Dokumen ini belum melaporkan hasil estimasi baru. Tujuannya adalah mengunci logika kausal, daftar proksi, periode data, arah ekspektasi, dan kelayakan panel sebelum estimasi mekanisme dijalankan.
 \end{abstract}
 
+\section*{Inti Argumentasi}
+
+Literatur yang sudah diaudit menunjukkan bahwa gempa dapat menaikkan atau menurunkan konflik. Arah total tergantung channel yang dominan. De Juan et al. (2020) menunjukkan paparan gempa dapat menurunkan konflik sosial karena ancaman bersama meningkatkan kerja sama, tetapi distribusi bantuan yang tidak merata dapat melemahkan efek damai tersebut. Kirchberger (2017) untuk gempa Yogyakarta menunjukkan rekonstruksi dapat menggeser tenaga kerja ke sektor konstruksi dan mempengaruhi wage growth; ini membuat opportunity cost channel tidak selalu memprediksi konflik naik. Bai dan Li (2021), Yamamura (2016), Dussaillant et al. (2014), dan Shahid et al. (2022) mendukung channel social capital: bencana dapat meningkatkan mutual assistance, volunteering, trust, atau community participation. Murillo et al. (2024) merangkum prediksi campuran untuk crime setelah gempa: cooperation dan informal guardianship dapat menurunkan crime, sedangkan disrupsi state capacity dan motivated offenders dapat menaikkannya.
+
+Konsekuensinya, hasil reduced-form negatif dari MMI terhadap konflik tidak anomali. Hasil tersebut dapat dibaca sebagai bukti bahwa, dalam horizon dan konteks data Indonesia, channel penurun konflik seperti rekonstruksi, koordinasi sosial, bantuan efektif, atau turunnya contact opportunity lebih kuat daripada channel peningkat konflik seperti tekanan ekonomi, grievance, atau aid contestation.
+
 \section{Pertanyaan Riset dan Estimand}
 
 Pertanyaan utama paper:
@@ -168,54 +174,60 @@ Interpretasi mekanisme bersifat \emph{evidence consistent with channels}; bukan 
 \section{Diagram Theory of Change}
 
 \begin{center}
-\resizebox{0.76\linewidth}{!}{%
+\resizebox{0.92\linewidth}{!}{%
 \begin{tikzpicture}[
   font=\scriptsize,
-  stage/.style={font=\bfseries\small, text=navy, align=center},
-  box/.style={draw=navy, rounded corners=2pt, thick, align=center, fill=white, text width=3.7cm, minimum height=1.05cm},
-  data/.style={draw=teal, rounded corners=2pt, thick, align=center, fill=teal!8, text width=3.7cm, minimum height=0.78cm},
-  mechpos/.style={draw=redsoft, rounded corners=2pt, thick, align=left, fill=redsoft!5, text width=4.55cm, minimum height=1.02cm},
-  mechneg/.style={draw=teal, rounded corners=2pt, thick, align=left, fill=teal!6, text width=4.55cm, minimum height=1.02cm},
-  neutral/.style={draw=amber, rounded corners=2pt, thick, align=left, fill=amber!8, text width=4.55cm, minimum height=1.02cm},
-  note/.style={draw=linegray, rounded corners=2pt, align=center, fill=graybg, text width=4.2cm},
-  arr/.style={-{Latex[length=2.7mm]}, thick, draw=navy},
-  bus/.style={thick, draw=navy},
-  faint/.style={thick, draw=linegray}
+  title/.style={font=\bfseries\large, text=navy, align=center},
+  stage/.style={font=\bfseries\small, text=white, align=center, fill=navy, rounded corners=2pt, minimum height=0.55cm},
+  exposure/.style={draw=navy, rounded corners=2pt, very thick, align=center, fill=navy!4, text width=4.2cm, minimum height=1.15cm},
+  data/.style={draw=teal, rounded corners=2pt, thick, align=center, fill=teal!8, text width=4.2cm, minimum height=0.72cm},
+  plusbox/.style={draw=redsoft, rounded corners=2pt, thick, align=left, fill=redsoft!5, text width=4.7cm, minimum height=1.0cm},
+  minusbox/.style={draw=teal, rounded corners=2pt, thick, align=left, fill=teal!6, text width=4.7cm, minimum height=1.0cm},
+  ambbox/.style={draw=amber, rounded corners=2pt, thick, align=left, fill=amber!8, text width=4.7cm, minimum height=1.0cm},
+  outcome/.style={draw=navy, rounded corners=2pt, very thick, align=center, fill=white, text width=4.5cm, minimum height=1.15cm},
+  note/.style={draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=5.2cm},
+  arrow/.style={-{Latex[length=2.6mm,width=1.8mm]}, very thick, draw=navy},
+  parrow/.style={-{Latex[length=2.4mm,width=1.7mm]}, thick, draw=redsoft},
+  narrow/.style={-{Latex[length=2.4mm,width=1.7mm]}, thick, draw=teal},
+  aarrow/.style={-{Latex[length=2.4mm,width=1.7mm]}, thick, draw=amber},
+  softline/.style={thick, draw=linegray}
 ]
 
-\node[stage] at (0,5.0) {Exposure};
-\node[stage] at (5.4,5.0) {Mechanism outcomes \(m_{v,t}\)};
-\node[stage] at (10.8,5.0) {Conflict outcome};
+\node[stage, text width=4.4cm] at (0,5.05) {Treatment / exposure};
+\node[stage, text width=5.2cm] at (5.55,5.05) {Mechanism outcomes};
+\node[stage, text width=4.7cm] at (11.25,5.05) {Conflict outcome};
 
-\node[data] (exdata) at (0,3.85) {Data exposure\\USGS ShakeMap + GIS desa};
-\node[box] (exposure) at (0,2.45) {Paparan gempa\\$\mathrm{MMI}_{v,t-1}$, $D(\mathrm{MMI}\geq VI)$\\PGA/PGV robustness};
+\node[data] (exdata) at (0,3.95) {USGS ShakeMap\\mean pixels within village, then max by year/window};
+\node[exposure] (D) at (0,2.65) {\textbf{Earthquake shaking}\\\(\mathrm{MMI}_{v,t-1}\), \(D(\mathrm{MMI}\geq VI)\)\\PGA/PGV as robustness};
+\node[note, text width=4.2cm] (id) at (0,0.95) {\textbf{Identification logic}\\physical shaking is assigned by tectonic location, event timing, and distance; treatment is lagged.};
 
-\node[mechpos] (stress) at (5.4,3.85) {\textbf{1. Opportunity cost falls}\\resource stress: $\downarrow$ konsumsi, $\uparrow$ food share, $\downarrow$ kerja reguler\\\(E[m\to y]:+\)};
-\node[mechneg] (contact) at (5.4,1.45) {\textbf{2. Contact opportunity falls}\\$\downarrow$ mobilitas, akses pasar/jalan/sinyal\\\(E[m\to y]:-\)};
-\node[mechneg] (coord) at (5.4,-0.95) {\textbf{3. Coordination / social order}\\$\uparrow$ gotong royong, monitoring, respons negara\\\(E[m\to y]:-\)};
-\node[neutral] (aid) at (5.4,-3.35) {\textbf{4. Opportunity cost rises}\\reconstruction labor: $\uparrow$ konstruksi, kerja, upah\\\(E[m\to y]:-\); aid grievance: \(+\)};
+\node[plusbox] (stress) at (5.55,4.0) {\textbf{A. Resource stress}\\\(\downarrow\) consumption / income; \(\uparrow\) food share; \(\downarrow\) regular work\\\textit{predicted conflict effect: \(+\)}};
+\node[minusbox] (recon) at (5.55,2.45) {\textbf{B. Reconstruction labor}\\\(\uparrow\) construction work, jobs, wages, MSME recovery\\\textit{predicted conflict effect: \(-\)}};
+\node[minusbox] (soc) at (5.55,0.90) {\textbf{C. Social capital and order}\\\(\uparrow\) gotong royong, volunteering, meetings, informal monitoring\\\textit{predicted conflict effect: \(-\)}};
+\node[ambbox] (aid) at (5.55,-0.65) {\textbf{D. Aid and public response}\\effective aid \(\Rightarrow -\); unequal/politicized aid \(\Rightarrow +\)};
+\node[ambbox] (access) at (5.55,-2.20) {\textbf{E. Access and contact}\\road/transport disruption may reduce contact \((-)\) or weaken market/state reach \((+)\)};
 
-\node[box, text width=4.65cm, minimum height=1.25cm] (conflict) at (10.8,0.25) {Outcome konflik\\PODES perkelahian massal / konflik antarkelompok\\$y_{v,t}$};
-\node[data, text width=4.65cm] (outdata) at (10.8,-1.25) {PODES 2003--2024\\ACLED 2018--2024 robustness};
-\node[note] (rf) at (10.8,2.35) {Reduced form \(\beta\)\\total effect of exposure on conflict};
+\node[outcome] (Y) at (11.25,1.85) {\textbf{Mass fighting / communal conflict}\\\(y_{v,t}\) from PODES\\ACLED as robustness};
+\node[data, text width=4.5cm] (ydata) at (11.25,0.45) {PODES waves: 2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024};
+\node[note, text width=4.6cm] (estimand) at (11.25,-0.95) {\textbf{Reduced form}\\\(\beta\) is the net effect of all channels, not the sign of every mechanism.};
 
-\coordinate (leftbus) at (2.15,2.45);
-\coordinate (rightbus) at (8.45,0.25);
+\draw[arrow] (D.east) -- ++(0.75,0) |- (stress.west);
+\draw[arrow] (D.east) -- ++(0.75,0) |- (recon.west);
+\draw[arrow] (D.east) -- ++(0.75,0) |- (soc.west);
+\draw[arrow] (D.east) -- ++(0.75,0) |- (aid.west);
+\draw[arrow] (D.east) -- ++(0.75,0) |- (access.west);
 
-\draw[bus] (exposure.east) -- (leftbus);
-\draw[arr] (leftbus) |- (stress.west) node[pos=0.27, above] {$\theta_s$};
-\draw[arr] (leftbus) |- (contact.west) node[pos=0.29, above] {$\theta_c$};
-\draw[arr] (leftbus) |- (coord.west) node[pos=0.32, below] {$\theta_g$};
-\draw[arr] (leftbus) |- (aid.west) node[pos=0.35, below] {$\theta_a$};
+\coordinate (hub) at (9.55,1.85);
+\draw[parrow] (stress.east) -- ++(0.55,0) |- (hub) node[pos=0.18, above] {\(+\)};
+\draw[narrow] (recon.east) -- ++(0.55,0) |- (hub) node[pos=0.18, above] {\(-\)};
+\draw[narrow] (soc.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(-\)};
+\draw[aarrow] (aid.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(\pm\)};
+\draw[aarrow] (access.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(\pm\)};
+\draw[arrow] (hub) -- (Y.west);
 
-\draw[arr] (rightbus) -- (conflict.west);
-\draw[bus] (stress.east) -| (rightbus) node[pos=0.25, above] {$+$};
-\draw[bus] (contact.east) -| (rightbus) node[pos=0.25, above] {$-$};
-\draw[bus] (coord.east) -| (rightbus) node[pos=0.25, below] {$-$};
-\draw[bus] (aid.east) -| (rightbus) node[pos=0.25, below] {$\pm$};
-\draw[faint] (rf.south) -- (conflict.north);
+\draw[softline] (id.east) -- (D.south east);
 
-\node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=12.1cm] at (5.4,-5.0) {\textbf{Interpretasi tanda:} Opportunity cost dapat bekerja dua arah. Konflik naik jika opportunity cost turun akibat resource stress; konflik turun jika opportunity cost naik lewat kerja/upah/rekonstruksi. Efek total \(\beta\) negatif bila channel penurun konflik lebih kuat.};
+\node[draw=linegray, rounded corners=2pt, align=left, fill=graybg, text width=14.5cm] at (5.65,-3.95) {\textbf{Reading the figure:} The mechanism regressions estimate whether exposure moves each \(m_{v,t}\). The sign of \(m\rightarrow y\) is theory-guided and not mechanically estimated by adding \(m\) as a bad control. The empirical result \(\beta<0\) is most consistent with reconstruction labor, social capital/order, contact disruption, or effective aid dominating resource-stress and grievance channels.};
 
 \end{tikzpicture}}
 \captionof{figure}{Theory of Change efek gempa terhadap konflik komunal.}
