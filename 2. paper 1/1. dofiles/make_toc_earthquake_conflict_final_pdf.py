@@ -300,9 +300,9 @@ Dokumen ini meregenerasi Theory of Change Paper 1 berdasarkan diskusi sebelumnya
 
 \section{Narasi Utama}
 
-Pertanyaan penelitian Paper 1 adalah apakah paparan gempa bumi mengubah probabilitas konflik komunal di desa Indonesia, dan melalui channel apa efek tersebut muncul. Secara teori, gempa tidak harus menaikkan konflik. Gempa dapat menaikkan konflik jika merusak aset, menurunkan konsumsi, mengganggu pekerjaan, memperlemah layanan publik, atau memicu kontestasi bantuan. Namun gempa juga dapat menurunkan konflik jika ancaman bersama meningkatkan gotong royong, informal social control, bantuan efektif, atau permintaan tenaga kerja rekonstruksi yang menaikkan opportunity cost untuk terlibat dalam kekerasan.
+Pertanyaan penelitian Paper 1 adalah apakah paparan gempa bumi mengubah probabilitas konflik komunal di desa Indonesia, dan melalui channel apa efek tersebut muncul. Secara teori, gempa tidak harus menaikkan konflik. Gempa dapat menaikkan konflik jika merusak aset, menurunkan konsumsi, mengganggu pekerjaan, memperlemah layanan publik, atau memicu kontestasi bantuan. Namun gempa juga dapat menurunkan konflik jika konsumsi/layanan pulih melalui bantuan dan rekonstruksi, ancaman bersama meningkatkan gotong royong, informal social control menguat, atau permintaan tenaga kerja rekonstruksi menaikkan opportunity cost untuk terlibat dalam kekerasan.
 
-Karena hasil riset sebelumnya menunjukkan efek MMI terhadap konflik bertanda negatif, TOC final harus eksplisit menampilkan channel yang menekan konflik: \emph{reconstruction labor}, \emph{social capital/order}, \emph{effective aid/recovery}, dan kemungkinan turunnya \emph{contact opportunity}. Channel positif tetap dipertahankan sebagai competing mechanisms, bukan dihapus.
+Karena hasil riset sebelumnya menunjukkan efek MMI terhadap konflik bertanda negatif, TOC final harus eksplisit menampilkan channel yang menekan konflik: \emph{welfare recovery}, \emph{reconstruction labor}, \emph{social capital/order}, \emph{effective aid/recovery}, dan kemungkinan turunnya \emph{contact opportunity}. Channel distress tetap dipertahankan sebagai competing mechanisms, bukan dihapus.
 
 \section{Persamaan Kausal}
 
@@ -339,15 +339,15 @@ Interpretasinya: bila \(\theta_k\) bergerak ke arah yang konsisten dengan teori 
   ambarr/.style={-{Latex[length=2.5mm,width=1.7mm]}, thick, draw=gold, dashed}
 ]
 
-\node[band, text width=4.8cm] at (0,5.35) {Treatment};
-\node[band, text width=5.5cm] at (6.0,5.35) {Mekanisme transmisi};
-\node[band, text width=5.0cm] at (12.2,5.35) {Outcome};
+\node[band, text width=4.8cm] at (0,5.75) {Treatment};
+\node[band, text width=5.5cm] at (6.0,5.75) {Mekanisme transmisi};
+\node[band, text width=5.0cm] at (12.2,5.75) {Outcome};
 
 \node[source] (sourced) at (0,4.20) {USGS ShakeMap\\MMI utama; PGA/PGV robustness\\rata-rata piksel dalam desa, maksimum per tahun/window};
 \node[shock] (D) at (0,2.75) {\textbf{Paparan gempa}\\\(\mathrm{MMI}_{v,t-1}\), \(D(\mathrm{MMI}\ge VI)\)\\lagged sesuai waktu pencacahan};
 \node[note, text width=4.25cm] (field) at (0,1.15) {Timing PODES: wave 2003 adalah field 2002; wave lain memakai bulan survei aktual.};
 
-\node[plus] (stress) at (6.0,4.35) {\textbf{A. Tekanan sumber daya}\\\(\downarrow\) konsumsi/pendapatan; \(\uparrow\) food share; \(\downarrow\) layanan\\Ekspektasi \(M\to Y: +\)};
+\node[amb] (stress) at (6.0,4.35) {\textbf{A. Welfare/resource response}\\\(\Delta\) konsumsi/pendapatan; \(\Delta\) food share;\\disrupsi atau pemulihan layanan\\Ekspektasi \(M\to Y: \pm\)};
 \node[minus] (labor) at (6.0,2.85) {\textbf{B. Tenaga kerja rekonstruksi}\\\(\uparrow\) kerja konstruksi, jam kerja, upah, pemulihan ekonomi\\Ekspektasi \(M\to Y: -\)};
 \node[minus] (soc) at (6.0,1.35) {\textbf{C. Social capital dan social order}\\\(\uparrow\) gotong royong, organisasi, siskamling/linmas\\Ekspektasi \(M\to Y: -\)};
 \node[amb] (aid) at (6.0,-0.15) {\textbf{D. Bantuan dan respons publik}\\bantuan efektif/pemulihan \((-)\); alokasi timpang/grievance \((+)\)};
@@ -355,7 +355,7 @@ Interpretasinya: bila \(\theta_k\) bergerak ke arah yang konsisten dengan teori 
 
 \node[outbox] (Y) at (12.2,2.15) {\textbf{Outcome konflik PODES}\\perkelahian massal / konflik komunal\\2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024};
 \node[source, text width=4.7cm] (robust) at (12.2,0.65) {ACLED robustness: hanya overlap 2018, 2021, 2024};
-\node[note, text width=4.7cm] (read) at (12.2,-0.95) {Jika \(\hat\beta<0\), channel penurun konflik mendominasi channel tekanan sumber daya dalam reduced form.};
+\node[note, text width=4.7cm] (read) at (12.2,-0.95) {Jika \(\hat\beta<0\), channel pemulihan/pacifying mendominasi channel distress dalam reduced form.};
 
 \draw[arr] (D.east) -- ++(0.8,0) |- (stress.west);
 \draw[arr] (D.east) -- ++(0.8,0) |- (labor.west);
@@ -364,7 +364,7 @@ Interpretasinya: bila \(\theta_k\) bergerak ke arah yang konsisten dengan teori 
 \draw[arr] (D.east) -- ++(0.8,0) |- (access.west);
 
 \coordinate (hub) at (9.35,2.15);
-\draw[posarr] (stress.east) -- ++(0.55,0) |- (hub) node[pos=0.18, above] {\(+\)};
+\draw[ambarr] (stress.east) -- ++(0.55,0) |- (hub) node[pos=0.18, above] {\(\pm\)};
 \draw[negarr] (labor.east) -- ++(0.55,0) |- (hub) node[pos=0.18, above] {\(-\)};
 \draw[negarr] (soc.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(-\)};
 \draw[ambarr] (aid.east) -- ++(0.55,0) |- (hub) node[pos=0.18, below] {\(\pm\)};
@@ -442,13 +442,13 @@ Trust, perceived aid fairness, grievance, dan mental stress tidak boleh diklaim 
 \section{Literatur yang Menopang TOC}
 
 \subsection{Mengapa efek gempa terhadap konflik dapat positif atau negatif}
-Literatur tidak memberi satu prediksi tanda yang mekanis. Gempa dapat menaikkan konflik bila shock fisik menurunkan konsumsi, menghancurkan aset, mengganggu pekerjaan, melemahkan layanan dasar, atau menciptakan kompetisi atas bantuan. Namun gempa juga dapat menurunkan konflik bila ancaman bersama meningkatkan koordinasi warga, memperkuat informal social control, mempercepat bantuan pemulihan, atau menciptakan permintaan tenaga kerja rekonstruksi yang menaikkan opportunity cost untuk terlibat dalam kekerasan. Karena itu TOC paper ini dibangun sebagai \emph{competing mechanisms}, bukan rantai kausal satu arah.
+Literatur tidak memberi satu prediksi tanda yang mekanis. Gempa dapat menaikkan konflik bila shock fisik menurunkan konsumsi, menghancurkan aset, mengganggu pekerjaan, melemahkan layanan dasar, atau menciptakan kompetisi atas bantuan. Namun gempa juga dapat menurunkan konflik bila bantuan, transfer, remittances, dan rekonstruksi menaikkan konsumsi atau memulihkan layanan; bila ancaman bersama meningkatkan koordinasi warga; bila informal social control menguat; atau bila permintaan tenaga kerja rekonstruksi menaikkan opportunity cost untuk terlibat dalam kekerasan. Karena itu TOC paper ini dibangun sebagai \emph{competing mechanisms}, bukan rantai kausal satu arah.
 
 \subsection{Opportunity cost dan pasar tenaga kerja}
-Becker (1968) memberi dasar bahwa keputusan terlibat dalam aktivitas ilegal/kekerasan bergantung pada payoff relatif: ketika return pekerjaan legal turun, opportunity cost kekerasan turun; ketika return pekerjaan legal naik, opportunity cost kekerasan naik. Dube and Vargas (2013) menerapkan intuisi ini pada konflik: shock ekonomi dapat mengubah insentif partisipasi dalam kekerasan melalui perubahan pendapatan dan kesempatan kerja. Untuk gempa, prediksinya dua arah. Jika MMI menurunkan konsumsi dan pekerjaan, konflik dapat naik. Tetapi Kirchberger (2017) menunjukkan pada gempa Yogyakarta bahwa rekonstruksi dapat menggeser tenaga kerja ke konstruksi dan memengaruhi upah; ini memberi dasar kuat bagi channel penurun konflik melalui labor absorption. Maka variabel SUSENAS seperti \(\ln\) pengeluaran per kapita, working share, hours worked, construction labor share, dan wage/income bila tersedia adalah mechanism outcomes inti.
+Becker (1968) memberi dasar bahwa keputusan terlibat dalam aktivitas ilegal/kekerasan bergantung pada payoff relatif: ketika return pekerjaan legal turun, opportunity cost kekerasan turun; ketika return pekerjaan legal naik, opportunity cost kekerasan naik. Dube and Vargas (2013) menerapkan intuisi ini pada konflik: shock ekonomi dapat mengubah insentif partisipasi dalam kekerasan melalui perubahan pendapatan dan kesempatan kerja. Untuk gempa, prediksinya dua arah. Jika MMI menurunkan konsumsi dan pekerjaan, konflik dapat naik. Tetapi jika bantuan dan rekonstruksi menaikkan konsumsi atau menciptakan pekerjaan, konflik dapat turun. Kirchberger (2017) menunjukkan pada gempa Yogyakarta bahwa rekonstruksi dapat menggeser tenaga kerja ke konstruksi dan memengaruhi upah; ini memberi dasar kuat bagi channel penurun konflik melalui labor absorption. Maka variabel SUSENAS seperti \(\ln\) pengeluaran per kapita, working share, hours worked, construction labor share, dan wage/income bila tersedia adalah mechanism outcomes inti.
 
 \subsection{Welfare, resource stress, dan basic services}
-Gignoux and Menendez (2016) menunjukkan bahwa gempa di Indonesia memiliki konsekuensi welfare dan aset rumah tangga. Ini membenarkan penggunaan pengeluaran per kapita, food share, housing/service indicators, listrik, air, sanitasi, dan akses layanan sebagai proksi disrupsi/pemulihan. Food share dan food insecurity menangkap resource stress: jika porsi makanan naik atau rumah tangga mengalami kekurangan pangan, tekanan kebutuhan dasar meningkat. Channel ini memprediksi konflik naik bila scarcity meningkatkan grievance atau kompetisi. Sebaliknya, pemulihan layanan dasar dapat menurunkan konflik melalui penurunan stress dan normalisasi ekonomi. Karena itu tanda empirisnya harus diuji, bukan diasumsikan.
+Gignoux and Menendez (2016) menunjukkan bahwa gempa di Indonesia memiliki konsekuensi welfare dan aset rumah tangga. Ini membenarkan penggunaan pengeluaran per kapita, food share, housing/service indicators, listrik, air, sanitasi, dan akses layanan sebagai proksi disrupsi/pemulihan. Food share dan food insecurity menangkap resource stress: jika porsi makanan naik atau rumah tangga mengalami kekurangan pangan, tekanan kebutuhan dasar meningkat dan konflik dapat naik melalui scarcity/grievance. Sebaliknya, jika konsumsi naik, food share turun, atau layanan dasar pulih setelah gempa, itu konsisten dengan bantuan, insurance informal, remittances, atau pendapatan rekonstruksi yang menurunkan stress dan konflik. Karena itu channel welfare/resource response harus diberi tanda \(\pm\), bukan otomatis \(+\).
 
 \subsection{Social capital, gotong royong, dan informal guardianship}
 Bai and Li (2021) relevan bukan hanya karena topiknya seismic disasters, tetapi karena cara konstruksi social capital-nya: mereka memakai beberapa indikator partisipasi dan organisasi, seperti community meeting, volunteering, arisan, political participation, dan organization density. Prinsip yang dapat diadopsi adalah membangun indeks dari beberapa komponen yang arahnya disejajarkan, distandardisasi per wave, dan hanya memakai item yang traceable. Untuk PODES, item gotong royong, organisasi komunitas, pos keamanan, regu keamanan, hansip/linmas, dan pelaporan pendatang menangkap collective action dan informal social control. De Juan et al. (2020) memberi dasar teoritis bahwa shared disaster dapat memperkuat cooperation; Murillo et al. (2024) menekankan guardianship/cooperation sebagai channel yang dapat menurunkan crime/conflict setelah gempa. Karena itu \texttt{gotong\_royong\_index} dan \texttt{collective\_security\_index} adalah proksi yang kuat, tetapi harus diberi label tepat: collective action/local guardianship, bukan trust psikologis murni.

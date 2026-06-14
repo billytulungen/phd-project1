@@ -84,8 +84,8 @@ VARIABLES = [
         "toc_position": "Mechanism outcome: household welfare / opportunity cost",
         "empirical_status": "Strongly feasible if SUSENAS village id and weights are available.",
         "panel_feasible": "Repeated cross-section desa-year/pseudo panel; not all desa observed every year, so analyze sample/weighted aggregates carefully.",
-        "sign": "MMI -> ln_pc_exp can be negative (loss) or positive (aid/reconstruction). ln_pc_exp -> conflict expected negative.",
-        "literature": "Becker (1968) memberi dasar opportunity-cost model: ketika pendapatan legal atau konsumsi yang dapat dipertahankan turun, biaya relatif untuk terlibat dalam kekerasan dapat turun. Dube and Vargas (2013) menerapkan logika serupa pada konflik: shock ekonomi dapat mengubah insentif partisipasi dalam kekerasan melalui perubahan opportunity cost. Untuk konteks gempa Indonesia, Gignoux and Menendez (2016) menunjukkan bahwa gempa berdampak pada welfare rumah tangga. Karena itu ln pengeluaran per kapita dan food share dari SUSENAS adalah proksi yang tepat untuk menguji apakah MMI menggerakkan margin kesejahteraan yang secara teori dapat meneruskan efek ke konflik.",
+        "sign": "MMI -> ln_pc_exp dapat negatif jika loss dominan, tetapi dapat positif jika aid/reconstruction income dominan. ln_pc_exp -> conflict diprediksi negatif; food_share/food_insecurity -> conflict diprediksi positif.",
+        "literature": "Becker (1968) memberi dasar opportunity-cost model: ketika return kegiatan legal turun, biaya relatif untuk terlibat dalam kekerasan turun; ketika return legal naik, biaya kekerasan naik. Dube and Vargas (2013) menunjukkan bahwa shock ekonomi dapat mengubah konflik lewat opportunity cost dan scarcity. Untuk gempa, prediksinya tidak satu arah: Gignoux and Menendez (2016) menunjukkan gempa berdampak pada welfare rumah tangga di Indonesia, sementara recovery, bantuan, dan rekonstruksi dapat mengangkat konsumsi. Karena itu ln pengeluaran per kapita, food_share, dan food_insecurity dari SUSENAS perlu dibaca bersama: konsumsi naik/food_share turun konsisten dengan recovery dan konflik turun; konsumsi turun/food_share naik konsisten dengan resource stress dan konflik naik.",
         "audit_note": "This is a core mechanism outcome. Do not add as post-treatment control in the main total-effect regression.",
     },
     {
@@ -204,8 +204,8 @@ VARIABLES = [
         "toc_position": "Mechanism outcome: resource stress",
         "empirical_status": "food_share feasible long panel; food insecurity direct but only recent.",
         "panel_feasible": "food_share yes; food_insecurity no for full 2003/2005 base.",
-        "sign": "MMI -> food_share/insecurity positive if stress rises; stress -> conflict positive under scarcity/grievance channel.",
-        "literature": "Dube and Vargas (2013) menunjukkan bahwa shock ekonomi dapat bekerja melalui dua sisi: opportunity cost dan contestable resources/scarcity. Dalam konteks gempa, kenaikan food_share atau food_insecurity menunjukkan tekanan sumber daya karena rumah tangga harus mengalokasikan porsi pengeluaran lebih besar untuk kebutuhan dasar atau mengalami kekurangan pangan. Channel ini memprediksi konflik naik jika scarcity meningkatkan grievance dan kompetisi. Namun mengikuti prinsip Bellemare tentang mekanisme, item food insecurity yang hanya tersedia pada wave terbaru harus diberi label suggestive evidence, sementara food_share lebih cocok untuk panel panjang.",
+        "sign": "MMI -> food_share/insecurity dapat positif jika resource stress naik, tetapi dapat negatif jika bantuan/recovery memperbaiki welfare. food_share/insecurity -> conflict diprediksi positif.",
+        "literature": "Dube and Vargas (2013) menunjukkan bahwa shock ekonomi dapat bekerja melalui opportunity cost dan contestable resources/scarcity. Dalam konteks gempa, kenaikan food_share atau food_insecurity berarti rumah tangga makin tertekan karena kebutuhan dasar mengambil porsi lebih besar atau akses pangan memburuk; ini memprediksi konflik naik lewat grievance dan kompetisi. Sebaliknya, jika setelah gempa food_share turun dan konsumsi non-makanan pulih, itu konsisten dengan bantuan, asuransi informal, atau pendapatan rekonstruksi yang menurunkan resource stress. Mengikuti prinsip Bellemare tentang mekanisme, item food_insecurity yang hanya tersedia pada wave terbaru harus diberi label suggestive evidence, sementara food_share lebih cocok untuk panel panjang.",
         "audit_note": "Use food_share for long mechanism panel; use food insecurity as recent robustness/descriptive evidence.",
     },
     {
@@ -519,7 +519,7 @@ def build_tex() -> str:
         amb/.style={-{Latex[length=3mm,width=2mm]}, line width=0.8pt, draw=gold!85!black, dashed}
     ]
     \node[treat] (mmi) {\bf Paparan gempa\\\(MMI/PGA/PGV\)\\lagged};
-    \node[mechamb, right=1.3cm of mmi, yshift=2.6cm] (stress) {\bf Tekanan sumber daya\\penurunan konsumsi, food share,\\disrupsi rumah/layanan};
+    \node[mechamb, right=1.3cm of mmi, yshift=2.6cm] (stress) {\bf Welfare/resource response\\\(\Delta\) konsumsi/pendapatan, food share,\\disrupsi atau pemulihan layanan};
     \node[mechpos, right=1.3cm of mmi, yshift=1.25cm] (labor) {\bf Tenaga kerja rekonstruksi\\pekerjaan konstruksi, jam kerja, upah\\opportunity cost lebih tinggi};
     \node[mechpos, right=1.3cm of mmi, yshift=-0.1cm] (sc) {\bf Social capital/order\\gotong royong, organisasi komunitas,\\keamanan kolektif};
     \node[mechamb, right=1.3cm of mmi, yshift=-1.45cm] (aid) {\bf Bantuan dan respons publik\\bantuan sosial, bantuan bencana,\\tata kelola lokal};
@@ -532,13 +532,13 @@ def build_tex() -> str:
     \draw[arr] (mmi.east) -- (aid.west);
     \draw[arr] (mmi.east) -- (access.west);
 
-    \draw[posarr] (stress.east) -- node[above,sloped] {\scriptsize \(+\)} (conflict.west);
+    \draw[amb] (stress.east) -- node[above,sloped] {\scriptsize \(\pm\)} (conflict.west);
     \draw[neg] (labor.east) -- node[above,sloped] {\scriptsize \(-\)} (conflict.west);
     \draw[neg] (sc.east) -- node[above,sloped] {\scriptsize \(-\)} (conflict.west);
     \draw[amb] (aid.east) -- node[above,sloped] {\scriptsize \(\pm\)} (conflict.west);
     \draw[amb] (access.east) -- node[above,sloped] {\scriptsize \(\pm\)} (conflict.west);
 
-    \node[align=left, below=0.55cm of access, text width=11.2cm] (note) {\footnotesize \textbf{Interpretasi:} hasil negatif MMI terhadap konflik konsisten dengan dominasi channel pacifying: rekonstruksi menyerap tenaga kerja, gotong royong/keamanan kolektif naik, atau akses fisik mengurangi peluang kontak konflik. Channel positif tetap diuji dan dilaporkan sebagai competing mechanisms.};
+    \node[align=left, below=0.55cm of access, text width=11.2cm] (note) {\footnotesize \textbf{Interpretasi:} hasil negatif MMI terhadap konflik konsisten dengan dominasi channel pacifying: konsumsi/layanan pulih, rekonstruksi menyerap tenaga kerja, gotong royong/keamanan kolektif naik, atau akses fisik mengurangi peluang kontak konflik. Channel distress tetap diuji sebagai competing mechanism.};
     \end{tikzpicture}
     \end{center}
 
