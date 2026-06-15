@@ -378,6 +378,57 @@ Interpretasinya: bila \(\theta_k\) bergerak ke arah yang konsisten dengan teori 
 \end{center}
 \end{landscape}
 
+\section{Logika Tanda Mekanisme}
+
+Tanda mekanisme harus dibaca dalam dua langkah: pertama, apakah MMI menggerakkan variabel mekanisme \(M^k_{v,t}\); kedua, apakah perubahan \(M^k_{v,t}\) secara teoritis menaikkan atau menurunkan konflik. Karena beberapa mekanisme bergerak dalam dua arah, tanda reduced form \(\beta\) adalah hasil agregat dari channel yang saling bersaing.
+
+\begin{landscape}
+\scriptsize
+\begin{longtable}{P{3.5cm}P{4.6cm}P{4.6cm}P{4.7cm}P{4.7cm}}
+\toprule
+\textbf{Channel} & \textbf{Arah \(MMI \rightarrow M\)} & \textbf{Arah \(M \rightarrow Y\)} & \textbf{Kapan konflik naik/turun} & \textbf{Literatur dan implikasi}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Channel} & \textbf{Arah \(MMI \rightarrow M\)} & \textbf{Arah \(M \rightarrow Y\)} & \textbf{Kapan konflik naik/turun} & \textbf{Literatur dan implikasi}\\
+\midrule
+\endhead
+Welfare/resource response &
+\(\pm\). MMI dapat menurunkan konsumsi bila kerusakan aset dan kehilangan pekerjaan dominan; tetapi dapat menaikkan konsumsi bila bantuan, remittances, atau pendapatan rekonstruksi dominan. &
+Konsumsi/pendapatan naik \(\rightarrow\) konflik turun; food share/food insecurity naik \(\rightarrow\) konflik naik. &
+Konflik naik bila resource stress dominan: konsumsi turun, food share naik, layanan rusak. Konflik turun bila recovery dominan: konsumsi naik, food share turun, layanan pulih. &
+Becker (1968), Dube and Vargas (2013), dan Gignoux and Menendez (2016). Implikasi: jangan menulis channel ini sebagai otomatis positif; gunakan tanda \(\pm\).\\
+\addlinespace
+Labor/reconstruction opportunity cost &
+Biasanya \(+\) untuk pekerjaan konstruksi/jam kerja/upah bila rekonstruksi menciptakan demand tenaga kerja; bisa nol/negatif jika ekonomi lokal lumpuh dan recovery lambat. &
+Pekerjaan, jam kerja, atau upah naik \(\rightarrow\) opportunity cost kekerasan naik \(\rightarrow\) konflik turun. &
+Konflik turun bila rekonstruksi menyerap tenaga kerja lokal. Konflik naik bila shock menghancurkan pekerjaan tanpa kompensasi recovery. &
+Kirchberger (2017) memberi bukti kuat dari gempa Yogyakarta bahwa rekonstruksi menggeser tenaga kerja ke konstruksi dan memengaruhi wages. Ini channel utama yang konsisten dengan reduced form negatif.\\
+\addlinespace
+Social capital dan gotong royong &
+Dapat \(+\) bila ancaman bersama meningkatkan gotong royong, meeting, volunteering, organisasi, atau keamanan kolektif; dapat \(-\) bila shock merusak kapasitas organisasi lokal. &
+Social capital/order naik \(\rightarrow\) konflik turun melalui koordinasi, mediasi, monitoring, dan informal guardianship. &
+Konflik turun bila gotong royong dan collective security naik. Konflik dapat naik bila organisasi menjadi arena kompetisi bantuan atau cleavage. &
+Bai and Li (2021) memberi logika indeks social capital multi-komponen; De Juan et al. (2020) dan Murillo et al. (2024) mendukung channel cooperation/guardianship pascabencana.\\
+\addlinespace
+Aid/public response &
+MMI cenderung menaikkan bantuan bila exposure memicu respons pemerintah/komunitas. &
+Bantuan efektif \(\rightarrow\) konflik turun melalui insurance dan recovery. Distribusi timpang \(\rightarrow\) konflik naik melalui grievance dan kompetisi. &
+Konflik turun bila bantuan cepat, cukup, dan dianggap adil. Konflik naik bila distribusi bantuan menciptakan ketidakpuasan atau kontestasi. &
+De Juan et al. (2020) menunjukkan aid distribution dapat melemahkan efek damai gempa; Barone and Mocetti (2014) menekankan kualitas institusi/recovery response.\\
+\addlinespace
+Infrastructure/access &
+\(\pm\). MMI dapat merusak jalan/listrik/transport; tetapi rekonstruksi dapat memperbaiki akses dalam medium run. &
+Akses membaik dapat menurunkan konflik melalui state reach, pasar, dan layanan; tetapi akses/kontak yang lebih tinggi juga dapat menaikkan peluang pertemuan antarkelompok. &
+Konflik turun bila akses memperkuat layanan dan monitoring, atau bila kerusakan akses menurunkan contact opportunity. Konflik naik bila isolasi memperlemah negara/pasar atau akses baru meningkatkan mobilisasi konflik. &
+Bergholt and Lujala (2012) dan De Juan et al. (2020) membantu membaca ambiguitas akses. Implikasi: tulis sebagai channel \(\pm\), bukan kontrol biasa jika post-treatment.\\
+\bottomrule
+\end{longtable}
+\end{landscape}
+
+\noindent
+Dengan hasil utama \(\hat\beta<0\), interpretasi yang paling konsisten adalah bahwa channel penurun konflik lebih kuat daripada channel distress. Tetapi dokumen ini tetap mempertahankan semua channel sebagai hipotesis empiris: mekanisme baru boleh diklaim bekerja hanya jika \(MMI\) terbukti menggerakkan variabel mekanisme pada arah yang sesuai dengan teori dan periode data.
+
 \section{Data dan Timing}
 
 \begin{longtable}{P{0.19\textwidth}P{0.23\textwidth}P{0.29\textwidth}P{0.19\textwidth}}
