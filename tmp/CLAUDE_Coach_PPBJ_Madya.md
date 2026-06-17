@@ -18,6 +18,7 @@ Konteks khusus untuk pekerjaan sebagai **Coach/Evaluator Pelatihan Penjenjangan 
 | Penjenjangan | `6. Penjenjangan/` |
 | Format laporan | `Format Pra-Laporan dan Laporan - Pelatihan Penjenjangan JF PPBJ Ahli Madya.docx` |
 | Panduan Coach/Evaluator | `Jenjang Madya - Panduan Fasilitator Coach dan Evaluator.pdf` |
+| Panduan Coach/Fasilitator 2026 | `Panduan Coach dan Fasilitator Tahun 2026 (JF PPBJ Madya).pdf` |
 | Form penilaian | `Form Penilaian Seminar Coach dan Evaluator.xlsx` |
 
 ---
