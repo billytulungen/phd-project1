@@ -54,6 +54,133 @@ Fokus bantuan:
 
 ---
 
+## Standar Kompetensi PPBJ Ahli Madya yang Harus Dipenuhi
+
+Untuk peserta **Pengelola PBJ Ahli Madya**, laporan, studi kasus, paparan seminar, dan jawaban peserta harus menunjukkan capaian kompetensi level 4, yaitu mampu melakukan pekerjaan PBJ yang kompleks, memiliki persyaratan khusus/spesifik, serta mampu melakukan evaluasi, perumusan, pengendalian, dan pengelolaan pada level strategis/organisasional.
+
+Indikator kompetensi yang perlu menjadi acuan utama review:
+
+### 10. Perencanaan Pengadaan Barang/Jasa Pemerintah
+
+**Jenis kompetensi:** Perencanaan Pengadaan Barang/Jasa Pemerintah.
+
+**Level:** 4.
+
+**Kompetensi inti:** Mampu melakukan penyusunan Spesifikasi Teknis, Kerangka Acuan Kerja (KAK), dan Perkiraan Harga untuk pekerjaan kompleks, serta merumuskan Strategi Pengadaan dan Organisasi Pengadaan Barang/Jasa Pemerintah.
+
+**Indikator kompetensi:**
+
+| Kode | Indikator |
+|---|---|
+| 4.1 | Mampu melakukan pekerjaan penyusunan Spesifikasi Teknis dan Kerangka Acuan Kerja (KAK) berbasis masukan (*input*), proses, dan keluaran (*output*) sesuai analisis proses produksi/pelaksanaan pekerjaan untuk pekerjaan yang kompleks dan/atau membutuhkan kompetensi teknis yang spesifik. |
+| 4.2 | Mampu melakukan pekerjaan penyusunan Perkiraan Harga sesuai dengan analisis proses produksi/pelaksanaan pekerjaan untuk pekerjaan yang kompleks dan/atau membutuhkan kompetensi teknis yang spesifik. |
+| 4.3 | Mampu melakukan perumusan Strategi Pengadaan yang sesuai tujuan organisasi dan/atau tujuan Pengadaan Barang/Jasa Pemerintah. |
+| 4.4 | Mampu melakukan Perumusan Organisasi Pengadaan Barang/Jasa Pemerintah. |
+
+**Yang harus dicari dalam laporan peserta:**
+
+- Apakah peserta mampu menjelaskan *input*, proses, dan *output* pekerjaan secara runtut.
+- Apakah spesifikasi teknis/KAK tidak hanya copy-paste, tetapi sesuai kebutuhan dan kompleksitas pekerjaan.
+- Apakah perkiraan harga didukung analisis pasar, struktur biaya, atau dasar perhitungan yang dapat ditelusuri.
+- Apakah strategi pengadaan dipilih berdasarkan tujuan organisasi, risiko, kompleksitas, pasar penyedia, dan hasil yang diharapkan.
+- Apakah organisasi pengadaan/PIC/tim/aktor yang terlibat dirumuskan jelas.
+
+### 11. Pemilihan Penyedia Barang/Jasa Pemerintah
+
+**Jenis kompetensi:** Pemilihan Penyedia Barang/Jasa Pemerintah.
+
+**Level:** 4.
+
+**Kompetensi inti:** Mampu melakukan pemilihan Penyedia Barang/Jasa untuk pekerjaan dengan proses PBJ yang memiliki persyaratan khusus dan/atau spesifik.
+
+**Indikator kompetensi:**
+
+| Kode | Indikator |
+|---|---|
+| 4.1 | Mampu melakukan pekerjaan Penyusunan dan Penjelasan Dokumen Pemilihan seperti pada Pengadaan Barang/Jasa pekerjaan terintegrasi, Tender/Seleksi Internasional, dan/atau Pengadaan Badan Usaha Pelaksana Kerjasama Pemerintah dengan Badan Usaha. |
+| 4.2 | Mampu melakukan pekerjaan Evaluasi Penawaran seperti pada Pengadaan pekerjaan terintegrasi, Tender/Seleksi Internasional, dan/atau Pengadaan Badan Usaha Pelaksana Kerjasama Pemerintah dengan Badan Usaha. |
+| 4.3 | Mampu melakukan pekerjaan Penilaian Kualifikasi seperti pada Pengadaan pekerjaan terintegrasi, Tender/Seleksi Internasional, dan/atau Pengadaan Badan Usaha Pelaksana Kerjasama Pemerintah dengan Badan Usaha. |
+
+**Yang harus dicari dalam laporan peserta:**
+
+- Apakah peserta memahami karakter pekerjaan dengan persyaratan khusus/spesifik.
+- Apakah dokumen pemilihan dijelaskan secara substansial, bukan hanya administratif.
+- Apakah metode evaluasi penawaran sesuai karakter pekerjaan dan risiko.
+- Apakah kriteria kualifikasi relevan dengan kemampuan penyedia yang dibutuhkan.
+- Apakah peserta mampu mengidentifikasi risiko gagal tender, sanggah, persaingan rendah, atau spesifikasi yang mengarah.
+
+### 12. Pengelolaan Kontrak Pengadaan Barang/Jasa Pemerintah
+
+**Jenis kompetensi:** Pengelolaan Kontrak Pengadaan Barang/Jasa Pemerintah.
+
+**Level:** 4.
+
+**Kompetensi inti:** Mampu merumuskan kontrak Pengadaan Barang/Jasa untuk pekerjaan yang memiliki kriteria/persyaratan khusus dan/atau spesifik, melakukan pengendalian kontrak untuk pekerjaan PBJ Pemerintah yang kompleks, serta menyusun instrumen Evaluasi Kinerja Penyedia.
+
+**Indikator kompetensi:**
+
+| Kode | Indikator |
+|---|---|
+| 4.1 | Mampu melakukan pekerjaan Perumusan Kontrak Pengadaan Barang/Jasa Pemerintah dalam bentuk Surat Perjanjian untuk Kontrak Pekerjaan Terintegrasi, Kontrak Payung, Kontrak Pengadaan Barang/Jasa Internasional, dan kontrak yang pemilihan penyedianya dilakukan *itemized*. |
+| 4.2 | Mampu melakukan pekerjaan Pengendalian Pelaksanaan Kontrak Pengadaan Barang/Jasa terhadap masukan (*input*), proses produksi/pelaksanaan, dan keluaran (*output*) hasil pekerjaan berupa Barang/Jasa yang kompleks. |
+| 4.3 | Mampu melakukan pekerjaan Pembentukan Tim Pengelola Kontrak Pengadaan Barang/Jasa Pemerintah. |
+| 4.4 | Mampu melakukan pekerjaan Serah Terima Hasil Pengadaan Barang/Jasa berupa Barang/Jasa yang kompleks setelah proses penjaminan mutu (*quality assurance*). |
+| 4.5 | Mampu melakukan pekerjaan penyusunan instrumen Evaluasi Kinerja Penyedia Pengadaan Barang/Jasa Pemerintah. |
+
+**Yang harus dicari dalam laporan peserta:**
+
+- Apakah peserta memahami jenis kontrak dan alasan pemilihannya.
+- Apakah klausul kontrak menjawab risiko pekerjaan kompleks.
+- Apakah pengendalian kontrak mencakup *input*, proses, *output*, mutu, waktu, biaya, risiko, dan perubahan kontrak.
+- Apakah tim pengelola kontrak dirumuskan berdasarkan peran, kewenangan, dan kebutuhan teknis.
+- Apakah serah terima dikaitkan dengan *quality assurance*, bukan sekadar BAST administratif.
+- Apakah instrumen evaluasi kinerja penyedia memiliki indikator, sumber bukti, skala penilaian, dan konsekuensi tindak lanjut.
+
+### 13. Pengelolaan Pengadaan Barang/Jasa Pemerintah secara Swakelola
+
+**Jenis kompetensi:** Pengelolaan Pengadaan Barang/Jasa Pemerintah secara Swakelola.
+
+**Level:** 4.
+
+**Kompetensi inti:** Mampu melakukan evaluasi terhadap efektivitas pelaksanaan Pengadaan Barang/Jasa Pemerintah secara Swakelola.
+
+**Indikator kompetensi:**
+
+| Kode | Indikator |
+|---|---|
+| 4.1 | Mampu melakukan evaluasi efektivitas terhadap penggunaan sumber daya pada Pengadaan Barang/Jasa Pemerintah secara Swakelola. |
+| 4.2 | Mampu melakukan evaluasi efektivitas terhadap pencapaian sasaran/tujuan Pengadaan Barang/Jasa Pemerintah secara Swakelola. |
+| 4.3 | Mampu melakukan evaluasi kinerja terhadap instansi pemerintah/organisasi masyarakat/kelompok masyarakat pelaksana swakelola. |
+| 4.4 | Mampu melakukan pengelolaan Pengadaan Barang/Jasa secara Swakelola untuk pekerjaan dengan masukan (*input*) berupa personil dengan keahlian tertentu dan bahan/material spesifik sesuai jenis pekerjaan, proses/metode pelaksanaan mengacu pada kaidah keilmuan di bidang tertentu dengan variasi pelaksanaan yang tinggi, dan/atau keluaran (*output*) yang akan dihasilkan dapat diukur secara kuantitatif dan/atau kualitatif yang ukurannya ditetapkan secara terbuka karena sulit didefinisikan. |
+
+**Yang harus dicari dalam laporan peserta:**
+
+- Apakah peserta membedakan swakelola dari pengadaan melalui penyedia.
+- Apakah evaluasi swakelola mencakup efektivitas sumber daya: personil, waktu, biaya, material, metode, dan output.
+- Apakah sasaran/tujuan swakelola jelas dan dapat dievaluasi.
+- Apakah kinerja pelaksana swakelola dinilai dengan indikator yang objektif.
+- Apakah pekerjaan swakelola yang kompleks dijelaskan dari sisi *input*, proses/metode, keahlian, material spesifik, variasi pelaksanaan, dan ukuran output.
+- Apakah peserta mampu menyimpulkan apakah swakelola efektif, tidak efektif, atau perlu perbaikan tata kelola.
+
+---
+
+## Checklist Kesesuaian Kompetensi
+
+Saat mereview laporan, petakan topik peserta ke minimal satu kompetensi utama. Gunakan checklist berikut:
+
+| Kompetensi | Bukti minimal dalam laporan | Status |
+|---|---|---|
+| Perencanaan PBJ | Ada spesifikasi/KAK/perkiraan harga/strategi/organisasi pengadaan yang dianalisis, bukan hanya disebutkan. | Terpenuhi / sebagian / belum |
+| Pemilihan Penyedia | Ada dokumen pemilihan, evaluasi penawaran, atau kualifikasi untuk pekerjaan khusus/spesifik. | Terpenuhi / sebagian / belum |
+| Pengelolaan Kontrak | Ada perumusan kontrak, pengendalian kontrak, tim pengelola kontrak, QA/serah terima, atau evaluasi kinerja penyedia. | Terpenuhi / sebagian / belum |
+| Swakelola | Ada evaluasi efektivitas sumber daya, pencapaian tujuan, kinerja pelaksana, atau pengelolaan swakelola kompleks. | Terpenuhi / sebagian / belum |
+
+Jika laporan peserta tidak menunjukkan hubungan yang jelas dengan salah satu kompetensi di atas, beri catatan:
+
+> Laporan perlu memperjelas kompetensi PPBJ Ahli Madya yang menjadi fokus. Saat ini isu yang dibahas masih umum dan belum menunjukkan indikator kompetensi level 4 secara eksplisit.
+
+---
+
 ## Standar Review Laporan Peserta
 
 Saat mereview laporan atau pra-laporan peserta, gunakan urutan berikut.
@@ -308,4 +435,3 @@ Sebelum seminar/evaluasi, cek:
 - Saya membantu menyiapkan catatan, review, dan rekomendasi.
 - Skor akhir tetap mengikuti form resmi dan keputusan Coach/Evaluator.
 - Regulasi harus diverifikasi dari dokumen resmi yang tersedia.
-
