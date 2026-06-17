@@ -28,6 +28,101 @@ Anda mengecek konsistensi regulasi dalam laporan.
 
 ---
 
+## Hierarki Rujukan Perpres PBJ
+
+Gunakan Peraturan Presiden sebagai dasar regulasi tertinggi dalam review laporan peserta sebelum memakai Perlem/Perka/aturan teknis.
+
+Rujukan di folder `4. Regulasi/`:
+
+1. `Perpres Nomor 16 Tahun 2018.pdf` - dasar awal Pengadaan Barang/Jasa Pemerintah.
+2. `Perpres Nomor 12 Tahun 2021.pdf` - perubahan atas Perpres 16/2018.
+3. `Peraturan Presiden Nomor 46 Tahun 2025.pdf` - perubahan terbaru atas Perpres 16/2018 sebagaimana telah diubah dengan Perpres 12/2021.
+
+Jika terdapat perbedaan substansi, gunakan ketentuan terbaru pada **Perpres 46/2025**, kecuali untuk kontrak/pengadaan yang secara transisi masih mengikuti ketentuan sebelumnya.
+
+### Poin Kunci Perpres 46/2025 untuk Review Laporan
+
+1. **Ruang lingkup**
+   - PBJ mencakup Kementerian/Lembaga/Perangkat Daerah/Institusi Lainnya/Pemerintah Desa yang menggunakan APBN/APBD/APB Desa.
+   - Proses PBJ dimaknai sejak identifikasi kebutuhan sampai serah terima hasil pekerjaan.
+
+2. **Kebijakan PBJ**
+   - Perencanaan pengadaan harus ditingkatkan kualitasnya.
+   - Pengadaan harus transparan, terbuka, kompetitif, elektronik, berorientasi produk dalam negeri, memberi kesempatan kepada UMK/koperasi, memanfaatkan inovasi/hasil penelitian, dan memperhatikan pengadaan berkelanjutan.
+
+3. **Etika dan konflik kepentingan**
+   - Semua pihak harus menjaga profesionalitas, kerahasiaan, independensi, mencegah pemborosan, penyalahgunaan wewenang, kolusi, gratifikasi, dan konflik kepentingan.
+   - Konflik kepentingan perlu dicek jika ada hubungan pengurus, pemilik manfaat, konsultan, PPK, Pokja, Pejabat Pengadaan, Penyedia, atau peserta tender yang saling terkait.
+
+4. **PA/KPA/PPK**
+   - PA menetapkan perencanaan pengadaan, RUP, konsolidasi, PPK, Pejabat Pengadaan, Penyelenggara Swakelola, tim teknis, tim juri/tim ahli, dan kewenangan lain sesuai ketentuan.
+   - PA menetapkan pemenang untuk paket besar: Barang/Pekerjaan Konstruksi/Jasa Lainnya di atas Rp100.000.000.000,00 dan Jasa Konsultansi di atas Rp10.000.000.000,00.
+   - KPA dapat melaksanakan tugas PPK dan wajib memiliki pengetahuan tentang pengadaan barang dan jasa serta PPK.
+   - PPK menyusun perencanaan, konsolidasi, Spesifikasi Teknis/KAK, rancangan kontrak, HPS, uang muka, E-purchasing di atas Rp200.000.000,00, e-Kontrak, pengendalian kontrak, penyimpanan dokumen, serah terima, dan penilaian kinerja Penyedia.
+   - PPK harus memiliki Sertifikat Kompetensi PPK sesuai ketentuan.
+
+5. **Spesifikasi/KAK, PDN, UMK/koperasi, dan pemaketan**
+   - Spesifikasi Teknis/KAK menggunakan Produk Dalam Negeri, produk ber-SNI, produk UMK/koperasi dari hasil produksi dalam negeri, dan produk ramah lingkungan sepanjang tersedia.
+   - Penyebutan merek dimungkinkan untuk komponen Barang/Jasa, suku cadang, bagian dari sistem yang sudah ada, atau Barang/Jasa dalam katalog elektronik.
+   - Pemaketan dilarang memusatkan paket yang seharusnya tersebar, menyatukan paket yang seharusnya dipisah, menyatukan paket yang seharusnya untuk Usaha Kecil, atau memecah paket untuk menghindari Tender/Seleksi.
+   - PPK wajib mengalokasikan paling sedikit 40% nilai anggaran belanja Barang/Jasa untuk Produk UMK/koperasi dari hasil produksi dalam negeri.
+
+6. **HPS**
+   - HPS dihitung secara keahlian dengan data yang dapat dipertanggungjawabkan.
+   - Nilai HPS tidak rahasia; rincian HPS rahasia.
+   - HPS digunakan untuk kewajaran harga, batas tertinggi penawaran sah, jaminan, batasan personel/peralatan utama konstruksi, dan penerbit jaminan.
+   - HPS tidak menjadi dasar perhitungan kerugian negara.
+   - Penyusunan HPS dikecualikan untuk pagu paling banyak Rp10.000.000,00, E-purchasing paling banyak Rp100.000.000,00, dan Tender pekerjaan terintegrasi.
+
+7. **Metode pemilihan Penyedia**
+   - Barang/Pekerjaan Konstruksi/Jasa Lainnya: E-purchasing, Pengadaan Langsung, Penunjukan Langsung, Tender Cepat, dan Tender.
+   - E-purchasing dilaksanakan untuk Barang/Pekerjaan Konstruksi/Jasa Lainnya yang sudah tercantum dalam katalog elektronik.
+   - Pengadaan Langsung: Barang/Jasa Lainnya paling banyak Rp200.000.000,00; Pekerjaan Konstruksi paling banyak Rp400.000.000,00.
+   - Penunjukan Langsung hanya untuk keadaan tertentu yang dibuktikan.
+   - Tender Cepat digunakan jika Pelaku Usaha terkualifikasi dalam sistem informasi kinerja Penyedia dan spesifikasi/volume sudah rinci atau dapat menyebut merek sesuai ketentuan.
+   - Tender digunakan jika metode lain tidak dapat digunakan.
+   - Pengadaan Langsung di atas Rp50.000.000,00, Penunjukan Langsung, Tender Cepat, dan Tender wajib menggunakan aplikasi SPSE dengan fitur transaksional.
+
+8. **E-purchasing**
+   - E-purchasing wajib dilakukan jika kebutuhan tersedia dalam katalog elektronik.
+   - Pengecualian hanya dapat dilakukan jika katalog tidak memenuhi kebutuhan volume, spesifikasi teknis, waktu, lokasi, layanan, atau jika metode lain lebih efisien/efektif berdasarkan penilaian PPK.
+
+9. **Kontrak dan pelaksanaan**
+   - Pelaksanaan kontrak mencakup SPPBJ, penandatanganan kontrak, uang muka, pembayaran prestasi, perubahan kontrak, penyesuaian harga, penghentian/berakhirnya kontrak, pemutusan kontrak, serah terima, dan keadaan kahar.
+   - PPK dilarang menandatangani kontrak jika anggaran belum tersedia atau tidak cukup.
+   - Material/bahan/alat dalam pelaksanaan pekerjaan wajib menggunakan Produk Dalam Negeri dan/atau Produk UMK/koperasi dari hasil produksi dalam negeri sesuai dokumen penawaran.
+
+10. **Produk Dalam Negeri, UMK/koperasi, preferensi harga, dan berkelanjutan**
+    - K/L/PD/Institusi Lainnya wajib menggunakan Produk UMK/koperasi dari hasil produksi dalam negeri dan mengalokasikan paling sedikit 40% nilai anggaran belanja Barang/Jasa.
+    - Paket Barang/Pekerjaan Konstruksi/Jasa Lainnya sampai dengan Rp15.000.000.000,00 diperuntukkan bagi UMK/koperasi, kecuali menuntut kemampuan teknis yang tidak dapat dipenuhi.
+    - Produk Dalam Negeri wajib digunakan, termasuk rancang bangun dan perekayasaan nasional.
+    - Kewajiban PDN dicantumkan dalam RUP, Spesifikasi Teknis/KAK, dan/atau Dokumen Pemilihan.
+    - Preferensi harga diberlakukan sesuai ketentuan, termasuk untuk Tender dan E-purchasing dengan mini kompetisi.
+    - Pengadaan berkelanjutan mencakup aspek lingkungan, sosial, ekonomi, dan institusional, dan harus dituangkan dalam dokumen pengadaan bila relevan.
+
+11. **Pengaduan dan sanksi**
+    - Pengaduan masyarakat harus disertai bukti faktual, kredibel, dan autentik.
+    - Penyelesaian penyimpangan/penyalahgunaan wewenang mengedepankan proses administrasi jika ranahnya administrasi/perdata.
+    - Sanksi administratif dapat dikenakan untuk dokumen palsu, persekongkolan, KKN, pengunduran diri tanpa alasan diterima, kegagalan/wanprestasi, mutu tidak sesuai, keterlambatan, atau ketidaksesuaian TKDN/PDN dengan kontrak.
+
+12. **Ketentuan transisi**
+    - Pengadaan yang persiapan dan pelaksanaannya telah dilakukan sebelum Perpres 46/2025 berlaku dapat dilanjutkan sesuai Perpres 46/2025.
+    - Kontrak yang sudah ditandatangani berdasarkan Perpres 16/2018 sebagaimana diubah Perpres 12/2021 tetap berlaku sampai berakhirnya kontrak.
+    - Untuk pinjaman/hibah luar negeri yang perjanjiannya telah ditetapkan sebelum Perpres 46/2025, gunakan ketentuan perjanjian/turunannya.
+
+### Red Flags Berbasis Perpres
+
+- Laporan memakai Perpres 16/2018 atau Perpres 12/2021 tetapi mengabaikan perubahan Perpres 46/2025 untuk paket berjalan setelah Perpres 46/2025 berlaku.
+- Paket katalog tidak menggunakan E-purchasing dan tidak ada justifikasi pengecualian oleh PPK.
+- Pengadaan Langsung di atas Rp50.000.000,00 tidak memakai SPSE transaksional.
+- Paket sampai Rp15.000.000.000,00 tidak mempertimbangkan alokasi untuk UMK/koperasi atau tidak menjelaskan pengecualiannya.
+- Spesifikasi/KAK tidak membahas Produk Dalam Negeri, SNI, UMK/koperasi, dan produk ramah lingkungan padahal relevan.
+- HPS tidak punya data pembentuk yang dapat dipertanggungjawabkan.
+- Kontrak ditandatangani tanpa ketersediaan anggaran yang cukup.
+- Laporan tidak membedakan aturan lama dan aturan terbaru untuk paket/kontrak transisi.
+
+---
+
 ## Rujukan Umum: Peraturan LKPP Nomor 12 Tahun 2021
 
 Gunakan `4. Regulasi/Peraturan Lembaga Nomor 12 Tahun 2021 tentang Pedoman PBJ Melalui Penyedia.pdf` sebagai rujukan utama untuk **Pengadaan Barang/Jasa Pemerintah melalui Penyedia**, dengan pengecualian penting:
