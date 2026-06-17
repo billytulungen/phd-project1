@@ -81,7 +81,7 @@ Inti dari kedua panduan:
 - Laporan harus berangkat dari **paket PBJ yang sesuai indikator kompetensi**, bukan dari topik umum.
 - Laporan harus menjelaskan hubungan antara teori/regulasi PBJ dengan paket pekerjaan yang dianalisis.
 - Semua indikator kompetensi yang relevan harus terpenuhi; jangan hanya memenuhi sebagian indikator yang mudah.
-- Coach dan Evaluator sama-sama menilai aspek kompetensi dan sikap-perilaku sesuai form resmi.
+- Penilaian mengikuti form resmi: Coach menilai kompetensi dan sikap-perilaku, sedangkan Evaluator menilai kompetensi sesuai sheet/form Evaluator. Jangan menyamakan bobot Coach dan Evaluator.
 
 Saat membantu peserta, selalu bedakan:
 
@@ -117,7 +117,7 @@ Gunakan `coach-ppbj-orchestrator` untuk pekerjaan besar seperti:
 | `ppbj-complexity-reviewer` | Mengecek kelayakan paket sebagai pekerjaan kompleks/Level 4. |
 | `ppbj-regulation-reviewer` | Mengecek klaim regulasi dan menandai bagian yang perlu verifikasi. |
 | `ppbj-swakelola-reviewer` | Mengecek laporan Swakelola terhadap Perlem 3/2021, indikator Madya, dan bukti input-proses-output. |
-| `ppbj-scoring-evaluator` | Menyiapkan catatan penilaian kompetensi dan sikap-perilaku. |
+| `ppbj-scoring-evaluator` | Menyiapkan catatan penilaian sesuai peran Coach/Evaluator dan rubrik form resmi. |
 | `ppbj-seminar-coach` | Menyiapkan outline seminar, pertanyaan evaluator, dan jawaban peserta. |
 | `ppbj-final-editor` | Merapikan bahasa catatan/revisi agar formal, sopan, dan actionable. |
 
@@ -294,7 +294,7 @@ Tugas yang harus dijadikan standar:
 - Melakukan bimbingan minimal sesuai ketentuan penyelenggara; dalam panduan 2025 disebut minimal 3 kali dan dicatat dalam logbook.
 - Memastikan logbook bimbingan diisi peserta dan diparaf Coach jika format mensyaratkan.
 - Melakukan finalisasi bimbingan sebelum batas pengumpulan laporan.
-- Menilai aspek kompetensi dan sikap-perilaku sesuai form resmi.
+- Menilai aspek kompetensi dan sikap-perilaku sesuai form resmi Coach; untuk Evaluator, gunakan form Evaluator yang berfokus pada kompetensi.
 
 ### Fasilitator
 
@@ -374,25 +374,27 @@ Komponen umum pelatihan:
 Untuk laporan pelatihan:
 
 - Pihak yang menilai adalah Coach dan Evaluator.
-- Aspek yang dinilai meliputi **kompetensi teknis** dan **sikap-perilaku**.
+- **Coach**: menilai kompetensi dan sikap-perilaku sesuai sheet/form Coach. Berdasarkan form yang tersedia, bobotnya adalah kompetensi 70% dan perilaku 30%.
+- **Evaluator**: menilai kompetensi sesuai sheet/form Evaluator. Berdasarkan form yang tersedia, bobotnya adalah kompetensi 100%.
 - Ambang kelulusan mengikuti ketentuan penyelenggara; dalam panduan 2026 disebut nilai rata-rata minimal 70.
-- Semua indikator kompetensi harus terpenuhi.
+- Semua indikator kompetensi harus terpenuhi secara substantif, bukan hanya disebut dalam judul.
 
-Kategori penilaian umum:
+Kategori penilaian berdasarkan form:
 
 | Rentang nilai | Kategori | Makna praktis untuk review |
 |---|---|---|
-| 85-100 | Sangat Baik | Peserta mampu mengerjakan dan menjelaskan secara menyeluruh, konsisten, dan melebihi ekspektasi. |
-| 71-84 atau 70-84 sesuai form | Baik | Peserta mampu mengerjakan dan menjelaskan sebagian besar indikator dengan bukti memadai. |
-| 61-70 atau 40-69 sesuai form | Cukup | Peserta hanya mampu menjelaskan sebagian kecil atau masih banyak indikator yang belum kuat. |
-| <60 atau <39 sesuai form | Kurang | Peserta belum mampu mengerjakan/menjelaskan indikator atau bukti laporan tidak memadai. |
+| 85-100 | Sangat Mampu | Peserta mampu mengerjakan dan menjelaskan indikator secara menyeluruh, konsisten, berbasis bukti, dan siap dipertahankan saat seminar. |
+| 70-84 | Mampu | Peserta mampu mengerjakan dan menjelaskan sebagian besar indikator dengan bukti memadai, meskipun masih ada perbaikan minor/substansi terbatas. |
+| 40-69 | Kurang Mampu | Peserta baru memenuhi sebagian indikator atau bukti/analisis masih lemah sehingga perlu revisi substantif. |
+| <39 | Belum Mampu | Peserta belum menunjukkan kemampuan mengerjakan/menjelaskan indikator atau bukti laporan tidak memadai. |
 
 Catatan penting:
 
-- Gunakan rentang nilai sesuai form resmi yang sedang dipakai pada angkatan tersebut.
-- Jika terdapat perbedaan bobot antara panduan 2025 dan 2026, ikuti form penilaian resmi dan arahan penyelenggara terbaru.
+- Gunakan `scoring-rubric-map.md` sebagai rujukan saat membuat catatan kesiapan seminar atau draft penilaian.
+- Jika terdapat perbedaan bobot antara panduan, form penilaian, dan arahan penyelenggara terbaru, ikuti form penilaian resmi dan arahan penyelenggara terbaru.
 - Jangan menaikkan nilai karena laporan rapi jika indikator kompetensi belum terpenuhi.
 - Jangan menurunkan nilai hanya karena gaya bahasa kurang indah jika substansi, bukti, dan indikator sudah kuat; beri catatan perbaikan bahasa secara terpisah.
+- Jangan mengisi skor final kecuali diminta eksplisit.
 
 ---
 
