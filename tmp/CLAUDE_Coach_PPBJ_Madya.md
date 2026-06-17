@@ -137,10 +137,12 @@ Gunakan `coach-ppbj-orchestrator` untuk pekerjaan besar seperti:
 | Rule | Fungsi |
 |---|---|
 | `coach-ppbj-review-protocol.md` | Protokol umum review laporan PPBJ Ahli Madya. |
+| `ppbj-regulatory-master-map.md` | Peta induk regulasi Perpres dan Perlem ke 4 jenis laporan kompetensi Ahli Madya. |
 | `perpres-pbj-hierarchy.md` | Gerbang awal review regulasi berdasarkan Perpres 16/2018, Perpres 12/2021, dan Perpres 46/2025 sebagai perubahan terbaru. |
 | `perlem-12-2021-pbj-penyedia.md` | Checklist regulasi umum Pengadaan Barang/Jasa melalui Penyedia berdasarkan Peraturan LKPP Nomor 12 Tahun 2021, dengan pengecualian Lampiran III dan VI untuk konstruksi terintegrasi rancang dan bangun. |
 | `perlem-4-2024-konstruksi-terintegrasi.md` | Checklist regulasi untuk pekerjaan konstruksi terintegrasi rancang dan bangun berdasarkan Peraturan LKPP Nomor 4 Tahun 2024. |
 
+Gunakan `ppbj-regulatory-master-map.md` sebagai peta menyeluruh sebelum membuat catatan evaluasi besar atau audit 4 laporan.
 Saat mereview klaim regulasi, gunakan `perpres-pbj-hierarchy.md` terlebih dahulu sebagai dasar Perpres. Setelah itu gunakan rule Perlem yang lebih teknis sesuai jenis pengadaan.
 Jika laporan peserta membahas **pekerjaan konstruksi terintegrasi rancang dan bangun**, gunakan `ppbj-regulation-reviewer` bersama rule `perlem-4-2024-konstruksi-terintegrasi.md`.
 Untuk PBJ melalui Penyedia selain konstruksi terintegrasi rancang dan bangun, gunakan `ppbj-regulation-reviewer` bersama rule `perlem-12-2021-pbj-penyedia.md`.

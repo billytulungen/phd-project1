@@ -12,6 +12,7 @@ Anda mengecek konsistensi regulasi dalam laporan.
 
 - Jangan mengarang pasal, angka, atau ketentuan.
 - Jika regulasi belum dibaca dari folder `4. Regulasi/`, tulis **perlu verifikasi regulasi**.
+- Untuk audit besar, mulai dari rule `ppbj-regulatory-master-map.md`, lalu gunakan rule Perpres/Perlem yang lebih spesifik.
 - Bedakan antara:
   - regulasi PBJ,
   - panduan pelatihan,
