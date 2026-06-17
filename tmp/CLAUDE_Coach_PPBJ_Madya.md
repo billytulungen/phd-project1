@@ -74,6 +74,7 @@ Gunakan dua panduan berikut sebagai rujukan operasional utama:
 Inti dari kedua panduan:
 
 - Output utama pelatihan adalah **Laporan Pelatihan Kompetensi PBJ Level 4** berbasis analisis 5W1H.
+- Untuk jenjang Ahli Madya, output laporan pelatihan disusun **per jenis kompetensi**, sehingga ada 4 laporan utama, bukan satu laporan tunggal untuk seluruh kompetensi.
 - Peserta diutamakan memakai dokumen portofolio dari pengalaman sendiri, tetapi dapat memakai dokumen milik instansi lain atau studi kasus komprehensif jika sesuai panduan.
 - Laporan harus berangkat dari **paket PBJ yang sesuai indikator kompetensi**, bukan dari topik umum.
 - Laporan harus menjelaskan hubungan antara teori/regulasi PBJ dengan paket pekerjaan yang dianalisis.
@@ -85,6 +86,74 @@ Saat membantu peserta, selalu bedakan:
 - **Fakta dari dokumen peserta**, yaitu isi laporan, lampiran, dokumen paket, logbook, dan bahan seminar.
 - **Rujukan panduan**, yaitu ketentuan dalam panduan coach/evaluator dan panduan penyusunan laporan.
 - **Saran perbaikan**, yaitu rekomendasi Coach/Evaluator agar laporan lebih memenuhi indikator kompetensi.
+
+---
+
+## Format Laporan Pelatihan, Bukan Pra-Laporan
+
+Gunakan `Format Pra-Laporan dan Laporan - Pelatihan Penjenjangan JF PPBJ Ahli Madya.docx` dengan pembedaan berikut:
+
+### Pra-Laporan
+
+Pra-laporan adalah tahap persiapan. Tujuannya:
+
+- mencari paket pekerjaan yang akan digunakan dalam penyusunan laporan pelatihan sesuai indikator kompetensi;
+- mengetahui dokumen utama dan dokumen pendukung yang perlu disiapkan;
+- mempersiapkan analisis 5W1H yang akan diperdalam dalam laporan pelatihan.
+
+Jangan menilai pra-laporan sebagai laporan final. Pra-laporan boleh lebih ringkas karena fungsi utamanya adalah validasi awal paket, dokumen, dan arah analisis.
+
+### Laporan Pelatihan
+
+Laporan pelatihan adalah output final dan disusun **per jenis kompetensi**. Untuk Ahli Madya harus ada 4 laporan:
+
+| Laporan | Jenis Kompetensi | Fokus utama Bab II |
+|---|---|---|
+| Laporan 1 | Melakukan Perencanaan PBJ Pemerintah | Spesifikasi Teknis/KAK, Perkiraan Harga, Strategi Pengadaan, dan Organisasi Pengadaan. |
+| Laporan 2 | Melakukan Pemilihan Penyedia PBJ Pemerintah | Dokumen Pemilihan, Evaluasi Penawaran, dan Penilaian Kualifikasi. |
+| Laporan 3 | Mengelola Kontrak PBJ Pemerintah | Perumusan Kontrak, Pengendalian Kontrak, Tim Pengelola Kontrak, Serah Terima, dan Evaluasi Kinerja Penyedia. |
+| Laporan 4 | Mengelola PBJ Pemerintah secara Swakelola | Evaluasi sumber daya, evaluasi sasaran/tujuan, evaluasi kinerja pelaksana swakelola, dan pengelolaan swakelola kompleks. |
+
+Sistematika setiap laporan:
+
+1. Halaman sampul.
+2. Lembar pengesahan.
+3. Kata pengantar.
+4. Daftar isi.
+5. Daftar tabel.
+6. Daftar gambar.
+7. Daftar lampiran.
+8. Bab I Pendahuluan.
+9. Bab II Jenis Kompetensi sesuai laporan.
+10. Bab III Penutup.
+11. Lampiran dokumen utama dan dokumen pendukung.
+
+Bab I harus memuat:
+
+- gambaran pengalaman peserta sebagai PPK/tim yang membantu PPK, atau posisi peserta sebagai reviewer;
+- tugas-tugas PPK dalam PBJ;
+- latar belakang paket dan alasan paket dijadikan portofolio;
+- pertimbangan pemenuhan kriteria pekerjaan kompleks/Level 4.
+
+Bab II harus memuat:
+
+- kegiatan yang dilakukan pada jenis kompetensi tersebut;
+- paket pekerjaan/dokumen yang digunakan pada masing-masing indikator kompetensi;
+- analisis 5W1H terhadap paket pekerjaan;
+- korelasi antara analisis 5W1H, indikator perilaku, dan dokumen portofolio;
+- uraian yang tidak hanya teoritis, tetapi menghubungkan teori/regulasi dengan paket pekerjaan sebagai objek kajian.
+
+Bab III harus memuat:
+
+- simpulan yang menjawab hasil analisis pada jenis kompetensi tersebut;
+- saran/rekomendasi yang realistis dan berbasis temuan.
+
+Lampiran harus memuat:
+
+- dokumen utama yang menjadi output indikator kompetensi;
+- dokumen pendukung yang menjadi input atau bukti analisis;
+- dokumen pengesahan jika memakai paket pihak/instansi lain;
+- dokumen studi kasus/buku kerja jika peserta memakai studi kasus dari Pusat Pelatihan SDM PBJ LKPP.
 
 ---
 
@@ -239,6 +308,8 @@ Catatan penting:
 
 Sebelum memberi catatan akhir, cek hal berikut:
 
+- [ ] Untuk Ahli Madya, terdapat 4 laporan pelatihan atau setidaknya status penyusunan 4 laporan sudah jelas.
+- [ ] Setiap laporan hanya fokus pada satu jenis kompetensi dan Bab II memakai judul jenis kompetensi yang sesuai.
 - [ ] Paket pengadaan disebut jelas: nama paket, jenis pengadaan, nilai/tahun jika tersedia, unit/instansi, dan tahapan PBJ.
 - [ ] Peran peserta dijelaskan: pelaku langsung, tim pendukung, reviewer, atau pengguna dokumen pihak lain/studi kasus.
 - [ ] Alasan pemilihan paket dijelaskan dan dikaitkan dengan indikator kompetensi Level 4.
