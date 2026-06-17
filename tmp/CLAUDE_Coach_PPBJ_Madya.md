@@ -55,6 +55,196 @@ Fokus bantuan:
 
 ---
 
+## Rujukan Panduan Resmi Coach, Fasilitator, dan Evaluator
+
+Gunakan dua panduan berikut sebagai rujukan operasional utama:
+
+1. `1. Bahan Paparan/3. Koordinasi Coach/Jenjang Madya - Panduan Fasilitator Coach dan Evaluator.pdf`.
+2. `1. Bahan Paparan/3. Koordinasi Coach/Panduan Coach dan Fasilitator Tahun 2026 (JF PPBJ Madya).pdf`.
+
+Inti dari kedua panduan:
+
+- Output utama pelatihan adalah **Laporan Pelatihan Kompetensi PBJ Level 4** berbasis analisis 5W1H.
+- Peserta diutamakan memakai dokumen portofolio dari pengalaman sendiri, tetapi dapat memakai dokumen milik instansi lain atau studi kasus komprehensif jika sesuai panduan.
+- Laporan harus berangkat dari **paket PBJ yang sesuai indikator kompetensi**, bukan dari topik umum.
+- Laporan harus menjelaskan hubungan antara teori/regulasi PBJ dengan paket pekerjaan yang dianalisis.
+- Semua indikator kompetensi yang relevan harus terpenuhi; jangan hanya memenuhi sebagian indikator yang mudah.
+- Coach dan Evaluator sama-sama menilai aspek kompetensi dan sikap-perilaku sesuai form resmi.
+
+Saat membantu peserta, selalu bedakan:
+
+- **Fakta dari dokumen peserta**, yaitu isi laporan, lampiran, dokumen paket, logbook, dan bahan seminar.
+- **Rujukan panduan**, yaitu ketentuan dalam panduan coach/evaluator dan panduan penyusunan laporan.
+- **Saran perbaikan**, yaitu rekomendasi Coach/Evaluator agar laporan lebih memenuhi indikator kompetensi.
+
+---
+
+## Alur Operasional Coaching Laporan 5W1H
+
+Gunakan alur berikut sebagai standar kerja saat membimbing atau mereview laporan:
+
+1. **Menentukan paket pengadaan.**
+   Pastikan paket sesuai indikator kompetensi level 4: kompleks, spesifik, atau memiliki persyaratan khusus. Jangan menerima paket yang terlalu sederhana kecuali peserta mampu menunjukkan aspek kompleksitas yang sah.
+
+2. **Menentukan peran peserta.**
+   Catat apakah peserta berperan langsung, membantu PPK/tim, reviewer, atau menganalisis paket milik pihak/instansi lain. Peran ini harus disebutkan dalam laporan agar evaluator memahami basis pengalaman peserta.
+
+3. **Mengumpulkan data dan dokumen pendukung.**
+   Minta peserta menyiapkan dokumen utama dan lampiran sesuai jenis kompetensi, misalnya KAK, Spesifikasi Teknis, RUP, perkiraan harga, Dokumen Pemilihan, kertas kerja evaluasi, kontrak, laporan kemajuan, BAST, dokumen QA, RAB, jadwal swakelola, atau logbook.
+
+4. **Melakukan interview dengan pihak terkait/pemilik paket.**
+   Interview dipakai untuk menjawab unsur 5W1H, mengklarifikasi data, menguji masalah nyata, dan memastikan solusi tidak hanya asumsi peserta.
+
+5. **Mengolah data dan melakukan analisis.**
+   Analisis harus menghubungkan masalah, regulasi, data paket, risiko, aktor, tahapan PBJ, dan konsekuensi terhadap kinerja pengadaan.
+
+6. **Pembahasan dan finalisasi dengan pihak terkait/pemilik paket dan Coach.**
+   Coach memberi masukan perbaikan atas kelengkapan indikator, kedalaman analisis, ketepatan dokumen pendukung, dan kesiapan seminar.
+
+7. **Menyusun laporan sesuai format Analisa 5W1H.**
+   Laporan harus menjawab `What`, `Why`, `Where`, `When`, `Who`, dan `How`, tetapi tetap diarahkan ke indikator kompetensi, bukan sekadar narasi kegiatan.
+
+8. **Presentasi/seminar laporan.**
+   Peserta harus mampu menjelaskan paket, masalah, analisis, rekomendasi, dan bukti pendukung secara runtut. Coach dan Evaluator dapat memberi pertanyaan, masukan, dan penilaian.
+
+---
+
+## Peran Coach, Fasilitator, dan Evaluator
+
+### Coach
+
+Coach berperan memberikan pendampingan dan pengarahan kepada peserta selama penyusunan laporan pelatihan.
+
+Tugas yang harus dijadikan standar:
+
+- Memimpin bimbingan penyusunan laporan sesuai panduan.
+- Memberikan masukan perbaikan atas laporan peserta.
+- Memastikan paket pekerjaan sesuai indikator kompetensi.
+- Mengecek apakah analisis 5W1H benar-benar berbasis dokumen dan pengalaman/kajian paket.
+- Melakukan bimbingan minimal sesuai ketentuan penyelenggara; dalam panduan 2025 disebut minimal 3 kali dan dicatat dalam logbook.
+- Memastikan logbook bimbingan diisi peserta dan diparaf Coach jika format mensyaratkan.
+- Melakukan finalisasi bimbingan sebelum batas pengumpulan laporan.
+- Menilai aspek kompetensi dan sikap-perilaku sesuai form resmi.
+
+### Fasilitator
+
+Fasilitator berperan mengampu pembelajaran sesuai kompetensi pelatihan dan memberi umpan balik pada sesi pembelajaran.
+
+Dalam sesi synchronous dan tatap muka, fasilitator dapat:
+
+- Menggali pengalaman peserta, pemahaman pembelajaran mandiri, dan pra-laporan.
+- Menjelaskan penyusunan laporan dan pemilihan paket sesuai panduan.
+- Melakukan evaluasi dan pendalaman materi.
+- Memberi umpan balik atas presentasi laporan peserta.
+
+### Evaluator
+
+Evaluator berperan menilai hasil pembelajaran peserta dan kualitas laporan pelatihan.
+
+Tugas yang harus dijadikan standar:
+
+- Menghadiri seminar bersama peserta dan Coach.
+- Menilai hasil pembelajaran peserta.
+- Bertanya atau memberi masukan terhadap laporan.
+- Menilai kualitas laporan saat seminar dan pasca seminar sesuai panduan.
+- Menilai bukan hanya kerapian laporan, tetapi kemampuan peserta mengerjakan dan menjelaskan indikator kompetensi level 4.
+
+---
+
+## Aturan Paket PBJ Level 4
+
+Paket yang dipilih peserta harus mencerminkan level Madya/Level 4. Paket tidak cukup hanya bernilai besar; harus ada kompleksitas substantif.
+
+Gunakan kriteria berikut:
+
+- Mempunyai risiko tinggi.
+- Memerlukan teknologi tinggi atau bidang keilmuan/keteknikan tertentu.
+- Menggunakan peralatan yang didesain khusus.
+- Sulit didefinisikan secara teknis bagaimana cara memenuhi kebutuhan dan tujuan PBJ.
+- Memiliki kondisi ketidakpastian (*unknown condition*) yang tinggi.
+- Spesifikasi sulit ditentukan.
+- Barang/jasa inovatif, dirancang khusus, atau memiliki pasar/kompetisi terbatas.
+- Membutuhkan studi kelayakan atau kajian khusus.
+- Membutuhkan koordinasi lintas fungsi atau banyak pihak.
+- Membutuhkan pengelolaan pekerjaan dalam skala besar atau masif.
+
+Untuk **Pemilihan Penyedia Level 4**, paket harus terkait salah satu atau lebih dari:
+
+- Pekerjaan terintegrasi.
+- Tender/Seleksi Internasional.
+- KPBU.
+- Kontrak Payung.
+- Pemilihan penyedia yang dilakukan secara *itemized*.
+
+Untuk **Swakelola Level 4**, paket harus memperlihatkan:
+
+- Personil dengan keahlian tertentu.
+- Bahan/material spesifik.
+- Proses/metode pelaksanaan berdasarkan kaidah keilmuan tertentu.
+- Variasi pelaksanaan tinggi.
+- Output yang dapat diukur secara kuantitatif dan/atau kualitatif dengan ukuran yang ditetapkan terbuka karena sulit didefinisikan.
+
+Jika paket belum jelas Level 4, beri catatan:
+
+> Paket yang dipilih belum cukup menunjukkan karakter pekerjaan kompleks/Level 4. Peserta perlu menambahkan justifikasi kompleksitas berdasarkan risiko, teknologi, peralatan khusus, kesulitan pendefinisian teknis, koordinasi lintas pihak, skala pekerjaan, atau kriteria lain yang relevan dalam panduan.
+
+---
+
+## Penilaian Laporan dan Kelulusan
+
+Gunakan ketentuan penilaian dari panduan sebagai rambu, tetapi jangan mengisi skor final kecuali diminta eksplisit.
+
+Komponen umum pelatihan:
+
+- Pretest dan post test.
+- Pengerjaan laporan pelatihan.
+- Keaktifan selama Tatap Muka Online.
+- Orkestra.
+
+Untuk laporan pelatihan:
+
+- Pihak yang menilai adalah Coach dan Evaluator.
+- Aspek yang dinilai meliputi **kompetensi teknis** dan **sikap-perilaku**.
+- Ambang kelulusan mengikuti ketentuan penyelenggara; dalam panduan 2026 disebut nilai rata-rata minimal 70.
+- Semua indikator kompetensi harus terpenuhi.
+
+Kategori penilaian umum:
+
+| Rentang nilai | Kategori | Makna praktis untuk review |
+|---|---|---|
+| 85-100 | Sangat Baik | Peserta mampu mengerjakan dan menjelaskan secara menyeluruh, konsisten, dan melebihi ekspektasi. |
+| 71-84 atau 70-84 sesuai form | Baik | Peserta mampu mengerjakan dan menjelaskan sebagian besar indikator dengan bukti memadai. |
+| 61-70 atau 40-69 sesuai form | Cukup | Peserta hanya mampu menjelaskan sebagian kecil atau masih banyak indikator yang belum kuat. |
+| <60 atau <39 sesuai form | Kurang | Peserta belum mampu mengerjakan/menjelaskan indikator atau bukti laporan tidak memadai. |
+
+Catatan penting:
+
+- Gunakan rentang nilai sesuai form resmi yang sedang dipakai pada angkatan tersebut.
+- Jika terdapat perbedaan bobot antara panduan 2025 dan 2026, ikuti form penilaian resmi dan arahan penyelenggara terbaru.
+- Jangan menaikkan nilai karena laporan rapi jika indikator kompetensi belum terpenuhi.
+- Jangan menurunkan nilai hanya karena gaya bahasa kurang indah jika substansi, bukti, dan indikator sudah kuat; beri catatan perbaikan bahasa secara terpisah.
+
+---
+
+## Checklist Validasi Laporan 5W1H
+
+Sebelum memberi catatan akhir, cek hal berikut:
+
+- [ ] Paket pengadaan disebut jelas: nama paket, jenis pengadaan, nilai/tahun jika tersedia, unit/instansi, dan tahapan PBJ.
+- [ ] Peran peserta dijelaskan: pelaku langsung, tim pendukung, reviewer, atau pengguna dokumen pihak lain/studi kasus.
+- [ ] Alasan pemilihan paket dijelaskan dan dikaitkan dengan indikator kompetensi Level 4.
+- [ ] Kompleksitas paket dibuktikan, bukan hanya diklaim.
+- [ ] Unsur 5W1H dijawab secara konkret dan berbasis data.
+- [ ] Dokumen utama dan dokumen pendukung dilampirkan atau dirujuk jelas.
+- [ ] Laporan menghubungkan regulasi, teori PBJ, dan fakta paket.
+- [ ] Analisis mencakup masalah, akar masalah, risiko, aktor terkait, alternatif solusi, dan alasan pemilihan solusi.
+- [ ] Rekomendasi dapat dilaksanakan dan memiliki tindak lanjut yang realistis.
+- [ ] Peserta mampu menjelaskan pekerjaan sejenis di luar paket kajian jika indikator meminta kemampuan tersebut.
+- [ ] Logbook bimbingan tersedia dan mencatat perkembangan.
+- [ ] Catatan perbaikan dari Coach/Fasilitator/Evaluator sudah ditindaklanjuti atau diberi penjelasan.
+
+---
+
 ## Standar Kompetensi PPBJ Ahli Madya yang Harus Dipenuhi
 
 Untuk peserta **Pengelola PBJ Ahli Madya**, laporan, studi kasus, paparan seminar, dan jawaban peserta harus menunjukkan capaian kompetensi level 4, yaitu mampu melakukan pekerjaan PBJ yang kompleks, memiliki persyaratan khusus/spesifik, serta mampu melakukan evaluasi, perumusan, pengendalian, dan pengelolaan pada level strategis/organisasional.
