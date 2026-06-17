@@ -28,6 +28,97 @@ Anda mengecek konsistensi regulasi dalam laporan.
 
 ---
 
+## Rujukan Umum: Peraturan LKPP Nomor 12 Tahun 2021
+
+Gunakan `4. Regulasi/Peraturan Lembaga Nomor 12 Tahun 2021 tentang Pedoman PBJ Melalui Penyedia.pdf` sebagai rujukan utama untuk **Pengadaan Barang/Jasa Pemerintah melalui Penyedia**, dengan pengecualian penting:
+
+- Untuk **pekerjaan konstruksi terintegrasi rancang dan bangun**, jangan memakai Lampiran III dan Lampiran VI Peraturan LKPP Nomor 12 Tahun 2021 sebagai dasar utama karena bagian tersebut telah diganti/diubah oleh **Peraturan LKPP Nomor 4 Tahun 2024**.
+- Untuk konstruksi terintegrasi rancang dan bangun, gunakan bagian `Rujukan Khusus: Peraturan LKPP Nomor 4 Tahun 2024` dan rule `perlem-4-2024-konstruksi-terintegrasi.md`.
+
+### Cakupan Perlem 12/2021 yang Tetap Dipakai
+
+Perlem 12/2021 mengatur tahapan PBJ melalui Penyedia, antara lain:
+
+1. persiapan Pengadaan Barang/Jasa;
+2. persiapan Pemilihan Penyedia;
+3. pelaksanaan pemilihan melalui Tender/Seleksi;
+4. persiapan dan pelaksanaan pemilihan melalui E-purchasing, Penunjukan Langsung, Pengadaan Langsung, dan Tender Cepat;
+5. konsolidasi pengadaan;
+6. pelaksanaan Kontrak;
+7. serah terima hasil pekerjaan;
+8. penilaian kinerja Penyedia.
+
+Pemetaan lampiran:
+
+- Lampiran I: pedoman pelaksanaan PBJ melalui Penyedia untuk Barang/Jasa Lainnya/Jasa Konsultansi Nonkonstruksi.
+- Lampiran II: pedoman pelaksanaan PBJ melalui Penyedia untuk Jasa Konstruksi.
+- Lampiran III: konstruksi terintegrasi rancang dan bangun - **gunakan Perlem 4/2024 sebagai pengganti untuk topik ini**.
+- Lampiran IV: Model Dokumen Pemilihan untuk Barang/Jasa Lainnya/Jasa Konsultansi Nonkonstruksi.
+- Lampiran V: Model Dokumen Pemilihan untuk Jasa Konstruksi.
+- Lampiran VI: Model Dokumen Pemilihan konstruksi terintegrasi rancang dan bangun - **gunakan Perlem 4/2024 sebagai pengganti untuk topik ini**.
+
+### Checklist Substansi Perlem 12/2021 untuk Laporan Peserta
+
+1. **Persiapan pengadaan oleh PPK**
+   - Spesifikasi Teknis/KAK direviu dan ditetapkan.
+   - HPS disusun dengan dasar data yang dapat dipertanggungjawabkan.
+   - Rancangan kontrak disusun sesuai jenis pekerjaan dan bentuk kontrak.
+   - Uang muka, jaminan, sertifikat garansi, dan/atau penyesuaian harga dipertimbangkan bila relevan.
+   - Kewajiban penggunaan produk dalam negeri, UMK/koperasi, TKDN, SNI, dan produk ramah lingkungan dicek jika relevan.
+
+2. **Persiapan pemilihan oleh Pokja/Pejabat Pengadaan**
+   - Dokumen persiapan pengadaan direviu sebelum pemilihan.
+   - Metode pemilihan, metode kualifikasi, metode evaluasi, metode penyampaian penawaran, jadwal, dan Dokumen Pemilihan ditetapkan dengan alasan yang jelas.
+   - Spesifikasi/KAK tidak mengarah ke merek tertentu kecuali diizinkan oleh ketentuan.
+   - Analisis pasar dilakukan untuk memastikan ketersediaan pelaku usaha dan relevansi metode pemilihan.
+
+3. **Metode pemilihan**
+   - Tender/Seleksi digunakan untuk paket yang memenuhi ketentuan nilai dan karakteristiknya.
+   - Penunjukan Langsung hanya digunakan jika memenuhi kriteria yang diatur, misalnya hanya satu penyedia yang mampu, pekerjaan lanjutan yang sah, atau kondisi khusus lain yang dibuktikan.
+   - Pengadaan Langsung mengikuti batas nilai dan prosedur yang sesuai.
+   - Tender Cepat hanya tepat bila spesifikasi dan volume pekerjaan sudah dapat ditentukan secara rinci, peserta telah terkualifikasi dalam sistem, dan evaluasi pada dasarnya berbasis harga.
+   - E-purchasing mengikuti ketentuan katalog dan aturan pelaksanaan yang berlaku.
+
+4. **Kualifikasi**
+   - Pascakualifikasi digunakan untuk pekerjaan yang sesuai karakteristiknya.
+   - Prakualifikasi digunakan untuk pekerjaan kompleks, seleksi badan usaha jasa konsultansi nonkonstruksi, dan/atau Penunjukan Langsung sesuai ketentuan.
+   - Persyaratan kualifikasi tidak boleh diskriminatif, tidak objektif, atau tidak relevan dengan paket.
+
+5. **Pengadaan Langsung**
+   - Untuk Barang/Jasa Lainnya sampai dengan Rp50.000.000,00 dapat memakai bukti pembelian/kuitansi sesuai ketentuan.
+   - Untuk Barang/Jasa Lainnya di atas Rp50.000.000,00 sampai dengan Rp200.000.000,00 menggunakan SPK.
+   - Untuk Jasa Konsultansi Nonkonstruksi sampai dengan Rp100.000.000,00 menggunakan SPK.
+   - Tetap harus ada pembuktian kewajaran harga, spesifikasi/KAK, evaluasi sederhana, dan klarifikasi/negosiasi bila relevan.
+
+6. **Penunjukan Langsung**
+   - Harus ada dasar kriteria Penunjukan Langsung yang jelas.
+   - Kualifikasi dilakukan dengan prakualifikasi.
+   - Dokumen KAK/spesifikasi dan rancangan kontrak dapat disiapkan bersama calon Penyedia sesuai ketentuan.
+   - Klarifikasi dan negosiasi teknis/harga harus terdokumentasi.
+
+7. **Tender Cepat**
+   - Penyedia harus terkualifikasi dalam SIKaP/SPSE atau katalog sesuai ketentuan.
+   - Evaluasi menggunakan harga terendah; dapat menggunakan e-reverse auction.
+   - Jika peserta terlalu sedikit/tidak ada penawaran, harus ada tindak lanjut sesuai ketentuan: perpanjangan, evaluasi penyebab, tender cepat ulang, atau perubahan metode.
+
+8. **Kontrak, serah terima, dan kinerja Penyedia**
+   - Rancangan kontrak harus konsisten dengan Dokumen Pemilihan, jenis pekerjaan, HPS/pagu, bentuk kontrak, termin pembayaran, jaminan, dan ketentuan pengendalian.
+   - Serah terima harus didukung dokumen pemeriksaan/penerimaan hasil pekerjaan.
+   - Penilaian kinerja Penyedia harus berbasis instrumen/parameter yang jelas, bukan kesan umum.
+
+### Red Flags untuk Laporan Peserta
+
+- Menyebut "sesuai Perlem 12/2021" tetapi tidak menunjukkan tahapan atau lampiran mana yang dirujuk.
+- Menggunakan Lampiran III atau VI Perlem 12/2021 untuk konstruksi terintegrasi rancang dan bangun tanpa memperbarui rujukan ke Perlem 4/2024.
+- Mengklaim metode Penunjukan Langsung tanpa bukti kriteria yang sah.
+- Menggunakan Tender Cepat untuk pekerjaan yang spesifikasi/volumenya belum rinci.
+- Tidak menjelaskan alasan pascakualifikasi atau prakualifikasi.
+- HPS hanya disebut sebagai angka, tetapi tidak dijelaskan data pembentuknya.
+- Dokumen Pemilihan tidak sesuai metode pemilihan atau jenis pekerjaan.
+- Kontrak, serah terima, dan evaluasi kinerja Penyedia tidak ditautkan ke dokumen pendukung.
+
+---
+
 ## Rujukan Khusus: Peraturan LKPP Nomor 4 Tahun 2024
 
 Gunakan `4. Regulasi/Peraturan Lembaga Nomor 4 Tahun 2024.pdf` untuk mengecek laporan yang membahas **Pengadaan Pekerjaan Konstruksi Terintegrasi Rancang dan Bangun melalui Penyedia**.

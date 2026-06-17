@@ -137,9 +137,11 @@ Gunakan `coach-ppbj-orchestrator` untuk pekerjaan besar seperti:
 | Rule | Fungsi |
 |---|---|
 | `coach-ppbj-review-protocol.md` | Protokol umum review laporan PPBJ Ahli Madya. |
+| `perlem-12-2021-pbj-penyedia.md` | Checklist regulasi umum Pengadaan Barang/Jasa melalui Penyedia berdasarkan Peraturan LKPP Nomor 12 Tahun 2021, dengan pengecualian Lampiran III dan VI untuk konstruksi terintegrasi rancang dan bangun. |
 | `perlem-4-2024-konstruksi-terintegrasi.md` | Checklist regulasi untuk pekerjaan konstruksi terintegrasi rancang dan bangun berdasarkan Peraturan LKPP Nomor 4 Tahun 2024. |
 
 Jika laporan peserta membahas **pekerjaan konstruksi terintegrasi rancang dan bangun**, gunakan `ppbj-regulation-reviewer` bersama rule `perlem-4-2024-konstruksi-terintegrasi.md`.
+Untuk PBJ melalui Penyedia selain konstruksi terintegrasi rancang dan bangun, gunakan `ppbj-regulation-reviewer` bersama rule `perlem-12-2021-pbj-penyedia.md`.
 
 ---
 
