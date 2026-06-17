@@ -181,6 +181,164 @@ Jika laporan peserta tidak menunjukkan hubungan yang jelas dengan salah satu kom
 
 ---
 
+## Matriks Kriteria Penilaian, Isi Kajian, dan Dokumen Pendukung
+
+Gunakan matriks ini saat mengecek apakah laporan/makalah peserta benar-benar memenuhi indikator kompetensi. Jangan hanya menilai dari judul laporan. Cocokkan isi laporan dengan **key behaviour**, isi kajian, dan dokumen pendukung yang seharusnya ada.
+
+### A. Perencanaan Pengadaan Barang/Jasa Pemerintah
+
+#### A1. Perumusan Strategi Pengadaan
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan perumusan Strategi Pengadaan yang sesuai tujuan organisasi dan/atau tujuan Pengadaan Barang/Jasa Pemerintah. |
+| Key behaviour | Menyusun dokumen perumusan Strategi Pengadaan; menjelaskan gambaran organisasi dan strategi pengadaan yang dikaji; menjelaskan para pihak, dokumen/sumber data, dan langkah perumusan strategi; menjelaskan latar belakang/faktor pendorong penentuan strategi. |
+| Isi kajian/makalah | Gambaran organisasi dan tujuan pengadaan; sumber daya yang dibutuhkan dan dimiliki; metode/pendekatan paling efektif; para pihak yang terlibat; dokumen yang disiapkan; langkah perumusan strategi; faktor pendorong penetapan strategi; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen perumusan strategi pengadaan; dokumen rencana strategis; dokumen rencana kerja; Rencana Umum Pengadaan (RUP). |
+
+#### A2. Perumusan Organisasi Pengadaan
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan Perumusan Organisasi Pengadaan Barang/Jasa Pemerintah. |
+| Key behaviour | Menyusun dokumen perumusan organisasi pengadaan; menjelaskan struktur organisasi, uraian tugas dan fungsi, proses pengadaan, analisis jabatan, analisis beban kerja; menjelaskan para pihak dan langkah perumusan organisasi; menjelaskan analisis peningkatan kapabilitas organisasi pengadaan (UKPBJ); menjelaskan faktor pendorong penetapan organisasi. |
+| Isi kajian/makalah | Struktur organisasi pengadaan pada instansi; uraian tugas dan fungsi; proses pengadaan; analisis jabatan; analisis beban kerja; langkah perumusan organisasi; analisis peningkatan kapabilitas UKPBJ; faktor pendorong; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen rumusan organisasi PBJ; struktur organisasi dan tata kerja instansi; dokumen rencana strategis; model kematangan organisasi pengadaan (UKPBJ). |
+
+#### A3. Penyusunan Spesifikasi Teknis/KAK
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu menyusun Spesifikasi Teknis dan KAK berbasis masukan (*input*), proses, dan keluaran (*output*) sesuai analisis proses produksi/pelaksanaan pekerjaan untuk pekerjaan kompleks dan/atau membutuhkan kompetensi teknis spesifik. |
+| Key behaviour | Menyusun dokumen Spesifikasi Teknis/KAK; menjelaskan para pihak, dokumen, sumber data, dan langkah penyusunan; menjelaskan latar belakang penyusunan berdasarkan analisis proses produksi/pelaksanaan dan sumber data; menjelaskan perbedaan Spesifikasi Teknis Barang/Pekerjaan Konstruksi/Jasa lainnya dengan KAK Jasa Konsultansi. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen yang disiapkan; langkah penyusunan Spesifikasi Teknis/KAK; latar belakang berdasarkan analisis proses produksi/pelaksanaan; sumber data; perbedaan Spesifikasi Teknis dan KAK; anotasi/catatan perbaikan atas ketidaklengkapan isi jika ada; khusus KPBU dapat berupa kajian Dokumen Persiapan Pengadaan. |
+| Dokumen pendukung | Spesifikasi Teknis/KAK; KAK kegiatan; standar instansi/asosiasi industri; jurnal/informasi penelitian/pengujian/kajian ahli; informasi komunitas profesional/peneliti; rencana strategis/rencana kerja. |
+
+#### A4. Penyusunan Perkiraan Harga
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu menyusun Perkiraan Harga sesuai analisis proses produksi/pelaksanaan untuk pekerjaan kompleks dan/atau membutuhkan kompetensi teknis spesifik. |
+| Key behaviour | Menjelaskan para pihak yang terlibat; dokumen/sumber data yang digunakan; langkah menyusun perkiraan harga; menjelaskan analisis pasar; menjelaskan analisis perhitungan pembentuk harga satuan; menjelaskan kesesuaian perkiraan harga dengan spesifikasi; menjelaskan penyusunan perkiraan harga untuk jenis pengadaan selain yang menjadi kajian/makalah. |
+| Isi kajian/makalah | Analisis pasar; analisis perhitungan pembentuk harga satuan; kesesuaian perkiraan harga dengan spesifikasi; penyusunan perkiraan harga untuk jenis pengadaan selain kajian/makalah; anotasi/catatan perbaikan atas ketidaklengkapan isi perkiraan harga jika ada. |
+| Dokumen pendukung | Dokumen perkiraan harga; kertas kerja perhitungan perkiraan harga; Spesifikasi Teknis/KAK; dokumen anggaran (DIPA/DPA); data/informasi yang digunakan untuk menyusun perkiraan harga sesuai ketentuan. |
+
+### B. Pemilihan Penyedia Barang/Jasa Pemerintah
+
+#### B1. Penyusunan dan Penjelasan Dokumen Pemilihan
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan penyusunan dan penjelasan Dokumen Pemilihan seperti pada pengadaan pekerjaan terintegrasi, Tender/Seleksi Internasional, dan/atau pengadaan Badan Usaha Pelaksana KPBU. |
+| Key behaviour | Menyusun Dokumen Pemilihan dan hasil Pemberian Penjelasan (*aanwijzing*); menjelaskan para pihak, dokumen/sumber data, dan langkah penyusunan; menjelaskan isi Dokumen Pemilihan; menjelaskan proses pemberian penjelasan; menjelaskan penyusunan Dokumen Pemilihan dan pemberian penjelasan untuk jenis pengadaan selain kajian/makalah. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen yang digunakan; langkah penyusunan Dokumen Pemilihan dan pemberian penjelasan; isi Dokumen Pemilihan; proses pemberian penjelasan; penyusunan untuk jenis pengadaan lain; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen Pemilihan; *summary report* pemberian penjelasan; Dokumen Persiapan Pengadaan; Berita Acara Reviu; dokumen pendukung persiapan pengadaan. |
+
+#### B2. Evaluasi Penawaran
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan Evaluasi Penawaran seperti pada pengadaan pekerjaan terintegrasi, Tender/Seleksi Internasional, dan/atau pengadaan Badan Usaha Pelaksana KPBU. |
+| Key behaviour | Menyusun dokumen evaluasi penawaran; menjelaskan para pihak, dokumen yang digunakan, dan langkah evaluasi; menjelaskan metode evaluasi penawaran dalam portofolio dan kesesuaian dokumen penawaran dengan Dokumen Pemilihan; menjelaskan metode evaluasi penawaran untuk jenis pengadaan selain kajian/makalah. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen yang digunakan; langkah evaluasi penawaran; metode evaluasi dan alasannya; kesesuaian dokumen penawaran dengan Dokumen Pemilihan; evaluasi untuk jenis pengadaan lain; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen evaluasi penawaran; *summary report* hasil evaluasi penawaran; dokumen penawaran peserta pemilihan; Dokumen Pemilihan; kertas kerja evaluasi penawaran. |
+
+#### B3. Penilaian Kualifikasi
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan Penilaian Kualifikasi seperti pada pengadaan pekerjaan terintegrasi, Tender/Seleksi Internasional, dan/atau pengadaan Badan Usaha Pelaksana KPBU. |
+| Key behaviour | Menyusun dokumen penilaian kualifikasi; menjelaskan para pihak, dokumen/sumber data, dan langkah penilaian; menjelaskan metode kualifikasi dalam portofolio beserta alasannya; menjelaskan isi Dokumen Kualifikasi; menjelaskan kualifikasi untuk jenis pengadaan selain kajian/makalah. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen yang digunakan; langkah penilaian kualifikasi; metode kualifikasi dan alasannya; isi Dokumen Kualifikasi; kualifikasi untuk jenis pengadaan lain; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen hasil penilaian kualifikasi; *summary report* penilaian kualifikasi; kertas kerja evaluasi kualifikasi; Dokumen Kualifikasi peserta pemilihan; Dokumen Pemilihan. |
+
+### C. Pengelolaan Kontrak Pengadaan Barang/Jasa Pemerintah
+
+#### C1. Perumusan Kontrak
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan Perumusan Kontrak PBJ Pemerintah dalam bentuk Surat Perjanjian untuk Kontrak Pekerjaan Terintegrasi, Kontrak Payung, Kontrak PBJ Internasional, dan kontrak yang pemilihan penyedianya dilakukan *itemized*. |
+| Key behaviour | Menyusun dokumen perumusan kontrak; menjelaskan para pihak, dokumen/sumber data, dan langkah penyusunan; menjelaskan isi dan latar belakang Surat Perjanjian; menjelaskan perumusan kontrak untuk jenis pengadaan selain kajian/makalah. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen yang digunakan; langkah menyusun rumusan kontrak sampai kontrak ditandatangani; isi dan latar belakang Surat Perjanjian; perumusan kontrak untuk jenis pengadaan lain; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen perumusan kontrak; rancangan kontrak; dokumen kontrak; Dokumen Pemilihan; keputusan penandatanganan kontrak; berita acara hasil negosiasi; dokumen jaminan pelaksanaan. |
+
+#### C2. Pengendalian Kontrak
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan Pengendalian Pelaksanaan Kontrak PBJ terhadap masukan (*input*), proses produksi/pelaksanaan, dan keluaran (*output*) hasil pekerjaan berupa Barang/Jasa yang kompleks. |
+| Key behaviour | Menyusun dokumen pengendalian pelaksanaan kontrak; menjelaskan para pihak, dokumen/sumber data, dan langkah pengendalian; menjelaskan pengendalian kontrak terhadap *input*, proses, *output*; menjelaskan metode/instrumen pengendalian dan alasan pemilihannya; menjelaskan instrumen pengendalian untuk seluruh jenis pengadaan; menjelaskan pengendalian kontrak untuk jenis pengadaan selain kajian/makalah. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen yang digunakan; langkah pengendalian kontrak; aspek yang dikendalikan; metode/instrumen pengendalian yang dipilih dan alasannya; instrumen pengendalian dan penggunaannya untuk seluruh jenis pengadaan; pengendalian kontrak untuk jenis pengadaan lain; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen pengendalian pelaksanaan kontrak; dokumen rencana/target pelaksanaan pekerjaan; dokumen kontrak; laporan kemajuan/output pelaksanaan pekerjaan. |
+
+#### C3. Pembentukan Tim Pengelola Kontrak
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan pekerjaan Pembentukan Tim Pengelola Kontrak Pengadaan Barang/Jasa Pemerintah. |
+| Key behaviour | Menyusun dokumen pembentukan Tim Pengelola Kontrak; menjelaskan para pihak, dokumen/sumber data, dan langkah pembentukan; menjelaskan kesesuaian tugas, fungsi, kualifikasi, dan jumlah SDM Tim Pengelola Kontrak dengan ruang lingkup paket pekerjaan. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen/sumber data; langkah pembentukan Tim Pengelola Kontrak; kesesuaian tugas, fungsi, kualifikasi, dan jumlah SDM dengan ruang lingkup paket pekerjaan. |
+| Dokumen pendukung | Dokumen pembentukan Tim Pengelola Kontrak PBJP; KAK kegiatan; Dokumen Kontrak. |
+
+#### C4. Serah Terima Hasil Pengadaan
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan Serah Terima Hasil PBJ berupa Barang/Jasa yang kompleks setelah proses penjaminan mutu (*quality assurance*). |
+| Key behaviour | Menyusun dokumen serah terima hasil PBJ; menjelaskan para pihak, dokumen/sumber data, dan langkah serah terima; menjelaskan jenis pemeriksaan dalam serah terima termasuk proses *quality assurance*; menjelaskan serah terima hasil untuk jenis pengadaan selain kajian/makalah. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen/sumber data; langkah serah terima; jenis pemeriksaan; proses penjaminan mutu; serah terima untuk jenis pengadaan lain; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Berita Acara Serah Terima Hasil PBJP; surat permintaan penyedia kepada pejabat penandatangan kontrak; dokumen kontrak; laporan kemajuan/output pelaksanaan pekerjaan; dokumen pemeriksaan pekerjaan. |
+
+#### C5. Instrumen Evaluasi Kinerja Penyedia
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu menyusun instrumen Evaluasi Kinerja Penyedia PBJ Pemerintah. |
+| Key behaviour | Menyusun dokumen instrumen Evaluasi Kinerja Penyedia; menjelaskan para pihak, dokumen/sumber data, dan langkah penyusunan; menjelaskan kesesuaian antara instrumen evaluasi kinerja penyedia dengan paket pekerjaan. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen/sumber data; langkah penyusunan instrumen; analisis kesesuaian instrumen dengan paket pekerjaan; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen penyusunan instrumen evaluasi kinerja penyedia; KAK kegiatan; Dokumen Kontrak; dokumen pemeriksaan hasil pekerjaan. |
+
+### D. Pengelolaan PBJ secara Swakelola
+
+#### D1. Evaluasi Efektivitas Penggunaan Sumber Daya
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan evaluasi efektivitas terhadap penggunaan sumber daya pada PBJ Pemerintah secara Swakelola. |
+| Key behaviour | Menyusun dokumen evaluasi efektivitas penggunaan sumber daya; menjelaskan para pihak, dokumen/sumber data, dan langkah evaluasi; menjelaskan hasil evaluasi termasuk kertas kerja dan aturan relevan. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen/sumber data; langkah evaluasi efektivitas penggunaan sumber daya; hasil evaluasi efektivitas termasuk kertas kerja dan aturan relevan; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen evaluasi efektivitas penggunaan sumber daya; Spesifikasi Teknis/KAK; dokumen persiapan seperti penetapan sasaran swakelola, rencana kegiatan, jadwal kegiatan, RAB; laporan pelaksanaan pekerjaan swakelola. |
+
+#### D2. Evaluasi Efektivitas terhadap Sasaran/Tujuan
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan evaluasi efektivitas terhadap pencapaian sasaran/tujuan PBJ Pemerintah secara Swakelola. |
+| Key behaviour | Menyusun dokumen evaluasi pencapaian sasaran/tujuan; menjelaskan para pihak, dokumen/sumber data, dan langkah evaluasi; menjelaskan hasil evaluasi termasuk kertas kerja. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen/sumber data; langkah evaluasi pencapaian sasaran/tujuan; hasil evaluasi termasuk kertas kerja; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen evaluasi efektivitas pencapaian sasaran/tujuan; Spesifikasi Teknis/KAK; dokumen persiapan seperti penetapan sasaran swakelola, rencana kegiatan, jadwal kegiatan; laporan pelaksanaan pekerjaan swakelola. |
+
+#### D3. Evaluasi Kinerja Pelaksana Swakelola
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan evaluasi kinerja terhadap instansi pemerintah/organisasi masyarakat/kelompok masyarakat pelaksana swakelola. |
+| Key behaviour | Menyusun dokumen evaluasi kinerja pelaksana swakelola; menjelaskan para pihak, dokumen/sumber data, dan langkah evaluasi; menjelaskan hasil evaluasi kinerja termasuk kertas kerja. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen/sumber data; langkah evaluasi kinerja pelaksana; hasil evaluasi kinerja pelaksana swakelola termasuk kertas kerja; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen evaluasi kinerja pelaksana swakelola; Spesifikasi Teknis/KAK; dokumen persiapan seperti penetapan sasaran swakelola, rencana kegiatan, jadwal kegiatan, RAB; laporan pelaksanaan pekerjaan swakelola. |
+
+#### D4. Pengelolaan Pengadaan secara Swakelola
+
+| Komponen | Kriteria |
+|---|---|
+| Indikator kompetensi | Mampu melakukan pengelolaan PBJ secara Swakelola untuk pekerjaan dengan *input* personil berkeahlian tertentu dan bahan/material spesifik, proses/metode berdasarkan kaidah keilmuan, variasi pelaksanaan tinggi, dan/atau *output* yang dapat diukur kuantitatif/kualitatif secara terbuka karena sulit didefinisikan. |
+| Key behaviour | Menyusun dokumen pengelolaan PBJ secara Swakelola; menjelaskan para pihak, dokumen/sumber data, dan langkah pengelolaan dari perencanaan, persiapan, pelaksanaan, sampai pengawasan; menjelaskan *input*, proses, dan *output* pada setiap tahap. |
+| Isi kajian/makalah | Para pihak yang terlibat; dokumen/sumber data; langkah pengelolaan PBJ secara Swakelola pada perencanaan, persiapan, pelaksanaan, pengawasan; *input*, proses, *output* setiap tahap; anotasi/catatan perbaikan jika ada. |
+| Dokumen pendukung | Dokumen anggaran (DIPA/DPA); Spesifikasi Teknis/KAK; dokumen persiapan seperti penetapan sasaran swakelola, SK penyelenggara swakelola, rencana kegiatan, jadwal kegiatan, RAB; dokumen kerja sama/MOU khusus Tipe II; rancangan kontrak swakelola; laporan pelaksanaan pekerjaan swakelola. |
+
+---
+
 ## Standar Review Laporan Peserta
 
 Saat mereview laporan atau pra-laporan peserta, gunakan urutan berikut.
