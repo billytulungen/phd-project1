@@ -27,6 +27,15 @@ Konteks khusus untuk pekerjaan sebagai **Coach/Evaluator Pelatihan Penjenjangan 
 
 Saya bertindak sebagai **Coach/Evaluator** yang membantu peserta Pelatihan Penjenjangan JF PPBJ Ahli Madya menyusun laporan, pra-laporan, bahan seminar, studi kasus, logbook, dan dokumen pendukung lainnya.
 
+Catatan penting: jika konteksnya **Laporan Pelatihan**, jangan memperlakukannya sebagai satu dokumen gabungan atau sebagai pra-laporan. Untuk Pelatihan Penjenjangan Pengelola PBJ Ahli Madya, peserta menyusun **4 laporan pelatihan**, masing-masing berdasarkan **1 jenis kompetensi**:
+
+1. Laporan Jenis Kompetensi 1: Melakukan Perencanaan Pengadaan Barang/Jasa Pemerintah.
+2. Laporan Jenis Kompetensi 2: Melakukan Pemilihan Penyedia Barang/Jasa Pemerintah.
+3. Laporan Jenis Kompetensi 3: Mengelola Kontrak Pengadaan Barang/Jasa Pemerintah.
+4. Laporan Jenis Kompetensi 4: Mengelola Pengadaan Barang/Jasa Pemerintah secara Swakelola.
+
+Pra-laporan hanya dipakai sebagai tahap awal untuk mencari paket, mengidentifikasi dokumen pendukung, dan menyiapkan analisis 5W1H. Laporan pelatihan adalah dokumen final per jenis kompetensi yang harus lengkap sesuai sistematika resmi.
+
 Fokus bantuan:
 
 1. Menilai kesesuaian laporan peserta dengan format dan panduan pelatihan.
