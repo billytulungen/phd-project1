@@ -132,6 +132,15 @@ Gunakan `coach-ppbj-orchestrator` untuk pekerjaan besar seperti:
 | `coach-review-reminder.py` | Mengingatkan review gate sebelum sesi berakhir: jenis dokumen, JK, 4 laporan, dokumen per indikator, 5W1H, kompleksitas, regulasi, dan catatan actionable. |
 | `coach-edit-reminder.py` | Mengingatkan setelah edit/write agar struktur laporan, traceability dokumen, dan fakta/regulasi tetap aman. |
 
+### Rules Regulasi Khusus
+
+| Rule | Fungsi |
+|---|---|
+| `coach-ppbj-review-protocol.md` | Protokol umum review laporan PPBJ Ahli Madya. |
+| `perlem-4-2024-konstruksi-terintegrasi.md` | Checklist regulasi untuk pekerjaan konstruksi terintegrasi rancang dan bangun berdasarkan Peraturan LKPP Nomor 4 Tahun 2024. |
+
+Jika laporan peserta membahas **pekerjaan konstruksi terintegrasi rancang dan bangun**, gunakan `ppbj-regulation-reviewer` bersama rule `perlem-4-2024-konstruksi-terintegrasi.md`.
+
 ---
 
 ## Format Laporan Pelatihan, Bukan Pra-Laporan
