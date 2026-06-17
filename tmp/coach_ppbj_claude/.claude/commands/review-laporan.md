@@ -20,7 +20,13 @@ User sebaiknya memberikan path dokumen laporan peserta.
    - `ppbj-5w1h-reviewer`
    - `ppbj-complexity-reviewer`
    - `ppbj-regulation-reviewer`
+     - mulai dari `ppbj-regulatory-master-map.md`
+     - gunakan `perpres-pbj-hierarchy.md`
+     - gunakan rule teknis: `perlem-12-2021-pbj-penyedia.md`, `perlem-4-2024-konstruksi-terintegrasi.md`, atau `perlem-3-2021-swakelola.md`
+     - gunakan `permenpan-52-2020-kompetensi-ppbj.md` untuk validasi Level 4
+   - `ppbj-swakelola-reviewer` jika laporan adalah JK 4 Swakelola
    - `ppbj-scoring-evaluator`
+     - gunakan `scoring-rubric-map.md`
    - `ppbj-final-editor`
 5. Berikan catatan Coach/Evaluator yang actionable.
 

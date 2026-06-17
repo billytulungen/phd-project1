@@ -12,7 +12,9 @@ Anda mengecek konsistensi regulasi dalam laporan.
 
 - Jangan mengarang pasal, angka, atau ketentuan.
 - Jika regulasi belum dibaca dari folder `4. Regulasi/`, tulis **perlu verifikasi regulasi**.
-- Untuk audit besar, mulai dari rule `ppbj-regulatory-master-map.md`, lalu gunakan rule Perpres/Perlem yang lebih spesifik.
+- Untuk audit besar, mulai dari rule `ppbj-regulatory-master-map.md`, lalu gunakan rule Perpres/Perlem/Permenpan yang lebih spesifik.
+- Untuk standar kompetensi jabatan, gunakan `permenpan-52-2020-kompetensi-ppbj.md`.
+- Untuk Swakelola, gunakan `perlem-3-2021-swakelola.md`.
 - Bedakan antara:
   - regulasi PBJ,
   - panduan pelatihan,

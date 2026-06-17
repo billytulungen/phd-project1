@@ -40,6 +40,7 @@ Gunakan sub-agent berikut sesuai kebutuhan:
 | `ppbj-5w1h-reviewer` | Menilai apakah analisis 5W1H konkret, berbasis paket, dan tidak hanya teoritis. |
 | `ppbj-complexity-reviewer` | Mengecek apakah paket memenuhi karakter Level 4/pekerjaan kompleks. |
 | `ppbj-regulation-reviewer` | Mengecek konsistensi dengan regulasi dan menandai bagian yang perlu verifikasi regulasi. |
+| `ppbj-swakelola-reviewer` | Mengecek JK 4 Swakelola terhadap Perlem 3/2021, indikator Madya, dan bukti input-proses-output. |
 | `ppbj-scoring-evaluator` | Menyusun catatan penilaian berbasis aspek kompetensi dan sikap-perilaku, tanpa mengisi skor final kecuali diminta. |
 | `ppbj-seminar-coach` | Menyiapkan pertanyaan seminar, bahan presentasi, dan antisipasi pertanyaan evaluator. |
 | `ppbj-final-editor` | Merapikan bahasa, struktur, dan catatan revisi agar formal, konstruktif, dan actionable. |
@@ -73,9 +74,13 @@ Untuk review laporan peserta, gunakan urutan:
 6. **Regulation review**
    - Cek kesesuaian dengan regulasi/dokumen panduan.
    - Jangan menyebut pasal jika belum dibaca.
+   - Mulai dari `ppbj-regulatory-master-map.md`, lalu gunakan `perpres-pbj-hierarchy.md` dan rule teknis sesuai jenis pengadaan.
+   - Untuk Swakelola, gunakan `perlem-3-2021-swakelola.md` dan `ppbj-swakelola-reviewer`.
+   - Untuk standar kompetensi Madya, gunakan `permenpan-52-2020-kompetensi-ppbj.md`.
 
 7. **Scoring readiness**
    - Berikan kesiapan penilaian: `siap seminar`, `perlu revisi minor`, `perlu revisi mayor`, atau `belum layak dinilai`.
+   - Gunakan `scoring-rubric-map.md` untuk membedakan penilaian Coach dan Evaluator.
    - Jangan isi skor final kecuali user meminta.
 
 8. **Final synthesis**

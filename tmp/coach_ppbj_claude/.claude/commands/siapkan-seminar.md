@@ -3,6 +3,7 @@
 Siapkan bahan seminar laporan peserta PPBJ Ahli Madya.
 
 Gunakan `ppbj-seminar-coach`.
+Gunakan juga `scoring-rubric-map.md` agar pertanyaan seminar terkait langsung dengan indikator pada form penilaian.
 
 ## Output
 

@@ -12,6 +12,9 @@ Jika baru mengedit laporan/catatan:
 - Pertahankan struktur per jenis kompetensi.
 - Pastikan dokumen utama dan pendukung tetap traceable per indikator.
 - Jangan menambah fakta/regulasi/skor tanpa dasar dokumen.
+- Untuk Swakelola, cek Perlem 3/2021.
+- Untuk kompetensi Madya, cek Permenpan 52/2020.
+- Untuk penilaian, bedakan Coach dan Evaluator sesuai form resmi.
 """
 
 def main():

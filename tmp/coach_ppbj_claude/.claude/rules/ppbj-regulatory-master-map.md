@@ -11,6 +11,9 @@ Gunakan rule ini sebagai peta regulasi menyeluruh saat mereview laporan Pelatiha
 | `Peraturan Presiden Nomor 46 Tahun 2025.pdf` | Perubahan terbaru atas Perpres 16/2018 sebagaimana telah diubah Perpres 12/2021 | Dipakai sebagai rujukan Perpres terbaru, kecuali ketentuan transisi menyatakan lain. |
 | `Peraturan Lembaga Nomor 12 Tahun 2021 tentang Pedoman PBJ Melalui Penyedia.pdf` | Pedoman teknis PBJ melalui Penyedia dan Model Dokumen Pemilihan | Tetap dipakai untuk Penyedia umum; Lampiran III dan VI untuk konstruksi terintegrasi rancang dan bangun harus diganti dengan Perlem 4/2024. |
 | `Peraturan Lembaga Nomor 4 Tahun 2024.pdf` | Pedoman dan MDP pekerjaan konstruksi terintegrasi rancang dan bangun | Menggantikan/memperbarui Lampiran III dan VI Perlem 12/2021 untuk design and build. |
+| `Peraturan Lembaga Nomor 3 Tahun 2021_1795_1.pdf` | Pedoman teknis Swakelola | Dipakai untuk JK 4 Swakelola. |
+| `Permenpan RB Nomor 52 Tahun 2020 Standar Kompetensi Jabatan JF PPBJ.pdf` | Standar kompetensi jabatan JF PPBJ | Dipakai untuk validasi indikator Ahli Madya/Level 4. |
+| `Form Penilaian Seminar Coach dan Evaluator.xlsx` | Rubrik penilaian Coach dan Evaluator | Dipakai untuk membedakan bobot Coach dan Evaluator. |
 
 ## Prinsip Review Regulasi
 
@@ -370,7 +373,7 @@ Pertanyaan evaluator:
 Regulasi utama:
 
 - Perpres: tipe Swakelola, perencanaan, persiapan, pelaksanaan, pengawasan, evaluasi output.
-- Perlem terkait Swakelola bila tersedia di folder regulasi/panduan.
+- Perlem 3/2021: tipe Swakelola, Penyelenggara Swakelola, persiapan, pelaksanaan, pengawasan, serah terima, sanksi, dan model dokumen.
 - Panduan pelatihan: indikator kompetensi evaluasi efektivitas sumber daya, sasaran/tujuan, kinerja pelaksana, dan pengelolaan input-proses-output.
 
 Dokumen utama yang diharapkan:
@@ -392,6 +395,43 @@ Pertanyaan evaluator:
 - Apakah input, proses/metode, dan output dapat diukur secara kuantitatif/kualitatif?
 - Bagaimana efektivitas sumber daya dan pencapaian tujuan dievaluasi?
 - Apakah dokumen pendukung dipetakan per indikator?
+
+## Struktur Perlem 3/2021 untuk Swakelola
+
+Gunakan untuk JK 4 Swakelola.
+
+Elemen wajib:
+
+- tipe Swakelola;
+- Penyelenggara Swakelola: Tim Persiapan, Tim Pelaksana, Tim Pengawas;
+- penetapan penyelenggara oleh pihak yang benar;
+- KAK;
+- RAB;
+- rencana kegiatan;
+- jadwal;
+- proposal/RAB pelaksana untuk Tipe II/III/IV bila relevan;
+- Kontrak Swakelola untuk Tipe II/III/IV bila relevan;
+- pelaksanaan sesuai KAK/RAB/jadwal;
+- laporan pelaksanaan;
+- pengawasan administrasi, teknis, dan output oleh Tim Pengawas;
+- evaluasi dan rekomendasi bila ada penyimpangan;
+- serah terima hasil pekerjaan dan laporan kepada PPK setelah pemeriksaan Tim Pengawas.
+
+## Struktur Permenpan 52/2020 untuk Kompetensi Madya
+
+Gunakan untuk memastikan indikator Level 4 benar-benar diuji:
+
+- Perencanaan: Spesifikasi/KAK, Perkiraan Harga, Organisasi Pengadaan, Strategi Pengadaan.
+- Pemilihan Penyedia: Dokumen Pemilihan, Evaluasi Penawaran, Penilaian Kualifikasi untuk pekerjaan kompleks.
+- Pengelolaan Kontrak: Tim Pengelola Kontrak, Surat Perjanjian, Pengendalian Kontrak, Serah Terima dengan quality assurance, Instrumen Evaluasi Kinerja Penyedia.
+- Swakelola: evaluasi sumber daya, sasaran/tujuan, kinerja pelaksana, dan pengelolaan Swakelola kompleks.
+
+## Struktur Form Penilaian
+
+- Coach: kompetensi 70% dan perilaku 30%.
+- Evaluator: kompetensi 100%.
+- Skala kompetensi: `<39` Belum Mampu; `40-69` Kurang Mampu; `70-84` Mampu; `85-100` Sangat Mampu.
+- Jangan memberi skor final kecuali diminta eksplisit dan bukti dokumen telah dibaca.
 
 ## Format Review Komprehensif
 

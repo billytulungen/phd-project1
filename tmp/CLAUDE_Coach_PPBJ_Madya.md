@@ -114,6 +114,7 @@ Gunakan `coach-ppbj-orchestrator` untuk pekerjaan besar seperti:
 | `ppbj-5w1h-reviewer` | Menilai kualitas analisis 5W1H. |
 | `ppbj-complexity-reviewer` | Mengecek kelayakan paket sebagai pekerjaan kompleks/Level 4. |
 | `ppbj-regulation-reviewer` | Mengecek klaim regulasi dan menandai bagian yang perlu verifikasi. |
+| `ppbj-swakelola-reviewer` | Mengecek laporan Swakelola terhadap Perlem 3/2021, indikator Madya, dan bukti input-proses-output. |
 | `ppbj-scoring-evaluator` | Menyiapkan catatan penilaian kompetensi dan sikap-perilaku. |
 | `ppbj-seminar-coach` | Menyiapkan outline seminar, pertanyaan evaluator, dan jawaban peserta. |
 | `ppbj-final-editor` | Merapikan bahasa catatan/revisi agar formal, sopan, dan actionable. |
@@ -141,11 +142,17 @@ Gunakan `coach-ppbj-orchestrator` untuk pekerjaan besar seperti:
 | `perpres-pbj-hierarchy.md` | Gerbang awal review regulasi berdasarkan Perpres 16/2018, Perpres 12/2021, dan Perpres 46/2025 sebagai perubahan terbaru. |
 | `perlem-12-2021-pbj-penyedia.md` | Checklist regulasi umum Pengadaan Barang/Jasa melalui Penyedia berdasarkan Peraturan LKPP Nomor 12 Tahun 2021, dengan pengecualian Lampiran III dan VI untuk konstruksi terintegrasi rancang dan bangun. |
 | `perlem-4-2024-konstruksi-terintegrasi.md` | Checklist regulasi untuk pekerjaan konstruksi terintegrasi rancang dan bangun berdasarkan Peraturan LKPP Nomor 4 Tahun 2024. |
+| `perlem-3-2021-swakelola.md` | Checklist teknis Swakelola berdasarkan Peraturan LKPP Nomor 3 Tahun 2021. |
+| `permenpan-52-2020-kompetensi-ppbj.md` | Validasi standar kompetensi JF PPBJ Ahli Madya/Level 4. |
+| `scoring-rubric-map.md` | Peta rubrik Form Penilaian Seminar Coach dan Evaluator. |
 
 Gunakan `ppbj-regulatory-master-map.md` sebagai peta menyeluruh sebelum membuat catatan evaluasi besar atau audit 4 laporan.
 Saat mereview klaim regulasi, gunakan `perpres-pbj-hierarchy.md` terlebih dahulu sebagai dasar Perpres. Setelah itu gunakan rule Perlem yang lebih teknis sesuai jenis pengadaan.
 Jika laporan peserta membahas **pekerjaan konstruksi terintegrasi rancang dan bangun**, gunakan `ppbj-regulation-reviewer` bersama rule `perlem-4-2024-konstruksi-terintegrasi.md`.
 Untuk PBJ melalui Penyedia selain konstruksi terintegrasi rancang dan bangun, gunakan `ppbj-regulation-reviewer` bersama rule `perlem-12-2021-pbj-penyedia.md`.
+Untuk laporan **Swakelola**, gunakan `ppbj-swakelola-reviewer` bersama rule `perlem-3-2021-swakelola.md`.
+Untuk memastikan indikator Madya/Level 4 tepat, gunakan `permenpan-52-2020-kompetensi-ppbj.md`.
+Untuk catatan penilaian, gunakan `scoring-rubric-map.md`; jangan isi skor final kecuali diminta eksplisit.
 
 ---
 

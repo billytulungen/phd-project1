@@ -14,8 +14,12 @@ Sebelum final:
 4. Apakah setiap indikator punya dokumen utama dan dokumen pendukung?
 5. Apakah 5W1H berbasis paket/dokumen, bukan teori umum?
 6. Apakah kompleksitas Level 4 dibuktikan?
-7. Apakah klaim regulasi sudah diverifikasi atau diberi label perlu verifikasi regulasi?
-8. Apakah catatan review sudah formal, sopan, dan actionable?
+7. Apakah sudah mulai dari peta induk regulasi dan Perpres terbaru?
+8. Jika Swakelola, apakah Perlem 3/2021 sudah dicek?
+9. Apakah standar kompetensi Permenpan 52/2020 sudah dikaitkan dengan indikator?
+10. Apakah klaim regulasi sudah diverifikasi atau diberi label perlu verifikasi regulasi?
+11. Jika menilai, apakah sudah membedakan rubrik Coach dan Evaluator?
+12. Apakah catatan review sudah formal, sopan, dan actionable?
 """
 
 def main():
