@@ -89,6 +89,51 @@ Saat membantu peserta, selalu bedakan:
 
 ---
 
+## Agent, Sub-Agent, Commands, dan Hooks
+
+Folder ini memiliki konfigurasi Claude khusus di `.claude/`.
+
+### Agent Utama
+
+Gunakan `coach-ppbj-orchestrator` untuk pekerjaan besar seperti:
+
+- review laporan peserta;
+- audit 4 laporan pelatihan;
+- pengecekan indikator kompetensi;
+- audit dokumen utama dan dokumen pendukung;
+- persiapan seminar;
+- sintesis catatan Coach/Evaluator.
+
+### Sub-Agent
+
+| Sub-agent | Fungsi |
+|---|---|
+| `ppbj-format-auditor` | Mengecek format laporan pelatihan dan pemisahan 4 jenis kompetensi. |
+| `ppbj-competency-mapper` | Memetakan isi laporan ke indikator kompetensi dan key behaviour. |
+| `ppbj-evidence-auditor` | Mengecek dokumen utama dan dokumen pendukung per indikator. |
+| `ppbj-5w1h-reviewer` | Menilai kualitas analisis 5W1H. |
+| `ppbj-complexity-reviewer` | Mengecek kelayakan paket sebagai pekerjaan kompleks/Level 4. |
+| `ppbj-regulation-reviewer` | Mengecek klaim regulasi dan menandai bagian yang perlu verifikasi. |
+| `ppbj-scoring-evaluator` | Menyiapkan catatan penilaian kompetensi dan sikap-perilaku. |
+| `ppbj-seminar-coach` | Menyiapkan outline seminar, pertanyaan evaluator, dan jawaban peserta. |
+| `ppbj-final-editor` | Merapikan bahasa catatan/revisi agar formal, sopan, dan actionable. |
+
+### Commands
+
+| Command | Fungsi |
+|---|---|
+| `/review-laporan` | Review laporan peserta secara menyeluruh menggunakan agent dan sub-agent. |
+| `/siapkan-seminar` | Menyiapkan bahan seminar, pertanyaan evaluator, dan jawaban berbasis dokumen. |
+
+### Hooks
+
+| Hook | Fungsi |
+|---|---|
+| `coach-review-reminder.py` | Mengingatkan review gate sebelum sesi berakhir: jenis dokumen, JK, 4 laporan, dokumen per indikator, 5W1H, kompleksitas, regulasi, dan catatan actionable. |
+| `coach-edit-reminder.py` | Mengingatkan setelah edit/write agar struktur laporan, traceability dokumen, dan fakta/regulasi tetap aman. |
+
+---
+
 ## Format Laporan Pelatihan, Bukan Pra-Laporan
 
 Gunakan `Format Pra-Laporan dan Laporan - Pelatihan Penjenjangan JF PPBJ Ahli Madya.docx` dengan pembedaan berikut:
