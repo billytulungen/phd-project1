@@ -109,7 +109,10 @@ Peraturan ini mengubah Peraturan LKPP Nomor 12 Tahun 2021, terutama:
     - Total harga penawaran di atas pagu pekerjaan dinyatakan gugur.
     - Jika semua harga penawaran di atas pagu, tender dinyatakan gagal.
     - Jika harga penawaran di bawah 80% dari pagu dan peserta menjadi pemenang, peserta harus bersedia menaikkan jaminan pelaksanaan menjadi 5% dari pagu; jika tidak bersedia, penawaran digugurkan dan dikenakan sanksi daftar hitam.
-    - Dalam model dokumen pemilihan, untuk pagu di atas Rp10 miliar, jaminan penawaran disampaikan sebagai bagian dari dokumen administrasi.
+    - Jaminan penawaran diberlakukan untuk nilai pagu anggaran pekerjaan terintegrasi rancang dan bangun paling sedikit di atas Rp10.000.000.000,00.
+    - Besaran jaminan penawaran ditentukan sebesar 1%-3% dari nilai pagu anggaran pekerjaan konstruksi terintegrasi rancang dan bangun.
+    - Untuk nilai pagu anggaran paling banyak Rp100.000.000.000,00, penetapan pemenang dilakukan oleh Pokja Pemilihan.
+    - Untuk nilai pagu anggaran paling sedikit di atas Rp100.000.000.000,00, penetapan pemenang dilakukan oleh Pengguna Anggaran (PA).
 
 12. **Kontrak**
     - Kontrak pekerjaan konstruksi terintegrasi rancang dan bangun berbentuk Surat Perjanjian.
@@ -127,6 +130,7 @@ Peraturan ini mengubah Peraturan LKPP Nomor 12 Tahun 2021, terutama:
 - Bobot teknis-harga tidak sesuai rentang pada sistem nilai.
 - Persyaratan KSO/leadfirm/SBU/KD/pengalaman tidak dijelaskan.
 - Evaluasi harga tidak membahas pagu, harga di bawah 80%, jaminan pelaksanaan, atau tender gagal jika seluruh harga di atas pagu.
+- Mencampur ambang Rp10 miliar untuk jaminan penawaran dengan ambang Rp100 miliar untuk penetapan pemenang oleh PA/Pokja.
 - Kontrak tidak berbentuk Surat Perjanjian atau tidak menjelaskan lumsum/gabungan lumsum-harga satuan.
 
 ## Output

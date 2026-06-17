@@ -34,9 +34,10 @@ Saat review, cek apakah laporan menjelaskan:
 10. Bobot Sistem Nilai: harga 30%-40%, teknis 60%-70%.
 11. Unsur teknis: proposal rancangan, metode pelaksanaan, organisasi, manajemen, arus kas, personil, peralatan, RKK, RKM.
 12. Evaluasi harga: penawaran di atas pagu gugur; semua di atas pagu tender gagal; harga di bawah 80% pagu berimplikasi kenaikan jaminan pelaksanaan menjadi 5% dari pagu.
-13. Jaminan penawaran untuk pagu di atas Rp10 miliar sesuai model dokumen.
-14. Bentuk kontrak: Surat Perjanjian.
-15. Bentuk pembayaran: lumsum atau gabungan lumsum dan harga satuan sesuai ketentuan.
+13. Jaminan penawaran: berlaku untuk pagu anggaran pekerjaan terintegrasi rancang dan bangun paling sedikit di atas Rp10 miliar; besaran 1%-3% dari pagu.
+14. Penetapan pemenang: pagu paling banyak Rp100 miliar oleh Pokja Pemilihan; pagu paling sedikit di atas Rp100 miliar oleh PA.
+15. Bentuk kontrak: Surat Perjanjian.
+16. Bentuk pembayaran: lumsum atau gabungan lumsum dan harga satuan sesuai ketentuan.
 
 ## Review Language
 
@@ -54,3 +55,4 @@ Jika perlu verifikasi dokumen:
 - Jangan menyebut memenuhi Level 4 jika kriteria kompleks/mendesak belum dibuktikan.
 - Jangan menyebut metode evaluasi benar jika bobot teknis-harga dan ambang batas tidak dijelaskan.
 - Jangan menganggap dokumen pemilihan lengkap jika Lampiran VI/MDP tidak dirujuk atau tidak dipetakan.
+- Jangan mencampur ambang Rp10 miliar untuk jaminan penawaran dengan ambang Rp100 miliar untuk penetapan pemenang.
