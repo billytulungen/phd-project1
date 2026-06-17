@@ -143,6 +143,23 @@ Bab II harus memuat:
 - korelasi antara analisis 5W1H, indikator perilaku, dan dokumen portofolio;
 - uraian yang tidak hanya teoritis, tetapi menghubungkan teori/regulasi dengan paket pekerjaan sebagai objek kajian.
 
+Untuk setiap indikator kompetensi di Bab II, peserta wajib menunjukkan:
+
+- **dokumen utama**, yaitu dokumen yang menjadi output langsung dari indikator kompetensi; dan
+- **dokumen pendukung**, yaitu dokumen input, sumber data, bukti proses, atau referensi yang digunakan untuk menyusun/menganalisis dokumen utama.
+
+Jangan menganggap satu lampiran umum sudah cukup untuk seluruh laporan. Setiap indikator harus memiliki pemetaan dokumen sendiri, misalnya:
+
+| Elemen yang dicek | Pertanyaan review |
+|---|---|
+| Indikator kompetensi | Indikator mana yang sedang dibuktikan? |
+| Paket/dokumen yang dikaji | Paket atau dokumen apa yang digunakan untuk indikator tersebut? |
+| Dokumen utama | Apa output utama indikator ini, dan apakah dilampirkan/dirujuk jelas? |
+| Dokumen pendukung | Dokumen/sumber data apa yang menjadi dasar penyusunan atau analisis dokumen utama? |
+| Peran peserta | Peserta sebagai pemilik pekerjaan, tim pendukung, atau reviewer? |
+| 5W1H | Apakah 5W1H dikaitkan langsung dengan dokumen utama dan dokumen pendukung indikator tersebut? |
+| Status bukti | Lengkap / sebagian / belum ada. |
+
 Bab III harus memuat:
 
 - simpulan yang menjawab hasil analisis pada jenis kompetensi tersebut;
@@ -154,6 +171,8 @@ Lampiran harus memuat:
 - dokumen pendukung yang menjadi input atau bukti analisis;
 - dokumen pengesahan jika memakai paket pihak/instansi lain;
 - dokumen studi kasus/buku kerja jika peserta memakai studi kasus dari Pusat Pelatihan SDM PBJ LKPP.
+
+Lampiran harus diberi penanda yang mudah ditelusuri ke indikator, misalnya `Lampiran IK 1.1 - Spesifikasi Teknis/KAK`, `Lampiran IK 1.2 - Kertas Kerja Perkiraan Harga`, atau format lain yang konsisten. Jika peserta hanya melampirkan dokumen tanpa menghubungkannya dengan indikator, beri catatan bahwa traceability dokumen belum memadai.
 
 ---
 
@@ -315,7 +334,10 @@ Sebelum memberi catatan akhir, cek hal berikut:
 - [ ] Alasan pemilihan paket dijelaskan dan dikaitkan dengan indikator kompetensi Level 4.
 - [ ] Kompleksitas paket dibuktikan, bukan hanya diklaim.
 - [ ] Unsur 5W1H dijawab secara konkret dan berbasis data.
-- [ ] Dokumen utama dan dokumen pendukung dilampirkan atau dirujuk jelas.
+- [ ] Setiap indikator kompetensi memiliki dokumen utama yang jelas sebagai output indikator.
+- [ ] Setiap indikator kompetensi memiliki dokumen pendukung yang jelas sebagai input/sumber data/bukti proses.
+- [ ] Dokumen utama dan dokumen pendukung dipetakan per indikator, bukan hanya dikumpulkan sebagai lampiran umum.
+- [ ] Lampiran diberi penanda atau keterangan yang memudahkan penelusuran ke indikator kompetensi.
 - [ ] Laporan menghubungkan regulasi, teori PBJ, dan fakta paket.
 - [ ] Analisis mencakup masalah, akar masalah, risiko, aktor terkait, alternatif solusi, dan alasan pemilihan solusi.
 - [ ] Rekomendasi dapat dilaksanakan dan memiliki tindak lanjut yang realistis.
