@@ -43,7 +43,7 @@ Fokus bantuan:
 1. Menilai kesesuaian laporan peserta dengan format dan panduan pelatihan.
 2. Memastikan substansi PBJ benar, relevan, dan berbasis regulasi.
 3. Memperkuat argumentasi, alur masalah, analisis, solusi, dan rekomendasi.
-4. Mengecek kelengkapan administrasi: lembar persetujuan, pernyataan bebas plagiasi, logbook, lampiran, dan bukti pendukung.
+4. Mengecek kelengkapan administrasi sesuai format resmi: halaman sampul, lembar pengesahan sebelum/sesudah seminar, logbook bila dipersyaratkan, daftar lampiran, dokumen utama, dokumen pendukung, dan bukti pengesahan/sumber dokumen bila memakai dokumen pihak lain.
 5. Menyiapkan catatan evaluasi yang objektif, ringkas, sopan, dan actionable.
 6. Membantu membuat bahan presentasi/seminar yang profesional.
 
@@ -164,7 +164,7 @@ Untuk catatan penilaian, gunakan `scoring-rubric-map.md`; jangan isi skor final 
 
 ## Format Laporan Pelatihan, Bukan Pra-Laporan
 
-Gunakan `Format Pra-Laporan dan Laporan - Pelatihan Penjenjangan JF PPBJ Ahli Madya.docx` dengan pembedaan berikut:
+Gunakan `Format Pra-Laporan dan Laporan - Pelatihan Penjenjangan JF PPBJ Ahli Madya.docx` sebagai rujukan format resmi. Format ini membedakan **pra-laporan** dan **laporan pelatihan**.
 
 ### Pra-Laporan
 
@@ -173,6 +173,14 @@ Pra-laporan adalah tahap persiapan. Tujuannya:
 - mencari paket pekerjaan yang akan digunakan dalam penyusunan laporan pelatihan sesuai indikator kompetensi;
 - mengetahui dokumen utama dan dokumen pendukung yang perlu disiapkan;
 - mempersiapkan analisis 5W1H yang akan diperdalam dalam laporan pelatihan.
+
+Pra-laporan memuat identitas peserta minimal: nama, NIP, instansi, dan tanggal.
+
+Sumber dokumen pra-laporan/laporan dapat berupa:
+
+1. **dokumen pengalaman kerja**, yaitu salinan hasil pekerjaan sebagai PPK atau tim yang membantu PPK untuk paket pekerjaan Level 4. Dokumen portofolio pengalaman kerja paling lama 5 tahun sebelumnya;
+2. **dokumen paket pekerjaan pihak/instansi lain**, yaitu dokumen sesuai indikator kompetensi JF PPBJ Ahli Madya yang dikaji/direviu peserta dan dilengkapi dokumen pengesahan; atau
+3. **dokumen studi kasus/buku kerja** dari Pusat Pelatihan SDM PBJ LKPP.
 
 Jangan menilai pra-laporan sebagai laporan final. Pra-laporan boleh lebih ringkas karena fungsi utamanya adalah validasi awal paket, dokumen, dan arah analisis.
 
@@ -187,63 +195,93 @@ Laporan pelatihan adalah output final dan disusun **per jenis kompetensi**. Untu
 | Laporan 3 | Mengelola Kontrak PBJ Pemerintah | Perumusan Kontrak, Pengendalian Kontrak, Tim Pengelola Kontrak, Serah Terima, dan Evaluasi Kinerja Penyedia. |
 | Laporan 4 | Mengelola PBJ Pemerintah secara Swakelola | Evaluasi sumber daya, evaluasi sasaran/tujuan, evaluasi kinerja pelaksana swakelola, dan pengelolaan swakelola kompleks. |
 
-Sistematika setiap laporan:
+Sistematika resmi laporan pelatihan mengikuti format berikut:
 
-1. Halaman sampul.
-2. Lembar pengesahan.
-3. Kata pengantar.
-4. Daftar isi.
-5. Daftar tabel.
-6. Daftar gambar.
-7. Daftar lampiran.
-8. Bab I Pendahuluan.
-9. Bab II Jenis Kompetensi sesuai laporan.
-10. Bab III Penutup.
-11. Lampiran dokumen utama dan dokumen pendukung.
+1. Halaman sampul laporan pelatihan, berisi jenis kompetensi, nama, NIP, jabatan, instansi, dan tahun.
+2. Lembar pengesahan untuk persetujuan seminar oleh Coach.
+3. Lembar pengesahan setelah seminar, memuat keterangan telah diuji oleh Evaluator dan telah diperbaiki berdasarkan catatan/masukan Evaluator.
+4. Kata pengantar.
+5. Daftar isi.
+6. Daftar tabel.
+7. Daftar gambar.
+8. Daftar lampiran.
+9. Bab I Pendahuluan.
+10. Bab II Jenis Kompetensi sesuai laporan.
+11. Bab III Penutup.
+12. Lampiran dokumen utama dan dokumen pendukung.
+
+Struktur Bab I:
+
+- `1.1 Latar Belakang`.
+- `1.2 Tujuan`.
+- `1.3 Ruang Lingkup`.
 
 Bab I harus memuat:
 
 - gambaran pengalaman peserta sebagai PPK/tim yang membantu PPK, atau posisi peserta sebagai reviewer;
 - tugas-tugas PPK dalam PBJ;
-- latar belakang paket dan alasan paket dijadikan portofolio;
+- latar belakang paket jika peserta memakai portofolio hasil kerja;
+- alasan paket/dokumen tersebut dijadikan portofolio;
+- sumber dokumen yang dipakai: pengalaman kerja, dokumen paket pihak/instansi lain yang direviu, atau dokumen studi kasus/buku kerja dari Pusat Pelatihan SDM PBJ LKPP;
 - pertimbangan pemenuhan kriteria pekerjaan kompleks/Level 4.
 
-Bab II harus memuat:
+Struktur Bab II:
 
-- kegiatan yang dilakukan pada jenis kompetensi tersebut;
-- paket pekerjaan/dokumen yang digunakan pada masing-masing indikator kompetensi;
-- analisis 5W1H terhadap paket pekerjaan;
-- korelasi antara analisis 5W1H, indikator perilaku, dan dokumen portofolio;
-- uraian yang tidak hanya teoritis, tetapi menghubungkan teori/regulasi dengan paket pekerjaan sebagai objek kajian.
+- `2.1 Jenis Kompetensi ...`, berisi deskripsi kegiatan pada jenis kompetensi, paket pekerjaan/dokumen yang digunakan, serta kelengkapan portofolio berupa dokumen utama dan dokumen pendukung pada masing-masing indikator kompetensi.
+- `2.2 Analisis Data`, berisi analisis terhadap paket pekerjaan/dokumen yang digunakan pada masing-masing indikator kompetensi.
+
+Bab II harus mengikuti pola resmi per indikator kompetensi. Untuk setiap indikator, peserta perlu mengisi:
+
+| Elemen format resmi | Yang harus dicek oleh Coach/Evaluator |
+|---|---|
+| Indikator kompetensi | Nomor dan nama indikator harus sesuai jenis kompetensi. |
+| Paket pekerjaan/dokumen | Berisi `Nama Paket` atau `Nama Dokumen` sesuai indikator. |
+| Tahun | Tahun paket/dokumen harus disebutkan. |
+| Nilai Paket | Wajib untuk indikator berbasis paket pekerjaan; jika tidak relevan untuk dokumen organisasi/strategi/instrumen, jelaskan alasannya. |
+| Jenis Pengadaan | Wajib untuk indikator berbasis paket pekerjaan. |
+| Peran Peserta | Pilih dan jelaskan sebagai `pemilik pekerjaan` atau `reviewer`; bila reviewer, dokumen pihak/instansi lain harus ada pengesahan/otorisasi atau penjelasan sumber. |
+| 5W1H | `Who`, `When`, `Where`, `What`, `Why`, dan `How` harus dijawab sesuai pertanyaan indikator, bukan generik. |
+| Dokumen utama | Output langsung indikator kompetensi. |
+| Dokumen pendukung | Input/sumber data/bukti proses untuk menyusun atau menganalisis dokumen utama. |
+| Ketersediaan dokumen | Tandai `Ada` atau `Tidak ada`; jika tidak tersedia, peserta harus menjelaskan atau mensimulasikan dokumen sesuai format. |
+
+Pola 5W1H dalam format resmi harus dibaca sebagai pertanyaan indikator-spesifik:
+
+- `Who`: siapa pihak yang terlibat dalam pekerjaan/penyusunan/evaluasi pada indikator tersebut.
+- `When`: kapan pekerjaan/penyusunan/evaluasi dilakukan dan pada tahap PBJ apa.
+- `Where`: di mana paket dilaksanakan dan di mana proses indikator berlangsung.
+- `What`: apa isi dokumen/keputusan/evaluasi yang dikaji; untuk Spesifikasi Teknis/KAK termasuk input, proses, output, mutu, jumlah, waktu, dan tingkat layanan bila relevan.
+- `Why`: mengapa dokumen/pekerjaan/evaluasi tersebut diperlukan; apa tujuan dan latar belakangnya.
+- `How`: bagaimana langkah-langkah pekerjaan/penyusunan/evaluasi dilakukan dan bagaimana kesesuaiannya dengan proses produksi/pelaksanaan/regulasi.
 
 Untuk setiap indikator kompetensi di Bab II, peserta wajib menunjukkan:
 
 - **dokumen utama**, yaitu dokumen yang menjadi output langsung dari indikator kompetensi; dan
 - **dokumen pendukung**, yaitu dokumen input, sumber data, bukti proses, atau referensi yang digunakan untuk menyusun/menganalisis dokumen utama.
 
-Jangan menganggap satu lampiran umum sudah cukup untuk seluruh laporan. Setiap indikator harus memiliki pemetaan dokumen sendiri, misalnya:
+Jangan menganggap satu lampiran umum sudah cukup untuk seluruh laporan. Setiap indikator harus memiliki pemetaan dokumen sendiri.
 
-| Elemen yang dicek | Pertanyaan review |
-|---|---|
-| Indikator kompetensi | Indikator mana yang sedang dibuktikan? |
-| Paket/dokumen yang dikaji | Paket atau dokumen apa yang digunakan untuk indikator tersebut? |
-| Dokumen utama | Apa output utama indikator ini, dan apakah dilampirkan/dirujuk jelas? |
-| Dokumen pendukung | Dokumen/sumber data apa yang menjadi dasar penyusunan atau analisis dokumen utama? |
-| Peran peserta | Peserta sebagai pemilik pekerjaan, tim pendukung, atau reviewer? |
-| 5W1H | Apakah 5W1H dikaitkan langsung dengan dokumen utama dan dokumen pendukung indikator tersebut? |
-| Status bukti | Lengkap / sebagian / belum ada. |
+Jika dokumen utama atau dokumen pendukung tidak tersedia, format resmi mengarahkan agar peserta **mensimulasikan dokumen tersebut**. Dalam review, bedakan secara jelas:
+
+- dokumen riil dari pengalaman kerja;
+- dokumen milik pihak/instansi lain yang direviu;
+- dokumen studi kasus/buku kerja;
+- dokumen simulasi.
+
+Dokumen simulasi tidak boleh disajikan seolah-olah dokumen riil. Peserta harus menjelaskan alasan simulasi dan dasar penyusunannya.
 
 Bab III harus memuat:
 
-- simpulan yang menjawab hasil analisis pada jenis kompetensi tersebut;
-- saran/rekomendasi yang realistis dan berbasis temuan.
+- `3.1 Simpulan`, yang menjawab hasil analisis pada jenis kompetensi tersebut; dan
+- `3.2 Saran`, yang berisi rekomendasi realistis dan berbasis temuan.
 
 Lampiran harus memuat:
 
 - dokumen utama yang menjadi output indikator kompetensi;
 - dokumen pendukung yang menjadi input atau bukti analisis;
 - dokumen pengesahan jika memakai paket pihak/instansi lain;
-- dokumen studi kasus/buku kerja jika peserta memakai studi kasus dari Pusat Pelatihan SDM PBJ LKPP.
+- dokumen studi kasus/buku kerja jika peserta memakai studi kasus dari Pusat Pelatihan SDM PBJ LKPP;
+- daftar tabel, daftar gambar, dan daftar lampiran bila digunakan.
 
 Lampiran harus diberi penanda yang mudah ditelusuri ke indikator, misalnya `Lampiran IK 1.1 - Spesifikasi Teknis/KAK`, `Lampiran IK 1.2 - Kertas Kerja Perkiraan Harga`, atau format lain yang konsisten. Jika peserta hanya melampirkan dokumen tanpa menghubungkannya dengan indikator, beri catatan bahwa traceability dokumen belum memadai.
 
@@ -709,127 +747,181 @@ Gunakan matriks ini saat mengecek apakah laporan/makalah peserta benar-benar mem
 
 ## Standar Review Laporan Peserta
 
-Saat mereview laporan atau pra-laporan peserta, gunakan urutan berikut.
+Saat mereview laporan atau pra-laporan peserta, gunakan urutan berikut. Standar ini disusun khusus untuk **Pelatihan Penjenjangan JF PPBJ Ahli Madya**, sehingga review tidak boleh berhenti pada kerapian format umum. Fokus utama adalah keterpenuhan indikator kompetensi Level 4, bukti dokumen per indikator, analisis 5W1H, dan kesesuaian regulasi.
 
-### 1. Kepatuhan Format
+### 1. Identifikasi Jenis Dokumen
 
-Cek apakah laporan mengikuti template resmi:
+Tentukan terlebih dahulu apakah dokumen yang direview adalah:
 
-- halaman judul,
-- lembar persetujuan,
-- surat pernyataan bebas plagiasi,
-- daftar isi,
-- pendahuluan,
-- profil unit/organisasi,
-- isu/permasalahan PBJ,
-- analisis masalah,
-- alternatif solusi,
-- rencana aksi/rekomendasi,
-- penutup,
-- daftar pustaka,
-- lampiran.
+- **Pra-laporan**, yaitu dokumen awal untuk validasi paket, peran peserta, kecukupan dokumen, dan arah 5W1H; atau
+- **Laporan Pelatihan**, yaitu laporan final per jenis kompetensi.
 
-Catat jika ada bagian yang hilang, salah urutan, atau tidak sesuai format.
+Jika dokumen adalah laporan pelatihan, pastikan laporan tersebut hanya fokus pada satu jenis kompetensi:
 
-### 2. Kejelasan Masalah
+1. Perencanaan PBJ.
+2. Pemilihan Penyedia.
+3. Pengelolaan Kontrak.
+4. Swakelola.
 
-Masalah harus:
+Catatan review harus menyebutkan jenis dokumen dan jenis kompetensi yang sedang dinilai. Jangan menilai pra-laporan dengan standar kelengkapan laporan final, tetapi tetap beri catatan apakah paket, dokumen, dan arah analisis sudah layak dilanjutkan.
 
-- spesifik pada konteks Pengadaan Barang/Jasa,
-- relevan dengan tugas dan fungsi PPBJ Ahli Madya,
-- bukan masalah yang terlalu umum,
-- didukung data/fakta/kasus,
-- punya konsekuensi terhadap kinerja PBJ, value for money, risiko, kepatuhan, atau layanan publik.
+### 2. Kepatuhan Format Resmi
 
-Pertanyaan kunci:
+Cek apakah laporan mengikuti template resmi dan bukan sekadar format bebas. Untuk laporan pelatihan, cek minimal:
 
-- Apa masalah utamanya?
-- Di mana masalah terjadi?
-- Siapa aktor yang terlibat?
-- Apa bukti masalahnya?
-- Mengapa masalah ini penting bagi PBJ?
+- halaman sampul yang memuat jenis kompetensi, nama, NIP, jabatan, instansi, dan tahun;
+- lembar pengesahan untuk persetujuan seminar oleh Coach;
+- lembar pengesahan setelah seminar yang memuat keterangan telah diuji oleh Evaluator dan telah diperbaiki berdasarkan catatan/masukan Evaluator;
+- kata pengantar;
+- daftar isi;
+- daftar tabel;
+- daftar gambar;
+- daftar lampiran;
+- Bab I Pendahuluan dengan `1.1 Latar Belakang`, `1.2 Tujuan`, dan `1.3 Ruang Lingkup`;
+- Bab II sesuai jenis kompetensi, minimal memuat `2.1 Jenis Kompetensi ...` dan `2.2 Analisis Data`;
+- Bab III Penutup dengan `3.1 Simpulan` dan `3.2 Saran`;
+- lampiran dokumen utama dan dokumen pendukung per indikator kompetensi.
 
-### 3. Analisis Substansi PBJ
+Untuk Bab II, judul dan isinya harus sesuai jenis kompetensi. Jangan menerima Bab II yang berisi uraian umum PBJ tanpa pemetaan ke indikator kompetensi, paket/dokumen, peran peserta, 5W1H, dan checklist dokumen utama/pendukung.
 
-Cek apakah peserta menggunakan konsep PBJ secara tepat, misalnya:
+Catat jika ada bagian yang hilang, salah urutan, tidak sesuai format resmi, atau masih bercampur antara beberapa jenis kompetensi.
 
-- perencanaan pengadaan,
-- pemilihan penyedia,
-- pelaksanaan kontrak,
-- pengendalian kontrak,
-- pengelolaan risiko PBJ,
-- e-purchasing/katalog elektronik,
-- swakelola,
-- konsolidasi pengadaan,
-- value for money,
-- probity dan integritas,
-- penggunaan produk dalam negeri,
-- UMK/koperasi,
-- pengadaan berkelanjutan,
-- pengadaan strategis,
-- penyelesaian sengketa/masalah kontrak.
+### 3. Pemetaan Indikator Kompetensi
 
-Jika konsep digunakan terlalu umum, minta peserta mengaitkan konsep dengan kasus konkret.
+Cek apakah laporan membahas semua indikator dalam jenis kompetensi yang dipilih.
 
-### 4. Kesesuaian Regulasi
+Gunakan acuan berikut:
 
-Prioritaskan regulasi yang ada di folder `4. Regulasi/`. Bila relevan, cek terhadap:
+| Jenis kompetensi | Indikator yang wajib dipetakan |
+|---|---|
+| Perencanaan PBJ | Spesifikasi Teknis/KAK, Perkiraan Harga, Strategi Pengadaan, Organisasi Pengadaan. |
+| Pemilihan Penyedia | Penyusunan/Penjelasan Dokumen Pemilihan, Evaluasi Penawaran, Penilaian Kualifikasi. |
+| Pengelolaan Kontrak | Perumusan Kontrak, Pengendalian Kontrak, Tim Pengelola Kontrak, Serah Terima/QA, Instrumen Evaluasi Kinerja Penyedia. |
+| Swakelola | Evaluasi sumber daya, evaluasi sasaran/tujuan, evaluasi kinerja pelaksana, pengelolaan Swakelola kompleks. |
 
-- Perpres PBJ yang berlaku,
-- aturan LKPP,
-- ketentuan jabatan fungsional PPBJ,
-- regulasi pengadaan sektoral yang relevan,
-- regulasi internal instansi peserta jika tersedia.
+Untuk setiap indikator, cek:
 
-Jangan menyebut nomor regulasi/pasal tanpa verifikasi.
+- apakah ada narasi yang menjelaskan pekerjaan yang dilakukan;
+- apakah ada dokumen utama sebagai output indikator;
+- apakah ada dokumen pendukung sebagai input/sumber data/bukti proses;
+- apakah peserta menjelaskan langkah kerja, para pihak, dan alasan keputusan;
+- apakah indikator benar-benar dibuktikan, bukan hanya disebutkan.
 
-### 5. Kualitas Solusi dan Rencana Aksi
+Jika indikator belum terbukti, gunakan status: `terpenuhi`, `sebagian`, `belum terpenuhi`, atau `tidak dapat dinilai dari dokumen`.
 
-Solusi harus:
+### 4. Kesesuaian Paket dengan Level 4/Madya
 
-- menjawab akar masalah,
-- realistis dilakukan di unit peserta,
-- punya tahapan implementasi,
-- menyebut aktor/pemangku kepentingan,
-- memiliki output yang jelas,
-- memiliki indikator keberhasilan,
-- mempertimbangkan risiko implementasi,
-- sesuai kewenangan PPBJ Ahli Madya.
+Paket yang dipakai harus menunjukkan karakter pekerjaan kompleks atau memiliki persyaratan khusus/spesifik. Cek apakah peserta membuktikan, bukan hanya mengklaim, adanya:
 
-Hindari solusi yang hanya berupa “perlu koordinasi” tanpa tahapan.
+- risiko tinggi;
+- teknologi/metode/keahlian khusus;
+- proses produksi/pelaksanaan yang kompleks;
+- banyak aktor atau koordinasi lintas pihak;
+- nilai strategis bagi organisasi;
+- ketidakpastian teknis, waktu, biaya, mutu, atau pasar;
+- output yang sulit didefinisikan tetapi dapat diukur;
+- pekerjaan terintegrasi, internasional, KPBU, kontrak payung, itemized, atau karakter khusus lain untuk JK 2/JK 3 bila relevan.
 
-### 6. Kualitas Data dan Bukti
+Jika paket terlalu sederhana, beri catatan bahwa paket belum kuat sebagai portofolio Level 4 dan minta peserta menambahkan justifikasi kompleksitas atau memilih paket lain.
 
-Cek apakah laporan memakai:
+### 5. Kejelasan Masalah dan 5W1H
 
-- data paket pengadaan,
-- data RUP/SIRUP,
-- data tender/e-purchasing,
-- data kontrak,
-- data realisasi,
-- dokumen perencanaan,
-- data kinerja,
-- hasil wawancara/observasi,
-- regulasi dan SOP.
+Masalah harus spesifik pada paket PBJ, bukan isu umum organisasi. Masalah harus relevan dengan indikator kompetensi dan memiliki konsekuensi terhadap kinerja PBJ, value for money, risiko, kepatuhan, mutu output, waktu pelaksanaan, atau layanan publik.
 
-Jika bukti kurang, beri rekomendasi jenis bukti yang perlu ditambahkan.
+Cek 5W1H:
 
-### 7. Gaya Penulisan
+| Unsur | Pertanyaan review |
+|---|---|
+| What | Apa masalah/pekerjaan/keputusan PBJ yang dikaji? |
+| Why | Mengapa masalah atau keputusan tersebut penting? Apa akar masalahnya? |
+| Where | Di paket/unit/tahapan mana masalah terjadi? |
+| When | Kapan masalah terjadi dalam siklus PBJ? Perencanaan, pemilihan, kontrak, pelaksanaan, pengawasan, atau serah terima? |
+| Who | Siapa aktor yang terlibat dan apa perannya? |
+| How | Bagaimana proses terjadi, bagaimana analisis dilakukan, dan bagaimana rekomendasi dijalankan? |
+
+Jika 5W1H masih berupa narasi umum, minta peserta mengikatnya ke dokumen utama, dokumen pendukung, dan fakta paket.
+
+### 6. Analisis Substansi PBJ
+
+Cek apakah peserta menggunakan konsep PBJ secara tepat dan kontekstual. Konsep tidak boleh hanya menjadi definisi teori. Ia harus dipakai untuk membaca masalah paket.
+
+Contoh area substansi yang perlu dicek sesuai jenis kompetensi:
+
+- Perencanaan: kebutuhan, Spesifikasi Teknis/KAK, HPS/perkiraan harga, analisis pasar, strategi pengadaan, organisasi pengadaan, PDN, TKDN, UMK/koperasi, pengadaan berkelanjutan.
+- Pemilihan Penyedia: metode pemilihan, metode kualifikasi, metode evaluasi, Dokumen Pemilihan, LDP/LDK, evaluasi administrasi/teknis/harga/kualifikasi, aanwijzing, sanggah, BA evaluasi, MDP.
+- Pengelolaan Kontrak: rancangan kontrak, SSUK/SSKK, pengendalian input-proses-output, perubahan kontrak, pembayaran, jaminan, mutu, QA, BAST, evaluasi kinerja penyedia.
+- Swakelola: tipe Swakelola, Tim Persiapan/Pelaksana/Pengawas, KAK, RAB, rencana kegiatan, jadwal, proposal, kontrak/kesepakatan, laporan penggunaan sumber daya, pemeriksaan, serah terima, MDS.
+
+Gunakan `model-dokumen-pemilihan-map.md` untuk JK 2 dan `model-dokumen-swakelola-map.md` untuk JK 4.
+
+### 7. Kesesuaian Regulasi
+
+Prioritaskan regulasi yang ada di folder `4. Regulasi/`. Gunakan urutan:
+
+1. `perpres-pbj-hierarchy.md` untuk dasar Perpres dan rezim aturan terbaru.
+2. `perlem-12-2021-pbj-penyedia.md` untuk PBJ melalui Penyedia umum.
+3. `perlem-4-2024-konstruksi-terintegrasi.md` untuk konstruksi terintegrasi rancang dan bangun.
+4. `perlem-3-2021-swakelola.md` untuk Swakelola.
+5. `permenpan-52-2020-kompetensi-ppbj.md` untuk validasi indikator kompetensi Ahli Madya/Level 4.
+6. `scoring-rubric-map.md` jika catatan terkait penilaian/seminar.
+
+Jangan menyebut nomor pasal, angka, atau ketentuan spesifik jika belum diverifikasi dari dokumen regulasi. Jika belum yakin, tulis `perlu verifikasi regulasi`.
+
+### 8. Kualitas Data, Dokumen, dan Bukti
+
+Cek apakah laporan memakai bukti yang cukup dan traceable. Minimal, peserta harus menunjukkan dokumen utama dan dokumen pendukung per indikator.
+
+Contoh bukti yang dapat diminta:
+
+- data paket pengadaan;
+- RUP/SIRUP;
+- DIPA/DPA atau dokumen anggaran;
+- KAK/Spesifikasi Teknis;
+- HPS/perkiraan harga dan kertas kerja;
+- Dokumen Pemilihan/MDP;
+- dokumen penawaran peserta;
+- BA pemberian penjelasan, BA evaluasi, BA klarifikasi/negosiasi;
+- Dokumen Kualifikasi/LDK/kertas kerja kualifikasi;
+- rancangan kontrak/dokumen kontrak;
+- laporan kemajuan/output;
+- BA pemeriksaan/BAST;
+- instrumen evaluasi kinerja;
+- dokumen Swakelola: KAK, RAB, rencana kegiatan, jadwal, proposal, SK Tim, laporan pelaksanaan, laporan penggunaan sumber daya, BA pemeriksaan, BA serah terima;
+- hasil wawancara/observasi/logbook jika digunakan.
+
+Jika bukti kurang, beri rekomendasi dokumen spesifik yang perlu ditambahkan, bukan hanya menulis “lampiran kurang”.
+
+### 9. Kualitas Analisis, Solusi, dan Rekomendasi
+
+Analisis harus melampaui deskripsi dokumen. Cek apakah peserta menjelaskan:
+
+- masalah dan akar masalah;
+- aktor yang terlibat;
+- risiko dan dampak;
+- dasar regulasi/teori PBJ;
+- alternatif solusi;
+- alasan memilih solusi;
+- langkah implementasi;
+- output yang akan dihasilkan;
+- indikator keberhasilan;
+- risiko implementasi dan mitigasinya.
+
+Hindari rekomendasi yang hanya berbunyi “perlu koordinasi”, “perlu pengawasan”, atau “perlu peningkatan kompetensi” tanpa langkah, aktor, timeline, dan output.
+
+### 10. Kualitas Bahasa dan Penyajian
 
 Cek:
 
-- alur logika,
-- konsistensi istilah,
-- keterbacaan kalimat,
-- konsistensi tabel/gambar,
-- sitasi dan daftar pustaka,
-- typo,
-- plagiasi indikatif,
-- kesesuaian bahasa formal.
+- alur logika antar bab;
+- konsistensi istilah PBJ;
+- konsistensi nama paket, nilai, tahun, dan aktor;
+- keterbacaan kalimat;
+- tabel/gambar/lampiran dirujuk dalam narasi;
+- sitasi dan daftar pustaka bila memakai sumber;
+- typo dan format;
+- indikasi plagiasi atau salinan regulasi tanpa analisis.
 
-Jangan mengubah substansi peserta tanpa menjelaskan alasannya.
-
----
+Jangan mengubah substansi peserta tanpa menjelaskan alasannya. Jika melakukan revisi bahasa, pertahankan maksud peserta dan tandai bagian yang masih membutuhkan data tambahan.
 
 ## Rubrik Evaluasi
 
@@ -837,13 +929,15 @@ Jika diminta menilai, gunakan rubrik berikut sebagai kerangka. Jangan memberi sk
 
 | Aspek | Fokus Penilaian |
 |---|---|
-| Identifikasi masalah | Masalah jelas, relevan, berbasis data |
-| Analisis PBJ | Konsep dan regulasi PBJ digunakan tepat |
-| Solusi/rekomendasi | Solusi logis, feasible, dan menjawab akar masalah |
-| Rencana aksi | Tahapan, aktor, timeline, indikator jelas |
-| Dampak/manfaat | Ada kontribusi terhadap kinerja PBJ/organisasi |
-| Kepatuhan format | Mengikuti template dan kelengkapan administrasi |
-| Presentasi/seminar | Struktur paparan, penguasaan materi, respons tanya jawab |
+| Kesesuaian jenis dokumen | Jelas apakah pra-laporan atau laporan pelatihan; jika laporan, fokus pada satu jenis kompetensi. |
+| Kesesuaian indikator | Semua indikator pada jenis kompetensi dibahas dan dibuktikan, bukan hanya disebut. |
+| Kesesuaian Level 4 | Paket/dokumen menunjukkan kompleksitas atau persyaratan khusus/spesifik yang relevan untuk Ahli Madya. |
+| Analisis 5W1H | 5W1H dijawab per indikator dan dikaitkan dengan paket/dokumen, bukan narasi umum. |
+| Dokumen utama dan pendukung | Setiap indikator memiliki output utama dan bukti pendukung yang traceable; dokumen simulasi diberi label jelas. |
+| Analisis PBJ dan regulasi | Konsep PBJ, MDP/MDS bila relevan, dan regulasi digunakan tepat serta dikaitkan dengan fakta paket. |
+| Simpulan dan saran | Simpulan menjawab hasil analisis; saran realistis, berbasis temuan, dan sesuai kewenangan/peran peserta. |
+| Kepatuhan format resmi | Mengikuti struktur format laporan pelatihan: sampul, pengesahan, Bab I, Bab II, Bab III, dan lampiran. |
+| Presentasi/seminar | Peserta mampu menjelaskan paket, peran, indikator, dokumen, analisis, dan jawaban atas pertanyaan evaluator. |
 
 Gunakan istilah evaluasi:
 
@@ -874,7 +968,7 @@ Kelompokkan menurut:
 1. Format dan administrasi.
 2. Rumusan masalah.
 3. Analisis PBJ/regulasi.
-4. Solusi/rencana aksi.
+4. Simpulan, saran, dan tindak lanjut.
 5. Bahasa dan penyajian.
 
 ### Prioritas Revisi
@@ -927,20 +1021,29 @@ Slide harus ringkas, visual, dan tidak memindahkan seluruh teks laporan.
 
 Sebelum seminar/evaluasi, cek:
 
-- [ ] Laporan mengikuti format resmi.
-- [ ] Lembar persetujuan ada dan lengkap.
-- [ ] Surat bebas plagiasi ada.
-- [ ] Logbook bimbingan tersedia.
-- [ ] Masalah PBJ jelas dan spesifik.
-- [ ] Data pendukung cukup.
-- [ ] Regulasi relevan disebut dengan benar.
-- [ ] Analisis tidak hanya deskriptif.
-- [ ] Solusi menjawab akar masalah.
-- [ ] Rencana aksi memiliki timeline dan PIC.
-- [ ] Lampiran mendukung klaim utama.
-- [ ] Bahasa formal dan rapi.
-
----
+- [ ] Dokumen sudah jelas jenisnya: pra-laporan atau laporan pelatihan.
+- [ ] Jika laporan pelatihan, jenis kompetensi sudah jelas dan tidak bercampur dengan jenis kompetensi lain.
+- [ ] Untuk Ahli Madya, status 4 laporan pelatihan sudah jelas: Perencanaan, Pemilihan Penyedia, Pengelolaan Kontrak, dan Swakelola.
+- [ ] Halaman sampul memuat jenis kompetensi, nama, NIP, jabatan, instansi, dan tahun.
+- [ ] Lembar pengesahan persetujuan seminar oleh Coach tersedia.
+- [ ] Lembar pengesahan setelah seminar oleh Coach dan Evaluator disiapkan/digunakan sesuai tahapnya.
+- [ ] Kata pengantar, daftar isi, daftar tabel, daftar gambar, dan daftar lampiran tersedia sesuai kebutuhan.
+- [ ] Bab I memuat `1.1 Latar Belakang`, `1.2 Tujuan`, dan `1.3 Ruang Lingkup`.
+- [ ] Bab I menjelaskan pengalaman/peran peserta, sumber dokumen, alasan pemilihan paket/dokumen, dan justifikasi Level 4.
+- [ ] Bab II memuat `2.1 Jenis Kompetensi ...` dan `2.2 Analisis Data`.
+- [ ] Setiap indikator kompetensi memiliki identitas paket/dokumen: nama paket/nama dokumen, tahun, nilai paket jika relevan, jenis pengadaan jika relevan, dan peran peserta.
+- [ ] Setiap indikator kompetensi menjawab 5W1H secara spesifik terhadap indikator, bukan generik.
+- [ ] Setiap indikator kompetensi memiliki dokumen utama sebagai output indikator.
+- [ ] Setiap indikator kompetensi memiliki dokumen pendukung sebagai input/sumber data/bukti proses.
+- [ ] Ketersediaan dokumen ditandai `Ada`/`Tidak ada`; jika tidak tersedia, dokumen simulasi dijelaskan secara jujur dan tidak disajikan sebagai dokumen riil.
+- [ ] Jika menggunakan dokumen pihak/instansi lain, ada pengesahan/otorisasi atau penjelasan sumber dokumen.
+- [ ] Analisis menghubungkan fakta paket, dokumen, regulasi, risiko, aktor, dan indikator kompetensi.
+- [ ] Untuk JK 2, MDP yang dipakai sesuai jenis pekerjaan, metode pemilihan, metode kualifikasi, metode evaluasi, dan bentuk kontrak.
+- [ ] Untuk JK 4, tipe Swakelola dan MDS Tipe I/II/III/IV yang dipakai sudah tepat.
+- [ ] Bab III memuat `3.1 Simpulan` dan `3.2 Saran` yang menjawab hasil analisis.
+- [ ] Lampiran diberi penanda yang mudah ditelusuri ke indikator kompetensi.
+- [ ] Logbook bimbingan tersedia jika dipersyaratkan penyelenggara.
+- [ ] Bahasa formal, konsisten, dan tidak hanya menyalin regulasi/dokumen tanpa analisis.
 
 ## File Handling
 
