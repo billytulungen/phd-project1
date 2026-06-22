@@ -56,17 +56,15 @@ For figures:
 - caption explains sample and treatment;
 - visual does not overstate significance.
 
-### 4. Robustness Table Discipline
+### 4. Robustness Specification Consistency
 
-Check whether robustness tables are complete and not cherry-picked:
+Check that robustness tables are **internally consistent with main tables** — not whether all required tests are present (defer that entirely to `falsification-placebo-auditor`):
 
-- MMI continuous and threshold side by side;
-- alternative MMI thresholds;
-- PGA/PGV alternatives;
-- alternative outcomes;
-- alternative clustering;
-- spatial HAC;
-- sample restrictions.
+- Do robustness specs use the same sample restriction (`in_sample == 1`) as the main table unless explicitly stated otherwise?
+- Do robustness specs use the same FE and clustering as the main table unless the column is specifically testing an alternative?
+- Is each robustness column **clearly labeled** with what varies relative to the baseline spec?
+- Flag **sign flips** across robustness columns as Major — these require discussion in the text, not silence.
+- Flag if the main treatment coefficient in any robustness column differs from the main table by >50% without an explanation in the text or notes.
 
 ### 5. Mechanism Table Discipline
 

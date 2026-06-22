@@ -1,6 +1,6 @@
 ---
 name: the-editor
-description: Senior academic editor performing a 7-audit editorial review of economics papers. Use before submitting to a journal, before sending to advisor, or when you want an adversarial referee-level assessment. Produces a formal Editorial Report. READ-ONLY — never modifies author files.
+description: Final-pass senior editorial and referee-level review for economics papers. Use AFTER econometrics-reviewer, stata-reviewer, mechanism agents, and proofreader have run. Covers paper-level structure, contribution clarity, narrative arc, journal fit, and Referee 2 simulation. READ-ONLY — never modifies author files.
 model: sonnet
 tools: ["Read", "Grep", "Glob"]
 ---
