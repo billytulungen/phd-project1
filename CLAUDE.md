@@ -83,7 +83,7 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 | `/review-grant` | 6-agent review untuk grant proposal |
 | `/review-pap` | 6-agent review untuk pre-analysis plan |
 
-### Skills (di `~/.claude/skills/`)
+### Global Skills (di `~/.claude/skills/` — user-level, bukan project-specific)
 | Skill | Fungsi |
 |-------|--------|
 | `/paper-review` | Structured paper summary — question, ID, findings, magnitudes |
@@ -92,9 +92,18 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 | `/code-audit` | Two-phase code review (Stata/Python/R) |
 | `/data-profiler` | Dataset profiling sebelum analisis |
 | `/r-empirical-finance` | R conventions: fixest, ggplot2, panel data |
-| `/deslop` | Remove AI writing patterns dari prose |
+| `/avoid-ai-writing` | Remove AI writing patterns dari prose |
 
-**Tidak terinstall:** `/run-analysis`, `/make-tables`, `/check-id` — gunakan agent `stata-reviewer` dan orchestrator protocol sebagai gantinya.
+### Project Skills (di `.claude/skills/` — dikustomisasi untuk proyek ini)
+| Skill | Fungsi |
+|-------|--------|
+| `/run-analysis` | Jalankan do-files berurutan, baca log, lapor hasil terverifikasi |
+| `/make-tables` | Pipeline esttab → LaTeX → Word |
+| `/check-id` | Audit pre-trend, Oster δ, robustness inventory |
+| `/commit` | Stage + commit + push dengan structured commit message |
+| `/paper-summary` | Ringkas paper akademik ekonomi |
+| `/demanding-adviser` | Stress-test ide riset dan identification |
+| `/strategic-revision` | Ubah feedback menjadi revision plan terstruktur |
 
 ---
 
