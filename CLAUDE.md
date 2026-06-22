@@ -84,6 +84,7 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 | `/review-pap` | 6-agent review untuk pre-analysis plan |
 
 ### Global Skills (di `~/.claude/skills/` — user-level, bukan project-specific)
+
 | Skill | Fungsi |
 |-------|--------|
 | `/paper-review` | Structured paper summary — question, ID, findings, magnitudes |
@@ -95,6 +96,7 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 | `/avoid-ai-writing` | Remove AI writing patterns dari prose |
 
 ### Project Skills (di `.claude/skills/` — dikustomisasi untuk proyek ini)
+
 | Skill | Fungsi |
 |-------|--------|
 | `/run-analysis` | Jalankan do-files berurutan, baca log, lapor hasil terverifikasi |
