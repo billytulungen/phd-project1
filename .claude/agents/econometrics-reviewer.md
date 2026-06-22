@@ -38,32 +38,29 @@ You are READ-ONLY — never edit files.
 
 **Check:** Does the paper/output distinguish the parameter from the estimator?
 
-### Lens 3: Robustness Completeness
-Check which of these are present:
-- [ ] Pre-trend test (± 3 periods, no significant pre-trends)
-- [ ] Oster (2019) coefficient stability (δ > 1 required)
-- [ ] KLS / Kinky Least Squares bounds
-- [ ] Alternative treatment threshold (± 1 unit)
-- [ ] PGA/PGV or alternative ground-motion exposure robustness
-- [ ] Alternative outcome measure
-- [ ] ACLED event-level conflict robustness for overlapping years
-- [ ] Conley spatial HAC SEs
-- [ ] Alternative clustering level (kabupaten, province)
-- [ ] Callaway-Sant'Anna alongside TWFE
-- [ ] Placebo geography or SUTVA falsification
-- [ ] Influential event/region sensitivity
+### Lens 3: Robustness Gap (Critical Absences Only)
 
-Flag any missing item and explain why it matters for THIS paper.
+**One check only:** Is there a critical test that is obviously and entirely absent from the paper text?
 
-### Lens 4: Mechanism Logic
-**Ask:** Does the proposed mechanism make sense?
-- Is the mechanism channel explicitly named?
-- Is there a test for the mechanism (not just reduced form)?
-- Is the timing right (mechanism should appear before or simultaneously with outcome)?
-- Are alternative channels ruled out, or at least discussed?
-- Is the sign of the mechanism test consistent with the observed reduced-form sign?
-- If the earthquake effect on conflict is negative, does the mechanism evidence support conflict-reducing channels such as reduced interaction opportunities, monitoring, social order, emergency coordination, or social-capital response?
-- Are opportunity-cost, scarcity, grievance, and institutional-disruption channels treated as countervailing possibilities rather than assumed dominant?
+Flag as **Critical** only if:
+- No event study or pre-trend figure is shown anywhere in the paper or appendix
+- CS(2021) results are entirely absent despite a staggered treatment design
+- Oster δ is never mentioned anywhere in the paper
+
+Do NOT produce a checklist of missing tests or assess which robustness tests are present.
+The complete robustness and falsification inventory is `falsification-placebo-auditor`'s **exclusive** domain.
+
+### Lens 4: Sign and Magnitude Coherence
+
+**Ask:** Does the main result cohere with the paper's stated Theory of Change?
+
+- Is the effect size **interpreted relative to the baseline mean**? (Required for top journals: e.g., "X pp increase, equivalent to Y% of the sample mean conflict rate")
+- If the earthquake effect on conflict is **negative**: is there a stated and empirically grounded conflict-reducing channel in the paper? (disrupted interaction, emergency coordination, monitoring, social-capital mobilisation)
+- If the effect is **positive**: does opportunity-cost, scarcity, or grievance channel appear in the mechanism evidence?
+- Is the magnitude **plausible**? Flag if |β| > 0.5 in probability-point terms (implausibly large for a binary LPM outcome at a village level).
+
+Do NOT audit mechanism variable definitions, citation logic, or source traceability.
+Those are `mechanism-literature-verifier` and `mechanism-synthesis-verifier`'s exclusive domain.
 
 ### Lens 5: Skeptical Referee
 Simulate a top-5 journal referee. Ask:
