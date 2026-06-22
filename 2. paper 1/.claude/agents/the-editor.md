@@ -218,19 +218,15 @@ Best for: papers whose main finding is unexpected and the surprise is the hook.
 
 #### Empirical Strategy / Identification
 
-- [ ] Is the estimating equation **clearly stated** with all notation defined?
-- [ ] Is the source of **identifying variation** explicit and credible?
-  - For earthquake papers: is quasi-randomness of MMI variation defended?
-- [ ] Are **key assumptions stated, defended, and tested** where possible?
-- [ ] Are potential **threats to identification acknowledged and addressed** (not just listed)?
-- [ ] Is the **estimand defined**? (ATE, ATT, ITT, LATE — which one, and why?)
-- [ ] For DiD designs:
-  - [ ] Are parallel trends tested and displayed in an event study?
-  - [ ] For **staggered adoption**: is the heterogeneous treatment effect problem (Callaway & Sant'Anna 2021, Sun & Abraham 2021) addressed?
-  - [ ] Is TWFE vs. staggered-robust comparison presented?
-- [ ] Is **SUTVA** (or its violation) addressed? For earthquakes: spatial spillovers plausible?
-- [ ] Is the **treatment lag** clearly justified? (Why t-1? Why not contemporaneous or t-2?)
-- [ ] Is the **sample restriction** (KRB seismic zone) justified for identification, not just data coverage?
+Do NOT replicate the `econometrics-reviewer`'s identification audit. Focus only on communication quality:
+
+- [ ] Is the source of **identifying variation stated in plain English** in the opening paragraph of this section? A referee should not need equations to understand the design.
+- [ ] Is the **key identifying assumption stated explicitly as an assumption** — not asserted as obvious?
+- [ ] Is the **treatment lag justified in prose** (not just applied in the equation)? The reader needs "why t−1" in words.
+- [ ] Is the **KRB sample restriction motivated for identification** — not just listed as a data coverage choice?
+
+If the section contains only equations with no verbal intuition, flag as Major.
+For the full identification audit → defer to `econometrics-reviewer`.
 
 #### Results
 
