@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.0cm,headheight=24pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{lastpage}
+\usepackage{colortbl}
+\usepackage{makecell}
+\usepackage{pdflscape}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\definecolor{navy}{HTML}{17365D}
+\definecolor{teal}{HTML}{0F6B78}
+\definecolor{lightblue}{HTML}{DCEBF7}
+\definecolor{lightgray}{HTML}{F4F6F8}
+\definecolor{riskred}{HTML}{9C2F2F}
+\definecolor{warning}{HTML}{8A4B00}
+\definecolor{okgreen}{HTML}{2F6B3F}
+\definecolor{linegray}{HTML}{C9CDD2}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=teal,
+  pdftitle={Review Per JK dan Per Indikator Kompetensi - JK 1 Perencanaan PBJ - Nurmala Daeng Kanang},
+  pdfauthor={Coach/Evaluator PPBJ Madya}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{navy}{Review JK 1 Perencanaan PBJ}}
+\rhead{\textcolor{navy}{Nurmala Daeng Kanang}}
+\cfoot{\thepage\ dari \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{navy}}{\thesubsubsection}{0.6em}{}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.35em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.45em}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+\onehalfspacing
+
+\newcommand{\ok}{\textcolor{okgreen}{\textbf{Kuat}}}
+\newcommand{\statpartial}{\textcolor{warning}{\textbf{Sebagian}}}
+\newcommand{\bad}{\textcolor{riskred}{\textbf{Belum terpenuhi}}}
+\newcommand{\major}{\textcolor{riskred}{\textbf{Revisi mayor}}}
+\newcommand{\need}{\textcolor{warning}{\textbf{Perlu verifikasi}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\newcommand{\reviewbox}[3]{
+  \noindent
+  \fcolorbox{#1}{#2}{
+    \begin{minipage}{0.965\textwidth}
+    #3
+    \end{minipage}
+  }
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{0.9cm}
+{\Large\bfseries\color{navy} REVIEW COACH/EVALUATOR\par}
+\vspace{0.25cm}
+{\huge\bfseries\color{navy} Per JK dan Per Indikator Kompetensi\par}
+\vspace{0.25cm}
+{\Large JK 1 - Melakukan Perencanaan PBJ Pemerintah\par}
+\vspace{0.7cm}
+\rule{0.84\textwidth}{1.1pt}
+\vspace{0.6cm}
+
+\begin{tabular}{>{\bfseries}p{4.3cm}p{9.4cm}}
+Peserta & Nurmala Daeng Kanang, S.T \\
+NIP & 197712102009022002 \\
+Instansi & Pemerintah Provinsi Sulawesi Barat \\
+Dokumen direview & Laporan JK Perencanaan - Pelatihan Penjenjangan JF PPBJ Ahli Madya; Dokumen Ketentuan PPK Pembangunan Fasilitas Sampah \\
+Paket kajian & Pembangunan Fasilitas Pengolahan Sampah Landfill Mining dan Refused Derived Fuel (RDF) Plant di Provinsi ABC \\
+Nilai paket & Rp900.000.000.000,- \\
+Jenis pengadaan & Pekerjaan Konstruksi Terintegrasi Rancang dan Bangun (Design and Build) \\
+Status review & \major: layak dikembangkan sebagai portofolio Level 4, tetapi belum siap seminar tanpa revisi substansial pada indikator 4.3 dan 4.4 \\
+\end{tabular}
+
+\vfill
+{\large Disusun sebagai catatan review, perbaikan, dan rekomendasi berbasis indikator kompetensi dan regulasi PBJ\par}
+\vspace{0.25cm}
+{\large 17 Juni 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Ringkasan Eksekutif}
+
+\reviewbox{riskred}{lightgray}{
+\textbf{Kesimpulan utama.} Paket yang dipilih berpotensi kuat untuk memenuhi standar JK 1 Level 4/Madya karena merupakan pekerjaan konstruksi terintegrasi rancang dan bangun bernilai besar, memuat teknologi RDF, landfill mining, BIM, SCADA/CEMS, pengujian kinerja, risiko geoteknik, risiko lingkungan, dan kebutuhan tenaga ahli lintas disiplin. Namun laporan peserta belum siap dinilai final karena indikator 4.3 dan 4.4 masih berupa prompt/template, bukan analisis. Indikator 4.1 relatif kuat; indikator 4.2 cukup kuat secara narasi tetapi masih lemah dari sisi bukti kertas kerja reviu pagu/penetapan pagu pekerjaan rancang bangun dan sinkronisasi istilah regulasi.
+}
+
+\vspace{0.35cm}
+
+\begin{longtable}{p{2.3cm}p{4.6cm}p{2.3cm}p{5.2cm}}
+\rowcolor{lightblue}
+\textbf{JK/Indikator} & \textbf{Objek kompetensi} & \textbf{Status} & \textbf{Keputusan review} \\
+\endfirsthead
+\rowcolor{lightblue}
+\textbf{JK/Indikator} & \textbf{Objek kompetensi} & \textbf{Status} & \textbf{Keputusan review} \\
+\endhead
+JK 1 - 4.1 & Penyusunan Spesifikasi Teknis/KAK atau Dokumen Ketentuan PPK berbasis input, proses, output & \ok & Dapat dipertahankan, tetapi perlu membersihkan placeholder dan menautkan setiap klaim teknis ke dokumen pendukung. \\
+JK 1 - 4.2 & Penyusunan Perkiraan Harga/Reviu Pagu/Penetapan Pagu Rancang Bangun sesuai analisis proses pekerjaan kompleks & \statpartial & Narasi cukup, tetapi dokumen utama/kertas kerja pagu pekerjaan rancang bangun belum terlihat sebagai lampiran yang dapat ditelusuri. \\
+JK 1 - 4.3 & Perumusan Strategi Pengadaan sesuai tujuan organisasi/tujuan pengadaan & \bad & Belum dapat dinilai; bagian laporan masih berupa daftar pertanyaan 5W1H. Wajib ditulis ulang. \\
+JK 1 - 4.4 & Perumusan Organisasi Pengadaan Pemerintah & \bad & Belum dapat dinilai; belum ada struktur organisasi, uraian fungsi, analisis jabatan/beban kerja, atau peningkatan kapabilitas UKPBJ. \\
+\end{longtable}
+
+\section{Metode Review dan Sub-Agent}
+
+Review ini menggunakan alur kerja agent dan sub-agent sebagai berikut. Dalam Codex, sub-agent digunakan untuk memecah audit menjadi fokus yang berbeda; hasil akhir tetap disintesis oleh reviewer utama.
+
+\begin{longtable}{p{4.2cm}p{10.4cm}}
+\rowcolor{lightblue}
+\textbf{Peran agent/sub-agent} & \textbf{Fokus pemeriksaan} \\
+\endfirsthead
+\rowcolor{lightblue}
+\textbf{Peran agent/sub-agent} & \textbf{Fokus pemeriksaan} \\
+\endhead
+coach-ppbj-orchestrator & Menyusun sintesis akhir per JK dan per indikator agar catatan dapat langsung dipakai Coach/Evaluator. \\
+ppbj-format-auditor & Mengecek format laporan pelatihan, lembar pengesahan, daftar isi/tabel/gambar/lampiran, Bab I-Bab III, dan placeholder. \\
+ppbj-competency-mapper & Memetakan isi laporan ke indikator 4.1 sampai 4.4 pada JK 1 Perencanaan PBJ. \\
+ppbj-evidence-auditor & Mengecek dokumen utama dan dokumen pendukung per indikator, termasuk apakah bukti tersedia atau baru disebutkan. \\
+ppbj-regulation-reviewer & Mengecek kesesuaian rujukan dengan Perpres PBJ, Perlem LKPP 12/2021, Perlem LKPP 4/2024, dan MDP Lampiran VI. \\
+ppbj-complexity-reviewer & Mengecek apakah paket benar-benar menunjukkan karakter Level 4/Madya, bukan hanya pekerjaan biasa. \\
+ppbj-final-editor & Merapikan catatan menjadi bahasa evaluasi yang tegas, sopan, dan actionable. \\
+\end{longtable}
+
+\section{Dokumen yang Direview}
+
+\begin{longtable}{p{4.0cm}p{3.2cm}p{7.0cm}}
+\rowcolor{lightblue}
+\textbf{Dokumen} & \textbf{Status dibaca} & \textbf{Fungsi dalam review} \\
+\endfirsthead
+\rowcolor{lightblue}
+\textbf{Dokumen} & \textbf{Status dibaca} & \textbf{Fungsi dalam review} \\
+\endhead
+Laporan JK Perencanaan - Pelatihan Penjenjangan JF PPBJ Ahli Madya (Nurmala DK).docx & Dibaca & Dokumen utama laporan peserta untuk JK 1 Perencanaan. Menjadi sumber penilaian format, Bab I, Bab II, Bab III, dan pemenuhan indikator 4.1-4.4. \\
+Dokumen Ketentuan PPK Pembangunan Fasilitas Sampah (Nurmala).ok.docx & Dibaca & Dokumen teknis utama yang mendukung indikator 4.1 dan sebagian 4.2. Memuat latar belakang, maksud/tujuan, pagu, daftar pembayaran, waktu, basic design, risiko, keluaran, kriteria pengujian, tenaga ahli, inovasi, perizinan, schedule of rates, dan bagian harga satuan. \\
+Peraturan LKPP Nomor 4 Tahun 2024 & Dicek teks & Rujukan utama untuk pengadaan pekerjaan konstruksi terintegrasi rancang dan bangun; terutama Dokumen Ketentuan PPK, reviu pagu, rancangan kontrak, dan dokumen pemilihan. \\
+Peraturan LKPP Nomor 12 Tahun 2021 & Dicek teks & Rujukan umum PBJ melalui Penyedia: persiapan pengadaan, spesifikasi teknis/KAK, HPS, rancangan kontrak, dan reviu dokumen persiapan. Untuk konstruksi terintegrasi, digunakan bersama pengecualian/penyesuaian Perlem 4/2024. \\
+MDP Lampiran VI Konstruksi Terintegrasi Rancang dan Bangun & Dicek teks & Rujukan model dokumen pemilihan untuk konstruksi terintegrasi: dokumen kualifikasi, dokumen tender prakualifikasi dua file, sistem harga terendah ambang batas/sistem nilai, dan rancangan kontrak dengan Konsultan MK/Tim Teknis. \\
+\end{longtable}
+
+\section{Gate Regulasi yang Harus Dipakai}
+
+\subsection{Regulasi Utama untuk Paket Ini}
+
+Karena paket adalah \textbf{pekerjaan konstruksi terintegrasi rancang dan bangun}, rujukan regulasi tidak cukup hanya memakai aturan umum PBJ melalui Penyedia. Urutan yang lebih aman untuk laporan peserta adalah:
+
+\begin{enumerate}
+  \item \textbf{Perpres PBJ yang berlaku}: Perpres 16/2018 beserta perubahannya, termasuk Perpres 12/2021 dan, bila konteks laporan tahun 2026 menggunakan regulasi terbaru, Perpres 46/2025.
+  \item \textbf{Perlem LKPP 4/2024}: rujukan khusus konstruksi terintegrasi rancang dan bangun. Ini harus menjadi rujukan utama untuk Dokumen Ketentuan PPK, reviu pagu rancang bangun, rancangan kontrak, dan pemilihan penyedia pekerjaan terintegrasi.
+  \item \textbf{Perlem LKPP 12/2021}: rujukan umum persiapan pengadaan melalui Penyedia, terutama prinsip spesifikasi/KAK, HPS, rancangan kontrak, dan reviu oleh Pokja. Namun bagian konstruksi terintegrasi yang sudah diperbarui harus tunduk pada Perlem 4/2024.
+  \item \textbf{MDP Lampiran VI}: rujukan model dokumen pemilihan untuk tender konstruksi terintegrasi rancang dan bangun.
+\end{enumerate}
+
+\subsection{Catatan Penting Regulasi untuk Laporan Peserta}
+
+\begin{longtable}{p{4.0cm}p{5.2cm}p{5.2cm}}
+\rowcolor{lightblue}
+\textbf{Isu regulasi} & \textbf{Temuan di laporan} & \textbf{Rekomendasi perbaikan} \\
+\endfirsthead
+\rowcolor{lightblue}
+\textbf{Isu regulasi} & \textbf{Temuan di laporan} & \textbf{Rekomendasi perbaikan} \\
+\endhead
+Konteks tahun paket vs regulasi terbaru & Paket ditulis Tahun Anggaran 2021-2022, tetapi Bab I merujuk Perpres 46/2025 dan Perlem 4/2024. & Tegaskan apakah laporan adalah simulasi/reviu tahun 2026 dengan regulasi terbaru, atau analisis historis paket 2021-2022. Jika historis, pisahkan \textit{regulasi saat paket berjalan} dan \textit{regulasi terbaru sebagai pembanding}. \\
+Istilah Dokumen Ketentuan PPK & Laporan sudah memakai Dokumen Ketentuan PPK untuk konstruksi terintegrasi. Ini tepat untuk design and build. & Perkuat dengan menyebut bahwa untuk konstruksi terintegrasi, dokumen ini memuat minimum requirements, basic design, keluaran, kriteria pengujian, tenaga ahli, inovasi, perizinan, dan bagian pekerjaan harga satuan bila ada. \\
+HPS, pagu, dan perkiraan harga & Laporan memakai istilah Pagu Rancang Bangun, HPS, dan Perkiraan Harga secara bergantian. & Untuk pekerjaan konstruksi terintegrasi rancang dan bangun, jangan posisikan indikator ini sebagai HPS biasa. Jika mengikuti Perlem 4/2024, gunakan \textbf{reviu pagu anggaran dan penetapan pagu pekerjaan rancang dan bangun}; jelaskan hubungan dengan estimasi biaya pada aturan umum. Jika ingin menyebut pengecualian HPS pada tender pekerjaan terintegrasi, cantumkan nomor pasal hanya setelah diverifikasi langsung. \\
+Bentuk kontrak lumsum dan harga satuan & Dokumen Ketentuan PPK menyatakan kontrak lumsum, tetapi juga memuat bagian pekerjaan harga satuan seperti landfill mining dan soil improvement. & Ini dapat diterima jika dijelaskan sebagai bagian pekerjaan tertentu yang sejak awal dicantumkan dalam Dokumen Ketentuan PPK dan rancangan kontrak. Jangan menulis seolah semua pekerjaan dibayar harga satuan. \\
+Metode pemilihan dan evaluasi & Indikator 4.3 belum menjawab metode pemilihan, prakualifikasi, dua file, sistem nilai/ambang batas, dan strategi pasar. & Tambahkan alasan pemilihan metode berdasarkan MDP Lampiran VI dan karakter paket. Untuk paket RDF/landfill mining yang sangat teknis, rekomendasi awal adalah Tender, Prakualifikasi, Dua File, \textbf{Sistem Nilai}; tetap beri alasan mengapa kualitas teknis menentukan keberhasilan output. \\
+Organisasi pengadaan & Indikator 4.4 belum menjawab struktur organisasi, tugas fungsi, analisis jabatan, beban kerja, Tim Teknis/Tenaga Ahli/Konsultan MK. & Tambahkan struktur organisasi pengadaan yang menghubungkan PA/KPA, PPK, UKPBJ/Pokja, Tim Teknis/Tenaga Ahli, Konsultan MK, APIP, dan unit pengguna. \\
+\end{longtable}
+
+\section{Review Per JK}
+
+\subsection{JK 1 - Melakukan Perencanaan Pengadaan Barang/Jasa Pemerintah}
+
+Jenis kompetensi yang direview adalah \textbf{JK 1: Melakukan Perencanaan PBJ Pemerintah}. Berdasarkan format laporan pelatihan, JK 1 seharusnya membuktikan kemampuan peserta dalam empat indikator:
+
+\begin{enumerate}
+  \item 4.1 menyusun Spesifikasi Teknis/KAK atau Dokumen Ketentuan PPK untuk pekerjaan kompleks berbasis input, proses, dan output.
+  \item 4.2 menyusun Perkiraan Harga/Reviu Pagu/Penetapan Pagu Pekerjaan Rancang Bangun berdasarkan analisis proses produksi/pelaksanaan dan kesesuaian dengan Dokumen Ketentuan PPK.
+  \item 4.3 merumuskan Strategi Pengadaan sesuai tujuan organisasi dan/atau tujuan PBJ.
+  \item 4.4 merumuskan Organisasi Pengadaan Barang/Jasa Pemerintah.
+\end{enumerate}
+
+\subsection{Kelayakan Paket untuk JK 1 Level 4}
+
+Paket yang dipakai peserta \textbf{layak secara substansi} untuk JK 1 Level 4 karena memiliki ciri kompleks:
+
+\begin{itemize}
+  \item \textbf{Kompleksitas teknis}: integrasi landfill mining, RDF Plant, bio-drying, shredder, trommel screen, conveyor, CEMS, SCADA, BIM, geoteknik landfill, dan struktur hanggar bentang lebar.
+  \item \textbf{Kompleksitas risiko}: risiko desain, tanah lunak/timbunan sampah, lindi, gas metana, bau, emisi, keselamatan konstruksi, kegagalan performa, kurs impor, dan pasokan mesin.
+  \item \textbf{Kompleksitas tata kelola}: nilai Rp900 miliar, kontrak tahun jamak, kebutuhan tenaga ahli lintas bidang, koordinasi PA/KPA-PPK-UKPBJ-Tim Teknis-Konsultan MK-APIP.
+  \item \textbf{Kompleksitas output}: output tidak hanya bangunan fisik, tetapi fasilitas yang harus lulus performance proving, memenuhi parameter mutu RDF, emisi, lindi, dan kapasitas operasi.
+\end{itemize}
+
+Namun kelayakan paket tidak otomatis membuat laporan lulus. Peserta harus membuktikan kompetensi melalui dokumen utama, dokumen pendukung, analisis 5W1H, dan rekomendasi yang konkret per indikator.
+
+\section{Review Per Indikator Kompetensi}
+
+\subsection{Indikator 4.1 - Penyusunan Spesifikasi Teknis/KAK atau Dokumen Ketentuan PPK}
+
+\subsubsection*{Status}
+\ok. Indikator ini adalah bagian paling kuat dalam laporan.
+
+\subsubsection*{Bukti yang Sudah Ada}
+\begin{itemize}
+  \item Laporan memuat analisis 5W1H relatif lengkap: pihak terlibat, waktu penyusunan, lokasi, alasan kebutuhan, dan langkah penyusunan Dokumen Ketentuan PPK.
+  \item Dokumen Ketentuan PPK memuat latar belakang, maksud dan tujuan, sumber pendanaan, pagu, daftar pembayaran, waktu pelaksanaan, basic design, standar mutu, risiko, kebutuhan lahan, gambar dasar, keluaran, kriteria pengujian, acceptance criteria, tenaga ahli, inovasi, perizinan, schedule of rates, dan bagian pekerjaan harga satuan.
+  \item Substansi input-proses-output cukup terlihat: input berupa sampah, lahan, tenaga ahli, mesin, material, data geoteknik; proses berupa landfill mining, bio-drying, shredding, pemilahan, commissioning; output berupa fasilitas RDF, produk RDF, reduksi residu, emisi/lindi sesuai baku mutu.
+\end{itemize}
+
+\subsubsection*{Kesesuaian Regulasi}
+\begin{longtable}{p{4.0cm}p{5.4cm}p{5.0cm}}
+\rowcolor{lightblue}
+\textbf{Butir regulasi/substansi} & \textbf{Kondisi dokumen peserta} & \textbf{Penilaian} \\
+\endfirsthead
+\rowcolor{lightblue}
+\textbf{Butir regulasi/substansi} & \textbf{Kondisi dokumen peserta} & \textbf{Penilaian} \\
+\endhead
+Dokumen Ketentuan PPK untuk konstruksi terintegrasi & Sudah dibuat sebagai dokumen terpisah dan cukup detail. & Sesuai arah Perlem 4/2024. \\
+Basic design/rancangan awal & Memuat geoteknik, layout, proses, gambar minimum, BIM, kapasitas, teknologi, dan standar. & Kuat, tetapi perlu lampiran gambar benar-benar tersedia. \\
+Keluaran dan acceptance criteria & Memuat DED/RTR, hasil fisik, as-built, BIM, SOP, training, cold/hot commissioning, performance run, mutu RDF, emisi/lindi. & Kuat. Ini menunjukkan output terukur. \\
+Tenaga ahli/personel manajerial & Ada daftar tenaga ahli perancang dan personel manajerial minimal. & Kuat, perlu konsistensi syarat pengalaman dan sertifikat. \\
+Bagian harga satuan bila ada & Ada uraian landfill mining dan soil improvement sebagai bagian harga satuan. & Perlu diperjelas agar tidak bertentangan dengan kontrak lumsum. \\
+\end{longtable}
+
+\subsubsection*{Gap dan Risiko}
+\begin{enumerate}
+  \item Masih ada placeholder pada tabel identitas: satuan kerja, jenis pengadaan dalam kurung pilihan, sumber dana, sumber portofolio, peran peserta, dokumen utama/pendukung, status tersedia/disimulasikan.
+  \item Ada inkonsistensi kapasitas: 1.000 ton/hari, 2.000 ton/hari, dan 2 x 1.000 ton/hari. Peserta harus memilih narasi teknis tunggal dan menjelaskan apakah 1.000 ton/hari untuk landfill mining, 1.000 ton/hari untuk fresh waste, atau total 2.000 ton/hari.
+  \item Ada inkonsistensi durasi: 13 bulan/420 hari, 570 hari, dan O\&M 180 hari. Perlu satu baseline jadwal.
+  \item Ada typo: ``Kontruksi'', ``PENJENGAN'', ``Perumusan Perumusan'', dan ``KaruniaNya''.
+\end{enumerate}
+
+\subsubsection*{Rekomendasi Perbaikan}
+\begin{enumerate}
+  \item Lengkapi tabel identitas paket dengan jawaban final, bukan pilihan template.
+  \item Tambahkan matriks \textbf{input-proses-output} yang langsung mengaitkan kebutuhan teknis dengan klausul Dokumen Ketentuan PPK.
+  \item Tambahkan tabel \textbf{traceability}: kebutuhan layanan $\rightarrow$ risiko $\rightarrow$ spesifikasi minimum $\rightarrow$ kriteria uji $\rightarrow$ dokumen pendukung.
+  \item Lampirkan atau rujuk jelas: basic design, gambar layout/PFD, data geoteknik, data timbulan/komposisi sampah, standar teknis, dan kajian/market information.
+\end{enumerate}
+
+\subsection{Indikator 4.2 - Penyusunan Perkiraan Harga/Reviu Pagu/Penetapan Pagu Rancang Bangun}
+
+\subsubsection*{Status}
+\statpartial. Narasi analisis sudah cukup baik, tetapi bukti dokumen utama belum cukup kuat.
+
+\subsubsection*{Bukti yang Sudah Ada}
+\begin{itemize}
+  \item Laporan menjelaskan pihak yang terlibat: KPA, PPK, Tim Teknis, Konsultan Perencana/Konsultan MK, APIP, vendor/fabrikan.
+  \item Laporan menjelaskan metode estimasi: WBS, block cost estimate, RFI/vendor quotation, CIF, AHSP, HSPK/standar harga, SBM, data inflasi, billing rate INKINDO.
+  \item Dokumen Ketentuan PPK memuat pagu Rp900 miliar, cakupan biaya lumsum, schedule of rates, termin pembayaran, dan bagian pekerjaan harga satuan.
+\end{itemize}
+
+\subsubsection*{Kesesuaian Regulasi}
+\begin{longtable}{p{4.0cm}p{5.4cm}p{5.0cm}}
+\rowcolor{lightblue}
+\textbf{Butir regulasi/substansi} & \textbf{Kondisi dokumen peserta} & \textbf{Penilaian} \\
+\endfirsthead
+\rowcolor{lightblue}
+\textbf{Butir regulasi/substansi} & \textbf{Kondisi dokumen peserta} & \textbf{Penilaian} \\
+\endhead
+Penyusunan estimasi/reviu pagu berdasarkan data yang dapat dipertanggungjawabkan & Laporan menyebut RFI, AHSP, standar harga, historical cost, vendor/fabrikan, inflasi. & Sesuai arah pembentukan perkiraan biaya, tetapi bukti data belum dilampirkan. Untuk design and build, narasi perlu diarahkan ke pagu pekerjaan rancang bangun, bukan HPS biasa. \\
+Nilai pagu pekerjaan rancang bangun terhadap pagu anggaran & Laporan menyebut pagu Rp900 miliar termasuk PPN. & Perlu jelaskan apakah angka itu pagu anggaran, pagu pekerjaan rancang bangun, atau angka simulasi estimasi. \\
+Reviu pagu pekerjaan rancang bangun & Dokumen Ketentuan PPK memuat pagu dan cakupan biaya; laporan belum menunjukkan hasil reviu pagu. & Perlu ditambah sebagai output indikator 4.2 sesuai Perlem 4/2024. \\
+Kesesuaian harga dengan spesifikasi/Ketentuan PPK & Laporan sudah menghubungkan CEMS, SCADA, SMKK, commissioning, O\&M, fondasi, dan mesin RDF dengan biaya. & Cukup kuat secara logika; perlu kertas kerja. \\
+Schedule of rates pada kontrak lumsum & Ada dalam Dokumen Ketentuan PPK. & Tepat jika dijelaskan sebagai daftar tarif/harga penyusun untuk pembayaran/perubahan, bukan mengganti sifat lumsum pekerjaan utama. \\
+\end{longtable}
+
+\subsubsection*{Gap dan Risiko}
+\begin{enumerate}
+  \item Tidak terlihat lampiran \textbf{kertas kerja perhitungan perkiraan harga/reviu pagu/penetapan pagu pekerjaan rancang bangun}. Narasi tanpa kertas kerja sulit dinilai.
+  \item Kepmen PUPR No. 33/2025 disebut untuk paket 2021-2022. Ini berisiko temporal. Jika digunakan sebagai regulasi terbaru/simulasi, harus disebutkan; jika paket historis, gunakan aturan yang berlaku saat itu.
+  \item PPN 11\% untuk paket 2021-2022 perlu dijelaskan tanggal kontrak/penetapan pagu karena perubahan tarif PPN terjadi di periode tersebut.
+  \item Overhead dan keuntungan maksimal 15\% disebut, tetapi perlu sumber regulasi/standar yang diverifikasi.
+\end{enumerate}
+
+\subsubsection*{Rekomendasi Perbaikan}
+\begin{enumerate}
+  \item Buat lampiran \textbf{Kertas Kerja Perkiraan Harga/Pagu Rancang Bangun} minimal berisi: WBS, volume/asumsi, metode estimasi, sumber harga, tahun harga, koreksi lokasi/kurs/inflasi, pajak, overhead, risiko, dan total.
+  \item Pisahkan komponen harga: desain/RTR/DED, sipil-struktur, MEP/mesin RDF, lingkungan, SMKK, commissioning, O\&M assistance, pajak, contingency jika boleh/tidak boleh menurut ketentuan, dan schedule of rates.
+  \item Buat tabel kesesuaian \textbf{Dokumen Ketentuan PPK $\leftrightarrow$ komponen harga} agar evaluator melihat bahwa harga mengikuti spesifikasi.
+  \item Jelaskan istilah: jika memakai Perlem 4/2024, tulis ``pagu pekerjaan rancang dan bangun''; jika memakai Perlem 12/2021, jelaskan posisi HPS/estimasi harga umum. Jangan mencampur tanpa definisi.
+\end{enumerate}
+
+\subsection{Indikator 4.3 - Perumusan Strategi Pengadaan}
+
+\subsubsection*{Status}
+\bad. Indikator belum terpenuhi dalam laporan utama.
+
+\subsubsection*{Bukti yang Sudah Ada}
+Laporan baru menampilkan pertanyaan 5W1H: Who, When, Where, What, Why, How. Belum ada jawaban analitis tentang strategi pengadaan.
+
+\subsubsection*{Kesesuaian Regulasi}
+\begin{longtable}{p{4.0cm}p{5.4cm}p{5.0cm}}
+\rowcolor{lightblue}
+\textbf{Butir regulasi/substansi} & \textbf{Kondisi dokumen peserta} & \textbf{Penilaian} \\
+\endfirsthead
+\rowcolor{lightblue}
+\textbf{Butir regulasi/substansi} & \textbf{Kondisi dokumen peserta} & \textbf{Penilaian} \\
+\endhead
+Strategi pengadaan sesuai tujuan organisasi dan tujuan PBJ & Belum ditulis. & Belum sesuai indikator. \\
+Pemilihan model rancang dan bangun & Paket sudah disebut design and build, tetapi alasan strategis belum dianalisis di 4.3. & Perlu ditulis: kenapa design and build lebih tepat dari design-bid-build. \\
+Metode pemilihan, prakualifikasi, dua file, sistem nilai/ambang batas & Belum dibahas. & Wajib dikaitkan dengan MDP Lampiran VI. \\
+Strategi pasar dan kualifikasi penyedia & Belum dibahas. & Wajib memuat market sounding/RFI, keterbatasan vendor teknologi RDF, konsorsium/KSO, kemampuan design-builder. \\
+Strategi mitigasi risiko pengadaan & Belum dibahas. & Wajib memuat risiko desain, performa, geoteknik, lingkungan, kurs/impor, dan risiko gagal kompetisi. \\
+\end{longtable}
+
+\subsubsection*{Isi Minimal yang Harus Ditambahkan}
+\begin{enumerate}
+  \item \textbf{Tujuan organisasi}: pengurangan timbulan sampah, peningkatan kapasitas pengolahan, pemulihan kapasitas TPA, pemenuhan baku mutu lingkungan, keberlanjutan layanan publik.
+  \item \textbf{Tujuan pengadaan}: memperoleh penyedia dengan tanggung jawab tunggal desain-konstruksi-komisioning-performance proving.
+  \item \textbf{Alternatif strategi}: design-bid-build, design and build, KPBU, atau paket terpisah sipil dan mesin. Jelaskan plus-minusnya.
+  \item \textbf{Strategi yang dipilih}: konstruksi terintegrasi rancang dan bangun dengan prakualifikasi, dua file, dan metode evaluasi yang memberi bobot signifikan pada teknis/performa.
+  \item \textbf{Strategi pasar}: market sounding/RFI, identifikasi vendor global, potensi KSO/lead firm, persyaratan pengalaman RDF/WTE/landfill mining, kemampuan pembiayaan dan after-sales.
+  \item \textbf{Strategi kontrak}: lumsum berbasis milestone dan acceptance criteria; bagian harga satuan hanya untuk pekerjaan yang sejak awal ditentukan berisiko volume.
+  \item \textbf{Strategi risiko}: risiko dialokasikan ke pihak yang paling mampu mengendalikan, dengan mitigasi dalam Dokumen Ketentuan PPK dan rancangan kontrak.
+\end{enumerate}
+
+\subsubsection*{Contoh Narasi yang Disarankan}
+\begin{quote}
+Strategi pengadaan yang dipilih untuk paket ini adalah pekerjaan konstruksi terintegrasi rancang dan bangun karena output yang dibutuhkan bukan hanya bangunan fisik, tetapi fasilitas pengolahan sampah yang harus memenuhi kinerja fungsional: kapasitas pengolahan, mutu RDF, pengendalian emisi, pengolahan lindi, dan keberhasilan commissioning. Strategi ini lebih tepat dibanding design-bid-build karena desain proses, instalasi mesin, konstruksi sipil, dan performance proving saling bergantung. Dengan design and build, satu penyedia bertanggung jawab atas integrasi desain dan pelaksanaan sehingga risiko interface antar-kontraktor dapat ditekan.
+\end{quote}
+
+\subsection{Indikator 4.4 - Perumusan Organisasi Pengadaan Barang/Jasa Pemerintah}
+
+\subsubsection*{Status}
+\bad. Indikator belum terpenuhi dalam laporan utama.
+
+\subsubsection*{Bukti yang Sudah Ada}
+Laporan hanya memuat pertanyaan: siapa pihak terlibat, kapan, di mana, struktur organisasi, uraian tugas, proses pengadaan, analisis jabatan, analisis beban kerja, alasan perumusan organisasi, dan peningkatan kapabilitas UKPBJ. Belum ada jawaban.
+
+\subsubsection*{Kesesuaian Regulasi dan Standar Kompetensi}
+\begin{longtable}{p{4.0cm}p{5.4cm}p{5.0cm}}
+\rowcolor{lightblue}
+\textbf{Butir regulasi/substansi} & \textbf{Kondisi dokumen peserta} & \textbf{Penilaian} \\
+\endfirsthead
+\rowcolor{lightblue}
+\textbf{Butir regulasi/substansi} & \textbf{Kondisi dokumen peserta} & \textbf{Penilaian} \\
+\endhead
+Struktur organisasi pengadaan & Belum ada bagan atau uraian struktur. & Belum memenuhi indikator. \\
+Uraian tugas/fungsi para pihak & Pihak disebut cukup baik pada 4.1 dan 4.2, tetapi belum dirumuskan sebagai organisasi pengadaan pada 4.4. & Dapat dipindahkan/dikembangkan dari 4.1-4.2. \\
+Kebutuhan Tim Teknis/Tenaga Ahli/Konsultan MK & Ada di Dokumen Ketentuan PPK, tetapi belum menjadi analisis organisasi. & Perlu dijadikan basis desain organisasi pengadaan. \\
+Analisis jabatan dan beban kerja & Belum ada. & Wajib ditambahkan minimal dalam bentuk matriks beban tugas dan kompetensi. \\
+Peningkatan kapabilitas UKPBJ & Belum ada. & Wajib ditambahkan: kebutuhan reviu teknis, probity, market sounding, dokumen pemilihan, dan manajemen risiko. \\
+\end{longtable}
+
+\subsubsection*{Isi Minimal yang Harus Ditambahkan}
+\begin{enumerate}
+  \item \textbf{Bagan organisasi pengadaan}: PA/KPA, PPK, UKPBJ/Pokja Pemilihan, Tim Teknis/Tenaga Ahli, Konsultan MK, APIP, unit pengguna, dan narahubung lingkungan/perizinan.
+  \item \textbf{RACI matrix}: siapa Responsible, Accountable, Consulted, dan Informed untuk Dokumen Ketentuan PPK, reviu pagu, rancangan kontrak, dokumen pemilihan, market sounding, reviu risiko, dan evaluasi teknis.
+  \item \textbf{Analisis kebutuhan kompetensi}: teknologi RDF, landfill mining, geoteknik, struktur, MEP, lingkungan, SMKK, kontrak konstruksi terintegrasi, harga/kurs/impor, probity.
+  \item \textbf{Analisis beban kerja}: kegiatan yang tidak dapat ditangani PPK sendiri dan harus dibantu Tim Teknis/Tenaga Ahli/Konsultan MK.
+  \item \textbf{Peningkatan kapabilitas UKPBJ}: pembentukan tim reviu spesialis, template MDP Lampiran VI, checklist Dokumen Ketentuan PPK, mekanisme probity, database vendor teknologi, dan lesson learned.
+\end{enumerate}
+
+\subsubsection*{Contoh Struktur Organisasi yang Disarankan}
+
+\begin{longtable}{p{3.0cm}p{4.8cm}p{6.8cm}}
+\rowcolor{lightblue}
+\textbf{Aktor} & \textbf{Peran utama} & \textbf{Alasan diperlukan pada paket ini} \\
+\endfirsthead
+\rowcolor{lightblue}
+\textbf{Aktor} & \textbf{Peran utama} & \textbf{Alasan diperlukan pada paket ini} \\
+\endhead
+PA/KPA & Menetapkan arah, kebutuhan, anggaran, tim, dan kebijakan strategis & Nilai paket besar, multi-years, berdampak lingkungan dan layanan publik. \\
+PPK & Menyusun/menetapkan Dokumen Ketentuan PPK, pagu, rancangan kontrak, dan koordinasi persiapan pengadaan & Paket design and build membutuhkan keputusan teknis dan kontraktual yang terintegrasi. \\
+UKPBJ/Pokja & Menyusun/reviu dokumen pemilihan dan melaksanakan pemilihan penyedia & Metode pemilihan harus sesuai MDP konstruksi terintegrasi. \\
+Tim Teknis/Tenaga Ahli & Memberi masukan teknis RDF, geoteknik, struktur, lingkungan, SMKK, MEP, BIM & PPK membutuhkan keahlian khusus yang tidak lazim pada konstruksi umum. \\
+Konsultan MK/Perencana Awal & Quality assurance basic design, supervisi teknis, masukan desain dan kinerja & Rancang bangun butuh kendali mutu dan jembatan antara kebutuhan pengguna dan desain penyedia. \\
+APIP/Probity & Reviu akuntabilitas, risiko mark-up, risiko konflik kepentingan, dan kewajaran proses & Nilai besar dan pasar terbatas meningkatkan risiko tata kelola. \\
+Unit pengguna/DLH & Menetapkan kebutuhan layanan, data timbulan sampah, operasional, dan acceptance criteria & Output harus operasional, bukan hanya fisik bangunan. \\
+\end{longtable}
+
+\section{Audit Format Laporan}
+
+\begin{longtable}{p{4.0cm}p{5.2cm}p{5.2cm}}
+\rowcolor{lightblue}
+\textbf{Komponen format} & \textbf{Temuan} & \textbf{Rekomendasi} \\
+\endfirsthead
+\rowcolor{lightblue}
+\textbf{Komponen format} & \textbf{Temuan} & \textbf{Rekomendasi} \\
+\endhead
+Halaman sampul & Ada, tetapi masih terdapat catatan template ``disesuaikan dengan Jenis Kompetensi...''. & Hapus semua catatan template. \\
+Lembar pengesahan sebelum/sesudah seminar & Ada, tetapi tanggal, nama Coach/Evaluator, dan NIP masih kosong. Ada typo ``PENJENGAN''. & Lengkapi saat final dan perbaiki typo. \\
+Kata pengantar & Masih berisi placeholder penyelenggara dan daftar ucapan terima kasih kosong. & Isi nama penyelenggara dan pihak terkait, atau ringkas. \\
+Daftar isi/tabel/gambar/lampiran & Masih template: Tabel 1, Tabel 2, Gambar 1, Lampiran 1, dst. & Perbarui otomatis/manual sesuai isi final. \\
+Bab I & Sudah memuat latar belakang dan kompleksitas, tetapi perlu menegaskan sumber portofolio dan posisi peserta. & Jelaskan apakah peserta pemilik pekerjaan, reviewer, atau simulator, serta sumber dokumen. \\
+Konteks ``Provinsi ABC'' & Laporan dan Dokumen Ketentuan PPK memakai nama anonim/simulasi ``Provinsi ABC''. & Jika ini studi kasus/simulasi, tulis eksplisit pada Bab I. Jika ini portofolio riil yang dianonimkan, tulis bahwa nama lokasi/instansi disamarkan untuk menjaga kerahasiaan. \\
+Bab II & 4.1 dan 4.2 cukup, 4.3 dan 4.4 belum terisi. & Lengkapi 4.3 dan 4.4 sebelum seminar. \\
+Bab III & Kesimpulan dan saran kosong. & Isi setelah Bab II final; simpulan harus menyebut status tiap indikator. \\
+Lampiran & Daftar lampiran masih template dan belum menunjukkan penomoran dokumen bukti. & Buat daftar lampiran per indikator: dokumen utama dan pendukung. \\
+\end{longtable}
+
+\section{Daftar Revisi Prioritas}
+
+\subsection*{Prioritas 1 - Wajib Sebelum Seminar}
+\begin{enumerate}
+  \item Tulis ulang indikator 4.3 menjadi analisis strategi pengadaan lengkap, bukan pertanyaan.
+  \item Tulis ulang indikator 4.4 menjadi analisis organisasi pengadaan lengkap, bukan pertanyaan.
+  \item Lengkapi Bab III kesimpulan dan saran.
+  \item Hapus semua placeholder template pada sampul, pengesahan, daftar isi, tabel, gambar, lampiran, dan Bab II.
+  \item Tegaskan posisi regulasi: apakah memakai konteks terbaru 2026 atau historis 2021-2022.
+\end{enumerate}
+
+\subsection*{Prioritas 2 - Menguatkan Nilai Kompetensi}
+\begin{enumerate}
+  \item Tambahkan kertas kerja perkiraan harga/reviu pagu/penetapan pagu pekerjaan rancang bangun sebagai lampiran indikator 4.2.
+  \item Tambahkan matriks regulasi dan dokumen: Perpres, Perlem 4/2024, Perlem 12/2021, MDP Lampiran VI.
+  \item Tambahkan RACI matrix organisasi pengadaan untuk indikator 4.4.
+  \item Tambahkan matriks risiko: risiko teknis, risiko harga, risiko lingkungan, risiko pemilihan, risiko kontrak, dan mitigasi.
+  \item Sinkronkan kapasitas, durasi, PPN, lokasi, dan sumber dana.
+\end{enumerate}
+
+\section{Draft Catatan Coach/Evaluator per Indikator}
+
+\subsection*{Catatan untuk Indikator 4.1}
+Peserta sudah menunjukkan kemampuan menyusun Dokumen Ketentuan PPK untuk pekerjaan konstruksi terintegrasi yang kompleks. Dokumen memuat aspek teknis, keluaran, pengujian, tenaga ahli, risiko, dan kriteria penerimaan. Perbaikan utama adalah membersihkan template, menambahkan traceability dokumen pendukung, dan menyelaraskan kapasitas/durasi/terminologi.
+
+\subsection*{Catatan untuk Indikator 4.2}
+Peserta sudah dapat menjelaskan pendekatan penyusunan perkiraan harga berbasis WBS, block cost estimate, RFI/vendor quotation, AHSP, dan komponen biaya kompleks. Namun bukti kertas kerja harga belum terlihat. Peserta perlu melampirkan kertas kerja dan menjelaskan hubungan antara pagu anggaran, pagu pekerjaan rancang bangun, estimasi biaya, schedule of rates, dan Dokumen Ketentuan PPK. Istilah HPS sebaiknya tidak dipakai sebagai istilah utama untuk paket rancang bangun kecuali sedang menjelaskan aturan umum atau perbandingan regulasi.
+
+\subsection*{Catatan untuk Indikator 4.3}
+Indikator ini belum dapat dinilai karena laporan masih memuat daftar pertanyaan 5W1H. Peserta perlu menulis analisis strategi pengadaan: tujuan organisasi, alternatif strategi, alasan memilih design and build, metode pemilihan, prakualifikasi, sistem evaluasi, strategi pasar, strategi kontrak, dan mitigasi risiko.
+
+\subsection*{Catatan untuk Indikator 4.4}
+Indikator ini belum dapat dinilai karena laporan belum memuat rumusan organisasi pengadaan. Peserta perlu membuat struktur organisasi pengadaan, RACI matrix, analisis jabatan/beban kerja, kebutuhan kompetensi teknis, peran Tim Teknis/Tenaga Ahli/Konsultan MK, dan strategi peningkatan kapabilitas UKPBJ.
+
+\section{Status Kesiapan Seminar}
+
+\reviewbox{riskred}{lightgray}{
+\textbf{Status: belum siap seminar final.} Dokumen layak dilanjutkan karena paketnya kuat dan indikator 4.1-4.2 sudah memiliki bahan substansi. Namun untuk seminar, peserta harus terlebih dahulu menyelesaikan indikator 4.3 dan 4.4, memperbaiki gate regulasi, melengkapi bukti dokumen pendukung, dan membersihkan format laporan. Jika seminar dilakukan sebelum revisi tersebut, risiko utama adalah peserta dianggap hanya mampu menjelaskan spesifikasi dan harga, tetapi belum membuktikan kompetensi Level 4 dalam strategi dan organisasi pengadaan.
+}
+
+\end{document}
