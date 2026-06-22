@@ -109,9 +109,12 @@ Use these as reference points — flag if actual run deviates substantially:
 
 | Dataset | Confirmed N | Source |
 |---------|------------|--------|
-| `podes_mmi_b2003.dta` (all obs) | **443,744** | MCP live run 2026-04-25 |
-| `podes_mmi_b2003.dta` (in_sample==1) | **301,280** | MCP live run 2026-04-25 |
-| Analysis regression N (in_sample, balanced) | TBC after step [6] | Update when run |
+| `podes_mmi_b2003.dta` (all obs) | **489,824** | MCP live run 2026-06-22 |
+| `podes_mmi_b2003.dta` (in_sample==1) | **298,704** | MCP live run 2026-06-22 |
+| `podes_panel_harmonized.dta` (all obs) | **489,824** | MCP live run 2026-06-22 |
+| `podes_panel_harmonized.dta` (balanced, 61,228 villages × 8 waves) | **489,824** | MCP live run 2026-06-22 |
+| `podes_panel_unbalanced.dta` (all obs) | **547,370** | MCP live run 2026-06-22 |
+| Analysis regression N (in_sample==1, balanced) | TBC — run `06_analysis_main.do` | Update after first full regression run |
 
 ---
 
