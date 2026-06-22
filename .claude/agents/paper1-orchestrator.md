@@ -33,6 +33,25 @@ For large Paper 1 tasks, use:
 
 ---
 
+## Fan-Out Execution Pattern
+
+This agent cannot spawn sub-agents directly. The correct two-phase workflow is:
+
+**Phase 1 — Invoke this orchestrator** to get task decomposition:
+- Returns: which agents to use, what each agent should be given, in what order.
+
+**Phase 2 — Main context** spawns the specialist agents in parallel based on the decomposition plan.
+
+When returning a decomposition, always specify:
+- Agent name
+- Exact task scope (what files/sections to audit)
+- What the agent should return
+- Whether it is a fan-out agent or an adversarial verifier
+
+---
+
+---
+
 ## Default Sub-Agent Team
 
 Use these agents when relevant:
