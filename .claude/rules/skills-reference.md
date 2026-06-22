@@ -102,19 +102,23 @@ These are single-agent skills triggered by context or user request.
 
 ---
 
-## Not Installed (do not invoke)
+## Available at User Level (not project-specific)
 
-| Command | Note |
-|---------|------|
-| `/review-paper-light` | Not currently installed. Use `/review-paper` or `econometrics-reviewer` + `the-editor` manually. |
-| `/review-paper-code` | Not currently installed. Use `replication-package-auditor` + `results-table-auditor`. |
-| `/review-grant` | Not currently installed. |
-| `/review-pap` | Not currently installed. |
-| `/paper-review` | Not currently installed. Use `literature-reviewer`. |
-| `/paper-editor` | Not currently installed. Use `the-editor`. |
-| `/econ-write` | Not installed in `.claude/skills`; may exist in Codex skills, but not in Claude project skills. |
-| `/code-audit` | Not currently installed. Use `stata-reviewer` for Stata or project rules for Python/R. |
-| `/data-profiler` | Not currently installed. Use relevant dataset auditor agents. |
-| `/deslop` | Not currently installed. Use `proofreader`. |
-| `/r-empirical-finance` | Not currently installed. |
-| `/beamer-check` | Not currently installed. |
+These skills exist as **global user-level skills** and can be invoked, but are not installed
+as project-specific skills in `.claude/skills/`. They lack Paper 1-specific context and
+calibration. For Paper 1 work, prefer the project agents listed above.
+
+| Skill | User-level? | Prefer instead (Paper 1) |
+|-------|-------------|--------------------------|
+| `/review-paper-light` | ✅ Available globally | `/review-paper` or `econometrics-reviewer` + `the-editor` |
+| `/review-paper-code` | ✅ Available globally | `replication-package-auditor` + `results-table-auditor` |
+| `/review-grant` | ✅ Available globally | — |
+| `/review-pap` | ✅ Available globally | — |
+| `/paper-review` | ✅ Available globally | `literature-reviewer` agent (Paper 1-calibrated) |
+| `/paper-editor` | ✅ Available globally | `the-editor` agent (Paper 1-calibrated) |
+| `/econ-write` | ✅ Available globally | Use directly for writing tasks |
+| `/code-audit` | ✅ Available globally | `stata-reviewer` agent (runs Stata MCP) |
+| `/data-profiler` | ✅ Available globally | Dataset auditor agents (paper1-specific) |
+| `/avoid-ai-writing` | ✅ Available globally | `proofreader` agent |
+| `/r-empirical-finance` | ✅ Available globally | — |
+| `/beamer-check` | ✅ Available globally | — |

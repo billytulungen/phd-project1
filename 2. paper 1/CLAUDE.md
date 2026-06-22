@@ -296,8 +296,7 @@ Use sub-agents for:
 
 Permanent agent definitions are stored in:
 
-- `/Users/billytulungen/PhD Project/.claude/agents/` for project-wide research agents.
-- `/Users/billytulungen/PhD Project/2. paper 1/.claude/agents/` for Paper 1-local editorial/literature agents.
+- `/Users/billytulungen/PhD Project/.claude/agents/` — **all** Paper 1 agents, including editorial (`the-editor`) and literature (`literature-reviewer`) agents.
 
 | Agent | Role |
 |-------|------|
