@@ -250,20 +250,15 @@ For the full identification audit → defer to `econometrics-reviewer`.
 
 #### Robustness / Additional Tests
 
-Verify this specific checklist for a DiD/earthquake paper:
-- [ ] Pre-trend test (event study ± 3 periods): **no significant pre-trends displayed**
-- [ ] Oster (2019) coefficient stability: **δ reported and discussed**
-- [ ] KLS / Kinky Least Squares bounds: **computed and discussed**
-- [ ] Alternative treatment threshold (MMI ≥ V and MMI ≥ VII alongside ≥ VI)
-- [ ] Alternative outcome: ACLED vs. PODES comparison
-- [ ] Conley spatial HAC standard errors
-- [ ] Alternative clustering: kabupaten and province level
-- [ ] Callaway–Sant'Anna (2021) alongside TWFE
-- [ ] Volcanic hazard placebo (SUTVA/exogeneity test)
-- [ ] PGA conversion as alternative treatment measure
+Do NOT inventory which tests are present or missing — defer to `falsification-placebo-auditor`.
+Focus only on presentation quality:
 
-Are tests presented with **a clear narrative** — not as an exhaustive laundry list?
-Are placebo tests **well-chosen** (not just convenient)?
+- [ ] Does each robustness test have **a one-sentence narrative** stating which specific threat it addresses?
+- [ ] Is the robustness section presented as **a coherent argument**, not a table dump?
+- [ ] Are placebo tests **explained** — what they test, why this geography or outcome is a valid placebo?
+- [ ] Are robustness results **discussed in the text**, not only shown in a table?
+
+A robustness section without a narrative fails at top journals even when all required tests are present.
 
 #### Conclusion
 
@@ -307,42 +302,22 @@ Are placebo tests **well-chosen** (not just convenient)?
 
 ---
 
-### Audit 5: Prose Quality Audit
+### Audit 5: Prose Quality Signal
 
-**Purpose:** Evaluate sentence-level clarity, academic tone, and readability.
+**Purpose:** Flag prose failures that would cause a referee to stop reading. For full sentence-level grammar, causal language, and notation audit → defer to `proofreader`.
 
-**Sentence-Level Checks:**
+**Flag only these high-signal problems:**
 
-- [ ] **Passive Voice Overuse**: "It is shown that..." → "We show..."
-- [ ] **Nominalizations**: "We perform an investigation" → "We investigate"
-- [ ] **Hedging Language**: Flag excessive "may," "might," "seems to suggest" when evidence supports stronger claims
-- [ ] **Jargon**: Terms that need definition for a general economics audience
-- [ ] **Sentence Length**: Flag sentences over 40 words
-- [ ] **Paragraph Unity**: Does each paragraph have one main point?
-- [ ] **Transition Logic**: Do paragraphs connect logically, with explicit signposting?
+- [ ] **Missing magnitudes in results**: "We find a significant positive effect" with no coefficient, baseline mean, or economic interpretation — flag every instance in the results section
+- [ ] **Causal language without warrant**: "earthquakes cause conflict" (or equivalent) anywhere before the identification section has been established
+- [ ] **Buried result**: main finding (sign + magnitude) does not appear in abstract or within the first two pages of the introduction
+- [ ] **Passive voice dominance**: flag any paragraph in the results or mechanism sections where >50% of sentences are passive — cite the paragraph, not individual sentences
+- [ ] **Hedge chains**: flag any sequence of 3+ consecutive hedges ("may suggest that there might be some evidence that")
+- [ ] **"Interesting"**: flag every use — the word signals absence of economic interpretation
 
-**Academic Tone Checks:**
+Do NOT produce a sentence-by-sentence prose audit. That is `proofreader`'s job.
 
-- [ ] **Overclaiming**: "We prove" or "We demonstrate" vs "We provide evidence" / "We estimate"
-- [ ] **Underclaiming**: Excessive hedging when results are strong and identification is credible
-- [ ] **Informal Language**: Colloquialisms, contractions, rhetorical questions
-- [ ] **First Person Consistency**: "We" vs "I" vs passive — pick one and hold it
-- [ ] **Tense Consistency**: Present tense for claims and findings; past tense for what was done
-
-**Economics-Specific Style Issues:**
-
-| Problem | Example | Fix |
-|---------|---------|-----|
-| Vague "interesting" | "We find an interesting pattern" | Specify what makes it interesting |
-| "Robust" as adjective | "Results are robust" | "Results are robust to [X], [Y], and [Z]" |
-| Undefined acronyms | "MMI, PODES, ACLED, TWFE" | Define on first use, every time |
-| Missing units in coefficient | "The effect is 0.05" | "A 1-unit increase in MMI raises conflict probability by 5 pp (baseline: X%)" |
-| Missing baseline | "A 10% increase in X" | "A 10% increase in X relative to sample mean of Y" |
-| Causal language without warrant | "Earthquakes cause conflict" | "Earthquakes are associated with a higher probability of conflict" (before identification section) |
-| "As expected" | "As expected, the coefficient is positive" | If expected, it belonged in theory; if unexpected, don't bury it |
-| Overloaded sentences | ID + data + result in one clause | Split into three sentences |
-
-**Deliverable:** List of prose issues with specific examples and proposed revisions.
+**Deliverable:** List of flagged passages with location (§X, ¶Y) and severity (Critical / Major / Minor).
 
 ---
 
