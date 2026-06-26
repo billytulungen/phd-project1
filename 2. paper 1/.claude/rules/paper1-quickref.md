@@ -136,6 +136,19 @@ All lagged one PODES wave:
 `L_pop` `L_n_hh` `L_any_hh_elec` `L_rd_asph` `L_internet` `L_police`
 `L_n_puskesmas` `L_n_schl_prm` `L_mblphn` `L_dist_district_cap`
 
+**Structural missing values in controls (verified MCP 2026-06-26, in_sample==1 = 298,704):**
+
+| Variable | Missing | Reason |
+|----------|---------|--------|
+| All controls except L_mblphn | 37,338 (12.5%) | Wave 2002 has no lag (first wave) |
+| `L_rd_asph` | 38,868 | Wave 2002 + some additional |
+| `L_mblphn` | **74,676 (25%)** | **Waves 2002 + 2005** — mobile phone not in PODES 2003/2005 questionnaire |
+| `L_dist_district_cap` | 40,276 | Wave 2002 + some additional |
+
+⚠️ **`L_mblphn` drops 2 waves (2002+2005) = 25% of in_sample if included in regression.**
+Recommendation: exclude `L_mblphn` from baseline `$controls` or include only as robustness column.
+Decision pending — document in footnote when finalized.
+
 ---
 
 ## Outcome Variables
