@@ -60,24 +60,32 @@ Continuous MMI shows L1 negative and L2 **positive** — a sign reversal. Binary
 
 ---
 
-## 3. Pre-Trend Disclosure (b2003) — Required for Any Skeptical Referee
+## 3. Pre-Trend Disclosure (b2003) — VERIFIED 2026-06-26
 
-**Summary of evidence:**
+**Summary of evidence (all numbers from Stata MCP runs):**
 
-| Source | b2003 egt=-3 | nb2005 (PRIMARY) |
+| Source | b2003 result | nb2005 (PRIMARY) |
 |--------|-------------|-----------------|
-| R CS2021 dynamic (wave ordinal, est_method=reg) | lb_simult = +0.003 (marginal fail) | All pre-periods pass |
-| dCdH placebo | p = 0.015 (borderline fail) | p = 0.160 (pass) |
-| Stata csdid Wald p-value | **Not yet extracted — run diag_csdid_wald_b2003.do** | TBC |
-| TWFE km3 (cohort-restricted sample) | **Not yet run — run diag_pretrend_cohort_restricted.do** | — |
+| R CS2021 dynamic (wave ordinal, reg) | Tm−3 lb_simult=+0.003 (marginal fail) | All pre-periods pass |
+| dCdH placebo | p=0.015 (borderline fail) | p=0.160 (pass) |
+| **Stata csdid Wald (wave_num, dripw)** | **Pre_avg=+0.013*** (z=3.49, p<0.001) — FAILS** | TBC |
+| **TWFE km3 (cohort-restricted g_year>2008)** | **t=3.01, p=0.003 — GENUINE pre-trend** | — |
+| TWFE km2 (cohort-restricted g_year>2008) | t=4.35, p<0.001 — GENUINE | — |
 
-**Disclosure for paper (robustness section or footnote):**
+**Interpretation of cohort-restricted TWFE (N=232,455 after dropping missing):**
+- Restricted to cohorts first treated at wave 3+ (g_year>2008) plus never-treated
+- km3 = +0.0135 (SE=0.0045, **t=3.01**): 3 waves before treatment, conflict was 1.35pp higher than 1 wave before treatment
+- km2 = +0.0248 (SE=0.0057, **t=4.35**): 2 waves before treatment, conflict was 2.48pp higher than 1 wave before treatment
+- Pattern: conflict was higher at t−3 and t−2 than at t−1 (reference), then dropped further at t=0 (kp0=−0.010**)
+- This is a DECLINING conflict trend BEFORE treatment — villages that eventually get treated were already on a downward path
+- Possible interpretations: (a) selection — high-seismic-risk villages happened to have higher reform-era conflict; (b) earlier smaller earthquakes partially treated them before the "big" first-treatment wave
 
-> The primary nb2005 baseline passes all pre-period tests: all four dynamic ATTs (egt = −4 through egt = −1) lie within simultaneous confidence bands, and the dCdH placebo p-value is 0.160. The b2003 8-wave comparison baseline shows a borderline pre-trend at egt = −3 in the supplementary R CS2021 diagnostic (b = +0.034, lb_simult = +0.003 under simultaneous 95% confidence band with critical value 2.85). Several factors mitigate concern: (i) the estimate is from the non-canonical estimator (regression-based DR, ordinal wave time) and uses a critical value adjusted for testing 11 dynamic ATT periods simultaneously; (ii) the two closest pre-periods to treatment (egt = −2 and egt = −1) are well within the bands (b = +0.003 and b = +0.013 respectively); (iii) the b2003 baseline weights the 2005 cohort at 47.9% of treated observations, making egt = −3 estimates thin and cohort-composition-dependent; (iv) the pattern does not appear in the nb2005 primary baseline. We additionally present [cohort-restricted pre-trend test result — insert after running diag_pretrend_cohort_restricted.do]. HonestDiD sensitivity bounds (Rambachan & Roth 2023) are reported in Appendix Figure X.
+**What this means for identification:**
+The b2003 baseline has a genuine parallel-trends violation for cohorts first treated at wave 3+ (2008+). The 2005 cohort (47.9% of treated obs) cannot be tested (only 1 wave of pre-period, which is dropped due to missing lagged controls). This is why **nb2005 must be the primary baseline** — it conditions on the post-2002 period and avoids the early-cohort composition problem.
 
-**Pending inserts:**
-- [ ] Insert Stata csdid Wald p-value (from diag_csdid_wald_b2003.do)
-- [ ] Insert cohort-restricted km3 t-stat and interpretation (from diag_pretrend_cohort_restricted.do)
+**Disclosure for paper (robustness section):**
+
+> The primary nb2005 baseline passes all pre-period tests: all pre-period dynamic ATTs lie within simultaneous confidence bands, and the dCdH placebo p-value is 0.160. The b2003 8-wave comparison baseline fails parallel-trends tests. The corrected Stata CS(2021) Wald test (using wave-ordinal time) gives Pre_avg = +0.013 (SE=0.004, p<0.001), indicating that villages with eventual MMI≥VI exposure had higher conflict rates in pre-treatment waves compared to unexposed villages. A cohort-restricted TWFE (restricting to cohorts first treated at wave 3+, N=232,455) confirms this: km3 = +0.013** (t=3.01) and km2 = +0.025*** (t=4.35). The pre-trend reflects a declining conflict trajectory in these cohorts — conflict was relatively elevated 2–3 waves before treatment, then fell toward treatment. We do not use the b2003 baseline to make causal claims. The nb2005 baseline, which restricts the panel to five waves (2005–2024) and a cleaner control group, is our primary identification sample. HonestDiD sensitivity bounds (Rambachan & Roth 2023) for the nb2005 baseline are reported in Appendix Figure X.
 
 ---
 
@@ -124,9 +132,14 @@ The main finding is that earthquakes REDUCE communal conflict probability (L2: �
 
 | Task | Tool | Status |
 |------|------|--------|
-| Extract Stata csdid Wald p-value (b2003) | `diag_csdid_wald_b2003.do` | Pending |
-| Extract Stata csdid Wald p-value (nb2005) | `diag_csdid_wald_nb2005.do` | Not yet created |
-| Cohort-restricted pre-trend test (b2003) | `diag_pretrend_cohort_restricted.do` | Pending |
+| Fix csdid bug: time(year_podes)→time(wave_num), gvar(g_year)→gvar(g_wave) | `07_analysis_staggered.do` | **DONE 2026-06-26** |
+| Extract Stata csdid Wald p-value (b2003, corrected spec) | `diag_csdid_wald_b2003.do` | **DONE: Pre_avg=+0.013*** — FAILS** |
+| Cohort-restricted pre-trend test (b2003) | `diag_pretrend_cohort_restricted.do` | **DONE: km3 t=3.01, km2 t=4.35 — genuine** |
+| Re-run `08_analysis_staggered_b2003.do` with corrected spec (reps=500) | `08_analysis_staggered_b2003.do` | **NEEDED — old tab_estimator_comparison.tex has wrong ATT** |
+| Re-run same for nb2005 (primary baseline) | `08_analysis_staggered_nb2005.do` | Pending |
+| Update `tab_estimator_comparison.tex` with corrected CS2021 ATT | esttab from re-run | Pending (after re-run) |
 | Resolve L1/L2 sign discussion in empirical section | Section 6 draft | Pending |
-| Add cohort-disaggregated ATT table to appendix | from tab_csdid_agg_b2003.csv | Pending |
-| Insert Wald p-value + cohort-test result into pre-trend disclosure | Section 5 or appendix | Pending |
+| Add cohort-disaggregated ATT table to appendix | from csdid re-run | Pending |
+| Write pre-trend disclosure paragraph for paper | Section 5/Appendix | Draft in Section 3 above |
+
+**Priority: Re-run `08_analysis_staggered_b2003.do` (and nb2005) to regenerate tables with corrected csdid spec.**
