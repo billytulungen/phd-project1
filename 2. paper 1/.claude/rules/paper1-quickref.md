@@ -175,24 +175,24 @@ Decision pending — document in footnote when finalized.
 Run `00_master_b2003.do` (canonical) or `00_master_nb2005.do` (primary analysis).
 Each step has paired `_b2003.do` / `_nb2005.do` variants unless noted.
 
-| Step | Do-file | Output | Status |
-|------|---------|--------|--------|
-| [0] Raw PODES | — | `00. rawdata/` | Done |
-| [1] Build crosswalk | `02_build_crosswalk_b2003.do` | `chain_crosswalk_to_2003.csv` | Done |
-| [2] Clean PODES | `clean_raw/clean_podes_0024.do` → `03_clean_podes_b2003.do` | `podes_panel_harmonized.dta` | Done |
-| [3] Build peta | `04_build_peta_b2003.do` | `map_baseline_2003.gpkg` (in temp) | Done |
-| [4] GIS: MMI join | `gis/04a_mmi_spatial_join.py` + `05_mmi_join_b2003.do` | `mmi_annual_raster_only.csv` | Done |
-| [4b] GIS: PGA join | `gis/04a_pga_spatial_join.py` + `05b_pga_join_b2003.do` | `pga_annual_raster_only.csv` | Done |
-| [5] GIS: KRB join | `gis/04b_krb_spatial_join.py` + `06_krb_join_b2003.do` | `krb_flag_b2003.csv` | Done |
-| [6] Merge panel | `07_merge_b2003.do` | `podes_mmi_b2003.dta` | Done |
-| [7] Mechanisms | `09_generate_mechanism_variables.do` (shared) | `mechanism_podes_b2003.dta` | In progress |
-| [8] Main analysis | `08_analysis_main_b2003.do` | `tab_main_b2003.tex` | Not started |
-| [9] Staggered DiD | `08_analysis_staggered_b2003.do` | `tab_staggered_b2003.tex` | Not started |
-| [10] Robustness: placebo | `08_robustness_placebo_b2003.do` | `tab_placebo_b2003.tex` | Not started |
-| [11] Robustness: HonestDiD | `08_robustness_honestdid_b2003.do` | `fig_honestdid_*_b2003.pdf` | Not started |
-| [12] Robustness: ACLED | `08_robustness_acled_b2003.do` | `tab_acled_b2003.tex` | Not started |
-| [13] Figures | `10_figures_b2003.do` | `fig_eventstudy_b2003.pdf` | Done (b2003) |
-| [13b] Figures (year) | `10b_figures_year_b2003.do` | `fig_eventstudy_year_b2003.pdf` | Done (b2003) |
+| Step | Do-file | Output | b2003 | nb2005 |
+|------|---------|--------|-------|--------|
+| [0] Raw PODES | — | `00. rawdata/` | Done | Done |
+| [1] Build crosswalk | `02_build_crosswalk_b2003.do` | `chain_crosswalk_to_2003.csv` | Done | Done |
+| [2] Clean PODES | `clean_raw/clean_podes_0024.do` → `03_clean_podes_b2003.do` | `podes_panel_harmonized.dta` | Done | Done |
+| [3] Build peta | `04_build_peta_b2003.do` | `map_baseline_*.gpkg` (in temp) | Done | Done |
+| [4] GIS: MMI join | `gis/04a_mmi_spatial_join.py` + `05_mmi_join_b2003.do` | `mmi_annual_raster_only.csv` | Done | Done |
+| [4b] GIS: PGA join | `gis/04a_pga_spatial_join.py` + `05b_pga_join_b2003.do` | `pga_annual_raster_only.csv` | Done | — |
+| [5] GIS: KRB join | `gis/04b_krb_spatial_join.py` + `06_krb_join_b2003.do` | `krb_flag_b2003.csv` | Done | Done |
+| [6] Merge panel | `07_merge_b2003.do` | `podes_mmi_b2003.dta` | Done | Done |
+| [7] Mechanisms | `09_generate_mechanism_variables.do` (shared) | `mechanism_podes_b2003.dta` | In progress | In progress |
+| [8] Main analysis | `08_analysis_main_b2003.do` | `tab_main_b2003.tex` | Done | Done |
+| [9] Staggered DiD | `08_analysis_staggered_b2003.do` | `tab_dcdh_b2003.tex` | Done | Done |
+| [10] Robustness | `08_robustness_placebo_b2003.do` | `tab_robust_*_b2003.tex` | Done | Done |
+| [11] HonestDiD | `08_robustness_honestdid_b2003.do` | `fig_honestdid_*_b2003.pdf` | Done | Done |
+| [12] ACLED | `08_robustness_acled_b2003.do` | `tab_robust_acled_b2003.tex` | Done | Done |
+| [13] Figures | `10_figures_b2003.do` | `fig_eventstudy_b2003.pdf` | Done | Done |
+| [13b] Figures (year) | `10b_figures_year_b2003.do` | `fig_eventstudy_year_b2003.pdf` | Done | — |
 
 ---
 
