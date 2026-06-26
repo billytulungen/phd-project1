@@ -85,7 +85,11 @@ and matched against USGS ShakeMap event dates.
 **Comparability warning:** 2003/2005 capture mass brawl only (narrower). 2008+ capture
 any of warga+desa+suku (broader composite). This may affect conflict rates across waves.
 Paper must acknowledge the definition change. Robustness: restrict to `conflict_warga` subtype
-(warga-only brawl indicator, available in all waves) for a comparability check.
+(warga-only indicator, available in all waves, missing=1 only) for a comparability check.
+
+**`conflict_warga` rates (verified MCP 2026-06-26):** 2002=3.75%, 2005=1.71%, 2008-2024=1.1–2.0%.
+The 2002–2005 drop likely reflects post-Reformasi conflict decline AND the gate-variable change.
+Paper should present `conflict_warga` trends with caution — do not attribute entirely to one factor.
 
 **PODES 2011 nagari:** West Sumatra nagari use questionnaire r1101 (different from desa r1301).
 Layout audit pending → `conflict_intergroup = .` for nagari obs. After crosswalk collapse
