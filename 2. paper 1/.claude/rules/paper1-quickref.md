@@ -24,16 +24,16 @@ Fast lookup for Paper 1-specific facts. For full conventions, see project-level 
 
 ## Key Identifiers
 
-| Variable | Type | Value / Note |
-|----------|------|-------------|
-| `village_code` | long | Numeric BPS village code — panel ID |
-| `year_podes` | int | Actual field year: **2002** 2005 2008 2011 2014 2018 2021 2024 |
-| `field_year` | int | = year_podes (all waves; PODES 2003 BPS label → year_podes=2002) |
-| `id_parent_2003` | str10 | 2003 BPS boundary crosswalk key |
-| `in_sample` | byte | 1 = KRB Medium/High seismic hazard zone |
-| `n_raw_villages` | int | Raw PODES villages collapsed into this parent-wave cell (pemekaran count) |
-| `had_pemekaran` | byte | 1 = ≥2 raw villages collapsed (pemekaran occurred in that parent-wave) |
-| `match_method` | str20 | Crosswalk method: `chain_bps`, `chain_bps_2013_2018`, `self_2003`, `direct_stable`, `exact_match`, `manual_corrections` |
+| Variable | Type | In analysis file? | Value / Note |
+|----------|------|------------------|-------------|
+| `village_code` | long | ✓ | Numeric BPS village code — panel ID |
+| `year_podes` | int | ✓ | Actual field year: **2002** 2005 2008 2011 2014 2018 2021 2024 |
+| `id_parent_2003` | str10 | ✓ | 2003 BPS boundary crosswalk key |
+| `in_sample` | byte | ✓ (podes_mmi_b2003 only) | 1 = KRB Medium/High seismic hazard zone |
+| `n_raw_villages` | int | ✓ | Raw PODES villages collapsed into this parent-wave cell |
+| `had_pemekaran` | byte | ✓ | 1 = ≥2 raw villages collapsed (pemekaran occurred) |
+| `match_method` | str20 | ✓ | Crosswalk method: `chain_bps`, `self_2003`, `direct_stable`, `exact_match`, `manual_corrections` |
+| `field_year` | int | **NOT in podes_mmi_b2003.dta** | = year_podes (alias, available in podes_panel_harmonized.dta only) |
 
 ---
 
@@ -44,7 +44,7 @@ Active baselines: **b2003** (canonical) and **nb2005** (primary analysis). b2008
 | File | All obs | in\_sample==1 | Notes |
 |------|---------|--------------|-------|
 | `podes_mmi_b2003.dta` | **489,824** | **298,704** | 61,228 villages × 8 waves (balanced) |
-| `podes_panel_harmonized.dta` | **489,824** | — | = podes_mmi_b2003 panel |
+| `podes_panel_harmonized.dta` | **489,824** | — | PODES-only panel (no MMI/KRB merge, no `in_sample`) |
 | `podes_panel_unbalanced.dta` | **547,370** | — | before balance enforcement |
 | `podes_mmi_native_b2005.dta` | TBC | TBC | nb2005 — re-run 00_master_nb2005.do |
 
