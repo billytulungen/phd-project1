@@ -16,10 +16,11 @@ log using "2. log/07_analysis_staggered.log", replace text
 *   g_year = 0  → never treated within coverage window 2000–2024
 *
 * Time variable:
-*   year_podes = actual PODES enumeration year (2002, 2005, 2008, …, 2024)
-*   g_podes_year = first PODES wave year ≥ g_year (ceiling map to {2002,2005,...,2024})
-*   csdid requires gvar() values ∈ time() values — must use g_podes_year not g_year
-*   Event study x-axis: year_podes − g_podes_year  (PODES waves since first observed MMI≥VI)
+*   wave_num = ordinal PODES wave number 1-8 (regular spacing; required by csdid)
+*   year_podes is IRREGULAR (gaps 3,3,3,3,4,3,3) → csdid produces fractional labels,
+*   drops most cohorts, and gives misleading ATTs when used as time(). BUG FIXED.
+*   g_wave = first wave number where treatment is observed (ceiling map of g_year to 1-8)
+*   Event study x-axis: wave_num − g_wave  (PODES waves before/after first MMI≥VI wave)
 *
 * Estimators:
 *   [1] TWFE    — reghdfe with D_treat = 1{year_podes ≥ g_year & g_year > 0}
@@ -168,24 +169,35 @@ foreach tag of local b_tags {
         nogen keepusing(g_year) keep(master match)
     replace g_year = 0 if missing(g_year)   // never treated
 
-    * Map g_year (continuous calendar year) → g_podes_year (first PODES wave year ≥ g_year)
-    * CRITICAL: csdid gvar() must be a subset of time() values.
-    * Using raw g_year causes most cohorts to be dropped (fractional time labels).
-    gen g_podes_year = 0   // never treated
-    replace g_podes_year = 2002 if g_year > 0    & g_year <= 2002
-    replace g_podes_year = 2005 if g_year > 2002 & g_year <= 2005
-    replace g_podes_year = 2008 if g_year > 2005 & g_year <= 2008
-    replace g_podes_year = 2011 if g_year > 2008 & g_year <= 2011
-    replace g_podes_year = 2014 if g_year > 2011 & g_year <= 2014
-    replace g_podes_year = 2018 if g_year > 2014 & g_year <= 2018
-    replace g_podes_year = 2021 if g_year > 2018 & g_year <= 2021
-    replace g_podes_year = 2024 if g_year > 2021 & g_year <= 2024
+    * CRITICAL: year_podes has irregular gaps (3,3,3,3,4,3,3 years).
+    * csdid with time(year_podes) creates fractional time labels and drops most cohorts.
+    * FIX: use wave_num (1-8 ordinal, regular unit spacing) as the time variable.
+    * g_wave = first wave number where MMI≥VI treatment is observed (ceiling of g_year).
+    gen wave_num = .
+    replace wave_num = 1 if year_podes == 2002
+    replace wave_num = 2 if year_podes == 2005
+    replace wave_num = 3 if year_podes == 2008
+    replace wave_num = 4 if year_podes == 2011
+    replace wave_num = 5 if year_podes == 2014
+    replace wave_num = 6 if year_podes == 2018
+    replace wave_num = 7 if year_podes == 2021
+    replace wave_num = 8 if year_podes == 2024
 
-    di as text "  g_podes_year cohort distribution (treated, ≥1 obs):"
-    tab g_podes_year if g_podes_year > 0
+    gen g_wave = 0   // never treated
+    replace g_wave = 1 if g_year > 0    & g_year <= 2002
+    replace g_wave = 2 if g_year > 2002 & g_year <= 2005
+    replace g_wave = 3 if g_year > 2005 & g_year <= 2008
+    replace g_wave = 4 if g_year > 2008 & g_year <= 2011
+    replace g_wave = 5 if g_year > 2011 & g_year <= 2014
+    replace g_wave = 6 if g_year > 2014 & g_year <= 2018
+    replace g_wave = 7 if g_year > 2018 & g_year <= 2021
+    replace g_wave = 8 if g_year > 2021 & g_year <= 2024
 
-    * D_treat: binary staggered treatment indicator for TWFE
-    gen byte D_treat = (year_podes >= g_podes_year & g_podes_year > 0)
+    di as text "  g_wave cohort distribution (treated only):"
+    tab g_wave if g_wave > 0
+
+    * D_treat: binary staggered treatment indicator for TWFE (still uses year_podes)
+    gen byte D_treat = (year_podes >= g_year & g_year > 0)
 
     * ── Diagnostics ──────────────────────────────────────────────────────────
     quietly count
@@ -244,15 +256,16 @@ foreach tag of local b_tags {
     }
 
 
-    * ── [2] CS(2021) — csdid with PODES-wave cohorts ─────────────────────────
+    * ── [2] CS(2021) — csdid with wave-ordinal time (CORRECTED SPEC) ─────────
     di as text _newline "--- [2] CS(2021) csdid ---"
-    di as text "  time(year_podes)  gvar(g_podes_year)  method(dripw)  notyet"
-    di as text "  g_podes_year = ceiling map of g_year to PODES wave year"
-    di as text "  Event study x-axis: year_podes − g_podes_year (PODES waves)"
+    di as text "  time(wave_num)  gvar(g_wave)  method(dripw)  notyet"
+    di as text "  wave_num=1-8 ordinal; g_wave=first wave with MMI≥VI"
+    di as text "  Event study x-axis: wave_num − g_wave (PODES wave distance)"
+    di as text "  NOTE: 2005 cohort (g_wave=2) unidentified — no lagged-ctrl pre-period"
 
     set seed 42
     capture noisily csdid conflict_any `ctrl_use', ///
-        ivar(village_code) time(year_podes) gvar(g_podes_year) ///
+        ivar(village_code) time(wave_num) gvar(g_wave) ///
         method(dripw) reps(500) rseed(42) notyet
 
     if !_rc {
@@ -306,7 +319,7 @@ foreach tag of local b_tags {
         * Fallback: method(drimp) — Stata-only DR estimator, no R required
         di as text "  dripw failed (rc=" _rc "). Trying method(drimp) fallback..."
         capture csdid conflict_any `ctrl_use', ///
-            ivar(village_code) time(year_podes) gvar(g_podes_year) ///
+            ivar(village_code) time(wave_num) gvar(g_wave) ///
             method(drimp) reps(200) rseed(42) notyet
         if !_rc {
             capture estat simple
@@ -332,7 +345,7 @@ foreach tag of local b_tags {
         else di as text "  drimp also failed. Check csdid installation."
     }
 
-    drop D_treat g_podes_year
+    drop D_treat wave_num g_wave
 
 }   // end foreach tag
 
