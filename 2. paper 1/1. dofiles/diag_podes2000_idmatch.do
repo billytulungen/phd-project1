@@ -1,45 +1,21 @@
-* diag_podes2000_idmatch.do
-* Cek ID matching: podes99.dta → id_parent_2003 panel
-* Juga verifikasi variabel yang tersedia untuk balance check
-
+* diag_podes2000_idmatch.do — v2
 cap log close
 
 use "2. paper 1/00. rawdata/PODES/PODES 2000/podes99.dta", clear
 di "N podes99: " _N
 
-* ── 1. Lihat ID variables yang ada ───────────────────────────────────────
-di "=== ID variable format ==="
-list prop kab kec desa drh in 1/3, clean
-di "prop type: " "`: type prop'"
-di "kab  type: " "`: type kab'"
-di "kec  type: " "`: type kec'"
-di "desa type: " "`: type desa'"
+* Construct iddesa_gab
+gen str10 iddesa_gab = string(prop,"%02.0f") + string(kab,"%02.0f") + ///
+                       string(kec,"%03.0f") + string(desa,"%03.0f")
 
-* ── 2. Construct iddesa_gab dari komponen ID ─────────────────────────────
-* Format 2003: prov(2)+kab(2)+kec(3)+desa(3) = 10 chars = iddesa_gab
-* Try to construct
+* Gen conflict variable (1=yes, 2=no → recode)
+gen conflict_1999 = (b12r1f2 == 1) if b12r1f2 != .
+sum conflict_1999
+di "Conflict rate 1999 (all villages): " %5.3f r(mean)*100 "%"
+
+* ── Match to id_parent_2003 panel ────────────────────────────────────────
 di ""
-di "=== Construct iddesa_gab from prop+kab+kec+desa ==="
-gen str10 iddesa_gab = string(prop, "%02.0f") + ///
-                       string(kab,  "%02.0f") + ///
-                       string(kec,  "%03.0f") + ///
-                       string(desa, "%03.0f")
-
-list iddesa_gab in 1/5, clean
-di "Unique iddesa_gab constructed: " `: di _N'
-
-* ── 3. Merge dengan podes2000_iddesa_gab.dta ─────────────────────────────
-di ""
-di "=== Merge dengan podes2000_iddesa_gab to validate ID construction ==="
-merge 1:1 iddesa_gab using "2. paper 1/00. rawdata/PODES/PODES 2000/podes2000_iddesa_gab.dta", ///
-    keepusing(iddesa_gab) nogen keep(1 3)
-tab _merge, miss
-* Not available so check directly
-di "Matched via constructed iddesa_gab: checking..."
-
-* ── 4. Merge dengan panel b2003 untuk cek overlap ───────────────────────
-di ""
-di "=== Overlap dengan id_parent_2003 panel ==="
+di "=== Overlap dengan id_parent_2003 ==="
 preserve
     use "2. paper 1/4. cleandata/podes_mmi_b2003.dta", clear
     keep id_parent_2003
@@ -50,34 +26,31 @@ preserve
     save `p2003ids'
 restore
 
-merge m:1 iddesa_gab using `p2003ids', keep(1 3)
+merge m:1 iddesa_gab using `p2003ids'
 
 di ""
-di "=== P2000 match result ==="
 count if _merge == 3
-local n_matched = r(N)
+local n_match = r(N)
 count if _merge == 1
-local n_unmatched = r(N)
-di "Matched to id_parent_2003: " `n_matched' " (" %5.1f `n_matched'/_N*100 "% )"
-di "Unmatched (no 2003 parent): " `n_unmatched' " (" %5.1f `n_unmatched'/_N*100 "% )"
+local n_only00 = r(N)
+count if _merge == 2
+local n_only03 = r(N)
 
-* ── 5. Conflict rate among matched villages ──────────────────────────────
+di "Matched (in both P2000 and P2003 panel): " `n_match' " (" %5.1f `n_match'/_N*100 "%)"
+di "P2000 only (no 2003 parent):              " `n_only00' " (" %5.1f `n_only00'/_N*100 "%)"
+di "P2003 only (not in P2000):                " `n_only03'
+
 di ""
-di "=== Conflict rate: matched vs unmatched ==="
-gen conflict_1999 = (b12r1f2 == 1) if b12r1f2 != .
+di "=== Conflict rate: matched villages only ==="
 sum conflict_1999 if _merge == 3
-di "Mean conflict 1999 (matched to 2003): " %5.3f r(mean)*100 "%"
-sum conflict_1999 if _merge == 1
-di "Mean conflict 1999 (unmatched): " %5.3f r(mean)*100 "%"
+di "Mean conflict 1999 (matched to panel): " %5.3f r(mean)*100 "%"
 
-* ── 6. Province distribution of unmatched ────────────────────────────────
 di ""
-di "=== Province distribution: unmatched 2000 villages ==="
-tab prop if _merge == 1, sort
+di "=== Province: unmatched P2000 villages ==="
+tab prop if _merge == 1, sort miss
 
-* ── 7. Trend variable B12R1F3 ────────────────────────────────────────────
 di ""
-di "=== B12R1F3: trend in conflict (among matched conflict villages) ==="
+di "=== B12R1F3 trend (matched villages, conflict_1999==1) ==="
 tab b12r1f3 if conflict_1999 == 1 & _merge == 3, miss
 
 di "=== DONE ==="
