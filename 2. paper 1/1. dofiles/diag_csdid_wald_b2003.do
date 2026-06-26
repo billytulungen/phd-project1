@@ -78,32 +78,48 @@ drop if missing(conflict_any)
 quietly count
 di "  N obs after dropping missing: " _N
 
-* ── Part 1b: Map g_year → g_podes_year ──────────────────────────────────────
-* csdid requires gvar() values ∈ time() values.
-* g_year (continuous 2000-2024) ≠ year_podes values → most cohorts dropped.
-* Fix: g_podes_year = first PODES wave year ≥ g_year.
-gen g_podes_year = 0
-replace g_podes_year = 2002 if g_year > 0    & g_year <= 2002
-replace g_podes_year = 2005 if g_year > 2002 & g_year <= 2005
-replace g_podes_year = 2008 if g_year > 2005 & g_year <= 2008
-replace g_podes_year = 2011 if g_year > 2008 & g_year <= 2011
-replace g_podes_year = 2014 if g_year > 2011 & g_year <= 2014
-replace g_podes_year = 2018 if g_year > 2014 & g_year <= 2018
-replace g_podes_year = 2021 if g_year > 2018 & g_year <= 2021
-replace g_podes_year = 2024 if g_year > 2021 & g_year <= 2024
+* ── Part 1b: Map to wave ordinal — CORRECT csdid spec ───────────────────────
+* PROBLEM: year_podes = {2002,2005,2008,2011,2014,2018,2021,2024} has IRREGULAR
+*   spacing (gaps 3,3,3,3,4,3,3). csdid normalizes internally → fractional time
+*   labels → most cohorts dropped (N drops from 257k to 63k). ATT = -0.001 (n.s.)
+*   was from this broken spec. This is a CRITICAL BUG.
+*
+* FIX: use wave_num (1-8 ordinal, regular spacing) as the time variable.
+*   This matches what R script 01r_csdid.R does (giving ATT=-0.027**).
+*   g_wave = first wave number where treatment is observed.
 
-di _newline "  g_podes_year cohort distribution:"
-tab g_podes_year if g_podes_year > 0
+gen wave_num = .
+replace wave_num = 1 if year_podes == 2002
+replace wave_num = 2 if year_podes == 2005
+replace wave_num = 3 if year_podes == 2008
+replace wave_num = 4 if year_podes == 2011
+replace wave_num = 5 if year_podes == 2014
+replace wave_num = 6 if year_podes == 2018
+replace wave_num = 7 if year_podes == 2021
+replace wave_num = 8 if year_podes == 2024
+
+gen g_wave = 0   // never treated
+replace g_wave = 1 if g_year > 0    & g_year <= 2002
+replace g_wave = 2 if g_year > 2002 & g_year <= 2005
+replace g_wave = 3 if g_year > 2005 & g_year <= 2008
+replace g_wave = 4 if g_year > 2008 & g_year <= 2011
+replace g_wave = 5 if g_year > 2011 & g_year <= 2014
+replace g_wave = 6 if g_year > 2014 & g_year <= 2018
+replace g_wave = 7 if g_year > 2018 & g_year <= 2021
+replace g_wave = 8 if g_year > 2021 & g_year <= 2024
+
+di _newline "  g_wave cohort distribution (treated only):"
+tab g_wave if g_wave > 0
 
 * ── Part 2: Canonical csdid (reps=50 for speed) ───────────────────────────────
 di _newline "--- Part 2: csdid (canonical spec, reps=50) ---"
-di "  method(dripw) time(year_podes) gvar(g_podes_year) notyet rseed(42)"
-di "  g_podes_year = ceiling map of g_year to PODES wave year"
+di "  time(wave_num) gvar(g_wave) method(dripw) notyet rseed(42)"
+di "  wave_num=1-8 ordinal; g_wave=first wave treated"
 di ""
 
 set seed 42
 csdid conflict_any `ctrl', ///
-    ivar(village_code) time(year_podes) gvar(g_podes_year) ///
+    ivar(village_code) time(wave_num) gvar(g_wave) ///
     method(dripw) reps(50) rseed(42) notyet
 
 * ── Part 3: Simple ATT ────────────────────────────────────────────────────────
