@@ -1,6 +1,24 @@
 # ==============================================================================
 # 01r_csdid.R
-# CS2021 Staggered DiD — Effect of MMI >= VI on Communal Conflict
+# CS2021 Staggered DiD — SUPPLEMENTARY DIAGNOSTIC (not canonical)
+#
+# ROLE: This R script is a supplementary diagnostic. The canonical CS(2021)
+#   estimate is produced by Stata's csdid (07_analysis_staggered.do),
+#   which uses method(dripw) with year_podes as the time variable.
+#
+#   Differences from canonical (07_analysis_staggered.do):
+#   1. Estimator: R `did` package uses est_method="reg" (OLS-based DR);
+#      Stata csdid uses method(dripw) (doubly-robust IPW). Not equivalent.
+#   2. Time unit: this script uses wave_num (1–8 ordinal); Stata uses
+#      year_podes (calendar year). Produces different event-study x-axis.
+#   3. Use this for: wave-ordinal plots, cross-check of sign/direction.
+#      Do NOT cite the ATT from this script as the primary CS(2021) result.
+#
+# PRE-TREND WARNING (from 2026-06-26 audit):
+#   Dynamic ATT at egt=-3 passes the simultaneous CB lower bound (lb>0).
+#   This pre-trend finding should be disclosed and discussed in the paper.
+#   The Stata csdid run in 07_analysis_staggered.do is the reference for
+#   the formal pre-test (csdid + estat event + Wald parallel-trends test).
 #
 # Treatment (Definisi 1 — CLEAN): first PODES wave >= first calendar year
 #   with MMI >= 6, derived from _mmi_annual_temp.dta (annual raster data).
