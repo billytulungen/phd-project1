@@ -6,16 +6,39 @@ Status: Use when drafting Sections 5 (Empirical Framework) and 6 (Results)
 
 ---
 
-## 1. CS2021 Discrepancy — Two Implementations, One Needs to Be Canonical
+## 1. CS2021 Bug Fix — CRITICAL: `time(year_podes)` was broken
 
-**The problem:**
-`tab_estimator_comparison.tex` currently shows CS(2021) ATT (b2003) = −0.0015 (n.s.), while the R supplementary diagnostic (`01r_csdid.R`) gives −0.027**. These are labeled as the same estimator but are not.
+**Root cause (verified 2026-06-26 via Stata MCP):**
 
-**Explanation for paper (footnote or appendix):**
+`07_analysis_staggered.do` used `csdid ... time(year_podes) gvar(g_year)`. The variable `year_podes` takes irregular values {2002, 2005, 2008, 2011, 2014, 2018, 2021, 2024} with gaps of 3,3,3,3,**4**,3,3 years. Stata's `csdid` requires a regular time grid. With irregular spacing, it internally normalized and created fractional time labels (e.g., `t_2005_2~167`), dropping most cohorts (g2009–g2023 all omitted, N shrank from 257k to 63k). The resulting ATT = −0.001 (n.s.) that appeared in `tab_estimator_comparison.tex` was **NOT VALID**.
 
-> Two implementations of Callaway & Sant'Anna (2021) are used for different purposes. The canonical estimate uses Stata's `csdid` command (Callaway & Sant'Anna 2021; Rios-Avila et al. 2024) with `method(dripw)` (doubly-robust IPW), `time(year_podes)` (actual PODES field years 2002–2024), `gvar(g_year)` (first calendar year of MMI≥VI from annual USGS ShakeMap rasters), and `notyet` as the control group. This is reported in Table X. A supplementary R diagnostic using the `did` package (Callaway & Sant'Anna 2021) with `est_method = "reg"` (regression-based DR) and ordinal wave numbers (1–8) as the time variable produces a different ATT (−0.027**). The difference arises from three sources: (a) estimation method (doubly-robust IPW vs. regression-based), (b) time parameterization (calendar year vs. ordinal wave index), and (c) minor differences in treatment assignment under the two time scales. The Stata estimate is reported in the paper; the R diagnostic is available on request.
+**Fix applied:**
+Replace `time(year_podes) gvar(g_year)` with `time(wave_num) gvar(g_wave)`:
+- `wave_num`: ordinal 1–8 (regular unit spacing) mapped from year_podes
+- `g_wave`: first wave ordinal where treatment is observed (ceiling map of g_year)
 
-**Action:** Relabel `01r_csdid.R` output as "supplementary" in any comparison table. The Stata `csdid` result is canonical.
+This matches the R diagnostic approach and gives a valid result.
+
+**Corrected Stata csdid result (b2003, reps=50, wave ordinal, verified 2026-06-26):**
+
+| Statistic | Value | Interpretation |
+|-----------|-------|----------------|
+| Simple ATT | **−0.0243*** (SE=0.0045)** | All cohorts g3–g8 (wave 3–8) |
+| Pre_avg (Wald test) | **+0.0126*** (SE=0.0036, z=3.49)** | **PRE-TREND FAILS** |
+| Tp0 (treatment wave) | −0.025*** | |
+| Tp1 (1 wave post) | −0.037*** | |
+| Tp2 (2 waves post) | −0.028*** | |
+| Tp3 (3 waves post) | −0.017** | fading |
+| Tp4 (4 waves post) | −0.009 (n.s.) | |
+
+**Note on 2005 cohort (g_wave=2):** The dominant 2005 cohort (42.3% of treated obs, first treated at wave 2 = year_podes 2005) is **entirely unidentified** in csdid. Its only pre-period is wave 1 (2002), which has missing lagged controls (no lag available for first wave). So the ATT = −0.024*** covers only cohorts g3–g8 (first treated wave 3+ = 2008+). The TWFE estimate (−0.019***) uses all cohorts including 2005. They are NOT directly comparable.
+
+**R diagnostic result (for comparison):** ATT = −0.027** (method=reg, wave ordinal). The two Stata/R results are now close in sign and magnitude (−0.024 vs −0.027), confirming the fix is correct. Remaining difference: dripw vs reg method.
+
+**Action for paper:**
+- Update `tab_estimator_comparison.tex` to replace the broken −0.001 with the corrected −0.024***
+- Add footnote: "CS(2021) estimate covers cohorts first treated at wave 3+ (2008+); the 2005 cohort is unidentified due to absence of lagged controls at wave 1"
+- Need to re-run `08_analysis_staggered_b2003.do` with `reps(500)` for publication-quality SEs
 
 ---
 
