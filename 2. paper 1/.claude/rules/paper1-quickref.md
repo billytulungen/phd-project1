@@ -55,7 +55,7 @@ Active baselines: **b2003** (canonical) and **nb2005** (primary analysis). b2008
 | Wave Label | Field Month | `field_year` | MMI window |
 |------------|------------|-------------|-----------|
 | PODES 2003 (BPS label) | August | **2002** → `year_podes=2002` | Aug 2001 – Aug 2002 |
-| PODES 2005 | Apr–May | 2005 | May 2004 – May 2005 |
+| PODES 2005 | Apr–May | 2005 | **Apr 2004 – May 2005** |
 | PODES 2008 | May | 2008 | May 2007 – May 2008 |
 | PODES 2011 | May | 2011 | May 2010 – May 2011 |
 | PODES 2014 | May | 2014 | May 2013 – May 2014 |
