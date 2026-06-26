@@ -153,11 +153,16 @@ Decision pending — document in footnote when finalized.
 
 ## Outcome Variables
 
-| Variable | Definition | Source |
-|----------|-----------|--------|
-| `conflict_intergroup` | Binary: any mass brawl / intergroup conflict in past 12 months | PODES (primary) |
-| `conflict_any` | Binary: any communal conflict, composite | PODES |
-| ACLED indicator | Binary: any communal event in village-year | ACLED (robustness only, 2018–2024) |
+| Variable | Definition | Missing | Source |
+|----------|-----------|---------|--------|
+| `conflict_intergroup` | Binary: any intergroup/mass brawl conflict (see crosswalk below) | 1 (nagari 2011) | PODES (primary) |
+| `conflict_warga` | Binary: civilian-vs-civilian conflict | 1 | PODES |
+| `conflict_desa` | Binary: inter-village conflict | **122,456** (waves 2002+2005 — not in questionnaire) | PODES |
+| `conflict_suku` | Binary: ethnic/tribal conflict | 1 | PODES |
+| `conflict_any` | Binary: any communal conflict composite | 1 | PODES |
+| ACLED indicator | Binary: any communal event in village-year | — | ACLED (robustness only, 2018–2024) |
+
+`in_sample` distribution (verified MCP 2026-06-26): 1=298,704 / 0=139,400 / .=51,720 (no KRB record)
 
 ---
 
