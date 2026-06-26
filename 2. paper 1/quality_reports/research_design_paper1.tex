@@ -1,0 +1,969 @@
+\documentclass[12pt, a4paper]{article}
+
+% ─── Packages ─────────────────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{mdframed}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{footnote}
+\usepackage{natbib}
+
+% ─── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{medblue}{RGB}{30,90,160}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{warnorange}{RGB}{200,80,0}
+\definecolor{deepred}{RGB}{160,20,20}
+\definecolor{forestgreen}{RGB}{30,100,50}
+
+% ─── Hyperref ─────────────────────────────────────────────────────────────────
+\hypersetup{
+    colorlinks  = true,
+    linkcolor   = darkblue,
+    citecolor   = darkblue,
+    urlcolor    = medblue,
+    pdftitle    = {Research Design: Earthquakes and Communal Conflict in Indonesia},
+    pdfauthor   = {Billy Tulungen},
+    pdfsubject  = {Research Design Memorandum},
+}
+
+% ─── Typography ───────────────────────────────────────────────────────────────
+\setstretch{1.20}
+
+\titleformat{\section}{\large\bfseries\color{darkblue}}{{\thesection.}}{0.6em}{}[\vspace{-0.3em}\rule{\linewidth}{0.4pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{medblue}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{black}}{\thesubsubsection.}{0.5em}{}
+
+\titlespacing{\section}{0pt}{1.5em}{0.5em}
+\titlespacing{\subsection}{0pt}{1em}{0.3em}
+\titlespacing{\subsubsection}{0pt}{0.8em}{0.2em}
+
+% ─── Header / footer ──────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\textit{Research Design Memorandum — Paper 1}}
+\fancyhead[R]{\small\color{gray}PhD Dissertation}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% ─── Box environments ─────────────────────────────────────────────────────────
+\mdfdefinestyle{bluebox}{
+    backgroundcolor=blue!4,
+    linecolor=darkblue,
+    linewidth=0.6pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt,
+    innertopmargin=8pt,
+    innerbottommargin=8pt,
+    roundcorner=3pt,
+}
+\mdfdefinestyle{warnbox}{
+    backgroundcolor=orange!6,
+    linecolor=warnorange,
+    linewidth=0.6pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt,
+    innertopmargin=8pt,
+    innerbottommargin=8pt,
+    roundcorner=3pt,
+}
+\mdfdefinestyle{greenbox}{
+    backgroundcolor=green!4,
+    linecolor=forestgreen,
+    linewidth=0.6pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt,
+    innertopmargin=8pt,
+    innerbottommargin=8pt,
+    roundcorner=3pt,
+}
+
+% ─── Custom column types ──────────────────────────────────────────────────────
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% ─── Document ─────────────────────────────────────────────────────────────────
+\begin{document}
+
+\thispagestyle{empty}
+
+% ── Title page ────────────────────────────────────────────────────────────────
+\begin{center}
+{\Large\bfseries\color{darkblue}
+Research Design Memorandum
+}\\[0.5em]
+{\large\bfseries
+``Crack Beneath and Between: Earthquakes and \\
+Communal Conflict in Indonesia's Seismic Zone''
+}\\[1.5em]
+{\normalsize
+PhD Dissertation --- Paper 1\\[0.3em]
+}
+{\small\color{gray}
+June 2026 \quad|\quad Based on verified raw-data inventory
+}
+\end{center}
+
+\vspace{0.5em}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{0.5em}
+
+\begin{mdframed}[style=bluebox]
+\textbf{Purpose.} This memorandum documents the data foundations, structural constraints, and
+analytical choices underlying the research design of Paper~1. All empirical figures
+are based on actual Stata and Python runs against the raw data; nothing is estimated
+or assumed.
+\end{mdframed}
+
+\vspace{1em}
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Research Question and Contribution}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Central Question}
+
+Does exposure to strong ground shaking from earthquakes increase the probability
+of communal (intergroup) conflict at the village level in Indonesia?
+
+This question sits at the intersection of two well-established but largely separate
+literatures: (i) the economics of conflict, where resource scarcity, institutional
+failure, and distributional shocks drive violent behaviour; and (ii) the disaster
+economics literature, where natural hazards are increasingly recognised as
+persistent economic shocks that alter social cohesion and political stability.
+
+\subsection{Why Indonesia?}
+
+Indonesia is the empirically natural setting for this question for three reasons.
+
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+    \item \textbf{Seismic exposure.} Indonesia sits on the Ring of Fire and
+    accounts for roughly 17\,\% of global seismic energy release. Villages
+    experience widely varying ground-shaking intensity from year to year
+    depending on their proximity to fault ruptures, providing the identifying
+    variation this design requires.
+
+    \item \textbf{Data infrastructure.} Indonesia's \textit{Potensi Desa}
+    (PODES) survey covers every administrative village ($\approx$83,000 desa
+    and kelurahan since 2014) at approximately three-year intervals, with a
+    consistent conflict module since 2003. No comparable
+    panel exists for other high-seismicity countries.
+
+    \item \textbf{Communal conflict history.} Indonesia's post-Reformasi
+    period (post-1998) is characterised by a documented surge and subsequent
+    decline in communal violence, providing outcome variation rather than
+    near-zero counts.
+\end{enumerate}
+
+\subsection{Contribution}
+
+The paper contributes to the literature along three dimensions:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Identification.} Prior work on disasters and conflict
+    relies on administrative violence counts (ACLED, UCDP) aggregated at
+    province or district level. This paper exploits village-level panel variation
+    in seismic intensity using Modified Mercalli Intensity (MMI) rasters from USGS
+    ShakeMap---a continuous, spatially precise measure of local ground shaking.
+
+    \item \textbf{Scale.} The panel comprises 61,228 villages over eight waves
+    (489,824 observations), with in-sample analysis restricted to 298,704
+    village-wave observations in seismically exposed zones (KRB Medium/High
+    hazard classification by PVMBG\@). This scale enables precise estimates and
+    extensive heterogeneity analysis.
+
+    \item \textbf{Mechanism.} PODES contains rich village-level information on
+    infrastructure, institutional capacity, welfare, and local public goods,
+    allowing direct testing of the channels linking seismic shocks to conflict
+    outcomes.
+\end{itemize}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Data Infrastructure}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Raw Data Inventory}
+
+Table~\ref{tab:data} summarises the raw data sources available in the project
+archive, with verified coverage dates and roles.
+
+\begin{table}[H]
+\centering
+\caption{Raw Data Sources and Coverage}
+\label{tab:data}
+\small
+\begin{tabularx}{\textwidth}{L{3.2cm} L{3.0cm} L{2.0cm} X}
+\toprule
+\textbf{Source} & \textbf{Provider} & \textbf{Coverage} & \textbf{Role in Design} \\
+\midrule
+PODES Survey & BPS (Statistics Indonesia) & 1986--2024 & Primary outcome, controls, mechanisms \\
+\addlinespace[0.3em]
+USGS ShakeMap & USGS Earthquake Hazards Program & Jan 2000--Dec 2024 & Treatment variable (MMI raster) \\
+\addlinespace[0.3em]
+KRB Seismic Hazard Map & PVMBG (Geological Agency) & Static & Sample restriction frame \\
+\addlinespace[0.3em]
+BPS Village Boundaries & BPS & 2003, 2010, 2020 & Spatial merge polygon \\
+\addlinespace[0.3em]
+ACLED & Armed Conflict Location \& Event Data & 2018--2025 & Robustness outcome only \\
+\addlinespace[0.3em]
+MFD Chain Crosswalk & BPS (constructed) & 1998--2024 & Pemekaran harmonisation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{PODES Survey Structure}
+
+PODES (Potensi Desa) is a village census administered by BPS at approximately
+three-year intervals. It covers all administrative villages and urban wards
+(\textit{desa} and \textit{kelurahan}). Raw data are available in the project
+archive for 13 waves spanning 1986--2024 (Table~\ref{tab:waves}).
+
+\begin{table}[H]
+\centering
+\caption{PODES Waves Available in Raw Data Archive}
+\label{tab:waves}
+\small
+\begin{tabularx}{\textwidth}{L{2.4cm} C{2.2cm} C{2.2cm} C{3.2cm} C{3.0cm}}
+\toprule
+\textbf{BPS Label} & \textbf{Field Month} & \textbf{\texttt{year\_podes}} & \textbf{Conflict Module?} & \textbf{In Panel?} \\
+\midrule
+PODES 1986 & -- & 1985 & No & No \\
+PODES 1990 & -- & 1989 & No & No \\
+PODES 1993 & -- & 1992 & No & No \\
+PODES 1996 & -- & 1995 & Limited & No \\
+PODES 2000 & -- & $\approx$1999--2000 & Unavailable in archive & No \\
+\midrule
+\textbf{PODES 2003} & \textbf{August} & \textbf{2002} & \textbf{Yes (v1703)} & \textbf{Yes --- wave 1} \\
+\textbf{PODES 2005} & \textbf{May} & \textbf{2005} & \textbf{Yes (r1202a)} & \textbf{Yes --- wave 2} \\
+\textbf{PODES 2008} & \textbf{May} & \textbf{2008} & \textbf{Yes (r1201a)} & \textbf{Yes --- wave 3} \\
+\textbf{PODES 2011} & \textbf{May} & \textbf{2011} & \textbf{Yes (r1301a)} & \textbf{Yes --- wave 4} \\
+\textbf{PODES 2014} & \textbf{May} & \textbf{2014} & \textbf{Yes (r1301a)} & \textbf{Yes --- wave 5} \\
+\textbf{PODES 2018} & \textbf{May} & \textbf{2018} & \textbf{Yes (r1301a)} & \textbf{Yes --- wave 6} \\
+\textbf{PODES 2021} & \textbf{May} & \textbf{2021} & \textbf{Yes (r1301a)} & \textbf{Yes --- wave 7} \\
+\textbf{PODES 2024} & \textbf{May} & \textbf{2024} & \textbf{Yes (r1301a)} & \textbf{Yes --- wave 8} \\
+\midrule
+PODES 2005 Nias & Special & 2005 & Yes & Excluded\textsuperscript{a} \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize \textsuperscript{a}~Post-tsunami special survey; excluded to avoid confounding seismic shock with the 2004 Aceh--Andaman (M9.1) disaster.}
+\end{tabularx}
+\end{table}
+
+\subsection{USGS ShakeMap Treatment Data}
+
+Ground shaking intensity is measured using Modified Mercalli Intensity (MMI)
+rasters from the USGS ShakeMap program. The project archive contains a processed
+file covering all ShakeMap events in Indonesia from January~2000 to December~2024.
+This is a hard boundary: the catalog contains \textbf{zero events for 1999} and
+earlier years.
+
+The processed annual raster file (\texttt{mmi\_annual\_full.csv}) provides
+village-level mean MMI aggregated over all events within a calendar year, with
+coverage as follows:
+
+\begin{table}[H]
+\centering
+\caption{MMI Annual Raster Coverage (verified from \texttt{mmi\_annual\_full.csv})}
+\label{tab:mmi}
+\small
+\begin{tabularx}{\textwidth}{C{2.0cm} R{3.5cm} | C{2.0cm} R{3.5cm}}
+\toprule
+\textbf{Year} & \textbf{Village-year obs} & \textbf{Year} & \textbf{Village-year obs} \\
+\midrule
+2000 & 25,312 & 2013 & 34,217 \\
+2001 & 31,969 & 2014 & 30,249 \\
+2002 & 19,435 & 2015 & 44,525 \\
+2003 & 20,492 & 2016 & 46,591 \\
+2004 & 18,580 & 2017 & 54,492 \\
+2005 & 26,277 & 2018 & 51,392 \\
+2006 & 40,936 & 2019 & 31,692 \\
+2007 & 33,321 & 2020 & 39,953 \\
+2008 & 18,955 & 2021 & 37,711 \\
+2009 & 28,227 & 2022 & 36,359 \\
+2010 & 21,695 & 2023 & 44,190 \\
+2011 & 18,869 & 2024 & 35,739 \\
+2012 & 24,947 & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Variation in observation counts across years reflects spatial heterogeneity in
+seismic activity: years with large events (e.g., 2006 Yogyakarta M6.3, 2016
+Pidie Jaya M6.5) naturally have higher village-level exposure counts.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Starting Year Decision}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{The Binding Constraint}
+
+The feasible start of the analysis panel is determined by the intersection of
+three requirements:
+
+\begin{enumerate}[leftmargin=*, label=(\arabic*)]
+    \item A valid treatment observation (MMI available for the 12 months
+    prior to enumeration).
+    \item A valid outcome observation (conflict question present in the PODES
+    wave).
+    \item A common village boundary framework (crosswalk to the 2003 BPS boundary).
+\end{enumerate}
+
+Requirement (1) is the binding constraint. The USGS ShakeMap archive contains
+no events for Indonesia before 2000-01-08. Any PODES wave whose reference period
+extends before January 2000 cannot be assigned a complete treatment variable.
+
+\subsection{Wave-by-Wave Feasibility Assessment}
+
+Table~\ref{tab:feasibility} evaluates each PODES wave for inclusion.
+
+\begin{table}[H]
+\centering
+\caption{Wave-by-Wave Feasibility for Inclusion in the Analysis Panel}
+\label{tab:feasibility}
+\small
+\begin{tabularx}{\textwidth}{L{2.2cm} C{1.8cm} C{2.8cm} C{1.8cm} C{1.6cm} C{2.8cm}}
+\toprule
+\textbf{Wave} & \textbf{\texttt{year\_podes}} & \textbf{Treatment window} & \textbf{MMI available?} & \textbf{Conflict Q?} & \textbf{Verdict} \\
+\midrule
+PODES 2000 & $\approx$1999 & Jul 1998 -- Jul 1999 & \textcolor{deepred}{\textbf{No}} & Not in archive & \textcolor{deepred}{\textbf{Excluded}} \\
+\midrule
+PODES 2003 & 2002 & Aug 2001 -- Aug 2002 & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Wave 1 (baseline)}} \\
+PODES 2005 & 2005 & May 2004 -- May 2005 & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Wave 2}} \\
+PODES 2008 & 2008 & May 2007 -- May 2008 & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Wave 3}} \\
+PODES 2011 & 2011 & May 2010 -- May 2011 & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Wave 4}} \\
+PODES 2014 & 2014 & May 2013 -- May 2014 & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Wave 5}} \\
+PODES 2018 & 2018 & May 2017 -- May 2018 & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Wave 6}} \\
+PODES 2021 & 2021 & May 2020 -- May 2021 & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Wave 7}} \\
+PODES 2024 & 2024 & May 2023 -- May 2024 & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Yes}} & \textcolor{forestgreen}{\textbf{Wave 8}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{mdframed}[style=warnbox]
+\textbf{Note on PODES 2003 wave 1.} Although \texttt{year\_podes=2002} is the first panel wave,
+the 3-year distributed lag (\texttt{L3\_mmi\_mean}) looks back to the calendar
+year 1999---before MMI coverage. This variable is structurally missing for wave
+1 (37,338 in-sample observations). The 1-year lag (\texttt{L\_mmi\_mean}) is
+fully defined from wave 1 onwards.
+\end{mdframed}
+
+\subsection{Why Not Start From PODES 2000?}
+
+Three separate reasons preclude including PODES 2000:
+
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+    \item \textbf{No MMI treatment.} The USGS ShakeMap archive starts January
+    2000. PODES 2000 was conducted in 1999--2000 (the file \texttt{MFD\_DESA\_9899}
+    in the archive references field years 1998--1999). The treatment window for
+    this wave falls entirely or nearly entirely before the MMI coverage window.
+    Coding $L\_\text{mmi} = 0$ for 1999 would be measurement error (absence of
+    ShakeMap record $\neq$ absence of earthquakes).
+
+    \item \textbf{Conflict data not available in archive.} The PODES 2000 raw
+    files in the project archive contain only 6 columns---all village identifiers
+    (province, district, subdistrict, village codes, and name). No survey outcome
+    variables are present in the current archive.
+
+    \item \textbf{Crosswalk burden.} The entire pemekaran crosswalk is anchored
+    to 2003 boundaries (61,228 parent units). Adding PODES 2000 would require
+    a separate 2000$\to$2003 crosswalk for $\approx$65,000 pre-split villages.
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Treatment Variable Construction}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{MMI as a Measure of Ground Shaking}
+
+The Modified Mercalli Intensity (MMI) scale is a descriptive measure of the
+strength of ground shaking at a given location, ranging from I (imperceptible)
+to XII (total destruction). MMI~VI corresponds to ``Strong'' shaking:
+felt by all persons, many frightened; some heavy furniture moved,
+slight damage to poorly built structures. MMI~VI is the standard threshold
+used in the literature for identifying economically and socially salient
+earthquakes.
+
+USGS ShakeMap produces interpolated MMI rasters for each significant seismic
+event using a combination of ground-motion attenuation models and, where
+available, recorded seismometer and macroseismic observations. Village-level
+MMI is extracted by spatial intersection of the raster with the 2003 BPS
+village polygon boundaries.
+
+\subsection{Aggregation to Village-Year Level}
+
+The treatment variable construction proceeds in four steps:
+
+\begin{enumerate}[leftmargin=*, label=\textbf{Step \arabic*.}]
+    \item \textbf{Event-level spatial join.} For each ShakeMap event, compute
+    the mean MMI value over all raster pixels falling within each village
+    polygon: $\text{mmi\_event}_{it}$ where $i$ indexes villages and $t$
+    indexes events.
+
+    \item \textbf{Annual maximum.} For each village-calendar-year cell,
+    take the maximum MMI across all events occurring in that year:
+    \[
+    \text{MMI}_{iy} = \max_{t \in \mathcal{T}_y} \text{mmi\_event}_{it}
+    \]
+    where $\mathcal{T}_y$ is the set of events in calendar year $y$.
+    This captures the most salient seismic experience for each village.
+
+    \item \textbf{Calendar-year lag to PODES enumeration window.}
+    For each PODES wave $w$ with field month $m_w$ and year $y_w$, the
+    relevant earthquake window is the 12 months prior to enumeration:
+    \[
+    \text{window}(w) = [m_w\text{---}y_{w-1},\; m_w\text{---}y_w)
+    \]
+    In practice, since MMI is aggregated to calendar years, the treatment
+    assigned to PODES wave $w$ draws from calendar years $y_w - 1$ (primarily)
+    and $y_w$ (partially for waves enumerated late in the year). The mapping
+    used in the code is:
+    \[
+    L\_\text{mmi}_{i,w} = \text{MMI}_{i, y_w - 1}
+    \]
+    This is a calendar-year lag, not a PODES-wave lag. The distinction matters
+    because PODES waves are unevenly spaced (3-year gaps in 2008--2014; shorter
+    gaps elsewhere).
+
+    \item \textbf{Binary threshold.} The primary dummy treatment indicator is:
+    \[
+    L\_D\_\text{mmi6}_{i,w} = \mathbf{1}\bigl[L\_\text{mmi}_{i,w} \geq 6\bigr]
+    \]
+    Both the continuous (\texttt{L\_mmi\_mean}) and the binary
+    (\texttt{L\_D\_mmi6}) forms are reported side by side in all main tables.
+\end{enumerate}
+
+\subsection{Distributed-Lag Treatment Variables}
+
+To assess the persistence and timing of effects, the analysis also includes
+distributed lags:
+
+\begin{align*}
+L1\_\text{mmi}_{i,w} &= \text{MMI}_{i,\, y_w - 1} \quad \text{(primary, 1-year lag)} \\
+L2\_\text{mmi}_{i,w} &= \text{MMI}_{i,\, y_w - 2} \quad \text{(2-year lag)} \\
+L3\_\text{mmi}_{i,w} &= \text{MMI}_{i,\, y_w - 3} \quad \text{(3-year lag)}
+\end{align*}
+
+$L3\_\text{mmi}$ is structurally missing for the first wave ($y_w - 3 = 1999$,
+outside MMI coverage). This is acknowledged in the tables.
+
+\subsection{Alternative Intensity Measure: PGA}
+
+As a robustness check, Peak Ground Acceleration (PGA) rasters from USGS
+ShakeMap are also available. PGA is a physical acceleration measure (units:
+$\%g$) that is more directly linked to structural damage than MMI. MMI and PGA
+are closely correlated at the event level (Wald et al.\ 1999), but may diverge
+for deep-focus earthquakes or in sediment-amplification zones. Robustness tables
+report both MMI and PGA specifications.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Outcome Variable}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Primary Outcome: \texttt{conflict\_intergroup}}
+
+The primary outcome is a binary indicator for whether the village head reported
+any intergroup or communal conflict in the reference period covered by that PODES
+wave. The variable is constructed from PODES questionnaire items; however, the
+specific question and response categories \textit{change at the 2008 wave},
+creating a comparability issue that must be addressed in the paper.
+
+\begin{table}[H]
+\centering
+\caption{Conflict Variable Construction by Wave}
+\label{tab:conflict}
+\small
+\begin{tabularx}{\textwidth}{C{1.8cm} C{1.8cm} C{2.2cm} L{3.5cm} L{3.5cm}}
+\toprule
+\textbf{Wave} & \textbf{\texttt{year\_podes}} & \textbf{Gate Var} & \textbf{Source Variables} & \textbf{Construction} \\
+\midrule
+PODES 2003 & 2002 & \texttt{v1703} & \texttt{v1703} & $=1$ if \texttt{v1703}$=1$ (mass brawl, direct question) \\
+PODES 2005 & 2005 & \texttt{r1202a} & \texttt{r1202a} & $=1$ if \texttt{r1202a}$=1$ (mass brawl, direct question) \\
+PODES 2008 & 2008 & \texttt{r1201a} & \texttt{r1201ba\_}, \texttt{r1201bb\_}, \texttt{r1201bf\_} & $\max(\text{warga, desa, suku})$ — count-based subtypes \\
+PODES 2011 & 2011 & \texttt{r1301a} & \texttt{r1301a} series & $\max(\text{warga, desa, suku})$ \\
+PODES 2014--2024 & 2014--2024 & \texttt{r1301a} & \texttt{r1301a} series & $\max(\text{warga, desa, suku})$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{mdframed}[style=warnbox]
+\textbf{Critical comparability caveat.} Waves 2003 and 2005 capture a
+direct ``mass brawl'' question (narrower concept). Waves 2008--2024 capture any
+of three conflict subtypes (civilian-vs-civilian, inter-village, and
+ethnic/tribal), creating a composite with broader coverage. This definition
+change may affect the measured conflict rate independently of any earthquake
+effects. The paper acknowledges this shift and reports robustness checks using
+\texttt{conflict\_warga} (civilian-vs-civilian subtype only), which is
+constructed consistently across all waves.
+\end{mdframed}
+
+\subsection{Observed Conflict Rates}
+
+Mean conflict rates by wave (verified via Stata MCP runs):
+
+\begin{table}[H]
+\centering
+\caption{Mean \texttt{conflict\_warga} by Wave (verified, in-sample only)}
+\label{tab:rates}
+\small
+\begin{tabularx}{\textwidth}{C{3.0cm} C{3.0cm} C{3.0cm} C{4.0cm}}
+\toprule
+\textbf{Wave (year\_podes)} & \textbf{BPS Label} & \textbf{Mean} & \textbf{Note} \\
+\midrule
+2002 & PODES 2003 & 3.75\% & Direct brawl question \\
+2005 & PODES 2005 & 1.71\% & Direct brawl question \\
+2008 & PODES 2008 & 1.67\% & Count-based subtypes \\
+2011 & PODES 2011 & 1.71\% & Count-based subtypes \\
+2014 & PODES 2014 & 1.83\% & Count-based subtypes \\
+2018 & PODES 2018 & 2.04\% & Count-based subtypes \\
+2021 & PODES 2021 & 1.09\% & Count-based subtypes \\
+2024 & PODES 2024 & 1.21\% & Count-based subtypes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The sharp drop from 3.75\% (2002) to 1.71\% (2005) reflects a combination of
+two factors that cannot be fully disentangled: (1) the post-Reformasi decline in
+communal violence documented in the existing literature, and (2) a possible
+measurement artefact from the different gate-question format. The paper should
+present \texttt{conflict\_warga} trends with this caveat clearly stated.
+
+\subsection{Secondary and Robustness Outcomes}
+
+\begin{table}[H]
+\centering
+\caption{Outcome Variables Available in the Analysis Dataset}
+\label{tab:outcomes}
+\small
+\begin{tabularx}{\textwidth}{L{3.5cm} L{5.5cm} C{2.5cm} L{2.5cm}}
+\toprule
+\textbf{Variable} & \textbf{Definition} & \textbf{Missing obs} & \textbf{Use} \\
+\midrule
+\texttt{conflict\_intergroup} & Binary: any intergroup/mass brawl (primary) & 1 (nagari 2011) & Main table \\
+\texttt{conflict\_warga} & Binary: civilian-vs-civilian subtype & 1 & Robustness \\
+\texttt{conflict\_desa} & Binary: inter-village conflict & 122,456 (waves 2002+2005) & Mechanism \\
+\texttt{conflict\_suku} & Binary: ethnic/tribal conflict & 1 & Robustness \\
+\texttt{conflict\_any} & Binary: any communal conflict composite & 1 & Robustness \\
+ACLED indicator & Binary: any event in village-year (ACLED) & --- & Robustness (2018--2024 only) \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Note: \texttt{conflict\_desa} missing for waves 2002 and 2005 because the inter-village subtype was not}\\
+\multicolumn{4}{l}{\footnotesize in the questionnaire prior to 2008.}
+\end{tabularx}
+\end{table}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Sample Construction}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Village Universe and Pemekaran}
+
+Indonesia underwent substantial village splitting (\textit{pemekaran}) over the
+study period, with the village count growing from approximately 69,000 in 2003
+to over 84,000 in 2024. To construct a balanced panel, villages are harmonised
+to their 2003 BPS administrative boundaries using a chain crosswalk
+(\texttt{chain\_crosswalk\_to\_2003.csv}).
+
+Post-split villages are collapsed to their 2003 parent using the
+\texttt{id\_parent\_2003} identifier. Village-wave cells where multiple
+contemporary villages map to a single parent are aggregated by simple majority
+or mean, depending on the variable type. The result is a \textbf{balanced}
+panel of 61,228 village-parents across all 8 waves.
+
+\begin{mdframed}[style=greenbox]
+\textbf{Crosswalk quality (verified via Stata MCP):} Final match rates exceed
+99.56\% for all waves after six matching tiers (BPS chain, GPS spatial fallback,
+manual correction). Overall match rate: 99.69\% (613,215 of 625,285 raw
+village-wave observations matched). Unmatched residuals are dropped, with the
+exception of post-2022 Papua restructuring villages (which are genuinely new
+administrative units with no 2003 parent).
+\end{mdframed}
+
+\subsection{KRB Sample Restriction}
+
+The analysis restricts to villages classified as Medium or High seismic hazard
+in the PVMBG Kawasan Rawan Bencana (KRB) earthquake hazard map. This
+restriction serves two purposes:
+
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+    \item \textbf{Statistical power.} Villages in low-hazard zones experience
+    near-zero MMI variation over the study period and contribute little
+    identifying information.
+
+    \item \textbf{Comparability.} Restricting to similarly hazard-exposed
+    villages reduces confounding from geography: low-hazard zones (much of
+    Kalimantan, parts of Sulawesi) also differ systematically in ethnic
+    composition, governance quality, and economic structure.
+\end{enumerate}
+
+The KRB map does not cover all Indonesian villages---approximately 10--12\% of
+the balanced panel has no KRB record (\texttt{in\_sample} = \texttt{.}). These
+villages are excluded from the main analysis.
+
+\begin{table}[H]
+\centering
+\caption{Panel Observation Counts by \texttt{in\_sample} Status (verified MCP 2026-06-22)}
+\label{tab:sample}
+\small
+\begin{tabularx}{\textwidth}{L{5.5cm} R{3.5cm} R{3.5cm}}
+\toprule
+\textbf{Category} & \textbf{Village-wave obs} & \textbf{Share} \\
+\midrule
+\texttt{in\_sample = 1} (KRB Medium/High) & 298,704 & 61.0\% \\
+\texttt{in\_sample = 0} (KRB Low or outside) & 139,400 & 28.5\% \\
+\texttt{in\_sample = .} (no KRB record) & 51,720 & 10.6\% \\
+\midrule
+\textbf{Total (balanced panel)} & \textbf{489,824} & 100.0\% \\
+\midrule
+\quad of which: 61,228 village parents & & \\
+\quad of which: 8 waves & & \\
+\quad span: 2002--2024 (23 years) & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Empirical Framework}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Main Specification: Two-Way Fixed Effects}
+
+The estimating equation is a linear probability model (LPM) with two-way fixed
+effects:
+
+\begin{equation}
+\label{eq:main}
+Y_{it} = \beta_1 L\_\text{MMI}_{it} + \mathbf{X}_{it}'\boldsymbol{\gamma} + \alpha_i + \lambda_t + \varepsilon_{it}
+\end{equation}
+
+where:
+\begin{itemize}[leftmargin=*, nosep]
+    \item $Y_{it}$ is the binary conflict indicator for village $i$ in PODES
+    wave $t$.
+    \item $L\_\text{MMI}_{it}$ is the one-calendar-year lag of mean MMI (or its
+    binary form $\mathbf{1}[L\_\text{MMI} \geq 6]$).
+    \item $\mathbf{X}_{it}$ is a vector of lagged village-level controls (see
+    Section~\ref{sec:controls}).
+    \item $\alpha_i$ is a village fixed effect absorbing all time-invariant
+    village characteristics (geography, ethnolinguistic fractionalization,
+    elevation, etc.).
+    \item $\lambda_t$ is a PODES-wave fixed effect absorbing common time trends
+    (national policy changes, macro shocks).
+    \item $\varepsilon_{it}$ is an idiosyncratic error term.
+\end{itemize}
+
+The specification is estimated using \texttt{reghdfe} (Correia 2017) with
+standard errors clustered at the village level (\texttt{vce(cluster village\_code)}).
+LPM is preferred over probit/logit for interpretability of the coefficient and
+the ease of absorbing high-dimensional fixed effects; logit robustness is
+reported in the appendix (\texttt{xtlogit}).
+
+\subsection{Staggered Difference-in-Differences}
+\label{sec:staggered}
+
+Standard TWFE is inconsistent in the presence of staggered treatment timing and
+heterogeneous treatment effects (Callaway \& Sant'Anna 2021; de Chaisemartin \&
+D'Haultf\oe{}uille 2020). A seismic treatment is inherently staggered: different
+villages are first treated (MMI $\geq 6$) in different waves. This paper reports
+the Callaway--Sant'Anna (CS2021) estimator alongside TWFE:
+
+\begin{equation}
+\label{eq:cs}
+\widehat{ATT}(g, t) = \mathbb{E}\left[ Y_{it}(g) - Y_{it}(\infty) \mid G_i = g \right]
+\end{equation}
+
+where $G_i$ is the cohort variable (first wave with MMI $\geq 6$ for village $i$),
+$Y_{it}(g)$ is the potential outcome if first treated in cohort $g$, and
+$Y_{it}(\infty)$ is the never-treated potential outcome. Aggregated estimands
+(simple ATT, group-average ATT) are reported. Estimation uses the
+doubly-robust IPW estimator (\texttt{dripw}) with 500 bootstrap repetitions.
+
+\subsection{Identification Assumptions}
+
+\begin{enumerate}[leftmargin=*, label=\textbf{A\arabic*.}]
+    \item \textbf{Parallel trends (conditional).} Conditional on village FE,
+    wave FE, and controls, treated and never/not-yet-treated villages would
+    have followed the same conflict trend absent the earthquake. Assessed via
+    event study plots with pre-period coefficients.
+
+    \item \textbf{Exogeneity of MMI.} The intensity of ground shaking at a
+    given village is determined by the distance to the fault rupture, the
+    tectonic mechanism, and subsurface geology---all factors that individual
+    village actors cannot influence. This is the central identifying
+    assumption of the paper.
+
+    \item \textbf{No anticipation.} Villages do not adjust conflict behaviour
+    in advance of an earthquake. Standard given the nature of seismic events.
+
+    \item \textbf{SUTVA.} The conflict outcome in village $i$ is not affected
+    by earthquake exposure in village $j$. Potential spillovers are assessed
+    using spatial robustness tests with distance-based exclusion zones.
+\end{enumerate}
+
+\begin{mdframed}[style=warnbox]
+\textbf{Threat to identification: selective sorting.} If wealthier or more
+institutionally capable households migrated away from high-MMI zones over the
+study period, the remaining population in high-MMI villages would be negatively
+selected---potentially inflating estimated effects. This is tested using the
+balance tables in the appendix (\texttt{tab\_balance\_krb\_b2003.tex}).
+\end{mdframed}
+
+\subsection{Controls}
+\label{sec:controls}
+
+All controls are lagged by one PODES wave (not one calendar year) to reduce
+simultaneity bias:
+
+\begin{table}[H]
+\centering
+\caption{Control Variables in the Baseline Specification}
+\label{tab:controls}
+\small
+\begin{tabularx}{\textwidth}{L{3.5cm} L{5.5cm} L{4.5cm}}
+\toprule
+\textbf{Variable} & \textbf{Concept} & \textbf{Note} \\
+\midrule
+\texttt{L\_pop} & Total village population & Log or level \\
+\texttt{L\_n\_hh} & Number of households & Collinear with pop; keep both \\
+\texttt{L\_any\_hh\_elec} & Share of HH with electricity & Infrastructure proxy \\
+\texttt{L\_rd\_asph} & Road access (asphalt) & Connectivity \\
+\texttt{L\_internet} & Internet access at village level & Information access \\
+\texttt{L\_police} & Police post present & Institutional presence \\
+\texttt{L\_n\_puskesmas} & Number of health posts & Welfare infrastructure \\
+\texttt{L\_n\_schl\_prm} & Number of primary schools & Human capital \\
+\texttt{L\_dist\_district\_cap} & Distance to district capital (km) & Remoteness \\
+\midrule
+\texttt{L\_mblphn} & Mobile phone signal present & \textcolor{deepred}{\textbf{25\% missing (waves 2002+2005)}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{mdframed}[style=warnbox]
+\textbf{Decision on \texttt{L\_mblphn}.} Mobile phone penetration is not
+recorded in PODES 2003 or PODES 2005. Including \texttt{L\_mblphn} in
+the baseline \texttt{\$controls} global therefore drops 74,676 in-sample
+observations (25\%). \textit{Recommendation:} exclude from baseline
+\texttt{\$controls}; report as a separate robustness column in the main table
+to demonstrate the coefficient is stable when mobile-phone controls are added.
+This decision must be documented in a footnote when finalised.
+\end{mdframed}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Panel Summary Statistics}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{table}[H]
+\centering
+\caption{Confirmed Panel Dimensions (all verified via Stata MCP)}
+\label{tab:dims}
+\small
+\begin{tabularx}{\textwidth}{L{6.5cm} R{3.5cm} L{4.5cm}}
+\toprule
+\textbf{Dimension} & \textbf{Value} & \textbf{Verification} \\
+\midrule
+Total observations (balanced) & 489,824 & MCP 2026-06-22 \\
+In-sample (\texttt{in\_sample=1}) & 298,704 & MCP 2026-06-22 \\
+KRB Low (\texttt{in\_sample=0}) & 139,400 & MCP 2026-06-22 \\
+No KRB record (\texttt{in\_sample=.}) & 51,720 & MCP 2026-06-22 \\
+Village parents (id\_parent\_2003) & 61,228 & MCP 2026-06-22 \\
+PODES waves & 8 & Verified \\
+Year span & 2002--2024 (23 years) & Verified \\
+\addlinespace[0.3em]
+\midrule
+\texttt{conflict\_intergroup} missing & 1 (nagari 2011) & MCP 2026-06-26 \\
+\texttt{conflict\_desa} missing & 122,456 (waves 2002+2005) & MCP 2026-06-26 \\
+\texttt{L\_mblphn} missing (in\_sample=1) & 74,676 (25\%) & MCP 2026-06-26 \\
+\texttt{L3\_mmi\_mean} missing (in\_sample=1) & 37,338 (wave 2002 only) & MCP 2026-06-26 \\
+\addlinespace[0.3em]
+\midrule
+Overall crosswalk match rate & 99.69\% & MCP 2026-04 \\
+Lowest wave match rate (2005) & 99.56\% & MCP 2026-04 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Baseline Choices and Sensitivity}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\subsection{Two Active Baselines}
+
+All analysis files are produced under two panel configurations:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{\texttt{b2003} (canonical).} The 2003 BPS boundary is used
+    as the crosswalk anchor. This is the administratively natural baseline:
+    2003 coincides with the first PODES wave in the panel and predates the
+    main pemekaran wave (post-2005).
+
+    \item \textbf{\texttt{nb2005} (primary analysis).} The 2005 BPS boundary
+    serves as the crosswalk anchor. This baseline excludes villages that
+    underwent a split between 2003 and 2005, producing a slightly stricter
+    sample of administratively stable villages. All main results are reported
+    under \texttt{nb2005}; \texttt{b2003} results are presented as robustness
+    checks.
+\end{itemize}
+
+\subsection{Treatment Threshold Sensitivity}
+
+Table~\ref{tab:threshold} summarises the sensitivity to the MMI threshold choice.
+All threshold variants are available in the robustness tables.
+
+\begin{table}[H]
+\centering
+\caption{Treatment Threshold Options and Justification}
+\label{tab:threshold}
+\small
+\begin{tabularx}{\textwidth}{C{2.5cm} L{5.5cm} L{5.0cm}}
+\toprule
+\textbf{Threshold} & \textbf{MMI description} & \textbf{Justification} \\
+\midrule
+MMI $\geq$ 5 & Moderate --- felt by nearly all, slight damage & Lower bound; captures sub-damaging events \\
+\textbf{MMI $\geq$ 6} & \textbf{Strong --- felt by all, some structural damage} & \textbf{Primary threshold (main tables)} \\
+MMI $\geq$ 7 & Very strong --- structural damage to poorly built buildings & Upper bound; targets high-damage events only \\
+Continuous & Mean MMI ($L\_\text{mmi\_mean}$) & Avoids arbitrary threshold; always reported alongside dummy \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Robustness Inventory}
+% ══════════════════════════════════════════════════════════════════════════════
+
+The following robustness checks are either already implemented (with output
+files in \texttt{5. output/tables/}) or planned:
+
+\begin{enumerate}[leftmargin=*, label=\textbf{R\arabic*.}]
+    \item \textbf{Alternative outcome.} Replace \texttt{conflict\_intergroup}
+    with \texttt{conflict\_warga} (consistent definition across all 8 waves).
+
+    \item \textbf{Alternative outcome (ACLED).} Replace PODES conflict with an
+    ACLED-based indicator for waves 2018--2024 (3 waves, village-level spatial
+    join).
+
+    \item \textbf{Alternative treatment (PGA).} Replace MMI with PGA raster;
+    avoids potential MMI interpolation artefacts.
+
+    \item \textbf{Alternative treatment (distributed lag).} Replace $L_1$ with
+    $L_1 + L_2 + L_3$ specification; captures cumulative effects.
+
+    \item \textbf{Alternative FE.} Province $\times$ wave interaction FE to
+    control for province-specific economic and political cycles.
+
+    \item \textbf{Alternative clustering.} Cluster at district (\textit{kabupaten})
+    level instead of village level; addresses within-district spatial correlation.
+
+    \item \textbf{Drop at-risk provinces.} Exclude high-conflict provinces
+    (Maluku, Papua, Aceh) from the main sample to assess external validity.
+
+    \item \textbf{Balanced subpanel.} Restrict to villages present in all 8 waves
+    without any crosswalk imputation.
+
+    \item \textbf{Pre-trend test.} Event study plot with 2--3 leads of treatment;
+    all pre-period estimates should be statistically indistinguishable from zero.
+
+    \item \textbf{Forward placebo.} Replace actual MMI with $t+1$ future MMI;
+    should yield null coefficient under the exogeneity assumption.
+
+    \item \textbf{HonestDiD sensitivity.} Assess robustness of event study
+    estimates to linear pre-trend violations using the Rambachan--Roth (2023)
+    approach (already implemented: \texttt{fig\_honestdid\_*\_b2003.pdf}).
+
+    \item \textbf{Coefficient stability (Oster $\delta$).} Calculate the
+    degree of selection on unobservables required to explain away the
+    estimated effect (Oster 2019).
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Data Limitations and Disclosure}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+    \item \textbf{PODES conflict definition shift (2003--2005 vs 2008+).}
+    The conflict questionnaire is not fully consistent across all 8 waves.
+    This is the most important data limitation and is prominently disclosed.
+
+    \item \textbf{MMI measurement error.} ShakeMap MMI is a modelled interpolation,
+    not a directly observed intensity. Villages in complex terrain or near
+    sediment amplification zones may be systematically under- or over-estimated.
+    If measurement error is classical (uncorrelated with conflict), estimates
+    are downward biased (attenuated). The PGA robustness check provides a
+    partial test.
+
+    \item \textbf{No 1999 MMI.} The 3-year lag is unavailable for the first
+    wave. This restricts distributed-lag specifications.
+
+    \item \textbf{PODES self-report.} Conflict is reported by the village head
+    (\textit{kepala desa}), who may have incentives to under-report (reputational,
+    administrative). Under-reporting is unlikely to be systematically correlated
+    with seismic exposure, but this cannot be ruled out.
+
+    \item \textbf{KRB coverage gaps.} Approximately 10\% of the balanced panel
+    lacks a KRB classification and is excluded. If these villages systematically
+    differ (e.g., geographically marginal areas, recent administrative creations),
+    results may not generalise to the full village universe.
+
+    \item \textbf{PODES 2000 not usable.} No MMI treatment can be assigned to
+    PODES 2000, and the conflict module is not available in the archive. The
+    analysis therefore cannot test for effects of late-1990s earthquakes.
+
+    \item \textbf{ACLED limited coverage.} ACLED is available only from 2018,
+    covering the last 3 PODES waves. It cannot serve as the primary outcome
+    variable.
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Software and Replication}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{table}[H]
+\centering
+\caption{Software Stack and Roles}
+\label{tab:software}
+\small
+\begin{tabularx}{\textwidth}{L{2.8cm} L{3.5cm} L{7.2cm}}
+\toprule
+\textbf{Software} & \textbf{Version} & \textbf{Role} \\
+\midrule
+Stata & 19 (MP) & Primary: panel cleaning, regression, tables, figures \\
+Python & 3.x & GIS spatial join (MMI/PGA/KRB rasters to village polygons) \\
+QGIS & 3.x & Visual inspection of GIS outputs; boundary validation \\
+R & 4.x & Staggered DiD plots; HonestDiD visualisation \\
+\LaTeX & pdflatex & Tables via \texttt{esttab}; all paper output \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The analysis is fully scripted and reproducible from numbered do-files
+(\texttt{00\_master\_b2003.do}, \texttt{00\_master\_nb2005.do}). Raw data
+are held in \texttt{00. rawdata/} and are not modified at any stage. All
+generated outputs are in \texttt{4. cleandata/}, \texttt{3. temp/},
+and \texttt{5. output/}.
+
+\vspace{2em}
+\noindent\rule{\linewidth}{0.4pt}
+{\small\color{gray}
+\textit{Research Design Memorandum --- Paper 1 (PhD Dissertation).
+Numbers marked ``verified MCP'' are based on actual Stata execution against the cleaned data files.
+Last updated: June 2026.}
+}
+
+\end{document}
