@@ -64,6 +64,32 @@ Active baselines: **b2003** (canonical) and **nb2005** (primary analysis). b2008
 | PODES 2024 | May | 2024 | May 2023 – May 2024 |
 
 Treatment (MMI) is always assigned to the 12-month window before enumeration.
+MMI window dates are encoded in `clean_podes_0024.do` via `conflict_start`/`conflict_end` variables
+and matched against USGS ShakeMap event dates.
+
+---
+
+## PODES Conflict Variable Crosswalk (CRITICAL — comparability issue)
+
+`conflict_intergroup` definition **changes at 2008** — acknowledge in paper and robustness.
+
+| Wave | `year_podes` | Gate var | Source var(s) | Construction |
+|------|-------------|----------|---------------|--------------|
+| 2003 | 2002 | `v1703` | `v1703` | `= 1` if v1703==1 (mass brawl question, direct) |
+| 2005 | 2005 | `r1202a` | `r1202a` | `= 1` if r1202a==1 (mass brawl question, direct) |
+| 2008 | 2008 | `r1201a` | `r1201ba_`, `r1201bb_`, `r1201bf_` | `max(warga, desa, suku)` — count-based subtypes |
+| 2011 (desa) | 2011 | `r1301a` | `r1301a` series | `max(warga, desa, suku)` |
+| 2011 (nagari) | 2011 | PLACEHOLDER | `r1101` series | **`= .`** — layout audit PENDING for West Sumatra nagari |
+| 2014–2024 | 2014–2024 | `r1301a` | `r1301a` series | `max(warga, desa, suku)` |
+
+**Comparability warning:** 2003/2005 capture mass brawl only (narrower). 2008+ capture
+any of warga+desa+suku (broader composite). This may affect conflict rates across waves.
+Paper must acknowledge the definition change. Robustness: restrict to `conflict_warga` subtype
+(warga-only brawl indicator, available in all waves) for a comparability check.
+
+**PODES 2011 nagari:** West Sumatra nagari use questionnaire r1101 (different from desa r1301).
+Layout audit pending → `conflict_intergroup = .` for nagari obs. After crosswalk collapse
+to `id_parent_2003`, this results in **1 missing** in the final balanced panel (verified MCP 2026-06-22).
 
 ---
 
