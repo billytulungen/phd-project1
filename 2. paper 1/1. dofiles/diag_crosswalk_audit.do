@@ -70,7 +70,7 @@ foreach yr of local wave_labels {
     tempfile raw_`yr'
     save `raw_`yr''
 
-    merge m:1 wave_id year_podes using `cw_all', keepusing(id_parent_2003 match_method) nogen
+    merge m:1 wave_id year_podes using `cw_all', keepusing(id_parent_2003 match_method) keep(1 3) nogen
 
     qui count if !mi(id_parent_2003)
     local n_xw = r(N)
@@ -160,6 +160,7 @@ if !_rc {
     import delimited "4. cleandata/krb_flag_b2003.csv", clear varnames(1) stringcols(_all)
     replace id_parent_2003 = string(real(id_parent_2003), "%010.0f") ///
         if !mi(real(id_parent_2003)) & strlen(id_parent_2003) < 10
+    destring krb_kelas_num krb_medium_high, replace force
     tempfile krb_flag
     save `krb_flag'
 
