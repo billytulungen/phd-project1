@@ -78,14 +78,32 @@ drop if missing(conflict_any)
 quietly count
 di "  N obs after dropping missing: " _N
 
+* ── Part 1b: Map g_year → g_podes_year ──────────────────────────────────────
+* csdid requires gvar() values ∈ time() values.
+* g_year (continuous 2000-2024) ≠ year_podes values → most cohorts dropped.
+* Fix: g_podes_year = first PODES wave year ≥ g_year.
+gen g_podes_year = 0
+replace g_podes_year = 2002 if g_year > 0    & g_year <= 2002
+replace g_podes_year = 2005 if g_year > 2002 & g_year <= 2005
+replace g_podes_year = 2008 if g_year > 2005 & g_year <= 2008
+replace g_podes_year = 2011 if g_year > 2008 & g_year <= 2011
+replace g_podes_year = 2014 if g_year > 2011 & g_year <= 2014
+replace g_podes_year = 2018 if g_year > 2014 & g_year <= 2018
+replace g_podes_year = 2021 if g_year > 2018 & g_year <= 2021
+replace g_podes_year = 2024 if g_year > 2021 & g_year <= 2024
+
+di _newline "  g_podes_year cohort distribution:"
+tab g_podes_year if g_podes_year > 0
+
 * ── Part 2: Canonical csdid (reps=50 for speed) ───────────────────────────────
 di _newline "--- Part 2: csdid (canonical spec, reps=50) ---"
-di "  method(dripw) time(year_podes) gvar(g_year) notyet rseed(42)"
+di "  method(dripw) time(year_podes) gvar(g_podes_year) notyet rseed(42)"
+di "  g_podes_year = ceiling map of g_year to PODES wave year"
 di ""
 
 set seed 42
 csdid conflict_any `ctrl', ///
-    ivar(village_code) time(year_podes) gvar(g_year) ///
+    ivar(village_code) time(year_podes) gvar(g_podes_year) ///
     method(dripw) reps(50) rseed(42) notyet
 
 * ── Part 3: Simple ATT ────────────────────────────────────────────────────────

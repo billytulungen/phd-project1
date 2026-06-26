@@ -17,8 +17,9 @@ log using "2. log/07_analysis_staggered.log", replace text
 *
 * Time variable:
 *   year_podes = actual PODES enumeration year (2002, 2005, 2008, …, 2024)
-*   Event study x-axis: year_podes − g_year  (calendar years since first MMI≥VI)
-*   → treatment window is calendar-year based, not PODES-wave based
+*   g_podes_year = first PODES wave year ≥ g_year (ceiling map to {2002,2005,...,2024})
+*   csdid requires gvar() values ∈ time() values — must use g_podes_year not g_year
+*   Event study x-axis: year_podes − g_podes_year  (PODES waves since first observed MMI≥VI)
 *
 * Estimators:
 *   [1] TWFE    — reghdfe with D_treat = 1{year_podes ≥ g_year & g_year > 0}
@@ -167,8 +168,24 @@ foreach tag of local b_tags {
         nogen keepusing(g_year) keep(master match)
     replace g_year = 0 if missing(g_year)   // never treated
 
+    * Map g_year (continuous calendar year) → g_podes_year (first PODES wave year ≥ g_year)
+    * CRITICAL: csdid gvar() must be a subset of time() values.
+    * Using raw g_year causes most cohorts to be dropped (fractional time labels).
+    gen g_podes_year = 0   // never treated
+    replace g_podes_year = 2002 if g_year > 0    & g_year <= 2002
+    replace g_podes_year = 2005 if g_year > 2002 & g_year <= 2005
+    replace g_podes_year = 2008 if g_year > 2005 & g_year <= 2008
+    replace g_podes_year = 2011 if g_year > 2008 & g_year <= 2011
+    replace g_podes_year = 2014 if g_year > 2011 & g_year <= 2014
+    replace g_podes_year = 2018 if g_year > 2014 & g_year <= 2018
+    replace g_podes_year = 2021 if g_year > 2018 & g_year <= 2021
+    replace g_podes_year = 2024 if g_year > 2021 & g_year <= 2024
+
+    di as text "  g_podes_year cohort distribution (treated, ≥1 obs):"
+    tab g_podes_year if g_podes_year > 0
+
     * D_treat: binary staggered treatment indicator for TWFE
-    gen byte D_treat = (year_podes >= g_year & g_year > 0)
+    gen byte D_treat = (year_podes >= g_podes_year & g_podes_year > 0)
 
     * ── Diagnostics ──────────────────────────────────────────────────────────
     quietly count
@@ -227,14 +244,15 @@ foreach tag of local b_tags {
     }
 
 
-    * ── [2] CS(2021) — csdid with calendar-year time ─────────────────────────
+    * ── [2] CS(2021) — csdid with PODES-wave cohorts ─────────────────────────
     di as text _newline "--- [2] CS(2021) csdid ---"
-    di as text "  time(year_podes)  gvar(g_year)  method(dripw)  notyet"
-    di as text "  Event study x-axis: year_podes − g_year (calendar years)"
+    di as text "  time(year_podes)  gvar(g_podes_year)  method(dripw)  notyet"
+    di as text "  g_podes_year = ceiling map of g_year to PODES wave year"
+    di as text "  Event study x-axis: year_podes − g_podes_year (PODES waves)"
 
     set seed 42
     capture noisily csdid conflict_any `ctrl_use', ///
-        ivar(village_code) time(year_podes) gvar(g_year) ///
+        ivar(village_code) time(year_podes) gvar(g_podes_year) ///
         method(dripw) reps(500) rseed(42) notyet
 
     if !_rc {
@@ -288,7 +306,7 @@ foreach tag of local b_tags {
         * Fallback: method(drimp) — Stata-only DR estimator, no R required
         di as text "  dripw failed (rc=" _rc "). Trying method(drimp) fallback..."
         capture csdid conflict_any `ctrl_use', ///
-            ivar(village_code) time(year_podes) gvar(g_year) ///
+            ivar(village_code) time(year_podes) gvar(g_podes_year) ///
             method(drimp) reps(200) rseed(42) notyet
         if !_rc {
             capture estat simple
@@ -314,7 +332,7 @@ foreach tag of local b_tags {
         else di as text "  drimp also failed. Check csdid installation."
     }
 
-    drop D_treat
+    drop D_treat g_podes_year
 
 }   // end foreach tag
 
