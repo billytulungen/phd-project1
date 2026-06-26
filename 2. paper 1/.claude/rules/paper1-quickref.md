@@ -222,10 +222,16 @@ Each step has paired `_b2003.do` / `_nb2005.do` variants unless noted.
 
 ## Output Naming Convention
 
-| Output | File | Location |
-|--------|------|---------|
-| Main regression table | `tab_main.tex` | `5. output/tables/` |
-| Staggered DiD table | `tab_staggered.tex` | `5. output/tables/` |
-| Robustness tables | `tab_robust_[name].tex` | `5. output/tables/` |
-| Event study figure | `fig_eventstudy.pdf` | `5. output/figures/` |
-| Map figure | `fig_map_mmi.pdf` | `5. output/figures/` |
+All outputs use `_b2003` or `_nb2005` suffix. No suffix = old/deprecated.
+
+| Output | File pattern | Location |
+|--------|-------------|---------|
+| Main regression table | `tab_main_b2003.tex` | `5. output/tables/` |
+| Staggered DiD (dCdH) | `tab_dcdh_b2003.tex` | `5. output/tables/` |
+| CS(2021) aggregates | `tab_csdid_agg_b2003.csv` | `5. output/tables/` |
+| Robustness tables | `tab_robust_[name]_b2003.tex` | `5. output/tables/` |
+| ACLED robustness | `tab_robust_acled_b2003.tex` | `5. output/tables/` |
+| HonestDiD figures | `fig_honestdid_[rm\|sd]_[cs\|dcdh]_b2003.pdf` | `5. output/figures/` |
+| Event study figure | `fig_eventstudy_b2003.pdf` | `5. output/figures/` |
+| Event study (year) | `fig_eventstudy_year_b2003.pdf` | `5. output/figures/` |
+| Paper figures | `6. paper/figures/` | Copy of above after verification |
