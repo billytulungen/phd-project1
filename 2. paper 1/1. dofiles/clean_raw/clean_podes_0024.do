@@ -18126,13 +18126,13 @@ la var conflict "=1 ada konflik komunal/perkelahian massal (alias conflict_any)"
 * Required by 04_mmi_merge.do to filter ShakeMap events to the correct window.
 * Sources: CLAUDE.md PODES Wave & Field Month table.
 *   PODES 2003: field Aug 2002 → window 01aug2001–01aug2002
-*   PODES 2005: field Apr–May 2005 → window 01apr2004–01may2005
+*   PODES 2005: field Mei 2005 → window 01may2004–01may2005
 *   PODES 2008–2024: field May T → window 01may(T-1)–01may(T)
 gen double conflict_start = .
 gen double conflict_end   = .
 replace conflict_start = td(01aug2001) if year_podes == 2002
 replace conflict_end   = td(01aug2002) if year_podes == 2002
-replace conflict_start = td(01apr2004) if year_podes == 2005
+replace conflict_start = td(01may2004) if year_podes == 2005
 replace conflict_end   = td(01may2005) if year_podes == 2005
 replace conflict_start = td(01may2007) if year_podes == 2008
 replace conflict_end   = td(01may2008) if year_podes == 2008
@@ -18424,7 +18424,7 @@ foreach base_year in 2005 2008 2011 {
     * Conflict window dates (replace only applies to waves in this baseline)
     gen double conflict_start = .
     gen double conflict_end   = .
-    replace conflict_start = td(01apr2004) if year_podes == 2005
+    replace conflict_start = td(01may2004) if year_podes == 2005
     replace conflict_end   = td(01may2005) if year_podes == 2005
     replace conflict_start = td(01may2007) if year_podes == 2008
     replace conflict_end   = td(01may2008) if year_podes == 2008

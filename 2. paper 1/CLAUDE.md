@@ -108,7 +108,7 @@ Primary channel: **Economic Opportunity-Cost** (Becker 1968; Dube & Vargas 2013)
 |------------|-----------------|-------------|
 | PODES 2000 | Sep–Okt | **1999** |
 | PODES 2003 | Agustus | **2002** |
-| PODES 2005 | Apr–Mei | **2005** |
+| PODES 2005 | Mei | **2005** |
 | PODES 2008 | Mei | **2008** |
 | PODES 2011 | Mei | **2011** |
 | PODES 2014 | Mei | **2014** |
