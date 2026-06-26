@@ -37,16 +37,16 @@ Fast lookup for Paper 1-specific facts. For full conventions, see project-level 
 
 ---
 
-## Confirmed Dataset Sizes (verified via Stata MCP, 2026-04-25)
+## Confirmed Dataset Sizes (verified via Stata MCP, 2026-06-22)
 
-**NOTE:** Obs counts confirmed pre-pipeline-update. Variables count will increase by 3 (n_raw_villages, had_pemekaran, match_method) after next full pipeline re-run.
+Active baselines: **b2003** (canonical) and **nb2005** (primary analysis). b2008/b2011 dropped.
 
-| File | All obs | in\_sample==1 | Variables |
-|------|---------|--------------|-----------|
-| `podes_mmi_b2003.dta` | **443,744** | **301,280** | 62 (TBC after re-run) |
-| `podes_mmi_b2005.dta` | **445,795** | **305,480** | 62 (TBC after re-run) |
-| `podes_mmi_b2008.dta` | **403,620** | **274,386** | 62 (TBC after re-run) |
-| `podes_mmi_b2011.dta` | **340,330** | **231,055** | 62 (TBC after re-run) |
+| File | All obs | in\_sample==1 | Notes |
+|------|---------|--------------|-------|
+| `podes_mmi_b2003.dta` | **489,824** | **298,704** | 61,228 villages × 8 waves (balanced) |
+| `podes_panel_harmonized.dta` | **489,824** | — | = podes_mmi_b2003 panel |
+| `podes_panel_unbalanced.dta` | **547,370** | — | before balance enforcement |
+| `podes_mmi_native_b2005.dta` | TBC | TBC | nb2005 — re-run 00_master_nb2005.do |
 
 ---
 
@@ -124,22 +124,27 @@ All lagged one PODES wave:
 
 ## Pipeline Step Reference
 
+Run `00_master_b2003.do` (canonical) or `00_master_nb2005.do` (primary analysis).
+Each step has paired `_b2003.do` / `_nb2005.do` variants unless noted.
+
 | Step | Do-file | Output | Status |
 |------|---------|--------|--------|
 | [0] Raw PODES | — | `00. rawdata/` | Done |
-| [1] Clean PODES | `clean_raw/clean_podes_0024.do` | `podes_panel_harmonized.dta` | In progress |
-| [2] Clean ACLED | `03_clean_acled.do` | `acled_clean.dta` | — |
-| [3] Harmonize panel | `02_harmonize_podes.do` | `podes_harmonized.dta` | — |
-| [4] GIS: MMI overlay | `gis/04a_mmi_overlay.do` | `mmi_panel.dta` | Done |
-| [5] GIS: KRB overlay | `gis/04b_krb_overlay.do` | `krb_desa.dta` | Done |
-| [6] Merge panel | `gis/04_mmi_merge.do` | `podes_mmi_b2003.dta` | Done |
-| [7] Susenas merge | `05_susenas_merge.do` | `analysis_panel.dta` | — |
-| [8] Main analysis | `06_analysis_main.do` | `tab_main.tex` | — |
-| [9] Staggered DiD | `07_analysis_staggered.do` | `tab_staggered.tex` | — |
-| [10] Robustness: placebo | `08_robustness_placebo.do` | `tab_placebo.tex` | — |
-| [11] Robustness: HonestDiD | `08_robustness_honestdid.do` | `tab_honestdid.tex` | — |
-| [12] Robustness: ACLED | `08_robustness_acled.do` | `tab_acled.tex` | — |
-| [13] Figures | `10_figures_eventstudy.do` | `fig_eventstudy.pdf` | — |
+| [1] Build crosswalk | `02_build_crosswalk_b2003.do` | `chain_crosswalk_to_2003.csv` | Done |
+| [2] Clean PODES | `clean_raw/clean_podes_0024.do` → `03_clean_podes_b2003.do` | `podes_panel_harmonized.dta` | Done |
+| [3] Build peta | `04_build_peta_b2003.do` | `map_baseline_2003.gpkg` (in temp) | Done |
+| [4] GIS: MMI join | `gis/04a_mmi_spatial_join.py` + `05_mmi_join_b2003.do` | `mmi_annual_raster_only.csv` | Done |
+| [4b] GIS: PGA join | `gis/04a_pga_spatial_join.py` + `05b_pga_join_b2003.do` | `pga_annual_raster_only.csv` | Done |
+| [5] GIS: KRB join | `gis/04b_krb_spatial_join.py` + `06_krb_join_b2003.do` | `krb_flag_b2003.csv` | Done |
+| [6] Merge panel | `07_merge_b2003.do` | `podes_mmi_b2003.dta` | Done |
+| [7] Mechanisms | `09_generate_mechanism_variables.do` (shared) | `mechanism_podes_b2003.dta` | In progress |
+| [8] Main analysis | `08_analysis_main_b2003.do` | `tab_main_b2003.tex` | Not started |
+| [9] Staggered DiD | `08_analysis_staggered_b2003.do` | `tab_staggered_b2003.tex` | Not started |
+| [10] Robustness: placebo | `08_robustness_placebo_b2003.do` | `tab_placebo_b2003.tex` | Not started |
+| [11] Robustness: HonestDiD | `08_robustness_honestdid_b2003.do` | `fig_honestdid_*_b2003.pdf` | Not started |
+| [12] Robustness: ACLED | `08_robustness_acled_b2003.do` | `tab_acled_b2003.tex` | Not started |
+| [13] Figures | `10_figures_b2003.do` | `fig_eventstudy_b2003.pdf` | Done (b2003) |
+| [13b] Figures (year) | `10b_figures_year_b2003.do` | `fig_eventstudy_year_b2003.pdf` | Done (b2003) |
 
 ---
 
