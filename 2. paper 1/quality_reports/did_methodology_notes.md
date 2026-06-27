@@ -68,7 +68,8 @@ Continuous MMI shows L1 negative and L2 **positive** — a sign reversal. Binary
 |--------|-------------|-----------------|
 | R CS2021 dynamic (wave ordinal, reg) | Tm−3 lb_simult=+0.003 (marginal fail) | All pre-periods pass |
 | dCdH placebo | p=0.015 (borderline fail) | p=0.160 (pass) |
-| **Stata csdid Wald (wave_num, dripw)** | **Pre_avg=+0.013*** (z=3.49, p<0.001) — FAILS** | TBC |
+| **Stata csdid Wald (wave_num, dripw, reps=50)** | **Pre_avg=+0.013*** (z=3.49, p<0.001) — FAILS** | **Pre_avg=+0.0035 (z=0.51, p=0.608) — PASSES** |
+| **Stata csdid Wald (wave_num, dripw, reps=500)** | — | **Pre_avg=+0.0035 (z=0.51, p=0.608) — PASSES ✅** |
 | **TWFE km3 (cohort-restricted g_year>2008)** | **t=3.01, p=0.003 — GENUINE pre-trend** | — |
 | TWFE km2 (cohort-restricted g_year>2008) | t=4.35, p<0.001 — GENUINE | — |
 
