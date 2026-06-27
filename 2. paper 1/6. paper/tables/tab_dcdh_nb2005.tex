@@ -1,19 +1,25 @@
 {
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
-\begin{tabular}{l*{1}{c}}
+\begin{tabular}{lc}
 \toprule
-                    &\multicolumn{1}{c}{(1)}\\
-                    &\multicolumn{1}{c}{=1 jika ada konflik/perkelahian massal APAPUN jenisnya (union semua tipe)}\\
+ & (1) \\
+ & Communal conflict \\
 \midrule
-1=any MMI≥VI in inter-PODES interval (monthly, non-absorbing)&      -0.013\sym{***}\\
-                    &     (0.005)         \\
+$D_{\text{interval}}$ Effect$_1$ & $-0.0218\sym{**}$ \\
+ & $(0.0095)$ \\[4pt]
+Placebo $p$-value & $0.160$ \\
 \midrule
-Observations        &     214,965         \\
-Adj. R-squared      &       0.088         \\
+Observations & 214,965 \\
+Villages & 37,404 \\
 \bottomrule
-\multicolumn{2}{l}{\footnotesize SE clustered at village level.}\\
-\multicolumn{2}{l}{\footnotesize Village and year FE absorbed.}\\
-\multicolumn{2}{l}{\footnotesize D\\_interval: binary, monthly MMI$\geq in [enum(t-1)+1mo, enum(t)$-$1yr$-$1mo].}\\
-\multicolumn{2}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\multicolumn{2}{p{0.85\linewidth}}{\footnotesize
+  \textit{Notes:} SE clustered at village level.
+  Village and wave FE absorbed.
+  $D_{\text{interval}}=\mathbf{1}$ if any month in the inter-PODES interval had MMI$\geq$VI
+  (monthly aggregation from event-level ShakeMap rasters; non-absorbing treatment).
+  Effect$_1$ = ATT one wave after switching to $D_{\text{interval}}=1$.
+  Estimator: \texttt{did\_multiplegt\_dyn} (de Chaisemartin \& D'Haultfoeuille 2024).
+  Baseline: nb2005. Sample: KRB Medium/High.
+  $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
 \end{tabular}
 }
