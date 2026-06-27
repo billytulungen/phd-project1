@@ -1,0 +1,30 @@
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{4}{c}}
+\toprule
+                    &\multicolumn{2}{c}{Continuous MMI}         &\multicolumn{2}{c}{Dummy MMI $\geq$ VI}    \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+                    &\multicolumn{1}{c}{(1) No controls}&\multicolumn{1}{c}{(2) Controls}&\multicolumn{1}{c}{(3) No controls}&\multicolumn{1}{c}{(4) Controls}\\
+\midrule
+$L_1$ MMI (short-term)&      $-$0.000\sym{*}  &      $-$0.001\sym{***}&                     &                     \\
+                    &     (0.000)         &     (0.000)         &                     &                     \\
+$L_2$ MMI (medium-term)&     $-$0.000         &      $-$0.000         &                     &                     \\
+                    &     (0.000)         &     (0.000)         &                     &                     \\
+$L_3$ MMI (long-term)&       0.000\sym{**} &       0.000\sym{*}  &                     &                     \\
+                    &     (0.000)         &     (0.000)         &                     &                     \\
+$L_1 D_{mmi6}$ (short-term) &                     &                     &      $-$0.004         &      $-$0.005         \\
+                    &                     &                     &     (0.004)         &     (0.005)         \\
+$L_2 D_{mmi6}$ (medium-term) &                     &                     &       0.007\sym{*}  &       0.008\sym{**} \\
+                    &                     &                     &     (0.004)         &     (0.004)         \\
+$L_3 D_{mmi6}$ (long-term) &                     &                     &       0.001         &       0.003         \\
+                    &                     &                     &     (0.003)         &     (0.003)         \\
+\midrule
+Observations        &     260,736         &     214,965         &     260,736         &     214,965         \\
+Adj.\ $R^2$         &       0.076         &       0.088         &       0.076         &       0.088         \\
+\bottomrule
+\multicolumn{5}{p{0.95\linewidth}}{\footnotesize
+  Baseline: nb2005 (native 2005 boundaries, PRIMARY). SE clustered at village (Abadie et al.\ 2023).
+  Village FE + wave FE (\texttt{reghdfe}). Sample: KRB Medium/High (\texttt{in\_sample}=1).
+  $L_3$ missing for PODES 2002 wave (lookup year 1999 outside ShakeMap coverage).
+  Controls (cols.\ 2, 4): population, road, electricity, schools, distance, households, internet, mobile, police, health centers — all lagged one PODES wave.
+  $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\end{tabular}
