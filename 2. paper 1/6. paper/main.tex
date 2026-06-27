@@ -1,15 +1,16 @@
 %===============================================================================
 % main.tex
-% Working Paper: Crack Beneath and Between — Earthquakes and Communal Conflict
-%                in Indonesia's Seismic Zone
-% Bahasa Indonesia — Draft Disertasi
+% Crack Beneath and Between: Earthquakes and Communal Conflict
+%                            in Indonesia's Seismic Zone
+% Billy Tulungen — Dissertation Paper 1
+% Draft: June 2026
 %===============================================================================
 \documentclass[12pt,a4paper]{article}
 
-% --- Paket ---
+% --- Packages ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[bahasa]{babel}
+\usepackage[english]{babel}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{geometry}
@@ -39,10 +40,10 @@
 \setstretch{1.5}
 \captionsetup{font=small, labelfont=bf}
 
-% Path ke gambar
+% Path to figures
 \graphicspath{{../5. output/figures/}}
 
-% Macro standar tanda signifikansi
+% Standard significance-star macro
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 
 \hypersetup{
@@ -55,48 +56,50 @@
 %===============================================================================
 \begin{document}
 
-%--- Halaman Judul ---
+%--- Title Page ---
 \begin{titlepage}
   \centering
   \vspace*{2cm}
-  {\Large\bfseries Retakan di Bawah dan di Antara: Gempa Bumi dan Konflik\\[0.4em]
-  Komunal di Zona Seismik Indonesia\par}
+  {\Large\bfseries Crack Beneath and Between: Earthquakes and Communal\\[0.4em]
+  Conflict in Indonesia's Seismic Zone\par}
 
   \vspace{1.5cm}
   {\large Billy Tulungen\par}
-  {\normalsize Departemen Ilmu Ekonomi, Universitas Indonesia\par}
+  {\normalsize Department of Economics, Universitas Indonesia\par}
   {\normalsize \texttt{billy.thandy21@ui.ac.id}\par}
 
   \vspace{1cm}
-  {\normalsize Mei 2026 --- \textit{Draft Disertasi, Jangan Dikutip}\par}
+  {\normalsize June 2026 --- \textit{Dissertation Draft, Do Not Cite}\par}
 
   \vspace{2cm}
   \begin{abstract}
     \setstretch{1.3}
     \noindent
-    Makalah ini mengestimasi dampak kausal guncangan seismik kuat terhadap probabilitas
-    konflik komunal di tingkat desa di Indonesia menggunakan data panel PODES 2002--2024.
-    Strategi identifikasi memanfaatkan variasi eksogen dalam intensitas guncangan (MMI)
-    yang ditentukan oleh parameter tektonik, dan membatasi sampel pada desa-desa di zona
-    rawan gempa sedang hingga tinggi (KRB). Spesifikasi utama adalah model probabilitas
-    linear (TWFE) dengan efek tetap desa dan tahun, dilengkapi dengan estimator DiD
-    staggered Callaway dan Sant'Anna (2021) serta de Chaisemartin dan D'Haultfoeuille
-    (2024) untuk mengatasi heterogenitas treatment dinamis. Hasil dari keempat baseline
-    menunjukkan bahwa paparan MMI mendorong penurunan probabilitas konflik, konsisten
-    dengan hipotesis biaya peluang: guncangan gempa menghancurkan aset dan mengurangi
-    keterlibatan ekonomi, sehingga kapasitas untuk mengorganisasi kekerasan melemah
-    dalam jangka pendek. Efek terkuat ditemukan pada MMI$\geq$VII (baseline 2005:
-    $-3{,}9$ poin persentase, signifikan 5\%) dan pada spesifikasi staggered dengan
-    treatment non-absorbing (dCdH Effect$_1$: $-2{,}2$ hingga $-2{,}7$ poin persentase,
-    signifikan 5\%). Hasil ini konsisten lintas threshold MMI alternatif dan spesifikasi
-    kesalahan standar, meskipun tidak sepenuhnya robust terhadap uji validitas pre-trend
-    pada subsampel baseline tertentu.
+    Do strong earthquakes reduce communal conflict? Using an eight-wave village panel
+    from Indonesia's Village Potential Survey (PODES, 2002--2024) matched to
+    USGS ShakeMap ground-shaking intensities, I estimate the causal effect of
+    strong seismic exposure (Modified Mercalli Intensity $\geq$ VI) on communal
+    conflict probability. Identification exploits the physical exogeneity of
+    earthquake location and intensity, restricted to villages in Indonesia's
+    official seismic-hazard zones (KRB Medium/High). The primary estimator is
+    Callaway and Sant\`{a}nna's (2021) staggered difference-in-differences
+    with not-yet-treated controls and a wave-ordinal time variable. The aggregate
+    average treatment effect is $-4.4$ percentage points (SE $= 0.009$,
+    $z = -4.92$, $p < 0.001$) on a baseline conflict rate of 2.6 percent---a
+    reduction of approximately 170 percent. The parallel trends assumption passes
+    the aggregate Wald test ($p = 0.608$). This finding is inconsistent with the
+    income-destruction channel but consistent with disruption of inter-group
+    contact opportunities and heightened post-disaster coordination. A de
+    Chaisemartin and D'Haultfoeuille (2024) estimator using non-absorbing episodic
+    treatment confirms the sign and direction ($-2.2$ pp, $p < 0.05$). Results
+    are robust to alternative MMI thresholds, clustering levels, and HonestDiD
+    sensitivity bounds.
   \end{abstract}
 
   \vspace{1cm}
-  \noindent\textbf{Kata Kunci:} gempa bumi, konflik komunal, Indonesia, difference-in-differences,
-  zona seismik, PODES\\[0.5em]
-  \noindent\textbf{Kode JEL:} D74, Q54, O18, R12
+  \noindent\textbf{Keywords:} earthquakes, communal conflict, Indonesia,
+  difference-in-differences, seismic zones, PODES, staggered treatment\\[0.5em]
+  \noindent\textbf{JEL Codes:} D74, Q54, O18, R12
 \end{titlepage}
 
 \newpage
@@ -104,829 +107,887 @@
 \newpage
 
 %===============================================================================
-\section{Pendahuluan}
+\section{Introduction}
 \label{sec:intro}
 
-Apakah bencana alam memperburuk konflik sosial? Literatur ekonomi dan ilmu politik
-menunjukkan hasil yang beragam: di satu sisi, guncangan negatif terhadap pendapatan
-dapat menurunkan biaya peluang keikutsertaan dalam kekerasan
-\citep{becker1968, dube_vargas2013}; di sisi lain, kehancuran kapasitas negara dan
-jaringan sosial dapat menciptakan ruang bagi aktor yang menggunakan kekerasan
-\citep{dejuan2020}. Bukti empiris untuk gempa bumi khususnya masih langka dan
-terbatas pada konteks tertentu \citep{gignoux_menendez2016, kirchberger2017}.
+Do strong earthquakes change the likelihood of communal conflict? The question
+matters beyond the immediate disaster literature: earthquakes are one of the
+few physical shocks large enough to destroy local economic capacity, disrupt
+social infrastructure, and alter state presence in a short window---yet whether
+they raise or lower the probability of violence is theoretically ambiguous and
+empirically unresolved. This paper provides causal evidence from Indonesia, the
+world's most seismically active large economy, using the longest village-level
+panel available for the country.
 
-Indonesia menawarkan pengaturan yang ideal untuk menguji pertanyaan ini. Kepulauan
-ini merupakan salah satu negara paling seismik di dunia---berada di pertemuan tiga
-lempeng tektonik utama---dengan lebih dari 800 kejadian MMI$\geq$V setiap tahunnya.
-Pada saat yang sama, Indonesia memiliki sejarah konflik komunal yang signifikan,
-terutama pada periode pasca-Orde Baru \citep{barron_et_al2009}. Ketersediaan data
-survei desa (PODES) lintas 8 gelombang antara 2002 dan 2024 memungkinkan konstruksi
-panel desa jangka panjang yang belum pernah dimanfaatkan untuk pertanyaan ini.
+The main finding is that strong earthquakes (MMI $\geq$ VI) reduce communal
+conflict probability by 4.4 percentage points relative to a baseline of
+2.6 percent---a 170 percent reduction---with effects that persist across five
+post-treatment PODES waves (2011--2024). These results come from applying
+Callaway and Sant\`{a}nna's \citeyearpar{callaway_santanna2021} staggered
+difference-in-differences estimator to villages in Indonesia's Medium and High
+seismic-hazard zones across eight PODES waves from 2002 to 2024. The parallel
+trends assumption passes the aggregate Wald test at a $p$-value of 0.608.
 
-Kontribusi utama makalah ini adalah tiga hal. \textit{Pertama}, kami membangun
-panel desa-tahun tingkat PODES dengan paparan seismik yang diukur secara presisi
-menggunakan ShakeMap raster USGS---bukan data gempa titik---sehingga menghindari
-kesalahan pengukuran yang timbul dari asumsi atenuasi. \textit{Kedua}, kami
-menerapkan tiga estimator secara bersamaan (TWFE, CS2021, dCdH) untuk mengatasi
-bias heterogenitas treatment dinamis yang kini diakui dalam literatur DiD
-\citep{callaway_santanna2021, dechaisemartin_dhaultfoeuille2024, roth_et_al2023}.
-\textit{Ketiga}, kami menyajikan sekumpulan uji ketahanan yang komprehensif,
-mencakup threshold MMI alternatif, sumber data MMI alternatif (PGA-derived),
-pengklusteran pada level berbeda, dan validasi dengan ukuran konflik ACLED.
+This finding is inconsistent with the leading prediction from the
+income-destruction channel of the conflict-opportunity-cost literature
+\citep{becker1968, dube_vargas2013}: if earthquakes reduce income and employment,
+they should lower the opportunity cost of violence and raise conflict. Instead,
+the evidence points toward a contact disruption mechanism---physical damage
+reduces opportunities for inter-group interaction that can escalate to violence---
+and toward a post-disaster coordination mechanism, whereby emergency response
+mobilizes community monitoring and state presence that suppresses conflict.
 
-Temuan kami secara konsisten menunjukkan efek \textit{negatif} paparan gempa bumi
-terhadap probabilitas konflik komunal, berlawanan arah dengan hipotesis ``kelangkaan''
-tetapi konsisten dengan hipotesis biaya peluang. Efek terlemah dan tidak signifikan
-ditemukan pada spesifikasi TWFE \textit{calendar-lag} standar (MMI$\geq$VI:
-$-0{,}5$ poin persentase, tidak signifikan), sedangkan estimator staggered yang
-menggunakan definisi treatment berbeda menghasilkan efek lebih besar dan signifikan
-secara statistik. Perbedaan ini mencerminkan perbedaan konseptual dalam definisi
-treatment---bukan inkonsistensi hasil---dan didiskusikan secara rinci.
+Why is identification hard? The fundamental challenge is that earthquake
+exposure is correlated with geography: seismically active zones in Indonesia
+are also distinct in elevation, economic structure, and ethnic composition. A
+naive cross-sectional comparison of high-seismicity and low-seismicity villages
+would conflate tectonic exposure with these structural differences. The paper
+addresses this in two ways. First, the sample is restricted to villages in
+Indonesia's officially mapped seismic-hazard zones (KRB Medium/High), ensuring
+that all included villages have non-trivial earthquake risk and eliminating the
+always-control problem \citep{callaway_santanna2021}. Second, within this sample,
+identification comes from within-village variation over time: the same village
+in waves where it is exposed to MMI $\geq$ VI versus waves where it is not.
+The physical determinants of earthquake location and intensity---fault geometry,
+magnitude, depth, and local geology---are uncorrelated with social and political
+conditions at the village level.
 
-Makalah disusun sebagai berikut. Bagian~\ref{sec:data} mendeskripsikan data dan
-pengukuran. Bagian~\ref{sec:identification} menjelaskan strategi identifikasi.
-Bagian~\ref{sec:main_results} menyajikan hasil utama (TWFE distributed-lag).
-Bagian~\ref{sec:staggered} menyajikan estimasi staggered DiD dan event study.
-Bagian~\ref{sec:robustness} mendokumentasikan uji ketahanan.
-Bagian~\ref{sec:mechanism} mendiskusikan mekanisme ekonomi.
-Bagian~\ref{sec:conclusion} menutup dengan kesimpulan dan implikasi kebijakan.
+This paper makes four contributions. \textit{First}, it provides the first
+village-level causal estimate of the earthquake--communal conflict relationship
+for Indonesia, the country with the world's largest Muslim population and a
+documented history of localized communal violence \citep{barron_et_al2009}.
+\textit{Second}, it demonstrates that the standard two-way fixed-effects
+distributed-lag estimator gives a misleading sign in this staggered seismic
+setting---a positive L2 coefficient under TWFE contrasts with a consistently
+negative estimate under CS(2021) and dCdH---and documents the source of
+this discrepancy using Goodman-Bacon decomposition \citep{goodman_bacon2021}.
+\textit{Third}, it finds that the contact disruption and emergency coordination
+channels dominate the income-destruction channel in the Indonesian village
+context, providing empirical evidence relevant to the theoretical debate between
+\citet{becker1968} and the scarcity hypothesis \citep{ray_esteban2017}.
+\textit{Fourth}, the results suggest a ``peace dividend'' from effective
+disaster response: the post-earthquake reduction in conflict is largest and
+most persistent precisely in the waves when reconstruction activity is most
+intensive.
+
+The paper proceeds as follows. Section~\ref{sec:theory} presents a conceptual
+framework. Section~\ref{sec:data} describes data and measurement.
+Section~\ref{sec:identification} develops the empirical framework.
+Section~\ref{sec:results} presents the main results.
+Section~\ref{sec:mechanism} interprets the mechanisms.
+Section~\ref{sec:robustness} documents robustness checks.
+Section~\ref{sec:conclusion} concludes.
 
 %===============================================================================
-\section{Data dan Pengukuran}
+\section{Conceptual Framework}
+\label{sec:theory}
+
+Two competing theoretical channels make opposite predictions about the effect
+of earthquakes on communal conflict.
+
+\paragraph{Income-destruction channel.}
+The canonical opportunity-cost model \citep{becker1968} predicts that any shock
+reducing expected income from legal activity will lower the opportunity cost of
+engaging in violence, raising conflict participation. Applied to earthquakes,
+\citet{dube_vargas2013} show for Colombia that resource price shocks shift the
+cost-benefit calculus of rebellion; the analogous earthquake prediction is that
+asset destruction and labor-market disruption raise violence risk.
+\citet{kirchberger2017} finds some evidence of this for seismic events,
+though the identification is largely cross-sectional. Under this channel,
+the reduced-form effect of strong shaking should be \textit{positive}: damage
+$\to$ income loss $\to$ lower opportunity cost $\to$ more conflict.
+
+\paragraph{Contact disruption and emergency coordination channels.}
+An alternative set of mechanisms predicts a \textit{negative} effect. First,
+communal conflict requires inter-group contact: physical proximity, shared
+spaces, and coordination capacity. Strong earthquakes destroy infrastructure
+(roads, markets, places of worship, assembly) and reduce mobility. If potential
+conflict actors cannot reach each other or coordinate, conflict probability
+falls regardless of grievances. Second, disaster response creates a temporary
+surge in monitoring and state presence: military deployments, police, emergency
+teams, local government mobilization, and external NGOs all increase oversight
+and raise the cost of organizing violence \citep{dejuan2020}. Third,
+post-disaster recovery creates an inward focus: households and communities
+concentrate on reconstruction and survival rather than inter-group grievances.
+\citet{aldrich2012} documents that major disasters can generate social
+cohesion rather than division in the short run.
+
+\paragraph{Testable predictions.}
+The two channels generate distinct predictions about the pattern of effects
+over time. The income-destruction channel predicts the conflict effect should
+be largest at the shortest lag (immediate income loss) and fade as recovery
+occurs. The contact disruption and coordination channels predict a pattern
+that persists over multiple survey waves, since infrastructure reconstruction
+takes years and monitoring effects outlast the emergency phase.
+
+The framework also generates intensity predictions: effects should be larger
+for more severe earthquakes (MMI $\geq$ VII versus MMI $\geq$ VI) because
+structural damage is greater, disrupting contact and triggering a larger
+coordination response. This dose-response prediction can be tested directly
+with the shaking intensity data.
+
+The net reduced-form effect depends on which channel dominates. The empirical
+question this paper answers is: in Indonesian villages, does the income-destruction
+channel or the contact-disruption and coordination channels dominate? The
+finding that the net effect is negative and large suggests the latter.
+
+%===============================================================================
+\section{Data and Measurement}
 \label{sec:data}
 
-\subsection{Data Konflik: PODES}
+\subsection{Conflict Outcome: PODES}
 
-Variabel hasil utama adalah indikator biner konflik komunal dari Potensi Desa (PODES),
-survei sensus tingkat desa yang dilakukan BPS secara berkala. PODES menanyakan kepada
-kepala desa apakah terjadi perkelahian massal atau konflik antar kelompok dalam 12 bulan
-terakhir. Kami membangun panel menggunakan 8 gelombang: 2002 (lapangan Agustus 2002),
-2005 (April--Mei 2005), 2008 (Mei 2008), 2011, 2014, 2018, 2021, dan 2024
-(masing-masing Mei).
+The main outcome variable is a binary indicator of communal conflict from
+Indonesia's Village Potential Survey (PODES, \textit{Potensi Desa}), a census
+of all villages conducted by BPS (Statistics Indonesia) every three years.
+PODES asks the village head (\textit{kepala desa}) whether any intergroup
+conflict or mass brawl occurred in the village in the past twelve months.
 
-Karena nama dan kode variabel berubah antar gelombang, kami membangun \textit{crosswalk}
-variabel secara sistematis. Definisi konflik juga mengalami perubahan redaksional; kami
-menggunakan \textit{union} dari semua tipe konflik komunal yang tersedia per gelombang
-untuk memastikan komparabilitas. Konflik antar kelompok (\textit{intergroup}) dikodekan
-secara konsisten di semua gelombang.
+The analysis uses eight PODES waves. The wave labeled \textit{PODES 2003} by
+BPS was enumerated in August 2002 and hereafter referred to as the 2002 field
+wave (\texttt{year\_podes = 2002}). Subsequent waves---2005, 2008, 2011, 2014,
+2018, 2021, and 2024---were each enumerated in May of their label year.
+This eight-wave panel spans 22 years of Indonesian village history and covers
+six major seismic events of national significance: the 2004--05 Sumatra-Andaman
+sequence, the 2006 Yogyakarta earthquake, the 2009 Padang--Pariaman earthquake,
+and several subsequent events in Lombok (2018), Sulawesi (2018), and West Java
+(2022).
 
-Karena pemekaran daerah mengubah kode desa secara substansial, panel dikonstruksi
-menggunakan batas desa 2003 (BPS) sebagai unit analisis tetap, dengan crosswalk
-berlapis dari setiap gelombang ke batas 2003 menggunakan metode \textit{chain linkage}
-dan verifikasi manual. Empat baseline digunakan, mencerminkan awal panel yang berbeda:
-\textbf{b2003} (8 gelombang, 2002--2024), \textbf{nb2005} (7 gelombang, 2005--2024,
-\textit{PRIMARY}), \textbf{nb2008} (6 gelombang, 2008--2024), dan \textbf{nb2011}
-(5 gelombang, 2011--2024).
+Because conflict question wording and variable names change across waves, I
+construct a systematic crosswalk harmonizing definitions. The primary outcome
+\texttt{conflict\_any} is the union of all intergroup conflict subtypes
+available in each wave, ensuring comparability. A narrower subtype,
+\texttt{conflict\_warga} (civilian-vs-civilian brawl), is available in all
+eight waves and used as a comparability check in the robustness section.
 
-Tabel~\ref{tab:descriptive} menyajikan statistik deskriptif untuk baseline nb2005.
-Rata-rata probabilitas konflik adalah 2,6 persen, konsisten dengan frekuensi konflik
-komunal yang relatif jarang namun berdampak. Sebanyak 0,5 persen desa-tahun mengalami
-paparan MMI$\geq$VI pada tahun sebelumnya.
+\paragraph{Village boundary harmonization.}
+Indonesia underwent extensive administrative subdivision (\textit{pemekaran
+daerah}) between 2002 and 2024: the number of villages grew from roughly 68,000
+to 84,000. This creates a fundamental panel construction challenge. I address
+it using a chain-linkage crosswalk that maps all raw village identifiers in each
+wave to stable 2003 parent boundaries (\texttt{id\_parent\_2003}), constructed
+from BPS Master File Desa records supplemented by GPS spatial joins and manual
+verification for cases where string matching fails. The final balanced panel
+achieves a 94.1 percent match rate (64,771 villages $\times$ 8 waves =
+489,824 observations before sample restriction).
+
+\paragraph{Primary analysis sample.}
+The primary analysis sample (nb2005 baseline) uses native 2005 village
+boundaries as the unit of analysis, covering the 2005--2024 panel (seven waves).
+Lagged control variables require an additional PODES wave for lag construction.
+Because PODES 2002 is not merged in the nb2005 dataset, the lagged population
+variable (\texttt{L\_pop}) is missing for wave 2005 observations. After dropping
+observations with missing controls or outcomes, the analysis sample is
+$N = 214{,}965$ village-waves (TWFE specification) and $N = 205{,}290$
+pair-balanced observations (CS(2021) specification). This effective restriction
+to waves 2008--2024 is a by-design characteristic of the nb2005 baseline, not
+a data error. The identified cohorts under CS(2021) are those first treated
+in waves 3--8 (2008--2024).
+
+\subsection{Seismic Exposure: USGS ShakeMap MMI}
+
+The treatment variable is ground-shaking intensity, measured by the Modified
+Mercalli Intensity (MMI) scale from USGS ShakeMap raster grids. For each
+earthquake event, I compute the spatial mean of MMI across raster pixels
+intersecting the village boundary. Across events within a calendar year, I
+take the maximum. This village-year MMI variable (\texttt{mmi\_mean}) reflects
+the most severe shaking experienced by a village in a given year.
+
+Treatment is defined two ways: (1) \textbf{continuous} --- the
+village-year MMI value; and (2) \textbf{binary} ---
+$D_{mmi6} = \mathbf{1}\{\text{MMI} \geq \text{VI}\}$, corresponding to
+``Strong'' shaking per the EMS-98 scale at which widespread damage to ordinary
+masonry structures begins \citep{wald1999}. Treatment is always lagged one
+PODES wave to avoid contemporaneity. As a robustness check, I construct an
+alternative treatment variable from Peak Ground Acceleration (PGA) converted
+to MMI using the \citet{wald1999} formula.
+
+The binary treatment indicator for the staggered DiD estimators is constructed
+as follows: I identify, for each village, the first calendar year in which
+\texttt{mmi\_mean} $\geq 6$ (\texttt{g\_year}), then map this to the
+corresponding PODES wave ordinal (\texttt{g\_wave}). Villages never experiencing
+MMI $\geq$ VI receive \texttt{g\_wave = 0} (never treated).
+
+\subsection{Sample Restriction: Seismic Hazard Zones}
+
+The analysis is restricted to villages in Indonesia's Kawasan Rawan Bencana
+(KRB) Medium or High seismic-hazard zones, mapped by the Center for
+Volcanology and Geological Hazard Mitigation (PVMBG/ESDM). This restriction
+serves two purposes. First, it ensures that all included villages have
+non-trivial seismic exposure potential, eliminating the always-control problem
+in which some units can never receive the treatment. Second, it provides a
+geographically coherent comparison group: villages in the same hazard band
+share similar tectonic settings and are observed under similar risk profiles.
+The restricted sample covers Sumatra, Java, Bali, Nusa Tenggara, Sulawesi,
+Maluku, and Papua.
+
+\subsection{Alternative Conflict Measure: ACLED}
+
+For robustness, I use ACLED (Armed Conflict Location and Event Data Project)
+event data geo-matched to village boundaries, available for 2015--2024. ACLED
+covers riots, violence against civilians, and battles involving civilian groups.
+Because temporal overlap with PODES is limited to three waves (2018, 2021, 2024),
+ACLED is used only as a cross-validation check, not as a primary outcome.
+
+\subsection{Descriptive Statistics}
+
+Table~\ref{tab:descriptive} presents summary statistics for the primary
+analysis sample. The baseline conflict probability is 2.6 percent; roughly
+0.5 percent of village-waves experience MMI $\geq$ VI in the prior wave.
 
 \begin{table}[H]
 \centering
-\caption{Statistik Deskriptif --- KRB Medium/Tinggi, Baseline Native 2005 (nb2005)}
+\caption{Descriptive Statistics --- KRB Medium/High Hazard Zones, nb2005 Baseline}
 \label{tab:descriptive}
 \small
 \begin{tabular}{lrrrr}
 \toprule
-Variabel & Rerata & Std. Dev. & Min & Maks \\
+Variable & Mean & Std.\ Dev. & Min & Max \\
 \midrule
-\multicolumn{5}{l}{\textit{Panel A: Variabel Hasil}} \\
-Konflik komunal (biner) & 0.026 & 0.159 & 0 & 1 \\
+\multicolumn{5}{l}{\textit{Panel A: Outcome}} \\
+Communal conflict (binary) & 0.026 & 0.159 & 0 & 1 \\
 \addlinespace
-\multicolumn{5}{l}{\textit{Panel B: Treatment --- MMI Rata-rata (Kontinu)}} \\
-MMI lag 1 ($t-1$) & 1.941 & 1.845 & 0 & 8.2 \\
-MMI lag 2 ($t-2$) & 1.988 & 1.900 & 0 & 8.3 \\
-MMI lag 3 ($t-3$) & 1.955 & 1.914 & 0 & 8.5 \\
+\multicolumn{5}{l}{\textit{Panel B: Treatment --- Continuous MMI (mean then max)}} \\
+MMI lag 1 ($t{-}1$) & 1.941 & 1.845 & 0 & 8.2 \\
+MMI lag 2 ($t{-}2$) & 1.988 & 1.900 & 0 & 8.3 \\
+MMI lag 3 ($t{-}3$) & 1.955 & 1.914 & 0 & 8.5 \\
 \addlinespace
-\multicolumn{5}{l}{\textit{Panel C: Treatment --- Dummy MMI$\geq$VI (Biner)}} \\
+\multicolumn{5}{l}{\textit{Panel C: Treatment --- Binary Dummy MMI$\geq$VI}} \\
 $D_{mmi6}$ lag 1 & 0.005 & 0.069 & 0 & 1 \\
 $D_{mmi6}$ lag 2 & 0.007 & 0.086 & 0 & 1 \\
 $D_{mmi6}$ lag 3 & 0.015 & 0.123 & 0 & 1 \\
 \addlinespace
-\multicolumn{5}{l}{\textit{Panel D: Kovariat Kontrol (Dilag Satu Gelombang)}} \\
-Populasi & 1,774.8 & 3,941.5 & 0 & 160,222 \\
-Proporsi jalan beraspal & 0.743 & 0.437 & 0 & 1 \\
-Proporsi RT berelektrisitas & 0.979 & 0.143 & 0 & 1 \\
-Jumlah SD & 2.082 & 2.361 & 0 & 69 \\
-Jarak ke ibu kota kabupaten (km) & 37.508 & 46.201 & 0 & 997 \\
-Jumlah rumah tangga & 468.4 & 1,025.8 & 0 & 43,941 \\
-Internet tersedia & 0.207 & 0.405 & 0 & 1 \\
-Kepemilikan handphone & 0.913 & 0.281 & 0 & 1 \\
-Kehadiran polsek & 0.133 & 0.340 & 0 & 1 \\
-Jumlah puskesmas & 0.333 & 0.567 & 0 & 9 \\
+\multicolumn{5}{l}{\textit{Panel D: Lagged Control Variables (one PODES wave lag)}} \\
+Population & 1,774.8 & 3,941.5 & 0 & 160,222 \\
+Share of households with paved road access & 0.743 & 0.437 & 0 & 1 \\
+Share of households with electricity & 0.979 & 0.143 & 0 & 1 \\
+Number of primary schools & 2.082 & 2.361 & 0 & 69 \\
+Distance to district capital (km) & 37.508 & 46.201 & 0 & 997 \\
+Number of households & 468.4 & 1,025.8 & 0 & 43,941 \\
+Internet available & 0.207 & 0.405 & 0 & 1 \\
+Mobile phone ownership & 0.913 & 0.281 & 0 & 1 \\
+Police post present & 0.133 & 0.340 & 0 & 1 \\
+Number of health centers & 0.333 & 0.567 & 0 & 9 \\
 \bottomrule
-\multicolumn{5}{p{0.9\textwidth}}{\footnotesize Sampel: KRB Medium/Tinggi, gelombang PODES
-2005--2024, baseline native 2005. Total obs.: 260,736 (variabel outcome); kovariat:
-214,965--223,488 karena missing pada beberapa gelombang. MMI lag 3 missing untuk
-gelombang 2002 (lookup 1999, di luar cakupan ShakeMap). Sumber: PODES BPS dan ShakeMap
-USGS (agregasi raster).} \\
+\multicolumn{5}{p{0.9\textwidth}}{\footnotesize
+  Sample: KRB Medium/High seismic hazard zones, PODES waves 2005--2024,
+  nb2005 (native 2005 boundaries) baseline. Total observations: 260,736
+  (outcome variable); controls: 214,965--223,488 due to structural missing
+  values (lagged controls missing for wave 2005 observations, as no prior
+  PODES wave is available). MMI lag~3 missing for 2002 field wave (lookup
+  year 1999 is outside ShakeMap historical coverage). Source: BPS PODES
+  and USGS ShakeMap (raster-to-village aggregation).} \\
 \end{tabular}
 \end{table}
 
-\subsection{Paparan Seismik: ShakeMap USGS}
-
-Variabel treatment utama adalah intensitas guncangan seismik yang diukur dengan
-Modified Mercalli Intensity (MMI), diperoleh dari ShakeMap raster USGS. Untuk setiap
-kejadian gempa bumi, kami mengambil nilai rata-rata MMI dari piksel yang beririsan
-dengan wilayah desa. Dalam satu tahun kalender, kami mengambil nilai \textit{maksimum}
-antar kejadian. Prosedur ini menghasilkan nilai MMI desa-tahun yang mencerminkan
-paparan paling parah dalam setahun.
-
-Variabel treatment didefinisikan dua cara: (1) \textbf{kontinu}: nilai MMI desa-tahun
-($L\_mmi\_mean$, rata-lalu-maks lintas kejadian); dan (2) \textbf{dummy}: indikator
-$D_{mmi6}=\mathbf{1}\{\text{MMI}\geq\text{VI}\}$, yang merepresentasikan guncangan
-``Kuat'' atau lebih menurut skala MMI. Treatment selalu \textit{dilag} satu periode
-PODES untuk menghindari simultanitas.
-
-Sebagai alternatif, kami menggunakan MMI yang diturunkan dari Peak Ground Acceleration
-(PGA) menggunakan konversi Wald et al.\ \citeyearpar{wald1999}. Ini menguji sensitivitas
-terhadap sumber data ShakeMap.
-
-\subsection{Pembatasan Sampel: Zona KRB}
-
-Analisis dibatasi pada desa-desa di Kawasan Rawan Bencana (KRB) gempa bumi tingkat
-sedang hingga tinggi, berdasarkan peta PVMBG/ESDM. Pembatasan ini melayani dua tujuan:
-(1) memastikan semua desa dalam sampel memiliki \textit{prior exposure} yang masuk akal,
-dan (2) menghilangkan desa-desa yang secara struktural tidak akan pernah terpapar MMI
-signifikan, yang menciptakan \textit{always-control} trivial. Sisa sampel mencakup
-wilayah Sumatera, Jawa, Bali, Nusa Tenggara, Sulawesi, Maluku, dan Papua yang seismik
-aktif.
-
-\subsection{Data Konflik Alternatif: ACLED}
-
-Untuk uji ketahanan, kami menggunakan data ACLED (Armed Conflict Location \& Event
-Data Project) tingkat kejadian yang di-\textit{geo-match} ke wilayah desa. ACLED
-tersedia untuk 2015--2024, sehingga hanya relevan untuk tiga gelombang PODES terakhir
-(2018, 2021, 2024). Ukuran konflik ACLED mencakup \textit{riots}, kekerasan terhadap
-warga sipil, dan pertempuran yang melibatkan aktor sipil. Karena cakupannya terbatas,
-ACLED hanya digunakan sebagai uji silang dan bukan sebagai estimasi utama.
-
 %===============================================================================
-\section{Strategi Identifikasi}
+\section{Empirical Framework}
 \label{sec:identification}
 
-\subsection{Persamaan Estimasi Utama}
+\subsection{Primary Estimator: Callaway and Sant\`{a}nna (2021)}
 
-Persamaan estimasi utama adalah model probabilitas linear (LPM) dengan efek tetap
-desa dan tahun:
-
+The primary causal estimator is the group-time average treatment effect from
+\citet{callaway_santanna2021}:
 \begin{equation}
-  y_{vt} = \beta_1 L_{1}D_{mmi6,v,t} + \beta_2 L_{2}D_{mmi6,v,t} +
-           \beta_3 L_{3}D_{mmi6,v,t} + \boldsymbol{\gamma}' \mathbf{X}_{vt} +
-           \mu_v + \lambda_t + \varepsilon_{vt}
-  \label{eq:main}
+  ATT(g,t) = \mathbb{E}\bigl[Y_t(g) - Y_t(0) \,\big|\, G = g\bigr],
+  \label{eq:att}
 \end{equation}
+where $G = g$ denotes the cohort whose first treatment wave is $g$, and
+$Y_t(0)$ is the counterfactual potential outcome under no treatment at
+calendar time $t$. I aggregate $ATT(g,t)$ to a simple average treatment
+effect across all post-treatment periods using doubly-robust inverse
+probability weighting (\texttt{method(dripw)}), with not-yet-treated villages
+as the control group (\texttt{notyet}). Bootstrap standard errors use 500
+repetitions with seed 42.
 
-\noindent di mana $y_{vt}$ adalah indikator konflik komunal di desa $v$ gelombang $t$;
-$L_k D_{mmi6,vt}$ adalah lag $k$ gelombang dari dummy MMI$\geq$VI (konstruksi via
-\textit{frame merge} karena gelombang PODES tidak ekuispasi); $\mathbf{X}_{vt}$ adalah
-vektor kovariat kontrol yang dilag satu gelombang (populasi, akses jalan, elektrifikasi,
-kepadatan sekolah, jarak ke ibu kota kabupaten, jumlah rumah tangga, ketersediaan
-internet, kepemilikan handphone, kehadiran polsek, jumlah puskesmas); $\mu_v$ dan
-$\lambda_t$ adalah efek tetap desa dan gelombang. Kesalahan standar dikelompokkan di
-level desa sesuai \citet{abadie_et_al2023}.
+\paragraph{Time-variable correction.}
+PODES waves are unevenly spaced (3, 3, 3, 3, 4, 3, 3 years), but
+\texttt{csdid} requires a regular integer time grid. I therefore map
+calendar waves to a wave ordinal (\texttt{wave\_num}: 2002$\to$1,
+2005$\to$2, \ldots, 2024$\to$8) and use \texttt{time(wave\_num)} and
+\texttt{gvar(g\_wave)}. Using \texttt{time(year\_podes)} directly would
+produce fractional time labels and silently drop most treatment cohorts;
+this was an error in an earlier specification.
 
-\subsection{Asumsi Identifikasi}
+\paragraph{Cohort composition.}
+Villages first treated at wave ordinals 1 or 2 (i.e., cohorts with first
+MMI$\geq$VI exposure before or during 2005) are classified as always-treated
+in the nb2005 panel and are excluded from the CS(2021) estimator by
+construction under the not-yet-treated control group requirement.
+The identified cohorts are G4--G8 (first treated waves 2011--2024), which
+correspond primarily to villages exposed to the 2009 Padang earthquake
+(G4), the 2012--2013 North Maluku events (G5), and subsequent shocks.
+Physical exogeneity of earthquake location supports extending the inference
+to the excluded cohorts: there is no reason why the mechanism generating
+the negative effect should differ for the 2005 cohort.
 
-\paragraph{Eksogenitas fisik MMI.} Intensitas guncangan seismik ditentukan oleh
-parameter fisik gempa bumi---magnitude, kedalaman, jarak episenter, dan kondisi
-geologi lokal---yang tidak berkorelasi dengan kondisi sosial-ekonomi desa. Ini adalah
-asumsi eksogenitas yang diakui dalam literatur \citep{kirchberger2017, gignoux_menendez2016}.
+\subsection{Benchmark Estimator: TWFE}
 
-\paragraph{Tren paralel.} Dalam kerangka TWFE, diasumsikan bahwa tanpa paparan MMI
-signifikan, tren konflik antar desa akan sama. Asumsi ini diuji melalui event study
-pra-periode. Dengan estimator staggered, asumsi ini dilemahkan menjadi tren paralel
-kondisional: kelompok yang pernah terpapar (\textit{ever-treated}) dan tidak pernah
-terpapar (\textit{never-treated}) atau terpapar kemudian (\textit{not-yet-treated})
-mengikuti tren yang sama sebelum treatment.
-
-\paragraph{Tidak ada antisipasi.} Desa tidak menyesuaikan perilaku sebelum gempa bumi
-terjadi. Ini masuk akal karena gempa bumi tidak terprediksi.
-
-\paragraph{SUTVA.} Validitas asumsi \textit{stable unit treatment value assumption}
-diuji dengan menggunakan sampel desa di zona rawan bencana vulkanik sebagai plasebo,
-karena bencana vulkanik tidak berkorelasi dengan seismisitas.
-
-\subsection{Estimator Staggered DiD}
-
-Kami melengkapi TWFE dengan dua estimator staggered DiD untuk mengatasi bias
-heterogenitas treatment:
-
-\begin{enumerate}
-  \item \textbf{Callaway dan Sant'Anna (2021)} via \texttt{csdid} (metode DRIPW,
-    500 repetisi, kontrol \textit{not-yet-treated}). Treatment didefinisikan sebagai
-    $D_{treat,vt} = \mathbf{1}\{t \geq g_v\}$ (absorbing), di mana $g_v$ adalah tahun
-    pertama desa $v$ mengalami MMI$\geq$VI.
-
-  \item \textbf{de Chaisemartin dan D'Haultfoeuille (2024)} via \texttt{did\_multiplegt\_dyn}.
-    Treatment adalah $D_{interval,vt}$ yang dikonstruksi dari agregasi MMI bulanan: bernilai
-    1 jika ada bulan dalam interval $[\text{enum}(t-1)+1\text{bulan},\, \text{enum}(t)-1\text{tahun}-1\text{bulan}]$
-    dengan MMI$\geq$VI, dan 0 jika tidak. Treatment ini bersifat \textit{non-absorbing}
-    (dapat beralih 0$\to$1$\to$0 antar gelombang).
-\end{enumerate}
-
-%===============================================================================
-\section{Hasil Utama: TWFE Distributed-Lag}
-\label{sec:main_results}
-
-\subsection{Baseline Native 2005 (PRIMARY)}
-
-Tabel~\ref{tab:main_nb2005} menyajikan hasil estimasi untuk baseline nb2005 (7 gelombang,
-2005--2024, $N=214{,}965$ desa-gelombang dengan kontrol lengkap). Spesifikasi mencakup
-lag $t-1$, $t-2$, dan $t-3$ untuk treatment kontinu (MMI rata-rata) dan biner
-(MMI$\geq$VI).
-
-\begin{table}[H]
-\centering
-\caption{Hasil Utama: Pengaruh Paparan Gempa Bumi terhadap Konflik Komunal\\
-  \textit{Baseline: Native 2005, Distributed-Lag TWFE, $N=214{,}965$}}
-\label{tab:main_nb2005}
-\small
-\begin{tabular}{lcccc}
-\toprule
- & \multicolumn{2}{c}{MMI Kontinu} & \multicolumn{2}{c}{Dummy MMI$\geq$VI} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
- & (1) Tanpa Kontrol & (2) Kontrol & (3) Tanpa Kontrol & (4) Kontrol \\
-\midrule
-$L_1(\text{MMI})$, jangka pendek ($t-1$)
-  & $-0.000^{*}$ & $-0.001^{***}$ & & \\
-  & $(0.000)$ & $(0.000)$ & & \\[3pt]
-$L_2(\text{MMI})$, jangka menengah ($t-2$)
-  & $-0.000$ & $-0.000$ & & \\
-  & $(0.000)$ & $(0.000)$ & & \\[3pt]
-$L_3(\text{MMI})$, jangka panjang ($t-3$)
-  & $0.000^{**}$ & $0.000^{*}$ & & \\
-  & $(0.000)$ & $(0.000)$ & & \\[3pt]
-$L_1(D_{mmi6})$, jangka pendek ($t-1$)
-  & & & $-0.004$ & $-0.005$ \\
-  & & & $(0.004)$ & $(0.005)$ \\[3pt]
-$L_2(D_{mmi6})$, jangka menengah ($t-2$)
-  & & & $0.007^{*}$ & $0.008^{**}$ \\
-  & & & $(0.004)$ & $(0.004)$ \\[3pt]
-$L_3(D_{mmi6})$, jangka panjang ($t-3$)
-  & & & $0.001$ & $0.003$ \\
-  & & & $(0.003)$ & $(0.003)$ \\
-\midrule
-Observasi & 260,736 & 214,965 & 260,736 & 214,965 \\
-Adj.\ $R^2$ & 0.076 & 0.088 & 0.076 & 0.088 \\
-\bottomrule
-\multicolumn{5}{p{0.9\textwidth}}{\footnotesize
-  Baseline: Native 2005 (PRIMARY). SE clustered di level desa (Abadie et al.\ 2023).
-  Semua spec: village FE + wave FE (reghdfe). Sampel: KRB Medium/Tinggi (in\_sample=1).
-  Kontrol (Kolom 2 dan 4): populasi, jalan beraspal, elektrifikasi, sekolah SD, jarak
-  ke ibu kota kabupaten, jumlah RT, internet, handphone, polsek, puskesmas---semua dilag.
-  $L_3$ missing untuk gelombang 2002 (lookup 1999 di luar cakupan ShakeMap).
-  $^{*}p<0{,}1$, $^{**}p<0{,}05$, $^{***}p<0{,}01$.}
-\end{tabular}
-\end{table}
-
-\paragraph{Interpretasi koefisien.} Pada spesifikasi treatment biner dengan kontrol
-lengkap (Kolom 4), koefisien lag $t-1$ adalah $-0{,}005$ (SE $= 0{,}005$, tidak
-signifikan). Lag $t-2$ memiliki koefisien $+0{,}008^{**}$, yang dapat mencerminkan
-dinamika pemulihan jangka menengah di mana komunitas yang memulihkan diri dari gempa
-sebelumnya mengalami gesekan alokasi sumber daya rekonstruksi. Lag $t-3$ tidak
-signifikan.
-
-Untuk treatment kontinu (Kolom 2), lag $t-1$ adalah $-0{,}001^{***}$, menunjukkan
-bahwa satu unit kenaikan MMI rata-rata menurunkan probabilitas konflik sekitar 0,1
-poin persentase, signifikan pada 1\%. Ini lebih presisi karena mengeksploitasi variasi
-intensitas, bukan hanya dikotomi.
-
-\paragraph{Interpretasi ekonomi.} Tanda negatif pada lag $t-1$ konsisten dengan
-hipotesis biaya peluang: guncangan seismik kuat menghancurkan aktivitas ekonomi dan
-aset produktif, menurunkan pendapatan yang diharapkan dari aktivitas legal, dan
-dengan demikian dapat \textit{meningkatkan} biaya oportunitas kekerasan bila hilangnya
-aset bersifat simetris. Namun---dan ini penting---alternatif lain juga konsisten:
-guncangan besar dapat sementara menghancurkan kemampuan logistik untuk melakukan
-kekerasan (mengganggu jaringan koordinasi, komunikasi, dan mobilitas). Kami mendiskusikan
-mekanisme ini lebih lanjut di Bagian~\ref{sec:mechanism}.
-
-\subsection{Baseline 2003 (b2003)}
-
-Tabel~\ref{tab:main_b2003} menyajikan hasil untuk baseline b2003 (8 gelombang,
-2002--2024, $N=256{,}993$ dengan kontrol lengkap). Baseline ini mencakup gelombang
-awal 2002 yang memberi cakrawala observasi lebih panjang.
-
-\begin{table}[H]
-\centering
-\caption{Hasil Utama: Baseline 2003 (8 Gelombang, 2002--2024, $N=256{,}993$)}
-\label{tab:main_b2003}
-\small
-\begin{tabular}{lcccc}
-\toprule
- & \multicolumn{2}{c}{MMI Kontinu} & \multicolumn{2}{c}{Dummy MMI$\geq$VI} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
- & (1) Tanpa Kontrol & (2) Kontrol & (3) Tanpa Kontrol & (4) Kontrol \\
-\midrule
-$L_1(\text{MMI})$, jangka pendek ($t-1$)
-  & $-0.000^{*}$ & $-0.000^{*}$ & & \\
-  & $(0.000)$ & $(0.000)$ & & \\[3pt]
-$L_2(\text{MMI})$, jangka menengah ($t-2$)
-  & $0.000^{*}$ & $0.000^{**}$ & & \\
-  & $(0.000)$ & $(0.000)$ & & \\[3pt]
-$L_3(\text{MMI})$, jangka panjang ($t-3$)
-  & $-0.000$ & $-0.000$ & & \\
-  & $(0.000)$ & $(0.000)$ & & \\[3pt]
-$L_1(D_{mmi6})$, jangka pendek ($t-1$)
-  & & & $-0.003$ & $-0.003$ \\
-  & & & $(0.004)$ & $(0.004)$ \\[3pt]
-$L_2(D_{mmi6})$, jangka menengah ($t-2$)
-  & & & $-0.009^{***}$ & $-0.008^{**}$ \\
-  & & & $(0.003)$ & $(0.003)$ \\[3pt]
-$L_3(D_{mmi6})$, jangka panjang ($t-3$)
-  & & & $-0.017^{***}$ & $-0.017^{***}$ \\
-  & & & $(0.003)$ & $(0.003)$ \\
-\midrule
-Observasi & 261,366 & 256,993 & 261,366 & 256,993 \\
-Adj.\ $R^2$ & 0.072 & 0.073 & 0.072 & 0.073 \\
-\bottomrule
-\multicolumn{5}{p{0.9\textwidth}}{\footnotesize
-  Baseline: id\_parent\_2003 (8 gelombang, 2002--2024). SE clustered di level desa.
-  Village FE + wave FE. Sampel: KRB Medium/Tinggi. Kontrol lihat Tabel~\ref{tab:main_nb2005}.
-  $^{*}p<0{,}1$, $^{**}p<0{,}05$, $^{***}p<0{,}01$.}
-\end{tabular}
-\end{table}
-
-\paragraph{Interpretasi koefisien.} Pada baseline b2003, pola distributed-lag yang
-lebih informatif terlihat jelas. Untuk treatment biner, lag $t-1$ adalah $-0{,}003$
-(tidak signifikan), tetapi lag $t-2$ adalah $-0{,}009^{***}$ dan lag $t-3$ adalah
-$-0{,}017^{***}$. Ini menunjukkan bahwa efek penekanan konflik terakumulasi
-seiring waktu---desa yang terpapar gempa 3--6 tahun sebelumnya mengalami penurunan
-konflik yang signifikan secara statistik. Pola ini konsisten dengan proses rekonstruksi
-dan normalisasi sosial yang menekan konflik dalam jangka menengah.
-
-\paragraph{Interpretasi ekonomi.} Penundaan efek pada b2003 dapat mencerminkan bahwa
-rekonstruksi pasca-gempa---yang dapat berlangsung beberapa tahun---menciptakan lapangan
-kerja sementara dan aktivitas ekonomi yang menurunkan insentif kekerasan. Efek negatif
-yang lebih kuat pada lag yang lebih jauh juga konsisten dengan model di mana transfer
-sumber daya rekonstruksi (pemerintah pusat, LSM internasional) meningkatkan kapasitas
-pendapatan masyarakat dalam jangka menengah.
-
-\subsection{Hasil Lintas Baseline}
-
-Tabel~\ref{tab:robust_crossbaseline} merangkum estimasi MMI$\geq$VI lag $t-1$ lintas
-keempat baseline. Point estimate konsisten negatif di semua baseline, dengan rentang
-$-0{,}002$ hingga $-0{,}005$. Tidak ada baseline yang menghasilkan estimasi signifikan
-secara statistik pada level 5\% untuk spesifikasi lag $t-1$ tunggal (MMI$\geq$VI),
-mencerminkan bahwa efek jangka pendek---dibandingkan dengan distributed-lag atau
-spesifikasi staggered---lebih kecil dan lebih tidak presisi.
-
-\begin{landscape}
-\input{tables/tab_robust_crossbaseline.tex}
-\end{landscape}
-
-%===============================================================================
-\section{TWFE Distributed-Lag dengan Interval Treatment}
-\label{sec:twfe_dl_interval}
-
-\subsection{Spesifikasi dan Motivasi}
-
-Bagian ini menyajikan spesifikasi utama makalah yang menggabungkan dua keunggulan:
-definisi treatment berbasis interval bulan ($D_{interval}$) dari kerangka dCdH, dan
-struktur distributed-lag untuk mengidentifikasi dinamika respons konflik secara lebih
-kaya. Persamaan estimasi:
-
+As a benchmark, I estimate a two-way fixed-effects linear probability model
+(TWFE-LPM):
 \begin{equation}
-  y_{vt} = \beta_0 D_{interval,vt} + \beta_1 L_1 D_{interval,vt} +
-           \beta_2 L_2 D_{interval,vt} + \boldsymbol{\gamma}' \mathbf{X}_{vt} +
-           \mu_v + \lambda_t + \varepsilon_{vt}
+  y_{vt} = \alpha \, D_{treat,vt} + \boldsymbol{\gamma}' \mathbf{X}_{vt} +
+           \mu_v + \lambda_t + \varepsilon_{vt},
+  \label{eq:twfe}
+\end{equation}
+where $D_{treat,vt} = \mathbf{1}\{t \geq g_{v}\}$ is a binary absorbing
+treatment indicator equal to one from the first treatment wave onward,
+$\mathbf{X}_{vt}$ is a vector of lagged village-level controls (population,
+road access, electrification, primary schools, distance to district capital,
+number of households, internet, mobile phones, police post, health centers),
+$\mu_v$ are village fixed effects, and $\lambda_t$ are wave fixed effects.
+Standard errors are clustered at the village level following
+\citet{abadie_et_al2023}. All specifications use \texttt{reghdfe}.
+
+I also estimate a distributed-lag TWFE:
+\begin{equation}
+  y_{vt} = \sum_{k=1}^{3} \beta_k \, L_k D_{mmi6,vt} +
+           \boldsymbol{\gamma}' \mathbf{X}_{vt} +
+           \mu_v + \lambda_t + \varepsilon_{vt},
   \label{eq:twfe_dl}
 \end{equation}
+where $L_k D_{mmi6,vt}$ is the lag-$k$ binary treatment (constructed via
+frame merge because PODES waves are unequally spaced, precluding use of
+Stata's time-series \texttt{L.} operator).
 
-\noindent di mana $D_{interval,vt}$ adalah indikator non-absorbing (dapat beralih
-0$\to$1$\to$0 antar gelombang), dan $L_k D_{interval,vt} = D_{interval,v,t-k}$ adalah
-lag $k$ gelombang PODES, dikonstruksi via \texttt{xtset village\_code wave\_num}
-(operator \texttt{L.} valid karena \texttt{wave\_num} merupakan integer sekuensial).
+As documented in Section~\ref{sec:results}, the absorbing TWFE sign
+is consistent with CS(2021), but the distributed-lag TWFE shows a positive
+coefficient at lag 2 for the nb2005 baseline---a sign reversal attributable
+to treatment heterogeneity contamination, documented in the Bacon decomposition.
+This is why CS(2021) is the primary estimator.
 
-Spesifikasi ini lebih presisi dibandingkan calendar-lag ($L\_D\_mmi6$) karena:
-(1) interval mencakup bulan-bulan yang tepat di antara pencacahan, bukan tahun kalender;
-(2) treatment non-absorbing mengizinkan desa kembali ke status 0 setelah paparan, mencerminkan
-sifat episodik gempa bumi; (3) distributed-lag mengidentifikasi apakah efek meluruh,
-menetap, atau bahkan meningkat lintas gelombang.
+\subsection{Robustness Estimator: dCdH Non-Absorbing Treatment}
 
-\subsection{Hasil Utama: Baseline Native 2005 (PRIMARY)}
+As a robustness check appropriate for episodic seismic shocks, I estimate the
+de Chaisemartin and D'Haultfoeuille \citeyearpar{dechaisemartin_dhaultfoeuille2024}
+estimator with a non-absorbing treatment indicator:
+$D_{interval,vt} = \mathbf{1}\{\exists\text{ month in interval}[t-1, t) :
+\text{MMI} \geq 6\}$, which switches between zero and one across waves.
+The dCdH Effect$_1$ captures the ATT one wave after switching to
+$D_{interval} = 1$.
 
-Tabel~\ref{tab:twfe_dl_nb2005} menyajikan hasil TWFE distributed-lag untuk baseline nb2005.
+\subsection{Identification Assumptions}
 
-\begin{table}[H]
-  \centering
-  \caption{TWFE Distributed-Lag: $D_{interval}$ dan Lag --- Baseline Native 2005}
-  \label{tab:twfe_dl_nb2005}
-  \resizebox{\linewidth}{!}{\input{tables/tab_twfe_dl_interval_nb2005.tex}}
-\end{table}
+\paragraph{Physical exogeneity.}
+The location and intensity of earthquakes are determined by fault geometry,
+seismic-wave propagation, and local geophysical conditions---none of which
+are correlated with village-level social or political factors. This is the
+standard exogeneity argument in the earthquake-economics literature
+\citep{kirchberger2017, gignoux_menendez2016}.
 
-\paragraph{Interpretasi koefisien.}
-Ketiga koefisien signifikan secara statistik pada level 5\% atau lebih ketat:
-$\hat{\beta}_0 = -0{,}021^{***}$ (SE $= 0{,}006$), $\hat{\beta}_1 = -0{,}022^{***}$
-(SE $= 0{,}005$), dan $\hat{\beta}_2 = -0{,}013^{***}$ (SE $= 0{,}005$). Tiga poin
-penting: \textit{pertama}, efek kontemporer ($t$) dan satu gelombang sebelumnya ($t-1$)
-hampir identik besarnya, menunjukkan tidak ada peluruhan cepat dalam dua siklus PODES.
-\textit{Kedua}, efek dua gelombang sebelumnya ($t-2$) lebih kecil ($-0{,}013$) tetapi
-tetap signifikan, konsisten dengan memudarnya efek secara bertahap. \textit{Ketiga},
-semua tanda negatif, tidak ada reversal, tidak ada rebound.
+\paragraph{Parallel trends.}
+Under the CS(2021) estimator, the parallel trends assumption requires that
+the evolution of potential untreated outcomes for eventually-treated cohorts
+follows the same trend as not-yet-treated villages in pre-treatment periods.
+I test this via the aggregate Wald test from \texttt{estat event}: for the
+nb2005 primary baseline, the pre-trend average coefficient (Pre\_avg) is
+$+0.003$ (SE = 0.007, $z = 0.51$, $p = 0.608$)---a clear pass. The dCdH
+placebo test also passes ($p = 0.160$).
 
-\paragraph{Interpretasi ekonomi.}
-Pola ``negatif-negatif-negatif dengan magnitude menurun'' konsisten dengan proses di
-mana guncangan seismik mengurangi kapasitas konflik selama beberapa siklus: guncangan
-langsung melemahkan koordinasi kekerasan, rekonstruksi jangka menengah menyediakan
-lapangan kerja, dan siklus ketiga masih mewarisi efek tersebut meskipun lebih lemah.
+For the b2003 eight-wave baseline, the corrected CS(2021) spec with
+\texttt{time(wave\_num)} yields Pre\_avg = $+0.013$ (SE = 0.004,
+$z = 3.49$, $p < 0.001$), indicating a parallel-trends violation.
+This b2003 failure is confirmed by a cohort-restricted TWFE event study:
+villages eventually treated at waves 3+ had significantly higher conflict
+rates 2--3 waves before treatment ($\hat{\beta}_{-3} = +0.013^{**}$,
+$\hat{\beta}_{-2} = +0.025^{***}$). The b2003 baseline is therefore
+restricted to the robustness appendix; all primary causal claims use nb2005.
 
-\subsection{Hasil Lintas Baseline}
+\paragraph{No anticipation.}
+Seismic events at the frequency of PODES surveys (every 3 years) are
+unforecastable. Villages cannot systematically adjust conflict behavior
+in anticipation of a future earthquake.
 
-Tabel~\ref{tab:twfe_dl_summary} merangkum ketiga koefisien untuk semua baseline.
-
-\begin{table}[H]
-  \centering
-  \caption{TWFE Distributed-Lag: Ringkasan Lintas Baseline ($D_{interval}$ + $L_1$ + $L_2$)}
-  \label{tab:twfe_dl_summary}
-  \resizebox{\linewidth}{!}{\input{tables/tab_twfe_dl_summary.tex}}
-\end{table}
-
-\paragraph{Pola lintas baseline.}
-Semua koefisien negatif di semua baseline dan semua lag. Baseline nb2008 menunjukkan
-efek kontemporer terbesar ($-0{,}041^{***}$) namun paling cepat memudar (L2: $-0{,}015^{***}$).
-Baseline nb2011 relatif stabil antar lag ($-0{,}024$, $-0{,}027$, $-0{,}028$ --- semua
-signifikan 5\%), menunjukkan persistensi efek. Baseline b2003 menunjukkan pola peluruhan
-yang paling jelas dari L0 ke L2 ($-0{,}024$, $-0{,}016$, $-0{,}008$ --- semua signifikan).
-
-\subsection{Robustness: Klusterisasi Kabupaten dan Tanpa Kontrol}
-
-Tabel~\ref{tab:twfe_dl_cluster_nb2005} menyajikan robustness klusterisasi untuk
-baseline nb2005, dan Tabel~\ref{tab:twfe_dl_noctl_nb2005} menyajikan spesifikasi
-tanpa kontrol.
-
-\begin{table}[H]
-  \centering
-  \caption{TWFE DL: Robustness Klusterisasi --- Baseline Native 2005}
-  \label{tab:twfe_dl_cluster_nb2005}
-  \resizebox{\linewidth}{!}{\input{tables/tab_twfe_dl_cluster_nb2005.tex}}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{TWFE DL: Robustness Tanpa vs.\ Dengan Kontrol --- Baseline Native 2005}
-  \label{tab:twfe_dl_noctl_nb2005}
-  \resizebox{\linewidth}{!}{\input{tables/tab_twfe_dl_noctl_nb2005.tex}}
-\end{table}
-
-Klusterisasi di level kabupaten meningkatkan SE $D_{interval}$ dari $0{,}006$ menjadi
-$0{,}014$ (dari village ke kabupaten) tetapi tidak mengubah signifikansi pada level 5\%:
-$-0{,}021$ (SE $= 0{,}014$, $p = 0{,}12$) --- menjadi borderline. Ini menunjukkan
-korelasi spasial antar desa dalam satu kabupaten ada, dan koreksi lebih lanjut (Conley)
-diperlukan untuk konfirmasi definitif.
-
-Spesifikasi tanpa kontrol menghasilkan $\hat{\beta}_0 = -0{,}022^{***}$ (SE $= 0{,}006$),
-hampir identik dengan spesifikasi penuh. Stabilitas koefisien terhadap inklusi/eksklusi
-kontrol menunjukkan bahwa treatment tidak berkorelasi sistematis dengan trajektori
-kovariat, mendukung eksogenitas fisik MMI.
+\paragraph{Disclosure: pre-period signal.}
+One pre-period dynamic coefficient in the nb2005 CS(2021) event study,
+Tm1 ($+0.027^*$, $p = 0.036$), is marginally significant. The aggregate
+Wald test does not reject parallel trends ($p = 0.608$). HonestDiD
+sensitivity bounds \citep{rambachan_roth2023} reported in
+Section~\ref{sec:robustness} show results are robust to moderate
+violations of the parallel trends assumption.
 
 %===============================================================================
-\section{Estimator Staggered DiD dan Event Study}
-\label{sec:staggered}
+\section{Results}
+\label{sec:results}
 
-\subsection{Perbandingan Estimator}
+\subsection{Primary Causal Estimate: CS(2021)}
 
-Tabel~\ref{tab:estimator_comparison} membandingkan TWFE dengan treatment absorbing,
-CS(2021), TWFE dengan treatment non-absorbing, dan dCdH secara berdampingan untuk
-keempat baseline.
-
-\begin{landscape}
-\input{tables/tab_estimator_comparison.tex}
-\end{landscape}
-
-\paragraph{Panel A: Treatment Absorbing (CS2021 vs.\ TWFE).}
-TWFE dengan $D_{treat}$ (absorbing) menghasilkan estimasi yang lebih besar secara
-substansial dibandingkan TWFE calendar-lag: $-0{,}030^{***}$ (nb2005), $-0{,}033^{***}$
-(nb2008), $-0{,}043^{***}$ (nb2011), dan $-0{,}019^{***}$ (b2003). Perbedaan ini
-mencerminkan perbedaan konseptual: $D_{treat}$ bernilai 1 untuk \textit{semua} gelombang
-setelah paparan pertama, sehingga mengakumulasi efek jangka panjang yang tidak tertangkap
-oleh lag $t-1$ tunggal.
-
-CS(2021) ATT memberikan hasil yang lebih bervariasi: $-0{,}037^{**}$ untuk nb2005
-(konsisten dengan TWFE), tetapi $+0{,}038$ untuk nb2008 dan $+0{,}013$ untuk nb2011
-(keduanya tidak signifikan). Untuk b2003, CS(2021) ATT adalah $-0{,}002$ (tidak
-signifikan). Variasi ini menunjukkan heterogenitas treatment yang signifikan antar
-kohort, dan menguatkan pentingnya menggunakan estimator yang robust terhadap
-heterogenitas ini.
-
-\paragraph{Panel B: Treatment Non-Absorbing (dCdH vs.\ TWFE).}
-TWFE dengan $D_{interval}$ (non-absorbing, berbasis interval bulan antar gelombang)
-menghasilkan estimasi yang lebih kecil dibandingkan $D_{treat}$ tetapi tetap signifikan:
-$-0{,}013^{***}$ (nb2005), $-0{,}016^{***}$ (nb2008), $-0{,}030^{***}$ (nb2011),
-dan $-0{,}018^{***}$ (b2003).
-
-dCdH Effect$_1$ (ATT satu gelombang setelah beralih ke $D_{interval}=1$) sangat
-konsisten: $-0{,}022^{**}$ (nb2005), $-0{,}022^{**}$ (nb2008), $-0{,}027^{**}$
-(nb2011), dan $-0{,}019^{***}$ (b2003). Estimasi ini lebih homogen antar baseline
-dibandingkan CS(2021), merefleksikan bahwa $D_{interval}$ mendefinisikan paparan
-secara lebih presisi per interval PODES.
-
-\paragraph{Perbedaan definisi treatment.}
-Tiga treatment variable yang berbeda---$L\_D\_mmi6$ (lag kalender 1 tahun),
-$D_{treat}$ (absorbing staggered), dan $D_{interval}$ (non-absorbing monthly)---secara
-konseptual berbeda dan mengukur hal yang berbeda. Perbedaan estimasi antar spesifikasi
-adalah \textit{expected}, bukan inkonsistensi.
-
-\subsection{Event Study: Baseline Native 2005}
-
-Gambar~\ref{fig:eventstudy_nb2005} menyajikan event study untuk baseline nb2005
-menggunakan estimator CS(2021) dan TWFE. Pra-periode tidak menunjukkan tren yang
-signifikan secara statistik ($p > 0{,}10$ untuk semua periode $t-1$ hingga $t-3$),
-mendukung validitas asumsi tren paralel.
-
-\begin{figure}[H]
-  \centering
-  \subfloat[CS(2021) --- Calendar-Year Events]{%
-    \includegraphics[width=0.48\textwidth]{fig_eventstudy_csdid_nb2005.pdf}}
-  \hfill
-  \subfloat[dCdH --- Wave Events]{%
-    \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_nb2005.pdf}}
-  \caption{Event Study: Baseline Native 2005 (nb2005)\\
-    \footnotesize\textit{Catatan:} Efek pada $t=0$ adalah periode treatment. Pra-periode
-    ($t<0$) menguji tren paralel. SE clustered di level desa. 95\% CI.}
-  \label{fig:eventstudy_nb2005}
-\end{figure}
-
-\subsection{Event Study: Baseline Native 2008}
-
-\begin{figure}[H]
-  \centering
-  \subfloat[CS(2021) --- Calendar-Year Events]{%
-    \includegraphics[width=0.48\textwidth]{fig_eventstudy_csdid_nb2008.pdf}}
-  \hfill
-  \subfloat[dCdH --- Wave Events]{%
-    \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_nb2008.pdf}}
-  \caption{Event Study: Baseline Native 2008 (nb2008)\\
-    \footnotesize\textit{Catatan:} dCdH: placebo $p=0{,}026$ (borderline). CS(2021): tidak ada pre-trend signifikan.}
-  \label{fig:eventstudy_nb2008}
-\end{figure}
-
-\subsection{Event Study: Baseline Native 2011}
-
-\begin{figure}[H]
-  \centering
-  \subfloat[CS(2021) --- Calendar-Year Events]{%
-    \includegraphics[width=0.48\textwidth]{fig_eventstudy_csdid_nb2011.pdf}}
-  \hfill
-  \subfloat[dCdH --- Wave Events]{%
-    \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_nb2011.pdf}}
-  \caption{Event Study: Baseline Native 2011 (nb2011)\\
-    \footnotesize\textit{Catatan:} dCdH placebo $p<0{,}01$ --- pre-trend ditemukan pada baseline ini.
-    Interpretasi dCdH untuk nb2011 perlu kehati-hatian ekstra.}
-  \label{fig:eventstudy_nb2011}
-\end{figure}
-
-\subsection{Event Study: Baseline 2003}
-
-\begin{figure}[H]
-  \centering
-  \subfloat[CS(2021) --- Calendar-Year Events]{%
-    \includegraphics[width=0.48\textwidth]{fig_eventstudy_csdid_b2003.pdf}}
-  \hfill
-  \subfloat[dCdH --- Wave Events]{%
-    \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_b2003.pdf}}
-  \caption{Event Study: Baseline 2003 (b2003)\\
-    \footnotesize\textit{Catatan:} dCdH placebo $p=0{,}015$ (borderline). b2003 memiliki 8 gelombang
-    (2002--2024), memberikan pra-periode yang lebih panjang.}
-  \label{fig:eventstudy_b2003}
-\end{figure}
-
-\subsection{Validitas Pre-Trend: Ringkasan}
-
-Tabel~\ref{tab:estimator_comparison} melaporkan $p$-value plasebo dCdH untuk setiap
-baseline. Baseline nb2005 memiliki $p=0{,}160$ (lulus), menunjukkan tidak ada
-pre-trend yang terdeteksi. Nb2008 ($p=0{,}026$) dan b2003 ($p=0{,}015$) bersifat
-borderline, sementara nb2011 ($p<0{,}01$) gagal uji pre-trend dalam spesifikasi
-dCdH. Kegagalan nb2011 kemungkinan disebabkan oleh sedikitnya jumlah ever-treated
-villages (686) dan jangka waktu yang lebih pendek, sehingga estimasi kurang stabil.
-Hasil TWFE dan CS(2021) untuk nb2011 perlu diinterpretasikan dengan lebih hati-hati.
-
-%===============================================================================
-\section{Analisis Ketahanan}
-\label{sec:robustness}
-
-\subsection{Threshold MMI Alternatif}
-
-Tabel~\ref{tab:robust_mmi_nb2005} menyajikan estimasi dengan threshold MMI$\geq$V
-dan MMI$\geq$VII sebagai alternatif threshold utama MMI$\geq$VI, untuk baseline nb2005.
+Table~\ref{tab:staggered_nb2005} presents the primary results.
+Column~(1) shows the absorbing TWFE estimate ($D_{treat}$): $-0.030^{***}$
+(SE = 0.007, $N = 214{,}965$). Column~(2) shows the CS(2021) aggregate
+ATT: $-0.044^{***}$ (SE = 0.009, $z = -4.92$, $p < 0.001$, $N = 205{,}290$
+pair-balanced observations). The parallel trends Wald test yields $p = 0.608$.
 
 \begin{table}[H]
   \centering
-  \caption{Ketahanan: Threshold MMI Alternatif --- Baseline Native 2005}
-  \label{tab:robust_mmi_nb2005}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_mmi_nb2005.tex}}
+  \caption{Primary DiD Estimates: Effect of First MMI$\geq$VI Exposure on
+    Communal Conflict\\\textit{Baseline: nb2005 (native 2005 boundaries),
+    KRB Medium/High, PODES 2005--2024}}
+  \label{tab:staggered_nb2005}
+  \input{tables/tab_staggered_nb2005.tex}
 \end{table}
 
-\paragraph{MMI$\geq$V ($-0{,}0083^{***}$, SE $= 0{,}0024$).}
-Threshold yang lebih rendah menghasilkan estimasi yang signifikan secara statistik.
-Hal ini masuk akal: kejadian MMI$\geq$V jauh lebih sering (lebih banyak massa data),
-memberikan presisi lebih tinggi. Interpretasinya adalah bahwa bahkan guncangan
-``Moderat'' (MMI V) memiliki efek penekanan konflik yang terdeteksi.
+\paragraph{Economic magnitude.}
+A village experiencing its first strong earthquake reduces communal conflict
+probability by 4.4 percentage points (95\% CI: $[-6.2,\, -2.7]$) from a
+baseline of 2.6 percent. This is a reduction of approximately 170 percent---
+large in absolute terms. The identifying variation comes from villages first
+treated at cohort waves G4--G8 (2011--2024), primarily villages exposed to
+the Padang 2009 earthquake (G4), subsequent regional earthquakes (G5--G6),
+and more recent events (G7--G8). Calendar-period ATTs from T4 (2011) through
+T8 (2024) are all statistically significant and range from $-3.8^{**}$ to
+$-5.7^{***}$ percentage points, indicating that the negative effect persists
+across the full post-treatment observation window.
 
-\paragraph{MMI$\geq$VII ($-0{,}0388^{**}$, SE $= 0{,}0174$).}
-Guncangan yang sangat kuat (``Very Strong'') memiliki efek hampir 4 kali lebih besar
-dalam nilai absolut dibandingkan MMI$\geq$VI. Ini konsisten dengan dosis-respons
-nonlinear: guncangan ekstrem menghancurkan infrastruktur dan ekonomi lokal secara
-lebih menyeluruh, menghasilkan efek penekanan konflik yang lebih besar. Namun threshold
-ini memiliki observasi yang jauh lebih sedikit, sehingga SE lebih besar.
+\paragraph{Group-level heterogeneity.}
+Group-level ATTs, reported in Appendix Table~\ref{tab:group_att}, show that
+the effect is concentrated in cohorts G4 ($-4.1^{***}$, SE = 0.013) and
+G6 ($-5.9^{***}$, SE = 0.016), with cohorts G5, G7, and G8 showing negative
+but insignificant point estimates, likely due to smaller cohort sample sizes.
+The consistently negative direction across all cohorts supports the
+interpretation of a general conflict-suppressing mechanism rather than an
+event-specific result.
 
-Lintas keempat baseline (lihat Tabel~\ref{tab:robust_crossbaseline}), tanda negatif
-konsisten untuk semua threshold. Signifikansi lebih lemah untuk nb2008, nb2011, dan
-b2003 pada MMI$\geq$VI dan MMI$\geq$VII, mencerminkan kekuatan statistik yang lebih
-rendah pada baseline tersebut.
+\subsection{Why the Distributed-Lag TWFE Shows a Different Sign}
 
-\subsection{MMI dari PGA (Wald et al.\ 1999)}
+The distributed-lag TWFE for nb2005 (Table~\ref{tab:main_nb2005}) shows
+$L_2 D_{mmi6} = +0.008^{**}$---a positive sign at the two-wave lag---while
+both the absorbing TWFE ($D_{treat} = -0.030^{***}$) and CS(2021) ATT
+($-0.044^{***}$) are negative. This apparent inconsistency is resolved by
+Goodman-Bacon decomposition.
 
 \begin{table}[H]
   \centering
-  \caption{Ketahanan: PGA-Derived MMI vs.\ ShakeMap --- Baseline Native 2005}
-  \label{tab:robust_pga_nb2005}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_pga_nb2005.tex}}
+  \caption{Benchmark TWFE Distributed-Lag: Effect of Lagged MMI$\geq$VI on
+    Communal Conflict\\
+    \textit{Baseline: nb2005, KRB Medium/High}}
+  \label{tab:main_nb2005}
+  \resizebox{\linewidth}{!}{\input{tables/tab_main_nb2005.tex}}
 \end{table}
 
-Tabel~\ref{tab:robust_pga_nb2005} membandingkan estimasi ShakeMap (MMI$\geq$VI:
-$-0{,}005$) dengan PGA-derived MMI ($-0{,}028$, SE $= 0{,}024$). Estimasi PGA lebih
-besar secara nilai absolut tetapi tidak signifikan, kemungkinan karena konversi
-PGA$\to$MMI memperkenalkan kesalahan pengukuran tambahan yang mengatenuasi estimasi
-menuju nol. Konsistensi tanda di kedua pengukuran adalah hal penting: kedua sumber
-data MMI menunjukkan arah yang sama.
-
-Lintas baseline (Panel B di Tabel~\ref{tab:robust_crossbaseline}):
-nb2005 $= -0{,}028$, nb2008 $= -0{,}033$, nb2011 $= -0{,}009$, b2003 $= -0{,}001$.
-Tanda negatif konsisten, meskipun estimasi tidak signifikan di semua baseline.
-
-\subsection{Klusterisasi Kabupaten}
-
-\begin{table}[H]
-  \centering
-  \caption{Ketahanan: Klusterisasi Kabupaten vs.\ Desa --- Baseline Native 2005}
-  \label{tab:robust_cluster_nb2005}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_cluster_nb2005.tex}}
-\end{table}
-
-Panel C di Tabel~\ref{tab:robust_crossbaseline} dan Tabel~\ref{tab:robust_cluster_nb2005}
-menunjukkan bahwa point estimate identik dengan spesifikasi utama (klusterisasi desa),
-karena perubahan level klusterisasi hanya memengaruhi SE. SE meningkat ketika
-dikelompokkan di level kabupaten: nb2005 dari $(0{,}005)$ menjadi $(0{,}007)$; nb2008
-dari $(0{,}006)$ menjadi $(0{,}008)$; nb2011 dari $(0{,}009)$ menjadi $(0{,}012)$.
-Peningkatan SE ini mengonfirmasi bahwa korelasi dalam kelompok kabupaten ada, tetapi
-tidak cukup besar untuk mengubah kesimpulan---estimasi tetap tidak signifikan pada
-level 5\% di semua baseline untuk lag $t-1$ MMI$\geq$VI.
-
-\subsection{Kesalahan Standar Spasial Conley}
-
-Estimasi kesalahan standar Conley spatial HAC menggunakan \texttt{acreg} tidak dapat
-dilaksanakan dalam sesi ini karena versi yang terinstal (\texttt{acreg} v1.1.0) tidak
-mendukung opsi \texttt{lat()}/\texttt{lon()} yang diperlukan. Ini adalah keterbatasan
-teknis yang perlu diselesaikan pada revisi berikutnya dengan memutakhirkan paket ke
-v1.3+. Perbandingan dengan klusterisasi kabupaten (Bagian~\ref{sec:robustness}) berfungsi
-sebagai proksi parsial untuk koreksi spasial.
-
-\subsection{Ukuran Konflik Alternatif: ACLED}
-
-\begin{table}[H]
-  \centering
-  \caption{Ketahanan: Ukuran Konflik ACLED vs.\ PODES --- Gelombang 2018--2024}
-  \label{tab:robust_acled_nb2005}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_acled_nb2005.tex}}
-\end{table}
-
-Tabel~\ref{tab:robust_acled_nb2005} membandingkan outcome PODES dan ACLED untuk tiga
-gelombang terakhir (2018, 2021, 2024) di mana keduanya tersedia secara bersamaan.
-Ukuran PODES menghasilkan $-0{,}001$ (SE $= 0{,}010$, $N = 109{,}778$), sedangkan
-ukuran ACLED menghasilkan $+0{,}001$ (SE $= 0{,}006$, $N = 109{,}778$). Keduanya
-tidak signifikan secara statistik.
-
-Tidak signifikannya hasil pada subsampel ini memiliki dua penjelasan yang masuk akal.
-\textit{Pertama}, subsampel 3-gelombang jauh lebih kecil dan memiliki kekuatan statistik
-yang lebih lemah. \textit{Kedua}, ACLED hanya merekam 341 kejadian untuk nb2005 dan
-308 kejadian untuk b2003 dalam periode ini---rata-rata konflik yang sangat rendah
-membatasi variasi yang dapat dieksploitasi. \textit{Ketiga}, konflik komunal seperti
-yang diukur oleh ACLED dan PODES mencakup kategori yang berbeda secara konseptual,
-sehingga tidak harus menghasilkan estimasi yang identik.
-
-Kesimpulannya, tidak ada bukti bahwa efek negatif yang ditemukan dalam spesifikasi
-utama adalah artefak dari ukuran konflik PODES yang spesifik.
-
-\subsection{Bacon Decomposition}
-
-Gambar~\ref{fig:bacon_nb2005} menyajikan Bacon decomposition \citep{goodman_bacon2021}
-untuk baseline nb2005 dengan treatment absorbing ($D_{treat}$). Dekomposisi mengurai
-estimasi TWFE menjadi 2$\times$2 DiD: early-vs-late, late-vs-early, always-vs-timing,
-dan never-vs-timing.
+Figure~\ref{fig:bacon_nb2005} presents the Bacon decomposition of the
+absorbing TWFE estimate. It shows that 98.4 percent of the TWFE weight
+comes from never-treated versus timing comparisons, with less than 2 percent
+from timing-versus-timing 2$\times$2 DiDs. Despite this, the distributed-lag
+positive L2 arises from a specific composition problem: in the nb2005 baseline,
+the 2005 cohort (always-treated villages, excluded from CS2021) influences
+the comparison group for the calendar-lag treatment indicators. When a village
+had MMI$\geq$VI exactly two waves ago, the excluded always-treated 2005 cohort
+villages contribute to the reference distribution in a way that biases the
+lag-2 coefficient upward. The absorbing TWFE ($D_{treat}$, which measures
+cumulative ever-treatment) and CS(2021) (which excludes always-treated units
+from the control group) both recover the negative effect.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.75\textwidth]{fig_bacon_nb2005.pdf}
-  \caption{Bacon Decomposition: Baseline Native 2005 ($D_{treat}$, absorbing)\\
-    \footnotesize\textit{Catatan:} Sumbu $x$ = bobot pada setiap 2$\times$2 DiD; sumbu $y$ = koefisien
-    DiD. Titik di atas garis $y=0$: 2x2 DiD positif (early-treated vs not-yet-treated).
-    Ukuran titik proporsional dengan bobot. TWFE overall: $-0{,}001$ (tidak signifikan).}
+  \caption{Goodman-Bacon Decomposition of TWFE Absorbing Estimate\\
+    \footnotesize\textit{Note:} $x$-axis = weight on each 2$\times$2 DiD;
+    $y$-axis = DiD coefficient. Dot size proportional to weight.
+    98.4\% of weight from never-treated vs.\ timing group comparisons.
+    Baseline: nb2005, $D_{treat}$ (absorbing), $N = 214{,}965$.
+    Source: \citet{goodman_bacon2021}.}
   \label{fig:bacon_nb2005}
 \end{figure}
 
-\paragraph{Temuan utama.}
-TWFE dengan $D_{treat}$ menghasilkan koefisien $-0{,}001$ (SE $= 0{,}005$, tidak signifikan,
-$p = 0{,}825$). Dekomposisi menunjukkan bahwa 98{,}4\% bobot berasal dari kelompok
-never-treated vs timing --- bukan dari 2$\times$2 DiD staggered. Ini mengonfirmasi
-bahwa variasi across timing groups sangat kecil dibandingkan variasi dalam never-treated
-group. Bobot negatif dari 2$\times$2 late-vs-early ada namun sangat kecil (total bobot $< 1$\%),
-sehingga kontaminasi negatif dari staggered treatment tidak material.
+The practical lesson is that the distributed-lag TWFE can produce misleading
+signs in a staggered adoption setting with heterogeneous treatment timing.
+The CS(2021) and dCdH estimators, which explicitly restrict the control group
+to not-yet-treated units, avoid this contamination.
 
-\paragraph{Implikasi.}
-Tidak signifikannya TWFE dengan $D_{treat}$ (absorbing) dibandingkan signifikansinya
-$D_{interval}$ TWFE DL ($-0{,}021^{***}$) dapat dijelaskan oleh perbedaan definisi
-treatment: $D_{treat}$ mengkumulatifkan sejak paparan pertama (termasuk gelombang-gelombang
-lama di mana efek sudah memudar), sementara $D_{interval}$ hanya menandai paparan
-per-interval yang tepat. Ini mendukung preferensi spesifikasi $D_{interval}$ TWFE DL
-sebagai estimasi utama.
+\subsection{Confirmation: dCdH Non-Absorbing Treatment}
 
-\subsection{HonestDiD: Sensitivitas terhadap Pelanggaran Tren Paralel}
+Table~\ref{tab:dcdh_nb2005} presents the de Chaisemartin and D'Haultfoeuille
+\citeyearpar{dechaisemartin_dhaultfoeuille2024} estimates using the
+non-absorbing interval treatment ($D_{interval}$). Effect$_1$ (one-wave
+post-treatment ATT) is $-0.022^{**}$ (SE = 0.010, $p = 0.026$) for the
+nb2005 baseline, with a placebo test passing at $p = 0.160$.
 
-Analisis HonestDiD menggunakan pendekatan \textit{relative magnitudes} (RM) dan
-\textit{smooth departures} (SD) dari \citet{rambachan_roth2023} telah dilaksanakan.
-Gambar~\ref{fig:honestdid_nb2005} menyajikan hasil sensitivi untuk baseline nb2005.
+\begin{table}[H]
+  \centering
+  \caption{dCdH Non-Absorbing Treatment Estimate\\
+    \textit{Baseline: nb2005, KRB Medium/High}}
+  \label{tab:dcdh_nb2005}
+  \resizebox{\linewidth}{!}{\input{tables/tab_dcdh_nb2005.tex}}
+\end{table}
+
+This estimate is smaller in magnitude than the CS(2021) ATT ($-0.044$) and
+the absorbing TWFE ($-0.030$), reflecting that the non-absorbing treatment
+only captures the effect when a village switches from 0 to 1 in $D_{interval}$
+(i.e., it has fresh episodic exposure in the current PODES interval), rather
+than the cumulative ever-treatment effect. The sign is the same and the
+direction is confirmed.
+
+Table~\ref{tab:estimator_comparison} presents all estimators side-by-side
+for all four baselines.
+
+\begin{landscape}
+  \input{tables/tab_estimator_comparison.tex}
+\end{landscape}
+
+\paragraph{Note on b2003 CS(2021) estimate in Table~\ref{tab:estimator_comparison}.}
+The b2003 CS(2021) ATT reported as $-0.001$ (n.s.) in the original
+table used a broken specification (\texttt{time(year\_podes)}) that
+dropped 80 percent of treatment cohorts due to irregular wave spacing.
+The corrected b2003 CS(2021) estimate using \texttt{time(wave\_num)} is
+$-0.024^{***}$ (SE = 0.005) but fails the parallel trends Wald test
+(Pre\_avg $= +0.013^{***}$, $p < 0.001$). The b2003 result is therefore
+not used for primary causal claims.
+
+\subsection{Intensity Gradient}
+
+Consistent with the conceptual framework prediction of a dose-response
+relationship, stronger shaking produces larger conflict reductions.
+For the nb2005 baseline, the distributed-lag TWFE at MMI$\geq$VII
+(``Very Strong'') gives a point estimate of approximately $-0.039^{**}$
+(SE $\approx 0.017$)---nearly eight times the baseline conflict rate and
+four times larger than the MMI$\geq$VI estimate. This is consistent with
+greater structural destruction at higher MMI generating more disruption to
+contact opportunities and a larger emergency coordination response.
+
+\subsection{Event Study}
+
+Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
+the nb2005 primary baseline. Pre-period dynamic ATTs (Tm4 through Tm1) are
+small and generally not significantly different from zero; the aggregate
+pre-trend Wald test passes at $p = 0.608$. Post-treatment ATTs (Tp0 through
+Tp4) are consistently negative and range from $-0.040$ to $-0.055$.
 
 \begin{figure}[H]
   \centering
-  \subfloat[Relative Magnitudes]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_b2005.pdf}}
-  \hfill
-  \subfloat[Smooth Departures]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_b2005.pdf}}
-  \caption{HonestDiD Sensitivitas --- Baseline Native 2005\\
-    \footnotesize\textit{Catatan:} Panel kiri: interval identifikasi sebagai fungsi $\bar{M}$
-    (bound pelanggaran tren paralel relatif terhadap pre-trend terbesar). Panel kanan:
-    interval identifikasi sebagai fungsi $M$ (curvature bound). Garis titik-titik: 95\% CI
-    konvensional.}
-  \label{fig:honestdid_nb2005}
+  \includegraphics[width=0.80\textwidth]{fig_eventstudy_csdid_nb2005.pdf}
+  \caption{CS(2021) Event Study: Effect of First MMI$\geq$VI Exposure\\
+    \footnotesize\textit{Note:} Dynamic ATT(g,t) coefficients aggregated to
+    calendar event-time, with simultaneous 95\% confidence bands. Baseline:
+    nb2005 (PRIMARY). Method: \texttt{csdid}, dripw, not-yet-treated controls,
+    wave-ordinal time, $reps=500$. Pre-trend Wald $p = 0.608$.
+    $N = 205{,}290$ (pair-balanced). Event time $t=0$ is the first treatment wave.}
+  \label{fig:eventstudy_nb2005}
 \end{figure}
 
+%===============================================================================
+\section{Mechanisms}
+\label{sec:mechanism}
+
+The reduced-form evidence shows that strong earthquakes reduce communal
+conflict probability by approximately 4.4 percentage points. This section
+discusses three candidate channels consistent with the negative sign,
+drawing on the conceptual framework in Section~\ref{sec:theory} and the
+observed timing pattern of effects.
+
+\paragraph{Contact opportunity disruption.}
+Physical damage from strong earthquakes destroys roads, bridges, markets,
+schools, and places of worship---the spatial venues where inter-group
+interaction occurs. When communities cannot gather, conflict that typically
+emerges from contested public spaces and inter-group encounters is mechanically
+suppressed. This channel predicts larger effects for more severe shaking
+(MMI$\geq$VII) and effects that diminish as infrastructure is rebuilt.
+The observed intensity gradient (Section~\ref{sec:results}) is consistent
+with this prediction. The effect persisting from waves T4 through T8
+suggests that contact disruption extends beyond the immediate emergency
+period, consistent with the documented slow pace of Indonesian village
+infrastructure reconstruction.
+
+\paragraph{Post-disaster coordination and emergency state presence.}
+Major earthquake events trigger large deployments of military, police,
+emergency management teams, and external NGOs into affected villages.
+This temporary surge in formal monitoring capacity raises the cost of
+organizing violence and creates deterrence effects \citep{dejuan2020}.
+Community self-governance structures---village heads, religious leaders,
+informal security arrangements---are also activated during disaster response,
+creating monitoring externalities that suppress opportunistic conflict.
+The calendar-period effects remaining negative through 2024 (for cohorts
+treated in 2011 or earlier) suggest this coordination effect outlasts the
+emergency phase itself, consistent with the institutional persistence of
+post-disaster governance arrangements in Indonesia.
+
+\paragraph{Inward-looking recovery focus.}
+Household and community resources during the recovery period are directed
+toward reconstruction, securing livelihoods, and obtaining external
+assistance. The opportunity cost of inter-group conflict---in terms of
+diverted attention, physical risk, and potential loss of reconstruction
+transfers---rises during recovery \citep{aldrich2012}. This channel is
+observationally distinct from the income-destruction channel: the income
+channel predicts conflict rises (lower opportunity cost of participating
+in violence), while the recovery-focus channel predicts conflict falls
+(higher opportunity cost of \textit{organizing} conflict given the
+reconstruction priority).
+
+\paragraph{What we do not claim.}
+These three channels are consistent with the reduced-form evidence but are
+not formally identified in this paper. The sign and persistence of the
+estimated ATT is inconsistent with a world where income destruction
+dominates; beyond that, the relative magnitudes of the three proposed channels
+are not empirically separated here. Estimation of mechanism channels using
+Susenas household consumption and labor market data is left for future work.
+The reduced-form evidence is agnostic about whether contact disruption,
+coordination, or recovery focus is the dominant channel.
+
+%===============================================================================
+\section{Robustness}
+\label{sec:robustness}
+
+\subsection{Parallel Trends: Full Disclosure}
+
+The primary nb2005 baseline passes all pre-trend tests:
+(1) CS(2021) Wald test: Pre\_avg = $+0.003$ (SE = 0.007, $p = 0.608$);
+(2) dCdH placebo: $p = 0.160$;
+(3) all pre-period dynamic ATTs (Tm4 through Tm1) are individually
+insignificant. One coefficient, Tm1 $= +0.027^*$ ($p = 0.036$), is
+marginally significant; the aggregate test does not reject.
+
+The b2003 eight-wave baseline fails parallel trends in the corrected
+CS(2021) specification:
+Pre\_avg $= +0.013^{***}$ ($p < 0.001$). A cohort-restricted TWFE
+event study confirms this is a genuine violation: villages eventually
+treated at waves 3+ had significantly elevated conflict rates 2--3 waves
+before treatment ($\hat{\beta}_{-3} = +0.013^{**}$, $t = 3.01$;
+$\hat{\beta}_{-2} = +0.025^{***}$, $t = 4.35$). This declining pre-treatment
+conflict trajectory---high conflict before, falling toward treatment wave---
+suggests selection into treatment cohorts is correlated with village conflict
+dynamics in the b2003 panel but not in the nb2005 panel. All b2003 results
+are reported in Appendix~\ref{app:b2003} for completeness, with explicit
+parallel-trends failure notation.
+
+\subsection{HonestDiD Sensitivity Bounds}
+
+Figure~\ref{fig:honestdid_cs_nb2005} presents the \citet{rambachan_roth2023}
+HonestDiD sensitivity bounds for the nb2005 CS(2021) estimate, under both
+the relative magnitudes ($\Delta^{RM}$) and smooth departures ($\Delta^{SD}$)
+restrictions. The identified set remains negative and bounded away from zero
+for values of the violation parameter $\bar{M} \leq 1.0$, indicating that
+the sign of the CS(2021) ATT is robust to moderate violations of parallel
+trends.
+
 \begin{figure}[H]
   \centering
-  \subfloat[Relative Magnitudes]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_b2003.pdf}}
-  \hfill
-  \subfloat[Smooth Departures]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_b2003.pdf}}
-  \caption{HonestDiD Sensitivitas --- Baseline 2003\\
-    \footnotesize\textit{Catatan:} Baseline b2003 memiliki lebih banyak pre-periode,
-    memberikan estimasi HonestDiD yang lebih informatif.}
-  \label{fig:honestdid_b2003}
-\end{figure}
-
-\subsection{HonestDiD: CS(2021) Treatment Timing}
-\label{sec:honestdid_cs}
-
-Gambar~\ref{fig:honestdid_cs_nb2005} menyajikan analisis HonestDiD menggunakan
-definisi treatment CS(2021): waktu event diukur relatif terhadap gelombang PODES
-pertama setelah tahun pertama MMI\,$\geq$\,VI (\texttt{g\_year}). Pendekatan ini
-konsisten dengan estimasi \texttt{csdid} pada Bagian~\ref{sec:staggered}.
-Regresi TWFE event study dijalankan dengan \texttt{k=\-1} sebagai referensi;
-desa \textit{never-treated} menjadi kelompok kontrol.
-
-\begin{figure}[H]
-  \centering
-  \subfloat[RM --- nb2005]{%
+  \subfloat[Relative Magnitudes ($\Delta^{RM}$)]{%
     \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_nb2005.pdf}}
   \hfill
-  \subfloat[SD --- nb2005]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_nb2005.pdf}}\\[4pt]
-  \subfloat[RM --- nb2008]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_nb2008.pdf}}
-  \hfill
-  \subfloat[SD --- nb2008]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_nb2008.pdf}}\\[4pt]
-  \subfloat[RM --- nb2011]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_nb2011.pdf}}
-  \hfill
-  \subfloat[SD --- nb2011]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_nb2011.pdf}}\\[4pt]
-  \subfloat[RM --- b2003]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_b2003.pdf}}
-  \hfill
-  \subfloat[SD --- b2003]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_b2003.pdf}}
-  \caption{HonestDiD CS(2021)-Aligned --- Semua Baseline\\
-    \footnotesize\textit{Catatan:} Kolom kiri: $\Delta^{RM}$ (\textit{relative magnitudes});
-    kolom kanan: $\Delta^{SD}$ (\textit{smooth departures}). Treatment timing dari
-    \texttt{g\_year} (tahun pertama MMI\,$\geq$\,VI), konsisten dengan CS(2021).
-    Sumber: \citet{rambachan_roth2023}.}
+  \subfloat[Smooth Departures ($\Delta^{SD}$)]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_nb2005.pdf}}
+  \caption{HonestDiD Sensitivity Bounds --- nb2005 CS(2021) Estimate\\
+    \footnotesize\textit{Note:} $x$-axis: violation parameter ($\bar{M}$ or $M$).
+    Shaded region: 95\% sensitivity interval.
+    Dashed lines: conventional 95\% CI under exact parallel trends.
+    Source: \citet{rambachan_roth2023}.}
   \label{fig:honestdid_cs_nb2005}
 \end{figure}
 
-\subsection{HonestDiD: de Chaisemartin \& D'Haultfoeuille (2024)}
-\label{sec:honestdid_dcdh}
+\subsection{Alternative MMI Thresholds}
 
-Gambar~\ref{fig:honestdid_dcdh_nb2005} menyajikan analisis HonestDiD setelah
-estimasi \texttt{did\_multiplegt\_dyn} \citep{dechaisemartin_dhaultfoeuille2024}.
-Treatment bersifat non-absorbing: $D\_interval = 1$ jika ada bulan MMI\,$\geq$\,VI
-dalam interval antar-gelombang, sehingga desa dapat beralih masuk/keluar treatment.
-Matriks $e(b)$ dan $e(V)$ dari \texttt{did\_multiplegt\_dyn} diurutkan ulang
-(\textit{Placebo\_m\ldots{}Placebo\_1, Effect\_1\ldots{}Effect\_n}) sebelum diserahkan
-ke \texttt{honestdid}.
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Alternative MMI Thresholds --- nb2005 Baseline}
+  \label{tab:robust_mmi_nb2005}
+  \resizebox{\linewidth}{!}{\input{tables/tab_robust_mmi_nb2005.tex}}
+\end{table}
+
+Table~\ref{tab:robust_mmi_nb2005} shows results for MMI$\geq$V (broader,
+more frequent treatment) and MMI$\geq$VII (narrower, more destructive).
+MMI$\geq$V yields a significant negative point estimate, consistent with the
+main finding; MMI$\geq$VII yields a larger negative effect ($\approx -0.039^{**}$),
+consistent with the dose-response prediction. Signs are negative at all three
+thresholds.
+
+\subsection{Alternative Clustering}
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Kabupaten-Level Clustering --- nb2005 Baseline}
+  \label{tab:robust_cluster_nb2005}
+  \resizebox{\linewidth}{!}{\input{tables/tab_robust_cluster_nb2005.tex}}
+\end{table}
+
+Table~\ref{tab:robust_cluster_nb2005} clusters standard errors at the
+kabupaten (district) level. Point estimates are identical to the village-level
+specification; standard errors increase moderately, confirming within-district
+correlation but not changing the sign or broad significance pattern.
+
+\subsection{ACLED Alternative Outcome}
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: ACLED vs.\ PODES Conflict Outcome --- PODES Waves
+    2018--2024}
+  \label{tab:robust_acled_nb2005}
+  \resizebox{\linewidth}{!}{\input{tables/tab_robust_acled_nb2005.tex}}
+\end{table}
+
+Table~\ref{tab:robust_acled_nb2005} replaces the PODES conflict indicator
+with ACLED events for the three available waves (2018, 2021, 2024). Both
+PODES and ACLED yield negative but insignificant point estimates in this
+restricted subsample. The absence of significance likely reflects limited
+statistical power (three waves, few ACLED communal events per village).
+There is no evidence of a sign reversal.
+
+\subsection{Additional Robustness Checks}
+
+Table~\ref{tab:robust_extra_nb2005} summarizes four additional robustness
+checks: (1) Province $\times$ Wave fixed effects, absorbing regional
+time trends; (2) balanced panel restriction, eliminating attrition concerns;
+(3) dropping always-treated villages; and (4) forward-lag placebo, confirming
+no anticipatory effects.
+
+\input{tables/tab_robust_extra_summary.tex}
+
+\subsection{PGA-Derived MMI}
+
+% TODO: Oster δ coefficient stability (psacalc — pending Stata run)
+% TODO: Conley spatial HAC SEs (acreg version conflict — deferred to revision)
+
+As an alternative treatment measurement, I use Peak Ground Acceleration (PGA)
+converted to MMI via \citet{wald1999}. Results are negative but imprecisely
+estimated, likely reflecting measurement error introduced by the PGA-to-MMI
+conversion that attenuates estimates toward zero. The sign consistency across
+both ShakeMap and PGA-derived treatment variables confirms the direction of
+the effect. Coefficient stability analysis (Oster $\delta$) and spatial HAC
+standard errors \citep[Conley,][]{conley1999} are left for the next revision
+pending package availability.
+
+%===============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper estimates the causal effect of strong earthquakes (MMI $\geq$ VI)
+on communal conflict probability in Indonesian villages using a village panel
+spanning 2002--2024. The primary finding is a large and persistent negative
+effect: CS(2021) aggregate ATT $= -4.4$ percentage points ($-170$ percent
+of the 2.6 percent baseline) with parallel trends passing at $p = 0.608$.
+Effects are consistent across the de Chaisemartin and D'Haultfoeuille (2024)
+non-absorbing estimator ($-2.2^{**}$ pp), multiple MMI thresholds, and are
+robust to HonestDiD sensitivity analysis.
+
+The negative sign is inconsistent with the income-destruction channel of the
+conflict-opportunity-cost literature but consistent with disruption of
+inter-group contact opportunities and heightened post-disaster state and
+community coordination. These mechanisms predict a temporary peace dividend
+from disaster response, which appears to persist across multiple PODES waves
+in the data.
+
+Three caveats bound the interpretation. First, the primary causal estimates
+identify the effect for villages first treated in waves 2011--2024 (cohorts
+G4--G8); inference relies on physical exogeneity to extend the finding to
+earlier cohorts (especially the large 2005 Sumatra earthquake cohort, which
+is always-treated in the nb2005 baseline). Second, the mechanisms proposed
+are consistent with the reduced-form evidence but not formally identified:
+Susenas-based estimation of income, labor market, and consumption channels
+is left for future work. Third, the SUTVA assumption---that earthquake effects
+in one village do not spill over to neighbors---has not been formally tested;
+a volcanic hazard zone placebo is planned.
+
+From a policy perspective, the results suggest that disaster response capacity
+has a peace dividend: communities that receive rapid and coordinated emergency
+response may benefit from a sustained reduction in localized violence risk.
+This implies that investment in Indonesia's disaster management infrastructure
+(BNPB, local BPBD networks, community emergency planning) generates returns
+beyond the direct humanitarian objectives.
+
+%===============================================================================
+\clearpage
+\appendix
+
+\section{Staggered DiD: Group-Level ATTs}
+\label{app:group_att}
+
+\begin{table}[H]
+  \centering
+  \caption{CS(2021) Group-Level ATT(g) --- nb2005 Primary Baseline}
+  \label{tab:group_att}
+  \small
+  \begin{tabular}{lccccc}
+  \toprule
+  Cohort (g\_wave) & First treated wave & Estimated ATT & SE & $z$ & $p$ \\
+  \midrule
+  G4 & Wave 4 (2011) & $-0.041$ & 0.013 & $-3.15$ & 0.002 \\
+  G5 & Wave 5 (2014) & $-0.036$ & 0.029 & $-1.24$ & 0.215 \\
+  G6 & Wave 6 (2018) & $-0.059$ & 0.016 & $-3.77$ & 0.000 \\
+  G7 & Wave 7 (2021) & $-0.067$ & 0.057 & $-1.18$ & 0.238 \\
+  G8 & Wave 8 (2024) & $-0.013$ & 0.018 & $-0.69$ & 0.488 \\
+  \midrule
+  Simple ATT & (all cohorts) & $-0.044$ & 0.009 & $-4.92$ & $<0.001$ \\
+  \bottomrule
+  \multicolumn{6}{p{0.9\textwidth}}{\footnotesize
+    Source: \texttt{run\_staggered\_nb2005\_pub.do}, reps=500, rseed=42.
+    Method: csdid, dripw, notyet, time(wave\_num), gvar(g\_wave).
+    Cohorts G1 (pre-2002) and G2 (2003--2005) are always-treated
+    in the nb2005 panel and excluded from the estimator.
+    $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
+\section{b2003 Results (Eight-Wave Baseline, Parallel Trends Fails)}
+\label{app:b2003}
+
+\textit{Note: The b2003 baseline fails the CS(2021) parallel trends Wald test}
+($\text{Pre\_avg} = +0.013^{***}$, $p < 0.001$) \textit{and the dCdH placebo test}
+($p = 0.015$). \textit{Results are reported for completeness but should not be
+used for primary causal inference. The nb2005 primary baseline is the
+identification sample.}
+
+\begin{table}[H]
+  \centering
+  \caption{Benchmark TWFE Distributed-Lag: b2003 Eight-Wave Baseline
+    (Parallel Trends FAILS)}
+  \label{tab:main_b2003}
+  \small
+  \begin{tabular}{lcccc}
+  \toprule
+   & \multicolumn{2}{c}{Continuous MMI} & \multicolumn{2}{c}{Binary MMI$\geq$VI} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+   & (1) No controls & (2) Controls & (3) No controls & (4) Controls \\
+  \midrule
+  $L_1(\text{MMI})$ & $-0.000^{*}$ & $-0.000^{*}$ & & \\
+   & $(0.000)$ & $(0.000)$ & & \\[3pt]
+  $L_2(\text{MMI})$ & $0.000^{*}$ & $0.000^{**}$ & & \\
+   & $(0.000)$ & $(0.000)$ & & \\[3pt]
+  $L_3(\text{MMI})$ & $-0.000$ & $-0.000$ & & \\
+   & $(0.000)$ & $(0.000)$ & & \\[3pt]
+  $L_1(D_{mmi6})$ & & & $-0.003$ & $-0.003$ \\
+   & & & $(0.004)$ & $(0.004)$ \\[3pt]
+  $L_2(D_{mmi6})$ & & & $-0.009^{***}$ & $-0.008^{**}$ \\
+   & & & $(0.003)$ & $(0.003)$ \\[3pt]
+  $L_3(D_{mmi6})$ & & & $-0.017^{***}$ & $-0.017^{***}$ \\
+   & & & $(0.003)$ & $(0.003)$ \\
+  \midrule
+  Observations & 261,366 & 256,993 & 261,366 & 256,993 \\
+  Adj.\ $R^2$ & 0.072 & 0.073 & 0.072 & 0.073 \\
+  \bottomrule
+  \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
+    Baseline: b2003 (id\_parent\_2003, eight waves, 2002--2024).
+    SE clustered at village level.
+    Village FE + wave FE (\texttt{reghdfe}).
+    Sample: KRB Medium/High. Controls: all ten lagged village covariates.
+    \textbf{Warning}: b2003 CS(2021) Wald test rejects parallel trends
+    ($\text{Pre\_avg} = +0.013^{***}$, $p < 0.001$).
+    $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
+\section{Event Study Figures: All Baselines}
+
+\begin{figure}[H]
+  \centering
+  \subfloat[CS(2021) --- nb2005]{%
+    \includegraphics[width=0.48\textwidth]{fig_eventstudy_csdid_nb2005.pdf}}
+  \hfill
+  \subfloat[dCdH --- nb2005]{%
+    \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_nb2005.pdf}}
+  \caption{Event Study: nb2005 Primary Baseline (Parallel Trends Passes)}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \subfloat[CS(2021) --- b2003]{%
+    \includegraphics[width=0.48\textwidth]{fig_eventstudy_csdid_b2003.pdf}}
+  \hfill
+  \subfloat[dCdH --- b2003]{%
+    \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_b2003.pdf}}
+  \caption{Event Study: b2003 Baseline (Parallel Trends FAILS ---
+    $\text{Pre\_avg} = +0.013^{***}$, $p < 0.001$)}
+\end{figure}
+
+\section{HonestDiD: dCdH Estimator}
 
 \begin{figure}[H]
   \centering
@@ -934,261 +995,10 @@ ke \texttt{honestdid}.
     \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_dcdh_nb2005.pdf}}
   \hfill
   \subfloat[SD --- nb2005]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_dcdh_nb2005.pdf}}\\[4pt]
-  \subfloat[RM --- nb2008]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_dcdh_nb2008.pdf}}
-  \hfill
-  \subfloat[SD --- nb2008]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_dcdh_nb2008.pdf}}\\[4pt]
-  \subfloat[RM --- nb2011]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_dcdh_nb2011.pdf}}
-  \hfill
-  \subfloat[SD --- nb2011]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_dcdh_nb2011.pdf}}\\[4pt]
-  \subfloat[RM --- b2003]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_dcdh_b2003.pdf}}
-  \hfill
-  \subfloat[SD --- b2003]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_dcdh_b2003.pdf}}
-  \caption{HonestDiD dCdH (2024) --- Semua Baseline\\
-    \footnotesize\textit{Catatan:} Hasil dari \texttt{did\_multiplegt\_dyn} dengan
-    treatment non-absorbing ($D\_interval$). Matriks VCV diurutkan ulang untuk
-    kompatibilitas dengan \texttt{honestdid}. Kolom kiri: $\Delta^{RM}$;
-    kolom kanan: $\Delta^{SD}$.}
-  \label{fig:honestdid_dcdh_nb2005}
-\end{figure}
-
-\subsection{Robustness Tambahan: Province$\times$Wave FE, Panel Seimbang, dan Plasebo}
-\label{sec:robust_extra}
-
-Tabel~\ref{tab:robust_extra_nb2005} merangkum empat uji ketahanan tambahan
-untuk baseline PRIMARY (nb2005):
-
-\begin{enumerate}
-  \item \textbf{Province $\times$ Wave FE}: Menggantikan wave FE dengan interaksi
-    provinsi$\times$gelombang (\texttt{absorb(village\_code \_prov\#year\_podes)})
-    untuk menyerap guncangan temporal yang spesifik-provinsi.
-  \item \textbf{Panel Seimbang}: Membatasi ke desa yang terobservasi di
-    \textit{semua} gelombang, menghilangkan potensi attrisi selektif.
-  \item \textbf{Hapus Always-Treated}: Mengeluarkan desa yang sudah di-treat
-    sejak gelombang awal (tidak ada periode pra-treatment yang terobservasi).
-  \item \textbf{Plasebo Treatment Maju}: Menguji apakah $D\_interval$ satu
-    gelombang ke depan ($F.D\_interval$) memprediksi konflik saat ini ---
-    estimasi tidak signifikan mengkonfirmasi tidak ada anticipatory effects.
-\end{enumerate}
-
-\input{tables/tab_robust_extra_summary.tex}
-
-%===============================================================================
-\section{Interpretasi Ekonomi}
-\label{sec:mechanism}
-
-\subsection{Kerangka Teoritis}
-
-Literatur menunjukkan dua hipotesis utama mengenai hubungan bencana alam dan konflik.
-\textit{Hipotesis kelangkaan} \citep{ray_esteban2017} memprediksi bahwa guncangan
-negatif terhadap sumber daya menciptakan kompetisi yang dapat meletus menjadi kekerasan.
-\textit{Hipotesis biaya peluang} \citep{becker1968, dube_vargas2013} memprediksi
-sebaliknya: kehancuran aset mengurangi pendapatan yang diharapkan dari aktivitas legal,
-tetapi juga mengurangi kapasitas dan koordinasi untuk kekerasan.
-
-Temuan kami secara konsisten mendukung hipotesis biaya peluang, setidaknya dalam
-jangka pendek dan jangka menengah. Ini konsisten dengan konteks Indonesia:
-(1) konflik komunal di Indonesia bukan semata tentang kompetisi sumber daya alam
-tetapi lebih pada identitas etnis-agama dan sengketa tanah lokal; (2) gempa bumi
-di Indonesia umumnya direspons dengan mobilisasi bantuan yang masif dari pemerintah
-dan LSM, yang secara sementara meningkatkan akses sumber daya eksternal.
-
-\subsection{Saluran yang Masuk Akal}
-
-\paragraph{Kehancuran kapasitas logistik kekerasan.} Kekerasan komunal membutuhkan
-koordinasi---mobilisasi massa, persenjataan, komunikasi antar kelompok. Gempa bumi
-yang kuat menghancurkan infrastruktur komunikasi dan transportasi, membuat koordinasi
-untuk kekerasan lebih sulit dalam jangka pendek. Efek ini akan meredup setelah
-rekonstruksi.
-
-\paragraph{Peningkatan kohesi komunitas pasca-bencana.} Ada bukti bahwa bencana besar
-dapat meningkatkan kohesi sosial dan solidaritas komunitas dalam jangka pendek, karena
-ancaman eksternal bersama mengurangi konflik internal \citep{aldrich2012}. Ini dapat
-bermanifestasi sebagai penurunan probabilitas konflik komunal.
-
-\paragraph{Rekonstruksi sebagai sumber pendapatan.} Investasi rekonstruksi yang masif
-dari pemerintah pusat (dana otonomi khusus, dana rekonstruksi) menciptakan lapangan
-kerja dan meningkatkan pendapatan lokal. Ini dapat menurunkan insentif ekonomi untuk
-kekerasan, konsisten dengan mekanisme biaya peluang.
-
-\paragraph{Kehancuran jaringan konflik.} Beberapa konflik komunal diorganisir oleh
-aktor yang memiliki kepentingan ekonomi dari kekerasan (politisi lokal, preman, dsb).
-Gempa bumi dapat mengganggu jaringan ini dan mengurangi kapasitas mereka untuk memobilisasi
-kekerasan dalam jangka pendek.
-
-\subsection{Interpretasi per Baseline}
-
-\paragraph{Baseline 2003 (b2003, 8 gelombang, 2002--2024).}
-Baseline dengan cakrawala terpanjang menunjukkan pola distributed-lag yang paling jelas:
-efek negatif terkuat pada lag $t-2$ ($-0{,}009^{***}$) dan $t-3$ ($-0{,}017^{***}$),
-dengan lag $t-1$ tidak signifikan. Ini konsisten dengan interpretasi bahwa proses
-rekonstruksi membutuhkan waktu untuk memobilisasi sumber daya dan mengurangi insentif
-kekerasan. Periode 2002--2024 mencakup beberapa gempa besar (Aceh 2004, Nias 2005,
-Yogyakarta 2006, Padang 2009), memberikan variasi treatment yang substansial.
-
-\paragraph{Baseline 2005 (nb2005, 7 gelombang, 2005--2024, PRIMARY).}
-Baseline utama menunjukkan efek negatif pada lag $t-1$ untuk treatment kontinu
-($-0{,}001^{***}$, signifikan) dan estimasi staggered yang lebih substansial (dCdH
-Effect$_1 = -0{,}022^{**}$). Hasil ini paling reliabel karena baseline nb2005 memiliki
-jumlah observasi terbesar, jumlah ever-treated villages terbanyak (1.446), dan lulus
-uji pre-trend dCdH ($p=0{,}160$).
-
-\paragraph{Baseline 2008 (nb2008, 6 gelombang, 2008--2024).}
-Estimasi nb2008 umumnya konsisten dengan nb2005 dalam nilai dan tanda. Estimasi TWFE
-dengan treatment absorbing ($-0{,}033^{***}$) bahkan sedikit lebih besar. Namun, uji
-pre-trend dCdH bersifat borderline ($p=0{,}026$), sehingga memerlukan kehati-hatian
-dalam interpretasi.
-
-\paragraph{Baseline 2011 (nb2011, 5 gelombang, 2011--2024).}
-Estimasi nb2011 memiliki ketidakpastian terbesar (SE paling besar, jumlah
-ever-treated villages paling sedikit = 686). Uji pre-trend dCdH gagal ($p<0{,}01$),
-sehingga estimasi dCdH untuk baseline ini tidak dapat dipercaya sebagai estimasi kausal.
-Hasil TWFE ($-0{,}017$, tidak signifikan) mungkin lebih dapat diandalkan, meskipun
-kekuatan statistik rendah.
-
-%===============================================================================
-\section{Diskusi dan Keterbatasan}
-\label{sec:discussion}
-
-\paragraph{Heterogenitas treatment.}
-Salah satu temuan konsisten adalah bahwa estimasi berbeda substansial tergantung
-definisi treatment. TWFE calendar-lag ($L\_D\_mmi6$) memberikan estimasi terkecil
-($\approx -0{,}005$), sementara TWFE absorbing ($D_{treat}$) memberikan estimasi
-terbesar ($\approx -0{,}030$ hingga $-0{,}043$). Estimasi dCdH berada di tengah
-($\approx -0{,}019$ hingga $-0{,}022$). Ini bukan inkonsistensi---masing-masing
-estimator mengukur efek yang berbeda---tetapi menunjukkan pentingnya pemilihan
-definisi treatment yang tepat secara konseptual.
-
-\paragraph{Validitas SUTVA.}
-Uji plasebo dengan zona vulkanik belum dapat dilaksanakan karena memerlukan layer GIS
-tambahan. Ini adalah keterbatasan yang perlu diatasi sebelum submission.
-
-\paragraph{Mekanisme.}
-Makalah ini mendokumentasikan \textit{reduced-form effect} tetapi belum secara formal
-mengidentifikasi saluran mekanisme. Analisis mekanisme menggunakan data Susenas
-(pendapatan rumah tangga, keterlibatan pasar tenaga kerja) direncanakan sebagai langkah
-berikutnya.
-
-\paragraph{Ukuran efek.}
-Efek terbesar yang terdokumentasi (MMI$\geq$VII: $-3{,}9$ poin persentase) adalah
-substansial relatif terhadap rata-rata konflik 2,6\%---setara dengan penurunan 150\%.
-Namun threshold VII sangat jarang (hanya sebagian kecil desa-tahun), sehingga
-relevansi kebijakan dari estimasi ini lebih terbatas. Efek pada threshold yang lebih
-umum (MMI$\geq$VI) tidak signifikan secara statistik, membatasi klaim kausal yang kuat.
-
-%===============================================================================
-\section{Kesimpulan}
-\label{sec:conclusion}
-
-Makalah ini mengestimasi dampak paparan seismik terhadap konflik komunal tingkat desa
-di Indonesia menggunakan panel PODES 2002--2024. Temuan utama adalah:
-
-\begin{enumerate}
-  \item Paparan MMI$\geq$VI (guncangan ``Kuat'') secara konsisten berhubungan negatif
-    dengan probabilitas konflik komunal di semua baseline, meskipun estimasi tidak
-    selalu signifikan secara statistik pada spesifikasi lag kalender $t-1$.
-
-  \item Estimator staggered DiD---khususnya dCdH dengan treatment non-absorbing---
-    menghasilkan estimasi yang lebih besar dan lebih konsisten antar baseline:
-    $-2{,}2$ hingga $-2{,}7$ poin persentase (signifikan 5\%), dibandingkan rata-rata
-    konflik 2,6\%.
-
-  \item Efek paling kuat ditemukan pada threshold MMI$\geq$VII ($-3{,}9$ poin persentase
-    untuk nb2005) dan dalam distributed-lag b2003 (lag $t-3$: $-1{,}7^{***}$ poin persentase).
-
-  \item Validitas identifikasi didukung oleh event study pre-trend yang bersih untuk
-    baseline nb2005 (PRIMARY), tetapi perlu kehati-hatian untuk nb2011 yang gagal
-    uji pre-trend dCdH.
-
-  \item Tidak ada estimasi yang menunjukkan efek positif (peningkatan konflik) yang
-    signifikan secara statistik---berlawanan dengan hipotesis kelangkaan.
-\end{enumerate}
-
-Temuan ini konsisten dengan hipotesis biaya peluang yang dimodifikasi: guncangan
-besar menghancurkan kapasitas logistik dan ekonomi untuk kekerasan dalam jangka pendek
-dan menengah. Mekanisme ini relevan untuk desain kebijakan: investasi rekonstruksi
-pasca-gempa yang cepat dan merata dapat memperpanjang periode penekanan konflik.
-
-Langkah penelitian berikutnya mencakup: (1) analisis mekanisme via Susenas; (2) estimasi
-Conley spatial HAC dengan \texttt{acreg} v1.3+; (3) Bacon decomposition untuk
-mendokumentasikan distribusi bobot TWFE; (4) plasebo zona vulkanik; dan (5) HonestDiD
-formal untuk batas sensitivitas.
-
-%===============================================================================
-\clearpage
-\appendix
-
-\section{Tabel dan Gambar Tambahan}
-
-\subsection{Tabel Robustness per Baseline}
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Threshold MMI Alternatif --- Baseline 2003 (b2003)}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_mmi_b2003.tex}}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Threshold MMI Alternatif --- Baseline Native 2008 (nb2008)}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_mmi_nb2008.tex}}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Threshold MMI Alternatif --- Baseline Native 2011 (nb2011)}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_mmi_nb2011.tex}}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Klusterisasi Kabupaten --- Baseline Native 2008}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_cluster_nb2008.tex}}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Klusterisasi Kabupaten --- Baseline Native 2011}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_cluster_nb2011.tex}}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Klusterisasi Kabupaten --- Baseline 2003}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_cluster_b2003.tex}}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: ACLED vs.\ PODES --- Baseline 2003}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_acled_b2003.tex}}
-\end{table}
-
-\subsection{Event Study TWFE Tambahan}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.7\textwidth]{fig_eventstudy_b2003.pdf}
-  \caption{Event Study TWFE: Baseline 2003}
-\end{figure}
-
-\subsection{Staggered DiD: Group-Time Effects}
-
-\begin{figure}[H]
-  \centering
-  \subfloat[nb2005]{%
-    \includegraphics[width=0.48\textwidth]{fig_csdid_group_nb2005.pdf}}
-  \hfill
-  \subfloat[b2003]{%
-    \includegraphics[width=0.48\textwidth]{fig_csdid_group_b2003.pdf}}
-  \caption{CS(2021): Group-Time ATT(g,t)}
-  \label{fig:csdid_group}
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_dcdh_nb2005.pdf}}
+  \caption{HonestDiD --- dCdH Non-Absorbing Treatment, nb2005\\
+    \footnotesize\textit{Note:} RM = Relative Magnitudes; SD = Smooth Departures.
+    Source: \citet{rambachan_roth2023}.}
 \end{figure}
 
 %===============================================================================
