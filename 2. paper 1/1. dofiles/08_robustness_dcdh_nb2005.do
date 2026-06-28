@@ -114,27 +114,30 @@ else di as text "  C2 same_switchers failed (rc=" _rc ")"
 di as text ""
 di as text "C3. dCdH nb2005 — D_mmi6 (contemporaneous, per dCdH convention):"
 di as text "    Note: D_mmi6 and conflict_any share 12-month window — simultaneity caveat"
-di as text "    D_mmi6 distribution:"
-tab D_mmi6, missing
-capture did_multiplegt_dyn conflict_any village_code wave_num D_mmi6, ///
-    effects(3) placebo(2)                                               ///
-    controls($ctrl_base)                                                ///
-    cluster(village_code)                                               ///
-    graph_off
-if !_rc {
-    mat dcdh_b3 = e(b)
-    mat dcdh_V3 = e(V)
-    di as text "  Effect_1 = " %8.4f dcdh_b3[1,1] "  SE = " %8.4f sqrt(dcdh_V3[1,1])
-    di as text "  Effect_2 = " %8.4f dcdh_b3[1,2] "  SE = " %8.4f sqrt(dcdh_V3[2,2])
-    di as text "  Effect_3 = " %8.4f dcdh_b3[1,3] "  SE = " %8.4f sqrt(dcdh_V3[3,3])
-    di as text "  Placebo_1 = " %8.4f dcdh_b3[1,4] "  SE = " %8.4f sqrt(dcdh_V3[4,4])
-    di as text "  Placebo_2 = " %8.4f dcdh_b3[1,5] "  SE = " %8.4f sqrt(dcdh_V3[5,5])
-    capture di as text "  N switchers (Effect_1) = " e(N_switchers_effect_1)
-    capture di as text "  Placebo p-value = " %6.4f e(p_jointplacebo)
-    capture di as text "  Effects p-value = " %6.4f e(p_jointeffects)
-    ereturn list
+capture confirm variable D_mmi6
+if _rc {
+    di as text "C3 SKIPPED: D_mmi6 not in dataset (only L1/L2/L3 lags stored by design)."
+    di as text "  → L1_D_mmi6 IS the correct treatment: earthquake 1 calendar yr before survey"
+    di as text "  → L1_D_mmi6 pre-dates conflict_any measurement window (no simultaneity)"
 }
-else di as text "  C3 D_mmi6 failed (rc=" _rc ")"
+else {
+    di as text "C3. dCdH nb2005 — D_mmi6 (contemporaneous):"
+    tab D_mmi6, missing
+    capture did_multiplegt_dyn conflict_any village_code wave_num D_mmi6, ///
+        effects(3) placebo(2)                                               ///
+        controls($ctrl_base)                                                ///
+        cluster(village_code)                                               ///
+        graph_off
+    if !_rc {
+        mat dcdh_b3 = e(b)
+        mat dcdh_V3 = e(V)
+        di as text "  Effect_1 = " %8.4f dcdh_b3[1,1] "  SE = " %8.4f sqrt(dcdh_V3[1,1])
+        di as text "  Placebo_1 = " %8.4f dcdh_b3[1,4] "  SE = " %8.4f sqrt(dcdh_V3[4,4])
+        capture di as text "  Placebo p-value = " %6.4f e(p_jointplacebo)
+        ereturn list
+    }
+    else di as text "  C3 D_mmi6 failed (rc=" _rc ")"
+}
 
 di as text ""
 di as text "========================================================"
