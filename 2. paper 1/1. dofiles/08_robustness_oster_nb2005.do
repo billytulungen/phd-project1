@@ -26,8 +26,7 @@ keep if in_sample == 1
 di "N in_sample: " _N
 
 * ── Controls (matches main Table 3) ──────────────────────────────────────────
-global ctrl "L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_police ///
-             L_n_puskesmas L_n_schl_prm L_mblphn L_dist_district_cap"
+global ctrl "L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_police L_n_puskesmas L_n_schl_prm L_mblphn L_dist_district_cap"
 
 * ── Step 1: Restricted model (treatment + FE, no controls) ───────────────────
 di ""
