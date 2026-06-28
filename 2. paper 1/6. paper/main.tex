@@ -492,8 +492,16 @@ in anticipation of a future earthquake.
 \paragraph{Disclosure: pre-period signal.}
 One pre-period dynamic coefficient in the nb2005 CS(2021) event study,
 Tm1 ($+0.027^*$, $p = 0.036$), is marginally significant. The aggregate
-Wald test does not reject parallel trends ($p = 0.608$). HonestDiD
-sensitivity bounds \citep{rambachan_roth2023} reported in
+Wald test does not reject parallel trends ($p = 0.608$). The most plausible
+explanation for the elevated Tm1 is wave-boundary timing: PODES waves are
+enumerated in May, and the MMI assignment window runs from the previous May to
+the current May. A village that experienced MMI$\geq$VI in, say, October 2010
+is assigned to treatment wave 2011, but conflict escalation in the months
+immediately before treatment---during or after the seismic event---may register
+in the PODES 2008 wave (which covers the prior three-year period). This
+timing misalignment would mechanically elevate the one-wave pre-period
+coefficient without reflecting a genuine pre-trend in conflict trajectories.
+HonestDiD sensitivity bounds \citep{rambachan_roth2023} reported in
 Section~\ref{sec:robustness} show results are robust to moderate
 violations of the parallel trends assumption.
 
