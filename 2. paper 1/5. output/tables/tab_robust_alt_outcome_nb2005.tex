@@ -1,0 +1,22 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{3}{c}}
+\toprule
+            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+            &\multicolumn{1}{c}{Baseline}&\multicolumn{1}{c}{Warga only}&\multicolumn{1}{c}{2005--2024}\\
+\midrule
+MMI $\geq$ VI (lag 1)&     -0.0050         &     -0.0005         &     -0.0053         \\
+            &    (0.0049)         &    (0.0041)         &    (0.0049)         \\
+\midrule
+Observations&     214,965         &     214,965         &     214,965         \\
+Adj. R$^2$  &       0.088         &       0.078         &       0.088         \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Notes: Standard errors clustered at village level in parentheses.}\\
+\multicolumn{4}{l}{\footnotesize Village and year fixed effects in all specifications.}\\
+\multicolumn{4}{l}{\footnotesize Col. (1)--(2): full control set including lagged mobile coverage;}\\
+\multicolumn{4}{l}{\footnotesize   waves 2002 and 2005 dropped due to missing lagged mobile data.}\\
+\multicolumn{4}{l}{\footnotesize Col. (3): 2005--2024 subsample, mobile coverage excluded from controls}\\
+\multicolumn{4}{l}{\footnotesize   to retain 2005-wave observations.}\\
+\multicolumn{4}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}
