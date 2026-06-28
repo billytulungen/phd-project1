@@ -85,11 +85,12 @@
     Callaway and Sant\`{a}nna's (2021) staggered difference-in-differences
     with not-yet-treated controls and a wave-ordinal time variable. The aggregate
     average treatment effect is $-4.4$ percentage points (SE $= 0.009$,
-    $z = -4.92$, $p < 0.001$) on a baseline conflict rate of 2.6 percent---a
-    reduction of approximately 170 percent. The parallel trends assumption passes
-    the aggregate Wald test ($p = 0.608$). This finding is inconsistent with the
-    income-destruction channel but consistent with disruption of inter-group
-    contact opportunities and heightened post-disaster coordination. A de
+    $z = -4.92$, $p < 0.001$) on a baseline conflict rate of 2.6 percent---
+    equivalent to 170 percent of the baseline mean. The parallel trends
+    assumption passes the aggregate Wald test ($p = 0.608$). This finding is
+    inconsistent with the income-destruction channel but consistent with
+    disruption of inter-group contact opportunities and heightened post-disaster
+    coordination; these channels are not formally identified in this paper. A de
     Chaisemartin and D'Haultfoeuille (2024) estimator using non-absorbing episodic
     treatment confirms the sign and direction ($-2.2$ pp, $p < 0.05$). Results
     are robust to alternative MMI thresholds, clustering levels, and HonestDiD
@@ -121,7 +122,8 @@ panel available for the country.
 
 The main finding is that strong earthquakes (MMI $\geq$ VI) reduce communal
 conflict probability by 4.4 percentage points relative to a baseline of
-2.6 percent---a 170 percent reduction---with effects that persist across five
+2.6 percent---equivalent to 170 percent of the baseline mean---with effects
+that persist across five
 post-treatment PODES waves (2011--2024). These results come from applying
 Callaway and Sant\`{a}nna's \citeyearpar{callaway_santanna2021} staggered
 difference-in-differences estimator to villages in Indonesia's Medium and High
@@ -131,11 +133,14 @@ trends assumption passes the aggregate Wald test at a $p$-value of 0.608.
 This finding is inconsistent with the leading prediction from the
 income-destruction channel of the conflict-opportunity-cost literature
 \citep{becker1968, dube_vargas2013}: if earthquakes reduce income and employment,
-they should lower the opportunity cost of violence and raise conflict. Instead,
-the evidence points toward a contact disruption mechanism---physical damage
-reduces opportunities for inter-group interaction that can escalate to violence---
-and toward a post-disaster coordination mechanism, whereby emergency response
-mobilizes community monitoring and state presence that suppresses conflict.
+they should lower the opportunity cost of violence and raise conflict. The
+negative sign points in the opposite direction. It is consistent with a contact
+disruption mechanism---physical damage reduces inter-group interaction
+opportunities---and with a post-disaster coordination mechanism, whereby
+emergency response mobilizes community monitoring and state presence that raises
+the cost of organizing violence. Neither channel is formally identified here;
+the sign of the net effect rules out income destruction dominating, but does
+not discipline the relative magnitudes of the alternatives.
 
 Why is identification hard? The fundamental challenge is that earthquake
 exposure is correlated with geography: seismically active zones in Indonesia
@@ -163,11 +168,13 @@ estimates, and traces the discrepancy to always-treated cohort contamination
 via Goodman-Bacon decomposition \citep{goodman_bacon2021}. It contributes
 to the debate between the opportunity-cost (\citealt{becker1968};
 \citealt{dube_vargas2013}) and the scarcity hypothesis \citep{ray_esteban2017}
-by showing that, in the Indonesian village context, the contact disruption
-and coordination channels outweigh income destruction. And it suggests a
-``peace dividend'' from disaster response: the conflict reduction is largest
-where reconstruction activity is most intensive, and it persists across
-multiple PODES waves.
+by documenting that the sign of the estimated effect is inconsistent with
+income destruction dominating---which is itself a finding, even though the
+contact disruption and coordination channels are not formally identified.
+And it suggests a peace dividend from disaster response: the
+conflict-suppressing effect persists across multiple PODES waves well beyond
+the immediate emergency phase, which the income-destruction channel alone
+cannot explain.
 
 Section~\ref{sec:theory} develops a conceptual framework.
 Section~\ref{sec:data} describes the data. Section~\ref{sec:identification}
@@ -801,19 +808,23 @@ no anticipatory effects.
 
 \input{tables/tab_robust_extra_summary.tex}
 
-\subsection{PGA-Derived MMI}
-
-% TODO: Oster δ coefficient stability (psacalc — pending Stata run)
-% TODO: Conley spatial HAC SEs (acreg version conflict — deferred to revision)
+\subsection{PGA-Derived MMI and Additional Checks}
 
 As an alternative treatment measurement, I use Peak Ground Acceleration (PGA)
 converted to MMI via \citet{wald1999}. Results are negative but imprecisely
 estimated, likely reflecting measurement error introduced by the PGA-to-MMI
 conversion that attenuates estimates toward zero. The sign consistency across
 both ShakeMap and PGA-derived treatment variables confirms the direction of
-the effect. Coefficient stability analysis (Oster $\delta$) and spatial HAC
-standard errors \citep[Conley,][]{conley1999} are left for the next revision
-pending package availability.
+the effect.
+
+Two additional robustness checks are planned for the next revision. Coefficient
+stability analysis \citep[Oster,][]{oster2019} will assess whether the
+treatment estimate is driven by selection on unobservables, using the
+ratio of coefficients across specifications as an implied bound on $\delta$.
+Spatial HAC standard errors \citep{conley1999}, estimated using \texttt{acreg}
+on the village-level conflict panel, will address spatial dependence across
+villages within the same fault zone. Both are pending final verification of
+the Stata implementation and will be reported in the revision.
 
 %===============================================================================
 \section{Conclusion}
