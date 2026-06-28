@@ -89,10 +89,11 @@ esttab col1 col2 col3 ///
     nonotes addnotes( ///
         "Notes: Standard errors clustered at village level in parentheses." ///
         "Village and year fixed effects in all specifications." ///
-        "Col. (1)--(2): full control set including lagged mobile coverage;" ///
-        "  waves 2002 and 2005 dropped due to missing lagged mobile data." ///
-        "Col. (3): 2005--2024 subsample, mobile coverage excluded from controls" ///
-        "  to retain 2005-wave observations." ///
+        "The nb2005 baseline dataset excludes field-year 2002 (PODES 2003 wave)." ///
+        "Col. (1)--(2): full control set; waves 2002 and 2005 excluded due to" ///
+        "  missing lagged controls (mobile coverage and some infrastructure vars)." ///
+        "Col. (3): mobile coverage removed from controls; confirms sample composition" ///
+        "  unchanged --- the 2005 wave is also excluded due to other missing lags." ///
         "* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
 
 di "Table saved: 5. output/tables/tab_robust_alt_outcome_nb2005.tex"
