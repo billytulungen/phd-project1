@@ -66,18 +66,18 @@ di "Outcome residuals: " _N " obs"
 reghdfe L1_D_mmi6 $ctrl, absorb(village_code year_podes) residuals(e_x)
 di "Treatment residuals: " _N " obs"
 
-* ── Step 3: acreg with spatial window ────────────────────────────────────────
+* ── Step 3: acreg with spatial window (correct syntax: latitude/longitude/spatial) ──
 di ""
-di "--- CONLEY HAC: acreg 100km cutoff ---"
-capture noisily acreg e_y e_x, lat(lat) lon(lon) dist(100)
-di "acreg rc = " _rc
+di "--- CONLEY HAC: acreg 100km cutoff (FWL residuals) ---"
+capture noisily acreg e_y e_x, spatial latitude(lat) longitude(lon) dist(100)
+di "acreg FWL rc = " _rc
 
 if _rc == 0 {
     scalar beta_conley = _b[e_x]
     scalar se_conley   = _se[e_x]
     di ""
     di _dup(60) "-"
-    di "CONLEY (1999) RESULTS:"
+    di "CONLEY (1999) RESULTS (FWL approach):"
     di "  beta (Conley 100km)     = " beta_conley
     di "  SE (Conley 100km)       = " se_conley
     di "  beta (village-clustered)= " beta_ref
@@ -86,14 +86,24 @@ if _rc == 0 {
     di _dup(60) "-"
 }
 else {
-    di "acreg failed -- trying pfe1/pfe2 syntax"
+    di "FWL approach failed (rc=" _rc ") -- trying pfe1/pfe2 syntax"
     capture noisily acreg conflict_any L1_D_mmi6 $ctrl, ///
-        lat(lat) lon(lon) dist(100) pfe1(village_code) pfe2(year_podes)
+        spatial latitude(lat) longitude(lon) dist(100) ///
+        pfe1(village_code) pfe2(year_podes)
     di "acreg pfe rc = " _rc
     if _rc == 0 {
         scalar beta_conley = _b[L1_D_mmi6]
         scalar se_conley   = _se[L1_D_mmi6]
-        di "CONLEY pfe2 beta = " beta_conley "  SE = " se_conley
+        di _dup(60) "-"
+        di "CONLEY (1999) RESULTS (pfe approach):"
+        di "  beta (Conley 100km)     = " beta_conley
+        di "  SE (Conley 100km)       = " se_conley
+        di "  beta (village-clustered)= " beta_ref
+        di "  SE (village-clustered)  = " se_ref
+        di _dup(60) "-"
+    }
+    else {
+        di "Both acreg approaches failed. Check acreg installation."
     }
 }
 
