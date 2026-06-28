@@ -22,26 +22,25 @@ use "4. cleandata/podes_mmi_native_b2005.dta", clear
 keep if in_sample == 1
 di "N in_sample: " _N
 
-* ── Derive kabupaten and province IDs ─────────────────────────────────────────
-* BPS village_code format: PPKKKCCCDDD (11 digits) or compressed numeric
-* Kabupaten = first 4 meaningful digits; province = first 2
-* Check the actual number of digits
-di "Sample village_code values:"
-list village_code in 1/3, clean noobs
-di "Max village_code: " r(max) " (digits)"
-summarize village_code, detail
+* ── Derive kabupaten and province IDs from id_parent_2003 (BPS 10-digit string)
+* BPS format: PPKKCCCVVV (2-digit province, 2-digit kab, 3-digit kecamatan, 3-digit desa)
+* id_parent_2003 is str10: e.g. "1101010001"
+* province = substr(id_parent_2003, 1, 2)
+* kabupaten = substr(id_parent_2003, 1, 4)
+di "Sample id_parent_2003 values:"
+list id_parent_2003 in 1/3, clean noobs
 
-* village_code is stored as long; extract kabupaten and province components
-* BPS standard: 11-digit code PPKKKCCCVVV (province 2d, regency 2d, district 3d, village 3d)
-* if village_code is 11-digit: kab = floor(village_code / 1e7), prov = floor(village_code / 1e9)
-* Verify with known values
-gen long kab_code  = floor(village_code / 1000000)   // 4-digit: PP KK
-gen long prov_code = floor(village_code / 100000000)  // 2-digit: PP
+gen str2 prov_code_str = substr(id_parent_2003, 1, 2)
+gen str4 kab_code_str  = substr(id_parent_2003, 1, 4)
+destring prov_code_str, gen(prov_code) force
+destring kab_code_str,  gen(kab_code) force
 
-di "Unique kabupaten: "
-distinct kab_code
-di "Unique provinces: "
-distinct prov_code
+di "Unique kabupaten codes: "
+levelsof kab_code, clean
+quietly tabulate kab_code
+di "N unique kabupaten: " r(r)
+quietly tabulate prov_code
+di "N unique provinces: " r(r)
 
 * ── Step 1: Baseline — village-level clustering ───────────────────────────────
 di ""
