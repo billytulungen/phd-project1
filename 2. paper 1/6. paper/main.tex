@@ -610,7 +610,13 @@ than the cumulative ever-treatment effect. The sign is the same and the
 direction is confirmed.
 
 Table~\ref{tab:estimator_comparison} presents all estimators side-by-side
-for all four baselines.
+for all four baselines. The table shows that the TWFE and dCdH point estimates
+are negative and significant across all baselines, but the dCdH placebo tests
+tell a clear story about baseline validity: nb2005 passes ($p = 0.160$); nb2008
+is borderline ($p = 0.026$); nb2011 fails ($p < 0.01$); and b2003 is borderline
+($p = 0.015$). The primary analysis uses nb2005 as the only baseline with a
+clean pre-trend test. The other baselines are shown to demonstrate the sensitivity
+of results to boundary choice, not as parallel causal claims.
 
 \begin{landscape}
   \input{tables/tab_estimator_comparison.tex}

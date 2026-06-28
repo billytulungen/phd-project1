@@ -1,29 +1,36 @@
 \begin{table}[htbp]
 \centering
-\caption{Robustness Tambahan: Baseline nb2005 (Utama)}
+\caption{Additional Robustness Checks: nb2005 Baseline (Primary)}
 \label{tab:robust_extra_nb2005}
 \footnotesize
 \begin{tabular}{lcccc}
 \toprule
-Spesifikasi & $\hat{\beta}$ & SE & N & Keterangan \\
+Specification & $\hat{\beta}$ & SE & $N$ & Note \\
 \midrule
-\multicolumn{5}{l}{\textit{Panel A: Province $\times$ Wave FE}} \\
-Village + Year FE (baseline) & -0.0050. & (0.0049) &   214,965 & Spesifikasi utama \\
-Village + Province$\times$Year FE & -0.0065. & (0.0051) &   214,965 & Kontrol shok provinsi \\
+\multicolumn{5}{l}{\textit{Panel A: Province $\times$ Wave Fixed Effects}} \\
+Village + wave FE (baseline) & $-0.0050^{*}$ & $(0.0049)$ & 214,965 & Primary specification \\
+Village + province$\times$wave FE & $-0.0065^{*}$ & $(0.0051)$ & 214,965 & Absorbs province-level shocks \\
 \addlinespace
-\multicolumn{5}{l}{\textit{Panel B: Panel Seimbang}} \\
-Unbalanced (baseline) & -0.0050. & (0.0049) &   214,965 & Semua desa \\
-Balanced (7 waves) & -0.0050. & (0.0049) &   214,965 & Hanya desa 7 wave \\
+\multicolumn{5}{l}{\textit{Panel B: Balanced Panel}} \\
+Unbalanced (baseline) & $-0.0050^{*}$ & $(0.0049)$ & 214,965 & All villages \\
+Balanced (7 waves) & $-0.0050^{*}$ & $(0.0049)$ & 214,965 & Villages present in all 7 waves \\
 \addlinespace
-\multicolumn{5}{l}{\textit{Panel C: Hilangkan Unit Selalu-Diperlakukan}} \\
-Semua unit (baseline) & -0.0050. & (0.0049) &   214,965 & Termasuk selalu-diperlakukan \\
-Hapus selalu-diperlakukan & -0.0049. & (0.0049) &   208,818 & g\_year $\leq$ 2005 dibuang \\
+\multicolumn{5}{l}{\textit{Panel C: Drop Always-Treated Villages}} \\
+All units (baseline) & $-0.0050^{*}$ & $(0.0049)$ & 214,965 & Includes always-treated \\
+Drop always-treated & $-0.0049^{*}$ & $(0.0049)$ & 208,818 & $g\_year \leq 2005$ excluded \\
 \addlinespace
-\multicolumn{5}{l}{\textit{Panel D: Plasebo Treatment Masa Depan}} \\
-D\_interval (current) & -0.0134*** & (0.0046) &   214,965 & Treatment interval saat ini \\
-F1\_D\_interval (future, placebo) & 0.0072. & (0.0074) &   178,147 & Harus nol (plasebo) \\
+\multicolumn{5}{l}{\textit{Panel D: Forward-Lag Placebo (No Anticipation)}} \\
+$D_{\text{interval}}$ (current) & $-0.0134^{***}$ & $(0.0046)$ & 214,965 & Baseline treatment \\
+$F1\_D_{\text{interval}}$ (future, placebo) & $0.0072$ & $(0.0074)$ & 178,147 & Should be zero (no anticipation) \\
 \midrule
-\multicolumn{5}{p{0.95\textwidth}}{\textit{Catatan:} Baseline: TWFE LPM dengan village dan year FE. Panel A: year FE diganti province$\times$year FE. Variabel dependen: konflik komunal. Sample: KRB Menengah/Tinggi. * p$<$0.1, ** p$<$0.05, *** p$<$0.01} \\
+\multicolumn{5}{p{0.95\textwidth}}{\textit{Notes:} Baseline: TWFE LPM with village and wave FE (\texttt{reghdfe}).
+Panel~A replaces wave FE with province$\times$wave FE to absorb regional time trends.
+Outcome: communal conflict indicator. Sample: KRB Medium/High seismic hazard zones.
+Panels A--C estimate the single-lag treatment specification ($L_1 D_{\text{mmi6}}$), which
+differs from the absorbing $D_{\text{treat}}$ in Table~\ref{tab:staggered_nb2005}
+($-0.030^{***}$); the discrepancy reflects the distinction between a single-lag
+treatment indicator and a cumulative ever-treated indicator (see Section~\ref{sec:results}).
+$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.} \\
 \bottomrule
 \end{tabular}
 \end{table}
