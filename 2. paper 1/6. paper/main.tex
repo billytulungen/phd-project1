@@ -152,84 +152,69 @@ The physical determinants of earthquake location and intensity---fault geometry,
 magnitude, depth, and local geology---are uncorrelated with social and political
 conditions at the village level.
 
-This paper makes four contributions. \textit{First}, it provides the first
-village-level causal estimate of the earthquake--communal conflict relationship
-for Indonesia, the country with the world's largest Muslim population and a
-documented history of localized communal violence \citep{barron_et_al2009}.
-\textit{Second}, it demonstrates that the standard two-way fixed-effects
-distributed-lag estimator gives a misleading sign in this staggered seismic
-setting---a positive L2 coefficient under TWFE contrasts with a consistently
-negative estimate under CS(2021) and dCdH---and documents the source of
-this discrepancy using Goodman-Bacon decomposition \citep{goodman_bacon2021}.
-\textit{Third}, it finds that the contact disruption and emergency coordination
-channels dominate the income-destruction channel in the Indonesian village
-context, providing empirical evidence relevant to the theoretical debate between
-\citet{becker1968} and the scarcity hypothesis \citep{ray_esteban2017}.
-\textit{Fourth}, the results suggest a ``peace dividend'' from effective
-disaster response: the post-earthquake reduction in conflict is largest and
-most persistent precisely in the waves when reconstruction activity is most
-intensive.
+The paper contributes to four strands of the literature. It provides
+the first village-level causal estimate of the earthquake--conflict
+relationship in Indonesia, a country with both the world's highest tectonic
+activity among large economies and a documented history of localized
+communal violence \citep{barron_et_al2009}. It documents that the standard
+distributed-lag TWFE recovers a positive lag-2 coefficient in this
+staggered seismic setting while CS(2021) and dCdH consistently give negative
+estimates, and traces the discrepancy to always-treated cohort contamination
+via Goodman-Bacon decomposition \citep{goodman_bacon2021}. It contributes
+to the debate between the opportunity-cost (\citealt{becker1968};
+\citealt{dube_vargas2013}) and the scarcity hypothesis \citep{ray_esteban2017}
+by showing that, in the Indonesian village context, the contact disruption
+and coordination channels outweigh income destruction. And it suggests a
+``peace dividend'' from disaster response: the conflict reduction is largest
+where reconstruction activity is most intensive, and it persists across
+multiple PODES waves.
 
-The paper proceeds as follows. Section~\ref{sec:theory} presents a conceptual
-framework. Section~\ref{sec:data} describes data and measurement.
-Section~\ref{sec:identification} develops the empirical framework.
-Section~\ref{sec:results} presents the main results.
-Section~\ref{sec:mechanism} interprets the mechanisms.
-Section~\ref{sec:robustness} documents robustness checks.
-Section~\ref{sec:conclusion} concludes.
+Section~\ref{sec:theory} develops a conceptual framework.
+Section~\ref{sec:data} describes the data. Section~\ref{sec:identification}
+lays out the estimators. Section~\ref{sec:results} presents the results.
+Section~\ref{sec:mechanism} discusses mechanisms.
+Sections~\ref{sec:robustness} and \ref{sec:conclusion} cover robustness
+and conclusions.
 
 %===============================================================================
 \section{Conceptual Framework}
 \label{sec:theory}
 
-Two competing theoretical channels make opposite predictions about the effect
-of earthquakes on communal conflict.
+Strong earthquakes can plausibly raise or lower conflict, depending on
+which mechanism dominates. The framework here centers on two competing channels.
 
 \paragraph{Income-destruction channel.}
 The canonical opportunity-cost model \citep{becker1968} predicts that any shock
-reducing expected income from legal activity will lower the opportunity cost of
-engaging in violence, raising conflict participation. Applied to earthquakes,
-\citet{dube_vargas2013} show for Colombia that resource price shocks shift the
-cost-benefit calculus of rebellion; the analogous earthquake prediction is that
-asset destruction and labor-market disruption raise violence risk.
-\citet{kirchberger2017} finds some evidence of this for seismic events,
-though the identification is largely cross-sectional. Under this channel,
-the reduced-form effect of strong shaking should be \textit{positive}: damage
-$\to$ income loss $\to$ lower opportunity cost $\to$ more conflict.
+reducing expected income lowers the cost of violence. Applied to earthquakes,
+\citet{dube_vargas2013} show for Colombia that resource price shocks shift
+the calculus of rebellion; the analogous prediction is that asset destruction
+and labor-market disruption raise conflict. \citet{kirchberger2017} finds some
+support for this in cross-sectional seismic data. The channel implies a
+\textit{positive} reduced-form effect: damage $\to$ income loss $\to$ lower
+opportunity cost $\to$ more conflict.
 
-\paragraph{Contact disruption and emergency coordination channels.}
-An alternative set of mechanisms predicts a \textit{negative} effect. First,
-communal conflict requires inter-group contact: physical proximity, shared
-spaces, and coordination capacity. Strong earthquakes destroy infrastructure
-(roads, markets, places of worship, assembly) and reduce mobility. If potential
-conflict actors cannot reach each other or coordinate, conflict probability
-falls regardless of grievances. Second, disaster response creates a temporary
-surge in monitoring and state presence: military deployments, police, emergency
-teams, local government mobilization, and external NGOs all increase oversight
-and raise the cost of organizing violence \citep{dejuan2020}. Third,
-post-disaster recovery creates an inward focus: households and communities
-concentrate on reconstruction and survival rather than inter-group grievances.
-\citet{aldrich2012} documents that major disasters can generate social
-cohesion rather than division in the short run.
+\paragraph{Contact disruption and emergency coordination.}
+The competing channel runs the other way. Communal conflict requires
+inter-group contact---shared spaces, mobility, the capacity to coordinate.
+Strong earthquakes destroy roads, markets, places of worship, and assembly
+points. When affected communities are physically cut off from each other,
+potential violence is suppressed regardless of grievances. At the same time,
+disaster response brings a surge of monitoring and state presence: military
+deployments, police, emergency teams, and external NGOs all raise the cost
+of organizing violence \citep{dejuan2020}. And households in recovery mode
+concentrate resources on reconstruction rather than conflict, which itself
+changes the opportunity-cost calculus in the opposite direction from the
+income-destruction prediction \citep{aldrich2012}.
 
-\paragraph{Testable predictions.}
-The two channels generate distinct predictions about the pattern of effects
-over time. The income-destruction channel predicts the conflict effect should
-be largest at the shortest lag (immediate income loss) and fade as recovery
-occurs. The contact disruption and coordination channels predict a pattern
-that persists over multiple survey waves, since infrastructure reconstruction
-takes years and monitoring effects outlast the emergency phase.
-
-The framework also generates intensity predictions: effects should be larger
-for more severe earthquakes (MMI $\geq$ VII versus MMI $\geq$ VI) because
-structural damage is greater, disrupting contact and triggering a larger
-coordination response. This dose-response prediction can be tested directly
-with the shaking intensity data.
-
-The net reduced-form effect depends on which channel dominates. The empirical
-question this paper answers is: in Indonesian villages, does the income-destruction
-channel or the contact-disruption and coordination channels dominate? The
-finding that the net effect is negative and large suggests the latter.
+\paragraph{Testable implications.}
+The two channels predict different temporal patterns. Income destruction
+should produce the largest conflict effect at short lags, fading as
+incomes recover. Contact disruption and coordination effects should persist
+longer, since infrastructure reconstruction takes years and monitoring
+arrangements outlast the emergency phase. Intensity also matters: at
+MMI $\geq$ VII, structural damage is far greater than at MMI $\geq$ VI,
+so the physical disruption and coordination response should be larger.
+These predictions are tested directly in Section~\ref{sec:results}.
 
 %===============================================================================
 \section{Data and Measurement}
@@ -312,12 +297,11 @@ MMI $\geq$ VI receive \texttt{g\_wave = 0} (never treated).
 
 The analysis is restricted to villages in Indonesia's Kawasan Rawan Bencana
 (KRB) Medium or High seismic-hazard zones, mapped by the Center for
-Volcanology and Geological Hazard Mitigation (PVMBG/ESDM). This restriction
-serves two purposes. First, it ensures that all included villages have
-non-trivial seismic exposure potential, eliminating the always-control problem
-in which some units can never receive the treatment. Second, it provides a
-geographically coherent comparison group: villages in the same hazard band
-share similar tectonic settings and are observed under similar risk profiles.
+Volcanology and Geological Hazard Mitigation (PVMBG/ESDM). Limiting to
+KRB zones ensures that all included villages have non-trivial earthquake
+exposure, which eliminates the always-control problem where some units
+can never be treated. Within a common hazard band, villages also share
+similar tectonic settings, making the comparison group more coherent.
 The restricted sample covers Sumatra, Java, Bali, Nusa Tenggara, Sulawesi,
 Maluku, and Papua.
 
@@ -669,59 +653,45 @@ Tp4) are consistently negative and range from $-0.040$ to $-0.055$.
 \section{Mechanisms}
 \label{sec:mechanism}
 
-The reduced-form evidence shows that strong earthquakes reduce communal
-conflict probability by approximately 4.4 percentage points. This section
-discusses three candidate channels consistent with the negative sign,
-drawing on the conceptual framework in Section~\ref{sec:theory} and the
-observed timing pattern of effects.
+The aggregate ATT of $-4.4$ percentage points is, on its face, puzzling.
+Why would earthquakes reduce communal fighting? Three candidate channels
+are consistent with the evidence, though none is formally identified here.
 
-\paragraph{Contact opportunity disruption.}
-Physical damage from strong earthquakes destroys roads, bridges, markets,
-schools, and places of worship---the spatial venues where inter-group
-interaction occurs. When communities cannot gather, conflict that typically
-emerges from contested public spaces and inter-group encounters is mechanically
-suppressed. This channel predicts larger effects for more severe shaking
-(MMI$\geq$VII) and effects that diminish as infrastructure is rebuilt.
-The observed intensity gradient (Section~\ref{sec:results}) is consistent
-with this prediction. The effect persisting from waves T4 through T8
-suggests that contact disruption extends beyond the immediate emergency
-period, consistent with the documented slow pace of Indonesian village
-infrastructure reconstruction.
+\paragraph{Contact disruption.}
+Communal violence typically emerges from contested spaces---markets, roads,
+places of worship, public gatherings. Strong earthquakes destroy these venues.
+When communities are physically cut off, the opportunities for inter-group
+encounters that can escalate to violence fall with them. This channel predicts
+larger effects at higher shaking intensities and effects that fade as
+infrastructure is rebuilt. The intensity gradient in Section~\ref{sec:results}
+is consistent with the first prediction; the persistence through waves T4--T8
+suggests that reconstruction in Indonesian villages is slow enough to sustain
+the contact-reduction effect for years.
 
-\paragraph{Post-disaster coordination and emergency state presence.}
-Major earthquake events trigger large deployments of military, police,
-emergency management teams, and external NGOs into affected villages.
-This temporary surge in formal monitoring capacity raises the cost of
-organizing violence and creates deterrence effects \citep{dejuan2020}.
-Community self-governance structures---village heads, religious leaders,
-informal security arrangements---are also activated during disaster response,
-creating monitoring externalities that suppress opportunistic conflict.
-The calendar-period effects remaining negative through 2024 (for cohorts
-treated in 2011 or earlier) suggest this coordination effect outlasts the
-emergency phase itself, consistent with the institutional persistence of
-post-disaster governance arrangements in Indonesia.
+\paragraph{Post-disaster monitoring.}
+Large earthquake events bring a surge of external actors into affected villages:
+military, police, emergency management teams, and NGOs. This raises the cost
+of organizing violence even where grievances remain intact \citep{dejuan2020}.
+Village-level governance structures---kepala desa networks, religious leaders,
+informal neighborhood watch arrangements---are also activated during disaster
+response, and these arrangements appear to outlast the emergency phase. That
+calendar-period ATTs remain negative through 2024 for cohorts treated in 2011
+is consistent with some institutional persistence of post-disaster governance.
 
-\paragraph{Inward-looking recovery focus.}
-Household and community resources during the recovery period are directed
-toward reconstruction, securing livelihoods, and obtaining external
-assistance. The opportunity cost of inter-group conflict---in terms of
-diverted attention, physical risk, and potential loss of reconstruction
-transfers---rises during recovery \citep{aldrich2012}. This channel is
-observationally distinct from the income-destruction channel: the income
-channel predicts conflict rises (lower opportunity cost of participating
-in violence), while the recovery-focus channel predicts conflict falls
-(higher opportunity cost of \textit{organizing} conflict given the
-reconstruction priority).
+\paragraph{Recovery-period opportunity costs.}
+During reconstruction, household and community resources---time, labor,
+political attention---are directed toward rebuilding and obtaining transfers.
+This changes the opportunity-cost calculation for conflict organizers in a
+direction opposite to the income-destruction channel \citep{aldrich2012}.
+Where income destruction predicts that lower expected returns from legal
+activity raise conflict, the recovery-focus argument is that the expected
+return from conflict also falls when mobilization competes with reconstruction.
 
-\paragraph{What we do not claim.}
-These three channels are consistent with the reduced-form evidence but are
-not formally identified in this paper. The sign and persistence of the
-estimated ATT is inconsistent with a world where income destruction
-dominates; beyond that, the relative magnitudes of the three proposed channels
-are not empirically separated here. Estimation of mechanism channels using
-Susenas household consumption and labor market data is left for future work.
-The reduced-form evidence is agnostic about whether contact disruption,
-coordination, or recovery focus is the dominant channel.
+None of this rules out income destruction operating simultaneously. The
+estimate of $-4.4$ pp is a net effect, and the three channels above are
+offered as explanations for why the negative sign dominates---not as
+mediation estimates. Formal identification using Susenas household
+consumption and labor-market data is left for future work.
 
 %===============================================================================
 \section{Robustness}
@@ -849,39 +819,35 @@ pending package availability.
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper estimates the causal effect of strong earthquakes (MMI $\geq$ VI)
-on communal conflict probability in Indonesian villages using a village panel
-spanning 2002--2024. The primary finding is a large and persistent negative
-effect: CS(2021) aggregate ATT $= -4.4$ percentage points ($-170$ percent
-of the 2.6 percent baseline) with parallel trends passing at $p = 0.608$.
-Effects are consistent across the de Chaisemartin and D'Haultfoeuille (2024)
-non-absorbing estimator ($-2.2^{**}$ pp), multiple MMI thresholds, and are
-robust to HonestDiD sensitivity analysis.
+Strong earthquakes (MMI $\geq$ VI) reduce communal conflict probability in
+Indonesian seismic-hazard villages by 4.4 percentage points---170 percent
+of the 2.6 percent baseline---over a panel spanning 2002 to 2024. The
+CS(2021) aggregate ATT passes the parallel trends Wald test at $p = 0.608$,
+and the direction holds across the dCdH non-absorbing estimator ($-2.2^{**}$ pp),
+MMI thresholds from V to VII, and HonestDiD sensitivity bounds.
 
-The negative sign is inconsistent with the income-destruction channel of the
-conflict-opportunity-cost literature but consistent with disruption of
-inter-group contact opportunities and heightened post-disaster state and
-community coordination. These mechanisms predict a temporary peace dividend
-from disaster response, which appears to persist across multiple PODES waves
-in the data.
+The sign is the opposite of what the income-destruction channel predicts.
+Earthquakes that destroy assets should lower the opportunity cost of violence
+and raise conflict; instead they reduce it. The evidence is more consistent
+with contact disruption and post-disaster monitoring: when physical infrastructure
+collapses and external actors flood in, the conditions for communal fighting
+are suppressed. These effects persist across multiple PODES waves, suggesting
+they are not purely emergency-period phenomena.
 
-Three caveats bound the interpretation. First, the primary causal estimates
-identify the effect for villages first treated in waves 2011--2024 (cohorts
-G4--G8); inference relies on physical exogeneity to extend the finding to
-earlier cohorts (especially the large 2005 Sumatra earthquake cohort, which
-is always-treated in the nb2005 baseline). Second, the mechanisms proposed
-are consistent with the reduced-form evidence but not formally identified:
-Susenas-based estimation of income, labor market, and consumption channels
-is left for future work. Third, the SUTVA assumption---that earthquake effects
-in one village do not spill over to neighbors---has not been formally tested;
-a volcanic hazard zone placebo is planned.
+Three limitations bound the interpretation. The causal estimates are identified
+from cohorts G4--G8, first treated in 2011--2024; extending the finding to
+earlier cohorts (particularly the 2005 Sumatra cohort, which is always-treated
+in the nb2005 baseline) relies on physical exogeneity. The mechanisms are
+consistent with the reduced-form sign but not formally identified; Susenas-based
+mediation analysis is left for future work. And SUTVA has not been directly
+tested---earthquake effects may spill over to neighboring villages, which a
+volcanic-hazard placebo would address.
 
-From a policy perspective, the results suggest that disaster response capacity
-has a peace dividend: communities that receive rapid and coordinated emergency
-response may benefit from a sustained reduction in localized violence risk.
-This implies that investment in Indonesia's disaster management infrastructure
-(BNPB, local BPBD networks, community emergency planning) generates returns
-beyond the direct humanitarian objectives.
+If contact disruption and monitoring are indeed the relevant mechanisms, then
+the quality and speed of disaster response is doing more than humanitarian
+work. BNPB capacity, local BPBD networks, and community emergency planning
+also reduce the window during which inter-group fighting is feasible. That
+is a return not captured in standard disaster-response cost-benefit frameworks.
 
 %===============================================================================
 \clearpage
