@@ -835,6 +835,36 @@ kabupaten (district) level. Point estimates are identical to the village-level
 specification; standard errors increase moderately, confirming within-district
 correlation but not changing the sign or broad significance pattern.
 
+\subsection{Outcome Variable Comparability}
+
+The PODES 2003 questionnaire (field year 2002) records a broader \textit{konflik}
+category, while PODES 2005 onward uses the specific \textit{perkelahian massal}
+framing consistent with subsequent waves. Table~\ref{tab:robust_alt_outcome_nb2005}
+addresses this comparability concern. Column (1) reproduces the baseline
+\textit{conflict\_any} result. Column (2) replaces the composite outcome with
+\textit{conflict\_warga}, the civilian-vs-civilian mass brawl indicator, which
+is constructed from a single consistent questionnaire item in every wave; the
+coefficient is smaller and imprecise, suggesting the negative effect on the
+composite is driven primarily by inter-group or inter-village conflict subtypes
+that become available from 2008 onward. Column (3) removes lagged mobile-phone
+coverage from the control set to probe sensitivity to that restriction; the
+sample composition is unchanged---the 2005-wave observations are already
+excluded by other missing lagged controls---and the point estimate is nearly
+identical to column (1).
+
+Importantly, due to missing lagged controls for field-year waves 2002 and 2005
+(mobile-phone coverage is absent from PODES 2003), the baseline regression
+already restricts to waves 2008--2024, the period in which all conflict subtypes
+are measured on a consistent count-based definition. The 2003 measurement
+difference is therefore not a threat to the reported estimates.
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Outcome Variable Comparability --- nb2005 Baseline}
+  \label{tab:robust_alt_outcome_nb2005}
+  \resizebox{\linewidth}{!}{\input{tables/tab_robust_alt_outcome_nb2005.tex}}
+\end{table}
+
 \subsection{ACLED Alternative Outcome}
 
 \begin{table}[H]
