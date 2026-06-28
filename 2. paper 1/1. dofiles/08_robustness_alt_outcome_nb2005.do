@@ -1,0 +1,102 @@
+********************************************************************************
+* 08_robustness_alt_outcome_nb2005.do
+* Outcome variable comparability robustness checks
+*
+* Three columns:
+*   (1) conflict_any  — baseline reference (same as main spec)
+*   (2) conflict_warga — consistent single-type measure (available all waves)
+*   (3) conflict_any  — 2005–2024 sample, drop L_mblphn so 2005 wave retained
+*
+* Purpose: address concern that 2003 wave uses "konflik" (broader term) while
+*          2005+ uses "perkelahian massal". Show result not driven by 2003 wave.
+*
+* Output: 5. output/tables/tab_robust_alt_outcome_nb2005.tex
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/08_robustness_alt_outcome_nb2005.log", replace text
+
+di _dup(70) "="
+di "08_robustness_alt_outcome_nb2005.do  START  $S_DATE  $S_TIME"
+di "Outcome comparability robustness -- nb2005 baseline"
+di _dup(70) "="
+
+* Full control set (includes L_mblphn — drops waves 2002 and 2005)
+global ctrl    "L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_police L_n_puskesmas L_n_schl_prm L_mblphn L_dist_district_cap"
+
+* Reduced control set without L_mblphn (allows 2005 wave to be retained)
+global ctrl_base "L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap"
+
+use "4. cleandata/podes_mmi_native_b2005.dta", clear
+keep if in_sample == 1
+di "N in_sample: " _N
+
+* ── Baseline means ────────────────────────────────────────────────────────────
+summarize conflict_any    if in_sample == 1
+local mean_any   = r(mean)
+summarize conflict_warga  if in_sample == 1
+local mean_warga = r(mean)
+di "Baseline conflict_any mean:   " `mean_any'
+di "Baseline conflict_warga mean: " `mean_warga'
+
+* ── Column 1: conflict_any baseline (reference) ───────────────────────────────
+di ""
+di "--- COL 1: conflict_any baseline ---"
+reghdfe conflict_any L1_D_mmi6 $ctrl, ///
+    absorb(village_code year_podes) vce(cluster village_code)
+eststo col1
+di "N col1:  " e(N)
+di "β(MMI6): " _b[L1_D_mmi6] "  SE=" _se[L1_D_mmi6]
+
+* ── Column 2: conflict_warga (consistent single-type, all waves) ──────────────
+di ""
+di "--- COL 2: conflict_warga (consistent measure) ---"
+reghdfe conflict_warga L1_D_mmi6 $ctrl, ///
+    absorb(village_code year_podes) vce(cluster village_code)
+eststo col2
+di "N col2:  " e(N)
+di "β(MMI6): " _b[L1_D_mmi6] "  SE=" _se[L1_D_mmi6]
+
+* ── Column 3: conflict_any, 2005–2024, no L_mblphn ──────────────────────────
+di ""
+di "--- COL 3: conflict_any, year_podes>=2005, ctrl_base (no L_mblphn) ---"
+preserve
+keep if year_podes >= 2005
+di "N after 2005+ restriction: " _N
+reghdfe conflict_any L1_D_mmi6 $ctrl_base, ///
+    absorb(village_code year_podes) vce(cluster village_code)
+eststo col3
+di "N col3:  " e(N)
+di "β(MMI6): " _b[L1_D_mmi6] "  SE=" _se[L1_D_mmi6]
+restore
+
+* ── esttab to LaTeX ───────────────────────────────────────────────────────────
+di ""
+di "--- EXPORTING TABLE ---"
+
+esttab col1 col2 col3 ///
+    using "5. output/tables/tab_robust_alt_outcome_nb2005.tex", ///
+    replace booktabs ///
+    keep(L1_D_mmi6) ///
+    coeflabels(L1_D_mmi6 "MMI \$\geq\$ VI (lag 1)") ///
+    b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
+    stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R\$^2\$")) ///
+    mtitles("Baseline" "Warga only" "2005--2024") ///
+    nonotes addnotes( ///
+        "Notes: Standard errors clustered at village level in parentheses." ///
+        "Village and year fixed effects in all specifications." ///
+        "Col. (1)--(2): full control set including lagged mobile coverage;" ///
+        "  waves 2002 and 2005 dropped due to missing lagged mobile data." ///
+        "Col. (3): 2005--2024 subsample, mobile coverage excluded from controls" ///
+        "  to retain 2005-wave observations." ///
+        "* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
+
+di "Table saved: 5. output/tables/tab_robust_alt_outcome_nb2005.tex"
+
+di ""
+di "08_robustness_alt_outcome_nb2005.do  DONE  $S_TIME"
+log close
