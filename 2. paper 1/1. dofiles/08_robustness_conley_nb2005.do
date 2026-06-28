@@ -43,69 +43,65 @@ count if !missing(lat)
 drop if missing(lat)
 di "N used for Conley SEs: " _N
 
-* ── Step 1: Main reghdfe (village-clustered, reference) ──────────────────────
+* ── Step 1: Panel reference (village-clustered SEs) ──────────────────────────
 di ""
-di "--- REFERENCE: reghdfe with village-clustered SEs ---"
+di "--- REFERENCE: panel reghdfe, village-clustered SEs ---"
 reghdfe conflict_any L1_D_mmi6 $ctrl, ///
     absorb(village_code year_podes) vce(cluster village_code)
 
 scalar beta_ref = _b[L1_D_mmi6]
 scalar se_ref   = _se[L1_D_mmi6]
 scalar N_ref    = e(N)
-
 di "Reference: beta = " beta_ref "  SE = " se_ref "  N = " N_ref
 
-* ── Step 2: Residualize outcome (FWL approach) ────────────────────────────────
-* Partial out FE and controls from outcome → residuals = within-village variation
+* ── Step 2: Cross-sectional Conley check (2018 wave) ─────────────────────────
+* Full panel Conley SEs are computationally prohibitive (260k obs × spatial matrix).
+* Standard approach: cross-sectional Conley check in one representative wave.
+* We use 2018 (PODES wave 6, large post-treatment coverage, good centroid match).
 di ""
-di "--- RESIDUALIZING: outcome and treatment on FE + controls ---"
-reghdfe conflict_any $ctrl, absorb(village_code year_podes) residuals(e_y)
-di "Outcome residuals: " _N " obs"
+di "--- CROSS-SECTION 2018: Conley spatial HAC check ---"
 
-* Residualize treatment (FWL: project out FE + controls from treatment)
-reghdfe L1_D_mmi6 $ctrl, absorb(village_code year_podes) residuals(e_x)
-di "Treatment residuals: " _N " obs"
+preserve
+keep if year_podes == 2018
+drop if missing(lat)
+di "N in 2018 cross-section with centroids: " _N
 
-* ── Step 3: acreg with spatial window (correct syntax: latitude/longitude/spatial) ──
-di ""
-di "--- CONLEY HAC: acreg 100km cutoff (FWL residuals) ---"
-capture noisily acreg e_y e_x, spatial latitude(lat) longitude(lon) dist(100)
-di "acreg FWL rc = " _rc
+* Cross-sectional OLS with Conley SEs (province FE absorbs time-invariant province effects)
+* Since this is a single wave, use province FE instead of village FE (no within-variation)
+capture drop prov_id
+gen prov_id = floor(village_code / 1000000)   // 2-digit province from village_code
+
+capture noisily acreg conflict_any L1_D_mmi6 $ctrl i.prov_id, ///
+    spatial latitude(lat) longitude(lon) dist(100)
+di "acreg 2018 rc = " _rc
 
 if _rc == 0 {
-    scalar beta_conley = _b[e_x]
-    scalar se_conley   = _se[e_x]
+    scalar beta_conley = _b[L1_D_mmi6]
+    scalar se_conley   = _se[L1_D_mmi6]
+    scalar N_conley    = e(N)
     di ""
     di _dup(60) "-"
-    di "CONLEY (1999) RESULTS (FWL approach):"
-    di "  beta (Conley 100km)     = " beta_conley
-    di "  SE (Conley 100km)       = " se_conley
-    di "  beta (village-clustered)= " beta_ref
-    di "  SE (village-clustered)  = " se_ref
-    di "  SE ratio (Conley/clust) = " se_conley / se_ref
+    di "CONLEY (1999) SPATIAL HAC (2018 cross-section, 100km):"
+    di "  beta (Conley 100km)            = " beta_conley
+    di "  SE   (Conley 100km)            = " se_conley
+    di "  N                              = " N_conley
+    di "  Reference SE (panel clustered) = " se_ref
+    di "  SE ratio (Conley/panel-clust)  = " se_conley / se_ref
     di _dup(60) "-"
 }
 else {
-    di "FWL approach failed (rc=" _rc ") -- trying pfe1/pfe2 syntax"
+    di "acreg 2018 failed rc = " _rc
+    di "Attempting without province FE..."
     capture noisily acreg conflict_any L1_D_mmi6 $ctrl, ///
-        spatial latitude(lat) longitude(lon) dist(100) ///
-        pfe1(village_code) pfe2(year_podes)
-    di "acreg pfe rc = " _rc
+        spatial latitude(lat) longitude(lon) dist(100)
+    di "acreg simple rc = " _rc
     if _rc == 0 {
         scalar beta_conley = _b[L1_D_mmi6]
         scalar se_conley   = _se[L1_D_mmi6]
-        di _dup(60) "-"
-        di "CONLEY (1999) RESULTS (pfe approach):"
-        di "  beta (Conley 100km)     = " beta_conley
-        di "  SE (Conley 100km)       = " se_conley
-        di "  beta (village-clustered)= " beta_ref
-        di "  SE (village-clustered)  = " se_ref
-        di _dup(60) "-"
-    }
-    else {
-        di "Both acreg approaches failed. Check acreg installation."
+        di "Conley beta = " beta_conley "  SE = " se_conley
     }
 }
+restore
 
 di ""
 di "08_robustness_conley_nb2005.do  DONE  $S_TIME"
