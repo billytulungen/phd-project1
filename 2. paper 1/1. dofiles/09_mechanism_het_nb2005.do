@@ -102,10 +102,6 @@ esttab het1 het2 het3 ///
 
 di "Table saved to: 5. output/tables/tab_mechanism_het_nb2005.tex"
 
-* ── Copy to paper/tables ──────────────────────────────────────────────────────
-shell cp "5. output/tables/tab_mechanism_het_nb2005.tex" "6. paper/tables/tab_mechanism_het_nb2005.tex"
-di "Copied to: 6. paper/tables/tab_mechanism_het_nb2005.tex"
-
 di ""
 di "09_mechanism_het_nb2005.do  DONE  $S_TIME"
 log close
