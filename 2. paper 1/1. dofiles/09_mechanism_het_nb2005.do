@@ -78,26 +78,26 @@ di "β(interact): " _b[c.L1_D_mmi6#c.z_L_dist_district_cap] " SE=" _se[c.L1_D_mm
 di ""
 di "--- EXPORTING TABLE ---"
 
-label variable L1_D_mmi6                              "MMI $\geq$ VI (lag 1)"
-label variable c.L1_D_mmi6#c.z_L_police               "MMI $\geq$ VI $\times$ Police (std.)"
-label variable c.L1_D_mmi6#c.z_L_rd_asph              "MMI $\geq$ VI $\times$ Road access (std.)"
-label variable c.L1_D_mmi6#c.z_L_dist_district_cap    "MMI $\geq$ VI $\times$ Dist. district capital (std.)"
-
 esttab het1 het2 het3 ///
     using "5. output/tables/tab_mechanism_het_nb2005.tex", ///
-    replace booktabs label ///
+    replace booktabs ///
     keep(L1_D_mmi6 c.L1_D_mmi6#c.z_L_police c.L1_D_mmi6#c.z_L_rd_asph c.L1_D_mmi6#c.z_L_dist_district_cap) ///
     order(L1_D_mmi6 c.L1_D_mmi6#c.z_L_police c.L1_D_mmi6#c.z_L_rd_asph c.L1_D_mmi6#c.z_L_dist_district_cap) ///
+    coeflabels( ///
+        L1_D_mmi6                           "MMI \$\geq\$ VI (lag 1)" ///
+        "c.L1_D_mmi6#c.z_L_police"          "MMI \$\geq\$ VI \$\times\$ Police (std.)" ///
+        "c.L1_D_mmi6#c.z_L_rd_asph"         "MMI \$\geq\$ VI \$\times\$ Road access (std.)" ///
+        "c.L1_D_mmi6#c.z_L_dist_district_cap" "MMI \$\geq\$ VI \$\times\$ Dist. to capital (std.)") ///
     b(3) se(3) star(* 0.1 ** 0.05 *** 0.01) ///
-    stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R$^2$")) ///
+    stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R\$^2\$")) ///
     mtitles("Monitoring" "Contact disruption" "State capacity") ///
     nonotes addnotes( ///
         "Notes: Standard errors clustered at village level in parentheses." ///
-        "All specifications include village and year fixed effects and full controls." ///
-        "Controls include lagged population, households, electricity, roads, internet," ///
-        "police, health facilities, schools, mobile phone coverage, and distance to capital." ///
-        "Interaction moderators standardized to mean zero and unit standard deviation." ///
-        "Baseline conflict incidence (conflict\_any): 2.6\%." ///
+        "Village and year fixed effects included in all specifications." ///
+        "Controls: lagged population, households, electricity, roads, internet," ///
+        "police presence, health facilities, schools, mobile coverage, distance to capital." ///
+        "Interaction moderators standardized (mean zero, unit standard deviation)." ///
+        "Baseline conflict incidence: 2.6\%." ///
         "* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
 
 di "Table saved to: 5. output/tables/tab_mechanism_het_nb2005.tex"
