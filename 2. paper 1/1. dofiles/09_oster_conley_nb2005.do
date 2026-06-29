@@ -136,31 +136,26 @@ else {
 }
 
 * ════════════════════════════════════════════════════════════════════════════════
-* SECTION 2: CONLEY SPATIAL SEs (FWL APPROACH)
+* SECTION 2: CONLEY SPATIAL SEs (acreg with pfe1/pfe2)
 * ════════════════════════════════════════════════════════════════════════════════
 di as text ""
 di as text "=== SECTION 2: CONLEY SPATIAL SEs ==="
+di as text "(acreg: latitude/longitude + pfe1/pfe2 absorb TWFE internally)"
 
-* Step 2a: Load and merge centroids
+* Step 2a: Merge centroids
 di as text ""
 di as text "--- Merging village centroids ---"
 
 preserve
-
-* Import centroid CSV
 import delimited "3. temp/village_centroids_2003.csv", clear varnames(1)
 di as text "Centroid CSV rows: " _N
-
-* id_parent_2003 comes in as numeric; convert to str10 to match dataset key
 tostring id_parent_2003, replace format("%010.0f")
 rename lon centroid_lon
 rename lat centroid_lat
 tempfile centroids
 save `centroids'
-
 restore
 
-* Merge centroids into analysis data (m:1 on id_parent_2003)
 merge m:1 id_parent_2003 using `centroids', keepusing(centroid_lon centroid_lat) keep(1 3)
 count if _merge == 1
 local n_no_coord = r(N)
@@ -168,45 +163,25 @@ count if _merge == 3
 local n_matched  = r(N)
 drop _merge
 
-di as text "Matched:    " `n_matched'
-di as text "No centroid: " `n_no_coord'
-if `n_no_coord' > 0 & `n_no_coord' / `n_matched' > 0.05 {
-    di as error "WARNING: >5% unmatched — check centroid CSV coverage"
+di as text "Matched:     " `n_matched'
+di as text "No centroid: " `n_no_coord' " (" %4.1f (`n_no_coord' / _N * 100) "%)"
+if `n_no_coord' / _N > 0.05 {
+    di as error "WARNING: >5% unmatched — check centroid CSV"
 }
 
-* Step 2b: FWL — partial out FE and controls
-di as text ""
-di as text "--- FWL: partial out FE + controls ---"
+* Step 2b: Conley SEs via acreg
+* acreg syntax: latitude() longitude() dist() spatial pfe1() pfe2() dropsingletons
+* pfe1/pfe2 partial out TWFE internally (equivalent to absorb(village_code year_podes))
 
-* Y residual: conflict_any ~ controls + FE
-* reghdfe stores residuals in _reghdfe_resid when resid option is specified
-reghdfe conflict_any $ctrl_base, absorb(village_code year_podes) resid
-gen double resid_y = _reghdfe_resid
-di as text "Y residual: N=" e(N)
-
-* D residual: L_D_mmi6 ~ controls + FE
-reghdfe L_D_mmi6 $ctrl_base, absorb(village_code year_podes) resid
-gen double resid_D = _reghdfe_resid
-
-* Verify FWL coefficient matches controlled reghdfe
-qui reg resid_y resid_D, noconstant
-local b_fwl = _b[resid_D]
-di as text "FWL verification: β_FWL = " %8.5f `b_fwl' " (should = " %8.5f `b_star' ")"
-if abs(`b_fwl' - `b_star') > 0.0001 {
-    di as error "WARNING: FWL β diverges from reghdfe β — check controls match"
-}
-
-* Keep only obs with coordinates and non-missing residuals
-keep if !missing(centroid_lat) & !missing(centroid_lon) & !missing(resid_y) & !missing(resid_D)
-di as text "N for Conley (non-missing coords + residuals): " _N
-
-* Step 2c: Conley SEs via acreg at 100km and 200km
 di as text ""
 di as text "--- acreg: Conley 100km ---"
-acreg resid_y resid_D, lat(centroid_lat) lon(centroid_lon) dist(100) noconstant
+acreg conflict_any L_D_mmi6 $ctrl_base, ///
+    latitude(centroid_lat) longitude(centroid_lon) dist(100) spatial ///
+    pfe1(village_code) pfe2(year_podes) ///
+    dropsingletons
 
-local conley_b_100  = _b[resid_D]
-local conley_se_100 = _se[resid_D]
+local conley_b_100  = _b[L_D_mmi6]
+local conley_se_100 = _se[L_D_mmi6]
 local N_conley_100  = e(N)
 local z100          = `conley_b_100' / `conley_se_100'
 
@@ -216,10 +191,13 @@ di as text "  z = " %6.3f `z100' "  N = " `N_conley_100'
 
 di as text ""
 di as text "--- acreg: Conley 200km ---"
-acreg resid_y resid_D, lat(centroid_lat) lon(centroid_lon) dist(200) noconstant
+acreg conflict_any L_D_mmi6 $ctrl_base, ///
+    latitude(centroid_lat) longitude(centroid_lon) dist(200) spatial ///
+    pfe1(village_code) pfe2(year_podes) ///
+    dropsingletons
 
-local conley_b_200  = _b[resid_D]
-local conley_se_200 = _se[resid_D]
+local conley_b_200  = _b[L_D_mmi6]
+local conley_se_200 = _se[L_D_mmi6]
 local N_conley_200  = e(N)
 local z200          = `conley_b_200' / `conley_se_200'
 
