@@ -143,11 +143,13 @@ local fmt_nobs  : di %9.0fc `nobs_e1'
 local fmt_twfen : di %9.0fc `twfe_n'
 
 * ── Write LaTeX table ────────────────────────────────────────────────────────
+* NOTE: Use \$ for literal dollar signs in file write strings ($ expands Stata globals)
 file open fh using "5. output/tables/tab_dcdh_nb2005.tex", write replace
 
+file write fh `"\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}"' _n
 file write fh `"\begin{table}[htbp]"' _n
 file write fh `"\centering"' _n
-file write fh `"\caption{dCdH Event-Study Estimates: Effect of Inter-PODES Earthquake Exposure on Conflict (nb2005)}"' _n
+file write fh `"\caption{dCdH Event-Study Estimates: Effect of Earthquake Exposure on Conflict (nb2005)}"' _n
 file write fh `"\label{tab:dcdh_nb2005}"' _n
 file write fh `"\footnotesize"' _n
 file write fh `"\begin{tabular}{lcc}"' _n
@@ -155,57 +157,50 @@ file write fh `"\toprule"' _n
 file write fh `" & TWFE & dCdH \\"' _n
 file write fh `" & (1) & (2) \\"' _n
 file write fh `"\midrule"' _n
-file write fh `"\multicolumn{3}{l}{\textit{Panel A: Treatment effects}} \\"' _n
-file write fh `"[3pt]"' _n
+file write fh `"\multicolumn{3}{l}{\textit{Panel A: Treatment effects}} \\[3pt]"' _n
 
-* TWFE row (one cell, spanning dCdH column with blank)
-file write fh `"$D_{\text{interval},it}$ & `fmt_twfe'\sym{`star_twfe'} & \\"' _n
-file write fh `" & (`fmt_twfese') & \\"' _n
-file write fh `"[3pt]"' _n
+* TWFE row — use \$ for literal dollar sign, avoid $var$ expansion
+file write fh `"\$D_{\text{interval},it}\$ & `fmt_twfe'\sym{`star_twfe'} & \\[2pt]"' _n
+file write fh `" & (`fmt_twfese') & \\[6pt]"' _n
 
-* dCdH effects
-file write fh `"\text{Effect}_1 & & `fmt_e1'\sym{`star_e1'} \\"' _n
-file write fh `" & & (`fmt_e1se') \\"' _n
-file write fh `"[3pt]"' _n
-file write fh `"\text{Effect}_2 & & `fmt_e2'\sym{`star_e2'} \\"' _n
-file write fh `" & & (`fmt_e2se') \\"' _n
-file write fh `"[3pt]"' _n
-file write fh `"\text{Effect}_3 & & `fmt_e3'\sym{`star_e3'} \\"' _n
-file write fh `" & & (`fmt_e3se') \\"' _n
-file write fh `"[6pt]"' _n
-file write fh `"\multicolumn{3}{l}{\textit{Panel B: Pre-trend (placebo) tests}} \\"' _n
-file write fh `"[3pt]"' _n
-file write fh `"\text{Placebo}_1 & & `fmt_p1'\sym{`star_p1'} \\"' _n
-file write fh `" & & (`fmt_p1se') \\"' _n
-file write fh `"[3pt]"' _n
-file write fh `"\text{Placebo}_2 & & `fmt_p2'\sym{`star_p2'} \\"' _n
-file write fh `" & & (`fmt_p2se') \\"' _n
-file write fh `"[6pt]"' _n
+* dCdH effects — Effect_\ell rows
+file write fh `"Effect\$_1\$ & & `fmt_e1'\sym{`star_e1'} \\[2pt]"' _n
+file write fh `" & & (`fmt_e1se') \\[3pt]"' _n
+file write fh `"Effect\$_2\$ & & `fmt_e2'\sym{`star_e2'} \\[2pt]"' _n
+file write fh `" & & (`fmt_e2se') \\[3pt]"' _n
+file write fh `"Effect\$_3\$ & & `fmt_e3'\sym{`star_e3'} \\[2pt]"' _n
+file write fh `" & & (`fmt_e3se') \\[6pt]"' _n
+
+file write fh `"\multicolumn{3}{l}{\textit{Panel B: Pre-trend (placebo) tests}} \\[3pt]"' _n
+file write fh `"Placebo\$_1\$ & & `fmt_p1'\sym{`star_p1'} \\[2pt]"' _n
+file write fh `" & & (`fmt_p1se') \\[3pt]"' _n
+file write fh `"Placebo\$_2\$ & & `fmt_p2'\sym{`star_p2'} \\[2pt]"' _n
+file write fh `" & & (`fmt_p2se') \\[6pt]"' _n
+
 file write fh `"\midrule"' _n
 file write fh `"Placebo joint \$p\$-value & & `fmt_pjoint' \\"' _n
 file write fh `"Effects joint \$p\$-value & & `fmt_peff' \\"' _n
 file write fh `"N switchers (Effect\$_1\$) & & `fmt_nsw' \\"' _n
 file write fh `"Observations & `fmt_twfen' & `fmt_nobs' \\"' _n
-file write fh `"Village FE & Yes & Yes \\"' _n
-file write fh `"Year FE & Yes & Yes \\"' _n
+file write fh `"Village FE & \multicolumn{2}{c}{Yes} \\"' _n
+file write fh `"Year FE & \multicolumn{2}{c}{Yes} \\"' _n
 file write fh `"Controls & Yes & No\$^\dagger\$ \\"' _n
 file write fh `"\midrule"' _n
-file write fh `"\multicolumn{3}{p{0.80\textwidth}}{\textit{Notes:} Outcome: binary indicator for"' _n
+file write fh `"\multicolumn{3}{p{0.82\textwidth}}{\textit{Notes:} Outcome: binary indicator for"' _n
 file write fh `" any communal conflict (\texttt{conflict\_any}). Treatment:"' _n
 file write fh `" \$D_{\text{interval},it}=1\$ if any earthquake with MMI\$\geq\$VI occurred in"' _n
 file write fh `" \$[\text{enum}(t{-}1)+1\text{mo},\,\text{enum}(t){-}1\text{yr}{-}1\text{mo}]\$;"' _n
-file write fh `" non-absorbing (can switch 0\$\to\$1\$\to\$0). Sources: USGS ShakeMap event-level"' _n
-file write fh `" rasters; PODES 2005--2024 (7 waves). Sample: KRB Medium/High seismic hazard"' _n
-file write fh `" (\texttt{in\_sample}=1), native 2005 village boundaries. "' _n
-file write fh `" TWFE: \texttt{reghdfe} with lagged controls (population, roads, electrification,"' _n
-file write fh `" internet, police, health facilities, schools, district distance); SE clustered"' _n
-file write fh `" at village level. dCdH: \texttt{did\_multiplegt\_dyn} (de Chaisemartin \&"' _n
-file write fh `" D'Haultf\oe{}ille, 2024), Effect\$_\ell\$ = ATT\$_\ell\$ for villages switching"' _n
-file write fh `" to D\$=1\$ for the first time, \$\ell\$ waves after first switch."' _n
-file write fh `" \$\dagger\$ Controls omitted in dCdH: lagged controls are missing at wave 2005"' _n
-file write fh `" (first nb2005 wave, no prior PODES lag available), which is the baseline for"' _n
-file write fh `" all Effect\$_1\$ comparisons. TWFE with controls (\$-0.013^{***}\$) provides the"' _n
-file write fh `" controls-adjusted benchmark. * \$p<0.1\$ ** \$p<0.05\$ *** \$p<0.01\$} \\"' _n
+file write fh `" non-absorbing (can switch 0\$\to\$1\$\to\$0). Source: USGS ShakeMap event-level"' _n
+file write fh `" rasters; PODES 2005--2024 (7 waves). Sample: KRB Medium/High seismic hazard,"' _n
+file write fh `" native 2005 village boundaries (nb2005). Column (1) TWFE:"' _n
+file write fh `" \texttt{reghdfe} with lagged controls; SE clustered at village level."' _n
+file write fh `" Column (2) dCdH: \texttt{did\_multiplegt\_dyn} (de Chaisemartin \&"' _n
+file write fh `" D'Haultf\oe{}ille, 2024), Effect\$_\ell\$ = ATT for switchers \$\ell\$ waves"' _n
+file write fh `" after first switch; Placebo\$_\ell\$ tests parallel trends \$\ell\$ waves before"' _n
+file write fh `" first switch. \$\dagger\$ Controls omitted in dCdH: lagged controls missing at"' _n
+file write fh `" wave 2005 (first nb2005 wave); all Effect\$_1\$ comparisons require wave 2005"' _n
+file write fh `" as baseline. TWFE with controls (\$-0.013^{***}\$) is the controls-adjusted"' _n
+file write fh `" benchmark. * \$p<0.1\$ ** \$p<0.05\$ *** \$p<0.01\$} \\"' _n
 file write fh `"\bottomrule"' _n
 file write fh `"\end{tabular}"' _n
 file write fh `"\end{table}"' _n
