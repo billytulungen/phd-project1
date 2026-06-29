@@ -16,9 +16,9 @@ TWFE ($D_{\text{treat}}$) & $-0.0296^{***}$ & $-0.0331^{***}$ & $-0.0429^{***}$ 
 CS(2021) ATT & $-0.0373^{**}$ & $0.0383$ & $0.0131$ & $-0.0015$ \\
  & $(0.0143)$ & $(0.0681)$ & $(0.0152)$ & $(0.0097)$ \\[6pt]
 \multicolumn{5}{l}{\textit{Panel B: dCdH — non-absorbing treatment ($D_{\text{interval},it}=\mathbf{1}\{\text{MMI}\geq\text{VI in interval}\}$)}} \\[3pt]
-TWFE ($D_{\text{interval}}$) & $-0.0134^{***}$ & $-0.0156^{***}$ & $-0.0304^{***}$ & $-0.0184^{***}$ \\
+TWFE ($D_{\text{interval}}$) & $-0.0133^{***}$ & $-0.0156^{***}$ & $-0.0304^{***}$ & $-0.0184^{***}$ \\
  & $(0.0046)$ & $(0.0055)$ & $(0.0073)$ & $(0.0027)$ \\[3pt]
-dCdH Effect$_1$ & $-0.0218^{**}$ & $-0.0217^{**}$ & $-0.0272^{**}$ & $-0.0191^{***}$ \\
+dCdH Effect$_1$ & $-0.0218^{***}$ & $-0.0217^{**}$ & $-0.0272^{**}$ & $-0.0191^{***}$ \\
  & $(0.0069)$ & $(0.0079)$ & $(0.0103)$ & $(0.0042)$ \\[6pt]
 \midrule
 Ever-treated villages & 1,446 & 1,133 & 686 & 3,113 \\
@@ -30,8 +30,9 @@ Panel A: TWFE uses staggered absorbing treatment ($D_{\text{treat}}=1$ for all w
 CS(2021) uses \texttt{csdid} (dripw, not-yet-treated control, 500 reps).
 Panel B: $D_{\text{interval}}=1$ if any month in $[\text{enum}(t{-}1)+1\text{mo},\,\text{enum}(t){-}1\text{yr}{-}1\text{mo}]$ had MMI$\geq$VI
 (monthly aggregation from event-level ShakeMap rasters); non-absorbing (can switch 0$\to$1$\to$0).
-dCdH: \texttt{did\_multiplegt\_dyn}, Effect$_1$ = ATT one wave after first switch.
-Controls: lagged population, road access, electrification, school density, district distance.
+dCdH: \texttt{did\_multiplegt\_dyn}, Effect$_1$ = ATT one wave after first switch; controls omitted
+because lagged controls are missing at the baseline wave (wave 2005 in nb2005; wave 2008 in other baselines), making the first-step feasible without controls only.
+TWFE includes lagged controls: population, road access, electrification, school density, district distance.
 Sample: KRB Medium/High seismic hazard (in\_sample=1).
 * $p<0.1$ ** $p<0.05$ *** $p<0.01$} \\
 \bottomrule
