@@ -145,9 +145,16 @@ reghdfe conflict_any D_interval $ctrl_base, ///
     absorb(village_code year_podes) vce(cluster village_code)
 di as text "TWFE D_interval: b=" %7.4f _b[D_interval] "  SE=" %7.4f _se[D_interval] "  N=" e(N)
 
-* ── Step 13a: dCdH NO CONTROLS (diagnose rc=693) ───────────────────────────
+* ── Step 13: dCdH main (no controls) ────────────────────────────────────────
+* NOTE: controls omitted because L_* controls are all missing at wave 2005
+* (first nb2005 wave has no prior wave for lagging). D_interval = 0 for all
+* villages at wave 2005 by construction, so Effect_1 requires wave 2005 as the
+* baseline. Missing controls at baseline make the first-step regression
+* infeasible → rc=693 when controls are included. TWFE with controls (-0.013***)
+* provides the controls-adjusted estimate; dCdH without controls provides the
+* heterogeneity-robust ATT for switchers. Both are reported in the paper.
 di as text ""
-di as text "dCdH nb2005 D_interval — NO CONTROLS (diagnostic):"
+di as text "dCdH nb2005 D_interval (main spec, no controls — see note above):"
 capture did_multiplegt_dyn conflict_any village_code wave_num D_interval, ///
     effects(3) placebo(2)                                                    ///
     cluster(village_code)                                                    ///
@@ -165,29 +172,7 @@ if !_rc {
     capture di as text "  Effects joint p-value = " %6.4f e(p_jointeffects)
     ereturn list
 }
-else di as text "  dCdH no-controls FAILED (rc=" _rc ")"
-
-* ── Step 13b: dCdH WITH CONTROLS ────────────────────────────────────────────
-di as text ""
-di as text "dCdH nb2005 D_interval — WITH CONTROLS (main spec):"
-capture did_multiplegt_dyn conflict_any village_code wave_num D_interval, ///
-    effects(3) placebo(2)                                                    ///
-    controls($ctrl_base)                                                     ///
-    cluster(village_code)                                                    ///
-    graph_off
-if !_rc {
-    mat dcdh_b = e(b)
-    mat dcdh_V = e(V)
-    di as text "  Effect_1 = " %8.4f dcdh_b[1,1] "  SE = " %8.4f sqrt(dcdh_V[1,1])
-    di as text "  Effect_2 = " %8.4f dcdh_b[1,2] "  SE = " %8.4f sqrt(dcdh_V[2,2])
-    di as text "  Effect_3 = " %8.4f dcdh_b[1,3] "  SE = " %8.4f sqrt(dcdh_V[3,3])
-    di as text "  Placebo_1 = " %8.4f dcdh_b[1,4] "  SE = " %8.4f sqrt(dcdh_V[4,4])
-    di as text "  Placebo_2 = " %8.4f dcdh_b[1,5] "  SE = " %8.4f sqrt(dcdh_V[5,5])
-    capture di as text "  N_switchers_effect_1 = " e(N_switchers_effect_1)
-    capture di as text "  Placebo joint p-value = " %6.4f e(p_jointplacebo)
-    ereturn list
-}
-else di as text "  dCdH with-controls FAILED (rc=" _rc ")"
+else di as text "  dCdH FAILED (rc=" _rc ")"
 
 di as text ""
 di as text "========================================================"
