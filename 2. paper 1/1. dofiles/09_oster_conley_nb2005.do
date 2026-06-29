@@ -175,7 +175,8 @@ if `n_no_coord' / _N > 0.05 {
 
 di as text ""
 di as text "--- acreg: Conley 100km ---"
-acreg conflict_any L_D_mmi6 $ctrl_base, ///
+acreg conflict_any L_D_mmi6 $ctrl_base ///
+    if !missing(centroid_lat) & !missing(centroid_lon), ///
     latitude(centroid_lat) longitude(centroid_lon) dist(100) spatial ///
     pfe1(village_code) pfe2(year_podes) ///
     dropsingletons
@@ -191,7 +192,8 @@ di as text "  z = " %6.3f `z100' "  N = " `N_conley_100'
 
 di as text ""
 di as text "--- acreg: Conley 200km ---"
-acreg conflict_any L_D_mmi6 $ctrl_base, ///
+acreg conflict_any L_D_mmi6 $ctrl_base ///
+    if !missing(centroid_lat) & !missing(centroid_lon), ///
     latitude(centroid_lat) longitude(centroid_lon) dist(200) spatial ///
     pfe1(village_code) pfe2(year_podes) ///
     dropsingletons
