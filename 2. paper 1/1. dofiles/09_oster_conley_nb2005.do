@@ -169,23 +169,37 @@ if `n_no_coord' / _N > 0.05 {
     di as error "WARNING: >5% unmatched — check centroid CSV"
 }
 
-* Step 2b: Drop missing coordinates (acreg checks all obs, not just if-sample)
-drop if missing(centroid_lat) | missing(centroid_lon)
-di as text "N after dropping missing coords: " _N
+* Step 2b: FWL — partial out FE + controls via reghdfe, then acreg on residuals
+* (avoids need for hdfe package that acreg pfe1/pfe2 requires)
+di as text ""
+di as text "--- FWL: partial out FE + controls ---"
 
-* Conley SEs via acreg
-* acreg syntax: latitude() longitude() dist() spatial pfe1() pfe2() dropsingletons
-* pfe1/pfe2 partial out TWFE internally (equivalent to absorb(village_code year_podes))
+reghdfe conflict_any $ctrl_base, absorb(village_code year_podes) resid
+gen double resid_y = _reghdfe_resid
 
+reghdfe L_D_mmi6 $ctrl_base, absorb(village_code year_podes) resid
+gen double resid_D = _reghdfe_resid
+
+* Verify FWL coefficient = reghdfe controlled coefficient
+qui reg resid_y resid_D
+local b_fwl = _b[resid_D]
+di as text "FWL check: β_FWL=" %8.5f `b_fwl' " (should = β_star=" %8.5f `b_star' ")"
+if abs(`b_fwl' - `b_star') > 0.0001 {
+    di as error "WARNING: FWL β diverges — check controls are identical"
+}
+
+* Drop obs missing coordinates or residuals (acreg cannot handle any missing lat/lon)
+drop if missing(centroid_lat) | missing(centroid_lon) | missing(resid_y) | missing(resid_D)
+di as text "N for Conley regressions: " _N
+
+* Step 2c: Conley SEs via acreg on FWL residuals (no pfe needed — already partialled)
 di as text ""
 di as text "--- acreg: Conley 100km ---"
-acreg conflict_any L_D_mmi6 $ctrl_base, ///
-    latitude(centroid_lat) longitude(centroid_lon) dist(100) spatial ///
-    pfe1(village_code) pfe2(year_podes) ///
-    dropsingletons
+acreg resid_y resid_D, ///
+    latitude(centroid_lat) longitude(centroid_lon) dist(100) spatial
 
-local conley_b_100  = _b[L_D_mmi6]
-local conley_se_100 = _se[L_D_mmi6]
+local conley_b_100  = _b[resid_D]
+local conley_se_100 = _se[resid_D]
 local N_conley_100  = e(N)
 local z100          = `conley_b_100' / `conley_se_100'
 
@@ -195,13 +209,11 @@ di as text "  z = " %6.3f `z100' "  N = " `N_conley_100'
 
 di as text ""
 di as text "--- acreg: Conley 200km ---"
-acreg conflict_any L_D_mmi6 $ctrl_base, ///
-    latitude(centroid_lat) longitude(centroid_lon) dist(200) spatial ///
-    pfe1(village_code) pfe2(year_podes) ///
-    dropsingletons
+acreg resid_y resid_D, ///
+    latitude(centroid_lat) longitude(centroid_lon) dist(200) spatial
 
-local conley_b_200  = _b[L_D_mmi6]
-local conley_se_200 = _se[L_D_mmi6]
+local conley_b_200  = _b[resid_D]
+local conley_se_200 = _se[resid_D]
 local N_conley_200  = e(N)
 local z200          = `conley_b_200' / `conley_se_200'
 
