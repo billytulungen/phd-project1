@@ -169,14 +169,17 @@ if `n_no_coord' / _N > 0.05 {
     di as error "WARNING: >5% unmatched — check centroid CSV"
 }
 
-* Step 2b: Conley SEs via acreg
+* Step 2b: Drop missing coordinates (acreg checks all obs, not just if-sample)
+drop if missing(centroid_lat) | missing(centroid_lon)
+di as text "N after dropping missing coords: " _N
+
+* Conley SEs via acreg
 * acreg syntax: latitude() longitude() dist() spatial pfe1() pfe2() dropsingletons
 * pfe1/pfe2 partial out TWFE internally (equivalent to absorb(village_code year_podes))
 
 di as text ""
 di as text "--- acreg: Conley 100km ---"
-acreg conflict_any L_D_mmi6 $ctrl_base ///
-    if !missing(centroid_lat) & !missing(centroid_lon), ///
+acreg conflict_any L_D_mmi6 $ctrl_base, ///
     latitude(centroid_lat) longitude(centroid_lon) dist(100) spatial ///
     pfe1(village_code) pfe2(year_podes) ///
     dropsingletons
@@ -192,8 +195,7 @@ di as text "  z = " %6.3f `z100' "  N = " `N_conley_100'
 
 di as text ""
 di as text "--- acreg: Conley 200km ---"
-acreg conflict_any L_D_mmi6 $ctrl_base ///
-    if !missing(centroid_lat) & !missing(centroid_lon), ///
+acreg conflict_any L_D_mmi6 $ctrl_base, ///
     latitude(centroid_lat) longitude(centroid_lon) dist(200) spatial ///
     pfe1(village_code) pfe2(year_podes) ///
     dropsingletons
