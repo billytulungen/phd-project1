@@ -34,16 +34,24 @@ di as text "N in_sample: " _N
 * Controls: no L_mblphn (drops wave 2005)
 global ctrl_base "L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap"
 
+* Restrict to common sample (non-missing controls + treatment + outcome)
+* Oster requires same N for both regressions
+mark samp_oster
+markout samp_oster L_D_mmi6 conflict_any $ctrl_base
+di as text "Common sample N for Oster: " _N " → " %9.0fc sum(samp_oster) " with all vars non-missing"
+qui count if samp_oster == 1
+di as text "Oster sample N: " r(N)
+
 * ════════════════════════════════════════════════════════════════════════════════
 * SECTION 1: OSTER (2019) COEFFICIENT STABILITY
 * ════════════════════════════════════════════════════════════════════════════════
 di as text ""
 di as text "=== SECTION 1: OSTER (2019) ==="
 
-* Step 1a: Uncontrolled (treatment + FE only)
+* Step 1a: Uncontrolled (treatment + FE only) — on common sample
 di as text ""
-di as text "--- Step 1a: Uncontrolled regression ---"
-reghdfe conflict_any L_D_mmi6, ///
+di as text "--- Step 1a: Uncontrolled regression (common sample) ---"
+reghdfe conflict_any L_D_mmi6 if samp_oster, ///
     absorb(village_code year_podes) vce(cluster village_code)
 
 local b_tilde   = _b[L_D_mmi6]
@@ -56,10 +64,10 @@ di as text "  β_tilde  = " %8.5f `b_tilde' "  SE = " %8.5f `se_tilde'
 di as text "  R²_within (uncontrolled) = " %8.6f `r2_tilde'
 di as text "  N = " `N_tilde'
 
-* Step 1b: Controlled (treatment + controls + FE)
+* Step 1b: Controlled (treatment + controls + FE) — same common sample
 di as text ""
-di as text "--- Step 1b: Controlled regression ---"
-reghdfe conflict_any L_D_mmi6 $ctrl_base, ///
+di as text "--- Step 1b: Controlled regression (common sample) ---"
+reghdfe conflict_any L_D_mmi6 $ctrl_base if samp_oster, ///
     absorb(village_code year_podes) vce(cluster village_code)
 
 local b_star    = _b[L_D_mmi6]
@@ -171,13 +179,14 @@ di as text ""
 di as text "--- FWL: partial out FE + controls ---"
 
 * Y residual: conflict_any ~ controls + FE
-reghdfe conflict_any $ctrl_base, absorb(village_code year_podes)
-predict double resid_y, resid
-di as text "Y residual: mean=" %8.6f e(N) " N=" e(N)
+* reghdfe stores residuals in _reghdfe_resid when resid option is specified
+reghdfe conflict_any $ctrl_base, absorb(village_code year_podes) resid
+gen double resid_y = _reghdfe_resid
+di as text "Y residual: N=" e(N)
 
 * D residual: L_D_mmi6 ~ controls + FE
-reghdfe L_D_mmi6 $ctrl_base, absorb(village_code year_podes)
-predict double resid_D, resid
+reghdfe L_D_mmi6 $ctrl_base, absorb(village_code year_podes) resid
+gen double resid_D = _reghdfe_resid
 
 * Verify FWL coefficient matches controlled reghdfe
 qui reg resid_y resid_D, noconstant
