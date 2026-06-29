@@ -89,28 +89,30 @@ di as text "  b_reord[4] = " %8.4f b_reord[1,4] " (Effect_2)"
 di as text "  b_reord[5] = " %8.4f b_reord[1,5] " (Effect_3)"
 
 * ── Export betahat as CSV ─────────────────────────────────────────────────────
+* Transpose 1×5 → 5×1 so svmat gives 5 rows
+mat b_reord_T = b_reord'
 clear
-svmat b_reord
+svmat b_reord_T
 gen name = ""
-replace name = "Placebo_2" in 1
-replace name = "Placebo_1" in 2
-replace name = "Effect_1"  in 3
-replace name = "Effect_2"  in 4
-replace name = "Effect_3"  in 5
-rename b_reord1 beta
+replace name = "Placebo_2" if _n == 1
+replace name = "Placebo_1" if _n == 2
+replace name = "Effect_1"  if _n == 3
+replace name = "Effect_2"  if _n == 4
+replace name = "Effect_3"  if _n == 5
+rename b_reord_T1 beta
 order name beta
 export delimited using "3. temp/dcdh_betahat_nb2005.csv", replace
 di as text "Exported: 3. temp/dcdh_betahat_nb2005.csv"
 
-* ── Export VCV as CSV ─────────────────────────────────────────────────────────
+* ── Export VCV as CSV (5×5) ───────────────────────────────────────────────────
 clear
 svmat V_reord
 gen row_name = ""
-replace row_name = "Placebo_2" in 1
-replace row_name = "Placebo_1" in 2
-replace row_name = "Effect_1"  in 3
-replace row_name = "Effect_2"  in 4
-replace row_name = "Effect_3"  in 5
+replace row_name = "Placebo_2" if _n == 1
+replace row_name = "Placebo_1" if _n == 2
+replace row_name = "Effect_1"  if _n == 3
+replace row_name = "Effect_2"  if _n == 4
+replace row_name = "Effect_3"  if _n == 5
 rename (V_reord1 V_reord2 V_reord3 V_reord4 V_reord5) ///
        (Placebo_2 Placebo_1 Effect_1 Effect_2 Effect_3)
 order row_name
