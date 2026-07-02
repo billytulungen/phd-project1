@@ -145,15 +145,22 @@ L1["source"] = "L1_mfd_altvintage"
 log.info(f"  L1 recovered: {len(L1):,} desa (province-validated)")
 
 # ══ STEP 5: L2 — 2011 map fill (centroid province-validated) ═══════════════════
+# OPTIONAL layer: only runs if the old 2011-based map backup is present.
+# In practice contributes ~0 (its scrambled attribution fails province-validation),
+# so a fresh clone without the .bak reproduces the same coverage.
 log.info("\nSTEP 5: L2 peta-2011 fill")
 done = set(L0["id_parent_2005"]) | set(L1["id_parent_2005"])
 still = (U05 - done)
-old = gpd.read_file(OLD_2005)
-if old.crs is None: old = old.set_crs(f"EPSG:{CRS}")
-L2 = old[old["id_parent_2005"].isin(still)].copy()
-# province reference from L0 (dissolve by prov) for centroid validation
-provref = L0.dissolve(by="prov_kode", as_index=False)[["prov_kode","geometry"]]
-if len(L2):
+L2 = gpd.GeoDataFrame(columns=COLS, crs=f"EPSG:{CRS}")
+if not OLD_2005.exists():
+    log.info(f"  OLD 2011 map backup not found — L2 skipped (optional layer)")
+else:
+    old = gpd.read_file(OLD_2005)
+    if old.crs is None: old = old.set_crs(f"EPSG:{CRS}")
+    L2 = old[old["id_parent_2005"].isin(still)].copy()
+    # province reference from L0 (dissolve by prov) for centroid validation
+    provref = L0.dissolve(by="prov_kode", as_index=False)[["prov_kode","geometry"]]
+    if len(L2):
     L2 = L2.to_crs(f"EPSG:{CRS}")
     cent = L2.copy(); cent["geometry"] = cent.geometry.centroid
     j = gpd.sjoin(cent, provref, how="left", predicate="within")
