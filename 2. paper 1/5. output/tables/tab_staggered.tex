@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Staggered DiD: Effect of First Earthquake Exposure (MMI$\geq) on Conflict}
+\label{tab:staggered_did}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{4}{c}{Baseline} \\
+\cmidrule(lr){2-5}
+Estimator & nb2005 & nb2008 & nb2011 & b2003 \\
+\midrule
+TWFE ({treat}$) & -0.027016 \\
+  & (0.003768) \\
+\addlinespace
+CS(2021) ATT & -0.034290 \\
+  & (0.005451) \\
+\midrule
+\multicolumn{5}{l}{\textit{Notes:} SE clustered at village level.} \\
+\multicolumn{5}{l}{Treatment: {year}$ = first calendar year D\textsubscript{mmi6}=1 from annual ShakeMap rasters.} \\
+\multicolumn{5}{l}{TWFE: {treat,it}=\mathbf{1}\{t \geq g_{year,i}\}$; village + year FE.} \\
+\multicolumn{5}{l}{CS(2021): \texttt{csdid}, method(dripw), not-yet-treated control group.} \\
+\multicolumn{5}{l}{Event study in calendar years relative to first MMI$\geq exposure.} \\
+\multicolumn{5}{l}{Sample: KRB Medium/High seismic hazard zones (in\_sample=1).} \\
+\multicolumn{5}{l}{* p$<$0.1, ** p$<$0.05, *** p$<$0.01}
+\bottomrule
+\end{tabular}
+\end{table}
