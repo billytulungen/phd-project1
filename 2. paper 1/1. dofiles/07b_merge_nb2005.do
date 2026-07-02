@@ -11,7 +11,7 @@ di "Merge MMI/KRB into PODES panel — nb2005 native boundaries"
 di _dup(70) "="
 
 foreach dep in "3. temp/mmi_annual_raster_native_b2005.csv" ///
-               "3. temp/krb_flag_native_b2005.csv"           ///
+               "4. cleandata/krb_flag_native_b2005.csv"      ///
                "4. cleandata/podes_panel_b2005_harmonized.dta" {
     capture confirm file "`dep'"
     if _rc != 0 {
