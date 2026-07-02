@@ -33,4 +33,6 @@ else {
 di ""
 di "07b_merge_nb2005.do  DONE  $S_TIME"
 
-log close
+* capture: nested 04_mmi_merge_native.do manages its own (unnamed) log and
+* closes this one, so a plain `log close` here would raise r(606).
+capture log close
