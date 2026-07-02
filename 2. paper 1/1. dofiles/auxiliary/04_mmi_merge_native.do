@@ -69,8 +69,8 @@ else {
     local keys   "id_parent_2005 id_parent_2008 id_parent_2011"
 }
 
-* ── Verify inputs exist ────────────────────────────────────────────────────────
-foreach bdta in b2005 b2008 b2011 {
+* ── Verify inputs exist (only for requested baseline(s)) ──────────────────────
+foreach bdta of local bases {
     confirm file "4. cleandata/podes_mmi_`bdta'.dta"
     confirm file "4. cleandata/krb_flag_native_`bdta'.csv"
     confirm file "3. temp/mmi_annual_raster_native_`bdta'.csv"
