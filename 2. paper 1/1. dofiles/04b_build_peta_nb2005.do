@@ -48,8 +48,7 @@ di ""
 di "Coverage summary (from build_peta_2005_from2014.log):"
 capture confirm file "2. log/build_peta_2005_from2014.log"
 if _rc == 0 {
-    type "2. log/build_peta_2005_from2014.log", starbang("  PODES-2005 covered")
-    type "2. log/build_peta_2005_from2014.log", starbang("  GPS province-match")
+    shell grep -E "PODES-2005 covered|GPS province-match|Hard floor|L[0-9]_" "2. log/build_peta_2005_from2014.log"
 }
 
 di ""
