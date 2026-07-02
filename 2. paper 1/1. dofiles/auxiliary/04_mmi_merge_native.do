@@ -401,7 +401,7 @@ di ""
 di _dup(70) "="
 di "SELESAI  $S_DATE  $S_TIME"
 di "Output files:"
-foreach bdta in b2005 b2008 b2011 {
+foreach bdta of local bases {
     di "  4. cleandata/podes_mmi_native_`bdta'.dta"
 }
 di _dup(70) "="
