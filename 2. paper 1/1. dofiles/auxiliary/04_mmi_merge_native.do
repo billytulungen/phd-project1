@@ -85,7 +85,8 @@ local WINDOW_MAX = 2024
 * LOOP: one iteration per native baseline
 * ══════════════════════════════════════════════════════════════════════════════
 
-forvalues k = 1/3 {
+local n_bases : word count `bases'
+forvalues k = 1/`n_bases' {
 
     local bdta : word `k' of `bases'
     local yr   : word `k' of `yrs'
