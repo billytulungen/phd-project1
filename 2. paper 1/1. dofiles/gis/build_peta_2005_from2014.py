@@ -161,16 +161,16 @@ else:
     # province reference from L0 (dissolve by prov) for centroid validation
     provref = L0.dissolve(by="prov_kode", as_index=False)[["prov_kode","geometry"]]
     if len(L2):
-    L2 = L2.to_crs(f"EPSG:{CRS}")
-    cent = L2.copy(); cent["geometry"] = cent.geometry.centroid
-    j = gpd.sjoin(cent, provref, how="left", predicate="within")
-    j["okprov"] = j["prov_kode_left"].str[:2] == j["prov_kode_right"]
-    keep_ids = set(j.loc[j["okprov"], "id_parent_2005"])
-    L2 = L2[L2["id_parent_2005"].isin(keep_ids)].copy()
-    for c in ["prov_kode","kab_kode","nm_prov","nm_kab","nm_kec","nm_desa"]:
-        if c not in L2.columns: L2[c] = ""
-    L2["prov_kode"] = L2["id_parent_2005"].str[:2]; L2["kab_kode"] = L2["id_parent_2005"].str[:4]
-    L2["source"] = "L2_peta2011"
+        L2 = L2.to_crs(f"EPSG:{CRS}")
+        cent = L2.copy(); cent["geometry"] = cent.geometry.centroid
+        j = gpd.sjoin(cent, provref, how="left", predicate="within")
+        j["okprov"] = j["prov_kode_left"].str[:2] == j["prov_kode_right"]
+        keep_ids = set(j.loc[j["okprov"], "id_parent_2005"])
+        L2 = L2[L2["id_parent_2005"].isin(keep_ids)].copy()
+        for c in ["prov_kode","kab_kode","nm_prov","nm_kab","nm_kec","nm_desa"]:
+            if c not in L2.columns: L2[c] = ""
+        L2["prov_kode"] = L2["id_parent_2005"].str[:2]; L2["kab_kode"] = L2["id_parent_2005"].str[:4]
+        L2["source"] = "L2_peta2011"
 log.info(f"  L2 filled: {len(L2):,} desa (centroid province-validated)")
 
 # ══ STEP 6: L3 — parent-2003 borrow ═══════════════════════════════════════════
