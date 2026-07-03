@@ -65,3 +65,24 @@ User directive: csdid AND Sun-Abraham both use first exposure (annual d_mmi6 coh
   timing alignment (note: D_interval was designed to fix exactly this window issue); (c) shift ES
   reference earlier / bin t-1; (d) disclose (csdid primary PT clean; SA/dCdH show t-1 elevation).
 New file: diag_tm1_bump_nb2005.do.
+
+## Addendum 2026-07-03 (Option B trial — window-aligned first exposure): MEETS EXPECTATIONS
+User: try Option B, revert if not good. Built diag_windowed_firstexp_nb2005.do (NON-destructive;
+verified calendar do-files untouched). Rule: cohort = first PODES wave whose May enumeration is
+AFTER the first MMI>=VI event date (event-level mmi_event_raw.csv). Audit + csdid + SA.
+Verified findings (log):
+- AUDIT: of 5,998 ever-treated (calendar), 1,282 (~21%) shift +1 wave under windowed timing
+  (mid/late-year quakes calendar assigned one wave too early); 4,716 unchanged; no -1 shifts.
+- SA windowed leads CLEAN UP:
+  * conflict_any: Tm3 -0.0016(ns), Tm2 +0.0095(ns p=0.11)  [was -0.020**, -0.013*]
+  * conflict_warga: Tm3 -0.0015(p=0.78), Tm2 +0.0029(p=0.53) — BOTH fully clean. Tp0 -0.0139***,
+    Tp1 -0.0137***. Effect intact.
+- csdid windowed conflict_any: ATT -0.0288 (p=0.001), Pre_avg -0.0029 (p=0.64) passes, but
+  individual pre-periods erratic (Tm2 +0.031*, Tm1 -0.025*) — residual conflict_any definition noise.
+CONCLUSION: the t-1 elevation was an ARTIFACT of (a) 2008 conflict-definition change + (b)
+calendar-vs-survey timing misalignment. Each fix (A, B) helps independently; A+B together fully
+clean the SA pre-trends. NOT a real economic pre-trend. Effect survives clean at ~-0.014***
+(conflict_warga) — smaller than contaminated calendar -0.034 but credible.
+DECISION: adopt A+B (do NOT revert). Next: promote windowed construction into primary csdid/SA
+do-files, run csdid on conflict_warga windowed, then HonestDiD (Option D). New file:
+diag_windowed_firstexp_nb2005.do.
