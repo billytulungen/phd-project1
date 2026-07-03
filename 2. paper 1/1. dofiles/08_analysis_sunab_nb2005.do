@@ -5,16 +5,18 @@
 * Third heterogeneity-robust staggered estimator alongside CS(2021) csdid and
 * dCdH (did_multiplegt_dyn). Uses eventstudyinteract (requires avar).
 *
-* Treatment: same D_interval construction as 08_analysis_csdid_nb2005.do
-*   g_year_wave = first wave_num (1..7) where D_interval == 1 (absorbing)
-*   Never-treated (g_year_wave missing) = control cohort for SA.
-*   Always-treated (g_year_wave == 1, i.e. exposed at baseline wave 2005)
-*     are dropped — no clean pre-period, cannot serve in event study.
+* Treatment: FIRST EXPOSURE to MMI >= VI (absorbing), IDENTICAL construction to
+*   08_analysis_csdid_nb2005.do — SA is a cohort/absorbing estimator, so it must
+*   share csdid's first-exposure cohort definition (NOT the dCdH D_interval
+*   switching measure).
+*   g_year = first year d_mmi6==1 (annual ShakeMap MMI, village-parent level).
+*   Binned to first-observing PODES wave -> g_wave; wave_num grid 2..8.
+*   g_wave = 1 (<=2002) or 2 (2003-2005) = always-treated in nb2005 -> DROPPED
+*     (no clean pre-period; matches csdid notyet). Cohorts 3..8 estimated.
+*   Never-treated (g_wave==0) = control cohort.
 *
-* Spec: NO controls (baseline wave 2005 has no lagged controls; matches the
-*   dCdH main spec in 08_robustness_dcdh_dinterval_nb2005.do). Village + year
-*   FE absorbed; SEs clustered at village level.
-*
+* Spec: NO controls (baseline wave 2005 has no lagged controls; matches dCdH main
+*   spec). Village + year FE absorbed; SEs clustered at village level.
 * Event window: leads Tm3(<=-3), Tm2; reference = -1 (omitted); lags Tp0..Tp2,
 *   Tp3(>=+3). Leads test parallel trends (should be ~0).
 *
@@ -29,12 +31,11 @@ cd "/Users/billytulungen/PhD Project/2. paper 1"
 log using "2. log/08_analysis_sunab_nb2005.log", replace text
 
 di as text "========================================================"
-di as text " Sun & Abraham (2021) IW event study — nb2005 baseline"
+di as text " Sun & Abraham (2021) IW event study — nb2005 (FIRST EXPOSURE)"
 di as text " Date: $S_DATE $S_TIME"
 di as text "========================================================"
 
-* ── Dependencies (install once via: ssc install eventstudyinteract; ssc install avar) ──
-* Both are pre-installed in this environment; confirm presence and stop if missing.
+* ── Dependencies (install once: ssc install eventstudyinteract; ssc install avar) ──
 capture which eventstudyinteract
 if _rc {
     di as error "eventstudyinteract not installed — run: ssc install eventstudyinteract"
@@ -46,56 +47,80 @@ if _rc {
     exit 111
 }
 
-* ── Load data ─────────────────────────────────────────────────────────────────
+* ── Part 0: first-exposure g_year from annual MMI raster (as in csdid) ────────
+di as text ""
+di as text "── Part 0: g_year = first year d_mmi6==1 (first exposure) ──"
+import delimited "4. cleandata/mmi_annual_raster_only.csv", ///
+    clear varnames(1) stringcols(_all)
+* NOTE: import delimited lowercases D_mmi* -> d_mmi*
+destring year mmi_mean d_mmi5 d_mmi6 d_mmi7 n_events_with_mmi, replace force
+gen str10 _id = string(real(id_parent_2003), "%010.0f")
+replace id_parent_2003 = _id if !missing(real(id_parent_2003))
+drop _id
+keep if d_mmi6 == 1
+collapse (min) g_year = year, by(id_parent_2003)
+quietly count
+di as text "  Ever-treated village-parents (d_mmi6==1 ever): " r(N)
+tempfile _g
+save `_g'
+
+* ── Part 1: Load nb2005 panel + merge first-exposure g_year ──────────────────
 use "4. cleandata/podes_mmi_native_b2005.dta", clear
 keep if in_sample == 1
 di as text "N in_sample: " _N
 
+merge m:1 id_parent_2003 using `_g', nogen keepusing(g_year) keep(master match)
+replace g_year = 0 if missing(g_year)
+
 xtset village_code year_podes
-bysort id_parent_2003 (year_podes): gen wave_num = _n
-label var wave_num "PODES wave ordinal (1=2005, 7=2024)"
 
-* ── Merge D_interval (identical to csdid main) ───────────────────────────────
-confirm file "3. temp/D_interval_nb2005_temp.dta"
-merge m:1 id_parent_2003 year_podes using "3. temp/D_interval_nb2005_temp.dta", ///
-    keepusing(D_interval) keep(1 3) nogenerate
-replace D_interval = 0 if missing(D_interval)
+* ── Part 1b: wave_num ordinal + g_wave (first-observing wave) ────────────────
+gen wave_num = .
+replace wave_num = 2 if year_podes == 2005
+replace wave_num = 3 if year_podes == 2008
+replace wave_num = 4 if year_podes == 2011
+replace wave_num = 5 if year_podes == 2014
+replace wave_num = 6 if year_podes == 2018
+replace wave_num = 7 if year_podes == 2021
+replace wave_num = 8 if year_podes == 2024
+label var wave_num "PODES wave ordinal (2=2005 ... 8=2024)"
 
-* ── Cohort (first-treated wave); missing = never treated ─────────────────────
-gen _g_tmp = wave_num if D_interval == 1
-bysort village_code: egen cohort = min(_g_tmp)
-drop _g_tmp
-label var cohort "First wave of MMI>=VI exposure (missing = never treated)"
+gen cohort = .
+replace cohort = 1 if g_year > 0    & g_year <= 2002
+replace cohort = 2 if g_year > 2002 & g_year <= 2005
+replace cohort = 3 if g_year > 2005 & g_year <= 2008
+replace cohort = 4 if g_year > 2008 & g_year <= 2011
+replace cohort = 5 if g_year > 2011 & g_year <= 2014
+replace cohort = 6 if g_year > 2014 & g_year <= 2018
+replace cohort = 7 if g_year > 2018 & g_year <= 2021
+replace cohort = 8 if g_year > 2021 & g_year <= 2024
+label var cohort "First-exposure wave (missing = never treated)"
 
-gen byte never_treat = missing(cohort)
+gen byte never_treat = (g_year == 0)
 label var never_treat "=1 for never-treated control cohort"
 
 di as text ""
-di as text "Cohort distribution (first-treated wave, one row per village):"
+di as text "Cohort distribution (one row per village):"
 preserve
     bysort village_code: keep if _n == 1
     tab cohort, missing
 restore
 
-* Drop always-treated (exposed at baseline wave 1 = 2005): no pre-period
-count if cohort == 1 & year_podes == 2005
-di as text "Always-treated villages (cohort==1) to drop: " r(N)
-drop if cohort == 1
+* Drop always-treated (cohort 1,2 = first exposure <=2005 = no pre-period)
+count if inlist(cohort,1,2) & year_podes == 2005
+di as text "Always-treated villages (cohort 1 or 2) to drop: " r(N)
+drop if inlist(cohort,1,2)
 
 * ── Relative time + event-time dummies ───────────────────────────────────────
 gen rel_time = wave_num - cohort   // missing for never-treated
 label var rel_time "Waves since first exposure (missing = never treated)"
 
-* Leads (pre): bin <=-3; -2 ; reference -1 omitted
-gen byte g_Tm3 = (rel_time <= -3) & !never_treat
+gen byte g_Tm3 = (rel_time <= -3) & !never_treat & !missing(rel_time)
 gen byte g_Tm2 = (rel_time == -2) & !never_treat
-* Lags (post): 0,1,2 ; bin >=+3
 gen byte g_Tp0 = (rel_time == 0)  & !never_treat
 gen byte g_Tp1 = (rel_time == 1)  & !never_treat
 gen byte g_Tp2 = (rel_time == 2)  & !never_treat
 gen byte g_Tp3 = (rel_time >= 3)  & !never_treat & !missing(rel_time)
-
-* Never-treated: all event dummies already 0 (they anchor the control cohort)
 
 di as text ""
 di as text "Event-time dummy sums (obs per relative period):"
@@ -106,9 +131,7 @@ foreach v in g_Tm3 g_Tm2 g_Tp0 g_Tp1 g_Tp2 g_Tp3 {
 
 * ── Sun & Abraham IW event study ─────────────────────────────────────────────
 di as text ""
-di as text "Running eventstudyinteract (SA IW estimator, never-treated control)..."
-di as text "  Reference period: rel_time == -1 (omitted)"
-
+di as text "Running eventstudyinteract (SA IW, never-treated control, ref=-1)..."
 eventstudyinteract conflict_any g_Tm3 g_Tm2 g_Tp0 g_Tp1 g_Tp2 g_Tp3, ///
     cohort(cohort)              ///
     control_cohort(never_treat) ///
