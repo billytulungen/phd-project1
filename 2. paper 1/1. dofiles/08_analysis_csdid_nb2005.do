@@ -42,12 +42,13 @@ di as text ""
 di as text "── Part 0: g_year = first year D_mmi6==1 (first exposure) ──"
 import delimited "4. cleandata/mmi_annual_raster_only.csv", ///
     clear varnames(1) stringcols(_all)
-destring year mmi_mean D_mmi5 D_mmi6 D_mmi7 n_events_with_mmi, replace force
+* NOTE: import delimited lowercases D_mmi* -> d_mmi*
+destring year mmi_mean d_mmi5 d_mmi6 d_mmi7 n_events_with_mmi, replace force
 gen str10 _id = string(real(id_parent_2003), "%010.0f")
 replace id_parent_2003 = _id if !missing(real(id_parent_2003))
 drop _id
 
-keep if D_mmi6 == 1
+keep if d_mmi6 == 1
 collapse (min) g_year = year, by(id_parent_2003)
 quietly count
 di as text "  Ever-treated village-parents (D_mmi6==1 ever): " r(N)
