@@ -43,3 +43,25 @@ Open questions:
 LEARN tags:
 - [LEARN:econ] After the Jul-2 nb2005 panel rebuild, staggered ATTs shrank (~-0.044 → -0.014/-0.034);
   all pre-rebuild analysis logs and paper numbers are stale. dCdH ≈ Sun-Abraham (both ≈ -0.021).
+
+## Addendum 2026-07-03 (later): csdid & SA aligned to FIRST EXPOSURE + t-1 diagnosis
+User directive: csdid AND Sun-Abraham both use first exposure (annual d_mmi6 cohort), not D_interval.
+- csdid rewritten (08_analysis_csdid_nb2005.do): ATT -0.0343 (SE .0055), Pre_avg +0.0020 p=0.740 → PT clean.
+  Bug fixed: import delimited lowercases D_mmi*→d_mmi*.
+- SA rewritten to first exposure: Tp0 -0.0249*** but LEADS sig-neg: Tm3 -0.020** Tm2 -0.013*.
+  Diverges from csdid's clean Pre_avg.
+- Ran diag_tm1_bump_nb2005.do to explain divergence. Findings (all verified log):
+  * Part1b raw means by event-time: conflict RISES -4→-1 (any .034→.053; warga .022→.031) then DROPS
+    at t0. Present in BOTH outcomes → NOT a pure 2008-definition artifact.
+  * Part2 SA ref=-2 finer leads: Tm3~0 (ns), Tm1 +0.010* → elevation CONCENTRATED at t-1.
+  * Part3 SA on conflict_warga (definition-consistent): Tm2 turns ns (was -0.013*), Tm3 weakens to
+    p=0.045 (was p=0.002). → 2008 definition break explains ~HALF the conflict_any pre-trend;
+    a residual mild pre-elevation at t-1 remains even with consistent measure.
+  * csdid Pre_avg (not-yet-treated normalization) masks this; -1-referenced SA/dCdH reveal it.
+- CONCLUSION: genuine mild conflict elevation concentrated in the wave BEFORE first exposure, partly
+  (~half) driven by the 2008 conflict-definition change, partly residual. Earthquakes can't be
+  anticipated → likely treatment-timing/g_year calendar-vs-survey-window misalignment or mean
+  reversion. Open fix options: (a) conflict_warga as primary outcome; (b) re-examine g_year→wave
+  timing alignment (note: D_interval was designed to fix exactly this window issue); (c) shift ES
+  reference earlier / bin t-1; (d) disclose (csdid primary PT clean; SA/dCdH show t-1 elevation).
+New file: diag_tm1_bump_nb2005.do.
