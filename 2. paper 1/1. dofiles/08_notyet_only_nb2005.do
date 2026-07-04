@@ -69,15 +69,15 @@ di as text " "
 di as text "---- csdid conflict_any (not-yet-treated controls only) ----"
 set seed 42
 capture noisily csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
-capture csdid_estat simple
-capture csdid_estat event
+capture noisily csdid_estat simple
+capture noisily csdid_estat event
 
 di as text " "
 di as text "---- csdid conflict_warga (not-yet-treated controls only) ----"
 set seed 42
 capture noisily csdid conflict_warga $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
-capture csdid_estat simple
-capture csdid_estat event
+capture noisily csdid_estat simple
+capture noisily csdid_estat event
 
 di as text " "
 di as text "==== DONE $S_DATE $S_TIME ===="
