@@ -1,0 +1,108 @@
+********************************************************************************
+* 08_sutva_estimate_nb2005.do
+* SUTVA / spatial-spillover test for absorbing windowed first exposure (nb2005).
+* Part 1: spatial-lag of treatment (neighbours' treated share) — is the DIRECT
+*         effect (D_treat) stable, and is the spillover (sl) non-trivial?
+* Part 2: DONUT — drop never-treated controls with a treated neighbour (contaminated)
+*         and re-estimate. If the effect holds, SUTVA violation is not driving it.
+* Both outcomes; radii 10/25/50 km. (Brace-free.)
+* Output: 2. log/08_sutva_estimate_nb2005.log
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/08_sutva_estimate_nb2005.log", replace text
+
+di as text "==== SUTVA spillover test (windowed) ===="
+di as text " Date: $S_DATE $S_TIME"
+
+global ctrl_base "L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap"
+
+* spatial objects
+import delimited "3. temp/sutva_spatial_nb2005.csv", clear
+tempfile sp
+save `sp'
+
+use "4. cleandata/podes_mmi_native_b2005.dta", clear
+keep if in_sample == 1
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+gen wave_num = .
+replace wave_num = 2 if year_podes == 2005
+replace wave_num = 3 if year_podes == 2008
+replace wave_num = 4 if year_podes == 2011
+replace wave_num = 5 if year_podes == 2014
+replace wave_num = 6 if year_podes == 2018
+replace wave_num = 7 if year_podes == 2021
+replace wave_num = 8 if year_podes == 2024
+drop if g_wave == 2
+gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
+merge m:1 village_code wave_num using `sp', keep(master match) nogenerate
+
+* ================= Part 1: spatial-lag of treatment =================
+di as text " "
+di as text "==== Part 1: spillover (spatial lag), conflict_any ===="
+di as text "  baseline (no spillover):"
+reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat]
+di as text "  + spillover 25km:"
+reghdfe conflict_any D_treat sl_r25 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  | sl_r25 b=" %8.4f _b[sl_r25] "  SE=" %7.4f _se[sl_r25]
+di as text "  + spillover 50km:"
+reghdfe conflict_any D_treat sl_r50 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  | sl_r50 b=" %8.4f _b[sl_r50] "  SE=" %7.4f _se[sl_r50]
+di as text "  + spillover 10km:"
+reghdfe conflict_any D_treat sl_r10 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  | sl_r10 b=" %8.4f _b[sl_r10] "  SE=" %7.4f _se[sl_r10]
+
+di as text " "
+di as text "==== Part 1: spillover (spatial lag), conflict_warga ===="
+di as text "  baseline:"
+reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat]
+di as text "  + spillover 25km:"
+reghdfe conflict_warga D_treat sl_r25 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  | sl_r25 b=" %8.4f _b[sl_r25] "  SE=" %7.4f _se[sl_r25]
+di as text "  + spillover 50km:"
+reghdfe conflict_warga D_treat sl_r50 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  | sl_r50 b=" %8.4f _b[sl_r50] "  SE=" %7.4f _se[sl_r50]
+
+* ================= Part 2: DONUT (drop contaminated never-treated) =================
+di as text " "
+di as text "==== Part 2: DONUT — reghdfe D_treat after dropping contaminated never-treated ===="
+di as text "  [conflict_any] full sample D_treat (ref) = -0.0266"
+
+preserve
+drop if donut_r25 == 1
+di as text "  donut 25km: N=" _N
+reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    [any]   D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    [warga] D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+restore
+
+preserve
+drop if donut_r50 == 1
+di as text "  donut 50km: N=" _N
+reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    [any]   D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+di as text "    [warga] D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+restore
+
+* ---- DONUT csdid (primary estimator) for conflict_any at 25km ----
+di as text " "
+di as text "==== Part 2b: DONUT csdid conflict_any (25km) ===="
+drop if donut_r25 == 1
+set seed 42
+capture noisily csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+capture noisily csdid_estat simple
+capture noisily csdid_estat event
+
+di as text " "
+di as text "==== DONE $S_DATE $S_TIME ===="
+log close
