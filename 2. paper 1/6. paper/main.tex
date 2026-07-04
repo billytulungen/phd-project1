@@ -688,8 +688,58 @@ Tp4) are consistently negative and range from $-0.023$ to $-0.041$.
 \label{sec:mechanism}
 
 The aggregate ATT of $-2.9$ percentage points is, on its face, puzzling.
-Why would earthquakes reduce communal fighting? Three candidate channels
-are consistent with the evidence, though none is formally identified here.
+Why would earthquakes reduce communal fighting? This section provides
+discriminating evidence. The key observation is that PODES records not only
+communal violence but also village-level crime, and different theories of the
+earthquake--conflict link make sharply different predictions across these
+outcomes. I first present that evidence, then discuss the channels it selects.
+
+\subsection{Discriminating Evidence: The Composition of Social Disorder}
+\label{subsec:crime_discrimination}
+
+Table~\ref{tab:mechanism_crime_nb2005} estimates the same staggered design on
+four outcomes that differ in two dimensions: whether the act is
+\emph{collective} or \emph{individual}, and whether it is \emph{economic} or
+\emph{violent}. Communal conflict (column 1) is collective violence; theft
+(column 2) is individual and economically motivated; robbery (column 3) is
+individual property crime with violence; assault (column 4) is individual
+interpersonal violence.
+
+\begin{table}[H]
+  \centering
+  \caption{Mechanism Discrimination: Earthquakes and the Composition of
+    Disorder\\\textit{Baseline: nb2005, window-aligned first exposure}}
+  \label{tab:mechanism_crime_nb2005}
+  \resizebox{\linewidth}{!}{\input{tables/tab_mechanism_crime_nb2005.tex}}
+\end{table}
+
+The pattern is a gradient. Theft \emph{rises} by 6.1 percentage points
+($p<0.001$)---about 14 percent of its 43 percent base rate---with an
+essentially perfect pre-trend ($p=0.99$). Robbery and assault are flat.
+Communal conflict \emph{falls}. Three inferences follow. First, the decline in
+communal conflict is not part of a general improvement in local order:
+property crime moves sharply in the opposite direction. Second, post-disaster
+economic stress is real and behaviorally active---the theft response is the
+classic scarcity signature---yet it does \emph{not} convert into interpersonal
+violence: assault, the closest individual analogue of fighting, does not move.
+The opportunity-cost-of-violence prediction \citep{dube_vargas2013} fails to
+materialize even at the individual level. Third, given that individual
+violence is flat while grievance-relevant stress rises, the decline must be
+specific to \emph{organized, collective} violence. What an earthquake disrupts,
+on this evidence, is not the motive for conflict but the social technology of
+mass fighting---the assembly, coordination, and inter-group contact that
+collective violence requires and individual theft does not.
+
+Crime outcomes are available in five PODES waves (2005, 2008, 2018, 2021,
+2024) and are estimated without lagged controls, so their clean pre-trends are
+unconditional; the theft result is robust to including the standard controls
+($+0.062$, $p<0.001$). This is outcome discrimination, not mediation: the
+crime outcomes are alternative responses to the same shock, and their signs
+select among theories rather than decompose the treatment effect.
+
+\subsection{Channels Consistent with the Evidence}
+
+The gradient selects the two channels below and disciplines the third.
 
 \paragraph{Contact disruption.}
 Communal violence typically emerges from contested spaces---markets, roads,
@@ -721,11 +771,13 @@ Where income destruction predicts that lower expected returns from legal
 activity raise conflict, the recovery-focus argument is that the expected
 return from conflict also falls when mobilization competes with reconstruction.
 
-None of this rules out income destruction operating simultaneously. The
-estimate of $-2.9$ pp is a net effect, and the three channels above are
-offered as explanations for why the negative sign dominates---not as
-mediation estimates. Formal identification using Susenas household
-consumption and labor-market data is left for future work.
+The crime evidence shows that income destruction \emph{does} operate---theft
+rises---but its violence-increasing arm does not bind: neither assault nor
+communal fighting responds to the scarcity that theft reveals. The estimate of
+$-2.9$ pp is a net effect in which coordination-suppressing channels dominate
+an active but violence-inert economic-stress channel. Direct household-level
+tests of the income and labor-market margins using Susenas microdata are left
+for future work (data request pending with BPS).
 
 \paragraph{Suggestive heterogeneity evidence.}
 Table~\ref{tab:mechanism_het_nb2005} reports interaction regressions that
