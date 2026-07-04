@@ -275,8 +275,8 @@ Lagged control variables require an additional PODES wave for lag construction.
 Because PODES 2002 is not merged in the nb2005 dataset, the lagged population
 variable (\texttt{L\_pop}) is missing for wave 2005 observations. After dropping
 observations with missing controls or outcomes, the analysis sample is
-$N = 214{,}965$ village-waves (TWFE specification) and $N = 205{,}290$
-pair-balanced observations (CS(2021) specification). This effective restriction
+$N = 214{,}965$ village-waves (TWFE specification) and $N = 223{,}026$
+observations (CS(2021) specification). This effective restriction
 to waves 2008--2024 is a by-design characteristic of the nb2005 baseline, not
 a data error. The identified cohorts under CS(2021) are those first treated
 in waves 3--8 (2008--2024).
@@ -622,7 +622,7 @@ nb2005 baseline, with a joint placebo test passing at $p = 0.10$.
   \resizebox{\linewidth}{!}{\input{tables/tab_dcdh_nb2005.tex}}
 \end{table}
 
-This estimate is smaller in magnitude than the CS(2021) ATT ($-0.044$) and
+This estimate is smaller in magnitude than the CS(2021) ATT ($-0.029$) and
 the absorbing TWFE ($-0.030$), reflecting that the non-absorbing treatment
 only captures the effect when a village switches from 0 to 1 in $D_{interval}$
 (i.e., it has fresh episodic exposure in the current PODES interval), rather
@@ -986,18 +986,18 @@ is a return not captured in standard disaster-response cost-benefit frameworks.
   \toprule
   Cohort (g\_wave) & First treated wave & Estimated ATT & SE & $z$ & $p$ \\
   \midrule
-  G4 & Wave 4 (2011) & $-0.041$ & 0.013 & $-3.15$ & 0.002 \\
-  G5 & Wave 5 (2014) & $-0.036$ & 0.029 & $-1.24$ & 0.215 \\
-  G6 & Wave 6 (2018) & $-0.059$ & 0.016 & $-3.77$ & 0.000 \\
-  G7 & Wave 7 (2021) & $-0.067$ & 0.057 & $-1.18$ & 0.238 \\
-  G8 & Wave 8 (2024) & $-0.013$ & 0.018 & $-0.69$ & 0.488 \\
+  G4 & Wave 4 (2011) & $-0.032$ & 0.010 & $-3.16$ & 0.002 \\
+  G5 & Wave 5 (2014) & $-0.015$ & 0.017 & $-0.90$ & 0.370 \\
+  G7 & Wave 7 (2021) & $-0.031$ & 0.024 & $-1.33$ & 0.184 \\
+  G8 & Wave 8 (2024) & $-0.017$ & 0.015 & $-1.09$ & 0.274 \\
   \midrule
-  Simple ATT & (all cohorts) & $-0.044$ & 0.009 & $-4.92$ & $<0.001$ \\
+  Simple ATT & (all cohorts) & $-0.029$ & 0.009 & $-3.31$ & 0.001 \\
   \bottomrule
   \multicolumn{6}{p{0.9\textwidth}}{\footnotesize
-    Source: \texttt{run\_staggered\_nb2005\_pub.do}, reps=500, rseed=42.
-    Method: csdid, dripw, notyet, time(wave\_num), gvar(g\_wave).
-    Cohorts G1 (pre-2002) and G2 (2003--2005) are always-treated
+    Source: \texttt{08\_analysis\_csdid\_nb2005.do}, analytical dripw SEs.
+    Method: csdid, dripw, notyet, time(wave\_num), gvar(g\_wave); outcome =
+    any communal conflict; window-aligned first exposure.
+    Cohorts first observed at or before wave 2005 are always-treated
     in the nb2005 panel and excluded from the estimator.
     $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
