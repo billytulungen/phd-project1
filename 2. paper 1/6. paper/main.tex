@@ -611,8 +611,8 @@ to not-yet-treated units, avoid this contamination.
 Table~\ref{tab:dcdh_nb2005} presents the de Chaisemartin and D'Haultfoeuille
 \citeyearpar{dechaisemartin_dhaultfoeuille2024} estimates using the
 non-absorbing interval treatment ($D_{interval}$). Effect$_1$ (one-wave
-post-treatment ATT) is $-0.022^{**}$ (SE = 0.010, $p = 0.026$) for the
-nb2005 baseline, with a placebo test passing at $p = 0.160$.
+post-treatment ATT) is $-0.021^{***}$ (SE = 0.004) for the
+nb2005 baseline, with a joint placebo test passing at $p = 0.10$.
 
 \begin{table}[H]
   \centering
@@ -666,9 +666,9 @@ contact opportunities and a larger emergency coordination response.
 
 Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
 the nb2005 primary baseline. Pre-period dynamic ATTs (Tm4 through Tm1) are
-small and generally not significantly different from zero; the aggregate
-pre-trend Wald test passes at $p = 0.608$. Post-treatment ATTs (Tp0 through
-Tp4) are consistently negative and range from $-0.040$ to $-0.055$.
+small and individually insignificant; the aggregate
+pre-trend test passes at $p = 0.64$. Post-treatment ATTs (Tp0 through
+Tp4) are consistently negative and range from $-0.023$ to $-0.041$.
 
 \begin{figure}[H]
   \centering
@@ -677,8 +677,9 @@ Tp4) are consistently negative and range from $-0.040$ to $-0.055$.
     \footnotesize\textit{Note:} Dynamic ATT(g,t) coefficients aggregated to
     calendar event-time, with simultaneous 95\% confidence bands. Baseline:
     nb2005 (PRIMARY). Method: \texttt{csdid}, dripw, not-yet-treated controls,
-    wave-ordinal time, $reps=500$. Pre-trend Wald $p = 0.608$.
-    $N = 205{,}290$ (pair-balanced). Event time $t=0$ is the first treatment wave.}
+    wave-ordinal time, analytical influence-function SEs. Pre-trend $p = 0.64$.
+    $N = 223{,}026$. Event time $t=0$ is the first treatment wave. Treatment
+    timing is window-aligned first exposure.}
   \label{fig:eventstudy_nb2005}
 \end{figure}
 
@@ -686,7 +687,7 @@ Tp4) are consistently negative and range from $-0.040$ to $-0.055$.
 \section{Mechanisms}
 \label{sec:mechanism}
 
-The aggregate ATT of $-4.4$ percentage points is, on its face, puzzling.
+The aggregate ATT of $-2.9$ percentage points is, on its face, puzzling.
 Why would earthquakes reduce communal fighting? Three candidate channels
 are consistent with the evidence, though none is formally identified here.
 
@@ -721,7 +722,7 @@ activity raise conflict, the recovery-focus argument is that the expected
 return from conflict also falls when mobilization competes with reconstruction.
 
 None of this rules out income destruction operating simultaneously. The
-estimate of $-4.4$ pp is a net effect, and the three channels above are
+estimate of $-2.9$ pp is a net effect, and the three channels above are
 offered as explanations for why the negative sign dominates---not as
 mediation estimates. Formal identification using Susenas household
 consumption and labor-market data is left for future work.
@@ -770,12 +771,15 @@ do not isolate a single channel.
 
 \subsection{Parallel Trends: Full Disclosure}
 
-The primary nb2005 baseline passes all pre-trend tests:
-(1) CS(2021) Wald test: Pre\_avg = $+0.003$ (SE = 0.007, $p = 0.608$);
-(2) dCdH placebo: $p = 0.160$;
-(3) all pre-period dynamic ATTs (Tm4 through Tm1) are individually
-insignificant. One coefficient, Tm1 $= +0.027^*$ ($p = 0.036$), is
-marginally significant; the aggregate test does not reject.
+The primary nb2005 baseline passes all pre-trend tests under window-aligned
+first exposure:
+(1) CS(2021): Pre\_avg $= -0.003$ ($p = 0.64$, composite outcome) and $-0.002$
+($p = 0.71$, definition-consistent outcome);
+(2) dCdH joint placebo: $p = 0.10$;
+(3) pre-period dynamic ATTs (Tm4 through Tm1) are individually insignificant,
+as are the Sun--Abraham leads (Tm3 $p = 0.78$, Tm2 $p = 0.53$);
+(4) HonestDiD (Rambachan--Roth) breakdown occurs only at $\bar{M} \approx 1$ for
+both outcomes.
 
 The b2003 eight-wave baseline fails parallel trends in the corrected
 CS(2021) specification:
@@ -936,11 +940,12 @@ to spatial dependence, and the pattern is stable.
 \label{sec:conclusion}
 
 Strong earthquakes (MMI $\geq$ VI) reduce communal conflict probability in
-Indonesian seismic-hazard villages by 4.4 percentage points---170 percent
+Indonesian seismic-hazard villages by 2.9 percentage points---roughly 110 percent
 of the 2.6 percent baseline---over a panel spanning 2002 to 2024. The
-CS(2021) aggregate ATT passes the parallel trends Wald test at $p = 0.608$,
-and the direction holds across the dCdH non-absorbing estimator ($-2.2^{**}$ pp),
-MMI thresholds from V to VII, and HonestDiD sensitivity bounds.
+CS(2021) aggregate ATT passes the parallel trends test at $p = 0.64$,
+and the direction holds across the Sun--Abraham and dCdH estimators
+($-2.1^{**}$ pp), MMI thresholds from V to VII, and HonestDiD sensitivity
+bounds ($\bar{M} \approx 1$).
 
 The sign is the opposite of what the income-destruction channel predicts.
 Earthquakes that destroy assets should lower the opportunity cost of violence
