@@ -38,12 +38,14 @@ WAVES = {
          "n_linmas": (["r1208"], cnt), "n_masjid": (["r703a"], cnt),
          "n_worship": (["r703a","r703c","r703d","r703e"], "sum"),
          "n_tki": (["r406b1","r406b2"], "sum"), "crime_theft": (["r1204ak2"], eq1),
+         "crime_robbery": (["r1204bk2"], eq1), "crime_assault": (["r1204dk2"], eq1),
          "agri_income": (["r402"], eq1)}),
  2008: dict(files=[f"{B}/PODES 2008/podes08.dta"], key="prop+kab+kec+desa",
    vars={"siskam_build": (["r1206a"], eq1), "n_linmas": (["r1208a"], cnt),
          "n_masjid": (["r703a"], cnt),
          "n_worship": (["r703a","r703c","r703d","r703e"], "sum"),
          "n_tki": (["r404b"], cnt), "crime_theft": (["r1203a01"], eq1),
+         "crime_robbery": (["r1203a02"], eq1), "crime_assault": (["r1203a06"], eq1),
          "agri_income": (["r402"], eq1)}),
  2011: dict(files=[f"{B}/PODES 2011/podes11.dta"], key="iddesa",
    vars={"gotong_any": (["r808"], eq1), "n_linmas": (["r1310"], cnt),
@@ -61,21 +63,24 @@ WAVES = {
          "n_masjid": (["r803a"], cnt),
          "n_worship": (["r803a","r803c","r803d","r803f"], "sum"),
          "n_tki": (["r402b1","r402b2"], "sum"),
-         "crime_theft": (["r1303a01k3"], eq1), "agri_income": (["r403a"], eq1)}),
+         "crime_theft": (["r1303a01k3"], eq1),
+         "crime_robbery": (["r1303a02k3"], eq1), "crime_assault": (["r1303a04k3"], eq1), "agri_income": (["r403a"], eq1)}),
  2021: dict(files=sorted(glob.glob(f"{B}/PODES 2021/podes21_desa_*.dta")), key="r101+r102+r103+r104",
    vars={"gotong_any": (["r808a"], lt3), "gotong_high": (["r808a"], eq1),
          "siskam_build": (["r1304a"], eq1), "n_linmas": (["r1305"], cnt),
          "n_masjid": (["r803a"], cnt),
          "n_worship": (["r803a","r803c","r803d","r803f"], "sum"),
          "n_tki": (["r402b1","r402b2"], "sum"),
-         "crime_theft": (["r1303a01k3"], eq1), "agri_income": (["r403a"], eq1)}),
+         "crime_theft": (["r1303a01k3"], eq1),
+         "crime_robbery": (["r1303a02k3"], eq1), "crime_assault": (["r1303a04k3"], eq1), "agri_income": (["r403a"], eq1)}),
  2024: dict(files=sorted(glob.glob(f"{B}/PODES 2024/podes2024_desa_*.dta")), key="r101+r102+r103+r104",
    vars={"gotong_any": (["r808a"], lt3), "gotong_high": (["r808a"], eq1),
          "siskam_build": (["r1304a"], eq1), "n_linmas": (["r1305"], cnt),
          "n_masjid": (["r803a"], cnt),
          "n_worship": (["r803a","r803c","r803d","r803f"], "sum"),
          "n_tki": (["r402b1","r402b2"], "sum"),
-         "crime_theft": (["r1303a1k3"], eq1), "agri_income": (["r403a"], eq1)}),
+         "crime_theft": (["r1303a1k3"], eq1),
+         "crime_robbery": (["r1303a2k3"], eq1), "crime_assault": (["r1303a4k3"], eq1), "agri_income": (["r403a"], eq1)}),
 }
 
 def get_cols(path):
@@ -137,7 +142,7 @@ for year, w in WAVES.items():
     frames.append(out.drop(columns=["wave_id"]))
 
 allw = pd.concat(frames, ignore_index=True)
-bins = ["gotong_any", "gotong_high", "siskam_build", "crime_theft", "agri_income"]
+bins = ["gotong_any", "gotong_high", "siskam_build", "crime_theft", "crime_robbery", "crime_assault", "agri_income"]
 cnts = ["n_linmas", "n_masjid", "n_worship", "n_tki"]
 agg = {**{b: "max" for b in bins if b in allw}, **{c: "sum" for c in cnts if c in allw}}
 pan = allw.groupby(["id_parent_2003", "year_podes"], as_index=False).agg(agg)
