@@ -567,35 +567,46 @@ The consistently negative direction across all cohorts supports the
 interpretation of a general conflict-suppressing mechanism rather than an
 event-specific result.
 
-\subsection{Why the Distributed-Lag TWFE Shows a Different Sign}
+\subsection{Distributed-Lag TWFE and the Goodman--Bacon Diagnostic}
 
-The distributed-lag TWFE for nb2005 (Table~\ref{tab:main_nb2005}) shows
-$L_2 D_{mmi6} = +0.008^{**}$---a positive sign at the two-wave lag---while
-both the absorbing TWFE ($D_{treat} = -0.030^{***}$) and CS(2021) ATT
-($-0.029^{***}$) are negative. This apparent inconsistency is resolved by
-Goodman-Bacon decomposition.
+Table~\ref{tab:main_nb2005} reports the benchmark TWFE under survey-aligned
+exposure windows. The distributed lag is uniformly negative: any MMI$\geq$VI
+event in the 12-month window before the conflict reference window reduces
+conflict by $0.8$ percentage points ($-0.0078^{**}$, SE $=0.0031$), the
+two-window lag effect is $-0.0425^{***}$ (SE $=0.0053$), and the three-window
+lag is zero---the effect builds after onset and fades, matching the CS(2021)
+dynamic path. The contemporaneous window is null ($-0.0009$, SE $=0.0065$),
+consistent with mass fighting responding with a delay rather than instantly.
+The linear continuous-MMI term is close to zero, indicating that effects are
+threshold-driven: shaking below MMI~VI, which causes little structural damage,
+does not move conflict (the MMI$\geq$V dummy is likewise null).
 
 \begin{table}[H]
   \centering
-  \caption{Benchmark TWFE Distributed-Lag: Effect of Lagged MMI$\geq$VI on
+  \caption{Benchmark TWFE: Survey-Window-Aligned MMI Exposure and
     Communal Conflict\\
     \textit{Baseline: nb2005, KRB Medium/High}}
   \label{tab:main_nb2005}
-  \input{tables/tab_main_nb2005.tex}
+  \resizebox{\linewidth}{!}{\input{tables/tab_main_windowed_nb2005.tex}}
 \end{table}
 
-Figure~\ref{fig:bacon_nb2005} presents the Bacon decomposition of the
-absorbing TWFE estimate. It shows that 98.4 percent of the TWFE weight
-comes from never-treated versus timing comparisons, with less than 2 percent
-from timing-versus-timing 2$\times$2 DiDs. Despite this, the distributed-lag
-positive L2 arises from a specific composition problem: in the nb2005 baseline,
-the 2005 cohort (always-treated villages, excluded from CS2021) influences
-the comparison group for the calendar-lag treatment indicators. When a village
-had MMI$\geq$VI exactly two waves ago, the excluded always-treated 2005 cohort
-villages contribute to the reference distribution in a way that biases the
-lag-2 coefficient upward. The absorbing TWFE ($D_{treat}$, which measures
-cumulative ever-treatment) and CS(2021) (which excludes always-treated units
-from the control group) both recover the negative effect.
+An earlier version of this table used calendar-year exposure lags and
+recovered a marginally significant \emph{positive} lag-2 coefficient. That
+sign flip disappears entirely under May-aligned windows: it was a timing
+artifact of calendar lags straddling the survey-referenced outcome window,
+not a feature of the data. We report this explicitly because unequally
+spaced panels with surveyed outcome windows appear highly sensitive to
+exposure-window alignment.
+
+Figure~\ref{fig:bacon_nb2005} presents the Goodman-Bacon decomposition of the
+absorbing TWFE estimate. 96.9 percent of the TWFE weight comes from
+treated-versus-never-treated comparisons (component estimate $-0.0199$), and
+only 3.1 percent from timing comparisons (component estimate $-0.0329$); both
+components are negative and reconcile to the overall TWFE of $-0.0203$. The
+forbidden already-treated-control comparisons therefore carry negligible
+weight, and the TWFE estimate is not a negative-weighting artifact. In
+practice, identification approximates a clean treated-versus-never-treated
+design, with the not-yet-treated comparisons of CS(2021) as confirmation.
 
 \begin{figure}[H]
   \centering
@@ -603,16 +614,12 @@ from the control group) both recover the negative effect.
   \caption{Goodman-Bacon Decomposition of TWFE Absorbing Estimate\\
     \footnotesize\textit{Note:} $x$-axis = weight on each 2$\times$2 DiD;
     $y$-axis = DiD coefficient. Dot size proportional to weight.
-    98.4\% of weight from never-treated vs.\ timing group comparisons.
-    Baseline: nb2005, $D_{treat}$ (absorbing), $N = 214{,}965$.
+    96.9\% of weight from never-treated vs.\ timing group comparisons.
+    Baseline: nb2005, $D_{treat}$ (absorbing, window-aligned first exposure),
+    balanced panel $N = 274{,}288$.
     Source: \citet{goodman_bacon2021}.}
   \label{fig:bacon_nb2005}
 \end{figure}
-
-The practical lesson is that the distributed-lag TWFE can produce misleading
-signs in a staggered adoption setting with heterogeneous treatment timing.
-The CS(2021) and dCdH estimators, which explicitly restrict the control group
-to not-yet-treated units, avoid this contamination.
 
 \subsection{Confirmation: dCdH Non-Absorbing Treatment}
 
@@ -662,13 +669,15 @@ not used for primary causal claims.
 \subsection{Intensity Gradient}
 
 Consistent with the conceptual framework prediction of a dose-response
-relationship, stronger shaking produces larger conflict reductions.
-For the nb2005 baseline, the distributed-lag TWFE at MMI$\geq$VII
-(``Very Strong'') gives a point estimate of approximately $-0.039^{**}$
-(SE $\approx 0.017$)---nearly eight times the baseline conflict rate and
-four times larger than the MMI$\geq$VI estimate. This is consistent with
-greater structural destruction at higher MMI generating more disruption to
-contact opportunities and a larger emergency coordination response.
+relationship, stronger shaking produces larger conflict reductions. Under
+the absorbing first-exposure design, the effect rises monotonically with
+intensity: first exposure to MMI$\geq$V gives $-0.0116^{***}$ (SE $=0.0020$),
+MMI$\geq$VI gives $-0.0266^{***}$ (SE $=0.0034$), and MMI$\geq$VII (``Very
+Strong'') gives $-0.0311^{***}$ (SE $=0.0055$). A confounder would need to
+scale precisely with ground-shaking intensity to reproduce this gradient.
+The pattern is consistent with greater structural destruction at higher MMI
+generating more disruption to contact opportunities and a larger emergency
+coordination response.
 
 \subsection{Event Study}
 
