@@ -477,8 +477,9 @@ the evolution of potential untreated outcomes for eventually-treated cohorts
 follows the same trend as not-yet-treated villages in pre-treatment periods.
 I test this via the aggregate Wald test from \texttt{estat event}: for the
 nb2005 primary baseline, the pre-trend average coefficient (Pre\_avg) is
-$+0.003$ (SE = 0.007, $z = 0.51$, $p = 0.608$)---a clear pass. The dCdH
-placebo test also passes ($p = 0.160$).
+$-0.003$ (SE = 0.006, $p = 0.64$) for the composite outcome and $-0.002$
+($p = 0.71$) for the definition-consistent \emph{warga} outcome---a clear pass.
+The dCdH placebo test also passes ($p = 0.10$).
 
 For the b2003 eight-wave baseline, the corrected CS(2021) spec with
 \texttt{time(wave\_num)} yields Pre\_avg = $+0.013$ (SE = 0.004,
@@ -494,21 +495,21 @@ Seismic events at the frequency of PODES surveys (every 3 years) are
 unforecastable. Villages cannot systematically adjust conflict behavior
 in anticipation of a future earthquake.
 
-\paragraph{Disclosure: pre-period signal.}
-One pre-period dynamic coefficient in the nb2005 CS(2021) event study,
-Tm1 ($+0.027^*$, $p = 0.036$), is marginally significant. The aggregate
-Wald test does not reject parallel trends ($p = 0.608$). The most plausible
-explanation for the elevated Tm1 is wave-boundary timing: PODES waves are
-enumerated in May, and the MMI assignment window runs from the previous May to
-the current May. A village that experienced MMI$\geq$VI in, say, October 2010
-is assigned to treatment wave 2011, but conflict escalation in the months
-immediately before treatment---during or after the seismic event---may register
-in the PODES 2008 wave (which covers the prior three-year period). This
-timing misalignment would mechanically elevate the one-wave pre-period
-coefficient without reflecting a genuine pre-trend in conflict trajectories.
-HonestDiD sensitivity bounds \citep{rambachan_roth2023} reported in
-Section~\ref{sec:robustness} show results are robust to moderate
-violations of the parallel trends assumption.
+\paragraph{Resolving a pre-period signal.}
+An earlier calendar-year coding of first exposure produced a marginally
+significant one-wave pre-period coefficient. Diagnostic analysis traced this to
+wave-boundary timing: PODES waves are enumerated in May, so a village first
+shaken in, say, October 2010 was mechanically coded to treatment wave 2011 even
+though the seismic event postdated the wave-2011 conflict reference window---
+misplacing the onset by one wave for about 21 percent of ever-treated villages.
+Re-timing first exposure to the first survey wave enumerated \emph{after} the
+initial MMI$\geq$VI event removes the signal: pre-period leads are individually
+insignificant and the aggregate pre-trend is $p = 0.64$ (composite outcome) and
+$0.71$ (definition-consistent outcome). A residual part of the earlier signal
+reflected the 2008 change in the PODES conflict definition and disappears under
+the definition-consistent \emph{warga} outcome. HonestDiD sensitivity bounds
+\citep{rambachan_roth2023} in Section~\ref{sec:robustness} confirm robustness
+to remaining violations up to $\bar{M} \approx 1$.
 
 %===============================================================================
 \section{Results}
@@ -516,11 +517,17 @@ violations of the parallel trends assumption.
 
 \subsection{Primary Causal Estimate: CS(2021)}
 
-Table~\ref{tab:staggered_nb2005} presents the primary results.
-Column~(1) shows the absorbing TWFE estimate ($D_{treat}$): $-0.030^{***}$
-(SE = 0.007, $N = 214{,}965$). Column~(2) shows the CS(2021) aggregate
-ATT: $-0.044^{***}$ (SE = 0.009, $z = -4.92$, $p < 0.001$, $N = 205{,}290$
-pair-balanced observations). The parallel trends Wald test yields $p = 0.608$.
+Table~\ref{tab:staggered_nb2005} presents the primary results for two outcomes:
+the composite ``any communal conflict'' indicator and the definition-consistent
+\emph{warga} (civilian) conflict indicator. Panel~A reports the CS(2021)
+aggregate ATT. For the composite outcome it is $-0.029^{***}$ (SE = 0.009,
+$z = -3.31$, $N = 223{,}026$); for the definition-consistent outcome it is
+$-0.012$ (SE = 0.008, $p = 0.11$), with the effect concentrated one wave after
+onset ($t_{+1} = -0.023^{***}$). The pre-trend average coefficient is small and
+insignificant for both ($p = 0.64$ and $0.71$). Panel~B reports the
+Sun--Abraham (2021) interaction-weighted estimator, which yields significant
+immediate effects ($t_0 = -0.024^{***}$ composite; $-0.014^{***}$
+definition-consistent) with clean pre-treatment leads.
 
 \begin{table}[H]
   \centering
@@ -528,7 +535,7 @@ pair-balanced observations). The parallel trends Wald test yields $p = 0.608$.
     Communal Conflict\\\textit{Baseline: nb2005 (native 2005 boundaries),
     KRB Medium/High, PODES 2005--2024}}
   \label{tab:staggered_nb2005}
-  \input{tables/tab_staggered_nb2005.tex}
+  \input{tables/tab_staggered_windowed_nb2005.tex}
 \end{table}
 
 \paragraph{Economic magnitude.}
