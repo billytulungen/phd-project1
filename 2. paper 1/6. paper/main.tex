@@ -167,11 +167,13 @@ The paper contributes to four strands of the literature. It provides
 the first village-level causal estimate of the earthquake--conflict
 relationship in Indonesia, a country with both the world's highest tectonic
 activity among large economies and a documented history of localized
-communal violence \citep{barron_et_al2009}. It documents that the standard
-distributed-lag TWFE recovers a positive lag-2 coefficient in this
-staggered seismic setting while CS(2021) and dCdH consistently give negative
-estimates, and traces the discrepancy to always-treated cohort contamination
-via Goodman-Bacon decomposition \citep{goodman_bacon2021}. It contributes
+communal violence \citep{barron_et_al2009}. It documents a methodological
+pitfall of independent interest: conventional calendar-year exposure lags,
+misaligned with the May survey enumeration, manufacture spurious
+coefficients---including a sign-flipped distributed lag---that disappear
+entirely once exposure windows are aligned to the survey calendar; the
+Goodman-Bacon decomposition \citep{goodman_bacon2021} confirms that the
+correctly-timed TWFE is essentially free of forbidden-comparison weight. It contributes
 to the debate between the opportunity-cost (\citealt{becker1968};
 \citealt{dube_vargas2013}) and the scarcity hypothesis \citep{ray_esteban2017}
 by documenting that the sign of the estimated effect is inconsistent with
@@ -445,15 +447,18 @@ I also estimate a distributed-lag TWFE:
            \mu_v + \lambda_t + \varepsilon_{vt},
   \label{eq:twfe_dl}
 \end{equation}
-where $L_k D_{mmi6,vt}$ is the lag-$k$ binary treatment (constructed via
-frame merge because PODES waves are unequally spaced, precluding use of
-Stata's time-series \texttt{L.} operator).
+where $L_k D_{mmi6,vt}$ indicates any MMI$\geq$VI event in the $k$-th
+May-to-May 12-month window before the conflict reference window, constructed
+from event dates. Because the PODES conflict question covers the 12 months
+before May enumeration, calendar-year lags straddle the outcome window;
+the May-aligned windows place each lag fully before the outcome.
 
-As documented in Section~\ref{sec:results}, the absorbing TWFE sign
-is consistent with CS(2021), but the distributed-lag TWFE shows a positive
-coefficient at lag 2 for the nb2005 baseline---a sign reversal attributable
-to treatment heterogeneity contamination, documented in the Bacon decomposition.
-This is why CS(2021) is the primary estimator.
+As documented in Section~\ref{sec:results}, the distributed-lag TWFE under
+survey-aligned windows is uniformly negative. An earlier calendar-year lag
+construction produced a spurious positive lag-2 coefficient; it disappears
+under correct timing, which is itself evidence of how sensitive unequally
+spaced panels are to exposure-window alignment. CS(2021) remains the primary
+estimator for its explicit treatment of staggered timing.
 
 \subsection{Robustness Estimator: dCdH Non-Absorbing Treatment}
 
