@@ -1,8 +1,4 @@
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
-\begin{table}[htbp]
-\centering
-\caption{dCdH Event-Study Estimates: Effect of Earthquake Exposure on Conflict (nb2005)}
-\label{tab:dcdh_nb2005}
 \footnotesize
 \begin{tabular}{lcc}
 \toprule
@@ -10,24 +6,24 @@
  & (1) & (2) \\
 \midrule
 \multicolumn{3}{l}{\textit{Panel A: Treatment effects}} \\[3pt]
-$D_{\text{interval},it}$ & -0.013\sym{***} & \\[2pt]
- & ( 0.005) & \\[6pt]
-Effect$_1$ & & -0.022\sym{***} \\[2pt]
- & & ( 0.007) \\[3pt]
-Effect$_2$ & & -0.025\sym{***} \\[2pt]
- & & ( 0.007) \\[3pt]
-Effect$_3$ & & -0.021\sym{***} \\[2pt]
- & & ( 0.007) \\[6pt]
+$D_{\text{interval},it}$ & -0.020\sym{***} & \\[2pt]
+ & ( 0.003) & \\[6pt]
+Effect$_1$ & & -0.021\sym{***} \\[2pt]
+ & & ( 0.004) \\[3pt]
+Effect$_2$ & & -0.016\sym{***} \\[2pt]
+ & & ( 0.004) \\[3pt]
+Effect$_3$ & & -0.007\sym{} \\[2pt]
+ & & ( 0.004) \\[6pt]
 \multicolumn{3}{l}{\textit{Panel B: Pre-trend (placebo) tests}} \\[3pt]
-Placebo$_1$ & &  0.015\sym{} \\[2pt]
- & & ( 0.009) \\[3pt]
-Placebo$_2$ & & -0.006\sym{} \\[2pt]
- & & ( 0.014) \\[6pt]
+Placebo$_1$ & &  0.011\sym{**} \\[2pt]
+ & & ( 0.005) \\[3pt]
+Placebo$_2$ & &  0.002\sym{} \\[2pt]
+ & & ( 0.007) \\[6pt]
 \midrule
-Placebo joint $p$-value & & 0.160 \\
-Effects joint $p$-value & & 0.002 \\
-N switchers (Effect$_1$) & &  1,446 \\
-Observations &   214,965 &   219,050 \\
+Placebo joint $p$-value & & 0.10 \\
+Effects joint $p$-value & & $<$0.001 \\
+N switchers (Effect$_1$) & &  3,089 \\
+Observations &   246,726 &   245,508 \\
 Village FE & \multicolumn{2}{c}{Yes} \\
 Year FE & \multicolumn{2}{c}{Yes} \\
 Controls & Yes & No$^\dagger$ \\
@@ -37,16 +33,14 @@ Controls & Yes & No$^\dagger$ \\
  $D_{\text{interval},it}=1$ if any earthquake with MMI$\geq$VI occurred in
  $[\text{enum}(t{-}1)+1\text{mo},\,\text{enum}(t){-}1\text{yr}{-}1\text{mo}]$;
  non-absorbing (can switch 0$\to$1$\to$0). Source: USGS ShakeMap event-level
- rasters; PODES 2005--2024 (7 waves). Sample: KRB Medium/High seismic hazard,
+ rasters; PODES 2005--2024. Sample: KRB Medium/High seismic hazard,
  native 2005 village boundaries (nb2005). Column (1) TWFE:
  \texttt{reghdfe} with lagged controls; SE clustered at village level.
  Column (2) dCdH: \texttt{did\_multiplegt\_dyn} (de Chaisemartin \&
  D'Haultf\oe{}ille, 2024), Effect$_\ell$ = ATT for switchers $\ell$ waves
  after first switch; Placebo$_\ell$ tests parallel trends $\ell$ waves before
- first switch. $\dagger$ Controls omitted in dCdH: lagged controls missing at
- wave 2005 (first nb2005 wave); all Effect$_1$ comparisons require wave 2005
- as baseline. TWFE with controls ($-0.013^{***}$) is the controls-adjusted
- benchmark. * $p<0.1$ ** $p<0.05$ *** $p<0.01$} \\
+ first switch (joint test does not reject). $\dagger$ Controls omitted in dCdH:
+ lagged controls missing at wave 2005 (first nb2005 wave). * $p<0.1$ **
+ $p<0.05$ *** $p<0.01$} \\
 \bottomrule
 \end{tabular}
-\end{table}
