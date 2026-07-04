@@ -53,12 +53,13 @@ gen byte g_Tp3 = (rel_time >= 3)  & !never_treat & !missing(rel_time)
 
 gen g_wave_cs = g_wave
 
-* ---- estimates per outcome ----
+* ---- estimates per outcome (csdid WITH standard controls = main spec) ----
+global ctrl_base "L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap"
 foreach y in conflict_any crime_theft crime_robbery crime_assault {
     quietly summarize `y'
     local base_`y' = r(mean)
     set seed 42
-    quietly csdid `y', ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet
+    quietly csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet
     local N_`y' = e(N)
     quietly csdid_estat simple
     matrix S = r(table)
@@ -67,15 +68,12 @@ foreach y in conflict_any crime_theft crime_robbery crime_assault {
     local cs_p_`y'  = S[4,1]
     quietly csdid_estat event
     matrix E = r(table)
-    local pre_b_`y' = E[1,1]
-    local pre_p_`y' = E[4,1]
-    quietly eventstudyinteract `y' g_Tm3 g_Tm2 g_Tp0 g_Tp1 g_Tp2 g_Tp3, ///
-        cohort(cohort) control_cohort(never_treat) absorb(village_code wave_num) vce(cluster village_code)
-    matrix b = e(b_iw)
-    matrix V = e(V_iw)
-    local sa_b_`y'  = b[1,3]
-    local sa_se_`y' = sqrt(V[3,3])
-    di as text "  [`y'] base=" %6.4f `base_`y'' "  CS=" %7.4f `cs_b_`y'' " (se " %6.4f `cs_se_`y'' ", p " %5.3f `cs_p_`y'' ")  Pre=" %7.4f `pre_b_`y'' " (p " %4.2f `pre_p_`y'' ")  SA_Tp0=" %7.4f `sa_b_`y'' " (se " %6.4f `sa_se_`y'' ")  N=" %9.0fc `N_`y''
+    local pre_b_`y'  = E[1,1]
+    local pre_p_`y'  = E[4,1]
+    local post_b_`y' = E[1,2]
+    local post_p_`y' = E[4,2]
+    di as text "  [`y'] base=" %6.4f `base_`y'' "  CS=" %7.4f `cs_b_`y'' " (se " %6.4f `cs_se_`y'' ", p " %5.3f `cs_p_`y'' ")"
+    di as text "         Pre=" %7.4f `pre_b_`y'' " (p " %4.2f `pre_p_`y'' ")  Post=" %7.4f `post_b_`y'' " (p " %4.2f `post_p_`y'' ")  N=" %9.0fc `N_`y''
 }
 
 * Verified numbers echoed above; final LaTeX written from this log
