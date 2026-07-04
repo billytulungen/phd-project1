@@ -64,8 +64,11 @@ foreach y in conflict_any conflict_warga {
     di as text " Bacon decomposition — outcome = `y'"
     di as text "════════════════════════════════════════════════════════"
     capture drop Bacon_*
-    capture noisily bacondecomp `y' D_treat, ddetail ///
-        gropt(title("Goodman-Bacon decomposition: `y'") msize(small))
+    capture noisily bacondecomp `y' D_treat, ///
+        gropt(title("Goodman-Bacon decomposition: `y'"))
+    * aggregate weight on the forbidden 'Late vs Early' (already-treated control) term
+    capture matrix Bsum = e(sumdd)
+    capture matrix list e(sumdd)
     if _rc {
         di as error "  bacondecomp `y' FAILED rc=" _rc
         continue
