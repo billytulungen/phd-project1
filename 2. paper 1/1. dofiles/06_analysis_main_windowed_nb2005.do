@@ -41,13 +41,13 @@ merge m:1 id_parent_2003 year_podes using `expo', keep(master match) nogenerate
 foreach v of varlist mmi_w0 mmi_w1 mmi_w2 mmi_w3 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 {
     replace `v' = 0 if missing(`v')
 }
-label var mmi_w1 "MMI (max, window $t-1$)"
-label var d6_w1  "MMI$\geq$VI (window $t-1$)"
-label var d6_w2  "MMI$\geq$VI (window $t-2$)"
-label var d6_w3  "MMI$\geq$VI (window $t-3$)"
-label var d6_w0  "MMI$\geq$VI (contemporaneous)"
-label var d5_w1  "MMI$\geq$V (window $t-1$)"
-label var d7_w1  "MMI$\geq$VII (window $t-1$)"
+label var mmi_w1 "MMI (max, window \\(t{-}1\\))"
+label var d6_w1  "MMI\\(\\geq\\)VI (window \\(t{-}1\\))"
+label var d6_w2  "MMI\\(\\geq\\)VI (window \\(t{-}2\\))"
+label var d6_w3  "MMI\\(\\geq\\)VI (window \\(t{-}3\\))"
+label var d6_w0  "MMI\\(\\geq\\)VI (contemporaneous)"
+label var d5_w1  "MMI\\(\\geq\\)V (window \\(t{-}1\\))"
+label var d7_w1  "MMI\\(\\geq\\)VII (window \\(t{-}1\\))"
 quietly summarize conflict_any
 local base_any = r(mean)
 di as text "  baseline conflict_any = " %6.4f `base_any' "   N in_sample = " _N
@@ -89,7 +89,7 @@ esttab m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", 
         "Standard errors clustered at village level in parentheses."   ///
         "All specifications include village and wave fixed effects and lagged controls." ///
         "Exposure windows are May-to-May 12-month blocks aligned to PODES enumeration;" ///
-        "window $t-1$ lies fully before the conflict reference window." ///
+        "window t-1 lies fully before the conflict reference window." ///
         "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")
 di as text "Saved: 5. output/tables/tab_main_windowed_nb2005.tex"
 di as text "==== DONE $S_DATE $S_TIME ===="
