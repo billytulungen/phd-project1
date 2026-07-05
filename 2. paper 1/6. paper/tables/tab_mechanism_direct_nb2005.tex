@@ -1,0 +1,36 @@
+% Built 2026-07-06 from verified 2. log/09_mech_direct_nb2005.log
+% (explicit per-outcome extraction). Absorbing windowed D_treat, no controls
+% (mechanism outcomes from raw PODES waves; lagged controls unavailable for
+% several outcome-wave combinations).
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lcccc}
+\toprule
+Outcome & TWFE $\hat{\beta}$ & SE & $N$ & CS(2021) Pre\_avg $p$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Aggregate pre-trend passes}} \\
+Any gotong royong activity & $0.0221$\sym{***} & $(0.0036)$ & 233,481 & $0.66$ \\
+ln(1 + places of worship) & $-0.0183$\sym{***} & $(0.0038)$ & 272,590 & $0.48$ \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel B: Pre-trend fails; shown for disclosure, not interpreted causally}} \\
+IHS(village guards, \textit{linmas}) & $0.1113$\sym{***} & $(0.0164)$ & 272,590 & $<0.001$ \\
+Residents built security posts & $-0.1152$\sym{***} & $(0.0085)$ & 233,407 & $<0.001$ \\
+IHS(overseas labor migrants, TKI) & $-0.0039$ & $(0.0182)$ & 272,590 & $0.004$ \\
+\bottomrule
+\multicolumn{5}{p{0.92\textwidth}}{\footnotesize \textit{Notes:} Direct
+village-level mechanism outcomes from raw PODES waves, absorbing
+window-aligned first exposure ($D_{\text{treat}}$), village and wave fixed
+effects, standard errors clustered at village level, no lagged controls.
+The last column reports the $p$-value of the CS(2021) aggregate pre-trend
+test (\texttt{csdid} dripw, not-yet-treated controls) for each outcome.
+Baseline means in ever-treated villages before treatment: gotong royong
+0.94, village guards 13.3, places of worship 5.8. For gotong royong, the
+CS(2021) dynamic path shows an early post-treatment rise (Tp0 to Tp2,
+$+0.009$ to $+0.011$, significant at the 5 to 10 percent level) that fades
+and turns negative by Tp4; individual leads are noisy despite the clean
+aggregate. For places of worship, the heterogeneity-robust CS(2021)
+post-average is not significant, so the TWFE decline is suggestive only.
+Panel B outcomes display significant pre-trends: villages were adjusting
+security effort and out-migration before first exposure, so these
+coefficients cannot be read causally and are disclosed for completeness.
+* p$<$0.1, ** p$<$0.05, *** p$<$0.01.}\\
+\end{tabular}
