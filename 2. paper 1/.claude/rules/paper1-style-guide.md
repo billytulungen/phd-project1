@@ -17,9 +17,12 @@ voice clone. **Curated by the author — update or veto any rule.**
 - Direct declarative topic sentences: "The main finding of this paper is
   that...", "We begin our analysis by examining...".
 - Moderate sentence length. Avoid sentences over ~45 words; break them.
-- **Em-dashes sparingly**, and mainly for list appositions
-  ("—namely institutions, culture, knowledge, technology, and
-  infrastructure—"). Do not chain multiple em-dash asides in one paragraph.
+- **NO em-dashes (`---`) at all** in prose, captions, or table notes
+  (author's explicit instruction, 2026-07-05). Use commas, colons,
+  parentheses, or "namely ..." appositions instead. En-dashes (`--`) for
+  ranges (2005--2024) and name pairs (Sun--Abraham) are fine. The only
+  permitted `---` is the empty-cell/not-applicable placeholder inside
+  table bodies.
 - Use commas and "which"-clauses for asides, not dashes.
 
 ## Signposting (signature constructions — use these)
