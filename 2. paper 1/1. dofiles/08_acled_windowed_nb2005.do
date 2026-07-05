@@ -34,7 +34,8 @@ replace year_podes = 2021 if inlist(year, 2020, 2021)
 replace year_podes = 2024 if inlist(year, 2023, 2024)
 drop if missing(year_podes)
 collapse (max) acled_any = conflict_acled acled_riots = conflict_riots ///
-         (sum) acled_nev = n_events, by(idp year_podes)
+         acled_viol = conflict_violence ///
+         (sum) acled_nev = n_events acled_nbat = n_battles, by(idp year_podes)
 rename idp id_parent_2003
 di as text "  ACLED village-wave rows (with events): " _N
 tempfile acl
@@ -56,6 +57,9 @@ gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
 merge m:1 id_parent_2003 year_podes using `acl', keep(master match) nogenerate
 replace acled_any   = 0 if missing(acled_any)
 replace acled_riots = 0 if missing(acled_riots)
+replace acled_viol  = 0 if missing(acled_viol)
+replace acled_nbat  = 0 if missing(acled_nbat)
+gen byte acled_bat = (acled_nbat > 0)
 replace acled_nev   = 0 if missing(acled_nev)
 gen double ihs_acled = asinh(acled_nev)
 
@@ -73,6 +77,10 @@ reghdfe acled_any D_treat, absorb(village_code wave_num) vce(cluster village_cod
 di as text "  [ACLED any]    b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat] "  N=" e(N)
 reghdfe acled_riots D_treat, absorb(village_code wave_num) vce(cluster village_code)
 di as text "  [ACLED riots]  b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+reghdfe acled_viol D_treat, absorb(village_code wave_num) vce(cluster village_code)
+di as text "  [ACLED violence] b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+reghdfe acled_bat D_treat, absorb(village_code wave_num) vce(cluster village_code)
+di as text "  [ACLED battles]  b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
 reghdfe ihs_acled D_treat, absorb(village_code wave_num) vce(cluster village_code)
 di as text "  [ihs #events]  b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
 reghdfe conflict_any D_treat, absorb(village_code wave_num) vce(cluster village_code)
