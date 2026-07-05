@@ -241,6 +241,25 @@ concentrate resources on reconstruction rather than conflict, which itself
 changes the opportunity-cost calculus in the opposite direction from the
 income-destruction prediction \citep{aldrich2012}.
 
+\paragraph{Why a temporary shock can have persistent effects.}
+The shaking itself lasts seconds, so why should its effect on conflict
+persist? The answer is that a strong earthquake is a temporary shock to the
+ground but a persistent shock to the village's physical and institutional
+state. Structural damage at MMI VI and above is not undone when the shaking
+stops: houses, markets, roads, and places of worship remain damaged until
+reconstruction is complete, and reconstruction in rural Indonesia takes
+years rather than months. The institutional response follows the same
+logic: monitoring arrangements, security deployments, and aid relationships
+established during the emergency phase can outlast it
+\citep{dejuan2020, aldrich2012}. Exposure is therefore best understood as a
+state change rather than a pulse: once a village has been hit, it remains a
+village with an earthquake in its recent history, and whether the effect of
+that state fades is an empirical question rather than a modeling
+assumption. This hysteresis logic motivates the treatment definition in
+Section~\ref{sec:identification}, where we model first exposure as an
+absorbing state, estimate the episodic (non-absorbing) design alongside it,
+and test directly whether the effect decays.
+
 \paragraph{Testable implications.}
 The two channels predict different temporal patterns. Income destruction
 should produce the largest conflict effect at short lags, fading as
@@ -418,6 +437,26 @@ effect across all post-treatment periods using doubly-robust inverse
 probability weighting (\texttt{method(dripw)}), with not-yet-treated villages
 as the control group (\texttt{notyet}). Bootstrap standard errors use 500
 repetitions with seed 42.
+
+\paragraph{Why absorbing treatment?}
+An earthquake is an episodic physical event, so treating a village as
+exposed forever after its first strong shock requires justification rather
+than assertion. We rely on three arguments. First, the conceptual framework
+(Section~\ref{sec:theory}) predicts hysteresis: the shock destroys physical
+and institutional inputs to collective violence, and these remain disrupted
+until reconstruction is complete, so the treated state persists well beyond
+the shaking itself. Second, persistence is testable, and we test it rather
+than assume it: if the effect were transient, the dynamic ATTs would decay
+back to zero within a wave or two, whereas they remain negative through the
+entire estimable window, more than a decade after first exposure
+(Section~\ref{sec:results}). Third, the absorbing and episodic definitions
+answer different questions, and we estimate both. The absorbing design
+identifies the cumulative effect of being in the post-earthquake state; the
+episodic design (Section~\ref{subsec:dcdh}) identifies the effect of fresh
+exposure in the current inter-wave window, regardless of exposure history.
+The two estimates agree in sign and are close in magnitude ($-0.027$ versus
+$-0.021$), which is the pattern one expects if the effect accumulates and
+persists rather than reverses once the shaking stops.
 
 \paragraph{Time-variable correction.}
 PODES waves are unevenly spaced (3, 3, 3, 3, 4, 3, 3 years), but
