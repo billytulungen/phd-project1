@@ -1,49 +1,27 @@
-{
+% Rewritten 2026-07-05 from verified 08_acled_windowed_nb2005.log:
+% windowed absorbing first exposure, PODES waves 2018/2021/2024.
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
-\begin{tabular}{l*{2}{c}}
+\begin{tabular}{lcccc}
 \toprule
-                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}\\
-                    &\multicolumn{1}{c}{PODES Conflict}&\multicolumn{1}{c}{ACLED Conflict}\\
+ & (1) & (2) & (3) & (4) \\
+ & PODES & ACLED & ACLED & ACLED \\
+ & communal conflict & any event & riots & IHS(\# events) \\
 \midrule
-Primary dummy: =1 if MMI>=VI in (field\_year-1) at native 2005 bdry [=L1]&     -0.0005         &      0.0013         \\
-                    &    (0.0096)         &    (0.0056)         \\
-\addlinespace
-Population (t-1 PODES wave)&      0.0000         &      0.0000         \\
-                    &         (.)         &         (.)         \\
-\addlinespace
-Paved road (t-1)    &      0.0028         &     -0.0009         \\
-                    &    (0.0019)         &    (0.0006)         \\
-\addlinespace
-Any HH with electricity (t-1)&     -0.0264\sym{**} &     -0.0012         \\
-                    &    (0.0128)         &    (0.0098)         \\
-\addlinespace
-\# Primary schools (t-1)&     -0.0000         &     -0.0005\sym{**} \\
-                    &    (0.0005)         &    (0.0002)         \\
-\addlinespace
-Distance to district capital (t-1)&      0.0000         &     -0.0000         \\
-                    &    (0.0000)         &    (0.0000)         \\
-\addlinespace
-\# Households (t-1)  &      0.0000         &      0.0000         \\
-                    &         (.)         &         (.)         \\
-\addlinespace
-Internet available (t-1)&     -0.0036\sym{**} &      0.0006         \\
-                    &    (0.0016)         &    (0.0005)         \\
-\addlinespace
-(max) mblphn        &     -0.0023         &      0.0058\sym{***}\\
-                    &    (0.0053)         &    (0.0021)         \\
-\addlinespace
-Police station present (t-1)&     -0.0038         &      0.0032\sym{**} \\
-                    &    (0.0037)         &    (0.0014)         \\
-\addlinespace
-\# Health centers (t-1)&      0.0014         &     -0.0009\sym{*}  \\
-                    &    (0.0015)         &    (0.0005)         \\
-\addlinespace
-Constant            &      0.0496\sym{***}&      0.0004         \\
-                    &    (0.0142)         &    (0.0100)         \\
+$D_{\text{treat}}$ (absorbing, windowed) & $-0.0431$\sym{***} & $+0.0073$\sym{**} & $+0.0040$ & $+0.0097$\sym{*} \\
+ & $(0.0091)$ & $(0.0035)$ & $(0.0033)$ & $(0.0050)$ \\
 \midrule
-Observations        &     109,778         &     109,778         \\
-Adj. R$^2$          &       0.121         &       0.298         \\
+Baseline mean & 0.019 & 0.0045 & 0.0029 & --- \\
+Observations & \multicolumn{4}{c}{117{,}552 (identical subsample)} \\
+Village + wave FE & \multicolumn{4}{c}{Yes} \\
 \bottomrule
-\multicolumn{3}{l}{\footnotesize SE clustered at village level in parentheses. All specs include village and year FE. * p$<$0.1 ** p$<$0.05 *** p$<$0.01 Sample: 2018, 2021, 2024 only. ACLED: contemporaneous year.}\\
+\multicolumn{5}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} TWFE on the
+ three PODES waves overlapping ACLED coverage (2018, 2021, 2024); within this
+ subsample identification comes from cohorts first exposed in 2021 and 2024
+ (879 switching villages). ACLED wave outcome = any geo-matched event in the
+ two calendar years covering the PODES conflict reference window (16-month
+ superset of the 12-month window; event dates are not retained in the joined
+ file). ACLED "any event" includes battles and violence against civilians
+ (dominated in this period by insurgency-related events) in addition to riots;
+ "riots" is the closest analogue to PODES communal violence. SE clustered at
+ village level. \sym{*} $p<0.1$, \sym{**} $p<0.05$, \sym{***} $p<0.01$.} \\
 \end{tabular}
-}
