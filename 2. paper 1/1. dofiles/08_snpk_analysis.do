@@ -27,6 +27,8 @@ di as text "==== SNPK companion analysis: kabupaten x year, 2005-2014 ===="
 di as text " Date: $S_DATE $S_TIME"
 
 import delimited "3. temp/snpk_panel_kab_2005_2014.csv", clear
+gen byte d_konflik = (n_konflik_total > 0)
+label var d_konflik "Any social conflict (Bazzi-Gudgeon 2021 definition: jenis_kek==Konflik, excl. domestic violence/crime/law enforcement)"
 di as text "  N (kabupaten x year): " _N
 di as text "  N kabupaten: "
 quietly levelsof kab2003, local(kl)
@@ -53,6 +55,8 @@ quietly summarize d_identitas
 di as text "  base d_identitas = " %6.4f r(mean)
 quietly summarize d_mainhakim
 di as text "  base d_mainhakim = " %6.4f r(mean)
+quietly summarize d_konflik
+di as text "  base d_konflik (Bazzi-Gudgeon def) = " %6.4f r(mean)
 quietly summarize n_identitas
 di as text "  mean n_identitas = " %6.3f r(mean)
 quietly summarize n_mainhakim
@@ -69,6 +73,8 @@ reghdfe n_identitas D_treat, absorb(kab2003 year) vce(cluster kab2003)
 di as text "  [n_identitas] b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
 reghdfe n_mainhakim D_treat, absorb(kab2003 year) vce(cluster kab2003)
 di as text "  [n_mainhakim] b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+reghdfe d_konflik D_treat, absorb(kab2003 year) vce(cluster kab2003)
+di as text "  [d_konflik, Bazzi-Gudgeon def] b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat] "  N=" e(N)
 
 * ── csdid (heterogeneity-robust + pre-trends) ────────────────────────────────
 di as text ""
@@ -82,6 +88,13 @@ di as text ""
 di as text "==== csdid: d_mainhakim ===="
 set seed 42
 capture noisily csdid d_mainhakim, ivar(kab2003) time(year) gvar(g_use) method(dripw) notyet
+capture noisily csdid_estat simple
+capture noisily csdid_estat event
+
+di as text ""
+di as text "==== csdid: d_konflik (Bazzi-Gudgeon 'any social conflict' definition) ===="
+set seed 42
+capture noisily csdid d_konflik, ivar(kab2003) time(year) gvar(g_use) method(dripw) notyet
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 
