@@ -1202,6 +1202,54 @@ is a return not captured in standard disaster-response cost-benefit frameworks.
   \end{tabular}
 \end{table}
 
+\section{SNPK/NVMS Detail}
+\label{app:snpk}
+
+Kabupaten codes are harmonized to 2003-vintage identifiers using a single
+fixed (2014-vintage) BPS crosswalk. SNPK's own kabupaten codes are recorded
+in one fixed later vintage across all incident-years rather than the code
+administratively valid at the time of each incident: a post-split code
+already appears in the 2005 incident file, years before that split existed
+administratively. Matching against the 2014-vintage crosswalk achieves a
+99.9 percent match rate versus 97.0 percent under a naive year-specific
+match; we use the corrected, fixed-vintage crosswalk throughout. Sample:
+2005--2014, restricted to the 18 provinces with continuous SNPK coverage
+over this period (SNPK expanded to national coverage in 2012; including
+that expansion would confound coverage growth with treatment). Treatment:
+kabupaten-level absorbing first exposure to MMI$\geq$VI from event dates; 37
+always-treated kabupaten (first exposure before 2005) are excluded, leaving
+90 ever-treated kabupaten. Kecamatan-level harmonization, which would match
+the main design's geography, was not feasible: the source MFD kecamatan
+crosswalk ships only as an archive format not extractable in this
+environment.
+
+\begin{table}[H]
+  \centering
+  \caption{SNPK/NVMS: Kabupaten-Level Absorbing First Exposure, 2005--2014}
+  \label{tab:snpk_nb2005}
+  \input{tables/tab_snpk_nb2005.tex}
+\end{table}
+
+Column (1) reproduces \citeauthor{bazzi_gudgeon2021}'s
+(\citeyear{bazzi_gudgeon2021}) own outcome definition---``any social
+conflict,'' pooling every SNPK conflict subtype except domestic violence,
+crime, and law-enforcement violence---as the literature-standard,
+non-cherry-picked starting point. It is null (TWFE $-0.012$, $t=-0.52$)
+with a marginally significant pre-trend ($p=0.069$); at a 70 percent base
+rate, this aggregate mixes land disputes, election disputes, and
+government-tender conflicts with communal violence, and there is no reason
+an earthquake should move most of those categories. Column (2), ``Konflik
+Identitas'' (identity/inter-group conflict)---SNPK's narrower, more
+theoretically relevant analogue to PODES communal violence---falls by $8.2$
+percentage points ($p<0.01$) on a $27$ percent base with a clean pre-trend
+(Pre\_avg $p=0.218$). Column (3), ``Konflik Main Hakim Sendiri''
+(vigilante/mob justice), the outcome that would speak most directly to the
+coordination-disruption mechanism, has a significant pre-trend (Pre\_avg
+$p=0.001$) and is not usable as mechanism evidence in either direction. We
+attribute the noisier columns (1) and (3), relative to column (2), to the
+coarser kabupaten-level aggregation, and do not claim more than column (2)
+supports.
+
 \section{b2003 Results (Eight-Wave Baseline, Parallel Trends Fails)}
 \label{app:b2003}
 
