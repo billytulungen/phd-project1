@@ -453,7 +453,9 @@ I also estimate a distributed-lag TWFE:
 \end{equation}
 where $L_k D_{mmi6,vt}$ indicates any MMI$\geq$VI event in the $k$-th
 May-to-May 12-month window before the conflict reference window, constructed
-from event dates. Because the PODES conflict question covers the 12 months
+from event dates. Alongside CS(2021) I report the interaction-weighted
+event-study estimator of \citet{sun_abraham2021}; both belong to the class of
+heterogeneity-robust staggered-DiD estimators reviewed by \citet{roth_et_al2023}. Because the PODES conflict question covers the 12 months
 before May enumeration, calendar-year lags straddle the outcome window;
 the May-aligned windows place each lag fully before the outcome.
 
@@ -537,7 +539,7 @@ $z = -3.31$, $N = 223{,}026$); for the definition-consistent outcome it is
 $-0.012$ (SE = 0.008, $p = 0.11$), with the effect concentrated one wave after
 onset ($t_{+1} = -0.023^{***}$). The pre-trend average coefficient is small and
 insignificant for both ($p = 0.64$ and $0.71$). Panel~B reports the
-Sun--Abraham (2021) interaction-weighted estimator, which yields significant
+Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
 immediate effects ($t_0 = -0.024^{***}$ composite; $-0.014^{***}$
 definition-consistent) with clean pre-treatment leads.
 
