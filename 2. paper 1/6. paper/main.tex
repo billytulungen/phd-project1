@@ -555,8 +555,28 @@ definition-consistent) with clean pre-treatment leads.
 \paragraph{Economic magnitude.}
 A village experiencing its first strong earthquake reduces communal conflict
 probability by 2.9 percentage points (95\% CI: $[-4.6,\, -1.2]$) from a
-baseline of 2.6 percent. This is a reduction of approximately 110 percent---
-economically large. The identifying variation comes from villages first
+baseline of 2.6 percent. This is a reduction of approximately 110 percent of
+baseline (throughout, we follow the literature's convention of scaling the
+ATT by the baseline mean; because communal conflict is a rare binary
+outcome, this ratio is best read as a statement about relative risk, not as
+a claim that any village-year's probability turns negative). What makes
+this economically large is not the ratio itself but where the estimate sits
+relative to the baseline it is being compared to: the point estimate is
+comparable in size to the \emph{entire} annual hazard, implying that
+treated villages see their yearly probability of communal conflict
+compressed toward zero rather than merely attenuated. Even at the
+conservative end of the confidence interval ($-1.2$ points), the reduction
+still represents roughly $46$ percent of baseline---a large relative effect
+under the most cautious reading of the estimate. To make this concrete: if
+the annual hazard were constant and years were independent, a village
+facing the untreated baseline hazard would have roughly a $1$-in-$4$ chance
+of experiencing at least one communal-conflict incident over a ten-year
+window ($1-(1-0.026)^{10}\approx 23$ percent), while a village facing the
+point-estimate treated hazard would face a chance close to zero. This
+illustrative calculation is not itself a regression estimate and assumes
+independence across years that we do not test directly, but it conveys the
+practical scale of the effect more vividly than the percentage-point
+coefficient alone. The identifying variation comes from villages first
 treated at cohort waves G4--G8 (2011--2024), primarily villages exposed to
 the Padang 2009 earthquake (G4) and subsequent regional and more recent
 events (G5, G7--G8). Post-treatment dynamic ATTs for the composite outcome are
