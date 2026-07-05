@@ -1032,6 +1032,33 @@ difference is therefore not a threat to the reported estimates.
   \resizebox{\linewidth}{!}{\input{tables/tab_robust_alt_outcome_nb2005.tex}}
 \end{table}
 
+\subsection{SUTVA: Spatial Spillovers}
+\label{subsec:sutva}
+
+Earthquakes do not stop at village boundaries, so never-treated control
+villages located near treated villages could be contaminated by spillovers,
+biasing the never-treated counterfactual that carries most of the
+identification weight (Section~\ref{sec:results}). We test this two ways
+using village-centroid distances and a KD-tree neighbor search. First, we
+add each village's neighbors' treated share within 10, 25, and 50~km as a
+spatial lag alongside the direct treatment indicator. The direct effect is
+stable after controlling for the lag (conflict\_any: $-0.0266$ falls only
+to $-0.0196$ to $-0.0225$ across radii; conflict\_warga is essentially
+unchanged, $-0.0145$ to $-0.0149$/$-0.0141$), and where the spillover
+coefficient is itself significant (conflict\_any, $-0.016$ to $-0.017$ at
+10--50~km) it is the \emph{same sign} as the direct effect---meaning any
+contamination of never-treated controls biases our estimate toward zero,
+so the reported effect is, if anything, conservative. Second, we drop
+never-treated villages that have any treated neighbor within 25 or 50~km
+(a ``donut'' around treated villages) and re-estimate: the point estimate
+is essentially unchanged (conflict\_any: $-0.0266$ full sample versus
+$-0.0266$ at 25~km and $-0.0270$ at 50~km donut radius; conflict\_warga:
+$-0.0145$ versus $-0.0147$/$-0.0153$), and CS(2021) on the 25~km donut
+sample yields ATT $-0.0317^{***}$ with a clean pre-trend (Pre\_avg
+$p=0.612$). Excluding potentially contaminated controls entirely does not
+move the estimate, which is the pattern we would expect if spillover
+contamination were not a material threat to identification here.
+
 \subsection{ACLED Alternative Outcome}
 
 \begin{table}[H]
@@ -1167,14 +1194,18 @@ collapses and external actors flood in, the conditions for communal fighting
 are suppressed. These effects persist across multiple PODES waves, suggesting
 they are not purely emergency-period phenomena.
 
-Three limitations bound the interpretation. The causal estimates are identified
+Two limitations bound the interpretation. The causal estimates are identified
 from cohorts G4--G8, first treated in 2011--2024; extending the finding to
 earlier cohorts (particularly the 2005 Sumatra cohort, which is always-treated
-in the nb2005 baseline) relies on physical exogeneity. The mechanisms are
-consistent with the reduced-form sign but not formally identified; Susenas-based
-mediation analysis is left for future work. And SUTVA has not been directly
-tested---earthquake effects may spill over to neighboring villages, which a
-volcanic-hazard placebo would address.
+in the nb2005 baseline) relies on physical exogeneity, and neither ACLED nor
+SNPK can independently validate that specific cohort (Section~\ref{sec:robustness}).
+And while the crime-discrimination evidence discriminates sharply between
+candidate channels, it does not constitute formal mediation analysis:
+Susenas-based tests of the income and labor-market margins directly are
+left for future work pending data access. Spatial spillovers, a natural
+concern given that earthquakes do not respect village boundaries, are
+addressed directly in Section~\ref{subsec:sutva} rather than left untested;
+a volcanic-hazard placebo remains a complementary check for future work.
 
 Two policy implications follow, both deliberately modest given the design's
 limits. First, the crime-discrimination evidence (Section~\ref{sec:mechanism})
