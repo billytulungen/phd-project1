@@ -997,27 +997,34 @@ an artifact of the MMI~VI cutoff.
   \resizebox{\linewidth}{!}{\input{tables/tab_robust_cluster_nb2005.tex}}
 \end{table}
 
-Table~\ref{tab:robust_cluster_nb2005} clusters standard errors at the
-kabupaten (district) level. Point estimates are identical to the village-level
-specification; standard errors increase moderately, confirming within-district
-correlation but not changing the sign or broad significance pattern.
+Table~\ref{tab:robust_cluster_nb2005} re-clusters standard errors at the
+kabupaten (district, $\sim$400 clusters) and province (18 clusters) level, for
+both conflict\_any and conflict\_warga. The point estimate is identical across
+columns by construction; only the level of inference changes. Village- and
+kabupaten-level clustering leave both outcomes significant at the 1 percent
+level. Province-level clustering is a deliberately conservative check with
+only 18 clusters and a correspondingly large loss of precision: conflict\_any
+remains significant at 10 percent and conflict\_warga at 5 percent. This
+pattern---standard errors rising monotonically from village to kabupaten to
+province---is exactly what within-region spatial correlation in earthquake
+exposure and conflict predicts, and it does not overturn the headline
+result at any clustering level.
 
 \subsection{Outcome Variable Comparability}
 
 The PODES 2003 questionnaire (field year 2002) records a broader \textit{konflik}
 category, while PODES 2005 onward uses the specific \textit{perkelahian massal}
 framing consistent with subsequent waves. Table~\ref{tab:robust_alt_outcome_nb2005}
-addresses this comparability concern. Column (1) reproduces the baseline
-\textit{conflict\_any} result. Column (2) replaces the composite outcome with
-\textit{conflict\_warga}, the civilian-vs-civilian mass brawl indicator, which
+addresses this comparability concern on the absorbing windowed-first-exposure
+design. Column (1) reproduces the headline \textit{conflict\_any} result
+($-0.0266^{***}$). Column (2) replaces the composite outcome with
+\textit{conflict\_warga}, the civilian-vs-civilian conflict indicator, which
 is constructed from a single consistent questionnaire item in every wave; the
-coefficient is smaller and imprecise, suggesting the negative effect on the
-composite is driven primarily by inter-group or inter-village conflict subtypes
-that become available from 2008 onward. Column (3) removes lagged mobile-phone
-coverage from the control set to probe sensitivity to that restriction; the
-sample composition is unchanged---the 2005-wave observations are already
-excluded by other missing lagged controls---and the point estimate is nearly
-identical to column (1).
+coefficient is smaller in magnitude but remains negative and significant at
+the 1 percent level ($-0.0145^{***}$), indicating the effect is not an
+artifact of the composite definition and is not driven solely by the
+inter-village or inter-ethnic subtypes that become available only from 2008
+onward.
 
 Importantly, due to missing lagged controls for field-year waves 2002 and 2005
 (mobile-phone coverage is absent from PODES 2003), the baseline regression
