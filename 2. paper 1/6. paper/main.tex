@@ -1049,68 +1049,33 @@ read at the event level, its composition is more consistent with the
 scarcity-to-individual-violence channel than with a masked rise in communal
 fighting.
 
-\subsection{SNPK/NVMS: A Second Independent Source, 2005--2014}
+\subsection{SNPK/NVMS: A Second, Coarser-Geography Source, 2005--2014}
 
-ACLED's Indonesia coverage begins only in 2015, so it cannot speak to the
-earthquakes that identify most of the main-specification cohorts, including
-the 2009 Padang earthquake that drives the largest treated cohort. The
-Sistem Nasional Pemantauan Kekerasan (SNPK/NVMS), a newspaper-based violence
-database compiled independently of PODES \citep{barron_et_al2016}, covers
-2005--2014 and lets us re-examine the earthquake--conflict relationship with
-a second independent source, at annual frequency, with a genuine multi-year
-pre-period---at the cost of coarser (kabupaten-level) geography and coverage
-limited to 18 provinces that reported to SNPK continuously over this period
-(SNPK expanded to national coverage only in 2012, so provinces added after
-2005 are excluded to avoid confounding coverage growth with treatment). This
-restriction excludes West Sumatra, so the Padang episode itself remains
-outside what this exercise can validate; it tests the relationship in other
-earthquake-exposed kabupaten within the covered provinces and years.
-Kabupaten-level SNPK analysis has direct precedent in
-\citet{bazzi_gudgeon2021}, who use the same database at the same geographic
-level to study Indonesian redistricting; unlike that paper, which studies
-boundary changes as the treatment of interest, our design instead requires
-harmonizing SNPK's own kabupaten codes to a stable panel identifier across
-the boundary changes that occur within our sample period. We verified
-directly that SNPK codes incidents using a single fixed, later vintage of
-kabupaten codes rather than the code administratively valid at the time of
-each incident, and corrected our crosswalk accordingly (detailed in the
-table note); the uncorrected, naively year-vintage-matched version of this
-exercise yields materially the same conclusions, but at a lower match rate.
-
-\begin{table}[H]
-  \centering
-  \caption{SNPK/NVMS Validation: Kabupaten-Level Absorbing First Exposure,
-    2005--2014}
-  \label{tab:snpk_nb2005}
-  \input{tables/tab_snpk_nb2005.tex}
-\end{table}
-
-Table~\ref{tab:snpk_nb2005} reports three outcomes, and the comparison across
-them matters as much as any single estimate. Column (1) reproduces
-\citeauthor{bazzi_gudgeon2021}'s (\citeyear{bazzi_gudgeon2021}) own outcome
-definition---``any social conflict,'' pooling every SNPK conflict subtype
-except domestic violence, crime, and law-enforcement violence---as the
-literature-standard, non-cherry-picked starting point. It is null (TWFE
-$-0.012$, $t=-0.52$) with a marginally significant pre-trend
-($p=0.069$). We report this null prominently rather than only the
-significant result below: at a 70 percent base rate, this aggregate mixes
-land disputes, election disputes, and government-tender conflicts with
-communal violence, and there is no reason an earthquake should move most of
-those categories. Column (2), ``Konflik Identitas'' (identity/inter-group
-conflict)---SNPK's narrower, theoretically relevant analogue to PODES
-communal violence---falls by $8.2$ percentage points ($p<0.01$) on a $27$
-percent base, with a clean pre-trend (Pre\_avg $p=0.218$): an independent,
-newspaper-based confirmation of the main result's \emph{direction}, at a
-different geographic level, from a different reporter, over a period that
-includes real pre-treatment years. Column (3), ``Konflik Main Hakim
-Sendiri'' (vigilante/mob justice), the outcome that would speak to the
-coordination-disruption mechanism (Section~\ref{sec:mechanism}) if
-interpretable, has a \emph{significant} pre-trend (Pre\_avg $p=0.001$) and
-is therefore not usable as mechanism evidence in either direction; we report
-this null result rather than omit it. We attribute the coarser kabupaten-level design---the
-kecamatan-level crosswalk needed for village-comparable geography was not
-extractable in this environment---as the likely source of the noisier
-mechanism estimate, and do not claim more than the identitas result supports.
+ACLED's Indonesia coverage begins only in 2015 and so cannot speak to the
+earthquakes that identify most main-specification cohorts, including the
+2009 Padang earthquake driving the largest treated cohort. As a further,
+more tentative check, we re-examine the relationship using the Sistem
+Nasional Pemantauan Kekerasan (SNPK/NVMS), a newspaper-based violence
+database independent of PODES \citep{barron_et_al2016}, covering
+2005--2014---the same window that includes the Padang cohort in principle,
+though West Sumatra itself falls outside the 18 provinces with continuous
+SNPK coverage over this period and so cannot be validated by this exercise.
+Kabupaten-level SNPK analysis follows \citet{bazzi_gudgeon2021}, who use the
+same database at the same geographic level; full construction, the
+literature-standard outcome definition, and a data-vintage correction we
+made to SNPK's own district codes are detailed in
+Appendix~\ref{app:snpk}. Aggregating to kabupaten (rather than village)
+dilutes true village-level treatment variation, which should bias estimated
+effects toward zero; results are, if anything, a lower bound. Evidence is
+mixed and we report it as such: SNPK's own broad ``any social conflict''
+measure is null, while its narrower ``Konflik Identitas'' (inter-group
+conflict) subcategory---the closer analogue to PODES communal
+violence---falls with a clean pre-trend, and a third subcategory relevant
+to the coordination mechanism fails its own pre-trend test and is not
+interpretable. We treat this as suggestive, geographically coarser
+corroboration of the main result's direction, not as independent
+confirmation on par with the village-level battery in
+Section~\ref{sec:identification} or the ACLED check above.
 
 Table~\ref{tab:robust_extra_nb2005} summarizes four additional robustness
 checks: (1) Province $\times$ Wave fixed effects, absorbing regional
