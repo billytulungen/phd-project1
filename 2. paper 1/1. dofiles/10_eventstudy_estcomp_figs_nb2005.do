@@ -58,7 +58,7 @@ csdid_plot, ///
     note("csdid dripw, not-yet-treated controls, wave-ordinal time. 95% CI." ///
          "Pre-treatment periods left of dashed line; aggregate pre-trend p = 0.64.") ///
     yline(0, lcolor(gs8) lpattern(solid)) ///
-    xline(3.5, lcolor(red) lpattern(dash)) ///
+    xline(-0.5, lcolor(red) lpattern(dash)) ///
     graphregion(color(white)) bgcolor(white)
 graph export "5. output/figures/fig_eventstudy_csdid_nb2005.pdf", replace
 di as text "  Saved: fig_eventstudy_csdid_nb2005.pdf"
@@ -89,6 +89,7 @@ label values negorder estlbl
 twoway (rcap lo hi negorder, horizontal lcolor(navy)) ///
        (scatter negorder b, mcolor(navy) msymbol(circle)), ///
     xline(0, lcolor(gs8) lpattern(solid)) ///
+    xlabel(-0.05(0.01)0) ///
     ylabel(-1(-1)-7, valuelabel angle(0) labsize(small)) ///
     ytitle("") xtitle("Estimated effect on P(any communal conflict)") ///
     title("Estimator Comparison: Seven Estimates, One Sign") ///
