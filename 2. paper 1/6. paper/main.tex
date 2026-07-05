@@ -1049,7 +1049,46 @@ read at the event level, its composition is more consistent with the
 scarcity-to-individual-violence channel than with a masked rise in communal
 fighting.
 
-\subsection{Additional Robustness Checks}
+\subsection{SNPK/NVMS: A Second Independent Source, 2005--2014}
+
+ACLED's Indonesia coverage begins only in 2015, so it cannot speak to the
+earthquakes that identify most of the main-specification cohorts, including
+the 2009 Padang earthquake that drives the largest treated cohort. The
+Sistem Nasional Pemantauan Kekerasan (SNPK/NVMS), a newspaper-based violence
+database compiled independently of PODES \citep{barron_et_al2016}, covers
+2005--2014 and lets us re-examine the earthquake--conflict relationship with
+a second independent source, at annual frequency, with a genuine multi-year
+pre-period---at the cost of coarser (kabupaten-level) geography and coverage
+limited to 18 provinces that reported to SNPK continuously over this period
+(SNPK expanded to national coverage only in 2012, so provinces added after
+2005 are excluded to avoid confounding coverage growth with treatment). This
+restriction excludes West Sumatra, so the Padang episode itself remains
+outside what this exercise can validate; it tests the relationship in other
+earthquake-exposed kabupaten within the covered provinces and years.
+
+\begin{table}[H]
+  \centering
+  \caption{SNPK/NVMS Validation: Kabupaten-Level Absorbing First Exposure,
+    2005--2014}
+  \label{tab:snpk_nb2005}
+  \input{tables/tab_snpk_nb2005.tex}
+\end{table}
+
+Table~\ref{tab:snpk_nb2005} reports two outcomes. ``Konflik Identitas''
+(identity/inter-group conflict), SNPK's closest analogue to PODES communal
+violence, falls by $8.7$ percentage points ($p<0.01$) on a $27$ percent base,
+with a clean pre-trend (Pre\_avg $p=0.208$)---an independent, newspaper-based
+confirmation of the main result's \emph{direction}, at a different
+geographic level, from a different reporter, over a period that includes
+real pre-treatment years. ``Konflik Main Hakim Sendiri'' (vigilante/mob
+justice), the outcome that would speak to the coordination-disruption
+mechanism (Section~\ref{sec:mechanism}) if interpretable, has a
+\emph{significant} pre-trend (Pre\_avg $p=0.001$) and is therefore not usable
+as mechanism evidence in either direction; we report this null result rather
+than omit it. We attribute the coarser kabupaten-level design---the
+kecamatan-level crosswalk needed for village-comparable geography was not
+extractable in this environment---as the likely source of the noisier
+mechanism estimate, and do not claim more than the identitas result supports.
 
 Table~\ref{tab:robust_extra_nb2005} summarizes four additional robustness
 checks: (1) Province $\times$ Wave fixed effects, absorbing regional

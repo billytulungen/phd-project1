@@ -1,0 +1,43 @@
+% Built from verified 08_snpk_analysis.log (2026-07-05): kabupaten x year panel,
+% 2005-2014, 18 SNPK coverage-constant provinces, absorbing first exposure.
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lcc}
+\toprule
+ & (1) & (2) \\
+ & Konflik Identitas & Konflik Main Hakim Sendiri \\
+ & (communal analogue) & (vigilante / mob justice) \\
+\midrule
+\multicolumn{3}{l}{\textit{Panel A: TWFE (kabupaten + year FE)}} \\
+$D_{\text{treat}}$ & $-0.0827$\sym{***} & $-0.0282$ \\
+ & $(0.0240)$ & $(0.0323)$ \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Panel B: CS(2021), not-yet-treated control}} \\
+Overall ATT & $-0.0871$\sym{***} & $-0.0397$ \\
+ & $(0.0284)$ & $(0.0277)$ \\
+Pre-trend Pre\_avg & $+0.0350$ & $+0.0750$\sym{***} \\
+ & ($p=0.208$) & ($p=0.001$) \\
+Post\_avg & $-0.1032$\sym{***} & $-0.0577$\sym{**} \\
+ & $(0.0297)$ & $(0.0248)$ \\
+\midrule
+Baseline mean & 0.273 & 0.565 \\
+Ever-treated kabupaten & \multicolumn{2}{c}{90} \\
+Kabupaten $\times$ year cells & \multicolumn{2}{c}{2{,}880} \\
+\bottomrule
+\multicolumn{3}{p{0.85\textwidth}}{\footnotesize\textit{Notes:} Outcome:
+ any incident of the given type in kabupaten-year, from SNPK/NVMS
+ (Sistem Nasional Pemantauan Kekerasan), a newspaper-based violence database
+ independent of PODES self-reports \citep{barron_et_al2016}. Sample: 2005--2014,
+ restricted to the 18 provinces with constant SNPK coverage over this period
+ (SNPK expanded to national coverage in 2012; mixing that expansion into the
+ panel would confound coverage growth with treatment). Treatment: kabupaten-level
+ (2003-vintage codes) absorbing first exposure to MMI$\geq$VI from event dates;
+ 37 always-treated kabupaten (first exposure before 2005) excluded. Kabupaten
+ codes harmonized across the SNPK reporting-year vintage using
+ year-specific BPS crosswalks; kecamatan-level harmonization was not available
+ (source MFD crosswalk requires archive extraction unavailable in this
+ environment), so this analysis is coarser than the village-level design.
+ West Sumatra (Padang, the 2009 episode driving the largest treated cohort
+ in the main analysis) is outside SNPK's pre-2012 coverage and cannot be
+ validated by this exercise. SE clustered at kabupaten level.
+ \sym{*} $p<0.1$, \sym{**} $p<0.05$, \sym{***} $p<0.01$.} \\
+\end{tabular}
