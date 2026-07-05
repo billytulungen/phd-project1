@@ -86,8 +86,8 @@
     Sant'Anna's (2021) staggered difference-in-differences estimator, we find
     that a village's first strong earthquake reduces its communal conflict
     probability by 2.9 percentage points ($p = 0.001$) from a baseline of
-    2.6 percent---large enough to effectively eliminate the average village's
-    conflict risk. The parallel trends assumption passes the pre-trend test
+    2.6 percent, an effect large enough to effectively eliminate the average
+    village's conflict risk. The parallel trends assumption passes the pre-trend test
     ($p = 0.64$) and the estimate survives Rambachan--Roth (2023) sensitivity
     analysis. Comparing outcomes within the same survey sharpens the mechanism:
     after the same shock, village theft \emph{rises} by 6.1 percentage points
@@ -150,12 +150,11 @@ disruption mechanism---physical damage reduces inter-group interaction
 opportunities---and with a post-disaster coordination mechanism, whereby
 emergency response mobilizes community monitoring and state presence that raises
 the cost of organizing violence. The sign of the net effect already
-establishes one thing: income destruction is not the dominant force at
-work. It does not, by itself, say which of the remaining channels drives
-the decline---the data do not support decomposing the total effect into
-channel-specific shares. Section~\ref{sec:mechanism} instead brings direct,
-reduced-form evidence to bear on which channels are consistent with the
-data and which are not.
+establishes that income destruction is not the dominant force at work. It
+is important to highlight, though, that this paper does not attempt to
+decompose the total effect into channel-specific shares; rather,
+Section~\ref{sec:mechanism} provides direct, reduced-form evidence on which
+channels are consistent with the data and which are not.
 
 Why is identification hard? The fundamental challenge is that earthquake
 exposure is correlated with geography: seismically active zones in Indonesia
@@ -172,42 +171,45 @@ The physical determinants of earthquake location and intensity---fault geometry,
 magnitude, depth, and local geology---are uncorrelated with social and political
 conditions at the village level.
 
-The paper makes two contributions, one substantive and one methodological.
-Substantively, it provides the first village-level causal estimate of the
-earthquake--conflict relationship in Indonesia---a country with both the
-world's highest tectonic activity among large economies and a documented
-history of localized communal violence \citep{barron_et_al2009}---and moves
-beyond documenting a reduced-form sign to directly discriminating between
-candidate channels. The discrimination works as follows. The same survey
-that records communal conflict also records individual-level crime---theft,
-robbery, and assault---so the same shock can be traced across outcomes that
-differ in whether they require coordination. After an earthquake, theft
-rises sharply while assault does not move and communal conflict falls;
-independently-sourced newspaper event data (ACLED) corroborate the pattern.
-Post-disaster economic stress is therefore real, and it elevates predatory
-crime---but it does not convert into violence, individual or collective.
-The decline is specific to collective, coordination-intensive violence, not
-a general pacification and not a resolution of grievances. Direct evidence
-of this kind on which channels are, and are not, consistent with the data
-is rarely available in this literature, and it speaks to the debate between
-the opportunity-cost (\citealt{becker1968}; \citealt{dube_vargas2013}) and
+This paper therefore contributes to the disaster--conflict literature in
+two senses. First and foremost, we provide the first village-level causal
+estimate of the earthquake--conflict relationship in Indonesia, a country
+with both the world's highest tectonic activity among large economies and a
+documented history of localized communal violence \citep{barron_et_al2009},
+and we move beyond documenting a reduced-form sign to directly
+discriminating between candidate channels. The discrimination works as
+follows. The same survey that records communal conflict also records
+individual-level crime, namely theft, robbery, and assault, so the same
+shock can be traced across outcomes that differ in whether they require
+coordination. After an earthquake, theft rises sharply while assault does
+not move and communal conflict falls; independently-sourced newspaper event
+data (ACLED) corroborate the pattern. Post-disaster economic stress is
+therefore real, and it elevates predatory crime, but it does not convert
+into violence, whether individual or collective. The decline is specific to
+collective, coordination-intensive violence rather than a general
+pacification or a resolution of grievances. Direct evidence of this kind on
+which channels are, and are not, consistent with the data is rarely
+available in this literature, and it speaks to the debate between the
+opportunity-cost (\citealt{becker1968}; \citealt{dube_vargas2013}) and
 scarcity hypotheses \citep{ray_esteban2017}, following the organizing
-framework in \citet{blattman_miguel2010}. Methodologically, the paper
-documents a pitfall of independent interest for survey panels with
+framework in \citet{blattman_miguel2010}. Second, we document a
+methodological pitfall of independent interest for survey panels with
 unequally spaced waves. Conventional calendar-year exposure lags,
 misaligned with the May survey enumeration, manufacture spurious
-coefficients---including a sign-flipped distributed lag---that disappear
+coefficients, including a sign-flipped distributed lag, that disappear
 entirely once exposure windows are aligned to the survey calendar. The
 Goodman-Bacon decomposition \citep{goodman_bacon2021} confirms that the
 correctly-timed estimate is essentially free of the forbidden comparisons
 that bias two-way fixed-effects estimators under staggered timing.
 
-Section~\ref{sec:theory} develops a conceptual framework.
-Section~\ref{sec:data} describes the data. Section~\ref{sec:identification}
-lays out the estimators. Section~\ref{sec:results} presents the results.
-Section~\ref{sec:mechanism} discusses mechanisms.
-Sections~\ref{sec:robustness} and \ref{sec:conclusion} cover robustness
-and conclusions.
+The remainder of the paper is organized as follows.
+Section~\ref{sec:theory} develops the conceptual framework,
+Section~\ref{sec:data} describes the data, and
+Section~\ref{sec:identification} discusses the identification strategy.
+Section~\ref{sec:results} presents the main results,
+Section~\ref{sec:mechanism} provides evidence on mechanisms,
+Section~\ref{sec:robustness} reports robustness checks, and
+Section~\ref{sec:conclusion} concludes the paper.
 
 %===============================================================================
 \section{Conceptual Framework}
@@ -1215,8 +1217,8 @@ shock.
 A village in Indonesia's seismic-hazard zones that experiences its first
 strong earthquake (MMI $\geq$ VI) becomes substantially less likely to see
 communal violence: the probability falls by 2.9 percentage points against a
-baseline of 2.6 percent---enough to effectively eliminate the average
-village's conflict risk---and the effect persists for more than a decade
+baseline of 2.6 percent, enough to effectively eliminate the average
+village's conflict risk, and the effect persists for more than a decade
 over a panel spanning 2005 to 2024. The estimate passes the parallel trends
 test ($p = 0.64$), and its direction holds across the Sun--Abraham and de
 Chaisemartin--D'Haultfoeuille estimators ($-2.1^{**}$ pp), shaking
