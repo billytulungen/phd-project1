@@ -77,13 +77,13 @@
     \noindent
     Do strong earthquakes reduce communal conflict? Using a seven-wave village panel
     from Indonesia's Village Potential Survey (PODES, 2005--2024) matched to
-    USGS ShakeMap ground-shaking intensities, I estimate the causal effect of
+    USGS ShakeMap ground-shaking intensities, we estimate the causal effect of
     strong seismic exposure (Modified Mercalli Intensity $\geq$ VI) on communal
     conflict probability. Because earthquake location and intensity are set by
     fault geometry rather than by social conditions, exposure timing is as good
     as random among villages within Indonesia's official seismic-hazard zones
     (KRB Medium/High), where the analysis is confined. Using Callaway and
-    Sant'Anna's (2021) staggered difference-in-differences estimator, I find
+    Sant'Anna's (2021) staggered difference-in-differences estimator, we find
     that a village's first strong earthquake reduces its communal conflict
     probability by 2.9 percentage points ($p = 0.001$) from a baseline of
     2.6 percent---large enough to effectively eliminate the average village's
@@ -124,13 +124,13 @@ empirically unresolved. This paper provides causal evidence from Indonesia, the
 world's most seismically active large economy, using the longest village-level
 panel available for the country.
 
-The main finding is that strong earthquakes (Modified Mercalli Intensity,
-MMI, $\geq$ VI---the level at which ordinary masonry buildings begin to
-crack) reduce a village's probability of communal conflict by 2.9 percentage
-points. Against a baseline conflict rate of 2.6 percent, an effect of this
-size essentially eliminates the average village's conflict risk, and it
-persists for over a decade after the shock rather than fading with the
-emergency period. These results come from applying Callaway and
+The main finding is that strong earthquakes, defined as shaking of Modified
+Mercalli Intensity (MMI) VI or above, the level at which ordinary masonry
+buildings begin to crack, reduce a village's probability of communal
+conflict by 2.9 percentage points. Against a baseline conflict rate of
+2.6 percent, an effect of this size essentially eliminates the average
+village's conflict risk, and it persists for over a decade after the shock
+rather than fading with the emergency period. These results come from applying Callaway and
 Sant'Anna's \citeyearpar{callaway_santanna2021} staggered
 difference-in-differences estimator to seven waves (2005--2024) of
 Indonesia's Village Potential Survey (PODES), a triennial census of all
@@ -271,7 +271,7 @@ sequence, the 2006 Yogyakarta earthquake, the 2009 Padang--Pariaman earthquake,
 and several subsequent events in Lombok (2018), Sulawesi (2018), and West Java
 (2022).
 
-Because conflict question wording and variable names change across waves, I
+Because conflict question wording and variable names change across waves, we
 construct a systematic crosswalk harmonizing definitions. The primary outcome
 \texttt{conflict\_any} is the union of all intergroup conflict subtypes
 available in each wave, ensuring comparability. A narrower subtype,
@@ -281,7 +281,7 @@ eight waves and used as a comparability check in the robustness section.
 \paragraph{Village boundary harmonization.}
 Indonesia underwent extensive administrative subdivision (\textit{pemekaran
 daerah}) between 2002 and 2024: the number of villages grew from roughly 68,000
-to 84,000. This creates a fundamental panel construction challenge. I address
+to 84,000. This creates a fundamental panel construction challenge. We address
 it using a chain-linkage crosswalk that maps all raw village identifiers in each
 wave to stable 2003 parent boundaries (\texttt{id\_parent\_2003}), constructed
 from BPS Master File Desa records supplemented by GPS spatial joins and manual
@@ -306,7 +306,7 @@ in waves 3--8 (2008--2024).
 
 The treatment variable is ground-shaking intensity, measured by the Modified
 Mercalli Intensity (MMI) scale from USGS ShakeMap raster grids. For each
-earthquake event, I compute the spatial mean of MMI across raster pixels
+earthquake event, we compute the spatial mean of MMI across raster pixels
 intersecting the village boundary. Across events within a calendar year, I
 take the maximum. This village-year MMI variable (\texttt{mmi\_mean}) reflects
 the most severe shaking experienced by a village in a given year.
@@ -316,12 +316,12 @@ village-year MMI value; and (2) \textbf{binary} ---
 $D_{mmi6} = \mathbf{1}\{\text{MMI} \geq \text{VI}\}$, corresponding to
 ``Strong'' shaking per the EMS-98 scale at which widespread damage to ordinary
 masonry structures begins \citep{wald1999}. Treatment is always lagged one
-PODES wave to avoid contemporaneity. As a robustness check, I construct an
+PODES wave to avoid contemporaneity. As a robustness check, we construct an
 alternative treatment variable from Peak Ground Acceleration (PGA) converted
 to MMI using the \citet{wald1999} formula.
 
 The binary treatment indicator for the staggered DiD estimators is constructed
-as follows: I identify, for each village, the first calendar year in which
+as follows: we identify, for each village, the first calendar year in which
 \texttt{mmi\_mean} $\geq 6$ (\texttt{g\_year}), then map this to the
 corresponding PODES wave ordinal (\texttt{g\_wave}). Villages never experiencing
 MMI $\geq$ VI receive \texttt{g\_wave = 0} (never treated).
@@ -340,7 +340,7 @@ Maluku, and Papua.
 
 \subsection{Alternative Conflict Measure: ACLED}
 
-For robustness, I use ACLED (Armed Conflict Location and Event Data Project)
+For robustness, we use ACLED (Armed Conflict Location and Event Data Project)
 event data geo-matched to village boundaries, available for 2015--2024. ACLED
 covers riots, violence against civilians, and battles involving civilian groups.
 Because temporal overlap with PODES is limited to three waves (2018, 2021, 2024),
@@ -411,7 +411,7 @@ The primary causal estimator is the group-time average treatment effect from
 \end{equation}
 where $G = g$ denotes the cohort whose first treatment wave is $g$, and
 $Y_t(0)$ is the counterfactual potential outcome under no treatment at
-calendar time $t$. I aggregate $ATT(g,t)$ to a simple average treatment
+calendar time $t$. We aggregate $ATT(g,t)$ to a simple average treatment
 effect across all post-treatment periods using doubly-robust inverse
 probability weighting (\texttt{method(dripw)}), with not-yet-treated villages
 as the control group (\texttt{notyet}). Bootstrap standard errors use 500
@@ -419,7 +419,7 @@ repetitions with seed 42.
 
 \paragraph{Time-variable correction.}
 PODES waves are unevenly spaced (3, 3, 3, 3, 4, 3, 3 years), but
-\texttt{csdid} requires a regular integer time grid. I therefore map
+\texttt{csdid} requires a regular integer time grid. We therefore map
 calendar waves to a wave ordinal (\texttt{wave\_num}: 2002$\to$1,
 2005$\to$2, \ldots, 2024$\to$8) and use \texttt{time(wave\_num)} and
 \texttt{gvar(g\_wave)}. Using \texttt{time(year\_podes)} directly would
@@ -444,7 +444,7 @@ the negative effect should differ for the 2005 cohort.
 
 \subsection{Benchmark Estimator: TWFE}
 
-As a benchmark, I estimate a two-way fixed-effects linear probability model
+As a benchmark, we estimate a two-way fixed-effects linear probability model
 (TWFE-LPM):
 \begin{equation}
   y_{vt} = \alpha \, D_{treat,vt} + \boldsymbol{\gamma}' \mathbf{X}_{vt} +
@@ -460,7 +460,7 @@ $\mu_v$ are village fixed effects, and $\lambda_t$ are wave fixed effects.
 Standard errors are clustered at the village level following
 \citet{abadie_et_al2023}. All specifications use \texttt{reghdfe}.
 
-I also estimate a distributed-lag TWFE:
+We also estimate a distributed-lag TWFE:
 \begin{equation}
   y_{vt} = \sum_{k=1}^{3} \beta_k \, L_k D_{mmi6,vt} +
            \boldsymbol{\gamma}' \mathbf{X}_{vt} +
@@ -469,7 +469,7 @@ I also estimate a distributed-lag TWFE:
 \end{equation}
 where $L_k D_{mmi6,vt}$ indicates any MMI$\geq$VI event in the $k$-th
 May-to-May 12-month window before the conflict reference window, constructed
-from event dates. Alongside CS(2021) I report the interaction-weighted
+from event dates. Alongside CS(2021) we report the interaction-weighted
 event-study estimator of \citet{sun_abraham2021}; both belong to the class of
 heterogeneity-robust staggered-DiD estimators reviewed by \citet{roth_et_al2023}. Because the PODES conflict question covers the 12 months
 before May enumeration, calendar-year lags straddle the outcome window;
@@ -484,7 +484,7 @@ estimator for its explicit treatment of staggered timing.
 
 \subsection{Robustness Estimator: dCdH Non-Absorbing Treatment}
 
-As a robustness check appropriate for episodic seismic shocks, I estimate the
+As a robustness check appropriate for episodic seismic shocks, we estimate the
 de Chaisemartin and D'Haultfoeuille \citeyearpar{dechaisemartin_dhaultfoeuille2024}
 estimator with a non-absorbing treatment indicator:
 $D_{interval,vt} = \mathbf{1}\{\exists\text{ month in interval}[t-1, t) :
@@ -505,7 +505,7 @@ standard exogeneity argument in the earthquake-economics literature
 Under the CS(2021) estimator, the parallel trends assumption requires that
 the evolution of potential untreated outcomes for eventually-treated cohorts
 follows the same trend as not-yet-treated villages in pre-treatment periods.
-I test this via the aggregate Wald test from \texttt{estat event}: for the
+We test this via the aggregate Wald test from \texttt{estat event}: for the
 nb2005 primary baseline, the pre-trend average coefficient (Pre\_avg) is
 $-0.003$ (SE = 0.006, $p = 0.64$) for the composite outcome and $-0.002$
 ($p = 0.71$) for the definition-consistent \emph{warga} outcome---a clear pass.
@@ -760,7 +760,7 @@ earthquakes reduce communal fighting at the village level? This section
 provides discriminating evidence. The key observation is that PODES records
 not only communal violence but also village-level crime, and different
 theories of the earthquake--conflict link make sharply different predictions
-across these outcomes. I first present that evidence, then discuss the
+across these outcomes. We first present that evidence, then discuss the
 channels it selects.
 
 \subsection{Discriminating Evidence: The Composition of Social Disorder}
