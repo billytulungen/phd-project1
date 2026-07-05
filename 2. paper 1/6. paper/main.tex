@@ -666,7 +666,13 @@ is G6 (first exposed 2018; 736 villages), whose cohort ATT is positive
 ($+0.95^{***}$ pp) and whose cells are not estimable under the control
 specification. We disclose this outlier explicitly: the negative aggregate
 effect is not driven by any single cohort, but it is not universal
-cohort-by-cohort either.
+cohort-by-cohort either. A natural concern is that the result leans on the
+Padang 2009 cohort, the largest identified cohort. It does not: excluding
+G4 entirely and re-weighting the remaining five no-controls cohort ATTs by
+their cohort shares (2,999 villages) gives a weighted average of $-1.8$
+percentage points, close to the full six-cohort average of $-2.1$. The
+Padang cohort sharpens precision, but the sign and approximate magnitude
+of the effect come from the treated cohorts collectively.
 
 \subsection{Distributed-Lag TWFE and the Goodman--Bacon Diagnostic}
 
@@ -784,7 +790,13 @@ evidence rather than pooled: the b2003 eight-wave baseline fails the CS(2021)
 parallel-trends test outright (corrected spec: ATT $-0.024^{***}$ but
 Pre\_avg $= +0.013^{***}$, $p<0.001$; Section~\ref{sec:identification}),
 so all primary causal claims rest on nb2005, the baseline that passes every
-pre-trend diagnostic, with b2003 confined to the appendix.
+pre-trend diagnostic. The PODES 2003 wave (field year 2002) is not
+discarded: it enters the b2003 eight-wave analysis reported in full in
+Appendix~\ref{app:b2003}, where the ATT is in fact similar in sign and
+size to the primary estimate; what the pre-trend failure disqualifies is
+that baseline's counterfactual, not the wave's data. Excluding it from the
+primary design is a diagnostics-driven choice made before, and independent
+of, the estimated treatment effect.
 
 \subsection{Intensity Gradient}
 
