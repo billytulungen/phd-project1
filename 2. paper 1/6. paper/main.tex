@@ -644,27 +644,24 @@ only captures the effect when a village switches from 0 to 1 in $D_{interval}$
 than the cumulative ever-treatment effect. The sign is the same and the
 direction is confirmed.
 
-Table~\ref{tab:estimator_comparison} presents all estimators side-by-side
-for all four baselines. The table shows that the TWFE and dCdH point estimates
-are negative and significant across all baselines, but the dCdH placebo tests
-tell a clear story about baseline validity: nb2005 passes ($p = 0.160$); nb2008
-is borderline ($p = 0.026$); nb2011 fails ($p < 0.01$); and b2003 is borderline
-($p = 0.015$). The primary analysis uses nb2005 as the only baseline with a
-clean pre-trend test. The other baselines are shown to demonstrate the sensitivity
-of results to boundary choice, not as parallel causal claims.
+Table~\ref{tab:estimator_comparison} collects all estimators for the primary
+nb2005 baseline in one place. Seven estimates from four estimator families
+and two treatment definitions---absorbing first exposure and episodic
+switching---are all negative and significant at the 1 percent level, ranging
+from $-0.020$ to $-0.029$. Point estimates differ modestly across rows for
+transparent reasons noted in the table (balanced versus unbalanced samples,
+availability of lagged controls, and estimand: overall ATT versus effect at
+$t_0$ versus switcher effect); no specification choice changes the sign or
+significance of the result.
 
-\begin{landscape}
-  \input{tables/tab_estimator_comparison.tex}
-\end{landscape}
+\input{tables/tab_estimator_comparison.tex}
 
-\paragraph{Note on b2003 CS(2021) estimate in Table~\ref{tab:estimator_comparison}.}
-The b2003 CS(2021) ATT reported as $-0.001$ (n.s.) in the original
-table used a broken specification (\texttt{time(year\_podes)}) that
-dropped 80 percent of treatment cohorts due to irregular wave spacing.
-The corrected b2003 CS(2021) estimate using \texttt{time(wave\_num)} is
-$-0.024^{***}$ (SE = 0.005) but fails the parallel trends Wald test
-(Pre\_avg $= +0.013^{***}$, $p < 0.001$). The b2003 result is therefore
-not used for primary causal claims.
+Baseline-boundary choice, by contrast, is disciplined by the pre-trend
+evidence rather than pooled: the b2003 eight-wave baseline fails the CS(2021)
+parallel-trends test outright (corrected spec: ATT $-0.024^{***}$ but
+Pre\_avg $= +0.013^{***}$, $p<0.001$; Section~\ref{sec:identification}),
+so all primary causal claims rest on nb2005---the baseline that passes every
+pre-trend diagnostic---with b2003 confined to the appendix.
 
 \subsection{Intensity Gradient}
 
