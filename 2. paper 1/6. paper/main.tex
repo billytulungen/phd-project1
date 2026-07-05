@@ -1026,10 +1026,12 @@ artifact of the composite definition and is not driven solely by the
 inter-village or inter-ethnic subtypes that become available only from 2008
 onward.
 
-Importantly, due to missing lagged controls for field-year waves 2002 and 2005
-(mobile-phone coverage is absent from PODES 2003), the baseline regression
-already restricts to waves 2008--2024, the period in which all conflict subtypes
-are measured on a consistent count-based definition. The 2003 measurement
+Importantly, the nb2005 baseline sample excludes the PODES 2003 wave (field
+year 2002) entirely, so the broader \textit{konflik} framing used only in
+that earliest wave never enters the estimation sample. Within the analysis
+window (2005--2024), the outcome definition is consistent: waves 2005 use
+the \textit{perkelahian massal} item directly, and waves 2008--2024 use the
+count-based composite of warga/desa/suku subtypes. The 2003 measurement
 difference is therefore not a threat to the reported estimates.
 
 \begin{table}[H]
@@ -1139,11 +1141,25 @@ corroboration of the main result's direction, not as independent
 confirmation on par with the village-level battery in
 Section~\ref{sec:identification} or the ACLED check above.
 
-Table~\ref{tab:robust_extra_nb2005} summarizes four additional robustness
-checks: (1) Province $\times$ Wave fixed effects, absorbing regional
-time trends; (2) balanced panel restriction, eliminating attrition concerns;
-(3) dropping always-treated villages; and (4) forward-lag placebo, confirming
-no anticipatory effects.
+Table~\ref{tab:robust_extra_nb2005} summarizes three further checks on the
+headline absorbing specification. Province $\times$ Wave fixed effects absorb
+regional time trends; the coefficient shrinks from $-0.0266^{***}$ to
+$-0.0204^{***}$ but remains significant at 1 percent, so the result is not an
+artifact of province-level shocks coinciding with earthquake timing. The
+balanced-panel restriction (villages present in all seven waves) leaves the
+estimate unchanged, because the absorbing design's sample is already
+balanced---no observations are dropped by the restriction. Always-treated
+villages are excluded from the estimation sample by construction under the
+windowed first-exposure design (any village already exposed at the 2005
+survey baseline is dropped from $g$), so there is no separate ablation to
+report for that concern. Finally, a forward-lag placebo that leads
+$D_{\text{treat}}$ by one wave finds a lead coefficient that is negative and
+only marginally distinguishable from zero ($t=-1.79$)---roughly one-third
+the magnitude of the contemporaneous effect and less precisely estimated. We
+report this honestly rather than as a clean null: it is not statistically
+significant at conventional levels, but it does not rule out some small
+anticipatory adjustment, and readers should weigh the headline effect with
+that caveat in mind.
 
 \input{tables/tab_robust_extra_summary.tex}
 
