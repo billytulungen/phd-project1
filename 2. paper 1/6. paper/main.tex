@@ -138,8 +138,14 @@ villages in which each village head reports whether communal violence
 occurred in the preceding year, restricted to villages in Indonesia's
 Medium and High seismic-hazard zones. Treatment timing is aligned to the
 survey calendar: a village is first treated at the first survey wave
-enumerated after its first MMI$\geq$VI event. The parallel trends
-assumption passes the aggregate pre-trend test at a $p$-value of 0.64.
+enumerated after its first MMI$\geq$VI event. Because the shaking itself is
+momentary while the damage it causes is not, we model first exposure as an
+absorbing state, and we test this choice rather than assume it: the dynamic
+estimates show no decay for more than a decade, and an episodic design in
+which treatment switches off (de Chaisemartin and D'Haultfoeuille) recovers
+a similar fresh-exposure effect of $-2.1$ percentage points. The parallel
+trends assumption passes the aggregate pre-trend test at a $p$-value of
+0.64.
 
 This finding is inconsistent with the leading prediction from the
 income-destruction channel of the conflict-opportunity-cost literature
@@ -523,15 +529,22 @@ under correct timing, which is itself evidence of how sensitive unequally
 spaced panels are to exposure-window alignment. CS(2021) remains the primary
 estimator for its explicit treatment of staggered timing.
 
-\subsection{Robustness Estimator: dCdH Non-Absorbing Treatment}
+\subsection{Complementary Estimand: Episodic Exposure (dCdH)}
+\label{subsec:dcdh}
 
-As a robustness check appropriate for episodic seismic shocks, we estimate the
-de Chaisemartin and D'Haultfoeuille \citeyearpar{dechaisemartin_dhaultfoeuille2024}
-estimator with a non-absorbing treatment indicator:
+Because earthquakes are episodic physical events, we complement the
+absorbing design with an estimand in which treatment can switch off. We
+estimate the de Chaisemartin and D'Haultfoeuille
+\citeyearpar{dechaisemartin_dhaultfoeuille2024} estimator with a
+non-absorbing treatment indicator:
 $D_{interval,vt} = \mathbf{1}\{\exists\text{ month in interval}[t-1, t) :
 \text{MMI} \geq 6\}$, which switches between zero and one across waves.
 The dCdH Effect$_1$ captures the ATT one wave after switching to
-$D_{interval} = 1$.
+$D_{interval} = 1$, that is, the effect of fresh exposure in the current
+inter-wave window regardless of the village's exposure history. Together,
+the two designs answer two distinct questions: what is the effect of having
+entered the post-earthquake state (absorbing), and what is the effect of
+being freshly shaken (episodic)?
 
 \subsection{Identification Assumptions}
 
@@ -706,7 +719,7 @@ design, with the not-yet-treated comparisons of CS(2021) as confirmation.
   \label{fig:bacon_nb2005}
 \end{figure}
 
-\subsection{Confirmation: dCdH Non-Absorbing Treatment}
+\subsection{The Episodic Estimand: dCdH Non-Absorbing Treatment}
 
 Table~\ref{tab:dcdh_nb2005} presents the de Chaisemartin and D'Haultfoeuille
 \citeyearpar{dechaisemartin_dhaultfoeuille2024} estimates using the
@@ -726,8 +739,13 @@ This estimate is smaller in magnitude than the CS(2021) ATT ($-0.029$) and
 the absorbing TWFE ($-0.030$), reflecting that the non-absorbing treatment
 only captures the effect when a village switches from 0 to 1 in $D_{interval}$
 (i.e., it has fresh episodic exposure in the current PODES interval), rather
-than the cumulative ever-treatment effect. The sign is the same and the
-direction is confirmed.
+than the cumulative ever-treatment effect. The comparison also speaks
+directly to the absorbing-treatment assumption
+(Section~\ref{sec:identification}): if the effect of an earthquake
+dissipated once the shaking passed, the absorbing estimate, which averages
+over many post-exposure years, would be diluted toward zero relative to the
+fresh-exposure effect. Instead it is at least as large, which is consistent
+with an effect that accumulates and persists rather than reverses.
 
 Table~\ref{tab:estimator_comparison} collects all estimators for the primary
 nb2005 baseline in one place. Seven estimates from four estimator families
@@ -772,7 +790,11 @@ Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
 the nb2005 primary baseline. Pre-period dynamic ATTs (Tm4 through Tm1) are
 small and individually insignificant; the aggregate
 pre-trend test passes at $p = 0.64$. Post-treatment ATTs (Tp0 through
-Tp4) are consistently negative and range from $-0.017$ to $-0.041$.
+Tp4) are consistently negative and range from $-0.017$ to $-0.041$. The
+absence of decay through Tp4, more than a decade after first exposure, is
+the direct empirical test of the absorbing-treatment assumption discussed
+in Section~\ref{sec:identification}: the post-earthquake state, not merely
+the shock window itself, carries the effect.
 
 \begin{figure}[H]
   \centering
