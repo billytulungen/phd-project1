@@ -79,26 +79,26 @@
     from Indonesia's Village Potential Survey (PODES, 2005--2024) matched to
     USGS ShakeMap ground-shaking intensities, I estimate the causal effect of
     strong seismic exposure (Modified Mercalli Intensity $\geq$ VI) on communal
-    conflict probability. Identification exploits the physical exogeneity of
-    earthquake location and intensity, restricted to villages in Indonesia's
-    official seismic-hazard zones (KRB Medium/High). The primary estimator is
-    Callaway and Sant\`{a}nna's (2021) staggered difference-in-differences
-    with not-yet-treated controls and a wave-ordinal time variable. The aggregate
-    average treatment effect is $-2.9$ percentage points (SE $= 0.009$,
-    $z = -3.31$, $p = 0.001$) on a baseline conflict rate of 2.6 percent---
-    equivalent to roughly 110 percent of the baseline mean. The parallel trends
-    assumption passes the aggregate pre-trend test ($p = 0.64$), and the estimate
-    survives Rambachan--Roth (2023) sensitivity up to $\bar{M} \approx 1$.
-    Outcome discrimination sharpens the mechanism: after the same shock,
-    village theft \emph{rises} by 6.1 percentage points while assault is flat,
-    indicating that post-disaster economic stress is active but does not convert
-    into violence---the decline is specific to organized collective fighting,
-    consistent with disruption of the coordination and inter-group contact that
-    mass violence requires. A de
-    Chaisemartin and D'Haultfoeuille (2024) estimator using non-absorbing episodic
-    treatment confirms the sign and direction ($-2.1$ pp, $p < 0.01$). Results
-    are robust to alternative MMI thresholds, clustering levels, and HonestDiD
-    sensitivity bounds.
+    conflict probability. Because earthquake location and intensity are set by
+    fault geometry rather than by social conditions, exposure timing is as good
+    as random among villages within Indonesia's official seismic-hazard zones
+    (KRB Medium/High), where the analysis is confined. Using Callaway and
+    Sant'Anna's (2021) staggered difference-in-differences estimator, I find
+    that a village's first strong earthquake reduces its communal conflict
+    probability by 2.9 percentage points ($p = 0.001$) from a baseline of
+    2.6 percent---large enough to effectively eliminate the average village's
+    conflict risk. The parallel trends assumption passes the pre-trend test
+    ($p = 0.64$) and the estimate survives Rambachan--Roth (2023) sensitivity
+    analysis. Comparing outcomes within the same survey sharpens the mechanism:
+    after the same shock, village theft \emph{rises} by 6.1 percentage points
+    while assault is flat. Post-disaster economic stress is therefore real and
+    behaviorally active, but it does not convert into violence; the decline is
+    specific to organized collective fighting, consistent with earthquakes
+    disrupting the coordination and inter-group contact that mass violence
+    requires rather than resolving underlying grievances. The result is robust
+    to alternative estimators (Sun--Abraham; de Chaisemartin--D'Haultfoeuille,
+    $-2.1$ pp, $p < 0.01$), alternative shaking thresholds, clustering levels,
+    and spatial-spillover corrections.
   \end{abstract}
 
   \vspace{1cm}
@@ -124,17 +124,22 @@ empirically unresolved. This paper provides causal evidence from Indonesia, the
 world's most seismically active large economy, using the longest village-level
 panel available for the country.
 
-The main finding is that strong earthquakes (MMI $\geq$ VI) reduce communal
-conflict probability by 2.9 percentage points relative to a baseline of
-2.6 percent---equivalent to roughly 110 percent of the baseline mean---with effects
-that persist across five
-post-treatment PODES waves (2011--2024). These results come from applying
-Callaway and Sant\`{a}nna's \citeyearpar{callaway_santanna2021} staggered
-difference-in-differences estimator to villages in Indonesia's Medium and High
-seismic-hazard zones across seven PODES waves from 2005 to 2024. Treatment timing
-is aligned to the survey calendar (first exposure = first wave enumerated after the
-first MMI$\geq$VI event). The parallel
-trends assumption passes the aggregate pre-trend test at a $p$-value of 0.64.
+The main finding is that strong earthquakes (Modified Mercalli Intensity,
+MMI, $\geq$ VI---the level at which ordinary masonry buildings begin to
+crack) reduce a village's probability of communal conflict by 2.9 percentage
+points. Against a baseline conflict rate of 2.6 percent, an effect of this
+size essentially eliminates the average village's conflict risk, and it
+persists for over a decade after the shock rather than fading with the
+emergency period. These results come from applying Callaway and
+Sant'Anna's \citeyearpar{callaway_santanna2021} staggered
+difference-in-differences estimator to seven waves (2005--2024) of
+Indonesia's Village Potential Survey (PODES), a triennial census of all
+villages in which each village head reports whether communal violence
+occurred in the preceding year, restricted to villages in Indonesia's
+Medium and High seismic-hazard zones. Treatment timing is aligned to the
+survey calendar: a village is first treated at the first survey wave
+enumerated after its first MMI$\geq$VI event. The parallel trends
+assumption passes the aggregate pre-trend test at a $p$-value of 0.64.
 
 This finding is inconsistent with the leading prediction from the
 income-destruction channel of the conflict-opportunity-cost literature
@@ -144,14 +149,13 @@ negative sign points in the opposite direction. It is consistent with a contact
 disruption mechanism---physical damage reduces inter-group interaction
 opportunities---and with a post-disaster coordination mechanism, whereby
 emergency response mobilizes community monitoring and state presence that raises
-the cost of organizing violence. We do not formally identify a mediation
-effect for either channel---the data do not support decomposing the total
-effect into channel-specific shares. What the sign of the net effect does
-establish is that income-destruction-driven opportunity cost is not the
-dominant force at work; Section~\ref{sec:mechanism} then brings
-direct, reduced-form evidence to bear on which of the remaining channels is
-more consistent with the data, without claiming to formally identify their
-relative magnitudes.
+the cost of organizing violence. The sign of the net effect already
+establishes one thing: income destruction is not the dominant force at
+work. It does not, by itself, say which of the remaining channels drives
+the decline---the data do not support decomposing the total effect into
+channel-specific shares. Section~\ref{sec:mechanism} instead brings direct,
+reduced-form evidence to bear on which channels are consistent with the
+data and which are not.
 
 Why is identification hard? The fundamental challenge is that earthquake
 exposure is correlated with geography: seismically active zones in Indonesia
@@ -174,27 +178,29 @@ earthquake--conflict relationship in Indonesia---a country with both the
 world's highest tectonic activity among large economies and a documented
 history of localized communal violence \citep{barron_et_al2009}---and moves
 beyond documenting a reduced-form sign to directly discriminating between
-candidate channels. Comparing the earthquake's effect on PODES communal
-conflict against its effect on individual-level crime categories (theft,
-robbery, assault) collected in the same survey, and corroborating the
-resulting pattern with independently-sourced newspaper event data (ACLED),
-the paper shows that post-disaster economic stress is real and elevates
-individual predatory crime, yet does not translate into individual
-interpersonal violence---so the aggregate decline in communal violence is
-specific to collective, coordination-intensive violence rather than a
-general pacification or resolved grievance. This is direct evidence on
-which channels are, and are not, consistent with the data, rarely available
-in this literature, and it speaks to the debate between the opportunity-cost
-(\citealt{becker1968}; \citealt{dube_vargas2013}) and scarcity hypotheses
-\citep{ray_esteban2017}, following the organizing framework in
-\citet{blattman_miguel2010}. Methodologically, the paper documents a
-pitfall of independent interest for survey panels with unequally spaced
-waves: conventional calendar-year exposure lags, misaligned with the May
-survey enumeration, manufacture spurious coefficients---including a
-sign-flipped distributed lag---that disappear entirely once exposure
-windows are aligned to the survey calendar; the Goodman-Bacon decomposition
-\citep{goodman_bacon2021} confirms that the correctly-timed TWFE is
-essentially free of forbidden-comparison weight.
+candidate channels. The discrimination works as follows. The same survey
+that records communal conflict also records individual-level crime---theft,
+robbery, and assault---so the same shock can be traced across outcomes that
+differ in whether they require coordination. After an earthquake, theft
+rises sharply while assault does not move and communal conflict falls;
+independently-sourced newspaper event data (ACLED) corroborate the pattern.
+Post-disaster economic stress is therefore real, and it elevates predatory
+crime---but it does not convert into violence, individual or collective.
+The decline is specific to collective, coordination-intensive violence, not
+a general pacification and not a resolution of grievances. Direct evidence
+of this kind on which channels are, and are not, consistent with the data
+is rarely available in this literature, and it speaks to the debate between
+the opportunity-cost (\citealt{becker1968}; \citealt{dube_vargas2013}) and
+scarcity hypotheses \citep{ray_esteban2017}, following the organizing
+framework in \citet{blattman_miguel2010}. Methodologically, the paper
+documents a pitfall of independent interest for survey panels with
+unequally spaced waves. Conventional calendar-year exposure lags,
+misaligned with the May survey enumeration, manufacture spurious
+coefficients---including a sign-flipped distributed lag---that disappear
+entirely once exposure windows are aligned to the survey calendar. The
+Goodman-Bacon decomposition \citep{goodman_bacon2021} confirms that the
+correctly-timed estimate is essentially free of the forbidden comparisons
+that bias two-way fixed-effects estimators under staggered timing.
 
 Section~\ref{sec:theory} develops a conceptual framework.
 Section~\ref{sec:data} describes the data. Section~\ref{sec:identification}
@@ -395,7 +401,7 @@ Number of health centers & 0.333 & 0.567 & 0 & 9 \\
 \section{Empirical Framework}
 \label{sec:identification}
 
-\subsection{Primary Estimator: Callaway and Sant\`{a}nna (2021)}
+\subsection{Primary Estimator: Callaway and Sant'Anna (2021)}
 
 The primary causal estimator is the group-time average treatment effect from
 \citet{callaway_santanna2021}:
@@ -563,35 +569,33 @@ definition-consistent) with clean pre-treatment leads.
 \end{table}
 
 \paragraph{Economic magnitude.}
-A village experiencing its first strong earthquake reduces communal conflict
-probability by 2.9 percentage points (95\% CI: $[-4.6,\, -1.2]$) from a
-baseline of 2.6 percent. This is a reduction of approximately 110 percent of
-baseline (throughout, we follow the literature's convention of scaling the
-ATT by the baseline mean; because communal conflict is a rare binary
-outcome, this ratio is best read as a statement about relative risk, not as
-a claim that any village-year's probability turns negative). What makes
-this economically large is not the ratio itself but where the estimate sits
-relative to the baseline it is being compared to: the point estimate is
-comparable in size to the \emph{entire} annual hazard, implying that
-treated villages see their yearly probability of communal conflict
-compressed toward zero rather than merely attenuated. Even at the
-conservative end of the confidence interval ($-1.2$ points), the reduction
-still represents roughly $46$ percent of baseline---a large relative effect
-under the most cautious reading of the estimate. To make this concrete: if
-the annual hazard were constant and years were independent, a village
-facing the untreated baseline hazard would have roughly a $1$-in-$4$ chance
-of experiencing at least one communal-conflict incident over a ten-year
-window ($1-(1-0.026)^{10}\approx 23$ percent), while a village facing the
-point-estimate treated hazard would face a chance close to zero. This
-illustrative calculation is not itself a regression estimate and assumes
-independence across years that we do not test directly, but it conveys the
-practical scale of the effect more vividly than the percentage-point
-coefficient alone. The identifying variation comes from villages first
-treated at cohort waves G4--G8 (2011--2024), primarily villages exposed to
-the Padang 2009 earthquake (G4) and subsequent regional and more recent
-events (G5, G7--G8). Post-treatment dynamic ATTs for the composite outcome are
-negative throughout the window, ranging from $-1.7$ to $-4.1$ percentage
-points and significant from one wave after onset ($t_1$) onward.
+A village experiencing its first strong earthquake sees its communal
+conflict probability fall by 2.9 percentage points (95\% CI:
+$[-4.6,\, -1.2]$) from a baseline of 2.6 percent. The point estimate is
+comparable in size to the \emph{entire} annual hazard: treated villages see
+their yearly probability of communal conflict compressed toward zero, not
+merely attenuated. Even at the conservative end of the confidence interval
+($-1.2$ points), the reduction is roughly 46 percent of baseline---still a
+large effect under the most cautious reading. (Scaling the ATT by the
+baseline mean gives roughly 110 percent; because communal conflict is a
+rare binary outcome, this ratio should be read as relative risk, not as a
+probability turning negative.)
+
+To make the scale concrete: if the annual hazard were constant and years
+independent, a village facing the untreated baseline hazard would have
+roughly a 1-in-4 chance of experiencing at least one communal-conflict
+incident over a ten-year window ($1-(1-0.026)^{10}\approx 23$ percent),
+while a village facing the treated hazard would face a chance close to
+zero. This back-of-envelope calculation is not itself a regression estimate
+and assumes independence across years, but it conveys the practical scale
+of the effect more vividly than the percentage-point coefficient alone.
+
+The identifying variation comes from villages first treated at cohort waves
+G4--G8 (2011--2024), primarily villages exposed to the Padang 2009
+earthquake (G4) and subsequent regional and more recent events (G5,
+G7--G8). Post-treatment dynamic ATTs for the composite outcome are negative
+throughout the window, ranging from $-1.7$ to $-4.1$ percentage points and
+significant from one wave after onset ($t_1$) onward.
 
 \paragraph{Group-level heterogeneity.}
 Group-level ATTs, reported in Appendix Table~\ref{tab:group_att}, show that
@@ -1208,13 +1212,15 @@ shock.
 \section{Conclusion}
 \label{sec:conclusion}
 
-Strong earthquakes (MMI $\geq$ VI) reduce communal conflict probability in
-Indonesian seismic-hazard villages by 2.9 percentage points---roughly 110 percent
-of the 2.6 percent baseline---over a panel spanning 2005 to 2024. The
-CS(2021) aggregate ATT passes the parallel trends test at $p = 0.64$,
-and the direction holds across the Sun--Abraham and dCdH estimators
-($-2.1^{**}$ pp), MMI thresholds from V to VII, and HonestDiD sensitivity
-bounds ($\bar{M} \approx 1$).
+A village in Indonesia's seismic-hazard zones that experiences its first
+strong earthquake (MMI $\geq$ VI) becomes substantially less likely to see
+communal violence: the probability falls by 2.9 percentage points against a
+baseline of 2.6 percent---enough to effectively eliminate the average
+village's conflict risk---and the effect persists for more than a decade
+over a panel spanning 2005 to 2024. The estimate passes the parallel trends
+test ($p = 0.64$), and its direction holds across the Sun--Abraham and de
+Chaisemartin--D'Haultfoeuille estimators ($-2.1^{**}$ pp), shaking
+thresholds from MMI~V to VII, and HonestDiD sensitivity bounds.
 
 The sign is the opposite of what the income-destruction channel predicts.
 Earthquakes that destroy assets should lower the opportunity cost of violence
@@ -1224,37 +1230,40 @@ collapses and external actors flood in, the conditions for communal fighting
 are suppressed. These effects persist across multiple PODES waves, suggesting
 they are not purely emergency-period phenomena.
 
-Two limitations bound the interpretation. The causal estimates are identified
-from cohorts G4--G8, first treated in 2011--2024; extending the finding to
-earlier cohorts (particularly the 2005 Sumatra cohort, which is always-treated
-in the nb2005 baseline) relies on physical exogeneity, and neither ACLED nor
-SNPK can independently validate that specific cohort (Section~\ref{sec:robustness}).
-And while the crime-discrimination evidence discriminates sharply between
-candidate channels, it does not constitute formal mediation analysis:
-Susenas-based tests of the income and labor-market margins directly are
-left for future work pending data access. Spatial spillovers, a natural
-concern given that earthquakes do not respect village boundaries, are
-addressed directly in Section~\ref{subsec:sutva} rather than left untested;
-a volcanic-hazard placebo remains a complementary check for future work.
+Two limitations bound the interpretation. First, the causal estimates are
+identified from cohorts first treated in 2011--2024. Extending the finding
+to earlier cohorts---particularly villages exposed to the 2004--05 Sumatra
+events, which are already treated when the panel begins---rests on the
+physical exogeneity argument rather than on direct evidence, and neither
+ACLED nor SNPK covers that cohort's window
+(Section~\ref{sec:robustness}). Second, the crime-comparison evidence
+discriminates sharply between candidate channels, but it is not a formal
+mediation analysis: direct household-level tests of the income and
+labor-market margins require Susenas microdata and are left for future work
+pending data access. Spatial spillovers, a natural third concern given that
+earthquakes do not respect village boundaries, are tested directly in
+Section~\ref{subsec:sutva} and found not to threaten the estimate; a
+volcanic-hazard placebo remains a complementary check for future work.
 
 Two policy implications follow, both deliberately modest given the design's
-limits. First, the crime-discrimination evidence (Section~\ref{sec:mechanism})
-shows that property crime rises even as communal violence falls: post-disaster
-economic stress is real and behaviorally active, and disaster response should
-address it directly---through livelihood support and property security---
-rather than treat a quiet communal-conflict count as evidence that no
-economic harm occurred. Second, and more speculatively, if the operative
-channel is disruption of the social technology of collective violence
-(assembly, coordination, external monitoring) rather than resolution of
-underlying grievances, then the estimated decline may not indicate that
-inter-group tensions have eased---only that the capacity to act on them has
-been temporarily impaired while emergency responders, security forces, and
-reconstruction activity occupy the same space. It would therefore be a
-misreading of this evidence to conclude that post-disaster periods need less
-conflict-prevention attention; if anything, latent tensions could resurface
-as external monitoring and reconstruction activity wind down, a dynamic this
-paper's design does not test and that we flag as a specific, testable
-hypothesis for future work rather than a policy conclusion in its own right.
+limits. First, the crime-comparison evidence (Section~\ref{sec:mechanism})
+shows that property crime rises even as communal violence falls.
+Post-disaster economic stress is real and behaviorally active, and disaster
+response should address it directly---through livelihood support and
+property security---rather than treat a quiet communal-conflict count as
+evidence that no economic harm occurred. Second, and more speculatively,
+the decline in communal violence should not be read as inter-group tensions
+having eased. If the operative channel is disruption of the social
+technology of collective violence---assembly, coordination, the absence of
+external monitoring---then what falls after an earthquake is the
+\emph{capacity} to act on grievances, not the grievances themselves,
+while emergency responders, security forces, and reconstruction activity
+occupy the same space. It would be a misreading of this evidence to
+conclude that post-disaster periods need less conflict-prevention
+attention. If anything, latent tensions could resurface as external
+monitoring and reconstruction wind down. This paper's design does not test
+that dynamic; we flag it as a specific, testable hypothesis for future work
+rather than a policy conclusion in its own right.
 
 %===============================================================================
 \clearpage
