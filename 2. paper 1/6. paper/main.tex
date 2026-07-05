@@ -86,8 +86,8 @@
     Sant'Anna's (2021) staggered difference-in-differences estimator, we find
     that a village's first strong earthquake reduces its communal conflict
     probability by 2.9 percentage points ($p = 0.001$) from a baseline of
-    2.6 percent, an effect large enough to effectively eliminate the average
-    village's conflict risk. The parallel trends assumption passes the pre-trend test
+    2.6 percent, an effect comparable in magnitude to the entire baseline
+    hazard. The parallel trends assumption passes the pre-trend test
     ($p = 0.64$) and the estimate survives Rambachan--Roth (2023) sensitivity
     analysis. Comparing outcomes within the same survey sharpens the mechanism:
     after the same shock, village theft \emph{rises} by 6.1 percentage points
@@ -128,8 +128,8 @@ The main finding is that strong earthquakes, defined as shaking of Modified
 Mercalli Intensity (MMI) VI or above, the level at which ordinary masonry
 buildings begin to crack, reduce a village's probability of communal
 conflict by 2.9 percentage points. Against a baseline conflict rate of
-2.6 percent, an effect of this size essentially eliminates the average
-village's conflict risk, and it persists for over a decade after the shock
+2.6 percent, this is an effect comparable in magnitude to the entire
+baseline hazard, and it persists for over a decade after the shock
 rather than fading with the emergency period. These results come from applying Callaway and
 Sant'Anna's \citeyearpar{callaway_santanna2021} staggered
 difference-in-differences estimator to seven waves (2005--2024) of
@@ -188,8 +188,9 @@ follows. The same survey that records communal conflict also records
 individual-level crime, namely theft, robbery, and assault, so the same
 shock can be traced across outcomes that differ in whether they require
 coordination. After an earthquake, theft rises sharply while assault does
-not move and communal conflict falls; independently-sourced newspaper event
-data (ACLED) corroborate the pattern. Post-disaster economic stress is
+not move and communal conflict falls; independent newspaper event data
+(ACLED), read at the event level, do not overturn this pattern, and their
+composition is consistent with it. Post-disaster economic stress is
 therefore real, and it elevates predatory crime, but it does not convert
 into violence, whether individual or collective. The decline is specific to
 collective, coordination-intensive violence rather than a general
@@ -626,23 +627,25 @@ definition-consistent) with clean pre-treatment leads.
 A village experiencing its first strong earthquake sees its communal
 conflict probability fall by 2.9 percentage points (95\% CI:
 $[-4.6,\, -1.2]$) from a baseline of 2.6 percent. The point estimate is
-comparable in size to the \emph{entire} annual hazard: treated villages see
-their yearly probability of communal conflict compressed toward zero, not
-merely attenuated. Even at the conservative end of the confidence interval
-($-1.2$ points), the reduction is roughly 46 percent of baseline, still a
-large effect under the most cautious reading. (Scaling the ATT by the
-baseline mean gives roughly 110 percent; because communal conflict is a
-rare binary outcome, this ratio should be read as relative risk, not as a
-probability turning negative.)
+therefore comparable in magnitude to the entire annual baseline hazard. We
+interpret this with the caution a rare binary outcome requires: scaling
+the ATT by the baseline mean gives a ratio above 100 percent, but the
+sensible reading is that the point estimate implies a large reduction in
+relative risk for the average treated village, not that any village's
+probability is driven to zero, and the confidence interval matters as much
+as the point estimate here. At the conservative end of the interval
+($-1.2$ points), the reduction is roughly 46 percent of baseline, which is
+still a substantial effect under the most cautious reading.
 
 To make the scale concrete: if the annual hazard were constant and years
 independent, a village facing the untreated baseline hazard would have
 roughly a 1-in-4 chance of experiencing at least one communal-conflict
 incident over a ten-year window ($1-(1-0.026)^{10}\approx 23$ percent),
-while a village facing the treated hazard would face a chance close to
-zero. This back-of-envelope calculation is not itself a regression estimate
-and assumes independence across years, but it conveys the practical scale
-of the effect more vividly than the percentage-point coefficient alone.
+while the same calculation at the point-estimate treated hazard implies a
+far smaller chance. This back-of-envelope calculation is not itself a
+regression estimate and assumes independence across years, but it conveys
+the practical scale of the effect more vividly than the percentage-point
+coefficient alone.
 
 The identifying variation comes from villages first treated at cohort waves
 G4--G8 (2011--2024), primarily villages exposed to the Padang 2009
@@ -1357,9 +1360,9 @@ shock.
 A village in Indonesia's seismic-hazard zones that experiences its first
 strong earthquake (MMI $\geq$ VI) becomes substantially less likely to see
 communal violence: the probability falls by 2.9 percentage points against a
-baseline of 2.6 percent, enough to effectively eliminate the average
-village's conflict risk, and the effect persists for more than a decade
-over a panel spanning 2005 to 2024. The estimate passes the parallel trends
+baseline of 2.6 percent, an effect comparable in magnitude to the entire
+baseline hazard, and it persists for more than a decade over a panel
+spanning 2005 to 2024. The estimate passes the parallel trends
 test ($p = 0.64$), and its direction holds across the Sun--Abraham and de
 Chaisemartin--D'Haultfoeuille estimators ($-2.1^{**}$ pp), shaking
 thresholds from MMI~V to VII, and HonestDiD sensitivity bounds.
