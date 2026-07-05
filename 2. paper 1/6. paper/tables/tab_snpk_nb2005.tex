@@ -8,16 +8,16 @@
  & (communal analogue) & (vigilante / mob justice) \\
 \midrule
 \multicolumn{3}{l}{\textit{Panel A: TWFE (kabupaten + year FE)}} \\
-$D_{\text{treat}}$ & $-0.0827$\sym{***} & $-0.0282$ \\
+$D_{\text{treat}}$ & $-0.0765$\sym{***} & $-0.0181$ \\
  & $(0.0240)$ & $(0.0323)$ \\
 \addlinespace
 \multicolumn{3}{l}{\textit{Panel B: CS(2021), not-yet-treated control}} \\
-Overall ATT & $-0.0871$\sym{***} & $-0.0397$ \\
- & $(0.0284)$ & $(0.0277)$ \\
-Pre-trend Pre\_avg & $+0.0350$ & $+0.0750$\sym{***} \\
- & ($p=0.208$) & ($p=0.001$) \\
-Post\_avg & $-0.1032$\sym{***} & $-0.0577$\sym{**} \\
- & $(0.0297)$ & $(0.0248)$ \\
+Overall ATT & $-0.0824$\sym{***} & $-0.0336$ \\
+ & $(0.0287)$ & $(0.0277)$ \\
+Pre-trend Pre\_avg & $+0.0343$ & $+0.0767$\sym{***} \\
+ & ($p=0.218$) & ($p=0.001$) \\
+Post\_avg & $-0.0979$\sym{***} & $-0.0506$\sym{**} \\
+ & $(0.0300)$ & $(0.0249)$ \\
 \midrule
 Baseline mean & 0.273 & 0.565 \\
 Ever-treated kabupaten & \multicolumn{2}{c}{90} \\
@@ -32,10 +32,16 @@ Kabupaten $\times$ year cells & \multicolumn{2}{c}{2{,}880} \\
  panel would confound coverage growth with treatment). Treatment: kabupaten-level
  (2003-vintage codes) absorbing first exposure to MMI$\geq$VI from event dates;
  37 always-treated kabupaten (first exposure before 2005) excluded. Kabupaten
- codes harmonized across the SNPK reporting-year vintage using
- year-specific BPS crosswalks; kecamatan-level harmonization was not available
- (source MFD crosswalk requires archive extraction unavailable in this
- environment), so this analysis is coarser than the village-level design.
+ codes are harmonized to 2003-vintage identifiers using a single fixed
+ (2014-vintage) BPS crosswalk: SNPK's kabupaten codes are coded in one fixed
+ later vintage across all incident-years rather than the code valid at the
+ time of each incident (verified directly---a post-split code already appears
+ in the 2005 incident file, years before that split existed administratively;
+ matching against the 2014-vintage crosswalk achieves a 99.9\% match rate
+ versus 97.0\% under a year-specific match). Kecamatan-level harmonization was
+ not available (source MFD crosswalk requires archive extraction unavailable
+ in this environment), so this analysis is coarser than the village-level
+ design.
  West Sumatra (Padang, the 2009 episode driving the largest treated cohort
  in the main analysis) is outside SNPK's pre-2012 coverage and cannot be
  validated by this exercise. SE clustered at kabupaten level.
