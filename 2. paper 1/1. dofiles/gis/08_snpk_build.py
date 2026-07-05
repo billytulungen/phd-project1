@@ -31,16 +31,20 @@ PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
 YEARS = list(range(2005, 2015))
 COVERAGE_PROVS = {11, 12, 18, 31, 32, 35, 36, 52, 53, 61, 62, 71, 72, 73, 81, 82, 91, 94}
 
-# ── district crosswalk: build year -> {raw_kab_code: kab_2003} lookup ───────
+# ── district crosswalk: kabupaten harmonization ──────────────────────────────
+# IMPORTANT (verified empirically, not assumed): SNPK's kodebpskab is coded in a
+# SINGLE FIXED vintage across all year-files (~2014), NOT the administrative
+# code valid at the time of each incident. Evidence: a post-split code (1175,
+# from the Aceh Singkil/Simeulue-area split) already appears in the SNPK 2005
+# file, years before the crosswalk shows that split existing (2007+); and
+# matching the 2005 SNPK file against bps_2014 achieves 99.9% match vs 97.0%
+# for year-specific bps_2005 matching. A year-specific lookup would therefore
+# systematically misdrop/misassign records around every kabupaten split.
+# Fix: use ONE FIXED bps_2014 -> bps_2003 lookup for all SNPK years.
 dc = pd.read_stata(PROJECT_ROOT / "4. cleandata" / "district_crosswalk_complete_2025.dta")
-kab2003_lookup = {}
-for y in YEARS:
-    col = f"bps_{y}"
-    if col not in dc.columns:
-        continue
-    m = dc[[col, "bps_2003"]].dropna()
-    kab2003_lookup[y] = dict(zip(m[col].astype(int), m["bps_2003"].astype(int)))
-    log.info(f"crosswalk {y}: {len(kab2003_lookup[y]):,} kabupaten codes mapped")
+m = dc[["bps_2014", "bps_2003"]].dropna()
+kab2003_fixed = dict(zip(m.bps_2014.astype(int), m.bps_2003.astype(int)))
+log.info(f"fixed-vintage (bps_2014) crosswalk: {len(kab2003_fixed):,} kabupaten codes mapped")
 
 # ── Part A: kabupaten x year treatment from event dates ─────────────────────
 ev = pd.read_csv(PROJECT_ROOT / "4. cleandata" / "mmi_event_raw.csv",
@@ -84,11 +88,8 @@ log.info(f"SNPK raw incidents 2005-2014: {len(snpk):,}")
 snpk = snpk[snpk.kodebpsprop.isin(COVERAGE_PROVS)]
 log.info(f"SNPK incidents in 18 coverage-constant provinces: {len(snpk):,}")
 
-# harmonize kabupaten code to bps_2003 using the year-specific lookup
-def harmonize(row):
-    lut = kab2003_lookup.get(row["year"], {})
-    return lut.get(int(row["kodebpskab"]), pd.NA)
-snpk["kab2003"] = snpk.apply(harmonize, axis=1)
+# harmonize kabupaten code to bps_2003 using the FIXED (bps_2014-vintage) lookup
+snpk["kab2003"] = snpk.kodebpskab.astype(int).map(kab2003_fixed)
 n_unmatched = snpk.kab2003.isna().sum()
 log.info(f"kabupaten harmonization: unmatched = {n_unmatched:,} ({n_unmatched/len(snpk):.1%})")
 snpk = snpk.dropna(subset=["kab2003"])
