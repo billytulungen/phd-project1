@@ -270,7 +270,7 @@ it using a chain-linkage crosswalk that maps all raw village identifiers in each
 wave to stable 2003 parent boundaries (\texttt{id\_parent\_2003}), constructed
 from BPS Master File Desa records supplemented by GPS spatial joins and manual
 verification for cases where string matching fails. The final balanced panel
-achieves a 94.1 percent match rate (64,771 villages $\times$ 8 waves =
+achieves a 94.1 percent match rate (61,228 villages $\times$ 8 waves =
 489,824 observations before sample restriction).
 
 \paragraph{Primary analysis sample.}
@@ -415,7 +415,11 @@ Villages first treated at wave ordinals 1 or 2 (i.e., cohorts with first
 MMI$\geq$VI exposure before or during 2005) are classified as always-treated
 in the nb2005 panel and are excluded from the CS(2021) estimator by
 construction under the not-yet-treated control group requirement.
-The identified cohorts are G4--G8 (first treated waves 2011--2024), which
+Cohorts G3--G8 (first treated waves 2008--2024) enter the estimator; under
+the control specification, group-level ATTs are estimable for G4, G5, G7,
+and G8 (G3 and G6 cells are omitted by \texttt{csdid} because lagged controls
+are unavailable in their base periods; the no-controls estimates for all six
+cohorts appear in Appendix Table~\ref{tab:group_att}). The identified cohorts
 correspond primarily to villages exposed to the 2009 Padang earthquake
 (G4), the 2012--2013 North Maluku events (G5), and subsequent shocks.
 Physical exogeneity of earthquake location supports extending the inference
@@ -562,10 +566,14 @@ Group-level ATTs, reported in Appendix Table~\ref{tab:group_att}, show that
 the effect is concentrated in cohort G4 ($-3.2^{***}$, SE = 0.010)---villages
 first exposed around the 2009 Padang earthquake---with cohorts G5, G7, and G8
 showing negative but insignificant point estimates, likely due to smaller
-cohort sample sizes.
-The consistently negative direction across all cohorts supports the
-interpretation of a general conflict-suppressing mechanism rather than an
-event-specific result.
+cohort sample sizes. Without controls, where all six cohorts are estimable,
+five of six cohort ATTs are negative (G7 $-5.1^{***}$; G3 $-1.5^{*}$) and the
+cohort-share-weighted average is $-2.1^{***}$ percentage points; the exception
+is G6 (first exposed 2018; 736 villages), whose cohort ATT is positive
+($+0.95^{***}$ pp) and whose cells are not estimable under the control
+specification. We disclose this outlier explicitly: the negative aggregate
+effect is not driven by any single cohort, but it is not universal
+cohort-by-cohort either.
 
 \subsection{Distributed-Lag TWFE and the Goodman--Bacon Diagnostic}
 
@@ -1071,19 +1079,34 @@ is a return not captured in standard disaster-response cost-benefit frameworks.
   \toprule
   Cohort (g\_wave) & First treated wave & Estimated ATT & SE & $z$ & $p$ \\
   \midrule
+  \multicolumn{6}{l}{\textit{Panel A: With lagged controls (main specification)}} \\
   G4 & Wave 4 (2011) & $-0.032$ & 0.010 & $-3.16$ & 0.002 \\
   G5 & Wave 5 (2014) & $-0.015$ & 0.017 & $-0.90$ & 0.370 \\
   G7 & Wave 7 (2021) & $-0.031$ & 0.024 & $-1.33$ & 0.184 \\
   G8 & Wave 8 (2024) & $-0.017$ & 0.015 & $-1.09$ & 0.274 \\
-  \midrule
   Simple ATT & (all cohorts) & $-0.029$ & 0.009 & $-3.31$ & 0.001 \\
+  \midrule
+  \multicolumn{6}{l}{\textit{Panel B: Without controls (all six cohorts estimable)}} \\
+  G3 & Wave 3 (2008) & $-0.015$ & 0.008 & $-1.83$ & 0.067 \\
+  G4 & Wave 4 (2011) & $-0.026$ & 0.009 & $-2.96$ & 0.003 \\
+  G5 & Wave 5 (2014) & $-0.016$ & 0.017 & $-0.97$ & 0.334 \\
+  G6 & Wave 6 (2018) & $+0.010$ & 0.002 & $+4.34$ & 0.000 \\
+  G7 & Wave 7 (2021) & $-0.051$ & 0.011 & $-4.54$ & 0.000 \\
+  G8 & Wave 8 (2024) & $-0.016$ & 0.015 & $-1.11$ & 0.268 \\
+  Group average & (share-weighted) & $-0.021$ & 0.004 & $-5.22$ & 0.000 \\
+  Simple ATT & (all cohorts) & $-0.019$ & 0.004 & $-4.51$ & 0.000 \\
   \bottomrule
   \multicolumn{6}{p{0.9\textwidth}}{\footnotesize
-    Source: \texttt{08\_analysis\_csdid\_nb2005.do}, analytical dripw SEs.
+    Source: \texttt{08\_analysis\_csdid\_nb2005.do} (Panel A) and
+    \texttt{diag\_g6\_nocontrols\_nb2005.do} (Panel B), analytical dripw SEs.
     Method: csdid, dripw, notyet, time(wave\_num), gvar(g\_wave); outcome =
     any communal conflict; window-aligned first exposure.
     Cohorts first observed at or before wave 2005 are always-treated
-    in the nb2005 panel and excluded from the estimator.
+    in the nb2005 panel and excluded from the estimator. In Panel A the G3 and
+    G6 group-time cells are omitted by \texttt{csdid} (lagged controls
+    unavailable in their base periods); Panel B reports all six cohorts.
+    G6 is the only positive cohort ATT; see Section~\ref{sec:results} for
+    discussion.
     $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
 \end{table}
