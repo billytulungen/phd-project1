@@ -759,6 +759,23 @@ significance of the result.
 
 \input{tables/tab_estimator_comparison.tex}
 
+Figure~\ref{fig:estimator_comparison} displays the same seven estimates
+graphically: every confidence interval lies strictly below zero, and the
+absorbing and episodic designs visibly bracket a common effect range.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_estimator_comparison_nb2005.pdf}
+  \caption{Estimator Comparison: Seven Estimates, One Sign\\
+    \footnotesize\textit{Note:} Point estimates and 95\% confidence
+    intervals for the seven specifications in
+    Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict.
+    Baseline: nb2005, window-aligned exposure timing. Estimates differ
+    across rows because of sample, controls, and estimand (see table
+    notes); all are negative and significant at the 1 percent level.}
+  \label{fig:estimator_comparison}
+\end{figure}
+
 Baseline-boundary choice, by contrast, is disciplined by the pre-trend
 evidence rather than pooled: the b2003 eight-wave baseline fails the CS(2021)
 parallel-trends test outright (corrected spec: ATT $-0.024^{***}$ but
@@ -1007,15 +1024,20 @@ do not isolate a single channel.
 
 \subsection{Parallel Trends: Full Disclosure}
 
-The primary nb2005 baseline passes all pre-trend tests under window-aligned
-first exposure:
+The primary nb2005 baseline passes the aggregate pre-trend tests under
+window-aligned first exposure:
 (1) CS(2021): Pre\_avg $= -0.003$ ($p = 0.64$, composite outcome) and $-0.002$
 ($p = 0.71$, definition-consistent outcome);
 (2) dCdH joint placebo: $p = 0.10$;
-(3) pre-period dynamic ATTs (Tm4 through Tm1) are individually insignificant,
-as are the Sun--Abraham leads (Tm3 $p = 0.78$, Tm2 $p = 0.53$);
+(3) the Sun--Abraham leads are individually insignificant (Tm3 $p = 0.78$,
+Tm2 $p = 0.53$), as are the CS leads for the definition-consistent outcome;
+for the composite outcome two individual CS leads move in opposite
+directions (Tm2 $+0.031$, $p = 0.015$; Tm1 $-0.025$, $p = 0.041$) and
+cancel in the aggregate, forming no trend toward the post-treatment
+pattern (Section~\ref{sec:results}, Figure~\ref{fig:eventstudy_nb2005});
 (4) HonestDiD (Rambachan--Roth) breakdown occurs only at $\bar{M} \approx 1$ for
-both outcomes.
+both outcomes, quantifying exactly how much residual violation the result
+can absorb.
 
 The b2003 eight-wave baseline fails parallel trends in the corrected
 CS(2021) specification:
