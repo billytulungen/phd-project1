@@ -93,9 +93,9 @@
     stress is therefore real but does not convert into violence; the pattern
     suggests the shock disrupts inputs more central to collective violence
     than to individual property crime, rather than resolving grievances. The
-    result survives pre-trend tests, HonestDiD sensitivity, leave-one-cohort
-    and leave-one-event-out, randomization inference, and alternative
-    estimators.
+    result survives pre-trend tests, HonestDiD sensitivity, leave-one-cohort-out
+    and leave-one-event-out checks, randomization inference, and
+    alternative estimators.
   \end{abstract}
 
   \vspace{1cm}
@@ -147,7 +147,7 @@ difference-in-differences identifying assumptions, which we state, test,
 and probe throughout. The results come from applying Callaway and
 Sant'Anna's \citeyearpar{callaway_santanna2021} staggered
 difference-in-differences estimator to seven waves (2005--2024) of
-Indonesia's Village Potential Survey (PODES), a triennial census of all
+Indonesia's Village Potential Survey (PODES), a census (roughly every three years) of all
 villages in which each village head reports whether communal violence
 occurred in the preceding year, restricted to villages in Indonesia's
 Medium and High seismic-hazard zones. Treatment timing is aligned to the
@@ -168,7 +168,7 @@ they should lower the opportunity cost of violence and raise conflict. The
 negative sign points in the opposite direction. It is consistent with a contact
 disruption mechanism (physical damage reduces inter-group interaction
 opportunities) and with a post-disaster coordination mechanism, whereby
-emergency response mobilizes community monitoring and state presence that raises
+emergency response mobilizes community monitoring and state presence that raise
 the cost of organizing violence. The sign of the net effect already
 establishes that income destruction is not the dominant force at work. It
 is important to highlight, though, that this paper does not attempt to
@@ -201,8 +201,8 @@ discriminating between candidate channels. What was unknown before this
 paper is precisely what the cross-national literature could not settle:
 country-level studies disagree even on the sign of the disaster--conflict
 relationship (\citealt{brancati2007} and \citealt{nel_righarts2008} find
-that disasters raise conflict risk; \citealt{slettebak2012} finds no such
-effect), and none can observe the local outcomes, timing, and inputs
+that disasters raise conflict risk; \citealt{slettebak2012} finds, if anything, less conflict after
+disasters), and none can observe the local outcomes, timing, and inputs
 needed to say why. The discrimination works as
 follows. The same survey that records communal conflict also records
 individual-level crime, namely theft, robbery, and assault, so the same
@@ -228,7 +228,7 @@ misaligned with the May survey enumeration, manufacture spurious
 coefficients, including a sign-flipped distributed lag, that disappear
 entirely once exposure windows are aligned to the survey calendar. The
 Goodman-Bacon decomposition \citep{goodman_bacon2021} confirms that the
-correctly-timed estimate is essentially free of the forbidden comparisons
+correctly timed estimate is essentially free of the forbidden comparisons
 that bias two-way fixed-effects estimators under staggered timing.
 
 The remainder of the paper is organized as follows.
@@ -333,7 +333,7 @@ Section~\ref{sec:mechanism} and an external event-data comparison in
 Section~\ref{sec:external}.
 
 The analysis uses eight PODES waves. The wave labeled \textit{PODES 2003} by
-BPS was enumerated in August 2002 and hereafter referred to as the 2002 field
+BPS was enumerated in August 2002 and is hereafter referred to as the 2002 field
 wave (\texttt{year\_podes = 2002}). Subsequent waves (2005, 2008, 2011, 2014,
 2018, 2021, and 2024) were each enumerated in May of their label year.
 This eight-wave panel spans 22 years of Indonesian village history and covers
@@ -344,8 +344,11 @@ and several subsequent events in Lombok (2018), Sulawesi (2018), and West Java
 
 Because conflict question wording and variable names change across waves, we
 construct a systematic crosswalk harmonizing definitions. The primary outcome
-\texttt{conflict\_any} is the union of all intergroup conflict subtypes
-available in each wave, ensuring comparability. A narrower subtype,
+\texttt{conflict\_any} captures the broadest available measure of communal
+conflict in each wave; because the constituent subtypes expand from 2008
+onward, cross-wave comparability is a real concern, and we address it
+directly with a definition-consistent subtype (below) and a dedicated
+robustness check in Section~\ref{sec:robustness}. A narrower subtype,
 \texttt{conflict\_warga} (civilian-vs-civilian brawl), is available in all
 eight waves and used as a comparability check in the robustness section.
 
@@ -378,7 +381,7 @@ in waves 3--8 (2008--2024).
 The treatment variable is ground-shaking intensity, measured by the Modified
 Mercalli Intensity (MMI) scale from USGS ShakeMap raster grids. For each
 earthquake event, we compute the spatial mean of MMI across raster pixels
-intersecting the village boundary. Across events within a calendar year, I
+intersecting the village boundary. Across events within a calendar year, we
 take the maximum. This village-year MMI variable (\texttt{mmi\_mean}) reflects
 the most severe shaking experienced by a village in a given year.
 
@@ -416,7 +419,7 @@ For robustness, we use ACLED (Armed Conflict Location and Event Data Project)
 event data geo-matched to village boundaries, available for 2015--2024. ACLED
 covers riots, violence against civilians, and battles involving civilian groups.
 Because temporal overlap with PODES is limited to three waves (2018, 2021, 2024),
-ACLED is used only as a cross-validation check, not as a primary outcome.
+ACLED is used only as an external comparison, not as a primary outcome or a validation of PODES.
 
 \subsection{Descriptive Statistics}
 
@@ -716,8 +719,12 @@ To make the scale concrete: if the annual hazard were constant and years
 independent, a village facing the untreated baseline hazard would have
 roughly a 1-in-4 chance of experiencing at least one communal-conflict
 incident over a ten-year window ($1-(1-0.026)^{10}\approx 23$ percent),
-while the same calculation at the point-estimate treated hazard implies a
-far smaller chance. This back-of-envelope calculation is not itself a
+while the same calculation at the point-estimate treated hazard hits the
+boundary of the probability model: the linear point estimate is as large
+as the baseline itself, so the implied treated hazard is effectively
+zero, and the honest statement is a bounded one, that the ten-year risk
+falls from roughly one-in-four toward a level too small to distinguish
+from zero at this baseline rate. This back-of-envelope calculation is not itself a
 regression estimate and assumes independence across years, but it conveys
 the practical scale of the effect more vividly than the percentage-point
 coefficient alone.
@@ -744,7 +751,7 @@ effect is not driven by any single cohort, but it is not universal
 cohort-by-cohort either. A natural concern is that the result leans on the
 Padang 2009 cohort, the largest identified cohort. It does not: excluding
 G4 entirely and re-weighting the remaining five no-controls cohort ATTs by
-their cohort shares (2,999 villages) gives a weighted average of $-1.8$
+their in-sample cohort shares (2,204 villages) gives a weighted average of $-1.9$
 percentage points, close to the full six-cohort average of $-2.1$. The
 Padang cohort sharpens precision, but the sign and approximate magnitude
 of the effect come from the treated cohorts collectively.
@@ -823,7 +830,7 @@ nb2005 baseline, with a joint placebo test passing at $p = 0.10$.
 \end{table}
 
 This estimate is smaller in magnitude than the CS(2021) ATT ($-0.029$) and
-the absorbing TWFE ($-0.030$), reflecting that the non-absorbing treatment
+the absorbing TWFE ($-0.027$), reflecting that the non-absorbing treatment
 only captures the effect when a village switches from 0 to 1 in $D_{interval}$
 (i.e., it has fresh episodic exposure in the current PODES interval), rather
 than the cumulative ever-treatment effect. The comparison also speaks
@@ -1011,7 +1018,7 @@ distribution-free check does not rely on any clustering choice and directly
 addresses the few-cluster concern raised by province-level inference.
 
 Second, a wild cluster bootstrap for the deliberately conservative
-province-level clustering (18 clusters), using Webb weights and 9,999
+province-level clustering (26 clusters), using Webb weights and 9,999
 replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.081$
 for the composite outcome and $0.011$ for the definition-consistent
 \emph{warga} outcome, matching the analytic province-clustered inference
@@ -1089,12 +1096,12 @@ an artifact of the MMI~VI cutoff.
 \end{table}
 
 Table~\ref{tab:robust_cluster_nb2005} re-clusters standard errors at the
-kabupaten (district, $\sim$400 clusters) and province (18 clusters) level, for
+kabupaten (district, 311 clusters) and province (26 clusters) level, for
 both conflict\_any and conflict\_warga. The point estimate is identical across
 columns by construction; only the level of inference changes. Village- and
 kabupaten-level clustering leave both outcomes significant at the 1 percent
 level. Province-level clustering is a deliberately conservative check with
-only 18 clusters and a correspondingly large loss of precision: conflict\_any
+only 26 clusters and a correspondingly large loss of precision: conflict\_any
 remains significant at 10 percent and conflict\_warga at 5 percent. This
 pattern, in which standard errors rise monotonically from village to
 kabupaten to province, is exactly what within-region spatial correlation in
@@ -1203,7 +1210,7 @@ SE $= 0.0075$--$0.0089$ for the absorbing TWFE across distance cutoffs of
 50--150~km ($t \approx -3.0$; $p<0.01$ at every cutoff, both outcomes).
 Alternative clustering brackets these: kabupaten-level clustering yields
 SE $= 0.0100$ ($t = -2.68$) and province-level clustering SE $= 0.0145$
-($t = -1.83$, marginal, with only $\sim$30 clusters); the definition-consistent
+($t = -1.83$, marginal, with only 26 clusters); the definition-consistent
 \emph{warga} outcome survives even province-level clustering ($t = -2.05$).
 The ordering (village-clustered $<$ Conley $<$ kabupaten $<$ province) is
 exactly as spatial correlation predicts, and the effect remains significant
@@ -1217,12 +1224,18 @@ first strong exposure on reported communal conflict survives every test in
 this section: aggregate pre-trends, leave-one-cohort-out and
 leave-one-event-out, randomization inference, wild cluster bootstrap,
 HonestDiD sensitivity up to $\bar{M} \approx 1$, alternative MMI
-thresholds, four clustering schemes plus Conley corrections, the
-definition-consistent outcome, spatial-spillover corrections, Oster
+thresholds, three clustering levels plus Conley spatial-HAC corrections,
+the definition-consistent outcome, spatial-spillover corrections, Oster
 coefficient stability, province-by-wave fixed effects, and a balanced-panel
-restriction. Three results are genuinely sensitive and we say so plainly:
+restriction. Four results are genuinely sensitive and we say so plainly. The
+preferred CS(2021) estimator's aggregate ATT on the definition-consistent
+\emph{warga} outcome is negative but insignificant ($-0.012$, $p = 0.11$),
+with significance concentrated one wave after onset ($-0.023^{***}$),
+whereas the TWFE benchmark and Sun--Abraham find $-0.014^{***}$ on the
+same outcome; we disclose this estimator divergence rather than lean on
+the benchmark. In addition:
 the composite outcome at province-level clustering is significant only at
-the 10 percent level (18 clusters; the \emph{warga} outcome survives at 5
+the 10 percent level (26 clusters; the \emph{warga} outcome survives at 5
 percent); the forward-lag placebo is marginally negative rather than a
 clean null; and the low-intensity check shows a smaller negative effect
 where a pure damage story would predict zero. None of these three
@@ -1241,7 +1254,7 @@ A large literature links negative income shocks to \emph{more} conflict
 \citep{miguel_et_al2004, dube_vargas2013, bazzi_blattman2014}, and the
 cross-national evidence on disasters is contested: \citet{brancati2007} and
 \citet{nel_righarts2008} find that earthquakes and disasters raise intrastate
-conflict risk, while \citet{slettebak2012} finds no such effect. Why would
+conflict risk, while \citet{slettebak2012} finds, if anything, less conflict after disasters. Why would
 earthquakes reduce communal fighting at the village level? This section
 provides discriminating evidence. The key observation is that PODES records
 not only communal violence but also village-level crime, and different
@@ -1499,7 +1512,7 @@ opposite directions. PODES communal conflict falls sharply in this subsample
 ($-4.3^{***}$ pp on a 1.9 percent base). ACLED events rise slightly:
 ``any event'' by $+0.56$ pp ($p<0.05$) and mob violence (ACLED's closest
 communal analogue) by $+0.32$ pp ($p<0.10$), on bases of 0.20 and 0.09
-percent respectively.
+percent, respectively.
 
 Rather than leaving this tension to aggregate labels, we read all 24 ACLED
 mob-violence event descriptions in treated village-waves individually.
@@ -1540,8 +1553,9 @@ likely to report communal violence: the probability falls by 2.9 percentage
 points against a baseline of 2.6 percent, a large reduction relative to the
 low baseline incidence, and it persists for more than a decade over a panel
 spanning 2005 to 2024. The estimate passes the parallel trends
-test ($p = 0.64$), and its direction holds across the Sun--Abraham and de
-Chaisemartin--D'Haultfoeuille estimators ($-2.1^{**}$ pp), shaking
+test ($p = 0.64$), and its direction holds across the Sun--Abraham
+estimator ($-2.4^{***}$ pp at onset), the de
+Chaisemartin--D'Haultfoeuille episodic estimator ($-2.1^{***}$ pp), shaking
 thresholds from MMI~V to VII, and HonestDiD sensitivity bounds.
 
 The sign is the opposite of what the income-destruction channel predicts.
