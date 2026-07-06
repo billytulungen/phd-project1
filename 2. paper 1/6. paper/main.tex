@@ -23,6 +23,7 @@
 \usepackage{threeparttable}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{rotating}
 \usepackage{subfig}
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -1251,13 +1252,14 @@ contamination were not a material threat to identification here.
 
 \subsection{ACLED Alternative Outcome}
 
-\begin{table}[H]
+\begin{sidewaystable}[p]
   \centering
   \caption{Robustness: ACLED vs.\ PODES Conflict Outcome, PODES Waves
     2018--2024}
   \label{tab:robust_acled_nb2005}
-  \resizebox{\linewidth}{!}{\input{tables/tab_robust_acled_nb2005.tex}}
-\end{table}
+  \small
+  \input{tables/tab_robust_acled_nb2005.tex}
+\end{sidewaystable}
 
 Table~\ref{tab:robust_acled_nb2005} replaces the PODES conflict indicator
 with ACLED outcomes for the three waves overlapping ACLED coverage (2018,
