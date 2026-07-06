@@ -365,9 +365,10 @@ village-year MMI value; and (2) \textbf{binary}:
 $D_{mmi6} = \mathbf{1}\{\text{MMI} \geq \text{VI}\}$, corresponding to
 ``Strong'' shaking per the EMS-98 scale at which widespread damage to ordinary
 masonry structures begins \citep{wald1999}. Treatment is always lagged one
-PODES wave to avoid contemporaneity. As a robustness check, we construct an
-alternative treatment variable from Peak Ground Acceleration (PGA) converted
-to MMI using the \citet{wald1999} formula.
+PODES wave to avoid contemporaneity. Robustness to the intensity cutoff is
+assessed with alternative MMI thresholds (V and VII) in
+Section~\ref{sec:robustness}; a data note on the PGA raster source appears
+in Appendix~\ref{app:pga_note}.
 
 The binary treatment indicator for the staggered DiD estimators is constructed
 as follows: we identify, for each village, the first calendar year in which
@@ -697,8 +698,10 @@ of the effect come from the treated cohorts collectively.
 
 \subsection{Distributed-Lag TWFE and the Goodman--Bacon Diagnostic}
 
-Table~\ref{tab:main_nb2005} reports the benchmark TWFE under survey-aligned
-exposure windows. The distributed lag is uniformly negative: any MMI$\geq$VI
+Throughout the paper, CS(2021) is the main estimate; TWFE is reported as a
+benchmark for comparability with the older literature only, and no causal
+claim rests on it alone. Table~\ref{tab:main_nb2005} reports the benchmark
+TWFE under survey-aligned exposure windows. The distributed lag is uniformly negative: any MMI$\geq$VI
 event in the 12-month window before the conflict reference window reduces
 conflict by $0.8$ percentage points ($-0.0078^{**}$, SE $=0.0031$), the
 two-window lag effect is $-0.0425^{***}$ (SE $=0.0053$), and the three-window
@@ -970,7 +973,10 @@ specific as the behavioral one it replaces.
 
 \subsection{Channels Consistent with the Evidence}
 
-The gradient selects the two channels below and disciplines the third.
+What follows is mechanism-consistent evidence, not a formal mediation
+decomposition: the gradient is most consistent with the two channels below
+and disciplines the third, but we do not claim to identify any channel's
+share of the total effect.
 
 \paragraph{Contact disruption.}
 Communal violence typically emerges from contested spaces (markets, roads,
@@ -1341,16 +1347,7 @@ that caveat in mind.
 
 \input{tables/tab_robust_extra_summary.tex}
 
-\subsection{PGA-Derived MMI and Additional Checks}
-
-A planned check re-estimating the design with Peak Ground Acceleration (PGA)
-converted to MMI via \citet{wald1999} could not be completed: the PGA
-raster-to-village aggregation currently contains implausible values
-(village-year means up to 86$g$) that make any PGA-derived treatment
-uninformative, and repairing that spatial pipeline is left for future work.
-We therefore do not report a PGA-based estimate. The dose-response gradient
-across MMI thresholds (Section~\ref{sec:results}) serves as the
-measurement-robustness check in its place.
+\subsection{Additional Checks: Coefficient Stability and Spatial Inference}
 
 Coefficient stability under \citet{oster2019}, computed for the absorbing
 window-aligned treatment ($\hat{\beta} = -0.0266$, $R^2 = 0.244$ with full
@@ -1485,6 +1482,20 @@ rather than a policy conclusion in its own right.
     $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
 \end{table}
+
+\section{Data Note: PGA Raster Quality}
+\label{app:pga_note}
+
+The ShakeMap distribution also provides Peak Ground Acceleration (PGA)
+rasters, and converting PGA to MMI via \citet{wald1999} would in principle
+offer an alternative exposure measure. The current PGA raster-to-village
+aggregation, however, contains physically implausible values (village-year
+means up to 86$g$), which we trace to unit handling in the PGA spatial
+pipeline rather than to the underlying ShakeMap product. Any treatment
+derived from these values would be uninformative, so no PGA-based estimate
+is reported anywhere in this paper. Measurement robustness of the exposure
+variable is instead established through the MMI threshold gradient (V, VI,
+VII) in Section~\ref{sec:robustness}.
 
 \section{SNPK/NVMS Detail}
 \label{app:snpk}
