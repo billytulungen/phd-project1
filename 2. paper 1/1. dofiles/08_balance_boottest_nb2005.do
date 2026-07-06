@@ -132,12 +132,13 @@ restore
 * ================= (B) wild cluster bootstrap, province level =================
 di as text " "
 di as text "==== BOOTTEST province-level (18 clusters), absorbing TWFE ===="
-reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster prov)
+* boottest does not support reghdfe with 2+ absorbed FEs; use areg + i.wave_num
+areg conflict_any D_treat $ctrl_base i.wave_num, absorb(village_code) vce(cluster prov)
 di as text "  analytic: b=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " t=" %6.2f _b[D_treat]/_se[D_treat]
 boottest D_treat, cluster(prov) weighttype(webb) reps(9999) seed(42) nograph
 di as text "  BOOTTEST_ANY p = " r(p)
 
-reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster prov)
+areg conflict_warga D_treat $ctrl_base i.wave_num, absorb(village_code) vce(cluster prov)
 di as text "  analytic: b=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " t=" %6.2f _b[D_treat]/_se[D_treat]
 boottest D_treat, cluster(prov) weighttype(webb) reps(9999) seed(42) nograph
 di as text "  BOOTTEST_WARGA p = " r(p)
