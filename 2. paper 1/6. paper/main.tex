@@ -1171,6 +1171,78 @@ dynamics in the b2003 panel but not in the nb2005 panel. All b2003 results
 are reported in Appendix~\ref{app:b2003} for completeness, with explicit
 parallel-trends failure notation.
 
+\subsection{Cohort and Event Dependence: Leave-One-Out}
+\label{subsec:loco}
+
+Is the result driven by one cohort or one earthquake? Group-level ATTs are
+heterogeneous (Section~\ref{sec:results}): G4, the Padang 2009 cohort, is
+the largest and most precisely estimated, and G6 is positive in the
+no-controls specification. Table~\ref{tab:loco_nb2005} answers the
+dependence question directly, re-estimating the CS(2021) ATT twelve times:
+dropping each treatment cohort one at a time (Panel~A), re-weighting the
+six cohort ATTs equally instead of by cohort share, and dropping all
+villages whose first exposure is attributable to each of the five major
+earthquakes that identify the design (Panel~B).
+
+\begin{table}[H]
+  \centering
+  \caption{Leave-One-Cohort-Out and Leave-One-Event-Out\\
+    \textit{Baseline: nb2005, no controls (all six cohorts estimable)}}
+  \label{tab:loco_nb2005}
+  \footnotesize
+  \input{tables/tab_loco_nb2005.tex}
+\end{table}
+
+All twelve estimates are negative and significant at the 1 percent level,
+ranging from $-0.014$ to $-0.025$ around the full-sample benchmark of
+$-0.019$. Dropping the Padang cohort, or all villages first exposed by the
+Padang 2009 earthquake, attenuates the estimate modestly (to $-0.015$)
+but leaves it highly significant; dropping the positive G6 cohort
+strengthens it to $-0.025$; and the equal-weight cohort average
+($-0.019$) shows the result is not an artifact of cohort-share weighting.
+The Padang earthquake sharpens precision, but no single cohort, event, or
+weighting scheme drives the finding.
+
+\subsection{Placebo Tests and Randomization Inference}
+\label{subsec:placebo_ri}
+
+Three further exercises probe whether the estimate could be an artifact of
+chance assignment or of shaking too weak to cause damage.
+
+First, randomization inference. We permute the treatment cohort assignment
+(\texttt{g\_wave}) across villages 2,000 times and re-estimate the
+two-way-demeaned absorbing coefficient on each placebo assignment. The
+placebo distribution is centered at zero (mean $-0.00004$, SD $0.0025$,
+95 percent band $[-0.005, +0.005]$), while the actual estimate of
+$-0.0203$ is more extreme than all 2,000 placebo draws (randomization
+$p < 0.0005$, roughly eight placebo standard deviations from zero). This
+distribution-free check does not rely on any clustering choice and directly
+addresses the few-cluster concern raised by province-level inference.
+
+Second, a wild cluster bootstrap for the deliberately conservative
+province-level clustering (18 clusters), using Webb weights and 9,999
+replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.081$
+for the composite outcome and $0.011$ for the definition-consistent
+\emph{warga} outcome, matching the analytic province-clustered inference
+in Table~\ref{tab:robust_cluster_nb2005}.
+
+Third, a low-intensity exposure check. We construct pseudo first-exposure
+cohorts from events with mean MMI in the felt-but-non-damaging $[3,5)$
+band, restricted to villages that never experience any event of MMI~V or
+above, and re-estimate the design ($N = 65{,}233$; pre-trend $p = 0.12$).
+The estimate is $-0.0115$ ($p < 0.001$): smaller than the MMI$\geq$VI
+effect ($-0.027$) and the MMI$\geq$VII effect ($-0.031$), so the intensity
+gradient extends downward, but it is not the zero that a pure
+structural-damage story would predict. We read this honestly rather than
+as a failed placebo: felt shaking without damage still triggers emergency
+response and community mobilization, and villages in this band are also
+disproportionately neighbors of harder-hit areas, so the estimate is
+consistent in magnitude with the negative spatial spillover measured
+directly in Section~\ref{subsec:sutva} ($-0.016$). What this check rules
+out is an artifact specific to the MMI~VI damage threshold; what it
+qualifies is any claim that physical destruction is the only operative
+input, and we flag that qualification in the mechanism discussion.
+
 \subsection{HonestDiD Sensitivity Bounds}
 
 Figure~\ref{fig:honestdid_cs_nb2005} presents the \citet{rambachan_roth2023}
