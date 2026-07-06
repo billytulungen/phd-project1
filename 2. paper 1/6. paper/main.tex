@@ -76,31 +76,26 @@
   \begin{abstract}
     \setstretch{1.3}
     \noindent
-    Do strong earthquakes reduce communal conflict? Using a seven-wave village panel
-    from Indonesia's Village Potential Survey (PODES, 2005--2024) matched to
-    USGS ShakeMap ground-shaking intensities, we estimate the effect of
-    strong seismic exposure (Modified Mercalli Intensity $\geq$ VI) on the
-    probability of reported communal conflict in villages within Indonesia's
-    official medium/high seismic-hazard zones (KRB Medium/High). Conditional
-    on village and wave fixed effects, the hazard-zone restriction, and
-    pre-treatment trends, the timing of strong ground shaking is plausibly
-    unrelated to village-level conflict shocks. Using Callaway and
-    Sant'Anna's (2021) staggered difference-in-differences estimator, we find
-    that a village's first strong earthquake reduces its reported communal
-    conflict probability by 2.9 percentage points ($p = 0.001$), a large
-    reduction relative to the low baseline incidence of 2.6 percent. The
-    parallel trends assumption passes the pre-trend test ($p = 0.64$) and the
-    estimate survives Rambachan--Roth (2023) sensitivity analysis. Comparing
-    outcomes within the same survey sharpens the interpretation: after the
-    same shock, village theft \emph{rises} by 6.1 percentage points while
-    assault is flat. Post-disaster economic stress is therefore real and
-    behaviorally active, but it does not convert into violence; the pattern
-    suggests that the shock disrupts inputs more central to collective
-    violence than to individual property crime, rather than resolving
-    underlying grievances. The result is robust to alternative estimators
-    (Sun--Abraham; de Chaisemartin--D'Haultfoeuille, $-2.1$ pp, $p < 0.01$),
-    alternative shaking thresholds, clustering levels, and spatial-spillover
-    corrections.
+    Do strong earthquakes reduce communal conflict? Using a seven-wave village
+    panel from Indonesia's Village Potential Survey (PODES, 2005--2024)
+    matched to USGS ShakeMap shaking intensities, we estimate the effect of
+    strong seismic exposure (Modified Mercalli Intensity $\geq$ VI) on
+    reported communal conflict in villages within Indonesia's official
+    seismic-hazard zones. Conditional on village and wave fixed effects, the
+    hazard-zone restriction, and pre-treatment trends, the timing of strong
+    shaking is plausibly unrelated to village-level conflict shocks. Using
+    the Callaway--Sant'Anna (2021) estimator, we find that a village's first
+    strong earthquake reduces its reported communal conflict probability by
+    2.9 percentage points, a large reduction relative to the 2.6 percent
+    baseline, persisting over a decade. Comparing outcomes within the same
+    survey sharpens the interpretation: after the same shock, village theft
+    \emph{rises} by 6.1 percentage points while assault is flat. Economic
+    stress is therefore real but does not convert into violence; the pattern
+    suggests the shock disrupts inputs more central to collective violence
+    than to individual property crime, rather than resolving grievances. The
+    result survives pre-trend tests, HonestDiD sensitivity, leave-one-cohort
+    and leave-one-event-out, randomization inference, and alternative
+    estimators.
   \end{abstract}
 
   \vspace{1cm}
@@ -428,6 +423,10 @@ ACLED is used only as a cross-validation check, not as a primary outcome.
 Table~\ref{tab:descriptive} presents summary statistics for the primary
 analysis sample. The baseline conflict probability is 2.6 percent; roughly
 0.5 percent of village-waves experience MMI $\geq$ VI in the prior wave.
+The low baseline matters for reading magnitudes later: communal conflict
+is a rare event, so a treatment effect of a few percentage points is large
+in relative terms, and Section~\ref{sec:results} interprets all estimates
+against this 2.6 percent benchmark.
 
 \begin{table}[H]
 \centering
