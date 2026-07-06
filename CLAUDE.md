@@ -99,6 +99,7 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 
 | Skill | Fungsi |
 |-------|--------|
+| `/top-journal-paper` | Draft & elevasi paper ke standar top journal: rubrik per-section, verified numbers, referee sim, quality score |
 | `/run-analysis` | Jalankan do-files berurutan, baca log, lapor hasil terverifikasi |
 | `/make-tables` | Pipeline esttab → LaTeX → Word |
 | `/check-id` | Audit pre-trend, Oster δ, robustness inventory |
