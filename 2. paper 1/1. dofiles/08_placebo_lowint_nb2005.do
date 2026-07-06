@@ -22,22 +22,19 @@ import delimited "3. temp/firstexp_lowint_nb2005.csv", clear stringcols(1)
 tempfile lowint
 save `lowint'
 
-import delimited "3. temp/firstexp_loeo_nb2005.csv", clear stringcols(1)
+* villages ever exposed >= V (includes >= VI): must be excluded ENTIRELY,
+* both from pseudo-treatment (already done in python) and from controls
+import delimited "3. temp/firstexp_thresholds_nb2005.csv", clear stringcols(1)
+keep if !missing(g_wave5)
 keep id_parent_2003
-gen byte ever6 = 1
-tempfile ever6f
-save `ever6f'
+gen byte ever5 = 1
+tempfile ever5f
+save `ever5f'
 
 use "4. cleandata/podes_mmi_native_b2005.dta", clear
 keep if in_sample == 1
-* drop villages ever exposed >= VI entirely (their dynamics are real treatment)
-merge m:1 id_parent_2003 using `ever6f', keep(master match) nogenerate
-drop if ever6 == 1
-* also drop ever >= V villages: lowint file already excludes them from pseudo-
-* treatment, but they must not sit in the control group either
-merge m:1 id_parent_2003 using "3. temp/firstexp_thresholds_nb2005.csv"
-* (csv merge trick not available for mixed types; use import route below)
-drop _merge
+merge m:1 id_parent_2003 using `ever5f', keep(master match) nogenerate
+drop if ever5 == 1
 
 merge m:1 id_parent_2003 using `lowint', keep(master match) nogenerate
 replace g_wave_low = 0 if missing(g_wave_low)
