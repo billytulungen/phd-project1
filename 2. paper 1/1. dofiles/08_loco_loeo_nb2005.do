@@ -53,8 +53,8 @@ di as text "==== RUN baseline_full ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT baseline_full: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT baseline_full: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 * ================= LOCO: drop each cohort =================
 use `base', clear
@@ -63,8 +63,8 @@ di as text "==== RUN loco_G3 ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loco_G3: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loco_G3: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 use `base', clear
 drop if g_wave == 4
@@ -72,8 +72,8 @@ di as text "==== RUN loco_G4_padangcohort ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loco_G4: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loco_G4: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 use `base', clear
 drop if g_wave == 5
@@ -81,8 +81,8 @@ di as text "==== RUN loco_G5 ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loco_G5: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loco_G5: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 use `base', clear
 drop if g_wave == 6
@@ -90,8 +90,8 @@ di as text "==== RUN loco_G6_positivecohort ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loco_G6: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loco_G6: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 use `base', clear
 drop if g_wave == 7
@@ -99,8 +99,8 @@ di as text "==== RUN loco_G7 ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loco_G7: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loco_G7: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 use `base', clear
 drop if g_wave == 8
@@ -108,8 +108,8 @@ di as text "==== RUN loco_G8 ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loco_G8: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loco_G8: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 * ================= LOEO: drop villages first-exposed by each major event ====
 use `base', clear
@@ -118,8 +118,8 @@ di as text "==== RUN loeo_yogya2006 ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loeo_yogya2006: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loeo_yogya2006: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 use `base', clear
 drop if event_group == "padang2009"
@@ -127,8 +127,8 @@ di as text "==== RUN loeo_padang2009 ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loeo_padang2009: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loeo_padang2009: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 use `base', clear
 drop if event_group == "lombok2018"
@@ -136,8 +136,8 @@ di as text "==== RUN loeo_lombok2018 ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loeo_lombok2018: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loeo_lombok2018: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 use `base', clear
 drop if event_group == "palu2018"
@@ -145,8 +145,8 @@ di as text "==== RUN loeo_palu2018 ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loeo_palu2018: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loeo_palu2018: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 use `base', clear
 drop if event_group == "cianjur2022"
@@ -154,8 +154,8 @@ di as text "==== RUN loeo_cianjur2022 ===="
 set seed 42
 csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 csdid_estat simple
-mat _s = r(table)
-di as text "  RESULT loeo_cianjur2022: ATT=" %8.4f _s[1,1] " SE=" %7.4f _s[2,1] " p=" %6.4f _s[4,1] " N=" e(N)
+mat RS = r(table)
+di as text "  RESULT loeo_cianjur2022: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS,2,1) " p=" %6.4f el(RS,4,1) " N=" e(N)
 
 di as text " "
 di as text "==== DONE $S_DATE $S_TIME ===="
