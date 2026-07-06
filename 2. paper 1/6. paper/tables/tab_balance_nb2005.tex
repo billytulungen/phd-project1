@@ -1,0 +1,35 @@
+% Built 2026-07-06 from verified 2. log/08_balance_boottest_nb2005.log.
+% Levels at the 2005 wave (pre-treatment for all identified cohorts),
+% eventually-treated (g_wave 3-8, n=2,928) vs never-treated villages,
+% KRB Medium/High sample. Normalized difference =
+% (m_T - m_C)/sqrt((s_T^2 + s_C^2)/2), Imbens-Wooldridge.
+\begin{tabular}{lccc}
+\toprule
+Variable (2005 wave level) & Eventually treated & Never treated & Norm.\ diff. \\
+\midrule
+Communal conflict (binary) & 0.030 & 0.024 & 0.036 \\
+Population & 3,394.6 & 3,345.9 & 0.012 \\
+Number of households & 864.9 & 837.1 & 0.026 \\
+Paved road access & 0.647 & 0.606 & 0.084 \\
+Household electricity & 0.964 & 0.956 & 0.041 \\
+Distance to district capital (km) & 26.3 & 29.3 & $-0.128$ \\
+Number of primary schools & 2.54 & 2.49 & 0.021 \\
+Police post present & 0.137 & 0.113 & 0.074 \\
+Number of health centers & 0.534 & 0.449 & 0.145 \\
+Internet available & 0.030 & 0.033 & $-0.018$ \\
+\bottomrule
+\multicolumn{4}{p{0.88\textwidth}}{\footnotesize \textit{Notes:} Village
+characteristics measured in levels at the 2005 PODES wave, which
+pre-dates first exposure for every identified treatment cohort (G3--G8).
+Eventually treated: villages with window-aligned first MMI$\geq$VI exposure
+in 2008--2024 ($n = 2{,}928$); never treated: villages in the same KRB
+Medium/High hazard zones with no MMI$\geq$VI exposure through 2024. The
+normalized difference of \citet{imbens_wooldridge2009} is scale-free; the
+conventional threshold for concern is 0.25. All ten differences are far
+below it (largest: 0.145 for health centers and $-0.128$ for distance to
+district capital), indicating that within the hazard-zone sample,
+eventually-treated and never-treated villages were closely comparable
+before any treatment occurred. This does not prove random assignment; it
+shows the two groups are balanced on observables, with remaining
+differences absorbed by village fixed effects.}\\
+\end{tabular}

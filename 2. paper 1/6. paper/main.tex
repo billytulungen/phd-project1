@@ -618,6 +618,33 @@ the definition-consistent \emph{warga} outcome. HonestDiD sensitivity bounds
 \citep{rambachan_roth2023} in Section~\ref{sec:robustness} confirm robustness
 to remaining violations up to $\bar{M} \approx 1$.
 
+\subsection{Pre-Treatment Balance}
+
+How comparable were eventually-treated and never-treated villages before
+any treatment occurred? Table~\ref{tab:balance_nb2005} compares the two
+groups on ten village characteristics measured in levels at the 2005 wave,
+which pre-dates first exposure for every identified cohort. The purpose is
+not to demonstrate perfect random assignment; it is to show that, within
+the KRB Medium/High hazard-zone sample, treated and control villages were
+closely comparable before the shocks arrived.
+
+\begin{table}[H]
+  \centering
+  \caption{Pre-Treatment Balance at the 2005 Wave: Eventually-Treated vs.\
+    Never-Treated Villages, KRB Medium/High}
+  \label{tab:balance_nb2005}
+  \small
+  \input{tables/tab_balance_nb2005.tex}
+\end{table}
+
+All ten normalized differences \citep{imbens_wooldridge2009} are far below
+the conventional 0.25 threshold; the largest are 0.145 (health centers) and
+$-0.128$ (distance to the district capital). Baseline conflict itself
+differs by only 0.6 percentage points (normalized difference 0.036).
+Remaining level differences are absorbed by village fixed effects, and the
+pre-trend tests in Section~\ref{sec:robustness} address differential
+trends.
+
 %===============================================================================
 \section{Results}
 \label{sec:results}
