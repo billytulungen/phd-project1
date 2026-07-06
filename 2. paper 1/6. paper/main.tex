@@ -202,7 +202,13 @@ estimate of the earthquake--conflict relationship in Indonesia, a country
 with both the world's highest tectonic activity among large economies and a
 documented history of localized communal violence \citep{barron_et_al2009},
 and we move beyond documenting a reduced-form sign to directly
-discriminating between candidate channels. The discrimination works as
+discriminating between candidate channels. What was unknown before this
+paper is precisely what the cross-national literature could not settle:
+country-level studies disagree even on the sign of the disaster--conflict
+relationship (\citealt{brancati2007} and \citealt{nel_righarts2008} find
+that disasters raise conflict risk; \citealt{slettebak2012} finds no such
+effect), and none can observe the local outcomes, timing, and inputs
+needed to say why. The discrimination works as
 follows. The same survey that records communal conflict also records
 individual-level crime, namely theft, robbery, and assault, so the same
 shock can be traced across outcomes that differ in whether they require
@@ -311,6 +317,25 @@ Indonesia's Village Potential Survey (PODES, \textit{Potensi Desa}), a census
 of all villages conducted by BPS (Statistics Indonesia) every three years.
 PODES asks the village head (\textit{kepala desa}) whether any intergroup
 conflict or mass brawl occurred in the village in the past twelve months.
+
+Why is this a credible measure of communal conflict? Three features
+support it. First, it is a census, not a sample: every village answers the
+same question in every wave, so coverage does not vary with media
+attention or accessibility, the central weakness of event-based conflict
+data in rural areas. Second, the respondent is the official best placed to
+know: a mass brawl is among the most salient events in a village's recent
+history, and the village head is administratively responsible for
+reporting it. Third, the measure captures exactly the outcome of interest,
+low-level communal violence that rarely reaches newspapers. What it
+misses is also clear: it is binary (no intensity margin), retrospective
+over twelve months (no exact dates), and self-reported (a village head
+may under-report events that reflect poorly on the village). Idiosyncratic
+under-reporting that is uncorrelated with treatment attenuates the
+estimate toward zero, making our estimates conservative;
+treatment-correlated reporting is the serious threat, and we test it
+directly with a four-part reporting-artifact analysis in
+Section~\ref{sec:mechanism} and an external event-data comparison in
+Section~\ref{sec:external}.
 
 The analysis uses eight PODES waves. The wave labeled \textit{PODES 2003} by
 BPS was enumerated in August 2002 and hereafter referred to as the 2002 field
@@ -1185,6 +1210,28 @@ The ordering (village-clustered $<$ Conley $<$ kabupaten $<$ province) is
 exactly as spatial correlation predicts, and the effect remains significant
 under the distance-based correction appropriate for a localized physical
 shock.
+
+\subsection{Taking Stock}
+
+What survives, and what should the reader conclude? The negative effect of
+first strong exposure on reported communal conflict survives every test in
+this section: aggregate pre-trends, leave-one-cohort-out and
+leave-one-event-out, randomization inference, wild cluster bootstrap,
+HonestDiD sensitivity up to $\bar{M} \approx 1$, alternative MMI
+thresholds, four clustering schemes plus Conley corrections, the
+definition-consistent outcome, spatial-spillover corrections, Oster
+coefficient stability, province-by-wave fixed effects, and a balanced-panel
+restriction. Three results are genuinely sensitive and we say so plainly:
+the composite outcome at province-level clustering is significant only at
+the 10 percent level (18 clusters; the \emph{warga} outcome survives at 5
+percent); the forward-lag placebo is marginally negative rather than a
+clean null; and the low-intensity check shows a smaller negative effect
+where a pure damage story would predict zero. None of these three
+overturns the finding, and each is quantified rather than assumed away,
+but together they mark the honest boundary of the evidence: the paper
+identifies a persistent decline in reported communal conflict after strong
+shaking within hazard-zone villages, not a universal or
+mechanism-decomposed law.
 
 %===============================================================================
 \section{Mechanisms}
