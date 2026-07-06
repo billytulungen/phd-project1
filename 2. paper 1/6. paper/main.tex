@@ -580,8 +580,8 @@ $-0.003$ (SE = 0.006, $p = 0.64$) for the composite outcome and $-0.002$
 ($p = 0.71$) for the definition-consistent \emph{warga} outcome, a clear pass.
 The dCdH placebo test also passes ($p = 0.10$).
 
-For the b2003 eight-wave baseline, the corrected CS(2021) spec with
-\texttt{time(wave\_num)} yields Pre\_avg = $+0.013$ (SE = 0.004,
+For the b2003 eight-wave baseline, the corrected CS(2021) specification
+with the wave-ordinal time variable yields Pre\_avg = $+0.013$ (SE = 0.004,
 $z = 3.49$, $p < 0.001$), indicating a parallel-trends violation.
 This b2003 failure is confirmed by a cohort-restricted TWFE event study:
 villages eventually treated at waves 3+ had significantly higher conflict
@@ -702,15 +702,15 @@ The linear continuous-MMI term is close to zero, indicating that effects are
 threshold-driven: shaking below MMI~VI, which causes little structural damage,
 does not move conflict (the MMI$\geq$V dummy is likewise null).
 
-\begin{table}[H]
+\begin{sidewaystable}[p]
   \centering
   \caption{Benchmark TWFE: Survey-Window-Aligned MMI Exposure and
     Communal Conflict\\
     \textit{Baseline: nb2005, KRB Medium/High}}
   \label{tab:main_nb2005}
-  \footnotesize
+  \small
   \input{tables/tab_main_windowed_nb2005.tex}
-\end{table}
+\end{sidewaystable}
 
 An earlier version of this table used calendar-year exposure lags and
 recovered a marginally significant \emph{positive} lag-2 coefficient. That
