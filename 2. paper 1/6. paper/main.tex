@@ -903,6 +903,288 @@ shock window itself, carries the effect.
 \end{figure}
 
 %===============================================================================
+\section{Threats to Identification and Robustness}
+\label{sec:robustness}
+
+\subsection{Parallel Trends: Full Disclosure}
+
+The primary nb2005 baseline passes the aggregate pre-trend tests under
+window-aligned first exposure:
+(1) CS(2021): Pre\_avg $= -0.003$ ($p = 0.64$, composite outcome) and $-0.002$
+($p = 0.71$, definition-consistent outcome);
+(2) dCdH joint placebo: $p = 0.10$;
+(3) the Sun--Abraham leads are individually insignificant (Tm3 $p = 0.78$,
+Tm2 $p = 0.53$), as are the CS leads for the definition-consistent outcome;
+for the composite outcome two individual CS leads move in opposite
+directions (Tm2 $+0.031$, $p = 0.015$; Tm1 $-0.025$, $p = 0.041$) and
+cancel in the aggregate, forming no trend toward the post-treatment
+pattern (Section~\ref{sec:results}, Figure~\ref{fig:eventstudy_nb2005});
+(4) HonestDiD (Rambachan--Roth) breakdown occurs only at $\bar{M} \approx 1$ for
+both outcomes, quantifying exactly how much residual violation the result
+can absorb.
+
+The b2003 eight-wave baseline fails parallel trends in the corrected
+CS(2021) specification:
+Pre\_avg $= +0.013^{***}$ ($p < 0.001$). A cohort-restricted TWFE
+event study confirms this is a genuine violation: villages eventually
+treated at waves 3+ had significantly elevated conflict rates 2--3 waves
+before treatment ($\hat{\beta}_{-3} = +0.013^{**}$, $t = 3.01$;
+$\hat{\beta}_{-2} = +0.025^{***}$, $t = 4.35$). This declining pre-treatment
+conflict trajectory (high conflict before, falling toward the treatment wave)
+suggests selection into treatment cohorts is correlated with village conflict
+dynamics in the b2003 panel but not in the nb2005 panel. All b2003 results
+are reported in Appendix~\ref{app:b2003} for completeness, with explicit
+parallel-trends failure notation.
+
+\subsection{Cohort and Event Dependence: Leave-One-Out}
+\label{subsec:loco}
+
+Is the result driven by one cohort or one earthquake? Group-level ATTs are
+heterogeneous (Section~\ref{sec:results}): G4, the Padang 2009 cohort, is
+the largest and most precisely estimated, and G6 is positive in the
+no-controls specification. Table~\ref{tab:loco_nb2005} answers the
+dependence question directly, re-estimating the CS(2021) ATT twelve times:
+dropping each treatment cohort one at a time (Panel~A), re-weighting the
+six cohort ATTs equally instead of by cohort share, and dropping all
+villages whose first exposure is attributable to each of the five major
+earthquakes that identify the design (Panel~B).
+
+\begin{table}[H]
+  \centering
+  \caption{Leave-One-Cohort-Out and Leave-One-Event-Out\\
+    \textit{Baseline: nb2005, no controls (all six cohorts estimable)}}
+  \label{tab:loco_nb2005}
+  \footnotesize
+  \input{tables/tab_loco_nb2005.tex}
+\end{table}
+
+All twelve estimates are negative and significant at the 1 percent level,
+ranging from $-0.014$ to $-0.025$ around the full-sample benchmark of
+$-0.019$. Dropping the Padang cohort, or all villages first exposed by the
+Padang 2009 earthquake, attenuates the estimate modestly (to $-0.015$)
+but leaves it highly significant; dropping the positive G6 cohort
+strengthens it to $-0.025$; and the equal-weight cohort average
+($-0.019$) shows the result is not an artifact of cohort-share weighting.
+The Padang earthquake sharpens precision, but no single cohort, event, or
+weighting scheme drives the finding.
+
+\subsection{Placebo Tests and Randomization Inference}
+\label{subsec:placebo_ri}
+
+Three further exercises probe whether the estimate could be an artifact of
+chance assignment or of shaking too weak to cause damage.
+
+First, randomization inference. We permute the treatment cohort assignment
+(\texttt{g\_wave}) across villages 2,000 times and re-estimate the
+two-way-demeaned absorbing coefficient on each placebo assignment. The
+placebo distribution is centered at zero (mean $-0.00004$, SD $0.0025$,
+95 percent band $[-0.005, +0.005]$), while the actual estimate of
+$-0.0203$ is more extreme than all 2,000 placebo draws (randomization
+$p < 0.0005$, roughly eight placebo standard deviations from zero). This
+distribution-free check does not rely on any clustering choice and directly
+addresses the few-cluster concern raised by province-level inference.
+
+Second, a wild cluster bootstrap for the deliberately conservative
+province-level clustering (18 clusters), using Webb weights and 9,999
+replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.081$
+for the composite outcome and $0.011$ for the definition-consistent
+\emph{warga} outcome, matching the analytic province-clustered inference
+in Table~\ref{tab:robust_cluster_nb2005}.
+
+Third, a low-intensity exposure check. We construct pseudo first-exposure
+cohorts from events with mean MMI in the felt-but-non-damaging $[3,5)$
+band, restricted to villages that never experience any event of MMI~V or
+above, and re-estimate the design ($N = 65{,}233$; pre-trend $p = 0.12$).
+The estimate is $-0.0115$ ($p < 0.001$): smaller than the MMI$\geq$VI
+effect ($-0.027$) and the MMI$\geq$VII effect ($-0.031$), so the intensity
+gradient extends downward, but it is not the zero that a pure
+structural-damage story would predict. We read this honestly rather than
+as a failed placebo: felt shaking without damage still triggers emergency
+response and community mobilization, and villages in this band are also
+disproportionately neighbors of harder-hit areas, so the estimate is
+consistent in magnitude with the negative spatial spillover measured
+directly in Section~\ref{subsec:sutva} ($-0.016$). What this check rules
+out is an artifact specific to the MMI~VI damage threshold; what it
+qualifies is any claim that physical destruction is the only operative
+input, and we flag that qualification in the mechanism discussion.
+
+\subsection{HonestDiD Sensitivity Bounds}
+\label{subsec:honestdid}
+
+Figure~\ref{fig:honestdid_cs_nb2005} presents the \citet{rambachan_roth2023}
+HonestDiD sensitivity bounds for the nb2005 CS(2021) estimate, under both
+the relative magnitudes ($\Delta^{RM}$) and smooth departures ($\Delta^{SD}$)
+restrictions. The identified set remains negative and bounded away from zero
+for values of the violation parameter $\bar{M} \leq 1.0$, indicating that
+the sign of the CS(2021) ATT is robust to moderate violations of parallel
+trends.
+
+\begin{figure}[H]
+  \centering
+  \subfloat[Relative Magnitudes ($\Delta^{RM}$)]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_nb2005.pdf}}
+  \hfill
+  \subfloat[Smooth Departures ($\Delta^{SD}$)]{%
+    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_nb2005.pdf}}
+  \caption{HonestDiD Sensitivity Bounds: nb2005 CS(2021) Estimate\\
+    \footnotesize\textit{Note:} $x$-axis: violation parameter ($\bar{M}$ or $M$).
+    Shaded region: 95\% sensitivity interval.
+    Dashed lines: conventional 95\% CI under exact parallel trends.
+    Source: \citet{rambachan_roth2023}.}
+  \label{fig:honestdid_cs_nb2005}
+\end{figure}
+
+\subsection{Alternative MMI Thresholds}
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Alternative MMI Thresholds, nb2005 Baseline}
+  \label{tab:robust_mmi_nb2005}
+  \small
+  \input{tables/tab_robust_mmi_nb2005.tex}
+\end{table}
+
+Table~\ref{tab:robust_mmi_nb2005} shows results for MMI$\geq$V (broader,
+more frequent treatment) and MMI$\geq$VII (narrower, more destructive).
+Under the absorbing first-exposure design, MMI$\geq$V yields
+$-0.0116^{***}$, consistent with the main finding, and MMI$\geq$VII yields
+the largest effect, $-0.0311^{***}$, consistent with the dose-response prediction. Signs
+are negative and significant at all three thresholds, so the result is not
+an artifact of the MMI~VI cutoff.
+
+\subsection{Alternative Clustering}
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Kabupaten-Level Clustering, nb2005 Baseline}
+  \label{tab:robust_cluster_nb2005}
+  \small
+  \input{tables/tab_robust_cluster_nb2005.tex}
+\end{table}
+
+Table~\ref{tab:robust_cluster_nb2005} re-clusters standard errors at the
+kabupaten (district, $\sim$400 clusters) and province (18 clusters) level, for
+both conflict\_any and conflict\_warga. The point estimate is identical across
+columns by construction; only the level of inference changes. Village- and
+kabupaten-level clustering leave both outcomes significant at the 1 percent
+level. Province-level clustering is a deliberately conservative check with
+only 18 clusters and a correspondingly large loss of precision: conflict\_any
+remains significant at 10 percent and conflict\_warga at 5 percent. This
+pattern, in which standard errors rise monotonically from village to
+kabupaten to province, is exactly what within-region spatial correlation in
+earthquake exposure and conflict predicts, and it does not overturn the
+headline result at any clustering level.
+
+\subsection{Outcome Variable Comparability}
+
+The PODES 2003 questionnaire (field year 2002) records a broader \textit{konflik}
+category, while PODES 2005 onward uses the specific \textit{perkelahian massal}
+framing consistent with subsequent waves. Table~\ref{tab:robust_alt_outcome_nb2005}
+addresses this comparability concern on the absorbing windowed-first-exposure
+design. Column (1) reproduces the headline \textit{conflict\_any} result
+($-0.0266^{***}$). Column (2) replaces the composite outcome with
+\textit{conflict\_warga}, the civilian-vs-civilian conflict indicator, which
+is constructed from a single consistent questionnaire item in every wave; the
+coefficient is smaller in magnitude but remains negative and significant at
+the 1 percent level ($-0.0145^{***}$), indicating the effect is not an
+artifact of the composite definition and is not driven solely by the
+inter-village or inter-ethnic subtypes that become available only from 2008
+onward.
+
+Importantly, the nb2005 baseline sample excludes the PODES 2003 wave (field
+year 2002) entirely, so the broader \textit{konflik} framing used only in
+that earliest wave never enters the estimation sample. Within the analysis
+window (2005--2024), the outcome definition is consistent: waves 2005 use
+the \textit{perkelahian massal} item directly, and waves 2008--2024 use the
+count-based composite of warga/desa/suku subtypes. The 2003 measurement
+difference is therefore not a threat to the reported estimates.
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Outcome Variable Comparability, nb2005 Baseline}
+  \label{tab:robust_alt_outcome_nb2005}
+  \small
+  \input{tables/tab_robust_alt_outcome_nb2005.tex}
+\end{table}
+
+\subsection{SUTVA: Spatial Spillovers}
+\label{subsec:sutva}
+
+Earthquakes do not stop at village boundaries, so never-treated control
+villages located near treated villages could be contaminated by spillovers,
+biasing the never-treated counterfactual that carries most of the
+identification weight (Section~\ref{sec:results}). We test this two ways
+using village-centroid distances and a KD-tree neighbor search. First, we
+add each village's neighbors' treated share within 10, 25, and 50~km as a
+spatial lag alongside the direct treatment indicator. The direct effect is
+stable after controlling for the lag (conflict\_any: $-0.0266$ falls only
+to $-0.0196$ to $-0.0225$ across radii; conflict\_warga is essentially
+unchanged, $-0.0145$ to $-0.0149$/$-0.0141$), and where the spillover
+coefficient is itself significant (conflict\_any, $-0.016$ to $-0.017$ at
+10--50~km) it is the \emph{same sign} as the direct effect, meaning that any
+contamination of never-treated controls biases our estimate toward zero,
+so the reported effect is, if anything, conservative. Second, we drop
+never-treated villages that have any treated neighbor within 25 or 50~km
+(a ``donut'' around treated villages) and re-estimate: the point estimate
+is essentially unchanged (conflict\_any: $-0.0266$ full sample versus
+$-0.0266$ at 25~km and $-0.0270$ at 50~km donut radius; conflict\_warga:
+$-0.0145$ versus $-0.0147$/$-0.0153$), and CS(2021) on the 25~km donut
+sample yields ATT $-0.0317^{***}$ with a clean pre-trend (Pre\_avg
+$p=0.612$). Excluding potentially contaminated controls entirely does not
+move the estimate, which is the pattern we would expect if spillover
+contamination were not a material threat to identification here.
+
+Table~\ref{tab:robust_extra_nb2005} summarizes three further checks on the
+headline absorbing specification. Province $\times$ Wave fixed effects absorb
+regional time trends; the coefficient shrinks from $-0.0266^{***}$ to
+$-0.0204^{***}$ but remains significant at 1 percent, so the result is not an
+artifact of province-level shocks coinciding with earthquake timing. The
+balanced-panel restriction (villages present in all seven waves) leaves the
+estimate unchanged, because the absorbing design's sample is already
+balanced; no observations are dropped by the restriction. Always-treated
+villages are excluded from the estimation sample by construction under the
+windowed first-exposure design (any village already exposed at the 2005
+survey baseline is dropped from $g$), so there is no separate ablation to
+report for that concern. Finally, a forward-lag placebo that leads
+$D_{\text{treat}}$ by one wave finds a lead coefficient that is negative and
+only marginally distinguishable from zero ($t=-1.79$), roughly one-third
+the magnitude of the contemporaneous effect and less precisely estimated. We
+report this honestly rather than as a clean null: it is not statistically
+significant at conventional levels, but it does not rule out some small
+anticipatory adjustment, and readers should weigh the headline effect with
+that caveat in mind. The HonestDiD bounds in
+Section~\ref{subsec:honestdid} quantify exactly how much residual
+violation of this kind the estimate can absorb before the sign is no
+longer identified.
+
+\input{tables/tab_robust_extra_summary.tex}
+
+\subsection{Additional Checks: Coefficient Stability and Spatial Inference}
+
+Coefficient stability under \citet{oster2019}, computed for the absorbing
+window-aligned treatment ($\hat{\beta} = -0.0266$, $R^2 = 0.244$ with full
+controls): at Oster's recommended bound $R^2_{\max} = 1.3 \times R^2 = 0.318$,
+the implied $\delta = 36.0$ for the composite outcome and $\delta = 9.9$ for
+the definition-consistent \emph{warga} outcome; selection on unobservables
+would need to be over thirty (respectively ten) times as strong as selection
+on observables to explain away the estimate. Even at the extreme bound
+$R^2_{\max} = 1$, $\delta = 3.5$ for the composite outcome. All values far
+exceed the $\delta > 1$ robustness threshold \citep{oster2019}.
+
+Conley \citep{conley1999} spatial-HAC standard errors, computed on the full
+panel with a Bartlett kernel via a scalable KD-tree implementation, give
+SE $= 0.0075$--$0.0089$ for the absorbing TWFE across distance cutoffs of
+50--150~km ($t \approx -3.0$; $p<0.01$ at every cutoff, both outcomes).
+Alternative clustering brackets these: kabupaten-level clustering yields
+SE $= 0.0100$ ($t = -2.68$) and province-level clustering SE $= 0.0145$
+($t = -1.83$, marginal, with only $\sim$30 clusters); the definition-consistent
+\emph{warga} outcome survives even province-level clustering ($t = -2.05$).
+The ordering (village-clustered $<$ Conley $<$ kabupaten $<$ province) is
+exactly as spatial correlation predicts, and the effect remains significant
+under the distance-based correction appropriate for a localized physical
+shock.
+
+%===============================================================================
 \section{Mechanisms}
 \label{sec:mechanism}
 
@@ -1143,238 +1425,8 @@ significant at best. The heterogeneity results narrow the hypothesis space but
 do not isolate a single channel.
 
 %===============================================================================
-\section{Robustness}
-\label{sec:robustness}
-
-\subsection{Parallel Trends: Full Disclosure}
-
-The primary nb2005 baseline passes the aggregate pre-trend tests under
-window-aligned first exposure:
-(1) CS(2021): Pre\_avg $= -0.003$ ($p = 0.64$, composite outcome) and $-0.002$
-($p = 0.71$, definition-consistent outcome);
-(2) dCdH joint placebo: $p = 0.10$;
-(3) the Sun--Abraham leads are individually insignificant (Tm3 $p = 0.78$,
-Tm2 $p = 0.53$), as are the CS leads for the definition-consistent outcome;
-for the composite outcome two individual CS leads move in opposite
-directions (Tm2 $+0.031$, $p = 0.015$; Tm1 $-0.025$, $p = 0.041$) and
-cancel in the aggregate, forming no trend toward the post-treatment
-pattern (Section~\ref{sec:results}, Figure~\ref{fig:eventstudy_nb2005});
-(4) HonestDiD (Rambachan--Roth) breakdown occurs only at $\bar{M} \approx 1$ for
-both outcomes, quantifying exactly how much residual violation the result
-can absorb.
-
-The b2003 eight-wave baseline fails parallel trends in the corrected
-CS(2021) specification:
-Pre\_avg $= +0.013^{***}$ ($p < 0.001$). A cohort-restricted TWFE
-event study confirms this is a genuine violation: villages eventually
-treated at waves 3+ had significantly elevated conflict rates 2--3 waves
-before treatment ($\hat{\beta}_{-3} = +0.013^{**}$, $t = 3.01$;
-$\hat{\beta}_{-2} = +0.025^{***}$, $t = 4.35$). This declining pre-treatment
-conflict trajectory (high conflict before, falling toward the treatment wave)
-suggests selection into treatment cohorts is correlated with village conflict
-dynamics in the b2003 panel but not in the nb2005 panel. All b2003 results
-are reported in Appendix~\ref{app:b2003} for completeness, with explicit
-parallel-trends failure notation.
-
-\subsection{Cohort and Event Dependence: Leave-One-Out}
-\label{subsec:loco}
-
-Is the result driven by one cohort or one earthquake? Group-level ATTs are
-heterogeneous (Section~\ref{sec:results}): G4, the Padang 2009 cohort, is
-the largest and most precisely estimated, and G6 is positive in the
-no-controls specification. Table~\ref{tab:loco_nb2005} answers the
-dependence question directly, re-estimating the CS(2021) ATT twelve times:
-dropping each treatment cohort one at a time (Panel~A), re-weighting the
-six cohort ATTs equally instead of by cohort share, and dropping all
-villages whose first exposure is attributable to each of the five major
-earthquakes that identify the design (Panel~B).
-
-\begin{table}[H]
-  \centering
-  \caption{Leave-One-Cohort-Out and Leave-One-Event-Out\\
-    \textit{Baseline: nb2005, no controls (all six cohorts estimable)}}
-  \label{tab:loco_nb2005}
-  \footnotesize
-  \input{tables/tab_loco_nb2005.tex}
-\end{table}
-
-All twelve estimates are negative and significant at the 1 percent level,
-ranging from $-0.014$ to $-0.025$ around the full-sample benchmark of
-$-0.019$. Dropping the Padang cohort, or all villages first exposed by the
-Padang 2009 earthquake, attenuates the estimate modestly (to $-0.015$)
-but leaves it highly significant; dropping the positive G6 cohort
-strengthens it to $-0.025$; and the equal-weight cohort average
-($-0.019$) shows the result is not an artifact of cohort-share weighting.
-The Padang earthquake sharpens precision, but no single cohort, event, or
-weighting scheme drives the finding.
-
-\subsection{Placebo Tests and Randomization Inference}
-\label{subsec:placebo_ri}
-
-Three further exercises probe whether the estimate could be an artifact of
-chance assignment or of shaking too weak to cause damage.
-
-First, randomization inference. We permute the treatment cohort assignment
-(\texttt{g\_wave}) across villages 2,000 times and re-estimate the
-two-way-demeaned absorbing coefficient on each placebo assignment. The
-placebo distribution is centered at zero (mean $-0.00004$, SD $0.0025$,
-95 percent band $[-0.005, +0.005]$), while the actual estimate of
-$-0.0203$ is more extreme than all 2,000 placebo draws (randomization
-$p < 0.0005$, roughly eight placebo standard deviations from zero). This
-distribution-free check does not rely on any clustering choice and directly
-addresses the few-cluster concern raised by province-level inference.
-
-Second, a wild cluster bootstrap for the deliberately conservative
-province-level clustering (18 clusters), using Webb weights and 9,999
-replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.081$
-for the composite outcome and $0.011$ for the definition-consistent
-\emph{warga} outcome, matching the analytic province-clustered inference
-in Table~\ref{tab:robust_cluster_nb2005}.
-
-Third, a low-intensity exposure check. We construct pseudo first-exposure
-cohorts from events with mean MMI in the felt-but-non-damaging $[3,5)$
-band, restricted to villages that never experience any event of MMI~V or
-above, and re-estimate the design ($N = 65{,}233$; pre-trend $p = 0.12$).
-The estimate is $-0.0115$ ($p < 0.001$): smaller than the MMI$\geq$VI
-effect ($-0.027$) and the MMI$\geq$VII effect ($-0.031$), so the intensity
-gradient extends downward, but it is not the zero that a pure
-structural-damage story would predict. We read this honestly rather than
-as a failed placebo: felt shaking without damage still triggers emergency
-response and community mobilization, and villages in this band are also
-disproportionately neighbors of harder-hit areas, so the estimate is
-consistent in magnitude with the negative spatial spillover measured
-directly in Section~\ref{subsec:sutva} ($-0.016$). What this check rules
-out is an artifact specific to the MMI~VI damage threshold; what it
-qualifies is any claim that physical destruction is the only operative
-input, and we flag that qualification in the mechanism discussion.
-
-\subsection{HonestDiD Sensitivity Bounds}
-\label{subsec:honestdid}
-
-Figure~\ref{fig:honestdid_cs_nb2005} presents the \citet{rambachan_roth2023}
-HonestDiD sensitivity bounds for the nb2005 CS(2021) estimate, under both
-the relative magnitudes ($\Delta^{RM}$) and smooth departures ($\Delta^{SD}$)
-restrictions. The identified set remains negative and bounded away from zero
-for values of the violation parameter $\bar{M} \leq 1.0$, indicating that
-the sign of the CS(2021) ATT is robust to moderate violations of parallel
-trends.
-
-\begin{figure}[H]
-  \centering
-  \subfloat[Relative Magnitudes ($\Delta^{RM}$)]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_nb2005.pdf}}
-  \hfill
-  \subfloat[Smooth Departures ($\Delta^{SD}$)]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_nb2005.pdf}}
-  \caption{HonestDiD Sensitivity Bounds: nb2005 CS(2021) Estimate\\
-    \footnotesize\textit{Note:} $x$-axis: violation parameter ($\bar{M}$ or $M$).
-    Shaded region: 95\% sensitivity interval.
-    Dashed lines: conventional 95\% CI under exact parallel trends.
-    Source: \citet{rambachan_roth2023}.}
-  \label{fig:honestdid_cs_nb2005}
-\end{figure}
-
-\subsection{Alternative MMI Thresholds}
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Alternative MMI Thresholds, nb2005 Baseline}
-  \label{tab:robust_mmi_nb2005}
-  \small
-  \input{tables/tab_robust_mmi_nb2005.tex}
-\end{table}
-
-Table~\ref{tab:robust_mmi_nb2005} shows results for MMI$\geq$V (broader,
-more frequent treatment) and MMI$\geq$VII (narrower, more destructive).
-Under the absorbing first-exposure design, MMI$\geq$V yields
-$-0.0116^{***}$, consistent with the main finding, and MMI$\geq$VII yields
-the largest effect, $-0.0311^{***}$, consistent with the dose-response prediction. Signs
-are negative and significant at all three thresholds, so the result is not
-an artifact of the MMI~VI cutoff.
-
-\subsection{Alternative Clustering}
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Kabupaten-Level Clustering, nb2005 Baseline}
-  \label{tab:robust_cluster_nb2005}
-  \small
-  \input{tables/tab_robust_cluster_nb2005.tex}
-\end{table}
-
-Table~\ref{tab:robust_cluster_nb2005} re-clusters standard errors at the
-kabupaten (district, $\sim$400 clusters) and province (18 clusters) level, for
-both conflict\_any and conflict\_warga. The point estimate is identical across
-columns by construction; only the level of inference changes. Village- and
-kabupaten-level clustering leave both outcomes significant at the 1 percent
-level. Province-level clustering is a deliberately conservative check with
-only 18 clusters and a correspondingly large loss of precision: conflict\_any
-remains significant at 10 percent and conflict\_warga at 5 percent. This
-pattern, in which standard errors rise monotonically from village to
-kabupaten to province, is exactly what within-region spatial correlation in
-earthquake exposure and conflict predicts, and it does not overturn the
-headline result at any clustering level.
-
-\subsection{Outcome Variable Comparability}
-
-The PODES 2003 questionnaire (field year 2002) records a broader \textit{konflik}
-category, while PODES 2005 onward uses the specific \textit{perkelahian massal}
-framing consistent with subsequent waves. Table~\ref{tab:robust_alt_outcome_nb2005}
-addresses this comparability concern on the absorbing windowed-first-exposure
-design. Column (1) reproduces the headline \textit{conflict\_any} result
-($-0.0266^{***}$). Column (2) replaces the composite outcome with
-\textit{conflict\_warga}, the civilian-vs-civilian conflict indicator, which
-is constructed from a single consistent questionnaire item in every wave; the
-coefficient is smaller in magnitude but remains negative and significant at
-the 1 percent level ($-0.0145^{***}$), indicating the effect is not an
-artifact of the composite definition and is not driven solely by the
-inter-village or inter-ethnic subtypes that become available only from 2008
-onward.
-
-Importantly, the nb2005 baseline sample excludes the PODES 2003 wave (field
-year 2002) entirely, so the broader \textit{konflik} framing used only in
-that earliest wave never enters the estimation sample. Within the analysis
-window (2005--2024), the outcome definition is consistent: waves 2005 use
-the \textit{perkelahian massal} item directly, and waves 2008--2024 use the
-count-based composite of warga/desa/suku subtypes. The 2003 measurement
-difference is therefore not a threat to the reported estimates.
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Outcome Variable Comparability, nb2005 Baseline}
-  \label{tab:robust_alt_outcome_nb2005}
-  \small
-  \input{tables/tab_robust_alt_outcome_nb2005.tex}
-\end{table}
-
-\subsection{SUTVA: Spatial Spillovers}
-\label{subsec:sutva}
-
-Earthquakes do not stop at village boundaries, so never-treated control
-villages located near treated villages could be contaminated by spillovers,
-biasing the never-treated counterfactual that carries most of the
-identification weight (Section~\ref{sec:results}). We test this two ways
-using village-centroid distances and a KD-tree neighbor search. First, we
-add each village's neighbors' treated share within 10, 25, and 50~km as a
-spatial lag alongside the direct treatment indicator. The direct effect is
-stable after controlling for the lag (conflict\_any: $-0.0266$ falls only
-to $-0.0196$ to $-0.0225$ across radii; conflict\_warga is essentially
-unchanged, $-0.0145$ to $-0.0149$/$-0.0141$), and where the spillover
-coefficient is itself significant (conflict\_any, $-0.016$ to $-0.017$ at
-10--50~km) it is the \emph{same sign} as the direct effect, meaning that any
-contamination of never-treated controls biases our estimate toward zero,
-so the reported effect is, if anything, conservative. Second, we drop
-never-treated villages that have any treated neighbor within 25 or 50~km
-(a ``donut'' around treated villages) and re-estimate: the point estimate
-is essentially unchanged (conflict\_any: $-0.0266$ full sample versus
-$-0.0266$ at 25~km and $-0.0270$ at 50~km donut radius; conflict\_warga:
-$-0.0145$ versus $-0.0147$/$-0.0153$), and CS(2021) on the 25~km donut
-sample yields ATT $-0.0317^{***}$ with a clean pre-trend (Pre\_avg
-$p=0.612$). Excluding potentially contaminated controls entirely does not
-move the estimate, which is the pattern we would expect if spillover
-contamination were not a material threat to identification here.
-
-\subsection{External Event-Data Comparison: Mixed Evidence (ACLED)}
+\section{External Evidence: Newspaper-Based Event Data}
+\label{sec:external}
 
 ACLED is a useful external comparison, but not a direct validation of the
 PODES result: the two sources differ in construct, coverage, and reporting
@@ -1429,56 +1481,6 @@ A second newspaper-based source, the Sistem Nasional Pemantauan Kekerasan
 bazzi_gudgeon2021}), is analyzed in full in Appendix~\ref{app:snpk};
 coarser external data do not contradict the village-level result, but they
 are not definitive, and we do not rely on them for any causal claim.
-
-Table~\ref{tab:robust_extra_nb2005} summarizes three further checks on the
-headline absorbing specification. Province $\times$ Wave fixed effects absorb
-regional time trends; the coefficient shrinks from $-0.0266^{***}$ to
-$-0.0204^{***}$ but remains significant at 1 percent, so the result is not an
-artifact of province-level shocks coinciding with earthquake timing. The
-balanced-panel restriction (villages present in all seven waves) leaves the
-estimate unchanged, because the absorbing design's sample is already
-balanced; no observations are dropped by the restriction. Always-treated
-villages are excluded from the estimation sample by construction under the
-windowed first-exposure design (any village already exposed at the 2005
-survey baseline is dropped from $g$), so there is no separate ablation to
-report for that concern. Finally, a forward-lag placebo that leads
-$D_{\text{treat}}$ by one wave finds a lead coefficient that is negative and
-only marginally distinguishable from zero ($t=-1.79$), roughly one-third
-the magnitude of the contemporaneous effect and less precisely estimated. We
-report this honestly rather than as a clean null: it is not statistically
-significant at conventional levels, but it does not rule out some small
-anticipatory adjustment, and readers should weigh the headline effect with
-that caveat in mind. The HonestDiD bounds in
-Section~\ref{subsec:honestdid} quantify exactly how much residual
-violation of this kind the estimate can absorb before the sign is no
-longer identified.
-
-\input{tables/tab_robust_extra_summary.tex}
-
-\subsection{Additional Checks: Coefficient Stability and Spatial Inference}
-
-Coefficient stability under \citet{oster2019}, computed for the absorbing
-window-aligned treatment ($\hat{\beta} = -0.0266$, $R^2 = 0.244$ with full
-controls): at Oster's recommended bound $R^2_{\max} = 1.3 \times R^2 = 0.318$,
-the implied $\delta = 36.0$ for the composite outcome and $\delta = 9.9$ for
-the definition-consistent \emph{warga} outcome; selection on unobservables
-would need to be over thirty (respectively ten) times as strong as selection
-on observables to explain away the estimate. Even at the extreme bound
-$R^2_{\max} = 1$, $\delta = 3.5$ for the composite outcome. All values far
-exceed the $\delta > 1$ robustness threshold \citep{oster2019}.
-
-Conley \citep{conley1999} spatial-HAC standard errors, computed on the full
-panel with a Bartlett kernel via a scalable KD-tree implementation, give
-SE $= 0.0075$--$0.0089$ for the absorbing TWFE across distance cutoffs of
-50--150~km ($t \approx -3.0$; $p<0.01$ at every cutoff, both outcomes).
-Alternative clustering brackets these: kabupaten-level clustering yields
-SE $= 0.0100$ ($t = -2.68$) and province-level clustering SE $= 0.0145$
-($t = -1.83$, marginal, with only $\sim$30 clusters); the definition-consistent
-\emph{warga} outcome survives even province-level clustering ($t = -2.05$).
-The ordering (village-clustered $<$ Conley $<$ kabupaten $<$ province) is
-exactly as spatial correlation predicts, and the effect remains significant
-under the distance-based correction appropriate for a localized physical
-shock.
 
 %===============================================================================
 \section{Conclusion}
