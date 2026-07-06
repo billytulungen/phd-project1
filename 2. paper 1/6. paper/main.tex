@@ -139,8 +139,8 @@ Modified Mercalli Intensity (MMI) VI or above, the level at which ordinary
 masonry buildings begin to crack, reduces the probability of reported
 communal conflict by 2.9 percentage points in villages within Indonesia's
 medium/high seismic-hazard zones. Against a baseline conflict rate of
-2.6 percent, this is a large reduction relative to the low baseline
-incidence of communal conflict, and it persists for over a decade after
+2.6 percent, this is a large reduction relative to a rare outcome, and it
+persists for over a decade after
 the shock rather than fading with the emergency period. We provide
 credible causal evidence for this claim under staggered
 difference-in-differences identifying assumptions, which we state, test,
@@ -156,7 +156,7 @@ enumerated after its first MMI$\geq$VI event. Because the shaking itself is
 momentary while the damage it causes is not, we model first exposure as an
 absorbing state, and we test this choice rather than assume it: the dynamic
 estimates show no decay for more than a decade, and an episodic design in
-which treatment switches off (de Chaisemartin and D'Haultfoeuille) recovers
+which treatment switches off \citep{dechaisemartin_dhaultfoeuille2024} recovers
 a similar fresh-exposure effect of $-2.1$ percentage points. The parallel
 trends assumption passes the aggregate pre-trend test at a $p$-value of
 0.64.
@@ -188,8 +188,8 @@ always-control problem \citep{callaway_santanna2021}. Second, within this sample
 identification comes from within-village variation over time: the same village
 in waves where it is exposed to MMI $\geq$ VI versus waves where it is not.
 The physical determinants of earthquake location and intensity, namely fault geometry,
-magnitude, depth, and local geology, are uncorrelated with social and political
-conditions at the village level.
+magnitude, depth, and local geology, are plausibly uncorrelated with social
+and political conditions at the village level.
 
 This paper therefore contributes to the disaster--conflict literature in
 two senses. First and foremost, we provide the first village-level causal
@@ -685,8 +685,8 @@ the composite ``any communal conflict'' indicator and the definition-consistent
 \emph{warga} (civilian) conflict indicator. Panel~A reports the CS(2021)
 aggregate ATT. For the composite outcome it is $-0.029^{***}$ (SE = 0.009,
 $z = -3.31$, $N = 223{,}026$); for the definition-consistent outcome it is
-$-0.012$ (SE = 0.008, $p = 0.11$), with the effect concentrated one wave after
-onset ($t_{+1} = -0.023^{***}$). The pre-trend average coefficient is small and
+$-0.012$ (SE = 0.008, $p = 0.11$), with the CS(2021) dynamic effect for this
+outcome concentrated one wave after onset ($t_{+1} = -0.023^{***}$). The pre-trend average coefficient is small and
 insignificant for both ($p = 0.64$ and $0.71$). Panel~B reports the
 Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
 immediate effects ($t_0 = -0.024^{***}$ composite; $-0.014^{***}$
@@ -729,8 +729,9 @@ regression estimate and assumes independence across years, but it conveys
 the practical scale of the effect more vividly than the percentage-point
 coefficient alone.
 
-The identifying variation comes from villages first treated at cohort waves
-G4--G8 (2011--2024), primarily villages exposed to the Padang 2009
+The identifying variation comes from cohorts G3--G8 (first treated
+2008--2024); under the control specification, group-level ATTs are
+estimable for G4, G5, G7, and G8, primarily villages exposed to the Padang 2009
 earthquake (G4) and subsequent regional and more recent events (G5,
 G7--G8). Post-treatment dynamic ATTs for the composite outcome are negative
 throughout the window, ranging from $-1.7$ to $-4.1$ percentage points and
@@ -752,7 +753,10 @@ cohort-by-cohort either. A natural concern is that the result leans on the
 Padang 2009 cohort, the largest identified cohort. It does not: excluding
 G4 entirely and re-weighting the remaining five no-controls cohort ATTs by
 their in-sample cohort shares (2,204 villages) gives a weighted average of $-1.9$
-percentage points, close to the full six-cohort average of $-2.1$. The
+percentage points, close to the full six-cohort average of $-2.1$. (This
+reweighting exercise is distinct from the full leave-one-cohort-out
+re-estimation in Section~\ref{subsec:loco}, which drops G4 and re-runs the
+estimator; both point the same way.) The
 Padang cohort sharpens precision, but the sign and approximate magnitude
 of the effect come from the treated cohorts collectively.
 
@@ -791,7 +795,11 @@ spaced panels with surveyed outcome windows appear highly sensitive to
 exposure-window alignment.
 
 Figure~\ref{fig:bacon_nb2005} presents the Goodman-Bacon decomposition of the
-absorbing TWFE estimate. 96.9 percent of the TWFE weight comes from
+absorbing TWFE estimate. The decomposition applies to the balanced,
+no-controls TWFE ($-0.0203$), the specification for which the
+decomposition is exact; the with-controls benchmark reported elsewhere is
+$-0.0266$, and the two differ for the sample and control reasons noted in
+Table~\ref{tab:estimator_comparison}. 96.9 percent of the TWFE weight comes from
 treated-versus-never-treated comparisons (component estimate $-0.0199$), and
 only 3.1 percent from timing comparisons (component estimate $-0.0329$); both
 components are negative and reconcile to the overall TWFE of $-0.0203$. The
@@ -1017,7 +1025,7 @@ $p < 0.0005$, roughly eight placebo standard deviations from zero). This
 distribution-free check does not rely on any clustering choice and directly
 addresses the few-cluster concern raised by province-level inference.
 
-Second, a wild cluster bootstrap for the deliberately conservative
+Second, we run a wild cluster bootstrap for the deliberately conservative
 province-level clustering (26 clusters), using Webb weights and 9,999
 replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.081$
 for the composite outcome and $0.011$ for the definition-consistent
@@ -1331,8 +1339,9 @@ of post-disaster administrative disruption. The ACLED cross-check
 (Section~\ref{sec:external}) adds an independent, media-based lens with a
 nuance we report in full: ACLED mob-violence events tick up slightly in
 treated villages, but reading the 24 underlying event descriptions shows
-roughly two-thirds are vigilante actions against individual targets (mob
-justice against accused thieves, sorcery-accusation attacks), which are the documented
+roughly two-thirds are vigilante or election-related actions against
+individual targets (mob justice against accused thieves,
+sorcery-accusation attacks), which are the documented
 sequelae of the scarcity channel our theft result identifies
 \citep{miguel2005}, rather than inter-group mass fighting; the genuine
 inter-group episodes are a localized handful concentrated in Lombok. The
@@ -1495,7 +1504,7 @@ technology, and we present the comparison in that spirit.
 
 \begin{sidewaystable}[p]
   \centering
-  \caption{Robustness: ACLED vs.\ PODES Conflict Outcome, PODES Waves
+  \caption{External Comparison: ACLED vs.\ PODES Conflict Outcome, PODES Waves
     2018--2024}
   \label{tab:robust_acled_nb2005}
   \small
@@ -1573,7 +1582,8 @@ organized violence, and each of these is an input that disaster governance
 can observe and act on.
 
 Two limitations bound the interpretation. First, the causal estimates are
-identified from cohorts first treated in 2011--2024. Extending the finding
+identified from cohorts first treated between 2008 and 2024, with
+control-specification ATTs estimable for the 2011--2024 cohorts. Extending the finding
 to earlier cohorts (particularly villages exposed to the 2004--05 Sumatra
 events, which are already treated when the panel begins) rests on the
 physical exogeneity argument rather than on direct evidence, and neither
@@ -1634,7 +1644,7 @@ rather than a policy conclusion in its own right.
   G3 & Wave 3 (2008) & $-0.015$ & 0.008 & $-1.83$ & 0.067 \\
   G4 & Wave 4 (2011) & $-0.026$ & 0.009 & $-2.96$ & 0.003 \\
   G5 & Wave 5 (2014) & $-0.016$ & 0.017 & $-0.97$ & 0.334 \\
-  G6 & Wave 6 (2018) & $+0.010$ & 0.002 & $+4.34$ & 0.000 \\
+  G6 & Wave 6 (2018) & $+0.0095$ & 0.0022 & $+4.34$ & 0.000 \\
   G7 & Wave 7 (2021) & $-0.051$ & 0.011 & $-4.54$ & 0.000 \\
   G8 & Wave 8 (2024) & $-0.016$ & 0.015 & $-1.11$ & 0.268 \\
   Group average & (share-weighted) & $-0.021$ & 0.004 & $-5.22$ & 0.000 \\
