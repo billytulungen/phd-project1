@@ -30,3 +30,13 @@ R6 ACLED trim + event appendix; R7 covariate pre-trends; R8 de-defensiveness.
 - [start] Title decision: adopt review's "Motive Without Mobilization:
   Earthquakes, Economic Stress, and Communal Conflict in Indonesia" (theft
   +6.1pp already documents the motive side without Susenas). Reversible.
+
+- [23:00] A1 verified: treated pre-mean 4.76% (g−1 4.41%), counterfactual 4.83% → ATT = ~60% reduction; 10yr risk 39%→18%. Fixed abstract/intro/results/conclusion/descriptives.
+- [23:00] A2 verified: csdid placebo nulls (kades_female −0.0001 p=.98; kades_age −0.22 p=.22, PT clean); TWFE placebos move (trending outcomes → staggered bias demo). Para + appendix table added.
+- [23:00] A3 verified: clogit OR 0.50 any (z −6.7), 0.43 w/ctrl; warga 0.56/0.47; xtpoisson IRR 0.53. New subsection.
+- [23:05] R7 verified MIXED: ln_pop/ln_hh Pre +0.04***, puskesmas −0.067***, rd_asph +0.017**; internet/schools/police clean. Post rd_asph −0.061*** (contact-disruption evidence). Honest subsection + appendix table.
+- [23:20] KEY CORRECTION: 20-stage eval premise wrong — G6 = Aceh Pidie Jaya Dec-2016 cohort (633/736 in Aceh), NOT Lombok (Lombok/Palu = G7, −5.1***). G6 explanation = floor effect (g−1 rate 0.16%) + post-Helsinki Aceh reporting floor. Verified from mmi_event_raw.
+- [23:30] ACLED 24 events re-extracted+coded: V=11, E=3, IG=8 (4 Lombok–Mataram), O=2 → "two-thirds not inter-group" holds; "almost entirely Lombok" softened to "half". Appendix event table added.
+- [23:35] R4 verified: never-split TWFE −0.0172***/csdid −0.0163*** but subsample Pre_avg +0.011 (p=.001, selection of growing villages, conservative direction — disclosed); no-fallback identical −0.0203. Boundary appendix written.
+- [23:40] A5 novelty audit (web): no prior village-level causal earthquake→communal-conflict estimate for Indonesia found (nearest: De Juan Nepal aid-conflict; Barron PODES correlational; Aceh-2016 welfare DiD). Claim kept with "To our knowledge".
+- [23:45] R3 maps+timeline generated, visually inspected, Okabe-Ito validated; modal cohort events verified: Yogya06/Padang09/Singkil11/PidieJaya16/Lombok18/Cianjur22.

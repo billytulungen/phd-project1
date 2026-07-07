@@ -467,6 +467,57 @@ similar tectonic settings, making the comparison group more coherent.
 The restricted sample covers Sumatra, Java, Bali, Nusa Tenggara, Sulawesi,
 Maluku, and Papua.
 
+Figures~\ref{fig:map_sample} and~\ref{fig:map_treated} make the design
+visible. The first maps the analysis sample within Indonesia; the second
+maps the ever-treated villages by first-exposure cohort together with the
+modal earthquake that first exposed each cohort.
+Figure~\ref{fig:timeline} places the cohorts on the survey calendar: each
+identified cohort is anchored by a well-known destructive event
+(Yogyakarta 2006, Padang 2009, Aceh Singkil 2011, Pidie Jaya 2016, Lombok
+and Palu 2018, Cianjur 2022), and treatment begins at the first PODES
+enumeration following the event.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_map_sample_nb2005.pdf}
+  \caption{Analysis Sample: KRB Medium/High Seismic-Hazard Zones\\
+    \footnotesize\textit{Note:} Each dot is a 2003-parent village
+    (representative point of its polygon). Dark grey: villages in the KRB
+    Medium/High seismic-hazard restriction (37,845 parents); light grey:
+    villages outside the analysis sample (30,971). Source: PVMBG/ESDM KRB
+    map; BPS village polygons; \texttt{gis/10\_maps\_timeline\_nb2005.py}.}
+  \label{fig:map_sample}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_map_treated_nb2005.pdf}
+  \caption{Ever-Treated Villages by First-Exposure Cohort, with Modal
+    Cohort Earthquakes\\
+    \footnotesize\textit{Note:} Colored dots are ever-treated villages
+    (first MMI$\geq$VI exposure, window-aligned), by cohort. Stars mark
+    the modal first-exposure earthquake of each cohort; grey background
+    dots are the KRB Medium/High sample. G7 combines the Lombok (July
+    2018) and Palu (September 2018) earthquakes, both after the May 2018
+    enumeration. Colorblind-safe palette (Okabe--Ito).
+    Source: USGS ShakeMap; \texttt{gis/10\_maps\_timeline\_nb2005.py}.}
+  \label{fig:map_treated}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_timeline_cohorts_nb2005.pdf}
+  \caption{Treatment Cohorts on the Survey Calendar\\
+    \footnotesize\textit{Note:} Vertical lines: PODES enumerations (May).
+    Bars: identified treatment cohorts G3--G8 with village counts
+    (heights proportional). Arrows: the modal earthquake generating each
+    cohort's first exposure; magnitudes from USGS. A village joins cohort
+    $g$ at the first enumeration after its first MMI$\geq$VI event, so
+    the 2018 Lombok--Palu earthquakes (after May 2018) form the 2021
+    cohort. Source: \texttt{gis/10\_maps\_timeline\_nb2005.py}.}
+  \label{fig:timeline}
+\end{figure}
+
 \subsection{Alternative Conflict Measure: ACLED}
 
 For robustness, we use ACLED (Armed Conflict Location and Event Data Project)
