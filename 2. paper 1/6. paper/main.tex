@@ -61,8 +61,8 @@
 \begin{titlepage}
   \centering
   \vspace*{2cm}
-  {\Large\bfseries Motive Without Mobilization: Earthquakes, Economic\\[0.4em]
-  Stress, and Communal Conflict in Indonesia\par}
+  {\Large\bfseries Motive Without Mobilization:\\[0.4em]
+  Earthquakes, Economic Stress, and Communal Conflict in Indonesia\par}
 
   \vspace{1.5cm}
   {\large Billy Tulungen\par}
@@ -70,7 +70,7 @@
   {\normalsize \texttt{billy.thandy21@ui.ac.id}\par}
 
   \vspace{1cm}
-  {\normalsize June 2026, \textit{Dissertation Draft, Do Not Cite}\par}
+  {\normalsize July 2026, \textit{Dissertation Draft, Do Not Cite}\par}
 
   \vspace{2cm}
   \begin{abstract}
@@ -1256,6 +1256,60 @@ the largest effect, $-0.0311^{***}$, consistent with the dose-response predictio
 are negative and significant at all three thresholds, so the result is not
 an artifact of the MMI~VI cutoff.
 
+\subsection{Exposure Construction: Raster-to-Village Aggregation}
+\label{subsec:altmmi}
+
+The treatment assigns each village the \emph{mean} MMI across raster
+pixels intersecting its polygon, and a referee may reasonably ask whether
+the result depends on that aggregation rule: a mean can dilute localized
+strong shaking in large polygons, and a max can overstate it. We re-ran
+the zonal statistics for all 1,423 event ShakeMaps under four aggregation
+rules (pixel mean, pixel max, pixel median, and the raster value at the
+village's representative point), rebuilt the window-aligned first-exposure
+cohorts under each, and re-estimated the design
+(Table~\ref{tab:altmmi_nb2005}). As a further check, we drop the largest
+5 percent of villages by polygon area (above 56~km$^2$), where
+within-polygon aggregation matters most. The estimates are stable across
+every construction: TWFE ranges from $-0.018$ to $-0.020$ and the CS(2021)
+ATT from $-0.016$ to $-0.019$, all significant at the 1 percent level,
+and the mean-based rebuild reproduces the production cohorts exactly.
+Measurement error in the raster-to-village mapping is not driving the
+result.
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Alternative Raster-to-Village Exposure
+    Constructions\\\textit{Outcome: any communal conflict; nb2005,
+    window-aligned absorbing first exposure, no controls}}
+  \label{tab:altmmi_nb2005}
+  \small
+  \begin{tabular}{lcccc}
+  \toprule
+  Exposure construction ($\geq$VI) & TWFE & (SE) & CS(2021) ATT & (SE) \\
+  \midrule
+  Pixel mean (main, rebuilt)       & $-0.0203^{***}$ & (0.0027) & $-0.0187^{***}$ & (0.0041) \\
+  Pixel max within boundary        & $-0.0183^{***}$ & (0.0025) & $-0.0156^{***}$ & (0.0038) \\
+  Pixel median within boundary     & $-0.0200^{***}$ & (0.0027) & $-0.0182^{***}$ & (0.0041) \\
+  Value at representative point    & $-0.0196^{***}$ & (0.0027) & $-0.0177^{***}$ & (0.0041) \\
+  Drop largest 5\% villages (area) & $-0.0192^{***}$ & (0.0028) & $-0.0167^{***}$ & (0.0042) \\
+  \bottomrule
+  \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
+    Source: \texttt{gis/08\_build\_altmmi\_zonal.py} (zonal statistics
+    re-run over all 1,423 event rasters; 1.68 million village-event cells)
+    and \texttt{08\_altmmi\_nb2005.do}. Each row rebuilds first-exposure
+    cohorts from the stated aggregation rule. TWFE: village and wave fixed
+    effects, village-clustered SEs, $N = 262{,}738$--$274{,}288$. CS(2021):
+    dripw, not-yet-treated controls, analytical SEs, no lagged controls (so
+    all cohorts are estimable and rows are comparable); the no-controls
+    benchmark for the main construction is $-0.0187$, against $-0.0288$
+    with controls. These unconditional specifications share a positive
+    aggregate outcome pre-trend ($\approx +0.011$) that conditioning on
+    the lagged covariates removes; see
+    Section~\ref{subsec:covtrends}. $^{*}p<0.1$, $^{**}p<0.05$,
+    $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
 \subsection{Alternative Clustering and Outcome Comparability (Summary)}
 
 Two further checks are detailed in the appendix to keep the main text
@@ -1382,12 +1436,20 @@ positive pre-trends (Pre\_avg $\approx +4$ percent, $p < 0.001$): villages
 that would later be struck were growing modestly faster, which is
 consistent with earthquakes striking the denser, growing parts of the
 hazard zone. Health centers show a negative pre-trend and paved-road
-access a small positive one. Three considerations govern the reading.
+access a small positive one. The covariate drift has an outcome-side
+counterpart that we disclose rather than bury: in specifications
+\emph{without} the lagged covariates, the aggregate outcome pre-trend is
+positive ($\approx +0.011$, $p \approx 0.001$), whereas conditioning on
+the covariates through the doubly-robust weighting of the primary
+specification removes it (Pre\_avg $= -0.003$, $p = 0.64$). The parallel
+trends assumption this paper relies on is therefore explicitly the
+\emph{conditional} version, which is what CS(2021) with covariates
+estimates. Three considerations govern the reading.
 First, the primary estimator conditions on exactly these lagged
 covariates through doubly-robust weighting, so level and trend
 differences in observables are absorbed by construction, and the
-no-controls estimates agree with the with-controls estimates throughout
-the paper. Second, the direction of the main imbalance is conservative
+no-controls point estimates agree in sign and magnitude with the
+with-controls estimates throughout the paper ($-0.019$ versus $-0.029$). Second, the direction of the main imbalance is conservative
 for our finding: faster-growing, densifying villages should trend toward
 \emph{more} inter-group contact and conflict, not less, so a growth
 confound biases against the negative effect we find. Third, the
@@ -1417,8 +1479,12 @@ the benchmark. In addition:
 the composite outcome at province-level clustering is significant only at
 the 10 percent level (26 clusters; the \emph{warga} outcome survives at 5
 percent); the forward-lag placebo is marginally negative rather than a
-clean null; and the low-intensity check shows a smaller negative effect
-where a pure damage story would predict zero. None of these three
+clean null; the low-intensity check shows a smaller negative effect
+where a pure damage story would predict zero; and parallel trends holds
+conditionally on the lagged covariates but not unconditionally, since
+treated villages were growing faster before exposure
+(Section~\ref{subsec:covtrends}), a drift whose direction biases against
+the finding. None of these
 overturns the finding, and each is quantified rather than assumed away,
 but together they mark the honest boundary of the evidence: the paper
 identifies a persistent decline in reported communal conflict after strong

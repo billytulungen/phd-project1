@@ -40,3 +40,18 @@ R6 ACLED trim + event appendix; R7 covariate pre-trends; R8 de-defensiveness.
 - [23:35] R4 verified: never-split TWFE −0.0172***/csdid −0.0163*** but subsample Pre_avg +0.011 (p=.001, selection of growing villages, conservative direction — disclosed); no-fallback identical −0.0203. Boundary appendix written.
 - [23:40] A5 novelty audit (web): no prior village-level causal earthquake→communal-conflict estimate for Indonesia found (nearest: De Juan Nepal aid-conflict; Barron PODES correlational; Aceh-2016 welfare DiD). Claim kept with "To our knowledge".
 - [23:45] R3 maps+timeline generated, visually inspected, Okabe-Ito validated; modal cohort events verified: Yogya06/Padang09/Singkil11/PidieJaya16/Lombok18/Cianjur22.
+
+- [00:16] R2 verified (5 csdid + 5 TWFE, sanity mismatch=0, zonal 1,423 events / 1.68M cells / 0 failed): mean rebuild TWFE −0.0203 (exact benchmark), csdid −0.0187***; max −0.0183/−0.0156; median −0.0200/−0.0182; centroid −0.0196/−0.0177; drop-large-5% (>56.3 km2) −0.0192/−0.0167 — all p<0.001. Table tab:altmmi_nb2005 + subsec:altmmi added.
+- [00:20] NEW DISCLOSURE: unconditional (no-controls) aggregate outcome Pre_avg ≈ +0.011 (p≈0.001) across all no-controls csdid runs; conditional (dripw + covariates, primary) Pre_avg −0.003 p=0.64. Paper now states PT is explicitly CONDITIONAL; drift direction conservative. Added to covtrends subsection + Taking Stock honest-boundary list + altmmi table note.
+- [00:25] Title-page line break + date fixed (July 2026).
+
+## Session End
+Status: DONE (all A1-A5, B6-B9, C10, R1-R8 executed; Susenas excluded per user)
+Final compile: 78 pp, 0 errors, 0 undefined refs/cites, 2 overfulls <2pt.
+Open questions for next session:
+- Author-voice review of ALL new prose (core-interpretation content per writing-ai-assistance rule): reframed abstract/intro/theory eq:production, G6-Aceh explanation, conditional-PT disclosure, external-validity paragraph, title choice.
+- Optional: alt-MMI with controls (apples-to-apples with headline −0.029) if referee asks.
+- Tier-2 still open: PGA GIS repair, volcanic placebo; Susenas pending BPS.
+LEARN tags:
+- [LEARN:verify-premises] External reviewer premises can be wrong: "G6 = Lombok 2018" was false (G6 = Aceh Pidie Jaya 2016; Lombok/Palu = G7 under window-aligned timing). Always re-derive cohort composition from event data before writing cohort narratives.
+- [LEARN:conditional-pt] The paper's clean pre-trend (p=0.64) is CONDITIONAL on lagged covariates; unconditional Pre_avg +0.011 (p=0.001). Any new no-controls csdid run will show this — disclose, don't panic; direction is conservative.
