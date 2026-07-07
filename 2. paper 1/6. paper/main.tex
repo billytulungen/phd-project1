@@ -810,16 +810,19 @@ the cohort explain it substantively rather than leaving it as noise.
 First, G6 has essentially no room to decline: its conflict rate in the
 last pre-treatment wave was 0.16 percent (one village in 634), against
 3--9 percent for every other cohort, so a floor effect alone rules out a
-negative cohort ATT of the aggregate magnitude. Second, G6 is the
-2018 Lombok--Sulawesi cohort, and the external event data locate a real,
-localized exception in exactly this cohort: the genuine inter-group
-clashes in the ACLED record are concentrated in post-2018-earthquake
-Lombok (Section~\ref{sec:external}), where mass displacement into
-temporary settlements plausibly raised rather than lowered inter-group
-contact. The positive G6 estimate is therefore consistent with the
-production-function reading, in which the sign depends on whether the
-shock reduces or intensifies contact and mobilization opportunities, and
-is not an unexplained anomaly. The negative aggregate
+negative cohort ATT of the aggregate magnitude, and any noise can only
+push the estimate up. Second, the composition of the cohort explains the
+floor: G6 is overwhelmingly the Aceh Pidie Jaya (December 2016, M6.5)
+cohort, with 633 of its 736 villages in Aceh. Aceh in 2014 was less than
+a decade past the Helsinki peace agreement, and its reported communal
+conflict sat at an unusually low post-settlement level; a cohort starting
+at an effective zero can only revert upward as reporting and social life
+normalize, independently of any earthquake effect. The positive G6
+estimate is therefore an artifact of a floor in a post-civil-conflict
+province rather than evidence of a conflict-increasing earthquake effect;
+consistent with this, the 2018 Lombok--Palu cohort (G7), whose
+earthquakes were far more destructive, shows the largest negative cohort
+ATT ($-5.1^{***}$). The negative aggregate
 effect is not driven by any single cohort, but it is not universal
 cohort-by-cohort either. A natural concern is that the result leans on the
 Padang 2009 cohort, the largest identified cohort. It does not: excluding
@@ -1721,27 +1724,30 @@ communal analogue) by $+0.32$ pp ($p<0.10$), on bases of 0.20 and 0.09
 percent, respectively.
 
 Rather than leaving this tension to aggregate labels, we read all 24 ACLED
-mob-violence event descriptions in treated village-waves individually.
-Roughly two-thirds are not inter-group communal fighting at all: they are
-vigilante mob justice against individual targets (a mob beating an accused
-thief; house-burnings over sorcery accusations; raids on establishments
-accused of prostitution or ``immorality'') and election-related crowd
-violence. These individual-target mob actions are what the scarcity channel
-predicts: we show above that theft rises sharply after earthquakes, and mob
-justice against suspected thieves and post-shock scapegoating of marginalized
-individuals are its documented sequelae \citep{miguel2005}. The remaining
-one-third are genuine inter-group clashes, concentrated almost entirely in
-post-2018-earthquake Lombok, a real, localized exception that a
-village-average decline can coexist with. Three further caveats bound the
-comparison: ACLED's media-based coverage intensifies in disaster-affected
-areas as journalists and NGOs arrive, inflating all recorded categories in
-treated villages; ACLED captures only the media-visible tail (24 treated
-events against a PODES base of hundreds of village reports); and the two
-sources measure different constructs at base rates an order of magnitude
-apart. ACLED therefore neither replicates nor overturns the PODES result;
-read at the event level, its composition is more consistent with the
-scarcity-to-individual-violence channel than with a masked rise in communal
-fighting.
+mob-violence event descriptions in treated village-waves individually;
+Appendix~\ref{app:acled_events} tabulates every event with its date,
+location, and category so the coding is fully transparent. Two-thirds
+(16 of 24) are not inter-group communal fighting: eleven are vigilante,
+moral-policing, or crime-accusation actions against individual targets (a
+mob beating an accused thief; a house-burning over a sorcery accusation;
+raids on establishments accused of ``immorality''), three are
+election-related crowd violence, and two are neither (a prison break and
+an intra-organizational brawl). These individual-target mob actions are
+what the scarcity channel predicts: theft rises sharply after
+earthquakes, and mob justice against suspected thieves and post-shock
+scapegoating of marginalized individuals are its documented sequelae
+\citep{miguel2005}. The remaining eight are genuine inter-group clashes,
+half of them in the Lombok--Mataram area, a real, localized exception
+that a village-average decline can coexist with. Three further caveats
+bound the comparison: ACLED's media-based coverage intensifies in
+disaster-affected areas as journalists and NGOs arrive, inflating all
+recorded categories in treated villages; ACLED captures only the
+media-visible tail (24 treated events against a PODES base of hundreds
+of village reports); and the two sources measure different constructs at
+base rates an order of magnitude apart. ACLED therefore neither
+replicates nor overturns the PODES result; read at the event level, its
+composition is more consistent with the scarcity-to-individual-violence
+channel than with a masked rise in communal fighting.
 
 A second newspaper-based source, the Sistem Nasional Pemantauan Kekerasan
 (SNPK/NVMS, 2005--2014, kabupaten level; \citealt{barron_et_al2016,
@@ -1804,8 +1810,8 @@ physical shock that destroys venues, absorbs residents' time, and draws
 in external monitors should suppress coordination-intensive violence
 while leaving individual predation to respond to scarcity. What should
 not be extrapolated is the net sign. In settings where disasters displace
-populations into camps that concentrate rival groups, as the Lombok
-cohort within our own sample illustrates, or where the state's
+populations into camps that concentrate rival groups, as the localized
+Lombok exception in the external event data illustrates, or where the state's
 post-disaster presence is weak or itself predatory, the contact and
 monitoring inputs can move the other way, and the same framework predicts
 more violence rather than less. The Indonesian estimate is best read as
@@ -1878,6 +1884,133 @@ rather than a policy conclusion in its own right.
     G6 is the only positive cohort ATT; see Section~\ref{sec:results} for
     discussion.
     $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
+\section{Village Boundary Harmonization}
+\label{app:boundary}
+
+\paragraph{The problem.}
+Indonesia's village count grew from roughly 68,000 to 84,000 between 2002
+and 2024 through administrative subdivision (\textit{pemekaran}). A panel
+that ignores this either loses villages that change codes or treats
+offspring villages as new units, both of which would correlate
+mechanically with population growth and state expansion.
+
+\paragraph{Procedure.}
+We harmonize all waves to constant 2003 parent boundaries
+(\texttt{id\_parent\_2003}) with a chain-linkage crosswalk built from BPS
+Master File Desa (MFD) records: each wave's village code is linked to its
+immediate predecessor code, and the chain is followed back to the 2003
+parent. No fuzzy string matching enters this chain; it is code-based
+throughout. The method labels in the crosswalk are: \texttt{self\_2003}
+(the 2003 baseline itself, 68,816 codes), \texttt{chain\_bps} (single-step
+MFD chain, 483,935 wave-codes), \texttt{chain\_bps\_2013\_2018} (the 2018
+wave requires a two-step chain through the 2013 MFD vintage, 65,316
+codes), \texttt{direct\_stable} (code unchanged across all waves, 3,735),
+and \texttt{chain\_bps\_fallback} (122 codes resolved from auxiliary MFD
+tables). Outcomes are aggregated to the parent by the maximum (binary
+outcomes) or sum (counts), so a parent reports conflict if any constituent
+village does; placebo and demographic variables use means
+(Appendix~\ref{app:placebo_admin}).
+
+\paragraph{Match rates.}
+Wave-level match rates into the parent frame, verified from the raw wave
+files, are 93.8 percent (2005), 97.3 percent (2008), 99.1 percent (2014),
+99.0 percent (2018), 98.0 percent (2021), and 97.7 percent (2024); the
+balanced panel retains 94.1 percent of villages overall. Unmatched codes
+are concentrated in newly created administrative areas whose MFD chains
+are broken and in territory reorganizations (notably new provinces in
+Papua).
+
+\paragraph{Why nb2005 is the primary baseline.}
+The choice between the 2003-anchored eight-wave panel (b2003) and the
+native-2005 seven-wave panel (nb2005) is disciplined by diagnostics, not
+by results: the b2003 design fails the CS(2021) pre-trend test
+(Pre\_avg $= +0.013^{***}$), driven by elevated pre-treatment conflict in
+its early-treated cohorts, while nb2005 passes cleanly ($p = 0.64$;
+Section~\ref{sec:identification}). The 2002 field wave also uses a
+broader conflict question (\textit{konflik} rather than
+\textit{perkelahian massal}), so excluding it removes the one wave whose
+outcome wording differs. All b2003 results appear in
+Appendix~\ref{app:b2003} with explicit failure notation.
+
+\paragraph{Crosswalk robustness.}
+Two re-estimations verify that the harmonization rules do not drive the
+result (source: \texttt{08\_crosswalk\_robust\_nb2005.do}). First, a
+never-split sample drops all 10,234 parents (of 71,767) that ever map
+from more than one raw village, eliminating any influence of the collapse
+rule: the TWFE estimate is $-0.0172$ ($t = -6.05$, $N = 233{,}065$
+against $-0.0203$ full sample) and the CS(2021) ATT is $-0.0163$
+($p < 0.001$). We disclose that this trimmed subsample no longer passes
+the aggregate pre-trend test (Pre\_avg $= +0.011$, $p = 0.001$): dropping
+pemekaran-affected parents removes precisely the faster-growing villages,
+inducing the positive growth-related pre-trend documented in
+Appendix~\ref{app:covtrends}, whose direction biases a negative effect
+toward zero; the never-split estimate is therefore best read as a
+conservative bound from a selected subsample, not as the preferred
+design. Second, dropping the 120 parents whose chain ever used the
+fallback method leaves the estimate unchanged to four decimals
+($-0.0203$). The harmonization machinery is not what produces the
+finding.
+
+\section{ACLED Mob-Violence Events in Treated Village-Waves: Full Coding}
+\label{app:acled_events}
+
+Table~\ref{tab:acled_events} lists all 24 ACLED mob-violence events
+(precision-1 geolocation) occurring in treated village-waves, extracted by
+the scripted pipeline (\texttt{gis/08\_acled\_event\_notes.py}) and coded
+into four categories from the ACLED event descriptions: \textbf{V} =
+vigilante, moral-policing, or crime-accusation action against individual
+targets; \textbf{E} = election-related crowd violence; \textbf{IG} =
+genuine inter-group clash; \textbf{O} = other (neither). The full ACLED
+notes for every event ship with the replication package.
+
+\begin{table}[H]
+  \centering
+  \caption{ACLED Mob-Violence Events in Treated Village-Waves, Coded}
+  \label{tab:acled_events}
+  \scriptsize
+  \begin{tabular}{clllp{0.42\textwidth}}
+  \toprule
+  \# & Date & Province (district) & Cat. & Event summary (from ACLED notes) \\
+  \midrule
+  1 & 2018-01 & Yogyakarta (Bantul) & V & Crowd forces cancellation of church charity event alleged to proselytize \\
+  2 & 2020-05 & SW Papua (Sorong) & IG & Two groups of drivers clash at terminal after a mugging \\
+  3 & 2020-05 & West Java (Cianjur) & IG & Inter-village clash with machetes; cause unclear \\
+  4 & 2020-05 & C. Sulawesi (Buol) & V & Rioters punch village head enforcing COVID prayer restrictions \\
+  5 & 2020-09 & NTB (Bima) & V & Crowd burns house of man accused of sorcery \\
+  6 & 2020-10 & Yogyakarta (Bantul) & O & Intra-organizational brawl among youth-organization members \\
+  7 & 2020-12 & Maluku (Ambon) & IG & Residents stone Papuan student dormitory before planned rally \\
+  8 & 2020-12 & Papua (Mamberamo) & E & Intoxicated crowd seizes ballot box, attacks police \\
+  9 & 2021-04 & NTB (C. Lombok) & IG & Two groups clash over family land dispute \\
+  10 & 2023-05 & NTB (W. Lombok) & V & Crowd damages house of convicted rapist \\
+  11 & 2023-06 & W. Papua (Manokwari) & V & Crowd beats journalist reporting market fire \\
+  12 & 2023-06 & Bengkulu (Mukomuko) & V & Palm-oil company workers and farmers scuffle over theft accusations \\
+  13 & 2023-07 & W. Papua (Manokwari) & IG & Two sub-district groups clash with weapons after assault \\
+  14 & 2023-07 & W. Papua (Manokwari) & V & Intoxicated youths assault civilians (trigger of \#13) \\
+  15 & 2023-07 & Riau (Rokan Hulu) & V & Women torch cafe alleged to host immoral activities \\
+  16 & 2023-10 & NTB (Mataram) & IG & Monjok--Karang Taliwang neighborhood clash (long-standing feud) \\
+  17 & 2023-10 & NTB (Mataram) & IG & Same feud, following day \\
+  18 & 2023-12 & NTB (C. Lombok) & V & Villagers beat man accused of stealing billboard lights \\
+  19 & 2023-12 & NTB (C. Lombok) & IG & Inter-village clash escalating from \#18 (theft accusation) \\
+  20 & 2023-12 & Yogyakarta (Sleman) & E & Clash with party volunteers; one death \\
+  21 & 2024-01 & SW Papua (Sorong) & O & Prison break; guards attacked \\
+  22 & 2024-01 & Maluku (Ambon) & V & State-company staff beat journalist reporting accident \\
+  23 & 2024-02 & NTB (C. Lombok) & E & Candidate supporters damage rival supporter's house \\
+  24 & 2024-03 & Bengkulu (Mukomuko) & V & Residents raid and close inn suspected of prostitution \\
+  \midrule
+  \multicolumn{5}{l}{Totals: V = 11, E = 3, IG = 8 (4 in Lombok--Mataram), O = 2.} \\
+  \bottomrule
+  \multicolumn{5}{p{0.93\textwidth}}{\footnotesize
+    Source: ACLED yearly files 2016--2024, precision-1 Riots/Mob-violence
+    events point-in-polygon matched to native village boundaries and
+    assigned to exact May-to-May PODES windows; treated village-waves under
+    the windowed absorbing first-exposure design. Extraction:
+    \texttt{gis/08\_acled\_event\_notes.py} $\to$
+    \texttt{acled\_mobviolence\_events\_treated.csv}. Category codes:
+    V vigilante/moral-policing/crime-accusation (individual target);
+    E election-related; IG inter-group clash; O other.}
   \end{tabular}
 \end{table}
 
