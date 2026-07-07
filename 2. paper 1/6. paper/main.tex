@@ -480,27 +480,33 @@ enumeration following the event.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig_map_sample_nb2005.pdf}
-  \caption{Analysis Sample: KRB Medium/High Seismic-Hazard Zones\\
-    \footnotesize\textit{Note:} Each dot is a 2003-parent village
-    (representative point of its polygon). Dark grey: villages in the KRB
-    Medium/High seismic-hazard restriction (37,845 parents); light grey:
-    villages outside the analysis sample (30,971). Source: PVMBG/ESDM KRB
-    map; BPS village polygons; \texttt{gis/10\_maps\_timeline\_nb2005.py}.}
+  \caption{Analysis Sample: Medium/High Seismic-Hazard Zones\\
+    \footnotesize\textit{Note:} Each dot is a village at its constant 2003
+    boundary (representative point of its polygon). Blue: villages in the
+    medium/high seismic-hazard restriction that defines the analysis
+    sample (37,845 villages); light grey: villages outside the sample
+    (30,971). Hazard zones from the official seismic-hazard map of the
+    Center for Volcanology and Geological Hazard Mitigation (PVMBG);
+    village polygons from Statistics Indonesia (BPS). Script:
+    \texttt{gis/10\_maps\_timeline\_nb2005.py}.}
   \label{fig:map_sample}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig_map_treated_nb2005.pdf}
-  \caption{Ever-Treated Villages by First-Exposure Cohort, with Modal
-    Cohort Earthquakes\\
-    \footnotesize\textit{Note:} Colored dots are ever-treated villages
-    (first MMI$\geq$VI exposure, window-aligned), by cohort. Stars mark
-    the modal first-exposure earthquake of each cohort; grey background
-    dots are the KRB Medium/High sample. G7 combines the Lombok (July
-    2018) and Palu (September 2018) earthquakes, both after the May 2018
-    enumeration. Colorblind-safe palette (Okabe--Ito).
-    Source: USGS ShakeMap; \texttt{gis/10\_maps\_timeline\_nb2005.py}.}
+  \caption{Ever-Treated Villages by First-Exposure Cohort, with the Main
+    Earthquake Behind Each Cohort\\
+    \footnotesize\textit{Note:} Colored dots are villages ever exposed to
+    strong shaking (Modified Mercalli Intensity VI or above), colored by
+    the survey wave at which they are first treated. Stars mark the
+    epicentre of the earthquake that first exposed the largest share of
+    each cohort's villages; grey background dots are the remaining
+    analysis-sample villages. The 2021 cohort combines the Lombok (July
+    2018) and Palu (September 2018) earthquakes, both of which struck
+    after the May 2018 enumeration. Colorblind-safe palette (Okabe--Ito).
+    Shaking data from USGS ShakeMap. Script:
+    \texttt{gis/10\_maps\_timeline\_nb2005.py}.}
   \label{fig:map_treated}
 \end{figure}
 
@@ -508,13 +514,16 @@ enumeration following the event.
   \centering
   \includegraphics[width=\textwidth]{fig_timeline_cohorts_nb2005.pdf}
   \caption{Treatment Cohorts on the Survey Calendar\\
-    \footnotesize\textit{Note:} Vertical lines: PODES enumerations (May).
-    Bars: identified treatment cohorts G3--G8 with village counts
-    (heights proportional). Arrows: the modal earthquake generating each
-    cohort's first exposure; magnitudes from USGS. A village joins cohort
-    $g$ at the first enumeration after its first MMI$\geq$VI event, so
-    the 2018 Lombok--Palu earthquakes (after May 2018) form the 2021
-    cohort. Source: \texttt{gis/10\_maps\_timeline\_nb2005.py}.}
+    \footnotesize\textit{Note:} Vertical lines mark the May enumeration of
+    each Village Potential Survey (PODES) wave. Bars are the identified
+    treatment cohorts with their village counts (bar heights
+    proportional). Arrows point from the main earthquake generating each
+    cohort's first exposure (magnitudes from USGS) to the survey wave at
+    which those villages enter treatment. A village joins a cohort at the
+    first enumeration after its first strong-shaking event, so the 2018
+    Lombok and Palu earthquakes, which struck after the May 2018
+    enumeration, form the 2021 cohort. Script:
+    \texttt{gis/10\_maps\_timeline\_nb2005.py}.}
   \label{fig:timeline}
 \end{figure}
 

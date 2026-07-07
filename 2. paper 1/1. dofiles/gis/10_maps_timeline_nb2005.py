@@ -35,10 +35,10 @@ FIG = B / "5. output/figures"
 COHORT_COLORS = {3: "#0072B2", 4: "#E69F00", 5: "#009E73",
                  6: "#D55E00", 7: "#CC79A7", 8: "#56B4E9"}
 COHORT_WAVE = {3: 2008, 4: 2011, 5: 2014, 6: 2018, 7: 2021, 8: 2024}
-GREY_BG = "#d9d9d9"
-GREY_SAMPLE = "#8a8a8a"
+GREY_BG = "#e4e4e4"
+BLUE_SAMPLE = "#4477AA"
 
-plt.rcParams.update({"font.family": "serif", "font.size": 8,
+plt.rcParams.update({"font.family": "serif", "font.size": 9,
                      "axes.linewidth": 0.5, "pdf.fonttype": 42})
 
 # ── data ─────────────────────────────────────────────────────────────────────
@@ -97,43 +97,51 @@ epis = pd.DataFrame(epis)
 XLIM, YLIM = (94.5, 141.5), (-11.5, 6.5)
 
 # ── Map 1: analysis sample ───────────────────────────────────────────────────
-fig, ax = plt.subplots(figsize=(7.2, 3.4))
+fig, ax = plt.subplots(figsize=(7.4, 3.6))
 o = vil[vil.in_sample != 1]
 s = vil[vil.in_sample == 1]
-ax.scatter(o.x, o.y, s=0.15, c=GREY_BG, linewidths=0, rasterized=True,
-           label=f"Outside sample ({len(o):,})")
-ax.scatter(s.x, s.y, s=0.15, c=GREY_SAMPLE, linewidths=0, rasterized=True,
-           label=f"KRB Medium/High sample ({len(s):,})")
+ax.scatter(o.x, o.y, s=0.35, c=GREY_BG, linewidths=0, rasterized=True,
+           label=f"Village outside the hazard-zone sample ({len(o):,} villages)")
+ax.scatter(s.x, s.y, s=0.45, c=BLUE_SAMPLE, linewidths=0, rasterized=True,
+           label=f"Village in the analysis sample: medium/high "
+                 f"seismic-hazard zone ({len(s):,} villages)")
 ax.set_xlim(*XLIM); ax.set_ylim(*YLIM)
 ax.set_aspect("equal"); ax.axis("off")
-leg = ax.legend(loc="lower left", frameon=False, markerscale=22, fontsize=7,
-                handletextpad=0.4)
+leg = ax.legend(loc="upper left", bbox_to_anchor=(0.02, 0.04), ncol=1,
+                frameon=False, markerscale=11, fontsize=8,
+                handletextpad=0.4, labelspacing=0.5)
 fig.tight_layout(pad=0.2)
 fig.savefig(FIG / "fig_map_sample_nb2005.pdf", dpi=300, bbox_inches="tight")
 plt.close(fig)
 log.info("[save] fig_map_sample_nb2005.pdf")
 
 # ── Map 2: treated villages by cohort + epicenters ───────────────────────────
-fig, ax = plt.subplots(figsize=(7.2, 3.9))
-ax.scatter(s.x, s.y, s=0.12, c=GREY_BG, linewidths=0, rasterized=True)
+fig, ax = plt.subplots(figsize=(7.4, 4.1))
+ax.scatter(s.x, s.y, s=0.30, c=GREY_BG, linewidths=0, rasterized=True,
+           label="Village in the analysis sample, never exposed")
 tr = vil[(vil.in_sample == 1) & (vil.g_wave >= 3) & (vil.g_wave <= 8)]
 for g in range(3, 9):
     gg = tr[tr.g_wave == g]
-    ax.scatter(gg.x, gg.y, s=2.2, c=COHORT_COLORS[g], linewidths=0,
-               label=f"G{g} (first treated {COHORT_WAVE[g]}, n={len(gg):,})")
+    ax.scatter(gg.x, gg.y, s=3.2, c=COHORT_COLORS[g], linewidths=0,
+               label=f"First treated {COHORT_WAVE[g]} "
+                     f"({len(gg):,} villages, cohort G{g})")
+ax.scatter([], [], marker="*", s=30, facecolor="white",
+           edgecolor="#222222", linewidths=0.8,
+           label="Epicentre of the main earthquake behind each cohort")
 LABEL_ABOVE = {"Cianjur 2022", "Pidie Jaya 2016", "Aceh Singkil 2011",
                "Padang 2009"}
 for _, e in epis.iterrows():
-    ax.scatter([e.lon], [e.lat], marker="*", s=110, facecolor="none",
-               edgecolor="#222222", linewidths=0.8, zorder=5)
+    ax.scatter([e.lon], [e.lat], marker="*", s=130, facecolor="white",
+               edgecolor="#222222", linewidths=0.9, zorder=5)
     above = e["name"] in LABEL_ABOVE
     ax.annotate(e["name"], (e.lon, e.lat), textcoords="offset points",
-                xytext=(0, 7 if above else -11), ha="center",
-                fontsize=6.5, color="#222222")
+                xytext=(0, 8 if above else -12), ha="center",
+                fontsize=7.2, color="#222222")
 ax.set_xlim(*XLIM); ax.set_ylim(*YLIM)
 ax.set_aspect("equal"); ax.axis("off")
-ax.legend(loc="lower left", frameon=False, markerscale=3.5, fontsize=6.3,
-          handletextpad=0.4, labelspacing=0.25)
+ax.legend(loc="upper left", bbox_to_anchor=(0.02, 0.02), ncol=2,
+          frameon=False, markerscale=2.4, fontsize=7.0,
+          handletextpad=0.4, labelspacing=0.45, columnspacing=1.4)
 fig.tight_layout(pad=0.2)
 fig.savefig(FIG / "fig_map_treated_nb2005.pdf", dpi=300, bbox_inches="tight")
 plt.close(fig)
@@ -153,8 +161,8 @@ for g in range(3, 9):
     h = counts[g] / maxn * 0.62
     x = COHORT_WAVE[g] + 5/12
     ax.bar(x, h, width=0.65, bottom=0, color=COHORT_COLORS[g], zorder=3)
-    ax.text(x, h + 0.03, f"G{g}\n{counts[g]:,}", ha="center", va="bottom",
-            fontsize=6.3, color="#333333")
+    ax.text(x, h + 0.03, f"{counts[g]:,} villages\n(cohort G{g})",
+            ha="center", va="bottom", fontsize=6.2, color="#333333")
     if len(e):
         ee = e.iloc[0]
         ylab = -0.22 if g % 2 == 1 else -0.40
