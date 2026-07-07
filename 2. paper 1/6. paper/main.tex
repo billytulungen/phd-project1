@@ -1962,18 +1962,18 @@ offspring villages as new units, both of which would correlate
 mechanically with population growth and state expansion.
 
 \paragraph{Procedure.}
+\sloppy
 We harmonize all waves to constant 2003 parent boundaries
 (\texttt{id\_parent\_2003}) with a chain-linkage crosswalk built from BPS
 Master File Desa (MFD) records: each wave's village code is linked to its
 immediate predecessor code, and the chain is followed back to the 2003
 parent. No fuzzy string matching enters this chain; it is code-based
 throughout. The method labels in the crosswalk are: \texttt{self\_2003}
-(the 2003 baseline itself, 68,816 codes), \texttt{chain\_bps} (single-step
-MFD chain, 483,935 wave-codes), \texttt{chain\_bps\_2013\_2018} (the 2018
-wave requires a two-step chain through the 2013 MFD vintage, 65,316
-codes), \texttt{direct\_stable} (code unchanged across all waves, 3,735),
-and \texttt{chain\_bps\_fallback} (122 codes resolved from auxiliary MFD
-tables). Outcomes are aggregated to the parent by the maximum (binary
+(the 2003 baseline itself, 68,816 codes); \texttt{chain\_bps} (single-step
+MFD chain, 483,935 wave-codes); a two-step chain through the 2013 MFD
+vintage for the 2018 wave (65,316 codes); \texttt{direct\_stable} (code
+unchanged across all waves, 3,735); and a fallback resolved from
+auxiliary MFD tables (122 codes). Outcomes are aggregated to the parent by the maximum (binary
 outcomes) or sum (counts), so a parent reports conflict if any constituent
 village does; placebo and demographic variables use means
 (Appendix~\ref{app:placebo_admin}).
@@ -2018,12 +2018,13 @@ fallback method leaves the estimate unchanged to four decimals
 ($-0.0203$). The harmonization machinery is not what produces the
 finding.
 
-\section{ACLED Mob-Violence Events in Treated Village-Waves: Full Coding}
+\section{ACLED Mob-Violence Events: Full Coding}
 \label{app:acled_events}
 
+\sloppy
 Table~\ref{tab:acled_events} lists all 24 ACLED mob-violence events
 (precision-1 geolocation) occurring in treated village-waves, extracted by
-the scripted pipeline (\texttt{gis/08\_acled\_event\_notes.py}) and coded
+the scripted pipeline \texttt{gis/08\_acled\_event\_notes.py} and coded
 into four categories from the ACLED event descriptions: \textbf{V} =
 vigilante, moral-policing, or crime-accusation action against individual
 targets; \textbf{E} = election-related crowd violence; \textbf{IG} =
@@ -2035,7 +2036,7 @@ notes for every event ship with the replication package.
   \caption{ACLED Mob-Violence Events in Treated Village-Waves, Coded}
   \label{tab:acled_events}
   \scriptsize
-  \begin{tabular}{clllp{0.42\textwidth}}
+  \begin{tabular}{@{}clllp{0.36\textwidth}@{}}
   \toprule
   \# & Date & Province (district) & Cat. & Event summary (from ACLED notes) \\
   \midrule
@@ -2087,12 +2088,12 @@ notes for every event ship with the replication package.
     Sex\\\textit{Baseline: nb2005, window-aligned first exposure; waves
     2005--2024 excluding 2011}}
   \label{tab:placebo_admin}
-  \small
-  \begin{tabular}{lcccc}
+  \footnotesize
+  \begin{tabular}{@{}lccc@{}}
   \toprule
-   & \multicolumn{2}{c}{Placebo outcomes} & Conflict, same sample \\
+   & \multicolumn{2}{c}{Placebo outcomes} & Same-sample outcome \\
   \cmidrule(lr){2-3}\cmidrule(lr){4-4}
-   & Head age (years) & Female head & Any communal conflict \\
+   & Head age (years) & Female head & Communal conflict \\
   \midrule
   CS(2021) ATT & $-0.216$ & $-0.0001$ & \\
    & $(0.177)$ & $(0.0037)$ & \\

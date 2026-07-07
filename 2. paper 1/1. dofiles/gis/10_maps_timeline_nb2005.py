@@ -121,12 +121,14 @@ for g in range(3, 9):
     gg = tr[tr.g_wave == g]
     ax.scatter(gg.x, gg.y, s=2.2, c=COHORT_COLORS[g], linewidths=0,
                label=f"G{g} (first treated {COHORT_WAVE[g]}, n={len(gg):,})")
+LABEL_ABOVE = {"Cianjur 2022", "Pidie Jaya 2016", "Aceh Singkil 2011",
+               "Padang 2009"}
 for _, e in epis.iterrows():
     ax.scatter([e.lon], [e.lat], marker="*", s=110, facecolor="none",
                edgecolor="#222222", linewidths=0.8, zorder=5)
-    dy = 0.55 if e.lat < 0 else 0.65
+    above = e["name"] in LABEL_ABOVE
     ax.annotate(e["name"], (e.lon, e.lat), textcoords="offset points",
-                xytext=(0, 7 if e.lat >= 0 else -11), ha="center",
+                xytext=(0, 7 if above else -11), ha="center",
                 fontsize=6.5, color="#222222")
 ax.set_xlim(*XLIM); ax.set_ylim(*YLIM)
 ax.set_aspect("equal"); ax.axis("off")
