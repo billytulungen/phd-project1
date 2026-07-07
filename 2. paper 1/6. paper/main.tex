@@ -1256,60 +1256,21 @@ the largest effect, $-0.0311^{***}$, consistent with the dose-response predictio
 are negative and significant at all three thresholds, so the result is not
 an artifact of the MMI~VI cutoff.
 
-\subsection{Alternative Clustering}
+\subsection{Alternative Clustering and Outcome Comparability (Summary)}
 
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Kabupaten-Level Clustering, nb2005 Baseline}
-  \label{tab:robust_cluster_nb2005}
-  \small
-  \input{tables/tab_robust_cluster_nb2005.tex}
-\end{table}
-
-Table~\ref{tab:robust_cluster_nb2005} re-clusters standard errors at the
-kabupaten (district, 311 clusters) and province (26 clusters) level, for
-both conflict\_any and conflict\_warga. The point estimate is identical across
-columns by construction; only the level of inference changes. Village- and
-kabupaten-level clustering leave both outcomes significant at the 1 percent
-level. Province-level clustering is a deliberately conservative check with
-only 26 clusters and a correspondingly large loss of precision: conflict\_any
-remains significant at 10 percent and conflict\_warga at 5 percent. This
-pattern, in which standard errors rise monotonically from village to
-kabupaten to province, is exactly what within-region spatial correlation in
-earthquake exposure and conflict predicts, and it does not overturn the
-headline result at any clustering level.
-
-\subsection{Outcome Variable Comparability}
-
-The PODES 2003 questionnaire (field year 2002) records a broader \textit{konflik}
-category, while PODES 2005 onward uses the specific \textit{perkelahian massal}
-framing consistent with subsequent waves. Table~\ref{tab:robust_alt_outcome_nb2005}
-addresses this comparability concern on the absorbing windowed-first-exposure
-design. Column (1) reproduces the headline \textit{conflict\_any} result
-($-0.0266^{***}$). Column (2) replaces the composite outcome with
-\textit{conflict\_warga}, the civilian-vs-civilian conflict indicator, which
-is constructed from a single consistent questionnaire item in every wave; the
-coefficient is smaller in magnitude but remains negative and significant at
-the 1 percent level ($-0.0145^{***}$), indicating the effect is not an
-artifact of the composite definition and is not driven solely by the
-inter-village or inter-ethnic subtypes that become available only from 2008
-onward.
-
-Importantly, the nb2005 baseline sample excludes the PODES 2003 wave (field
-year 2002) entirely, so the broader \textit{konflik} framing used only in
-that earliest wave never enters the estimation sample. Within the analysis
-window (2005--2024), the outcome definition is consistent: waves 2005 use
-the \textit{perkelahian massal} item directly, and waves 2008--2024 use the
-count-based composite of warga/desa/suku subtypes. The 2003 measurement
-difference is therefore not a threat to the reported estimates.
-
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Outcome Variable Comparability, nb2005 Baseline}
-  \label{tab:robust_alt_outcome_nb2005}
-  \small
-  \input{tables/tab_robust_alt_outcome_nb2005.tex}
-\end{table}
+Two further checks are detailed in the appendix to keep the main text
+focused. First, re-clustering standard errors at the kabupaten (311
+clusters) and province (26 clusters) levels leaves both outcomes
+significant at 1 percent under kabupaten clustering; the deliberately
+conservative province level retains conflict\_any at 10 percent and
+conflict\_warga at 5 percent
+(Appendix~\ref{app:cluster_comparability},
+Table~\ref{tab:robust_cluster_nb2005}). Second, replacing the composite
+outcome with the definition-consistent \emph{warga} indicator, which is
+built from a single questionnaire item in every wave, gives
+$-0.0145^{***}$, so the effect is not an artifact of the composite
+definition or of the subtypes added from 2008 onward
+(Table~\ref{tab:robust_alt_outcome_nb2005}).
 
 \subsection{SUTVA: Spatial Spillovers}
 \label{subsec:sutva}
@@ -1936,6 +1897,58 @@ rather than a policy conclusion in its own right.
     discussion.
     $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
+\end{table}
+
+\section{Alternative Clustering and Outcome Comparability}
+\label{app:cluster_comparability}
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Kabupaten-Level Clustering, nb2005 Baseline}
+  \label{tab:robust_cluster_nb2005}
+  \small
+  \input{tables/tab_robust_cluster_nb2005.tex}
+\end{table}
+
+Table~\ref{tab:robust_cluster_nb2005} re-clusters standard errors at the
+kabupaten (district, 311 clusters) and province (26 clusters) level, for
+both conflict\_any and conflict\_warga. The point estimate is identical across
+columns by construction; only the level of inference changes. Village- and
+kabupaten-level clustering leave both outcomes significant at the 1 percent
+level. Province-level clustering is a deliberately conservative check with
+only 26 clusters and a correspondingly large loss of precision: conflict\_any
+remains significant at 10 percent and conflict\_warga at 5 percent. This
+pattern, in which standard errors rise monotonically from village to
+kabupaten to province, is exactly what within-region spatial correlation in
+earthquake exposure and conflict predicts, and it does not overturn the
+headline result at any clustering level.
+
+The PODES 2003 questionnaire (field year 2002) records a broader \textit{konflik}
+category, while PODES 2005 onward uses the specific \textit{perkelahian massal}
+framing consistent with subsequent waves. Table~\ref{tab:robust_alt_outcome_nb2005}
+addresses this comparability concern on the absorbing windowed-first-exposure
+design. Column (1) reproduces the headline \textit{conflict\_any} result
+($-0.0266^{***}$). Column (2) replaces the composite outcome with
+\textit{conflict\_warga}, the civilian-vs-civilian conflict indicator, which
+is constructed from a single consistent questionnaire item in every wave; the
+coefficient is smaller in magnitude but remains negative and significant at
+the 1 percent level ($-0.0145^{***}$), indicating the effect is not an
+artifact of the composite definition and is not driven solely by the
+inter-village or inter-ethnic subtypes that become available only from 2008
+onward. The nb2005 baseline sample excludes the PODES 2003 wave (field
+year 2002) entirely, so the broader \textit{konflik} framing used only in
+that earliest wave never enters the estimation sample. Within the analysis
+window (2005--2024), the outcome definition is consistent: waves 2005 use
+the \textit{perkelahian massal} item directly, and waves 2008--2024 use the
+count-based composite of warga/desa/suku subtypes. The 2003 measurement
+difference is therefore not a threat to the reported estimates.
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Outcome Variable Comparability, nb2005 Baseline}
+  \label{tab:robust_alt_outcome_nb2005}
+  \small
+  \input{tables/tab_robust_alt_outcome_nb2005.tex}
 \end{table}
 
 \section{Village Boundary Harmonization}

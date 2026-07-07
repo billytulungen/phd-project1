@@ -15,7 +15,7 @@ Fast lookup for Paper 1-specific facts. For full conventions, see project-level 
 
 ## Paper Identity
 
-- **Title:** "Crack Beneath and Between: Earthquakes and Communal Conflict in Indonesia's Seismic Zone"
+- **Title:** "Motive Without Mobilization: Earthquakes, Economic Stress, and Communal Conflict in Indonesia" (retitled 2026-07-07; formerly "Crack Beneath and Between")
 - **Design:** TWFE LPM + CS(2021) staggered DiD
 - **Unit:** Village (desa) × PODES wave
 - **Estimand:** ITT effect of strong ground shaking (MMI ≥ VI) on conflict probability
