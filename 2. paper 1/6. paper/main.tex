@@ -1,9 +1,9 @@
 %===============================================================================
 % main.tex
-% Crack Beneath and Between: Earthquakes and Communal Conflict
-%                            in Indonesia's Seismic Zone
+% Motive Without Mobilization: Earthquakes, Economic Stress,
+%                              and Communal Conflict in Indonesia
 % Billy Tulungen — Dissertation Paper 1
-% Draft: June 2026
+% Draft: July 2026
 %===============================================================================
 \documentclass[12pt,a4paper]{article}
 
@@ -61,8 +61,8 @@
 \begin{titlepage}
   \centering
   \vspace*{2cm}
-  {\Large\bfseries Crack Beneath and Between: Earthquakes and Communal\\[0.4em]
-  Conflict in Indonesia's Seismic Zone\par}
+  {\Large\bfseries Motive Without Mobilization: Earthquakes, Economic\\[0.4em]
+  Stress, and Communal Conflict in Indonesia\par}
 
   \vspace{1.5cm}
   {\large Billy Tulungen\par}
@@ -76,26 +76,30 @@
   \begin{abstract}
     \setstretch{1.3}
     \noindent
-    Do strong earthquakes reduce communal conflict? Using a seven-wave village
+    Collective violence requires more than a motive: groups must also be
+    able to meet, mobilize, and escape monitoring. We use earthquakes as a
+    shock that raises economic motives for disorder while destroying the
+    capacity to organize it. Using a seven-wave village
     panel from Indonesia's Village Potential Survey (PODES, 2005--2024)
     matched to USGS ShakeMap shaking intensities, we estimate the effect of
     strong seismic exposure (Modified Mercalli Intensity $\geq$ VI) on
     reported communal conflict in villages within Indonesia's official
-    seismic-hazard zones. Conditional on village and wave fixed effects, the
-    hazard-zone restriction, and pre-treatment trends, the timing of strong
-    shaking is plausibly unrelated to village-level conflict shocks. Using
+    seismic-hazard zones. Using
     the Callaway--Sant'Anna (2021) estimator, we find that a village's first
     strong earthquake reduces its reported communal conflict probability by
-    2.9 percentage points, a large reduction relative to the 2.6 percent
-    baseline, persisting over a decade. Comparing outcomes within the same
-    survey sharpens the interpretation: after the same shock, village theft
-    \emph{rises} by 6.1 percentage points while assault is flat. Economic
-    stress is therefore real but does not convert into violence; the pattern
-    suggests the shock disrupts inputs more central to collective violence
-    than to individual property crime, rather than resolving grievances. The
+    2.9 percentage points, roughly 60 percent of the 4.8 percent
+    pre-treatment rate among ever-treated villages, persisting over a
+    decade. Comparing outcomes within the same
+    survey identifies which input the shock removes: after the same shock,
+    village theft \emph{rises} by 6.1 percentage points while assault is
+    flat. Economic stress is therefore real and behaviorally active, but it
+    surfaces as individual predation, not violence: the shock suppresses
+    the contact, mobilization, and monitoring-evasion inputs that collective
+    violence requires and individual theft does not, rather than resolving
+    grievances. The
     result survives pre-trend tests, HonestDiD sensitivity, leave-one-cohort-out
-    and leave-one-event-out checks, randomization inference, and
-    alternative estimators.
+    and leave-one-event-out checks, randomization inference, placebo
+    outcomes from the same survey form, and alternative estimators.
   \end{abstract}
 
   \vspace{1cm}
@@ -138,8 +142,12 @@ The main finding is that strong seismic exposure, defined as shaking of
 Modified Mercalli Intensity (MMI) VI or above, the level at which ordinary
 masonry buildings begin to crack, reduces the probability of reported
 communal conflict by 2.9 percentage points in villages within Indonesia's
-medium/high seismic-hazard zones. Against a baseline conflict rate of
-2.6 percent, this is a large reduction relative to a rare outcome, and it
+medium/high seismic-hazard zones. The relevant benchmark is the treated
+villages' own baseline: ever-treated villages reported communal conflict
+at a 4.8 percent rate before exposure (roughly twice the 2.6 percent
+pooled sample mean, since earthquakes strike the denser, more
+conflict-prone parts of the hazard zone), so the estimate is a reduction
+of roughly 60 percent relative to the treated counterfactual, and it
 persists for over a decade after
 the shock rather than fading with the emergency period. We provide
 credible causal evidence for this claim under staggered
@@ -165,11 +173,15 @@ This finding is inconsistent with the leading prediction from the
 income-destruction channel of the conflict-opportunity-cost literature
 \citep{becker1968, dube_vargas2013}: if earthquakes reduce income and employment,
 they should lower the opportunity cost of violence and raise conflict. The
-negative sign points in the opposite direction. It is consistent with a contact
-disruption mechanism (physical damage reduces inter-group interaction
-opportunities) and with a post-disaster coordination mechanism, whereby
-emergency response mobilizes community monitoring and state presence that raise
-the cost of organizing violence. The sign of the net effect already
+negative sign points in the opposite direction. Our reading is that
+collective violence has a production function: it requires a motive, but
+it also requires contact between groups, the capacity to mobilize, and
+freedom from monitoring, and a shock can raise the first input while
+destroying the others (Section~\ref{sec:theory} formalizes this).
+Earthquakes do not make villages peaceful; they increase scarcity-driven
+disorder, as the theft evidence below shows, while suppressing the
+contact, coordination, and monitoring-evasion inputs that organized group
+violence requires. The sign of the net effect already
 establishes that income destruction is not the dominant force at work. It
 is important to highlight, though, that this paper does not attempt to
 decompose the total effect into channel-specific shares; rather,
@@ -191,13 +203,19 @@ The physical determinants of earthquake location and intensity, namely fault geo
 magnitude, depth, and local geology, are plausibly uncorrelated with social
 and political conditions at the village level.
 
-This paper therefore contributes to the disaster--conflict literature in
-two senses. First and foremost, we provide the first village-level causal
+This paper therefore contributes to the economics of conflict in
+two senses. First and foremost, we use the earthquake setting to say
+something general about the production of collective violence: negative
+shocks can raise the economic motive for disorder while destroying the
+mobilization capacity that converts motive into organized group violence,
+and the composition of disorder (which acts rise, which fall) identifies
+which inputs the shock removes. To our knowledge we also provide the
+first village-level causal
 estimate of the earthquake--conflict relationship in Indonesia, a country
 with both the world's highest tectonic activity among large economies and a
-documented history of localized communal violence \citep{barron_et_al2009},
-and we move beyond documenting a reduced-form sign to directly
-discriminating between candidate channels. What was unknown before this
+documented history of localized communal violence \citep{barron_et_al2009};
+the empirical novelty, however, serves the substantive point rather than
+constituting it. What was unknown before this
 paper is precisely what the cross-national literature could not settle:
 country-level studies disagree even on the sign of the disaster--conflict
 relationship (\citealt{brancati2007} and \citealt{nel_righarts2008} find
@@ -248,6 +266,36 @@ paper.
 
 Strong earthquakes can plausibly raise or lower conflict, depending on
 which mechanism dominates. The framework here centers on two competing channels.
+
+\paragraph{A production function for collective violence.}
+It is useful to state the paper's organizing logic in one line. Let
+$G_{vt}$ denote grievance or economic stress in village $v$ at time $t$,
+$C_{vt}$ the opportunity for inter-group contact, $M_{vt}$ the capacity to
+mobilize and coordinate a group, and $S_{vt}$ the intensity of monitoring
+by the state and community. Communal violence occurs when all inputs are
+jointly sufficient:
+\begin{equation}
+  \text{Conflict}_{vt}
+    = \mathbf{1}\bigl\{\, G_{vt} \times C_{vt} \times M_{vt}
+      \times (1 - S_{vt}) > \tau \,\bigr\},
+  \label{eq:production}
+\end{equation}
+for some threshold $\tau$. The multiplicative form encodes the key
+economics: collective violence is produced from complementary inputs, so
+removing any one input suppresses the outcome regardless of the level of
+the others \citep{blattman_miguel2010, esteban_et_al2012}. An earthquake
+plausibly raises $G$ (asset destruction, income loss), but lowers $C$
+(venues and roads are damaged), lowers $M$ (assembly and coordination are
+disrupted, survivors' time is absorbed by recovery), and raises $S$
+(security forces, responders, and aid organizations arrive). The net
+effect on communal conflict is therefore ambiguous ex ante, and negative
+whenever the capacity inputs bind before the motive input. Individual
+property crime, by contrast, requires $G$ alone: theft needs no contact
+between groups, no mobilization, and little coordination. The same shock
+should therefore move theft and communal violence in opposite directions
+if, and only if, it operates through the capacity inputs rather than by
+resolving grievances. This contrast is the identification idea behind the
+mechanism analysis in Section~\ref{sec:mechanism}.
 
 \paragraph{Income-destruction channel.}
 The canonical opportunity-cost model \citep{becker1968} predicts that any shock
@@ -365,7 +413,13 @@ achieves a 94.1 percent match rate (61,228 villages $\times$ 8 waves =
 
 \paragraph{Primary analysis sample.}
 The primary analysis sample (nb2005 baseline) uses native 2005 village
-boundaries as the unit of analysis, covering the 2005--2024 panel (seven waves).
+boundaries as the unit of analysis, covering the 2005--2024 panel (seven
+waves). Villages created by post-2005 pemekaran are mapped back to their
+native 2005 parent polygon through the chain crosswalk, so the unit of
+observation is a constant-boundary 2005 village throughout the panel and
+administrative splits cannot mechanically enter or exit the sample.
+Appendix~\ref{app:boundary} documents the harmonization procedure, match
+rates by wave, and two crosswalk-robustness re-estimations.
 Lagged control variables require an additional PODES wave for lag construction.
 Because PODES 2002 is not merged in the nb2005 dataset, the lagged population
 variable (\texttt{L\_pop}) is missing for wave 2005 observations. After dropping
@@ -424,12 +478,15 @@ ACLED is used only as an external comparison, not as a primary outcome or a vali
 \subsection{Descriptive Statistics}
 
 Table~\ref{tab:descriptive} presents summary statistics for the primary
-analysis sample. The baseline conflict probability is 2.6 percent; roughly
+analysis sample. The pooled conflict probability is 2.6 percent; roughly
 0.5 percent of village-waves experience MMI $\geq$ VI in the prior wave.
 The low baseline matters for reading magnitudes later: communal conflict
 is a rare event, so a treatment effect of a few percentage points is large
-in relative terms, and Section~\ref{sec:results} interprets all estimates
-against this 2.6 percent benchmark.
+in relative terms. The pooled mean, however, understates the relevant
+benchmark: ever-treated villages reported conflict at 4.8 percent across
+their pre-treatment waves, roughly twice the pooled rate, and
+Section~\ref{sec:results} interprets all estimates against this
+treated-cohort baseline rather than the pooled mean.
 
 \begin{table}[H]
 \centering
@@ -704,30 +761,31 @@ definition-consistent) with clean pre-treatment leads.
 \paragraph{Economic magnitude.}
 A village experiencing its first strong earthquake sees its communal
 conflict probability fall by 2.9 percentage points (95\% CI:
-$[-4.6,\, -1.2]$) from a baseline of 2.6 percent. This is a large
-reduction relative to the low baseline incidence of communal conflict. We
-interpret it with the caution a rare binary outcome requires: scaling
-the ATT by the baseline mean gives a ratio above 100 percent, but the
-sensible reading is that the point estimate implies a large reduction in
-relative risk for the average treated village, not that any village's
-probability is driven to zero, and the confidence interval matters as much
-as the point estimate here. At the conservative end of the interval
-($-1.2$ points), the reduction is roughly 46 percent of baseline, which is
-still a substantial effect under the most cautious reading.
+$[-4.6,\, -1.2]$). The appropriate benchmark is not the pooled sample
+mean of 2.6 percent but the treated villages' own counterfactual:
+ever-treated villages reported conflict at 4.8 percent across their
+pre-treatment waves (4.4 percent in the last pre-treatment wave), roughly
+twice the pooled rate, because earthquakes strike the denser and more
+conflict-prone parts of the hazard zone. Their observed post-treatment
+rate is 2.0 percent, so the implied counterfactual rate is 4.8 percent
+and the ATT amounts to a reduction of roughly 60 percent relative to
+what treated villages would otherwise have experienced. At the
+conservative end of the confidence interval ($-1.2$ points), the
+reduction is roughly 25 percent of the treated counterfactual, still a
+substantial effect under the most cautious reading. (Pre-treatment cells:
+$N = 9{,}595$; the counterfactual is the observed treated post-exposure
+mean minus the ATT.)
 
 To make the scale concrete: if the annual hazard were constant and years
-independent, a village facing the untreated baseline hazard would have
-roughly a 1-in-4 chance of experiencing at least one communal-conflict
-incident over a ten-year window ($1-(1-0.026)^{10}\approx 23$ percent),
-while the same calculation at the point-estimate treated hazard hits the
-boundary of the probability model: the linear point estimate is as large
-as the baseline itself, so the implied treated hazard is effectively
-zero, and the honest statement is a bounded one, that the ten-year risk
-falls from roughly one-in-four toward a level too small to distinguish
-from zero at this baseline rate. This back-of-envelope calculation is not itself a
-regression estimate and assumes independence across years, but it conveys
-the practical scale of the effect more vividly than the percentage-point
-coefficient alone.
+independent, a village facing the treated counterfactual hazard of 4.8
+percent would have roughly a 2-in-5 chance of experiencing at least one
+communal-conflict incident over a ten-year window
+($1-(1-0.048)^{10}\approx 39$ percent), while a village at the observed
+post-treatment hazard of 2.0 percent faces roughly half that risk
+($1-(1-0.020)^{10}\approx 18$ percent). This back-of-envelope calculation
+is not itself a regression estimate and assumes independence across
+years, but it conveys the practical scale of the effect more vividly than
+the percentage-point coefficient alone.
 
 The identifying variation comes from cohorts G3--G8 (first treated
 2008--2024); under the control specification, group-level ATTs are
@@ -747,7 +805,21 @@ five of six cohort ATTs are negative (G7 $-5.1^{***}$; G3 $-1.5^{*}$) and the
 cohort-share-weighted average is $-2.1^{***}$ percentage points; the exception
 is G6 (first exposed 2018; 736 villages), whose cohort ATT is positive
 ($+0.95^{***}$ pp) and whose cells are not estimable under the control
-specification. We disclose this outlier explicitly: the negative aggregate
+specification. We disclose this outlier explicitly, and two features of
+the cohort explain it substantively rather than leaving it as noise.
+First, G6 has essentially no room to decline: its conflict rate in the
+last pre-treatment wave was 0.16 percent (one village in 634), against
+3--9 percent for every other cohort, so a floor effect alone rules out a
+negative cohort ATT of the aggregate magnitude. Second, G6 is the
+2018 Lombok--Sulawesi cohort, and the external event data locate a real,
+localized exception in exactly this cohort: the genuine inter-group
+clashes in the ACLED record are concentrated in post-2018-earthquake
+Lombok (Section~\ref{sec:external}), where mass displacement into
+temporary settlements plausibly raised rather than lowered inter-group
+contact. The positive G6 estimate is therefore consistent with the
+production-function reading, in which the sign depends on whether the
+shock reduces or intensifies contact and mobilization opportunities, and
+is not an unexplained anomaly. The negative aggregate
 effect is not driven by any single cohort, but it is not universal
 cohort-by-cohort either. A natural concern is that the result leans on the
 Padang 2009 cohort, the largest identified cohort. It does not: excluding
@@ -772,9 +844,18 @@ two-window lag effect is $-0.0425^{***}$ (SE $=0.0053$), and the three-window
 lag is zero: the effect builds after onset and fades, matching the CS(2021)
 dynamic path. The contemporaneous window is null ($-0.0009$, SE $=0.0065$),
 consistent with mass fighting responding with a delay rather than instantly.
-The linear continuous-MMI term is close to zero, indicating that effects are
-threshold-driven: shaking below MMI~VI, which causes little structural damage,
-does not move conflict (the MMI$\geq$V dummy is likewise null).
+The linear continuous-MMI term is close to zero, indicating that the
+response is nonlinear in shaking intensity rather than proportional to it.
+The nonlinearity should not be read as a knife-edge at MMI~VI: under the
+absorbing design, weaker shaking produces smaller but nonzero reductions
+and stronger shaking larger ones (Section~\ref{sec:robustness} reports the
+full V--VI--VII gradient and a felt-but-non-damaging MMI 3--5 band).
+Felt shaking appears to activate monitoring and mobilization responses
+even below the structural-damage threshold, while stronger shaking adds
+physical contact disruption on top. Within the single 12-month episodic
+window of this table, the MMI$\geq$V dummy alone is statistically
+indistinguishable from zero; the gradient emerges in the absorbing
+design, which pools the persistent post-exposure state.
 
 \begin{sidewaystable}[p]
   \centering
@@ -964,6 +1045,27 @@ pattern (Section~\ref{sec:results}, Figure~\ref{fig:eventstudy_nb2005});
 both outcomes, quantifying exactly how much residual violation the result
 can absorb.
 
+A skeptical reader might read the individually significant composite
+leads as mean reversion: if treated villages happened to be in a
+transitory conflict dip just before exposure (Tm1 $= -0.025$), the
+post-treatment decline could partly reflect reversion of that dip rather
+than a treatment effect. Three facts argue against this reading. First,
+the sign pattern is wrong for mean reversion: reversion of a
+\emph{negative} pre-treatment dip would push post-treatment outcomes
+\emph{up} toward the mean, biasing against the negative effect we find,
+not manufacturing it. Second, the dip is not present where the design is
+most demanding: when we drop all never-treated villages and identify
+purely off treatment timing, the $t{-}1$ lead is essentially zero, there
+is no pre-treatment spike or dip, and the ATT remains negative and larger
+($-0.038$, $p = 0.007$). Third, the Sun--Abraham leads and all
+definition-consistent \emph{warga} leads are individually clean, so the
+composite-outcome wiggle is specific to one estimator--outcome pairing
+and does not reproduce across the estimators that share the same
+identifying variation. We conclude that the opposite-signed lead pair is
+residual noise from the 2008 definition change rather than reversion
+dynamics, and the HonestDiD bounds quantify how much of it the estimate
+could absorb in any case.
+
 The b2003 eight-wave baseline fails parallel trends in the corrected
 CS(2021) specification:
 Pre\_avg $= +0.013^{***}$ ($p < 0.001$). A cohort-restricted TWFE
@@ -1022,15 +1124,22 @@ placebo distribution is centered at zero (mean $-0.00004$, SD $0.0025$,
 95 percent band $[-0.005, +0.005]$), while the actual estimate of
 $-0.0203$ is more extreme than all 2,000 placebo draws (randomization
 $p < 0.0005$, roughly eight placebo standard deviations from zero). This
-distribution-free check does not rely on any clustering choice and directly
-addresses the few-cluster concern raised by province-level inference.
+exercise is not a substitute for clustered inference, since the
+permutation ignores the spatial structure of real earthquakes, but it
+provides a complementary, design-based benchmark: no assignment of these
+cohort labels to villages at random comes close to producing the observed
+estimate.
 
 Second, we run a wild cluster bootstrap for the deliberately conservative
 province-level clustering (26 clusters), using Webb weights and 9,999
 replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.081$
 for the composite outcome and $0.011$ for the definition-consistent
 \emph{warga} outcome, matching the analytic province-clustered inference
-in Table~\ref{tab:robust_cluster_nb2005}.
+in Table~\ref{tab:robust_cluster_nb2005}. Province-level inference is
+thus more conservative for the composite outcome, which clears only the
+10 percent threshold at this clustering level, while the
+definition-consistent \emph{warga} outcome remains significant at 5
+percent; we report both rather than choosing the more favorable one.
 
 Third, a low-intensity exposure check. We construct pseudo first-exposure
 cohorts from events with mean MMI in the felt-but-non-damaging $[3,5)$
@@ -1225,6 +1334,53 @@ exactly as spatial correlation predicts, and the effect remains significant
 under the distance-based correction appropriate for a localized physical
 shock.
 
+\subsection{Rare-Outcome Functional Form: Conditional Logit}
+\label{subsec:clogit}
+
+Communal conflict is a rare binary outcome (2.6 percent pooled), so a
+linear probability model could in principle misbehave near the boundary.
+We re-estimate the absorbing design with a conditional (fixed-effects)
+logit, which conditions out the village effects without the incidental
+parameters problem and uses only villages whose outcome varies over time.
+The effect is, if anything, stronger in the odds metric: first exposure
+roughly halves the odds of reported communal conflict (odds ratio $0.50$,
+$\hat{\beta} = -0.70$, cluster-robust $z = -6.7$, $N = 39{,}529$
+observations in 5,647 switching villages; with the standard lagged
+controls the odds ratio is $0.43$). The definition-consistent \emph{warga}
+outcome gives an odds ratio of $0.56$ without controls and $0.47$ with
+controls ($z = -4.5$ and $-4.7$). A fixed-effects Poisson model, an
+alternative rare-outcome specification, yields an incidence-rate ratio of
+$0.53$ ($z = -6.4$). The LPM point estimates are therefore not an
+artifact of the linear functional form; the nonlinear models agree on
+both sign and relative magnitude.
+
+\subsection{Covariate Trajectories}
+\label{subsec:covtrends}
+
+Parallel trends in the outcome can hold while treated villages drift on
+observables, so we run the same CS(2021) event-study machinery with each
+main covariate as the outcome (Appendix Table~\ref{tab:covtrends}
+reports all eight). The results are mixed, and we report them rather than
+average over them. Internet access, primary schools, and police posts
+show no differential pre-trends. Population and household counts show
+positive pre-trends (Pre\_avg $\approx +4$ percent, $p < 0.001$): villages
+that would later be struck were growing modestly faster, which is
+consistent with earthquakes striking the denser, growing parts of the
+hazard zone. Health centers show a negative pre-trend and paved-road
+access a small positive one. Three considerations govern the reading.
+First, the primary estimator conditions on exactly these lagged
+covariates through doubly-robust weighting, so level and trend
+differences in observables are absorbed by construction, and the
+no-controls estimates agree with the with-controls estimates throughout
+the paper. Second, the direction of the main imbalance is conservative
+for our finding: faster-growing, densifying villages should trend toward
+\emph{more} inter-group contact and conflict, not less, so a growth
+confound biases against the negative effect we find. Third, the
+post-treatment covariate movements are informative in their own right:
+paved-road access falls by 6.1 percentage points after first exposure
+($p < 0.001$), direct physical evidence of the contact-disruption input
+that the conceptual framework requires.
+
 \subsection{Taking Stock}
 
 What survives, and what should the reader conclude? The negative effect of
@@ -1234,8 +1390,9 @@ leave-one-event-out, randomization inference, wild cluster bootstrap,
 HonestDiD sensitivity up to $\bar{M} \approx 1$, alternative MMI
 thresholds, three clustering levels plus Conley spatial-HAC corrections,
 the definition-consistent outcome, spatial-spillover corrections, Oster
-coefficient stability, province-by-wave fixed effects, and a balanced-panel
-restriction. Four results are genuinely sensitive and we say so plainly. The
+coefficient stability, province-by-wave fixed effects, a balanced-panel
+restriction, conditional-logit and Poisson functional forms, and
+same-form placebo outcomes (Section~\ref{sec:mechanism}). Four results are genuinely sensitive and we say so plainly. The
 preferred CS(2021) estimator's aggregate ATT on the definition-consistent
 \emph{warga} outcome is negative but insignificant ($-0.012$, $p = 0.11$),
 with significance concentrated one wave after onset ($-0.023^{***}$),
@@ -1316,7 +1473,19 @@ inputs that collective violence requires and individual theft does not.
 Crime outcomes are available in five PODES waves (2005, 2008, 2018, 2021,
 2024) and are estimated without lagged controls, so their clean pre-trends are
 unconditional; the theft result is robust to including the standard controls
-($+0.062$, $p<0.001$). This is outcome discrimination, not mediation: the
+($+0.062$, $p<0.001$). The two missing waves (2011 and 2014, when PODES
+dropped the crime module) matter for which cohorts identify the short-run
+theft response, and we disclose the implication: the immediate ($t_0$)
+theft effect is identified by the cohorts first treated in 2008, 2018,
+2021, and 2024, which together contain 2,038 of the 2,928 ever-treated
+villages (70 percent), while the 2011 and 2014 cohorts (the Padang 2009
+cohort among them) enter the theft estimate only at longer horizons, when
+the crime module reappears in 2018. The theft ATT is therefore weighted
+toward the more recent earthquakes, whereas the conflict ATT draws on all
+six cohorts; that the two outcomes nonetheless move in opposite
+directions within every identifying cohort configuration we can inspect
+makes the gradient hard to attribute to cohort composition. This is
+outcome discrimination, not mediation: the
 crime outcomes are alternative responses to the same shock, and their signs
 select among theories rather than decompose the treatment effect.
 
@@ -1349,6 +1518,34 @@ externally-reported record, read at the event level, does not show the broad
 masked rise in communal fighting that the reporting-artifact story requires.
 A reporting story consistent with all four facts would have to be as
 specific as the behavioral one it replaces.
+
+\paragraph{An empirical falsification test.}
+The four arguments above are observational; we also test the artifact
+story directly. If post-earthquake conditions distorted what village
+heads report on the PODES form, the distortion should surface in other
+items filed by the same respondent on the same form. We therefore
+construct two placebo outcomes with no plausible earthquake channel, the
+village head's age and an indicator for a female village head, from the
+raw questionnaires of six waves (2005--2024, excluding 2011, whose
+apparatus-block coding could not be verified), aggregated to
+constant-boundary villages by the mean across constituent villages so
+that administrative splits cannot mechanically move the outcome. Under
+the paper's primary estimator, both placebos are precise nulls with clean
+pre-trends: the CS(2021) ATT on the female-head indicator is $-0.0001$
+(SE $= 0.004$, $p = 0.98$; pre-trend $p = 0.26$) and on village-head age
+is $-0.22$ years (SE $= 0.18$, $p = 0.22$, on a base of 45.4 years;
+pre-trend $p = 0.16$), while communal conflict on the identical six-wave
+subsample falls by $1.9$ percentage points ($t = -6.6$). For
+transparency, the naive TWFE benchmark does move on these placebos
+($-0.63$ years and $-0.8$ percentage points), which is itself
+instructive: both placebos trend strongly over the panel (village-head
+age rises three years and the female share climbs from 3 to 7 percent
+nationally), and trending outcomes under staggered timing are precisely
+where TWFE weighting bias appears and the heterogeneity-robust estimator
+is required. Under the estimator all causal claims in this paper rely on,
+the same reporter, on the same form, shows no treatment-correlated
+movement in items an earthquake has no reason to move.
+Appendix~\ref{app:placebo_admin} tabulates the full results.
 
 \subsection{Channels Consistent with the Evidence}
 
@@ -1559,8 +1756,9 @@ are not definitive, and we do not rely on them for any causal claim.
 A village in Indonesia's medium/high seismic-hazard zones that experiences
 its first strong earthquake (MMI $\geq$ VI) becomes substantially less
 likely to report communal violence: the probability falls by 2.9 percentage
-points against a baseline of 2.6 percent, a large reduction relative to the
-low baseline incidence, and it persists for more than a decade over a panel
+points, roughly 60 percent of the 4.8 percent rate that treated villages
+exhibited before exposure, and the reduction persists for more than a
+decade over a panel
 spanning 2005 to 2024. The estimate passes the parallel trends
 test ($p = 0.64$), and its direction holds across the Sun--Abraham
 estimator ($-2.4^{***}$ pp at onset), the de
@@ -1596,6 +1794,24 @@ pending data access. Spatial spillovers, a natural third concern given that
 earthquakes do not respect village boundaries, are tested directly in
 Section~\ref{subsec:sutva} and found not to threaten the estimate; a
 volcanic-hazard placebo remains a complementary check for future work.
+
+How far do the results travel? The estimates are identified from rural
+and peri-urban villages in Indonesia's medium/high seismic-hazard zones,
+a setting with dense village-level social organization, a history of
+localized communal violence, and a state that mobilizes visibly after
+disasters. The production-function logic itself is portable: any large
+physical shock that destroys venues, absorbs residents' time, and draws
+in external monitors should suppress coordination-intensive violence
+while leaving individual predation to respond to scarcity. What should
+not be extrapolated is the net sign. In settings where disasters displace
+populations into camps that concentrate rival groups, as the Lombok
+cohort within our own sample illustrates, or where the state's
+post-disaster presence is weak or itself predatory, the contact and
+monitoring inputs can move the other way, and the same framework predicts
+more violence rather than less. The Indonesian estimate is best read as
+one well-identified point in that mapping from shock characteristics to
+the inputs of collective violence, not as a general claim that disasters
+pacify.
 
 Two policy implications follow, both deliberately modest given the design's
 limits. First, the crime-comparison evidence (Section~\ref{sec:mechanism})
@@ -1662,6 +1878,87 @@ rather than a policy conclusion in its own right.
     G6 is the only positive cohort ATT; see Section~\ref{sec:results} for
     discussion.
     $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
+\section{Reporting-Artifact Placebo Outcomes}
+\label{app:placebo_admin}
+
+\begin{table}[H]
+  \centering
+  \caption{Placebo Outcomes from the Same PODES Form: Village-Head Age and
+    Sex\\\textit{Baseline: nb2005, window-aligned first exposure; waves
+    2005--2024 excluding 2011}}
+  \label{tab:placebo_admin}
+  \small
+  \begin{tabular}{lcccc}
+  \toprule
+   & \multicolumn{2}{c}{Placebo outcomes} & Conflict, same sample \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-4}
+   & Head age (years) & Female head & Any communal conflict \\
+  \midrule
+  CS(2021) ATT & $-0.216$ & $-0.0001$ & \\
+   & $(0.177)$ & $(0.0037)$ & \\
+  \quad $p$-value & 0.221 & 0.976 & \\
+  \quad Pre\_avg $p$ & 0.162 & 0.256 & \\
+  \quad Pre-trend $\chi^2$ $p$ & 0.199 & 0.140 & \\
+  \addlinespace
+  TWFE & $-0.632^{***}$ & $-0.0083^{***}$ & $-0.0190^{***}$ \\
+   & $(0.148)$ & $(0.0029)$ & $(0.0029)$ \\
+  \midrule
+  Pre-treatment mean (ever-treated) & 45.4 & 0.020 & 0.048 \\
+  Observations (TWFE) & 224,551 & 224,551 & 224,551 \\
+  \bottomrule
+  \multicolumn{4}{p{0.92\textwidth}}{\footnotesize
+    Source: \texttt{08\_placebo\_reporting\_nb2005.do} (builder:
+    \texttt{gis/08\_build\_placebo\_admin.py}). Placebos are village-head
+    age and a female-head indicator from the raw PODES apparatus module
+    (six waves; 2011 excluded, coding unverifiable), aggregated to native
+    2005 parent boundaries by the mean across constituent villages.
+    CS(2021): dripw, notyet, no controls, analytical SEs. TWFE: village and
+    wave fixed effects, village-clustered SEs. Both placebo outcomes trend
+    strongly over the panel (mean head age rises from 43.6 to 48.3; the
+    female share from 0.03 to 0.07), which accounts for the nonzero naive
+    TWFE coefficients under staggered timing; the heterogeneity-robust
+    estimator used for all causal claims finds precise nulls with clean
+    pre-trends. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
+\section{Covariate Trajectories: CS(2021) on Observables}
+\label{app:covtrends}
+
+\begin{table}[H]
+  \centering
+  \caption{Covariate Event-Study Aggregates: Pre- and Post-Treatment
+    Averages\\\textit{Baseline: nb2005, window-aligned first exposure,
+    no controls}}
+  \label{tab:covtrends}
+  \small
+  \begin{tabular}{lcccc}
+  \toprule
+  Covariate (as outcome) & Pre\_avg & $p$ & Post\_avg & $p$ \\
+  \midrule
+  ln population & $+0.041$ & 0.000 & $+0.028$ & 0.232 \\
+  ln households & $+0.037$ & 0.000 & $+0.035$ & 0.128 \\
+  Any household electricity & $-0.004$ & 0.051 & $-0.005$ & 0.211 \\
+  Paved road access & $+0.017$ & 0.006 & $-0.061$ & 0.000 \\
+  Internet available & $-0.002$ & 0.595 & $+0.004$ & 0.616 \\
+  Police post & $-0.006$ & 0.085 & $-0.013$ & 0.038 \\
+  Health centers (count) & $-0.067$ & 0.000 & $+0.017$ & 0.140 \\
+  Primary schools (count) & $-0.002$ & 0.946 & $-0.051$ & 0.224 \\
+  \bottomrule
+  \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
+    Source: \texttt{08\_covariate\_pretrends\_nb2005.do}. Each row is a
+    separate CS(2021) estimation (dripw, notyet, wave-ordinal time) with
+    the covariate as the outcome; Pre\_avg and Post\_avg are the aggregate
+    pre- and post-treatment event-study means with analytical SEs.
+    Interpretation in Section~\ref{subsec:covtrends}: the primary
+    conflict estimator conditions on the lagged covariates via
+    doubly-robust weighting; the population/household growth pre-trend
+    biases against the negative conflict finding; the post-treatment
+    fall in paved-road access is direct evidence of physical contact
+    disruption.}
   \end{tabular}
 \end{table}
 
