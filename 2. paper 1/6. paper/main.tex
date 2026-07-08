@@ -755,6 +755,21 @@ Seismic events at the frequency of PODES surveys (every 3 years) are
 unforecastable. Villages cannot systematically adjust conflict behavior
 in anticipation of a future earthquake.
 
+\paragraph{Measurement and reporting validity.}
+The outcome is reported by the village head on the PODES form, and the same
+official leads the local disaster response, so one might worry that a decline
+in \emph{reported} communal conflict reflects reduced reporting capacity rather
+than reduced conflict. We treat this as a threat to identification, not merely
+to interpretation. The central defense is behavioral: theft, robbery, and
+assault are recorded by the same respondent on the same form, and a general
+collapse of post-disaster reporting would depress all four items together.
+Instead theft \emph{rises} sharply after the shock while assault is flat and
+communal conflict falls, a composition no uniform reporting shock can produce.
+Section~\ref{sec:mechanism} develops this argument in full, adds three further
+observational checks, and reports a direct falsification test using placebo
+items from the same form (village-head age and sex) that an earthquake has no
+reason to move; both are precise nulls under the primary estimator.
+
 \paragraph{Resolving a pre-period signal.}
 An earlier calendar-year coding of first exposure produced a marginally
 significant one-wave pre-period coefficient. Diagnostic analysis traced this to
@@ -817,7 +832,13 @@ outcome concentrated one wave after onset ($t_{+1} = -0.023^{***}$). The pre-tre
 insignificant for both ($p = 0.64$ and $0.71$). Panel~B reports the
 Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
 immediate effects ($t_0 = -0.024^{***}$ composite; $-0.014^{***}$
-definition-consistent) with clean pre-treatment leads.
+definition-consistent) with clean pre-treatment leads. We treat the composite
+indicator as the headline outcome and the \emph{warga} indicator as a more
+conservative, definition-consistent check. The two agree in sign and dynamic
+shape; the \emph{warga} simple ATT is less precise, significant at the dynamic
+$t_{+1}$ and Sun--Abraham $t_0$ margins but not in the pooled average
+($p = 0.11$), and no claim in the paper depends on the \emph{warga} aggregate
+reaching significance.
 
 \begin{table}[H]
   \centering
@@ -856,6 +877,21 @@ post-treatment hazard of 2.0 percent faces roughly half that risk
 is not itself a regression estimate and assumes independence across
 years, but it conveys the practical scale of the effect more vividly than
 the percentage-point coefficient alone.
+
+Is a reduction of this relative size plausible? Two considerations suggest it
+is. First, the absolute change is modest even though the relative change is
+large: communal conflict is a rare, coordination-intensive event, so a
+2.9-percentage-point fall from a 4.8 percent base is a small movement in levels
+that reads as a large share. A shock that removes any one of several
+complementary inputs (Equation~\ref{eq:production}) produces exactly this
+pattern, a large proportional effect on the coordination-intensive outcome
+alongside a rise in the individual predation that needs none of those inputs.
+Second, the effect is dose-responsive rather than a knife-edge average of
+homogeneous large effects: the more destructive 2018 Lombok--Palu cohort shows
+the largest cohort ATT ($-5.1$ points) while the least-shaken cohorts
+contribute least. Even the conservative confidence-interval reading, a 25
+percent reduction, is economically meaningful without requiring the point
+estimate to be taken at face value.
 
 The identifying variation comes from cohorts G3--G8 (first treated
 2008--2024); under the control specification, group-level ATTs are
@@ -1843,12 +1879,23 @@ mob actions are what the scarcity channel predicts, since theft rises after
 earthquakes and mob justice against suspected thieves is its documented sequela
 \citep{miguel2005}. The remaining eight are genuine inter-group clashes, half
 in the Lombok--Mataram area, a localized exception a village-average decline
-can coexist with. Three caveats also bound the comparison: ACLED's media-based
-coverage intensifies in disaster-affected areas; it captures only the
-media-visible tail (24 events against a PODES base of hundreds); and the two
-sources measure different constructs at base rates an order of magnitude apart.
-ACLED therefore neither replicates nor overturns the PODES result; read at the
-event level, its composition is more consistent with the
+can coexist with. The divergence between the two sources is, moreover, exactly
+what their measurement technologies predict, and in a way that guards against
+the reporting-artifact reading rather than supporting it. The two have
+\emph{opposite} post-disaster reporting biases. ACLED codes media-reported
+events, so its counts rise mechanically where journalists and aid organizations
+concentrate, which after a strong earthquake is precisely the treated villages;
+a positive coverage shock in treated units inflates all ACLED categories there,
+independently of actual violence. PODES, by contrast, is a census in which the
+village head reports any mass brawl regardless of media attention, so the
+reporting concern runs the other way. If the PODES decline were a general
+reporting collapse by busy officials, an independent source with a coverage
+bias pointing the other way should show a large rise in genuine inter-group
+fighting; it does not. Two further caveats bound the comparison: ACLED captures
+only the media-visible tail (24 events against a PODES base of hundreds), and
+the two sources measure different constructs at base rates an order of magnitude
+apart. ACLED therefore neither replicates nor overturns the PODES result; read
+at the event level, its composition is more consistent with the
 scarcity-to-individual-violence channel than with a masked rise in communal
 fighting.
 
