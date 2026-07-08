@@ -1781,6 +1781,98 @@ village characteristics; and all three interaction estimates are only marginally
 significant at best. The heterogeneity results narrow the hypothesis space but
 do not isolate a single channel.
 
+\subsection{Communication Infrastructure and Physical Access}
+\label{subsec:mech_mobilization}
+
+The mechanism evidence so far infers the capacity inputs of
+Equation~\ref{eq:production} from the behavior of the outcomes they produce.
+PODES also measures two of those inputs directly. Mobile-phone signal quality
+proxies the contact and mobilization capacity ($C$ and $M$), namely the
+ability of residents to reach one another and to assemble, while road
+passability proxies the physical access on which both inter-group contact and
+external monitoring ($S$) depend. If earthquakes suppress communal violence by
+degrading these capacity inputs rather than by resolving grievances, the
+inputs themselves should deteriorate after exposure.
+Table~\ref{tab:mech_mobilization} reports the evidence.
+
+\begin{table}[H]
+  \centering
+  \caption{Communication Infrastructure and Physical Access\\\textit{Baseline:
+    nb2005, window-aligned absorbing first exposure, no controls}}
+  \label{tab:mech_mobilization}
+  \footnotesize
+  \begin{tabular}{lccccc}
+  \toprule
+  Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg \\
+   & pre-mean & ATT & & & ($p$) \\
+  \midrule
+  Strong mobile-phone signal      & 0.682 & $-0.0310^{***}$ & (0.0082) & 0.000 & $+0.007$ (0.31) \\
+  Road passable, 4-wheel vehicle  & 0.951 & $-0.0010$       & (0.0039) & 0.803 & $-0.0045$ (0.13) \\
+  Road passable year-round        & 0.934 & $-0.0070$       & (0.0057) & 0.219 & $-0.0008$ (0.87) \\
+  \bottomrule
+  \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
+    Source: \texttt{09\_mech\_mobilization\_nb2005.do} (builder:
+    \texttt{gis/09\_build\_mech\_mobilization.py}). Each row is a separate
+    CS(2021) estimation (dripw, not-yet-treated controls, wave-ordinal time,
+    no lagged controls), on the nb2005 windowed absorbing-exposure sample of
+    $N=274{,}288$ village-waves. Treated pre-mean is the mean among
+    ever-treated villages in their pre-exposure waves. Strong mobile-phone
+    signal is built from PODES items r911, r910, r1007b, r1005b, and r1005c
+    (signal-strength coding reversed in 2011 and 2014, verified from the value
+    distributions); road passability from r901b2, r1002c, and r1001b2;
+    year-round passability is available from 2011 onward only. Items are
+    aggregated to constant-boundary 2005 parent villages by the maximum and
+    coded binary. Pre\_avg is the aggregate pre-treatment event-study mean
+    with its $p$-value in parentheses. $^{*}p<0.1$, $^{**}p<0.05$,
+    $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
+Strong mobile-phone signal falls by 3.1 percentage points after first
+exposure ($p<0.001$), against a treated pre-exposure mean of 68 percent and
+despite clean pre-trends (Pre\_avg $p=0.31$) and a secular nationwide
+expansion in coverage over the sample period. By contrast, the two
+road-passability indicators are precisely estimated and close to zero:
+passability by four-wheel vehicle moves by $-0.1$ percentage points
+($p=0.80$) on a base of 95 percent, and year-round passability by $-0.7$
+percentage points ($p=0.22$) on a base of 93 percent, both with clean
+pre-trends. The evidence points to a disruption in coordination capacity
+rather than complete physical isolation. Strong mobile-phone signal falls
+despite a rising national baseline, while indicators of road passability
+remain near their ceiling. This is consistent with a setting where villages
+remain reachable but the quality of communication and contact infrastructure
+deteriorates.
+
+Because PODES is observed at multi-year intervals, this evidence should be
+interpreted as medium-run deterioration in village communication
+infrastructure, not as direct evidence of short-run outage immediately after
+the earthquake.
+
+The road results are the explicit limit on how far this reading can be
+pushed. With baseline passability near 95 percent, the roads are close to a
+ceiling and cannot fall much regardless of the shock, so we do not claim that
+earthquakes cut villages off or leave them physically isolated. What moves is
+the quality margin rather than the access margin. The complementary evidence
+in Section~\ref{subsec:covtrends} shows that paved-road access declines by 6.1
+percentage points after exposure (Post\_avg $p<0.001$) even as gross
+passability holds. Roads remain usable but degrade in quality, so contact and
+coordination infrastructure deteriorates on the margins that matter while
+physical access is preserved.
+
+One caveat concerns the benchmark estimator. The naive TWFE estimate for
+strong signal is positive ($+0.028$, $t=4.8$), the opposite sign from the
+heterogeneity-robust estimate, a reversal driven by the secular build-out of
+national coverage across the panel. The discrepancy between TWFE and
+heterogeneity-robust estimates is consistent with the paper's broader concern
+that trending infrastructure outcomes are particularly vulnerable to
+staggered-treatment weighting problems.
+
+Two further outcomes from the same battery, an indicator for no mobile signal
+at all and an indicator for any street lighting, move in directions suggestive
+of greater remoteness and of post-disaster reconstruction respectively.
+Both fail the pre-trend test, so neither can be read causally.
+Appendix~\ref{app:mech_mobilization} reports them in full.
+
 %===============================================================================
 \section{External Evidence: Newspaper-Based Event Data}
 \label{sec:external}
@@ -2195,6 +2287,53 @@ notes for every event ship with the replication package.
     TWFE coefficients under staggered timing; the heterogeneity-robust
     estimator used for all causal claims finds precise nulls with clean
     pre-trends. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
+\section{Communication Infrastructure: Pre-Trend-Failed Outcomes}
+\label{app:mech_mobilization}
+
+Two outcomes from the communication-infrastructure battery in
+Section~\ref{subsec:mech_mobilization} are reported here rather than in the
+main text because their pre-trends fail the CS(2021) diagnostic. The absence
+of any mobile signal rises by 1.3 percentage points after exposure, and any
+street lighting rises by 4.4 percentage points, but in both cases the
+aggregate pre-treatment event-study mean is itself large and significant, so
+treated and comparison villages were already diverging before first exposure.
+These outcomes move in directions consistent with greater remoteness or
+reconstruction, but their pre-trends caution against causal interpretation.
+The positive street-lighting coefficient is most plausibly attributed to
+post-disaster reconstruction and expanded state presence in exposed villages,
+rather than to any earthquake effect on communication capacity; because its
+pre-trend fails ($p<0.001$), we do not interpret it as a mechanism estimate.
+
+\begin{table}[H]
+  \centering
+  \caption{Communication-Infrastructure Outcomes with Failed
+    Pre-Trends\\\textit{Baseline: nb2005, window-aligned absorbing first
+    exposure, no controls}}
+  \label{tab:mech_mobilization_appendix}
+  \footnotesize
+  \begin{tabular}{lccccc}
+  \toprule
+  Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg \\
+   & pre-mean & ATT & & & ($p$) \\
+  \midrule
+  No mobile signal      & 0.110 & $+0.0127^{**}$  & (0.0057) & 0.026 & $+0.032$ (0.000) \\
+  Any street lighting   & 0.622 & $+0.0440^{***}$ & (0.0082) & 0.000 & $+0.027$ (0.000) \\
+  \bottomrule
+  \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
+    Source: \texttt{09\_mech\_mobilization\_nb2005.do} (builder:
+    \texttt{gis/09\_build\_mech\_mobilization.py}). No mobile signal is the
+    indicator that a village has no mobile-phone reception; any street
+    lighting is built from PODES items r502a and r502b, whose 2018 redesign
+    from a two-category to a three-category item produces a level break
+    absorbed by the wave fixed effects. CS(2021): dripw, not-yet-treated
+    controls, wave-ordinal time, no controls, on the nb2005 windowed sample of
+    $N=274{,}288$ village-waves. Both outcomes show significant pre-trends
+    (Pre\_avg $p<0.001$), so the ATT estimates cannot be interpreted causally.
+    Pre\_avg is the aggregate pre-treatment event-study mean with its
+    $p$-value in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
 \end{table}
 
