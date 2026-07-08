@@ -86,3 +86,19 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
     downgrade (S-input reading possible but PT-failed).
   Files: 09_build_mech_mobilization.py, mech_mobilization_nb2005.csv,
   09_mech_mobilization_nb2005.do/.log.
+- [11:0x] OPUS AGENT paper insertion DONE: subsec:mech_mobilization +
+  tab:mech_mobilization (main, 3 rows) + app:mech_mobilization (signal_none,
+  light_street + disclosure); compile 81 pp, 0 errors, 0 undefined refs;
+  medium-run caveat + claim-limiter verbatim per author instruction.
+- [11:3x] SOCIAL-CAPITAL battery (user request; 09_build_mech_socialcapital.py
+  -> mech_socialcapital_nb2005.csv; 09_mech_socialcapital_nb2005.do; log clean):
+  karang_taruna (2018-24): ATT +0.0125 p=.28, PT CLEAN p=.71 -> null (youth
+  orgs neither fall nor rise; 3 waves, low power, appendix). sport_any: ATT
+  -0.0134 p=.021 BUT Pre_avg +0.011 p=.017 mild FAIL -> appendix w/ caveat.
+  n_sport (p=.88, PT fail) & ihs_lembaga (p=.31, PT fail): unusable nulls.
+  ANTI-CONFOUNDER answer = existing gotong_any precise null (p=.41, PT clean)
+  + ln_worship null (PT clean) + karang_taruna null: NO solidarity surge, NO
+  social-capital collapse -> conflict decline not explained by solidarity.
+  Coding trap: sports items BPS odd/even pair codes (bela diri 7/8 in
+  2005/2008), odd=ada parity rule. Balai desa: no consistent item, dropped.
+  n_lembaga builder 0-vs-missing pre-2018 handled in do-file.
