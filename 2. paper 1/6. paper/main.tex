@@ -904,8 +904,9 @@ of the effect come from the treated cohorts collectively.
 
 Throughout the paper, CS(2021) is the main estimate; TWFE is reported as a
 benchmark for comparability with the older literature only, and no causal
-claim rests on it alone. Table~\ref{tab:main_nb2005} reports the benchmark
-TWFE under survey-aligned exposure windows. The distributed lag is uniformly negative: any MMI$\geq$VI
+claim rests on it alone. The benchmark TWFE under survey-aligned exposure
+windows is reported in full in Appendix Table~\ref{tab:main_nb2005}. The
+distributed lag is uniformly negative: any MMI$\geq$VI
 event in the 12-month window before the conflict reference window reduces
 conflict by $0.8$ percentage points ($-0.0078^{**}$, SE $=0.0031$), the
 two-window lag effect is $-0.0425^{***}$ (SE $=0.0053$), and the three-window
@@ -919,16 +920,6 @@ nonzero reductions and stronger shaking larger ones, with the full V--VI--VII
 gradient and a felt-but-non-damaging MMI 3--5 band reported in
 Section~\ref{sec:robustness}. Felt shaking appears to activate monitoring and
 mobilization responses even below the structural-damage threshold.
-
-\begin{sidewaystable}[p]
-  \centering
-  \caption{Benchmark TWFE: Survey-Window-Aligned MMI Exposure and
-    Communal Conflict\\
-    \textit{Baseline: nb2005, KRB Medium/High}}
-  \label{tab:main_nb2005}
-  \small
-  \input{tables/tab_main_windowed_nb2005.tex}
-\end{sidewaystable}
 
 An earlier version using calendar-year exposure lags recovered a marginally
 significant \emph{positive} lag-2 coefficient; that sign flip disappears
@@ -2225,6 +2216,18 @@ notes for every event ship with the replication package.
 
 This appendix reports the full results for the robustness exercises
 summarized in Section~\ref{sec:robustness}.
+
+\subsection{Benchmark TWFE: Distributed-Lag Estimates}
+
+\begin{sidewaystable}[p]
+  \centering
+  \caption{Benchmark TWFE: Survey-Window-Aligned MMI Exposure and
+    Communal Conflict\\
+    \textit{Baseline: nb2005, KRB Medium/High}}
+  \label{tab:main_nb2005}
+  \small
+  \input{tables/tab_main_windowed_nb2005.tex}
+\end{sidewaystable}
 
 \subsection{Goodman--Bacon Decomposition}
 
