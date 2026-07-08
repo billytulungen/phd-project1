@@ -185,8 +185,9 @@ destroying the others (Section~\ref{sec:theory} formalizes this).
 Earthquakes do not make villages peaceful; they increase scarcity-driven
 disorder, as the theft evidence below shows, while, on this evidence,
 weakening the contact, coordination, and monitoring-evasion inputs that
-organized group violence requires. The sign of the net effect already
-establishes that income destruction is not the dominant force at work. It
+organized group violence requires. The negative sign suggests that income
+destruction alone is unlikely to be the dominant force in the communal-conflict
+outcome. It
 is important to highlight, though, that this paper does not attempt to
 decompose the total effect into channel-specific shares; rather,
 Section~\ref{sec:mechanism} provides direct, reduced-form evidence on which
@@ -249,9 +250,9 @@ unequally spaced waves. Conventional calendar-year exposure lags,
 misaligned with the May survey enumeration, manufacture spurious
 coefficients, including a sign-flipped distributed lag, that disappear
 entirely once exposure windows are aligned to the survey calendar. The
-Goodman-Bacon decomposition \citep{goodman_bacon2021} confirms that the
-correctly timed estimate is essentially free of the forbidden comparisons
-that bias two-way fixed-effects estimators under staggered timing.
+Goodman-Bacon decomposition \citep{goodman_bacon2021} indicates that the
+TWFE benchmark is not driven by the forbidden already-treated comparisons
+that can bias two-way fixed-effects estimators under staggered timing.
 
 The remainder of the paper is organized as follows.
 Section~\ref{sec:theory} develops the conceptual framework,
@@ -762,9 +763,12 @@ shaken in, say, October 2010 was mechanically coded to treatment wave 2011 even
 though the seismic event postdated the wave-2011 conflict reference window,
 misplacing the onset by one wave for about 21 percent of ever-treated villages.
 Re-timing first exposure to the first survey wave enumerated \emph{after} the
-initial MMI$\geq$VI event removes the signal: pre-period leads are individually
-insignificant and the aggregate pre-trend is $p = 0.64$ (composite outcome) and
-$0.71$ (definition-consistent outcome). A residual part of the earlier signal
+initial MMI$\geq$VI event removes the earlier one-sided pre-period signal: the
+aggregate pre-trend test does not reject differential pre-trends for the
+composite outcome ($p = 0.64$) or the definition-consistent \emph{warga}
+outcome ($p = 0.71$). Individual composite leads remain noisy and move in
+opposite directions (Figure~\ref{fig:eventstudy_nb2005}); the \emph{warga} and
+Sun--Abraham leads are individually cleaner. A residual part of the earlier signal
 reflected the 2008 change in the PODES conflict definition and disappears under
 the definition-consistent \emph{warga} outcome. HonestDiD sensitivity bounds
 \citep{rambachan_roth2023} in Section~\ref{sec:robustness} confirm robustness
@@ -937,10 +941,12 @@ decomposition of the balanced no-controls TWFE ($-0.0203$, the specification
 for which the decomposition is exact) assigns 96.9 percent of the weight to
 treated-versus-never-treated comparisons (component $-0.0199$) and only 3.1
 percent to timing comparisons (component $-0.0329$); both are negative, so the
-forbidden already-treated-control comparisons carry negligible weight
-(Appendix~\ref{app:robust_detail}, Figure~\ref{fig:bacon_nb2005}).
-Identification therefore approximates a clean treated-versus-never-treated
-design, with the not-yet-treated comparisons of CS(2021) as confirmation.
+forbidden already-treated-control comparisons, a subset of this small timing
+weight, therefore carry negligible weight
+(Appendix~\ref{app:robust_detail}, Figure~\ref{fig:bacon_nb2005}). The
+decomposition suggests that the TWFE benchmark is not driven by forbidden
+already-treated comparisons; the causal claim continues to rest on the
+not-yet-treated comparisons in CS(2021).
 
 \subsection{The Episodic Estimand: dCdH Non-Absorbing Treatment}
 

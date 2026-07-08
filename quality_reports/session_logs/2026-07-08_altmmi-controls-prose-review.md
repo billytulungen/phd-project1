@@ -298,3 +298,23 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
     concern already covered by conditional-PT + demographic-only bad-control +
     drop-Aceh/G6 -> recommend skip or lighter pre-growth-control version).
     Item9 submission package (needs author funder/grant/IRB/repo details).
+- [20:xx] REVIEWER main(15) "Wajib" + Bacon recheck DONE:
+  BACON RE-VERIFIED from 08_bacon_absorbing_nb2005.log: Never_v_timing beta
+  -0.0199 wt .9691 (96.9%); Timing beta -0.0329 wt .0309 (3.1%); reconcile to
+  -0.0203 = TWFE coef exactly. Paper numbers CORRECT. Nuance: 3.1% is ALL
+  timing (good+forbidden); forbidden subset even smaller -> "negligible" holds.
+  Item1 (CRITICAL contradiction): Sec 4.4 "pre-period leads are individually
+    insignificant" (contradicted Sec 5.5 Tm2/Tm1 sig) -> rewritten to "does not
+    reject differential pre-trends... Individual composite leads remain noisy
+    and move in opposite directions (Fig 5); warga & SA leads cleaner."
+  Item2: intro "income destruction is not the dominant force" -> "the negative
+    sign suggests income destruction alone is unlikely to be the dominant force".
+  Item3: Goodman-Bacon softened both spots: intro "confirms...free of forbidden"
+    -> "indicates TWFE benchmark not driven by forbidden"; Results "approximates
+    a clean treated-versus-never design" -> "suggests TWFE not driven by
+    forbidden; causal claim rests on not-yet-treated comparisons in CS(2021)"
+    + clarified 3.1% is timing (forbidden = smaller subset).
+  Item4: boundary consistency VERIFIED — 0 native-2005 in any displayed table.
+  Compile 89pp, 0 err/undef. OPEN: Wajib-5 online-appendix divider (minor);
+  rec-6 entropy balancing (package unavailable); rec-7 ext-validity sentence
+  (paper already has portability para); opt Susenas/submission-package pending.
