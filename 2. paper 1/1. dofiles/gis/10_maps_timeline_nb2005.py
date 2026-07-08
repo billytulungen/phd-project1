@@ -62,9 +62,9 @@ if vil.crs is None:
     vil = vil.set_crs(epsg=4326)
 elif vil.crs.to_epsg() != 4326:
     vil = vil.to_crs(epsg=4326)
-# light simplification for fast rendering at national scale (visual only)
-vil["geometry"] = vil.geometry.simplify(0.004, preserve_topology=False)
-vil = vil[~vil.geometry.is_empty & vil.geometry.notna()]
+# light topology-preserving simplification for fast rendering at national
+# scale (visual only; keeps every polygon so village counts are unchanged)
+vil["geometry"] = vil.geometry.simplify(0.002)
 log.info(f"villages: {len(vil):,}")
 
 panel = pd.read_stata(B / "4. cleandata/podes_mmi_native_b2005.dta",

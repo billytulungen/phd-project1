@@ -250,3 +250,16 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   STOPPED at 56pp: remaining Results tables/figures (estimator-comparison
   table+figure = centerpiece; dCdH table = placebo disclosure; event study)
   are core; cutting to 53 would hollow Results = author judgment call.
+- [19:0x] MAPS REDESIGN (user: "warna kontras+profesional, Indonesia terlihat"):
+  rewrote 10_maps_timeline_nb2005.py -> now uses 2003 geometry (id_parent_2003,
+  peta_desa_2003.gpkg, 68,816 polys = estimation unit; RESOLVES prior 2005-script
+  inconsistency). Full Indonesia drawn as FILLED light-grey landmass (not faint
+  points) so archipelago clearly visible; analysis sample in strong blue
+  (#1f5fa8) high-contrast professional; treated map: 2-tone grey (rest of
+  Indonesia + hazard zone) + Okabe-Ito cohort dots + epicenter stars.
+  simplify(0.002) topology-preserving so counts UNCHANGED: in_sample==1 = 37,845
+  (matches caption exactly), outside 30,971. Legend below map (proxy patches).
+  Ran + visually verified both maps. Captions updated: "dot/representative
+  point" -> "constant 2003 boundary polygon"; script name REMOVED per user;
+  treated caption grey-background wording fixed. Figures auto-used via
+  graphicspath ../5. output/figures/. Compile 87pp, 0 err/undef.
