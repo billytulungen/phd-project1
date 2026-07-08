@@ -263,3 +263,19 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   point" -> "constant 2003 boundary polygon"; script name REMOVED per user;
   treated caption grey-background wording fixed. Figures auto-used via
   graphicspath ../5. output/figures/. Compile 87pp, 0 err/undef.
+- [19:xx] REVIEWER main(12) priorities P1-P5 DONE (concrete wording):
+  P1 parallel trends: "aggregate Wald test passes comfortably" -> "does not
+     reject; This is not a perfectly clean visual pass" + "no monotonic trend"
+     (Event Study subsec; individual-lead disclosure already present).
+  P2 dCdH note (tab_estimator_comparison): "dCdH placebos n.s." -> "dCdH joint
+     placebo p=0.10 (Placebo1 positive, sig.)".
+  P3 bad-control: "variables that do not lie on any post-shock causal path" ->
+     "parsimonious demographic/geographic set less directly tied to the
+     proposed communication and contact mechanisms".
+  P5 abstract: "the shock suppresses the...inputs" -> "the evidence is most
+     consistent with the shock weakening the...inputs"; intro "while suppressing"
+     -> "while, on this evidence, weakening". Remaining 2 "suppress" are OK
+     (theoretical framing + production-function math property).
+  P4 boundary consistency: already clean (0 "native 2005 boundaries" remain).
+  OPEN: P6 submission package (data availability/replication/COI/funding/ethics)
+  needs author info; P7 Susenas blocked (BPS pending). Compile 87pp 0 err/undef.
