@@ -90,7 +90,7 @@
     2.9 percentage points, roughly 60 percent of the 4.8 percent
     pre-treatment rate among ever-treated villages, persisting over a
     decade. Comparing outcomes within the same
-    survey identifies which input the shock removes: after the same shock,
+    survey helps distinguish which inputs are most likely to bind: after the same shock,
     village theft \emph{rises} by 6.1 percentage points while assault is
     flat. Economic stress is therefore real and behaviorally active, but it
     surfaces as individual predation, not violence: the shock suppresses
@@ -208,8 +208,8 @@ two senses. First and foremost, we use the earthquake setting to say
 something general about the production of collective violence: negative
 shocks can raise the economic motive for disorder while destroying the
 mobilization capacity that converts motive into organized group violence,
-and the composition of disorder (which acts rise, which fall) identifies
-which inputs the shock removes. To our knowledge we also provide the
+and the composition of disorder (which acts rise, which fall) helps
+distinguish which inputs the shock is most likely to disrupt. To our knowledge we also provide the
 first village-level causal
 estimate of the earthquake--conflict relationship in Indonesia, a country
 with both the world's highest tectonic activity among large economies and a
@@ -725,14 +725,23 @@ standard exogeneity argument in the earthquake-economics literature
 \citep{kirchberger2017, gignoux_menendez2016}.
 
 \paragraph{Parallel trends.}
-Under the CS(2021) estimator, the parallel trends assumption requires that
-the evolution of potential untreated outcomes for eventually-treated cohorts
-follows the same trend as not-yet-treated villages in pre-treatment periods.
-We test this via the aggregate Wald test from \texttt{estat event}: for the
-nb2005 primary baseline, the pre-trend average coefficient (Pre\_avg) is
+Under the CS(2021) estimator with covariates, the relevant assumption is
+\emph{conditional} parallel trends: after accounting for observable
+pre-treatment differences in growth and infrastructure trajectories, the
+evolution of potential untreated outcomes for eventually-treated cohorts
+follows the same trend as not-yet-treated villages. We test this via the
+aggregate Wald test from \texttt{estat event}: for the nb2005 primary
+baseline, the pre-trend average coefficient (Pre\_avg) is
 $-0.003$ (SE = 0.006, $p = 0.64$) for the composite outcome and $-0.002$
-($p = 0.71$) for the definition-consistent \emph{warga} outcome, a clear pass.
-The dCdH placebo test also passes ($p = 0.10$).
+($p = 0.71$) for the definition-consistent \emph{warga} outcome. The evidence
+therefore supports conditional parallel trends;
+Section~\ref{subsec:covtrends} documents the covariate trajectories being
+conditioned on and shows the direction of any residual imbalance is
+conservative for our finding. The dCdH
+joint placebo test does not reject at conventional levels ($p = 0.10$),
+although the first placebo coefficient is positive and significant
+(Table~\ref{tab:dcdh_nb2005}); this is why we rely on the full set of
+pre-trend diagnostics below rather than on any single test.
 
 For the b2003 eight-wave baseline, the corrected CS(2021) specification
 with the wave-ordinal time variable yields Pre\_avg = $+0.013$ (SE = 0.004,
@@ -971,7 +980,10 @@ Table~\ref{tab:dcdh_nb2005} presents the de Chaisemartin and D'Haultfoeuille
 \citeyearpar{dechaisemartin_dhaultfoeuille2024} estimates using the
 non-absorbing interval treatment ($D_{interval}$). Effect$_1$ (one-wave
 post-treatment ATT) is $-0.021^{***}$ (SE = 0.004) for the
-nb2005 baseline, with a joint placebo test passing at $p = 0.10$.
+nb2005 baseline. The joint placebo test does not reject at conventional
+levels ($p = 0.10$), though the first placebo coefficient is individually
+positive and significant, which we disclose in Panel B of the table rather
+than lean on the joint test alone.
 
 \begin{table}[H]
   \centering
@@ -1097,7 +1109,8 @@ The primary nb2005 baseline passes the aggregate pre-trend tests under
 window-aligned first exposure:
 (1) CS(2021): Pre\_avg $= -0.003$ ($p = 0.64$, composite outcome) and $-0.002$
 ($p = 0.71$, definition-consistent outcome);
-(2) dCdH joint placebo: $p = 0.10$;
+(2) dCdH joint placebo: does not reject ($p = 0.10$), though the first
+placebo lead is individually significant and disclosed;
 (3) the Sun--Abraham leads are individually insignificant (Tm3 $p = 0.78$,
 Tm2 $p = 0.53$), as are the CS leads for the definition-consistent outcome;
 for the composite outcome two individual CS leads move in opposite

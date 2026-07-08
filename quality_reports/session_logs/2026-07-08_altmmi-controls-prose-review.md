@@ -113,3 +113,22 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   activities" (author-safe phrasing), scope disclaimer (no short-run/trust),
   dark-side tie to eq:production C,M + title. Cites aldrich2012 +
   yanagizawadrott2014 (both pre-existing in bib).
+- [12:xx] REFEREE POINTS B/C/D/E (user, session 3):
+  E DONE: abstract "identifies which input the shock removes" ->
+    "helps distinguish which inputs are most likely to bind"; intro twin
+    claim (line 211) softened to "helps distinguish...most likely to disrupt".
+  D DONE: 3 prose spots softened "dCdH placebo passes (p=0.10)" -> "does not
+    reject at conventional levels, though the first placebo coefficient is
+    positive and significant (disclosed in Panel B)". Table already showed
+    Placebo1=0.011** honestly (tab_dcdh_nb2005.tex).
+  B DONE: identification Parallel-trends para reworded to lead with
+    CONDITIONAL parallel trends "after accounting for observable pre-treatment
+    differences in growth and infrastructure trajectories"; removed "a clear
+    pass"; points to covtrends. covtrends subsection already careful.
+  C RUNNING: 08_badcontrol_baseline_nb2005.do — headline csdid re-run under
+    control sets that cannot be post-treatment bad controls: (1) baseline
+    covariates FIXED at 2005 (time-invariant, pre-treatment for all g>=3),
+    (2) drop rd_asph (it is a mechanism outcome), (3) demographic/geo only
+    (pop, hh, dist). x2 outcomes. Rationale: rd_asph used as lagged control
+    AND shown falling 6.1pp post-treatment = bad control; baseline-fixed
+    covariates answer it empirically. Paragraph pending results.
