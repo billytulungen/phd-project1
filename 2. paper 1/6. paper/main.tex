@@ -912,18 +912,13 @@ two-window lag effect is $-0.0425^{***}$ (SE $=0.0053$), and the three-window
 lag is zero: the effect builds after onset and fades, matching the CS(2021)
 dynamic path. The contemporaneous window is null ($-0.0009$, SE $=0.0065$),
 consistent with mass fighting responding with a delay rather than instantly.
-The linear continuous-MMI term is close to zero, indicating that the
-response is nonlinear in shaking intensity rather than proportional to it.
-The nonlinearity should not be read as a knife-edge at MMI~VI: under the
-absorbing design, weaker shaking produces smaller but nonzero reductions
-and stronger shaking larger ones (Section~\ref{sec:robustness} reports the
-full V--VI--VII gradient and a felt-but-non-damaging MMI 3--5 band).
-Felt shaking appears to activate monitoring and mobilization responses
-even below the structural-damage threshold, while stronger shaking adds
-physical contact disruption on top. Within the single 12-month episodic
-window of this table, the MMI$\geq$V dummy alone is statistically
-indistinguishable from zero; the gradient emerges in the absorbing
-design, which pools the persistent post-exposure state.
+The linear continuous-MMI term is close to zero, so the response is nonlinear
+in shaking intensity rather than proportional to it. This is not a knife-edge
+at MMI~VI: under the absorbing design weaker shaking produces smaller but
+nonzero reductions and stronger shaking larger ones, with the full V--VI--VII
+gradient and a felt-but-non-damaging MMI 3--5 band reported in
+Section~\ref{sec:robustness}. Felt shaking appears to activate monitoring and
+mobilization responses even below the structural-damage threshold.
 
 \begin{sidewaystable}[p]
   \centering
@@ -935,40 +930,22 @@ design, which pools the persistent post-exposure state.
   \input{tables/tab_main_windowed_nb2005.tex}
 \end{sidewaystable}
 
-An earlier version of this table used calendar-year exposure lags and
-recovered a marginally significant \emph{positive} lag-2 coefficient. That
-sign flip disappears entirely under May-aligned windows: it was a timing
-artifact of calendar lags straddling the survey-referenced outcome window,
-not a feature of the data. We report this explicitly because unequally
-spaced panels with surveyed outcome windows appear highly sensitive to
+An earlier version using calendar-year exposure lags recovered a marginally
+significant \emph{positive} lag-2 coefficient; that sign flip disappears
+entirely under May-aligned windows, a timing artifact of calendar lags
+straddling the survey-referenced outcome window rather than a feature of the
+data. Unequally spaced panels with surveyed outcome windows are sensitive to
 exposure-window alignment.
 
-Figure~\ref{fig:bacon_nb2005} presents the Goodman-Bacon decomposition of the
-absorbing TWFE estimate. The decomposition applies to the balanced,
-no-controls TWFE ($-0.0203$), the specification for which the
-decomposition is exact; the with-controls benchmark reported elsewhere is
-$-0.0266$, and the two differ for the sample and control reasons noted in
-Table~\ref{tab:estimator_comparison}. 96.9 percent of the TWFE weight comes from
-treated-versus-never-treated comparisons (component estimate $-0.0199$), and
-only 3.1 percent from timing comparisons (component estimate $-0.0329$); both
-components are negative and reconcile to the overall TWFE of $-0.0203$. The
-forbidden already-treated-control comparisons therefore carry negligible
-weight, and the TWFE estimate is not a negative-weighting artifact. In
-practice, identification approximates a clean treated-versus-never-treated
+The absorbing TWFE is not a negative-weighting artifact. A Goodman--Bacon
+decomposition of the balanced no-controls TWFE ($-0.0203$, the specification
+for which the decomposition is exact) assigns 96.9 percent of the weight to
+treated-versus-never-treated comparisons (component $-0.0199$) and only 3.1
+percent to timing comparisons (component $-0.0329$); both are negative, so the
+forbidden already-treated-control comparisons carry negligible weight
+(Appendix~\ref{app:robust_detail}, Figure~\ref{fig:bacon_nb2005}).
+Identification therefore approximates a clean treated-versus-never-treated
 design, with the not-yet-treated comparisons of CS(2021) as confirmation.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.75\textwidth]{fig_bacon_nb2005.pdf}
-  \caption{Goodman-Bacon Decomposition of TWFE Absorbing Estimate\\
-    \footnotesize\textit{Note:} $x$-axis = weight on each 2$\times$2 DiD;
-    $y$-axis = DiD coefficient. Dot size proportional to weight.
-    96.9\% of weight from never-treated vs.\ timing group comparisons.
-    Baseline: nb2005, $D_{treat}$ (absorbing, window-aligned first exposure),
-    balanced panel $N = 274{,}288$.
-    Source: \citet{goodman_bacon2021}.}
-  \label{fig:bacon_nb2005}
-\end{figure}
 
 \subsection{The Episodic Estimand: dCdH Non-Absorbing Treatment}
 
@@ -1554,19 +1531,15 @@ share of the total effect.
 Communal violence typically emerges from contested spaces (markets, roads,
 places of worship, public gatherings), and inter-group contact is a central
 determinant of inter-group relations in the Indonesian setting
-\citep{bazzi_et_al2019}. Strong earthquakes destroy these venues.
-When communities are physically cut off, the opportunities for inter-group
-encounters that can escalate to violence fall with them. This channel predicts
-larger effects at higher shaking intensities and effects that fade as
-infrastructure is rebuilt. The intensity gradient in Section~\ref{sec:results}
-is consistent with the first prediction; the persistence through waves T4--T8
-suggests that reconstruction in Indonesian villages is slow enough to sustain
-the contact-reduction effect for years. One qualification comes from the
-low-intensity check in Section~\ref{subsec:placebo_ri}: felt but
-non-damaging shaking (MMI 3--5) also carries a smaller negative estimate,
-so physical destruction of venues cannot be the only operative input;
-the mobilization and monitoring responses that even moderate shaking
-triggers appear to contribute as well.
+\citep{bazzi_et_al2019}. Strong earthquakes destroy these venues, so the
+opportunities for inter-group encounters that can escalate to violence fall
+with them. This channel predicts larger effects at higher intensities and
+effects that fade as infrastructure is rebuilt: the intensity gradient
+(Section~\ref{sec:results}) matches the first, and persistence through waves
+T4--T8 suggests reconstruction is slow enough to sustain the effect for years.
+That felt but non-damaging shaking (MMI 3--5) also carries a smaller negative
+estimate (Section~\ref{subsec:placebo_ri}) shows physical destruction is not
+the only operative input; mobilization and monitoring responses contribute too.
 
 \paragraph{Post-disaster monitoring.}
 Large earthquake events bring a surge of external actors into affected villages:
@@ -1580,12 +1553,10 @@ is consistent with some institutional persistence of post-disaster governance.
 
 \paragraph{Recovery-period opportunity costs.}
 During reconstruction, household and community resources (time, labor,
-political attention) are directed toward rebuilding and obtaining transfers.
-This changes the opportunity-cost calculation for conflict organizers in a
-direction opposite to the income-destruction channel \citep{aldrich2012}.
-Where income destruction predicts that lower expected returns from legal
-activity raise conflict, the recovery-focus argument is that the expected
-return from conflict also falls when mobilization competes with reconstruction.
+political attention) shift toward rebuilding and obtaining transfers, which
+lowers the expected return from conflict when mobilization competes with
+reconstruction \citep{aldrich2012}, a force opposite to the income-destruction
+channel.
 
 The crime evidence shows that income destruction \emph{does} operate, since theft
 rises, but its violence-increasing arm does not bind: neither assault nor
@@ -2254,6 +2225,21 @@ notes for every event ship with the replication package.
 
 This appendix reports the full results for the robustness exercises
 summarized in Section~\ref{sec:robustness}.
+
+\subsection{Goodman--Bacon Decomposition}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{fig_bacon_nb2005.pdf}
+  \caption{Goodman-Bacon Decomposition of TWFE Absorbing Estimate\\
+    \footnotesize\textit{Note:} $x$-axis = weight on each 2$\times$2 DiD;
+    $y$-axis = DiD coefficient. Dot size proportional to weight.
+    96.9\% of weight from never-treated vs.\ timing group comparisons.
+    Baseline: nb2005, $D_{treat}$ (absorbing, window-aligned first exposure),
+    balanced panel $N = 274{,}288$.
+    Source: \citet{goodman_bacon2021}.}
+  \label{fig:bacon_nb2005}
+\end{figure}
 
 \subsection{Cohort and Event Dependence: Leave-One-Out}
 
