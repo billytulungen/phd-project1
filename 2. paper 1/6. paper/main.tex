@@ -165,9 +165,13 @@ momentary while the damage it causes is not, we model first exposure as an
 absorbing state, and we test this choice rather than assume it: the dynamic
 estimates show no decay for more than a decade, and an episodic design in
 which treatment switches off \citep{dechaisemartin_dhaultfoeuille2024} recovers
-a similar fresh-exposure effect of $-2.1$ percentage points. The parallel
-trends assumption passes the aggregate pre-trend test at a $p$-value of
-0.64.
+a similar fresh-exposure effect of $-2.1$ percentage points. After
+conditioning on observable growth and infrastructure trajectories, the
+aggregate CS(2021) pre-trend test does not reject differential pre-trends
+($p = 0.64$); because individual event-study leads are noisier, the
+identifying claim rests on this aggregate statistic together with the
+definition-consistent outcome, the Sun--Abraham leads, and HonestDiD
+sensitivity rather than on the visual event study alone.
 
 This finding is inconsistent with the leading prediction from the
 income-destruction channel of the conflict-opportunity-cost literature
@@ -1056,9 +1060,12 @@ shock window itself, carries the effect.
     post-treatment in red, with pointwise 95\% confidence intervals.
     Outcome: any communal conflict (composite). Baseline: nb2005 (PRIMARY).
     Method: \texttt{csdid}, dripw, not-yet-treated controls, wave-ordinal
-    time, analytical influence-function SEs. Aggregate pre-trend $p = 0.64$.
-    $N = 223{,}026$. Event time $t=0$ is the first treatment wave. Treatment
-    timing is window-aligned first exposure.}
+    time, analytical influence-function SEs. Aggregate pre-trend $p = 0.64$;
+    individual composite leads are noisy and move in opposite directions, so
+    the figure should be read together with the definition-consistent outcome,
+    the Sun--Abraham leads, and the HonestDiD bounds rather than as a clean
+    visual pass. $N = 223{,}026$. Event time $t=0$ is the first treatment wave.
+    Treatment timing is window-aligned first exposure.}
   \label{fig:eventstudy_nb2005}
 \end{figure}
 
@@ -1068,8 +1075,8 @@ shock window itself, carries the effect.
 
 \subsection{Parallel Trends: Full Disclosure}
 
-The primary nb2005 baseline passes the aggregate pre-trend tests under
-window-aligned first exposure:
+The primary nb2005 baseline does not reject differential pre-trends in the
+aggregate under window-aligned first exposure:
 (1) CS(2021): Pre\_avg $= -0.003$ ($p = 0.64$, composite outcome) and $-0.002$
 ($p = 0.71$, definition-consistent outcome);
 (2) dCdH joint placebo: does not reject ($p = 0.10$), though the first
@@ -1450,7 +1457,14 @@ individual-level substitution: PODES records incidence at the village level and
 cannot track perpetrators, so we do not claim that the same people who would
 have joined communal fighting instead commit theft. What the shock changes is
 the form disorder takes, away from coordination-intensive collective violence
-and toward individual predation.
+and toward individual predation. Two methodological points follow. We do not
+estimate channel-specific mediation shares: the mechanism analysis provides
+reduced-form, mechanism-discriminating evidence by comparing outcomes that
+differ in their reliance on coordination, contact, and monitoring-evasion
+inputs. Nor do we condition on theft in the conflict regression, because theft
+is itself a post-treatment outcome and would act as a bad control; the
+comparison is intended to show the composition of disorder, not to estimate
+theft-mediated substitution.
 
 \paragraph{Could this be a reporting artifact?}
 All four outcomes are reported by the same village head on the same PODES
@@ -1799,52 +1813,32 @@ ACLED is a useful external comparison, but not a direct validation of the
 PODES result: the two sources differ in construct, coverage, and reporting
 technology, and we present the comparison in that spirit.
 
-\begin{sidewaystable}[p]
-  \centering
-  \caption{External Comparison: ACLED vs.\ PODES Conflict Outcome, PODES Waves
-    2018--2024}
-  \label{tab:robust_acled_nb2005}
-  \small
-  \input{tables/tab_robust_acled_nb2005.tex}
-\end{sidewaystable}
-
-Table~\ref{tab:robust_acled_nb2005} replaces the PODES conflict indicator
-with ACLED outcomes for the three waves overlapping ACLED coverage (2018,
-2021, 2024), estimated on the identical subsample using a scripted
-event-level pipeline (exact-geolocation events, point-in-polygon matched to
-village boundaries, assigned to the exact May-to-May PODES reference window).
-The results require careful, honest reading, because the two sources move in
-opposite directions. PODES communal conflict falls sharply in this subsample
-($-4.3^{***}$ pp on a 1.9 percent base). ACLED events rise slightly:
-``any event'' by $+0.56$ pp ($p<0.05$) and mob violence (ACLED's closest
-communal analogue) by $+0.32$ pp ($p<0.10$), on bases of 0.20 and 0.09
-percent, respectively.
+For the three PODES waves overlapping ACLED coverage (2018, 2021, 2024),
+replacing the PODES indicator with ACLED outcomes on the identical subsample
+gives estimates that move in the \emph{opposite} direction (Appendix
+Table~\ref{tab:robust_acled_nb2005}): PODES communal conflict falls sharply
+($-4.3^{***}$ pp on a 1.9 percent base), while ACLED events rise slightly
+(``any event'' $+0.56$ pp, $p<0.05$; mob violence $+0.32$ pp, $p<0.10$; on
+bases of 0.20 and 0.09 percent).
 
 Rather than leaving this tension to aggregate labels, we read all 24 ACLED
-mob-violence event descriptions in treated village-waves individually;
-Appendix~\ref{app:acled_events} tabulates every event with its date,
-location, and category so the coding is fully transparent. Two-thirds
-(16 of 24) are not inter-group communal fighting: eleven are vigilante,
-moral-policing, or crime-accusation actions against individual targets (a
-mob beating an accused thief; a house-burning over a sorcery accusation;
-raids on establishments accused of ``immorality''), three are
-election-related crowd violence, and two are neither (a prison break and
-an intra-organizational brawl). These individual-target mob actions are
-what the scarcity channel predicts: theft rises sharply after
-earthquakes, and mob justice against suspected thieves and post-shock
-scapegoating of marginalized individuals are its documented sequelae
-\citep{miguel2005}. The remaining eight are genuine inter-group clashes,
-half of them in the Lombok--Mataram area, a real, localized exception
-that a village-average decline can coexist with. Three further caveats
-bound the comparison: ACLED's media-based coverage intensifies in
-disaster-affected areas as journalists and NGOs arrive, inflating all
-recorded categories in treated villages; ACLED captures only the
-media-visible tail (24 treated events against a PODES base of hundreds
-of village reports); and the two sources measure different constructs at
-base rates an order of magnitude apart. ACLED therefore neither
-replicates nor overturns the PODES result; read at the event level, its
-composition is more consistent with the scarcity-to-individual-violence
-channel than with a masked rise in communal fighting.
+mob-violence event descriptions in treated village-waves individually
+(Appendix~\ref{app:acled_events} tabulates every event and its category).
+Two-thirds (16 of 24) are not inter-group communal fighting: they are
+vigilante, moral-policing, or crime-accusation actions against individual
+targets, election-related crowd violence, or other. These individual-target
+mob actions are what the scarcity channel predicts, since theft rises after
+earthquakes and mob justice against suspected thieves is its documented sequela
+\citep{miguel2005}. The remaining eight are genuine inter-group clashes, half
+in the Lombok--Mataram area, a localized exception a village-average decline
+can coexist with. Three caveats also bound the comparison: ACLED's media-based
+coverage intensifies in disaster-affected areas; it captures only the
+media-visible tail (24 events against a PODES base of hundreds); and the two
+sources measure different constructs at base rates an order of magnitude apart.
+ACLED therefore neither replicates nor overturns the PODES result; read at the
+event level, its composition is more consistent with the
+scarcity-to-individual-violence channel than with a masked rise in communal
+fighting.
 
 A second newspaper-based source, the Sistem Nasional Pemantauan Kekerasan
 (SNPK/NVMS, 2005--2014, kabupaten level; \citealt{barron_et_al2016,
@@ -2107,6 +2101,15 @@ finding.
 
 \section{ACLED Mob-Violence Events: Full Coding}
 \label{app:acled_events}
+
+\begin{sidewaystable}[p]
+  \centering
+  \caption{External Comparison: ACLED vs.\ PODES Conflict Outcome, PODES Waves
+    2018--2024}
+  \label{tab:robust_acled_nb2005}
+  \small
+  \input{tables/tab_robust_acled_nb2005.tex}
+\end{sidewaystable}
 
 \sloppy
 Table~\ref{tab:acled_events} lists all 24 ACLED mob-violence events
@@ -2711,7 +2714,7 @@ supports.
   \hfill
   \subfloat[dCdH, nb2005]{%
     \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_nb2005.pdf}}
-  \caption{Event Study: nb2005 Primary Baseline (Parallel Trends Passes)}
+  \caption{Event Study: nb2005 Primary Baseline (Aggregate Pre-Trend Does Not Reject)}
 \end{figure}
 
 \section{HonestDiD Sensitivity Bounds}
