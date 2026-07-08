@@ -10,7 +10,11 @@ identification for an earthquake paper):
                               modal first-exposure earthquake epicenters
   fig_timeline_cohorts_nb2005.pdf  PODES waves, major events, cohort sizes
 
-Village geometry: representative points of 2003-parent polygons.
+Village geometry: NATIVE 2005 boundaries (3. temp/peta_desa_2005.gpkg,
+  key id_parent_2005) — the polygons on which MMI/KRB exposure is computed.
+  One dot per estimation unit (id_parent_2003 panel unit), positioned at the
+  representative point of its largest native-2005 child polygon, so all
+  counts match the estimation sample exactly.
 Cohorts: 3. temp/firstexp_windowed_nb2005.dta (g_wave 3..8).
 Palette: Okabe-Ito subset, colorblind-validated (CVD dE 20.7 light surface).
 Output: 5. output/figures/  (copies to 6. paper/figures by 11_export or manual)
@@ -42,24 +46,47 @@ plt.rcParams.update({"font.family": "serif", "font.size": 9,
                      "axes.linewidth": 0.5, "pdf.fonttype": 42})
 
 # ── data ─────────────────────────────────────────────────────────────────────
-log.info("loading polygons...")
-vil = gpd.read_file(B / "3. temp/peta_desa_2003.gpkg")[["id_parent_2003", "geometry"]]
-vil["id_parent_2003"] = vil["id_parent_2003"].astype(str)
-if vil.crs is None:
-    vil = vil.set_crs(epsg=4326)
-elif vil.crs.to_epsg() != 4326:
-    vil = vil.to_crs(epsg=4326)
+log.info("loading native 2005 polygons...")
+nat = gpd.read_file(B / "3. temp/peta_desa_2005.gpkg")[["id_parent_2005", "geometry"]]
+nat["id_parent_2005"] = nat["id_parent_2005"].astype(str)
+if nat.crs is None:
+    nat = nat.set_crs(epsg=4326)
+elif nat.crs.to_epsg() != 4326:
+    nat = nat.to_crs(epsg=4326)
+log.info(f"native 2005 villages: {len(nat):,}")
+
+# native 2005 code -> id_parent_2003 estimation unit (chain crosswalk, wave 2005)
+xw = pd.read_csv(B / "3. temp/chain_crosswalk_nb2005.csv",
+                 dtype={"wave_id": str, "id_parent_2003": str})
+xw = (xw[xw.year_podes == 2005][["wave_id", "id_parent_2003"]]
+      .rename(columns={"wave_id": "id_parent_2005"}))
+nat = nat.merge(xw, on="id_parent_2005", how="left")
+n_unmatched = nat.id_parent_2003.isna().sum()
+log.info(f"native villages without 2003-parent link: {n_unmatched:,} "
+         f"({n_unmatched/len(nat):.1%})")
+nat.loc[nat.id_parent_2003.isna(), "id_parent_2003"] = \
+    nat.loc[nat.id_parent_2003.isna(), "id_parent_2005"]
+
+# one dot per estimation unit: representative point of largest native child
+nat_m = nat.to_crs(epsg=3857)
+nat["area"] = nat_m.geometry.area
+nat = nat.sort_values("area", ascending=False)
+vil = nat.drop_duplicates("id_parent_2003", keep="first").copy()
 pts = vil.geometry.representative_point()
 vil["x"], vil["y"] = pts.x, pts.y
-log.info(f"villages: {len(vil):,}")
+log.info(f"estimation units with 2005 geometry: {len(vil):,}")
 
 panel = pd.read_stata(B / "4. cleandata/podes_mmi_native_b2005.dta",
                       columns=["id_parent_2003", "in_sample", "year_podes"])
 samp = (panel[panel.year_podes == 2018].assign(
             id_parent_2003=lambda d: d.id_parent_2003.astype(str))
         .groupby("id_parent_2003", as_index=False)["in_sample"].max())
-vil = vil.merge(samp, on="id_parent_2003", how="left")
-log.info(f"in_sample==1 villages: {(vil.in_sample==1).sum():,}")
+vil = vil.merge(samp, on="id_parent_2003", how="inner")  # plot panel villages only
+log.info(f"panel villages plotted: {len(vil):,}; "
+         f"in_sample==1: {(vil.in_sample==1).sum():,}; "
+         f"in_sample!=1: {(vil.in_sample!=1).sum():,}")
+kal = vil[(vil.in_sample == 1) & vil.id_parent_2005.str[:2].isin(["61","62","63","64","65"])]
+log.info(f"in-sample villages with Kalimantan province code: {len(kal):,}")
 
 fe = pd.read_stata(B / "3. temp/firstexp_windowed_nb2005.dta")
 fe["id_parent_2003"] = fe.id_parent_2003.astype(str)
@@ -97,7 +124,7 @@ epis = pd.DataFrame(epis)
 XLIM, YLIM = (94.5, 141.5), (-11.5, 6.5)
 
 # ── Map 1: analysis sample ───────────────────────────────────────────────────
-fig, ax = plt.subplots(figsize=(7.4, 3.6))
+fig, ax = plt.subplots(figsize=(7.4, 3.9))
 o = vil[vil.in_sample != 1]
 s = vil[vil.in_sample == 1]
 ax.scatter(o.x, o.y, s=0.35, c=GREY_BG, linewidths=0, rasterized=True,
@@ -107,16 +134,15 @@ ax.scatter(s.x, s.y, s=0.45, c=BLUE_SAMPLE, linewidths=0, rasterized=True,
                  f"seismic-hazard zone ({len(s):,} villages)")
 ax.set_xlim(*XLIM); ax.set_ylim(*YLIM)
 ax.set_aspect("equal"); ax.axis("off")
-leg = ax.legend(loc="upper left", bbox_to_anchor=(0.02, 0.04), ncol=1,
+leg = ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=1,
                 frameon=False, markerscale=11, fontsize=8,
-                handletextpad=0.4, labelspacing=0.5)
-fig.tight_layout(pad=0.2)
+                handletextpad=0.4, labelspacing=0.5, borderaxespad=0.0)
 fig.savefig(FIG / "fig_map_sample_nb2005.pdf", dpi=300, bbox_inches="tight")
 plt.close(fig)
 log.info("[save] fig_map_sample_nb2005.pdf")
 
 # ── Map 2: treated villages by cohort + epicenters ───────────────────────────
-fig, ax = plt.subplots(figsize=(7.4, 4.1))
+fig, ax = plt.subplots(figsize=(7.4, 4.4))
 ax.scatter(s.x, s.y, s=0.30, c=GREY_BG, linewidths=0, rasterized=True,
            label="Village in the analysis sample, never exposed")
 tr = vil[(vil.in_sample == 1) & (vil.g_wave >= 3) & (vil.g_wave <= 8)]
@@ -139,10 +165,10 @@ for _, e in epis.iterrows():
                 fontsize=7.2, color="#222222")
 ax.set_xlim(*XLIM); ax.set_ylim(*YLIM)
 ax.set_aspect("equal"); ax.axis("off")
-ax.legend(loc="upper left", bbox_to_anchor=(0.02, 0.02), ncol=2,
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=2,
           frameon=False, markerscale=2.4, fontsize=7.0,
-          handletextpad=0.4, labelspacing=0.45, columnspacing=1.4)
-fig.tight_layout(pad=0.2)
+          handletextpad=0.4, labelspacing=0.45, columnspacing=1.4,
+          borderaxespad=0.0)
 fig.savefig(FIG / "fig_map_treated_nb2005.pdf", dpi=300, bbox_inches="tight")
 plt.close(fig)
 log.info("[save] fig_map_treated_nb2005.pdf")
