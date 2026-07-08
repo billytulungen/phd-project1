@@ -40,3 +40,31 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   max csdid −0.0146 p=0.039 (weaker, 5% level); TWFE mean −0.0266 / max
   −0.0246 / med −0.0264, all t>7.7.
 - Prose flag report written: quality_reports/2026-07-08_prose_flags_author_review.md
+- [--:--] ALT-MMI + CONTROLS COMPLETE (08_altmmi_ctrl_nb2005.log, 0 errors):
+  csdid+ctrl ATT: mean −0.0288*** (=headline exactly) / med −0.0283*** /
+  cent −0.0260*** / droplarge −0.0278*** / max −0.0146** (p=.039);
+  TWFE+ctrl −0.0246..−0.0266 all t>7.3; ALL conditional Pre_avg clean
+  (p=.28..−.73) — with controls the battery converges to headline AND
+  pre-trends clean up (vs unconditional +0.011). Max = weakest (5% level).
+- [--:--] USER CORRECTIONS session 2: (a) boundary q: VERIFIED HYBRID —
+  exposure/KRB on native-2005 polygons (peta_desa_2005.gpkg, id_parent_2005,
+  04b_build_peta_nb2005.do + 04_mmi_merge_native.do), but panel unit = 2003
+  parent (clean_podes_0024 Stage 2 note: "true b2005 would use id_parent_2005
+  anchors"). (b) Kalimantan in fig 1 = REAL DATA: 490 in-sample villages in
+  prov 64 (E/N Kalimantan, Tarakan faults) per PVMBG KRB; dropping them =
+  sample change, needs author decision. (c) 10_maps script rewritten for 2005
+  geometry + legend below map — NOT YET RUN (user halted execution).
+  (d) PODES-2002 sweep in paper requested — NOT STARTED.
+  (e) Match-rate ID question (94.1% uses which parent?) — INTERRUPTED,
+  unanswered; NOTE: 94.1% figure in main.tex ~411 refers to b2003 8-wave
+  balanced panel on id_parent_2003; per-wave 93.8-99.1 rates from JDE session
+  need source re-verification.
+- [--:--] MOBILIZATION CHANNEL (user request via external advice): full raw
+  audit DONE — rd_pass (r901b2/r1002c/r1001b2, 7 waves), signal
+  (r911/r910/r1007b/r1005b/r1005c; 2011+2014 coding REVERSED 1=weak 2=strong
+  0=none, verified from distributions), light_street (r502a/r502b; 2018
+  3-cat redesign = level break). Builder 09_build_mech_mobilization.py →
+  mech_mobilization_nb2005.csv (470,836 rows; levels sane: signal_strong
+  .43→.85, rd_pass_any .90→.98, light .60→.88). Monitoring vars (police,
+  siskam_build, n_linmas) already exist from earlier builders.
+  09_mech_mobilization_nb2005.do launched (csdid no-controls + TWFE ×5).
