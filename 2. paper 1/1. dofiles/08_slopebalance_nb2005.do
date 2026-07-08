@@ -54,6 +54,7 @@ gen double g_lnhh  = lh08 - lh05
 drop _p05 _p08 _h05 _h08 lp05 lp08 lh05 lh08
 label var g_lnpop "Pre-treatment ln(pop) growth 2005-2008"
 label var g_lnhh  "Pre-treatment ln(hh) growth 2005-2008"
+global ctrl_main  "$ctrl_base"
 global ctrl_slope "$ctrl_base g_lnpop g_lnhh"
 
 di as text ""
@@ -74,10 +75,12 @@ postfile `pf' str14 outcome str8 spec double att se p pre pre_p n ///
 
 foreach y in conflict_any conflict_warga {
     foreach s in main slope {
+        local cset "$ctrl_base"
+        if "`s'" == "slope" local cset "$ctrl_base g_lnpop g_lnhh"
         di as text " "
-        di as text "==== `y' | `s' ===="
+        di as text "==== `y' | `s'  (controls: `cset') ===="
         set seed 42
-        capture noisily csdid `y' ${ctrl_`s'}, ///
+        capture noisily csdid `y' `cset', ///
             ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
         if _rc {
             di as error "  csdid `y' `s' FAILED rc=" _rc
