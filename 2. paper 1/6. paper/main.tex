@@ -78,8 +78,8 @@
     \noindent
     Collective violence requires more than a motive: groups must also be
     able to meet, mobilize, and escape monitoring. We use earthquakes as a
-    shock that raises economic motives for disorder while destroying the
-    capacity to organize it. Using a seven-wave village
+    shock that reveals economic stress while weakening the capacity to
+    organize collective violence. Using a seven-wave village
     panel from Indonesia's Village Potential Survey (PODES, 2005--2024)
     matched to USGS ShakeMap shaking intensities, we estimate the effect of
     strong seismic exposure (Modified Mercalli Intensity $\geq$ VI) on
@@ -290,12 +290,13 @@ disrupted, survivors' time is absorbed by recovery), and raises $S$
 (security forces, responders, and aid organizations arrive). The net
 effect on communal conflict is therefore ambiguous ex ante, and negative
 whenever the capacity inputs bind before the motive input. Individual
-property crime, by contrast, requires $G$ alone: theft needs no contact
-between groups, no mobilization, and little coordination. The same shock
-should therefore move theft and communal violence in opposite directions
-if, and only if, it operates through the capacity inputs rather than by
-resolving grievances. This contrast is the identification idea behind the
-mechanism analysis in Section~\ref{sec:mechanism}.
+property crime, by contrast, is far less coordination-intensive and less
+dependent on inter-group contact than communal violence: theft loads mainly
+on $G$ and requires little of $C$ or $M$. The same shock should therefore
+move theft and communal violence in opposite directions when it operates
+through the capacity inputs rather than by resolving grievances. This
+contrast is the identification idea behind the mechanism analysis in
+Section~\ref{sec:mechanism}.
 
 \paragraph{Income-destruction channel.}
 The canonical opportunity-cost model \citep{becker1968} predicts that any shock
@@ -584,7 +585,7 @@ Number of health centers & 0.333 & 0.567 & 0 & 9 \\
 \bottomrule
 \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
   Sample: KRB Medium/High seismic hazard zones, PODES waves 2005--2024,
-  nb2005 (native 2005 boundaries) baseline. Total observations: 260,736
+  nb2005 (2005--2024) baseline. Total observations: 260,736
   (outcome variable); controls: 223,026--228,750 due to structural missing
   values (lagged controls missing for wave 2005 observations, as no prior
   PODES wave is available). MMI lag~3 missing for 2002 field wave (lookup
@@ -821,8 +822,8 @@ definition-consistent) with clean pre-treatment leads.
 \begin{table}[H]
   \centering
   \caption{Primary DiD Estimates: Effect of First MMI$\geq$VI Exposure on
-    Communal Conflict\\\textit{Baseline: nb2005 (native 2005 boundaries),
-    KRB Medium/High, PODES 2005--2024}}
+    Communal Conflict\\\textit{Baseline: nb2005 (2005--2024),
+    KRB Medium/High}}
   \label{tab:staggered_nb2005}
   \input{tables/tab_staggered_windowed_nb2005.tex}
 \end{table}
@@ -1904,7 +1905,7 @@ Table~\ref{tab:mech_mobilization} reports the evidence.
     (signal-strength coding reversed in 2011 and 2014, verified from the value
     distributions); road passability from r901b2, r1002c, and r1001b2;
     year-round passability is available from 2011 onward only. Items are
-    aggregated to constant-boundary 2005 parent villages by the maximum and
+    aggregated to constant 2003-parent boundaries by the maximum and
     coded binary. Pre\_avg is the aggregate pre-treatment event-study mean
     with its $p$-value in parentheses. $^{*}p<0.1$, $^{**}p<0.05$,
     $^{***}p<0.01$.}
@@ -2332,9 +2333,14 @@ are broken and in territory reorganizations (notably new provinces in
 Papua).
 
 \paragraph{Why nb2005 is the primary baseline.}
-The choice between the 2003-anchored eight-wave panel (b2003) and the
-native-2005 seven-wave panel (nb2005) is disciplined by diagnostics, not
-by results: the b2003 design fails the CS(2021) pre-trend test
+Both baselines share the same constant 2003-parent analysis unit and differ
+in two respects. The eight-wave b2003 panel spans 2002--2024 and measures
+earthquake exposure on the 2003-parent polygons, whereas the primary
+seven-wave nb2005 panel restricts attention to 2005--2024 and measures
+exposure on the finer native-2005 village polygons before aggregating them to
+the same 2003 parent, which is the source of its label. The choice between
+them is disciplined by diagnostics, not by results: the b2003 design fails the
+CS(2021) pre-trend test
 (Pre\_avg $= +0.013^{***}$), driven by elevated pre-treatment conflict in
 its early-treated cohorts, while nb2005 passes cleanly ($p = 0.64$;
 Section~\ref{sec:identification}). The 2002 field wave also uses a
@@ -2413,7 +2419,7 @@ notes for every event ship with the replication package.
   \bottomrule
   \multicolumn{5}{p{0.93\textwidth}}{\footnotesize
     Source: ACLED yearly files 2016--2024, precision-1 Riots/Mob-violence
-    events point-in-polygon matched to native village boundaries and
+    events point-in-polygon matched to native 2005 village polygons and
     assigned to exact May-to-May PODES windows; treated village-waves under
     the windowed absorbing first-exposure design. Extraction:
     \texttt{gis/08\_acled\_event\_notes.py} $\to$
@@ -2455,8 +2461,8 @@ notes for every event ship with the replication package.
     Source: \texttt{08\_placebo\_reporting\_nb2005.do} (builder:
     \texttt{gis/08\_build\_placebo\_admin.py}). Placebos are village-head
     age and a female-head indicator from the raw PODES apparatus module
-    (six waves; 2011 excluded, coding unverifiable), aggregated to native
-    2005 parent boundaries by the mean across constituent villages.
+    (six waves; 2011 excluded, coding unverifiable), aggregated to constant
+    2003-parent boundaries by the mean across constituent villages.
     CS(2021): dripw, notyet, no controls, analytical SEs. TWFE: village and
     wave fixed effects, village-clustered SEs. Both placebo outcomes trend
     strongly over the panel (mean head age rises from 43.6 to 48.3; the

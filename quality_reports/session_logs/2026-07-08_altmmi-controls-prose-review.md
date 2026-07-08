@@ -132,3 +132,15 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
     (pop, hh, dist). x2 outcomes. Rationale: rd_asph used as lagged control
     AND shown falling 6.1pp post-treatment = bad control; baseline-fixed
     covariates answer it empirically. Paragraph pending results.
+  C DONE (08_badcontrol_baseline_nb2005.do, log clean, verified from CSV):
+    conflict_any ATT by control set — headline lagged −0.0288***/Pre p=.64;
+    DROP rd_asph −0.0284***/Pre p=.78 (clean, key: result not through road
+    control); DEMO-only (pop/hh/dist) −0.0328***/Pre p=.78 (clean, demographic
+    controls do the PT-cleaning not infra); baseline-2005-fixed −0.0250***
+    BUT Pre +0.014 p=.001 FAILS (level-match cannot remove growth-trend slope
+    → why time-varying path used, disclosed honestly). warga: base −0.012
+    (p=.11, = paper line 1496 already), demo −0.0164***. New subsec:badcontrol
+    "Are the Covariates Bad Controls?" + tab:badcontrol after covtrends;
+    added angrist_pischke2009 to bib. Framing: DR base-period balancing (not
+    post-treatment structural) + drop-rd_asph + demo-only both clean.
+    Compile 86 pp, 0 err, 0 undef ref/cite (verified pdfinfo+main.log).
