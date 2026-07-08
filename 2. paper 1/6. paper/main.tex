@@ -888,7 +888,10 @@ estimate is therefore an artifact of a floor in a post-civil-conflict
 province rather than evidence of a conflict-increasing earthquake effect;
 consistent with this, the 2018 Lombok--Palu cohort (G7), whose
 earthquakes were far more destructive, shows the largest negative cohort
-ATT ($-5.1^{***}$). The negative aggregate
+ATT ($-5.1^{***}$). Dropping G6 leaves the headline ATT unchanged, and
+dropping Aceh province altogether makes it larger, confirming that this
+cohort holds the estimate toward zero rather than driving it
+(Appendix Table~\ref{tab:dropaceh_g6}). The negative aggregate
 effect is not driven by any single cohort, but it is not universal
 cohort-by-cohort either. A natural concern is that the result leans on the
 Padang 2009 cohort, the largest identified cohort. It does not: excluding
@@ -2245,6 +2248,47 @@ summarized in Section~\ref{sec:robustness}.
     Source: \citet{goodman_bacon2021}.}
   \label{fig:bacon_nb2005}
 \end{figure}
+
+\subsection{Dropping the G6 Cohort and Aceh Province}
+
+The G6 cohort is the only positive-ATT cohort (Section~\ref{sec:results}), an
+artifact of a floor effect in post-conflict Aceh, where the last pre-treatment
+conflict rate was near zero. Table~\ref{tab:dropaceh_g6} confirms that this
+cohort holds the headline estimate toward zero rather than driving it: dropping
+G6 leaves the composite ATT essentially unchanged ($-0.0289$ versus $-0.0288$),
+while dropping Aceh province entirely makes the effect \emph{larger}
+($-0.0333$), as does dropping both ($-0.0347$). Pre-trends remain clean
+throughout, and the definition-consistent \emph{warga} outcome moves in the
+same direction, sharpening from $p = 0.11$ to $p = 0.06$ once Aceh is removed.
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Dropping the G6 Cohort and Aceh Province\\
+    \textit{Baseline: nb2005, window-aligned first exposure, CS(2021) with
+    lagged controls}}
+  \label{tab:dropaceh_g6}
+  \small
+  \begin{tabular}{lcccc}
+  \toprule
+   & \multicolumn{2}{c}{Composite (\emph{conflict\_any})} & \emph{Warga} & \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-4}
+  Specification & CS(2021) ATT & Pre\_avg ($p$) & CS(2021) ATT & $N$ \\
+  \midrule
+  Main (full sample)   & $-0.0288^{***}$ & $-0.003$ (0.64) & $-0.0120$     & 223,026 \\
+  Drop G6 cohort       & $-0.0289^{***}$ & $-0.003$ (0.64) & $-0.0120$     & 221,140 \\
+  Drop Aceh province   & $-0.0333^{***}$ & $-0.004$ (0.47) & $-0.0136^{*}$ & 198,187 \\
+  Drop Aceh $+$ G6     & $-0.0347^{***}$ & $-0.004$ (0.54) & $-0.0140^{*}$ & 197,907 \\
+  \bottomrule
+  \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
+    Source: \texttt{08\_dropaceh\_g6\_nb2005.do}. Each row re-estimates the
+    primary CS(2021) specification (dripw, not-yet-treated controls, lagged
+    covariates) on a restricted sample. G6 is the Aceh Pidie Jaya cohort, the
+    only cohort with a positive ATT; Aceh province is identified by the first
+    two digits of \texttt{id\_parent\_2003}. Pre\_avg is the aggregate
+    pre-treatment event-study coefficient (a conditional parallel-trends test).
+    $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
 
 \subsection{Cohort and Event Dependence: Leave-One-Out}
 

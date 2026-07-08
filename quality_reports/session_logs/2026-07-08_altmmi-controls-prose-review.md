@@ -279,3 +279,22 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   P4 boundary consistency: already clean (0 "native 2005 boundaries" remain).
   OPEN: P6 submission package (data availability/replication/COI/funding/ethics)
   needs author info; P7 Susenas blocked (BPS pending). Compile 87pp 0 err/undef.
+- [20:xx] REVIEWER main(14) work-order items DONE:
+  Item1 parallel-trends "passes" -> "does not reject differential pre-trends
+    after conditioning..." (intro verbatim reviewer version + Sec6.1 + appendix
+    fig caption). Item2 bad-control (done). Item3 boundary Table4/dcdh note ->
+    "2005-2024 window on constant 2003-parent boundaries" (only dcdh displayed;
+    other native-2005 tables unused). Item6 +2 sentences: no mediation shares,
+    no theft-as-control (bad control). Item7 event-study already main text +
+    honest caveat added to caption. Item8 ACLED main text condensed, sidewaystable
+    moved to app:acled_events.
+  ★ Item4 drop-Aceh/G6 (08_dropaceh_g6_nb2005.do, log clean; tab:dropaceh_g6 in
+    app:robust_detail): conflict_any main -0.0288***/Pre .64; dropG6 -0.0289***
+    (IDENTICAL); dropAceh -0.0333*** (LARGER, Pre .47); dropboth -0.0347***.
+    warga: main -0.012 (p.11), dropAceh -0.0136* (p.064), dropboth -0.0140*
+    (p.062). Proves G6/Aceh floor-effect holds estimate TOWARD zero, not driving
+    it. Main-text G6 para gets pointer sentence. Compile 89pp 0 err/undef.
+  OPEN: Item5 entropy/slope balancing (ebalance NOT in approved package set;
+    concern already covered by conditional-PT + demographic-only bad-control +
+    drop-Aceh/G6 -> recommend skip or lighter pre-growth-control version).
+    Item9 submission package (needs author funder/grant/IRB/repo details).
