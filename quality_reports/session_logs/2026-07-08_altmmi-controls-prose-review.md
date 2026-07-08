@@ -318,3 +318,19 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   Compile 89pp, 0 err/undef. OPEN: Wajib-5 online-appendix divider (minor);
   rec-6 entropy balancing (package unavailable); rec-7 ext-validity sentence
   (paper already has portability para); opt Susenas/submission-package pending.
+- [22:xx] SELF-REFEREE follow-up (user: tindaklanjuti yg tingkatkan kualitas;
+  Susenas excluded pending data). 4 highest-value referee concerns addressed:
+  M1 (reporting bias, most dangerous): elevated to first-class identification
+    assumption "Measurement and reporting validity" in Sec 4 (theft rises on
+    same form -> rules out general reporting collapse; points to full treatment).
+  D3 (magnitude plausibility): +para in Results — rare coordination-intensive
+    outcome -> large relative/small absolute; dose-responsive (Lombok G7 -5.1);
+    conservative-CI 25% still meaningful.
+  D4 (warga vs composite): explicit framing — composite=headline, warga=more
+    conservative definition-consistent check; warga sig at dynamic t+1 & SA t0
+    but pooled ATT p=0.11; no claim depends on warga aggregate significance.
+  M2 (ACLED construct): structural argument added — ACLED & PODES have OPPOSITE
+    post-disaster reporting biases (media/NGO flood treated villages -> ACLED
+    inflates; busy officials -> PODES concern other way); divergence expected,
+    guards against reporting-artifact reading. D1/D2/D5 already handled.
+  Compile 91pp, 0 err/undef.
