@@ -68,3 +68,21 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   .43→.85, rd_pass_any .90→.98, light .60→.88). Monitoring vars (police,
   siskam_build, n_linmas) already exist from earlier builders.
   09_mech_mobilization_nb2005.do launched (csdid no-controls + TWFE ×5).
+- [10:17] First mech run FAILED r(4) (unicode set with data in memory from
+  reused MCP session); fixed by moving clear all BEFORE unicode; relaunched.
+  [LEARN:stata-mcp] background sessions reuse state — always clear all first.
+- [10:35] MOBILIZATION RESULTS (log clean, 0 errors, N=274,288):
+  * signal_strong: csdid ATT −0.0310*** (p=.0002), Pre_avg p=.31 CLEAN,
+    treated pre-mean .682, Post_avg −0.049; TWFE +0.028 WRONG SIGN =
+    staggered bias on trending outcome (signal .43→.85) — same pattern as
+    placebos, heterogeneity-robust estimator required. ★ KEY channel-2 result.
+  * signal_none: ATT +0.0127** (p=.026) consistent direction BUT Pre_avg
+    +0.032 p<.001 FAILS (treated remoter pre-exposure) — caveat/appendix.
+  * rd_pass_any: ATT −0.001 (p=.80) precise null, PT clean; pre-mean .95
+    (ceiling). rd_pass_allyr: −0.007 (p=.22), PT clean. Passability margin
+    does not move; quality margin does (rd_asph Post −0.061*** covtrends).
+  * light_street: ATT +0.044*** POSITIVE with failed PT (+0.027 p=.0003) —
+    reconstruction/electrification + state presence, not disruption;
+    downgrade (S-input reading possible but PT-failed).
+  Files: 09_build_mech_mobilization.py, mech_mobilization_nb2005.csv,
+  09_mech_mobilization_nb2005.do/.log.
