@@ -219,3 +219,18 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   paragraph "Why the analysis begins in 2005" = questionnaire-comparability only
   (v1703 broad konflik vs r1202a perkelahian massal). Main text still ends p57,
   appendix p60.
+- [14:xx] MECHANISMS de-dup + CONSISTENCY FIX (continuing trim per reviewer):
+  FOUND CONTRADICTION: old "Direct Evidence" subsec claimed gotong royong
+  "rises 2.2pp = emergency mobilization" (TWFE) while new Social Capital subsec
+  reports gotong CS null (+0.003, p=.41) = "no solidarity surge". Verified CS
+  event-study path is MESSY (Tm1 +0.051***, Tm3 -0.074**, simple ATT null) so
+  the TWFE emergency-mobilization reading is NOT supported. RESOLVED: removed
+  the superseded "Direct Evidence" direct-outcomes block (tab:mechanism_direct
+  + gotong/worship/linmas/migration discussion) - gotong/worship now
+  authoritative in Social Capital (CS-based), linmas/migration failed PT.
+  Kept heterogeneity interactions, renamed to subsec "Suggestive Heterogeneity"
+  (subsec:mech_het), REORDERED to END of Mechanisms (after Social Capital) so
+  order = Discriminating -> Channels -> Communication -> Social Capital ->
+  Heterogeneity -> External. No orphan refs; tab_mechanism_direct file now
+  unused (harmless). Main text 59->~57pp; total 86pp; 0 err/undef.
+  This fix removes a reviewer red-flag (self-contradiction on gotong royong).
