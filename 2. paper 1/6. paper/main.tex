@@ -1873,6 +1873,100 @@ of greater remoteness and of post-disaster reconstruction respectively.
 Both fail the pre-trend test, so neither can be read causally.
 Appendix~\ref{app:mech_mobilization} reports them in full.
 
+%-------------------------------------------------------------------------------
+\subsection{Social Capital and Post-Disaster Solidarity}
+\label{subsec:mech_socialcapital}
+
+Does the decline in conflict instead reflect a rise in social cohesion? A
+natural alternative interpretation is that disasters reduce communal violence
+by strengthening solidarity, cooperation, and social capital, the same
+resources that a large literature links to post-disaster recovery
+\citep{aldrich2012}. If exposed villages respond to an earthquake with a
+durable increase in collective activity, then the fall in communal conflict
+might reflect a general cohesion surge rather than any change in the specific
+inputs to violence. Table~\ref{tab:mech_socialcapital} reports the evidence.
+
+\begin{table}[H]
+  \centering
+  \caption{Social Capital and Collective Activity\\\textit{Baseline: nb2005,
+    window-aligned absorbing first exposure, no controls}}
+  \label{tab:mech_socialcapital}
+  \footnotesize
+  \begin{tabular}{lccccc}
+  \toprule
+  Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg \\
+   & pre-mean & ATT & & & ($p$) \\
+  \midrule
+  Gotong-royong practice               & ---   & $+0.0034$ & (0.0041) & 0.408 & $-0.0035$ (0.66) \\
+  Worship venues (log)                 & ---   & $-0.0024$ & (0.0044) & 0.586 & $-0.0027$ (0.48) \\
+  Karang Taruna youth org (2018--2024) & 0.837 & $+0.0125$ & (0.0115) & 0.275 & $-0.0065$ (0.71) \\
+  \bottomrule
+  \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
+    Source: gotong-royong practice and worship venues from
+    \texttt{09\_mech\_fresh\_firststage\_nb2005.do}; Karang Taruna from
+    \texttt{09\_mech\_socialcapital\_nb2005.do} (builder:
+    \texttt{gis/09\_build\_mech\_socialcapital.py}, output
+    \texttt{mech\_socialcapital\_nb2005.csv}). Each row is a separate CS(2021)
+    estimation (dripw, not-yet-treated controls, wave-ordinal time, no lagged
+    controls), on the nb2005 windowed absorbing-exposure sample of
+    $N=274{,}288$ village-waves. Gotong-royong practice is an indicator that
+    mutual-aid community labor is practiced; worship venues is the log of one
+    plus the count of places of worship; Karang Taruna is an indicator that the
+    village has a Karang Taruna youth organization, available for the
+    2018--2024 waves only. Treated pre-mean is the mean among ever-treated
+    villages in their pre-exposure waves; it is not reported (---) for the two
+    outcomes whose pre-exposure level is not separately recoverable from the
+    estimation log. Pre\_avg is the aggregate pre-treatment event-study mean
+    with its $p$-value in parentheses, and all three outcomes have clean
+    pre-trends. All three ATT estimates are statistically insignificant.
+    $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
+The PODES proxies give little support for this explanation in the medium run.
+The practice of gotong royong, namely mutual-aid community labor, is
+essentially unchanged after exposure (ATT $+0.003$, $p=0.41$), a precise null
+resting on a flat pre-trend (Pre\_avg $p=0.66$). The (log) count of worship
+venues also moves negligibly (ATT $-0.002$, $p=0.59$; Pre\_avg $p=0.48$), so
+places of collective gathering are not permanently lost. In the shorter
+2018--2024 panel, the presence of a Karang Taruna village youth organization is
+likewise flat (ATT $+0.013$, $p=0.28$) on a high base of 84 percent, again with
+a clean pre-trend, though this window is short and the estimate is
+correspondingly low-powered.
+
+Taken together, we find no evidence of a medium-run increase in measured
+collective activities or village organizations after earthquake exposure. The
+PODES proxies do not support a social-capital-surge explanation for the decline
+in communal conflict.
+
+It is important to note what these results do and do not establish. They do not
+rule out short-lived solidarity in the days and weeks immediately after a
+disaster, which PODES, observed at multi-year intervals, cannot detect. PODES
+also does not measure trust, attitudes, or social norms directly. It records
+proxies, namely the practice of gotong royong, the presence of village
+organizations, and the count of collective venues. We therefore read these
+outcomes as evidence on observed collective activity, not as a full measure of
+social capital.
+
+There is a further conceptual reason not to expect solidarity to explain the
+result. Social capital is not automatically peace-promoting. The same
+collective organization that supports cooperation can also lower the cost of
+mobilizing violence, so denser networks may raise as well as reduce the risk of
+communal conflict \citep{yanagizawadrott2014}. The relevant question is
+therefore not whether social capital exists, but whether the shock changes the
+specific coordination inputs that communal violence requires, namely the
+contact and mobilization capacity $C$ and $M$ in
+Equation~\ref{eq:production}. This is the sense in which the paper's title
+distinguishes motive from mobilization.
+
+On that question the stronger movement lies elsewhere. As
+Section~\ref{subsec:mech_mobilization} shows, exposure degrades communication
+and physical-contact infrastructure: strong mobile-phone signal falls, and road
+quality deteriorates even as gross passability holds near its ceiling. The
+evidence is thus more consistent with a reduction in mobilization and
+coordination capacity than with a generalized post-disaster surge in social
+capital.
+
 %===============================================================================
 \section{External Evidence: Newspaper-Based Event Data}
 \label{sec:external}
