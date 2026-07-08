@@ -1274,8 +1274,11 @@ whereas conditioning on them through doubly-robust weighting removes it
 (Pre\_avg $= -0.003$, $p = 0.64$), so the parallel-trends assumption this
 paper relies on is the \emph{conditional} version that CS(2021) with
 covariates estimates. The growth imbalance biases against the negative
-effect we find, and one post-treatment movement is informative in its own
-right: paved-road access falls by 6.1 percentage points after first
+effect we find, and conditioning on the pre-treatment growth slopes directly,
+rather than on covariate levels alone, leaves the estimate essentially unchanged
+($-0.0292$ versus $-0.0288$; Appendix~\ref{app:robust_detail},
+Table~\ref{tab:slopebalance}). One post-treatment movement is also informative
+in its own right: paved-road access falls by 6.1 percentage points after first
 exposure ($p < 0.001$), direct evidence of the contact-disruption input
 the conceptual framework requires.
 
@@ -2305,6 +2308,50 @@ same direction, sharpening from $p = 0.11$ to $p = 0.06$ once Aceh is removed.
     two digits of \texttt{id\_parent\_2003}. Pre\_avg is the aggregate
     pre-treatment event-study coefficient (a conditional parallel-trends test).
     $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
+\subsection{Balancing on Pre-Treatment Growth Slopes}
+
+Section~\ref{subsec:covtrends} shows that villages later struck by earthquakes
+grew modestly faster before exposure, so the primary specification relies on
+conditional rather than unconditional parallel trends. Because conditioning on
+covariate \emph{levels} cannot by itself remove a differential \emph{slope}, we
+add each village's pre-treatment growth in log population and log households
+(measured over 2005--2008 and held time-invariant) directly to the primary
+control set. The differential is real but small: ever-treated villages grew by
+7.3 log points in population against 6.3 for the never-treated (11.5 versus 10.4
+for households). Conditioning on these slopes leaves the estimate essentially
+unchanged (Table~\ref{tab:slopebalance}): the composite ATT is $-0.0292$ versus
+the headline $-0.0288$, with a clean conditional pre-trend, and the
+definition-consistent \emph{warga} outcome is likewise stable. The differential
+growth documented in Section~\ref{subsec:covtrends} therefore does not drive the
+result.
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Conditioning on Pre-Treatment Growth Slopes\\
+    \textit{Baseline: nb2005, window-aligned first exposure, CS(2021)}}
+  \label{tab:slopebalance}
+  \small
+  \begin{tabular}{lcccc}
+  \toprule
+   & \multicolumn{2}{c}{Composite (\emph{conflict\_any})} & \emph{Warga} & \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-4}
+  Control set & CS(2021) ATT & Pre\_avg ($p$) & CS(2021) ATT & $N$ \\
+  \midrule
+  Primary (lagged levels)          & $-0.0288^{***}$ & $-0.003$ (0.64) & $-0.0120$     & 223,026 \\
+  $+$ pre-treatment growth slopes  & $-0.0292^{***}$ & $-0.003$ (0.63) & $-0.0123^{*}$ & 223,008 \\
+  \bottomrule
+  \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
+    Source: \texttt{08\_slopebalance\_nb2005.do}. The second row adds each
+    village's pre-treatment growth in $\ln$(population) and $\ln$(households),
+    measured 2005--2008 and held time-invariant, to the primary lagged-level
+    control set. Entropy-balancing and coarsened-exact-matching packages were
+    not available, so adding the slopes as covariates achieves the same goal of
+    balancing treated and comparison villages on differential pre-treatment
+    trajectories. Pre\_avg is the aggregate pre-treatment event-study
+    coefficient. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
 \end{table}
 
