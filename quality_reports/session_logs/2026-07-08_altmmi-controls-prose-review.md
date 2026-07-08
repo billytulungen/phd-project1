@@ -102,3 +102,14 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   Coding trap: sports items BPS odd/even pair codes (bela diri 7/8 in
   2005/2008), odd=ada parity rule. Balai desa: no consistent item, dropped.
   n_lembaga builder 0-vs-missing pre-2018 handled in do-file.
+- [11:5x] SOCIAL-CAPITAL SUBSECTION inserted (Opus agent + independently
+  verified compile): subsec:mech_socialcapital (line 1878) "Social Capital and
+  Post-Disaster Solidarity" as alternative-explanation test; main table
+  tab:mech_socialcapital (gotong/worship/karang_taruna, all clean-null);
+  app:mech_socialcapital (sport_any, n_sport, ihs_lembaga, PT-fail + disclosure).
+  Compile 85 pp, 0 errors, 0 undefined refs (I re-verified via pdfinfo+main.log,
+  not just agent report). All 4 "---" are table placeholders/note, none in prose.
+  Framing: "no evidence of a medium-run increase in measured collective
+  activities" (author-safe phrasing), scope disclaimer (no short-run/trust),
+  dark-side tie to eq:production C,M + title. Cites aldrich2012 +
+  yanagizawadrott2014 (both pre-existing in bib).

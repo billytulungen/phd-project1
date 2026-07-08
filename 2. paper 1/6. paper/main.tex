@@ -2431,6 +2431,56 @@ pre-trend fails ($p<0.001$), we do not interpret it as a mechanism estimate.
   \end{tabular}
 \end{table}
 
+\section{Social Capital: Pre-Trend-Failed Outcomes}
+\label{app:mech_socialcapital}
+
+Three further outcomes from the social-capital battery in
+Section~\ref{subsec:mech_socialcapital} are reported here rather than in the
+main text because their pre-trends fail the CS(2021) diagnostic. The presence
+of any active sports-activity group falls after exposure, its count moves in
+the opposite direction, and the inverse-hyperbolic-sine of total village
+community institutions declines in the 2018--2024 panel, but in each case the
+aggregate pre-treatment event-study mean is itself significant, so treated and
+comparison villages were already diverging before first exposure. These
+outcomes move in directions consistent with either organizational disruption or
+measurement breaks across the 2018 questionnaire redesign, but their pre-trends
+caution against causal interpretation.
+
+\begin{table}[H]
+  \centering
+  \caption{Social-Capital Outcomes with Failed Pre-Trends\\\textit{Baseline:
+    nb2005, window-aligned absorbing first exposure, no controls}}
+  \label{tab:mech_socialcapital_appendix}
+  \footnotesize
+  \begin{tabular}{lccccc}
+  \toprule
+  Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg \\
+   & pre-mean & ATT & & & ($p$) \\
+  \midrule
+  Sports-activity group (any)            & 0.882 & $-0.0134^{**}$ & (0.0058) & 0.021 & $+0.0106$ (0.017) \\
+  Sports groups (count)                  & 3.07  & $+0.0059$      & (0.0390) & 0.880 & $+0.0965$ (0.000) \\
+  Total village institutions (ihs, 2018--2024) & --- & $-0.0224$ & (0.0221) & 0.312 & $+0.1319$ (0.021) \\
+  \bottomrule
+  \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
+    Source: \texttt{09\_mech\_socialcapital\_nb2005.do} (builder:
+    \texttt{gis/09\_build\_mech\_socialcapital.py}, output
+    \texttt{mech\_socialcapital\_nb2005.csv}). Sports-activity group (any) is an
+    indicator that the village has at least one active sports group; sports
+    groups (count) is the number of such groups; total village institutions is
+    the inverse-hyperbolic-sine of the count of village community institutions
+    (PKK, Karang Taruna, adat, farmer, water-user, and community groups). The
+    sports-group item count changes across waves, from 8 items in 2005 and 2008
+    to 10 items from 2011 onward, which introduces a level break absorbed by the
+    wave fixed effects; total village institutions is available for the
+    2018--2024 waves only. CS(2021): dripw, not-yet-treated controls,
+    wave-ordinal time, no controls, on the nb2005 windowed sample of
+    $N=274{,}288$ village-waves. Each outcome shows a significant pre-trend
+    (Pre\_avg column), so the ATT estimates cannot be interpreted causally.
+    Pre\_avg is the aggregate pre-treatment event-study mean with its $p$-value
+    in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}
+
 \section{Covariate Trajectories: CS(2021) on Observables}
 \label{app:covtrends}
 
