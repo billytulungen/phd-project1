@@ -184,3 +184,16 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   Trajectories to pointers to existing appendices. KEEP: Parallel Trends,
   Alt-Clustering summary, Bad-Controls, Taking Stock, ALL Mechanisms. Target
   main text <=53pp. NUMBERS UNCHANGED (relocation only).
+- [13:xx] TRIM DONE (Opus agent): 7 robustness subsections relocated to new
+  Appendix F "Additional Robustness Detail" (app:robust_detail) + HonestDiD/
+  Covariate Trajectories condensed to pointers. Main text 65->59 pp (Conclusion
+  p57, appendix p60); total 90 pp; 0 err/undef. KEPT: Parallel Trends,
+  Alt-Clustering, Bad-Controls, Taking Stock, ALL Mechanisms. Numbers unchanged
+  (pure relocation). Did NOT reach 53pp target — remaining gap needs touching
+  Mechanisms (selling point, user said keep) — flagged, not done.
+- [13:xx] ARROWS NARRATED (user: "pada paper tidak menggunakan ->"): all 9
+  arrow instances removed. main.tex: conceptual causal chain (damage->income
+  ->oppcost->conflict rewritten as prose), wave_num mapping (2002->1...
+  narrated), ACLED note (->  -> "produces"). tables: tab_dcdh + tab_estimator
+  "0->1->0" -> "from 0 to 1 and back to 0". Verified 0 arrows remain anywhere;
+  compile 0 err/undef, 90 pp.
