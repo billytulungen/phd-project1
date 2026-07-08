@@ -234,3 +234,19 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   Heterogeneity -> External. No orphan refs; tab_mechanism_direct file now
   unused (harmless). Main text 59->~57pp; total 86pp; 0 err/undef.
   This fix removes a reviewer red-flag (self-contradiction on gotong royong).
+- [14:xx] TRIM (b) Results/Channels per user "commit lalu lanjut (b)":
+  COMMIT: auto-commit hook already committed all session work (main.tex clean,
+  do-files tracked). NOTE: maps script committed in rewritten 2005-geometry form
+  but UNRUN (figures still from old 2003 script, match captions) -> flagged as
+  separate cleanup, not blocking. Trims (numbers unchanged):
+  * Goodman-Bacon prose condensed to 2 sentences + Bacon FIGURE moved to
+    app:robust_detail.
+  * nonlinearity paragraph + calendar-artifact paragraph condensed.
+  * Channels Consistent: contact-disruption + recovery paragraphs tightened.
+  * Benchmark TWFE sidewaystable (tab:main_nb2005) MOVED to app:robust_detail
+    (distributed-lag numbers stay in prose; ref -> "Appendix Table").
+  RESULT: main text 57->56 pp (appendix start 60->57 across b2003+mech+trim(b)),
+  total 87, 0 err/undef. Down from 65pp at session start.
+  STOPPED at 56pp: remaining Results tables/figures (estimator-comparison
+  table+figure = centerpiece; dCdH table = placebo disclosure; event study)
+  are core; cutting to 53 would hollow Results = author judgment call.
