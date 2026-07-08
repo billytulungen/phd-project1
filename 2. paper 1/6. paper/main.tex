@@ -382,11 +382,14 @@ directly with a four-part reporting-artifact analysis in
 Section~\ref{sec:mechanism} and an external event-data comparison in
 Section~\ref{sec:external}.
 
-The analysis uses eight PODES waves. The wave labeled \textit{PODES 2003} by
-BPS was enumerated in August 2002 and is hereafter referred to as the 2002 field
-wave (\texttt{year\_podes = 2002}). Subsequent waves (2005, 2008, 2011, 2014,
-2018, 2021, and 2024) were each enumerated in May of their label year.
-This eight-wave panel spans 22 years of Indonesian village history and covers
+The analysis uses seven PODES waves enumerated between 2005 and 2024, each
+fielded in May of its label year (2005, 2008, 2011, 2014, 2018, 2021, and
+2024). An earlier wave, labeled \textit{PODES 2003} by BPS but enumerated in
+August 2002 (\texttt{year\_podes = 2002}), is used only to anchor the
+village-boundary crosswalk described below. We exclude it from estimation
+because its conflict question measures a broader concept that is not
+comparable to the outcome used from 2005 onward, as we explain in
+Section~\ref{sec:results}. The analysis window of 2005--2024 covers
 six major seismic events of national significance: the 2004--05 Sumatra-Andaman
 sequence, the 2006 Yogyakarta earthquake, the 2009 Padang--Pariaman earthquake,
 and several subsequent events in Lombok (2018), Sulawesi (2018), and West Java
@@ -400,7 +403,7 @@ onward, cross-wave comparability is a real concern, and we address it
 directly with a definition-consistent subtype (below) and a dedicated
 robustness check in Section~\ref{sec:robustness}. A narrower subtype,
 \texttt{conflict\_warga} (civilian-vs-civilian brawl), is available in all
-eight waves and used as a comparability check in the robustness section.
+seven analysis waves and used as a comparability check in the robustness section.
 
 \paragraph{Village boundary harmonization.}
 Indonesia underwent extensive administrative subdivision (\textit{pemekaran
@@ -745,15 +748,6 @@ although the first placebo coefficient is positive and significant
 (Table~\ref{tab:dcdh_nb2005}); this is why we rely on the full set of
 pre-trend diagnostics below rather than on any single test.
 
-For the b2003 eight-wave baseline, the corrected CS(2021) specification
-with the wave-ordinal time variable yields Pre\_avg = $+0.013$ (SE = 0.004,
-$z = 3.49$, $p < 0.001$), indicating a parallel-trends violation.
-This b2003 failure is confirmed by a cohort-restricted TWFE event study:
-villages eventually treated at waves 3+ had significantly higher conflict
-rates 2--3 waves before treatment ($\hat{\beta}_{-3} = +0.013^{**}$,
-$\hat{\beta}_{-2} = +0.025^{***}$). The b2003 baseline is therefore
-restricted to the robustness appendix; all primary causal claims use nb2005.
-
 \paragraph{No anticipation.}
 Seismic events at the frequency of PODES surveys (every 3 years) are
 unforecastable. Villages cannot systematically adjust conflict behavior
@@ -1036,17 +1030,18 @@ absorbing and episodic designs visibly bracket a common effect range.
   \label{fig:estimator_comparison}
 \end{figure}
 
-Baseline-boundary choice, by contrast, is disciplined by the pre-trend
-evidence rather than pooled. The 2003-boundary baseline is reported only as
-a diagnostic exercise because it fails the pre-trend test (corrected spec:
-Pre\_avg $= +0.013^{***}$, $p<0.001$; Section~\ref{sec:identification});
-all causal claims in this paper are based on the nb2005 design. The PODES
-2003 wave (field year 2002) is not discarded: it enters the b2003
-diagnostic analysis in Appendix~\ref{app:b2003}, but because that design
-fails parallel trends, we do not read its estimates as supporting or
-qualifying the causal claim in either direction. Excluding it from the
-primary design is a diagnostics-driven choice made before, and independent
-of, the estimated treatment effect.
+The sample period, by contrast, reflects a measurement choice rather than a
+robustness margin. We begin the analysis in 2005 and exclude the PODES 2003
+wave, which was enumerated in 2002, for a reason of outcome comparability.
+That wave records conflict through variable \texttt{v1703}, which asks
+whether any \textit{konflik} (conflict of any kind) occurred in the past
+year, a broad concept. From 2005 onward the questionnaire instead asks
+specifically about \textit{perkelahian massal} (mass communal brawl):
+variable \texttt{r1202a} in 2005 and its successors in later waves. The 2002
+item therefore measures a wider outcome than the one we study, so pooling it
+with the later waves would mix two different conflict concepts. Excluding it
+keeps the outcome definition anchored to mass communal brawl throughout the
+analysis window.
 
 \subsection{Intensity Gradient}
 
@@ -1143,19 +1138,6 @@ identifying variation. We conclude that the opposite-signed lead pair is
 residual noise from the 2008 definition change rather than reversion
 dynamics, and the HonestDiD bounds quantify how much of it the estimate
 could absorb in any case.
-
-The b2003 eight-wave baseline fails parallel trends in the corrected
-CS(2021) specification:
-Pre\_avg $= +0.013^{***}$ ($p < 0.001$). A cohort-restricted TWFE
-event study confirms this is a genuine violation: villages eventually
-treated at waves 3+ had significantly elevated conflict rates 2--3 waves
-before treatment ($\hat{\beta}_{-3} = +0.013^{**}$, $t = 3.01$;
-$\hat{\beta}_{-2} = +0.025^{***}$, $t = 4.35$). This declining pre-treatment
-conflict trajectory (high conflict before, falling toward the treatment wave)
-suggests selection into treatment cohorts is correlated with village conflict
-dynamics in the b2003 panel but not in the nb2005 panel. All b2003 results
-are reported in Appendix~\ref{app:b2003} for completeness, with explicit
-parallel-trends failure notation.
 
 \subsection{Cohort and Event Dependence: Leave-One-Out}
 \label{subsec:loco}
@@ -2172,22 +2154,19 @@ are concentrated in newly created administrative areas whose MFD chains
 are broken and in territory reorganizations (notably new provinces in
 Papua).
 
-\paragraph{Why nb2005 is the primary baseline.}
-Both baselines share the same constant 2003-parent analysis unit and differ
-in two respects. The eight-wave b2003 panel spans 2002--2024 and measures
-earthquake exposure on the 2003-parent polygons, whereas the primary
-seven-wave nb2005 panel restricts attention to 2005--2024 and measures
-exposure on the finer native-2005 village polygons before aggregating them to
-the same 2003 parent, which is the source of its label. The choice between
-them is disciplined by diagnostics, not by results: the b2003 design fails the
-CS(2021) pre-trend test
-(Pre\_avg $= +0.013^{***}$), driven by elevated pre-treatment conflict in
-its early-treated cohorts, while nb2005 passes cleanly ($p = 0.64$;
-Section~\ref{sec:identification}). The 2002 field wave also uses a
-broader conflict question (\textit{konflik} rather than
-\textit{perkelahian massal}), so excluding it removes the one wave whose
-outcome wording differs. All b2003 results appear in
-Appendix~\ref{app:b2003} with explicit failure notation.
+\paragraph{Why the analysis begins in 2005.}
+The analysis window is 2005--2024, and all village units are harmonized to
+constant 2003-parent boundaries so that the panel tracks fixed geographic
+units through administrative subdivision. We exclude the earlier PODES 2003
+wave, which was enumerated in 2002, because its conflict question is not
+comparable to the outcome used from 2005 onward. That wave measures conflict
+through variable \texttt{v1703}, which asks whether any \textit{konflik}
+(conflict of any kind) occurred in the past year, a broad concept. From 2005
+the questionnaire instead asks specifically about \textit{perkelahian massal}
+(mass communal brawl): variable \texttt{r1202a} in 2005 and its successors in
+later waves. Because the 2002 item captures a wider outcome than the
+mass-brawl measure we study, we begin the analysis in 2005, the first wave in
+which that outcome is defined consistently.
 
 \paragraph{Crosswalk robustness.}
 Two re-estimations verify that the harmonization rules do not drive the
@@ -2778,55 +2757,7 @@ attribute the noisier columns (1) and (3), relative to column (2), to the
 coarser kabupaten-level aggregation, and do not claim more than column (2)
 supports.
 
-\section{b2003 Results (Eight-Wave Baseline, Parallel Trends Fails)}
-\label{app:b2003}
-
-\textit{Note: The b2003 baseline fails the CS(2021) parallel trends Wald test}
-($\text{Pre\_avg} = +0.013^{***}$, $p < 0.001$) \textit{and the dCdH placebo test}
-($p = 0.015$). \textit{Results are reported for completeness but should not be
-used for primary causal inference. The nb2005 primary baseline is the
-identification sample.}
-
-\begin{table}[H]
-  \centering
-  \caption{Benchmark TWFE Distributed-Lag: b2003 Eight-Wave Baseline
-    (Parallel Trends FAILS)}
-  \label{tab:main_b2003}
-  \small
-  \begin{tabular}{lcccc}
-  \toprule
-   & \multicolumn{2}{c}{Continuous MMI} & \multicolumn{2}{c}{Binary MMI$\geq$VI} \\
-  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-   & (1) No controls & (2) Controls & (3) No controls & (4) Controls \\
-  \midrule
-  $L_1(\text{MMI})$ & $-0.000^{*}$ & $-0.000^{*}$ & & \\
-   & $(0.000)$ & $(0.000)$ & & \\[3pt]
-  $L_2(\text{MMI})$ & $0.000^{*}$ & $0.000^{**}$ & & \\
-   & $(0.000)$ & $(0.000)$ & & \\[3pt]
-  $L_3(\text{MMI})$ & $-0.000$ & $-0.000$ & & \\
-   & $(0.000)$ & $(0.000)$ & & \\[3pt]
-  $L_1(D_{mmi6})$ & & & $-0.003$ & $-0.003$ \\
-   & & & $(0.004)$ & $(0.004)$ \\[3pt]
-  $L_2(D_{mmi6})$ & & & $-0.009^{***}$ & $-0.008^{**}$ \\
-   & & & $(0.003)$ & $(0.003)$ \\[3pt]
-  $L_3(D_{mmi6})$ & & & $-0.017^{***}$ & $-0.017^{***}$ \\
-   & & & $(0.003)$ & $(0.003)$ \\
-  \midrule
-  Observations & 261,366 & 256,993 & 261,366 & 256,993 \\
-  Adj.\ $R^2$ & 0.072 & 0.073 & 0.072 & 0.073 \\
-  \bottomrule
-  \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
-    Baseline: b2003 (id\_parent\_2003, eight waves, 2002--2024).
-    SE clustered at village level.
-    Village FE + wave FE (\texttt{reghdfe}).
-    Sample: KRB Medium/High. Controls: all ten lagged village covariates.
-    \textbf{Warning}: b2003 CS(2021) Wald test rejects parallel trends
-    ($\text{Pre\_avg} = +0.013^{***}$, $p < 0.001$).
-    $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
-  \end{tabular}
-\end{table}
-
-\section{Event Study Figures: All Baselines}
+\section{Event Study Figures}
 
 \begin{figure}[H]
   \centering
@@ -2836,17 +2767,6 @@ identification sample.}
   \subfloat[dCdH, nb2005]{%
     \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_nb2005.pdf}}
   \caption{Event Study: nb2005 Primary Baseline (Parallel Trends Passes)}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \subfloat[CS(2021), b2003]{%
-    \includegraphics[width=0.48\textwidth]{fig_eventstudy_csdid_b2003.pdf}}
-  \hfill
-  \subfloat[dCdH, b2003]{%
-    \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_b2003.pdf}}
-  \caption{Event Study: b2003 Baseline (Parallel Trends FAILS:
-    $\text{Pre\_avg} = +0.013^{***}$, $p < 0.001$)}
 \end{figure}
 
 \section{HonestDiD Sensitivity Bounds}

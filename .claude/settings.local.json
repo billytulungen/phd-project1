@@ -27,7 +27,10 @@
       "mcp__mcp-stata__create_session",
       "mcp__mcp-stata__stop_session",
       "mcp__stata-mcp__get_data_info",
-      "mcp__stata-mcp__stata_do"
+      "mcp__stata-mcp__stata_do",
+      "Bash(pdflatex -interaction=nonstopmode main.tex)",
+      "Bash(echo \"pass1 done rc=$?\")",
+      "Bash(echo \"pass2 done rc=$?\")"
     ]
   },
   "hooks": {

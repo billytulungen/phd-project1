@@ -197,3 +197,16 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   narrated), ACLED note (->  -> "produces"). tables: tab_dcdh + tab_estimator
   "0->1->0" -> "from 0 to 1 and back to 0". Verified 0 arrows remain anywhere;
   compile 0 err/undef, 90 pp.
+- [13:xx] USER DECISION: drop b2003 baseline entirely (uses nb2005/2005-2024).
+  VERIFIED the 2005-start justification is factually sound (quickref was WRONG):
+  raw layout PODES 2003 (field 2002) v1703 = "Konflik setahun terakhir" (BROAD
+  konflik) + v1704a "Jenis konflik"; PODES 2005 r1202a = "adakah perkelahian
+  massal" (SPECIFIC mass brawl); 2008+ = composite. So 2002 measures broad
+  "konflik", 2005+ measures "perkelahian massal" = genuine outcome-comparability
+  reason to exclude 2002. [LEARN:quickref-error] paper1-quickref.md crosswalk
+  wrongly labels 2002 v1703 as "mass brawl question direct" — it is actually
+  broad "Konflik". Corrected here.
+  TRIM AGENT (Opus) launched: full removal of b2003 from paper (6 prose spots +
+  entire app:b2003 section with tab:main_b2003 + 2 event-study figs), reframe
+  "Why nb2005 primary" -> "Why analysis begins in 2005" on questionnaire-
+  comparability grounds only. Numbers unchanged.
