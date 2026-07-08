@@ -14,8 +14,8 @@
 * (Brace-free.) Output: 2. log/09_mech_mobilization_nb2005.log
 ********************************************************************************
 version 19
-unicode encoding set "utf-8"
 clear all
+unicode encoding set "utf-8"
 set more off
 capture log close
 cd "/Users/billytulungen/PhD Project/2. paper 1"
