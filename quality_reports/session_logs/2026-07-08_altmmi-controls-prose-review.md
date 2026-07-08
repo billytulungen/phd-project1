@@ -144,3 +144,23 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
     added angrist_pischke2009 to bib. Framing: DR base-period balancing (not
     post-treatment structural) + drop-rd_asph + demo-only both clean.
     Compile 86 pp, 0 err, 0 undef ref/cite (verified pdfinfo+main.log).
+- [12:xx] REVIEWER main(8) round (user session 4): items 6/7/9 already done
+  earlier this session (bad-control subsec, overclaim, dCdH). NEW fixes:
+  * Item 8 conceptual "requires G alone" -> "far less coordination-intensive
+    and less dependent on inter-group contact... theft loads mainly on G";
+    also softened "if, and only if" -> "when".
+  * Item 7b abstract "raises economic motives for disorder while destroying
+    the capacity to organize it" -> "reveals economic stress while weakening
+    the capacity to organize collective violence" (no Susenas yet).
+  * Item 5 BOUNDARY CONSISTENCY (reviewer #1 technical point) RESOLVED:
+    verified truth = BOTH b2003 & nb2005 use id_parent_2003 analysis unit;
+    "native 2005" = EXPOSURE-measurement geometry (MMI/KRB on native-2005
+    polygons then aggregated to 2003 parent), NOT the unit. Swept 6 spots:
+    table note+caption "nb2005 (native 2005 boundaries)"->"nb2005 (2005-2024)";
+    mech/placebo notes "2005 parent"->"constant 2003-parent"; "Why nb2005"
+    appendix rewritten to state both baselines share 2003-parent unit and
+    differ in wave window + exposure geometry (source of "nb" label); ACLED
+    note "native village boundaries"->"native 2005 village polygons"
+    (correct = exposure geometry). Compile 86 pp, 0 err, 0 undef.
+  * Item 10 (length, 86pp too long for JDE main) + Item 11 (Susenas) = flagged
+    to user, NOT done (length = author-judgment restructuring; Susenas blocked).
