@@ -164,3 +164,23 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
     (correct = exposure geometry). Compile 86 pp, 0 err, 0 undef.
   * Item 10 (length, 86pp too long for JDE main) + Item 11 (Susenas) = flagged
     to user, NOT done (length = author-judgment restructuring; Susenas blocked).
+- [12:xx] JOURNAL-REALISM review (user session 5): user target = "mudah
+  dimengerti & menarik bagi pembaca/reviewer" (NOT locked to one journal;
+  keep framing general+clear). Chose "eksekusi sekarang" for trim.
+  Language fixes DONE directly:
+  * theft/composition: added caveat after "outcome discrimination, not
+    mediation" — "shift in the COMPOSITION of village-level social disorder,
+    not individual-level substitution; PODES records incidence not
+    perpetrators, so we do not claim the same people substitute." (user's
+    explicit request: social disorder shifts in composition).
+  * external validity (para "How far do the results travel?") already
+    mechanism-based ("production-function logic is portable... what should
+    not be extrapolated is the net sign") — no change needed, confirmed.
+  MEASUREMENT: main text = ~65 pp (Conclusion ends ~p65, appendix p66-87
+  = ~22pp already online-appendix-shaped). Need ~15pp trim from main.
+  TRIM LAUNCHED (Opus agent): relocate 7 robustness subsections (Leave-One-Out,
+  Placebo/RI, Alt-MMI thresholds, Exposure/alt-MMI, SUTVA, Coef-stability/Conley,
+  Rare-outcome clogit) to new app:robust_detail; condense HonestDiD + Covariate
+  Trajectories to pointers to existing appendices. KEEP: Parallel Trends,
+  Alt-Clustering summary, Bad-Controls, Taking Stock, ALL Mechanisms. Target
+  main text <=53pp. NUMBERS UNCHANGED (relocation only).
