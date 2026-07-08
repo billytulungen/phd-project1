@@ -210,3 +210,12 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
   entire app:b2003 section with tab:main_b2003 + 2 event-study figs), reframe
   "Why nb2005 primary" -> "Why analysis begins in 2005" on questionnaire-
   comparability grounds only. Numbers unchanged.
+- [13:xx] b2003 REMOVAL verified: main.tex 0 b2003 mentions; agent missed the
+  DISPLAYED table tab_estimator_comparison.tex note (line 39 "b2003 baseline
+  fails PT... confined to appendix") -> I removed it. Two unused table files
+  (tab_twfe_dl_summary, tab_robust_crossbaseline) still have b2003 columns but
+  are NOT \input anywhere -> harmless to paper, flagged for replication cleanup.
+  Final: 0 b2003 in any displayed content; 88 pp; 0 err/undef. New justification
+  paragraph "Why the analysis begins in 2005" = questionnaire-comparability only
+  (v1703 broad konflik vs r1202a perkelahian massal). Main text still ends p57,
+  appendix p60.
