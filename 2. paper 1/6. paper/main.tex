@@ -890,47 +890,22 @@ throughout the window, ranging from $-1.7$ to $-4.1$ percentage points and
 significant from one wave after onset ($t_1$) onward.
 
 \paragraph{Group-level heterogeneity.}
-Group-level ATTs, reported in Appendix Table~\ref{tab:group_att}, show that
-the effect is concentrated in cohort G4 ($-3.2^{***}$, SE = 0.010), the villages
-first exposed around the 2009 Padang earthquake, with cohorts G5, G7, and G8
-showing negative but insignificant point estimates, likely due to smaller
-cohort sample sizes. Without controls, where all six cohorts are estimable,
-five of six cohort ATTs are negative (G7 $-5.1^{***}$; G3 $-1.5^{*}$) and the
-cohort-share-weighted average is $-2.1^{***}$ percentage points; the exception
-is G6 (first exposed 2018; 736 villages), whose cohort ATT is positive
-($+0.95^{***}$ pp) and whose cells are not estimable under the control
-specification. We disclose this outlier explicitly, and two features of
-the cohort explain it substantively rather than leaving it as noise.
-First, G6 has essentially no room to decline: its conflict rate in the
-last pre-treatment wave was 0.16 percent (one village in 634), against
-3--9 percent for every other cohort, so a floor effect alone rules out a
-negative cohort ATT of the aggregate magnitude, and any noise can only
-push the estimate up. Second, the composition of the cohort explains the
-floor: G6 is overwhelmingly the Aceh Pidie Jaya (December 2016, M6.5)
-cohort, with 633 of its 736 villages in Aceh. Aceh in 2014 was less than
-a decade past the Helsinki peace agreement, and its reported communal
-conflict sat at an unusually low post-settlement level; a cohort starting
-at an effective zero can only revert upward as reporting and social life
-normalize, independently of any earthquake effect. The positive G6
-estimate is therefore an artifact of a floor in a post-civil-conflict
-province rather than evidence of a conflict-increasing earthquake effect;
-consistent with this, the 2018 Lombok--Palu cohort (G7), whose
-earthquakes were far more destructive, shows the largest negative cohort
-ATT ($-5.1^{***}$). Dropping G6 leaves the headline ATT unchanged, and
-dropping Aceh province altogether makes it larger, confirming that this
-cohort holds the estimate toward zero rather than driving it
-(Appendix Table~\ref{tab:dropaceh_g6}). The negative aggregate
-effect is not driven by any single cohort, but it is not universal
-cohort-by-cohort either. A natural concern is that the result leans on the
-Padang 2009 cohort, the largest identified cohort. It does not: excluding
-G4 entirely and re-weighting the remaining five no-controls cohort ATTs by
-their in-sample cohort shares (2,204 villages) gives a weighted average of $-1.9$
-percentage points, close to the full six-cohort average of $-2.1$. (This
-reweighting exercise is distinct from the full leave-one-cohort-out
-re-estimation in Section~\ref{subsec:loco}, which drops G4 and re-runs the
-estimator; both point the same way.) The
-Padang cohort sharpens precision, but the sign and approximate magnitude
-of the effect come from the treated cohorts collectively.
+The negative effect is not driven by any single cohort. Under the control
+specification the effect is concentrated in the large Padang 2009 cohort
+(G4, $-3.2^{***}$), with the smaller cohorts negative but imprecise; without
+controls, where all six cohorts are estimable, five of six cohort ATTs are
+negative and the cohort-share-weighted average is $-2.1^{***}$ percentage
+points (Appendix Table~\ref{tab:group_att}). The one positive cohort is G6,
+which is overwhelmingly the Aceh Pidie Jaya cohort (633 of 736 villages in
+Aceh) and begins from a near-zero pre-treatment conflict rate (0.16 percent,
+against 3--9 percent elsewhere): a cohort at an effective floor in a province
+less than a decade past the Helsinki peace agreement can only revert upward as
+social life normalizes, independently of any earthquake effect. Dropping G6,
+or Aceh altogether, leaves the headline estimate unchanged or larger (Appendix
+Table~\ref{tab:dropaceh_g6}), and excluding the large Padang cohort and
+reweighting the rest gives $-1.9$ points, close to the six-cohort average. The
+Padang cohort sharpens precision, but the sign and approximate magnitude of the
+effect come from the treated cohorts collectively.
 
 \subsection{Benchmark TWFE, the Episodic Estimand, and Estimator Comparison}
 
@@ -976,21 +951,16 @@ post-exposure years, would be diluted toward zero relative to the fresh-exposure
 effect. Instead the absorbing estimate is at least as large, consistent with an
 effect that accumulates and persists rather than reverses.
 
-Table~\ref{tab:estimator_comparison} collects all estimators for the primary
-nb2005 baseline in one place. Seven estimates from four estimator families
-and two treatment definitions (absorbing first exposure and episodic
-switching) are all negative and significant at the 1 percent level, ranging
-from $-0.020$ to $-0.029$. Point estimates differ modestly across rows for
-transparent reasons noted in the table (balanced versus unbalanced samples,
-availability of lagged controls, and estimand: overall ATT versus effect at
-$t_0$ versus switcher effect); no specification choice changes the sign or
-significance of the result.
+Table~\ref{tab:estimator_comparison} and Figure~\ref{fig:estimator_comparison}
+collect every estimator for the primary baseline in one place. Across
+heterogeneity-robust and conventional estimators, and across both the absorbing
+and episodic treatment definitions, the estimate stays negative and significant
+at the 1 percent level, ranging from $-0.020$ to $-0.029$; the modest variation
+across rows reflects sample, controls, and estimand rather than the sign or
+significance of the result, and every confidence interval lies strictly below
+zero.
 
 \input{tables/tab_estimator_comparison.tex}
-
-Figure~\ref{fig:estimator_comparison} displays the same seven estimates
-graphically: every confidence interval lies strictly below zero, and the
-absorbing and episodic designs visibly bracket a common effect range.
 
 \begin{figure}[H]
   \centering
@@ -1079,7 +1049,9 @@ shock window itself, carries the effect.
 \section{Threats to Identification and Robustness}
 \label{sec:robustness}
 
-\subsection{Parallel Trends: Full Disclosure}
+\subsection{Identification Threats}
+
+\paragraph{Parallel trends.}
 
 The primary nb2005 baseline does not reject differential pre-trends in the
 aggregate under window-aligned first exposure:
@@ -1118,7 +1090,7 @@ residual noise from the 2008 definition change rather than reversion
 dynamics, and the HonestDiD bounds quantify how much of it the estimate
 could absorb in any case.
 
-\subsection{Cohort and Event Dependence: Leave-One-Out}
+\paragraph{Cohort and event dependence.}
 \label{subsec:loco}
 
 The estimate is not driven by any single cohort or earthquake. We
@@ -1133,7 +1105,7 @@ earthquake sharpens precision, but no single cohort, event, or weighting
 scheme drives the finding (Appendix~\ref{app:robust_detail} reports the
 full leave-one-out results).
 
-\subsection{Placebo Tests and Randomization Inference}
+\paragraph{Placebo and randomization inference.}
 \label{subsec:placebo_ri}
 
 Three further exercises probe whether the estimate could reflect chance
@@ -1152,7 +1124,7 @@ structural-damage story would predict, which we read honestly rather than
 as a failed placebo (Appendix~\ref{app:robust_detail} reports the full
 results).
 
-\subsection{HonestDiD Sensitivity Bounds}
+\paragraph{HonestDiD sensitivity.}
 \label{subsec:honestdid}
 
 HonestDiD sensitivity analysis \citep{rambachan_roth2023} asks how large a
