@@ -1137,7 +1137,9 @@ robust to moderate violations of parallel trends. The full sensitivity
 plots for both the CS(2021) and dCdH estimates appear in
 Appendix~\ref{app:honestdid}.
 
-\subsection{Additional Specification Checks}
+\subsection{Robustness to Design and Spatial Structure}
+
+\paragraph{Exposure and outcome specification.}
 \label{subsec:altmmi}
 
 Three further checks confirm the estimate is not an artifact of the exposure
@@ -1161,7 +1163,7 @@ conflict\_warga at 5 percent, and replacing the composite with the single-item
 (Appendices~\ref{app:robust_detail} and~\ref{app:cluster_comparability},
 Tables~\ref{tab:robust_cluster_nb2005} and~\ref{tab:robust_alt_outcome_nb2005}).
 
-\subsection{SUTVA: Spatial Spillovers}
+\paragraph{Spatial spillovers.}
 \label{subsec:sutva}
 
 Earthquakes do not stop at village boundaries, so spillovers onto
@@ -1181,7 +1183,7 @@ forward-lag placebo is only marginally negative ($t = -1.79$) rather than
 a clean null, a caveat we report rather than bury
 (Appendix~\ref{app:robust_detail} reports the full results).
 
-\subsection{Additional Checks: Coefficient Stability and Spatial Inference}
+\paragraph{Coefficient stability and spatial inference.}
 
 Two further checks confirm that the estimate is stable to unobservables
 and to spatial correlation in the errors. Under \citet{oster2019},
@@ -1195,7 +1197,9 @@ errors keep the effect significant at 1 percent across distance cutoffs of
 levels is exactly as spatial correlation predicts
 (Appendix~\ref{app:robust_detail} reports the full results).
 
-\subsection{Rare-Outcome Functional Form: Conditional Logit}
+\subsection{Conditional Trends and Functional Form}
+
+\paragraph{Rare-outcome functional form.}
 \label{subsec:clogit}
 
 Communal conflict is a rare binary outcome (2.6 percent pooled), so the
@@ -1208,7 +1212,7 @@ $z = -6.4$). The linear point estimates are therefore not an artifact of
 the functional form (Appendix~\ref{app:robust_detail} reports the full
 results).
 
-\subsection{Covariate Trajectories}
+\paragraph{Covariate trajectories.}
 \label{subsec:covtrends}
 
 Parallel trends in the outcome can hold while treated villages drift on
@@ -1233,7 +1237,7 @@ in its own right: paved-road access falls by 6.1 percentage points after first
 exposure ($p < 0.001$), direct evidence of the contact-disruption input
 the conceptual framework requires.
 
-\subsection{Are the Covariates Bad Controls?}
+\paragraph{Bad controls.}
 \label{subsec:badcontrol}
 
 The lagged controls are time-varying, and paved-road access in particular is
@@ -1780,56 +1784,27 @@ inter-group contact and mobilization channels rather than isolating a single
 one.
 
 %===============================================================================
-\section{External Evidence: Newspaper-Based Event Data}
+\subsection{External Event-Data Comparison}
 \label{sec:external}
 
-ACLED is a useful external comparison, but not a direct validation of the
-PODES result: the two sources differ in construct, coverage, and reporting
-technology, and we present the comparison in that spirit.
-
-For the three PODES waves overlapping ACLED coverage (2018, 2021, 2024),
-replacing the PODES indicator with ACLED outcomes on the identical subsample
-gives estimates that move in the \emph{opposite} direction (Appendix
-Table~\ref{tab:robust_acled_nb2005}): PODES communal conflict falls sharply
-($-4.3^{***}$ pp on a 1.9 percent base), while ACLED events rise slightly
-(``any event'' $+0.56$ pp, $p<0.05$; mob violence $+0.32$ pp, $p<0.10$; on
-bases of 0.20 and 0.09 percent).
-
-Rather than leaving this tension to aggregate labels, we read all 24 ACLED
-mob-violence event descriptions in treated village-waves individually
-(Appendix~\ref{app:acled_events} tabulates every event and its category).
-Two-thirds (16 of 24) are not inter-group communal fighting: they are
-vigilante, moral-policing, or crime-accusation actions against individual
-targets, election-related crowd violence, or other. These individual-target
-mob actions are what the scarcity channel predicts, since theft rises after
-earthquakes and mob justice against suspected thieves is its documented sequela
-\citep{miguel2005}. The remaining eight are genuine inter-group clashes, half
-in the Lombok--Mataram area, a localized exception a village-average decline
-can coexist with. The divergence between the two sources is, moreover, exactly
-what their measurement technologies predict, and in a way that guards against
-the reporting-artifact reading rather than supporting it. The two have
-\emph{opposite} post-disaster reporting biases. ACLED codes media-reported
-events, so its counts rise mechanically where journalists and aid organizations
-concentrate, which after a strong earthquake is precisely the treated villages;
-a positive coverage shock in treated units inflates all ACLED categories there,
-independently of actual violence. PODES, by contrast, is a census in which the
-village head reports any mass brawl regardless of media attention, so the
-reporting concern runs the other way. If the PODES decline were a general
-reporting collapse by busy officials, an independent source with a coverage
-bias pointing the other way should show a large rise in genuine inter-group
-fighting; it does not. Two further caveats bound the comparison: ACLED captures
-only the media-visible tail (24 events against a PODES base of hundreds), and
-the two sources measure different constructs at base rates an order of magnitude
-apart. ACLED therefore neither replicates nor overturns the PODES result; read
-at the event level, its composition is more consistent with the
-scarcity-to-individual-violence channel than with a masked rise in communal
-fighting.
-
-A second newspaper-based source, the Sistem Nasional Pemantauan Kekerasan
-(SNPK/NVMS, 2005--2014, kabupaten level; \citealt{barron_et_al2016,
-bazzi_gudgeon2021}), is analyzed in full in Appendix~\ref{app:snpk};
-coarser external data do not contradict the village-level result, but they
-are not definitive, and we do not rely on them for any causal claim.
+ACLED offers a useful but imperfect external check on a village-head-reported
+outcome. Because ACLED covers Indonesia only from 2015, it overlaps PODES in the
+2018, 2021, and 2024 waves and cannot validate the main 2009 Padang cohort. In
+the overlapping sample, PODES communal conflict falls sharply ($-4.3^{***}$ pp)
+while ACLED events rise slightly (Appendix Table~\ref{tab:robust_acled_nb2005});
+but reading the 24 treated-village mob-violence events individually shows that
+two-thirds (16 of 24) are not inter-group communal fighting but vigilante,
+moral-policing, or election-related actions against individual targets, the
+scarcity-channel sequela of rising theft \citep{miguel2005}. The divergence is
+what the two measurement technologies predict and cuts against the
+reporting-artifact reading, since ACLED's media-driven counts rise where
+coverage concentrates after a disaster whereas PODES is a census independent of
+media attention. ACLED therefore neither replicates nor overturns the PODES
+result; it captures a different, media-visible tail of disorder. The full event
+coding, and a coarser kabupaten-level comparison with the SNPK/NVMS newspaper
+dataset (2005--2014, \citealt{barron_et_al2016}), appear in
+Appendices~\ref{app:acled_events} and~\ref{app:snpk}; neither overturns the
+village-level result, and we rest no causal claim on them.
 
 %===============================================================================
 \section{Conclusion}
