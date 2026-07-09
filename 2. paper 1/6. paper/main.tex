@@ -516,8 +516,7 @@ enumeration following the event.
     which those villages enter treatment. A village joins a cohort at the
     first enumeration after its first strong-shaking event, so the 2018
     Lombok and Palu earthquakes, which struck after the May 2018
-    enumeration, form the 2021 cohort. Script:
-    \texttt{gis/10\_maps\_timeline\_nb2005.py}.}
+    enumeration, form the 2021 cohort.}
   \label{fig:timeline}
 \end{figure}
 
@@ -1489,8 +1488,7 @@ after exposure. Table~\ref{tab:mech_mobilization} reports the evidence.
   Road passable year-round        & 0.934 & $-0.0070$       & (0.0057) & 0.219 & $-0.0008$ (0.87) \\
   \bottomrule
   \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
-    Source: \texttt{09\_mech\_mobilization\_nb2005.do} (builder:
-    \texttt{gis/09\_build\_mech\_mobilization.py}). Each row is a separate
+    Each row is a separate
     CS(2021) estimation (dripw, not-yet-treated controls, wave-ordinal time,
     no lagged controls), on the nb2005 windowed absorbing-exposure sample of
     $N=274{,}288$ village-waves. Treated pre-mean is the mean among
@@ -1567,11 +1565,7 @@ inputs to violence. Table~\ref{tab:mech_socialcapital} reports the evidence.
   Karang Taruna youth org (2018--2024) & 0.837 & $+0.0125$ & (0.0115) & 0.275 & $-0.0065$ (0.71) \\
   \bottomrule
   \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
-    Source: gotong-royong practice and worship venues from
-    \texttt{09\_mech\_fresh\_firststage\_nb2005.do}; Karang Taruna from
-    \texttt{09\_mech\_socialcapital\_nb2005.do} (builder:
-    \texttt{gis/09\_build\_mech\_socialcapital.py}, output
-    \texttt{mech\_socialcapital\_nb2005.csv}). Each row is a separate CS(2021)
+    Each row is a separate CS(2021)
     estimation (dripw, not-yet-treated controls, wave-ordinal time, no lagged
     controls), on the nb2005 windowed absorbing-exposure sample of
     $N=274{,}288$ village-waves. Gotong-royong practice is an indicator that
@@ -1725,8 +1719,7 @@ genuine inter-group mechanism does.
   Less polarized (below median)               & $-0.0328^{***}$ & $-0.0274^{***}$ \\
   \bottomrule
   \multicolumn{3}{p{0.9\textwidth}}{\footnotesize
-    Source: \texttt{09\_mech\_polarization\_het\_nb2005.do}; moderators built by
-    \texttt{gis/09\_build\_polarization.py}. Ethnic polarization is the
+    Ethnic polarization is the
     Esteban--Ray index for Indonesian kabupaten from \citet{bazzi_et_al2019} and
     \citet{bazzi_gudgeon2021} (2000 Population Census, Ethnologue linguistic
     distances; strictly pre-treatment); religious polarization is the analogous
@@ -1906,10 +1899,11 @@ rather than a policy conclusion in its own right.
   Simple ATT & (all cohorts) & $-0.019$ & 0.004 & $-4.51$ & 0.000 \\
   \bottomrule
   \multicolumn{6}{p{0.9\textwidth}}{\footnotesize
-    Source: \texttt{08\_analysis\_csdid\_nb2005.do} (Panel A) and
-    \texttt{diag\_g6\_nocontrols\_nb2005.do} (Panel B), analytical dripw SEs.
-    Method: csdid, dripw, notyet, time(wave\_num), gvar(g\_wave); outcome =
-    any communal conflict; window-aligned first exposure.
+    Panel A reports control-specification ATTs and Panel B the no-controls ATTs,
+    with analytical doubly-robust standard errors. Estimator: Callaway and
+    Sant'Anna (2021) group-time ATTs (doubly-robust, not-yet-treated controls,
+    wave-ordinal time); outcome = any communal conflict; window-aligned first
+    exposure.
     Cohorts first observed at or before wave 2005 are always-treated
     in the nb2005 panel and excluded from the estimator. In Panel A the G3 and
     G6 group-time cells are omitted by \texttt{csdid} (lagged controls
@@ -2024,7 +2018,7 @@ which that outcome is defined consistently.
 
 \paragraph{Crosswalk robustness.}
 Two re-estimations verify that the harmonization rules do not drive the
-result (source: \texttt{08\_crosswalk\_robust\_nb2005.do}). First, a
+result. First, a
 never-split sample drops all 10,234 parents (of 71,767) that ever map
 from more than one raw village, eliminating any influence of the collapse
 rule: the TWFE estimate is $-0.0172$ ($t = -6.05$, $N = 233{,}065$
@@ -2055,8 +2049,7 @@ finding.
 
 \sloppy
 Table~\ref{tab:acled_events} lists all 24 ACLED mob-violence events
-(precision-1 geolocation) occurring in treated village-waves, extracted by
-the scripted pipeline \texttt{gis/08\_acled\_event\_notes.py} and coded
+(precision-1 geolocation) occurring in treated village-waves, extracted and coded
 into four categories from the ACLED event descriptions: \textbf{V} =
 vigilante, moral-policing, or crime-accusation action against individual
 targets; \textbf{E} = election-related crowd violence; \textbf{IG} =
@@ -2103,9 +2096,7 @@ notes for every event ship with the replication package.
     Source: ACLED yearly files 2016--2024, precision-1 Riots/Mob-violence
     events point-in-polygon matched to native 2005 village polygons and
     assigned to exact May-to-May PODES windows; treated village-waves under
-    the windowed absorbing first-exposure design. Extraction script
-    \texttt{gis/08\_acled\_event\_notes.py} produces
-    \texttt{acled\_mobviolence\_events\_treated.csv}. Category codes:
+    the windowed absorbing first-exposure design. Category codes:
     V vigilante/moral-policing/crime-accusation (individual target);
     E election-related; IG inter-group clash; O other.}
   \end{tabular}
@@ -2140,8 +2131,7 @@ notes for every event ship with the replication package.
   Observations (TWFE) & 224,551 & 224,551 & 224,551 \\
   \bottomrule
   \multicolumn{4}{p{0.92\textwidth}}{\footnotesize
-    Source: \texttt{08\_placebo\_reporting\_nb2005.do} (builder:
-    \texttt{gis/08\_build\_placebo\_admin.py}). Placebos are village-head
+    Placebos are village-head
     age and a female-head indicator from the raw PODES apparatus module
     (six waves; 2011 excluded, coding unverifiable), aggregated to constant
     2003-parent boundaries by the mean across constituent villages.
@@ -2237,7 +2227,7 @@ same direction, sharpening from $p = 0.11$ to $p = 0.06$ once Aceh is removed.
   Drop Aceh $+$ G6     & $-0.0347^{***}$ & $-0.004$ (0.54) & $-0.0140^{*}$ & 197,907 \\
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
-    Source: \texttt{08\_dropaceh\_g6\_nb2005.do}. Each row re-estimates the
+    Each row re-estimates the
     primary CS(2021) specification (dripw, not-yet-treated controls, lagged
     covariates) on a restricted sample. G6 is the Aceh Pidie Jaya cohort, the
     only cohort with a positive ATT; Aceh province is identified by the first
@@ -2280,7 +2270,7 @@ result.
   $+$ pre-treatment growth slopes  & $-0.0292^{***}$ & $-0.003$ (0.63) & $-0.0123^{*}$ & 223,008 \\
   \bottomrule
   \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
-    Source: \texttt{08\_slopebalance\_nb2005.do}. The second row adds each
+    The second row adds each
     village's pre-treatment growth in $\ln$(population) and $\ln$(households),
     measured 2005--2008 and held time-invariant, to the primary lagged-level
     control set. Entropy-balancing and coarsened-exact-matching packages were
@@ -2423,9 +2413,8 @@ result.
   Drop largest 5\% villages (area) & $-0.0192^{***}$ & (0.0028) & $-0.0167^{***}$ & (0.0042) \\
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
-    Source: \texttt{gis/08\_build\_altmmi\_zonal.py} (zonal statistics
-    re-run over all 1,423 event rasters; 1.68 million village-event cells)
-    and \texttt{08\_altmmi\_nb2005.do}. Each row rebuilds first-exposure
+    The zonal statistics are re-run over all 1,423 event rasters (1.68 million
+    village-event cells). Each row rebuilds first-exposure
     cohorts from the stated aggregation rule. TWFE: village and wave fixed
     effects, village-clustered SEs, $N = 262{,}738$--$274{,}288$. CS(2021):
     dripw, not-yet-treated controls, analytical SEs, no lagged controls (so
@@ -2560,7 +2549,7 @@ controls.
   Baseline (2005) levels, fixed   & $-0.0250^{***}$ & (0.0054) & $+0.014$ (0.00) & $-0.0126^{***}$ \\
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
-    Source: \texttt{08\_badcontrol\_baseline\_nb2005.do}. Each row re-estimates
+    Each row re-estimates
     the primary CS(2021) specification (dripw, not-yet-treated controls,
     wave-ordinal time) with a different covariate set. ``Drop paved-road
     access'' removes \texttt{L\_rd\_asph}, which
@@ -2610,8 +2599,7 @@ pre-trend fails ($p<0.001$), we do not interpret it as a mechanism estimate.
   Any street lighting   & 0.622 & $+0.0440^{***}$ & (0.0082) & 0.000 & $+0.027$ (0.000) \\
   \bottomrule
   \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
-    Source: \texttt{09\_mech\_mobilization\_nb2005.do} (builder:
-    \texttt{gis/09\_build\_mech\_mobilization.py}). No mobile signal is the
+    No mobile signal is the
     indicator that a village has no mobile-phone reception; any street
     lighting is built from PODES items r502a and r502b, whose 2018 redesign
     from a two-category to a three-category item produces a level break
@@ -2655,9 +2643,7 @@ caution against causal interpretation.
   Total village institutions (ihs, 2018--2024) & --- & $-0.0224$ & (0.0221) & 0.312 & $+0.1319$ (0.021) \\
   \bottomrule
   \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
-    Source: \texttt{09\_mech\_socialcapital\_nb2005.do} (builder:
-    \texttt{gis/09\_build\_mech\_socialcapital.py}, output
-    \texttt{mech\_socialcapital\_nb2005.csv}). Sports-activity group (any) is an
+    Sports-activity group (any) is an
     indicator that the village has at least one active sports group; sports
     groups (count) is the number of such groups; total village institutions is
     the inverse-hyperbolic-sine of the count of village community institutions
@@ -2698,7 +2684,7 @@ caution against causal interpretation.
   Primary schools (count) & $-0.002$ & 0.946 & $-0.051$ & 0.224 \\
   \bottomrule
   \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
-    Source: \texttt{08\_covariate\_pretrends\_nb2005.do}. Each row is a
+    Each row is a
     separate CS(2021) estimation (dripw, notyet, wave-ordinal time) with
     the covariate as the outcome; Pre\_avg and Post\_avg are the aggregate
     pre- and post-treatment event-study means with analytical SEs.
