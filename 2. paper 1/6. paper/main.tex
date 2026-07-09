@@ -332,14 +332,31 @@ absorbing state, estimate the episodic (non-absorbing) design alongside it,
 and test directly whether the effect decays.
 
 \paragraph{Testable implications.}
-The two channels predict different temporal patterns. Income destruction
-should produce the largest conflict effect at short lags, fading as
-incomes recover. Contact disruption and coordination effects should persist
-longer, since infrastructure reconstruction takes years and monitoring
-arrangements outlast the emergency phase. Intensity also matters: at
-MMI $\geq$ VII, structural damage is far greater than at MMI $\geq$ VI,
-so the physical disruption and coordination response should be larger.
-These predictions are tested directly in Section~\ref{sec:results}.
+The framework yields five predictions, each tested below, and it is the
+mapping from the inputs of Equation~\ref{eq:production} to these predictions,
+rather than the functional form itself, that disciplines the empirical work.
+First, because the shock raises the motive input $G$ but lowers the capacity
+inputs $C$ and $M$ and raises monitoring $S$, its \emph{net} effect on communal
+conflict is ambiguous ex ante and negative whenever the capacity inputs bind
+before the motive input (Section~\ref{sec:results}). Second, and most sharply,
+the same shock should move \emph{individual} property crime and
+\emph{collective} violence in opposite directions: theft loads on $G$ and
+requires little of $C$ or $M$, so if the shock operates through capacity rather
+than by resolving grievances, theft should rise even as communal conflict falls
+(Section~\ref{subsec:crime_discrimination}). Third, the capacity inputs should
+be observably degraded: direct measures of contact and mobilization capacity
+($C$, $M$) should deteriorate after exposure, while indicators of monitoring
+and state presence ($S$) should rise (Section~\ref{subsec:mech_mobilization}).
+Fourth, because communal violence is fought \emph{between} groups, the $C$ and
+$M$ inputs are more available where the population is more polarized, so the
+conflict-reducing effect should be larger where pre-treatment group
+polarization is higher (Section~\ref{subsec:mech_het}). Fifth, the two channels
+differ in timing and intensity: income destruction should produce its largest
+effect at short lags, fading as incomes recover, whereas contact disruption and
+coordination effects should persist, since reconstruction takes years and
+monitoring arrangements outlast the emergency phase; and because structural
+damage rises sharply with shaking, the effect should be larger at MMI $\geq$
+VII than at MMI $\geq$ VI (Section~\ref{sec:results}).
 
 %===============================================================================
 \section{Data and Measurement}
@@ -395,35 +412,25 @@ robustness check in Section~\ref{sec:robustness}. A narrower subtype,
 \texttt{conflict\_warga} (civilian-vs-civilian brawl), is available in all
 seven analysis waves and used as a comparability check in the robustness section.
 
-\paragraph{Village boundary harmonization.}
+\paragraph{Village boundary harmonization and analysis sample.}
 Indonesia underwent extensive administrative subdivision (\textit{pemekaran
-daerah}) between 2002 and 2024: the number of villages grew from roughly 68,000
-to 84,000. This creates a fundamental panel construction challenge. We address
-it using a chain-linkage crosswalk that maps all raw village identifiers in each
-wave to stable 2003 parent boundaries (\texttt{id\_parent\_2003}), constructed
-from BPS Master File Desa records supplemented by GPS spatial joins and manual
-verification for cases where string matching fails. The final balanced panel
-achieves a 94.1 percent match rate (61,228 villages $\times$ 8 waves =
-489,824 observations before sample restriction).
-
-\paragraph{Primary analysis sample.}
-The primary analysis sample (nb2005 baseline) covers the 2005--2024 panel
-(seven waves), dropping the 2002 field wave whose conflict question uses a
-broader wording. The unit of analysis remains the constant 2003 parent
-boundary: villages created by later pemekaran are mapped back to their
-2003 parent polygon through the same chain crosswalk, so
+daerah}) between 2002 and 2024, the number of villages growing from roughly
+68,000 to 84,000, which poses a fundamental panel-construction challenge. We
+address it with a chain-linkage crosswalk that maps every raw village
+identifier in each wave to a stable 2003 parent boundary
+(\texttt{id\_parent\_2003}), built from BPS Master File Desa records and
+supplemented by GPS spatial joins and manual verification where string matching
+fails; the balanced panel achieves a 94.1 percent match rate. Because villages
+created by later pemekaran are mapped back to their 2003 parent polygon,
 administrative splits cannot mechanically enter or exit the sample.
-Appendix~\ref{app:boundary} documents the harmonization procedure, match
-rates by wave, and two crosswalk-robustness re-estimations.
-Lagged control variables require an additional PODES wave for lag construction.
-Because PODES 2002 is not merged in the nb2005 dataset, the lagged population
-variable (\texttt{L\_pop}) is missing for wave 2005 observations. After dropping
-observations with missing controls or outcomes, the analysis sample is
-$N = 228{,}750$ village-waves (absorbing TWFE specification) and $N = 223{,}026$
-observations (CS(2021) specification). This effective restriction
-to waves 2008--2024 is a by-design characteristic of the nb2005 baseline, not
-a data error. The identified cohorts under CS(2021) are those first treated
-in waves 3--8 (2008--2024).
+Appendix~\ref{app:boundary} documents the procedure, match rates by wave, and
+two crosswalk-robustness re-estimations. Lag construction requires one further
+wave, so the lagged controls (for example \texttt{L\_pop}) are missing for the
+first analysis wave; after dropping observations with missing controls or
+outcomes, the analysis sample is $N = 228{,}750$ village-waves for the absorbing
+TWFE specification and $N = 223{,}026$ for CS(2021), which identifies cohorts
+first treated in waves 3--8 (2008--2024). This effective restriction to
+2008--2024 is a by-design feature of the nb2005 baseline, not a data error.
 
 \subsection{Seismic Exposure: USGS ShakeMap MMI}
 
@@ -683,12 +690,10 @@ heterogeneity-robust staggered-DiD estimators reviewed by \citet{roth_et_al2023}
 before May enumeration, calendar-year lags straddle the outcome window;
 the May-aligned windows place each lag fully before the outcome.
 
-As documented in Section~\ref{sec:results}, the distributed-lag TWFE under
-survey-aligned windows is uniformly negative. An earlier calendar-year lag
-construction produced a spurious positive lag-2 coefficient; it disappears
-under correct timing, which is itself evidence of how sensitive unequally
-spaced panels are to exposure-window alignment. CS(2021) remains the primary
-estimator for its explicit treatment of staggered timing.
+The distributed-lag results, and the timing artifact that unequally spaced
+survey panels create when exposure windows are misaligned, are documented in
+Section~\ref{sec:results}. CS(2021) remains the primary estimator for its
+explicit treatment of staggered timing.
 
 \subsection{Complementary Estimand: Episodic Exposure (dCdH)}
 \label{subsec:dcdh}
@@ -758,21 +763,18 @@ reason to move; both are precise nulls under the primary estimator.
 \paragraph{Resolving a pre-period signal.}
 An earlier calendar-year coding of first exposure produced a marginally
 significant one-wave pre-period coefficient. Diagnostic analysis traced this to
-wave-boundary timing: PODES waves are enumerated in May, so a village first
-shaken in, say, October 2010 was mechanically coded to treatment wave 2011 even
-though the seismic event postdated the wave-2011 conflict reference window,
-misplacing the onset by one wave for about 21 percent of ever-treated villages.
-Re-timing first exposure to the first survey wave enumerated \emph{after} the
-initial MMI$\geq$VI event removes the earlier one-sided pre-period signal: the
-aggregate pre-trend test does not reject differential pre-trends for the
-composite outcome ($p = 0.64$) or the definition-consistent \emph{warga}
-outcome ($p = 0.71$). Individual composite leads remain noisy and move in
-opposite directions (Figure~\ref{fig:eventstudy_nb2005}); the \emph{warga} and
-Sun--Abraham leads are individually cleaner. A residual part of the earlier signal
-reflected the 2008 change in the PODES conflict definition and disappears under
-the definition-consistent \emph{warga} outcome. HonestDiD sensitivity bounds
-\citep{rambachan_roth2023} in Section~\ref{sec:robustness} confirm robustness
-to remaining violations up to $\bar{M} \approx 1$.
+wave-boundary timing: because PODES is enumerated in May, a village first shaken
+in, say, October 2010 was mechanically coded to treatment wave 2011 even though
+the event postdated the wave-2011 conflict reference window, misplacing onset by
+one wave for about 21 percent of ever-treated villages. Re-timing first exposure
+to the first survey wave enumerated \emph{after} the initial MMI$\geq$VI event
+removes the signal: the aggregate pre-trend does not reject for the composite
+outcome ($p = 0.64$) or the definition-consistent \emph{warga} outcome
+($p = 0.71$). Section~\ref{sec:robustness} discloses the residual individual
+leads in full, shows that the \emph{warga} and Sun--Abraham leads are
+individually cleaner and that part of the residual reflects the 2008 conflict-definition
+change, and reports HonestDiD sensitivity bounds \citep{rambachan_roth2023}
+confirming the sign is robust to remaining violations up to $\bar{M} \approx 1$.
 
 \subsection{Pre-Treatment Balance}
 
@@ -959,13 +961,14 @@ interval, rather than the cumulative ever-treatment effect. It gives
 $-0.021^{***}$ (SE $=0.004$); the full estimates and placebo panel are in
 Appendix Table~\ref{tab:dcdh_nb2005}. Its joint placebo test does not reject
 ($p = 0.10$), though the first placebo coefficient is individually positive and
-significant, which we disclose rather than lean on the joint test alone. That
-the episodic fresh-exposure effect is no smaller than the absorbing ATT
-($-0.029$) is itself informative: if an earthquake's effect dissipated once the
-shaking passed, the absorbing estimate, which averages over many post-exposure
-years, would be diluted toward zero relative to the fresh-exposure effect.
-Instead it is at least as large, consistent with an effect that accumulates and
-persists rather than reverses.
+significant, which we disclose rather than lean on the joint test alone. The
+episodic effect is smaller in magnitude than the absorbing ATT ($-0.029$), as
+expected since it captures only fresh switching rather than cumulative exposure,
+but the comparison is still informative: if an earthquake's effect dissipated
+once the shaking passed, the absorbing estimate, which averages over many
+post-exposure years, would be diluted toward zero relative to the fresh-exposure
+effect. Instead the absorbing estimate is at least as large, consistent with an
+effect that accumulates and persists rather than reverses.
 
 Table~\ref{tab:estimator_comparison} collects all estimators for the primary
 nb2005 baseline in one place. Seven estimates from four estimator families
@@ -1527,16 +1530,16 @@ for future work (data request pending with BPS).
 \subsection{Communication Infrastructure and Physical Access}
 \label{subsec:mech_mobilization}
 
-The mechanism evidence so far infers the capacity inputs of
-Equation~\ref{eq:production} from the behavior of the outcomes they produce.
-PODES also measures two of those inputs directly. Mobile-phone signal quality
-proxies the contact and mobilization capacity ($C$ and $M$), namely the
-ability of residents to reach one another and to assemble, while road
-passability proxies the physical access on which both inter-group contact and
-external monitoring ($S$) depend. If earthquakes suppress communal violence by
-degrading these capacity inputs rather than by resolving grievances, the
-inputs themselves should deteriorate after exposure.
-Table~\ref{tab:mech_mobilization} reports the evidence.
+The evidence so far infers the capacity inputs of
+Equation~\ref{eq:production} from the behavior of the outcomes they produce;
+PODES lets us test the third prediction of Section~\ref{sec:theory} directly,
+because it measures two of those inputs. Mobile-phone signal quality proxies
+the contact and mobilization capacity ($C$ and $M$), the ability of residents
+to reach one another and to assemble, while road passability proxies the
+physical access on which both inter-group contact and external monitoring ($S$)
+depend. If the shock suppresses communal violence by degrading these inputs
+rather than by resolving grievances, the inputs themselves should deteriorate
+after exposure. Table~\ref{tab:mech_mobilization} reports the evidence.
 
 \begin{table}[H]
   \centering
@@ -1738,12 +1741,12 @@ state capacity and remoteness. The coefficient is negative but imprecisely estim
 ($-0.005$, SE $= 0.009$), offering no clear evidence on the state-capacity channel
 at this level of aggregation.
 
-A sharper prediction concerns group structure itself. Communal violence is
-fought \emph{between} groups, so the contact and mobilization inputs it requires
-($C$ and $M$ in Equation~\ref{eq:production}) are more available where the local
-population is more polarized into distinct groups; the shock's disruption of
-those inputs should therefore reduce communal conflict more where polarization
-is higher. Table~\ref{tab:polar_het} interacts the absorbing treatment with
+The fourth prediction of Section~\ref{sec:theory} concerns group structure
+itself. Because communal violence is fought \emph{between} groups, the $C$ and
+$M$ inputs it requires are more available where the local population is more
+polarized, so the shock's disruption of those inputs should reduce communal
+conflict more where polarization is higher.
+Table~\ref{tab:polar_het} interacts the absorbing treatment with
 pre-treatment kabupaten polarization along two dimensions. Ethnic polarization
 follows the construction of \citet{bazzi_et_al2019} and
 \citet{bazzi_gudgeon2021} from self-identified ethnicity in the 2000 Population
