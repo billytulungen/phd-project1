@@ -123,7 +123,10 @@ social infrastructure, and alter state presence in a short window. Yet whether
 they raise or lower the probability of violence is theoretically ambiguous and
 empirically unresolved. This paper provides causal evidence from Indonesia, the
 world's most seismically active large economy, using the longest village-level
-panel available for the country.
+panel available for the country. The answer, we find, is that they lower it: a
+village's first strong earthquake reduces reported communal conflict even as it
+raises individual theft, so the economic motive for disorder rises while the
+capacity to organize it into collective violence falls.
 
 Why does this matter for development? Large physical shocks are a
 recurring feature of life in hazard-prone developing countries, and
@@ -148,30 +151,25 @@ at a 4.8 percent rate before exposure (roughly twice the 2.6 percent
 pooled sample mean, since earthquakes strike the denser, more
 conflict-prone parts of the hazard zone), so the estimate is a reduction
 of roughly 60 percent relative to the treated counterfactual, and it
-persists for over a decade after
-the shock rather than fading with the emergency period. We provide
-credible causal evidence for this claim under staggered
-difference-in-differences identifying assumptions, which we state, test,
-and probe throughout. The results come from applying Callaway and
-Sant'Anna's \citeyearpar{callaway_santanna2021} staggered
-difference-in-differences estimator to seven waves (2005--2024) of
-Indonesia's Village Potential Survey (PODES), a census (roughly every three years) of all
-villages in which each village head reports whether communal violence
-occurred in the preceding year, restricted to villages in Indonesia's
-Medium and High seismic-hazard zones. Treatment timing is aligned to the
-survey calendar: a village is first treated at the first survey wave
-enumerated after its first MMI$\geq$VI event. Because the shaking itself is
-momentary while the damage it causes is not, we model first exposure as an
-absorbing state, and we test this choice rather than assume it: the dynamic
-estimates show no decay for more than a decade, and an episodic design in
-which treatment switches off \citep{dechaisemartin_dhaultfoeuille2024} recovers
-a similar fresh-exposure effect of $-2.1$ percentage points. After
-conditioning on observable growth and infrastructure trajectories, the
-aggregate CS(2021) pre-trend test does not reject differential pre-trends
-($p = 0.64$); because individual event-study leads are noisier, the
-identifying claim rests on this aggregate statistic together with the
-definition-consistent outcome, the Sun--Abraham leads, and HonestDiD
-sensitivity rather than on the visual event study alone.
+persists for over a decade after the shock rather than fading with the
+emergency period.
+
+We identify this effect with Callaway and Sant'Anna's
+\citeyearpar{callaway_santanna2021} staggered difference-in-differences
+estimator, applied to seven waves (2005--2024) of Indonesia's Village Potential
+Survey (PODES), a triennial census in which each village head reports whether
+communal violence occurred in the preceding year, restricted to villages in the
+country's medium and high seismic-hazard zones. Treatment timing follows the
+survey calendar: a village is first treated at the first wave enumerated after
+its first MMI$\geq$VI event. Because the shaking is momentary but its damage is
+not, we treat first exposure as an absorbing state, and we test rather than
+assume this: the dynamic estimates show no decay for more than a decade, and an
+episodic design in which treatment can switch off
+\citep{dechaisemartin_dhaultfoeuille2024} recovers a similar fresh-exposure
+effect of $-2.1$ points. The identifying assumption is \emph{conditional}
+parallel trends, which we state plainly and probe with a battery of pre-trend,
+placebo, and sensitivity tests (Section~\ref{sec:robustness}); the aggregate
+pre-trend does not reject ($p = 0.64$), and no single check carries the claim.
 
 This finding is inconsistent with the leading prediction from the
 income-destruction channel of the conflict-opportunity-cost literature
@@ -208,51 +206,38 @@ The physical determinants of earthquake location and intensity, namely fault geo
 magnitude, depth, and local geology, are plausibly uncorrelated with social
 and political conditions at the village level.
 
-This paper therefore contributes to the economics of conflict in
-two senses. First and foremost, we use the earthquake setting to say
-something general about the production of collective violence: negative
-shocks can raise the economic motive for disorder while destroying the
-mobilization capacity that converts motive into organized group violence,
-and the composition of disorder (which acts rise, which fall) helps
-distinguish which inputs the shock is most likely to disrupt. To our knowledge we also provide the
-first village-level causal
-estimate of the earthquake--conflict relationship in Indonesia, a country
-with both the world's highest tectonic activity among large economies and a
-documented history of localized communal violence \citep{barron_et_al2009};
-the empirical novelty, however, serves the substantive point rather than
-constituting it. What was unknown before this
-paper is precisely what the cross-national literature could not settle:
-country-level studies disagree even on the sign of the disaster--conflict
-relationship (\citealt{brancati2007} and \citealt{nel_righarts2008} find
-that disasters raise conflict risk; \citealt{slettebak2012} finds, if anything, less conflict after
-disasters), and none can observe the local outcomes, timing, and inputs
-needed to say why. The discrimination works as
-follows. The same survey that records communal conflict also records
-individual-level crime, namely theft, robbery, and assault, so the same
-shock can be traced across outcomes that differ in whether they require
-coordination. After an earthquake, theft rises sharply while assault does
-not move and communal conflict falls; independent newspaper event data
-(ACLED) provide a mixed external comparison and appear to capture a partly
-different construct from PODES communal conflict (Section~\ref{sec:external}).
-Post-disaster economic stress is therefore real, and it elevates predatory
-crime, but it does not convert into violence, whether individual or
-collective. The pattern suggests that the shock disrupts inputs more
-central to collective violence than to individual property crime; it is
-not a general pacification and not evidence that grievances have been
-resolved. Direct evidence of this kind on
-which channels are, and are not, consistent with the data is rarely
-available in this literature, and it speaks to the debate between the
-opportunity-cost (\citealt{becker1968}; \citealt{dube_vargas2013}) and
-scarcity hypotheses \citep{ray_esteban2017}, following the organizing
-framework in \citet{blattman_miguel2010}. Second, we document a
-methodological pitfall of independent interest for survey panels with
-unequally spaced waves. Conventional calendar-year exposure lags,
-misaligned with the May survey enumeration, manufacture spurious
-coefficients, including a sign-flipped distributed lag, that disappear
-entirely once exposure windows are aligned to the survey calendar. The
-Goodman-Bacon decomposition \citep{goodman_bacon2021} indicates that the
-TWFE benchmark is not driven by the forbidden already-treated comparisons
-that can bias two-way fixed-effects estimators under staggered timing.
+This paper contributes to the economics of conflict in two ways. First and
+foremost, the earthquake setting lets us say something general about the
+production of collective violence: a negative shock can raise the economic
+motive for disorder while destroying the mobilization capacity that converts
+motive into organized group violence, so the composition of disorder, which
+acts rise and which fall, reveals which inputs the shock disrupts. What was
+unknown before is exactly what the cross-national literature could not settle.
+Country-level studies disagree even on the sign of the disaster--conflict
+relationship (\citealt{brancati2007} and \citealt{nel_righarts2008} find that
+disasters raise conflict risk; \citealt{slettebak2012} finds, if anything,
+less), and none can observe the local outcomes, timing, and inputs needed to
+say why. Our identifying move is to trace the same shock across outcomes that
+differ in whether they require coordination: the survey that records communal
+conflict also records theft, robbery, and assault. After an earthquake, theft
+rises sharply while assault is flat and communal conflict falls. Post-disaster
+economic stress is therefore real, and it elevates predatory crime, but it does
+not convert into collective violence; the shock disrupts inputs more central to
+organized group fighting than to individual property crime. Evidence of this
+kind, on which channels are and are not consistent with the data, is rarely
+available in this literature, and it speaks to the debate between opportunity-cost
+(\citealt{becker1968}; \citealt{dube_vargas2013}) and scarcity
+(\citealt{ray_esteban2017}) accounts of conflict, within the organizing
+framework of \citet{blattman_miguel2010}.
+
+Second, and more narrowly, we provide the first village-level causal estimate of
+the earthquake--conflict relationship for Indonesia, a country with both the
+highest tectonic activity among large economies and a documented history of
+localized communal violence \citep{barron_et_al2009}, and we document a
+methodological pitfall for survey panels with unequally spaced waves:
+calendar-year exposure lags misaligned with the survey enumeration month
+manufacture spurious coefficients, including a sign-flipped distributed lag,
+that vanish once exposure windows are aligned to the survey calendar.
 
 The remainder of the paper is organized as follows.
 Section~\ref{sec:theory} develops the conceptual framework,
