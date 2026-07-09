@@ -929,76 +929,43 @@ estimator; both point the same way.) The
 Padang cohort sharpens precision, but the sign and approximate magnitude
 of the effect come from the treated cohorts collectively.
 
-\subsection{Distributed-Lag TWFE and the Goodman--Bacon Diagnostic}
+\subsection{Benchmark TWFE, the Episodic Estimand, and Estimator Comparison}
 
-Throughout the paper, CS(2021) is the main estimate; TWFE is reported as a
-benchmark for comparability with the older literature only, and no causal
-claim rests on it alone. The benchmark TWFE under survey-aligned exposure
-windows is reported in full in Appendix Table~\ref{tab:main_nb2005}. The
-distributed lag is uniformly negative: any MMI$\geq$VI
-event in the 12-month window before the conflict reference window reduces
-conflict by $0.8$ percentage points ($-0.0078^{**}$, SE $=0.0031$), the
-two-window lag effect is $-0.0425^{***}$ (SE $=0.0053$), and the three-window
-lag is zero: the effect builds after onset and fades, matching the CS(2021)
-dynamic path. The contemporaneous window is null ($-0.0009$, SE $=0.0065$),
-consistent with mass fighting responding with a delay rather than instantly.
-The linear continuous-MMI term is close to zero, so the response is nonlinear
-in shaking intensity rather than proportional to it. This is not a knife-edge
-at MMI~VI: under the absorbing design weaker shaking produces smaller but
-nonzero reductions and stronger shaking larger ones, with the full V--VI--VII
-gradient and a felt-but-non-damaging MMI 3--5 band reported in
-Section~\ref{sec:robustness}. Felt shaking appears to activate monitoring and
-mobilization responses even below the structural-damage threshold.
+The two-way fixed-effects benchmark, reported in full in Appendix
+Table~\ref{tab:main_nb2005}, tells the same story as CS(2021) and is included
+only for comparability with the older literature; no causal claim rests on it
+alone. Its distributed lag traces the CS(2021) dynamic path: the effect is
+null in the exposure window itself ($-0.0009$, SE $=0.0065$), reaches
+$-0.0425^{***}$ (SE $=0.0053$) two windows later, and returns to zero by the
+third, so mass fighting responds with a delay, builds, and fades. The response
+is nonlinear in shaking intensity rather than proportional to it, and it is not
+a knife-edge at MMI~VI: weaker shaking produces smaller but nonzero reductions
+and stronger shaking larger ones, as the intensity gradient below makes
+explicit. An earlier version using calendar-year exposure lags recovered a
+spurious \emph{positive} lag-two coefficient that disappears once the exposure
+window is aligned to the May survey reference, a timing artifact we document as
+a cautionary point for unequally spaced panels rather than a feature of the
+data. Finally, the absorbing benchmark is not a negative-weighting artifact: a
+Goodman--Bacon decomposition assigns 96.9 percent of the weight to
+treated-versus-never-treated comparisons and only 3.1 percent to timing
+comparisons, both negative, so the forbidden already-treated comparisons carry
+negligible weight (Appendix~\ref{app:robust_detail},
+Figure~\ref{fig:bacon_nb2005}).
 
-An earlier version using calendar-year exposure lags recovered a marginally
-significant \emph{positive} lag-2 coefficient; that sign flip disappears
-entirely under May-aligned windows, a timing artifact of calendar lags
-straddling the survey-referenced outcome window rather than a feature of the
-data. Unequally spaced panels with surveyed outcome windows are sensitive to
-exposure-window alignment.
-
-The absorbing TWFE is not a negative-weighting artifact. A Goodman--Bacon
-decomposition of the balanced no-controls TWFE ($-0.0203$, the specification
-for which the decomposition is exact) assigns 96.9 percent of the weight to
-treated-versus-never-treated comparisons (component $-0.0199$) and only 3.1
-percent to timing comparisons (component $-0.0329$); both are negative, so the
-forbidden already-treated-control comparisons, a subset of this small timing
-weight, therefore carry negligible weight
-(Appendix~\ref{app:robust_detail}, Figure~\ref{fig:bacon_nb2005}). The
-decomposition suggests that the TWFE benchmark is not driven by forbidden
-already-treated comparisons; the causal claim continues to rest on the
-not-yet-treated comparisons in CS(2021).
-
-\subsection{The Episodic Estimand: dCdH Non-Absorbing Treatment}
-
-Table~\ref{tab:dcdh_nb2005} presents the de Chaisemartin and D'Haultfoeuille
-\citeyearpar{dechaisemartin_dhaultfoeuille2024} estimates using the
-non-absorbing interval treatment ($D_{interval}$). Effect$_1$ (one-wave
-post-treatment ATT) is $-0.021^{***}$ (SE = 0.004) for the
-nb2005 baseline. The joint placebo test does not reject at conventional
-levels ($p = 0.10$), though the first placebo coefficient is individually
-positive and significant, which we disclose in Panel B of the table rather
-than lean on the joint test alone.
-
-\begin{table}[H]
-  \centering
-  \caption{dCdH Non-Absorbing Treatment Estimate\\
-    \textit{Baseline: nb2005, KRB Medium/High}}
-  \label{tab:dcdh_nb2005}
-  \input{tables/tab_dcdh_nb2005.tex}
-\end{table}
-
-This estimate is smaller in magnitude than the CS(2021) ATT ($-0.029$) and
-the absorbing TWFE ($-0.027$), reflecting that the non-absorbing treatment
-only captures the effect when a village switches from 0 to 1 in $D_{interval}$
-(i.e., it has fresh episodic exposure in the current PODES interval), rather
-than the cumulative ever-treatment effect. The comparison also speaks
-directly to the absorbing-treatment assumption
-(Section~\ref{sec:identification}): if the effect of an earthquake
-dissipated once the shaking passed, the absorbing estimate, which averages
-over many post-exposure years, would be diluted toward zero relative to the
-fresh-exposure effect. Instead it is at least as large, which is consistent
-with an effect that accumulates and persists rather than reverses.
+The de Chaisemartin and D'Haultfoeuille
+\citeyearpar{dechaisemartin_dhaultfoeuille2024} episodic estimator identifies
+the effect only when a village switches into fresh exposure in the current
+interval, rather than the cumulative ever-treatment effect. It gives
+$-0.021^{***}$ (SE $=0.004$); the full estimates and placebo panel are in
+Appendix Table~\ref{tab:dcdh_nb2005}. Its joint placebo test does not reject
+($p = 0.10$), though the first placebo coefficient is individually positive and
+significant, which we disclose rather than lean on the joint test alone. That
+the episodic fresh-exposure effect is no smaller than the absorbing ATT
+($-0.029$) is itself informative: if an earthquake's effect dissipated once the
+shaking passed, the absorbing estimate, which averages over many post-exposure
+years, would be diluted toward zero relative to the fresh-exposure effect.
+Instead it is at least as large, consistent with an effect that accumulates and
+persists rather than reverses.
 
 Table~\ref{tab:estimator_comparison} collects all estimators for the primary
 nb2005 baseline in one place. Seven estimates from four estimator families
@@ -2372,6 +2339,22 @@ summarized in Section~\ref{sec:robustness}.
     Source: \citet{goodman_bacon2021}.}
   \label{fig:bacon_nb2005}
 \end{figure}
+
+\subsection{Episodic Estimand: dCdH Non-Absorbing Treatment}
+
+Table~\ref{tab:dcdh_nb2005} reports the de Chaisemartin and D'Haultfoeuille
+\citeyearpar{dechaisemartin_dhaultfoeuille2024} non-absorbing interval-treatment
+estimate ($D_{interval}$) summarized in Section~\ref{sec:results}. Panel B
+reports the placebo (pre-trend) coefficients; the first is individually positive
+and significant, so we report it rather than rely on the joint test alone.
+
+\begin{table}[H]
+  \centering
+  \caption{dCdH Non-Absorbing Treatment Estimate\\
+    \textit{Baseline: nb2005, KRB Medium/High}}
+  \label{tab:dcdh_nb2005}
+  \input{tables/tab_dcdh_nb2005.tex}
+\end{table}
 
 \subsection{Dropping the G6 Cohort and Aceh Province}
 
