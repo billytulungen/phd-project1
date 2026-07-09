@@ -44,10 +44,15 @@ RAW = PROJECT_ROOT / "00. rawdata"
 OUT = PROJECT_ROOT / "3. temp" / "polarization_kab.csv"
 
 
-def rq_polarization(shares: np.ndarray) -> float:
-    """Reynal-Querol (2005) polarization index; maximized at two equal groups."""
+def er_polarization(shares: np.ndarray) -> float:
+    """Esteban-Ray polarization with equal inter-group distances (eta_jk = 1 for
+    j != k), following Bazzi and Gudgeon (2021): P = sum_j s_j^2 (1 - s_j).
+    This is the construction they use for religious polarization, where no
+    linguistic-distance analogue exists; it is proportional to the
+    Reynal-Querol (Montalvo-Reynal-Querol 2005) index and identical once
+    standardized."""
     p = shares[shares > 0]
-    return float(1.0 - np.sum(((0.5 - p) / 0.5) ** 2 * p))
+    return float(np.sum(p ** 2 * (1.0 - p)))
 
 
 def elf(shares: np.ndarray) -> float:
