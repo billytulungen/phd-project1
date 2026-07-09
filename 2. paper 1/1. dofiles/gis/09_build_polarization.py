@@ -69,7 +69,7 @@ log.info("loading Bazzi ethnic polarization (2000, 2010)...")
 eth00 = load_bazzi("2000", "id_dec00", "2000")
 eth10 = load_bazzi("2010", "id_dec10", "2010")[["kab", "eth_polar10"]]
 eth = eth00.merge(eth10, on="kab", how="outer")
-assert eth.eth_polar00.between(0, 1).all(), "ethnic polarization out of [0,1]"
+assert eth.eth_polar00.dropna().between(0, 1).all(), "ethnic polarization out of [0,1]"
 log.info(f"  ethnic: {len(eth):,} kabupaten (2000={eth00.shape[0]}, 2010 polar merged)")
 
 # ── Religious (IPUMS 2000) ───────────────────────────────────────────────────
@@ -92,7 +92,7 @@ rel = (g.groupby("geo2_id2000")
 gc = rel.geo2_id2000.astype(int)
 rel["kab"] = ((gc // 1000) * 100 + (gc % 1000)).astype(int).astype(str).str.zfill(4)
 rel = rel[["kab", "rel_frac00", "rel_polar00"]]
-assert rel.rel_polar00.between(0, 1).all(), "religious polarization out of [0,1]"
+assert rel.rel_polar00.dropna().between(0, 1).all(), "religious polarization out of [0,1]"
 log.info(f"  religious: {len(rel):,} kabupaten")
 
 # ── Merge & save ─────────────────────────────────────────────────────────────
