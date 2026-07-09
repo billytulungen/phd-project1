@@ -178,6 +178,8 @@ Abadie et al. (2023), Wald et al. (1999), De Juan et al. (2020)
 
 Use Marc F. Bellemare's *Doing Economics* (2022), especially the chapter on writing papers, as the Paper 1 writing standard. This is a **paper-level rule** for `6. paper/main.tex`, all sections, tables, captions, and presentation narrative.
 
+Complement it with Booth, Colomb, Williams, Bizup & FitzGerald, *The Craft of Research* (4th ed., 2016), converted in full at `5. output/drafts/markitdown_literature_broad/181_booth_et_al_2016_the_craft_of_research.md`. Apply it to the argument logic of Paper 1: the research-question statement and its "so what" (topic → question → significance), and the claim–reasons–evidence–acknowledgment–warrant structure that the introduction, mechanism, and conclusion sections must satisfy. Bellemare = economics-paper form and conventions; The Craft of Research = argument construction and reader-centered drafting. Both are standing references, not one-off.
+
 ### Bellemare-Calibrated Paper Structure
 Paper 1 should follow the standard applied-economics structure unless a specific journal format requires otherwise:
 
