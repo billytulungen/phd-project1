@@ -313,23 +313,18 @@ changes the opportunity-cost calculus in the opposite direction from the
 income-destruction prediction \citep{aldrich2012}.
 
 \paragraph{Why a temporary shock can have persistent effects.}
-The shaking itself lasts seconds, so why should its effect on conflict
-persist? The answer is that a strong earthquake is a temporary shock to the
-ground but a persistent shock to the village's physical and institutional
-state. Structural damage at MMI VI and above is not undone when the shaking
-stops: houses, markets, roads, and places of worship remain damaged until
-reconstruction is complete, and reconstruction in rural Indonesia takes
-years rather than months. The institutional response follows the same
-logic: monitoring arrangements, security deployments, and aid relationships
-established during the emergency phase can outlast it
-\citep{dejuan2020, aldrich2012}. Exposure is therefore best understood as a
-state change rather than a pulse: once a village has been hit, it remains a
-village with an earthquake in its recent history, and whether the effect of
-that state fades is an empirical question rather than a modeling
-assumption. This hysteresis logic motivates the treatment definition in
-Section~\ref{sec:identification}, where we model first exposure as an
-absorbing state, estimate the episodic (non-absorbing) design alongside it,
-and test directly whether the effect decays.
+The shaking lasts seconds, but a strong earthquake is a temporary shock to the
+ground and a persistent shock to the village's physical and institutional state.
+Structural damage at MMI VI and above is not undone when the shaking stops:
+houses, markets, roads, and places of worship stay damaged until reconstruction,
+which in rural Indonesia takes years, and the monitoring, security, and aid
+relationships established during the emergency can outlast it
+\citep{dejuan2020, aldrich2012}. Exposure is therefore a state change rather than
+a pulse, and whether that state's effect fades is an empirical question rather
+than a modeling assumption. This motivates the treatment definition in
+Section~\ref{sec:identification}, where we model first exposure as an absorbing
+state, estimate the episodic design alongside it, and test directly whether the
+effect decays.
 
 \paragraph{Testable implications.}
 The framework yields five predictions, each tested below, and it is the
@@ -642,20 +637,14 @@ produce fractional time labels and silently drop most treatment cohorts;
 this was an error in an earlier specification.
 
 \paragraph{Cohort composition.}
-Villages first treated at wave ordinals 1 or 2 (i.e., cohorts with first
-MMI$\geq$VI exposure before or during 2005) are classified as always-treated
-in the nb2005 panel and are excluded from the CS(2021) estimator by
-construction under the not-yet-treated control group requirement.
-Cohorts G3--G8 (first treated waves 2008--2024) enter the estimator; under
-the control specification, group-level ATTs are estimable for G4, G5, G7,
-and G8 (G3 and G6 cells are omitted by \texttt{csdid} because lagged controls
-are unavailable in their base periods; the no-controls estimates for all six
-cohorts appear in Appendix Table~\ref{tab:group_att}). The identified cohorts
-correspond primarily to villages exposed to the 2009 Padang earthquake
-(G4), the 2012--2013 North Maluku events (G5), and subsequent shocks.
-Physical exogeneity of earthquake location supports extending the inference
-to the excluded cohorts: there is no reason why the mechanism generating
-the negative effect should differ for the 2005 cohort.
+Villages first exposed before or during 2005 are always-treated in the nb2005
+panel and are excluded from CS(2021) by the not-yet-treated control requirement.
+Cohorts G3--G8 (first treated 2008--2024) identify the estimator, with
+group-level ATTs estimable for G4, G5, G7, and G8 under the control
+specification and all six cohorts reported without controls in Appendix
+Table~\ref{tab:group_att}. Because earthquake location is physically exogenous,
+there is no reason the mechanism generating the negative effect should differ
+for the excluded early cohorts.
 
 \subsection{Benchmark Estimator: TWFE}
 
@@ -855,16 +844,11 @@ substantial effect under the most cautious reading. (Pre-treatment cells:
 $N = 9{,}595$; the counterfactual is the observed treated post-exposure
 mean minus the ATT.)
 
-To make the scale concrete: if the annual hazard were constant and years
-independent, a village facing the treated counterfactual hazard of 4.8
-percent would have roughly a 2-in-5 chance of experiencing at least one
-communal-conflict incident over a ten-year window
-($1-(1-0.048)^{10}\approx 39$ percent), while a village at the observed
-post-treatment hazard of 2.0 percent faces roughly half that risk
-($1-(1-0.020)^{10}\approx 18$ percent). This back-of-envelope calculation
-is not itself a regression estimate and assumes independence across
-years, but it conveys the practical scale of the effect more vividly than
-the percentage-point coefficient alone.
+To put the scale concretely, at the treated counterfactual hazard of 4.8
+percent a village faces roughly a 2-in-5 chance of at least one
+communal-conflict incident over a decade, against about half that risk at the
+observed post-treatment rate of 2.0 percent (assuming independence across
+years).
 
 Is a reduction of this relative size plausible? Two considerations suggest it
 is. First, the absolute change is modest even though the relative change is
@@ -1264,36 +1248,27 @@ whose direction biases against the negative effect we report
 
 \subsection{Taking Stock}
 
-What survives, and what should the reader conclude? The negative effect of
-first strong exposure on reported communal conflict survives every test in
-this section: aggregate pre-trends, leave-one-cohort-out and
-leave-one-event-out, randomization inference, wild cluster bootstrap,
-HonestDiD sensitivity up to $\bar{M} \approx 1$, alternative MMI
-thresholds, three clustering levels plus Conley spatial-HAC corrections,
-the definition-consistent outcome, spatial-spillover corrections, Oster
-coefficient stability, province-by-wave fixed effects, a balanced-panel
-restriction, conditional-logit and Poisson functional forms, and
-same-form placebo outcomes (Section~\ref{sec:mechanism}). Four results are genuinely sensitive and we say so plainly. The
-preferred CS(2021) estimator's aggregate ATT on the definition-consistent
-\emph{warga} outcome is negative but insignificant ($-0.012$, $p = 0.11$),
-with significance concentrated one wave after onset ($-0.023^{***}$),
-whereas the TWFE benchmark and Sun--Abraham find $-0.014^{***}$ on the
-same outcome; we disclose this estimator divergence rather than lean on
-the benchmark. In addition:
-the composite outcome at province-level clustering is significant only at
-the 10 percent level (26 clusters; the \emph{warga} outcome survives at 5
-percent); the forward-lag placebo is marginally negative rather than a
-clean null; the low-intensity check shows a smaller negative effect
-where a pure damage story would predict zero; and parallel trends holds
-conditionally on the lagged covariates but not unconditionally, since
-treated villages were growing faster before exposure
-(Section~\ref{subsec:covtrends}), a drift whose direction biases against
-the finding. None of these
-overturns the finding, and each is quantified rather than assumed away,
-but together they mark the honest boundary of the evidence: the paper
-identifies a persistent decline in reported communal conflict after strong
-shaking within hazard-zone villages, not a universal or
-mechanism-decomposed law.
+The negative effect of first strong exposure on reported communal conflict
+survives every test in this section: pre-trends, leave-one-cohort and
+leave-one-event exclusions, randomization inference, wild cluster bootstrap,
+HonestDiD sensitivity up to $\bar{M} \approx 1$, alternative MMI thresholds,
+three clustering levels and Conley spatial-HAC corrections, the
+definition-consistent outcome, spatial-spillover corrections, Oster stability,
+province-by-wave fixed effects, and conditional-logit and Poisson forms. Several
+results are genuinely sensitive, and we mark them plainly: the CS(2021)
+aggregate ATT on the definition-consistent \emph{warga} outcome is negative but
+insignificant ($-0.012$, $p = 0.11$), with significance concentrated one wave
+after onset ($-0.023^{***}$) and $-0.014^{***}$ under TWFE and Sun--Abraham; the
+composite is significant only at 10 percent under conservative province-level
+clustering (26 clusters); the forward-lag placebo is marginally negative rather
+than a clean null; the low-intensity (felt-but-non-damaging) check shows a
+smaller but still negative effect where a pure damage story predicts zero; and
+parallel trends holds conditionally on the lagged covariates but not
+unconditionally, a growth drift whose direction biases against the finding
+(Section~\ref{subsec:covtrends}). None of these overturns the result, but
+together they mark the honest boundary of the evidence: a persistent decline in
+reported communal conflict after strong shaking within hazard-zone villages, not
+a universal or mechanism-decomposed law.
 
 %===============================================================================
 \section{Mechanisms}
@@ -1355,38 +1330,25 @@ yanagizawadrott2014}. What an earthquake disrupts, on this evidence, is not
 the motive for conflict but this social technology of mass fighting: the
 inputs that collective violence requires and individual theft does not.
 
-Crime outcomes are available in five PODES waves (2005, 2008, 2018, 2021,
-2024) and are estimated without lagged controls, so their clean pre-trends are
-unconditional; the theft result is robust to including the standard controls
-($+0.062$, $p<0.001$). The two missing waves (2011 and 2014, when PODES
-dropped the crime module) matter for which cohorts identify the short-run
-theft response, and we disclose the implication: the immediate ($t_0$)
-theft effect is identified by the cohorts first treated in 2008, 2018,
-2021, and 2024, which together contain 2,038 of the 2,928 ever-treated
-villages (70 percent), while the 2011 and 2014 cohorts (the Padang 2009
-cohort among them) enter the theft estimate only at longer horizons, when
-the crime module reappears in 2018. The theft ATT is therefore weighted
-toward the more recent earthquakes, whereas the conflict ATT draws on all
-six cohorts; that the two outcomes nonetheless move in opposite
-directions within every identifying cohort configuration we can inspect
-makes the gradient hard to attribute to cohort composition.
+Crime outcomes are available in five PODES waves and are estimated without
+lagged controls, so their clean pre-trends are unconditional; the theft result
+is robust to adding the standard controls ($+0.062$, $p<0.001$). Because the
+crime module was dropped in 2011 and 2014, the immediate ($t_0$) theft effect is
+identified by the more recent cohorts (70 percent of ever-treated villages),
+while the Padang 2009 cohort enters only at longer horizons. The theft ATT is
+therefore weighted toward recent earthquakes and the conflict ATT toward all
+cohorts, yet the two move in opposite directions within every cohort
+configuration we can inspect, so the gradient is hard to attribute to cohort
+composition.
 
-This is outcome discrimination, not mediation: the
-crime outcomes are alternative responses to the same shock, and their signs
-select among theories rather than decompose the treatment effect. We read this
-as a shift in the \emph{composition} of village-level social disorder, not as
-individual-level substitution: PODES records incidence at the village level and
-cannot track perpetrators, so we do not claim that the same people who would
-have joined communal fighting instead commit theft. What the shock changes is
-the form disorder takes, away from coordination-intensive collective violence
-and toward individual predation. Two methodological points follow. We do not
-estimate channel-specific mediation shares: the mechanism analysis provides
-reduced-form, mechanism-discriminating evidence by comparing outcomes that
-differ in their reliance on coordination, contact, and monitoring-evasion
-inputs. Nor do we condition on theft in the conflict regression, because theft
-is itself a post-treatment outcome and would act as a bad control; the
-comparison is intended to show the composition of disorder, not to estimate
-theft-mediated substitution.
+This is outcome discrimination, not mediation: the crime outcomes are
+alternative responses to the same shock, and their signs select among theories
+rather than decompose the treatment effect. We read it as a shift in the
+\emph{composition} of village-level social disorder, not as individual-level
+substitution, since PODES records incidence at the village level and cannot
+track perpetrators. Accordingly we estimate no channel-specific mediation
+shares, and we do not condition on theft in the conflict regression, since theft
+is itself a post-treatment outcome that would act as a bad control.
 
 \paragraph{Could this be a reporting artifact?}
 All four outcomes are reported by the same village head on the same PODES
@@ -1419,32 +1381,21 @@ A reporting story consistent with all four facts would have to be as
 specific as the behavioral one it replaces.
 
 \paragraph{An empirical falsification test.}
-The four arguments above are observational; we also test the artifact
-story directly. If post-earthquake conditions distorted what village
-heads report on the PODES form, the distortion should surface in other
-items filed by the same respondent on the same form. We therefore
-construct two placebo outcomes with no plausible earthquake channel, the
-village head's age and an indicator for a female village head, from the
-raw questionnaires of six waves (2005--2024, excluding 2011, whose
-apparatus-block coding could not be verified), aggregated to
-constant-boundary villages by the mean across constituent villages so
-that administrative splits cannot mechanically move the outcome. Under
-the paper's primary estimator, both placebos are precise nulls with clean
-pre-trends: the CS(2021) ATT on the female-head indicator is $-0.0001$
-(SE $= 0.004$, $p = 0.98$; pre-trend $p = 0.26$) and on village-head age
-is $-0.22$ years (SE $= 0.18$, $p = 0.22$, on a base of 45.4 years;
-pre-trend $p = 0.16$), while communal conflict on the identical six-wave
-subsample falls by $1.9$ percentage points ($t = -6.6$). For
-transparency, the naive TWFE benchmark does move on these placebos
-($-0.63$ years and $-0.8$ percentage points), which is itself
-instructive: both placebos trend strongly over the panel (village-head
-age rises three years and the female share climbs from 3 to 7 percent
-nationally), and trending outcomes under staggered timing are precisely
-where TWFE weighting bias appears and the heterogeneity-robust estimator
-is required. Under the estimator all causal claims in this paper rely on,
-the same reporter, on the same form, shows no treatment-correlated
-movement in items an earthquake has no reason to move.
-Appendix~\ref{app:placebo_admin} tabulates the full results.
+The four arguments above are observational; we also test the artifact story
+directly. If post-earthquake conditions distorted what village heads report, the
+distortion should surface in other items filed by the same respondent on the
+same form. We construct two placebo outcomes with no plausible earthquake
+channel, the village head's age and an indicator for a female head. Under the
+primary estimator both are precise nulls with clean pre-trends (female head
+$-0.0001$, $p = 0.98$; age $-0.22$ years, $p = 0.22$), while communal conflict
+on the identical subsample falls by $1.9$ percentage points ($t = -6.6$). The
+naive TWFE benchmark does move on these placebos, but only because both trend
+strongly over the panel, which is exactly where staggered-timing weighting bias
+appears and the heterogeneity-robust estimator is required
+(Appendix~\ref{app:placebo_admin} tabulates the full results). Under the
+estimator all causal claims here rely on, the same reporter, on the same form,
+shows no treatment-correlated movement in items an earthquake has no reason to
+move.
 
 \subsection{Channels Consistent with the Evidence}
 
