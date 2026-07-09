@@ -608,24 +608,21 @@ as the control group (\texttt{notyet}). Bootstrap standard errors use 500
 repetitions with seed 42.
 
 \paragraph{Why absorbing treatment?}
-An earthquake is an episodic physical event, so treating a village as
-exposed forever after its first strong shock requires justification rather
-than assertion. We rely on three arguments. First, the conceptual framework
-(Section~\ref{sec:theory}) predicts hysteresis: the shock destroys physical
-and institutional inputs to collective violence, and these remain disrupted
-until reconstruction is complete, so the treated state persists well beyond
-the shaking itself. Second, persistence is testable, and we test it rather
-than assume it: if the effect were transient, the dynamic ATTs would decay
-back to zero within a wave or two, whereas they remain negative through the
-entire estimable window, more than a decade after first exposure
-(Section~\ref{sec:results}). Third, the absorbing and episodic definitions
-answer different questions, and we estimate both. The absorbing design
-identifies the cumulative effect of being in the post-earthquake state; the
-episodic design (Section~\ref{subsec:dcdh}) identifies the effect of fresh
-exposure in the current inter-wave window, regardless of exposure history.
-The two estimates agree in sign and are close in magnitude ($-0.027$ versus
-$-0.021$), which is the pattern one expects if the effect accumulates and
-persists rather than reverses once the shaking stops.
+An earthquake is an episodic physical event, so treating a village as exposed
+forever after its first strong shock requires justification. Three arguments
+support it. First, the conceptual framework (Section~\ref{sec:theory}) predicts
+hysteresis: the shock disrupts physical and institutional inputs to collective
+violence that remain disrupted until reconstruction, so the treated state
+persists well beyond the shaking. Second, persistence is testable, and we test
+rather than assume it: a transient effect would decay to zero within a wave or
+two, whereas the dynamic ATTs remain negative through the entire estimable
+window, more than a decade after exposure (Section~\ref{sec:results}). Third,
+the absorbing and episodic definitions answer different questions and we estimate
+both: the absorbing design identifies the cumulative effect of being in the
+post-earthquake state, the episodic design (Section~\ref{subsec:dcdh}) the effect
+of fresh exposure regardless of history, and the two agree in sign and are close
+in magnitude ($-0.027$ versus $-0.021$), the pattern expected if the effect
+accumulates and persists rather than reverses.
 
 \paragraph{Time-variable correction.}
 PODES waves are unevenly spaced (3, 3, 3, 3, 4, 3, 3 years), but
@@ -953,9 +950,12 @@ zero.
     \footnotesize\textit{Note:} Point estimates and 95\% confidence
     intervals for the seven specifications in
     Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict.
-    Baseline: nb2005, window-aligned exposure timing. Estimates differ
-    across rows because of sample, controls, and estimand (see table
-    notes); all are negative and significant at the 1 percent level.}
+    Baseline: nb2005, window-aligned exposure timing. The takeaway is not the
+    exact equality of coefficients across estimators but the stability of the
+    sign and magnitude: all seven estimates are negative, significant at the 1
+    percent level, and lie in a narrow band of roughly $-2.0$ to $-2.9$
+    percentage points, so the result is not an artifact of a single estimator or
+    treatment definition.}
   \label{fig:estimator_comparison}
 \end{figure}
 
@@ -1032,6 +1032,22 @@ shock window itself, carries the effect.
 %===============================================================================
 \section{Threats to Identification and Robustness}
 \label{sec:robustness}
+
+This section does not search for a preferred specification; it asks whether the
+headline result survives the main threats to the design, and it is organized
+around those threats rather than around specifications. Pre-trend and sensitivity
+checks ask whether the estimate reflects differential pre-treatment dynamics;
+leave-one-out and drop-cohort exercises ask whether it is driven by a single
+earthquake, cohort, or province; alternative shaking thresholds and
+raster-to-village aggregation rules ask whether it depends on how exposure is
+defined; alternative clustering, Conley standard errors, and rare-outcome models
+ask whether inference is sensitive to spatial dependence or to the binary
+rare-event nature of the outcome; and bad-control and slope-balancing checks ask
+whether the conditioning set is insufficient or instead too close to the causal
+pathway. The answer is stable across every margin: the estimate remains
+negative, statistically meaningful, and close to the headline. The full results
+are in the online appendix; for each check we state the question it poses, the
+answer, and its bearing on the main claim.
 
 \subsection{Identification Threats}
 
@@ -1862,7 +1878,10 @@ rather than a policy conclusion in its own right.
 
 \begin{table}[H]
   \centering
-  \caption{CS(2021) Group-Level ATT(g), nb2005 Primary Baseline}
+  \caption{CS(2021) Group-Level ATT(g), nb2005 Primary Baseline\\
+    \textit{Takeaway: five of the six cohorts have negative ATTs; the only
+    positive cohort is G6, the Aceh Pidie Jaya cohort, whose pre-treatment
+    conflict rate sits at a post-conflict floor and can only revert upward.}}
   \label{tab:group_att}
   \small
   \begin{tabular}{lccccc}
@@ -2201,7 +2220,9 @@ same direction, sharpening from $p = 0.11$ to $p = 0.06$ once Aceh is removed.
   \centering
   \caption{Robustness: Dropping the G6 Cohort and Aceh Province\\
     \textit{Baseline: nb2005, window-aligned first exposure, CS(2021) with
-    lagged controls}}
+    lagged controls. Takeaway: the effect remains negative and, if anything,
+    becomes larger once the positive-outlier G6/Aceh cohort is removed, so the
+    outlier attenuates rather than drives the headline result.}}
   \label{tab:dropaceh_g6}
   \small
   \begin{tabular}{lcccc}
