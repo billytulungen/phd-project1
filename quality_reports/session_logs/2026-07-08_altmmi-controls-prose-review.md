@@ -334,3 +334,19 @@ title) via proofreader + AI-pattern detection so the author-voice review is fast
     inflates; busy officials -> PODES concern other way); divergence expected,
     guards against reporting-artifact reading. D1/D2/D5 already handled.
   Compile 91pp, 0 err/undef.
+- [2026-07-09] POLARIZATION HETEROGENEITY built OFFICIAL + integrated (user
+  request). Pipeline: gis/09_build_polarization.py (Bazzi ethnic Esteban-Ray
+  2000/2010 + IPUMS 2000 religious Reynal-Querol; -> 3. temp/polarization_kab.csv,
+  514 kab) + 09_mech_polarization_het_nb2005.do. VERIFIED results:
+  TWFE interaction D_treat x std-polarization: ethnic 2000 -0.0088* (t-1.76),
+  ethnic 2010 -0.0091** (t-2.00), RELIGIOUS 2000 -0.0195*** (t-3.55). Main
+  effects ~-0.040***. Split-sample CS: ethnic HIGH -0.043***/LOW -0.033***;
+  religious HIGH -0.038***/LOW -0.027***. All confirm: effect LARGER where
+  polarization higher = validates inter-group C/M mechanism + strengthens M1
+  (reporting can't vary with pre-treatment polarization). Religious stronger
+  (Maluku/Poso context). PAPER: new para + tab:polar_het in subsec:mech_het,
+  revised close, +montalvo_reynalquerol2005 bib. Compile 93pp 0 err/undef.
+  Exploratory artifacts (exploratory_*_het.do, bazzi_polar_*.csv,
+  ipums_relig_kab.csv) SUPERSEDED by official builder but kept.
+  District welfare (INDO_DAPOER per-capita expenditure -6-7%) still exploratory,
+  NOT yet in paper.
