@@ -15,8 +15,9 @@ Sources:
   Religious: IPUMS-International Indonesia census microdata (2000, geo2 level =
              regency), 00. rawdata/IPUMS/ipumsi_00013.dta. We compute the
              population-weighted religious shares per kabupaten and form the
-             Herfindahl fractionalization (ELF) and the Reynal-Querol (2005)
-             polarization index. IPUMS geo2 code prov*1000+seq is mapped to the
+             Herfindahl fractionalization (ELF) and the Esteban-Ray polarization
+             index with equal inter-religious distances, following Bazzi and
+             Gudgeon (2021). IPUMS geo2 code prov*1000+seq is mapped to the
              BPS 4-digit code as prov*100 + (code mod 1000).
 
 Output: 3. temp/polarization_kab.csv  (one row per kabupaten)
@@ -91,7 +92,7 @@ g = g.merge(tot, on="geo2_id2000")
 g["share"] = g.perwt / g.tot
 rel = (g.groupby("geo2_id2000")
          .apply(lambda s: pd.Series({"rel_frac00": elf(s.share.values),
-                                     "rel_polar00": rq_polarization(s.share.values)}))
+                                     "rel_polar00": er_polarization(s.share.values)}))
          .reset_index())
 # IPUMS geo2 (prov*1000 + seq) -> BPS 4-digit (prov*100 + seq)
 gc = rel.geo2_id2000.astype(int)

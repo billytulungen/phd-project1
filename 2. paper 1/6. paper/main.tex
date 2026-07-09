@@ -1853,23 +1853,28 @@ fought \emph{between} groups, so the contact and mobilization inputs it requires
 population is more polarized into distinct groups; the shock's disruption of
 those inputs should therefore reduce communal conflict more where polarization
 is higher. Table~\ref{tab:polar_het} interacts the absorbing treatment with
-pre-treatment kabupaten polarization along two dimensions: ethnic polarization
-from the ethnolinguistic census counts of \citet{bazzi_et_al2019} (Esteban--Ray,
-\citealt{esteban_et_al2012}) and religious polarization computed from the 2000
-population census (Reynal--Querol, \citealt{montalvo_reynalquerol2005}). Both
-interactions are negative, as predicted, and the religious dimension, along
-which Indonesia's major communal episodes have historically run (Maluku, Poso),
-is the stronger: a one-standard-deviation increase in religious polarization
-deepens the effect by 2.0 percentage points ($t = -3.6$), against 0.9 points for
-ethnic polarization ($t = -1.8$; the ethnic interaction reaches 5 percent using
-the 2010 vintage, $-0.009$, $t = -2.0$). A median split tells the same story
-(Panel~B): the conflict decline is $-4.3$ points in the more ethnically
-polarized half against $-3.3$ in the less, and $-3.8$ versus $-2.7$ for religious
-polarization. Because these moderators are fixed pre-treatment kabupaten
-characteristics, the gradient also speaks to the measurement concern of
-Section~\ref{sec:identification}: a uniform post-disaster reporting shock has no
-reason to vary with pre-existing group polarization, whereas a genuine
-inter-group mechanism does.
+pre-treatment kabupaten polarization along two dimensions. Ethnic polarization
+follows the construction of \citet{bazzi_et_al2019} and
+\citet{bazzi_gudgeon2021} from self-identified ethnicity in the 2000 Population
+Census and linguistic distances from Ethnologue (Esteban--Ray,
+\citealt{esteban_et_al2012}). Religious polarization is built analogously from
+2000 census religious shares, setting the distance between any two different
+religions to one \citep{montalvo_reynalquerol2005}. Because both moderators vary
+at the kabupaten level, we cluster standard errors there. Both interactions are
+negative, as predicted. The religious dimension, along which Indonesia's major
+communal episodes have historically run (Maluku, Poso), is the robust one: a
+one-standard-deviation increase in religious polarization deepens the effect by
+2.0 percentage points, significant at 5 percent ($t = -2.5$). The ethnic
+interaction points the same way but is not statistically significant under
+kabupaten clustering ($-0.009$, $t = -0.9$); it reaches significance only under
+the less conservative village clustering. A median split (Panel~B) shows the
+same gradient in the CS(2021) estimates: the conflict decline is $-4.3$ points
+in the more ethnically polarized half against $-3.3$ in the less, and $-3.8$
+versus $-2.7$ for religious polarization. Because these moderators are fixed
+pre-treatment characteristics, the gradient also speaks to the measurement
+concern of Section~\ref{sec:identification}: a uniform post-disaster reporting
+shock has no reason to vary with pre-existing group polarization, whereas a
+genuine inter-group mechanism does.
 
 \begin{table}[H]
   \centering
@@ -1880,13 +1885,13 @@ inter-group mechanism does.
   \begin{tabular}{lcc}
   \toprule
    & Ethnic polarization & Religious polarization \\
-   & (Esteban--Ray, 2000) & (Reynal--Querol, 2000) \\
+   & (Esteban--Ray, 2000) & (Esteban--Ray, 2000) \\
   \midrule
   \multicolumn{3}{l}{\textit{Panel A: TWFE interaction (village and year FE, full controls)}} \\[2pt]
   $D_{\text{treat}}$                          & $-0.0411^{***}$ & $-0.0394^{***}$ \\
-                                              & (0.0051)        & (0.0049)        \\
-  $D_{\text{treat}}\times$ polarization (std.) & $-0.0088^{*}$   & $-0.0195^{***}$ \\
-                                              & (0.0050)        & (0.0055)        \\
+                                              & (0.0087)        & (0.0072)        \\
+  $D_{\text{treat}}\times$ polarization (std.) & $-0.0088$      & $-0.0195^{**}$  \\
+                                              & (0.0097)        & (0.0079)        \\
   Observations                                & 249,438         & 255,031         \\
   \addlinespace
   \multicolumn{3}{l}{\textit{Panel B: CS(2021) ATT, split at the median}} \\[2pt]
@@ -1896,13 +1901,17 @@ inter-group mechanism does.
   \multicolumn{3}{p{0.9\textwidth}}{\footnotesize
     Source: \texttt{09\_mech\_polarization\_het\_nb2005.do}; moderators built by
     \texttt{gis/09\_build\_polarization.py}. Ethnic polarization is the
-    Esteban--Ray index for Indonesian kabupaten from \citet{bazzi_et_al2019}
-    (2000 vintage, strictly pre-treatment); religious polarization is the
-    Reynal--Querol index computed from population-weighted religious shares in
-    the 2000 population census (IPUMS), both merged to villages on the kabupaten
-    code and standardized. Panel A: village and year fixed effects, lagged
-    controls, village-clustered SEs. Panel B: primary CS(2021) specification on
-    the subsamples above and below the median. $^{*}p<0.1$, $^{**}p<0.05$,
+    Esteban--Ray index for Indonesian kabupaten from \citet{bazzi_et_al2019} and
+    \citet{bazzi_gudgeon2021} (2000 Population Census, Ethnologue linguistic
+    distances; strictly pre-treatment); religious polarization is the analogous
+    Esteban--Ray index with equal inter-religious distances, computed from
+    population-weighted religious shares in the 2000 census (IPUMS). Both are
+    merged to villages on the kabupaten code and standardized within the
+    analysis sample. Panel A: village and year fixed effects, lagged controls,
+    \textbf{kabupaten-clustered} SEs (the level at which the moderators vary);
+    under village clustering the ethnic interaction is significant at 10 percent
+    (2000) and 5 percent (2010). Panel B: primary CS(2021) specification on the
+    subsamples above and below the median. $^{*}p<0.1$, $^{**}p<0.05$,
     $^{***}p<0.01$.}
   \end{tabular}
 \end{table}

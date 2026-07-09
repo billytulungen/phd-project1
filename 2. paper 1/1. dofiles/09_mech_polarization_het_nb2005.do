@@ -47,6 +47,7 @@ drop if g_wave == 2
 gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
 gen kab = substr(id_parent_2003,1,4)
 merge m:1 kab using `pol', keep(master match) nogenerate
+egen kabid = group(kab)   // moderator varies at kabupaten level: cluster here
 
 * standardize each moderator over the estimation sample
 foreach x in eth_polar00 eth_polar10 rel_polar00 {
@@ -60,13 +61,17 @@ foreach x in eth_polar00 rel_polar00 {
 }
 
 * ============ (A) TWFE interaction (matches paper's heterogeneity approach) ============
+* Moderator varies at kabupaten level, so KABUPATEN-clustered SEs are the
+* primary inference; village-clustered SEs reported for comparison.
 di as text " "
 di as text "==== TWFE interactions: D_treat x polarization ===="
 foreach x in eth_polar00 eth_polar10 rel_polar00 {
-    reghdfe conflict_any c.D_treat##c.z_`x' $ctrl_base, absorb(village_code year_podes) vce(cluster village_code)
-    di as text "  RESULT `x': main b=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] ///
-        " | interaction b=" %8.4f _b[c.D_treat#c.z_`x'] " SE=" %7.4f _se[c.D_treat#c.z_`x'] ///
-        " t=" %6.2f _b[c.D_treat#c.z_`x']/_se[c.D_treat#c.z_`x'] " N=" e(N)
+    foreach cl in kabid village_code {
+        reghdfe conflict_any c.D_treat##c.z_`x' $ctrl_base, absorb(village_code year_podes) vce(cluster `cl')
+        di as text "  RESULT `x' [cluster `cl']: main b=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] ///
+            " | interaction b=" %8.4f _b[c.D_treat#c.z_`x'] " SE=" %7.4f _se[c.D_treat#c.z_`x'] ///
+            " t=" %6.2f _b[c.D_treat#c.z_`x']/_se[c.D_treat#c.z_`x'] " p=" %6.4f (2*ttail(e(N_clust)-1, abs(_b[c.D_treat#c.z_`x']/_se[c.D_treat#c.z_`x']))) " Nclust=" e(N_clust)
+    }
 }
 
 * ============ (B) split-sample CS(2021) by median polarization ============
