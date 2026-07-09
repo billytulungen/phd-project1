@@ -716,10 +716,11 @@ being freshly shaken (episodic)?
 
 \paragraph{Physical exogeneity.}
 The location and intensity of earthquakes are determined by fault geometry,
-seismic-wave propagation, and local geophysical conditions, none of which
-are correlated with village-level social or political factors. This is the
-standard exogeneity argument in the earthquake-economics literature
-\citep{kirchberger2017, gignoux_menendez2016}.
+seismic-wave propagation, and local geophysical conditions, which are plausibly
+orthogonal to short-run village-level social and political conditions,
+conditional on the hazard-zone restriction, village fixed effects, and
+pre-treatment trajectories. This is the standard exogeneity argument in the
+earthquake-economics literature \citep{kirchberger2017, gignoux_menendez2016}.
 
 \paragraph{Parallel trends.}
 Under the CS(2021) estimator with covariates, the relevant assumption is
@@ -731,7 +732,7 @@ aggregate Wald test from \texttt{estat event}: for the nb2005 primary
 baseline, the pre-trend average coefficient (Pre\_avg) is
 $-0.003$ (SE = 0.006, $p = 0.64$) for the composite outcome and $-0.002$
 ($p = 0.71$) for the definition-consistent \emph{warga} outcome. The evidence
-therefore supports conditional parallel trends;
+is therefore consistent with conditional parallel trends;
 Section~\ref{subsec:covtrends} documents the covariate trajectories being
 conditioned on and shows the direction of any residual imbalance is
 conservative for our finding. The dCdH
@@ -939,7 +940,12 @@ only for comparability with the older literature; no causal claim rests on it
 alone. Its distributed lag traces the CS(2021) dynamic path: the effect is
 null in the exposure window itself ($-0.0009$, SE $=0.0065$), reaches
 $-0.0425^{***}$ (SE $=0.0053$) two windows later, and returns to zero by the
-third, so mass fighting responds with a delay, builds, and fades. The response
+third, so mass fighting responds with a delay, builds, and fades. This
+distributed lag captures fresh exposure in specific May-to-May windows, whereas
+the absorbing CS(2021) design estimates the effect of entering the
+post-earthquake state; the fading of the episodic lag should therefore not be
+read as contradicting the decade-long persistence of the absorbing
+post-exposure effect. The response
 is nonlinear in shaking intensity rather than proportional to it, and it is not
 a knife-edge at MMI~VI: weaker shaking produces smaller but nonzero reductions
 and stronger shaking larger ones, as the intensity gradient below makes
@@ -1159,47 +1165,29 @@ robust to moderate violations of parallel trends. The full sensitivity
 plots for both the CS(2021) and dCdH estimates appear in
 Appendix~\ref{app:honestdid}.
 
-\subsection{Alternative MMI Thresholds}
-
-The result is not an artifact of the MMI~VI cutoff. Under the absorbing
-first-exposure design, a broader MMI$\geq$V threshold yields
-$-0.0116^{***}$, consistent with the main finding, and a narrower, more
-destructive MMI$\geq$VII threshold yields the largest effect,
-$-0.0311^{***}$, consistent with the dose-response prediction. Signs are
-negative and significant at all three thresholds
-(Appendix~\ref{app:robust_detail} reports the full results).
-
-\subsection{Exposure Construction: Raster-to-Village Aggregation}
+\subsection{Additional Specification Checks}
 \label{subsec:altmmi}
 
-Measurement error in the raster-to-village mapping is not driving the
-result. The treatment assigns each village the mean MMI across raster
-pixels intersecting its polygon, and a referee may reasonably ask whether
-the result depends on that rule. We re-ran the zonal statistics for all
-1,423 event ShakeMaps under four aggregation rules (pixel mean, max,
-median, and the value at the village's representative point) and,
-separately, dropped the largest 5 percent of villages by polygon area,
-rebuilding the window-aligned first-exposure cohorts under each. The
-estimates are stable across every construction: TWFE ranges from $-0.018$
-to $-0.020$ and the CS(2021) ATT from $-0.016$ to $-0.019$, all
-significant at the 1 percent level (Appendix~\ref{app:robust_detail}
-reports the full results).
-
-\subsection{Alternative Clustering and Outcome Comparability (Summary)}
-
-Two further checks are detailed in the appendix to keep the main text
-focused. First, re-clustering standard errors at the kabupaten (311
-clusters) and province (26 clusters) levels leaves both outcomes
-significant at 1 percent under kabupaten clustering; the deliberately
-conservative province level retains conflict\_any at 10 percent and
-conflict\_warga at 5 percent
-(Appendix~\ref{app:cluster_comparability},
-Table~\ref{tab:robust_cluster_nb2005}). Second, replacing the composite
-outcome with the definition-consistent \emph{warga} indicator, which is
-built from a single questionnaire item in every wave, gives
-$-0.0145^{***}$, so the effect is not an artifact of the composite
-definition or of the subtypes added from 2008 onward
-(Table~\ref{tab:robust_alt_outcome_nb2005}).
+Three further checks confirm the estimate is not an artifact of the exposure
+cutoff, the raster-to-village mapping, or the clustering and outcome
+definitions; all are detailed in the appendix. First, the MMI~VI cutoff is not
+special: a broader MMI$\geq$V threshold yields $-0.0116^{***}$ and a narrower,
+more destructive MMI$\geq$VII threshold yields the largest effect
+($-0.0311^{***}$), negative and significant at all three thresholds and tracing
+the dose-response prediction. Second, measurement error in the raster-to-village
+mapping is not driving the result: re-running the zonal statistics for all 1,423
+event ShakeMaps under four aggregation rules (pixel mean, max, median, and the
+representative-point value), and separately dropping the largest 5 percent of
+villages by polygon area, leaves the estimate stable (TWFE $-0.018$ to $-0.020$,
+CS(2021) $-0.016$ to $-0.019$, all significant at 1 percent). Third, the result
+survives alternative clustering and the definition-consistent outcome:
+re-clustering at the kabupaten (311 clusters) and province (26 clusters) levels
+keeps both outcomes significant at 1 percent under kabupaten clustering, with the
+conservative province level retaining conflict\_any at 10 percent and
+conflict\_warga at 5 percent, and replacing the composite with the single-item
+\emph{warga} indicator gives $-0.0145^{***}$
+(Appendices~\ref{app:robust_detail} and~\ref{app:cluster_comparability},
+Tables~\ref{tab:robust_cluster_nb2005} and~\ref{tab:robust_alt_outcome_nb2005}).
 
 \subsection{SUTVA: Spatial Spillovers}
 \label{subsec:sutva}
