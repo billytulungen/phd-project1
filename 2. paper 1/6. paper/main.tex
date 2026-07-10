@@ -203,8 +203,9 @@ always-control problem \citep{callaway_santanna2021}. Second, within this sample
 identification comes from within-village variation over time: the same village
 in waves where it is exposed to MMI $\geq$ VI versus waves where it is not.
 The physical determinants of earthquake location and intensity, namely fault geometry,
-magnitude, depth, and local geology, are plausibly uncorrelated with social
-and political conditions at the village level.
+magnitude, depth, and local geology, are plausibly orthogonal to short-run
+village-level social and political conditions, conditional on the hazard-zone
+restriction, village fixed effects, and pre-treatment trajectories.
 
 This paper contributes to the economics of conflict in two ways. First and
 foremost, the earthquake setting lets us say something general about the
@@ -2700,8 +2701,13 @@ controls.
     the aggregate pre-treatment event-study coefficient (a conditional
     parallel-trends test). The \emph{warga} column reports the ATT on the
     definition-consistent civilian-vs-civilian outcome; its full pre-trends and
-    standard errors mirror the composite. $^{*}p<0.1$, $^{**}p<0.05$,
-    $^{***}p<0.01$.}
+    standard errors mirror the composite. $^{\dagger}$The final row uses the
+    absorbing TWFE estimator with the strictly pre-determined 2005 covariate
+    levels interacted with wave indicators and no post-baseline time-varying
+    controls, so villages with different initial characteristics may follow
+    different flexible trends; the pre-trend statistic is the joint $F$-test on
+    the pre-period leads ($t_{-2}$, $p=0.09$; $t_{-3}$, $p=0.90$). $^{*}p<0.1$,
+    $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
 \end{table}
 
