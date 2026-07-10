@@ -1123,8 +1123,10 @@ could absorb in any case.
 \paragraph{Population displacement.}
 A mechanical alternative to the capacity account is depopulation: if strong
 shaking drives residents out, the pool for collective violence shrinks and
-conflict falls without any change in the inputs we emphasize. The data reject
-this channel. Within villages, absorbing exposure is associated with
+conflict falls without any change in the inputs we emphasize. The aggregate
+village-level data reject a simple depopulation channel, though they cannot speak
+to selective displacement of particular groups, which PODES does not observe.
+Within villages, absorbing exposure is associated with
 \emph{higher}, not lower, population: log population rises by 0.014 with fixed
 effects only ($t = 2.6$) and by 0.035 with the control set ($t = 3.3$), and the
 number of households rises by 0.019 ($t = 3.4$), consistent with reconstruction,
@@ -1309,8 +1311,18 @@ do the work of cleaning the trend. Fixing every covariate at its strictly
 pre-treatment 2005 level reproduces the ATT ($-0.025$) but does not by itself
 clean the pre-trend, because the imbalance being conditioned away is a growth
 trend rather than a level, and matching on levels cannot remove a differential
-slope. This is why the primary specification conditions on the time-varying
-covariate path, and it reinforces the point that the imbalance is one of growth,
+slope. Allowing each 2005 baseline covariate to trace its own flexible,
+wave-specific path instead, by interacting the strictly pre-determined baseline
+levels with wave indicators and using no post-baseline time-varying control,
+recovers a negative and significant ATT ($-0.019^{***}$, $t = -6.9$; and
+$-0.009^{***}$, $t = -2.8$ for the definition-consistent \emph{warga} outcome)
+with a pre-trend that no longer rejects (joint lead test $p = 0.14$; individual
+leads $p = 0.09$ and $0.90$). Because this design uses only pre-determined
+information yet lets villages with different initial characteristics follow
+different trends, it is the specification a reader most worried about the
+covariate path should prefer, and it reaches the same conclusion. This is why
+the primary specification conditions on the time-varying covariate path, which
+is more efficient, and it reinforces the point that the imbalance is one of growth,
 whose direction biases against the negative effect we report
 (Appendix~\ref{app:robust_detail}, Table~\ref{tab:badcontrol}).
 
