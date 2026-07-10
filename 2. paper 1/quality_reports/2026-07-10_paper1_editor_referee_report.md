@@ -170,6 +170,23 @@ require M1–M4 fully closed plus a tighter mechanism.**
 **NET: M1, M2, M3, M4 all addressed this round; M5, M6 adequate. Remaining author judgment calls are
 framing, not gaps.**
 
+## ROUND 2 (external-reviewer feedback on main(33), 2026-07-10 later)
+- **[M1] NOW CLOSED as the referee asked.** New `08_baseline_x_wave_nb2005.do`: baseline-2005
+  covariates INTERACTED WITH WAVE (flexible differential trends, no post-baseline time-varying controls)
+  → ATT −0.0192*** (t=−6.9), warga −0.0085*** (t=−2.8), and the joint pre-trend lead test **does not
+  reject (p=0.14)**. Added to the bad-controls paragraph. This is the minimal-pre-determined-controls
+  anchor the referee wanted; earlier "baseline fixed levels" (Pre_avg +0.014, p=0.00) did not clean it
+  because the imbalance is a slope, not a level — baseline×wave fixes that.
+- **[M2] decomposition added.** `08_composite_decomp_nb2005.do`: composite −0.0266 = warga −0.0145***
+  + inter-village desa −0.0149*** + ethnic suku −0.0010 (base 0.08%). Definition-consistent subtype
+  significant on its own, ~half the composite; effect broad-based, not loaded on later-added subtypes.
+- **[M5] falsification paragraph added** (discriminating-predictions synthesis) at "Channels Consistent".
+- **Softenings applied:** displacement "reject this channel" → "reject a simple aggregate depopulation
+  channel (cannot speak to selective displacement)"; ACLED "cuts against" → "weakens the simplest
+  reporting-artifact reading."
+- **ALL major + minor referee items now addressed.** Remaining = author-voice review + optional abstract
+  restructuring (report warga alongside composite). Post-freeze target: strong WD/JoEG, serious JDE.
+
 ## PRIORITIZED REVISION CHECKLIST (for the authors)
 1. **[M4] Displacement analysis** — population/household change after exposure; headline conditional on
    population change. *Highest marginal credibility gain, currently a clean gap.*
