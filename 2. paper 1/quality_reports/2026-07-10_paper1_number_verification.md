@@ -17,7 +17,25 @@ Legend: ✓ MATCH · ⚠ STALE/UNREPRODUCIBLE · ~ partially verified
 
 ---
 
-## ⚠ CRITICAL FINDING — `tab_mechanism_het_nb2005` does not reproduce
+## ✅ RESOLVED (2026-07-10) — `tab_mechanism_het_nb2005` regenerated reproducibly
+
+The stale table has been **fixed**: `09_mechanism_het_nb2005.do` was rewritten to the
+**absorbing D_treat** spec (matching the headline design), regenerated, and the paper table +
+prose updated. New verified numbers (N=228,750, same sample as headline):
+- × Police (std): **−0.0096\*** (0.0025), t=−3.84 — monitoring channel now significant at **1%**
+  (stronger than the old −0.006\*).
+- × Road access (std): −0.0015 (0.0024), n.s. — no heterogeneity by road (old +0.007\* not reproducible).
+- × Dist. to capital (std): −0.0041 (0.0036), n.s.
+- Main D_treat: −0.0265/−0.0262/−0.0271\*** (consistent with headline −0.0266).
+
+Prose (main.tex L1632–1668) revised: Col 1 strengthened to 1%; Col 2 rewritten as an honest null
+that points to the direct signal-strength evidence for the contact-disruption channel; Col 3 number
+updated. The het table is **supplementary** (not one of the five core predictions), so the change
+does not affect the main mechanism story: the contact-disruption channel (Prediction 3) is carried
+by the verified signal_strong −0.0310\*** result, and the inter-group channel (Prediction 4) by the
+verified polarization table. main.pdf recompiles clean. The original (unresolved) diagnosis follows.
+
+### Original finding — `tab_mechanism_het_nb2005` did not reproduce
 
 The paper's mechanism-heterogeneity table (main.tex L1643, discussed L1646–1668) reports:
 
