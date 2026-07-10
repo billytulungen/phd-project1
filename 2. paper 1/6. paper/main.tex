@@ -1066,8 +1066,22 @@ answer, and its bearing on the main claim.
 
 \paragraph{Parallel trends.}
 
-The primary nb2005 baseline does not reject differential pre-trends in the
-aggregate under window-aligned first exposure:
+Our identifying assumption is conditional, not unconditional, parallel trends,
+and we are explicit about the distinction. Treated villages are selected into
+high-hazard zones and differ in pre-shock characteristics that themselves predict
+conflict trajectories, so the \emph{unconditional} pre-trend is non-zero and
+positive (CS Pre\_avg $= +0.011$, $p = 0.001$ for the composite and $+0.007$,
+$p = 0.02$ for \emph{warga}, with no covariates). Every covariate we condition on
+is a one-wave-lagged, pre-treatment quantity, so conditioning does not absorb any
+outcome of the shock; the doubly-robust estimator uses them as base-period
+balancing variables \citep{sant_anna_zhao2020}. Two features make the conditional
+design credible rather than a fit to the covariates. The point estimate is stable
+in magnitude across control sets, from $-0.019$ with no covariates to $-0.029$
+with the full lagged set, so the covariates sharpen precision and remove a
+selection-driven pre-trend without creating the effect. And the residual violation
+the estimate can absorb is bounded directly below by HonestDiD ($\bar M \approx 1$).
+Conditional on the lagged covariates, the primary nb2005 baseline does not reject
+differential pre-trends in the aggregate under window-aligned first exposure:
 (1) CS(2021): Pre\_avg $= -0.003$ ($p = 0.64$, composite outcome) and $-0.002$
 ($p = 0.71$, definition-consistent outcome);
 (2) dCdH joint placebo: does not reject ($p = 0.10$), though the first
