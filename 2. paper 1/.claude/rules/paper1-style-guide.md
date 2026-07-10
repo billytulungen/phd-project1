@@ -8,7 +8,8 @@ voice clone. **Curated by the author — update or veto any rule.**
 ## Voice and Pronouns
 
 - Use authorial **"we"** throughout, even in single-authored drafts
-  ("we estimate", "we find", "we argue that"). Never mix "I" and "we".
+  ("we estimate", "we find", "we argue
+  that"). Never mix "I" and "we".
 - Prefer "This paper/article/study" as an alternate subject:
   "This article therefore examines...", "this study demonstrates how...".
 
