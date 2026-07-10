@@ -123,11 +123,11 @@ The slow `acreg` was abandoned; the author's scalable implementations reproduce 
   seed 42). Actual β = **−0.0203** (= Bacon); placebo SD 0.00249 → **8.1 SD from zero**; actual
   beyond **all** placebo draws → **p < 0.0005** ✓. Matches L1107–1113 exactly.
 
-## D2. Minor items not separately re-run (not discrepancies)
-- **Social-capital** channel: ran clean (sport_any CS −0.0134*, others n.s.); exact paper
-  mapping not cross-checked against a specific table.
-- **Low-intensity placebo** −0.0115 (L1120): `08_placebo_lowint` not re-run; dose-response
-  ≥V −0.0116 is a close proxy.
+## D2. Also verified
+- **Low-intensity placebo** (`08_placebo_lowint`): CS ATT −0.0115*** (0.0033), p=0.0005,
+  N=65,233 ✓ (matches L1120 "−0.0115, p<0.001").
+- **Social-capital** channel: ran clean (sport_any CS −0.0134*, others n.s.); a secondary
+  channel, exact paper mapping not separately cross-checked against one table.
 
 ---
 
