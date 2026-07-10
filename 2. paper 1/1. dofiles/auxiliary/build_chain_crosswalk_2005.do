@@ -143,10 +143,18 @@ foreach f of local f14 {
     capture confirm variable idpodes14
     if _rc continue
     keep idpodes14 id2013_1
-    foreach v of varlist _all { cap confirm string variable `v'
-        if _rc tostring `v', replace force }
-    if `first' { qui save `r14', replace ; local first 0 }
-    else { qui append using `r14', force ; qui save `r14', replace }
+    foreach v of varlist _all {
+        cap confirm string variable `v'
+        if _rc tostring `v', replace force
+    }
+    if `first' {
+        qui save `r14', replace
+        local first 0
+    }
+    else {
+        qui append using `r14', force
+        qui save `r14', replace
+    }
 }
 use `r14', clear
 foreach v of varlist _all { _clean10 `v' }
