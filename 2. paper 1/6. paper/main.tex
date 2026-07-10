@@ -602,9 +602,9 @@ where $G = g$ denotes the cohort whose first treatment wave is $g$, and
 $Y_t(0)$ is the counterfactual potential outcome under no treatment at
 calendar time $t$. We aggregate $ATT(g,t)$ to a simple average treatment
 effect across all post-treatment periods using doubly-robust inverse
-probability weighting (\texttt{method(dripw)}), with not-yet-treated villages
-as the control group (\texttt{notyet}). Bootstrap standard errors use 500
-repetitions with seed 42.
+probability weighting \citep{sant_anna_zhao2020} (\texttt{method(dripw)}), with
+not-yet-treated villages as the control group (\texttt{notyet}). Bootstrap
+standard errors use 500 repetitions with seed 42.
 
 \paragraph{Why absorbing treatment?}
 An earthquake is an episodic physical event, so treating a village as exposed
