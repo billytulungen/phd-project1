@@ -113,13 +113,17 @@ independently supports the inter-group-mechanism story, which mitigates the expo
 - **Polarization het**: religious interaction −0.0195 (t=−2.5), ethnic −0.009 (n.s. kab); CS split −4.3/−3.3 (ethnic), −3.8/−2.7 (religious) ✓
 - **Bacon**: 96.9% clean weight (never-vs-timing) ✓
 
-## D. Not re-computed this session (infrastructure limits, not discrepancies)
-- **Conley spatial-HAC SE** (`08_conley_absorbing`): point estimate −0.0266*** verified;
-  `acreg` on 228k obs did not complete (O(n²), >90 min, aborted). Full spatial-HAC SE not
-  reproduced. Needs a dedicated long run.
-- **Randomization-inference p<0.0005** (`08_permutation_export`): this do-file only exports
-  `perm_input_nb2005.csv` (N=274,288 ✓); the RI p is computed by an external script. Base
-  estimate −0.0203 verified (= Bacon). p-value not re-computed.
+## D. Conley & RI — VERIFIED via the scalable paths (2026-07-10, second pass)
+The slow `acreg` was abandoned; the author's scalable implementations reproduce both claims.
+- **Conley spatial-HAC SE**: `08_conley_fwl_export_nb2005.do` (FWL residualization, benchmark
+  any −0.0266 / warga −0.0144) → `gis/08_conley_kdtree.py` (KD-tree Bartlett kernel). With the
+  headline −0.0266, **t = −3.55 (50km), −2.99 (100km), −2.98 (150km)** — significant at **1%**
+  across 50–150km ✓ (warga t −3.0 to −3.5). Matches the main-table note.
+- **Randomization inference**: `08_permutation_export` → `gis/08_permutation.py` (2,000 draws,
+  seed 42). Actual β = **−0.0203** (= Bacon); placebo SD 0.00249 → **8.1 SD from zero**; actual
+  beyond **all** placebo draws → **p < 0.0005** ✓. Matches L1107–1113 exactly.
+
+## D2. Minor items not separately re-run (not discrepancies)
 - **Social-capital** channel: ran clean (sport_any CS −0.0134*, others n.s.); exact paper
   mapping not cross-checked against a specific table.
 - **Low-intensity placebo** −0.0115 (L1120): `08_placebo_lowint` not re-run; dose-response
