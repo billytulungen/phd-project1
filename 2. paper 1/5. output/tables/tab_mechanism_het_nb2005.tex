@@ -5,27 +5,25 @@
             &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
             &\multicolumn{1}{c}{Monitoring}&\multicolumn{1}{c}{Contact disruption}&\multicolumn{1}{c}{State capacity}\\
 \midrule
-MMI $\geq$ VI (lag 1)&      -0.008\sym{*}  &      -0.008\sym{*}  &      -0.008\sym{*}  \\
-            &     (0.005)         &     (0.005)         &     (0.005)         \\
+$D\_{\text{treat}}$&     -0.0265\sym{***}&     -0.0262\sym{***}&     -0.0271\sym{***}\\
+            &    (0.0034)         &    (0.0035)         &    (0.0034)         \\
 \addlinespace
-MMI $\geq$ VI $\times$ Police (std.)&       0.005         &                     &                     \\
-            &     (0.006)         &                     &                     \\
+$D\_{\text{treat}}$ $\times$ Police (std.)&     -0.0096\sym{***}&                     &                     \\
+            &    (0.0025)         &                     &                     \\
 \addlinespace
-MMI $\geq$ VI $\times$ Road access (std.)&                     &       0.000         &                     \\
-            &                     &     (0.004)         &                     \\
+$D\_{\text{treat}}$ $\times$ Road access (std.)&                     &     -0.0015         &                     \\
+            &                     &    (0.0024)         &                     \\
 \addlinespace
-MMI $\geq$ VI $\times$ Dist. to capital (std.)&                     &                     &       0.001         \\
-            &                     &                     &     (0.004)         \\
+$D\_{\text{treat}}$ $\times$ Dist. to capital (std.)&                     &                     &     -0.0041         \\
+            &                     &                     &    (0.0036)         \\
 \midrule
-Observations&     246,726         &     246,726         &     246,726         \\
-Adj. R$^2$  &       0.087         &       0.087         &       0.087         \\
+Observations&     228,750         &     228,750         &     228,750         \\
+Adj. R$^2$  &       0.089         &       0.088         &       0.088         \\
 \bottomrule
-\multicolumn{4}{l}{\footnotesize Notes: Standard errors clustered at village level in parentheses.}\\
-\multicolumn{4}{l}{\footnotesize Village and year fixed effects included in all specifications.}\\
-\multicolumn{4}{l}{\footnotesize Controls: lagged population, households, electricity, roads, internet,}\\
-\multicolumn{4}{l}{\footnotesize police presence, health facilities, schools, mobile coverage, distance to capital.}\\
-\multicolumn{4}{l}{\footnotesize Interaction moderators standardized (mean zero, unit standard deviation).}\\
-\multicolumn{4}{l}{\footnotesize Baseline conflict incidence: 2.6\%.}\\
+\multicolumn{4}{l}{\footnotesize Standard errors clustered at village level in parentheses.}\\
+\multicolumn{4}{l}{\footnotesize Absorbing windowed first-exposure treatment; village and wave fixed effects}\\
+\multicolumn{4}{l}{\footnotesize and the lagged-control set in all specifications. Moderators standardized}\\
+\multicolumn{4}{l}{\footnotesize (mean zero, unit standard deviation). Baseline conflict incidence: 2.6\%.}\\
 \multicolumn{4}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
 \end{tabular}
 }
