@@ -38,11 +38,22 @@ absorbing spec and is null under the committed spec. The × Police monitoring-ch
 **Impact:** Columns (1)–(2) support two of the paper's core mechanism claims (monitoring;
 contact disruption). They rest on a table not reproducible from committed code.
 
+**Recovery attempt (2026-07-10, `zz_recover_het_spec.do`):** tested 6 specs —
+treatment ∈ {d6_w1 windowed, L1_D_mmi6 calendar, D_treat absorbing (±drop g_wave2)} ×
+controls {with/without L_mblphn}. **None reproduces the paper.** The signature
+**×Road +0.007\*** is negative or zero in every combination; **N=214,965 matches no sample**
+(all yield 246,726 or 228,750). Closest single cell: D_treat×Police ≈ −0.005, but the road
+result and N never align. The table is therefore **not recoverable from committed code/data** —
+likely an older data vintage, a different moderator construction (e.g., median-split vs z-score),
+or an error.
+
 **Action required (author decision — NOT auto-fixed):**
-1. Locate the exact spec/sample that produced N=214,965 and the reported interactions, or
-2. Regenerate the table from the current design and revise the mechanism-heterogeneity
-   prose (Cols 1–2) to whatever the reproducible spec supports, or
-3. If unrecoverable, drop/appendix the table and soften the monitoring/contact claims.
+1. Confirm from archived do-files/data whether the N=214,965 spec ever existed, or
+2. Regenerate the table from the current design (closest reproducible: D_treat interactions,
+   which give ×Police ≈ −0.005 but ×Road ≈ 0, N=228,750) and **revise the Col-2 contact-disruption
+   prose (L1653–1663)** accordingly, or
+3. Drop/appendix the table and soften the monitoring/contact-disruption claims. The polarization
+   heterogeneity table (which reproduces) already carries the inter-group-mechanism evidence.
 
 The polarization-heterogeneity table (Section 8, IN the paper) DOES reproduce (below) and
 independently supports the inter-group-mechanism story, which mitigates the exposure.
