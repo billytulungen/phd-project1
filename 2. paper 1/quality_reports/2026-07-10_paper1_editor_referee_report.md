@@ -141,6 +141,24 @@ require M1–M4 fully closed plus a tighter mechanism.**
 
 ---
 
+## REVISION EXECUTED SAME DAY (2026-07-10)
+- **[M4] Displacement — DONE (empirical + text).** New `08_displacement_nb2005.do`: absorbing
+  exposure *raises* population (ln pop +0.014 FE-only t=2.6, +0.035 w/controls t=3.3; ln hh +0.019
+  t=3.4), and the headline is intact conditioning on contemporaneous pop/hh (−0.030, SE 0.012).
+  Added a "Population displacement" paragraph to the Identification Threats subsection. This closes M4.
+- **[M1] Conditional parallel trends — DONE (empirical + text).** New `08_minctrl_pretrend_nb2005.do`:
+  the *unconditional* CS pre-trend is significant and positive (Pre_avg +0.011 p=0.001 composite;
+  +0.007 p=0.02 warga), and the effect is stable across control sets (−0.019 no-cov to −0.029 full).
+  Reframed the parallel-trends paragraph to state the identifying assumption is *conditional* PT on
+  pre-determined lagged covariates, disclose the unconditional pre-trend, and defend the conditioning
+  (lagged → not outcomes; magnitude-stable; HonestDiD M̄≈1). Turns M1 from hidden gap to transparent design.
+- **[M2] Warga insignificance — DONE (text).** Strengthened the CS results paragraph to show the warga
+  effect is significant at t+1, SA t0, and absorbing TWFE (−0.0145***), so the p=0.11 is specific to the
+  CS pooled-average cell, not a sign the effect is absent.
+- **[M5]** largely pre-existing (crime-discrimination + empirical falsification test); M4 strengthens it.
+- **[M6]** largely pre-existing (Bai 2023 contrast + external-validity paragraph).
+- **[M3] ACLED reconciliation — NOT yet done** (needs event-type matching; the most involved item).
+
 ## PRIORITIZED REVISION CHECKLIST (for the authors)
 1. **[M4] Displacement analysis** — population/household change after exposure; headline conditional on
    population change. *Highest marginal credibility gain, currently a clean gap.*
