@@ -48,6 +48,9 @@ capture log close
 * -- Root ---------------------------------------------------------------------
 local root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`root'"
+
+* -- Python interpreter (gis-env) — for scalable Conley + randomization inference
+local GIS_PYTHON "/Users/billytulungen/gis-env/bin/python3"
 capture mkdir "2. log"
 capture mkdir "5. output/tables"
 capture mkdir "5. output/figures"
@@ -142,8 +145,12 @@ if `run_robust' {
 ********************************************************************************
 if `run_ident' {
     _step "4.1" "1. dofiles/08_oster_absorbing_nb2005.do"         // Oster (2019) delta
-    _step "4.2" "1. dofiles/08_conley_absorbing_nb2005.do"        // Conley spatial-HAC SEs
-    _step "4.3" "1. dofiles/08_permutation_export_nb2005.do"      // randomization inference
+    * Conley spatial-HAC: use the SCALABLE FWL + Python KD-tree path (fast).
+    * (Do NOT use 08_conley_absorbing_nb2005.do — acreg is O(n^2), prohibitive.)
+    _step "4.2" "1. dofiles/08_conley_fwl_export_nb2005.do"       // FWL residualize -> conley_fwl_nb2005.csv
+    shell "`GIS_PYTHON'" "1. dofiles/gis/08_conley_kdtree.py"     // -> Conley SEs 50/100/150km (t=-3.5..-3.0, 1%)
+    _step "4.3" "1. dofiles/08_permutation_export_nb2005.do"      // export perm_input_nb2005.csv
+    shell "`GIS_PYTHON'" "1. dofiles/gis/08_permutation.py"       // -> randomization inference p<0.0005 (2000 draws)
     _step "4.4" "1. dofiles/08_sutva_estimate_nb2005.do"          // SUTVA / spillover donut
     _step "4.5" "1. dofiles/08_notyet_only_nb2005.do"             // never-/not-yet-treated only
     _step "4.6" "1. dofiles/08_balance_boottest_nb2005.do"        // covariate balance + wild bootstrap -> tab_balance
