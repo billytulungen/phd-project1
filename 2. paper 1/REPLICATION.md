@@ -141,5 +141,12 @@ of any shared output, per project data-governance rules.
 | Province×wave FE (conflict_any) | −0.0204*** (0.0036) | 08_robust_extra_absorbing |
 | Main table d6_w1 (dummy, non-absorbing) | −0.0078** (0.0031), N=246,726 | 06_analysis_main_windowed |
 | Pooled baseline conflict_any rate | 0.0259 (2.6%) | 06_analysis_main_windowed |
+| Conley spatial-HAC t (any, 50/100/150km) | −3.55 / −2.99 / −2.98 (1% at all) | 08_conley_fwl_export + gis/08_conley_kdtree.py |
+| Randomization inference (any) | β=−0.0203, p<0.0005 (8.1 SD, 2000 draws) | 08_permutation_export + gis/08_permutation.py |
+
+**Note on Conley SEs:** use the scalable FWL + Python KD-tree path
+(`08_conley_fwl_export_nb2005.do` → `gis/08_conley_kdtree.py`). The `acreg`-based
+`08_conley_absorbing_nb2005.do` is correct but O(n²) and prohibitively slow (hours) on the
+228k-obs sample; the master uses the KD-tree path.
 
 (Full verified-number ledger: `quality_reports/2026-07-10_paper1_number_verification.md`.)
