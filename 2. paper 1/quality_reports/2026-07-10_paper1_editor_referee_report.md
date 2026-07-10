@@ -157,7 +157,18 @@ require M1–M4 fully closed plus a tighter mechanism.**
   CS pooled-average cell, not a sign the effect is absent.
 - **[M5]** largely pre-existing (crime-discrimination + empirical falsification test); M4 strengthens it.
 - **[M6]** largely pre-existing (Bai 2023 contrast + external-validity paragraph).
-- **[M3] ACLED reconciliation — NOT yet done** (needs event-type matching; the most involved item).
+- **[M3] ACLED reconciliation — LARGELY PRE-EXISTING + sharpened.** On inspection the paper already
+  had a strong reconciliation: an appendix hand-codes all 24 treated-village ACLED mob-violence events
+  (V=11 vigilante/moral-policing/crime-accusation, E=3 election, IG=8 inter-group, O=2), plus a census-
+  vs-media-coverage argument against reporting artifact. My referee report over-flagged this. Verified the
+  full breakdown (ACLED any +0.0056, riots +0.0047, mob +0.0032, demo +0.0027, VAC +0.0020, battles
+  −0.0001; PODES −0.0431; ACLED base rates 0.0009–0.0020 vs PODES 0.019). Sharpened the main-text
+  passage: only 8/24 are genuine inter-group and 4 of those are one Lombok–Mataram feud, and several
+  vigilante events are theft-accusation mob justice (ties ACLED rise to the rising-theft result). M3 now
+  well-covered; the residual (tiny-base ACLED broad uptick) is honestly disclosed.
+
+**NET: M1, M2, M3, M4 all addressed this round; M5, M6 adequate. Remaining author judgment calls are
+framing, not gaps.**
 
 ## PRIORITIZED REVISION CHECKLIST (for the authors)
 1. **[M4] Displacement analysis** — population/household change after exposure; headline conditional on
