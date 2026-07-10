@@ -1,0 +1,154 @@
+# Editor + Referee Report — Paper 1
+**"Motive Without Mobilization: Earthquakes, Economic Stress, and Communal Conflict in Indonesia"**
+Reviewed as: top field journal (JDE-level calibration). Date: 2026-07-10.
+All numbers below cross-checked against verified Stata output (see companion verification report).
+
+---
+
+## EDITOR'S DECISION LETTER
+
+**Recommendation: Major Revision (revise-and-resubmit), not reject.**
+
+This is a well-executed, transparent paper on an important question, built on a credible
+physical-exogeneity design and an unusually thorough robustness program. The central
+finding — strong earthquakes *reduce* reported communal conflict, while individual theft
+on the same survey form *rises* — is genuinely novel and the "crime-discrimination" test
+is a clever piece of identification of both the reporting and the mechanism.
+
+It is not yet an accept. Three issues stand between this draft and a top field outlet, and
+each is addressable: (1) the identification rests on **conditional** parallel trends, and the
+result's significance is not invariant to the outcome definition; (2) the **outcome is a
+self-reported administrative measure**, and the one independent source (ACLED) moves in the
+opposite direction; (3) a first-order alternative mechanism — **population displacement** — is
+essentially unaddressed. None is fatal, but a top-field referee will attack all three, and the
+current draft does not fully close them. I ask the authors to treat these as the core revision
+agenda. If they are handled convincingly, this is a strong JDE / top-World-Development candidate.
+
+Contribution positioning is now good (the Bai 2023 EJ contrast is well placed). The paper is
+Q1-ready as is; the revision is about making it *top-field*-robust.
+
+---
+
+## REFEREE REPORT
+
+### 1. Summary
+The paper studies whether strong ground shaking (MMI ≥ VI) changes the probability of communal
+conflict in Indonesian villages, using a seven-wave PODES panel (2005–2024) matched to USGS
+ShakeMap intensities, in KRB seismic-hazard zones. The design is an absorbing, survey-window-
+aligned first-exposure difference-in-differences (Callaway–Sant'Anna 2021 alongside TWFE). The
+headline: first strong exposure lowers communal conflict by ≈2.9 pp (CS ATT −0.0288, ≈60% of the
+4.8% pre-treatment rate among ever-treated villages), persisting a decade. The interpretive core
+is a "motive without mobilization" story: theft *rises* (+6.1 pp) while communal conflict falls,
+so economic stress is real but does not convert into collective violence; the shock degrades the
+contact/mobilization/monitoring-evasion inputs collective violence requires.
+
+### 2. Strengths (these are real and should be preserved)
+1. **Physical exogeneity** of the treatment is a strong foundation, and the paper does not oversell it.
+2. The **crime-discrimination test** (theft vs conflict on the *same* self-reported form) is the
+   paper's best idea: it simultaneously addresses generalized under-reporting and discriminates the
+   mechanism. Verified: theft CS ATT +0.0608*** vs communal −0.0288***, assault flat (−0.0032).
+3. **Exhaustive, honest robustness**: Oster δ = 36 (composite) / 9.9 (warga); Conley spatial-HAC
+   significant at 1% across 50–150 km; HonestDiD breakdown M̄ ≈ 1; LOCO/LOEO all significant;
+   randomization inference p < 0.0005; an independent second source (SNPK) replicates the sign for
+   the identity-conflict subtype. This is above the bar for the field.
+4. **Theory discipline**: five enumerated predictions mapped to a production function for collective
+   violence; the reduced-form negative sign is explained rather than apologized for.
+5. **Transparency**: the forward-lag caveat, the G6/Aceh positive cohort, and the pre-trend
+   conditioning are disclosed rather than buried.
+
+### 3. Major concerns
+
+**M1. Identification rests on *conditional* parallel trends, and the reader cannot fully separate
+"no differential trend" from "trend absorbed by endogenous controls."**
+The CS pre-trend passes conditional on the lagged-control set; the paper itself notes a
+population/household-growth pre-trend that doubly-robust weighting absorbs. A skeptical referee will
+ask whether some controls are themselves post-shaking-adjacent, so that conditioning manufactures the
+null pre-trend. The paper has a bad-control ablation and slope-balancing, which is good, but the
+*headline* should be shown to survive with a **minimal, uncontroversially pre-determined** covariate
+set (e.g., baseline-2005 levels interacted with wave, no time-varying post-baseline controls). If the
+sign and rough magnitude hold there, this concern is largely closed. Please make that specification,
+not the fully-controlled one, the reader's anchor for parallel trends.
+
+**M2. The definition-consistent outcome is not significant on the paper's preferred estimator.**
+On CS(2021), `conflict_warga` (the civilian-vs-civilian subtype defined consistently across all waves)
+gives ATT = **−0.0120 (SE 0.0075, p = 0.109) — insignificant**. The headline significance comes from
+`conflict_any`, a composite whose definition broadens at 2008 (adds inter-village and ethnic subtypes).
+The absorbing-TWFE warga estimate *is* significant (−0.0145***), so the result is not absent, but the
+divergence between the two preferred-estimator numbers on the cleanest outcome is exactly what Referee
+2 will seize on. The paper must confront this head-on in the text (not only in tables): explain why the
+composite is the right primary outcome, quantify how much of the composite effect loads on the
+post-2008-only subtypes, and present the warga CS result honestly as "same sign, less precisely
+estimated" rather than letting the composite carry the significance silently.
+
+**M3. The outcome is self-reported to a government survey, and the one independent source disagrees in
+sign.** The crime-discrimination argument handles *generalized* under-reporting well, but not
+conflict-*specific*, aid-conditional reporting (village heads seeking reconstruction aid may selectively
+under-report communal conflict while still reporting theft). More pointedly: the ACLED cross-check
+(Table, verified) shows PODES communal −0.0431*** but ACLED event outcomes *positive* (any +0.0056**,
+mob-violence +0.0032*, violent demonstration +0.0027*). PODES-down / ACLED-up is a red flag that the
+paper currently treats as "different constructs." That may be right, but it needs to be *demonstrated*,
+not asserted: show that the ACLED-positive outcomes are protest/mobilization events conceptually distinct
+from PODES inter-group brawls, ideally by matching event types as closely as the two instruments allow,
+and discuss why the divergence is not evidence of reporting artifact. As written, this is the single most
+exploitable paragraph in the paper.
+
+**M4. Population displacement is a first-order alternative and is essentially unaddressed.**
+The most obvious competing story for "conflict falls" is depopulation/out-migration: strong shaking
+drives people (especially young men) out, mechanically lowering the pool for collective violence. The
+paper mentions displacement only once, in external validity (L1854). The theft-rises result partially
+counters *pure* depopulation, but not *selective* displacement of conflict-prone groups. Please add a
+direct treatment: does village population fall after exposure (you have `L_pop`)? Does the headline
+survive conditioning on, or reweighting by, post-shock population change? Does the number of households
+move? Absent this, "mobilization capacity down" is observationally close to "fewer people to mobilize."
+
+**M5. The mechanism evidence is a set of reduced-form correlations, not mediation.**
+The capacity story is inferred from several separate regressions (theft up, signal down, road null,
+police-interaction significant, polarization heterogeneity). Each is fine; collectively they are
+"consistent with," which the paper correctly says. But for a top-field mechanism claim, state explicitly
+what pattern would *falsify* the capacity account versus (a) opportunity-cost, (b) aid-conditional
+reporting, (c) displacement — and show the data pick capacity over each. The revised Table 8 helps
+(monitoring interaction now −0.0096***, road null); use it to make the falsification logic explicit
+rather than presenting interactions as free-standing.
+
+**M6. External validity and the Aceh special case.** The one positive cohort is Aceh (G6), a
+post-conflict-peace setting with a near-zero pre-treatment base — a genuinely different data-generating
+process. The paper drops it as robustness (headline −0.0289 with G6, −0.0333 dropping Aceh), which is
+reassuring, but the interpretation section should be candid that the estimand is an Indonesia-specific
+ITT under routine, well-resourced disaster response and decentralized administration, and should not
+be read as a general disaster→conflict law. The Bai (2023) contrast already sets this up; lean on it.
+
+### 4. Minor concerns
+- **Magnitude framing.** Communal conflict is rare (2.6% pooled). A 2.9 pp reduction is 60% of the
+  treated base, which is the right benchmark, but add one sentence on absolute risk (e.g., incidents
+  per 1,000 village-years) so the reader can judge economic significance directly.
+- **"Motive" is proxied by theft.** Theft rising is read as motive (economic stress) being active.
+  Defend briefly that rising theft indexes stress rather than, say, reduced deterrence/policing capacity
+  (which would be a *capacity* story on the crime side too). One or two sentences.
+- **Warga vs composite in the abstract.** The abstract leads with 2.9 pp (composite). Given M2, consider
+  reporting both headline and definition-consistent numbers in the abstract to preempt the objection.
+- **Conclusion wording** (already softened this round): keep "does not reject differential pre-trends,"
+  not "passes the parallel-trends test." Good.
+- **Forward-lag placebo** (audited this round): the fragility note (insignificant on warga, sign-flips
+  without the 2021 cohort, absent on assault) is honest and sufficient; keep it in the appendix.
+
+### 5. Recommendation
+**Major revision.** The design and robustness are already at field standard; the revision is about
+(M1) anchoring parallel trends on a minimally-controlled spec, (M2) confronting the warga insignificance
+in text, (M3) demonstrating the PODES/ACLED reconciliation, and (M4) ruling out displacement. If M1–M4
+are handled convincingly, I would support publication at a top field journal. As calibrated: **Q1-ready
+now; serious JDE / top-World-Development candidate after this revision; AEJ:Applied / REStat would
+require M1–M4 fully closed plus a tighter mechanism.**
+
+---
+
+## PRIORITIZED REVISION CHECKLIST (for the authors)
+1. **[M4] Displacement analysis** — population/household change after exposure; headline conditional on
+   population change. *Highest marginal credibility gain, currently a clean gap.*
+2. **[M1] Minimal-controls parallel-trends anchor** — re-run headline + CS pre-trend with baseline-2005
+   covariates only; make it the reader's reference.
+3. **[M3] PODES↔ACLED reconciliation** — event-type matching + explicit discussion; this is the most
+   exploitable paragraph.
+4. **[M2] Warga insignificance** — confront in text; decompose composite; report both in abstract.
+5. **[M5] Falsification logic for the mechanism** — state what distinguishes capacity from displacement /
+   reporting / opportunity-cost, tie to Table 8.
+6. **[M6] External-validity candor** — Indonesia-specific ITT; lean on the Bai (2023) contrast.
