@@ -195,11 +195,205 @@ tempfile d2018
 save `d2018'
 
 ********************************************************************************
+* C2. 2021 via histori 7-step chain -> IDPODES14 -> id2005  (mirrors STEP 3)
+********************************************************************************
+di as text _newline "=== C2. 2021 via histori chain -> id2005 ==="
+local HIST `"00. rawdata/Crosswalks/village_crosswalk_2014_2021/Histori desa 2014 2021/"'
+local CW14 "00. rawdata/Crosswalks/village_crosswalk_2014_2021/"
+local CW20 "00. rawdata/Crosswalks/village_crosswalk_2020_2024/"
+
+* map_p14_to_2005: IDPODES14 -> id2005 (reuse d2014)
+use `d2014', clear
+keep wave_id id_parent_2005
+rename wave_id key
+rename id_parent_2005 v05
+duplicates drop key, force
+drop if mi(v05) | v05==""
+tempfile map_p14_05
+save `map_p14_05'
+
+* histori xlsx maps
+import excel `"`HIST'data_histori_2014_2_hingga_2019_2.xlsx"', firstrow case(upper) clear
+foreach v in DESA2014_2 DESA2018_1 DESA2018_2 DESA2019_2 {
+    capture confirm variable `v'
+    if !_rc {
+        cap tostring `v', replace force
+        replace `v' = string(real(`v'), "%010.0f") if !mi(real(`v')) & strlen(`v')<10
+        replace `v' = "" if `v'=="." | `v'=="nan" | `v'=="0000000000"
+    }
+    else gen str10 `v' = ""
+}
+keep if strlen(DESA2014_2)==10 & substr(DESA2014_2,8,3)!="000" & DESA2014_2!=""
+keep DESA2014_2 DESA2018_1 DESA2018_2 DESA2019_2
+tempfile hist
+save `hist'
+
+* helper to build a key->val map from two vars
+* m1: DESA2018_1 -> DESA2014_2
+use `hist', clear
+keep DESA2018_1 DESA2014_2
+keep if strlen(DESA2018_1)==10 & substr(DESA2018_1,8,3)!="000" & DESA2018_1!=""
+rename DESA2018_1 key
+rename DESA2014_2 val
+bysort key (val): keep if _n==1
+tempfile m_18_14
+save `m_18_14'
+* m2: DESA2018_2 -> DESA2018_1
+use `hist', clear
+keep DESA2018_2 DESA2018_1
+keep if strlen(DESA2018_2)==10 & substr(DESA2018_2,8,3)!="000" & DESA2018_2!=""
+rename DESA2018_2 key
+rename DESA2018_1 val
+bysort key (val): keep if _n==1
+tempfile m_182_181
+save `m_182_181'
+* m3: DESA2019_2 -> DESA2018_2
+use `hist', clear
+keep DESA2019_2 DESA2018_2
+keep if strlen(DESA2019_2)==10 & substr(DESA2019_2,8,3)!="000" & DESA2019_2!=""
+rename DESA2019_2 key
+rename DESA2018_2 val
+bysort key (val): keep if _n==1
+tempfile m_192_182
+save `m_192_182'
+* m4: desa2020_1 -> desa2019_2
+import dbase "`CW14'hirarki_desa_2019_2020.dbf", clear case(lower)
+keep desa2020_1 desa2019_2
+keep if strlen(desa2020_1)==10 & substr(desa2020_1,8,3)!="000" & desa2020_1!=""
+rename desa2020_1 key
+rename desa2019_2 val
+bysort key (val): keep if _n==1
+tempfile m_201_192
+save `m_201_192'
+* m5: desa2020_2 -> desa2020_1
+import dbase "`CW14'hirarki_desa_2020.dbf", clear case(lower)
+keep desa2020_2 desa2020_1
+keep if strlen(desa2020_2)==10 & substr(desa2020_2,8,3)!="000" & desa2020_2!=""
+rename desa2020_2 key
+rename desa2020_1 val
+bysort key (val): keep if _n==1
+tempfile m_202_201
+save `m_202_201'
+* m6: desa2021_1 -> desa2020_2
+import dbase "`CW14'hirarki_desa_2021.dbf", clear case(lower)
+keep desa2021_1 desa2020_2
+keep if strlen(desa2021_1)==10 & substr(desa2021_1,8,3)!="000" & desa2021_1!=""
+rename desa2021_1 key
+rename desa2020_2 val
+bysort key (val): keep if _n==1
+tempfile m_211_202
+save `m_211_202'
+
+* 7-step chain for 2021 -> s_2014_2 (IDPODES14)
+import dbase "`CW14'hirarki_desa_2021.dbf", clear case(lower)
+keep desa2021_1
+keep if strlen(desa2021_1)==10 & substr(desa2021_1,8,3)!="000" & desa2021_1!=""
+rename desa2021_1 wave_id
+bysort wave_id: keep if _n==1
+gen str10 key = wave_id
+merge m:1 key using `m_211_202', keepusing(val) keep(1 3) nogen
+rename val s2020_2
+drop key
+gen str10 key = s2020_2
+merge m:1 key using `m_202_201', keepusing(val) keep(1 3) nogen
+rename val s2020_1
+drop key
+gen str10 key = s2020_1
+merge m:1 key using `m_201_192', keepusing(val) keep(1 3) nogen
+rename val s2019_2
+drop key
+gen str10 key = s2019_2
+merge m:1 key using `m_192_182', keepusing(val) keep(1 3) nogen
+rename val s2018_2
+drop key
+gen str10 key = s2018_2
+merge m:1 key using `m_182_181', keepusing(val) keep(1 3) nogen
+rename val s2018_1
+drop key
+gen str10 key = s2018_1
+merge m:1 key using `m_18_14', keepusing(val) keep(1 3) nogen
+rename val s2014_2
+drop key
+* fallback: if chain broke, assume 2021 id == 2018_1 -> 2014_2
+replace s2014_2 = "" if mi(s2014_2)
+gen str10 key = wave_id
+merge m:1 key using `m_18_14', keepusing(val) keep(1 3) nogen
+replace s2014_2 = val if (mi(s2014_2)|s2014_2=="") & !mi(val)
+drop key val
+* bridge IDPODES14 -> id2005
+gen str10 key = s2014_2
+merge m:1 key using `map_p14_05', keepusing(v05) keep(1 3) nogen
+rename v05 id_parent_2005
+drop key s2014_2
+keep wave_id id_parent_2005
+drop if mi(id_parent_2005) | id_parent_2005==""
+duplicates drop wave_id, force
+gen int year_podes = 2021
+tempfile d2021
+save `d2021'
+qui count
+di as text "  2021 -> id2005 resolved: " r(N)
+* map wave2021 -> id2005 for use by 2024
+rename wave_id key
+rename id_parent_2005 v05
+keep key v05
+duplicates drop key, force
+tempfile map_2021_05
+save `map_2021_05'
+
+********************************************************************************
+* C3. 2024 via MFD name-bridge -> id_stable(2021) -> id2005  (mirrors STEP 4)
+********************************************************************************
+di as text _newline "=== C3. 2024 via name-bridge -> id2005 ==="
+import delimited "3. temp/chain_crosswalk_to_2003.csv", clear varnames(1) stringcols(_all)
+* get 2024 wave universe
+keep if year_podes=="2024"
+keep wave_id
+duplicates drop wave_id, force
+tempfile u2024
+save `u2024'
+* name-bridge: id2024 -> id_stable
+import delimited "`CW20'mfd_namexw_2024_to_stable_v2.csv", clear varnames(1) stringcols(_all)
+foreach cand in id2024 id_2024 wave_id {
+    capture confirm variable `cand'
+    if !_rc rename `cand' idx2024
+}
+foreach cand in id_stable idstable stable_id {
+    capture confirm variable `cand'
+    if !_rc rename `cand' idstab
+}
+capture confirm variable idx2024
+if _rc {
+    di as error "  name-bridge columns not found; skip 2024 chain"
+}
+keep idx2024 idstab
+duplicates drop idx2024, force
+tempfile nb2024
+save `nb2024'
+* assemble 2024: wave_id -> id_stable -> (2021 map) id2005 ; else stable==wave self via 2021 map
+use `u2024', clear
+merge 1:1 wave_id using `nb2024', keepusing(idstab) keep(1 3) nogen
+* if no stable, try wave_id itself as a 2021 id (stable villages)
+replace idstab = wave_id if mi(idstab) | idstab==""
+rename idstab key
+merge m:1 key using `map_2021_05', keepusing(v05) keep(1 3) nogen
+rename v05 id_parent_2005
+drop key
+keep wave_id id_parent_2005
+drop if mi(id_parent_2005) | id_parent_2005==""
+duplicates drop wave_id, force
+gen int year_podes = 2024
+tempfile d2024
+save `d2024'
+qui count
+di as text "  2024 -> id2005 resolved: " r(N)
+
+********************************************************************************
 * D. Assemble direct maps; fill remaining waves via 2003-parent unique child
 ********************************************************************************
 di as text _newline "=== D. Assemble + infer via unique 2003 child ==="
 use `d2005', clear
-foreach x in d2008 d2011 d2014 d2018 {
+foreach x in d2008 d2011 d2014 d2018 d2021 d2024 {
     append using ``x''
 }
 drop if mi(id_parent_2005) | id_parent_2005==""
