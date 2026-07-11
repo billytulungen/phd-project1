@@ -396,6 +396,9 @@ replace anchor_method  = "infer_unique_child" if (mi(anchor_method)|anchor_metho
 * self-map fallback: wave_id is itself a valid id2005
 merge m:1 wave_id using `d2005', keepusing(id_parent_2005) update replace keep(1 3 4 5) nogen
 replace anchor_method = "self_2005" if (mi(anchor_method)|anchor_method=="") & !mi(id_parent_2005)
+* BASE YEAR: every 2005 wave village IS its own 2005 parent by definition -> self-map
+replace id_parent_2005 = wave_id if year_podes==2005
+replace anchor_method  = "self_2005" if year_podes==2005
 * last resort: keep id_parent_2003 (documented) so nothing is dropped
 gen byte unresolved_2005 = mi(id_parent_2005) | id_parent_2005==""
 replace id_parent_2005 = id2003 if unresolved_2005
