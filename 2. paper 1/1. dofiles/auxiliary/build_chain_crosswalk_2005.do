@@ -399,6 +399,24 @@ replace anchor_method = "self_2005" if (mi(anchor_method)|anchor_method=="") & !
 * BASE YEAR: every 2005 wave village IS its own 2005 parent by definition -> self-map
 replace id_parent_2005 = wave_id if year_podes==2005
 replace anchor_method  = "self_2005" if year_podes==2005
+* FORWARD-TRACK DBF-gap stable villages: a later-wave wave_id that is itself a
+* 2005-base code is the same stable village (BPS codes are not reused) -> anchor
+* it to that 2005 code. Mirrors the 2003 builder's direct_stable logic; only
+* overrides rows NOT already chain-mapped (direct_mfd) to avoid clobbering chains.
+preserve
+keep if year_podes==2005
+keep wave_id
+duplicates drop wave_id, force
+gen byte is05base = 1
+tempfile base05
+save `base05'
+restore
+merge m:1 wave_id using `base05', keepusing(is05base) keep(1 3) nogen
+replace id_parent_2005 = wave_id ///
+    if year_podes!=2005 & is05base==1 & anchor_method!="direct_mfd"
+replace anchor_method  = "stable_2005" ///
+    if year_podes!=2005 & is05base==1 & anchor_method!="direct_mfd" & id_parent_2005==wave_id
+drop is05base
 * last resort: keep id_parent_2003 (documented) so nothing is dropped
 gen byte unresolved_2005 = mi(id_parent_2005) | id_parent_2005==""
 replace id_parent_2005 = id2003 if unresolved_2005
