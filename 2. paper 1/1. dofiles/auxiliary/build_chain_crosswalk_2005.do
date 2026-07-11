@@ -64,7 +64,9 @@ foreach f of local files {
     }
 }
 use `lin', clear
-foreach v of varlist _all { _clean10 `v' }
+foreach v of varlist _all {
+    _clean10 `v'
+}
 * keep valid desa-level id2005 rows
 keep if strlen(id2005)==10 & substr(id2005,8,3)!="000" & !mi(id2005) & id2005!="0000000000"
 tempfile lineage
@@ -157,7 +159,9 @@ foreach f of local f14 {
     }
 }
 use `r14', clear
-foreach v of varlist _all { _clean10 `v' }
+foreach v of varlist _all {
+    _clean10 `v'
+}
 keep if strlen(idpodes14)==10 & substr(idpodes14,8,3)!="000"
 rename id2013_1 key13
 merge m:1 key13 using `map13to05', keepusing(id2005_via13) keep(1 3) nogen
@@ -186,7 +190,9 @@ save `d2018'
 ********************************************************************************
 di as text _newline "=== D. Assemble + infer via unique 2003 child ==="
 use `d2005', clear
-foreach x in d2008 d2011 d2014 d2018 { append using ``x'' }
+foreach x in d2008 d2011 d2014 d2018 {
+    append using ``x''
+}
 drop if mi(id_parent_2005) | id_parent_2005==""
 gen str24 anchor_method = "direct_mfd"
 bysort wave_id year_podes (id_parent_2005): keep if _n==1
