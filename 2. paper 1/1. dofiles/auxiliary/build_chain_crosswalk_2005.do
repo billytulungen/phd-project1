@@ -344,41 +344,21 @@ save `map_2021_05'
 ********************************************************************************
 * C3. 2024 via MFD name-bridge -> id_stable(2021) -> id2005  (mirrors STEP 4)
 ********************************************************************************
-di as text _newline "=== C3. 2024 via name-bridge -> id2005 ==="
-import delimited "3. temp/chain_crosswalk_to_2003.csv", clear varnames(1) stringcols(_all)
-* get 2024 wave universe
-keep if year_podes=="2024"
-keep wave_id
-duplicates drop wave_id, force
-tempfile u2024
-save `u2024'
-* name-bridge: id2024 -> id_stable
+di as text _newline "=== C3. 2024 via name-bridge (id2024->id2021) -> id2005 ==="
+* name-bridge has id2024 and id2021 directly: id2024 -> id2021 -> id2005
 import delimited "`CW20'mfd_namexw_2024_to_stable_v2.csv", clear varnames(1) stringcols(_all)
-foreach cand in id2024 id_2024 wave_id {
-    capture confirm variable `cand'
-    if !_rc rename `cand' idx2024
+keep id2024 id2021
+foreach v in id2024 id2021 {
+    replace `v' = string(real(`v'), "%010.0f") if !mi(real(`v')) & strlen(`v')<10
 }
-foreach cand in id_stable idstable stable_id {
-    capture confirm variable `cand'
-    if !_rc rename `cand' idstab
-}
-capture confirm variable idx2024
-if _rc {
-    di as error "  name-bridge columns not found; skip 2024 chain"
-}
-keep idx2024 idstab
-duplicates drop idx2024, force
-tempfile nb2024
-save `nb2024'
-* assemble 2024: wave_id -> id_stable -> (2021 map) id2005 ; else stable==wave self via 2021 map
-use `u2024', clear
-merge 1:1 wave_id using `nb2024', keepusing(idstab) keep(1 3) nogen
-* if no stable, try wave_id itself as a 2021 id (stable villages)
-replace idstab = wave_id if mi(idstab) | idstab==""
-rename idstab key
+keep if strlen(id2024)==10 & substr(id2024,8,3)!="000" & id2024!=""
+rename id2024 wave_id
+rename id2021 key
+duplicates drop wave_id, force
+* fallback: if id2021 missing, use wave_id itself as a 2021 id (stable)
+replace key = wave_id if mi(key) | key=="" | strlen(key)!=10
 merge m:1 key using `map_2021_05', keepusing(v05) keep(1 3) nogen
 rename v05 id_parent_2005
-drop key
 keep wave_id id_parent_2005
 drop if mi(id_parent_2005) | id_parent_2005==""
 duplicates drop wave_id, force
