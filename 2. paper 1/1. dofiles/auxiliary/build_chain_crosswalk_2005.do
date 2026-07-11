@@ -83,6 +83,15 @@ tempfile map05to03
 save `map05to03'
 qui count
 di as text "  distinct id2005 with a 2003 parent: " r(N)
+* unique-child map: id2003 -> id2005 for single-child 2003 parents (id2003 unique)
+keep if nchild==1
+keep id2003 id2005
+rename id2005 id2005_uniq
+duplicates drop id2003, force
+tempfile map03to05u
+save `map03to05u'
+qui count
+di as text "  single-child 2003 parents (id2003->one id2005): " r(N)
 restore
 
 * A2. id2013_1 -> id2005 bridge (unique)
@@ -207,8 +216,8 @@ keep if year_podes >= 2005
 merge 1:1 wave_id year_podes using `directmap', keepusing(id_parent_2005 anchor_method) keep(1 3) nogen
 * infer via unique 2003 child for the rest
 rename id_parent_2003 id2003
-merge m:1 id2003 using `map05to03', keepusing(id2005 nchild) keep(1 3) nogen
-replace id_parent_2005 = id2005  if (mi(id_parent_2005)|id_parent_2005=="") & nchild==1 & !mi(id2005)
+merge m:1 id2003 using `map03to05u', keepusing(id2005_uniq) keep(1 3) nogen
+replace id_parent_2005 = id2005_uniq if (mi(id_parent_2005)|id_parent_2005=="") & !mi(id2005_uniq)
 replace anchor_method  = "infer_unique_child" if (mi(anchor_method)|anchor_method=="") & !mi(id_parent_2005)
 * self-map fallback: wave_id is itself a valid id2005
 merge m:1 wave_id using `d2005', keepusing(id_parent_2005) update replace keep(1 3 4 5) nogen
@@ -230,12 +239,6 @@ tab anchor_method
 di as text _newline "  per-wave 'clean' (direct/inferred/self) vs fallback_2003:"
 gen byte clean = anchor_method != "fallback_2003"
 table year_podes, stat(mean clean) stat(sum clean) stat(count clean) nototals
-* consistency: does id_parent_2005 map back to the same id_parent_2003? (for direct/infer)
-preserve
-keep if anchor_method=="direct_mfd" | anchor_method=="infer_unique_child"
-merge m:1 id2005 using `map05to03', keepusing(id2003) keep(1 3) nogen
-* (id2005 var may be gone; skip if not present)
-restore
 * resolution: distinct id_parent_2005 vs id_parent_2003 in final panel
 preserve
 duplicates drop id_parent_2005, force
