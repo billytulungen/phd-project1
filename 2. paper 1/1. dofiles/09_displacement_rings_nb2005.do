@@ -94,6 +94,24 @@ di as text "  RESULT provwave: r0_25=" %8.4f _b[ring0_25] " (SE " %6.4f _se[ring
     "  r50_100=" %8.4f _b[ring50_100] " (SE " %6.4f _se[ring50_100] ")  N=" e(N)
 
 di as text ""
+di as text "==== (4) control for OWN continuous sub-VI shaking (L_mmi_mean) ===="
+* referee-proofing: do the ring effects survive conditioning on the village's
+* own (sub-VI) shaking? If they die, the ring effect is own-dose in disguise;
+* if they survive, it is a genuine neighbour effect. Either way the net-bound
+* claim holds.
+capture confirm variable L_mmi_mean
+if !_rc {
+    summ L_mmi_mean
+    reghdfe conflict_any ring0_25 ring25_50 ring50_100 L_mmi_mean, ///
+        absorb(village_code wave_num) vce(cluster village_code)
+    di as text "  RESULT ownmmi: r0_25=" %8.4f _b[ring0_25] " (SE " %6.4f _se[ring0_25] ")" ///
+        "  r25_50=" %8.4f _b[ring25_50] " (SE " %6.4f _se[ring25_50] ")" ///
+        "  r50_100=" %8.4f _b[ring50_100] " (SE " %6.4f _se[ring50_100] ")" ///
+        "  L_mmi_mean=" %8.4f _b[L_mmi_mean] " (SE " %6.4f _se[L_mmi_mean] ")  N=" e(N)
+}
+else di as error "  L_mmi_mean not found; skipped own-dose control"
+
+di as text ""
 di as text "==== baseline conflict mean (never-treated) ===="
 summ conflict_any
 di as text "09_displacement_rings_nb2005.do DONE $S_DATE $S_TIME"
