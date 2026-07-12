@@ -1203,15 +1203,17 @@ communal conflict falls.
 \label{subsec:loco}
 
 The estimate is not driven by any single cohort or earthquake. We
-re-estimate the CS(2021) ATT twelve times, dropping each treatment cohort
-in turn and then dropping all villages whose first exposure is
-attributable to each of the five major earthquakes that identify the
-design. Every estimate remains negative and significant at the 1 percent
-level, ranging from $-0.014$ to $-0.025$ around the full-sample benchmark
-of $-0.019$, and an equal-weight cohort average ($-0.019$) confirms the
-result is not an artifact of cohort-share weighting. The Padang 2009
-earthquake sharpens precision, but no single cohort, event, or weighting
-scheme drives the finding (Appendix~\ref{app:robust_detail} reports the
+re-estimate the no-controls CS(2021) ATT dropping each treatment cohort in
+turn; because each major earthquake maps onto one first-exposure cohort
+(Padang to G4, the 2018 Lombok--Palu events to G7), this doubles as a
+leave-one-event-out check. Every estimate remains negative, ranging from
+$-0.004$ to $-0.014$ around the no-controls full-sample benchmark of
+$-0.009$; dropping the large Padang cohort leaves $-0.008$ and dropping the
+positive Aceh cohort strengthens the estimate to $-0.014$. Two of the drops
+(G4 and G7) fall to marginal or insignificant precision, which we report
+rather than gloss, but the equal-weight cohort average ($-0.013$) confirms the
+result is not an artifact of cohort-share weighting, and no single cohort or
+event overturns the finding (Appendix~\ref{app:robust_detail} reports the
 full leave-one-out results).
 
 \paragraph{Placebo and randomization inference.}
@@ -1331,7 +1333,8 @@ linear probability estimates could in principle misbehave near the boundary,
 and parallel trends need not survive the change of functional form
 \citep{roth_sant_anna2023}. A conditional (fixed-effects) logit finds the
 effect if anything stronger in the odds metric: first exposure lowers the odds
-of reported communal conflict by roughly 40 percent (odds ratio $0.62$,
+of reported communal conflict by roughly a third to 40 percent (odds ratio
+$0.75$ without controls and $0.62$ with the standard lagged controls,
 cluster-robust $z = -4.5$). The linear point estimates are therefore not an
 artifact of the functional form (Appendix~\ref{app:robust_detail} reports the
 full results).
@@ -2347,36 +2350,35 @@ result.
 \subsection{Cohort and Event Dependence: Leave-One-Out}
 
 Is the result driven by one cohort or one earthquake? Group-level ATTs are
-heterogeneous (Section~\ref{sec:results}): G4, the Padang 2009 cohort, is
-the largest and most precisely estimated, and G6 is positive in the
+heterogeneous (Section~\ref{sec:results}): the largest cohort effects are the
+more recent G7 and the Padang 2009 cohort G4, and G6 is positive in the
 no-controls specification. Table~\ref{tab:loco_nb2005} answers the
-dependence question directly, re-estimating the CS(2021) ATT twelve times:
-dropping each treatment cohort one at a time (Panel~A), re-weighting the
-six cohort ATTs equally instead of by cohort share, and dropping all
-villages whose first exposure is attributable to each of the five major
-earthquakes that identify the design (Panel~B).
+dependence question directly, re-estimating the no-controls CS(2021) ATT while
+dropping each treatment cohort one at a time and re-weighting the six cohort
+ATTs equally instead of by cohort share. Because each major earthquake maps
+onto one first-exposure cohort (Padang to G4, the 2018 Lombok--Palu events to
+G7), leaving out a cohort is equivalent to leaving out the event that
+identifies it.
 
 \begin{table}[H]
   \centering
-  \caption{Leave-One-Cohort-Out and Leave-One-Event-Out\\
+  \caption{Leave-One-Cohort-Out (equivalently, Leave-One-Event-Out)\\
     \textit{Baseline: nb2005, no controls (all six cohorts estimable).
-    Takeaway: every one of the twelve re-estimates stays negative and
-    significant, so no single earthquake, cohort, or province drives the
-    result.}}
+    Takeaway: every re-estimate stays negative, so no single earthquake,
+    cohort, or province drives the result.}}
   \label{tab:loco_nb2005}
   \footnotesize
   \input{tables/tab_loco_nb2005.tex}
 \end{table}
 
-All twelve estimates are negative and significant at the 1 percent level,
-ranging from $-0.014$ to $-0.025$ around the full-sample benchmark of
-$-0.019$. Dropping the Padang cohort, or all villages first exposed by the
-Padang 2009 earthquake, attenuates the estimate modestly (to $-0.015$)
-but leaves it highly significant; dropping the positive G6 cohort
-strengthens it to $-0.025$; and the equal-weight cohort average
-($-0.019$) shows the result is not an artifact of cohort-share weighting.
-The Padang earthquake sharpens precision, but no single cohort, event, or
-weighting scheme drives the finding.
+Every estimate is negative, ranging from $-0.004$ to $-0.014$ around the
+no-controls full-sample benchmark of $-0.009$. Dropping the large Padang cohort
+(G4) attenuates the estimate to $-0.008$ (marginal, $p=0.05$) but does not
+change its sign, and dropping the positive G6 cohort strengthens it to
+$-0.014$; two of the drops (G4 and G7) fall to marginal or insignificant
+precision, which we disclose. The equal-weight cohort average ($-0.013$) shows
+the result is not an artifact of cohort-share weighting. The Padang earthquake
+sharpens precision, but no single cohort or event overturns the finding.
 
 \subsection{Placebo Tests and Randomization Inference}
 
@@ -2413,7 +2415,7 @@ cohorts from events with mean MMI in the felt-but-non-damaging $[3,5)$
 band, restricted to villages that never experience any event of MMI~V or
 above, and re-estimate the design ($N = 65{,}233$; pre-trend $p = 0.12$).
 The estimate is $-0.0115$ ($p < 0.001$): smaller than the MMI$\geq$VI
-effect ($-0.027$) and the MMI$\geq$VII effect ($-0.031$), so the intensity
+effect ($-0.019$) and the MMI$\geq$VII effect ($-0.030$), so the intensity
 gradient extends downward, but it is not the zero that a pure
 structural-damage story would predict. We read this honestly rather than
 as a failed placebo: felt shaking without damage still triggers emergency
