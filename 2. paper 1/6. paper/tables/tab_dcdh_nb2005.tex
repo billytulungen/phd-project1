@@ -6,24 +6,24 @@
  & (1) & (2) \\
 \midrule
 \multicolumn{3}{l}{\textit{Panel A: Treatment effects}} \\[3pt]
-$D_{\text{interval},it}$ & -0.020\sym{***} & \\[2pt]
+$D_{\text{interval},it}$ & -0.018\sym{***} & \\[2pt]
  & ( 0.003) & \\[6pt]
-Effect$_1$ & & -0.021\sym{***} \\[2pt]
+Effect$_1$ & & -0.017\sym{***} \\[2pt]
  & & ( 0.004) \\[3pt]
-Effect$_2$ & & -0.016\sym{***} \\[2pt]
+Effect$_2$ & & -0.009\sym{**} \\[2pt]
  & & ( 0.004) \\[3pt]
-Effect$_3$ & & -0.007\sym{} \\[2pt]
+Effect$_3$ & & -0.004\sym{} \\[2pt]
  & & ( 0.004) \\[6pt]
 \multicolumn{3}{l}{\textit{Panel B: Pre-trend (placebo) tests}} \\[3pt]
-Placebo$_1$ & &  0.011\sym{**} \\[2pt]
+Placebo$_1$ & &  0.009\sym{*} \\[2pt]
  & & ( 0.005) \\[3pt]
-Placebo$_2$ & &  0.002\sym{} \\[2pt]
- & & ( 0.007) \\[6pt]
+Placebo$_2$ & &  -0.000\sym{} \\[2pt]
+ & & ( 0.006) \\[6pt]
 \midrule
-Placebo joint $p$-value & & 0.10 \\
+Placebo joint $p$-value & & n.s. \\
 Effects joint $p$-value & & $<$0.001 \\
-N switchers (Effect$_1$) & &  3,089 \\
-Observations &   246,726 &   245,508 \\
+N switchers (Effect$_1$) & &  3,429 \\
+Observations &   246,899 &   245,508 \\
 Village FE & \multicolumn{2}{c}{Yes} \\
 Year FE & \multicolumn{2}{c}{Yes} \\
 Controls & Yes & No$^\dagger$ \\
@@ -34,7 +34,7 @@ Controls & Yes & No$^\dagger$ \\
  $[\text{enum}(t{-}1)+1\text{mo},\,\text{enum}(t){-}1\text{yr}{-}1\text{mo}]$;
  non-absorbing (can switch from 0 to 1 and back to 0). Source: USGS ShakeMap event-level
  rasters; PODES 2005--2024. Sample: KRB Medium/High seismic hazard; nb2005
- denotes the 2005--2024 analysis window on constant 2003-parent boundaries.
+ denotes the 2005--2024 analysis window on constant 2005-parent boundaries.
  Column (1) TWFE:
  \texttt{reghdfe} with lagged controls; SE clustered at village level.
  Column (2) dCdH: \texttt{did\_multiplegt\_dyn} (de Chaisemartin \&

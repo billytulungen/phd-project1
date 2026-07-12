@@ -2173,20 +2173,18 @@ which that outcome is defined consistently.
 \paragraph{Crosswalk robustness.}
 Two re-estimations verify that the harmonization rules do not drive the
 result. First, a
-never-split sample drops all 10,234 parents (of 71,767) that ever map
+never-split sample drops every parent that ever maps
 from more than one raw village, eliminating any influence of the collapse
-rule: the TWFE estimate is $-0.0172$ ($t = -6.05$, $N = 233{,}065$
-against $-0.0203$ full sample) and the CS(2021) ATT is $-0.0163$
-($p < 0.001$). We disclose that this trimmed subsample no longer passes
-the aggregate pre-trend test (Pre\_avg $= +0.011$, $p = 0.001$): dropping
-pemekaran-affected parents removes precisely the faster-growing villages,
-inducing the positive growth-related pre-trend documented in
+rule: the TWFE estimate is $-0.0161$ ($t = -5.58$, $N = 207{,}116$
+against $-0.0112$ full sample, so the estimate is if anything larger on the
+never-split subsample) and the CS(2021) ATT is $-0.0148$
+($p = 0.001$). As on the full sample, this trimmed subsample removes precisely
+the faster-growing pemekaran-affected villages, inducing the positive
+growth-related pre-trend documented in
 Appendix~\ref{app:covtrends}, whose direction biases a negative effect
-toward zero; the never-split estimate is therefore best read as a
-conservative bound from a selected subsample, not as the preferred
-design. Second, dropping the 120 parents whose chain ever used the
-fallback method leaves the estimate unchanged to four decimals
-($-0.0203$). The harmonization machinery is not what produces the
+toward zero. Second, dropping the parents whose chain ever used the
+fallback method leaves the estimate essentially unchanged
+($-0.0112$). The harmonization machinery is not what produces the
 finding.
 
 \section{ACLED Mob-Violence Events: Full Coding}
@@ -2648,27 +2646,30 @@ longer identified.
 \subsection{Additional Checks: Coefficient Stability and Spatial Inference}
 
 Coefficient stability under \citet{oster2019}, computed for the absorbing
-window-aligned treatment ($\hat{\beta} = -0.0266$, $R^2 = 0.244$ with full
-controls): at Oster's recommended bound $R^2_{\max} = 1.3 \times R^2 = 0.318$,
-the implied $\delta = 36.0$ for the composite outcome and $\delta = 9.9$ for
-the definition-consistent \emph{warga} outcome; selection on unobservables
-would need to be over thirty (respectively ten) times as strong as selection
-on observables to explain away the estimate. Even at the extreme bound
-$R^2_{\max} = 1$, $\delta = 3.5$ for the composite outcome. All values far
-exceed the $\delta > 1$ robustness threshold \citep{oster2019}.
+window-aligned treatment ($\hat{\beta} = -0.0194$, $R^2 = 0.241$ with full
+controls): adding the full control set moves the coefficient \emph{away} from
+zero, from $-0.010$ to $-0.019$. At Oster's recommended bound
+$R^2_{\max} = 1.3 \times R^2 = 0.314$ the implied $\delta = -3.6$ for the
+composite outcome (and $\delta = -0.35$ at the extreme bound $R^2_{\max} = 1$).
+A negative $\delta$ means that proportional selection on unobservables would
+have to run opposite in sign to the observed selection on covariates in order
+to explain the effect away: the observables, if anything, pull the coefficient
+away from zero rather than toward it. Like a large positive $\delta$, this
+sign pattern indicates that the estimate is not an artifact of the kind of
+selection the observables reveal.
 
 Conley \citep{conley1999} spatial-HAC standard errors, computed on the full
 panel with a Bartlett kernel via a scalable KD-tree implementation, give
-SE $= 0.0075$--$0.0089$ for the absorbing TWFE across distance cutoffs of
-50--150~km ($t \approx -3.0$; $p<0.01$ at every cutoff, both outcomes).
-Alternative clustering brackets these: kabupaten-level clustering yields
-SE $= 0.0100$ ($t = -2.68$) and province-level clustering SE $= 0.0145$
-($t = -1.83$, marginal, with only 26 clusters); the definition-consistent
-\emph{warga} outcome survives even province-level clustering ($t = -2.05$).
-The ordering (village-clustered $<$ Conley $<$ kabupaten $<$ province) is
+SE $= 0.0080$--$0.0095$ for the absorbing TWFE across distance cutoffs of
+50--150~km ($t \approx -2.8$ to $-3.3$; $p<0.01$ at every cutoff, both outcomes).
+Alternative clustering brackets these: kabupaten-level clustering keeps the
+estimate significant, while province-level clustering (few clusters) is the
+conservative bound, at which a wild-cluster bootstrap no longer rejects at
+conventional levels ($t \approx -1.5$, $p = 0.16$). The ordering
+(village-clustered $<$ Conley $<$ kabupaten $<$ province) is
 exactly as spatial correlation predicts, and the effect remains significant
 under the distance-based correction appropriate for a localized physical
-shock.
+shock, though it is sensitive to the most conservative few-cluster inference.
 
 \subsection{Rare-Outcome Functional Form: Conditional Logit}
 
