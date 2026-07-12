@@ -305,6 +305,17 @@ for spec in NATIVE_SPECS:
     elapsed = time.time() - t_spec
     log.info(f"  Annual rows saved: {len(annual):,} → {out_csv.name}  ({elapsed/60:.1f} min)")
 
+    # ── Event-level dump (for survey-window-aligned exposure at native bdry) ────
+    # Preserves per-event MMI + date so May-to-May windows can be built downstream
+    # (needed by the 2005 re-anchor: 06_build_exposure_windowed at id_parent_2005).
+    ev_level = pd.concat(all_event_rows, ignore_index=True)
+    _date_map = eq_df.set_index("id")["event_date"].dt.strftime("%Y-%m-%d").to_dict()
+    ev_level["event_date"] = ev_level["event_id"].map(_date_map)
+    ev_out = ROOT / f"3. temp/mmi_event_native_{bdta}.csv"
+    ev_level[[key, "event_id", "event_date", "mmi_mean_event"]].to_csv(
+        ev_out, index=False, encoding="utf-8")
+    log.info(f"  Event-level rows saved: {len(ev_level):,} → {ev_out.name}")
+
     # Summary: share treated per year (D_mmi6=1)
     log.info(f"  Year | N villages | D_mmi6=1 | % treated | mean MMI")
     for y_check in [2003, 2005, 2008, 2010, 2011, 2014, 2018, 2021, 2023]:
