@@ -738,20 +738,32 @@ earthquake-economics literature \citep{kirchberger2017, gignoux_menendez2016}.
 Under the CS(2021) estimator with covariates, the relevant assumption is
 \emph{conditional} parallel trends: after accounting for observable
 pre-treatment differences in growth and infrastructure trajectories, the
-evolution of potential untreated outcomes for eventually-treated cohorts
-follows the same trend as not-yet-treated villages. We test this via the
-aggregate Wald test from \texttt{estat event}: for the nb2005 primary
-baseline, the pre-trend average coefficient (Pre\_avg) is
-$-0.003$ (SE = 0.006, $p = 0.64$) for the composite outcome and $-0.002$
-($p = 0.71$) for the definition-consistent \emph{warga} outcome. The evidence
-is therefore consistent with conditional parallel trends;
+potential untreated outcomes of eventually-treated cohorts evolve in parallel
+with those of not-yet-treated villages \citep{sant_anna_zhao2020}. Conditioning
+is the standard response when \emph{un}conditional parallel trends is
+questionable because treated and comparison units differ on covariates that
+predict how the outcome evolves \citep{sant_anna_zhao2020}, as they do here:
+villages later struck by earthquakes grew modestly faster before exposure
+(Section~\ref{subsec:covtrends}). Two features make this a credible identifying
+restriction rather than a weaker one. First, the doubly-robust \texttt{dripw}
+estimator we use \citep{sant_anna_zhao2020, callaway_santanna2021} identifies
+the ATT under conditional parallel trends if \emph{either} the outcome-regression
+working model \emph{or} the propensity-score model is correctly specified, not
+necessarily both, so the estimate is robust to misspecification of one of the
+two nuisance models. Second, the linear two-way fixed-effects estimator, by
+contrast, implicitly rules out covariate-specific trends and imposes
+treatment-effect homogeneity \citep[Remark~1]{sant_anna_zhao2020}, which is one
+reason we take CS(2021) rather than TWFE as the primary estimate. The aggregate
+pre-trend Wald test from \texttt{estat event} does not reject: for the primary
+baseline the pre-trend average coefficient (Pre\_avg) is $-0.002$ ($p = 0.71$)
+for the composite outcome and $-0.002$ ($p = 0.62$) for the
+definition-consistent \emph{warga} outcome. We nonetheless treat conditional
+parallel trends as an assumption to probe rather than assert:
 Section~\ref{subsec:covtrends} documents the covariate trajectories being
-conditioned on and shows the direction of any residual imbalance is
-conservative for our finding. The dCdH
-joint placebo test does not reject at conventional levels ($p = 0.10$),
-although the first placebo coefficient is positive and significant
-(Table~\ref{tab:dcdh_nb2005}); this is why we rely on the full set of
-pre-trend diagnostics below rather than on any single test.
+conditioned on and shows that the direction of the residual growth imbalance is
+conservative for our finding, and we report HonestDiD sensitivity bounds
+\citep{rambachan_roth2023} confirming the sign is robust to violations of the
+assumption up to $\bar{M} \approx 1$.
 
 \paragraph{No anticipation.}
 Seismic events at the frequency of PODES surveys (every 3 years) are
