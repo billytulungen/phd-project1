@@ -34,12 +34,15 @@ log = logging.getLogger(__name__)
 
 BASE = "/Users/billytulungen/PhD Project/2. paper 1"
 
-ev = pd.read_csv(f"{BASE}/4. cleandata/mmi_event_raw.csv",
-                 usecols=["id_parent_2003", "mmi_mean_event", "event_date"],
-                 dtype={"id_parent_2003": str})
+# Native 2005-boundary event file (drop-in): key id_parent_2005 holds the
+# native-2005 codes carried under the legacy name id_parent_2003 downstream.
+ev = pd.read_csv(f"{BASE}/3. temp/mmi_event_native_b2005.csv",
+                 usecols=["id_parent_2005", "mmi_mean_event", "event_date"],
+                 dtype={"id_parent_2005": str})
+ev = ev.rename(columns={"id_parent_2005": "id_parent_2003"})
 ev["event_date"] = pd.to_datetime(ev["event_date"], errors="coerce")
 ev = ev.dropna(subset=["event_date", "mmi_mean_event"])
-assert len(ev) > 0, "mmi_event_raw.csv empty"
+assert len(ev) > 0, "native event file empty"
 log.info(f"[load] events={len(ev):,}")
 
 ENUM = {2005: 2, 2008: 3, 2011: 4, 2014: 5, 2018: 6, 2021: 7, 2024: 8}
