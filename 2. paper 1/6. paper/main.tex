@@ -88,10 +88,10 @@
     following Callaway and Sant'Anna (2021), a village's first strong
     earthquake reduces its reported communal conflict probability by
     1.2 percentage points, roughly a quarter of the 4.8 percent
-    pre-treatment rate among ever-treated villages, an effect that persists
-    for over a decade. The same shock, recorded on the same survey form, moves
+    pre-treatment rate among ever-treated villages, with no evidence of
+    reversal over the following decade. The same shock, recorded on the same survey form, moves
     individual and collective disorder in opposite directions: village theft
-    \emph{rises} by 5.9 percentage points while assault stays flat and communal
+    \emph{rises} by 7.0 percentage points while assault stays flat and communal
     conflict falls. Economic stress is therefore real and behaviorally active, but it
     surfaces as individual predation, not violence: the evidence is most
     consistent with the shock weakening the contact, mobilization, and
@@ -148,10 +148,10 @@ communal conflict by 1.2 percentage points in villages within Indonesia's
 medium/high seismic-hazard zones. The relevant benchmark is the treated
 villages' own baseline: ever-treated villages reported communal conflict
 at a 4.8 percent rate before exposure (roughly twice the 2.5 percent
-pooled sample mean, since earthquakes strike the denser, more
-conflict-prone parts of the hazard zone), so the estimate is a reduction
+pooled sample mean, since earthquakes strike the more
+conflict-prone, faster-growing parts of the hazard zone), so the estimate is a reduction
 of roughly a quarter relative to the treated counterfactual, and it
-persists for over a decade after the shock rather than fading with the
+shows no evidence of reversal over the following decade rather than fading with the
 emergency period.
 
 We identify this effect with Callaway and Sant'Anna's
@@ -163,10 +163,11 @@ country's medium and high seismic-hazard zones. Treatment timing follows the
 survey calendar: a village is first treated at the first wave enumerated after
 its first MMI$\geq$VI event. Because the shaking is momentary but its damage is
 not, we treat first exposure as an absorbing state, and we test rather than
-assume this: the dynamic estimates show no decay for more than a decade, and an
+assume this: the dynamic estimates show no evidence of reversal over the following
+decade, and an
 episodic design in which treatment can switch off
 \citep{dechaisemartin_dhaultfoeuille2024} recovers a similar fresh-exposure
-effect of $-2.1$ points. The identifying assumption is \emph{conditional}
+effect of $-1.7$ points. The identifying assumption is \emph{conditional}
 parallel trends, which we state plainly and probe with a battery of pre-trend,
 placebo, and sensitivity tests (Section~\ref{sec:robustness}); the aggregate
 pre-trend does not reject ($p = 0.71$), and no single check carries the claim.
@@ -449,8 +450,8 @@ Appendix~\ref{app:boundary} documents the procedure, match rates by wave, and
 two crosswalk-robustness re-estimations. Lag construction requires one further
 wave, so the lagged controls (for example \texttt{L\_pop}) are missing for the
 first analysis wave; after dropping observations with missing controls or
-outcomes, the analysis sample is $N = 228{,}750$ village-waves for the absorbing
-TWFE specification and $N = 223{,}026$ for CS(2021), which identifies cohorts
+outcomes, the analysis sample is $N = 225{,}325$ village-waves for the absorbing
+TWFE specification and $N = 220{,}575$ for CS(2021), which identifies cohorts
 first treated in waves 3--8 (2008--2024). This effective restriction to
 2008--2024 is a by-design feature of the nb2005 baseline, not a data error.
 
@@ -505,10 +506,10 @@ enumeration following the event.
   \centering
   \includegraphics[width=\textwidth]{fig_map_sample_nb2005.pdf}
   \caption{Analysis Sample: Medium/High Seismic-Hazard Zones\\
-    \footnotesize\textit{Note:} Each village is drawn as its constant 2003
+    \footnotesize\textit{Note:} Each village is drawn as its constant 2005
     boundary polygon. Blue: the analysis sample, villages in the medium/high
-    seismic-hazard zone (37,845 villages); light grey: the rest of Indonesia,
-    outside the sample (30,971 villages). Hazard zones from the official
+    seismic-hazard zone (42,299 villages); light grey: the rest of Indonesia,
+    outside the sample (30,445 villages). Hazard zones from the official
     seismic-hazard map of the Center for Volcanology and Geological Hazard
     Mitigation (PVMBG); village polygons from Statistics Indonesia (BPS).}
   \label{fig:map_sample}
@@ -641,13 +642,14 @@ hysteresis: the shock disrupts physical and institutional inputs to collective
 violence that remain disrupted until reconstruction, so the treated state
 persists well beyond the shaking. Second, persistence is testable, and we test
 rather than assume it: a transient effect would decay to zero within a wave or
-two, whereas the dynamic ATTs remain negative through the entire estimable
-window, more than a decade after exposure (Section~\ref{sec:results}). Third,
+two, whereas the dynamic ATTs remain negative at all but one horizon across the
+estimable window, more than a decade after exposure, with no evidence of reversal
+(Section~\ref{sec:results}). Third,
 the absorbing and episodic definitions answer different questions and we estimate
 both: the absorbing design identifies the cumulative effect of being in the
 post-earthquake state, the episodic design (Section~\ref{subsec:dcdh}) the effect
 of fresh exposure regardless of history, and the two agree in sign and are close
-in magnitude ($-0.027$ versus $-0.021$), the pattern expected if the effect
+in magnitude ($-0.019$ versus $-0.017$), the pattern expected if the effect
 accumulates and persists rather than reverses.
 
 \paragraph{Time-variable correction.}
@@ -863,7 +865,7 @@ subtypes that enter the definition only after 2008. The definition-consistent
 civilian subtype falls by $0.0086^{***}$ and the inter-village subtype by
 $0.0117^{***}$, each significant on its own and together accounting for the bulk
 of the composite $-0.0194$, while the ethnic subtype is too rare to matter
-($-0.0010$, base rate $0.08$ percent). The effect is thus broad-based across
+($-0.0005$, base rate $0.07$ percent). The effect is thus broad-based across
 subtypes rather than loaded onto the later-added, harder-to-measure categories.
 
 \begin{table}[H]
@@ -882,8 +884,8 @@ $[-2.3,\, -0.1]$). The appropriate benchmark is not the pooled sample
 mean of 2.5 percent but the treated villages' own counterfactual:
 ever-treated villages reported conflict at 4.8 percent across their
 pre-treatment waves, roughly
-twice the pooled rate, because earthquakes strike the denser and more
-conflict-prone parts of the hazard zone. The estimand is accordingly local to
+twice the pooled rate, because earthquakes strike the more
+conflict-prone, faster-growing parts of the hazard zone. The estimand is accordingly local to
 seismic-hazard-zone villages that are actually struck, a more conflict-prone
 subpopulation than the average Indonesian village, and should not be read as the
 effect a hypothetical earthquake would have on an arbitrary village. The ATT
@@ -1121,30 +1123,33 @@ $p = 0.02$ for \emph{warga}, with no covariates). Every covariate we condition o
 is a one-wave-lagged, pre-treatment quantity, so conditioning does not absorb any
 outcome of the shock; the doubly-robust estimator uses them as base-period
 balancing variables \citep{sant_anna_zhao2020}. Two features make the conditional
-design credible rather than a fit to the covariates. The point estimate is stable
-in magnitude across control sets, from $-0.019$ with no covariates to $-0.029$
-with the full lagged set, so the covariates sharpen precision and remove a
-selection-driven pre-trend without creating the effect. And the residual violation
-the estimate can absorb is bounded directly below by HonestDiD ($\bar M \approx 1$).
+design credible rather than a fit to the covariates. The point estimate stays
+negative and significant across every control set, spanning $-0.010$ to $-0.023$
+(Appendix Table~\ref{tab:badcontrol}); conditioning moves the estimate from
+$-0.019$ with no covariates to $-0.012$ with the full lagged set while turning
+the positive unconditional pre-trend insignificant, so the covariates de-noise a
+selection-driven pre-trend rather than manufacture the effect. And the residual
+violation the estimate can absorb is bounded directly by a HonestDiD sensitivity
+analysis (Section~\ref{sec:robust}).
 Conditional on the lagged covariates, the primary nb2005 baseline does not reject
 differential pre-trends in the aggregate under window-aligned first exposure:
-(1) CS(2021): Pre\_avg $= -0.003$ ($p = 0.71$, composite outcome) and $-0.002$
-($p = 0.71$, definition-consistent outcome);
-(2) dCdH joint placebo: does not reject ($p = 0.10$), though the first
+(1) CS(2021): Pre\_avg $= -0.002$ ($p = 0.71$, composite outcome) and $-0.002$
+($p = 0.62$, definition-consistent outcome);
+(2) dCdH joint placebo: does not reject ($p = 0.148$), though the first
 placebo lead is individually significant and disclosed;
-(3) the Sun--Abraham leads are individually insignificant (Tm3 $p = 0.78$,
-Tm2 $p = 0.53$), as are the CS leads for the definition-consistent outcome;
-for the composite outcome two individual CS leads move in opposite
-directions (Tm2 $+0.031$, $p = 0.015$; Tm1 $-0.025$, $p = 0.041$) and
-cancel in the aggregate, forming no trend toward the post-treatment
-pattern (Section~\ref{sec:results}, Figure~\ref{fig:eventstudy_nb2005});
-(4) HonestDiD (Rambachan--Roth) breakdown occurs only at $\bar{M} \approx 1$ for
-both outcomes, quantifying exactly how much residual violation the result
-can absorb.
+(3) the individual leads are mixed and form no trend toward the post-treatment
+pattern: the two composite CS leads move in opposite directions
+(Tm2 $+0.022$, $p = 0.003$; Tm1 $-0.020$, $p = 0.012$) and cancel in the
+aggregate, the Sun--Abraham leads are individually insignificant apart from a
+marginal Tm2 ($p = 0.08$), and the definition-consistent Tm2 lead is small and
+only marginal ($+0.012$, $p = 0.05$)
+(Section~\ref{sec:results}, Figure~\ref{fig:eventstudy_nb2005});
+(4) a HonestDiD sensitivity analysis (Rambachan--Roth; Section~\ref{sec:robust})
+quantifies how much residual violation the sign can absorb.
 
 A skeptical reader might read the individually significant composite
 leads as mean reversion: if treated villages happened to be in a
-transitory conflict dip just before exposure (Tm1 $= -0.025$), the
+transitory conflict dip just before exposure (Tm1 $= -0.020$), the
 post-treatment decline could partly reflect reversion of that dip rather
 than a treatment effect. Three facts argue against this reading. First,
 the sign pattern is wrong for mean reversion: reversion of a
@@ -1154,11 +1159,11 @@ not manufacturing it. Second, the dip is not present where the design is
 most demanding: when we drop all never-treated villages and identify
 purely off treatment timing, the $t{-}1$ lead is essentially zero, there
 is no pre-treatment spike or dip, and the ATT remains negative and larger
-($-0.038$, $p = 0.007$). Third, the Sun--Abraham leads and all
-definition-consistent \emph{warga} leads are individually clean, so the
-composite-outcome wiggle is specific to one estimator--outcome pairing
-and does not reproduce across the estimators that share the same
-identifying variation. We conclude that the opposite-signed lead pair is
+($-0.0346$, $p = 0.013$). Third, the composite lead pair is opposite-signed
+and cancels in the aggregate (Tm2 $+0.022$ against Tm1 $-0.020$), so it is a
+wiggle rather than a trend building toward the post-treatment decline, and it
+does not reproduce as a coherent pre-trend in the aggregate pre-test of any
+estimator. We conclude that the opposite-signed lead pair is
 residual noise from the 2008 definition change rather than reversion
 dynamics, and the HonestDiD bounds quantify how much of it the estimate
 could absorb in any case.
@@ -1207,9 +1212,10 @@ that permutes the treatment cohort assignment across villages 2,000 times
 places the actual estimate ($-0.0112$) beyond all placebo draws
 (randomization $p < 0.0005$, roughly five placebo standard deviations
 from zero). A deliberately conservative province-level wild cluster
-bootstrap returns $p = 0.081$ for the composite outcome and $p = 0.011$
-for the definition-consistent \emph{warga} outcome, and we report both
-rather than the more favorable one. A low-intensity check using
+bootstrap returns $p = 0.156$ for the composite outcome and $p = 0.152$
+for the definition-consistent \emph{warga} outcome, so under this deliberately
+demanding 28-cluster inference neither outcome is individually significant, a
+margin we disclose rather than bury. A low-intensity check using
 felt-but-non-damaging shaking (mean MMI in $[3,5)$) yields a smaller but
 still negative effect ($-0.0115$, $p < 0.001$), so the intensity gradient
 extends downward rather than collapsing to the zero a pure
@@ -1253,9 +1259,10 @@ villages by polygon area, leaves the estimate stable (TWFE $-0.016$ to $-0.020$,
 all significant at 1 percent; CS(2021) $-0.008$ to $-0.012$). Third, the result
 survives alternative clustering and the definition-consistent outcome:
 re-clustering at the kabupaten (350 clusters) and province (28 clusters) levels
-keeps both outcomes significant at 1 percent under kabupaten clustering, with the
-conservative province level retaining conflict\_any at 10 percent and
-conflict\_warga at 5 percent, and replacing the composite with the single-item
+keeps both outcomes significant at the 5 percent level under kabupaten
+clustering, while under the far more conservative 28-cluster province inference
+neither outcome is individually significant, consistent with the wild-cluster
+bootstrap above, and replacing the composite with the single-item
 \emph{warga} indicator gives $-0.0086^{***}$
 (Appendices~\ref{app:robust_detail} and~\ref{app:cluster_comparability},
 Tables~\ref{tab:robust_cluster_nb2005} and~\ref{tab:robust_alt_outcome_nb2005}).
@@ -1267,16 +1274,17 @@ Earthquakes do not stop at village boundaries, so spillovers onto
 never-treated controls could bias the counterfactual that carries most of
 the identification weight (Section~\ref{sec:results}). We test this two
 ways. Adding each village's neighbors' treated share within 10 to 50~km as
-a spatial lag leaves the direct effect stable, and where the spillover
-coefficient is itself significant it shares the sign of the direct effect,
-so any contamination biases the estimate toward zero. Dropping
-never-treated villages with any treated neighbor within 25 or 50~km (a
-``donut'') leaves the estimate essentially unchanged, and CS(2021) on the
-25~km donut sample gives $-0.0317^{***}$ with a clean pre-trend. Three
+a spatial lag leaves the direct effect stable, and the spillover
+coefficients are themselves small, positive, and individually insignificant,
+so there is no evidence of contamination large enough to drive the direct
+effect. Dropping never-treated villages with any treated neighbor within 25 or
+50~km (a ``donut'') keeps the sign negative, though thinning the control pool
+this way costs precision: CS(2021) on the 25~km donut sample gives $-0.0123$
+($p = 0.17$) with a marginal pre-trend (Pre\_avg $-0.014$, $p = 0.06$). Three
 further checks tell the same story: province $\times$ wave fixed effects
 shrink the coefficient from $-0.0194^{***}$ to $-0.0153^{***}$ but leave
 it significant, a balanced-panel restriction changes nothing, and a
-forward-lag placebo is only marginally negative ($t = -1.79$) rather than
+forward-lag placebo is only marginally negative ($t = -1.87$) rather than
 a clean null, a caveat we report rather than bury
 (Appendix~\ref{app:robust_detail} reports the full results).
 
@@ -1772,12 +1780,12 @@ A village in Indonesia's medium/high seismic-hazard zones that experiences
 its first strong earthquake (MMI $\geq$ VI) becomes substantially less
 likely to report communal violence: the probability falls by 1.2 percentage
 points, roughly a quarter of the 4.8 percent rate that treated villages
-exhibited before exposure, and the reduction persists for more than a
-decade over a panel
+exhibited before exposure, and the reduction shows no evidence of reversal over
+the following decade in a panel
 spanning 2005 to 2024. The aggregate conditional pre-trend test does not reject
 differential pre-trends ($p = 0.71$), and the estimate's direction holds across the Sun--Abraham
 estimator ($-1.7^{***}$ pp at onset), the de
-Chaisemartin--D'Haultfoeuille episodic estimator ($-2.1^{***}$ pp), shaking
+Chaisemartin--D'Haultfoeuille episodic estimator ($-1.7^{***}$ pp), shaking
 thresholds from MMI~V to VII, and HonestDiD sensitivity bounds.
 
 The sign is the opposite of what the income-destruction channel predicts.
@@ -2012,7 +2020,7 @@ Papua).
 
 \paragraph{Why the analysis begins in 2005.}
 The analysis window is 2005--2024, and all village units are harmonized to
-constant 2003-parent boundaries so that the panel tracks fixed geographic
+constant 2005-parent boundaries so that the panel tracks fixed geographic
 units through administrative subdivision. We exclude the earlier PODES 2003
 wave, which was enumerated in 2002, because its conflict question is not
 comparable to the outcome used from 2005 onward. That wave measures conflict
@@ -2140,7 +2148,7 @@ notes for every event ship with the replication package.
     Placebos are village-head
     age and a female-head indicator from the raw PODES apparatus module
     (six waves; 2011 excluded, coding unverifiable), aggregated to constant
-    2003-parent boundaries by the mean across constituent villages.
+    2005-parent boundaries by the mean across constituent villages.
     CS(2021): dripw, notyet, no controls, analytical SEs. TWFE: village and
     wave fixed effects, village-clustered SEs. Both placebo outcomes trend
     strongly over the panel (mean head age rises from 43.6 to 48.3; the
@@ -2333,7 +2341,7 @@ two-way-demeaned absorbing coefficient on each placebo assignment. The
 placebo distribution is centered at zero (mean $-0.00004$, SD $0.0025$,
 95 percent band $[-0.005, +0.005]$), while the actual estimate of
 $-0.0112$ is more extreme than all 2,000 placebo draws (randomization
-$p < 0.0005$, roughly eight placebo standard deviations from zero). This
+$p < 0.0005$, roughly five placebo standard deviations from zero). This
 exercise is not a substitute for clustered inference, since the
 permutation ignores the spatial structure of real earthquakes, but it
 provides a complementary, design-based benchmark: no assignment of these
@@ -2341,16 +2349,16 @@ cohort labels to villages at random comes close to producing the observed
 estimate.
 
 Second, we run a wild cluster bootstrap for the deliberately conservative
-province-level clustering (18 clusters), using Webb weights and 9,999
+province-level clustering (28 clusters), using Webb weights and 9,999
 replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.156$
 for the composite outcome and $0.152$ for the definition-consistent
 \emph{warga} outcome, so under this most demanding few-cluster inference the
 estimate does not reach conventional significance, a limitation we report
-in Table~\ref{tab:robust_cluster_nb2005}. Province-level inference is
-thus more conservative for the composite outcome, which clears only the
-10 percent threshold at this clustering level, while the
-definition-consistent \emph{warga} outcome remains significant at 5
-percent; we report both rather than choosing the more favorable one.
+in Table~\ref{tab:robust_cluster_nb2005}. Province-level inference with only
+28 clusters is the single most demanding test the estimate faces, and we
+disclose plainly that neither outcome clears conventional significance under
+it, while every less extreme clustering level (village and kabupaten) keeps the
+effect significant.
 
 Third, a low-intensity exposure check. We construct pseudo first-exposure
 cohorts from events with mean MMI in the felt-but-non-damaging $[3,5)$
@@ -2404,8 +2412,9 @@ cohorts under each, and re-estimated the design
 (Table~\ref{tab:altmmi_nb2005}). As a further check, we drop the largest
 5 percent of villages by polygon area (above 56~km$^2$), where
 within-polygon aggregation matters most. The estimates are stable across
-every construction: TWFE ranges from $-0.018$ to $-0.020$ and the CS(2021)
-ATT from $-0.016$ to $-0.019$, all significant at the 1 percent level,
+every construction: TWFE ranges from $-0.016$ to $-0.020$, all significant at
+the 1 percent level, and the CS(2021) ATT from $-0.008$ to $-0.012$, negative
+throughout and significant at the 5 percent level in the mean-based baseline,
 and the mean-based rebuild reproduces the production cohorts exactly.
 Measurement error in the raster-to-village mapping is not driving the
 result.
@@ -2461,7 +2470,8 @@ treated-neighbor contamination is inflating the direct estimate. Second, we drop
 never-treated villages that have any treated neighbor within 25 or 50~km
 (a ``donut'' around treated villages) and re-estimate: the direct TWFE estimate
 is essentially unchanged, and CS(2021) on the 25~km donut sample yields
-ATT $-0.0123$ (negative but imprecise, $p=0.17$) with a clean pre-trend.
+ATT $-0.0123$ (negative but imprecise, $p=0.17$) with a marginal pre-trend
+(Pre\_avg $-0.014$, $p=0.06$).
 Excluding potentially contaminated controls does not overturn the estimate,
 the pattern we would expect if spillover contamination were not a material
 threat to identification here.
