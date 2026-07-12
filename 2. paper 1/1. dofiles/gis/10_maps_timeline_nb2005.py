@@ -56,7 +56,8 @@ XLIM, YLIM = (94.5, 141.5), (-11.5, 6.5)
 
 # ── data ─────────────────────────────────────────────────────────────────────
 log.info("loading 2003-parent polygons...")
-vil = gpd.read_file(B / "3. temp/peta_desa_2003.gpkg")[["id_parent_2003", "geometry"]]
+vil = gpd.read_file(B / "3. temp/peta_desa_2005.gpkg")
+vil = vil[["id_parent_2005", "geometry"]].rename(columns={"id_parent_2005": "id_parent_2003"})
 vil["id_parent_2003"] = vil["id_parent_2003"].astype(str)
 if vil.crs is None:
     vil = vil.set_crs(epsg=4326)

@@ -77,12 +77,16 @@ def find_event_folder(event_id: str, event_year: int):
 
 # ── Villages: polygons, representative points, areas ─────────────────────────
 t0 = time.time()
-log.info("[peta] loading peta_desa_2003.gpkg ...")
-peta = gpd.read_file(BASE / "3. temp/peta_desa_2003.gpkg")
-idcol = "id_parent_2003" if "id_parent_2003" in peta.columns else None
+log.info("[peta] loading peta_desa_2005.gpkg (native 2005 re-anchor) ...")
+peta = gpd.read_file(BASE / "3. temp/peta_desa_2005.gpkg")
+# native-2005 re-anchor: use id_parent_2005 but keep the legacy column name
+# id_parent_2003 so the downstream drop-in panel (whose key holds 2005 codes
+# under the legacy name) merges correctly.
+idcol = "id_parent_2005" if "id_parent_2005" in peta.columns else (
+        "id_parent_2003" if "id_parent_2003" in peta.columns else None)
 if idcol is None:
-    cands = [c for c in peta.columns if "2003" in c or c.lower().startswith("id")]
-    raise SystemExit(f"id_parent_2003 not found; candidates: {cands}")
+    cands = [c for c in peta.columns if "id" in c.lower()]
+    raise SystemExit(f"village id column not found; candidates: {cands}")
 peta = peta[[idcol, "geometry"]].rename(columns={idcol: "id_parent_2003"})
 peta["id_parent_2003"] = peta["id_parent_2003"].astype(str)
 if peta.crs is None:
