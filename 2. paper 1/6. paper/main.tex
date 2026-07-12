@@ -558,8 +558,8 @@ ACLED is used only as an external comparison, not as a primary outcome or a vali
 \subsection{Descriptive Statistics}
 
 Table~\ref{tab:descriptive} presents summary statistics for the primary
-analysis sample. The pooled conflict probability is 2.6 percent; roughly
-0.5 percent of village-waves experience MMI $\geq$ VI in the prior wave.
+analysis sample. The pooled conflict probability is 2.5 percent; roughly
+0.4 percent of village-waves experience MMI $\geq$ VI in the prior wave.
 The low baseline matters for reading magnitudes later: communal conflict
 is a rare event, so a treatment effect of a few percentage points is large
 in relative terms. The pooled mean, however, understates the relevant
@@ -604,8 +604,8 @@ Number of health centers & 0.333 & 0.567 & 0 & 9 \\
 \bottomrule
 \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
   Sample: KRB Medium/High seismic hazard zones, PODES waves 2005--2024,
-  nb2005 (2005--2024) baseline. Total observations: 260,736
-  (outcome variable); controls: 223,026--228,750 due to structural missing
+  native 2005-boundary (2005--2024) baseline. Total observations: 296,093
+  (outcome variable); estimation samples range 220,575--246,899 due to structural missing
   values (lagged controls missing for wave 2005 observations, as no prior
   PODES wave is available). MMI lag~3 missing for 2002 field wave (lookup
   year 1999 is outside ShakeMap historical coverage). Source: BPS PODES
@@ -1283,7 +1283,7 @@ levels is exactly as spatial correlation predicts
 \paragraph{Rare-outcome functional form.}
 \label{subsec:clogit}
 
-Communal conflict is a rare binary outcome (2.6 percent pooled), so the
+Communal conflict is a rare binary outcome (2.5 percent pooled), so the
 linear probability estimates could in principle misbehave near the
 boundary. A conditional (fixed-effects) logit finds the effect if anything
 stronger in the odds metric: first exposure roughly halves the odds of
@@ -1314,10 +1314,12 @@ effect we find, and conditioning on the pre-treatment growth slopes directly,
 rather than on covariate levels alone, leaves the estimate essentially unchanged
 ($-0.0120$ versus $-0.0117$; Appendix~\ref{app:robust_detail},
 Table~\ref{tab:slopebalance}). Two post-treatment movements are also informative
-in their own right. Paved-road access falls by 6.1 percentage points after first
-exposure ($p < 0.001$), direct evidence of the contact-disruption input
-the conceptual framework requires. Police-post presence also declines
-($-1.3$ percentage points, $p = 0.04$), so the durable, village-level component
+in their own right. Paved-road access is essentially flat after first
+exposure (an insignificant $+0.4$ percentage points), so the contact-disruption
+input the conceptual framework invokes does not operate through the physical
+road-access margin at these boundaries. Police-post presence, by contrast,
+declines
+($-1.5$ percentage points, $p < 0.001$), so the durable, village-level component
 of state presence does not rise after the shock; the post-disaster monitoring
 the framework invokes must therefore work through pre-existing state capacity
 and through the temporary external actors (military, emergency teams, NGOs) that
@@ -1424,9 +1426,9 @@ interpersonal violence.
   \input{tables/tab_mechanism_crime_nb2005.tex}
 \end{table}
 
-The pattern is a gradient. Theft \emph{rises} by 6.1 percentage points
-($p<0.001$), about 14 percent of its 43 percent base rate, with an
-essentially perfect pre-trend ($p=0.99$). Robbery and assault are flat.
+The pattern is a gradient. Theft \emph{rises} by 5.9 percentage points
+($p<0.001$), about 14 percent of its 41 percent base rate, with a
+clean pre-trend. Robbery and assault are flat.
 Communal conflict \emph{falls}. Three inferences follow. First, the decline in
 communal conflict is not part of a general improvement in local order:
 property crime moves sharply in the opposite direction. Second, post-disaster
@@ -1661,8 +1663,9 @@ ceiling and cannot fall much regardless of the shock, so we do not claim that
 earthquakes cut villages off or leave them physically isolated; what moves is
 the quality margin, not the access margin. The complementary evidence in
 Section~\ref{subsec:covtrends} is consistent with this reading: paved-road
-access declines by 6.1 percentage points after exposure ($p<0.001$) even as
-gross passability holds near its ceiling. One caveat concerns the benchmark
+access is essentially unchanged after exposure (a statistically insignificant
+$+0.4$ percentage points), with gross passability near its ceiling, so the
+access margin is not where any effect operates. One caveat concerns the benchmark
 estimator: the naive TWFE estimate for strong signal is positive ($+0.028$,
 $t=4.8$), the opposite sign, a reversal driven by the secular build-out of
 national coverage and a further illustration of how trending infrastructure
@@ -2146,10 +2149,11 @@ village does; placebo and demographic variables use means
 (Appendix~\ref{app:placebo_admin}).
 
 \paragraph{Match rates.}
-Wave-level match rates into the parent frame, verified from the raw wave
-files, are 93.8 percent (2005), 97.3 percent (2008), 99.1 percent (2014),
-99.0 percent (2018), 98.0 percent (2021), and 97.7 percent (2024); the
-balanced panel retains 94.1 percent of villages overall. Unmatched codes
+Wave-level match rates into the 2005 parent frame, verified from the raw wave
+files, are 100 percent (2005, the base year), 99.9 percent (2008), 98.4 percent
+(2011), 98.7 percent (2014), 95.9 percent (2018), 98.7 percent (2021), and
+98.7 percent (2024); the balanced panel retains 93.2 percent of 2005-base
+villages. Unmatched codes
 are concentrated in newly created administrative areas whose MFD chains
 are broken and in territory reorganizations (notably new provinces in
 Papua).
@@ -2669,7 +2673,7 @@ shock, though it is sensitive to the most conservative few-cluster inference.
 
 \subsection{Rare-Outcome Functional Form: Conditional Logit}
 
-Communal conflict is a rare binary outcome (2.6 percent pooled), so a
+Communal conflict is a rare binary outcome (2.5 percent pooled), so a
 linear probability model could in principle misbehave near the boundary.
 We re-estimate the absorbing design with a conditional (fixed-effects)
 logit, which conditions out the village effects without the incidental
