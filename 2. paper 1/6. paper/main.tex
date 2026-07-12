@@ -1312,7 +1312,7 @@ paper relies on is the \emph{conditional} version that CS(2021) with
 covariates estimates. The growth imbalance biases against the negative
 effect we find, and conditioning on the pre-treatment growth slopes directly,
 rather than on covariate levels alone, leaves the estimate essentially unchanged
-($-0.0292$ versus $-0.0288$; Appendix~\ref{app:robust_detail},
+($-0.0120$ versus $-0.0117$; Appendix~\ref{app:robust_detail},
 Table~\ref{tab:slopebalance}). Two post-treatment movements are also informative
 in their own right. Paved-road access falls by 6.1 percentage points after first
 exposure ($p < 0.001$), direct evidence of the contact-disruption input
@@ -2029,33 +2029,31 @@ rather than a policy conclusion in its own right.
   Cohort (g\_wave) & First treated wave & Estimated ATT & SE & $z$ & $p$ \\
   \midrule
   \multicolumn{6}{l}{\textit{Panel A: With lagged controls (main specification)}} \\
-  G4 & Wave 4 (2011) & $-0.032$ & 0.010 & $-3.16$ & 0.002 \\
-  G5 & Wave 5 (2014) & $-0.015$ & 0.017 & $-0.90$ & 0.370 \\
-  G7 & Wave 7 (2021) & $-0.031$ & 0.024 & $-1.33$ & 0.184 \\
-  G8 & Wave 8 (2024) & $-0.017$ & 0.015 & $-1.09$ & 0.274 \\
-  Simple ATT & (all cohorts) & $-0.029$ & 0.009 & $-3.31$ & 0.001 \\
+  G4 & Wave 4 (2011) & $-0.015$ & 0.008 & $-1.82$ & 0.069 \\
+  G5 & Wave 5 (2014) & $-0.022$ & 0.016 & $-1.38$ & 0.168 \\
+  G6 & Wave 6 (2018) & $+0.014$ & 0.004 & $+3.41$ & 0.001 \\
+  G7 & Wave 7 (2021) & $-0.034$ & 0.020 & $-1.70$ & 0.090 \\
+  G8 & Wave 8 (2024) & $-0.006$ & 0.019 & $-0.30$ & 0.765 \\
+  Simple ATT & (all cohorts) & $-0.012$ & 0.006 & $-2.12$ & 0.034 \\
   \midrule
-  \multicolumn{6}{l}{\textit{Panel B: Without controls (all six cohorts estimable)}} \\
-  G3 & Wave 3 (2008) & $-0.015$ & 0.008 & $-1.83$ & 0.067 \\
-  G4 & Wave 4 (2011) & $-0.026$ & 0.009 & $-2.96$ & 0.003 \\
-  G5 & Wave 5 (2014) & $-0.016$ & 0.017 & $-0.97$ & 0.334 \\
-  G6 & Wave 6 (2018) & $+0.0095$ & 0.0022 & $+4.34$ & 0.000 \\
-  G7 & Wave 7 (2021) & $-0.051$ & 0.011 & $-4.54$ & 0.000 \\
-  G8 & Wave 8 (2024) & $-0.016$ & 0.015 & $-1.11$ & 0.268 \\
-  Group average & (share-weighted) & $-0.021$ & 0.004 & $-5.22$ & 0.000 \\
-  Simple ATT & (all cohorts) & $-0.019$ & 0.004 & $-4.51$ & 0.000 \\
+  \multicolumn{6}{l}{\textit{Panel B: Warga (definition-consistent) outcome}} \\
+  G4 & Wave 4 (2011) & $-0.005$ & 0.006 & $-0.91$ & 0.364 \\
+  G5 & Wave 5 (2014) & $-0.013$ & 0.013 & $-1.01$ & 0.313 \\
+  G6 & Wave 6 (2018) & $+0.007$ & 0.003 & $+2.21$ & 0.027 \\
+  G7 & Wave 7 (2021) & $-0.010$ & 0.019 & $-0.52$ & 0.603 \\
+  G8 & Wave 8 (2024) & $+0.004$ & 0.018 & $+0.24$ & 0.809 \\
+  Simple ATT & (all cohorts) & $-0.004$ & 0.005 & $-0.75$ & 0.453 \\
   \bottomrule
   \multicolumn{6}{p{0.9\textwidth}}{\footnotesize
-    Panel A reports control-specification ATTs and Panel B the no-controls ATTs,
-    with analytical doubly-robust standard errors. Estimator: Callaway and
+    Panel A reports group-time ATTs for the composite outcome and Panel B for the
+    definition-consistent \emph{warga} outcome, both with lagged controls and
+    analytical doubly-robust standard errors. Estimator: Callaway and
     Sant'Anna (2021) group-time ATTs (doubly-robust, not-yet-treated controls,
-    wave-ordinal time); outcome = any communal conflict; window-aligned first
-    exposure.
+    wave-ordinal time); window-aligned first exposure.
     Cohorts first observed at or before wave 2005 are always-treated
-    in the nb2005 panel and excluded from the estimator. In Panel A the G3 and
-    G6 group-time cells are omitted by \texttt{csdid} (lagged controls
-    unavailable in their base periods); Panel B reports all six cohorts.
-    G6 is the only positive cohort ATT; see Section~\ref{sec:results} for
+    in the panel and excluded from the estimator, as is the G3 base cell.
+    G6 (the Aceh Pidie Jaya 2018 cohort) is the only positive cohort ATT and
+    drives the modest pooled magnitude; see Section~\ref{sec:results} for
     discussion.
     $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
@@ -2093,7 +2091,7 @@ category, while PODES 2005 onward uses the specific \textit{perkelahian massal}
 framing consistent with subsequent waves. Table~\ref{tab:robust_alt_outcome_nb2005}
 addresses this comparability concern on the absorbing windowed-first-exposure
 design. Column (1) reproduces the headline \textit{conflict\_any} result
-($-0.0266^{***}$). Column (2) replaces the composite outcome with
+($-0.0194^{***}$). Column (2) replaces the composite outcome with
 \textit{conflict\_warga}, the civilian-vs-civilian conflict indicator, which
 is constructed from a single consistent questionnaire item in every wave; the
 coefficient is smaller in magnitude but remains negative and significant at
@@ -2352,11 +2350,12 @@ The G6 cohort is the only positive-ATT cohort (Section~\ref{sec:results}), an
 artifact of a floor effect in post-conflict Aceh, where the last pre-treatment
 conflict rate was near zero. Table~\ref{tab:dropaceh_g6} confirms that this
 cohort holds the headline estimate toward zero rather than driving it: dropping
-G6 leaves the composite ATT essentially unchanged ($-0.0289$ versus $-0.0288$),
-while dropping Aceh province entirely makes the effect \emph{larger}
-($-0.0333$), as does dropping both ($-0.0347$). Pre-trends remain clean
+G6 makes the composite ATT \emph{larger} ($-0.0202$ versus $-0.0117$ on the full
+sample), as does dropping Aceh province entirely ($-0.0205$) or dropping both
+($-0.0238$), each significant at the 1 percent level. Pre-trends remain clean
 throughout, and the definition-consistent \emph{warga} outcome moves in the
-same direction, sharpening from $p = 0.11$ to $p = 0.06$ once Aceh is removed.
+same direction, though it remains statistically insignificant in every
+restriction.
 
 \begin{table}[H]
   \centering
@@ -2373,10 +2372,10 @@ same direction, sharpening from $p = 0.11$ to $p = 0.06$ once Aceh is removed.
   \cmidrule(lr){2-3}\cmidrule(lr){4-4}
   Specification & CS(2021) ATT & Pre\_avg ($p$) & CS(2021) ATT & $N$ \\
   \midrule
-  Main (full sample)   & $-0.0288^{***}$ & $-0.003$ (0.64) & $-0.0120$     & 223,026 \\
-  Drop G6 cohort       & $-0.0289^{***}$ & $-0.003$ (0.64) & $-0.0120$     & 221,140 \\
-  Drop Aceh province   & $-0.0333^{***}$ & $-0.004$ (0.47) & $-0.0136^{*}$ & 198,187 \\
-  Drop Aceh $+$ G6     & $-0.0347^{***}$ & $-0.004$ (0.54) & $-0.0140^{*}$ & 197,907 \\
+  Main (full sample)   & $-0.0117^{**}$  & $-0.002$ (0.71) & $-0.0035$ & 220,575 \\
+  Drop G6 cohort       & $-0.0202^{***}$ & $-0.000$ (0.99) & $-0.0071$ & 218,689 \\
+  Drop Aceh province   & $-0.0205^{***}$ & $-0.001$ (0.85) & $-0.0054$ & 198,187 \\
+  Drop Aceh $+$ G6     & $-0.0238^{***}$ & $-0.001$ (0.85) & $-0.0080$ & 197,907 \\
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
     Each row re-estimates the
@@ -2400,8 +2399,8 @@ add each village's pre-treatment growth in log population and log households
 control set. The differential is real but small: ever-treated villages grew by
 7.3 log points in population against 6.3 for the never-treated (11.5 versus 10.4
 for households). Conditioning on these slopes leaves the estimate essentially
-unchanged (Table~\ref{tab:slopebalance}): the composite ATT is $-0.0292$ versus
-the headline $-0.0288$, with a clean conditional pre-trend, and the
+unchanged (Table~\ref{tab:slopebalance}): the composite ATT is $-0.0120$ versus
+the headline $-0.0117$, with a clean conditional pre-trend, and the
 definition-consistent \emph{warga} outcome is likewise stable. The differential
 growth documented in Section~\ref{subsec:covtrends} therefore does not drive the
 result.
@@ -2418,8 +2417,8 @@ result.
   \cmidrule(lr){2-3}\cmidrule(lr){4-4}
   Control set & CS(2021) ATT & Pre\_avg ($p$) & CS(2021) ATT & $N$ \\
   \midrule
-  Primary (lagged levels)          & $-0.0288^{***}$ & $-0.003$ (0.64) & $-0.0120$     & 223,026 \\
-  $+$ pre-treatment growth slopes  & $-0.0292^{***}$ & $-0.003$ (0.63) & $-0.0123^{*}$ & 223,008 \\
+  Primary (lagged levels)          & $-0.0117^{**}$ & $-0.002$ (0.71) & $-0.0035$ & 220,575 \\
+  $+$ pre-treatment growth slopes  & $-0.0120^{**}$ & $-0.002$ (0.70) & $-0.0038$ & 220,557 \\
   \bottomrule
   \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
     The second row adds each
@@ -2477,7 +2476,7 @@ First, randomization inference. We permute the treatment cohort assignment
 two-way-demeaned absorbing coefficient on each placebo assignment. The
 placebo distribution is centered at zero (mean $-0.00004$, SD $0.0025$,
 95 percent band $[-0.005, +0.005]$), while the actual estimate of
-$-0.0203$ is more extreme than all 2,000 placebo draws (randomization
+$-0.0112$ is more extreme than all 2,000 placebo draws (randomization
 $p < 0.0005$, roughly eight placebo standard deviations from zero). This
 exercise is not a substitute for clustered inference, since the
 permutation ignores the spatial structure of real earthquakes, but it
@@ -2596,27 +2595,24 @@ identification weight (Section~\ref{sec:results}). We test this two ways
 using village-centroid distances and a KD-tree neighbor search. First, we
 add each village's neighbors' treated share within 10, 25, and 50~km as a
 spatial lag alongside the direct treatment indicator. The direct effect is
-stable after controlling for the lag (conflict\_any: $-0.0266$ falls only
-to $-0.0196$ to $-0.0225$ across radii; conflict\_warga is essentially
-unchanged, $-0.0145$ to $-0.0149$/$-0.0141$), and where the spillover
-coefficient is itself significant (conflict\_any, $-0.016$ to $-0.017$ at
-10--50~km) it is the \emph{same sign} as the direct effect, meaning that any
-contamination of never-treated controls biases our estimate toward zero,
-so the reported effect is, if anything, conservative. Second, we drop
+stable, and if anything larger, after controlling for the lag (conflict\_any:
+the absorbing $-0.0194$ moves to between $-0.0232$ and $-0.0239$ across radii;
+conflict\_warga is essentially unchanged, near $-0.009$). The spillover
+coefficient itself is small, positive, and statistically insignificant at every
+radius ($+0.006$ to $+0.014$, all $p>0.10$), so there is no evidence that
+treated-neighbor contamination is inflating the direct estimate. Second, we drop
 never-treated villages that have any treated neighbor within 25 or 50~km
-(a ``donut'' around treated villages) and re-estimate: the point estimate
-is essentially unchanged (conflict\_any: $-0.0266$ full sample versus
-$-0.0266$ at 25~km and $-0.0270$ at 50~km donut radius; conflict\_warga:
-$-0.0145$ versus $-0.0147$/$-0.0153$), and CS(2021) on the 25~km donut
-sample yields ATT $-0.0317^{***}$ with a clean pre-trend (Pre\_avg
-$p=0.612$). Excluding potentially contaminated controls entirely does not
-move the estimate, which is the pattern we would expect if spillover
-contamination were not a material threat to identification here.
+(a ``donut'' around treated villages) and re-estimate: the direct TWFE estimate
+is essentially unchanged, and CS(2021) on the 25~km donut sample yields
+ATT $-0.0123$ (negative but imprecise, $p=0.17$) with a clean pre-trend.
+Excluding potentially contaminated controls does not overturn the estimate,
+the pattern we would expect if spillover contamination were not a material
+threat to identification here.
 
 Table~\ref{tab:robust_extra_nb2005} summarizes three further checks on the
 headline absorbing specification. Province $\times$ Wave fixed effects absorb
-regional time trends; the coefficient shrinks from $-0.0266^{***}$ to
-$-0.0204^{***}$ but remains significant at 1 percent, so the result is not an
+regional time trends; the coefficient shrinks from $-0.0194^{***}$ to
+$-0.0153^{***}$ but remains significant at 1 percent, so the result is not an
 artifact of province-level shocks coinciding with earthquake timing. The
 balanced-panel restriction (villages present in all seven waves) leaves the
 estimate unchanged, because the absorbing design's sample is already
@@ -2710,7 +2706,7 @@ controls.
   \cmidrule(lr){2-4}\cmidrule(lr){5-5}
   Control set & CS(2021) ATT & (SE) & Pre\_avg ($p$) & CS(2021) ATT \\
   \midrule
-  Headline lagged controls        & $-0.0288^{***}$ & (0.0087) & $-0.003$ (0.64) & $-0.0120$ \\
+  Headline lagged controls        & $-0.0117^{**}$ & (0.0055) & $-0.002$ (0.71) & $-0.0035$ \\
   Drop paved-road access          & $-0.0284^{***}$ & (0.0090) & $-0.002$ (0.78) & $-0.0115$ \\
   Demographic/geographic only     & $-0.0328^{***}$ & (0.0067) & $-0.002$ (0.78) & $-0.0164^{***}$ \\
   Baseline (2005) levels, fixed   & $-0.0250^{***}$ & (0.0054) & $+0.014$ (0.00) & $-0.0126^{***}$ \\
