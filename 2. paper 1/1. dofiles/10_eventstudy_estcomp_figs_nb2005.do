@@ -67,13 +67,13 @@ di as text "  Saved: fig_eventstudy_csdid_nb2005.pdf"
 * Verified numbers from tab_estimator_comparison.tex (all from prior MCP logs)
 clear
 input order double b double se str44 lbl
-1 -0.0266 0.0034 "TWFE, absorbing (controls)"
-2 -0.0203 0.0025 "TWFE, absorbing (balanced, no controls)"
-3 -0.0288 0.0087 "CS(2021) overall ATT"
-4 -0.0242 0.0044 "Sun-Abraham IW, effect at t0"
-5 -0.0241 0.0044 "dCdH Effect(1), absorbing"
-6 -0.0200 0.0028 "TWFE, episodic D_interval (controls)"
-7 -0.0214 0.0042 "dCdH Effect(1), switching (episodic)"
+1 -0.0194 0.0033 "TWFE, absorbing (controls)"
+2 -0.0111 0.0026 "TWFE, absorbing (balanced, no controls)"
+3 -0.0117 0.0055 "CS(2021) overall ATT"
+4 -0.0174 0.0042 "Sun-Abraham IW, effect at t0"
+5 -0.0173 0.0042 "dCdH Effect(1), absorbing"
+6 -0.0178 0.0027 "TWFE, episodic D_interval (controls)"
+7 -0.0173 0.0041 "dCdH Effect(1), switching (episodic)"
 end
 gen double lo = b - 1.96*se
 gen double hi = b + 1.96*se

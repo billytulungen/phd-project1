@@ -367,8 +367,10 @@ requires little of $C$ or $M$, so if the shock operates through capacity rather
 than by resolving grievances, theft should rise even as communal conflict falls
 (Section~\ref{subsec:crime_discrimination}). Third, the capacity inputs should
 be observably degraded: direct measures of contact and mobilization capacity
-($C$, $M$) should deteriorate after exposure, while indicators of monitoring
-and state presence ($S$) should rise (Section~\ref{subsec:mech_mobilization}).
+($C$, $M$) should deteriorate after exposure. The monitoring input ($S$) is the
+least directly measured, since its post-disaster surge works through temporary
+external actors PODES does not record; the one durable village-level state-presence
+proxy, police-post presence, if anything falls (Section~\ref{subsec:mech_mobilization}).
 Fourth, because communal violence is fought \emph{between} groups, the $C$ and
 $M$ inputs are more available where the population is more polarized, so the
 conflict-reducing effect should be larger where pre-treatment group
@@ -486,8 +488,9 @@ The analysis is restricted to villages in Indonesia's Kawasan Rawan Bencana
 (KRB) Medium or High seismic-hazard zones, mapped by the Center for
 Volcanology and Geological Hazard Mitigation (PVMBG/ESDM). Limiting to
 KRB zones ensures that all included villages have non-trivial earthquake
-exposure, which eliminates the always-control problem where some units
-can never be treated. Within a common hazard band, villages also share
+exposure, so the not-yet-treated comparison villages are drawn from the same
+seismic risk set rather than from areas that face no earthquake hazard at all.
+Within a common hazard band, villages also share
 similar tectonic settings, making the comparison group more coherent.
 The restricted sample covers Sumatra, Java, Bali, Nusa Tenggara, Sulawesi,
 Maluku, and Papua.
@@ -665,9 +668,9 @@ this was an error in an earlier specification.
 Villages first exposed before or during 2005 are always-treated in the nb2005
 panel and are excluded from CS(2021) by the not-yet-treated control requirement.
 Cohorts G3--G8 (first treated 2008--2024) identify the estimator, with
-group-level ATTs estimable for G4, G5, G7, and G8 under the control
-specification and all six cohorts reported without controls in Appendix
-Table~\ref{tab:group_att}. Because earthquake location is physically exogenous,
+group-level ATTs estimable for G4 through G8 under the control
+specification and all six cohorts (including the G3 base cohort) reported
+without controls in Appendix Panel~C of Table~\ref{tab:group_att}. Because earthquake location is physically exogenous,
 there is no reason the mechanism generating the negative effect should differ
 for the excluded early cohorts.
 
@@ -944,9 +947,10 @@ from a near-zero pre-treatment conflict rate (well under 1 percent,
 against several percent elsewhere): a cohort at an effective floor in a province
 less than a decade past the Helsinki peace agreement can only revert upward as
 social life normalizes, independently of any earthquake effect. Dropping G6,
-or Aceh altogether, leaves the headline estimate unchanged or larger (Appendix
-Table~\ref{tab:dropaceh_g6}), and excluding the large Padang cohort and
-reweighting the rest gives $-1.9$ points, close to the six-cohort average. The
+or Aceh altogether, leaves the headline estimate unchanged or larger
+($-0.0202^{***}$ dropping G6; Appendix
+Table~\ref{tab:dropaceh_g6}), and the no-controls cohort-share average across
+all six estimable cohorts is $-1.2$ points. The
 Padang cohort sharpens precision, but the sign and approximate magnitude of the
 effect come from the treated cohorts collectively.
 
@@ -1242,8 +1246,8 @@ cleanest lead structure of our estimators, the identified set for the composite
 immediate effect stays negative and excludes zero up to a relative-magnitudes
 violation of $\bar{M} \approx 0.5$: the sign survives post-treatment violations
 as large as half the largest observed pre-treatment deviation. The
-definition-consistent \emph{warga} target is more fragile (breakdown near
-$\bar{M} \approx 0.3$). These are honest, moderate bounds, and we present them
+definition-consistent \emph{warga} target is more fragile, its identified set
+already including zero once the allowed violation reaches $\bar{M} = 0.5$. These are honest, moderate bounds, and we present them
 as one of three legs of the identification defense, alongside the
 not-yet-treated-only estimate and the doubly-robust either/or property, rather
 than as a stand-alone guarantee. The full identified sets appear in
@@ -1388,9 +1392,10 @@ We probe the conditional-trends assumption itself by fixing every covariate at
 its strictly pre-treatment 2005 level and letting each trace its own flexible,
 wave-specific path, interacting the pre-determined baseline levels with wave
 indicators and using no post-baseline time-varying control. This most demanding
-specification still recovers a negative and significant ATT ($-0.0114^{***}$,
-$t = -4.2$; and $-0.010^{**}$ for the definition-consistent \emph{warga}
-outcome), but its joint pre-trend lead test marginally rejects ($p = 0.04$), in
+specification still recovers a negative and significant composite ATT ($-0.0114^{***}$,
+$t = -4.2$; the definition-consistent \emph{warga} estimate is a smaller and
+insignificant $-0.0031$), but its joint pre-trend lead test marginally rejects
+for the composite ($p = 0.04$; the \emph{warga} joint test does not, $p = 0.22$), in
 contrast to the aggregate CS(2021) diagnostic ($p = 0.71$). We disclose this
 tension rather than resolve it by choice of test: because the imbalance being
 conditioned away is a growth \emph{slope} rather than a level, the more flexible
@@ -1538,8 +1543,9 @@ and also sensitive) should fall with communal conflict; it is flat. Third,
 salience runs against the artifact: a mass brawl is among the most memorable
 events in a village's recent history, while diffuse petty theft is the harder
 item to recall; degraded recall would understate theft, biasing against the
-increase we find. Fourth, the conflict decline persists through four
-post-treatment waves (more than a decade), far beyond any plausible horizon
+increase we find. Fourth, the conflict decline is negative at four of the five
+post-treatment horizons with no evidence of reversal over more than a decade,
+far beyond any plausible horizon
 of post-disaster administrative disruption. The ACLED cross-check
 (Section~\ref{sec:external}) adds an independent, media-based lens with a
 nuance we report in full: ACLED mob-violence events tick up slightly in
@@ -1562,7 +1568,8 @@ distortion should surface in other items filed by the same respondent on the
 same form. We construct two placebo outcomes with no plausible earthquake
 channel, the village head's age and an indicator for a female head. Under the
 primary estimator the female-head indicator is a precise null with a clean
-pre-trend ($-0.0003$, $p = 0.95$), and the head's age is at most marginal
+aggregate pre-trend ($-0.0003$, $p = 0.95$; Pre\_avg $p = 0.25$, though its joint
+$\chi^2$ is marginal), and the head's age is at most marginal
 ($-0.31$ years, $p = 0.09$, clean pre-trend $p = 0.15$) in a direction more
 naturally read as genuine post-disaster leadership turnover than as reporting
 distortion, while communal conflict on the identical subsample falls by
@@ -1754,7 +1761,8 @@ treatment with pre-treatment kabupaten \emph{religious} polarization
 \citealt{montalvo_reynalquerol2005}, \citealt{esteban_et_al2012}) bears this
 out: a one-standard-deviation increase deepens the effect by 2.2 percentage
 points, significant at the 1 percent level ($-0.0219$, $t=-4.3$,
-kabupaten-clustered). This is the dimension along which Indonesia's major
+village-clustered; because the moderator varies at the kabupaten level,
+kabupaten clustering would be the more conservative choice). This is the dimension along which Indonesia's major
 communal episodes have historically run (Maluku, Poso). Ethnic polarization
 \citep{bazzi_gudgeon2021} points the same way in the continuous interaction but
 is not robust and we do not lean on it. Because these moderators are fixed
@@ -1773,7 +1781,7 @@ hypothesis space toward the inter-group contact and mobilization channels.
 ACLED offers a useful but imperfect external check on a village-head-reported
 outcome. Because ACLED covers Indonesia only from 2015, it overlaps PODES in the
 2018, 2021, and 2024 waves and cannot validate the main 2009 Padang cohort. In
-the overlapping sample, PODES communal conflict falls sharply ($-4.3^{***}$ pp)
+the overlapping sample, PODES communal conflict falls sharply ($-3.7^{***}$ pp)
 while ACLED events rise slightly (Appendix Table~\ref{tab:robust_acled_nb2005});
 but reading the 24 treated-village mob-violence events individually shows that
 two-thirds (16 of 24) are not inter-group communal fighting but vigilante,
@@ -1927,15 +1935,27 @@ rather than a policy conclusion in its own right.
   G7 & Wave 7 (2021) & $-0.010$ & 0.019 & $-0.52$ & 0.603 \\
   G8 & Wave 8 (2024) & $+0.004$ & 0.018 & $+0.24$ & 0.809 \\
   Simple ATT & (all cohorts) & $-0.004$ & 0.005 & $-0.75$ & 0.453 \\
+  \midrule
+  \multicolumn{6}{l}{\textit{Panel C: Composite, no controls (all six cohorts estimable)}} \\
+  G3 & Wave 3 (2008) & $-0.002$ & 0.007 & $-0.34$ & 0.734 \\
+  G4 & Wave 4 (2011) & $-0.012$ & 0.007 & $-1.65$ & 0.099 \\
+  G5 & Wave 5 (2014) & $-0.028$ & 0.016 & $-1.74$ & 0.082 \\
+  G6 & Wave 6 (2018) & $+0.016$ & 0.004 & $+4.09$ & 0.000 \\
+  G7 & Wave 7 (2021) & $-0.047$ & 0.011 & $-4.31$ & 0.000 \\
+  G8 & Wave 8 (2024) & $-0.002$ & 0.018 & $-0.10$ & 0.924 \\
+  Group average & (cohort-share) & $-0.012$ & 0.004 & $-3.26$ & 0.001 \\
   \bottomrule
   \multicolumn{6}{p{0.9\textwidth}}{\footnotesize
     Panel A reports group-time ATTs for the composite outcome and Panel B for the
-    definition-consistent \emph{warga} outcome, both with lagged controls and
-    analytical doubly-robust standard errors. Estimator: Callaway and
+    definition-consistent \emph{warga} outcome, both with lagged controls;
+    Panel C repeats the composite without controls, where the base cohort G3
+    also becomes estimable. All use analytical doubly-robust standard errors.
+    Estimator: Callaway and
     Sant'Anna (2021) group-time ATTs (doubly-robust, not-yet-treated controls,
     wave-ordinal time); window-aligned first exposure.
     Cohorts first observed at or before wave 2005 are always-treated
-    in the panel and excluded from the estimator, as is the G3 base cell.
+    in the panel and excluded from the estimator; with lagged controls the G3
+    base cell is also dropped.
     G6 (the Aceh Pidie Jaya 2018 cohort) is the only positive cohort ATT and
     drives the modest pooled magnitude; see Section~\ref{sec:results} for
     discussion.
@@ -2157,7 +2177,7 @@ notes for every event ship with the replication package.
   CS(2021) ATT & $-0.306$ & $-0.0003$ & \\
    & $(0.181)$ & $(0.0039)$ & \\
   \quad $p$-value & 0.092 & 0.947 & \\
-  \quad Pre\_avg $p$ & 0.216 & 0.849 & \\
+  \quad Pre\_avg $p$ & 0.216 & 0.253 & \\
   \quad Pre-trend $\chi^2$ $p$ & 0.150 & 0.042 & \\
   \addlinespace
   TWFE & $-0.670^{***}$ & $-0.0081^{***}$ & $-0.0193^{***}$ \\
@@ -2173,11 +2193,12 @@ notes for every event ship with the replication package.
     2005-parent boundaries by the mean across constituent villages.
     CS(2021): dripw, notyet, no controls, analytical SEs. TWFE: village and
     wave fixed effects, village-clustered SEs. Both placebo outcomes trend
-    strongly over the panel (mean head age rises from 43.6 to 48.3; the
-    female share from 0.03 to 0.07), which accounts for the nonzero naive
+    strongly over the panel (mean head age rises from 45.3 to 48.9; the
+    female share from 0.02 to 0.07), which accounts for the nonzero naive
     TWFE coefficients under staggered timing; the heterogeneity-robust
-    estimator used for all causal claims finds precise nulls with clean
-    pre-trends. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+    estimator used for all causal claims finds precise ATT nulls (the
+    female-head aggregate pre-trend is clean, Pre\_avg $p=0.25$, though its
+    joint $\chi^2$ is marginal). $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
 \end{table}
 
@@ -2392,9 +2413,7 @@ gradient extends downward, but it is not the zero that a pure
 structural-damage story would predict. We read this honestly rather than
 as a failed placebo: felt shaking without damage still triggers emergency
 response and community mobilization, and villages in this band are also
-disproportionately neighbors of harder-hit areas, so the estimate is
-consistent in magnitude with the negative spatial spillover measured
-directly in Section~\ref{subsec:sutva} ($-0.016$). What this check rules
+disproportionately neighbors of harder-hit areas. What this check rules
 out is an artifact specific to the MMI~VI damage threshold; what it
 qualifies is any claim that physical destruction is the only operative
 input, and we flag that qualification in the mechanism discussion.
@@ -2511,7 +2530,7 @@ windowed first-exposure design (any village already exposed at the 2005
 survey baseline is dropped from $g$), so there is no separate ablation to
 report for that concern. Finally, a forward-lag placebo that leads
 $D_{\text{treat}}$ by one wave finds a lead coefficient that is negative and
-only marginally distinguishable from zero ($t=-1.79$), roughly one-third
+only marginally distinguishable from zero ($t=-1.87$), roughly two-fifths
 the magnitude of the contemporaneous effect and less precisely estimated. We
 report this honestly rather than as a clean null: it is not statistically
 significant at conventional levels, but it does not rule out some small
@@ -2655,7 +2674,7 @@ pre-trend fails ($p<0.001$), we do not interpret it as a mechanism estimate.
   Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg \\
    & pre-mean & ATT & & & ($p$) \\
   \midrule
-  No mobile signal      & 0.110 & $+0.0127^{**}$  & (0.0057) & 0.026 & $+0.032$ (0.000) \\
+  No mobile signal      & 0.108 & $-0.0038$        & (0.0059) & 0.520 & $+0.023$ (0.000) \\
   Any street lighting   & 0.616 & $+0.0612^{***}$ & (0.0084) & 0.000 & $+0.031$ (0.000) \\
   \bottomrule
   \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
@@ -2713,8 +2732,13 @@ caution against causal interpretation.
     wave fixed effects; total village institutions is available for the
     2018--2024 waves only. CS(2021): dripw, not-yet-treated controls,
     wave-ordinal time, no controls, on the nb2005 windowed sample of
-    $N=274{,}288$ village-waves. Each outcome shows a significant pre-trend
-    (Pre\_avg column), so the ATT estimates cannot be interpreted causally.
+    $N=274{,}288$ village-waves. The sports-count and total-institutions
+    outcomes show significant pre-trends (Pre\_avg column) and cannot be
+    interpreted causally. The sports-activity group indicator is the exception:
+    its post-treatment decline ($-1.3$ points) sits against an aggregate
+    pre-trend that does not reject ($p = 0.14$), but we flag it as suggestive
+    rather than dispositive given the 2018 questionnaire item-count redesign and
+    do not build the argument on it.
     Pre\_avg is the aggregate pre-treatment event-study mean with its $p$-value
     in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
@@ -2871,8 +2895,8 @@ $\bar{M} \approx 0.5$: the sign of the effect survives post-treatment
 violations as large as half the largest observed pre-treatment deviation, and
 loses significance only once the allowed violation approaches the full size of
 that deviation. The definition-consistent \emph{warga} target is more fragile,
-with a breakdown near $\bar{M} \approx 0.3$, consistent with its weaker
-precision. These are honest, moderate bounds rather than the near-unbounded
+its identified set already including zero by $\bar{M} = 0.5$, consistent with its
+weaker precision. These are honest, moderate bounds rather than the near-unbounded
 robustness a perfectly clean pre-period would deliver; we report them as the
 quantitative statement of how much residual violation the result can absorb,
 alongside the not-yet-treated-only estimate and the doubly-robust property as
@@ -2899,7 +2923,8 @@ the other two legs of the identification defense.
    $\alpha = 0.05$), computed on the window-aligned Sun--Abraham event study
    (2 pre-periods, 4 post-periods) for the immediate effect $t_0$. The
    composite identified set excludes zero through $\bar{M} \approx 0.5$; the
-   \emph{warga} set through $\bar{M} \approx 0.3$. Source:
+   \emph{warga} set excludes zero only at $\bar{M} = 0$ and already includes it
+   by $\bar{M} = 0.5$. Source:
    \citet{rambachan_roth2023}.} \\
   \end{tabular}
 \end{table}
