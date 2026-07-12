@@ -1296,14 +1296,14 @@ levels is exactly as spatial correlation predicts
 \label{subsec:clogit}
 
 Communal conflict is a rare binary outcome (2.5 percent pooled), so the
-linear probability estimates could in principle misbehave near the
-boundary. A conditional (fixed-effects) logit finds the effect if anything
-stronger in the odds metric: first exposure roughly halves the odds of
-reported communal conflict (odds ratio $0.50$, cluster-robust $z = -6.7$),
-and a fixed-effects Poisson model agrees (incidence-rate ratio $0.53$,
-$z = -6.4$). The linear point estimates are therefore not an artifact of
-the functional form (Appendix~\ref{app:robust_detail} reports the full
-results).
+linear probability estimates could in principle misbehave near the boundary,
+and parallel trends need not survive the change of functional form
+\citep{roth_sant_anna2023}. A conditional (fixed-effects) logit finds the
+effect if anything stronger in the odds metric: first exposure lowers the odds
+of reported communal conflict by roughly 40 percent (odds ratio $0.62$,
+cluster-robust $z = -4.5$). The linear point estimates are therefore not an
+artifact of the functional form (Appendix~\ref{app:robust_detail} reports the
+full results).
 
 \paragraph{Covariate trajectories.}
 \label{subsec:covtrends}
@@ -1319,9 +1319,9 @@ police posts show none. This drift has an outcome-side counterpart we
 disclose rather than bury: without the lagged covariates the aggregate
 outcome pre-trend is positive ($\approx +0.011$, $p \approx 0.001$),
 whereas conditioning on them through doubly-robust weighting removes it
-(Pre\_avg $= -0.003$, $p = 0.64$), so the parallel-trends assumption this
+(Pre\_avg $= -0.002$, $p = 0.71$), so the parallel-trends assumption this
 paper relies on is the \emph{conditional} version that CS(2021) with
-covariates estimates. The growth imbalance biases against the negative
+covariates estimates \citep{sant_anna_zhao2020}. The growth imbalance biases against the negative
 effect we find, and conditioning on the pre-treatment growth slopes directly,
 rather than on covariate levels alone, leaves the estimate essentially unchanged
 ($-0.0120$ versus $-0.0117$; Appendix~\ref{app:robust_detail},
@@ -1346,31 +1346,34 @@ itself moved by the shock (Section~\ref{subsec:covtrends}), so conditioning on
 them could in principle introduce bad-control bias in the sense of
 \citet{angrist_pischke2009}. Two features of the design address this. First,
 the covariates do not enter a post-treatment structural regression: the
-CS(2021) doubly-robust estimator uses them as base-period balancing variables,
-so they adjust for pre-treatment composition rather than sit on a causal path
-between the shock and later conflict. Second, the result does not depend on the
-potentially endogenous controls. Dropping paved-road access, the one control
-that is also a mechanism outcome, leaves the composite ATT essentially
-unchanged ($-0.028$ versus $-0.029$) with a clean conditional pre-trend, and a
-parsimonious demographic-geographic set gives a slightly larger estimate
-($-0.033$); the demographic and growth controls, not the infrastructure ones,
-do the work of cleaning the trend. Fixing every covariate at its strictly
-pre-treatment 2005 level reproduces the ATT ($-0.025$) but does not by itself
-clean the pre-trend, because the imbalance being conditioned away is a growth
-trend rather than a level, and matching on levels cannot remove a differential
-slope. Allowing each 2005 baseline covariate to trace its own flexible,
-wave-specific path instead, by interacting the strictly pre-determined baseline
-levels with wave indicators and using no post-baseline time-varying control,
-recovers a negative and significant ATT ($-0.019^{***}$, $t = -6.9$; and
-$-0.009^{***}$, $t = -2.8$ for the definition-consistent \emph{warga} outcome)
-with a pre-trend that no longer rejects (joint lead test $p = 0.14$; individual
-leads $p = 0.09$ and $0.90$). Because this design uses only pre-determined
-information yet lets villages with different initial characteristics follow
-different trends, it is the specification a reader most worried about the
-covariate path should prefer, and it reaches the same conclusion. This is why
-the primary specification conditions on the time-varying covariate path, which
-is more efficient, and it reinforces the point that the imbalance is one of growth,
-whose direction biases against the negative effect we report
+CS(2021) doubly-robust estimator uses them as base-period balancing variables
+\citep{sant_anna_zhao2020}, so they adjust for pre-treatment composition rather
+than sit on a causal path between the shock and later conflict. Second, the
+result does not depend on the potentially endogenous controls. Dropping
+paved-road access, the one control that is also a mechanism outcome, leaves the
+composite ATT essentially unchanged ($-0.0118$ versus $-0.0117$), and a
+parsimonious demographic-geographic set gives a larger estimate ($-0.0232$);
+the demographic and growth controls, not the infrastructure ones, do the work
+of cleaning the trend.
+
+We probe the conditional-trends assumption itself by fixing every covariate at
+its strictly pre-treatment 2005 level and letting each trace its own flexible,
+wave-specific path, interacting the pre-determined baseline levels with wave
+indicators and using no post-baseline time-varying control. This most demanding
+specification still recovers a negative and significant ATT ($-0.0114^{***}$,
+$t = -4.2$; and $-0.010^{**}$ for the definition-consistent \emph{warga}
+outcome), but its joint pre-trend lead test marginally rejects ($p = 0.04$), in
+contrast to the aggregate CS(2021) diagnostic ($p = 0.71$). We disclose this
+tension rather than resolve it by choice of test: because the imbalance being
+conditioned away is a growth \emph{slope} rather than a level, the more flexible
+the pre-trend specification, the more of that residual slope it can detect. Our
+response to the residual concern is not a single cleaner test but the
+combination of the doubly-robust estimator, consistent if either the outcome or
+the propensity nuisance model is correct \citep{sant_anna_zhao2020}, and the
+HonestDiD sensitivity analysis \citep{rambachan_roth2023}, under which the
+negative sign survives violations of parallel trends up to $\bar{M} \approx 1$;
+the direction of the growth imbalance, moreover, biases the estimate toward
+zero, so the effect is if anything understated
 (Appendix~\ref{app:robust_detail}, Table~\ref{tab:badcontrol}).
 
 \subsection{Taking Stock}
@@ -2553,10 +2556,10 @@ controls.
   Control set & CS(2021) ATT & (SE) & Pre\_avg ($p$) & CS(2021) ATT \\
   \midrule
   Headline lagged controls        & $-0.0117^{**}$ & (0.0055) & $-0.002$ (0.71) & $-0.0035$ \\
-  Drop paved-road access          & $-0.0284^{***}$ & (0.0090) & $-0.002$ (0.78) & $-0.0115$ \\
-  Demographic/geographic only     & $-0.0328^{***}$ & (0.0067) & $-0.002$ (0.78) & $-0.0164^{***}$ \\
-  Baseline (2005) levels, fixed   & $-0.0250^{***}$ & (0.0054) & $+0.014$ (0.00) & $-0.0126^{***}$ \\
-  Baseline (2005) levels $\times$ wave$^{\dagger}$ & $-0.0192^{***}$ & (0.0028) & joint lead $p=0.14$ & $-0.0085^{***}$ \\
+  Drop paved-road access          & $-0.0118^{**}$ & (0.0055) & $-0.000$ (0.99) & $-0.0032$ \\
+  Demographic/geographic only     & $-0.0232^{***}$ & (0.0060) & $+0.003$ (0.30) & $-0.0101^{**}$ \\
+  Baseline (2005) levels, fixed   & $-0.0103^{***}$ & (0.0039) & $+0.010$ (0.01) & $-0.0036$ \\
+  Baseline (2005) levels $\times$ wave$^{\dagger}$ & $-0.0114^{***}$ & (0.0027) & joint lead $p=0.04$ & $-0.0096^{**}$ \\
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
     Each row re-estimates
