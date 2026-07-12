@@ -22,9 +22,11 @@ identifies the within-village change in conflict when a neighbour becomes
 treated. Positive ring coefficients => conflict displaces outward (Amarasinghe
 pattern); zero/negative => the local suppression is not offset by displacement.
 
-Input:  3. temp/sutva_input_nb2005.csv  (village_code, wave_num, g_wave, lat, lon)
+Input:  3. temp/displacement_input_nb2005.csv
+        (id_parent_2003, wave_num, g_wave, lat, lon) -- STABLE key, includes the
+        always-treated g_wave==2 cohort so distances see the 2005 cohort too.
 Output: 3. temp/displacement_rings_nb2005.csv
-        (village_code, wave_num, ring0_25, ring25_50, ring50_100, near_treat_km)
+        (id_parent_2003, wave_num, ring0_25, ring25_50, ring50_100, near_treat_km)
 
 Notes:
   - Equirectangular projection about the mean latitude; accurate to well under
@@ -50,14 +52,14 @@ R_KM = 6371.0088
 RINGS = [(0.0, 25.0, "ring0_25"), (25.0, 50.0, "ring25_50"), (50.0, 100.0, "ring50_100")]
 WAVES = [2, 3, 4, 5, 6, 7, 8]
 
-inp = PROJECT_ROOT / "3. temp" / "sutva_input_nb2005.csv"
+inp = PROJECT_ROOT / "3. temp" / "displacement_input_nb2005.csv"
 out = PROJECT_ROOT / "3. temp" / "displacement_rings_nb2005.csv"
 
-df = pd.read_csv(inp)
-assert {"village_code", "g_wave", "lat", "lon"}.issubset(df.columns), "missing cols"
+df = pd.read_csv(inp, dtype={"id_parent_2003": str})
+assert {"id_parent_2003", "g_wave", "lat", "lon"}.issubset(df.columns), "missing cols"
 log.info(f"[load] rows={len(df):,}")
 
-vil = (df.groupby("village_code")
+vil = (df.groupby("id_parent_2003")
          .agg(g_wave=("g_wave", "first"), lat=("lat", "first"), lon=("lon", "first"))
          .reset_index())
 vil["g_wave"] = vil["g_wave"].fillna(0)
@@ -78,8 +80,8 @@ xy = np.column_stack([x, y])
 is_never = (vil["g_wave"].to_numpy() == 0)
 g = vil["g_wave"].to_numpy()
 never_xy = xy[is_never]
-never_codes = vil["village_code"].to_numpy()[is_never]
-log.info(f"[proj] never-treated points={len(never_xy):,}")
+never_codes = vil["id_parent_2003"].to_numpy()[is_never]
+log.info(f"[proj] never-treated points={len(never_xy):,}  treated(g>=2)={int((g>=2).sum()):,}")
 
 rows = []
 for w in WAVES:
@@ -90,11 +92,11 @@ for w in WAVES:
     else:
         tree = cKDTree(xy[treated_mask])
         near, _ = tree.query(never_xy, k=1)  # km to nearest already-treated
-    r0_25 = ((near > 0) & (near <= 25)).astype(np.int8)
+    r0_25 = (near <= 25).astype(np.int8)
     r25_50 = ((near > 25) & (near <= 50)).astype(np.int8)
     r50_100 = ((near > 50) & (near <= 100)).astype(np.int8)
     sub = pd.DataFrame({
-        "village_code": never_codes,
+        "id_parent_2003": never_codes,
         "wave_num": w,
         "ring0_25": r0_25,
         "ring25_50": r25_50,

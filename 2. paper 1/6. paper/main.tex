@@ -1121,28 +1121,36 @@ so that total conflict rises through spatial displacement
 \citep{amarasinghe_et_al2025}. Because this mechanism would reverse the welfare
 reading of our result, we test for it directly rather than assume it away.
 
-We restrict attention to villages that are \emph{never} directly exposed to
-strong shaking and ask whether their conflict rises after a nearby village is
-first treated. For each never-treated village and wave we compute the distance
-to the nearest \emph{already}-treated village and assign it to a mutually
-exclusive proximity ring, within 0--25, 25--50, or 50--100 km; villages more
-than 100 km from any treated village are the omitted pure control. The ring
-indicators are time-varying, switching on only once a neighbour is first
+We restrict attention to the 35,103 villages that are \emph{never} directly
+exposed to strong shaking and ask whether their conflict rises after a nearby
+village is treated. For each never-treated village and wave we compute the
+distance to the nearest treated village (any window-aligned first exposure at or
+before the current wave, including the always-treated 2005 cohort) and assign it
+to a mutually exclusive proximity ring, within 0--25, 25--50, or 50--100 km;
+villages more than 100 km from any treated village are the omitted pure control.
+The ring indicators are time-varying, switching on only once a neighbour is
 treated, so that with village and wave fixed effects the coefficients recover
 the within-village change in conflict when a nearby village enters the
 post-earthquake state. Table~\ref{tab:displacement_nb2005} reports the results.
 
-The point estimates are small and positive in the naive specification (about
-$+0.003$ within 25 km, roughly a quarter of the magnitude of the within-village
-decline), but none is statistically significant at conventional levels under
-either village-level or kabupaten-level clustering, and all three fall to near
-zero, two turning negative, once province$\times$wave fixed effects absorb
-regional shocks. We therefore find no evidence that the local decline in
-communal conflict is offset by displacement onto neighbouring villages. This
-distinguishes our setting from the displacement pattern of
-\citet{amarasinghe_et_al2025}: within Indonesia's seismic zone, strong shaking
-appears to suppress communal conflict where it strikes without measurably
-relocating it nearby. We read this as bounding, not eliminating, the
+The displacement hypothesis predicts \emph{positive} ring coefficients: conflict
+rising in the untreated ring as it is pushed out of the treated core. We find the
+opposite. Conflict in never-treated villages near treated areas \emph{falls},
+by $-0.008$ within 25 km ($p<0.01$ village-clustered, $p<0.05$
+kabupaten-clustered) and by a similar amount in the 50--100 km band, with no ring
+carrying the positive sign the displacement account requires. Two readings are
+consistent with this, and neither is displacement. First, and most naturally,
+these ring villages typically felt the same earthquakes at sub-VI intensities,
+and our low-intensity placebo already shows that felt-but-non-damaging shaking
+lowers communal conflict (Section~\ref{subsec:placebo_ri}); the negative ring
+coefficients are the spatial footprint of that same channel. Second, part of the
+effect reflects regional co-movement: once province$\times$wave fixed effects
+absorb the earthquake-year shock common to a province, the ring coefficients
+attenuate toward zero and lose significance, though they never turn positive.
+Either way, we find no evidence that the local decline in communal conflict is
+offset by displacement onto neighbours; if anything the decline extends outward.
+This distinguishes our setting from the displacement pattern of
+\citet{amarasinghe_et_al2025}. We read it as bounding, not eliminating, the
 displacement concern, since PODES cannot track individuals who relocate across
 village boundaries.
 

@@ -21,7 +21,8 @@ log using "2. log/09_displacement_rings_nb2005.log", replace text
 di as text "==== Spatial displacement rings — $S_DATE $S_TIME ===="
 
 * ---- ring exposure (never-treated village x wave) ----
-import delimited "3. temp/displacement_rings_nb2005.csv", clear
+import delimited "3. temp/displacement_rings_nb2005.csv", clear stringcols(1)
+replace id_parent_2003 = string(real(id_parent_2003), "%010.0f") if !mi(real(id_parent_2003))
 tempfile rings
 save `rings'
 
@@ -37,12 +38,23 @@ replace wave_num = 6 if year_podes == 2018
 replace wave_num = 7 if year_podes == 2021
 replace wave_num = 8 if year_podes == 2024
 
-* attach cohort; keep only never-treated (ring sample is never-treated by build)
+* attach cohort and KEEP ONLY never-treated (guard; do not rely on the CSV)
 merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
     keepusing(g_wave) keep(master match) nogenerate
 replace g_wave = 0 if missing(g_wave)
+keep if g_wave == 0                       // never-treated villages only
+di as text "  never-treated village-waves before ring merge: N=" _N
 
-merge 1:1 village_code wave_num using `rings', keep(match) nogenerate
+* merge rings on the STABLE key id_parent_2003 x wave_num
+merge 1:1 id_parent_2003 wave_num using `rings'
+count if _merge == 1
+di as text "  master-only (never-treated, no ring row): " r(N)
+count if _merge == 2
+di as text "  using-only (ring row, no outcome): " r(N)
+count if _merge == 3
+di as text "  matched: " r(N)
+keep if _merge == 3
+drop _merge
 di as text "  merged never-treated ring sample: N=" _N
 
 * kabupaten id for clustering (first 4 digits of the 10-digit parent code)
