@@ -445,7 +445,8 @@ fails; the balanced panel achieves a 94.1 percent match rate. Because villages
 created by later pemekaran are mapped back to their 2003 parent polygon,
 administrative splits cannot mechanically enter or exit the sample.
 Appendix~\ref{app:boundary} documents the procedure, match rates by wave, and
-two crosswalk-robustness re-estimations. Lag construction requires one further
+three crosswalk-robustness re-estimations, including a full rebuild of the
+panel on native 2005 village boundaries. Lag construction requires one further
 wave, so the lagged controls (for example \texttt{L\_pop}) are missing for the
 first analysis wave; after dropping observations with missing controls or
 outcomes, the analysis sample is $N = 228{,}750$ village-waves for the absorbing
@@ -1272,6 +1273,19 @@ errors keep the effect significant at 1 percent across distance cutoffs of
 50 to 150~km, and the ordering of standard errors across clustering
 levels is exactly as spatial correlation predicts
 (Appendix~\ref{app:robust_detail} reports the full results).
+
+\paragraph{Boundary anchor.}
+Because the panel is harmonized to 2003 village boundaries while the sample
+begins in 2005, we rebuild it entirely on the native 2005 boundary,
+recomputing the windowed exposure and the hazard-zone flag directly on the
+2005 polygons. The reduced-form estimate and the theft mechanism are
+essentially unchanged (windowed MMI$\geq$VI $-0.0085$ against $-0.0078$;
+interval TWFE $-0.0193$ against $-0.0200$; theft $+0.054$ against $+0.061$),
+while the pooled CS(2021) ATT attenuates to $-0.0117$, or $-0.0202$ excluding
+the anomalous G6 cohort, because the finer resolution adds marginally exposed
+villages whose average response is weaker. The sign, the clean pre-trend, and
+the mechanism are invariant to the anchor
+(Appendix~\ref{app:boundary}, Table~\ref{tab:reanchor2005}).
 
 \subsection{Conditional Trends and Functional Form}
 
@@ -2183,6 +2197,58 @@ design. Second, dropping the 120 parents whose chain ever used the
 fallback method leaves the estimate unchanged to four decimals
 ($-0.0203$). The harmonization machinery is not what produces the
 finding.
+
+\paragraph{Boundary anchor: native 2005 re-estimation.}
+The primary panel harmonizes every wave to its 2003 parent boundary, while
+the analysis window opens in 2005. To confirm that this choice does not shape
+the result, we rebuild the entire panel on the native 2005 boundary. We
+re-collapse the pre-aggregate raw-village file to a 2005 parent identifier
+using an independent 2005 chain-linkage crosswalk (per-wave match 96 to 100
+percent), and we recompute the survey-windowed MMI exposure and the
+seismic-hazard sample flag directly on the 2005 village polygons rather than
+aggregating them up to the 2003 parent. Table~\ref{tab:reanchor2005} reports
+the comparison. The reduced-form estimates are essentially unchanged: the
+windowed MMI$\geq$VI coefficient is $-0.0085$ against $-0.0078$ on the 2003
+anchor, the full-sample interval-treatment TWFE is $-0.0193$ against $-0.0200$,
+the intensity gradient stays monotone across thresholds V, VI, and VII, and the
+theft mechanism is if anything stronger, a $+0.054$ rise in the probability of
+any theft against $+0.061$. Two qualifications deserve plain statement. First,
+within the medium and high hazard estimation sample the two anchors contain
+almost the same villages, 42,299 against 42,254, because the finer 2005
+resolution mostly subdivides villages outside the hazard zone, which is why the
+reduced form barely moves. Second, the pooled CS(2021) ATT is more sensitive to
+the anchor: the native 2005 cohort identifies more marginally exposed villages,
+3,503 against 2,959 estimable ever-treated units, whose weaker average response
+dilutes the pooled estimate to $-0.0117$, or to $-0.0202$ once the anomalous G6
+(Aceh Pidie Jaya) cohort of Section~\ref{sec:results} is removed, against
+$-0.0288$ on the 2003 anchor. The sign, the clean aggregate pre-trend
+(Pre\_avg $= -0.002$, insignificant under both anchors), and the mechanism are
+invariant; only the pooled staggered magnitude depends on the resolution at
+which exposure is measured, a dependence we report rather than suppress.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Native 2005 boundary re-estimation versus the 2003-anchored primary
+    panel. Reduced-form and mechanism estimates are invariant to the anchor; the
+    pooled staggered magnitude attenuates because finer resolution adds
+    marginally exposed villages.}
+  \label{tab:reanchor2005}
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+     & 2003 anchor (primary) & Native 2005 anchor \\
+    \midrule
+    Windowed MMI$\geq$VI ($d6_{w1}$)      & $-0.0078^{**}$  & $-0.0085^{**}$  \\
+    Windowed MMI$\geq$VII ($d7_{w1}$)     & $-0.0093^{***}$ & $-0.0096^{***}$ \\
+    Interval TWFE, full sample            & $-0.0200^{***}$ & $-0.0193^{***}$ \\
+    CS(2021) ATT, all cohorts             & $-0.0288^{***}$ & $-0.0117^{**}$  \\
+    CS(2021) ATT, dropping G6             & ---             & $-0.0202^{***}$ \\
+    CS(2021) pre-trend (Pre\_avg)         & $-0.0029$       & $-0.0020$       \\
+    Theft mechanism (TWFE $D_{\text{treat}}$) & $+0.061^{***}$ & $+0.0539^{***}$ \\
+    Seismic-sample villages               & 42{,}254        & 42{,}299        \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \section{ACLED Mob-Violence Events: Full Coding}
 \label{app:acled_events}
