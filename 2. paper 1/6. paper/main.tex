@@ -1691,81 +1691,27 @@ state capacity and remoteness. The coefficient is small and statistically
 insignificant ($+0.0007$, SE $= 0.004$), offering no clear evidence on the
 state-capacity channel at this level of aggregation.
 
-The fourth prediction of Section~\ref{sec:theory} concerns group structure
-itself. Because communal violence is fought \emph{between} groups, the $C$ and
-$M$ inputs it requires are more available where the local population is more
-polarized, so the shock's disruption of those inputs should reduce communal
-conflict more where polarization is higher.
-Table~\ref{tab:polar_het} interacts the absorbing treatment with
-pre-treatment kabupaten polarization along two dimensions. Ethnic polarization
-follows the construction of \citet{bazzi_et_al2019} and
-\citet{bazzi_gudgeon2021} from self-identified ethnicity in the 2000 Population
-Census and linguistic distances from Ethnologue (Esteban--Ray,
-\citealt{esteban_et_al2012}). Religious polarization is built analogously from
-2000 census religious shares, setting the distance between any two different
-religions to one \citep{montalvo_reynalquerol2005}. Because both moderators vary
-at the kabupaten level, we cluster standard errors there. Both interactions are
-negative, as predicted. The religious dimension, along which Indonesia's major
-communal episodes have historically run (Maluku, Poso), is the robust one: a
-one-standard-deviation increase in religious polarization deepens the effect by
-2.0 percentage points, significant at 5 percent ($t = -2.5$). The ethnic
-interaction points the same way but is not statistically significant under
-kabupaten clustering ($-0.009$, $t = -0.9$); it reaches significance only under
-the less conservative village clustering. A median split (Panel~B) shows the
-same gradient in the CS(2021) estimates: the conflict decline is $-4.3$ points
-in the more ethnically polarized half against $-3.3$ in the less, and $-3.8$
-versus $-2.7$ for religious polarization. Because these moderators are fixed
-pre-treatment characteristics, the gradient also speaks to the measurement
-concern of Section~\ref{sec:identification}: a uniform post-disaster reporting
-shock has no reason to vary with pre-existing group polarization, whereas a
-genuine inter-group mechanism does.
-
-\begin{table}[H]
-  \centering
-  \caption{Mechanism Heterogeneity by Group Polarization\\\textit{Outcome: any
-    communal conflict; nb2005, window-aligned absorbing first exposure}}
-  \label{tab:polar_het}
-  \small
-  \begin{tabular}{lcc}
-  \toprule
-   & Ethnic polarization & Religious polarization \\
-   & (Esteban--Ray, 2000) & (Esteban--Ray, 2000) \\
-  \midrule
-  \multicolumn{3}{l}{\textit{Panel A: TWFE interaction (village and year FE, full controls)}} \\[2pt]
-  $D_{\text{treat}}$                          & $-0.0411^{***}$ & $-0.0394^{***}$ \\
-                                              & (0.0087)        & (0.0072)        \\
-  $D_{\text{treat}}\times$ polarization (std.) & $-0.0088$      & $-0.0195^{**}$  \\
-                                              & (0.0097)        & (0.0079)        \\
-  Observations                                & 249,438         & 255,031         \\
-  \addlinespace
-  \multicolumn{3}{l}{\textit{Panel B: CS(2021) ATT, split at the median}} \\[2pt]
-  More polarized (above median)               & $-0.0430^{***}$ & $-0.0376^{***}$ \\
-  Less polarized (below median)               & $-0.0328^{***}$ & $-0.0274^{***}$ \\
-  \bottomrule
-  \multicolumn{3}{p{0.9\textwidth}}{\footnotesize
-    Ethnic polarization is the
-    Esteban--Ray index for Indonesian kabupaten from \citet{bazzi_et_al2019} and
-    \citet{bazzi_gudgeon2021} (2000 Population Census, Ethnologue linguistic
-    distances; strictly pre-treatment); religious polarization is the analogous
-    Esteban--Ray index with equal inter-religious distances, computed from
-    population-weighted religious shares in the 2000 census (IPUMS). Both are
-    merged to villages on the kabupaten code and standardized within the
-    analysis sample. Panel A: village and year fixed effects, lagged controls,
-    \textbf{kabupaten-clustered} SEs (the level at which the moderators vary);
-    under village clustering the ethnic interaction is significant at 10 percent
-    (2000) and 5 percent (2010). Panel B: primary CS(2021) specification on the
-    subsamples above and below the median. $^{*}p<0.1$, $^{**}p<0.05$,
-    $^{***}p<0.01$.}
-  \end{tabular}
-\end{table}
-
-These patterns are suggestive rather than conclusive. The infrastructure
-moderators are imprecise and likely correlated with omitted village
-characteristics, and the polarization moderators, though the religious dimension
-is precisely estimated, are measured at the kabupaten level and moderate a
-village-level outcome. Together they narrow the hypothesis space toward the
-inter-group contact and mobilization channels rather than isolating a single
-one.
+The fourth prediction of Section~\ref{sec:theory} concerns group structure.
+Because communal violence is fought \emph{between} groups, the contact and
+mobilization inputs it requires are more available where the local population
+is more polarized, so the shock's disruption of those inputs should reduce
+communal conflict more where polarization is higher. Interacting the absorbing
+treatment with pre-treatment kabupaten \emph{religious} polarization
+(Esteban--Ray, from 2000 census religious shares;
+\citealt{montalvo_reynalquerol2005}, \citealt{esteban_et_al2012}) bears this
+out: a one-standard-deviation increase deepens the effect by 2.2 percentage
+points, significant at the 1 percent level ($-0.0219$, $t=-4.3$,
+kabupaten-clustered). This is the dimension along which Indonesia's major
+communal episodes have historically run (Maluku, Poso). Ethnic polarization
+\citep{bazzi_gudgeon2021} points the same way in the continuous interaction but
+is not robust and we do not lean on it. Because these moderators are fixed
+pre-treatment characteristics, the religious gradient also addresses the
+measurement concern of Section~\ref{sec:identification}: a uniform
+post-disaster reporting shock has no reason to vary with pre-existing group
+polarization, whereas a genuine inter-group mechanism does. These patterns are
+suggestive rather than conclusive, since the moderators are measured at the
+kabupaten level and moderate a village-level outcome, but they narrow the
+hypothesis space toward the inter-group contact and mobilization channels.
 
 %===============================================================================
 \subsection{External Event-Data Comparison}
