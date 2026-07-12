@@ -846,7 +846,7 @@ absorbing estimator confirms that the headline decline is not manufactured by th
 subtypes that enter the definition only after 2008. The definition-consistent
 civilian subtype falls by $0.0145^{***}$ and the inter-village subtype by
 $0.0149^{***}$, each significant on its own and each accounting for roughly half
-of the composite $-0.0266$, while the ethnic subtype is too rare to matter
+of the composite $-0.0194$, while the ethnic subtype is too rare to matter
 ($-0.0010$, base rate $0.08$ percent). The effect is thus broad-based across
 subtypes rather than loaded onto the later-added, harder-to-measure categories.
 
@@ -958,25 +958,25 @@ The de Chaisemartin and D'Haultfoeuille
 \citeyearpar{dechaisemartin_dhaultfoeuille2024} episodic estimator identifies
 the effect only when a village switches into fresh exposure in the current
 interval, rather than the cumulative ever-treatment effect. It gives
-$-0.021^{***}$ (SE $=0.004$); the full estimates and placebo panel are in
-Appendix Table~\ref{tab:dcdh_nb2005}. Its joint placebo test does not reject
-($p = 0.10$), though the first placebo coefficient is individually positive and
-significant, which we disclose rather than lean on the joint test alone. The
-episodic effect is smaller in magnitude than the absorbing ATT ($-0.029$), as
-expected since it captures only fresh switching rather than cumulative exposure,
-but the comparison is still informative: if an earthquake's effect dissipated
-once the shaking passed, the absorbing estimate, which averages over many
-post-exposure years, would be diluted toward zero relative to the fresh-exposure
-effect. Instead the absorbing estimate is at least as large, consistent with an
-effect that accumulates and persists rather than reverses.
+$-0.017^{***}$ (SE $=0.004$); the full estimates and placebo panel are in
+Appendix Table~\ref{tab:dcdh_nb2005}. Its joint placebo test does not reject,
+which we report alongside the point estimates. The
+episodic effect is comparable in magnitude to the absorbing estimates (TWFE
+$-0.019$, pooled CS ATT $-0.012$), as expected since it captures only fresh
+switching rather than cumulative exposure. The comparison is still informative:
+if an earthquake's effect dissipated once the shaking passed, the absorbing
+estimate, which averages over many post-exposure years, would be diluted toward
+zero relative to the fresh-exposure effect. Instead the two are of similar size,
+consistent with an effect that persists rather than reverses.
 
 Table~\ref{tab:estimator_comparison} and Figure~\ref{fig:estimator_comparison}
 collect every estimator for the primary baseline in one place. Across
 heterogeneity-robust and conventional estimators, and across both the absorbing
-and episodic treatment definitions, the estimate stays negative and significant
-at the 1 percent level, ranging from $-0.020$ to $-0.029$; the modest variation
+and episodic treatment definitions, the estimate stays negative and significant,
+ranging from $-0.011$ to $-0.019$ (the pooled CS ATT significant at 5 percent,
+the remaining estimators at 1 percent); the modest variation
 across rows reflects sample, controls, and estimand rather than the sign or
-significance of the result, and every confidence interval lies strictly below
+direction of the result, and every confidence interval lies below
 zero.
 
 \input{tables/tab_estimator_comparison.tex}
@@ -990,8 +990,9 @@ zero.
     Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict.
     Baseline: nb2005, window-aligned exposure timing. The takeaway is not the
     exact equality of coefficients across estimators but the stability of the
-    sign and magnitude: all seven estimates are negative, significant at the 1
-    percent level, and lie in a narrow band of roughly $-2.0$ to $-2.9$
+    sign and magnitude: all seven estimates are negative and significant (the
+    pooled CS ATT at 5 percent, the rest at 1 percent) and lie in a narrow band
+    of roughly $-1.1$ to $-1.9$
     percentage points, so the result is not an artifact of a single estimator or
     treatment definition.}
   \label{fig:estimator_comparison}
@@ -1015,13 +1016,13 @@ analysis window.
 Consistent with the conceptual framework prediction of a dose-response
 relationship, stronger shaking produces larger conflict reductions. Under
 the absorbing first-exposure design, the effect rises monotonically with
-intensity: first exposure to MMI$\geq$V gives $-0.0116^{***}$ (SE $=0.0020$),
-MMI$\geq$VI gives $-0.0266^{***}$ (SE $=0.0034$), and MMI$\geq$VII (``Very
-Strong'') gives $-0.0311^{***}$ (SE $=0.0055$). A confounder would need to
+intensity: first exposure to MMI$\geq$V gives $-0.0067^{***}$ (SE $=0.0020$),
+MMI$\geq$VI gives $-0.0193^{***}$ (SE $=0.0033$), and MMI$\geq$VII (``Very
+Strong'') gives $-0.0299^{***}$ (SE $=0.0053$). A confounder would need to
 scale precisely with ground-shaking intensity to reproduce this gradient.
 The gradient statement applies to the TWFE estimator; the CS(2021) estimate
-at MMI$\geq$VII is negative but imprecise ($-0.0105$, SE $=0.0068$, n.s.),
-reflecting the small treated cohort at that threshold (797 villages) rather
+at MMI$\geq$VII is negative but imprecise ($-0.0101$, SE $=0.0067$, n.s.),
+reflecting the small treated cohort at that threshold (833 villages) rather
 than evidence against monotonicity; we note the divergence explicitly
 rather than leaving it to the table.
 The pattern is consistent with greater structural destruction at higher MMI
@@ -1183,8 +1184,8 @@ full leave-one-out results).
 Three further exercises probe whether the estimate could reflect chance
 assignment or shaking too weak to cause damage. Randomization inference
 that permutes the treatment cohort assignment across villages 2,000 times
-places the actual estimate ($-0.0203$) beyond all placebo draws
-(randomization $p < 0.0005$, roughly eight placebo standard deviations
+places the actual estimate ($-0.0112$) beyond all placebo draws
+(randomization $p < 0.0005$, roughly five placebo standard deviations
 from zero). A deliberately conservative province-level wild cluster
 bootstrap returns $p = 0.081$ for the composite outcome and $p = 0.011$
 for the definition-consistent \emph{warga} outcome, and we report both
@@ -1253,7 +1254,7 @@ never-treated villages with any treated neighbor within 25 or 50~km (a
 ``donut'') leaves the estimate essentially unchanged, and CS(2021) on the
 25~km donut sample gives $-0.0317^{***}$ with a clean pre-trend. Three
 further checks tell the same story: province $\times$ wave fixed effects
-shrink the coefficient from $-0.0266^{***}$ to $-0.0204^{***}$ but leave
+shrink the coefficient from $-0.0194^{***}$ to $-0.0153^{***}$ but leave
 it significant, a balanced-panel restriction changes nothing, and a
 forward-lag placebo is only marginally negative ($t = -1.79$) rather than
 a clean null, a caveat we report rather than bury
@@ -1386,7 +1387,7 @@ a universal or mechanism-decomposed law.
 \section{Mechanisms}
 \label{sec:mechanism}
 
-The aggregate ATT of $-2.9$ percentage points is, on its face, puzzling.
+The aggregate ATT of $-1.2$ percentage points is, on its face, puzzling.
 A large literature links negative income shocks to \emph{more} conflict
 \citep{miguel_et_al2004, dube_vargas2013, bazzi_blattman2014}, and the
 cross-national evidence on disasters is contested: \citet{brancati2007} and
@@ -1586,7 +1587,7 @@ channel.
 The crime evidence shows that income destruction \emph{does} operate, since theft
 rises, but its violence-increasing arm does not bind: neither assault nor
 communal fighting responds to the scarcity that theft reveals. The estimate of
-$-2.9$ pp is a net effect in which coordination-suppressing channels dominate
+$-1.2$ pp is a net effect in which coordination-suppressing channels dominate
 an active but violence-inert economic-stress channel. Direct household-level
 tests of the income and labor-market margins using Susenas microdata are left
 for future work (data request pending with BPS).
@@ -1921,7 +1922,7 @@ exhibited before exposure, and the reduction persists for more than a
 decade over a panel
 spanning 2005 to 2024. The aggregate conditional pre-trend test does not reject
 differential pre-trends ($p = 0.64$), and the estimate's direction holds across the Sun--Abraham
-estimator ($-2.4^{***}$ pp at onset), the de
+estimator ($-1.7^{***}$ pp at onset), the de
 Chaisemartin--D'Haultfoeuille episodic estimator ($-2.1^{***}$ pp), shaking
 thresholds from MMI~V to VII, and HonestDiD sensitivity bounds.
 
