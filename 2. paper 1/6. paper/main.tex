@@ -764,8 +764,8 @@ parallel trends as an assumption to probe rather than assert:
 Section~\ref{subsec:covtrends} documents the covariate trajectories being
 conditioned on and shows that the direction of the residual growth imbalance is
 conservative for our finding, and we report HonestDiD sensitivity bounds
-\citep{rambachan_roth2023} confirming the sign is robust to violations of the
-assumption up to $\bar{M} \approx 1$.
+\citep{rambachan_roth2023} showing the composite sign is robust to violations of the
+assumption up to $\bar{M} \approx 0.5$.
 
 \paragraph{No anticipation.}
 Seismic events at the frequency of PODES surveys (every 3 years) are
@@ -798,10 +798,10 @@ to the first survey wave enumerated \emph{after} the initial MMI$\geq$VI event
 removes the signal: the aggregate pre-trend does not reject for the composite
 outcome ($p = 0.71$) or the definition-consistent \emph{warga} outcome
 ($p = 0.71$). Section~\ref{sec:robustness} discloses the residual individual
-leads in full, shows that the \emph{warga} and Sun--Abraham leads are
+leads in full, shows that the Sun--Abraham leads are
 individually cleaner and that part of the residual reflects the 2008 conflict-definition
 change, and reports HonestDiD sensitivity bounds \citep{rambachan_roth2023}
-confirming the sign is robust to remaining violations up to $\bar{M} \approx 1$.
+showing the composite sign is robust to remaining violations up to $\bar{M} \approx 0.5$.
 
 \subsection{Pre-Treatment Balance}
 
@@ -1232,13 +1232,17 @@ than a coordination or legitimacy one.
 
 HonestDiD sensitivity analysis \citep{rambachan_roth2023} asks how large a
 violation of parallel trends the result can absorb before its sign is no
-longer identified. For the nb2005 CS(2021) estimate, the identified set
-stays negative and bounded away from zero up to a violation parameter of
-$\bar{M} \approx 1$ under both the relative-magnitudes ($\Delta^{RM}$) and
-smooth-departures ($\Delta^{SD}$) restrictions, so the sign of the ATT is
-robust to moderate violations of parallel trends. The full sensitivity
-plots for both the CS(2021) and dCdH estimates appear in
-Appendix~\ref{app:honestdid}.
+longer identified. Applied to the Sun--Abraham event study, which has the
+cleanest lead structure of our estimators, the identified set for the composite
+immediate effect stays negative and excludes zero up to a relative-magnitudes
+violation of $\bar{M} \approx 0.5$: the sign survives post-treatment violations
+as large as half the largest observed pre-treatment deviation. The
+definition-consistent \emph{warga} target is more fragile (breakdown near
+$\bar{M} \approx 0.3$). These are honest, moderate bounds, and we present them
+as one of three legs of the identification defense, alongside the
+not-yet-treated-only estimate and the doubly-robust either/or property, rather
+than as a stand-alone guarantee. The full identified sets appear in
+Appendix~\ref{app:honestdid}, Table~\ref{tab:honestdid_nb2005}.
 
 \subsection{Robustness to Design and Spatial Structure}
 
@@ -1387,7 +1391,7 @@ response to the residual concern is not a single cleaner test but the
 combination of the doubly-robust estimator, consistent if either the outcome or
 the propensity nuisance model is correct \citep{sant_anna_zhao2020}, and the
 HonestDiD sensitivity analysis \citep{rambachan_roth2023}, under which the
-negative sign survives violations of parallel trends up to $\bar{M} \approx 1$;
+composite negative sign survives relative-magnitude violations of parallel trends up to $\bar{M} \approx 0.5$;
 the direction of the growth imbalance, moreover, biases the estimate toward
 zero, so the effect is if anything understated
 (Appendix~\ref{app:robust_detail}, Table~\ref{tab:badcontrol}).
@@ -1395,10 +1399,10 @@ zero, so the effect is if anything understated
 \subsection{Taking Stock}
 
 The negative effect of first strong exposure on reported communal conflict
-survives every test in this section: pre-trends, leave-one-cohort and
-leave-one-event exclusions, randomization inference, wild cluster bootstrap,
-HonestDiD sensitivity up to $\bar{M} \approx 1$, alternative MMI thresholds,
-three clustering levels and Conley spatial-HAC corrections, the
+holds across the great majority of tests in this section: pre-trends, leave-one-cohort and
+leave-one-event exclusions, randomization inference,
+HonestDiD sensitivity up to $\bar{M} \approx 0.5$, alternative MMI thresholds,
+village and kabupaten clustering and Conley spatial-HAC corrections, the
 definition-consistent outcome, spatial-spillover corrections, Oster stability,
 province-by-wave fixed effects, and conditional-logit and Poisson forms. Several
 results are genuinely sensitive, and we mark them plainly: the pooled CS(2021)
@@ -1460,9 +1464,10 @@ interpersonal violence.
   \input{tables/tab_mechanism_crime_nb2005.tex}
 \end{table}
 
-The pattern is a gradient. Theft \emph{rises} by 5.9 percentage points
-($p<0.001$), about 14 percent of its 41 percent base rate, with a
-clean pre-trend. Robbery and assault are flat.
+The pattern is a gradient. Theft \emph{rises} by 7.0 percentage points
+($p<0.001$), about 17 percent of its 41 percent base rate, with a
+clean pre-trend. Robbery ($+0.0004$) and assault ($-0.0027$) are flat and
+insignificant.
 Communal conflict \emph{falls}. Three inferences follow. First, the decline in
 communal conflict is not part of a general improvement in local order:
 property crime moves sharply in the opposite direction. Second, post-disaster
@@ -1490,8 +1495,11 @@ the motive for conflict but this social technology of mass fighting: the
 inputs that collective violence requires and individual theft does not.
 
 Crime outcomes are available in five PODES waves and are estimated without
-lagged controls, so their clean pre-trends are unconditional; the theft result
-is robust to adding the standard controls ($+0.062$, $p<0.001$). Because the
+lagged controls, so their clean pre-trends are unconditional. Adding the standard
+lagged controls leaves the theft point estimate similar ($+0.059$, $p<0.001$),
+but conditioning requires a lagged base wave and so shortens the pre-period,
+which then no longer passes the pre-trend test; we therefore prefer the
+no-controls specification, whose pre-trend is clean. Because the
 crime module was dropped in 2011 and 2014, the immediate ($t_0$) theft effect is
 identified by the more recent cohorts (70 percent of ever-treated villages),
 while the Padang 2009 cohort enters only at longer horizons. The theft ATT is
@@ -2831,42 +2839,54 @@ supports.
 \section{HonestDiD Sensitivity Bounds}
 \label{app:honestdid}
 
-Figure~\ref{fig:honestdid_cs_nb2005} presents the
-\citet{rambachan_roth2023} HonestDiD sensitivity bounds for the nb2005
-CS(2021) estimate, under both the relative magnitudes ($\Delta^{RM}$) and
-smooth departures ($\Delta^{SD}$) restrictions. The identified set remains
-negative and bounded away from zero for values of the violation parameter
-$\bar{M} \leq 1.0$, indicating that the sign of the CS(2021) ATT is robust
-to moderate violations of parallel trends. Figure~\ref{fig:honestdid_dcdh_nb2005}
-repeats the exercise for the dCdH non-absorbing estimator.
+Table~\ref{tab:honestdid_nb2005} reports the \citet{rambachan_roth2023}
+HonestDiD sensitivity analysis applied to the Sun--Abraham
+interaction-weighted event study, which has the cleanest lead structure of
+our estimators (only the $t_{-2}$ lead is even marginal, $p = 0.08$). The
+target is the immediate post-treatment effect $t_0$ ($-0.0174^{***}$ for the
+composite outcome, $-0.0072^{**}$ for \emph{warga}). The relative-magnitudes
+restriction $\Delta^{RM}(\bar{M})$ allows post-treatment violations of
+parallel trends up to $\bar{M}$ times the largest pre-treatment violation; the
+breakdown value is the largest $\bar{M}$ at which the robust 95 percent
+identified set still excludes zero.
 
-\begin{figure}[H]
-  \centering
-  \subfloat[Relative Magnitudes ($\Delta^{RM}$)]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_cs_nb2005.pdf}}
-  \hfill
-  \subfloat[Smooth Departures ($\Delta^{SD}$)]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_cs_nb2005.pdf}}
-  \caption{HonestDiD Sensitivity Bounds: nb2005 CS(2021) Estimate\\
-    \footnotesize\textit{Note:} $x$-axis: violation parameter ($\bar{M}$ or $M$).
-    Shaded region: 95\% sensitivity interval.
-    Dashed lines: conventional 95\% CI under exact parallel trends.
-    Source: \citet{rambachan_roth2023}.}
-  \label{fig:honestdid_cs_nb2005}
-\end{figure}
+For the composite outcome the identified set excludes zero up to
+$\bar{M} \approx 0.5$: the sign of the effect survives post-treatment
+violations as large as half the largest observed pre-treatment deviation, and
+loses significance only once the allowed violation approaches the full size of
+that deviation. The definition-consistent \emph{warga} target is more fragile,
+with a breakdown near $\bar{M} \approx 0.3$, consistent with its weaker
+precision. These are honest, moderate bounds rather than the near-unbounded
+robustness a perfectly clean pre-period would deliver; we report them as the
+quantitative statement of how much residual violation the result can absorb,
+alongside the not-yet-treated-only estimate and the doubly-robust property as
+the other two legs of the identification defense.
 
-\begin{figure}[H]
+\begin{table}[H]
   \centering
-  \subfloat[RM, nb2005]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_rm_dcdh_nb2005.pdf}}
-  \hfill
-  \subfloat[SD, nb2005]{%
-    \includegraphics[width=0.48\textwidth]{fig_honestdid_sd_dcdh_nb2005.pdf}}
-  \caption{HonestDiD: dCdH Non-Absorbing Treatment, nb2005\\
-    \footnotesize\textit{Note:} RM = Relative Magnitudes; SD = Smooth Departures.
-    Source: \citet{rambachan_roth2023}.}
-  \label{fig:honestdid_dcdh_nb2005}
-\end{figure}
+  \caption{HonestDiD Relative-Magnitudes Identified Sets (Sun--Abraham $t_0$)}
+  \label{tab:honestdid_nb2005}
+  \small
+  \begin{tabular}{lcccc}
+  \toprule
+   & \multicolumn{2}{c}{Composite ($t_0 = -0.0174$)} & \multicolumn{2}{c}{\emph{Warga} ($t_0 = -0.0072$)} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+  $\bar{M}$ & lower & upper & lower & upper \\
+  \midrule
+  0.0 (original) & $-0.025$ & $-0.009$ & $-0.014$ & $-0.001$ \\
+  0.5            & $-0.035$ & $-0.001$ & $-0.020$ & $+0.005$ \\
+  1.0            & $-0.047$ & $+0.011$ & $-0.028$ & $+0.014$ \\
+  1.5            & $-0.059$ & $+0.024$ & $-0.037$ & $+0.022$ \\
+  \bottomrule
+  \multicolumn{5}{p{0.86\textwidth}}{\footnotesize\textit{Notes:} 95 percent
+   robust identified sets under $\Delta^{RM}(\bar{M})$ (C-LF method,
+   $\alpha = 0.05$), computed on the window-aligned Sun--Abraham event study
+   (2 pre-periods, 4 post-periods) for the immediate effect $t_0$. The
+   composite identified set excludes zero through $\bar{M} \approx 0.5$; the
+   \emph{warga} set through $\bar{M} \approx 0.3$. Source:
+   \citet{rambachan_roth2023}.} \\
+  \end{tabular}
+\end{table}
 
 %===============================================================================
 \clearpage
