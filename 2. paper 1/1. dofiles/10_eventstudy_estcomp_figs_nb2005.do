@@ -56,7 +56,7 @@ csdid_plot, ///
     title("CS(2021) Event Study: Composite Communal Conflict") ///
     subtitle("nb2005 primary baseline; window-aligned first exposure") ///
     note("csdid dripw, not-yet-treated controls, wave-ordinal time. 95% CI." ///
-         "Pre-treatment periods left of dashed line; aggregate pre-trend p = 0.64.") ///
+         "Pre-treatment periods left of dashed line; aggregate pre-trend p = 0.71.") ///
     yline(0, lcolor(gs8) lpattern(solid)) ///
     xline(-0.5, lcolor(red) lpattern(dash)) ///
     graphregion(color(white)) bgcolor(white)
