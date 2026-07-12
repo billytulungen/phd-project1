@@ -2560,17 +2560,18 @@ linear probability model could in principle misbehave near the boundary.
 We re-estimate the absorbing design with a conditional (fixed-effects)
 logit, which conditions out the village effects without the incidental
 parameters problem and uses only villages whose outcome varies over time.
-The effect is, if anything, stronger in the odds metric: first exposure
-roughly halves the odds of reported communal conflict (odds ratio $0.50$,
-$\hat{\beta} = -0.70$, cluster-robust $z = -6.7$, $N = 39{,}529$
-observations in 5,647 switching villages; with the standard lagged
-controls the odds ratio is $0.43$). The definition-consistent \emph{warga}
-outcome gives an odds ratio of $0.56$ without controls and $0.47$ with
-controls ($z = -4.5$ and $-4.7$). A fixed-effects Poisson model, an
-alternative rare-outcome specification, yields an incidence-rate ratio of
-$0.53$ ($z = -6.4$). The LPM point estimates are therefore not an
-artifact of the linear functional form; the nonlinear models agree on
-both sign and relative magnitude.
+The effect holds in the odds metric: first exposure reduces the odds of
+reported communal conflict by about a quarter without controls (odds ratio
+$0.75$, $\hat{\beta} = -0.29$, cluster-robust $z = -3.14$, $N = 38{,}871$
+observations in 5,553 switching villages) and by about a third with the standard
+lagged controls (odds ratio $0.62$, $z = -4.5$). The definition-consistent
+\emph{warga} outcome is a null without controls (odds ratio $0.93$, $z = -0.6$)
+and negative with controls ($0.74$, $z = -2.2$), so the \emph{warga} margin
+again carries its signal only conditionally, which we disclose. A fixed-effects
+Poisson model, an alternative rare-outcome specification, yields an
+incidence-rate ratio of $0.79$ ($z = -2.9$). The LPM point estimates are
+therefore not an artifact of the linear functional form; the nonlinear models
+agree on sign.
 
 \subsection{Robustness to the Control Set: Bad-Control and Baseline-Covariate Checks}
 
@@ -2730,14 +2731,14 @@ caution against causal interpretation.
   \toprule
   Covariate (as outcome) & Pre\_avg & $p$ & Post\_avg & $p$ \\
   \midrule
-  ln population & $+0.041$ & 0.000 & $+0.028$ & 0.232 \\
-  ln households & $+0.037$ & 0.000 & $+0.035$ & 0.128 \\
-  Any household electricity & $-0.004$ & 0.051 & $-0.005$ & 0.211 \\
-  Paved road access & $+0.017$ & 0.006 & $-0.061$ & 0.000 \\
-  Internet available & $-0.002$ & 0.595 & $+0.004$ & 0.616 \\
-  Police post & $-0.006$ & 0.085 & $-0.013$ & 0.038 \\
-  Health centers (count) & $-0.067$ & 0.000 & $+0.017$ & 0.140 \\
-  Primary schools (count) & $-0.002$ & 0.946 & $-0.051$ & 0.224 \\
+  ln population & $+0.047$ & 0.000 & $+0.160$ & 0.000 \\
+  ln households & $+0.047$ & 0.000 & $+0.171$ & 0.000 \\
+  Any household electricity & $+0.006$ & 0.094 & $+0.021$ & 0.000 \\
+  Paved road share & $+0.019$ & 0.001 & $-0.047$ & 0.000 \\
+  Internet available & $-0.008$ & 0.026 & $-0.011$ & 0.137 \\
+  Police post & $-0.003$ & 0.367 & $-0.012$ & 0.030 \\
+  Health centers (count) & $-0.058$ & 0.000 & $+0.001$ & 0.905 \\
+  Primary schools (count) & $+0.005$ & 0.827 & $+0.076$ & 0.032 \\
   \bottomrule
   \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
     Each row is a
@@ -2746,10 +2747,11 @@ caution against causal interpretation.
     pre- and post-treatment event-study means with analytical SEs.
     Interpretation in Section~\ref{subsec:covtrends}: the primary
     conflict estimator conditions on the lagged covariates via
-    doubly-robust weighting; the population/household growth pre-trend
-    biases against the negative conflict finding; the post-treatment
-    fall in paved-road access is direct evidence of physical contact
-    disruption.}
+    doubly-robust weighting; the population and household growth pre-trend
+    biases against the negative conflict finding; road \emph{passability}
+    (Section~\ref{sec:mechanism}) is unchanged while the paved-road
+    \emph{share} falls after treatment, evidence of degraded surface quality
+    rather than a wholesale loss of physical access.}
   \end{tabular}
 \end{table}
 
