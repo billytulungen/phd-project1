@@ -144,13 +144,13 @@ theory, because the leading channels predict opposite signs.
 The main finding is that strong seismic exposure, defined as shaking of
 Modified Mercalli Intensity (MMI) VI or above, the level at which ordinary
 masonry buildings begin to crack, reduces the probability of reported
-communal conflict by 2.9 percentage points in villages within Indonesia's
+communal conflict by 1.2 percentage points in villages within Indonesia's
 medium/high seismic-hazard zones. The relevant benchmark is the treated
 villages' own baseline: ever-treated villages reported communal conflict
-at a 4.8 percent rate before exposure (roughly twice the 2.6 percent
+at a 4.8 percent rate before exposure (roughly twice the 2.5 percent
 pooled sample mean, since earthquakes strike the denser, more
 conflict-prone parts of the hazard zone), so the estimate is a reduction
-of roughly 60 percent relative to the treated counterfactual, and it
+of roughly a quarter relative to the treated counterfactual, and it
 persists for over a decade after the shock rather than fading with the
 emergency period.
 
@@ -438,15 +438,15 @@ Indonesia underwent extensive administrative subdivision (\textit{pemekaran
 daerah}) between 2002 and 2024, the number of villages growing from roughly
 68,000 to 84,000, which poses a fundamental panel-construction challenge. We
 address it with a chain-linkage crosswalk that maps every raw village
-identifier in each wave to a stable 2003 parent boundary
-(\texttt{id\_parent\_2003}), built from BPS Master File Desa records and
+identifier in each wave to a stable 2005 parent boundary
+(\texttt{id\_parent\_2005}), built from BPS Master File Desa records and
 supplemented by GPS spatial joins and manual verification where string matching
-fails; the balanced panel achieves a 94.1 percent match rate. Because villages
-created by later pemekaran are mapped back to their 2003 parent polygon,
+fails; the balanced panel achieves match rates of 96 to 100 percent by wave.
+Because villages
+created by later pemekaran are mapped back to their 2005 parent polygon,
 administrative splits cannot mechanically enter or exit the sample.
 Appendix~\ref{app:boundary} documents the procedure, match rates by wave, and
-three crosswalk-robustness re-estimations, including a full rebuild of the
-panel on native 2005 village boundaries. Lag construction requires one further
+two crosswalk-robustness re-estimations. Lag construction requires one further
 wave, so the lagged controls (for example \texttt{L\_pop}) are missing for the
 first analysis wave; after dropping observations with missing controls or
 outcomes, the analysis sample is $N = 228{,}750$ village-waves for the absorbing
@@ -861,35 +861,34 @@ subtypes rather than loaded onto the later-added, harder-to-measure categories.
 
 \paragraph{Economic magnitude.}
 A village experiencing its first strong earthquake sees its communal
-conflict probability fall by 2.9 percentage points (95\% CI:
-$[-4.6,\, -1.2]$). The appropriate benchmark is not the pooled sample
-mean of 2.6 percent but the treated villages' own counterfactual:
+conflict probability fall by 1.2 percentage points (95\% CI:
+$[-2.3,\, -0.1]$). The appropriate benchmark is not the pooled sample
+mean of 2.5 percent but the treated villages' own counterfactual:
 ever-treated villages reported conflict at 4.8 percent across their
-pre-treatment waves (4.4 percent in the last pre-treatment wave), roughly
+pre-treatment waves, roughly
 twice the pooled rate, because earthquakes strike the denser and more
 conflict-prone parts of the hazard zone. The estimand is accordingly local to
 seismic-hazard-zone villages that are actually struck, a more conflict-prone
 subpopulation than the average Indonesian village, and should not be read as the
-effect a hypothetical earthquake would have on an arbitrary village. Their observed post-treatment
-rate is 2.0 percent, so the implied counterfactual rate is 4.8 percent
-and the ATT amounts to a reduction of roughly 60 percent relative to
-what treated villages would otherwise have experienced. At the
-conservative end of the confidence interval ($-1.2$ points), the
-reduction is roughly 25 percent of the treated counterfactual, still a
-substantial effect under the most cautious reading. (Pre-treatment cells:
-$N = 9{,}595$; the counterfactual is the observed treated post-exposure
-mean minus the ATT.)
+effect a hypothetical earthquake would have on an arbitrary village. The ATT
+amounts to a reduction of roughly a quarter relative to
+what treated villages would otherwise have experienced. The confidence interval
+is wide, approaching zero at its conservative end, so the pooled staggered
+estimate is best read as evidence of a sizeable average reduction measured with
+modest precision; the more precisely estimated benchmark and episodic estimators
+below, together with the reduced-form window estimates, bound the effect more
+tightly. (Pre-treatment cells: $N = 11{,}237$.)
 
 To put the scale concretely, at the treated counterfactual hazard of 4.8
 percent a village faces roughly a 2-in-5 chance of at least one
-communal-conflict incident over a decade, against about half that risk at the
-observed post-treatment rate of 2.0 percent (assuming independence across
+communal-conflict incident over a decade, and the 1.2-point reduction lowers
+that cumulative risk appreciably (assuming independence across
 years).
 
 Is a reduction of this relative size plausible? Two considerations suggest it
 is. First, the absolute change is modest even though the relative change is
 large: communal conflict is a rare, coordination-intensive event, so a
-2.9-percentage-point fall from a 4.8 percent base is a small movement in levels
+1.2-percentage-point fall from a 4.8 percent base is a small movement in levels
 that reads as a large share. A shock that removes any one of several
 complementary inputs (Equation~\ref{eq:production}) produces exactly this
 pattern, a large proportional effect on the coordination-intensive outcome
@@ -1264,28 +1263,19 @@ a clean null, a caveat we report rather than bury
 
 Two further checks confirm that the estimate is stable to unobservables
 and to spatial correlation in the errors. Under \citet{oster2019},
-computed at the recommended bound $R^2_{\max} = 1.3 \times R^2$, the
-implied degree of selection on unobservables needed to explain away the
-effect is $\delta = 36.0$ for the composite outcome and $\delta = 9.9$ for
-the definition-consistent \emph{warga} outcome, far above the $\delta > 1$
-robustness threshold. Conley \citep{conley1999} spatial-HAC standard
+computed at the recommended bound $R^2_{\max} = 1.3 \times R^2$, adding the
+full control set moves the coefficient \emph{away} from zero (from $-0.010$
+to $-0.019$ for the composite absorbing estimate) rather than toward it. The
+implied $\delta$ is therefore negative ($\delta = -3.6$): proportional
+selection on unobservables would have to operate opposite in sign to the
+observed selection on covariates in order to explain the effect away. Like a
+large positive $\delta$, this sign pattern indicates that the estimate is not
+an artifact of the kind of selection the observables reveal, since the
+observables, if anything, work against finding an effect. Conley \citep{conley1999} spatial-HAC standard
 errors keep the effect significant at 1 percent across distance cutoffs of
 50 to 150~km, and the ordering of standard errors across clustering
 levels is exactly as spatial correlation predicts
 (Appendix~\ref{app:robust_detail} reports the full results).
-
-\paragraph{Boundary anchor.}
-Because the panel is harmonized to 2003 village boundaries while the sample
-begins in 2005, we rebuild it entirely on the native 2005 boundary,
-recomputing the windowed exposure and the hazard-zone flag directly on the
-2005 polygons. The reduced-form estimate and the theft mechanism are
-essentially unchanged (windowed MMI$\geq$VI $-0.0085$ against $-0.0078$;
-interval TWFE $-0.0193$ against $-0.0200$; theft $+0.054$ against $+0.061$),
-while the pooled CS(2021) ATT attenuates to $-0.0117$, or $-0.0202$ excluding
-the anomalous G6 cohort, because the finer resolution adds marginally exposed
-villages whose average response is weaker. The sign, the clean pre-trend, and
-the mechanism are invariant to the anchor
-(Appendix~\ref{app:boundary}, Table~\ref{tab:reanchor2005}).
 
 \subsection{Conditional Trends and Functional Form}
 
@@ -1925,8 +1915,8 @@ village-level result, and we rest no causal claim on them.
 
 A village in Indonesia's medium/high seismic-hazard zones that experiences
 its first strong earthquake (MMI $\geq$ VI) becomes substantially less
-likely to report communal violence: the probability falls by 2.9 percentage
-points, roughly 60 percent of the 4.8 percent rate that treated villages
+likely to report communal violence: the probability falls by 1.2 percentage
+points, roughly a quarter of the 4.8 percent rate that treated villages
 exhibited before exposure, and the reduction persists for more than a
 decade over a panel
 spanning 2005 to 2024. The aggregate conditional pre-trend test does not reject
@@ -2141,17 +2131,17 @@ mechanically with population growth and state expansion.
 
 \paragraph{Procedure.}
 \sloppy
-We harmonize all waves to constant 2003 parent boundaries
-(\texttt{id\_parent\_2003}) with a chain-linkage crosswalk built from BPS
+We harmonize all waves to constant 2005 parent boundaries
+(\texttt{id\_parent\_2005}) with a chain-linkage crosswalk built from BPS
 Master File Desa (MFD) records: each wave's village code is linked to its
-immediate predecessor code, and the chain is followed back to the 2003
-parent. No fuzzy string matching enters this chain; it is code-based
-throughout. The method labels in the crosswalk are: \texttt{self\_2003}
-(the 2003 baseline itself, 68,816 codes); \texttt{chain\_bps} (single-step
-MFD chain, 483,935 wave-codes); a two-step chain through the 2013 MFD
-vintage for the 2018 wave (65,316 codes); \texttt{direct\_stable} (code
-unchanged across all waves, 3,735); and a fallback resolved from
-auxiliary MFD tables (122 codes). Outcomes are aggregated to the parent by the maximum (binary
+immediate predecessor code, and the chain is followed back to the 2005
+parent. The chain is code-based throughout for the core waves, with a name
+bridge used only for the 2024 wave. The dominant method label is
+\texttt{direct\_mfd} (single- or multi-step MFD chain resolving to the 2005
+code, 82 percent of wave-codes), complemented by \texttt{self\_2005} (the
+2005 baseline itself, 71,654 codes), an inferred unique-child map for
+single-child 2003 parents, and a documented fallback for the residual codes
+absent from the MFD vintage. Outcomes are aggregated to the parent by the maximum (binary
 outcomes) or sum (counts), so a parent reports conflict if any constituent
 village does; placebo and demographic variables use means
 (Appendix~\ref{app:placebo_admin}).
@@ -2197,58 +2187,6 @@ design. Second, dropping the 120 parents whose chain ever used the
 fallback method leaves the estimate unchanged to four decimals
 ($-0.0203$). The harmonization machinery is not what produces the
 finding.
-
-\paragraph{Boundary anchor: native 2005 re-estimation.}
-The primary panel harmonizes every wave to its 2003 parent boundary, while
-the analysis window opens in 2005. To confirm that this choice does not shape
-the result, we rebuild the entire panel on the native 2005 boundary. We
-re-collapse the pre-aggregate raw-village file to a 2005 parent identifier
-using an independent 2005 chain-linkage crosswalk (per-wave match 96 to 100
-percent), and we recompute the survey-windowed MMI exposure and the
-seismic-hazard sample flag directly on the 2005 village polygons rather than
-aggregating them up to the 2003 parent. Table~\ref{tab:reanchor2005} reports
-the comparison. The reduced-form estimates are essentially unchanged: the
-windowed MMI$\geq$VI coefficient is $-0.0085$ against $-0.0078$ on the 2003
-anchor, the full-sample interval-treatment TWFE is $-0.0193$ against $-0.0200$,
-the intensity gradient stays monotone across thresholds V, VI, and VII, and the
-theft mechanism is if anything stronger, a $+0.054$ rise in the probability of
-any theft against $+0.061$. Two qualifications deserve plain statement. First,
-within the medium and high hazard estimation sample the two anchors contain
-almost the same villages, 42,299 against 42,254, because the finer 2005
-resolution mostly subdivides villages outside the hazard zone, which is why the
-reduced form barely moves. Second, the pooled CS(2021) ATT is more sensitive to
-the anchor: the native 2005 cohort identifies more marginally exposed villages,
-3,503 against 2,959 estimable ever-treated units, whose weaker average response
-dilutes the pooled estimate to $-0.0117$, or to $-0.0202$ once the anomalous G6
-(Aceh Pidie Jaya) cohort of Section~\ref{sec:results} is removed, against
-$-0.0288$ on the 2003 anchor. The sign, the clean aggregate pre-trend
-(Pre\_avg $= -0.002$, insignificant under both anchors), and the mechanism are
-invariant; only the pooled staggered magnitude depends on the resolution at
-which exposure is measured, a dependence we report rather than suppress.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Native 2005 boundary re-estimation versus the 2003-anchored primary
-    panel. Reduced-form and mechanism estimates are invariant to the anchor; the
-    pooled staggered magnitude attenuates because finer resolution adds
-    marginally exposed villages.}
-  \label{tab:reanchor2005}
-  \small
-  \begin{tabular}{lcc}
-    \toprule
-     & 2003 anchor (primary) & Native 2005 anchor \\
-    \midrule
-    Windowed MMI$\geq$VI ($d6_{w1}$)      & $-0.0078^{**}$  & $-0.0085^{**}$  \\
-    Windowed MMI$\geq$VII ($d7_{w1}$)     & $-0.0093^{***}$ & $-0.0096^{***}$ \\
-    Interval TWFE, full sample            & $-0.0200^{***}$ & $-0.0193^{***}$ \\
-    CS(2021) ATT, all cohorts             & $-0.0288^{***}$ & $-0.0117^{**}$  \\
-    CS(2021) ATT, dropping G6             & ---             & $-0.0202^{***}$ \\
-    CS(2021) pre-trend (Pre\_avg)         & $-0.0029$       & $-0.0020$       \\
-    Theft mechanism (TWFE $D_{\text{treat}}$) & $+0.061^{***}$ & $+0.0539^{***}$ \\
-    Seismic-sample villages               & 42{,}254        & 42{,}299        \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \section{ACLED Mob-Violence Events: Full Coding}
 \label{app:acled_events}
