@@ -64,11 +64,14 @@ log.info("\n" + ev.groupby(["year_podes", "event_type"]).size().to_string())
 # ── spatial join ─────────────────────────────────────────────────────────────
 gdf = gpd.GeoDataFrame(ev, geometry=gpd.points_from_xy(ev.longitude, ev.latitude),
                        crs="EPSG:4326")
-log.info("loading village polygons (id_parent_2003)...")
-vil = gpd.read_file(PROJECT_ROOT / "3. temp" / "peta_desa_2003.gpkg")
+log.info("loading village polygons (native 2005 re-anchor, legacy key name)...")
+vil = gpd.read_file(PROJECT_ROOT / "3. temp" / "peta_desa_2005.gpkg")
 assert vil.crs is not None
 if vil.crs.to_epsg() != 4326:
     vil = vil.to_crs(epsg=4326)
+# use id_parent_2005 but keep the legacy column name so the drop-in panel merges
+if "id_parent_2005" in vil.columns:
+    vil = vil.rename(columns={"id_parent_2005": "id_parent_2003"})
 idcol = "id_parent_2003"
 assert idcol in vil.columns, f"{idcol} not in gpkg cols: {list(vil.columns)[:8]}"
 j = gpd.sjoin(gdf, vil[[idcol, "geometry"]], how="left", predicate="within")
