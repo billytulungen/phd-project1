@@ -1600,172 +1600,51 @@ for future work (data request pending with BPS).
 \subsection{Communication Infrastructure and Physical Access}
 \label{subsec:mech_mobilization}
 
-The evidence so far infers the capacity inputs of
-Equation~\ref{eq:production} from the behavior of the outcomes they produce;
-PODES lets us test the third prediction of Section~\ref{sec:theory} directly,
-because it measures two of those inputs. Mobile-phone signal quality proxies
-the contact and mobilization capacity ($C$ and $M$), the ability of residents
-to reach one another and to assemble; \citet{yudhistira_et_al2021} document
-directly that information technology shapes local conflict in Indonesia,
-consistent with communication infrastructure being an input to collective
-mobilization. Road passability proxies the
-physical access on which both inter-group contact and external monitoring ($S$)
-depend. If the shock suppresses communal violence by degrading these inputs
-rather than by resolving grievances, the inputs themselves should deteriorate
-after exposure. Table~\ref{tab:mech_mobilization} reports the evidence.
-
-\begin{table}[H]
-  \centering
-  \caption{Communication Infrastructure and Physical Access\\\textit{Baseline:
-    nb2005, window-aligned absorbing first exposure, no controls}}
-  \label{tab:mech_mobilization}
-  \footnotesize
-  \begin{tabular}{lccccc}
-  \toprule
-  Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg \\
-   & pre-mean & ATT & & & ($p$) \\
-  \midrule
-  Strong mobile-phone signal      & 0.682 & $-0.0310^{***}$ & (0.0082) & 0.000 & $+0.007$ (0.31) \\
-  Road passable, 4-wheel vehicle  & 0.951 & $-0.0010$       & (0.0039) & 0.803 & $-0.0045$ (0.13) \\
-  Road passable year-round        & 0.934 & $-0.0070$       & (0.0057) & 0.219 & $-0.0008$ (0.87) \\
-  \bottomrule
-  \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
-    Each row is a separate
-    CS(2021) estimation (dripw, not-yet-treated controls, wave-ordinal time,
-    no lagged controls), on the nb2005 windowed absorbing-exposure sample of
-    $N=274{,}288$ village-waves. Treated pre-mean is the mean among
-    ever-treated villages in their pre-exposure waves. Strong mobile-phone
-    signal is built from PODES items r911, r910, r1007b, r1005b, and r1005c
-    (signal-strength coding reversed in 2011 and 2014, verified from the value
-    distributions); road passability from r901b2, r1002c, and r1001b2;
-    year-round passability is available from 2011 onward only. Items are
-    aggregated to constant 2003-parent boundaries by the maximum and
-    coded binary. Pre\_avg is the aggregate pre-treatment event-study mean
-    with its $p$-value in parentheses. $^{*}p<0.1$, $^{**}p<0.05$,
-    $^{***}p<0.01$.}
-  \end{tabular}
-\end{table}
-
-Strong mobile-phone signal falls by 2.2 percentage points after first
-exposure ($p<0.01$), against a treated pre-exposure mean of 69 percent, with
-clean pre-trends (Pre\_avg $p=0.11$) and despite a secular nationwide
-expansion in coverage over the sample period. The two road-passability
-indicators, by contrast, are precisely estimated and close to zero:
-passability by four-wheel vehicle moves by $-0.1$ percentage points ($p=0.80$)
-on a base of 95 percent, and year-round passability by $-0.7$ percentage points
-($p=0.22$) on a base of 93 percent, both with clean pre-trends. What
+PODES measures two of the capacity inputs of Equation~\ref{eq:production}
+directly. Strong mobile-phone signal, a proxy for the contact and mobilization
+capacity ($C$ and $M$) on which collective violence depends
+\citep{yudhistira_et_al2021}, falls by 2.2 percentage points after first
+exposure (CS(2021) $-0.0218$, $p<0.01$), against a treated pre-exposure mean of
+69 percent and with a clean pre-trend, and despite a secular nationwide
+expansion in coverage. Physical road access, the margin on which both
+inter-group contact and external monitoring ($S$) depend, does not move:
+passability by four-wheel vehicle ($-0.1$ points, $p=0.80$) and year-round
+($-0.7$ points, $p=0.22$) are precisely estimated and close to zero, and
+paved-road access is likewise flat (Section~\ref{subsec:covtrends}). What
 deteriorates, then, is coordination capacity rather than physical access:
-villages remain reachable, but the quality of communication infrastructure
-degrades. Because PODES is observed at multi-year intervals, this should be
-read as medium-run deterioration, not as short-run outage in the days after
-the earthquake.
-
-The road results mark the explicit limit on how far this reading can be
-pushed. With baseline passability near 95 percent, roads are close to a
-ceiling and cannot fall much regardless of the shock, so we do not claim that
-earthquakes cut villages off or leave them physically isolated; what moves is
-the quality margin, not the access margin. The complementary evidence in
-Section~\ref{subsec:covtrends} is consistent with this reading: paved-road
-access is essentially unchanged after exposure (a statistically insignificant
-$+0.4$ percentage points), with gross passability near its ceiling, so the
-access margin is not where any effect operates. One caveat concerns the benchmark
-estimator: the naive TWFE estimate for strong signal is positive ($+0.036$,
-$t=6.0$), the opposite sign, a reversal driven by the secular build-out of
-national coverage and a further illustration of how trending infrastructure
-outcomes are vulnerable to staggered-treatment weighting. Finally, two further
-outcomes from the same battery, an indicator for no mobile signal at all and
-one for any street lighting, move in directions suggestive of greater
-remoteness and of post-disaster reconstruction respectively, but both fail the
-pre-trend test and cannot be read causally
-(Appendix~\ref{app:mech_mobilization}).
+villages remain reachable, but the quality of the communication infrastructure
+that supports assembly degrades. Because PODES is observed at multi-year
+intervals, this is a medium-run deterioration rather than a short-run outage.
+A naive TWFE estimate for strong signal has the opposite sign, a reversal
+driven by the secular build-out of coverage that illustrates how trending
+infrastructure outcomes are vulnerable to staggered-treatment weighting; two
+further outcomes from the same battery fail the pre-trend test and are reported
+in Appendix~\ref{app:mech_mobilization} rather than read causally.
 
 %-------------------------------------------------------------------------------
 \subsection{Social Capital and Post-Disaster Solidarity}
 \label{subsec:mech_socialcapital}
 
-Does the decline in conflict instead reflect a rise in social cohesion? A
-natural alternative interpretation is that disasters reduce communal violence
-by strengthening solidarity, cooperation, and social capital, the same
-resources that a large literature links to post-disaster recovery
-\citep{aldrich2012}. If exposed villages respond to an earthquake with a
-durable increase in collective activity, then the fall in communal conflict
-might reflect a general cohesion surge rather than any change in the specific
-inputs to violence. Table~\ref{tab:mech_socialcapital} reports the evidence.
-
-\begin{table}[H]
-  \centering
-  \caption{Social Capital and Collective Activity\\\textit{Baseline: nb2005,
-    window-aligned absorbing first exposure, no controls}}
-  \label{tab:mech_socialcapital}
-  \footnotesize
-  \begin{tabular}{lccccc}
-  \toprule
-  Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg \\
-   & pre-mean & ATT & & & ($p$) \\
-  \midrule
-  Gotong-royong practice               & ---   & $+0.0034$ & (0.0041) & 0.408 & $-0.0035$ (0.66) \\
-  Worship venues (log)                 & ---   & $-0.0024$ & (0.0044) & 0.586 & $-0.0027$ (0.48) \\
-  Karang Taruna youth org (2018--2024) & 0.837 & $+0.0125$ & (0.0115) & 0.275 & $-0.0065$ (0.71) \\
-  \bottomrule
-  \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
-    Each row is a separate CS(2021)
-    estimation (dripw, not-yet-treated controls, wave-ordinal time, no lagged
-    controls), on the nb2005 windowed absorbing-exposure sample of
-    $N=274{,}288$ village-waves. Gotong-royong practice is an indicator that
-    mutual-aid community labor is practiced; worship venues is the log of one
-    plus the count of places of worship; Karang Taruna is an indicator that the
-    village has a Karang Taruna youth organization, available for the
-    2018--2024 waves only. Treated pre-mean is the mean among ever-treated
-    villages in their pre-exposure waves; it is not reported (---) for the two
-    outcomes whose pre-exposure level is not separately recoverable from the
-    estimation log. Pre\_avg is the aggregate pre-treatment event-study mean
-    with its $p$-value in parentheses, and all three outcomes have clean
-    pre-trends. All three ATT estimates are statistically insignificant.
-    $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
-  \end{tabular}
-\end{table}
-
-The PODES proxies give little support for this explanation in the medium run.
-The practice of gotong royong, namely mutual-aid community labor, is
-essentially unchanged after exposure (ATT $+0.003$, $p=0.41$), a precise null
-resting on a flat pre-trend (Pre\_avg $p=0.66$). The (log) count of worship
-venues also moves negligibly (ATT $-0.002$, $p=0.59$; Pre\_avg $p=0.48$), so
-places of collective gathering are not permanently lost. In the shorter
-2018--2024 panel, the presence of a Karang Taruna village youth organization is
-likewise flat (ATT $+0.013$, $p=0.28$) on a high base of 84 percent, again with
-a clean pre-trend, though this window is short and the estimate is
-correspondingly low-powered. Across all three proxies, then, we find no
-evidence of a medium-run increase in collective activity or village
-organization after exposure, so the PODES data do not support a
-social-capital-surge explanation for the decline in communal conflict.
-
-It is important to note what these results do and do not establish. They do not
-rule out short-lived solidarity in the days and weeks immediately after a
-disaster, which PODES, observed at multi-year intervals, cannot detect. PODES
-also does not measure trust, attitudes, or social norms directly. It records
-proxies, namely the practice of gotong royong, the presence of village
-organizations, and the count of collective venues. We therefore read these
-outcomes as evidence on observed collective activity, not as a full measure of
-social capital.
-
-There is a further conceptual reason not to expect solidarity to explain the
-result. Social capital is not automatically peace-promoting. The same
-collective organization that supports cooperation can also lower the cost of
-mobilizing violence, so denser networks may raise as well as reduce the risk of
-communal conflict \citep{yanagizawadrott2014}. The relevant question is
-therefore not whether social capital exists, but whether the shock changes the
-specific coordination inputs that communal violence requires, namely the
-contact and mobilization capacity $C$ and $M$ in
-Equation~\ref{eq:production}. This is the sense in which the paper's title
-distinguishes motive from mobilization.
-
-On that question the stronger movement lies elsewhere. As
-Section~\ref{subsec:mech_mobilization} shows, exposure degrades communication
-and physical-contact infrastructure: strong mobile-phone signal falls, and road
-quality deteriorates even as gross passability holds near its ceiling. The
-evidence is thus more consistent with a reduction in mobilization and
-coordination capacity than with a generalized post-disaster surge in social
-capital.
+Does the decline instead reflect a rise in social cohesion? A large literature
+links disasters to solidarity and social capital \citep{aldrich2012}, which
+could in principle reduce violence through general cohesion rather than any
+change in the specific inputs to conflict. The PODES proxies give little support
+for this in the medium run: the practice of gotong royong (mutual-aid community
+labor), the count of worship venues, and the presence of a Karang Taruna youth
+organization are all statistically unchanged after exposure, each with a clean
+pre-trend (Appendix~\ref{app:mech_socialcapital}). We read these as evidence on
+observed collective activity, not a full measure of social capital, which PODES,
+recorded at multi-year intervals, cannot capture; they do not rule out
+short-lived solidarity in the immediate aftermath. There is also a conceptual
+reason not to expect solidarity to explain the result: social capital is not
+automatically peace-promoting, since the same organization that supports
+cooperation can lower the cost of mobilizing violence
+\citep{yanagizawadrott2014}. The relevant question is therefore not whether
+social capital exists but whether the shock degrades the specific contact and
+mobilization capacity that communal violence requires, the sense in which the
+paper's title distinguishes motive from mobilization; on that question the
+movement lies in the communication infrastructure
+(Section~\ref{subsec:mech_mobilization}), not in a cohesion surge.
 
 \subsection{Suggestive Heterogeneity}
 \label{subsec:mech_het}
@@ -1788,7 +1667,7 @@ lagged-control set, and standard errors clustered at the village level).
 \end{table}
 
 Column~(1) interacts treatment with lagged police presence. The interaction
-coefficient is negative and significant at the 1 percent level ($-0.0096^{***}$,
+coefficient is negative and significant at the 5 percent level ($-0.0062^{**}$,
 SE $= 0.003$), indicating that the conflict-reducing effect of earthquakes is larger
 in villages with stronger pre-existing state presence. This is consistent with the
 post-disaster monitoring channel: where institutional capacity is already present,
@@ -1808,9 +1687,9 @@ infrastructure and the built environment shape the density of everyday inter-gro
 contact \citep{civelli_et_al2023}.
 
 Column~(3) interacts treatment with distance to the district capital, a proxy for
-state capacity and remoteness. The coefficient is negative but imprecisely estimated
-($-0.0041$, SE $= 0.004$), offering no clear evidence on the state-capacity channel
-at this level of aggregation.
+state capacity and remoteness. The coefficient is small and statistically
+insignificant ($+0.0007$, SE $= 0.004$), offering no clear evidence on the
+state-capacity channel at this level of aggregation.
 
 The fourth prediction of Section~\ref{sec:theory} concerns group structure
 itself. Because communal violence is fought \emph{between} groups, the $C$ and
