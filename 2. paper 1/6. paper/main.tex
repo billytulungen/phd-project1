@@ -563,7 +563,7 @@ ACLED is used only as an external comparison, not as a primary outcome or a vali
 
 Table~\ref{tab:descriptive} presents summary statistics for the primary
 analysis sample. The pooled conflict probability is 2.5 percent; roughly
-0.4 percent of village-waves experience MMI $\geq$ VI in the prior wave.
+0.6 percent of village-waves experience MMI $\geq$ VI in the prior wave.
 The low baseline matters for reading magnitudes later: communal conflict
 is a rare event, so a treatment effect of a few percentage points is large
 in relative terms. The pooled mean, however, understates the relevant
@@ -582,37 +582,36 @@ treated-cohort baseline rather than the pooled mean.
 Variable & Mean & Std.\ Dev. & Min & Max \\
 \midrule
 \multicolumn{5}{l}{\textit{Panel A: Outcome}} \\
-Communal conflict (binary) & 0.026 & 0.159 & 0 & 1 \\
+Communal conflict (binary) & 0.025 & 0.158 & 0 & 1 \\
 \addlinespace
 \multicolumn{5}{l}{\textit{Panel B: Treatment, Continuous MMI (mean then max)}} \\
-MMI lag 1 ($t{-}1$) & 1.941 & 1.845 & 0 & 8.2 \\
-MMI lag 2 ($t{-}2$) & 1.988 & 1.900 & 0 & 8.3 \\
-MMI lag 3 ($t{-}3$) & 1.955 & 1.914 & 0 & 8.5 \\
+MMI lag 1 ($t{-}1$) & 1.924 & 1.867 & 0 & 7.93 \\
+MMI lag 2 ($t{-}2$) & 1.969 & 1.915 & 0 & 8.34 \\
+MMI lag 3 ($t{-}3$) & 1.785 & 1.890 & 0 & 8.48 \\
 \addlinespace
 \multicolumn{5}{l}{\textit{Panel C: Treatment, Binary Dummy MMI$\geq$VI}} \\
-$D_{mmi6}$ lag 1 & 0.005 & 0.069 & 0 & 1 \\
-$D_{mmi6}$ lag 2 & 0.007 & 0.086 & 0 & 1 \\
-$D_{mmi6}$ lag 3 & 0.015 & 0.123 & 0 & 1 \\
+$D_{mmi6}$ lag 1 & 0.006 & 0.076 & 0 & 1 \\
+$D_{mmi6}$ lag 2 & 0.008 & 0.088 & 0 & 1 \\
+$D_{mmi6}$ lag 3 & 0.014 & 0.116 & 0 & 1 \\
 \addlinespace
 \multicolumn{5}{l}{\textit{Panel D: Lagged Control Variables (one PODES wave lag)}} \\
-Population & 1,774.8 & 3,941.5 & 0 & 160,222 \\
-Share of households with paved road access & 0.743 & 0.437 & 0 & 1 \\
-Share of households with electricity & 0.979 & 0.143 & 0 & 1 \\
-Number of primary schools & 2.082 & 2.361 & 0 & 69 \\
-Distance to district capital (km) & 37.508 & 46.201 & 0 & 997 \\
-Number of households & 468.4 & 1,025.8 & 0 & 43,941 \\
-Internet available & 0.207 & 0.405 & 0 & 1 \\
-Mobile phone ownership & 0.913 & 0.281 & 0 & 1 \\
-Police post present & 0.133 & 0.340 & 0 & 1 \\
-Number of health centers & 0.333 & 0.567 & 0 & 9 \\
+Population & 1,649.2 & 3,545.8 & 0 & 160,222 \\
+Share of households with paved road access & 0.730 & 0.444 & 0 & 1 \\
+Share of households with electricity & 0.983 & 0.129 & 0 & 1 \\
+Number of primary schools & 1.962 & 2.281 & 0 & 41 \\
+Distance to district capital (km) & 34.6 & 35.9 & 0 & 989 \\
+Number of households & 433.3 & 922.7 & 0 & 33,333 \\
+Internet available & 0.208 & 0.406 & 0 & 1 \\
+Mobile phone ownership & 0.920 & 0.271 & 0 & 1 \\
+Police post present & 0.122 & 0.327 & 0 & 1 \\
+Number of health centers & 0.310 & 0.548 & 0 & 10 \\
 \bottomrule
 \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
   Sample: KRB Medium/High seismic hazard zones, PODES waves 2005--2024,
   native 2005-boundary (2005--2024) baseline. Total observations: 296,093
   (outcome variable); estimation samples range 220,575--246,899 due to structural missing
   values (lagged controls missing for wave 2005 observations, as no prior
-  PODES wave is available). MMI lag~3 missing for 2002 field wave (lookup
-  year 1999 is outside ShakeMap historical coverage). Source: BPS PODES
+  PODES wave is available). Source: BPS PODES
   and USGS ShakeMap (raster-to-village aggregation).} \\
 \end{tabular}
 \end{table}
@@ -828,9 +827,11 @@ closely comparable before the shocks arrived.
 \end{table}
 
 All ten normalized differences \citep{imbens_wooldridge2009} are far below
-the conventional 0.25 threshold; the largest are 0.145 (health centers) and
-$-0.128$ (distance to the district capital). Baseline conflict itself
-differs by only 0.6 percentage points (normalized difference 0.036).
+the conventional 0.25 threshold; the largest are 0.147 (health centers) and
+$-0.094$ (household electricity). Treated villages are, if anything, slightly
+smaller in population (normalized difference $-0.069$), which cuts against a
+story in which earthquakes select denser places. Baseline conflict itself
+differs by only 0.5 percentage points (normalized difference 0.031).
 Remaining level differences are absorbed by village fixed effects, and the
 pre-trend tests in Section~\ref{sec:robustness} address differential
 trends.
@@ -1184,14 +1185,15 @@ conflict falls without any change in the inputs we emphasize. The aggregate
 village-level data reject a simple depopulation channel, though they cannot speak
 to selective displacement of particular groups, which PODES does not observe.
 Within villages, absorbing exposure is associated with
-\emph{higher}, not lower, population: log population rises by 0.014 with fixed
-effects only ($t = 2.6$) and by 0.035 with the control set ($t = 3.3$), and the
-number of households rises by 0.019 ($t = 3.4$), consistent with reconstruction,
+\emph{higher}, not lower, population: log population rises by 0.012 with fixed
+effects only ($t = 2.0$) and by 0.042 with the control set ($t = 4.0$), and the
+number of households moves in the same direction though imprecisely ($+0.008$,
+$t = 1.2$), consistent with reconstruction,
 aid inflows, and return migration by the following triennial wave, and with the
 long-run welfare gains that \citet{gignoux_menendez2016} document for rural
 Indonesian earthquakes. Conditioning the headline regression on contemporaneous
 log population and log households, on the subsample where both are measured,
-leaves the effect intact ($-0.030$, SE $= 0.012$; the population coefficients are
+leaves the effect intact ($-0.023$, SE $= 0.010$; the population coefficients are
 small and positive). Displacement therefore cannot mechanically generate the
 decline, and the rising-theft result reinforces the point: the same, if anything
 larger, resident population commits \emph{more} individual predation even as
@@ -1690,9 +1692,12 @@ links disasters to solidarity and social capital \citep{aldrich2012}, which
 could in principle reduce violence through general cohesion rather than any
 change in the specific inputs to conflict. The PODES proxies give little support
 for this in the medium run: the practice of gotong royong (mutual-aid community
-labor), the count of worship venues, and the presence of a Karang Taruna youth
-organization are all statistically unchanged after exposure, each with a clean
-pre-trend (Appendix~\ref{app:mech_socialcapital}). We read these as evidence on
+labor) and the presence of a Karang Taruna youth organization are statistically
+unchanged after exposure (CS ATTs $+0.008$, $p = 0.13$ and $+0.007$, $p = 0.54$),
+while the count of worship venues, if anything, edges up rather than down
+($+0.013$, $p = 0.02$, on a clean pre-trend). None of the three points to the
+rise in solidarity a social-capital mechanism would need to explain the conflict
+decline. We read these as evidence on
 observed collective activity, not a full measure of social capital, which PODES,
 recorded at multi-year intervals, cannot capture; they do not rule out
 short-lived solidarity in the immediate aftermath. There is also a conceptual
