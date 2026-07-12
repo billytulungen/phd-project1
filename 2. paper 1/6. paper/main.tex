@@ -169,7 +169,7 @@ episodic design in which treatment can switch off
 effect of $-2.1$ points. The identifying assumption is \emph{conditional}
 parallel trends, which we state plainly and probe with a battery of pre-trend,
 placebo, and sensitivity tests (Section~\ref{sec:robustness}); the aggregate
-pre-trend does not reject ($p = 0.64$), and no single check carries the claim.
+pre-trend does not reject ($p = 0.71$), and no single check carries the claim.
 
 This finding is inconsistent with the leading prediction from the
 income-destruction channel of the conflict-opportunity-cost literature
@@ -794,7 +794,7 @@ the event postdated the wave-2011 conflict reference window, misplacing onset by
 one wave for about 21 percent of ever-treated villages. Re-timing first exposure
 to the first survey wave enumerated \emph{after} the initial MMI$\geq$VI event
 removes the signal: the aggregate pre-trend does not reject for the composite
-outcome ($p = 0.64$) or the definition-consistent \emph{warga} outcome
+outcome ($p = 0.71$) or the definition-consistent \emph{warga} outcome
 ($p = 0.71$). Section~\ref{sec:robustness} discloses the residual individual
 leads in full, shows that the \emph{warga} and Sun--Abraham leads are
 individually cleaner and that part of the residual reflects the 2008 conflict-definition
@@ -837,14 +837,18 @@ trends.
 Table~\ref{tab:staggered_nb2005} presents the primary results for two outcomes:
 the composite ``any communal conflict'' indicator and the definition-consistent
 \emph{warga} (civilian) conflict indicator. Panel~A reports the CS(2021)
-aggregate ATT. For the composite outcome it is $-0.029^{***}$ (SE = 0.009,
-$z = -3.31$, $N = 223{,}026$); for the definition-consistent outcome it is
-$-0.012$ (SE = 0.008, $p = 0.11$), with the CS(2021) dynamic effect for this
-outcome concentrated one wave after onset ($t_{+1} = -0.023^{***}$). The pre-trend average coefficient is small and
-insignificant for both ($p = 0.64$ and $0.71$). Panel~B reports the
+aggregate ATT. For the composite outcome it is $-0.0117^{**}$ (SE = 0.0055,
+$z = -2.12$, $p = 0.034$, $N = 220{,}575$); for the definition-consistent
+\emph{warga} outcome the pooled ATT is a smaller and statistically insignificant
+$-0.0035$ (SE = 0.0046, $p = 0.45$), though its CS(2021) dynamic effect is
+concentrated one wave after onset ($t_{+1} = -0.0096^{**}$, $p = 0.027$). The
+pre-trend average coefficient is small and insignificant for both ($p = 0.71$
+composite and $0.62$ \emph{warga}). Panel~B reports the
 Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
-immediate effects ($t_0 = -0.024^{***}$ composite; $-0.014^{***}$
-definition-consistent) with clean pre-treatment leads. We treat the composite
+immediate effects ($t_0 = -0.0174^{***}$ composite; $-0.0072^{**}$
+definition-consistent); its pre-treatment leads are individually insignificant
+apart from a marginal composite lead at $t_{-2}$ ($p = 0.08$), which we take up
+directly in the identification discussion below. We treat the composite
 indicator as the headline outcome and the \emph{warga} indicator as a more
 conservative, definition-consistent check. The two agree in sign and dynamic
 shape; the \emph{warga} simple ATT is less precise, significant at the dynamic
@@ -906,29 +910,33 @@ complementary inputs (Equation~\ref{eq:production}) produces exactly this
 pattern, a large proportional effect on the coordination-intensive outcome
 alongside a rise in the individual predation that needs none of those inputs.
 Second, the effect is dose-responsive rather than a knife-edge average of
-homogeneous large effects: the more destructive 2018 Lombok--Palu cohort shows
-the largest cohort ATT ($-5.1$ points) while the least-shaken cohorts
+homogeneous large effects: the more destructive later cohort shows
+the largest cohort ATT ($-3.4$ points) while the least-shaken cohorts
 contribute least. Even the conservative confidence-interval reading, a 25
 percent reduction, is economically meaningful without requiring the point
 estimate to be taken at face value.
 
 The identifying variation comes from cohorts G3--G8 (first treated
 2008--2024); under the control specification, group-level ATTs are
-estimable for G4, G5, G7, and G8, primarily villages exposed to the Padang 2009
-earthquake (G4) and subsequent regional and more recent events (G5,
-G7--G8). Post-treatment dynamic ATTs for the composite outcome are negative
-throughout the window, ranging from $-1.7$ to $-4.1$ percentage points and
-significant from one wave after onset ($t_1$) onward.
+estimable for G4 through G8, primarily villages exposed to the Padang 2009
+earthquake (G4) and subsequent regional and more recent events. The
+post-treatment dynamic ATTs for the composite outcome are negative at four of
+the five horizons, from $-1.8$ points one wave after onset to a near-zero
+$+0.1$ points at $t_{+2}$; the effect is individually significant only at
+$t_{+1}$ ($-0.0184$, $p = 0.001$), while the remaining horizons are negative
+but imprecise and jointly show no evidence of reversal over the decade.
 
 \paragraph{Group-level heterogeneity.}
 The negative effect is not driven by any single cohort. Under the control
-specification the effect is concentrated in the large Padang 2009 cohort
-(G4, $-3.2^{***}$), with the smaller cohorts negative but imprecise; without
+specification no single cohort is individually strong: the point estimates are
+negative for four of the five estimable cohorts, largest for the more recent
+G7 ($-3.4$ points, $p = 0.09$) and the Padang 2009 cohort (G4, $-1.5$ points,
+$p = 0.07$), with the others negative but imprecise; without
 controls, where all six cohorts are estimable, five of six cohort ATTs are
 negative and the cohort-share-weighted average is $-2.1^{***}$ percentage
 points (Appendix Table~\ref{tab:group_att}). The one positive cohort is G6,
-which is overwhelmingly the Aceh Pidie Jaya cohort (633 of 736 villages in
-Aceh) and begins from a near-zero pre-treatment conflict rate (0.16 percent,
+which is overwhelmingly the Aceh Pidie Jaya cohort (591 villages) and begins
+from a near-zero pre-treatment conflict rate (0.16 percent,
 against 3--9 percent elsewhere): a cohort at an effective floor in a province
 less than a decade past the Helsinki peace agreement can only revert upward as
 social life normalizes, independently of any earthquake effect. Dropping G6,
@@ -944,9 +952,9 @@ The two-way fixed-effects benchmark, reported in full in Appendix
 Table~\ref{tab:main_nb2005}, tells the same story as CS(2021) and is included
 only for comparability with the older literature; no causal claim rests on it
 alone. Its distributed lag traces the CS(2021) dynamic path: the effect is
-null in the exposure window itself ($-0.0009$, SE $=0.0065$), reaches
-$-0.0425^{***}$ (SE $=0.0053$) two windows later, and returns to zero by the
-third, so mass fighting responds with a delay, builds, and fades. This
+already significant in the exposure window itself ($-0.0139^{***}$, SE $=0.0049$),
+deepens to $-0.0325^{***}$ (SE $=0.0048$) two windows later, and returns to near
+zero by the third, so mass fighting responds immediately, builds, and fades. This
 distributed lag captures fresh exposure in specific May-to-May windows, whereas
 the absorbing CS(2021) design estimates the effect of entering the
 post-earthquake state; the fading of the episodic lag should therefore not be
@@ -960,8 +968,8 @@ spurious \emph{positive} lag-two coefficient that disappears once the exposure
 window is aligned to the May survey reference, a timing artifact we document as
 a cautionary point for unequally spaced panels rather than a feature of the
 data. Finally, the absorbing benchmark is not a negative-weighting artifact: a
-Goodman--Bacon decomposition assigns 96.9 percent of the weight to
-treated-versus-never-treated comparisons and only 3.1 percent to timing
+Goodman--Bacon decomposition assigns 96.2 percent of the weight to
+treated-versus-never-treated comparisons and only 3.8 percent to timing
 comparisons, both negative, so the forbidden already-treated comparisons carry
 negligible weight (Appendix~\ref{app:robust_detail},
 Figure~\ref{fig:bacon_nb2005}).
@@ -1047,7 +1055,7 @@ Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
 the nb2005 primary baseline, with the pre-treatment periods shown
 explicitly. The pre-period dynamic ATTs show no monotonic trend toward the
 post-treatment decline: the aggregate Wald test does not reject
-($\text{Pre\_avg} = -0.003$, $p = 0.64$). This is not a perfectly
+($\text{Pre\_avg} = -0.003$, $p = 0.71$). This is not a perfectly
 clean visual pass, and we disclose the individual leads rather than summarize
 them away: Tm2 is positive ($+0.031$, $p = 0.015$) and Tm1 is negative
 ($-0.025$, $p = 0.041$), two modest, opposite-signed movements that cancel
@@ -1071,7 +1079,7 @@ shock window itself, carries the effect.
     post-treatment in red, with pointwise 95\% confidence intervals.
     Outcome: any communal conflict (composite). Baseline: nb2005 (PRIMARY).
     Method: \texttt{csdid}, dripw, not-yet-treated controls, wave-ordinal
-    time, analytical influence-function SEs. Aggregate pre-trend $p = 0.64$;
+    time, analytical influence-function SEs. Aggregate pre-trend $p = 0.71$;
     individual composite leads are noisy and move in opposite directions, so
     the figure should be read together with the definition-consistent outcome,
     the Sun--Abraham leads, and the HonestDiD bounds rather than as a clean
@@ -1120,7 +1128,7 @@ selection-driven pre-trend without creating the effect. And the residual violati
 the estimate can absorb is bounded directly below by HonestDiD ($\bar M \approx 1$).
 Conditional on the lagged covariates, the primary nb2005 baseline does not reject
 differential pre-trends in the aggregate under window-aligned first exposure:
-(1) CS(2021): Pre\_avg $= -0.003$ ($p = 0.64$, composite outcome) and $-0.002$
+(1) CS(2021): Pre\_avg $= -0.003$ ($p = 0.71$, composite outcome) and $-0.002$
 ($p = 0.71$, definition-consistent outcome);
 (2) dCdH joint placebo: does not reject ($p = 0.10$), though the first
 placebo lead is individually significant and disclosed;
@@ -1767,7 +1775,7 @@ points, roughly a quarter of the 4.8 percent rate that treated villages
 exhibited before exposure, and the reduction persists for more than a
 decade over a panel
 spanning 2005 to 2024. The aggregate conditional pre-trend test does not reject
-differential pre-trends ($p = 0.64$), and the estimate's direction holds across the Sun--Abraham
+differential pre-trends ($p = 0.71$), and the estimate's direction holds across the Sun--Abraham
 estimator ($-1.7^{***}$ pp at onset), the de
 Chaisemartin--D'Haultfoeuille episodic estimator ($-2.1^{***}$ pp), shaking
 thresholds from MMI~V to VII, and HonestDiD sensitivity bounds.
