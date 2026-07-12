@@ -232,8 +232,9 @@ less), and none can observe the local outcomes, timing, and inputs needed to
 say why. Our identifying move is to trace the same shock across outcomes that
 differ in whether they require coordination: the survey that records communal
 conflict also records theft, robbery, and assault. After an earthquake, theft
-rises sharply while assault is flat and communal conflict falls. Post-disaster
-economic stress is therefore real, and it elevates predatory crime, but it does
+rises sharply while assault is flat and communal conflict falls. This pattern is
+consistent with heightened economic stress, or with altered opportunities for
+predation, that elevates individual property crime but does
 not convert into collective violence; the shock disrupts inputs more central to
 organized group fighting than to individual property crime. Evidence of this
 kind, on which channels are and are not consistent with the data, is rarely
@@ -641,18 +642,20 @@ An earthquake is an episodic physical event, so treating a village as exposed
 forever after its first strong shock requires justification. Three arguments
 support it. First, the conceptual framework (Section~\ref{sec:theory}) predicts
 hysteresis: the shock disrupts physical and institutional inputs to collective
-violence that remain disrupted until reconstruction, so the treated state
-persists well beyond the shaking. Second, persistence is testable, and we test
+violence that remain disrupted until reconstruction, so the treated state may
+outlast the shaking. Second, this is testable, and we test
 rather than assume it: a transient effect would decay to zero within a wave or
-two, whereas the dynamic ATTs remain negative at all but one horizon across the
-estimable window, more than a decade after exposure, with no evidence of reversal
+two, whereas the dynamic ATTs are predominantly negative across the
+estimable window with no sign of a return to positive territory. We are careful
+not to overread this: only the $t_{+1}$ effect is individually significant and
+the longer-horizon estimates are imprecise, so the data cannot cleanly
+distinguish genuine persistence from gradual attenuation
 (Section~\ref{sec:results}). Third,
 the absorbing and episodic definitions answer different questions and we estimate
 both: the absorbing design identifies the cumulative effect of being in the
 post-earthquake state, the episodic design (Section~\ref{subsec:dcdh}) the effect
 of fresh exposure regardless of history, and the two agree in sign and are close
-in magnitude ($-0.019$ versus $-0.017$), the pattern expected if the effect
-accumulates and persists rather than reverses.
+in magnitude ($-0.019$ versus $-0.017$).
 
 \paragraph{Time-variable correction.}
 PODES waves are unevenly spaced (3, 3, 3, 3, 4, 3, 3 years), but
@@ -1042,21 +1045,22 @@ analysis window.
 
 \subsection{Intensity Gradient}
 
-Consistent with the conceptual framework prediction of a dose-response
-relationship, stronger shaking produces larger conflict reductions. Under
-the absorbing first-exposure design, the effect rises monotonically with
-intensity: first exposure to MMI$\geq$V gives $-0.0067^{***}$ (SE $=0.0020$),
-MMI$\geq$VI gives $-0.0193^{***}$ (SE $=0.0033$), and MMI$\geq$VII (``Very
-Strong'') gives $-0.0299^{***}$ (SE $=0.0053$). A confounder would need to
-scale precisely with ground-shaking intensity to reproduce this gradient.
-The gradient statement applies to the TWFE estimator; the CS(2021) estimate
-at MMI$\geq$VII is negative but imprecise ($-0.0101$, SE $=0.0067$, n.s.),
-reflecting the small treated cohort at that threshold (833 villages) rather
-than evidence against monotonicity; we note the divergence explicitly
-rather than leaving it to the table.
-The pattern is consistent with greater structural destruction at higher MMI
-generating more disruption to contact opportunities and a larger emergency
-coordination response.
+The conceptual framework predicts a dose-response relationship, and the
+TWFE estimator is broadly consistent with one: under the absorbing
+first-exposure design the effect rises monotonically with intensity, from
+$-0.0067^{***}$ (SE $=0.0020$) at MMI$\geq$V to $-0.0193^{***}$ (SE $=0.0033$)
+at MMI$\geq$VI and $-0.0299^{***}$ (SE $=0.0053$) at MMI$\geq$VII (``Very
+Strong''). We read this as suggestive rather than a clean causal
+dose-response, for two reasons we state plainly. First, the primary CS(2021)
+estimator does \emph{not} separate the two higher bins: the MMI$\geq$VII
+estimate ($-0.0101$, SE $=0.0067$, n.s.) is if anything slightly smaller in
+magnitude than the MMI$\geq$VI estimate ($-0.0117$), reflecting the small,
+imprecise treated cohort at that threshold (833 villages). Second, changing the
+threshold also changes which cohorts and events enter the treated group, so the
+comparison is not a pure intensity contrast holding composition fixed. The
+gradient is therefore consistent with greater structural destruction at higher
+MMI generating more disruption, but we do not lean on it as identified
+dose-response evidence.
 
 \subsection{Event Study}
 
@@ -1488,9 +1492,11 @@ clean pre-trend. Robbery ($+0.0004$) and assault ($-0.0027$) are flat and
 insignificant.
 Communal conflict \emph{falls}. Three inferences follow. First, the decline in
 communal conflict is not part of a general improvement in local order:
-property crime moves sharply in the opposite direction. Second, post-disaster
-economic stress is real and behaviorally active: the theft response is the
-classic scarcity signature. Studies of ordinary income shocks find the same
+property crime moves sharply in the opposite direction. Second, the theft rise
+is consistent with heightened post-disaster economic stress, though on its own
+it does not identify the underlying economic channel, since theft can also rise
+from weaker guardianship, abandoned dwellings, aid inflows, or changed reporting;
+we return to this limitation below. Studies of ordinary income shocks find the same
 asymmetry, with property crime responding far more strongly than violent
 crime \citep{mehlum_et_al2006, blakeslee_fishman2018}. This pattern also rules
 out a pure deterrence reading of the theft rise, in which theft climbs only
@@ -1883,11 +1889,12 @@ pacify.
 
 Two policy implications follow, both deliberately modest given the design's
 limits. First, the crime-comparison evidence (Section~\ref{sec:mechanism})
-shows that property crime rises even as communal violence falls.
-Post-disaster economic stress is real and behaviorally active, and disaster
-response should address it directly, through livelihood support and
-property security, rather than treat a quiet communal-conflict count as
-evidence that no economic harm occurred. Second, and more speculatively,
+shows that property crime rises even as communal violence falls, a pattern
+consistent with real post-disaster economic stress even though our data do not
+by themselves identify the channel. Disaster
+response should therefore not treat a quiet communal-conflict count as
+evidence that no economic harm occurred, and should address livelihood and
+property security directly. Second, and more speculatively,
 the decline in communal violence should not be read as inter-group tensions
 having eased. If the operative channel is disruption of the social
 technology of collective violence (assembly, coordination, the absence of
@@ -1977,9 +1984,9 @@ rather than a policy conclusion in its own right.
 \begin{table}[H]
   \centering
   \caption{Robustness: Kabupaten-Level Clustering, nb2005 Baseline\\
-    \textit{Takeaway: both outcomes remain significant at the 1 percent level
-    under kabupaten clustering, so the result is not sensitive to spatial
-    dependence in the errors.}}
+    \textit{Takeaway: both outcomes remain significant at the 5 percent level
+    under kabupaten clustering, though not under the more conservative
+    province-level inference.}}
   \label{tab:robust_cluster_nb2005}
   \small
   \input{tables/tab_robust_cluster_nb2005.tex}
@@ -2236,7 +2243,7 @@ summarized in Section~\ref{sec:robustness}.
   \caption{Goodman-Bacon Decomposition of TWFE Absorbing Estimate\\
     \footnotesize\textit{Note:} $x$-axis = weight on each 2$\times$2 DiD;
     $y$-axis = DiD coefficient. Dot size proportional to weight.
-    96.9\% of weight from never-treated vs.\ timing group comparisons.
+    96.2\% of weight from never-treated vs.\ timing group comparisons.
     Baseline: nb2005, $D_{treat}$ (absorbing, window-aligned first exposure),
     balanced panel $N = 274{,}288$.
     Source: \citet{goodman_bacon2021}.}
@@ -2355,16 +2362,19 @@ more recent G7 and the Padang 2009 cohort G4, and G6 is positive in the
 no-controls specification. Table~\ref{tab:loco_nb2005} answers the
 dependence question directly, re-estimating the no-controls CS(2021) ATT while
 dropping each treatment cohort one at a time and re-weighting the six cohort
-ATTs equally instead of by cohort share. Because each major earthquake maps
-onto one first-exposure cohort (Padang to G4, the 2018 Lombok--Palu events to
-G7), leaving out a cohort is equivalent to leaving out the event that
-identifies it.
+ATTs equally instead of by cohort share. This is a leave-one-cohort-out check,
+not a clean leave-one-event-out check: because a single first-exposure cohort
+can bundle more than one earthquake (the 2018 Lombok and Palu events both fall
+in G7), dropping a cohort can remove more than one event, and isolating
+individual events would require the event-level design we discuss as an
+extension. What the exercise does establish is that no single cohort drives the
+sign.
 
 \begin{table}[H]
   \centering
-  \caption{Leave-One-Cohort-Out (equivalently, Leave-One-Event-Out)\\
+  \caption{Leave-One-Cohort-Out\\
     \textit{Baseline: nb2005, no controls (all six cohorts estimable).
-    Takeaway: every re-estimate stays negative, so no single earthquake,
+    Takeaway: every re-estimate stays negative, so no single cohort,
     cohort, or province drives the result.}}
   \label{tab:loco_nb2005}
   \footnotesize
