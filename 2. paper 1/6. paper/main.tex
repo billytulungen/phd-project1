@@ -223,13 +223,16 @@ mechanism through which earthquakes \emph{increased} conflict in imperial China
 \citep{bai2023}. This principle organizes the otherwise contradictory
 cross-national record and makes the empirical task concrete: the composition of
 disorder, which acts rise and which fall, reveals which of these inputs a given
-shock moves. What was
-unknown before is exactly what the cross-national literature could not settle.
-Country-level studies disagree even on the sign of the disaster--conflict
-relationship (\citealt{brancati2007} and \citealt{nel_righarts2008} find that
-disasters raise conflict risk; \citealt{slettebak2012} finds, if anything,
-less), and none can observe the local outcomes, timing, and inputs needed to
-say why. Our identifying move is to trace the same shock across outcomes that
+shock moves. The cross-national record is genuinely mixed, and recent work has
+begun to disaggregate it: country-level studies disagree even on the sign of the
+disaster--conflict relationship (\citealt{brancati2007} and
+\citealt{nel_righarts2008} find that disasters raise conflict risk;
+\citealt{slettebak2012} finds, if anything, less), while newer localized evidence
+finds that disasters can lower conflict where they strike but raise it in
+neighbouring areas through spatial displacement \citep{amarasinghe_et_al2025}.
+What these studies cannot observe is the local outcomes, timing, and inputs
+needed to say \emph{why} a shock moves conflict in one direction rather than
+another, and whether a local decline is genuine suppression or mere relocation. Our identifying move is to trace the same shock across outcomes that
 differ in whether they require coordination: the survey that records communal
 conflict also records theft, robbery, and assault. After an earthquake, theft
 rises sharply while assault is flat and communal conflict falls. This pattern is
@@ -241,7 +244,11 @@ kind, on which channels are and are not consistent with the data, is rarely
 available in this literature, and it speaks to the debate between opportunity-cost
 (\citealt{becker1968}; \citealt{dube_vargas2013}) and scarcity
 (\citealt{ray_esteban2017}) accounts of conflict, within the organizing
-framework of \citet{blattman_miguel2010}.
+framework of \citet{blattman_miguel2010}. We also confront the displacement
+concern directly: exploiting the geography of each shock, we show that the local
+decline is not offset by a rise in conflict among nearby never-treated villages,
+so the suppression we estimate is not merely spatial relocation of the kind
+\citet{amarasinghe_et_al2025} document (Section~\ref{subsec:displacement}).
 
 Second, and more narrowly, we provide the first village-level causal estimate of
 the earthquake--conflict relationship for Indonesia, a country with both the
@@ -1103,6 +1110,52 @@ shock window itself, carries the effect.
     Treatment timing is window-aligned first exposure.}
   \label{fig:eventstudy_nb2005}
 \end{figure}
+
+\subsection{Does the Decline Displace? Conflict in Neighbouring Villages}
+\label{subsec:displacement}
+
+A within-village fall in reported communal conflict need not mean less conflict
+overall. Recent evidence finds that natural disasters can \emph{lower} conflict
+in directly affected localities while \emph{raising} it in neighbouring ones,
+so that total conflict rises through spatial displacement
+\citep{amarasinghe_et_al2025}. Because this mechanism would reverse the welfare
+reading of our result, we test for it directly rather than assume it away.
+
+We restrict attention to villages that are \emph{never} directly exposed to
+strong shaking and ask whether their conflict rises after a nearby village is
+first treated. For each never-treated village and wave we compute the distance
+to the nearest \emph{already}-treated village and assign it to a mutually
+exclusive proximity ring, within 0--25, 25--50, or 50--100 km; villages more
+than 100 km from any treated village are the omitted pure control. The ring
+indicators are time-varying, switching on only once a neighbour is first
+treated, so that with village and wave fixed effects the coefficients recover
+the within-village change in conflict when a nearby village enters the
+post-earthquake state. Table~\ref{tab:displacement_nb2005} reports the results.
+
+The point estimates are small and positive in the naive specification (about
+$+0.003$ within 25 km, roughly a quarter of the magnitude of the within-village
+decline), but none is statistically significant at conventional levels under
+either village-level or kabupaten-level clustering, and all three fall to near
+zero, two turning negative, once province$\times$wave fixed effects absorb
+regional shocks. We therefore find no evidence that the local decline in
+communal conflict is offset by displacement onto neighbouring villages. This
+distinguishes our setting from the displacement pattern of
+\citet{amarasinghe_et_al2025}: within Indonesia's seismic zone, strong shaking
+appears to suppress communal conflict where it strikes without measurably
+relocating it nearby. We read this as bounding, not eliminating, the
+displacement concern, since PODES cannot track individuals who relocate across
+village boundaries.
+
+\begin{table}[H]
+  \centering
+  \caption{Spatial Displacement: Conflict in Never-Treated Villages by
+    Proximity to Treated Villages\\
+    \textit{Takeaway: no statistically significant rise in conflict near treated
+    villages, so the local decline is not simply relocated.}}
+  \label{tab:displacement_nb2005}
+  \small
+  \input{tables/tab_displacement_nb2005.tex}
+\end{table}
 
 %===============================================================================
 \section{Threats to Identification and Robustness}

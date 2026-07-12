@@ -1,0 +1,36 @@
+% Built 2026-07-13 from verified 2. log/09_displacement_rings_nb2005.log.
+% Never-treated villages only (N=196,924). Time-varying proximity rings to the
+% nearest ALREADY-treated village; >100 km = omitted pure control.
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lccc}
+\toprule
+ & (1) & (2) & (3) \\
+Proximity ring to nearest & Village + wave FE & Village + wave FE & Village + \\
+already-treated village & (village cluster) & (kabupaten cluster) & prov.$\times$wave FE \\
+\midrule
+Within 0--25 km      & $+0.0028$ & $+0.0028$ & $+0.0004$ \\
+                     & $(0.0018)$ & $(0.0029)$ & $(0.0026)$ \\
+25--50 km            & $+0.0027$ & $+0.0027$ & $-0.0021$ \\
+                     & $(0.0021)$ & $(0.0030)$ & $(0.0026)$ \\
+50--100 km           & $+0.0019$ & $+0.0019$ & $-0.0007$ \\
+                     & $(0.0021)$ & $(0.0030)$ & $(0.0029)$ \\
+\midrule
+Villages             & \multicolumn{3}{c}{never-treated only} \\
+Observations         & \multicolumn{3}{c}{196,924} \\
+Baseline conflict mean & \multicolumn{3}{c}{0.026} \\
+\bottomrule
+\multicolumn{4}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} Sample: villages
+ in the KRB Medium/High zone that are \emph{never} directly exposed to
+ MMI$\geq$VI. Each ring indicator equals one when the village's nearest
+ \emph{already}-treated village (window-aligned first exposure $\leq$ current
+ wave) falls in that distance band, and zero otherwise; rings are mutually
+ exclusive (assigned by nearest already-treated village) and time-varying, so a
+ village switches on only after a neighbour is first treated. Villages more than
+ 100 km from any treated village are the omitted pure-control group. Column (3)
+ adds province$\times$wave fixed effects to absorb regional shocks. No ring
+ coefficient is statistically significant at conventional levels in any
+ specification, and all vanish or turn negative once regional shocks are
+ absorbed, so there is no evidence that the local decline in communal conflict is
+ offset by displacement onto neighbouring villages. SE clustered as indicated.
+ $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.} \\
+\end{tabular}
