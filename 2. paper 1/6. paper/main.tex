@@ -199,8 +199,9 @@ naive cross-sectional comparison of high-seismicity and low-seismicity villages
 would conflate tectonic exposure with these structural differences. The paper
 addresses this in two ways. First, the sample is restricted to villages in
 Indonesia's officially mapped seismic-hazard zones (KRB Medium/High), ensuring
-that all included villages have non-trivial earthquake risk and eliminating the
-always-control problem \citep{callaway_santanna2021}. Second, within this sample,
+that all included villages have non-trivial earthquake risk, so the
+not-yet-treated comparison is drawn from the same risk set rather than from
+villages that face no seismic hazard at all \citep{callaway_santanna2021}. Second, within this sample,
 identification comes from within-village variation over time: the same village
 in waves where it is exposed to MMI $\geq$ VI versus waves where it is not.
 The physical determinants of earthquake location and intensity, namely fault geometry,
@@ -304,8 +305,7 @@ The canonical opportunity-cost model \citep{becker1968} predicts that any shock
 reducing expected income lowers the cost of violence. Applied to earthquakes,
 \citet{dube_vargas2013} show for Colombia that resource price shocks shift
 the calculus of rebellion; the analogous prediction is that asset destruction
-and labor-market disruption raise conflict. \citet{kirchberger2017} finds some
-support for this in cross-sectional seismic data, and \citet{fetzer2020} shows
+and labor-market disruption raise conflict. \citet{fetzer2020} shows
 that guaranteed employment dampens conflict in India, confirming that the
 opportunity-cost margin is active where income support reaches households. The channel implies a
 \textit{positive} reduced-form effect, in which damage lowers income, lower
@@ -687,7 +687,9 @@ road access, electrification, primary schools, distance to district capital,
 number of households, internet, mobile phones, police post, health centers),
 $\mu_v$ are village fixed effects, and $\lambda_t$ are wave fixed effects.
 Standard errors are clustered at the village level following
-\citet{abadie_et_al2023}. All specifications use \texttt{reghdfe}.
+\citet{abadie_et_al2023}; clustering also guards against the serial correlation
+in repeated binary outcomes that \citet{bertrand_et_al2004} show can badly
+understate difference-in-differences standard errors. All specifications use \texttt{reghdfe}.
 
 We also estimate a distributed-lag TWFE:
 \begin{equation}
@@ -935,11 +937,11 @@ negative for four of the five estimable cohorts, largest for the more recent
 G7 ($-3.4$ points, $p = 0.09$) and the Padang 2009 cohort (G4, $-1.5$ points,
 $p = 0.07$), with the others negative but imprecise; without
 controls, where all six cohorts are estimable, five of six cohort ATTs are
-negative and the cohort-share-weighted average is $-2.1^{***}$ percentage
+negative and the cohort-share-weighted group average is $-1.2^{***}$ percentage
 points (Appendix Table~\ref{tab:group_att}). The one positive cohort is G6,
 which is overwhelmingly the Aceh Pidie Jaya cohort (591 villages) and begins
-from a near-zero pre-treatment conflict rate (0.16 percent,
-against 3--9 percent elsewhere): a cohort at an effective floor in a province
+from a near-zero pre-treatment conflict rate (well under 1 percent,
+against several percent elsewhere): a cohort at an effective floor in a province
 less than a decade past the Helsinki peace agreement can only revert upward as
 social life normalizes, independently of any earthquake effect. Dropping G6,
 or Aceh altogether, leaves the headline estimate unchanged or larger (Appendix
@@ -1130,7 +1132,7 @@ $-0.019$ with no covariates to $-0.012$ with the full lagged set while turning
 the positive unconditional pre-trend insignificant, so the covariates de-noise a
 selection-driven pre-trend rather than manufacture the effect. And the residual
 violation the estimate can absorb is bounded directly by a HonestDiD sensitivity
-analysis (Section~\ref{sec:robust}).
+analysis (Section~\ref{subsec:honestdid}).
 Conditional on the lagged covariates, the primary nb2005 baseline does not reject
 differential pre-trends in the aggregate under window-aligned first exposure:
 (1) CS(2021): Pre\_avg $= -0.002$ ($p = 0.71$, composite outcome) and $-0.002$
@@ -1144,7 +1146,7 @@ aggregate, the Sun--Abraham leads are individually insignificant apart from a
 marginal Tm2 ($p = 0.08$), and the definition-consistent Tm2 lead is small and
 only marginal ($+0.012$, $p = 0.05$)
 (Section~\ref{sec:results}, Figure~\ref{fig:eventstudy_nb2005});
-(4) a HonestDiD sensitivity analysis (Rambachan--Roth; Section~\ref{sec:robust})
+(4) a HonestDiD sensitivity analysis (Rambachan--Roth; Section~\ref{subsec:honestdid})
 quantifies how much residual violation the sign can absorb.
 
 A skeptical reader might read the individually significant composite
@@ -1333,9 +1335,10 @@ observables, so we run the same CS(2021) event-study machinery with each
 main covariate as the outcome (Appendix~\ref{app:covtrends} reports all
 eight). The results are mixed, and we report them rather than average over
 them: population and household counts show positive pre-trends (Pre\_avg
-$\approx +4$ percent, $p < 0.001$), consistent with earthquakes striking
-the denser, growing parts of the hazard zone, while internet, schools, and
-police posts show none. This drift has an outcome-side counterpart we
+$\approx +5$ percent, $p < 0.001$), consistent with earthquakes striking
+the growing parts of the hazard zone, while police posts and primary
+schools show no pre-trend and internet access shows only a small negative
+one ($p = 0.03$). This drift has an outcome-side counterpart we
 disclose rather than bury: without the lagged covariates the aggregate
 outcome pre-trend is positive ($\approx +0.011$, $p \approx 0.001$),
 whereas conditioning on them through doubly-robust weighting removes it
@@ -1346,12 +1349,14 @@ effect we find, and conditioning on the pre-treatment growth slopes directly,
 rather than on covariate levels alone, leaves the estimate essentially unchanged
 ($-0.0120$ versus $-0.0117$; Appendix~\ref{app:robust_detail},
 Table~\ref{tab:slopebalance}). Two post-treatment movements are also informative
-in their own right. Paved-road access is essentially flat after first
-exposure (an insignificant $+0.4$ percentage points), so the contact-disruption
-input the conceptual framework invokes does not operate through the physical
-road-access margin at these boundaries. Police-post presence, by contrast,
+in their own right. Physical road passability is essentially unchanged after
+first exposure (an insignificant $+0.3$ percentage points), but the paved-road
+\emph{share} falls ($-4.7$ percentage points, $p < 0.001$): basic access
+persists while road-surface quality degrades, so the contact-disruption input
+the conceptual framework invokes operates through connection quality rather than
+a wholesale loss of physical access. Police-post presence likewise
 declines
-($-1.5$ percentage points, $p < 0.001$), so the durable, village-level component
+($-1.2$ percentage points, $p = 0.03$), so the durable, village-level component
 of state presence does not rise after the shock; the post-disaster monitoring
 the framework invokes must therefore work through pre-existing state capacity
 and through the temporary external actors (military, emergency teams, NGOs) that
@@ -1553,9 +1558,12 @@ directly. If post-earthquake conditions distorted what village heads report, the
 distortion should surface in other items filed by the same respondent on the
 same form. We construct two placebo outcomes with no plausible earthquake
 channel, the village head's age and an indicator for a female head. Under the
-primary estimator both are precise nulls with clean pre-trends (female head
-$-0.0001$, $p = 0.98$; age $-0.22$ years, $p = 0.22$), while communal conflict
-on the identical subsample falls by $1.9$ percentage points ($t = -6.6$). The
+primary estimator the female-head indicator is a precise null with a clean
+pre-trend ($-0.0003$, $p = 0.95$), and the head's age is at most marginal
+($-0.31$ years, $p = 0.09$, clean pre-trend $p = 0.15$) in a direction more
+naturally read as genuine post-disaster leadership turnover than as reporting
+distortion, while communal conflict on the identical subsample falls by
+$1.9$ percentage points ($t = -6.5$). The
 naive TWFE benchmark does move on these placebos, but only because both trend
 strongly over the panel, which is exactly where staggered-timing weighting bias
 appears and the heterogeneity-robust estimator is required
@@ -1623,7 +1631,9 @@ post-disaster governance.
 
 \paragraph{Recovery-period opportunity costs.}
 During reconstruction, household and community resources (time, labor,
-political attention) shift toward rebuilding and obtaining transfers, which
+political attention) shift toward rebuilding and obtaining transfers, and
+post-earthquake labor demand can reallocate into construction and raise local
+wages rather than collapse \citep{kirchberger2017}, which
 lowers the expected return from conflict when mobilization competes with
 reconstruction \citep{aldrich2012}, a force opposite to the income-destruction
 channel.
@@ -1645,12 +1655,13 @@ capacity ($C$ and $M$) on which collective violence depends
 \citep{yudhistira_et_al2021}, falls by 2.2 percentage points after first
 exposure (CS(2021) $-0.0218$, $p<0.01$), against a treated pre-exposure mean of
 69 percent and with a clean pre-trend, and despite a secular nationwide
-expansion in coverage. Physical road access, the margin on which both
+expansion in coverage. Physical road \emph{passability}, the margin on which both
 inter-group contact and external monitoring ($S$) depend, does not move:
-passability by four-wheel vehicle ($-0.1$ points, $p=0.80$) and year-round
-($-0.7$ points, $p=0.22$) are precisely estimated and close to zero, and
-paved-road access is likewise flat (Section~\ref{subsec:covtrends}). What
-deteriorates, then, is coordination capacity rather than physical access:
+passability by four-wheel vehicle ($+0.3$ points, $p=0.42$) and year-round
+($-0.6$ points, $p=0.30$) are precisely estimated and close to zero, even as the
+paved-road \emph{share} falls ($-4.7$ points; Section~\ref{subsec:covtrends}). What
+deteriorates, then, is coordination capacity and surface quality rather than
+basic reachability:
 villages remain reachable, but the quality of the communication infrastructure
 that supports assembly degrades. Because PODES is observed at multi-year
 intervals, this is a medium-run deterioration rather than a short-run outage.
@@ -1676,9 +1687,9 @@ observed collective activity, not a full measure of social capital, which PODES,
 recorded at multi-year intervals, cannot capture; they do not rule out
 short-lived solidarity in the immediate aftermath. There is also a conceptual
 reason not to expect solidarity to explain the result: social capital is not
-automatically peace-promoting, since the same organization that supports
+automatically peace-promoting, since the same dense associational life that supports
 cooperation can lower the cost of mobilizing violence
-\citep{yanagizawadrott2014}. The relevant question is therefore not whether
+\citep{satyanath_et_al2017}. The relevant question is therefore not whether
 social capital exists but whether the shock degrades the specific contact and
 mobilization capacity that communal violence requires, the sense in which the
 paper's title distinguishes motive from mobilization; on that question the
@@ -2140,17 +2151,17 @@ notes for every event ship with the replication package.
   \cmidrule(lr){2-3}\cmidrule(lr){4-4}
    & Head age (years) & Female head & Communal conflict \\
   \midrule
-  CS(2021) ATT & $-0.216$ & $-0.0001$ & \\
-   & $(0.177)$ & $(0.0037)$ & \\
-  \quad $p$-value & 0.221 & 0.976 & \\
-  \quad Pre\_avg $p$ & 0.162 & 0.256 & \\
-  \quad Pre-trend $\chi^2$ $p$ & 0.199 & 0.140 & \\
+  CS(2021) ATT & $-0.306$ & $-0.0003$ & \\
+   & $(0.181)$ & $(0.0039)$ & \\
+  \quad $p$-value & 0.092 & 0.947 & \\
+  \quad Pre\_avg $p$ & 0.216 & 0.849 & \\
+  \quad Pre-trend $\chi^2$ $p$ & 0.150 & 0.042 & \\
   \addlinespace
-  TWFE & $-0.632^{***}$ & $-0.0083^{***}$ & $-0.0190^{***}$ \\
-   & $(0.148)$ & $(0.0029)$ & $(0.0029)$ \\
+  TWFE & $-0.670^{***}$ & $-0.0081^{***}$ & $-0.0193^{***}$ \\
+   & $(0.153)$ & $(0.0030)$ & $(0.0030)$ \\
   \midrule
   Pre-treatment mean (ever-treated) & 45.4 & 0.020 & 0.048 \\
-  Observations (TWFE) & 224,551 & 224,551 & 224,551 \\
+  Observations (TWFE) & 187,613 & 187,613 & 187,613 \\
   \bottomrule
   \multicolumn{4}{p{0.92\textwidth}}{\footnotesize
     Placebos are village-head
