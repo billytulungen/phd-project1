@@ -85,21 +85,27 @@
     strong seismic exposure (Modified Mercalli Intensity $\geq$ VI) on
     reported communal conflict in villages within Indonesia's official
     seismic-hazard zones. In a staggered difference-in-differences design
-    following Callaway and Sant'Anna (2021), a village's first strong
-    earthquake reduces its reported communal conflict probability by
-    1.2 percentage points, roughly a quarter of the 4.8 percent
-    pre-treatment rate among ever-treated villages, with no evidence of
-    reversal over the following decade. The same shock, recorded on the same survey form, moves
-    individual and collective disorder in opposite directions: village theft
-    \emph{rises} by 7.0 percentage points while assault stays flat and communal
-    conflict falls. Economic stress is therefore real and behaviorally active, but it
-    surfaces as individual predation, not violence: the evidence is most
-    consistent with the shock weakening the contact, mobilization, and
-    monitoring-evasion inputs that collective violence requires and individual
-    theft does not, rather than resolving grievances. The
-    result survives pre-trend tests, HonestDiD sensitivity, leave-one-cohort-out
-    and leave-one-event-out checks, randomization inference, placebo
-    outcomes from the same survey form, and alternative estimators.
+    following Callaway and Sant'Anna (2021), and across a consensus of five
+    estimators spanning $-0.9$ to $-1.9$ percentage points, a village's first
+    strong earthquake reduces its reported communal conflict probability, by
+    about 1.2 percentage points at the pooled estimate, roughly a quarter of the
+    4.8 percent pre-treatment rate among ever-treated villages. The variation is
+    driven by 29 distinct earthquakes, and the reduction is identified mainly off
+    Indonesia's major shocks: we are candid that weighting every earthquake
+    equally, or clustering at the province level, leaves the average imprecise,
+    while a spatial randomization that relocates the shocks confirms that no
+    random placement reproduces the observed suppression. The paper's central
+    finding is a composition result. The same shock, recorded on the same survey
+    form, moves individual and collective disorder in opposite directions:
+    village theft \emph{rises} by 7.0 percentage points while assault stays flat
+    and communal conflict falls, and the local decline is not displaced onto
+    neighbouring villages. This pattern is consistent with economic stress that
+    surfaces as individual predation rather than organized violence, as the shock
+    weakens the contact, mobilization, and monitoring-evasion inputs that
+    collective violence requires and individual theft does not. We do not
+    identify the economic channel directly, which would require welfare
+    microdata, and we read the mechanism evidence as reduced-form patterns
+    consistent with a capacity account rather than as proof of it.
   \end{abstract}
 
   \vspace{1cm}
@@ -144,8 +150,12 @@ theory, because the leading channels predict opposite signs.
 The main finding is that strong seismic exposure, defined as shaking of
 Modified Mercalli Intensity (MMI) VI or above, the level at which ordinary
 masonry buildings begin to crack, reduces the probability of reported
-communal conflict by 1.2 percentage points in villages within Indonesia's
-medium/high seismic-hazard zones. The relevant benchmark is the treated
+communal conflict in villages within Indonesia's
+medium/high seismic-hazard zones. A consensus of five estimators places the
+pooled reduction between about 0.9 and 1.9 percentage points, with the primary
+Callaway--Sant'Anna estimate at 1.2 points; as we discuss below, the effect is
+identified mainly off Indonesia's major earthquakes and is imprecise when every
+earthquake is weighted equally. The relevant benchmark is the treated
 villages' own baseline: ever-treated villages reported communal conflict
 at a 4.8 percent rate before exposure (roughly twice the 2.5 percent
 pooled sample mean, since earthquakes strike the more
@@ -214,18 +224,19 @@ village-level social and political conditions, conditional on the hazard-zone
 restriction, village fixed effects, and pre-treatment trajectories.
 
 This paper contributes to the economics of conflict in two ways. First and
-foremost, the earthquake setting lets us say something general about the
-production of collective violence: a negative shock can raise the economic
+foremost, it isolates \emph{which margin} of disorder a negative shock moves. A
+shock can raise the economic
 motive for disorder while destroying the mobilization capacity that converts
-motive into organized group violence. Which of these forces dominates is what
-sets the sign of the net effect. A shock lowers collective violence where it
+motive into organized group violence, and which of these forces dominates sets
+the sign of the net effect: a shock lowers collective violence where it
 degrades the capacity to organize it, namely inter-group contact, mobilization,
-and the ability to evade monitoring, faster than it raises the motive; it raises
+and the ability to evade monitoring, faster than it raises the motive, and raises
 collective violence where the reverse holds, as when the shock instead supplies
 mobilization capacity by serving as a coordination or legitimacy focal point, the
 mechanism through which earthquakes \emph{increased} conflict in imperial China
-\citep{bai2023}. This principle organizes the otherwise contradictory
-cross-national record and makes the empirical task concrete: the composition of
+\citep{bai2023}. Rather than adjudicate the contradictory
+cross-national record on the sign of the disaster--conflict relationship, we make
+the mechanism observable: the composition of
 disorder, which acts rise and which fall, reveals which of these inputs a given
 shock moves. The cross-national record is genuinely mixed, and recent work has
 begun to disaggregate it: country-level studies disagree even on the sign of the
@@ -870,23 +881,27 @@ Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which
 immediate effects ($t_0 = -0.0174^{***}$ composite; $-0.0072^{**}$
 definition-consistent); its pre-treatment leads are individually insignificant
 apart from a marginal composite lead at $t_{-2}$ ($p = 0.08$), which we take up
-directly in the identification discussion below. We treat the composite
-indicator as the headline outcome and the \emph{warga} indicator as a more
-conservative, definition-consistent check. The two agree in sign and dynamic
-shape; the \emph{warga} simple ATT is less precise, significant at the dynamic
-$t_{+1}$ and Sun--Abraham $t_0$ margins and under the absorbing TWFE estimator
-($-0.0086^{***}$, SE $= 0.003$; Section~\ref{sec:robustness}) but not in the
-pooled CS average ($p = 0.45$), so the imprecision is specific to that one
-estimator--outcome cell rather than a sign the effect is absent; no claim in the
-paper depends on the \emph{warga} aggregate
-reaching significance. Decomposing the composite into its subtypes under the
-absorbing estimator confirms that the headline decline is not manufactured by the
-subtypes that enter the definition only after 2008. The definition-consistent
-civilian subtype falls by $0.0086^{***}$ and the inter-village subtype by
-$0.0117^{***}$, each significant on its own and together accounting for the bulk
-of the composite $-0.0194$, while the ethnic subtype is too rare to matter
-($-0.0005$, base rate $0.07$ percent). The effect is thus broad-based across
-subtypes rather than loaded onto the later-added, harder-to-measure categories.
+directly in the identification discussion below. We confront the tension between
+the two outcomes head-on rather than lead with whichever is stronger. The
+composite is the broader measure but changes definition at 2008; the \emph{warga}
+civilian-conflict indicator is the one series measured identically in every wave,
+and its \emph{pooled} CS estimate is an insignificant null ($-0.0035$,
+$p = 0.45$). We do not hide that a reader who requires significance on the
+fully-comparable series under the primary estimator does not find it. Three facts
+nonetheless lead us to read this as a precision limitation of a rarer outcome
+rather than as evidence the effect is absent. First, the same \emph{warga}
+outcome \emph{is} significant on the absorbing TWFE ($-0.0086^{***}$), the
+Sun--Abraham onset ($-0.0072^{**}$), and the CS dynamic $t_{+1}$ ($-0.0096^{**}$)
+margins, so the insignificance is confined to the pooled CS cell, where the
+scarcity of \emph{warga} events costs power. Second, decomposing the composite
+into subtypes under the absorbing estimator shows the headline decline is carried
+by exactly the definition-stable components: the civilian subtype falls
+$0.0086^{***}$ and the inter-village subtype $0.0117^{***}$, together accounting
+for the bulk of the composite $-0.0194$, while the ethnic subtype is too rare to
+matter ($-0.0005$, base rate $0.07$ percent), so the decline is not manufactured
+by the categories added after 2008. Third, the two outcomes agree in sign and
+dynamic shape throughout. We therefore lead with the composite for statistical
+power while treating the \emph{warga} results as the honest floor of the claim.
 
 \begin{table}[H]
   \centering
@@ -1604,7 +1619,15 @@ provides discriminating evidence. The key observation is that PODES records
 not only communal violence but also village-level crime, and different
 theories of the earthquake--conflict link make sharply different predictions
 across these outcomes. We first present that evidence, then discuss the
-channels it selects.
+channels it selects. We are explicit throughout about what this evidence can and
+cannot do. It establishes which \emph{margins} of disorder move together, which is
+enough to discriminate among competing theories of the sign, but it does not
+\emph{identify} the underlying economic channel, because PODES does not measure
+household welfare, consumption, or labor-market outcomes. We therefore read the
+mechanism results as reduced-form patterns consistent with a capacity account
+rather than as proof of it, and we flag direct welfare and labor outcomes, for
+example from the National Socio-Economic Survey (Susenas), as the measurement
+that would convert this consistency into identification of the economic channel.
 
 \subsection{Discriminating Evidence: The Composition of Social Disorder}
 \label{subsec:crime_discrimination}
