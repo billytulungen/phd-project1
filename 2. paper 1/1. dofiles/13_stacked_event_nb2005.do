@@ -123,6 +123,36 @@ reghdfe conflict_any D, absorb(sv sw) vce(cluster stack_id)
 di as text "  RESULT stacked_eclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") N=" e(N) " nclust=" e(N_clust)
 
 di as text ""
+di as text "==== (3) EVENT-SPECIFIC DiDs + t-test on the 26 coefficients ===="
+* Plain CRVE at 26 unbalanced event clusters, with controls duplicated across
+* stacks, is not guaranteed conservative. The clean event-level inference is to
+* estimate one DiD per stack (each on its OWN controls) and t-test the mean of
+* the 26 event-specific effects (25 df); this is immune to control duplication.
+tempname EB
+postfile `EB' double b_event using "3. temp/stacked_event_specific.dta", replace
+levelsof stack_id, local(slist)
+foreach s of local slist {
+    capture reghdfe conflict_any D if stack_id == `s', absorb(village_code wave_num) vce(cluster village_code)
+    if !_rc post `EB' (_b[D])
+}
+postclose `EB'
+preserve
+    use "3. temp/stacked_event_specific.dta", clear
+    qui summ b_event
+    local m = r(mean)
+    local sd = r(sd)
+    local nn = r(N)
+    local se = `sd'/sqrt(`nn')
+    local t = `m'/`se'
+    count if b_event < 0
+    local neg = r(N)
+    qui summ b_event, detail
+    di as text "  RESULT event_specific: n=" `nn' "  mean=" %8.4f `m' "  median=" %8.4f r(p50) ///
+        "  SE(mean)=" %7.4f `se' "  t=" %6.2f `t' "  p=" %6.4f 2*ttail(`nn'-1, abs(`t')) ///
+        "  negative=" `neg' "/" `nn'
+restore
+
+di as text ""
 di as text "==== baseline conflict (stacked pre-treatment, treated) ===="
 summ conflict_any if treated == 1 & post == 0
 di as text "13_stacked_event_nb2005.do DONE $S_DATE $S_TIME"
