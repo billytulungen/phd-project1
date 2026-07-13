@@ -902,10 +902,10 @@ matter ($-0.0005$, base rate $0.07$ percent), so the decline is not manufactured
 by the categories added after 2008. Third, the two outcomes agree in sign and
 dynamic shape throughout. We therefore lead with the composite for statistical
 power while treating the \emph{warga} results as the honest floor of the claim.
-That floor is not zero: once the comparison is made local, matching villages
-shaken above and below the damage threshold by the same earthquake, the
-\emph{warga} effect is itself negative and significant
-(Section~\ref{subsec:stacked}).
+In the local same-earthquake comparison of Section~\ref{subsec:stacked} the
+\emph{warga} estimate turns negative and significant under village clustering,
+which we report, but that significance is sensitive to the pre-period, so we do
+not treat it as overturning the pooled \emph{warga} null.
 
 \begin{table}[H]
   \centering
@@ -1297,24 +1297,31 @@ compared to villages in the same footprint that felt mean MMI in $[4,6)$ and are
 not themselves strongly exposed, in event-relative time with event$\times$village
 and event$\times$wave fixed effects (Table~\ref{tab:local_stacked_nb2005}). This
 holds the earthquake, region, and hazard fixed and varies only whether shaking
-crossed the damage threshold. The local estimate is $-0.0127$, significant at the
-1 percent level under village and kabupaten clustering and at 10 percent under the
-29-cluster earthquake-level inference, and nineteen of the twenty-nine
-event-specific local estimates are negative. Most consequentially for the
-comparability concern of Section~\ref{sec:results}, the definition-consistent
-\emph{warga} outcome, a null under the pooled CS(2021) estimator, is negative and
-significant in this local design ($-0.0057$, $p = 0.02$ village-clustered,
-$p = 0.08$ kabupaten). The effect, in other words, survives the most demanding
-comparison the data allow, that of villages shaken above and below the damage
-threshold by one and the same earthquake, and it survives there on the outcome
-measured identically throughout the panel.
+crossed the damage threshold. The composite estimate is $-0.0127$, significant at
+the 1 percent level under village clustering, 5 percent under kabupaten, and 10
+percent under the 29-cluster earthquake-level inference, and nineteen of the
+twenty-nine event-specific local estimates are negative. This local comparison is
+where the design is most demanding on pre-trends, and the composite passes: there
+is no significant pre-lead, the within-pre-period placebo is insignificant
+($p = 0.37$), and restricting the baseline to the last pre-wave alone leaves the
+estimate at $-0.0101$ ($p = 0.01$). The composite effect therefore survives the
+sharpest comparison the data allow, villages shaken above and below the damage
+threshold by one and the same earthquake. We are candid about the limit of this
+exercise for the comparability question of Section~\ref{sec:results}: the
+definition-consistent \emph{warga} outcome is negative and significant here under
+village clustering ($-0.0057$, $p = 0.02$), but that significance is sensitive to
+the pre-period, falling to $-0.0038$ ($p = 0.22$) once only the last pre-wave
+anchors the baseline, so we do not claim the local design overturns the pooled
+\emph{warga} null. What the local comparison establishes is the robustness of the
+composite effect, not a rescue of the comparable outcome.
 
 \begin{table}[H]
   \centering
   \caption{Local Comparison: Villages Shaken Above vs Below the Damage Threshold
     by the Same Earthquake\\
-    \textit{Takeaway: the effect survives a same-earthquake felt-intensity
-    comparison, and the definition-consistent warga outcome is significant here.}}
+    \textit{Takeaway: the composite effect survives a same-earthquake
+    felt-intensity comparison and its pre-trend diagnostics; the warga estimate is
+    negative but pre-period-sensitive.}}
   \label{tab:local_stacked_nb2005}
   \small
   \input{tables/tab_local_stacked_nb2005.tex}

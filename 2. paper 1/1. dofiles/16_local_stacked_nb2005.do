@@ -76,6 +76,25 @@ foreach y in conflict_any conflict_warga {
     di as text "  RESULT `y'_eclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") nclust=" e(N_clust)
     reghdfe `y' D, absorb(sv sw) vce(cluster kab_id)
     di as text "  RESULT `y'_kclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ")"
+
+    * --- pre-trend diagnostics ---
+    * event study: leads/lags relative to rel==-1 (last pre-wave) as base
+    capture drop rt_*
+    gen rt_m2 = treated*(rel==-2)
+    gen rt_p0 = treated*(rel==0)
+    gen rt_p1 = treated*(rel==1)
+    gen rt_p2 = treated*(rel==2)
+    reghdfe `y' rt_m2 rt_p0 rt_p1 rt_p2, absorb(sv sw) vce(cluster village_code)
+    di as text "  RESULT `y'_eventstudy (base rel=-1): m2=" %8.4f _b[rt_m2] " (p=" %5.3f 2*ttail(e(df_r),abs(_b[rt_m2]/_se[rt_m2])) ")" ///
+        "  p0=" %8.4f _b[rt_p0] "  p1=" %8.4f _b[rt_p1] "  p2=" %8.4f _b[rt_p2]
+    * robustness: DiD using ONLY rel-1 as the pre-baseline (drop rel==-2)
+    reghdfe `y' D if rel != -2, absorb(sv sw) vce(cluster village_code)
+    di as text "  RESULT `y'_lastpre: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D]))
+    * pre-window placebo: within pre-period, rel==-1 vs rel==-2
+    gen byte Dpre = treated*(rel==-1)
+    reghdfe `y' Dpre if rel < 0, absorb(sv sw) vce(cluster village_code)
+    di as text "  RESULT `y'_placebo (pre rel-1 vs -2): b=" %8.4f _b[Dpre] " p=" %6.4f 2*ttail(e(df_r),abs(_b[Dpre]/_se[Dpre]))
+    drop rt_* Dpre
 }
 
 * event-specific (composite): one local DiD per event + t-test on the mean
@@ -95,12 +114,14 @@ preserve
     use "3. temp/local_event_specific.dta", clear
     qui summ b_event
     local nn = r(N)
+    local mean = r(mean)
     local se = r(sd)/sqrt(`nn')
-    local t = r(mean)/`se'
+    local t = `mean'/`se'
     count if b_event < 0
-    di as text "  RESULT local_event_specific: n=" `nn' "  mean=" %8.4f r(mean) ///
+    local neg = r(N)
+    di as text "  RESULT local_event_specific: n=" `nn' "  mean=" %8.4f `mean' ///
         "  SE(mean)=" %7.4f `se' "  t=" %6.2f `t' "  p=" %6.4f 2*ttail(`nn'-1, abs(`t')) ///
-        "  negative=" r(N) "/" `nn'
+        "  negative=" `neg' "/" `nn'
 restore
 di as text "16_local_stacked_nb2005.do DONE $S_DATE $S_TIME"
 log close
