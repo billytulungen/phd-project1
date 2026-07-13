@@ -8,10 +8,12 @@
 *   (ii) the full pre-conflict path (any conflict at rel<0),
 *   (iii) coarsened geography (population tercile, paved road, police post),
 * keeping only cells (earthquake x pre-conflict-pattern x geography) that contain
-* BOTH a treated and a control village (common support). Reversion dynamics are
-* then balanced across arms by construction. We re-estimate the local DiD on the
-* matched sample and, separately, on a NARROW MMI band (treated [6,7) vs control
-* [5,6)), and bootstrap the event-specific effects at the earthquake level.
+* BOTH a treated and a control village (common support). This is a SAMPLE
+* RESTRICTION for balance on observables, not a within-cell weighting; with ~99%
+* retention its bite is small, so we ALSO split by pre-conflict path to see where
+* the effect lives. We re-estimate the local DiD on the matched sample and,
+* separately, on a NARROW MMI band (treated [6,7) vs control [5,6)), and bootstrap
+* the event-specific effects at the earthquake level.
 * Input:  4. cleandata/podes_mmi_p2005_b2005.dta, 3. temp/local_control_stacks.csv
 * Output: 2. log/22_local_matched_nb2005.log
 ********************************************************************************
