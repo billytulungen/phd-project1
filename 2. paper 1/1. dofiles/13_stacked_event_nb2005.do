@@ -105,6 +105,13 @@ use `stackacc', clear
 egen stack_id = group(stack)
 egen sv = group(stack_id village_code)
 egen sw = group(stack_id wave_num)
+* export stackid -> ev_id crosswalk (for figure region labels)
+preserve
+    keep stack stack_id
+    bysort stack_id: keep if _n == 1
+    rename stack ev_id
+    export delimited "3. temp/stacked_event_xwalk.csv", replace
+restore
 di as text ""
 di as text "==== stacked dataset: obs=" _N ", stacks="
 quietly levelsof stack_id, local(sids)
