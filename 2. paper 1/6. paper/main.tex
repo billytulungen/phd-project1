@@ -1034,7 +1034,10 @@ switching rather than cumulative exposure. The comparison is still informative:
 if an earthquake's effect dissipated once the shaking passed, the absorbing
 estimate, which averages over many post-exposure years, would be diluted toward
 zero relative to the fresh-exposure effect. Instead the two are of similar size,
-consistent with an effect that persists rather than reverses.
+consistent with an effect that does not quickly dissipate. We are careful not to
+overread this as decade-long persistence: the dynamic effect is strongest one wave
+after exposure, and the longer-horizon estimates, while predominantly negative,
+are imprecise and rest on fewer cohorts.
 
 Table~\ref{tab:estimator_comparison} and Figure~\ref{fig:estimator_comparison}
 collect every estimator for the primary baseline in one place. Across
@@ -1186,8 +1189,19 @@ absorb the earthquake-year shock common to a province, the ring coefficients
 attenuate toward zero and lose significance, though they never turn positive.
 Either way, we find no evidence that the local decline in communal conflict is
 offset by displacement onto neighbours; if anything the decline extends outward.
-This distinguishes our setting from the displacement pattern of
-\citet{amarasinghe_et_al2025}. It also complements, rather than contradicts, the
+Because this is exactly the mechanism through which \citet{amarasinghe_et_al2025}
+find that disasters \emph{raise} total conflict, we make the comparison explicit
+by estimating the direct and ring effects in one system and aggregating them.
+The direct effect on treated villages ($-0.0126$) and the effects in the 0--25,
+25--50, and 50--100 km rings ($-0.0084$, $-0.0044$, $-0.0089$, all negative and
+significant) combine to a village-weighted total spatial effect of $-0.0089$
+(SE $0.0014$), equivalent to about $1{,}590$ fewer conflict village-waves across
+the affected region (95 percent CI roughly $-2{,}100$ to $-1{,}100$). The total
+effect is negative and its confidence interval excludes zero, so in our setting a
+strong earthquake reduces conflict both where it strikes and in aggregate across
+its footprint, the opposite of the net-positive spatial displacement that
+\citet{amarasinghe_et_al2025} document.
+This also complements, rather than contradicts, the
 spatial-lag check in Section~\ref{subsec:sutva}: that exercise adds neighbours'
 treated \emph{share} to the full sample alongside direct treatment and finds it
 small and insignificant, whereas this one compares the \emph{level} of conflict
@@ -1290,25 +1304,49 @@ independent experiments yields a negative but imprecise average. We regard this 
 an honest ceiling on how much the staggered result can claim, and it clarifies the
 register of the paper's contribution: the finding is
 carried by the large shocks, not evenly by all of them, and we disclose it
-alongside the province-level wild bootstrap.
+alongside the province-level wild bootstrap. Figure~\ref{fig:event_forest} shows
+the full distribution of the 26 event-specific estimates rather than the
+large-versus-small summary alone.
 
-Third, and sharpest, we make the comparison \emph{local}. The stacks above use
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{fig_event_forest_nb2005.pdf}
+  \caption{Event-Specific Difference-in-Differences Estimates\\
+    \footnotesize\textit{Note:} Each row is one earthquake's own
+    difference-in-differences estimate of the effect on communal conflict, with a
+    95\% confidence interval, ordered by treated-cohort size. The ten largest
+    events are in red. The pooled stacked estimate ($-0.017$, dashed) is
+    variance-weighted toward the large, sharply-identified shocks; the
+    equal-event mean ($-0.006$, dotted) weights every earthquake alike and is
+    imprecise. Fifteen of the twenty-six estimates are negative. The effect is
+    concentrated in, though not exclusive to, the major earthquakes.}
+  \label{fig:event_forest}
+\end{figure}
+
+Third, we make the comparison more \emph{local}. The stacks above use
 clean not-yet-treated and never-treated controls from the whole hazard zone, so
-they do not fully rule out that villages which eventually cross the damage
+they do not rule out that villages which eventually cross the damage
 threshold differ geographically from those that do not. We therefore re-run the
 event-by-event design with a control group that felt the \emph{same} earthquake
 at sub-damaging intensity: for each shock, treated villages (mean MMI$\geq$VI) are
 compared to villages in the same footprint that felt mean MMI in $[4,6)$ and are
 not themselves strongly exposed, in event-relative time with event$\times$village
-and event$\times$wave fixed effects (Table~\ref{tab:local_stacked_nb2005}). This
-holds the earthquake, region, and hazard fixed and varies only whether shaking
-crossed the damage threshold. The composite estimate is $-0.0127$, significant at
+and event$\times$wave fixed effects (Table~\ref{tab:local_stacked_nb2005}). Two
+things must be said precisely about what this identifies. First, it holds the
+\emph{earthquake} and the \emph{survey wave} fixed, but not region, soil,
+topography, or market access, since a ShakeMap footprint can span very different
+terrain; it is a same-shock comparison, not a matched-neighbour comparison.
+Second, and more fundamentally, the control villages \emph{also} felt the
+earthquake, and felt-but-non-damaging shaking itself lowers communal conflict in
+our data (Section~\ref{subsec:placebo_ri}). This design therefore estimates the
+\emph{incremental} effect of crossing the damage threshold relative to felt
+shaking from the same shock, not the effect of an earthquake relative to none;
+the incremental estimand is smaller than the total effect by construction. On
+that estimand the composite is $-0.0127$, significant at
 the 1 percent level under village clustering, 5 percent under kabupaten, and 10
-percent under the 29-cluster earthquake-level inference, and nineteen of the
-twenty-nine event-specific local estimates are negative. This local comparison is
-where the design is most demanding on pre-trends, and the composite passes: there
-there is no significant pre-lead and the within-pre-period placebo is
-insignificant ($p = 0.37$). We are careful, however, not to over-read this local
+percent under the 29-cluster earthquake-level inference, with nineteen of the
+twenty-nine event-specific local estimates negative, no significant pre-lead, and
+an insignificant within-pre-period placebo ($p = 0.37$). We are careful, however, not to over-read this local
 design, because it shares a limitation with the design as a whole: treated and
 more strongly shaken villages enter the window from elevated conflict levels, so
 part of a same-window comparison can reflect reversion toward the mean rather than
@@ -1773,9 +1811,10 @@ out a pure deterrence reading of the theft rise, in which theft climbs only
 because policing weakens: weaker deterrence would raise theft and communal
 fighting together, not push them in opposite directions, and the surge in state
 presence that typically follows a disaster should if anything \emph{lower} theft.
-That theft rises even so indicates a genuine strengthening of the economic
-motive, not merely a fall in the price of crime. Yet here the stress
-does \emph{not} convert into interpersonal violence: assault, the closest
+That theft rises even so is consistent with a strengthening of the economic
+motive rather than merely a fall in the price of crime, though, as above, it does
+not on its own identify the channel. Whatever its source, this margin does
+\emph{not} convert into interpersonal violence: assault, the closest
 individual analogue of fighting, does not move. The
 opportunity-cost-of-violence prediction \citep{becker1968, dube_vargas2013}
 fails to materialize even at the individual level. Third, given that
@@ -1834,7 +1873,7 @@ treated villages, but reading the 24 underlying event descriptions shows
 roughly two-thirds are vigilante or election-related actions against
 individual targets (mob justice against accused thieves,
 sorcery-accusation attacks), which are the documented
-sequelae of the scarcity channel our theft result identifies
+sequelae of the scarcity margin our theft result is consistent with
 \citep{miguel2005}, rather than inter-group mass fighting; the genuine
 inter-group episodes are a localized handful concentrated in Lombok. The
 externally-reported record, read at the event level, does not show the broad
