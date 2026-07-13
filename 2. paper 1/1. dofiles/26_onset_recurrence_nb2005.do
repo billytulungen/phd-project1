@@ -57,6 +57,9 @@ egen kab_id = group(kabu)
 * lagged conflict (wave_num is consecutive 2..8, so L. is the previous wave)
 xtset village_code wave_num
 gen L_conf = L.conflict_any
+* ever_prior: any communal conflict in ANY strictly-earlier wave (older history)
+by village_code (wave_num): gen _cum = sum(conflict_any)
+gen byte ever_prior = (_cum - conflict_any) > 0
 
 di as text ""
 di as text "==== transition base rates (control village-waves, D_treat==0) ===="
@@ -75,7 +78,22 @@ reghdfe conflict_any D_treat if L_conf==0, absorb(village_code wave_num) vce(clu
 di as text "  RESULT onset_kclust: D=" %8.5f _b[D_treat] " (SE " %7.5f _se[D_treat] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 
 di as text ""
+di as text "==== (1b) ONSET split by OLDER conflict history (SAME design, tests reconciliation) ===="
+* among L_conf==0: split by whether the village ever had conflict in an earlier wave
+foreach h in 0 1 {
+    count if L_conf==0 & ever_prior==`h' & !missing(conflict_any)
+    local nh = r(N)
+    reghdfe conflict_any D_treat if L_conf==0 & ever_prior==`h', absorb(village_code wave_num) vce(cluster village_code)
+    local pv1 = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
+    reghdfe conflict_any D_treat if L_conf==0 & ever_prior==`h', absorb(village_code wave_num) vce(cluster kab_id)
+    local pvk = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
+    di as text "  RESULT onset_ever_prior`h': D=" %8.5f _b[D_treat] " (vil-p=" %6.4f `pv1' ", kab-p=" %6.4f `pvk' ")  cells=`nh'  N=" e(N)
+}
+
+di as text ""
 di as text "==== (2) RECURRENCE: effect on P(Y_t=1 | Y_t-1=1) [conditions on lagged outcome] ===="
+count if L_conf==1 & !missing(conflict_any)
+di as text "  L_conf==1 cells total (pre-singleton-drop) = " r(N)
 reghdfe conflict_any D_treat if L_conf==1, absorb(village_code wave_num) vce(cluster village_code)
 di as text "  RESULT recur_vclust: D=" %8.5f _b[D_treat] " (SE " %7.5f _se[D_treat] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
 reghdfe conflict_any D_treat if L_conf==1, absorb(village_code wave_num) vce(cluster kab_id)
