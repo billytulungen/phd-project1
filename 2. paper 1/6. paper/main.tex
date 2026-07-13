@@ -658,9 +658,9 @@ calendar time $t$. We aggregate $ATT(g,t)$ to a simple average treatment
 effect across all post-treatment periods using doubly-robust inverse
 probability weighting \citep{sant_anna_zhao2020} (\texttt{method(dripw)}), with
 not-yet-treated villages as the control group (\texttt{notyet}). Standard errors
-are analytical, based on the Callaway--Sant'Anna influence function; the few
+are analytical, based on the Callaway--Sant'Anna influence function; the
 few-cluster robustness checks that instead use a wild cluster bootstrap are
-labelled as such and set 9,999 Webb-weight replications with seed 42.
+labelled as such and set $9{,}999$ Webb-weight replications with seed 42.
 
 \paragraph{Why absorbing treatment?}
 An earthquake is an episodic physical event, so treating a village as exposed
@@ -1307,16 +1307,18 @@ three explicitly-weighted objects rather than lean on the pooled coefficient. Th
 pooled stacked estimate ($-0.0172$) is variance-weighted, up-weighting the large,
 sharply-identified earthquakes; we do \emph{not} label it a treated-village-weighted
 effect. The treated-village-weighted average, which weights each earthquake by the
-size of its treated cohort and is the closest analogue to an average effect on
-treated villages, is $-0.0192$. We do not attach the naive standard error that
+number of \emph{unique} first-treated villages in its cohort and is the closest
+analogue to an average effect on treated villages, is $-0.0179$. We do not attach
+the naive standard error that
 treats the 26 earthquakes as independent ($0.003$): the assignment unit is the
 earthquake, and that approximation understates the true uncertainty roughly
 threefold. Instead we bootstrap the estimand at the level of the shock itself,
-resampling whole earthquakes with replacement and recomputing the treated-cohort
-weights on each of $9{,}999$ draws. This event-level bootstrap returns a standard
-error of $0.0102$, a 95 percent percentile interval of $[-0.039,\ +0.0004]$, and a
-two-sided $p$-value of $0.054$, so the treated-village-weighted effect is marginal
-once inference respects the shock as the unit of assignment, in line with the
+resampling whole earthquakes with replacement and recomputing the unique-village
+cohort weights on each of $9{,}999$ draws. This event-level bootstrap returns a
+standard error of $0.0094$, a 95 percent percentile interval of
+$[-0.036,\ +0.0004]$, and a two-sided $p$-value of $0.054$, so the
+treated-village-weighted effect is negative and only marginally significant once
+inference respects the shock as the unit of assignment, in line with the
 earthquake-clustered standard error of the pooled coefficient. The equal-weight
 average, which weights every earthquake alike, is $-0.0063$ and imprecise. The
 three answer different questions.
@@ -1369,8 +1371,8 @@ large-versus-small summary alone.
     cohort. The solid grey line is zero. The dashed navy line is the pooled stacked
     estimate ($-0.017$), variance-weighted toward the large, sharply-identified
     shocks. The solid maroon line is the treated-village-weighted estimate
-    ($-0.019$), with its event-level bootstrap 95\% confidence interval shown as
-    dashed maroon lines. Fifteen of the twenty-six estimates are negative, and the
+    ($-0.018$), with its event-level bootstrap 95\% confidence interval shown as
+    dashed maroon lines. Cohort size $n$ counts unique first-treated villages. Fifteen of the twenty-six estimates are negative, and the
     effect is concentrated in, though not exclusive to, the major earthquakes.}
   \label{fig:event_forest}
 \end{figure}

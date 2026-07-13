@@ -57,8 +57,8 @@ label values row rowlab
 
 * summary lines
 local pooled  = -0.0172      // variance-weighted pooled stacked
-local tvw     = -0.0192      // treated-village-weighted
-local tvw_lo  = -0.0394      // event-level bootstrap 95% CI (20_event_bootstrap)
+local tvw     = -0.0179      // treated-village-weighted (unique-village weights)
+local tvw_lo  = -0.0364      // event-level bootstrap 95% CI (20_event_bootstrap)
 local tvw_hi  =  0.0004
 
 twoway ///
