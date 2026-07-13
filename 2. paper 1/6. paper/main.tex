@@ -85,8 +85,8 @@
     strong seismic exposure (Modified Mercalli Intensity $\geq$ VI) on
     reported communal conflict in villages within Indonesia's official
     seismic-hazard zones. In a staggered difference-in-differences design
-    following Callaway and Sant'Anna (2021), and across a consensus of seven
-    specifications spanning $-1.1$ to $-1.9$ percentage points, a village's first
+    following Callaway and Sant'Anna (2021), and robust across seven estimators
+    spanning $-1.1$ to $-1.9$ percentage points, a village's first
     strong earthquake reduces its reported communal conflict probability, by
     about 1.2 percentage points at the pooled estimate, roughly a quarter of the
     4.8 percent pre-treatment rate among ever-treated villages. The variation is
@@ -152,7 +152,9 @@ The main finding is that strong seismic exposure, defined as shaking of
 Modified Mercalli Intensity (MMI) VI or above, the level at which ordinary
 masonry buildings begin to crack, reduces the probability of reported
 communal conflict in villages within Indonesia's
-medium/high seismic-hazard zones. A consensus of seven specifications places the
+medium/high seismic-hazard zones. Seven estimators applied to the same data, which
+we report to show the result does not hinge on one set of modelling assumptions
+rather than as independent confirmations, place the
 pooled reduction between about 1.1 and 1.9 percentage points, with the primary
 Callaway--Sant'Anna estimate at 1.2 points; as we discuss below, the effect is
 identified mainly off Indonesia's major earthquakes and is imprecise when every
@@ -1217,13 +1219,15 @@ The contrast with \citet{amarasinghe_et_al2025} is instructive rather than
 contradictory, and the difference lies in the conflict technology. They study
 organized armed conflict between mobile combatants who reallocate effort across a
 network of contests toward districts with lootable rents, so that, in their model,
-a shock that lowers the local prize pushes fighting outward. Communal conflict is
-place-bound in a way that armed rebellion is not: it is fought between resident
-groups over local grievances and is not readily relocated to a neighbouring
-village in search of rents. The displacement channel their model highlights, which
-they present as one of several possible mechanisms, is therefore largely absent
-for the outcome we study, which is why suppression at the epicentre is not offset
-nearby. Consistent with this, their own estimates show
+a shock that lowers the local prize pushes fighting outward. One possible
+explanation for why we detect no comparable displacement is that communal conflict
+may be more place-bound than armed rebellion: it is fought between resident groups
+over local grievances, and is plausibly less amenable to relocation toward a
+neighbouring village in search of rents. We can only say that our data show no
+detectable positive displacement, not that we have identified place-boundedness as
+the reason; the displacement channel their model highlights, which they themselves
+present as one of several possible mechanisms, may simply be weaker for the outcome
+we study. Consistent with this reading, their own estimates show
 that earthquakes, the hazard closest to ours, produce the most immediate and
 largest local decline of any disaster type.
 This also complements, rather than contradicts, the
@@ -1348,10 +1352,10 @@ single largest cohort, the Pidie Jaya event, is the positive Aceh cohort we
 already flag and set aside in the cohort analysis (Section~\ref{sec:results});
 these are the exceptions the pooled sign survives. Among the sixteen smaller
 events the mean is a precise zero ($-0.001$), nine of sixteen negative,
-indistinguishable from noise. In other words, the effect is real and sizeable
-in the major earthquakes that carry most of the exposure, which is what the pooled
-and variance-weighted estimators recover, but it is not uniformly present across
-every smaller event, and treating all 26 earthquakes as equally weighted
+indistinguishable from noise. In other words, the pooled evidence is concentrated
+among the major earthquakes that carry most of the exposure, which is what the
+pooled and variance-weighted estimators recover, but it is not uniformly present
+across every smaller event, and treating all 26 earthquakes as equally weighted
 independent experiments yields a negative but imprecise average. We regard this as
 an honest ceiling on how much the staggered result can claim, and it clarifies the
 register of the paper's contribution: the finding is
@@ -1810,22 +1814,35 @@ individual property crime with violence; assault (column 4) is individual
 interpersonal violence.
 
 To make the composition a formally tested result rather than a comparison of
-separate regressions, we first estimate all four outcomes on a single
+separate regressions, we estimate five outcomes on a single
 \emph{common sample}: the same 42,299 villages, the same five waves in which the
 crime module is fielded, the same absorbing treatment, and no controls, stacking
 the outcomes with outcome-interacted fixed effects so that the standard errors
-account for the correlation of a village's four outcomes
+account for the correlation of a village's outcomes
 (Table~\ref{tab:composition_common_nb2005}). On identical data, theft rises
 ($+0.0539^{***}$) significantly \emph{relative to} communal conflict
 ($-0.0079$): the two move in formally different directions, and a test of their
 equality is rejected at $F = 62.1$, $p < 0.001$, with a gap of $+0.062$. What we
 lean on is this cross-outcome contrast, not the size of the communal decline on
-its own. The contrast is robust to spatial dependence: re-clustering at the
-kabupaten level, the theft-versus-communal test still rejects at the 1 percent
-level ($F = 10.7$, $p = 0.001$). The communal coefficient taken alone is less
-robust, becoming imprecise under kabupaten clustering ($t = -1.3$), so we do not
-read this table as fresh shock-robust evidence that communal conflict falls; that
-claim rests on the staggered estimators of Section~\ref{sec:results}. Robbery, the
+its own.
+
+Because the composite communal measure changes definition in 2008, we anchor the
+contrast on the fifth outcome, \emph{warga}, the civilian-versus-civilian communal
+subtype whose survey wording is stable across all waves. Here the discipline is
+sharper. The \emph{warga} coefficient on its own is a null ($-0.0023$, standard
+error $0.0024$), consistent with its null under the pooled staggered estimator;
+yet it still diverges sharply from theft, and a test of their equality is rejected
+at $F = 53.9$, $p < 0.001$ (difference $+0.056$). The composition result therefore
+does not depend on the composite outcome or on its 2008 definition change: even the
+definition-stable communal outcome that we cannot show to fall on its own moves in
+a formally different direction from theft. Both contrasts survive spatial
+dependence: re-clustering at the kabupaten level, theft versus communal rejects at
+$F = 10.7$, $p = 0.001$ and theft versus \emph{warga} at $F = 9.3$, $p = 0.002$.
+The communal and \emph{warga} coefficients taken alone are imprecise under
+kabupaten clustering, so we do not read this table as fresh shock-robust evidence
+that communal conflict falls; that claim rests on the staggered estimators of
+Section~\ref{sec:results}. What the table does establish is the divergence: theft
+rises where communal violence, however measured, does not. Robbery, the
 property-\emph{violent} act, does not rise ($-0.0077^{**}$), and assault is null.
 The composition is therefore not an artifact of comparing outcomes measured on
 different samples, waves, or control sets: individual economic predation rises

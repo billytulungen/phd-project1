@@ -53,26 +53,27 @@ merge 1:1 id_parent_2005 year_podes using `crime', keep(master match) nogenerate
 * common sample: waves where crime is observed AND all four outcomes present
 gen byte crimewave = inlist(year_podes, 2005, 2008, 2018, 2021, 2024)
 keep if crimewave == 1
-rename conflict_any y1        // communal (collective, violent)
-rename crime_theft   y2        // theft (individual, economic)
-rename crime_robbery y3        // robbery (property, violent)
-rename crime_assault y4        // assault (individual, violent)
-keep id_parent_2005 village_code wave_num D_treat y1 y2 y3 y4
-* keep only rows with all four outcomes non-missing (a truly common sample)
-drop if missing(y1) | missing(y2) | missing(y3) | missing(y4)
-di as text "  common-sample village-waves (all 4 outcomes present): N=" _N
+rename conflict_any   y1        // communal composite (collective, violent)
+rename crime_theft    y2        // theft (individual, economic)
+rename crime_robbery  y3        // robbery (property, violent)
+rename crime_assault  y4        // assault (individual, violent)
+rename conflict_warga y5        // warga: definition-stable communal subtype
+keep id_parent_2005 village_code wave_num D_treat y1 y2 y3 y4 y5
+* keep only rows with all five outcomes non-missing (a truly common sample)
+drop if missing(y1) | missing(y2) | missing(y3) | missing(y4) | missing(y5)
+di as text "  common-sample village-waves (all 5 outcomes present): N=" _N
 qui levelsof village_code
 di as text "  villages = " r(r)
 
 di as text ""
 di as text "==== baseline means (common sample) ===="
-summ y1 y2 y3 y4
+summ y1 y2 y3 y4 y5
 
 * stack outcomes long
 gen str4 kabu = substr(id_parent_2005, 1, 4)
 egen kab_id = group(kabu)
 reshape long y, i(village_code wave_num) j(outcome)
-label define oc 1 "communal" 2 "theft" 3 "robbery" 4 "assault"
+label define oc 1 "communal" 2 "theft" 3 "robbery" 4 "assault" 5 "warga"
 label values outcome oc
 
 * stacked regression = four separate no-controls absorbing regressions
@@ -87,6 +88,7 @@ di as text "   communal = " %8.4f _b[1.outcome#c.D_treat] " (SE " %6.4f _se[1.ou
 di as text "   theft    = " %8.4f _b[2.outcome#c.D_treat] " (SE " %6.4f _se[2.outcome#c.D_treat] ")"
 di as text "   robbery  = " %8.4f _b[3.outcome#c.D_treat] " (SE " %6.4f _se[3.outcome#c.D_treat] ")"
 di as text "   assault  = " %8.4f _b[4.outcome#c.D_treat] " (SE " %6.4f _se[4.outcome#c.D_treat] ")"
+di as text "   warga    = " %8.4f _b[5.outcome#c.D_treat] " (SE " %6.4f _se[5.outcome#c.D_treat] ")"
 
 di as text ""
 di as text "==== FORMAL composition tests (cross-outcome, village-clustered) ===="
@@ -94,6 +96,11 @@ di as text "  H0: theft == communal"
 test 2.outcome#c.D_treat = 1.outcome#c.D_treat
 di as text "  RESULT theft_vs_communal: F=" %8.3f r(F) "  p=" %6.4f r(p) ///
     "  diff=" %8.4f (_b[2.outcome#c.D_treat]-_b[1.outcome#c.D_treat])
+
+di as text "  H0: theft == warga (definition-stable subtype)"
+test 2.outcome#c.D_treat = 5.outcome#c.D_treat
+di as text "  RESULT theft_vs_warga: F=" %8.3f r(F) "  p=" %6.4f r(p) ///
+    "  diff=" %8.4f (_b[2.outcome#c.D_treat]-_b[5.outcome#c.D_treat])
 
 di as text "  H0: theft == assault"
 test 2.outcome#c.D_treat = 4.outcome#c.D_treat
@@ -108,9 +115,12 @@ di as text "==== SPATIAL robustness: KABUPATEN-clustered composition test ===="
 reghdfe y ibn.outcome#c.D_treat, absorb(outcome#village_code outcome#wave_num) ///
     noconstant vce(cluster kab_id)
 di as text "  kabu-clustered: communal=" %8.4f _b[1.outcome#c.D_treat] " (SE " %6.4f _se[1.outcome#c.D_treat] ")" ///
-    "  theft=" %8.4f _b[2.outcome#c.D_treat] " (SE " %6.4f _se[2.outcome#c.D_treat] ")"
+    "  theft=" %8.4f _b[2.outcome#c.D_treat] " (SE " %6.4f _se[2.outcome#c.D_treat] ")" ///
+    "  warga=" %8.4f _b[5.outcome#c.D_treat] " (SE " %6.4f _se[5.outcome#c.D_treat] ")"
 test 2.outcome#c.D_treat = 1.outcome#c.D_treat
 di as text "  RESULT theft_vs_communal_KABU: F=" %8.3f r(F) "  p=" %6.4f r(p)
+test 2.outcome#c.D_treat = 5.outcome#c.D_treat
+di as text "  RESULT theft_vs_warga_KABU: F=" %8.3f r(F) "  p=" %6.4f r(p)
 
 di as text "15_common_sample_mechanism_nb2005.do DONE $S_DATE $S_TIME"
 log close
