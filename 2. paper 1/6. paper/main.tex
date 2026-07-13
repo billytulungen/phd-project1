@@ -1328,8 +1328,14 @@ earthquakes rather than the reuse of controls.\footnote{With only 26 clusters on
 the event dimension the two-way variance matrix is itself imprecisely estimated
 and required the \citet{cameron_gelbach_miller2011} non-positive-definite
 adjustment, so we read it only as corroborating the event-clustered inference
-rather than as a sharper test.} The cleanest event-level
-inference is then
+rather than as a sharper test.} A more direct check settles the reuse question:
+rebuilding the design so that each control village belongs to exactly one
+earthquake, by drawing controls only from never-treated villages and randomly
+assigning each to a single shock, removes the reuse entirely and leaves the
+estimates essentially unchanged (pooled $-0.017$, treated-village-weighted
+$-0.018$, earthquake-level bootstrap $p = 0.06$). Reuse is therefore not what makes
+the estimate marginal; the small number of distinct earthquakes is. The cleanest
+event-level inference is then
 to estimate one difference-in-differences per earthquake and test the mean of the
 26 event-specific coefficients: that mean is $-0.0063$ ($t = -0.53$, $p = 0.60$),
 with 15 of the 26 events negative. The split between large and small earthquakes
