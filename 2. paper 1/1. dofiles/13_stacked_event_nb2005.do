@@ -123,6 +123,11 @@ reghdfe conflict_any D, absorb(sv sw) vce(cluster stack_id)
 di as text "  RESULT stacked_eclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") N=" e(N) " nclust=" e(N_clust)
 
 di as text ""
+di as text "==== (2c) TWO-WAY cluster: event AND original village (reused controls) ===="
+reghdfe conflict_any D, absorb(sv sw) vce(cluster stack_id village_code)
+di as text "  RESULT stacked_2way: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D]))
+
+di as text ""
 di as text "==== (3) EVENT-SPECIFIC DiDs + t-test on the 26 coefficients ===="
 * Plain CRVE at 26 unbalanced event clusters, with controls duplicated across
 * stacks, is not guaranteed conservative. The clean event-level inference is to

@@ -69,6 +69,8 @@ di as text "==== baseline means (common sample) ===="
 summ y1 y2 y3 y4
 
 * stack outcomes long
+gen str4 kabu = substr(id_parent_2005, 1, 4)
+egen kab_id = group(kabu)
 reshape long y, i(village_code wave_num) j(outcome)
 label define oc 1 "communal" 2 "theft" 3 "robbery" 4 "assault"
 label values outcome oc
@@ -100,6 +102,15 @@ di as text "  RESULT theft_vs_assault: F=" %8.3f r(F) "  p=" %6.4f r(p)
 di as text "  H0: assault == communal"
 test 4.outcome#c.D_treat = 1.outcome#c.D_treat
 di as text "  RESULT assault_vs_communal: F=" %8.3f r(F) "  p=" %6.4f r(p)
+
+di as text ""
+di as text "==== SPATIAL robustness: KABUPATEN-clustered composition test ===="
+reghdfe y ibn.outcome#c.D_treat, absorb(outcome#village_code outcome#wave_num) ///
+    noconstant vce(cluster kab_id)
+di as text "  kabu-clustered: communal=" %8.4f _b[1.outcome#c.D_treat] " (SE " %6.4f _se[1.outcome#c.D_treat] ")" ///
+    "  theft=" %8.4f _b[2.outcome#c.D_treat] " (SE " %6.4f _se[2.outcome#c.D_treat] ")"
+test 2.outcome#c.D_treat = 1.outcome#c.D_treat
+di as text "  RESULT theft_vs_communal_KABU: F=" %8.3f r(F) "  p=" %6.4f r(p)
 
 di as text "15_common_sample_mechanism_nb2005.do DONE $S_DATE $S_TIME"
 log close
