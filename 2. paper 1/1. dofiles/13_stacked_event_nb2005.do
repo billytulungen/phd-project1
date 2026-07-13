@@ -137,8 +137,13 @@ tempname EB
 postfile `EB' double b_event double se_event double n_treat_event double onset_wave double stackid using "3. temp/stacked_event_specific.dta", replace
 levelsof stack_id, local(slist)
 foreach s of local slist {
-    quietly count if stack_id == `s' & treated == 1 & post == 0
+    * n_treat_event = UNIQUE first-treated villages (NOT treated village-wave cells):
+    * tag one row per village_code among the treated set of this stack.
+    capture drop _tv
+    quietly egen _tv = tag(village_code) if stack_id == `s' & treated == 1
+    quietly count if _tv == 1
     local nt = r(N)
+    capture drop _tv
     quietly summ wave_num if stack_id == `s' & rel == 0, meanonly
     local ow = r(mean)
     capture reghdfe conflict_any D if stack_id == `s', absorb(village_code wave_num) vce(cluster village_code)
