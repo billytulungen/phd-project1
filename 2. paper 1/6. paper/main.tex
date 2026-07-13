@@ -1213,10 +1213,12 @@ same shock, so village-clustered standard errors may overstate precision. We
 address this in two steps. First, we document that the staggered variation is
 not driven by a handful of earthquakes. Assigning each village to the earliest
 earthquake that exposed it to MMI$\geq$VI, the staggered cohorts (first exposure
-in 2008--2024) are induced by \textbf{29 distinct earthquakes} of at least 20
-villages each, from Yogyakarta 2006 and Padang 2009 to Pidie Jaya 2016, Lombok
-and Palu 2018, and Cianjur 2022 (Appendix Table~\ref{tab:event_audit_nb2005}
-lists them). The identifying variation is spread across dozens of independent
+in 2008--2024) are induced overwhelmingly by \textbf{29 distinct earthquakes}
+with at least 20 first-treated villages each, from Yogyakarta 2006 and Padang
+2009 to Pidie Jaya 2016, Lombok and Palu 2018, and Cianjur 2022, which together
+account for 92 percent of the staggered-treated villages (58 smaller events
+supply the rest; Appendix Table~\ref{tab:event_audit_nb2005} lists them). The
+identifying variation is spread across dozens of independent
 tectonic events, not one or two.
 
 Second, we re-estimate the effect in a stacked event-by-event design and push
@@ -1558,8 +1560,10 @@ outcome ($-0.012$) and is insignificant on the definition-consistent
 in the absorbing TWFE ($-0.009^{***}$) and Sun--Abraham onset ($-0.007^{**}$)
 margins; under the most conservative province-level wild-cluster bootstrap (few
 clusters) neither outcome reaches conventional significance ($p \approx 0.15$),
-and the stacked event design clustered at the earthquake level (26 clusters) is
-significant only at the 10 percent level ($-0.017$, $t = -1.8$);
+and the stacked event design is carried by the larger earthquakes: pooled it is
+$-0.017$ (marginal at 10 percent under event clustering), but the equal-weighted
+mean of the 26 event-specific effects is $-0.006$ ($p = 0.60$), with 15 of 26
+events negative;
 the forward-lag placebo is marginally negative rather than a clean null; the
 low-intensity (felt-but-non-damaging) check shows a smaller but still negative
 effect where a pure damage story predicts zero; and parallel trends holds
