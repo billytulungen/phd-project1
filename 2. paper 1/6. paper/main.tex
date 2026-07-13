@@ -1333,7 +1333,10 @@ rebuilding the design so that each control village belongs to exactly one
 earthquake, by drawing controls only from never-treated villages and randomly
 assigning each to a single shock, removes the reuse entirely and leaves the
 estimates essentially unchanged (pooled $-0.017$, treated-village-weighted
-$-0.018$, earthquake-level bootstrap $p = 0.06$). Reuse is therefore not what makes
+$-0.018$, earthquake-level bootstrap $p = 0.06$). Because the stacked design
+already draws controls from the whole hazard zone rather than from the immediate
+neighbourhood of each shock, this random partition splits the same national pool
+rather than substituting distant controls for local ones. Reuse is therefore not what makes
 the estimate marginal; the small number of distinct earthquakes is. The cleanest
 event-level inference is then
 to estimate one difference-in-differences per earthquake and test the mean of the
