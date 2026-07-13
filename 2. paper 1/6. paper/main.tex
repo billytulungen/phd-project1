@@ -2547,23 +2547,34 @@ sharpens precision, but no single cohort or event overturns the finding.
 
 \subsection{Placebo Tests and Randomization Inference}
 
-Three further exercises probe whether the estimate could be an artifact of
+Four further exercises probe whether the estimate could be an artifact of
 chance assignment or of shaking too weak to cause damage.
 
-First, randomization inference. We permute the treatment cohort assignment
-(\texttt{g\_wave}) across villages 2,000 times and re-estimate the
-two-way-demeaned absorbing coefficient on each placebo assignment. The
-placebo distribution is centered at zero (mean $-0.00004$, SD $0.0025$,
-95 percent band $[-0.005, +0.005]$), while the actual estimate of
-$-0.0112$ is more extreme than all 2,000 placebo draws (randomization
-$p < 0.0005$, roughly five placebo standard deviations from zero). This
-exercise is not a substitute for clustered inference, since the
-permutation ignores the spatial structure of real earthquakes, but it
-provides a complementary, design-based benchmark: no assignment of these
-cohort labels to villages at random comes close to producing the observed
-estimate.
+First, spatial randomization inference. Because earthquakes strike spatially
+clustered sets of villages rather than villages drawn independently, a design-based
+placebo must relocate the shocks while preserving their geography. For each of 200
+placebo draws we move every earthquake footprint to a random location among the
+never-treated villages, assigning placebo treatment to the same number of nearest
+villages (preserving footprint size and compactness) with the earthquake's true
+onset timing, and re-estimate the absorbing coefficient on the never-treated
+sample so that the true suppression cannot leak into the placebo control pool. The
+placebo distribution is mildly right-shifted (mean $+0.005$, SD $0.006$),
+reflecting the positive local conflict correlation a compact treated cluster
+mechanically picks up, but the actual estimate ($-0.0111$) lies below \emph{every}
+placebo draw: the most negative of the 200 placebos reaches only $-0.0091$, so no
+random spatial placement of the shocks reproduces the observed suppression
+(one-sided $p < 0.005$; recentered $z = -2.6$).
 
-Second, we run a wild cluster bootstrap for the deliberately conservative
+Second, for completeness we also permute the treatment cohort assignment
+(\texttt{g\_wave}) across villages 2,000 times, ignoring geography. The
+placebo distribution is centered at zero (mean $-0.00004$, SD $0.0025$),
+and the actual estimate is more extreme than all 2,000 draws
+($p < 0.0005$). We report this cohort permutation only as a complement:
+because it scatters treatment across space and destroys the spatial structure
+of real earthquakes, it is not design-based evidence on its own, and we lean on
+the spatial version above.
+
+Third, we run a wild cluster bootstrap for the deliberately conservative
 province-level clustering (28 clusters), using Webb weights and 9,999
 replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.156$
 for the composite outcome and $0.152$ for the definition-consistent
@@ -2575,7 +2586,7 @@ disclose plainly that neither outcome clears conventional significance under
 it, while every less extreme clustering level (village and kabupaten) keeps the
 effect significant.
 
-Third, a low-intensity exposure check. We construct pseudo first-exposure
+Fourth, a low-intensity exposure check. We construct pseudo first-exposure
 cohorts from events with mean MMI in the felt-but-non-damaging $[3,5)$
 band, restricted to villages that never experience any event of MMI~V or
 above, and re-estimate the design ($N = 65{,}233$; pre-trend $p = 0.12$).
