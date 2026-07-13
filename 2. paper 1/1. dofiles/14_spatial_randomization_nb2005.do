@@ -20,14 +20,22 @@ log using "2. log/14_spatial_randomization_nb2005.log", replace text
 
 di as text "==== Spatial randomization inference — $S_DATE $S_TIME ===="
 
-* placebo assignments -> dta (sorted by draw)
+* placebo assignments -> dta (sorted by draw), with per-draw row index for fast
+* partial reads (use ... in range). Cap at 200 draws (ample for the p-value).
 import delimited "3. temp/spatial_placebo_assignments.csv", clear stringcols(2)
 replace id_parent_2003 = string(real(id_parent_2003), "%010.0f") if !mi(real(id_parent_2003))
-sort draw id_parent_2003
+keep if draw <= 200
+sort draw
+gen long _obs = _n
 tempfile placebo
 save `placebo'
 quietly summ draw
 local B = r(max)
+* start/end obs per draw
+preserve
+    collapse (min) startobs=_obs (max) endobs=_obs, by(draw)
+    mkmat draw startobs endobs, matrix(DIDX)
+restore
 di as text "  placebo draws B = `B'"
 
 * base panel (in-sample)
@@ -58,9 +66,10 @@ di as text "  ACTUAL absorbing D_treat (no controls) = " %8.4f `actual' "  N=" e
 tempname PC
 postfile `PC' int draw double b_placebo using "3. temp/spatial_placebo_coefs.dta", replace
 forvalues b = 1/`B' {
-    use `placebo' if draw == `b', clear
+    local s = DIDX[`b', 2]
+    local e = DIDX[`b', 3]
+    use id_parent_2003 g_wave_placebo in `s'/`e' using `placebo', clear
     rename g_wave_placebo gp
-    keep id_parent_2003 gp
     tempfile pb
     quietly save `pb'
     use `base', clear
@@ -68,7 +77,7 @@ forvalues b = 1/`B' {
     gen byte Dp = (wave_num >= gp) & !missing(gp)
     quietly reghdfe conflict_any Dp, absorb(village_code wave_num) vce(cluster village_code)
     post `PC' (`b') (_b[Dp])
-    if mod(`b',100)==0 di as text "  placebo draw `b'/`B' done"
+    if mod(`b',50)==0 di as text "  placebo draw `b'/`B' done"
 }
 postclose `PC'
 
