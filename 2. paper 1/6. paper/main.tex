@@ -657,8 +657,10 @@ $Y_t(0)$ is the counterfactual potential outcome under no treatment at
 calendar time $t$. We aggregate $ATT(g,t)$ to a simple average treatment
 effect across all post-treatment periods using doubly-robust inverse
 probability weighting \citep{sant_anna_zhao2020} (\texttt{method(dripw)}), with
-not-yet-treated villages as the control group (\texttt{notyet}). Bootstrap
-standard errors use 500 repetitions with seed 42.
+not-yet-treated villages as the control group (\texttt{notyet}). Standard errors
+are analytical, based on the Callaway--Sant'Anna influence function; the few
+few-cluster robustness checks that instead use a wild cluster bootstrap are
+labelled as such and set 9,999 Webb-weight replications with seed 42.
 
 \paragraph{Why absorbing treatment?}
 An earthquake is an episodic physical event, so treating a village as exposed
@@ -1293,9 +1295,18 @@ pooled stacked estimate ($-0.0172$) is variance-weighted, up-weighting the large
 sharply-identified earthquakes; we do \emph{not} label it a treated-village-weighted
 effect. The treated-village-weighted average, which weights each earthquake by the
 size of its treated cohort and is the closest analogue to an average effect on
-treated villages, is $-0.0192$ (approximate SE $0.003$ treating events as
-independent). The equal-weight average, which weights every earthquake alike, is
-$-0.0063$ and imprecise. The three answer different questions.
+treated villages, is $-0.0192$. We do not attach the naive standard error that
+treats the 26 earthquakes as independent ($0.003$): the assignment unit is the
+earthquake, and that approximation understates the true uncertainty roughly
+threefold. Instead we bootstrap the estimand at the level of the shock itself,
+resampling whole earthquakes with replacement and recomputing the treated-cohort
+weights on each of $9{,}999$ draws. This event-level bootstrap returns a standard
+error of $0.0102$, a 95 percent percentile interval of $[-0.039,\ +0.0004]$, and a
+two-sided $p$-value of $0.054$, so the treated-village-weighted effect is marginal
+once inference respects the shock as the unit of assignment, in line with the
+earthquake-clustered standard error of the pooled coefficient. The equal-weight
+average, which weights every earthquake alike, is $-0.0063$ and imprecise. The
+three answer different questions.
 
 That weighting matters, and we report both readings. Clustered at the village
 level the pooled estimate is significant at the 1 percent level; clustered at the
@@ -1437,7 +1448,7 @@ A skeptical reader might read the individually significant composite
 leads as mean reversion: if treated villages happened to be in a
 transitory conflict dip just before exposure (Tm1 $= -0.020$), the
 post-treatment decline could partly reflect reversion of that dip rather
-than a treatment effect. Three facts argue against this reading. First,
+than a treatment effect. Four facts argue against this reading. First,
 the sign pattern is wrong for mean reversion: reversion of a
 \emph{negative} pre-treatment dip would push post-treatment outcomes
 \emph{up} toward the mean, biasing against the negative effect we find,
@@ -1787,14 +1798,21 @@ separate regressions, we first estimate all four outcomes on a single
 crime module is fielded, the same absorbing treatment, and no controls, stacking
 the outcomes with outcome-interacted fixed effects so that the standard errors
 account for the correlation of a village's four outcomes
-(Table~\ref{tab:composition_common_nb2005}). On identical data, communal conflict
-falls ($-0.0079^{***}$) while theft rises ($+0.0539^{***}$), and the two move in
-formally different directions: a test of equality is rejected at $F = 62.1$,
-$p < 0.001$, with a gap of $+0.062$. Robbery, the property-\emph{violent} act,
-also falls ($-0.0077^{**}$), and assault is null. The composition is therefore not
-an artifact of comparing outcomes measured on different samples, waves, or control
-sets: individual economic predation rises exactly where collective and
-property-violent acts fall.
+(Table~\ref{tab:composition_common_nb2005}). On identical data, theft rises
+($+0.0539^{***}$) significantly \emph{relative to} communal conflict
+($-0.0079$): the two move in formally different directions, and a test of their
+equality is rejected at $F = 62.1$, $p < 0.001$, with a gap of $+0.062$. What we
+lean on is this cross-outcome contrast, not the size of the communal decline on
+its own. The contrast is robust to spatial dependence: re-clustering at the
+kabupaten level, the theft-versus-communal test still rejects at the 1 percent
+level ($F = 10.7$, $p = 0.001$). The communal coefficient taken alone is less
+robust, becoming imprecise under kabupaten clustering ($t = -1.3$), so we do not
+read this table as fresh shock-robust evidence that communal conflict falls; that
+claim rests on the staggered estimators of Section~\ref{sec:results}. Robbery, the
+property-\emph{violent} act, does not rise ($-0.0077^{**}$), and assault is null.
+The composition is therefore not an artifact of comparing outcomes measured on
+different samples, waves, or control sets: individual economic predation rises
+exactly where collective and property-violent acts do not.
 
 \begin{table}[H]
   \centering
@@ -1821,9 +1839,10 @@ observed.
 The pattern is a gradient and is consistent across the two specifications. Theft
 \emph{rises} sharply, by 7.0 percentage points under CS(2021) ($p<0.001$, about
 17 percent of its 41 percent base) and by 5.4 points on the common sample, with a
-clean pre-trend. Assault is null in both. Robbery is flat under CS ($+0.0004$) and
-weakly negative on the common sample ($-0.0077^{**}$); either way it does not rise
-with theft, so what climbs is specifically the non-violent, economic act.
+clean pre-trend. Assault is null in both. Robbery does not rise: it is a precise
+zero under CS ($+0.0004$) and weakly negative on the common sample
+($-0.0077^{**}$); either way it does not move with theft, so what climbs is
+specifically the non-violent, economic act.
 Communal conflict \emph{falls}. Three inferences follow. First, the decline in
 communal conflict is not part of a general improvement in local order:
 property crime moves sharply in the opposite direction. Second, the theft rise

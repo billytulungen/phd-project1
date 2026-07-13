@@ -134,13 +134,15 @@ di as text "==== (3) EVENT-SPECIFIC DiDs + t-test on the 26 coefficients ===="
 * estimate one DiD per stack (each on its OWN controls) and t-test the mean of
 * the 26 event-specific effects (25 df); this is immune to control duplication.
 tempname EB
-postfile `EB' double b_event double se_event double n_treat_event using "3. temp/stacked_event_specific.dta", replace
+postfile `EB' double b_event double se_event double n_treat_event double onset_wave double stackid using "3. temp/stacked_event_specific.dta", replace
 levelsof stack_id, local(slist)
 foreach s of local slist {
     quietly count if stack_id == `s' & treated == 1 & post == 0
     local nt = r(N)
+    quietly summ own_onset if stack_id == `s' & treated == 1, meanonly
+    local ow = r(mean)
     capture reghdfe conflict_any D if stack_id == `s', absorb(village_code wave_num) vce(cluster village_code)
-    if !_rc post `EB' (_b[D]) (_se[D]) (`nt')
+    if !_rc post `EB' (_b[D]) (_se[D]) (`nt') (`ow') (`s')
 }
 postclose `EB'
 preserve
