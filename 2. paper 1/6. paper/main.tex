@@ -1304,7 +1304,11 @@ $t = -1.8$), marginal at the 10 percent level. Because control villages are reus
 across stacks, we also cluster two-way on earthquake event and original village;
 this leaves the standard error essentially unchanged (SE $=0.0098$, $p = 0.089$),
 which tells us that the binding dimension for inference is the number of distinct
-earthquakes rather than the reuse of controls. The cleanest event-level
+earthquakes rather than the reuse of controls.\footnote{With only 26 clusters on
+the event dimension the two-way variance matrix is itself imprecisely estimated
+and required the \citet{cameron_gelbach_miller2011} non-positive-definite
+adjustment, so we read it only as corroborating the event-clustered inference
+rather than as a sharper test.} The cleanest event-level
 inference is then
 to estimate one difference-in-differences per earthquake and test the mean of the
 26 event-specific coefficients: that mean is $-0.0063$ ($t = -0.53$, $p = 0.60$),
