@@ -129,11 +129,13 @@ di as text "==== (3) EVENT-SPECIFIC DiDs + t-test on the 26 coefficients ===="
 * estimate one DiD per stack (each on its OWN controls) and t-test the mean of
 * the 26 event-specific effects (25 df); this is immune to control duplication.
 tempname EB
-postfile `EB' double b_event using "3. temp/stacked_event_specific.dta", replace
+postfile `EB' double b_event double se_event double n_treat_event using "3. temp/stacked_event_specific.dta", replace
 levelsof stack_id, local(slist)
 foreach s of local slist {
+    quietly count if stack_id == `s' & treated == 1 & post == 0
+    local nt = r(N)
     capture reghdfe conflict_any D if stack_id == `s', absorb(village_code wave_num) vce(cluster village_code)
-    if !_rc post `EB' (_b[D])
+    if !_rc post `EB' (_b[D]) (_se[D]) (`nt')
 }
 postclose `EB'
 preserve
@@ -150,6 +152,17 @@ preserve
     di as text "  RESULT event_specific: n=" `nn' "  mean=" %8.4f `m' "  median=" %8.4f r(p50) ///
         "  SE(mean)=" %7.4f `se' "  t=" %6.2f `t' "  p=" %6.4f 2*ttail(`nn'-1, abs(`t')) ///
         "  negative=" `neg' "/" `nn'
+    * MAJOR events (>=150 pre-treated stack cells ~ the large earthquakes)
+    gen byte major = n_treat_event >= 150
+    gen tstat = b_event/se_event
+    di as text "  --- MAJOR events (n_treat>=150) ---"
+    qui summ b_event if major
+    di as text "  RESULT major_events: n=" r(N) "  mean b=" %8.4f r(mean)
+    count if major & b_event < 0
+    di as text "    negative: " r(N) "  ; sig-negative(t<-1.64): "
+    count if major & tstat < -1.64
+    di as text "    " r(N)
+    list b_event se_event n_treat_event tstat if major, noobs
 restore
 
 di as text ""
