@@ -144,7 +144,7 @@ foreach g in 0 1 {
     set seed 42
     tempfile bd
     postfile bpf double tb using `bd', replace
-    forvalues r = 1/9999 {
+    forvalues r = 1/1999 {
         use `evf', clear
         bsample
         quietly summ b_event [aw=n_treat]
@@ -158,9 +158,9 @@ foreach g in 0 1 {
     local lo = r(r1)
     local hi = r(r2)
     quietly count if tb >= 0
-    local pg = r(N)/9999
+    local pg = r(N)/1999
     quietly count if tb <= 0
-    local pl = r(N)/9999
+    local pl = r(N)/1999
     local pv = 2*min(`pg', `pl')
     if `pv' > 1 local pv = 1
     di as text "  RESULT preconf_g`g': events=`nev'  treated-wtd=" %8.4f `theta' ///
