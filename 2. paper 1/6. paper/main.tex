@@ -119,11 +119,12 @@ social infrastructure, and alter state presence in a short window. Yet whether
 they raise or lower the probability of violence is theoretically ambiguous and
 empirically unresolved. This paper provides causal evidence from Indonesia, the
 world's most seismically active large economy, using the longest village-level
-panel available for the country. The answer, we find, is that they lower it: a
-village's first strong earthquake reduces reported communal conflict even as it
-raises individual theft, a pattern consistent with a rise in the economic motive
-for disorder alongside a fall in the capacity to organize it into collective
-violence.
+panel available for the country. The answer, we find, is that a strong earthquake changes the \emph{form} of local
+disorder rather than simply raising or lowering it. Individual theft rises broadly,
+while on the communal margin the shock suppresses the \emph{recurrence} of conflict
+in villages already prone to it and does not raise it in previously peaceful ones.
+This pattern is consistent with a rise in the economic motive for disorder
+alongside a fall in the capacity to organize it into collective violence.
 
 Why does this matter for development? Large physical shocks are a
 recurring feature of life in hazard-prone developing countries, and
@@ -1502,15 +1503,31 @@ adding the lagged conflict indicator to the absorbing specification, which nets
 out any tendency of conflict-prone villages to revert, leaves the estimate at
 $-0.019$, and letting villages with different 2005 baseline conflict follow their
 own wave trends leaves it at $-0.010$, both significant at the 1 percent level.
-Splitting the sample on whether a village had any pre-treatment conflict does show
-the familiar pattern, negative where conflict could revert and positive where it
-could not, but conditioning on the pre-period outcome mechanically induces
-regression to the mean and is therefore not an informative test; the reversion
-\emph{controls}, which are, leave the effect intact. We conclude that the
-opposite-signed lead pair is
-residual noise from the 2008 definition change rather than reversion
-dynamics, and the HonestDiD bounds quantify how much of it the estimate
+These controls address the transitory-dip version of the concern, and the
+HonestDiD bounds quantify how much of the opposite-signed lead pair the estimate
 could absorb in any case.
+
+What the controls do not change is \emph{where} the communal decline lives, and on
+this we are candid, because it sharpens rather than weakens the interpretation.
+Splitting the treated cohort by pre-exposure conflict history on the primary
+stacked design, the decline is carried almost entirely by the roughly one in ten
+villages with a prior communal-conflict episode; among the great majority with
+none, and matching controls on the same pre-conflict history and coarsened
+geography, earthquakes do not suppress the onset of communal conflict, leaving a
+precise near-zero ($+0.003$, $p = 0.07$; the within-earthquake matched design of
+Section~\ref{subsec:stacked}). Because
+conditioning on the realized pre-period outcome mechanically induces reversion in
+the prior-conflict arm, a same-window comparison cannot cleanly separate a
+treatment effect from reversion there; the reversion-robust controls above, which
+do not condition on the realized outcome, indicate that the decline is not purely
+mechanical, but they cannot rule out a reversion component. Taken together, the
+communal margin the shock moves is best read as the \emph{recurrence} of conflict
+in villages already prone to it, not the onset of conflict in peaceful ones. This
+is a narrower and more defensible claim than general pacification, and the broad,
+non-conditional rise in theft (Section~\ref{sec:mechanism}) complements it: what a
+strong earthquake changes for a previously peaceful village is the \emph{form} of
+disorder, individual predation rather than collective violence, not the presence
+of disorder as such.
 
 \paragraph{Population displacement.}
 A mechanical alternative to the capacity account is depopulation: if strong
