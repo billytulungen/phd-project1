@@ -1,0 +1,35 @@
+% Built 2026-07-13 from verified 2. log/15_common_sample_mechanism_nb2005.log.
+% COMMON-SAMPLE composition test: all four outcomes on the IDENTICAL villages,
+% waves (2005, 2008, 2018, 2021, 2024), no controls, same absorbing D_treat,
+% village-clustered SEs. Stacked outcome-interacted FE = four separate
+% regressions but permits formal cross-outcome tests. N=209,430 (42,299
+% villages x 5 waves).
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lcccc}
+\toprule
+ & Communal & Theft & Robbery & Assault \\
+ & conflict & & & \\
+ & (collective, & (individual, & (property, & (individual, \\
+ & violent) & economic) & violent) & violent) \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+Absorbing $D_{treat}$ & $-0.0079$\sym{***} & $+0.0539$\sym{***} & $-0.0077$\sym{**} & $+0.0016$ \\
+                      & $(0.0029)$ & $(0.0075)$ & $(0.0030)$ & $(0.0038)$ \\
+\midrule
+Baseline mean         & 0.024 & 0.411 & 0.029 & 0.053 \\
+\bottomrule
+\multicolumn{5}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} All four outcomes
+ estimated on the \emph{same} 209,430 village-waves (42,299 villages $\times$ the
+ five waves 2005, 2008, 2018, 2021, 2024 in which the crime module is fielded),
+ with the same absorbing window-aligned first-exposure treatment, no controls, and
+ village and wave fixed effects. Estimated jointly by stacking the outcomes with
+ outcome-interacted fixed effects, which reproduces four separate regressions
+ while permitting cross-outcome tests; standard errors clustered at the village
+ level account for the correlation of a village's four outcomes. Formal composition
+ tests reject equality of the treatment effect across outcomes: theft versus
+ communal conflict $F = 62.1$, $p < 0.001$ (difference $+0.062$); theft versus
+ assault $F = 43.8$, $p < 0.001$; assault versus communal $F = 4.0$, $p = 0.046$.
+ Individual economic predation (theft) rises while collective and property-violent
+ acts fall, on identical data. \sym{*} $p<0.1$, \sym{**} $p<0.05$,
+ \sym{***} $p<0.01$.} \\
+\end{tabular}

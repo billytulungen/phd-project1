@@ -1652,19 +1652,49 @@ four outcomes that differ in two dimensions: whether the act is
 individual property crime with violence; assault (column 4) is individual
 interpersonal violence.
 
+To make the composition a formally tested result rather than a comparison of
+separate regressions, we first estimate all four outcomes on a single
+\emph{common sample}: the same 42,299 villages, the same five waves in which the
+crime module is fielded, the same absorbing treatment, and no controls, stacking
+the outcomes with outcome-interacted fixed effects so that the standard errors
+account for the correlation of a village's four outcomes
+(Table~\ref{tab:composition_common_nb2005}). On identical data, communal conflict
+falls ($-0.0079^{***}$) while theft rises ($+0.0539^{***}$), and the two move in
+formally different directions: a test of equality is rejected at $F = 62.1$,
+$p < 0.001$, with a gap of $+0.062$. Robbery, the property-\emph{violent} act,
+also falls ($-0.0077^{**}$), and assault is null. The composition is therefore not
+an artifact of comparing outcomes measured on different samples, waves, or control
+sets: individual economic predation rises exactly where collective and
+property-violent acts fall.
+
 \begin{table}[H]
   \centering
-  \caption{Mechanism Discrimination: Earthquakes and the Composition of
-    Disorder\\\textit{Baseline: nb2005, window-aligned first exposure}}
+  \caption{Composition of Disorder on a Common Sample\\
+    \textit{Same villages, waves, and specification for all four outcomes; a
+    formal test rejects equal treatment effects across outcomes.}}
+  \label{tab:composition_common_nb2005}
+  \footnotesize
+  \input{tables/tab_composition_common_nb2005.tex}
+\end{table}
+
+Table~\ref{tab:mechanism_crime_nb2005} confirms the same pattern under the primary
+CS(2021) estimator, applied to each outcome over the waves in which it is
+observed.
+
+\begin{table}[H]
+  \centering
+  \caption{Mechanism Discrimination: CS(2021) by Outcome\\\textit{Baseline: nb2005, window-aligned first exposure}}
   \label{tab:mechanism_crime_nb2005}
   \footnotesize
   \input{tables/tab_mechanism_crime_nb2005.tex}
 \end{table}
 
-The pattern is a gradient. Theft \emph{rises} by 7.0 percentage points
-($p<0.001$), about 17 percent of its 41 percent base rate, with a
-clean pre-trend. Robbery ($+0.0004$) and assault ($-0.0027$) are flat and
-insignificant.
+The pattern is a gradient and is consistent across the two specifications. Theft
+\emph{rises} sharply, by 7.0 percentage points under CS(2021) ($p<0.001$, about
+17 percent of its 41 percent base) and by 5.4 points on the common sample, with a
+clean pre-trend. Assault is null in both. Robbery is flat under CS ($+0.0004$) and
+weakly negative on the common sample ($-0.0077^{**}$); either way it does not rise
+with theft, so what climbs is specifically the non-violent, economic act.
 Communal conflict \emph{falls}. Three inferences follow. First, the decline in
 communal conflict is not part of a general improvement in local order:
 property crime moves sharply in the opposite direction. Second, the theft rise
@@ -1834,11 +1864,13 @@ lowers the expected return from conflict when mobilization competes with
 reconstruction \citep{aldrich2012}, a force opposite to the income-destruction
 channel.
 
-The crime evidence shows that income destruction \emph{does} operate, since theft
-rises, but its violence-increasing arm does not bind: neither assault nor
-communal fighting responds to the scarcity that theft reveals. The estimate of
-$-1.2$ pp is a net effect in which coordination-suppressing channels dominate
-an active but violence-inert economic-stress channel. Direct household-level
+The rising theft is consistent with an active economic-stress margin, though it
+does not by itself identify one, since theft can also rise with weaker
+guardianship, abandoned dwellings, or aid inflows; whatever its source, its
+violence-increasing arm does not bind, as neither assault nor
+communal fighting responds. The estimate of
+$-1.2$ pp is best read as a net effect in which coordination-suppressing channels
+dominate whatever stress margin the theft rise reflects. Direct household-level
 tests of the income and labor-market margins using Susenas microdata are left
 for future work (data request pending with BPS).
 
