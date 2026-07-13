@@ -48,6 +48,9 @@ treated = treated.rename(columns={"first_event_id": "event_id", "onset_wave": "o
 treated["treated"] = 1
 treated["e_onset"] = treated["event_id"].map(e_onset)
 
+# continuous MMI per (event, village) for the intensity design (felt+ shaking)
+mmi_ev = ev[ev.event_id.isin(usable)].groupby(["event_id", "id_parent_2005"], as_index=False)["mmi_mean_event"].max()
+
 # local felt controls per event = villages with MMI in [4,6) from e
 felt = ev[(ev.mmi_mean_event >= 4) & (ev.mmi_mean_event < 6) & (ev.event_id.isin(usable))][
     ["event_id", "id_parent_2005"]].drop_duplicates()
@@ -65,9 +68,11 @@ log.info(f"[sets] treated rows={len(treated):,}  local-felt-control rows={len(fe
 
 out = pd.concat([treated[["event_id", "e_onset", "id_parent_2005", "treated", "own_onset"]],
                  felt[["event_id", "e_onset", "id_parent_2005", "treated", "own_onset"]]], ignore_index=True)
-out = out.rename(columns={"id_parent_2005": "id_parent_2003"})
+# attach continuous MMI for each (event, village)
+out = out.merge(mmi_ev, on=["event_id", "id_parent_2005"], how="left")
+out = out.rename(columns={"id_parent_2005": "id_parent_2003", "mmi_mean_event": "mmi"})
 out.to_csv(ROOT / "3. temp" / "local_control_stacks.csv", index=False)
-log.info(f"[save] local_control_stacks.csv rows={len(out):,}")
+log.info(f"[save] local_control_stacks.csv rows={len(out):,}  mmi non-null={out.mmi.notna().sum():,}")
 # per-event control counts summary
 cc = out[out.treated == 0].groupby("event_id").size()
 tc = out[out.treated == 1].groupby("event_id").size()
