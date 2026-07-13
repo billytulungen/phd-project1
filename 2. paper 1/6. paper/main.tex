@@ -1192,22 +1192,23 @@ Either way, we find no evidence that the local decline in communal conflict is
 offset by displacement onto neighbours; if anything the decline extends outward.
 Because this is exactly the mechanism through which \citet{amarasinghe_et_al2025}
 find that disasters \emph{raise} total conflict, we make the comparison explicit
-by estimating the direct and ring effects in one system and aggregating them.
-The direct effect on treated villages ($-0.0126$) and the effects in the 0--25,
-25--50, and 50--100 km rings ($-0.0084$, $-0.0044$, $-0.0089$, all negative and
-significant) combine to a village-weighted total spatial effect of $-0.0089$
-(SE $0.0014$), equivalent to about $1{,}590$ fewer conflict village-waves across
-the affected region (95 percent CI roughly $-2{,}100$ to $-1{,}100$). Two
-qualifications keep this honest. The ring contributions are estimated with
-village and wave, not province$\times$wave, fixed effects, so the aggregate
-\emph{magnitude} is not robust to absorbing regional shocks; and the negative
-rings partly reflect the same felt-but-non-damaging shaking channel rather than a
-pure spillover, so the total should be read as the spatial extent of suppression,
-not only as a displacement test. What is robust across specifications is the
-\emph{sign}: no ring is ever positive. In our setting a strong earthquake
-therefore reduces conflict both where it strikes and, at worst, leaves it
-unchanged nearby, the opposite of the net-positive spatial displacement that
-\citet{amarasinghe_et_al2025} document.
+by estimating the direct and ring effects in one system. The direct effect on
+treated villages is $-0.0126$, and the effects in the 0--25, 25--50, and 50--100
+km rings ($-0.0084$, $-0.0044$, $-0.0089$) are all negative and, in this
+specification, significant. The result we lean on is qualitative and robust: no
+ring is ever positive, so we find no evidence of positive spatial displacement
+large enough to offset the local decline. In our setting a strong earthquake
+reduces conflict both where it strikes and, at worst, leaves it unchanged nearby,
+the opposite of the net-positive spatial displacement that
+\citet{amarasinghe_et_al2025} document.\footnote{Aggregating the direct and ring
+coefficients to a village-weighted total spatial effect gives $-0.0089$
+(SE $0.0014$), roughly $1{,}590$ fewer conflict village-waves across the affected
+region. We do not lean on this magnitude: the ring contributions are estimated
+with village and wave, not province$\times$wave, fixed effects, so the aggregate
+size is not robust to absorbing regional shocks, and the negative rings partly
+reflect the same felt-but-non-damaging shaking channel rather than a pure
+spillover. The total is best read as the spatial extent of suppression, not as a
+precise displacement estimate.}
 This also complements, rather than contradicts, the
 spatial-lag check in Section~\ref{subsec:sutva}: that exercise adds neighbours'
 treated \emph{share} to the full sample alongside direct treatment and finds it
@@ -1268,7 +1269,11 @@ tectonic events, not one or two.
 
 Second, we re-estimate the effect in a stacked event-by-event design and push
 inference to the earthquake-event level, the honest unit given the shared-shock
-concern. For each of the 26 of these earthquakes whose first-treated cohort has at
+concern. The staggered variation comes from 29 distinct earthquakes that first
+expose at least 20 villages each (Table~\ref{tab:event_audit_nb2005}); of these,
+26 retain at least 20 first-treated villages once we restrict to the KRB
+medium-and-high-hazard estimation sample, and it is these 26 that enter the
+stacked design. For each such earthquake, whose first-treated cohort has at
 least 20 in-sample villages and a usable pre-period window within the panel, we
 form a ``stack'' comprising its first-treated villages and clean
 not-yet-treated or never-treated controls in event-relative time (a
@@ -1293,8 +1298,12 @@ $-0.0063$ and imprecise. The three answer different questions.
 That weighting matters, and we report both readings. Clustered at the village
 level the pooled estimate is significant at the 1 percent level; clustered at the
 earthquake-event level (26 clusters) it is $-0.0172$ (SE $=0.0097$,
-$t = -1.8$), marginal at the 10 percent level. But the cleanest event-level
-inference, immune to the fact that control villages are reused across stacks, is
+$t = -1.8$), marginal at the 10 percent level. Because control villages are reused
+across stacks, we also cluster two-way on earthquake event and original village;
+this leaves the standard error essentially unchanged (SE $=0.0098$, $p = 0.089$),
+which tells us that the binding dimension for inference is the number of distinct
+earthquakes rather than the reuse of controls. The cleanest event-level
+inference is then
 to estimate one difference-in-differences per earthquake and test the mean of the
 26 event-specific coefficients: that mean is $-0.0063$ ($t = -0.53$, $p = 0.60$),
 with 15 of the 26 events negative. The split between large and small earthquakes
