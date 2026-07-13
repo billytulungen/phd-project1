@@ -24,14 +24,14 @@ use "3. temp/stacked_event_specific.dta", clear
 count
 di as text "  events = " r(N)
 
-* onset wave -> onset year (PODES field years)
-gen int onset_year = .
-replace onset_year = 2008 if onset_wave == 3
-replace onset_year = 2011 if onset_wave == 4
-replace onset_year = 2014 if onset_wave == 5
-replace onset_year = 2018 if onset_wave == 6
-replace onset_year = 2021 if onset_wave == 7
-replace onset_year = 2024 if onset_wave == 8
+* region labels (nearest USGS place + event year), merged on stackid
+preserve
+    import delimited "3. temp/event_region_labels.csv", clear varnames(1) stringcols(2)
+    rename stack_id stackid
+    tempfile rl
+    save `rl'
+restore
+merge 1:1 stackid using `rl', keep(master match) nogenerate
 
 * 95% CI per event
 gen lo = b_event - 1.96*se_event
@@ -44,8 +44,10 @@ gen row = _N - _n + 1                      // largest cohort -> highest row
 summ n_treat_event
 gen msz = 1.0 + 3.0*sqrt(n_treat_event/r(max))
 
-* y-axis label: onset year + cohort size
-gen ylab = string(onset_year) + " (n=" + string(n_treat_event, "%4.0f") + ")"
+* y-axis label: region 'YY (cohort size shown by marker area; see caption)
+gen yy = string(mod(ev_year, 100), "%02.0f")
+gen ylab = region_short + " '" + yy
+replace ylab = "Event '" + yy if missing(region_short) | region_short == ""
 capture label drop rowlab
 local NN = _N
 forvalues i = 1/`NN' {
@@ -64,7 +66,7 @@ local tvw_hi  =  0.0004
 twoway ///
     (rspike lo hi row, horizontal lcolor(gs9) lwidth(thin)) ///
     (scatter row b_event [aw=msz], mcolor(navy%70) msymbol(circle)), ///
-    yscale(range(0.5 26.5)) ylabel(1(1)26, valuelabel labsize(small) angle(0)) ///
+    yscale(range(0.5 26.5)) ylabel(1(1)26, valuelabel labsize(vsmall) angle(0)) ///
     ytitle("") xtitle("Effect on communal conflict (probability)", size(medium)) ///
     xline(0, lcolor(gs8) lpattern(solid)) ///
     xline(`pooled', lcolor(navy) lpattern(dash)) ///
@@ -73,8 +75,8 @@ twoway ///
     xlabel(-0.20(0.10)0.10, labsize(medsmall) format(%4.2f)) ///
     legend(order(2 "Per-earthquake estimate (marker area {&prop} treated cohort)") ///
         size(small) position(6) rows(1) region(lstyle(none))) ///
-    graphregion(color(white)) plotregion(color(white)) ///
-    ysize(8) xsize(6.5)
+    graphregion(color(white) margin(l=20 r=4 t=3 b=3)) plotregion(color(white)) ///
+    ysize(8) xsize(8.5)
 
 graph export "5. output/figures/fig_event_forest_nb2005.pdf", replace
 
