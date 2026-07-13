@@ -139,7 +139,7 @@ levelsof stack_id, local(slist)
 foreach s of local slist {
     quietly count if stack_id == `s' & treated == 1 & post == 0
     local nt = r(N)
-    quietly summ own_onset if stack_id == `s' & treated == 1, meanonly
+    quietly summ wave_num if stack_id == `s' & rel == 0, meanonly
     local ow = r(mean)
     capture reghdfe conflict_any D if stack_id == `s', absorb(village_code wave_num) vce(cluster village_code)
     if !_rc post `EB' (_b[D]) (_se[D]) (`nt') (`ow') (`s')
