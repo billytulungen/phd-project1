@@ -1345,7 +1345,12 @@ depend on a single lucky allocation: repeating the random partition 300 times, t
 pooled estimate is tightly distributed around $-0.017$ (standard deviation $0.001$,
 90 percent of draws between $-0.018$ and $-0.015$, every draw negative). Reuse is
 therefore not what makes
-the estimate marginal; the small number of distinct earthquakes is. The cleanest
+the estimate marginal; the small number of distinct earthquakes is. Those 26 are
+genuinely independent shocks rather than one rupture counted many times: under a
+standard aftershock window (epicentres within 100 km and origin times within 180
+days) all 26 fall in separate seismic episodes, and even a generous window
+(200 km, one year) leaves 24, so treating them as independent units for inference
+is appropriate. The cleanest
 event-level inference is then
 to estimate one difference-in-differences per earthquake and test the mean of the
 26 event-specific coefficients: that mean is $-0.0063$ ($t = -0.53$, $p = 0.60$),
