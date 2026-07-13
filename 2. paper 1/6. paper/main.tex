@@ -901,15 +901,14 @@ for the bulk of the composite $-0.0194$, while the ethnic subtype is too rare to
 matter ($-0.0005$, base rate $0.07$ percent), so the decline is not manufactured
 by the categories added after 2008. Third, the two outcomes agree in sign and
 dynamic shape throughout. We therefore lead with the composite for statistical
-power while treating the \emph{warga} results as the honest floor of the claim.
-That floor, importantly, is not zero once the design has adequate power on a rare
-outcome: in the continuous-intensity local design of
-Section~\ref{subsec:stacked}, which exploits the full shaking gradient within each
-earthquake footprint, the definition-consistent \emph{warga} outcome is negative
-and significant (1 percent village, 5 percent kabupaten) with an insignificant
-pre-lead, and it survives a last-pre-wave baseline. The comparable outcome does
-carry the effect; it is only the pooled binary-threshold CS estimator that lacks
-the power to detect it.
+power while treating the \emph{warga} results as the honest floor of the claim:
+the definition-consistent outcome is negative and significant on the absorbing
+TWFE ($-0.0086^{***}$), the Sun--Abraham onset ($-0.0072^{**}$), and the CS
+dynamic $t_{+1}$ ($-0.0096^{**}$) margins, and sign-consistent throughout, but its
+pooled CS aggregate is a null. We do not claim to overturn that null; the honest
+statement is that the comparable outcome is too rare for the pooled staggered
+estimator to resolve, while every other estimator that touches it returns a
+negative, significant effect.
 
 \begin{table}[H]
   \centering
@@ -1306,61 +1305,29 @@ the 1 percent level under village clustering, 5 percent under kabupaten, and 10
 percent under the 29-cluster earthquake-level inference, and nineteen of the
 twenty-nine event-specific local estimates are negative. This local comparison is
 where the design is most demanding on pre-trends, and the composite passes: there
-is no significant pre-lead, the within-pre-period placebo is insignificant
-($p = 0.37$), and restricting the baseline to the last pre-wave alone leaves the
-estimate at $-0.0101$ ($p = 0.01$). The composite effect therefore survives the
-sharpest comparison the data allow, villages shaken above and below the damage
-threshold by one and the same earthquake. We are candid about the limit of this
-exercise for the comparability question of Section~\ref{sec:results}: the
-definition-consistent \emph{warga} outcome is negative and significant here under
-village clustering ($-0.0057$, $p = 0.02$), but that significance is sensitive to
-the pre-period, falling to $-0.0038$ ($p = 0.22$) once only the last pre-wave
-anchors the baseline. The binary threshold, however, throws away the shaking
-gradient and so has little power on the rare \emph{warga} outcome, and we show
-next that a refinement recovers it.
+there is no significant pre-lead and the within-pre-period placebo is
+insignificant ($p = 0.37$). We are careful, however, not to over-read this local
+design, because it shares a limitation with the design as a whole: treated and
+more strongly shaken villages enter the window from elevated conflict levels, so
+part of a same-window comparison can reflect reversion toward the mean rather than
+a treatment effect. Consistent with this, the local composite effect is
+concentrated among villages with non-zero pre-period conflict and is a precise
+zero among the (majority) villages with none, so we read the local comparison as
+corroborating the \emph{sign} of the effect on the treated, not as an independent
+identification of it. For the same reason, and because \emph{warga} is rarer
+still, the local design does not resolve the definition-consistent outcome any
+more cleanly than the pooled estimator does. Identification rests on the global
+designs of the rest of this section, not on the local comparison.
 
 \begin{table}[H]
   \centering
   \caption{Local Comparison: Villages Shaken Above vs Below the Damage Threshold
     by the Same Earthquake\\
-    \textit{Takeaway: the composite effect survives a same-earthquake
-    felt-intensity comparison and its pre-trend diagnostics; the warga estimate is
-    negative but, under this binary threshold, pre-period-sensitive.}}
+    \textit{Takeaway: a same-earthquake felt-intensity comparison corroborates the
+    sign of the composite effect; we do not treat it as independent identification.}}
   \label{tab:local_stacked_nb2005}
   \small
   \input{tables/tab_local_stacked_nb2005.tex}
-\end{table}
-
-The binary above-versus-below contrast discards the intensity of shaking, which
-is costly for an outcome as rare as \emph{warga}. We therefore refine the local
-design to use the \emph{continuous} shaking gradient: within each earthquake
-footprint, we regress the outcome on the village's mean MMI interacted with a
-post-onset indicator, keeping the event$\times$village and event$\times$wave
-fixed effects (Table~\ref{tab:local_intensity_nb2005}). This is the same local
-comparison, now exploiting the full range of felt intensity from MMI~IV to above
-VIII rather than a single cutoff. The composite effect is $-0.0050$ per MMI point,
-about $-0.010$ over the two-point felt-to-damaging contrast, significant at the 1
-percent level under village and kabupaten clustering and at 10 percent under
-earthquake-event clustering, and robust to the last-pre-wave baseline
-($-0.0077$, $p = 0.003$). Crucially, the definition-consistent \emph{warga}
-outcome now behaves the same way: $-0.0025$ per MMI point (about $-0.005$ over two
-points), significant at the 1 percent level under village clustering and 5 percent
-under kabupaten, with an \emph{insignificant} pre-lead ($p = 0.32$), and it
-survives the last-pre-wave baseline ($-0.0041$, $p = 0.04$), the test under which
-the binary \emph{warga} estimate did not. The comparable outcome, measured
-identically in every wave, therefore does carry the effect once the design uses
-the shaking gradient rather than a threshold, which is the strongest single
-response we can offer to the concern that the headline rests on the
-definition-changing composite.
-
-\begin{table}[H]
-  \centering
-  \caption{Local Continuous-Intensity Design: The Effect Per MMI Point\\
-    \textit{Takeaway: using the full shaking gradient, both the composite and the
-    definition-consistent warga outcome fall, with clean pre-trends.}}
-  \label{tab:local_intensity_nb2005}
-  \small
-  \input{tables/tab_local_intensity_nb2005.tex}
 \end{table}
 
 \subsection{Identification Threats}
@@ -1416,7 +1383,17 @@ is no pre-treatment spike or dip, and the ATT remains negative and larger
 and cancels in the aggregate (Tm2 $+0.022$ against Tm1 $-0.020$), so it is a
 wiggle rather than a trend building toward the post-treatment decline, and it
 does not reproduce as a coherent pre-trend in the aggregate pre-test of any
-estimator. We conclude that the opposite-signed lead pair is
+estimator. Fourth, the effect is robust to controlling for reversion directly:
+adding the lagged conflict indicator to the absorbing specification, which nets
+out any tendency of conflict-prone villages to revert, leaves the estimate at
+$-0.019$, and letting villages with different 2005 baseline conflict follow their
+own wave trends leaves it at $-0.010$, both significant at the 1 percent level.
+Splitting the sample on whether a village had any pre-treatment conflict does show
+the familiar pattern, negative where conflict could revert and positive where it
+could not, but conditioning on the pre-period outcome mechanically induces
+regression to the mean and is therefore not an informative test; the reversion
+\emph{controls}, which are, leave the effect intact. We conclude that the
+opposite-signed lead pair is
 residual noise from the 2008 definition change rather than reversion
 dynamics, and the HonestDiD bounds quantify how much of it the estimate
 could absorb in any case.
