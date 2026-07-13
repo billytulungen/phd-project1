@@ -1340,7 +1340,11 @@ estimates essentially unchanged (pooled $-0.017$, treated-village-weighted
 $-0.018$, earthquake-level bootstrap $p = 0.06$). Because the stacked design
 already draws controls from the whole hazard zone rather than from the immediate
 neighbourhood of each shock, this random partition splits the same national pool
-rather than substituting distant controls for local ones. Reuse is therefore not what makes
+rather than substituting distant controls for local ones. Nor does the result
+depend on a single lucky allocation: repeating the random partition 300 times, the
+pooled estimate is tightly distributed around $-0.017$ (standard deviation $0.001$,
+90 percent of draws between $-0.018$ and $-0.015$, every draw negative). Reuse is
+therefore not what makes
 the estimate marginal; the small number of distinct earthquakes is. The cleanest
 event-level inference is then
 to estimate one difference-in-differences per earthquake and test the mean of the
@@ -1846,6 +1850,14 @@ four outcomes that differ in two dimensions: whether the act is
 individual property crime with violence; assault (column 4) is individual
 interpersonal violence.
 
+\begin{table}[H]
+  \centering
+  \caption{Mechanism Discrimination: CS(2021) by Outcome\\\textit{Baseline: nb2005, window-aligned first exposure}}
+  \label{tab:mechanism_crime_nb2005}
+  \footnotesize
+  \input{tables/tab_mechanism_crime_nb2005.tex}
+\end{table}
+
 To make the composition a formally tested result rather than a comparison of
 separate regressions, we estimate five outcomes on a single
 \emph{common sample}: the same 42,299 villages, the same five waves in which the
@@ -1913,14 +1925,6 @@ the communal decline alone is only marginal.
 Table~\ref{tab:mechanism_crime_nb2005} confirms the same pattern under the primary
 CS(2021) estimator, applied to each outcome over the waves in which it is
 observed.
-
-\begin{table}[H]
-  \centering
-  \caption{Mechanism Discrimination: CS(2021) by Outcome\\\textit{Baseline: nb2005, window-aligned first exposure}}
-  \label{tab:mechanism_crime_nb2005}
-  \footnotesize
-  \input{tables/tab_mechanism_crime_nb2005.tex}
-\end{table}
 
 The pattern is a gradient and is consistent across the two specifications. Theft
 \emph{rises} sharply, by 7.0 percentage points under CS(2021) ($p<0.001$, about
