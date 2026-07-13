@@ -180,22 +180,22 @@ a stacked event design reproduces the point estimate; we are candid, though, tha
 under earthquake-level inference the average effect across events is imprecise and
 the result is carried by the larger shocks rather than evenly by all of them.
 
-Our primary defense of the counterfactual, however, does not rely on comparing
-shaken villages to distant ones. Within each earthquake's footprint we compare
-villages shaken above the damage threshold (MMI$\geq$VI) to villages that felt the
-\emph{same} shock at sub-damaging intensity (MMI in $[4,6)$), with event-by-village
-and event-by-wave fixed effects, so that identification comes from shaking-intensity
-differences around a common shock that holds region, timing, and the event itself
-fixed. This same-earthquake comparison isolates the \emph{incremental} effect of
-damage-level shaking, smaller by construction than the total effect the global
-design recovers because the felt-shaking controls are themselves mildly pacified;
-matched on pre-conflict history and geography the pooled estimate is $-0.017$ and
-the treated-village-weighted average is $-0.019$, whose earthquake-level bootstrap
-($p = 0.003$) is sharper than the global one precisely
-because same-shock controls are a far tighter counterfactual. The two designs
-answer slightly different questions, the local one the effect of crossing the
-damage threshold and the global one the effect of exposure relative to none, and
-they agree in sign and rough magnitude.
+We guard the counterfactual with a tighter, same-earthquake comparison. Within each
+earthquake's footprint we compare villages shaken above the damage threshold
+(MMI$\geq$VI) to villages that felt the \emph{same} shock at sub-damaging intensity
+(MMI in $[4,6)$), with event-by-village and event-by-wave fixed effects, so
+identification comes from shaking-intensity differences around a common shock rather
+than from shaken-versus-distant comparisons. This holds region, timing, and the
+event fixed, at the cost of a control group that itself felt mild,
+conflict-lowering shaking; it therefore identifies the \emph{incremental} effect of
+damage-level shaking, not the total effect of exposure. On this margin the effect is
+negative and, on treated-village-weighted event-level inference, significant
+($p = 0.003$), sharper than the global inference because same-shock controls are a
+tighter counterfactual. We do not, however, lean on this design as independent
+identification: like the global one it is carried by villages with a prior history
+of conflict and is a precise near-zero among the previously peaceful, so it
+corroborates the sign and tightens the counterfactual rather than establishing the
+effect on its own.
 
 This finding is inconsistent with the leading prediction from the
 income-destruction channel of the conflict-opportunity-cost literature
@@ -1411,8 +1411,8 @@ large-versus-small summary alone.
   \label{fig:event_forest}
 \end{figure}
 
-Third, we turn to the comparison we treat as our primary defense of the
-counterfactual: the same-earthquake \emph{local} design. The stacks above use
+Third, we tighten the counterfactual with the same-earthquake \emph{local} design.
+The stacks above use
 clean not-yet-treated and never-treated controls from the whole hazard zone, so
 they do not rule out that villages which eventually cross the damage
 threshold differ geographically from those that do not. We therefore re-run the
