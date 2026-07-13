@@ -64,20 +64,17 @@ local tvw_hi  =  0.0004
 twoway ///
     (rspike lo hi row, horizontal lcolor(gs9) lwidth(thin)) ///
     (scatter row b_event [aw=msz], mcolor(navy%70) msymbol(circle)), ///
-    yscale(range(0.5 26.5)) ylabel(1(1)26, valuelabel labsize(vsmall) angle(0)) ///
-    ytitle("") xtitle("Effect on communal conflict (probability)", size(small)) ///
+    yscale(range(0.5 26.5)) ylabel(1(1)26, valuelabel labsize(small) angle(0)) ///
+    ytitle("") xtitle("Effect on communal conflict (probability)", size(medium)) ///
     xline(0, lcolor(gs8) lpattern(solid)) ///
     xline(`pooled', lcolor(navy) lpattern(dash)) ///
     xline(`tvw', lcolor(maroon) lpattern(solid) lwidth(medthick)) ///
     xline(`tvw_lo' `tvw_hi', lcolor(maroon%40) lpattern(shortdash)) ///
-    xlabel(-0.20(0.05)0.10, labsize(small) format(%4.2f)) ///
+    xlabel(-0.20(0.10)0.10, labsize(medsmall) format(%4.2f)) ///
     legend(order(2 "Per-earthquake estimate (marker area {&prop} treated cohort)") ///
-        size(vsmall) position(6) rows(1) region(lstyle(none))) ///
-    note("Dashed navy: pooled variance-weighted (-0.017). Solid maroon: treated-village-weighted (-0.019)," ///
-         "with event-level bootstrap 95% CI (dashed maroon). Events ordered by treated-cohort size.", ///
-         size(vsmall)) ///
+        size(small) position(6) rows(1) region(lstyle(none))) ///
     graphregion(color(white)) plotregion(color(white)) ///
-    ysize(7) xsize(6)
+    ysize(8) xsize(6.5)
 
 graph export "5. output/figures/fig_event_forest_nb2005.pdf", replace
 
