@@ -902,6 +902,10 @@ matter ($-0.0005$, base rate $0.07$ percent), so the decline is not manufactured
 by the categories added after 2008. Third, the two outcomes agree in sign and
 dynamic shape throughout. We therefore lead with the composite for statistical
 power while treating the \emph{warga} results as the honest floor of the claim.
+That floor is not zero: once the comparison is made local, matching villages
+shaken above and below the damage threshold by the same earthquake, the
+\emph{warga} effect is itself negative and significant
+(Section~\ref{subsec:stacked}).
 
 \begin{table}[H]
   \centering
@@ -1248,7 +1252,13 @@ estimate is $-0.0172$, in line with the Sun--Abraham and dCdH estimates and
 larger than the pooled CS aggregate ($-0.0117$), as expected: the $[-2,+2]$
 window isolates the short-run effect, and the pooled stack weights events by
 treated-cell variance rather than by cohort share, which up-weights the large,
-sharply-identified earthquakes.
+sharply-identified earthquakes. We are explicit about the estimand: a stacked
+fixed-effects regression need not recover a target-weighted average, and its
+implicit weights favor larger events \citep{wing_et_al2024}. We therefore treat
+the pooled coefficient as the \emph{exposure-weighted} average effect on treated
+villages, and report the equal-weight mean of the event-specific estimates
+separately as the \emph{event-weighted} average, since the two answer different
+questions.
 
 That weighting matters, and we report both readings. Clustered at the village
 level the pooled estimate is significant at the 1 percent level; clustered at the
@@ -1276,6 +1286,39 @@ an honest ceiling on how much the staggered result can claim, and it clarifies t
 register of the paper's contribution: the finding is
 carried by the large shocks, not evenly by all of them, and we disclose it
 alongside the province-level wild bootstrap.
+
+Third, and sharpest, we make the comparison \emph{local}. The stacks above use
+clean not-yet-treated and never-treated controls from the whole hazard zone, so
+they do not fully rule out that villages which eventually cross the damage
+threshold differ geographically from those that do not. We therefore re-run the
+event-by-event design with a control group that felt the \emph{same} earthquake
+at sub-damaging intensity: for each shock, treated villages (mean MMI$\geq$VI) are
+compared to villages in the same footprint that felt mean MMI in $[4,6)$ and are
+not themselves strongly exposed, in event-relative time with event$\times$village
+and event$\times$wave fixed effects (Table~\ref{tab:local_stacked_nb2005}). This
+holds the earthquake, region, and hazard fixed and varies only whether shaking
+crossed the damage threshold. The local estimate is $-0.0127$, significant at the
+1 percent level under village and kabupaten clustering and at 10 percent under the
+29-cluster earthquake-level inference, and nineteen of the twenty-nine
+event-specific local estimates are negative. Most consequentially for the
+comparability concern of Section~\ref{sec:results}, the definition-consistent
+\emph{warga} outcome, a null under the pooled CS(2021) estimator, is negative and
+significant in this local design ($-0.0057$, $p = 0.02$ village-clustered,
+$p = 0.08$ kabupaten). The effect, in other words, survives the most demanding
+comparison the data allow, that of villages shaken above and below the damage
+threshold by one and the same earthquake, and it survives there on the outcome
+measured identically throughout the panel.
+
+\begin{table}[H]
+  \centering
+  \caption{Local Comparison: Villages Shaken Above vs Below the Damage Threshold
+    by the Same Earthquake\\
+    \textit{Takeaway: the effect survives a same-earthquake felt-intensity
+    comparison, and the definition-consistent warga outcome is significant here.}}
+  \label{tab:local_stacked_nb2005}
+  \small
+  \input{tables/tab_local_stacked_nb2005.tex}
+\end{table}
 
 \subsection{Identification Threats}
 
