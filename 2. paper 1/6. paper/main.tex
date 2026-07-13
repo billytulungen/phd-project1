@@ -131,8 +131,9 @@ empirically unresolved. This paper provides causal evidence from Indonesia, the
 world's most seismically active large economy, using the longest village-level
 panel available for the country. The answer, we find, is that they lower it: a
 village's first strong earthquake reduces reported communal conflict even as it
-raises individual theft, so the economic motive for disorder rises while the
-capacity to organize it into collective violence falls.
+raises individual theft, a pattern consistent with a rise in the economic motive
+for disorder alongside a fall in the capacity to organize it into collective
+violence.
 
 Why does this matter for development? Large physical shocks are a
 recurring feature of life in hazard-prone developing countries, and
@@ -1005,7 +1006,7 @@ zero by the third, so mass fighting responds immediately, builds, and fades. Thi
 distributed lag captures fresh exposure in specific May-to-May windows, whereas
 the absorbing CS(2021) design estimates the effect of entering the
 post-earthquake state; the fading of the episodic lag should therefore not be
-read as contradicting the decade-long persistence of the absorbing
+read as contradicting the absence of reversal in the absorbing
 post-exposure effect. The response
 is nonlinear in shaking intensity rather than proportional to it, and it is not
 a knife-edge at MMI~VI: weaker shaking produces smaller but nonzero reductions
@@ -1196,10 +1197,16 @@ The direct effect on treated villages ($-0.0126$) and the effects in the 0--25,
 25--50, and 50--100 km rings ($-0.0084$, $-0.0044$, $-0.0089$, all negative and
 significant) combine to a village-weighted total spatial effect of $-0.0089$
 (SE $0.0014$), equivalent to about $1{,}590$ fewer conflict village-waves across
-the affected region (95 percent CI roughly $-2{,}100$ to $-1{,}100$). The total
-effect is negative and its confidence interval excludes zero, so in our setting a
-strong earthquake reduces conflict both where it strikes and in aggregate across
-its footprint, the opposite of the net-positive spatial displacement that
+the affected region (95 percent CI roughly $-2{,}100$ to $-1{,}100$). Two
+qualifications keep this honest. The ring contributions are estimated with
+village and wave, not province$\times$wave, fixed effects, so the aggregate
+\emph{magnitude} is not robust to absorbing regional shocks; and the negative
+rings partly reflect the same felt-but-non-damaging shaking channel rather than a
+pure spillover, so the total should be read as the spatial extent of suppression,
+not only as a displacement test. What is robust across specifications is the
+\emph{sign}: no ring is ever positive. In our setting a strong earthquake
+therefore reduces conflict both where it strikes and, at worst, leaves it
+unchanged nearby, the opposite of the net-positive spatial displacement that
 \citet{amarasinghe_et_al2025} document.
 This also complements, rather than contradicts, the
 spatial-lag check in Section~\ref{subsec:sutva}: that exercise adds neighbours'
@@ -1273,11 +1280,15 @@ window isolates the short-run effect, and the pooled stack weights events by
 treated-cell variance rather than by cohort share, which up-weights the large,
 sharply-identified earthquakes. We are explicit about the estimand: a stacked
 fixed-effects regression need not recover a target-weighted average, and its
-implicit weights favor larger events \citep{wing_et_al2024}. We therefore treat
-the pooled coefficient as the \emph{exposure-weighted} average effect on treated
-villages, and report the equal-weight mean of the event-specific estimates
-separately as the \emph{event-weighted} average, since the two answer different
-questions.
+implicit weights favor larger events \citep{wing_et_al2024}. We therefore report
+three explicitly-weighted objects rather than lean on the pooled coefficient. The
+pooled stacked estimate ($-0.0172$) is variance-weighted, up-weighting the large,
+sharply-identified earthquakes; we do \emph{not} label it a treated-village-weighted
+effect. The treated-village-weighted average, which weights each earthquake by the
+size of its treated cohort and is the closest analogue to an average effect on
+treated villages, is $-0.0192$ (approximate SE $0.003$ treating events as
+independent). The equal-weight average, which weights every earthquake alike, is
+$-0.0063$ and imprecise. The three answer different questions.
 
 That weighting matters, and we report both readings. Clustered at the village
 level the pooled estimate is significant at the 1 percent level; clustered at the
