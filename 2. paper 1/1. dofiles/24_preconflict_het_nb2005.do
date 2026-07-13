@@ -108,9 +108,13 @@ foreach g in 0 1 {
 }
 
 * =====================================================================
+tempfile stackdata
+save `stackdata'
+
 di as text ""
 di as text "==== (B) per-event effect by pre-conflict + earthquake bootstrap ===="
 foreach g in 0 1 {
+    use `stackdata', clear
     di as text ""
     di as text "  --- ever_pre==`g' ---"
     tempname EB
