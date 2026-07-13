@@ -85,8 +85,8 @@
     strong seismic exposure (Modified Mercalli Intensity $\geq$ VI) on
     reported communal conflict in villages within Indonesia's official
     seismic-hazard zones. In a staggered difference-in-differences design
-    following Callaway and Sant'Anna (2021), and across a consensus of five
-    estimators spanning $-0.9$ to $-1.9$ percentage points, a village's first
+    following Callaway and Sant'Anna (2021), and across a consensus of seven
+    specifications spanning $-1.1$ to $-1.9$ percentage points, a village's first
     strong earthquake reduces its reported communal conflict probability, by
     about 1.2 percentage points at the pooled estimate, roughly a quarter of the
     4.8 percent pre-treatment rate among ever-treated villages. The variation is
@@ -98,8 +98,8 @@
     finding is a composition result. The same shock, recorded on the same survey
     form, moves individual and collective disorder in opposite directions:
     village theft \emph{rises} by 7.0 percentage points while assault stays flat
-    and communal conflict falls, and the local decline is not displaced onto
-    neighbouring villages. This pattern is consistent with economic stress that
+    and communal conflict falls, and we find no evidence that the local decline is
+    displaced onto neighbouring villages. This pattern is consistent with economic stress that
     surfaces as individual predation rather than organized violence, as the shock
     weakens the contact, mobilization, and monitoring-evasion inputs that
     collective violence requires and individual theft does not. We do not
@@ -151,8 +151,8 @@ The main finding is that strong seismic exposure, defined as shaking of
 Modified Mercalli Intensity (MMI) VI or above, the level at which ordinary
 masonry buildings begin to crack, reduces the probability of reported
 communal conflict in villages within Indonesia's
-medium/high seismic-hazard zones. A consensus of five estimators places the
-pooled reduction between about 0.9 and 1.9 percentage points, with the primary
+medium/high seismic-hazard zones. A consensus of seven specifications places the
+pooled reduction between about 1.1 and 1.9 percentage points, with the primary
 Callaway--Sant'Anna estimate at 1.2 points; as we discuss below, the effect is
 identified mainly off Indonesia's major earthquakes and is imprecise when every
 earthquake is weighted equally. The relevant benchmark is the treated
@@ -236,7 +236,7 @@ mobilization capacity by serving as a coordination or legitimacy focal point, th
 mechanism through which earthquakes \emph{increased} conflict in imperial China
 \citep{bai2023}. Rather than adjudicate the contradictory
 cross-national record on the sign of the disaster--conflict relationship, we make
-the mechanism observable: the composition of
+the mechanism's footprint observable: the composition of
 disorder, which acts rise and which fall, reveals which of these inputs a given
 shock moves. The cross-national record is genuinely mixed, and recent work has
 begun to disaggregate it: country-level studies disagree even on the sign of the
@@ -1238,8 +1238,9 @@ tectonic events, not one or two.
 
 Second, we re-estimate the effect in a stacked event-by-event design and push
 inference to the earthquake-event level, the honest unit given the shared-shock
-concern. For each of the 26 earthquakes with at least 20 in-sample first-treated
-villages, we form a ``stack'' comprising its first-treated villages and clean
+concern. For each of the 26 of these earthquakes whose first-treated cohort has at
+least 20 in-sample villages and a usable pre-period window within the panel, we
+form a ``stack'' comprising its first-treated villages and clean
 not-yet-treated or never-treated controls in event-relative time (a
 $[-2,+2]$-wave window), and estimate a single treatment coefficient with
 stack$\times$village and stack$\times$wave fixed effects. The pooled stacked
@@ -1257,12 +1258,16 @@ inference, immune to the fact that control villages are reused across stacks, is
 to estimate one difference-in-differences per earthquake and test the mean of the
 26 event-specific coefficients: that mean is $-0.0063$ ($t = -0.53$, $p = 0.60$),
 with 15 of the 26 events negative. The split between large and small earthquakes
-is stark and informative. Among the ten largest events (at least 150 first-treated
-villages) the mean effect is $-0.015$, six of ten are negative, and four are
-significantly negative, with the strongest suppression in the largest shocks
-reaching $-0.03$ to $-0.08$ ($p < 0.01$); among the sixteen smaller events the
-mean is a precise zero ($-0.001$), nine of sixteen negative, indistinguishable
-from noise. In other words, the effect is real and sizeable
+is stark and informative. Among the ten events with the largest first-treated
+cohorts (roughly 80 to 620 villages each) the mean effect is $-0.015$, six of ten
+are negative and four significantly so, with the strongest suppression in the
+largest shocks reaching $-0.03$ to $-0.08$ ($p < 0.01$). We are equally candid
+that three of the ten are positive, one significantly ($+0.029$), and that the
+single largest cohort, the Pidie Jaya event, is the positive Aceh cohort we
+already flag and set aside in the cohort analysis (Section~\ref{sec:results});
+these are the exceptions the pooled sign survives. Among the sixteen smaller
+events the mean is a precise zero ($-0.001$), nine of sixteen negative,
+indistinguishable from noise. In other words, the effect is real and sizeable
 in the major earthquakes that carry most of the exposure, which is what the pooled
 and variance-weighted estimators recover, but it is not uniformly present across
 every smaller event, and treating all 26 earthquakes as equally weighted
@@ -2000,7 +2005,11 @@ spanning 2005 to 2024. The aggregate conditional pre-trend test does not reject
 differential pre-trends ($p = 0.71$), and the estimate's direction holds across the Sun--Abraham
 estimator ($-1.7^{***}$ pp at onset), the de
 Chaisemartin--D'Haultfoeuille episodic estimator ($-1.7^{***}$ pp), shaking
-thresholds from MMI~V to VII, and HonestDiD sensitivity bounds.
+thresholds from MMI~V to VII, and HonestDiD sensitivity bounds. As throughout, we
+are candid that the reduction is identified mainly off Indonesia's major
+earthquakes: weighting all events equally, or clustering at the province level,
+leaves the average imprecise, while a spatial randomization that relocates the
+shocks confirms no random placement reproduces it.
 
 The sign is the opposite of what the income-destruction channel predicts.
 Earthquakes that destroy assets should lower the opportunity cost of violence
