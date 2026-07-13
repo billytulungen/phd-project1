@@ -171,6 +171,10 @@ effect of $-1.7$ points. The identifying assumption is \emph{conditional}
 parallel trends, which we state plainly and probe with a battery of pre-trend,
 placebo, and sensitivity tests (Section~\ref{sec:robustness}); the aggregate
 pre-trend does not reject ($p = 0.71$), and no single check carries the claim.
+The staggered variation is driven by 29 distinct earthquakes, and a stacked
+event design that clusters inference at the earthquake level confirms the effect,
+though we are candid that its significance under this most conservative unit of
+inference is marginal.
 
 This finding is inconsistent with the leading prediction from the
 income-destruction channel of the conflict-opportunity-cost literature
@@ -1200,6 +1204,37 @@ negative, statistically meaningful, and close to the headline. The full results
 are in the online appendix; for each check we state the question it poses, the
 answer, and its bearing on the main claim.
 
+\subsection{How Many Shocks? Stacked Event Design and Event-Level Inference}
+\label{subsec:stacked}
+
+The design has 3,503 ever-treated villages, but they are not 3,503 independent
+treatment assignments: villages in the same earthquake footprint receive the
+same shock, so village-clustered standard errors may overstate precision. We
+address this in two steps. First, we document that the staggered variation is
+not driven by a handful of earthquakes. Assigning each village to the earliest
+earthquake that exposed it to MMI$\geq$VI, the staggered cohorts (first exposure
+in 2008--2024) are induced by \textbf{29 distinct earthquakes} of at least 20
+villages each, from Yogyakarta 2006 and Padang 2009 to Pidie Jaya 2016, Lombok
+and Palu 2018, and Cianjur 2022 (Appendix Table~\ref{tab:event_audit_nb2005}
+lists them). The identifying variation is spread across dozens of independent
+tectonic events, not one or two.
+
+Second, we re-estimate the effect in a stacked event-by-event design and cluster
+inference at the earthquake-event level, the honest unit given the shared-shock
+concern. For each of the 26 earthquakes with at least 20 in-sample first-treated
+villages, we form a ``stack'' comprising its first-treated villages and clean
+not-yet-treated or never-treated controls in event-relative time (a
+$[-2,+2]$-wave window), and estimate a single treatment coefficient with
+stack$\times$village and stack$\times$wave fixed effects. The stacked estimate is
+$-0.0172$, in line with the Sun--Abraham and dCdH estimates. Clustered at the
+village level it is significant at the 1 percent level; clustered at the
+earthquake-event level, across only 26 clusters, it is $-0.0172$
+(SE $=0.0097$, $t = -1.8$), marginally significant at the 10 percent level. We
+read this as the honest inference bound: the effect is not an artifact of any
+single earthquake and survives treating each earthquake as one cluster, but its
+significance under the most demanding event-level inference is marginal, which we
+disclose alongside the province-level wild bootstrap.
+
 \subsection{Identification Threats}
 
 \paragraph{Parallel trends.}
@@ -1509,7 +1544,9 @@ outcome ($-0.012$) and is insignificant on the definition-consistent
 \emph{warga} outcome ($-0.004$, $p = 0.45$), with the warga effect concentrated
 in the absorbing TWFE ($-0.009^{***}$) and Sun--Abraham onset ($-0.007^{**}$)
 margins; under the most conservative province-level wild-cluster bootstrap (few
-clusters) neither outcome reaches conventional significance ($p \approx 0.15$);
+clusters) neither outcome reaches conventional significance ($p \approx 0.15$),
+and the stacked event design clustered at the earthquake level (26 clusters) is
+significant only at the 10 percent level ($-0.017$, $t = -1.8$);
 the forward-lag placebo is marginally negative rather than a clean null; the
 low-intensity (felt-but-non-damaging) check shows a smaller but still negative
 effect where a pure damage story predicts zero; and parallel trends holds
@@ -2432,6 +2469,21 @@ result.
 \end{table}
 
 \subsection{Cohort and Event Dependence: Leave-One-Out}
+
+Table~\ref{tab:event_audit_nb2005} documents the earthquakes behind the
+staggered variation, the input to the stacked event design of
+Section~\ref{subsec:stacked}: 29 distinct events, each first exposing at least
+20 villages, spread across 2006--2023 and from Sumatra to Maluku.
+
+\begin{table}[H]
+  \centering
+  \caption{Earthquakes Behind the Staggered Variation (Event Audit)\\
+    \textit{Takeaway: the identifying variation comes from 29 distinct
+    earthquakes, not a handful.}}
+  \label{tab:event_audit_nb2005}
+  \small
+  \input{tables/tab_event_audit_nb2005.tex}
+\end{table}
 
 Is the result driven by one cohort or one earthquake? Group-level ATTs are
 heterogeneous (Section~\ref{sec:results}): the largest cohort effects are the
