@@ -1350,11 +1350,20 @@ full leave-one-out results).
 \label{subsec:placebo_ri}
 
 Three further exercises probe whether the estimate could reflect chance
-assignment or shaking too weak to cause damage. Randomization inference
-that permutes the treatment cohort assignment across villages 2,000 times
-places the actual estimate ($-0.0112$) beyond all placebo draws
-(randomization $p < 0.0005$, roughly five placebo standard deviations
-from zero). A deliberately conservative province-level wild cluster
+assignment or shaking too weak to cause damage. The sharpest is a
+\emph{spatial} randomization that preserves the geography of the shocks: we
+relocate each earthquake's footprint to a random never-treated location,
+preserving its size, spatial compactness, and onset timing, and re-estimate the
+absorbing effect; repeating this 200 times builds a null that respects the fact
+that earthquakes are spatially clustered rather than scattered village by
+village. The actual estimate ($-0.0111$) is more negative than every one of the
+200 placebo relocations, the most extreme of which reaches only $-0.0091$
+(one-sided $p < 0.005$): no random placement of the shocks reproduces the
+observed suppression. This is the design-based benchmark a naive cohort
+permutation cannot provide, since scattering treatment across villages destroys
+the spatial structure of real earthquakes; that cohort permutation, reported in
+the appendix, agrees but should not be read as design-based evidence on its own.
+A deliberately conservative province-level wild cluster
 bootstrap returns $p = 0.156$ for the composite outcome and $p = 0.152$
 for the definition-consistent \emph{warga} outcome, so under this deliberately
 demanding 28-cluster inference neither outcome is individually significant, a

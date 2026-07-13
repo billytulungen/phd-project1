@@ -41,8 +41,14 @@ cent = pd.read_csv(ROOT / "3. temp" / "village_centroids_p2005.csv", dtype={"id_
 assign = assign.merge(cent, on="id_parent_2005", how="inner")
 log.info(f"[load] assigned+coord villages={len(assign):,}  events={assign.first_event_id.nunique():,}")
 
-# village universe (candidate placebo-treated targets) = all centroid villages
-uni = cent.dropna(subset=["lat", "lon"]).reset_index(drop=True)
+# candidate placebo-treated targets = IN-SAMPLE NEVER-TREATED villages only, so
+# actually-treated villages never enter the placebo (their true suppression must
+# not contaminate the null). Source: displacement_input (in-sample, g_wave).
+di = pd.read_csv(ROOT / "3. temp" / "displacement_input_nb2005.csv", dtype={"id_parent_2003": str})
+never = di[di["g_wave"] == 0].drop_duplicates("id_parent_2003")[["id_parent_2003", "lat", "lon"]]
+never = never.rename(columns={"id_parent_2003": "id_parent_2005"})
+uni = never.dropna(subset=["lat", "lon"]).reset_index(drop=True)
+log.info(f"[universe] in-sample never-treated candidate villages={len(uni):,}")
 lat0 = np.radians(uni["lat"].to_numpy()).mean()
 def to_xy(lat, lon):
     x = R_KM * np.radians(lon) * np.cos(lat0)

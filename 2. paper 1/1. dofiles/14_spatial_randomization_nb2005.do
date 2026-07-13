@@ -49,18 +49,19 @@ replace wave_num = 5 if year_podes == 2014
 replace wave_num = 6 if year_podes == 2018
 replace wave_num = 7 if year_podes == 2021
 replace wave_num = 8 if year_podes == 2024
-keep id_parent_2003 village_code wave_num conflict_any
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+rename g_wave real_g
+keep id_parent_2003 village_code wave_num conflict_any real_g
 tempfile base
 save `base'
 
-* ---- ACTUAL estimate: absorbing D_treat (no controls), same spec as placebo ----
+* ---- ACTUAL estimate: absorbing D_treat on the full sample (headline spec) ----
 use `base', clear
-merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
-    keepusing(g_wave) keep(master match) nogenerate
-gen byte D_treat = (wave_num >= g_wave) & !missing(g_wave) & g_wave >= 2
+gen byte D_treat = (wave_num >= real_g) & !missing(real_g) & real_g >= 2
 reghdfe conflict_any D_treat, absorb(village_code wave_num) vce(cluster village_code)
 local actual = _b[D_treat]
-di as text "  ACTUAL absorbing D_treat (no controls) = " %8.4f `actual' "  N=" e(N)
+di as text "  ACTUAL absorbing D_treat = " %8.4f `actual' "  N=" e(N)
 
 * ---- PLACEBO loop ----
 tempname PC
@@ -73,6 +74,7 @@ forvalues b = 1/`B' {
     tempfile pb
     quietly save `pb'
     use `base', clear
+    keep if missing(real_g)          // NEVER-treated only: no real effect can contaminate the null
     quietly merge m:1 id_parent_2003 using `pb', keep(master match) nogenerate
     gen byte Dp = (wave_num >= gp) & !missing(gp)
     quietly reghdfe conflict_any Dp, absorb(village_code wave_num) vce(cluster village_code)
