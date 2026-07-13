@@ -1,0 +1,129 @@
+********************************************************************************
+* 13_stacked_event_nb2005.do
+* STACKED event-by-event DiD (referee #1: few-effective-shocks / pseudo-
+* replication). Each usable earthquake (onset wave 3-8, >=20 in-sample
+* first-treated villages) defines a "stack": its first-treated villages plus
+* CLEAN not-yet-treated / never-treated controls, in event-relative time.
+* Estimate a single treatment coefficient with stack#village and stack#wave FE,
+* and cluster inference at the EARTHQUAKE-EVENT level (the honest unit, since
+* villages in one footprint share a shock). Report pooled + event-specific.
+* Input:  4. cleandata/podes_mmi_native_b2005.dta, 3. temp/event_assignment_nb2005.csv,
+*         3. temp/event_summary_nb2005.csv
+* Output: 2. log/13_stacked_event_nb2005.log
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/13_stacked_event_nb2005.log", replace text
+
+di as text "==== Stacked event-by-event DiD — $S_DATE $S_TIME ===="
+
+* ---- village -> first-event assignment (stable key id_parent_2003) ----
+import delimited "3. temp/event_assignment_nb2005.csv", clear stringcols(1)
+replace id_parent_2005 = string(real(id_parent_2005), "%010.0f") if !mi(real(id_parent_2005))
+rename id_parent_2005 id_parent_2003
+rename first_event_id ev_id
+keep id_parent_2003 ev_id onset_wave
+tempfile assign
+save `assign'
+
+* ---- outcome panel (in-sample, wave-indexed) ----
+use "4. cleandata/podes_mmi_native_b2005.dta", clear
+keep if in_sample == 1
+gen wave_num = .
+replace wave_num = 2 if year_podes == 2005
+replace wave_num = 3 if year_podes == 2008
+replace wave_num = 4 if year_podes == 2011
+replace wave_num = 5 if year_podes == 2014
+replace wave_num = 6 if year_podes == 2018
+replace wave_num = 7 if year_podes == 2021
+replace wave_num = 8 if year_podes == 2024
+merge m:1 id_parent_2003 using `assign', keep(master match) nogenerate
+* never-treated: onset_wave missing -> set high so they are always "not yet treated"
+gen own_onset = onset_wave
+replace own_onset = 99 if missing(own_onset)
+keep id_parent_2003 village_code wave_num conflict_any own_onset ev_id
+tempfile base
+save `base'
+
+* ---- usable events: onset 3-8, >=20 in-sample first-treated villages ----
+use `base', clear
+preserve
+    keep if own_onset >= 3 & own_onset <= 8
+    bysort ev_id id_parent_2003: keep if _n == 1
+    contract ev_id own_onset, freq(n_treat)
+    keep if n_treat >= 20
+    sort own_onset n_treat
+    tempfile events
+    save `events'
+    di as text "  usable stacked events (>=20 in-sample first-treated):"
+    list ev_id own_onset n_treat, noobs
+    local NEV = _N
+restore
+di as text "  number of usable events = `NEV'"
+
+* ---- build stacks ----
+tempfile stackacc
+local first = 1
+levelsof ev_id if own_onset >= 3 & own_onset <= 8, local(evlist)
+foreach e of local evlist {
+    * onset wave of this event
+    quietly {
+        use `events', clear
+        keep if ev_id == "`e'"
+        if _N == 0 continue
+        local oe = own_onset[1]
+    }
+    use `base', clear
+    * treated in this stack: villages whose FIRST event is e
+    gen byte treated = (ev_id == "`e'") & !missing(ev_id)
+    * clean controls: never-treated (own_onset==99) or not-yet-treated (own_onset > oe)
+    keep if treated == 1 | own_onset == 99 | own_onset > `oe'
+    * controls stay only while still untreated (wave < own onset); treated keep window
+    drop if treated == 0 & wave_num >= own_onset
+    * event-relative window [-2,+2]
+    gen rel = wave_num - `oe'
+    keep if inrange(rel, -2, 2)
+    gen byte post = (wave_num >= `oe')
+    gen byte D = treated * post
+    gen stack = "`e'"
+    keep id_parent_2003 village_code wave_num conflict_any treated post D rel stack
+    if `first' == 1 {
+        save `stackacc', replace
+        local first = 0
+    }
+    else {
+        append using `stackacc'
+        save `stackacc', replace
+    }
+}
+
+use `stackacc', clear
+egen stack_id = group(stack)
+egen sv = group(stack_id village_code)
+egen sw = group(stack_id wave_num)
+di as text ""
+di as text "==== stacked dataset: obs=" _N ", stacks="
+quietly levelsof stack_id, local(sids)
+di as text "  distinct stacks = " `: word count `sids''
+count if treated == 1
+di as text "  treated stack-obs = " r(N)
+
+di as text ""
+di as text "==== (1) stacked DiD, cluster at village ===="
+reghdfe conflict_any D, absorb(sv sw) vce(cluster village_code)
+di as text "  RESULT stacked_vclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) " N=" e(N)
+
+di as text ""
+di as text "==== (2) stacked DiD, cluster at EARTHQUAKE EVENT (honest unit) ===="
+reghdfe conflict_any D, absorb(sv sw) vce(cluster stack_id)
+di as text "  RESULT stacked_eclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") N=" e(N) " nclust=" e(N_clust)
+
+di as text ""
+di as text "==== baseline conflict (stacked pre-treatment, treated) ===="
+summ conflict_any if treated == 1 & post == 0
+di as text "13_stacked_event_nb2005.do DONE $S_DATE $S_TIME"
+log close

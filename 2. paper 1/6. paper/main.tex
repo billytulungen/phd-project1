@@ -1033,7 +1033,9 @@ zero.
     pooled CS ATT at 5 percent, the rest at 1 percent) and lie in a narrow band
     of roughly $-1.1$ to $-1.9$
     percentage points, so the result is not an artifact of a single estimator or
-    treatment definition.}
+    treatment definition. These are not seven independent tests, since they draw
+    on the same data and identifying variation; the point is robustness to
+    estimator choice, not independent replication.}
   \label{fig:estimator_comparison}
 \end{figure}
 
@@ -2420,10 +2422,11 @@ result.
     The second row adds each
     village's pre-treatment growth in $\ln$(population) and $\ln$(households),
     measured 2005--2008 and held time-invariant, to the primary lagged-level
-    control set. Entropy-balancing and coarsened-exact-matching packages were
-    not available, so adding the slopes as covariates achieves the same goal of
-    balancing treated and comparison villages on differential pre-treatment
-    trajectories. Pre\_avg is the aggregate pre-treatment event-study
+    control set. Conditioning on these slopes directly is a regression adjustment
+    for differential pre-treatment trajectories; it addresses the same concern as
+    reweighting or matching on trends, though it is not equivalent to entropy
+    balancing or coarsened exact matching. The estimate is essentially unchanged.
+    Pre\_avg is the aggregate pre-treatment event-study
     coefficient. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
 \end{table}
