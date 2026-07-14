@@ -454,9 +454,9 @@ Section~\ref{sec:external}.
 
 The analysis uses seven PODES waves enumerated between 2005 and 2024, each
 fielded in May of its label year (2005, 2008, 2011, 2014, 2018, 2021, and
-2024). An earlier wave, labeled \textit{PODES 2003} by BPS but enumerated in
-August 2002 (\texttt{year\_podes = 2002}), is used only to anchor the
-village-boundary crosswalk described below. We exclude it from estimation
+2024). An earlier wave, labeled \textit{PODES 2003} by BPS but actually
+enumerated in August 2002, is used only to anchor the village-boundary
+crosswalk described below. We exclude it from estimation
 because its conflict question measures a broader concept that is not
 comparable to the outcome used from 2005 onward, as we explain in
 Section~\ref{sec:results}. The analysis window of 2005--2024 covers
@@ -465,45 +465,51 @@ sequence, the 2006 Yogyakarta earthquake, the 2009 Padang--Pariaman earthquake,
 and several subsequent events in Lombok (2018), Sulawesi (2018), and West Java
 (2022).
 
-Because conflict question wording and variable names change across waves, we
-construct a systematic crosswalk harmonizing definitions. The primary outcome
-\texttt{conflict\_any} captures the broadest available measure of communal
-conflict in each wave; because the constituent subtypes expand from 2008
-onward, cross-wave comparability is a real concern, and we address it
-directly with a definition-consistent subtype (below) and a dedicated
-robustness check in Section~\ref{sec:robustness}. A narrower subtype,
-\texttt{conflict\_warga} (civilian-vs-civilian brawl), is available in all
-seven analysis waves and used as a comparability check in the robustness section.
+Because the conflict question's wording changes across waves, we construct a
+systematic crosswalk that harmonizes the definitions; the exact wording and
+variable coding for each wave are documented in the replication package. Our
+primary outcome is the broadest available measure of communal conflict in each
+wave, an indicator equal to one if the village reports any intergroup conflict
+or mass brawl. Because the specific categories that make up this measure expand
+from 2008 onward, comparability across waves is a real concern, and we address it
+directly in two ways: with a narrower subtype whose wording is stable across all
+seven waves, namely a civilian-versus-civilian brawl, and with a dedicated
+robustness check in Section~\ref{sec:robustness}.
 
 \paragraph{Village boundary harmonization and analysis sample.}
 Indonesia underwent extensive administrative subdivision (\textit{pemekaran
 daerah}) between 2002 and 2024, the number of villages growing from roughly
 68,000 to 84,000, which poses a fundamental panel-construction challenge. We
-address it with a chain-linkage crosswalk that maps every raw village
-identifier in each wave to a stable 2005 parent boundary
-(\texttt{id\_parent\_2005}), built from BPS Master File Desa records and
-supplemented by GPS spatial joins and manual verification where string matching
-fails; the balanced panel achieves match rates of 96 to 100 percent by wave.
+address it with a chain-linkage crosswalk that maps every village in each wave
+back to the boundary it occupied in 2005, its ``2005 parent'' village, built from
+BPS Master File Desa records and supplemented by GPS spatial joins and manual
+verification where name matching fails; the balanced panel achieves match rates
+of 96 to 100 percent by wave, comparable to the published crosswalk of
+\citet{cassidy2025} for the same survey.
 Because villages
 created by later pemekaran are mapped back to their 2005 parent polygon,
 administrative splits cannot mechanically enter or exit the sample.
 Appendix~\ref{app:boundary} documents the procedure, match rates by wave, and
-two crosswalk-robustness re-estimations. Lag construction requires one further
-wave, so the lagged controls (for example \texttt{L\_pop}) are missing for the
+two crosswalk-robustness re-estimations. Because each control enters lagged by one
+wave (for example, lagged village population), the controls are unavailable for the
 first analysis wave; after dropping observations with missing controls or
 outcomes, the analysis sample is $N = 225{,}325$ village-waves for the absorbing
-TWFE specification and $N = 220{,}575$ for CS(2021), which identifies cohorts
-first treated in waves 3--8 (2008--2024). This effective restriction to
+two-way fixed-effects specification and $N = 220{,}575$ for our primary
+Callaway--Sant'Anna estimator, which identifies villages first shaken in waves
+3--8 (2008--2024). This effective restriction to
 2008--2024 is a by-design feature of the nb2005 baseline, not a data error.
 
 \subsection{Seismic Exposure: USGS ShakeMap MMI}
 
-The treatment variable is ground-shaking intensity, measured by the Modified
-Mercalli Intensity (MMI) scale from USGS ShakeMap raster grids. For each
-earthquake event, we compute the spatial mean of MMI across raster pixels
-intersecting the village boundary. Across events within a calendar year, we
-take the maximum. This village-year MMI variable (\texttt{mmi\_mean}) reflects
-the most severe shaking experienced by a village in a given year.
+The treatment variable is ground-shaking intensity, measured on the Modified
+Mercalli Intensity (MMI) scale, a twelve-point scale (I to XII) of how strongly an
+earthquake is felt and how much damage it does at a given location, from ``not
+felt'' (I) through ``strong'' (VI, where damage to ordinary buildings begins) to
+``extreme'' (XII). We take MMI from USGS ShakeMap, which interpolates instrument
+and felt-report data into a fine grid of shaking values for each earthquake. For
+each event, we compute the average MMI across the grid cells that fall inside a
+village's boundary; across events within a calendar year, we keep the maximum, so
+the measure reflects the most severe shaking a village experienced that year.
 
 Treatment is defined two ways: (1) \textbf{continuous}: the
 village-year MMI value; and (2) \textbf{binary}:
@@ -515,11 +521,11 @@ assessed with alternative MMI thresholds (V and VII) in
 Section~\ref{sec:robustness}; a data note on the PGA raster source appears
 in Appendix~\ref{app:pga_note}.
 
-The binary treatment indicator for the staggered DiD estimators is constructed
-as follows: we identify, for each village, the first calendar year in which
-\texttt{mmi\_mean} $\geq 6$ (\texttt{g\_year}), then map this to the
-corresponding PODES wave ordinal (\texttt{g\_wave}). Villages never experiencing
-MMI $\geq$ VI receive \texttt{g\_wave = 0} (never treated).
+For the staggered difference-in-differences estimators, which compare villages
+by \emph{when} they are first treated, we identify for each village the first
+calendar year in which its shaking reaches MMI VI or above, and map that to the
+corresponding PODES survey wave. Villages that never experience such shaking over
+2005--2024 form the never-treated comparison group.
 
 \subsection{Sample Restriction: Seismic Hazard Zones}
 
@@ -667,15 +673,20 @@ The primary causal estimator is the group-time average treatment effect from
   ATT(g,t) = \mathbb{E}\bigl[Y_t(g) - Y_t(0) \,\big|\, G = g\bigr],
   \label{eq:att}
 \end{equation}
-where $G = g$ denotes the cohort whose first treatment wave is $g$, and
-$Y_t(0)$ is the counterfactual potential outcome under no treatment at
-calendar time $t$. We aggregate $ATT(g,t)$ to a simple average treatment
-effect across all post-treatment periods using doubly-robust inverse
-probability weighting \citep{sant_anna_zhao2020} (\texttt{method(dripw)}), with
-not-yet-treated villages as the control group (\texttt{notyet}). Standard errors
-are analytical, based on the Callaway--Sant'Anna influence function; the
-few-cluster robustness checks that instead use a wild cluster bootstrap are
-labelled as such and set $9{,}999$ Webb-weight replications with seed 42.
+where $G = g$ denotes the cohort of villages whose first treatment wave is $g$,
+and $Y_t(0)$ is the potential outcome the same villages would have had at wave
+$t$ absent any earthquake. In words, the estimator compares each cohort of
+villages first shaken in wave $g$ to villages not yet shaken, wave by wave, and
+averages the resulting differences. Because it never uses already-treated
+villages as a comparison group, it avoids the contamination that biases
+conventional two-way fixed effects when treatment timing is staggered
+\citep{callaway_santanna2021, roth_et_al2023}. We aggregate $ATT(g,t)$ to a
+single average effect across post-treatment periods using doubly-robust
+inverse-probability weighting \citep{sant_anna_zhao2020}, taking villages not yet
+treated at each point in time as controls. Standard errors are analytical, based
+on the Callaway--Sant'Anna influence function; where a few-cluster check instead
+uses a wild cluster bootstrap, we say so and set $9{,}999$ Webb-weight
+replications with seed 42.
 
 \paragraph{Why absorbing treatment?}
 An earthquake is an episodic physical event, so treating a village as exposed
@@ -697,14 +708,12 @@ post-earthquake state, the episodic design (Section~\ref{subsec:dcdh}) the effec
 of fresh exposure regardless of history, and the two agree in sign and are close
 in magnitude ($-0.019$ versus $-0.017$).
 
-\paragraph{Time-variable correction.}
-PODES waves are unevenly spaced (3, 3, 3, 3, 4, 3, 3 years), but
-\texttt{csdid} requires a regular integer time grid. We therefore map
-calendar waves to a wave ordinal (\texttt{wave\_num} equals 1 for the 2002
-wave, 2 for 2005, and so on through 8 for 2024) and use \texttt{time(wave\_num)} and
-\texttt{gvar(g\_wave)}. Using \texttt{time(year\_podes)} directly would
-produce fractional time labels and silently drop most treatment cohorts;
-this was an error in an earlier specification.
+\paragraph{Uneven wave spacing.}
+Because PODES waves are unevenly spaced (3, 3, 3, 3, 4, 3, 3 years) while the
+estimator requires a regular time grid, we index waves by their ordinal position
+(1 for the 2002 wave through 8 for 2024) rather than by calendar year. Indexing
+by calendar year would produce fractional time labels and drop most treatment
+cohorts.
 
 \paragraph{Cohort composition.}
 Villages first exposed before or during 2005 are always-treated in the nb2005
@@ -734,7 +743,7 @@ $\mu_v$ are village fixed effects, and $\lambda_t$ are wave fixed effects.
 Standard errors are clustered at the village level following
 \citet{abadie_et_al2023}; clustering also guards against the serial correlation
 in repeated binary outcomes that \citet{bertrand_et_al2004} show can badly
-understate difference-in-differences standard errors. All specifications use \texttt{reghdfe}.
+understate difference-in-differences standard errors.
 
 We also estimate a distributed-lag TWFE:
 \begin{equation}
@@ -794,7 +803,7 @@ questionable because treated and comparison units differ on covariates that
 predict how the outcome evolves \citep{sant_anna_zhao2020}, as they do here:
 villages later struck by earthquakes grew modestly faster before exposure
 (Section~\ref{subsec:covtrends}). Two features make this a credible identifying
-restriction rather than a weaker one. First, the doubly-robust \texttt{dripw}
+restriction rather than a weaker one. First, the doubly-robust
 estimator we use \citep{sant_anna_zhao2020, callaway_santanna2021} identifies
 the ATT under conditional parallel trends if \emph{either} the outcome-regression
 working model \emph{or} the propensity-score model is correctly specified, not
@@ -803,8 +812,8 @@ two nuisance models. Second, the linear two-way fixed-effects estimator, by
 contrast, implicitly rules out covariate-specific trends and imposes
 treatment-effect homogeneity \citep[Remark~1]{sant_anna_zhao2020}, which is one
 reason we take CS(2021) rather than TWFE as the primary estimate. The aggregate
-pre-trend Wald test from \texttt{estat event} does not reject: for the primary
-baseline the pre-trend average coefficient (Pre\_avg) is $-0.002$ ($p = 0.71$)
+pre-trend Wald test does not reject: for the primary
+baseline the average pre-trend coefficient is $-0.002$ ($p = 0.71$)
 for the composite outcome and $-0.002$ ($p = 0.62$) for the
 definition-consistent \emph{warga} outcome. We nonetheless treat conditional
 parallel trends as an assumption to probe rather than assert:
@@ -1091,11 +1100,10 @@ zero.
 The sample period, by contrast, reflects a measurement choice rather than a
 robustness margin. We begin the analysis in 2005 and exclude the PODES 2003
 wave, which was enumerated in 2002, for a reason of outcome comparability.
-That wave records conflict through variable \texttt{v1703}, which asks
-whether any \textit{konflik} (conflict of any kind) occurred in the past
-year, a broad concept. From 2005 onward the questionnaire instead asks
-specifically about \textit{perkelahian massal} (mass communal brawl):
-variable \texttt{r1202a} in 2005 and its successors in later waves. The 2002
+That wave records conflict through a question about whether any
+\textit{konflik} (conflict of any kind) occurred in the past year, a broad
+concept. From 2005 onward the questionnaire instead asks specifically about
+\textit{perkelahian massal} (mass communal brawl). The 2002
 item therefore measures a wider outcome than the one we study, so pooling it
 with the later waves would mix two different conflict concepts. Excluding it
 keeps the outcome definition anchored to mass communal brawl throughout the
@@ -1151,9 +1159,10 @@ shock window itself, carries the effect.
     \footnotesize\textit{Note:} Dynamic ATT coefficients in event time
     (waves relative to first exposure), pre-treatment periods in blue and
     post-treatment in red, with pointwise 95\% confidence intervals.
-    Outcome: any communal conflict (composite). Baseline: nb2005 (PRIMARY).
-    Method: \texttt{csdid}, dripw, not-yet-treated controls, wave-ordinal
-    time, analytical influence-function SEs. Aggregate pre-trend $p = 0.71$;
+    Outcome: any communal conflict (composite). Baseline: nb2005 (primary).
+    Estimator: Callaway--Sant'Anna (2021) with doubly-robust weighting,
+    not-yet-treated controls, and analytical influence-function standard
+    errors. Aggregate pre-trend $p = 0.71$;
     individual composite leads are noisy and move in opposite directions, so
     the figure should be read together with the definition-consistent outcome,
     the Sun--Abraham leads, and the HonestDiD bounds rather than as a clean
