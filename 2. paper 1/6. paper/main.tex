@@ -76,25 +76,21 @@
   \begin{abstract}
     \setstretch{1.3}
     \noindent
-    Do strong earthquakes raise or lower communal conflict? Theory is ambiguous: a
-    disaster can raise the economic motive for violence while destroying the
-    capacity groups need to organize it. Using a seven-wave village panel from
-    Indonesia's Village Potential Survey (PODES, 2005--2024) matched to USGS
-    ShakeMap intensities in a staggered difference-in-differences design, we find
-    that a village's first strong earthquake (MMI $\geq$ VI)
-    reduces reported communal conflict by about $1.2$ percentage points against a
-    $4.8$ percent pre-exposure base. The decline is concentrated in villages with a
-    prior history of conflict, with no decline in villages that had never
-    previously reported conflict, and is marginal under earthquake-level inference.
-    To ask \emph{why} conflict falls, we use the same survey's record
-    of individual crime: theft rises by about seven percentage points, while assault
-    does not move and a definition-stable measure of communal violence does not
-    increase, a divergence that is significant at the level of the shock.
-    Earthquakes thus do not restore order; they shift disorder from collective
-    violence toward individual predation, consistent with a shock that raises the
-    economic motive while weakening the mobilization that collective
-    violence, but not theft, requires. We do not identify the economic channel
-    directly.
+    Do earthquakes pacify communities or make conflict more likely? Using a
+    seven-wave village panel from Indonesia's Village Potential Survey
+    (PODES, 2005--2024) matched to USGS ShakeMap intensities, this paper shows
+    that strong shaking changes the \emph{form} of disorder. A village's first
+    strong earthquake (MMI $\geq$ VI) lowers reported communal conflict by about
+    1.2 percentage points against a 4.8 percent pre-exposure base, with the
+    decline concentrated in villages that had previously reported conflict.
+    The same shock raises theft by about seven percentage points, while assault
+    and a definition-stable measure of communal violence do not increase. The
+    theft-versus-communal divergence is significant at the earthquake level.
+    These patterns are consistent with a shock that raises the economic motive
+    for predation while weakening the contact, coordination, and monitoring-evasion
+    inputs needed for collective violence. The paper does not identify the income
+    channel directly, and the communal-conflict decline is weaker under
+    equal-earthquake inference.
   \end{abstract}
 
   \vspace{1cm}
@@ -111,19 +107,15 @@
 \section{Introduction}
 \label{sec:intro}
 
-Do strong earthquakes change the likelihood of communal conflict? The question
-matters beyond the immediate disaster literature: earthquakes are one of the
-few physical shocks large enough to destroy local economic capacity, disrupt
-social infrastructure, and alter state presence in a short window. Yet whether
-they raise or lower the probability of violence is theoretically ambiguous and
-empirically unresolved. This paper provides causal evidence from Indonesia, the
-world's most seismically active large economy, using the longest village-level
-panel available for the country. The answer, we find, is that a strong earthquake changes the \emph{form} of local
-disorder rather than simply raising or lowering it. Individual theft rises broadly,
-while on the communal margin the shock dampens conflict in villages already prone to
-it and does not raise it in previously peaceful ones.
-This pattern is consistent with a rise in the economic motive for disorder
-alongside a fall in the capacity to organize it into collective violence.
+Strong earthquakes do not simply make Indonesian villages more or less orderly.
+They change the kind of disorder villages report. After a village's first
+damage-level earthquake, reported communal conflict falls in villages that had
+previously been conflict-prone, while theft rises sharply across the same survey
+system. Assault does not move, and a definition-stable measure of civilian
+communal violence does not increase. The central result is therefore not that
+disasters restore order. It is that a shock can raise the motive for predation
+while weakening the mobilization capacity needed to turn grievance into organized
+group violence.
 
 Why does this matter for development? Large physical shocks are a
 recurring feature of life in hazard-prone developing countries, and
@@ -138,84 +130,54 @@ therefore bears directly on how disaster governance should be designed in
 fragile, hazard-prone regions, and the answer cannot be assumed from
 theory, because the leading channels predict opposite signs.
 
-The main finding is that strong seismic exposure, defined as shaking of
-Modified Mercalli Intensity (MMI) VI or above, the level at which ordinary
-masonry buildings begin to crack, reduces the probability of reported
-communal conflict in villages within Indonesia's
-medium/high seismic-hazard zones. Seven estimators applied to the same data, which
-we report to show the result does not hinge on one set of modelling assumptions
-rather than as independent confirmations, place the
-pooled reduction between about 1.1 and 1.9 percentage points, with the primary
-Callaway--Sant'Anna estimate at 1.2 points; as we discuss below, the effect is
-identified mainly off Indonesia's major earthquakes and is imprecise when every
-earthquake is weighted equally. The relevant benchmark is the treated
-villages' own baseline: ever-treated villages reported communal conflict
-at a 4.8 percent rate before exposure (roughly twice the 2.5 percent
-pooled sample mean, since earthquakes strike the more
-conflict-prone, faster-growing parts of the hazard zone), so the estimate is a reduction
-of roughly a quarter relative to the treated counterfactual, and it
-shows no evidence of reversal over the following decade rather than fading with the
-emergency period.
+The empirical setting is Indonesia, the world's most seismically active large
+economy and a country with a long record of localized communal violence
+\citep{barron_et_al2009}. I combine seven waves of the Village Potential Survey
+(PODES, 2005--2024), a census of Indonesian villages, with USGS ShakeMap measures
+of ground shaking. Strong exposure is defined as Modified Mercalli Intensity
+(MMI) VI or above, the level at which ordinary masonry buildings begin to crack.
+Within Indonesia's medium/high seismic-hazard zones, the primary
+Callaway--Sant'Anna estimate implies that first strong exposure reduces reported
+communal conflict by 1.2 percentage points. The treated villages' own
+pre-exposure conflict rate is 4.8 percent, so the point estimate is economically
+large: roughly one quarter of the treated counterfactual. The effect is local to
+villages that are actually struck and is concentrated in major earthquakes rather
+than evenly present across all shocks.
 
-We identify this effect with Callaway and Sant'Anna's
-\citeyearpar{callaway_santanna2021} staggered difference-in-differences
-estimator, applied to seven waves (2005--2024) of Indonesia's Village Potential
-Survey (PODES), a triennial census in which each village head reports whether
-communal violence occurred in the preceding year, restricted to villages in the
-country's medium and high seismic-hazard zones. Treatment timing follows the
-survey calendar: a village is first treated at the first wave enumerated after
-its first MMI$\geq$VI event. Because the shaking is momentary but its damage is
-not, we treat first exposure as an absorbing state, and we test rather than
-assume this: the dynamic estimates show no evidence of reversal over the following
-decade, and an
-episodic design in which treatment can switch off
-\citep{dechaisemartin_dhaultfoeuille2024} recovers a similar fresh-exposure
-effect of $-1.7$ points. The identifying assumption is \emph{conditional}
-parallel trends, which we state plainly and probe with a battery of pre-trend,
-placebo, and sensitivity tests (Section~\ref{sec:robustness}); the aggregate
-pre-trend does not reject ($p = 0.71$), and no single check carries the claim.
-The staggered variation is driven overwhelmingly by 29 distinct earthquakes, and
-a stacked event design reproduces the point estimate; we are candid, though, that
-under earthquake-level inference the average effect across events is imprecise and
-the result is carried by the larger shocks rather than evenly by all of them.
+Treatment timing follows the survey calendar: a village is first treated at the
+first PODES wave enumerated after its first MMI$\geq$VI event. The baseline
+design treats first exposure as an absorbing state because earthquake damage,
+reconstruction, and emergency-state presence outlast the shaking itself. This is
+not assumed silently. An episodic design in which treatment can switch off
+\citep{dechaisemartin_dhaultfoeuille2024} gives a similar fresh-exposure effect
+of $-1.7$ percentage points, and the dynamic estimates show no immediate reversal.
+The identifying assumption is conditional parallel trends within the
+hazard-zone sample. The aggregate pre-trend does not reject ($p = 0.71$), and the
+main robustness section tests the result against pre-trends, placebo timing,
+alternative exposure measures, spatial dependence, and earthquake-level
+assignment.
 
-We guard the counterfactual with a tighter, same-earthquake comparison. Within each
-earthquake's footprint we compare villages shaken above the damage threshold
-(MMI$\geq$VI) to villages that felt the \emph{same} shock at sub-damaging intensity
-(MMI in $[4,6)$), with event-by-village and event-by-wave fixed effects, so
-identification comes from shaking-intensity differences around a common shock rather
-than from shaken-versus-distant comparisons. This holds region, timing, and the
-event fixed, at the cost of a control group that itself felt mild,
-conflict-lowering shaking; it therefore identifies the \emph{incremental} effect of
-damage-level shaking, not the total effect of exposure. On this margin the effect is
-negative and, on treated-village-weighted event-level inference, significant
-($p = 0.003$; Table~\ref{tab:event_inference} places this alongside every other
-event-level estimand), sharper than the global inference because same-shock
-controls are a tighter counterfactual. We do not, however, lean on this design as independent
-identification: like the global one it is carried by villages with a prior history
-of conflict and is a precise near-zero among the previously peaceful, so it
-corroborates the sign and tightens the counterfactual rather than establishing the
-effect on its own.
+Two features discipline the counterfactual. First, the sample excludes villages
+outside the official medium/high seismic-hazard zones, so comparison villages
+come from the same broad risk set rather than from places with no meaningful
+earthquake exposure. Second, I estimate a same-earthquake design that compares
+villages shaken above the damage threshold (MMI$\geq$VI) with villages that felt
+the same shock at sub-damaging intensity (MMI in $[4,6)$). This local design
+identifies the incremental effect of crossing the damage threshold, not the total
+effect of exposure, but it corroborates the sign of the main estimate and is
+sharper under treated-village-weighted event inference.
 
-This finding is inconsistent with the leading prediction from the
-income-destruction channel of the conflict-opportunity-cost literature
-\citep{becker1968, dube_vargas2013}: if earthquakes reduce income and employment,
-they should lower the opportunity cost of violence and raise conflict. The
-negative sign points in the opposite direction. Our reading is that
-collective violence has a production function: it requires a motive, but
-it also requires contact between groups, the capacity to mobilize, and
-freedom from monitoring, and a shock can raise the first input while
-destroying the others (Section~\ref{sec:theory} formalizes this).
-Earthquakes do not make villages peaceful; they increase scarcity-driven
-disorder, as the theft evidence below shows, while, on this evidence,
-weakening the contact, coordination, and monitoring-evasion inputs that
-organized group violence requires. The negative sign suggests that income
-destruction alone is unlikely to be the dominant force in the communal-conflict
-outcome. It
-is important to highlight, though, that this paper does not attempt to
-decompose the total effect into channel-specific shares; rather,
-Section~\ref{sec:mechanism} provides direct, reduced-form evidence on which
-channels are consistent with the data and which are not.
+The mechanism evidence is the paper's main payoff. The same PODES forms that
+record communal conflict also record theft, robbery, and assault. Theft rises by
+about seven percentage points after strong exposure, while assault does not move
+and the definition-stable communal outcome does not increase. This composition is
+hard to reconcile with a pure reporting artifact, a general fall in disorder, or a
+simple opportunity-cost story in which income destruction raises all forms of
+violence. It is more consistent with a production function for collective
+violence: motive is necessary, but so are inter-group contact, mobilization, and
+the ability to evade monitoring. Earthquakes appear to raise the first input while
+weakening the others. Section~\ref{sec:mechanism} treats this as reduced-form
+discrimination among channels, not as a mediation decomposition.
 
 Why is identification hard? The fundamental challenge is that earthquake
 exposure is correlated with geography: seismically active zones in Indonesia
@@ -941,39 +903,23 @@ composite and $0.62$ \emph{warga}). Panel~B reports the
 Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
 immediate effects ($t_0 = -0.0174^{***}$ composite; $-0.0072^{**}$
 definition-consistent); its pre-treatment leads are individually insignificant
-apart from a marginal composite lead at $t_{-2}$ ($p = 0.08$), which we take up
-directly in the identification discussion below. We confront the tension between
-the two outcomes head-on rather than lead with whichever is stronger. The
-composite is the broader measure but changes definition at 2008; the \emph{warga}
-civilian-conflict indicator is the one series measured identically in every wave,
-and its \emph{pooled} CS estimate is an insignificant null ($-0.0035$,
-$p = 0.45$). We do not hide that a reader who requires significance on the
-fully-comparable series under the primary estimator does not find it. Three facts
-nonetheless lead us to read this as a precision limitation of a rarer outcome
-rather than as evidence the effect is absent. First, the same \emph{warga}
-outcome \emph{is} significant on the absorbing TWFE ($-0.0086^{***}$), the
-Sun--Abraham onset ($-0.0072^{**}$), and the CS dynamic $t_{+1}$ ($-0.0096^{**}$)
-margins, so the insignificance is confined to the pooled CS cell, where the
-scarcity of \emph{warga} events costs power. Second, decomposing the composite
-into subtypes under the absorbing estimator shows the headline decline is carried
-by exactly the definition-stable components: the civilian subtype falls
-$0.0086^{***}$ and the inter-village subtype $0.0117^{***}$, together accounting
-for the bulk of the composite $-0.0194$, while the ethnic subtype is too rare to
-matter ($-0.0005$, base rate $0.07$ percent), so the decline is not manufactured
-by the categories added after 2008. Third, the two outcomes agree in sign and
-dynamic shape throughout. We therefore lead with the composite for statistical
-power while treating the \emph{warga} results as the honest floor of the claim:
-the definition-consistent outcome is negative and significant on the absorbing
-TWFE ($-0.0086^{***}$), the Sun--Abraham onset ($-0.0072^{**}$), and the CS
-dynamic $t_{+1}$ ($-0.0096^{**}$) margins, and sign-consistent throughout, but its
-pooled CS aggregate is a null, as is its province-level and earthquake-level
-inference. We do not claim to overturn that null; the honest statement is that the
-comparable outcome is negative wherever it is estimated and significant under the
-absorbing TWFE, Sun--Abraham, and CS-dynamic margins, but too rare for the pooled
-staggered estimator or the most demanding few-cluster inference to resolve with
-confidence.
+apart from a marginal composite lead at $t_{-2}$ ($p = 0.08$), which
+Section~\ref{sec:robustness} addresses directly.
 
-\begin{table}[H]
+The two columns define the paper's evidentiary boundary. The composite outcome is
+the most powerful measure of communal conflict, but its component categories
+expand after 2008. The \emph{warga} outcome is definition-stable across waves,
+but rarer and therefore less precise. The headline claim is consequently stated
+in two parts. First, the broad communal-conflict measure falls after strong
+exposure. Second, the fully comparable \emph{warga} series does not show a
+corresponding increase, and is negative on the absorbing TWFE, Sun--Abraham
+onset, and CS dynamic margins. This distinction matters for interpretation:
+Table~\ref{tab:staggered_nb2005} supports a decline in the broader communal
+measure, while the most conservative reading of the definition-stable series is
+that strong earthquakes do not raise civilian communal violence. Section~\ref{sec:mechanism}
+then uses the contrast with theft to ask what kind of disorder the shock moves.
+
+\begin{table}[!t]
   \centering
   \caption{Primary DiD Estimates: Effect of First MMI$\geq$VI Exposure on
     Communal Conflict\\\textit{Baseline: nb2005 (2005--2024),
