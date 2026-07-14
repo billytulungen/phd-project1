@@ -543,6 +543,23 @@ similar tectonic settings, making the comparison group more coherent.
 The restricted sample covers Sumatra, Java, Bali, Nusa Tenggara, Sulawesi,
 Maluku, and Papua.
 
+A natural concern is whether the hazard classification is itself endogenous to the
+earthquakes we study. The KRB zones we use date from 2010, so they postdate the
+2004--2009 events (Aceh, Yogyakarta, Padang) and predate the later ones (Aceh
+Singkil 2011, Pidie Jaya 2016, Lombok and Palu 2018, Cianjur 2022). Two features
+make this unlikely to introduce post-treatment conditioning. First, the KRB
+classification is a probabilistic seismic-hazard assessment built from fault
+geometry, subduction-zone geometry, and ground-motion prediction equations
+\citep{irsyam_et_al2020}, not from the realized damage of any particular event, so
+a village's hazard band reflects its tectonic setting rather than whether a
+specific earthquake happened to strike it. Second, the sample restriction defines a
+fixed set of villages and enters the design only through village fixed effects,
+which absorb any time-invariant hazard level; identification comes from the timing
+of exposure within this fixed set, not from the map's boundaries. We nonetheless
+treat the earliest cohorts, whose events predate the map, with the same caution we
+apply throughout, and the result is robust to dropping them
+(Section~\ref{sec:robustness}).
+
 Figures~\ref{fig:map_sample} and~\ref{fig:map_treated} make the design
 visible. The first maps the analysis sample within Indonesia; the second
 maps the ever-treated villages by first-exposure cohort together with the
@@ -2206,7 +2223,15 @@ the standard errors there; the interaction remains significant at the 1 percent
 level ($t = -2.64$, $p = 0.009$, 269 kabupaten clusters). This is the dimension along which Indonesia's major
 communal episodes have historically run (Maluku, Poso). Ethnic polarization
 \citep{bazzi_gudgeon2021} points the same way in the continuous interaction but
-is not robust and we do not lean on it. Because these moderators are fixed
+is not robust and we do not lean on it. To guard against selective emphasis, we
+estimate all five moderator interactions (police, road access, distance to the
+district capital, ethnic and religious polarization) on a common
+kabupaten-clustered specification and correct their $p$-values for multiple
+testing across the family: only the police-monitoring and religious-polarization
+interactions survive a Benjamini--Hochberg false-discovery-rate correction at the
+5 percent level ($q = 0.046$ and $q = 0.043$), and these are the two the discussion
+emphasizes; the ethnic-polarization, road, and distance interactions do not
+($q \geq 0.69$). Because these moderators are fixed
 pre-treatment characteristics, the religious gradient also addresses the
 measurement concern of Section~\ref{sec:identification}: a uniform
 post-disaster reporting shock has no reason to vary with pre-existing group
