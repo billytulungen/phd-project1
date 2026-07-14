@@ -84,7 +84,7 @@
     that a village's first strong earthquake (MMI $\geq$ VI)
     reduces reported communal conflict by about $1.2$ percentage points against a
     $4.8$ percent pre-exposure base. The decline is concentrated in villages with a
-    prior history of conflict, with no detectable effect in villages that had never
+    prior history of conflict, with no decline in villages that had never
     previously reported conflict, and is marginal under earthquake-level inference.
     To ask \emph{why} conflict falls, we use the same survey's record
     of individual crime: theft rises by about seven percentage points, while assault
@@ -850,7 +850,9 @@ communal conflict falls, a composition no uniform reporting shock can produce.
 Section~\ref{sec:mechanism} develops this argument in full, adds three further
 observational checks, and reports a direct falsification test using placebo
 items from the same form (village-head age and sex) that an earthquake has no
-reason to move; both are precise nulls under the primary estimator.
+reason to move; neither shows a meaningful response under the primary estimator,
+though the age placebo is only marginally distinguishable from a small negative
+value ($p = 0.09$).
 
 \paragraph{Resolving a pre-period signal.}
 An earlier calendar-year coding of first exposure produced a marginally
@@ -977,12 +979,6 @@ modest precision; the more precisely estimated benchmark and episodic estimators
 below, together with the reduced-form window estimates, bound the effect more
 tightly. (Pre-treatment cells: $N = 11{,}237$.)
 
-To put the scale concretely, at the treated counterfactual hazard of 4.8
-percent a village faces roughly a 2-in-5 chance of at least one
-communal-conflict incident over a decade, and the 1.2-point reduction lowers
-that cumulative risk appreciably (assuming independence across
-years).
-
 Is a reduction of this relative size plausible? Two considerations suggest it
 is. First, the absolute change is modest even though the relative change is
 large: communal conflict is a rare, coordination-intensive event, so a
@@ -994,9 +990,11 @@ alongside a rise in the individual predation that needs none of those inputs.
 Second, the effect is dose-responsive rather than a knife-edge average of
 homogeneous large effects: the more destructive later cohort shows
 the largest cohort ATT ($-3.4$ points) while the least-shaken cohorts
-contribute least. Even the conservative confidence-interval reading, a 25
-percent reduction, is economically meaningful without requiring the point
-estimate to be taken at face value.
+contribute least. The point estimate implies a reduction of roughly a quarter
+relative to the treated base; the confidence interval is wide, however, spanning
+from about two percent of the base at its conservative end to nearly half at its
+far end, so a quarter is best read as the central estimate rather than a lower
+bound.
 
 The identifying variation comes from cohorts G3--G8 (first treated
 2008--2024); under the control specification, group-level ATTs are
@@ -1381,8 +1379,9 @@ transparent rather than letting the reader compare a single number across design
 \begin{table}[H]
   \centering
   \caption{Event-Level Inference: All Estimands Side by Side\\
-    \textit{The same negative effect under every weighting, inference level, and
-    control group; the introduction's $p = 0.003$ is the last row.}}
+    \textit{The effect is negative under every weighting, inference level, and
+    control group, though its precision varies: strongest in the matched design and
+    weakest under the equal-event mean.}}
   \label{tab:event_inference}
   \footnotesize
   \input{tables/tab_event_inference_nb2005.tex}
@@ -1633,11 +1632,13 @@ displacement of particular groups, which PODES does not observe.
 \label{subsec:loco}
 
 The estimate is not driven by any single cohort or earthquake. Re-estimating the
-no-controls CS(2021) ATT dropping each cohort in turn, which doubles as
-leave-one-event-out since each major earthquake maps onto one cohort (Padang to G4,
-the 2018 Lombok--Palu events to G7), every estimate stays negative, $-0.004$ to
-$-0.014$ around the $-0.009$ full-sample benchmark: dropping Padang leaves $-0.008$,
-dropping the positive Aceh cohort strengthens it to $-0.014$. Two drops (G4, G7)
+no-controls CS(2021) ATT dropping each cohort in turn, every estimate stays
+negative, $-0.004$ to $-0.014$ around the $-0.009$ full-sample benchmark: dropping
+Padang leaves $-0.008$, dropping the positive Aceh cohort strengthens it to
+$-0.014$. This is a leave-one-cohort-out check rather than a clean
+leave-one-event-out, because a single first-exposure cohort can bundle more than
+one earthquake (the 2018 Lombok and Palu events both fall in G7); the appendix
+draws this distinction explicitly. Two drops (G4, G7)
 fall to marginal precision, which we report, but the equal-weight cohort average
 ($-0.013$) confirms the result is not a weighting artifact
 (Appendix~\ref{app:robust_detail}).
@@ -1674,10 +1675,13 @@ immediate effect stays negative and excludes zero up to a relative-magnitudes
 violation of $\bar{M} \approx 0.5$: the sign survives post-treatment violations
 as large as half the largest observed pre-treatment deviation. The
 definition-consistent \emph{warga} target is more fragile, its identified set
-already including zero once the allowed violation reaches $\bar{M} = 0.5$. These are honest, moderate bounds, and we present them
-as one of three legs of the identification defense, alongside the
-not-yet-treated-only estimate and the doubly-robust either/or property, rather
-than as a stand-alone guarantee. The full identified sets appear in
+already including zero once the allowed violation reaches $\bar{M} = 0.5$. These
+are honest, moderate bounds, and we present them alongside the
+not-yet-treated-only estimate rather than as a stand-alone guarantee. The
+doubly-robust property of the estimator is a distinct safeguard: it protects
+against misspecification of the propensity-score or outcome model, not against
+failure of the conditional parallel-trends assumption on which identification
+ultimately rests. The full identified sets appear in
 Appendix~\ref{app:honestdid}, Table~\ref{tab:honestdid_nb2005}.
 
 \subsection{Robustness to Design and Spatial Structure}
@@ -2241,10 +2245,11 @@ points, roughly a quarter of the 4.8 percent rate that treated villages
 exhibited before exposure, and the reduction shows no evidence of reversal over
 the following decade in a panel
 spanning 2005 to 2024. This communal decline is concentrated among villages with a
-prior history of conflict, whether it operates by preventing a repeat episode or by
-forestalling a new one where the village had been quiet: the shock dampens conflict
-wherever there is a prior capacity for it, but among villages that never reported
-communal conflict its effect is a precise zero. What rises
+prior history of conflict; among villages that never reported communal conflict
+there is no decline, if anything a marginally positive and statistically
+insignificant estimate. The shock dampens conflict where a prior capacity for it
+exists, but does not prevent it from arising where a village had been quiet, and
+the prior-conflict estimate is itself imprecise. What rises
 instead, and broadly across villages, is individual theft, so the shock changes the
 form of local disorder more than its overall level. The aggregate conditional
 pre-trend test does not reject
@@ -2878,9 +2883,11 @@ Fourth, a low-intensity exposure check. We construct pseudo first-exposure
 cohorts from events with mean MMI in the felt-but-non-damaging $[3,5)$
 band, restricted to villages that never experience any event of MMI~V or
 above, and re-estimate the design ($N = 65{,}233$; pre-trend $p = 0.12$).
-The estimate is $-0.0115$ ($p < 0.001$): smaller than the MMI$\geq$VI
-effect ($-0.019$) and the MMI$\geq$VII effect ($-0.030$), so the intensity
-gradient extends downward, but it is not the zero that a pure
+The estimate is $-0.0115$ ($p < 0.001$). Because this check is estimated without
+covariates, the like-for-like comparison is to the no-controls MMI$\geq$VI effect
+($-0.019$) and MMI$\geq$VII effect ($-0.030$), not to the covariate-adjusted
+headline; on that common basis the low-intensity effect is smaller, so the
+intensity gradient extends downward, but it is not the zero that a pure
 structural-damage story would predict. We read this honestly rather than
 as a failed placebo: felt shaking without damage still triggers emergency
 response and community mobilization, and villages in this band are also

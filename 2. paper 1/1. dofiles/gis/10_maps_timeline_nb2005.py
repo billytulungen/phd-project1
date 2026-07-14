@@ -184,7 +184,7 @@ for w in waves:
     ax.axvline(w + 5/12, color="#bbbbbb", lw=0.6, zorder=1)
     ax.text(w + 5/12, 1.02, f"PODES\n{w}", ha="center", va="bottom",
             fontsize=6.3, color="#555555", transform=ax.get_xaxis_transform())
-counts = {3: 530, 4: 724, 5: 161, 6: 634, 7: 676, 8: 203}
+counts = {g: int((tr.g_wave == g).sum()) for g in range(3, 9)}  # from the same treated layer as the map, so counts match Fig. of the treated map
 maxn = max(counts.values())
 for g in range(3, 9):
     e = epis[epis.g == g]
