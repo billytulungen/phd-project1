@@ -63,3 +63,25 @@ paramilitary +0.726***; N=17,604; KP F=15.94). Three prose edits to main.tex
   response. Term "rapacity" defined (E1) -> named (E3) -> applied (E2): coherent ordering.
 Caveat honored: used D&V for two-forces THEORY + discrimination STRATEGY only, framed
 theft as individual/property-scale rapacity, NOT natural-resource rapacity by armed groups.
+
+## Addendum 2: main(73) reviewer overclaim corrections (2026-07-15)
+Reviewer confirmed main(73) as master (conflict-first framing correct; do NOT revert to
+composition framing). Applied the reviewer's exact prose corrections (priority #5), all
+verified against clean compile (118pp, 0 undefined refs), no numbers changed:
+- prior-conflict heterogeneity: removed "decline concentrated in prior-conflict places"
+  from intro hook + conclusion -> "point estimates more negative ... but imprecise and
+  particularly vulnerable to mean reversion" (matches reviewer-authored abstract).
+- categorical sign: conclusion "should raise conflict; instead they reduce it" ->
+  "our estimates point in the opposite direction, although precision weakens under
+  earthquake-level inference."
+- persistence: conclusion + 3 body instances softened; dropped "no reversal over the
+  decade"/"remain negative across multiple waves" -> "largest one wave after exposure;
+  longer-run estimates imprecise and do not establish persistence" / "no sign of reversal
+  ... though longer-run estimates are imprecise."
+STILL OPEN = identification/inference (reviewer says this, not narrative, is the next step):
+  #1 earthquake-level inference INTO Table 3 (event-cluster + shock bootstrap + effective
+     event count + equal-event secondary estimand); #2 pre-trend joint Wald across leads
+     (Tm2 +0.022 p=0.003 and a -0.020 p=0.012 offset -> Pre_avg masks them) + simultaneous
+     bands; #3 composite & warga as CO-PRIMARY; #4 exact timing/repeated shocks/event-local
+     exposure; #6 Susenas (data-blocked, BPS pending); #7 cut main text 73pp -> ~40-45pp.
+  #1-#4 need Stata MCP + verified numbers (do NOT hand-edit table cells).
