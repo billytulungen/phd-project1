@@ -36,10 +36,7 @@ keep id_parent_2003 first_event_id
 rename first_event_id event_id
 merge m:1 event_id using `partial', keep(master match) nogenerate
 replace partial_ev = 0 if missing(partial_ev)
-* Aceh/Nias 2005-wave mega-events (the two biggest partial events)
-gen byte aceh_nias = inlist(event_id, "official20050328160936530_34", "official20041226005853450_12", ///
-    "official20050328160936830_30", "official20041226005853450_10")
-* match by prefix to be safe
+* 2005-wave Aceh/Nias mega-events (the two biggest partial events), matched by id prefix
 gen byte mega2005 = (strpos(event_id, "official200503281609") > 0) | (strpos(event_id, "official200412260058") > 0)
 keep id_parent_2003 partial_ev mega2005
 tempfile vev

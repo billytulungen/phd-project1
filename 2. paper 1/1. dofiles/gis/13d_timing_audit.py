@@ -91,4 +91,7 @@ for _, r in show.iterrows():
              f"n={int(r.n_first_treated):>5}  mo_to_winstart={r.months_quake_to_windowstart:>6}  {r['class']}")
 
 es.to_csv(ROOT / "3. temp" / "timing_audit.csv", index=False)
-log.info(f"\nsaved timing_audit.csv ({len(es)} events)")
+# partial-exposure event ids, for the clean-post estimation (28_timing_clean)
+es.loc[es["class"] == "partial", ["event_id"]].to_csv(ROOT / "3. temp" / "partial_events.csv", index=False)
+log.info(f"\nsaved timing_audit.csv ({len(es)} events) and partial_events.csv "
+         f"({int((es['class']=='partial').sum())} partial events)")
