@@ -418,6 +418,16 @@ assert len(df) > 1_000, (
     f"Too few event-level rows ({len(df):,}) — likely path misconfiguration."
 )
 
+# ── EVENT-LEVEL OUTPUT (for survey-window-aligned first exposure, parallel to
+#    mmi_event_raw.csv consumed by 06_build_exposure_windowed.py) ──────────────
+df_ev = df.copy()
+df_ev["pga_mmi_event"] = pga_series_to_mmi_wald(cast(Any, df_ev["pga_mean_event"]))
+OUT_EVENT_RAW = ROOT / "4. cleandata/pga_event_raw.csv"
+cast(Any, df_ev[["id_parent_2003", "event_date", "event_id",
+                 "pga_mean_event", "pga_mmi_event"]]).to_csv(
+    OUT_EVENT_RAW, index=False, encoding="utf-8")
+log.info(f"EVENT-LEVEL: {OUT_EVENT_RAW} ({len(df_ev):,} rows)")
+
 df_annual = aggregate_to_year(df)
 
 assert len(df_annual) > 0, "Annual aggregation returned 0 rows"
