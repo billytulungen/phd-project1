@@ -180,13 +180,18 @@ def join_pga_raster(
     Sample PGA raster at village centroids.
     Returns DataFrame with id_parent_2003 and pga_mean_event (%g), or None.
 
-    Unit handling: USGS ShakeMap changed format around 2019.
-      Pre-2019: pga_mean.flt stores PGA in %g (positive values).
-      2019+:    pga_mean.flt stores PGA in ln(%g) (negative for PGA < 1%g).
-    Detection: if any sampled non-nodata value < -0.5, treat as ln(%g) → exp().
-    The -0.5 threshold is safe: PGA in %g is always positive; ln(%g) for all
-    events affecting Indonesia is well below -0.5 (PGA < exp(-0.5) ≈ 0.6 %g
-    for the vast majority of events at village distances).
+    Unit handling (corrected 2026-07-14, validated against pga.shp contour
+    levels which are in g): ShakeMap pga_mean.flt comes in two encodings, detected
+    per raster (not by year):
+      Linear rasters: PGA in %g (positive values), used as-is.
+      Log rasters:    PGA in ln(g) (values negative for PGA < 1g). exp() recovers
+                      g, which we multiply by 100 to express in %g.
+    Detection: if any sampled non-nodata value < -0.5, the raster is log-scale.
+    Cross-check: exp(max) of the 2009/2022 log rasters (0.042 g, 0.10 g) matches
+    their pga.shp max contour (0.04 g, 0.10 g); the 2018 linear raster (8.3 %g)
+    matches its 0.06 g contour. The PRIOR code treated the exp'd ln(g) value as
+    %g, understating log-raster PGA by 100x (a constant ~7.3 MMI-point deficit);
+    this is the bug the appendix data note described as ``up to 86g''.
     """
     with rasterio.open(str(raster_path)) as src_raw:
         src = cast(Any, src_raw)
@@ -203,11 +208,12 @@ def join_pga_raster(
     for village_id, v_raw in zip(ids, raw_vals):
         if v_raw == nodata or np.isnan(v_raw):
             continue
-        v = float(np.exp(v_raw)) if is_log_scale else v_raw
+        # log rasters are ln(g): exp -> g, then x100 -> %g. linear rasters are %g.
+        v = float(np.exp(v_raw)) * 100.0 if is_log_scale else v_raw
         if v > 0:
             rows.append({
                 "id_parent_2003": village_id,
-                "pga_mean_event": v,       # units: %g (after exp if ln-scale)
+                "pga_mean_event": v,       # units: %g (g x100 if ln-scale)
             })
     return pd.DataFrame(rows) if rows else None
 

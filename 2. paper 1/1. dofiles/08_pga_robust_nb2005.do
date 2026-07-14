@@ -3,9 +3,10 @@
 * Measurement robustness: re-estimate using PGA-derived MMI (Wald et al. 1999)
 * instead of ShakeMap MMI. Independent ground-motion measure -> confirms the
 * result is not an artifact of ShakeMap MMI construction.
-* Wald (1999): I_MM = 3.66*log10(PGA_gal) - 1.66,  PGA_gal = PGA_g * 981.
-*   (The pre-existing pga_mmi_wald column is miscomputed in g, giving negative
-*    MMI; recomputed correctly here.)
+* Wald (1999): I_MM = 3.66*log10(PGA_gal) - 1.66,  PGA_gal = PGA_pctg * 9.80665.
+*   (pga_mean is uniformly %g after the 2026-07-14 unit fix in
+*    04a_pga_spatial_join.py, which corrected the log-raster ln(g) path; the CSV's
+*    own pga_mmi_wald column is now also correct. We recompute here for clarity.)
 * First exposure to PGA-MMI>=VI (calendar-year binning; PGA is annual, not event-
 * windowed -> timing coarser than MMI, disclose). Absorbing D_treat, both outcomes.
 * Output: 2. log/08_pga_robust_nb2005.log
