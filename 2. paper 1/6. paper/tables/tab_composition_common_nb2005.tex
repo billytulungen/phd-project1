@@ -15,6 +15,9 @@
 \midrule
 Absorbing $D_{treat}$ & $-0.0079$\sym{***} & $+0.0539$\sym{***} & $-0.0077$\sym{**} & $+0.0016$ & $-0.0023$ \\
                       & $(0.0029)$ & $(0.0075)$ & $(0.0030)$ & $(0.0038)$ & $(0.0024)$ \\
+\addlinespace
+FWER $p$ (Westfall--Young)     & $0.02$ & $<0.01$ & $0.03$ & $0.72$ & $0.52$ \\
+FDR $q$ (Benjamini--Hochberg)  & $0.017$ & $<0.001$ & $0.017$ & $0.679$ & $0.405$ \\
 \midrule
 Baseline mean         & 0.024 & 0.411 & 0.029 & 0.053 & 0.016 \\
 \bottomrule
@@ -40,6 +43,13 @@ Baseline mean         & 0.024 & 0.411 & 0.029 & 0.053 & 0.016 \\
  \emph{warga} $F = 9.3$, $p = 0.002$). The communal and \emph{warga} coefficients
  taken alone are imprecise under kabupaten clustering; it is the cross-outcome
  contrast with theft that survives. Individual economic predation (theft) rises
- while collective violence does not, on identical data. \sym{*} $p<0.1$,
- \sym{**} $p<0.05$, \sym{***} $p<0.01$.} \\
+ while collective violence does not, on identical data. Because the composition
+ compares five outcomes, we adjust the per-outcome $p$-values for multiple testing
+ across the family: FWER $p$ is the Westfall--Young step-down family-wise
+ error-rate correction \citep{jones_molitor_reif2019}, a village block bootstrap
+ (100 resamples, seed 42) run on the native fixed-effects model, and FDR $q$ is the
+ Benjamini--Hochberg false-discovery-rate value \citep{benjamini_hochberg1995}. Theft's rise is unaffected
+ ($p<0.01$, $q<0.001$), the communal and robbery declines survive at the 5 percent
+ level under both corrections, and assault and \emph{warga} remain the nulls we read
+ them as. \sym{*} $p<0.1$, \sym{**} $p<0.05$, \sym{***} $p<0.01$.} \\
 \end{tabular}

@@ -56,10 +56,10 @@ drop if missing(y1) | missing(y2) | missing(y3) | missing(y4) | missing(y5)
 di as text "  common-sample village-waves: N=" _N
 
 di as text ""
-di as text "==== WESTFALL--YOUNG adjusted p-values (native reghdfe, reps 100) ===="
+di as text "==== WESTFALL--YOUNG adjusted p-values (native reghdfe, reps 500) ===="
 wyoung y1 y2 y3 y4 y5, ///
     cmd("reghdfe OUTCOMEVAR D_treat, absorb(village_code wave_num) vce(cluster village_code)") ///
-    familyp(D_treat) cluster(village_code) reps(100) seed(42)
+    familyp(D_treat) cluster(village_code) reps(500) seed(42)
 
 matrix W = r(table)
 matrix list W
