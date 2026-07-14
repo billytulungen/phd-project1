@@ -164,6 +164,21 @@ di _newline "  >>> PARALLEL TRENDS SUMMARY <<<"
 di "  Pre_avg  = " %9.6f `=_ev[1,1]' "  SE = " %8.6f `=_ev[2,1]' "  z = " %6.3f `=_ev[3,1]' "  p = " %6.4f `=_ev[4,1]'
 di "  Post_avg = " %9.6f `=_ev[1,2]' "  SE = " %8.6f `=_ev[2,2]' "  z = " %6.3f `=_ev[3,2]' "  p = " %6.4f `=_ev[4,2]'
 
+* ── [2d-joint] JOINT pre-trend Wald test across ALL leads ───────────────────
+* Referee: Pre_avg AVERAGES the leads and can mask offsetting signs (e.g. a
+* positive Tm2 and a negative Tm3 that cancel). Report the JOINT Wald test of
+* the null that all pre-treatment ATTs = 0, which does not net them out.
+di _newline "  [2d-joint] JOINT pre-trend Wald test (estat pretrend):"
+capture noisily estat pretrend
+if _rc == 0 {
+    di "  >>> JOINT PRE-TREND WALD: chi2 = " %8.4f r(wald) "  df = " r(df) "  p = " %6.4f r(p)
+}
+else di as text "  estat pretrend failed (rc=" _rc ") — see event-study leads below"
+
+* Individual leads, listed explicitly for transparency on offsetting signs
+di _newline "  [2d-leads] Individual event-study coefficients (Tm* = leads):"
+matrix list _ev
+
 * Event study plot
 csdid_plot, ///
     xtitle("PODES waves since first earthquake (MMI≥VI)") ///
