@@ -525,7 +525,12 @@ in Appendix~\ref{app:pga_note}.
 For the staggered difference-in-differences estimators, which compare villages
 by \emph{when} they are first treated, we identify for each village the first
 calendar year in which its shaking reaches MMI VI or above, and map that to the
-corresponding PODES survey wave. Villages that never experience such shaking over
+corresponding PODES survey wave. Treatment is therefore first \emph{observed}
+strong-shaking exposure during the ShakeMap catalog period, not necessarily a
+village's first strong earthquake in history; a village shaken before the catalog
+window would be misclassified as never-treated, but the seismic-hazard-zone
+restriction and village fixed effects absorb the time-invariant component of such
+exposure. Villages that never experience such shaking over
 2005--2024 form the never-treated comparison group.
 
 \subsection{Sample Restriction: Seismic Hazard Zones}
@@ -548,16 +553,16 @@ earthquakes we study. The KRB zones we use date from 2010, so they postdate the
 2004--2009 events (Aceh, Yogyakarta, Padang) and predate the later ones (Aceh
 Singkil 2011, Pidie Jaya 2016, Lombok and Palu 2018, Cianjur 2022). Two features
 make this unlikely to introduce post-treatment conditioning. First, the KRB
-classification is a probabilistic seismic-hazard assessment built from fault
-geometry, subduction-zone geometry, and ground-motion prediction equations
-\citep{irsyam_et_al2020}, not from the realized damage of any particular event, so
-a village's hazard band reflects its tectonic setting rather than whether a
-specific earthquake happened to strike it. Second, the sample restriction defines a
+classification is a seismic-hazard assessment based on tectonic setting, namely
+fault and subduction-zone geometry, in the same spirit as Indonesia's national
+probabilistic seismic-hazard analysis \citep{irsyam_et_al2020}, rather than the
+realized damage of any particular event, so a village's hazard band reflects its
+tectonic setting rather than whether a specific earthquake happened to strike it. Second, the sample restriction defines a
 fixed set of villages and enters the design only through village fixed effects,
 which absorb any time-invariant hazard level; identification comes from the timing
 of exposure within this fixed set, not from the map's boundaries. We nonetheless
 treat the earliest cohorts, whose events predate the map, with the same caution we
-apply throughout, and the result is robust to dropping them
+apply throughout, and the result is robust to dropping them one cohort at a time
 (Section~\ref{sec:robustness}).
 
 Figures~\ref{fig:map_sample} and~\ref{fig:map_treated} make the design
@@ -1876,7 +1881,12 @@ separate regressions, we estimate five outcomes on a single
 crime module is fielded, the same absorbing treatment, and no controls, stacking
 the outcomes with outcome-interacted fixed effects so that the standard errors
 account for the correlation of a village's outcomes
-(Table~\ref{tab:composition_common_nb2005}). On identical data, theft rises
+(Table~\ref{tab:composition_common_nb2005}). Like the communal-conflict outcome,
+the crime outcomes are constructed from wave-specific PODES crime-module items, with
+the exact item code for each of the five waves listed in the replication package; a
+change in the module's wording across waves therefore shifts theft and communal
+conflict together on the common sample and differences out of the cross-outcome
+contrast we rely on. On identical data, theft rises
 ($+0.0539^{***}$) significantly \emph{relative to} communal conflict
 ($-0.0079$): the two move in formally different directions, and a test of their
 equality is rejected at $F = 62.1$, $p < 0.001$, with a gap of $+0.062$. What we
@@ -2203,7 +2213,7 @@ conflict-reducing effect is larger where pre-existing state presence is stronger
 (police interaction $-0.0062^{**}$, SE $= 0.003$), consistent with the monitoring
 channel: where institutional capacity is already present, the surge of external
 responders is more effective. It does not vary with paved-road access (interaction
-$-0.0015$, SE $= 0.002$) or distance to the district capital ($+0.0007$,
+$-0.0014$, SE $= 0.002$) or distance to the district capital ($+0.0007$,
 SE $= 0.004$); we read the road null as a null on this moderator rather than against
 the contact channel, whose relevant margin is the communication infrastructure the
 shock disrupts rather than road access, which typically stays passable after
@@ -2226,8 +2236,8 @@ communal episodes have historically run (Maluku, Poso). Ethnic polarization
 is not robust and we do not lean on it. To guard against selective emphasis, we
 estimate all five moderator interactions (police, road access, distance to the
 district capital, ethnic and religious polarization) on a common
-kabupaten-clustered specification and correct their $p$-values for multiple
-testing across the family: only the police-monitoring and religious-polarization
+kabupaten-clustered specification (samples differ slightly by moderator coverage)
+and correct their $p$-values for multiple testing across the family: only the police-monitoring and religious-polarization
 interactions survive a Benjamini--Hochberg false-discovery-rate correction at the
 5 percent level ($q = 0.046$ and $q = 0.043$), and these are the two the discussion
 emphasizes; the ethnic-polarization, road, and distance interactions do not
