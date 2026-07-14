@@ -1497,38 +1497,26 @@ designs of the rest of this section, not on the local comparison.
 
 \paragraph{Parallel trends.}
 
-Our identifying assumption is conditional, not unconditional, parallel trends,
-and we are explicit about the distinction. Treated villages are selected into
-high-hazard zones and differ in pre-shock characteristics that themselves predict
-conflict trajectories, so the \emph{unconditional} pre-trend is non-zero and
-positive (CS Pre\_avg $= +0.011$, $p = 0.001$ for the composite and $+0.007$,
-$p = 0.02$ for \emph{warga}, with no covariates). Every covariate we condition on
-is a one-wave-lagged, pre-treatment quantity, so conditioning does not absorb any
-outcome of the shock; the doubly-robust estimator uses them as base-period
-balancing variables \citep{sant_anna_zhao2020}. Two features make the conditional
-design credible rather than a fit to the covariates. The point estimate stays
-negative and significant across every control set, spanning $-0.010$ to $-0.023$
-(Appendix Table~\ref{tab:badcontrol}); conditioning moves the estimate from
-$-0.019$ with no covariates to $-0.012$ with the full lagged set while turning
-the positive unconditional pre-trend insignificant, so the covariates de-noise a
-selection-driven pre-trend rather than manufacture the effect. And the residual
-violation the estimate can absorb is bounded directly by a HonestDiD sensitivity
-analysis (Section~\ref{subsec:honestdid}).
-Conditional on the lagged covariates, the primary nb2005 baseline does not reject
-differential pre-trends in the aggregate under window-aligned first exposure:
-(1) CS(2021): Pre\_avg $= -0.002$ ($p = 0.71$, composite outcome) and $-0.002$
-($p = 0.62$, definition-consistent outcome);
-(2) dCdH joint placebo: does not reject ($p = 0.148$), though the first
-placebo lead is individually significant and disclosed;
-(3) the individual leads are mixed and form no trend toward the post-treatment
-pattern: the two composite CS leads move in opposite directions
-(Tm2 $+0.022$, $p = 0.003$; Tm1 $-0.020$, $p = 0.012$) and cancel in the
-aggregate, the Sun--Abraham leads are individually insignificant apart from a
-marginal Tm2 ($p = 0.08$), and the definition-consistent Tm2 lead is small and
-only marginal ($+0.012$, $p = 0.05$)
-(Section~\ref{sec:results}, Figure~\ref{fig:eventstudy_nb2005});
-(4) a HonestDiD sensitivity analysis (Rambachan--Roth; Section~\ref{subsec:honestdid})
-quantifies how much residual violation the sign can absorb.
+Our identifying assumption is \emph{conditional}, not unconditional, parallel
+trends. Treated villages select into high-hazard zones and differ on pre-shock
+characteristics that predict conflict, so the unconditional pre-trend is positive
+(CS Pre\_avg $+0.011$, $p = 0.001$ composite; $+0.007$, $p = 0.02$ \emph{warga}).
+Every covariate is a one-wave-lagged, pre-treatment quantity used as a base-period
+balancing variable \citep{sant_anna_zhao2020}, so conditioning absorbs no outcome
+of the shock: it moves the estimate from $-0.019$ with no covariates to $-0.012$
+with the full set and turns the positive pre-trend insignificant, de-noising a
+selection-driven trend rather than manufacturing the effect, and the estimate stays
+negative and significant ($-0.010$ to $-0.023$) across every control set (Appendix
+Table~\ref{tab:badcontrol}). Conditional on the covariates, the nb2005 baseline
+does not reject differential pre-trends: CS Pre\_avg $-0.002$ ($p = 0.71$
+composite, $p = 0.62$ \emph{warga}); the dCdH joint placebo does not reject
+($p = 0.148$, though its first lead is individually significant and disclosed); and
+the individual leads are mixed, forming no trend toward the post-treatment pattern
+(the two composite CS leads, Tm2 $+0.022$ and Tm1 $-0.020$, are opposite-signed and
+cancel; the definition-consistent Tm2 is small and marginal, $+0.012$, $p = 0.05$;
+Figure~\ref{fig:eventstudy_nb2005}). A HonestDiD analysis
+(Section~\ref{subsec:honestdid}) bounds how much residual violation the sign can
+absorb.
 
 A skeptical reader might read the individually significant composite
 leads as mean reversion: if treated villages happened to be in a
@@ -1611,76 +1599,52 @@ of disorder as such.
 \end{table}
 
 \paragraph{Population displacement.}
-A mechanical alternative to the capacity account is depopulation: if strong
-shaking drives residents out, the pool for collective violence shrinks and
-conflict falls without any change in the inputs we emphasize. The aggregate
-village-level data reject a simple depopulation channel, though they cannot speak
-to selective displacement of particular groups, which PODES does not observe.
-Within villages, absorbing exposure is associated with
-\emph{higher}, not lower, population: log population rises by 0.012 with fixed
-effects only ($t = 2.0$) and by 0.042 with the control set ($t = 4.0$), and the
-number of households moves in the same direction though imprecisely ($+0.008$,
-$t = 1.2$), consistent with reconstruction,
-aid inflows, and return migration by the following triennial wave, and with the
-long-run welfare gains that \citet{gignoux_menendez2016} document for rural
-Indonesian earthquakes. Conditioning the headline regression on contemporaneous
-log population and log households, on the subsample where both are measured,
-leaves the effect intact ($-0.023$, SE $= 0.010$; the population coefficients are
-small and positive). Displacement therefore cannot mechanically generate the
-decline, and the rising-theft result reinforces the point: the same, if anything
-larger, resident population commits \emph{more} individual predation even as
-communal conflict falls.
+A mechanical alternative is depopulation: if shaking drives residents out, the pool
+for collective violence shrinks. The data reject this. Absorbing exposure is
+associated with \emph{higher}, not lower, population (log population $+0.012$,
+$t = 2.0$; $+0.042$ with controls, $t = 4.0$; households $+0.008$, $t = 1.2$),
+consistent with reconstruction and return migration by the next triennial wave and
+with the welfare gains \citet{gignoux_menendez2016} document for rural Indonesian
+earthquakes. Conditioning the headline regression on contemporaneous log population
+and households leaves the effect intact ($-0.023$, SE $= 0.010$). Displacement
+cannot mechanically generate the decline, and the rising-theft result reinforces
+the point: the same or larger population commits \emph{more} individual predation
+even as communal conflict falls. This cannot, however, speak to selective
+displacement of particular groups, which PODES does not observe.
 
 \paragraph{Cohort and event dependence.}
 \label{subsec:loco}
 
-The estimate is not driven by any single cohort or earthquake. We
-re-estimate the no-controls CS(2021) ATT dropping each treatment cohort in
-turn; because each major earthquake maps onto one first-exposure cohort
-(Padang to G4, the 2018 Lombok--Palu events to G7), this doubles as a
-leave-one-event-out check. Every estimate remains negative, ranging from
-$-0.004$ to $-0.014$ around the no-controls full-sample benchmark of
-$-0.009$; dropping the large Padang cohort leaves $-0.008$ and dropping the
-positive Aceh cohort strengthens the estimate to $-0.014$. Two of the drops
-(G4 and G7) fall to marginal or insignificant precision, which we report
-rather than gloss, but the equal-weight cohort average ($-0.013$) confirms the
-result is not an artifact of cohort-share weighting, and no single cohort or
-event overturns the finding (Appendix~\ref{app:robust_detail} reports the
-full leave-one-out results).
+The estimate is not driven by any single cohort or earthquake. Re-estimating the
+no-controls CS(2021) ATT dropping each cohort in turn, which doubles as
+leave-one-event-out since each major earthquake maps onto one cohort (Padang to G4,
+the 2018 Lombok--Palu events to G7), every estimate stays negative, $-0.004$ to
+$-0.014$ around the $-0.009$ full-sample benchmark: dropping Padang leaves $-0.008$,
+dropping the positive Aceh cohort strengthens it to $-0.014$. Two drops (G4, G7)
+fall to marginal precision, which we report, but the equal-weight cohort average
+($-0.013$) confirms the result is not a weighting artifact
+(Appendix~\ref{app:robust_detail}).
 
 \paragraph{Placebo and randomization inference.}
 \label{subsec:placebo_ri}
 
-Three further exercises probe whether the estimate could reflect chance
-assignment or shaking too weak to cause damage. The sharpest is a
-\emph{spatial} randomization that preserves the geography of the shocks: we
-relocate each earthquake's footprint to a random never-treated location,
-approximately preserving its size and spatial compactness (relocated footprints
-occasionally overlap and truncate) and keeping its onset timing, and re-estimate
-the absorbing effect; repeating this 200 times builds a null that respects the fact
-that earthquakes are spatially clustered rather than scattered village by
-village. The actual estimate ($-0.0111$) is more negative than every one of the
-200 placebo relocations, the most extreme of which reaches only $-0.0091$
-(one-sided $p < 0.005$): no random placement of the shocks reproduces the
-observed suppression. This is the design-based benchmark a naive cohort
-permutation cannot provide, since scattering treatment across villages destroys
-the spatial structure of real earthquakes; that cohort permutation, reported in
-the appendix, agrees but should not be read as design-based evidence on its own.
-A deliberately conservative province-level wild cluster
-bootstrap returns $p = 0.156$ for the composite outcome and $p = 0.152$
-for the definition-consistent \emph{warga} outcome, so under this deliberately
-demanding 28-cluster inference neither outcome is individually significant, a
-margin we disclose rather than bury. A low-intensity check using
-felt-but-non-damaging shaking (mean MMI in $[3,5)$) yields a smaller but
-still negative effect ($-0.0115$, $p < 0.001$), so the intensity gradient
-extends downward rather than collapsing to the zero a pure
-structural-damage story would predict, which we read honestly rather than
-as a failed placebo (Appendix~\ref{app:robust_detail} reports the full
-results). This same felt-but-non-damaging band is the treatment that
-\citet{bai2023} uses to identify a legitimacy-driven \emph{increase} in
-conflict in historical China; in our contemporary setting it moves communal
-conflict in the opposite direction, consistent with a capacity channel rather
-than a coordination or legitimacy one.
+Three exercises probe chance assignment. The sharpest is a \emph{spatial}
+randomization that relocates each earthquake's footprint to a random never-treated
+location, approximately preserving its size, compactness, and onset timing, and
+re-estimates the effect; over 200 relocations the actual estimate ($-0.0111$) is
+more negative than every placebo, the most extreme reaching only $-0.0091$
+(one-sided $p < 0.005$). This is the design-based benchmark a naive cohort
+permutation cannot provide, since scattering treatment village-by-village destroys
+the spatial structure of real earthquakes; that permutation, in the appendix,
+agrees but is not design-based on its own. A conservative province-level wild
+cluster bootstrap returns $p = 0.156$ (composite) and $p = 0.152$ (\emph{warga}),
+so under this demanding 28-cluster inference neither is individually significant,
+which we disclose. A low-intensity check using felt-but-non-damaging shaking (mean
+MMI in $[3,5)$) yields a smaller but still negative effect ($-0.0115$, $p < 0.001$),
+so the gradient extends downward rather than collapsing to zero; the same band is
+what \citet{bai2023} uses to identify a legitimacy-driven \emph{increase} in
+historical China, whereas here it moves conflict the opposite way, consistent with
+a capacity channel.
 
 \paragraph{HonestDiD sensitivity.}
 \label{subsec:honestdid}
