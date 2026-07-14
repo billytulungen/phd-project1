@@ -1319,26 +1319,18 @@ window isolates the short-run effect, and the pooled stack weights events by
 treated-cell variance rather than by cohort share, which up-weights the large,
 sharply-identified earthquakes. We are explicit about the estimand: a stacked
 fixed-effects regression need not recover a target-weighted average, and its
-implicit weights favor larger events \citep{wing_et_al2024}. We therefore report
-three explicitly-weighted objects rather than lean on the pooled coefficient. The
-pooled stacked estimate ($-0.0172$) is variance-weighted, up-weighting the large,
-sharply-identified earthquakes; we do \emph{not} label it a treated-village-weighted
-effect. The treated-village-weighted average, which weights each earthquake by the
-number of \emph{unique} first-treated villages in its cohort and is the closest
-analogue to an average effect on treated villages, is $-0.0179$. We do not attach
-the naive standard error that
-treats the 26 earthquakes as independent ($0.003$): the assignment unit is the
-earthquake, and that approximation understates the true uncertainty roughly
-threefold. Instead we bootstrap the estimand at the level of the shock itself,
-resampling whole earthquakes with replacement and recomputing the unique-village
-cohort weights on each of $9{,}999$ draws. This event-level bootstrap returns a
-standard error of $0.0094$, a 95 percent percentile interval of
-$[-0.036,\ +0.0004]$, and a two-sided $p$-value of $0.054$, so the
-treated-village-weighted effect is negative and only marginally significant once
-inference respects the shock as the unit of assignment, in line with the
-earthquake-clustered standard error of the pooled coefficient. The equal-weight
-average, which weights every earthquake alike, is $-0.0063$ and imprecise. The
-three answer different questions.
+implicit weights favor larger events \citep{wing_et_al2024}, so we report three
+explicitly-weighted objects (Table~\ref{tab:event_inference}). The variance-weighted
+pooled coefficient is $-0.0172$; the treated-village-weighted average, weighting
+each earthquake by its \emph{unique} first-treated villages and closest to an
+average effect on treated villages, is $-0.0179$; the equal-event average is
+$-0.0063$ and imprecise. For the treated-village-weighted estimand we do not attach
+the naive independent-events standard error ($0.003$, which understates uncertainty
+roughly threefold since the assignment unit is the earthquake) but bootstrap at the
+shock level, resampling whole earthquakes and recomputing cohort weights over
+$9{,}999$ draws: this returns SE $0.0094$, a 95 percent interval
+$[-0.036,\ +0.0004]$, and $p = 0.054$, so the effect is negative and only marginally
+significant once inference respects the shock as the unit of assignment.
 
 That weighting matters, and we report both readings. Clustered at the village
 level the pooled estimate is significant at the 1 percent level; clustered at the
@@ -2093,78 +2085,53 @@ move.
 \subsection{Channels Consistent with the Evidence}
 
 What follows is mechanism-consistent evidence, not a formal mediation
-decomposition: the gradient is most consistent with the two channels below
-and disciplines the third, but we do not claim to identify any channel's
-share of the total effect.
-
-It is useful to read the evidence as a set of discriminating predictions that
-each candidate explanation would have to satisfy. A pure opportunity-cost channel
-predicts that theft and communal conflict should move together, both rising as
-income falls; instead theft rises while communal conflict falls. A general
-reporting-collapse story predicts that every same-form disorder outcome should
-fall together; instead theft rises and assault and robbery are flat. A
-depopulation story predicts that population and households should fall; instead
-both rise, and the conflict effect survives conditioning on them. A reading in
-which the ACLED uptick contradicts the PODES decline would require the
-media-visible events to be inter-group communal fighting; the event-level coding
-shows that most are individual-target mob actions. What remains is the pattern
-these alternatives cannot produce: a fall specific to organized collective
-violence, most consistent with a reduction in the contact, coordination, and
-monitoring-evasion inputs that such violence requires and individual predation
-does not.
+decomposition: we do not claim to identify any channel's share of the effect. Read
+as discriminating predictions, the pattern rules out the leading alternatives. A
+pure opportunity-cost channel predicts theft and communal conflict rise together;
+instead theft rises while communal conflict falls. A reporting-collapse story
+predicts every same-form outcome falls together; instead theft rises and assault
+and robbery are flat. Depopulation predicts population falls; instead it rises and
+the effect survives conditioning on it. And a reading in which the ACLED uptick
+contradicts the PODES decline requires the media-visible events to be communal
+fighting; the coding shows most are individual-target mob actions. What remains is a
+fall specific to organized collective violence, most consistent with a reduction in
+the contact, coordination, and monitoring-evasion inputs such violence requires and
+individual predation does not.
 
 \paragraph{Contact disruption.}
-Communal violence typically emerges from contested spaces (markets, roads,
-places of worship, public gatherings), and inter-group contact is a central
-determinant of inter-group relations in the Indonesian setting
-\citep{bazzi_et_al2019}. Strong earthquakes destroy these venues, so the
-opportunities for inter-group encounters that can escalate to violence fall
-with them. This channel predicts larger effects at higher intensities and
-effects that fade as infrastructure is rebuilt: the intensity gradient
-(Section~\ref{sec:results}) matches the first, and persistence through waves
-T4--T8 suggests reconstruction is slow enough to sustain the effect for years.
-That felt but non-damaging shaking (MMI 3--5) also carries a smaller negative
-estimate (Section~\ref{subsec:placebo_ri}) shows physical destruction is not
-the only operative input; mobilization and monitoring responses contribute too.
+Communal violence emerges from contested spaces (markets, roads, places of
+worship), and inter-group contact is central to inter-group relations in Indonesia
+\citep{bazzi_et_al2019}. Earthquakes destroy these venues, so the opportunities for
+escalating encounters fall. The channel predicts larger effects at higher
+intensities, which the intensity gradient (Section~\ref{sec:results}) matches, and
+effects that fade as infrastructure rebuilds; that felt-but-non-damaging shaking
+(MMI 3--5) also carries a smaller negative estimate
+(Section~\ref{subsec:placebo_ri}) shows physical destruction is not the only input.
 
 \paragraph{Post-disaster monitoring.}
-Large earthquake events bring a temporary surge of \emph{external} actors into
-affected villages, namely military, emergency-management teams, and NGOs, which
-raises the cost of organizing violence even where grievances remain intact
-\citep{dejuan2020}. We flag this channel as the most tentative of the three,
-because it is the one PODES cannot measure directly: the external surge is
-temporary and unrecorded, and the one durable village-level state-presence proxy
-the survey does record, police-post presence, in fact \emph{declines} after
-exposure (Section~\ref{subsec:covtrends}, Appendix~\ref{app:covtrends}). The
-monitoring input therefore operates through this temporary external presence and
-through the pre-existing state capacity that the police heterogeneity in
-Table~\ref{tab:mechanism_het_nb2005} identifies, not through a lasting rise in
-village policing, and we lean the interpretation on the directly measured contact
-and mobilization margins. Village-level governance structures (kepala desa
-networks, religious leaders, informal neighborhood watch arrangements) are also
-activated during disaster response, and these arrangements appear to outlast the
-emergency phase. That calendar-period ATTs remain negative through 2024 for
-cohorts treated in 2011 is consistent with some institutional persistence of
-post-disaster governance.
+Large earthquakes bring a temporary surge of \emph{external} actors (military,
+emergency teams, NGOs) that raises the cost of organizing violence
+\citep{dejuan2020}. We flag this as the most tentative channel, because PODES
+cannot measure the temporary surge directly and the one durable state-presence
+proxy it records, police-post presence, in fact \emph{declines} after exposure
+(Section~\ref{subsec:covtrends}). Monitoring therefore operates through this
+temporary presence and through pre-existing state capacity, which the police
+heterogeneity in Table~\ref{tab:mechanism_het_nb2005} identifies, not through
+lasting village policing.
 
 \paragraph{Recovery-period opportunity costs.}
-During reconstruction, household and community resources (time, labor,
-political attention) shift toward rebuilding and obtaining transfers, and
-post-earthquake labor demand can reallocate into construction and raise local
-wages rather than collapse \citep{kirchberger2017}, which
-lowers the expected return from conflict when mobilization competes with
-reconstruction \citep{aldrich2012}, a force opposite to the income-destruction
-channel.
+During reconstruction, resources shift toward rebuilding and transfers, and
+post-earthquake labor demand can reallocate into construction and raise wages
+rather than collapse \citep{kirchberger2017}, lowering the return from conflict, a
+force opposite to the income-destruction channel \citep{aldrich2012}.
 
-The rising theft is consistent with an active economic-stress margin, though it
-does not by itself identify one, since theft can also rise with weaker
-guardianship, abandoned dwellings, or aid inflows; whatever its source, its
-violence-increasing arm does not bind, as neither assault nor
-communal fighting responds. The estimate of
-$-1.2$ pp is best read as a net effect in which coordination-suppressing channels
-dominate whatever stress margin the theft rise reflects. Direct household-level
-tests of the income and labor-market margins using Susenas microdata are left
-for future work (data request pending with BPS).
+The rising theft is consistent with an active economic-stress margin but does not
+identify one, since theft can also rise with weaker guardianship, abandoned
+dwellings, or aid inflows; whatever its source, its violence-increasing arm does
+not bind, as neither assault nor communal fighting responds. The $-1.2$ pp estimate
+is best read as a net effect in which coordination-suppressing channels dominate
+whatever stress the theft rise reflects. Direct household tests using Susenas
+microdata are left for future work (data request pending with BPS).
 
 \subsection{Communication Infrastructure and Physical Access}
 \label{subsec:mech_mobilization}
@@ -2231,30 +2198,16 @@ lagged-control set, and standard errors clustered at the village level).
   \input{tables/tab_mechanism_het_nb2005.tex}
 \end{table}
 
-Column~(1) interacts treatment with lagged police presence. The interaction
-coefficient is negative and significant at the 5 percent level ($-0.0062^{**}$,
-SE $= 0.003$), indicating that the conflict-reducing effect of earthquakes is larger
-in villages with stronger pre-existing state presence. This is consistent with the
-post-disaster monitoring channel: where institutional capacity is already present,
-the surge of external responders may be more effective at suppressing inter-group
-fighting.
-
-Column~(2) interacts treatment with lagged paved-road access. Here the interaction
-is small and statistically insignificant ($-0.0015$, SE $= 0.002$), so we find no
-evidence that the conflict-reducing effect varies with a village's road connectivity.
-We read this as a null on this particular moderator rather than as evidence against
-the contact-disruption channel, which is supported more directly by the decline in
-strong mobile-phone signal documented above. The relevant margin for contact and
-coordination may be communication infrastructure, which the shock clearly disrupts,
-rather than road access, which typically remains passable after moderate shaking.
-This interpretation is consistent with evidence from Indonesian cities that physical
-infrastructure and the built environment shape the density of everyday inter-group
-contact \citep{civelli_et_al2023}.
-
-Column~(3) interacts treatment with distance to the district capital, a proxy for
-state capacity and remoteness. The coefficient is small and statistically
-insignificant ($+0.0007$, SE $= 0.004$), offering no clear evidence on the
-state-capacity channel at this level of aggregation.
+The interactions in Table~\ref{tab:mechanism_het_nb2005} sharpen the channels. The
+conflict-reducing effect is larger where pre-existing state presence is stronger
+(police interaction $-0.0062^{**}$, SE $= 0.003$), consistent with the monitoring
+channel: where institutional capacity is already present, the surge of external
+responders is more effective. It does not vary with paved-road access (interaction
+$-0.0015$, SE $= 0.002$) or distance to the district capital ($+0.0007$,
+SE $= 0.004$); we read the road null as a null on this moderator rather than against
+the contact channel, whose relevant margin is the communication infrastructure the
+shock disrupts rather than road access, which typically stays passable after
+moderate shaking \citep{civelli_et_al2023}.
 
 The fourth prediction of Section~\ref{sec:theory} concerns group structure.
 Because communal violence is fought \emph{between} groups, the contact and
