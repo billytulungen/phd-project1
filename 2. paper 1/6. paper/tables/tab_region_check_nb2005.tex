@@ -1,0 +1,35 @@
+% Built 2026-07-14 from verified log 27_region_check_nb2005.log.
+% Onset/recurrence split with village+wave FE vs +province x wave FE (region trends).
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lcc}
+\toprule
+ & Village $+$ wave FE & $+$ Province $\times$ wave FE \\
+\midrule
+Onset, all previously-peaceful   & $-0.0156$ & $-0.0113$ \\
+                                 & $(0.0032)$ & $(0.0033)$ \\
+\quad never any prior conflict   & $-0.0005$ & $+0.0007$ \\
+                                 & $(0.0021)$ & $(0.0022)$ \\
+\quad older conflict history     & $-0.0707$ & $-0.0533$ \\
+                                 & $(0.0244)$ & $(0.0305)$ \\
+Recurrence                       & $-0.131$  & $-0.101$ \\
+                                 & $(0.077)$  & $(0.089)$ \\
+\bottomrule
+\multicolumn{3}{p{0.86\textwidth}}{\footnotesize\textit{Notes:} Village-clustered
+ standard errors in parentheses. The left column reproduces the hazard decomposition
+ of Table~\ref{tab:hazard_decomp}; the right column adds province$\times$wave fixed
+ effects, allowing each of Indonesia's provinces its own conflict trend, so the
+ effect is identified from within-province variation across villages. Village fixed
+ effects already absorb region \emph{levels}; this tests region-specific
+ \emph{trends}. Of the 42,299 in-sample villages, 5,923 (14 percent) ever report
+ communal conflict; these are patterned by region, with the highest rates in the
+ known communal-conflict provinces (Maluku 55 percent of villages, North and Central
+ Sulawesi 20--32 percent, East Nusa Tenggara 30 percent) but substantial numbers
+ also in populous Java (10--15 percent); Aceh, whose conflict was separatist rather
+ than communal, is low (5 percent), a reassuring sign that the outcome captures
+ communal rather than armed-separatist violence. Under province$\times$wave trends
+ the aggregate onset effect attenuates by roughly a quarter but stays significant at
+ the 1 percent level ($-0.0113$, $p < 0.001$); the concentration in older-history
+ villages attenuates to marginal ($-0.053$, $p = 0.08$) and the imprecise recurrence
+ arm loses significance. The pattern is therefore partly regional but not a pure
+ region-type artifact: a within-region component survives.} \\
+\end{tabular}

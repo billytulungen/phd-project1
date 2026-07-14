@@ -1554,6 +1554,35 @@ of disorder as such.
   \input{tables/tab_hazard_decomp_nb2005.tex}
 \end{table}
 
+\paragraph{Is the concentration a region-type effect?}
+The villages carrying the effect are those with a prior conflict history, and
+communal conflict in Indonesia is itself regionally patterned, which raises the
+concern that the concentration is a regional rather than a village-level phenomenon.
+Of the 42,299 in-sample villages, 5,923 (14 percent) ever report communal conflict,
+with the highest rates in the known communal-conflict provinces (Maluku, 55 percent
+of villages; North and Central Sulawesi, 20 to 32 percent; East Nusa Tenggara, 30
+percent) but substantial numbers also in populous Java (10 to 15 percent); Aceh,
+whose conflict was separatist rather than communal, is low (5 percent), a sign the
+outcome captures communal rather than armed-separatist violence. Village fixed
+effects already absorb region \emph{levels}, so the sharper test is region-specific
+\emph{trends}: adding province$\times$wave fixed effects
+(Table~\ref{tab:region_check}) attenuates the aggregate onset effect by roughly a
+quarter but leaves it significant at the 1 percent level ($-0.0113$, $p < 0.001$),
+while the older-history concentration attenuates to marginal ($-0.053$, $p = 0.08$)
+and the imprecise recurrence arm loses significance. The effect is therefore partly
+regional but not a pure region-type artifact: a within-region component survives,
+and the never-conflict null is unchanged.
+
+\begin{table}[H]
+  \centering
+  \caption{Region-Type Check: Onset and Recurrence under Province-Specific Trends\\
+    \textit{The concentration attenuates under province$\times$wave fixed effects
+    but the aggregate onset effect survives; the never-conflict null is unchanged.}}
+  \label{tab:region_check}
+  \footnotesize
+  \input{tables/tab_region_check_nb2005.tex}
+\end{table}
+
 \paragraph{Population displacement.}
 A mechanical alternative is depopulation: if shaking drives residents out, the pool
 for collective violence shrinks. The data reject this. Absorbing exposure is
