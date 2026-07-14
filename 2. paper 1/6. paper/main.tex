@@ -506,7 +506,8 @@ Mercalli Intensity (MMI) scale, a twelve-point scale (I to XII) of how strongly 
 earthquake is felt and how much damage it does at a given location, from ``not
 felt'' (I) through ``strong'' (VI, where damage to ordinary buildings begins) to
 ``extreme'' (XII). We take MMI from USGS ShakeMap, which interpolates instrument
-and felt-report data into a fine grid of shaking values for each earthquake. For
+and felt-report data into a fine grid of shaking values for each earthquake
+\citep{worden_et_al2018}. For
 each event, we compute the average MMI across the grid cells that fall inside a
 village's boundary; across events within a calendar year, we keep the maximum, so
 the measure reflects the most severe shaking a village experienced that year.
@@ -531,7 +532,9 @@ corresponding PODES survey wave. Villages that never experience such shaking ove
 
 The analysis is restricted to villages in Indonesia's Kawasan Rawan Bencana
 (KRB) Medium or High seismic-hazard zones, mapped by the Center for
-Volcanology and Geological Hazard Mitigation (PVMBG/ESDM). Limiting to
+Volcanology and Geological Hazard Mitigation (PVMBG/ESDM) and consistent with
+Indonesia's official national seismic-hazard assessment \citep{irsyam_et_al2020}.
+Limiting to
 KRB zones ensures that all included villages have non-trivial earthquake
 exposure, so the not-yet-treated comparison villages are drawn from the same
 seismic risk set rather than from areas that face no earthquake hazard at all.
@@ -791,6 +794,12 @@ orthogonal to short-run village-level social and political conditions,
 conditional on the hazard-zone restriction, village fixed effects, and
 pre-treatment trajectories. This is the standard exogeneity argument in the
 earthquake-economics literature \citep{kirchberger2017, gignoux_menendez2016}.
+The shaking a village realizes is nonetheless a nonrandom function of an
+exogenous shock, since villages closer to active faults face systematically
+higher expected exposure \citep{borusyak_hull2023}; the hazard-zone restriction
+addresses this directly by comparing villages that share a common expected
+exposure band, and village fixed effects absorb the remaining fixed differences
+in fault proximity.
 
 \paragraph{Parallel trends.}
 Under the CS(2021) estimator with covariates, the relevant assumption is
@@ -2135,7 +2144,11 @@ capture observed collective activity, not the whole of social capital, and do no
 rule out short-lived solidarity that PODES's multi-year spacing misses. There is
 also a conceptual reason not to expect solidarity to explain the result: the same
 dense associational life that supports cooperation can lower the cost of mobilizing
-violence \citep{satyanath_et_al2017}. The relevant question is therefore whether
+violence \citep{satyanath_et_al2017}. Indeed, insofar as seismic exposure raises
+civic capital, as \citet{buonanno_et_al2023} find over the long run in Italy, that
+channel would if anything strengthen the capacity to mobilize rather than weaken
+it, the opposite of what a communal decline requires. The relevant question is
+therefore whether
 the shock degrades the specific contact and mobilization capacity communal violence
 requires, the sense in which the title distinguishes motive from mobilization; on
 that question the movement lies in communication infrastructure
@@ -2372,8 +2385,8 @@ it as a hypothesis for future work rather than a conclusion in its own right.
     Panel C repeats the composite without controls, where the base cohort G3
     also becomes estimable. All use analytical doubly-robust standard errors.
     Estimator: Callaway and
-    Sant'Anna (2021) group-time ATTs (doubly-robust, not-yet-treated controls,
-    wave-ordinal time); window-aligned first exposure.
+    Sant'Anna (2021) group-time ATTs (doubly-robust, not-yet-treated
+    controls); window-aligned first exposure.
     Cohorts first observed at or before wave 2005 are always-treated
     in the panel and excluded from the estimator; with lagged controls the G3
     base cell is also dropped.
@@ -2487,11 +2500,10 @@ constant 2005-parent boundaries so that the panel tracks fixed geographic
 units through administrative subdivision. We exclude the earlier PODES 2003
 wave, which was enumerated in 2002, because its conflict question is not
 comparable to the outcome used from 2005 onward. That wave measures conflict
-through variable \texttt{v1703}, which asks whether any \textit{konflik}
-(conflict of any kind) occurred in the past year, a broad concept. From 2005
-the questionnaire instead asks specifically about \textit{perkelahian massal}
-(mass communal brawl): variable \texttt{r1202a} in 2005 and its successors in
-later waves. Because the 2002 item captures a wider outcome than the
+through a question about whether any \textit{konflik} (conflict of any kind)
+occurred in the past year, a broad concept. From 2005 the questionnaire instead
+asks specifically about \textit{perkelahian massal} (mass communal brawl).
+Because the 2002 item captures a wider outcome than the
 mass-brawl measure we study, we begin the analysis in 2005, the first wave in
 which that outcome is defined consistently.
 
@@ -2612,7 +2624,7 @@ notes for every event ship with the replication package.
     age and a female-head indicator from the raw PODES apparatus module
     (six waves; 2011 excluded, coding unverifiable), aggregated to constant
     2005-parent boundaries by the mean across constituent villages.
-    CS(2021): dripw, notyet, no controls, analytical SEs. TWFE: village and
+    CS(2021): doubly-robust weighting, not-yet-treated controls, no covariates, analytical SEs. TWFE: village and
     wave fixed effects, village-clustered SEs. Both placebo outcomes trend
     strongly over the panel (mean head age rises from 45.3 to 48.9; the
     female share from 0.02 to 0.07), which accounts for the nonzero naive
@@ -2707,10 +2719,10 @@ restriction.
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
     Each row re-estimates the
-    primary CS(2021) specification (dripw, not-yet-treated controls, lagged
+    primary CS(2021) specification (doubly-robust weighting, not-yet-treated controls, lagged
     covariates) on a restricted sample. G6 is the Aceh Pidie Jaya cohort, the
     only cohort with a positive ATT; Aceh province is identified by the first
-    two digits of \texttt{id\_parent\_2003}. Pre\_avg is the aggregate
+    two digits of the village identifier. Pre\_avg is the aggregate
     pre-treatment event-study coefficient (a conditional parallel-trends test).
     $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
@@ -2842,7 +2854,7 @@ depend on the shift. No random spatial placement of the shocks reproduces the
 observed suppression.
 
 Second, for completeness we also permute the treatment cohort assignment
-(\texttt{g\_wave}) across villages 2,000 times, ignoring geography. The
+(the first-exposure wave) across villages 2,000 times, ignoring geography. The
 placebo distribution is centered at zero (mean $-0.00004$, SD $0.0025$),
 and the actual estimate is more extreme than all 2,000 draws
 ($p < 0.0005$). We report this cohort permutation only as a complement:
@@ -2942,7 +2954,7 @@ result.
     first-exposure cohorts from the stated aggregation rule and re-estimates
     the headline TWFE and CS(2021) specifications with the lagged-control set.
     TWFE: village and wave fixed effects, village-clustered SEs,
-    $N = 215{,}725$--$225{,}325$. CS(2021): dripw, not-yet-treated controls,
+    $N = 215{,}725$--$225{,}325$. CS(2021): doubly-robust weighting, not-yet-treated controls,
     analytical SEs. The main (pixel-mean) construction reproduces the headline
     (TWFE $-0.0194$, CS $-0.0117$); across the alternative aggregation rules the
     TWFE estimate lies between $-0.0158$ and $-0.0201$ and the CS estimate
@@ -3082,9 +3094,9 @@ controls.
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
     Each row re-estimates
-    the primary CS(2021) specification (dripw, not-yet-treated controls,
-    wave-ordinal time) with a different covariate set. ``Drop paved-road
-    access'' removes \texttt{L\_rd\_asph}, which
+    the primary CS(2021) specification (doubly-robust weighting, not-yet-treated
+    controls) with a different covariate set. ``Drop paved-road
+    access'' removes lagged paved-road access, which
     Section~\ref{subsec:covtrends} shows is itself moved by the shock.
     ``Demographic/geographic only'' keeps lagged population, household count,
     and distance to the district capital. ``Baseline (2005) levels, fixed''
@@ -3141,8 +3153,7 @@ pre-trend fails ($p<0.001$), we do not interpret it as a mechanism estimate.
     indicator that a village has no mobile-phone reception; any street
     lighting is built from PODES items r502a and r502b, whose 2018 redesign
     from a two-category to a three-category item produces a level break
-    absorbed by the wave fixed effects. CS(2021): dripw, not-yet-treated
-    controls, wave-ordinal time, no controls, on the nb2005 windowed sample of
+    absorbed by the wave fixed effects. CS(2021): doubly-robust weighting, not-yet-treated controls, no covariates, on the nb2005 windowed sample of
     $N=274{,}288$ village-waves. Both outcomes show significant pre-trends
     (Pre\_avg $p<0.001$), so the ATT estimates cannot be interpreted causally.
     Pre\_avg is the aggregate pre-treatment event-study mean with its
@@ -3189,8 +3200,8 @@ caution against causal interpretation.
     sports-group item count changes across waves, from 8 items in 2005 and 2008
     to 10 items from 2011 onward, which introduces a level break absorbed by the
     wave fixed effects; total village institutions is available for the
-    2018--2024 waves only. CS(2021): dripw, not-yet-treated controls,
-    wave-ordinal time, no controls, on the nb2005 windowed sample of
+    2018--2024 waves only. CS(2021): doubly-robust weighting, not-yet-treated controls,
+    no controls, on the nb2005 windowed sample of
     $N=274{,}288$ village-waves. The sports-count and total-institutions
     outcomes show significant pre-trends (Pre\_avg column) and cannot be
     interpreted causally. The sports-activity group indicator is the exception:
@@ -3228,7 +3239,7 @@ caution against causal interpretation.
   \bottomrule
   \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
     Each row is a
-    separate CS(2021) estimation (dripw, notyet, wave-ordinal time) with
+    separate CS(2021) estimation (doubly-robust weighting, not-yet-treated controls) with
     the covariate as the outcome; Pre\_avg and Post\_avg are the aggregate
     pre- and post-treatment event-study means with analytical SEs.
     Interpretation in Section~\ref{subsec:covtrends}: the primary
@@ -3245,7 +3256,8 @@ caution against causal interpretation.
 \label{app:pga_note}
 
 The ShakeMap distribution also provides Peak Ground Acceleration (PGA)
-rasters, and converting PGA to MMI via \citet{wald1999} would in principle
+rasters, and converting PGA to MMI via \citet{wald1999} and
+\citet{worden_et_al2012} would in principle
 offer an alternative exposure measure. The current PGA raster-to-village
 aggregation, however, contains physically implausible values (village-year
 means up to 86$g$), which we trace to unit handling in the PGA spatial
