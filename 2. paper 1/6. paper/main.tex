@@ -1166,92 +1166,56 @@ shock window itself, carries the effect.
 \label{subsec:displacement}
 
 A within-village fall in reported communal conflict need not mean less conflict
-overall. Recent evidence finds that natural disasters can \emph{lower} conflict
-in directly affected localities while \emph{raising} it in neighbouring ones,
-so that total conflict rises through spatial displacement
-\citep{amarasinghe_et_al2025}. Because this mechanism would reverse the welfare
-reading of our result, we test for it directly rather than assume it away.
+overall: disasters can \emph{lower} conflict where they strike while \emph{raising}
+it nearby, so total conflict rises through displacement
+\citep{amarasinghe_et_al2025}. We test this directly. Among the 35,103
+\emph{never}-treated villages, we assign each to a mutually exclusive proximity ring
+(0--25, 25--50, 50--100 km) by distance to the nearest treated village, time-varying
+so the ring switches on only once a neighbour is treated; with village and wave
+fixed effects the coefficients recover the within-village change in conflict when a
+nearby village enters the post-earthquake state
+(Table~\ref{tab:displacement_nb2005}).
 
-We restrict attention to the 35,103 villages that are \emph{never} directly
-exposed to strong shaking and ask whether their conflict rises after a nearby
-village is treated. For each never-treated village and wave we compute the
-distance to the nearest treated village (any window-aligned first exposure at or
-before the current wave, including the always-treated 2005 cohort) and assign it
-to a mutually exclusive proximity ring, within 0--25, 25--50, or 50--100 km;
-villages more than 100 km from any treated village are the omitted pure control.
-The ring indicators are time-varying, switching on only once a neighbour is
-treated, so that with village and wave fixed effects the coefficients recover
-the within-village change in conflict when a nearby village enters the
-post-earthquake state. Table~\ref{tab:displacement_nb2005} reports the results.
-
-The displacement hypothesis predicts \emph{positive} ring coefficients: conflict
-rising in the untreated ring as it is pushed out of the treated core. We find the
-opposite. Conflict in never-treated villages near treated areas \emph{falls},
-by $-0.008$ within 25 km ($p<0.01$ village-clustered, $p<0.05$
-kabupaten-clustered) and by a similar amount in the 50--100 km band, with no ring
-carrying the positive sign the displacement account requires. What the design
-identifies is the \emph{net} effect on never-treated neighbours, and that net is
-non-positive everywhere, so it leaves no room for displacement large enough to
-offset the local suppression. Two readings are consistent with this, and neither
-requires displacement. First, and most naturally,
-these ring villages typically felt the same earthquakes at sub-VI intensities,
-and our low-intensity placebo already shows that felt-but-non-damaging shaking
-lowers communal conflict (Section~\ref{subsec:placebo_ri}); the negative ring
-coefficients are the spatial footprint of that same channel. The ring effect is
-not, however, merely each village's own sub-VI dose in disguise: conditioning on
-the village's own continuous shaking leaves the ring coefficients essentially
-unchanged (0--25 km $-0.0076$, $p<0.01$; 50--100 km $-0.0082$, $p<0.01$), so a
-genuine neighbour component remains. Second, part of the
-effect reflects regional co-movement: once province$\times$wave fixed effects
-absorb the earthquake-year shock common to a province, the ring coefficients
-attenuate toward zero and lose significance; the nearest ring stays negative while
-the middle ring becomes a precise zero ($+0.002$, $p=0.63$), so none turns
-significantly positive.
-Either way, we find no evidence that the local decline in communal conflict is
-offset by displacement onto neighbours; if anything the decline extends outward.
+Displacement predicts \emph{positive} ring coefficients. We find the opposite:
+conflict in never-treated villages near treated areas \emph{falls}, by $-0.008$
+within 25 km ($p<0.01$ village, $p<0.05$ kabupaten) and similarly in the 50--100 km
+band, with no ring positive, so the net effect on neighbours is non-positive
+everywhere and leaves no room for offsetting displacement. Two non-displacement
+readings fit. These ring villages typically felt the same earthquakes at sub-VI
+intensities, and our low-intensity placebo shows felt shaking itself lowers conflict
+(Section~\ref{subsec:placebo_ri}); but the ring effect is not merely each village's
+own sub-VI dose, since conditioning on own continuous shaking leaves it essentially
+unchanged (0--25 km $-0.0076$; 50--100 km $-0.0082$, both $p<0.01$). And part
+reflects regional co-movement: with province$\times$wave fixed effects the ring
+coefficients attenuate, the nearest staying negative and the middle becoming a
+precise zero ($+0.002$, $p=0.63$), none significantly positive.
+Either way, the local decline is not offset by displacement onto neighbours; if
+anything it extends outward.
 Because this is exactly the mechanism through which \citet{amarasinghe_et_al2025}
-find that disasters \emph{raise} total conflict, we make the comparison explicit
-by estimating the direct and ring effects in one system. The direct effect on
-treated villages is $-0.0126$, and the effects in the 0--25, 25--50, and 50--100
-km rings ($-0.0084$, $-0.0044$, $-0.0089$) are all negative and, in this
-specification, significant. The result we lean on is qualitative and robust: no
-ring is ever significantly positive in any specification, so we find no evidence of
-positive spatial displacement large enough to offset the local decline. In our setting a strong earthquake
-reduces conflict both where it strikes and, at worst, leaves it unchanged nearby,
-the opposite of the net-positive spatial displacement that
-\citet{amarasinghe_et_al2025} document.\footnote{Aggregating the direct and ring
-coefficients to a village-weighted total spatial effect gives $-0.0089$
-(SE $0.0014$), roughly $1{,}590$ fewer conflict village-waves across the affected
-region. We do not lean on this magnitude: the ring contributions are estimated
-with village and wave, not province$\times$wave, fixed effects, so the aggregate
-size is not robust to absorbing regional shocks, and the negative rings partly
-reflect the same felt-but-non-damaging shaking channel rather than a pure
-spillover. The total is best read as the spatial extent of suppression, not as a
-precise displacement estimate.}
-The contrast with \citet{amarasinghe_et_al2025} is instructive rather than
-contradictory, and the difference lies in the conflict technology. They study
-organized armed conflict between mobile combatants who reallocate effort across a
-network of contests toward districts with lootable rents, so that, in their model,
-a shock that lowers the local prize pushes fighting outward. One possible
-explanation for why we detect no comparable displacement is that communal conflict
-may be more place-bound than armed rebellion: it is fought between resident groups
-over local grievances, and is plausibly less amenable to relocation toward a
-neighbouring village in search of rents. We can only say that our data show no
-detectable positive displacement, not that we have identified place-boundedness as
-the reason; the displacement channel their model highlights, which they themselves
-present as one of several possible mechanisms, may simply be weaker for the outcome
-we study. Consistent with this reading, their own estimates show
-that earthquakes, the hazard closest to ours, produce the most immediate and
-largest local decline of any disaster type.
-This also complements, rather than contradicts, the
-spatial-lag check in Section~\ref{subsec:sutva}: that exercise adds neighbours'
-treated \emph{share} to the full sample alongside direct treatment and finds it
-small and insignificant, whereas this one compares the \emph{level} of conflict
-across never-treated villages by distance to the nearest shock. The two ask
-different questions, and neither produces the positive sign displacement would
-require. We read all of this as bounding, not eliminating, the
-displacement concern, since PODES cannot track individuals who relocate across
-village boundaries.
+find that disasters \emph{raise} total conflict, we estimate the direct and ring
+effects in one system. The direct effect is $-0.0126$ and the three ring effects
+($-0.0084$, $-0.0044$, $-0.0089$) are all negative; no ring is ever significantly
+positive in any specification, so we find no evidence of positive displacement large
+enough to offset the local decline.\footnote{Aggregating to a village-weighted total
+spatial effect gives $-0.0089$ (SE $0.0014$), roughly $1{,}590$ fewer conflict
+village-waves, but we do not lean on this magnitude: the ring contributions use
+village and wave, not province$\times$wave, fixed effects, and partly reflect the
+felt-shaking channel, so the total is best read as the spatial extent of suppression,
+not a precise displacement estimate.} The contrast with
+\citet{amarasinghe_et_al2025} is instructive rather than contradictory, and lies in
+the conflict technology: they study organized armed conflict between mobile
+combatants who reallocate effort across a network toward lootable rents, so a shock
+that lowers the local prize pushes fighting outward. One possible explanation for
+the absence of comparable displacement here is that communal conflict is more
+place-bound than armed rebellion, fought between resident groups over local
+grievances and less amenable to relocation in search of rents; we can only say our
+data show no detectable displacement, not that we have identified place-boundedness
+as the reason. Consistent with this, their own estimates show earthquakes, the
+hazard closest to ours, produce the largest and most immediate local decline of any
+disaster type. This complements the spatial-lag check of
+Section~\ref{subsec:sutva}: neither produces the positive sign displacement would
+require. We read all of this as bounding, not eliminating, the displacement concern,
+since PODES cannot track individuals who relocate across village boundaries.
 
 \begin{table}[H]
   \centering
