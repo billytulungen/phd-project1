@@ -519,8 +519,9 @@ $D_{mmi6} = \mathbf{1}\{\text{MMI} \geq \text{VI}\}$, corresponding to
 masonry structures begins \citep{wald1999}. Treatment is always lagged one
 PODES wave to avoid contemporaneity. Robustness to the intensity cutoff is
 assessed with alternative MMI thresholds (V and VII) in
-Section~\ref{sec:robustness}; a data note on the PGA raster source appears
-in Appendix~\ref{app:pga_note}.
+Section~\ref{sec:robustness}; robustness to the intensity \emph{measure}, using an
+MMI derived independently from ShakeMap Peak Ground Acceleration, is reported in
+Appendix~\ref{app:pga_note}.
 
 For the staggered difference-in-differences estimators, which compare villages
 by \emph{when} they are first treated, we identify for each village the first
@@ -1717,7 +1718,12 @@ yields $-0.0067^{***}$ and narrower MMI$\geq$VII the largest effect
 ($-0.0299^{***}$), tracing the dose-response. Measurement error in the
 raster-to-village mapping is not driving it: four aggregation rules across all
 1,423 event ShakeMaps, and dropping the largest 5 percent of villages by area, leave
-the estimate stable (TWFE $-0.016$ to $-0.020$; CS $-0.008$ to $-0.012$).
+the estimate stable (TWFE $-0.016$ to $-0.020$; CS $-0.008$ to $-0.012$). Nor is it
+an artifact of ShakeMap's blended intensity construction: rebuilding exposure from
+an MMI derived independently from instrumental Peak Ground Acceleration, holding the
+window-aligned timing fixed, reproduces the effect on every specification (CS
+$-0.0123$, $p = 0.04$, against the ShakeMap-MMI $-0.0117$;
+Appendix~\ref{app:pga_note}).
 Re-clustering at the kabupaten (350 clusters) level keeps both outcomes significant
 at 5 percent, while the conservative 28-cluster province inference leaves neither
 individually significant (consistent with the wild bootstrap above), and the
@@ -3298,20 +3304,45 @@ caution against causal interpretation.
   \end{tabular}
 \end{table}
 
-\section{Data Note: PGA Raster Quality}
+\section{PGA-Derived MMI: An Independent Exposure Measure}
 \label{app:pga_note}
 
-The ShakeMap distribution also provides Peak Ground Acceleration (PGA)
-rasters, and converting PGA to MMI via \citet{wald1999} and
-\citet{worden_et_al2012} would in principle
-offer an alternative exposure measure. The current PGA raster-to-village
-aggregation, however, contains physically implausible values (village-year
-means up to 86$g$), which we trace to unit handling in the PGA spatial
-pipeline rather than to the underlying ShakeMap product. Any treatment
-derived from these values would be uninformative, so no PGA-based estimate
-is reported anywhere in this paper. Measurement robustness of the exposure
-variable is instead established through the MMI threshold gradient (V, VI,
-VII) in Section~\ref{sec:robustness}.
+ShakeMap's Modified Mercalli Intensity blends instrumental ground motion with
+macroseismic (felt-report) data, so a natural question is whether our result
+depends on that construction. As an independent check we rebuild exposure from
+ShakeMap Peak Ground Acceleration (PGA) alone, which is purely instrumental, and
+convert it to MMI through the \citet{wald1999} relationship,
+$\text{MMI} = 3.66\log_{10}(\text{PGA}) - 1.66$, cross-validated against
+\citet{worden_et_al2012}.
+
+Building this measure required correcting a unit error in the PGA
+raster-to-village pipeline. ShakeMap distributes some PGA grids in $\ln(g)$ and
+others linearly in \%$g$; the earlier pipeline exponentiated the log grids
+correctly but then treated the resulting values (in $g$) as \%$g$, understating
+PGA on those grids by a factor of one hundred, a constant $3.66\log_{10}(100)
+\approx 7.3$ MMI-point deficit that rendered the derived intensities
+uninformative. After the fix, the PGA-derived MMI agrees closely with ShakeMap
+MMI, with a median discrepancy below one-tenth of an intensity unit for shaken
+villages, and the two exposure indicators correlate $0.70$ at the village-wave
+level.
+
+Re-estimating the main design on this independent measure, holding the
+window-aligned first-exposure timing and all else fixed, reproduces the result
+across every specification (Table~\ref{tab:pga_robust_nb2005}): the primary
+CS(2021) estimate is $-0.0123$ ($p = 0.04$) against the ShakeMap-MMI $-0.0117$,
+and the definition-stable \emph{warga} outcome is likewise negative and
+significant. The communal decline is therefore not an artifact of ShakeMap's
+intensity construction.
+
+\begin{table}[H]
+  \centering
+  \caption{Measurement Robustness: PGA-Derived MMI\\
+    \textit{An intensity measure built from instrumental PGA alone reproduces the
+    result across every specification.}}
+  \label{tab:pga_robust_nb2005}
+  \footnotesize
+  \input{tables/tab_pga_robust_nb2005.tex}
+\end{table}
 
 \section{SNPK/NVMS Detail}
 \label{app:snpk}
