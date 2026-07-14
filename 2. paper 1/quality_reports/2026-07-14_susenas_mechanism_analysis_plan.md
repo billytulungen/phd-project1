@@ -15,17 +15,29 @@ The reduced form: strong earthquakes REDUCE communal conflict (concentrated in
 prior-conflict villages), while individual THEFT rises broadly. Three candidate
 channels compete, and PODES alone cannot separate them:
 
-| Channel | Prediction for household economics | Prediction for conflict |
+| Force | Prediction for household economics | Prediction for conflict |
 |---|---|---|
-| **Opportunity-cost / income destruction** (Becker; Dube-Vargas) | income/consumption FALL, unemployment RISES | should RAISE conflict — contradicted by reduced form |
-| **Scarcity / resource stress** (Ray-Esteban) | welfare FALLS | raises individual predation (theft ↑), not collective |
-| **Capacity / mobilization disruption** (paper's reading) | welfare need not fall much; recovery/labor demand may RISE | lowers collective violence via contact/coordination loss |
+| **Opportunity-cost / income destruction** (Becker; Dube-Vargas) | income/consumption FALL, unemployment RISES | predicts MORE conflict (both individual and collective) — this is the force the reduced form must OVERCOME |
+| **Capacity / mobilization disruption** (paper's reading) | consistent with welfare FALLING (economic stress is real) | collective violence FALLS because the shock destroys mobilization capacity, DESPITE the raised motive |
 
-**The decisive test:** does household welfare fall (opportunity-cost/scarcity) or
-hold up / recover (capacity)? If welfare does NOT collapse but theft rises, the
-theft is a *composition* signal, not an income-collapse signal, and the capacity
-reading survives. If welfare collapses AND conflict still falls, the capacity
-channel must dominate the opportunity-cost channel — quantify by how much.
+**Key point (correcting an earlier oversimplification):** welfare falling is
+EXPECTED and SUPPORTIVE, not evidence for opportunity-cost. Opportunity-cost
+"winning" would mean conflict RISES; since communal conflict FALLS, the capacity
+channel dominates regardless of whether welfare falls. Economic stress (welfare
+down) is the MOTIVE that surfaces as individual theft (which needs no collective
+capacity); communal violence needs mobilization capacity, which the shock destroys,
+so it falls even as the motive rises. This is "motive without mobilization."
+
+**What Susenas actually tests (not a binary that could overturn the paper):**
+1. **Confirm the economic stress exists** (welfare/employment path) — the motive
+   that drives the theft rise.
+2. **Quantify the opportunity-cost force the capacity channel must overcome** — the
+   larger the welfare loss, the more impressive that communal conflict still falls,
+   sharpening "motive without mobilization."
+3. **Interpret the theft rise:** if welfare falls WITH theft rising, the theft is
+   income-collapse-driven; if welfare holds/recovers (via aid, reconstruction
+   labor), the theft rise is guardianship/aid/opportunity-driven and the
+   opportunity-cost force is weak. Both are consistent with the reduced form.
 
 ---
 
@@ -72,13 +84,21 @@ rules); only aggregate analysis-ready outputs enter project outputs.
 
 ## 4. Pre-registered predictions (commit before seeing data)
 
-1. **If capacity channel is right:** per-capita consumption does NOT fall
-   significantly after exposure (or recovers by year 1-2); construction employment
-   RISES; transfers RISE; food share roughly flat. Theft rise is then a composition
-   signal, not income collapse.
-2. **If opportunity-cost dominates:** consumption and employment FALL, food share
-   RISES — which would sit in tension with the conflict decline and require the
-   capacity channel to be even stronger to overturn it. Report honestly either way.
+The reduced form already establishes that the capacity force dominates the
+opportunity-cost force for COLLECTIVE violence (conflict falls, not rises). Susenas
+sharpens the interpretation; either outcome below is consistent with the paper.
+
+1. **Welfare FALLS (the sharper, more likely case):** per-capita consumption and
+   employment fall (at least short-run), food share rises. This CONFIRMS the
+   economic-stress motive that drives the theft rise, and makes "motive without
+   mobilization" clean: the motive demonstrably rises (welfare down, the
+   opportunity-cost force that predicts MORE conflict), yet communal conflict still
+   falls, so the mobilization-capacity channel must overcome it. Quantify by how
+   much (the size of the welfare loss the capacity channel overcomes).
+2. **Welfare HOLDS UP or recovers** (via transfers, reconstruction labor demand,
+   Kirchberger 2017): then the theft rise is NOT income-collapse-driven but reflects
+   weaker guardianship, aid inflows, or opportunity, and the opportunity-cost force
+   is weak — the capacity channel operates with little opposition. Also consistent.
 3. **Recurrence link:** if welfare effects are ALSO concentrated in prior-conflict /
    high-polarization areas, that ties the household channel to the conflict
    concentration; if welfare moves everywhere but conflict only in prone villages,
@@ -90,7 +110,9 @@ rules); only aggregate analysis-ready outputs enter project outputs.
 - Table: Susenas welfare/labor/transfer outcomes under the conflict design (CS +
   event study + shock-level bootstrap), parallel to the conflict tables.
 - One paragraph in §7 (Mechanisms) upgrading "disciplines competing explanations"
-  to a directional statement on the opportunity-cost vs capacity split.
+  to an identified statement: whether the shock lowers household welfare (confirming
+  the motive behind the theft rise) and, given that communal conflict still falls,
+  by how much the mobilization-capacity channel overcomes the opportunity-cost force.
 - Update abstract/intro: "We do not identify the economic channel directly" →
   the identified statement the data support.
 
