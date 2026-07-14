@@ -1451,6 +1451,33 @@ designs of the rest of this section, not on the local comparison.
 
 \subsection{Identification Threats}
 
+\paragraph{Treatment-outcome timing.}
+Because PODES conflict at wave $t$ covers the twelve months before May enumeration,
+an earthquake that falls \emph{inside} that window gives a partial-exposure $t=0$
+outcome, mixing pre- and post-shock months, while a shock that predates the window
+gives a clean, fully-post outcome. We audit every earthquake by exact date
+(Table~\ref{tab:timing_clean}, Panel A): among the 26 stacked earthquakes, 90
+percent of first-treated villages are clean-post, and the partial-exposure share is
+dominated by the 2005-wave mega-events (the December 2004 Aceh tsunami and March 2005
+Nias earthquake), the early cohorts we already treat separately, while every major
+earthquake that carries the effect (Padang 2009, Pidie Jaya 2016, Lombok and Palu
+2018) is clean-post. Restricting the estimate to clean-post cohorts, which drops the
+$23{,}198$ partial-exposure village-waves, does not weaken the result: if anything it
+\emph{strengthens} the composite ($-0.0130$ versus $-0.0111$, Panel B), since the
+partial-exposure $t=0$ was diluting it, and it turns the definition-stable
+\emph{warga} outcome marginally significant ($-0.0041$, $p = 0.06$). The finding is
+therefore not an artifact of outcomes measured across, rather than after, the shock.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Treatment-Outcome Timing: Clean-Post versus Partial Exposure\\
+    \textit{Ninety percent of stacked-design villages are clean-post, and
+    restricting to clean-post cohorts strengthens the effect.}}
+  \label{tab:timing_clean}
+  \footnotesize
+  \input{tables/tab_timing_clean_nb2005.tex}
+\end{table}
+
 \paragraph{Parallel trends.}
 
 Our identifying assumption is \emph{conditional}, not unconditional, parallel
