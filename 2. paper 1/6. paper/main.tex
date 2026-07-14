@@ -1658,7 +1658,8 @@ agrees but is not design-based on its own. A conservative province-level wild
 cluster bootstrap returns $p = 0.156$ (composite) and $p = 0.152$ (\emph{warga}),
 so under this demanding 28-cluster inference neither is individually significant,
 which we disclose. A low-intensity check using felt-but-non-damaging shaking (mean
-MMI in $[3,5)$) yields a smaller but still negative effect ($-0.0115$, $p < 0.001$),
+MMI in $[3,5)$) yields a negative effect ($-0.0115$, $p < 0.001$) that, on a common
+no-controls basis, is smaller than the no-controls MMI$\geq$VI effect ($-0.019$),
 so the gradient extends downward rather than collapsing to zero; the same band is
 what \citet{bai2023} uses to identify a legitimacy-driven \emph{increase} in
 historical China, whereas here it moves conflict the opposite way, consistent with
@@ -1773,8 +1774,8 @@ anything understated (Appendix~\ref{app:robust_detail}, Table~\ref{tab:badcontro
 \subsection{Taking Stock}
 
 The negative effect of first strong exposure on reported communal conflict
-holds across the great majority of tests in this section: pre-trends, leave-one-cohort and
-leave-one-event exclusions, randomization inference,
+holds across the great majority of tests in this section: pre-trends, leave-one-cohort
+exclusions, randomization inference,
 HonestDiD sensitivity up to $\bar{M} \approx 0.5$, alternative MMI thresholds,
 village and kabupaten clustering and Conley spatial-HAC corrections, the
 definition-consistent outcome, spatial-spillover corrections, Oster stability,
@@ -2828,7 +2829,7 @@ change its sign, and dropping the positive G6 cohort strengthens it to
 $-0.014$; two of the drops (G4 and G7) fall to marginal or insignificant
 precision, which we disclose. The equal-weight cohort average ($-0.013$) shows
 the result is not an artifact of cohort-share weighting. The Padang earthquake
-sharpens precision, but no single cohort or event overturns the finding.
+sharpens precision, but no single cohort overturns the finding.
 
 \subsection{Placebo Tests and Randomization Inference}
 
@@ -3378,8 +3379,9 @@ its identified set already including zero by $\bar{M} = 0.5$, consistent with it
 weaker precision. These are honest, moderate bounds rather than the near-unbounded
 robustness a perfectly clean pre-period would deliver; we report them as the
 quantitative statement of how much residual violation the result can absorb,
-alongside the not-yet-treated-only estimate and the doubly-robust property as
-the other two legs of the identification defense.
+alongside the not-yet-treated-only estimate. The doubly-robust property of the
+estimator is a separate safeguard, against misspecification of the nuisance models
+rather than against failure of conditional parallel trends itself.
 
 \begin{table}[H]
   \centering
