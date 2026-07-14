@@ -44,3 +44,22 @@ Next options:
 LEARN tags:
 - [LEARN:writing] When robust evidence and headline diverge, align front matter to
   the conclusion's own honesty; that framing fix is the highest-leverage score move.
+
+## Addendum: Dube & Vargas (2013) integration (same day)
+Studied full RESTUD paper incl. Table 2 (coffee int x price: guerrilla -0.611**,
+paramilitary -0.160***, clashes -0.712***, casualties -1.828*; oil x price:
+paramilitary +0.726***; N=17,604; KP F=15.94). Three prose edits to main.tex
+(no numbers touched, compiles clean 118pp):
+- E1 (framework income-destruction channel): expanded D&V to its full TWO-FORCES
+  structure (opportunity-cost vs rapacity, net sign set by which dominates) + added
+  positioning hook: D&V PURGE earthquake municipalities as a nuisance (their robustness
+  drops 1999 coffee-region quake municipalities); we put that shock at the center.
+- E2 (Mechanisms, rising-theft): converted hand-wave ("weaker guardianship/abandoned
+  dwellings/aid inflows") into two NAMED, CITED motive-side forces (opportunity-cost +
+  rapacity, \citep{dube_vargas2013}); sharpened argument = motive side is over-determined
+  yet communal still fails to rise -> isolates the capacity channel.
+- E3 (framework testable-implication 2): methodological positioning = our discrimination
+  by differential OUTCOME response mirrors D&V's discrimination by differential COMMODITY
+  response. Term "rapacity" defined (E1) -> named (E3) -> applied (E2): coherent ordering.
+Caveat honored: used D&V for two-forces THEORY + discrimination STRATEGY only, framed
+theft as individual/property-scale rapacity, NOT natural-resource rapacity by armed groups.
