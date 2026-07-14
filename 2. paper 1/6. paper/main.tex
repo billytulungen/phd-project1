@@ -84,12 +84,12 @@
     that a village's first strong earthquake (MMI $\geq$ VI)
     reduces reported communal conflict by about $1.2$ percentage points against a
     $4.8$ percent pre-exposure base. The decline is concentrated in villages with a
-    prior history of conflict and is marginal under earthquake-level inference, so we
-    read it as the suppression of conflict \emph{recurrence} rather than general
-    pacification. To ask \emph{why} conflict falls, we use the same survey's record
-    of individual crime: theft rises sharply, by about seven percentage points,
-    while communal conflict and assault do not, a divergence that holds against a
-    definition-stable conflict measure and is significant at the level of the shock.
+    prior history of conflict, with no detectable effect in villages that had never
+    previously reported conflict, and is marginal under earthquake-level inference.
+    To ask \emph{why} conflict falls, we use the same survey's record
+    of individual crime: theft rises by about seven percentage points, while assault
+    does not move and a definition-stable measure of communal violence does not
+    increase, a divergence that is significant at the level of the shock.
     Earthquakes thus do not restore order; they shift disorder from collective
     violence toward individual predation, consistent with a shock that raises the
     economic motive while weakening the mobilization that collective
@@ -189,8 +189,9 @@ event fixed, at the cost of a control group that itself felt mild,
 conflict-lowering shaking; it therefore identifies the \emph{incremental} effect of
 damage-level shaking, not the total effect of exposure. On this margin the effect is
 negative and, on treated-village-weighted event-level inference, significant
-($p = 0.003$), sharper than the global inference because same-shock controls are a
-tighter counterfactual. We do not, however, lean on this design as independent
+($p = 0.003$; Table~\ref{tab:event_inference} places this alongside every other
+event-level estimand), sharper than the global inference because same-shock
+controls are a tighter counterfactual. We do not, however, lean on this design as independent
 identification: like the global one it is carried by villages with a prior history
 of conflict and is a precise near-zero among the previously peaceful, so it
 corroborates the sign and tightens the counterfactual rather than establishing the
@@ -235,8 +236,8 @@ restriction, village fixed effects, and pre-treatment trajectories.
 
 This paper contributes to the economics of conflict in two ways. First and
 foremost, it provides causal evidence on how a large physical shock affects
-communal conflict, and identifies \emph{why} by isolating which margin of disorder
-the shock moves. A
+communal conflict, and \emph{disciplines competing explanations} for the effect by
+isolating which margin of disorder the shock moves. A
 shock can raise the economic
 motive for disorder while destroying the mobilization capacity that converts
 motive into organized group violence, and which of these forces dominates sets
@@ -1394,6 +1395,25 @@ alongside the province-level wild bootstrap. Figure~\ref{fig:event_forest} shows
 the full distribution of the 26 event-specific estimates rather than the
 large-versus-small summary alone.
 
+Table~\ref{tab:event_inference} collects every event-level estimand in one place so
+that no single p-value is read in isolation. It reports, for both the global design
+and the same-earthquake local design, the pooled, treated-village-weighted, and
+equal-event aggregations with their inference at the village and earthquake level,
+the event bootstrap, and the disjoint-control variant. The estimates agree in sign
+and lie in a narrow band; where they differ is in weighting and in what
+counterfactual they use, and the table makes the trade-off between the two
+transparent rather than letting the reader compare a single number across designs.
+
+\begin{table}[H]
+  \centering
+  \caption{Event-Level Inference: All Estimands Side by Side\\
+    \textit{The same negative effect under every weighting, inference level, and
+    control group; the introduction's $p = 0.003$ is the last row.}}
+  \label{tab:event_inference}
+  \footnotesize
+  \input{tables/tab_event_inference_nb2005.tex}
+\end{table}
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\textwidth]{fig_event_forest_nb2005.pdf}
@@ -1526,12 +1546,15 @@ is no pre-treatment spike or dip, and the ATT remains negative and larger
 and cancels in the aggregate (Tm2 $+0.022$ against Tm1 $-0.020$), so it is a
 wiggle rather than a trend building toward the post-treatment decline, and it
 does not reproduce as a coherent pre-trend in the aggregate pre-test of any
-estimator. Fourth, the effect is robust to controlling for reversion directly:
-adding the lagged conflict indicator to the absorbing specification, which nets
-out any tendency of conflict-prone villages to revert, leaves the estimate at
-$-0.019$, and letting villages with different 2005 baseline conflict follow their
-own wave trends leaves it at $-0.010$, both significant at the 1 percent level.
-These controls address the transitory-dip version of the concern, and the
+estimator. Fourth, the effect is robust to two partial controls for reversion:
+adding the lagged conflict indicator to the absorbing specification leaves the
+estimate at $-0.019$, and letting villages with different \emph{2005 baseline}
+conflict, measured before any exposure, follow their own wave trends leaves it at
+$-0.010$, both significant at the 1 percent level. We read the second as the more
+credible of the two, since a village's realized lagged outcome can itself be
+affected by the earthquake in post-treatment waves, whereas the 2005 baseline is
+fixed before treatment. These controls address the transitory-dip version of the
+concern, and the
 HonestDiD bounds quantify how much of the opposite-signed lead pair the estimate
 could absorb in any case.
 
@@ -1548,8 +1571,10 @@ conditioning on the realized pre-period outcome mechanically induces reversion i
 the prior-conflict arm, a same-window comparison cannot cleanly separate a
 treatment effect from reversion there; the reversion-robust controls above, which
 do not condition on the realized outcome, indicate that the decline is not purely
-mechanical, but they cannot rule out a reversion component. A one-period hazard decomposition makes the two margins explicit and tells the
-same story. The shock reduces the one-period onset hazard, the probability that a
+mechanical, but they cannot rule out a reversion component. A one-period hazard
+decomposition makes the two margins explicit and tells the
+same story (Table~\ref{tab:hazard_decomp}). The shock reduces the one-period onset
+hazard, the probability that a
 village peaceful in the previous wave reports new conflict, by $1.6$ percentage
 points from a $2.4$ percent base (significant at 5 percent under kabupaten
 clustering), and it reduces the recurrence hazard among villages that reported
@@ -1558,7 +1583,8 @@ linear model pushes against its boundary (this recurrence arm is identified off 
 about $2{,}300$ chronic repeat-conflict village-waves after singleton dropping, so
 we do not lean on its magnitude). Crucially, the one-period onset reduction is
 itself carried by villages with an \emph{older} conflict history. Splitting the same
-onset sample by whether the village ever reported conflict in an earlier wave, the
+onset sample by whether the village ever reported conflict in an earlier wave, a
+history frozen before the current wave, the
 reduction is a strong $-0.071$ ($p = 0.004$ village, $p = 0.09$ kabupaten) among the
 villages that did, and a precise $-0.0005$ ($p = 0.82$) among the great majority
 that did not. On
@@ -1573,6 +1599,16 @@ non-conditional rise in theft (Section~\ref{sec:mechanism}) complements it: what
 strong earthquake changes for a previously peaceful village is the \emph{form} of
 disorder, individual predation rather than collective violence, not the presence
 of disorder as such.
+
+\begin{table}[H]
+  \centering
+  \caption{Onset versus Recurrence: Hazard Decomposition\\
+    \textit{The communal effect requires prior conflict capacity: a precise zero
+    where a village was never prone to conflict, negative where it was.}}
+  \label{tab:hazard_decomp}
+  \footnotesize
+  \input{tables/tab_hazard_decomp_nb2005.tex}
+\end{table}
 
 \paragraph{Population displacement.}
 A mechanical alternative to the capacity account is depopulation: if strong
@@ -1942,7 +1978,8 @@ shock level, the honest unit given the concentration of the communal effect in a
 minority of earthquakes documented in Section~\ref{subsec:stacked}. For each of the
 26 earthquakes we estimate the treated-cohort effect on theft and on \emph{warga}
 and form the per-event divergence $D_e$, the difference between the two treatment
-effects for earthquake $e$. The treated-village-weighted mean divergence is
+effects for earthquake $e$ (Table~\ref{tab:composition_shocklevel}). The
+treated-village-weighted mean divergence is
 $+0.060$, and unlike the communal decline it is significant under earthquake-level
 inference: an earthquake bootstrap that resamples whole shocks returns a 95 percent
 interval of $[+0.006,\ +0.112]$ ($p = 0.031$), and no single earthquake drives it
@@ -1952,6 +1989,16 @@ interval of $[+0.006,\ +0.112]$ ($p = 0.031$), and no single earthquake drives i
 which are the more sharply identified. The compositional shift, in other words, is
 the part of the result that holds up at the level of the shock itself, even where
 the communal decline alone is only marginal.
+
+\begin{table}[H]
+  \centering
+  \caption{Composition at the Shock Level: Theft versus \emph{Warga} per Earthquake\\
+    \textit{The theft-versus-communal divergence, aggregated to the earthquake,
+    clears earthquake-level inference where the communal decline alone does not.}}
+  \label{tab:composition_shocklevel}
+  \footnotesize
+  \input{tables/tab_composition_shocklevel_nb2005.tex}
+\end{table}
 
 \begin{table}[H]
   \centering
