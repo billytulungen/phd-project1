@@ -1620,161 +1620,90 @@ than as a stand-alone guarantee. The full identified sets appear in
 Appendix~\ref{app:honestdid}, Table~\ref{tab:honestdid_nb2005}.
 
 \subsection{Robustness to Design and Spatial Structure}
-
-\paragraph{Exposure and outcome specification.}
 \label{subsec:altmmi}
 
-Three further checks confirm the estimate is not an artifact of the exposure
-cutoff, the raster-to-village mapping, or the clustering and outcome
-definitions; all are detailed in the appendix. First, the MMI~VI cutoff is not
-special: a broader MMI$\geq$V threshold yields $-0.0067^{***}$ and a narrower,
-more destructive MMI$\geq$VII threshold yields the largest effect
-($-0.0299^{***}$), negative and significant at all three thresholds and tracing
-the dose-response prediction. Second, measurement error in the raster-to-village
-mapping is not driving the result: re-running the zonal statistics for all 1,423
-event ShakeMaps under four aggregation rules (pixel mean, max, median, and the
-representative-point value), and separately dropping the largest 5 percent of
-villages by polygon area, leaves the estimate stable (TWFE $-0.016$ to $-0.020$,
-all significant at 1 percent; CS(2021) $-0.008$ to $-0.012$). Third, the result
-survives alternative clustering and the definition-consistent outcome:
-re-clustering at the kabupaten (350 clusters) and province (28 clusters) levels
-keeps both outcomes significant at the 5 percent level under kabupaten
-clustering, while under the far more conservative 28-cluster province inference
-neither outcome is individually significant, consistent with the wild-cluster
-bootstrap above, and replacing the composite with the single-item
-\emph{warga} indicator gives $-0.0086^{***}$
-(Appendices~\ref{app:robust_detail} and~\ref{app:cluster_comparability},
-Tables~\ref{tab:robust_cluster_nb2005} and~\ref{tab:robust_alt_outcome_nb2005}).
+The estimate survives the exposure, measurement, clustering, and spatial choices,
+all detailed in the appendix. The MMI~VI cutoff is not special: broader MMI$\geq$V
+yields $-0.0067^{***}$ and narrower MMI$\geq$VII the largest effect
+($-0.0299^{***}$), tracing the dose-response. Measurement error in the
+raster-to-village mapping is not driving it: four aggregation rules across all
+1,423 event ShakeMaps, and dropping the largest 5 percent of villages by area, leave
+the estimate stable (TWFE $-0.016$ to $-0.020$; CS $-0.008$ to $-0.012$).
+Re-clustering at the kabupaten (350 clusters) level keeps both outcomes significant
+at 5 percent, while the conservative 28-cluster province inference leaves neither
+individually significant (consistent with the wild bootstrap above), and the
+single-item \emph{warga} outcome gives $-0.0086^{***}$
+(Appendices~\ref{app:robust_detail} and~\ref{app:cluster_comparability}).
 
-\paragraph{Spatial spillovers.}
 \label{subsec:sutva}
+On spatial spillovers, which could bias the never-treated counterfactual that
+carries most of the identification weight: adding neighbours' treated share within
+10--50~km as a spatial lag leaves the direct effect stable with small, insignificant
+spillover coefficients; a 25~km ``donut'' dropping never-treated villages with
+treated neighbours keeps the sign negative but loses precision ($-0.0123$,
+$p = 0.17$, marginal pre-trend Pre\_avg $-0.014$, $p = 0.06$); province$\times$wave
+fixed effects shrink the coefficient from $-0.0194^{***}$ to $-0.0153^{***}$ but
+leave it significant; and a forward-lag placebo is only marginally negative
+($t = -1.87$) rather than a clean null, which we disclose
+(Appendix~\ref{app:robust_detail}).
 
-Earthquakes do not stop at village boundaries, so spillovers onto
-never-treated controls could bias the counterfactual that carries most of
-the identification weight (Section~\ref{sec:results}). We test this two
-ways. Adding each village's neighbors' treated share within 10 to 50~km as
-a spatial lag leaves the direct effect stable, and the spillover
-coefficients are themselves small, positive, and individually insignificant,
-so there is no evidence of contamination large enough to drive the direct
-effect. Dropping never-treated villages with any treated neighbor within 25 or
-50~km (a ``donut'') keeps the sign negative, though thinning the control pool
-this way costs precision: CS(2021) on the 25~km donut sample gives $-0.0123$
-($p = 0.17$) with a marginal pre-trend (Pre\_avg $-0.014$, $p = 0.06$). Three
-further checks tell the same story: province $\times$ wave fixed effects
-shrink the coefficient from $-0.0194^{***}$ to $-0.0153^{***}$ but leave
-it significant, a balanced-panel restriction changes nothing, and a
-forward-lag placebo is only marginally negative ($t = -1.87$) rather than
-a clean null, a caveat we report rather than bury
-(Appendix~\ref{app:robust_detail} reports the full results).
-
-\paragraph{Coefficient stability and spatial inference.}
-
-Two further checks confirm that the estimate is stable to unobservables
-and to spatial correlation in the errors. Under \citet{oster2019},
-computed at the recommended bound $R^2_{\max} = 1.3 \times R^2$, adding the
-full control set moves the coefficient \emph{away} from zero (from $-0.010$
-to $-0.019$ for the composite absorbing estimate) rather than toward it. The
-implied $\delta$ is therefore negative ($\delta = -3.6$): proportional
-selection on unobservables would have to operate opposite in sign to the
-observed selection on covariates in order to explain the effect away. Like a
-large positive $\delta$, this sign pattern indicates that the estimate is not
-an artifact of the kind of selection the observables reveal, since the
-observables, if anything, work against finding an effect. Conley \citep{conley1999} spatial-HAC standard
-errors keep the effect significant at 1 percent across distance cutoffs of
-50 to 150~km, and the ordering of standard errors across clustering
-levels is exactly as spatial correlation predicts
-(Appendix~\ref{app:robust_detail} reports the full results).
+On coefficient stability, under \citet{oster2019} at $R^2_{\max} = 1.3 \times R^2$
+the full control set moves the coefficient \emph{away} from zero ($-0.010$ to
+$-0.019$), so the implied $\delta = -3.6$ is negative: selection on unobservables
+would have to run opposite to the observed selection on covariates to explain the
+effect away. Conley \citep{conley1999} spatial-HAC errors keep it significant at 1
+percent across 50--150~km cutoffs (Appendix~\ref{app:robust_detail}).
 
 \subsection{Conditional Trends and Functional Form}
 
 \paragraph{Rare-outcome functional form.}
 \label{subsec:clogit}
-
-Communal conflict is a rare binary outcome (2.5 percent pooled), so the
-linear probability estimates could in principle misbehave near the boundary,
-and parallel trends need not survive the change of functional form
-\citep{roth_sant_anna2023}. A conditional (fixed-effects) logit finds the
-effect if anything stronger in the odds metric: first exposure lowers the odds
-of reported communal conflict by roughly a third to 40 percent (odds ratio
-$0.75$ without controls and $0.62$ with the standard lagged controls,
-cluster-robust $z = -4.5$). The linear point estimates are therefore not an
-artifact of the functional form (Appendix~\ref{app:robust_detail} reports the
-full results).
+Communal conflict is rare (2.5 percent pooled), so the linear estimates could
+misbehave near the boundary \citep{roth_sant_anna2023}. A conditional logit finds
+the effect if anything stronger: first exposure lowers the odds by a third to 40
+percent (odds ratio $0.75$ without controls, $0.62$ with, $z = -4.5$), so the linear
+estimates are not a functional-form artifact (Appendix~\ref{app:robust_detail}).
 
 \paragraph{Covariate trajectories.}
 \label{subsec:covtrends}
-
-Parallel trends in the outcome can hold while treated villages drift on
-observables, so we run the same CS(2021) event-study machinery with each
-main covariate as the outcome (Appendix~\ref{app:covtrends} reports all
-eight). The results are mixed, and we report them rather than average over
-them: population and household counts show positive pre-trends (Pre\_avg
-$\approx +5$ percent, $p < 0.001$), consistent with earthquakes striking
-the growing parts of the hazard zone, while police posts and primary
-schools show no pre-trend and internet access shows only a small negative
-one ($p = 0.03$). This drift has an outcome-side counterpart we
-disclose rather than bury: without the lagged covariates the aggregate
-outcome pre-trend is positive ($\approx +0.011$, $p \approx 0.001$),
-whereas conditioning on them through doubly-robust weighting removes it
-(Pre\_avg $= -0.002$, $p = 0.71$), so the parallel-trends assumption this
-paper relies on is the \emph{conditional} version that CS(2021) with
-covariates estimates \citep{sant_anna_zhao2020}. The growth imbalance biases against the negative
-effect we find, and conditioning on the pre-treatment growth slopes directly,
-rather than on covariate levels alone, leaves the estimate essentially unchanged
-($-0.0120$ versus $-0.0117$; Appendix~\ref{app:robust_detail},
-Table~\ref{tab:slopebalance}). Two post-treatment movements are also informative
-in their own right. Physical road passability is essentially unchanged after
-first exposure (an insignificant $+0.3$ percentage points), but the paved-road
-\emph{share} falls ($-4.7$ percentage points, $p < 0.001$): basic access
-persists while road-surface quality degrades, so the contact-disruption input
-the conceptual framework invokes operates through connection quality rather than
-a wholesale loss of physical access. Police-post presence likewise
-declines
-($-1.2$ percentage points, $p = 0.03$), so the durable, village-level component
-of state presence does not rise after the shock; the post-disaster monitoring
-the framework invokes must therefore work through pre-existing state capacity
-and through the temporary external actors (military, emergency teams, NGOs) that
-PODES does not record, and we treat monitoring as the least directly measured of
-the three inputs.
+Parallel trends in the outcome can hold while treated villages drift on observables,
+so we run the CS event-study with each covariate as the outcome
+(Appendix~\ref{app:covtrends}). The results are mixed: population and households show
+positive pre-trends (Pre\_avg $\approx +5$ percent, $p < 0.001$), consistent with
+earthquakes striking growing areas, while police and schools show none and internet
+a small negative one ($p = 0.03$). This has an outcome-side counterpart we disclose:
+the unconditional outcome pre-trend is positive ($+0.011$, $p \approx 0.001$) but
+doubly-robust conditioning removes it (Pre\_avg $-0.002$, $p = 0.71$), so the
+assumption we rely on is \emph{conditional} parallel trends
+\citep{sant_anna_zhao2020}; the imbalance biases against our negative effect, and
+conditioning on pre-treatment growth slopes directly leaves the estimate unchanged
+($-0.0120$ vs $-0.0117$; Table~\ref{tab:slopebalance}). Two post-treatment movements
+are informative: road \emph{passability} is unchanged ($+0.3$ pp, insignificant) but
+the paved-road \emph{share} falls ($-4.7$ pp, $p < 0.001$), so contact disruption
+operates through connection quality not basic access; and police-post presence
+declines ($-1.2$ pp, $p = 0.03$), so monitoring works through temporary external
+actors and pre-existing capacity, not lasting village policing.
 
 \paragraph{Bad controls.}
 \label{subsec:badcontrol}
-
-The lagged controls are time-varying, and paved-road access in particular is
-itself moved by the shock (Section~\ref{subsec:covtrends}), so conditioning on
-them could in principle introduce bad-control bias in the sense of
-\citet{angrist_pischke2009}. Two features of the design address this. First,
-the covariates do not enter a post-treatment structural regression: the
-CS(2021) doubly-robust estimator uses them as base-period balancing variables
-\citep{sant_anna_zhao2020}, so they adjust for pre-treatment composition rather
-than sit on a causal path between the shock and later conflict. Second, the
-result does not depend on the potentially endogenous controls. Dropping
-paved-road access, the one control that is also a mechanism outcome, leaves the
-composite ATT essentially unchanged ($-0.0118$ versus $-0.0117$), and a
-parsimonious demographic-geographic set gives a larger estimate ($-0.0232$);
-the demographic and growth controls, not the infrastructure ones, do the work
-of cleaning the trend.
-
-We probe the conditional-trends assumption itself by fixing every covariate at
-its strictly pre-treatment 2005 level and letting each trace its own flexible,
-wave-specific path, interacting the pre-determined baseline levels with wave
-indicators and using no post-baseline time-varying control. This most demanding
-specification still recovers a negative and significant composite ATT ($-0.0114^{***}$,
-$t = -4.2$; the definition-consistent \emph{warga} estimate is a smaller and
-insignificant $-0.0031$), but its joint pre-trend lead test marginally rejects
-for the composite ($p = 0.04$; the \emph{warga} joint test does not, $p = 0.22$), in
-contrast to the aggregate CS(2021) diagnostic ($p = 0.71$). We disclose this
-tension rather than resolve it by choice of test: because the imbalance being
-conditioned away is a growth \emph{slope} rather than a level, the more flexible
-the pre-trend specification, the more of that residual slope it can detect. Our
-response to the residual concern is not a single cleaner test but the
-combination of the doubly-robust estimator, consistent if either the outcome or
-the propensity nuisance model is correct \citep{sant_anna_zhao2020}, and the
-HonestDiD sensitivity analysis \citep{rambachan_roth2023}, under which the
-composite negative sign survives relative-magnitude violations of parallel trends up to $\bar{M} \approx 0.5$;
-the direction of the growth imbalance, moreover, biases the estimate toward
-zero, so the effect is if anything understated
-(Appendix~\ref{app:robust_detail}, Table~\ref{tab:badcontrol}).
+The lagged controls are time-varying, and paved-road access is itself moved by the
+shock, so conditioning could introduce bad-control bias \citep{angrist_pischke2009}.
+Two features address this. The CS doubly-robust estimator uses covariates as
+base-period balancing variables \citep{sant_anna_zhao2020}, not on a causal path;
+and the result does not depend on the endogenous controls: dropping paved-road
+access leaves the ATT unchanged ($-0.0118$ vs $-0.0117$) and a parsimonious
+demographic-geographic set gives a larger $-0.0232$. Fixing every covariate at its
+strictly pre-treatment 2005 level and letting each trace a wave-specific path still
+recovers a negative significant composite ($-0.0114^{***}$, $t = -4.2$; \emph{warga}
+a smaller insignificant $-0.0031$), but its joint pre-trend test marginally rejects
+for the composite ($p = 0.04$; \emph{warga} does not, $p = 0.22$), unlike the
+aggregate CS diagnostic ($p = 0.71$). We disclose this rather than resolve it by
+choice of test: the imbalance is a growth \emph{slope}, so more flexible pre-trend
+specifications detect more residual slope. Our response is the combination of the
+doubly-robust estimator and the HonestDiD analysis \citep{rambachan_roth2023}, under
+which the composite sign survives relative-magnitude violations up to
+$\bar{M} \approx 0.5$; the growth imbalance biases toward zero, so the effect is if
+anything understated (Appendix~\ref{app:robust_detail}, Table~\ref{tab:badcontrol}).
 
 \subsection{Taking Stock}
 
@@ -2100,27 +2029,20 @@ microdata are left for future work (data request pending with BPS).
 \subsection{Communication Infrastructure and Physical Access}
 \label{subsec:mech_mobilization}
 
-PODES measures two of the capacity inputs of Equation~\ref{eq:production}
-directly. Strong mobile-phone signal, a proxy for the contact and mobilization
-capacity ($C$ and $M$) on which collective violence depends
-\citep{yudhistira_et_al2021}, falls by 2.2 percentage points after first
-exposure (CS(2021) $-0.0218$, $p<0.01$), against a treated pre-exposure mean of
-69 percent and with a clean pre-trend, and despite a secular nationwide
-expansion in coverage. Physical road \emph{passability}, the margin on which both
-inter-group contact and external monitoring ($S$) depend, does not move:
-passability by four-wheel vehicle ($+0.3$ points, $p=0.42$) and year-round
-($-0.6$ points, $p=0.30$) are precisely estimated and close to zero, even as the
-paved-road \emph{share} falls ($-4.7$ points; Section~\ref{subsec:covtrends}). What
-deteriorates, then, is coordination capacity and surface quality rather than
-basic reachability:
-villages remain reachable, but the quality of the communication infrastructure
-that supports assembly degrades. Because PODES is observed at multi-year
-intervals, this is a medium-run deterioration rather than a short-run outage.
-A naive TWFE estimate for strong signal has the opposite sign, a reversal
-driven by the secular build-out of coverage that illustrates how trending
-infrastructure outcomes are vulnerable to staggered-treatment weighting; two
-further outcomes from the same battery fail the pre-trend test and are reported
-in Appendix~\ref{app:mech_mobilization} rather than read causally.
+PODES measures two capacity inputs of Equation~\ref{eq:production} directly. Strong
+mobile-phone signal, a proxy for the contact and mobilization capacity on which
+collective violence depends \citep{yudhistira_et_al2021}, falls by 2.2 percentage
+points after first exposure (CS $-0.0218$, $p<0.01$, against a 69 percent
+pre-exposure mean, with a clean pre-trend and despite secular coverage expansion).
+Physical road \emph{passability} does not move (four-wheel $+0.3$, $p=0.42$;
+year-round $-0.6$, $p=0.30$), even as the paved-road \emph{share} falls ($-4.7$;
+Section~\ref{subsec:covtrends}). What deteriorates is coordination capacity and
+surface quality, not basic reachability: villages remain reachable but the
+communication infrastructure that supports assembly degrades. A naive TWFE estimate
+for signal has the opposite sign, driven by the secular build-out, illustrating how
+trending infrastructure outcomes are vulnerable to staggered-treatment weighting;
+two further outcomes fail the pre-trend test and are in
+Appendix~\ref{app:mech_mobilization} rather than read causally.
 
 %-------------------------------------------------------------------------------
 \subsection{Social Capital and Post-Disaster Solidarity}
