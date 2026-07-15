@@ -174,3 +174,17 @@ clean, no "too many unprocessed floats", floats now pack at page top (visually v
 #7 STATE: ~65pp main, top-journal float formatting, substance fully preserved. Pushing below ~60pp needs
 author-guided CONTENT compression of robustness/mechanism (reviewer values that robustness) = author call.
 SESSION TOTAL: reviewer #1,2,3,4,5 DONE + reproducibility + #7 to ~65pp; only #6 Susenas (data-blocked) open.
+
+## Addendum 9: reviewer main74 #1 EXPLORED — 2005 wave already excluded (2026-07-15, Stata MCP verified, NOT in paper)
+Tested reviewer #1 (restrict to 2008-2024 for consistent composite definition). Do-files 29/30 (exploratory).
+FINDING (airtight): 2005 wave = 42,299 obs but 0 have non-missing lagged controls (L_pop etc.) because 2005 is
+the FIRST wave of the nb2005 panel -> no prior wave to lag. So the estimation sample (needs controls) ALREADY
+EXCLUDES 2005 entirely (est N=247,030 = waves 2008-2024). Restricting to >=2008 is a byte-identical NO-OP for
+BOTH csdid AND TWFE (reghdfe N=246,899 both; CS ATT -0.0117 both; joint pretrend chi2(10)=21.6 p=0.017 both;
+Tm2 +0.022 both; TWFE e_m2 +0.0179 p=0.008 both). IMPLICATION: (1) reviewer #1 already satisfied de facto --
+composite in estimation is entirely the consistent 2008-2024 broad definition; (2) the composite pre-trend
+rejection is NOT a definition-change artifact (arises from 2008+ group-time cells; even Tm2 comes from g5-g8,
+not the 2005 g4/Padang cell which is unavailable). Reviewer's premise (2005 contaminates composite) is wrong.
+RECOMMENDATION: don't build a new design; add ONE clarifying sentence to §3/§4 that estimation excludes the
+2005 wave -> composite definition-consistent -> pre-trend not a definition artifact. Pending user OK (they said
+don't put in paper yet). Pre-trend still defended on merits (HonestDiD + warga + disclosure), unchanged.
