@@ -207,3 +207,16 @@ STILL OPEN: #4 warga->Panel C (numbers ready from do-file 31: -0.0080 SE0.0051 p
 needs reproducible integration into 11_export OR soften "co-primary"); length ~65pp; Susenas (blocked).
 Kirchberger(2017) PDF read: uses MMI ShakeMap NOT magnitude ("earthquake has only one magnitude and one
 epicenter but produces a range of intensities"); MMI as IV for destruction. Validates Paper 1's MMI + footprint.
+
+## Addendum 11: #4 warga -> Panel C, reproducible (2026-07-15)
+Extended 11_export_staggered_windowed to read warga_event_specific.dta (from 31_warga_shocklevel) and fill
+the warga column of Panel C (was "---"). Regenerated table: Panel C now both outcomes -- treated-weighted
+warga -0.0080 (SE 0.0051)[p=0.107] vs composite -0.0179 (0.0094)[0.054]; equal-event warga -0.0015[0.88] vs
+composite -0.0063[0.60]; 26/26 events. Panel label "(composite;...)" -> "(stacked-event design, 26 events)".
+Graceful fallback if warga file absent (-> ---). Copied to paper, compiles 118pp clean. "co-primary" now honest
++ reproducible. DEPENDENCY: 31_warga_shocklevel must run before 11_export (documented in header comment).
+NOW IN PAPER (this session, all verified): divergence->conflict-first revert, D&V integration, overclaim fixes,
+joint-Wald (label-corrected) + Table3 reproducible, warga co-primary + Panel C, repeated-shocks (softened),
+#10 KRB full-national robustness, #3 footprint reframe (qualitative), #1 pre-trend-not-definition-artifact,
+Fig4 caption joint-test, Data Availability/Ack/Declarations, [H]->[htbp] + 6 appendix moves (~65pp main).
+STILL OPEN: precise footprint corr numbers (need do-file), length ~65pp->~50, Susenas (blocked), fill Ack placeholder.
