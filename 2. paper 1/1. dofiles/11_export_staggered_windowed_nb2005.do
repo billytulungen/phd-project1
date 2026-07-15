@@ -101,21 +101,22 @@ quietly count
 local ev_N = r(N)
 quietly summarize b_event [aw=n_treat_event]
 local ev_tw = r(mean)
-quietly summarize b_event
-local ev_eq = r(mean)
 quietly count if b_event < 0
 local ev_neg = r(N)
+* equal-event mean: simple t-test across the 26 earthquakes (each weighted equally)
+quietly ttest b_event == 0
+local ev_eq   = r(mu_1)
+local ev_eq_p = r(p)
+* treated-village-weighted: event-level block bootstrap (resample whole earthquakes)
 set seed 42
 tempname bpf
 tempfile draws
-postfile `bpf' double tw eq using `draws', replace
+postfile `bpf' double tw using `draws', replace
 forvalues r = 1/9999 {
     preserve
         bsample
         quietly summarize b_event [aw=n_treat_event]
-        local _m1 = r(mean)
-        quietly summarize b_event
-        post `bpf' (`_m1') (r(mean))
+        post `bpf' (r(mean))
     restore
 }
 postclose `bpf'
@@ -130,11 +131,6 @@ local _pg = r(N)/9999
 quietly count if tw <= 0
 local ev_tw_p = 2*min(`_pg', r(N)/9999)
 if `ev_tw_p' > 1 local ev_tw_p = 1
-quietly count if eq >= 0
-local _pg = r(N)/9999
-quietly count if eq <= 0
-local ev_eq_p = 2*min(`_pg', r(N)/9999)
-if `ev_eq_p' > 1 local ev_eq_p = 1
 
 * ── stars helper (via p) done inline ─────────────────────────────────────────
 * ── Write LaTeX table ────────────────────────────────────────────────────────
