@@ -804,17 +804,25 @@ necessarily both, so the estimate is robust to misspecification of one of the
 two nuisance models. Second, the linear two-way fixed-effects estimator, by
 contrast, implicitly rules out covariate-specific trends and imposes
 treatment-effect homogeneity \citep[Remark~1]{sant_anna_zhao2020}, which is one
-reason we take CS(2021) rather than TWFE as the primary estimate. The aggregate
-pre-trend Wald test does not reject: for the primary
-baseline the average pre-trend coefficient is $-0.002$ ($p = 0.71$)
-for the composite outcome and $-0.002$ ($p = 0.62$) for the
-definition-consistent \emph{warga} outcome. We nonetheless treat conditional
-parallel trends as an assumption to probe rather than assert:
+reason we take CS(2021) rather than TWFE as the primary estimate. We assess
+pre-trends in two ways, and report both because they disagree. The average
+pre-treatment coefficient does not reject for either outcome ($-0.002$, $p = 0.71$
+composite; $-0.002$, $p = 0.62$ \emph{warga}). A joint Wald test of all
+pre-treatment leads, which does not net offsetting signs against each other,
+tells a less reassuring story for the composite outcome: it rejects
+($\chi^2(10) = 21.6$, $p = 0.017$), driven by two adjacent, opposite-signed leads
+($t_{-2} = +0.022$, $p<0.01$; $t_{-1} = -0.020$, $p<0.05$) rather than a monotone
+differential trend of the kind that would systematically bias the estimate. The
+definition-stable \emph{warga} outcome, by contrast, passes the same joint test
+cleanly ($\chi^2(10) = 9.4$, $p = 0.49$). We therefore do not rest identification
+on an unconditional parallel-trends claim. We treat conditional parallel trends as
+an assumption to probe rather than assert:
 Section~\ref{subsec:covtrends} documents the covariate trajectories being
 conditioned on and shows that the direction of the residual growth imbalance is
-conservative for our finding, and we report HonestDiD sensitivity bounds
+conservative for our finding; we report HonestDiD sensitivity bounds
 \citep{rambachan_roth2023} showing the composite sign is robust to violations of the
-assumption up to $\bar{M} \approx 0.5$.
+assumption up to $\bar{M} \approx 0.5$; and we carry the pre-trend-clean
+\emph{warga} series as a co-primary outcome rather than a mere robustness check.
 
 \paragraph{No anticipation.}
 Seismic events at the frequency of PODES surveys (every 3 years) are
@@ -846,9 +854,13 @@ in, say, October 2010 was mechanically coded to treatment wave 2011 even though
 the event postdated the wave-2011 conflict reference window, misplacing onset by
 one wave for about 21 percent of ever-treated villages. Re-timing first exposure
 to the first survey wave enumerated \emph{after} the initial MMI$\geq$VI event
-removes the signal: the aggregate pre-trend does not reject for the composite
-outcome ($p = 0.71$) or the definition-consistent \emph{warga} outcome
-($p = 0.71$). Section~\ref{sec:robustness} discloses the residual individual
+removes that calendar artifact and returns the average pre-trend to insignificance
+(composite $p = 0.71$; \emph{warga} $p = 0.62$). A residual signal remains in the
+composite leads, however: the joint Wald test of all pre-treatment leads rejects
+($\chi^2(10) = 21.6$, $p = 0.017$), concentrated in two adjacent opposite-signed
+leads rather than a monotone trend, while the definition-stable \emph{warga} leads
+pass the joint test cleanly ($\chi^2(10) = 9.4$, $p = 0.49$).
+Section~\ref{sec:robustness} discloses the residual individual
 leads in full, shows that the Sun--Abraham leads are
 individually cleaner and that part of the residual reflects the 2008 conflict-definition
 change, and reports HonestDiD sensitivity bounds \citep{rambachan_roth2023}
