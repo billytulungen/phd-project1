@@ -151,7 +151,9 @@ file write fh "\midrule" _n
 file write fh "\multicolumn{3}{l}{\emph{Panel A: Callaway--Sant'Anna (2021), not-yet-treated control}} \\" _n
 local star_w = cond(`cs_p_conflict_warga'<0.01,"***",cond(`cs_p_conflict_warga'<0.05,"**",cond(`cs_p_conflict_warga'<0.1,"*","")))
 local star_a = cond(`cs_p_conflict_any'<0.01,"***",cond(`cs_p_conflict_any'<0.05,"**",cond(`cs_p_conflict_any'<0.1,"*","")))
-file write fh "Overall ATT (simple) & \(" %6.4f (`cs_att_conflict_warga') "^{`star_w'}\) & \(" %6.4f (`cs_att_conflict_any') "^{`star_a'}\) \\" _n
+local sup_w = cond("`star_w'"=="","","^{`star_w'}")
+local sup_a = cond("`star_a'"=="","","^{`star_a'}")
+file write fh "Overall ATT (simple) & \(" %6.4f (`cs_att_conflict_warga') "`sup_w'\) & \(" %6.4f (`cs_att_conflict_any') "`sup_a'\) \\" _n
 file write fh " & (" %6.4f (`cs_se_conflict_warga') ") & (" %6.4f (`cs_se_conflict_any') ") \\" _n
 file write fh "Pre-trend, average lead (\(p\)) & \(" %6.4f (`cs_preb_conflict_warga') "\) (" %4.2f (`cs_prep_conflict_warga') ") & \(" %6.4f (`cs_preb_conflict_any') "\) (" %4.2f (`cs_prep_conflict_any') ") \\" _n
 file write fh "Pre-trend, joint Wald \(\chi^2(10)\) (\(p\)) & \(" %4.1f (`cs_prechi_conflict_warga') "\) (`jwp_w') & \(" %4.1f (`cs_prechi_conflict_any') "\) (`jwp_a') \\" _n
@@ -161,15 +163,29 @@ local z=`sa_tp0_conflict_warga'/`sa_tp0se_conflict_warga'
 local sw=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
 local z=`sa_tp0_conflict_any'/`sa_tp0se_conflict_any'
 local sa=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
-file write fh "Effect at \(t_{0}\) & \(" %6.4f (`sa_tp0_conflict_warga') "^{`sw'}\) & \(" %6.4f (`sa_tp0_conflict_any') "^{`sa'}\) \\" _n
+local supw = cond("`sw'"=="","","^{`sw'}")
+local supa = cond("`sa'"=="","","^{`sa'}")
+file write fh "Effect at \(t_{0}\) & \(" %6.4f (`sa_tp0_conflict_warga') "`supw'\) & \(" %6.4f (`sa_tp0_conflict_any') "`supa'\) \\" _n
 file write fh " & (" %6.4f (`sa_tp0se_conflict_warga') ") & (" %6.4f (`sa_tp0se_conflict_any') ") \\" _n
 local z=`sa_tp1_conflict_warga'/`sa_tp1se_conflict_warga'
 local sw=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
 local z=`sa_tp1_conflict_any'/`sa_tp1se_conflict_any'
 local sa=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
-file write fh "Effect at \(t_{+1}\) & \(" %6.4f (`sa_tp1_conflict_warga') "^{`sw'}\) & \(" %6.4f (`sa_tp1_conflict_any') "^{`sa'}\) \\" _n
+local supw = cond("`sw'"=="","","^{`sw'}")
+local supa = cond("`sa'"=="","","^{`sa'}")
+file write fh "Effect at \(t_{+1}\) & \(" %6.4f (`sa_tp1_conflict_warga') "`supw'\) & \(" %6.4f (`sa_tp1_conflict_any') "`supa'\) \\" _n
 file write fh " & (" %6.4f (`sa_tp1se_conflict_warga') ") & (" %6.4f (`sa_tp1se_conflict_any') ") \\" _n
-file write fh "Pre-lead \(t_{-2}\) (placebo) & \(" %6.4f (`sa_tm2_conflict_warga') "\) & \(" %6.4f (`sa_tm2_conflict_any') "\) \\" _n
+local z=`sa_tm2_conflict_warga'/`sa_tm2se_conflict_warga'
+local sw=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
+local z=`sa_tm2_conflict_any'/`sa_tm2se_conflict_any'
+local sa=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
+local supw = cond("`sw'"=="","","^{`sw'}")
+local supa = cond("`sa'"=="","","^{`sa'}")
+local tm2w = string(`sa_tm2_conflict_warga',"%6.4f")
+if `sa_tm2_conflict_warga'>=0 local tm2w "+`tm2w'"
+local tm2a = string(`sa_tm2_conflict_any',"%6.4f")
+if `sa_tm2_conflict_any'>=0 local tm2a "+`tm2a'"
+file write fh "Pre-lead \(t_{-2}\) (placebo) & \(`tm2w'`supw'\) & \(`tm2a'`supa'\) \\" _n
 file write fh "\midrule" _n
 file write fh "\multicolumn{3}{l}{\emph{Panel C: Earthquake-level inference (composite; stacked-event design, `ev_N' events)}} \\" _n
 file write fh "Treated-village-weighted ATT & --- & \(" %7.4f (`ev_tw') "\) \\" _n
