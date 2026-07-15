@@ -58,6 +58,13 @@ foreach y in conflict_warga conflict_any {
     * Pre_avg is first column of estat event table
     local cs_preb_`y' = E[1,1]
     local cs_prep_`y' = E[4,1]
+    * JOINT pre-trend Wald test across all pre-treatment leads (r(chi2), r(pchi2))
+    quietly estat pretrend
+    local cs_prechi_`y'  = r(chi2)
+    local cs_prechip_`y' = r(pchi2)
+    * Pre-treatment mean among identified (ever-treated) cohorts g_wave 3-8
+    quietly summarize `y' if g_wave_cs >= 3 & wave_num < g_wave_cs
+    local cs_pretmean_`y' = r(mean)
 }
 
 * ── Sun-Abraham: Tp0, Tp1 + pre-leads, per outcome ───────────────────────────
@@ -84,6 +91,50 @@ foreach y in conflict_warga conflict_any {
     local sa_tp1_`y' = b[1,4]
     local sa_tp1se_`y' = sqrt(V[4,4])
 }
+
+* ── Panel C: earthquake-level inference (composite; stacked-event, 26 events) ─
+* Loads the per-earthquake effects and block-bootstraps whole earthquakes so the
+* SE respects the earthquake (not the village) as the unit of assignment.
+use "3. temp/stacked_event_specific.dta", clear
+drop if missing(b_event)
+quietly count
+local ev_N = r(N)
+quietly summarize b_event [aw=n_treat_event]
+local ev_tw = r(mean)
+quietly summarize b_event
+local ev_eq = r(mean)
+quietly count if b_event < 0
+local ev_neg = r(N)
+set seed 42
+tempname bpf
+tempfile draws
+postfile `bpf' double tw eq using `draws', replace
+forvalues r = 1/9999 {
+    preserve
+        bsample
+        quietly summarize b_event [aw=n_treat_event]
+        local _m1 = r(mean)
+        quietly summarize b_event
+        post `bpf' (`_m1') (r(mean))
+    restore
+}
+postclose `bpf'
+use `draws', clear
+quietly summarize tw
+local ev_tw_se = r(sd)
+_pctile tw, p(2.5 97.5)
+local ev_tw_lo = r(r1)
+local ev_tw_hi = r(r2)
+quietly count if tw >= 0
+local _pg = r(N)/9999
+quietly count if tw <= 0
+local ev_tw_p = 2*min(`_pg', r(N)/9999)
+if `ev_tw_p' > 1 local ev_tw_p = 1
+quietly count if eq >= 0
+local _pg = r(N)/9999
+quietly count if eq <= 0
+local ev_eq_p = 2*min(`_pg', r(N)/9999)
+if `ev_eq_p' > 1 local ev_eq_p = 1
 
 * ── stars helper (via p) done inline ─────────────────────────────────────────
 * ── Write LaTeX table ────────────────────────────────────────────────────────
