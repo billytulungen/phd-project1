@@ -124,3 +124,14 @@ joint Wald 9.4/0.49 & 21.6/0.017; Panel C -0.0179 SE0.0094[0.054], eq -0.0063[0.
 +0.0097*). Fixed empty ^{} superscripts + tm2 +/star. Copied to 6.paper/tables, compiles 118pp clean,
 renders identically. Table 3 now single-command regenerable (AEA). estat pretrend returns: r(chi2),
 r(pchi2), r(df) [NOT r(wald)/r(p)]. Remaining: #4 timing/repeated-shocks, #6 Susenas(blocked), #7 length.
+
+## Addendum 5: #4 repeated shocks (2026-07-15, Stata MCP verified)
+New do-file 28_repeated_shocks_nb2005.do. #4 has 3 parts: exact-timing (=window-alignment, already in
+paper), event-local (=same-earthquake local design, already §6), repeated-shocks (GENUINELY MISSING -> done).
+Repeated-shock structure (in_sample ever-treated, window-aligned via D_exposure_interval): 3,246 villages;
+96.6% hit in 1 wave, 3.4% (110) in 2, 1 in 3. Re-exposure test (reghdfe absorbing D_first + D_reexp, vill+wave
+FE, cluster vill): D_reexp composite +0.0043 p=0.75, warga +0.0009 p=0.93 = PRECISE ZERO -> 2nd shock adds
+nothing. Cumulative dose n_cum: composite -0.0039 p=0.21, warga -0.0017 p=0.51. CONCLUSION: effect is a state
+change from the FIRST damage-level shock, not an accumulating dose -> VALIDATES the absorbing design against
+the repeated-shocks critique. Added compact paragraph to §6 "Robustness to Design and Spatial Structure"
+(subsec:altmmi). Compiles 118pp clean. STILL OPEN: #6 Susenas (blocked), #7 length 73pp->~45pp.
