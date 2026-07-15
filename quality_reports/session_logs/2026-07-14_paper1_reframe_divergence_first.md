@@ -112,3 +112,15 @@ into the .tex; TODO fold Panel A joint-Wald + Panel C into 11_export_staggered_w
 single-do regenerability (AEA standard). Estimates unchanged; only diagnostics/inference surfaced.
 STILL OPEN: #3 warga co-primary (partly done via framing), #4 timing/repeated-shocks, #6 Susenas
 (data-blocked), #7 length cut 73pp->~45pp.
+
+## Addendum 4: Table 3 reproducibility + warga co-primary (2026-07-15)
+#3 warga CO-PRIMARY: §5.1 evidentiary-boundary para + conclusion reframed (each outcome trades a
+virtue: composite precise but joint pre-trend fails; warga clean but imprecise; "bracket the effect").
+REPRODUCIBILITY CLOSED: folded joint-Wald (estat pretrend -> r(chi2)/r(pchi2)) + Panel C event-level
+inference (loads stacked_event_specific.dta, ttest equal-event + 9,999-draw block bootstrap treated-
+weighted) + pre-treatment-mean (summ if g_wave_cs>=3 & wave_num<g_wave_cs = 0.029/0.048 exact) into
+11_export_staggered_windowed_nb2005.do. Regenerated table == hand-built EXACTLY (all numbers match:
+joint Wald 9.4/0.49 & 21.6/0.017; Panel C -0.0179 SE0.0094[0.054], eq -0.0063[0.60], 26 events; tm2
++0.0097*). Fixed empty ^{} superscripts + tm2 +/star. Copied to 6.paper/tables, compiles 118pp clean,
+renders identically. Table 3 now single-command regenerable (AEA). estat pretrend returns: r(chi2),
+r(pchi2), r(df) [NOT r(wald)/r(p)]. Remaining: #4 timing/repeated-shocks, #6 Susenas(blocked), #7 length.
