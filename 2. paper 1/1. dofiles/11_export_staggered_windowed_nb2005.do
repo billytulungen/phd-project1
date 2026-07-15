@@ -225,12 +225,25 @@ if `sa_tm2_conflict_warga'>=0 local tm2w "+`tm2w'"
 local tm2a = string(`sa_tm2_conflict_any',"%6.4f")
 if `sa_tm2_conflict_any'>=0 local tm2a "+`tm2a'"
 file write fh "Pre-lead \(t_{-2}\) (placebo) & \(`tm2w'`supw'\) & \(`tm2a'`supa'\) \\" _n
+* warga Panel C cells (definition-stable outcome); --- if warga event file absent
+if missing(`evw_tw') {
+    local wc1 "---"
+    local wc2 "---"
+    local wc3 "---"
+    local wc4 "---"
+}
+else {
+    local wc1 = "\(" + string(`evw_tw',"%7.4f") + "\)"
+    local wc2 = "(\(" + string(`evw_tw_se',"%6.4f") + "\)) \([" + string(`evw_tw_p',"%5.3f") + "]\)"
+    local wc3 = "\(" + string(`evw_eq',"%7.4f") + "\) \([" + string(`evw_eq_p',"%4.2f") + "]\)"
+    local wc4 "`ev_N'"
+}
 file write fh "\midrule" _n
-file write fh "\multicolumn{3}{l}{\emph{Panel C: Earthquake-level inference (composite; stacked-event design, `ev_N' events)}} \\" _n
-file write fh "Treated-village-weighted ATT & --- & \(" %7.4f (`ev_tw') "\) \\" _n
-file write fh "\quad event block-bootstrap SE \([p]\) & --- & (\(" %6.4f (`ev_tw_se') "\)) \([" %5.3f (`ev_tw_p') "]\) \\" _n
-file write fh "Equal-event mean, secondary \([p]\) & --- & \(" %7.4f (`ev_eq') "\) \([" %4.2f (`ev_eq_p') "]\) \\" _n
-file write fh "Earthquake events (clusters) & --- & `ev_N' \\" _n
+file write fh "\multicolumn{3}{l}{\emph{Panel C: Earthquake-level inference (stacked-event design, `ev_N' events)}} \\" _n
+file write fh "Treated-village-weighted ATT & `wc1' & \(" %7.4f (`ev_tw') "\) \\" _n
+file write fh "\quad event block-bootstrap SE \([p]\) & `wc2' & (\(" %6.4f (`ev_tw_se') "\)) \([" %5.3f (`ev_tw_p') "]\) \\" _n
+file write fh "Equal-event mean, secondary \([p]\) & `wc3' & \(" %7.4f (`ev_eq') "\) \([" %4.2f (`ev_eq_p') "]\) \\" _n
+file write fh "Earthquake events (clusters) & `wc4' & `ev_N' \\" _n
 file write fh "\midrule" _n
 file write fh "Baseline mean (pooled) & " %5.3f (`base_conflict_warga') " & " %5.3f (`base_conflict_any') " \\" _n
 file write fh "Pre-treatment mean, ever-treated & " %5.3f (`cs_pretmean_conflict_warga') " & " %5.3f (`cs_pretmean_conflict_any') " \\" _n
