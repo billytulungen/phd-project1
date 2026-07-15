@@ -39,11 +39,11 @@
 \setbeamertemplate{itemize item}{\small\raise0.2ex\hbox{\textbullet}}
 \setbeamertemplate{blocks}[rounded][shadow=false]
 
-% frametitle with rule
+% frametitle with rule (rule spans the text width -> no overfull)
 \setbeamertemplate{frametitle}{%
-  \vspace{0.6em}\hspace{0.2em}%
-  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\\[-0.2em]
-  {\color{teal}\rule{\dimexpr\paperwidth-1.2em\relax}{1.2pt}}\vspace{-0.2em}%
+  \vspace{0.6em}%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\\[-0.15em]
+  {\color{teal}\rule{\linewidth}{1.2pt}}\vspace{-0.2em}%
 }
 % footline
 \setbeamertemplate{footline}{%
@@ -182,7 +182,7 @@
     \end{column}
     \begin{column}{0.48\textwidth}
       \centering
-      \includegraphics[height=0.62\textheight]{fig_map_treated_nb2005.pdf}\\
+      \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{fig_map_treated_nb2005.pdf}\\
       {\scriptsize\color{mut} Ever-treated villages by first-exposure cohort.}
     \end{column}
   \end{columns}
