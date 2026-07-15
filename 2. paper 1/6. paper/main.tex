@@ -1529,37 +1529,19 @@ changes for a previously peaceful village is the \emph{form} of disorder, indivi
 predation rather than collective violence, not the presence of disorder as such.
 
 \paragraph{Is the effect a region-type artifact?}
-The villages carrying the effect are those with a prior conflict history, and
-communal conflict in Indonesia is itself regionally patterned, which raises the
-concern that the decline is a regional rather than a village-level phenomenon.
-Of the 42,299 in-sample villages, 5,923 (14 percent) ever report communal conflict,
-with the highest rates in the known communal-conflict provinces (Maluku, 55 percent
-of villages; North and Central Sulawesi, 20 to 32 percent; East Nusa Tenggara, 30
-percent) but substantial numbers also in populous Java (roughly 10 to 15 percent);
-Aceh, whose conflict was separatist rather than communal, is low (5 percent), a sign the
-outcome captures communal rather than armed-separatist violence. Village fixed
-effects already absorb region \emph{levels}, so the sharper test is region-specific
-\emph{trends}: adding province$\times$wave fixed effects, which let each province
-follow its own conflict trajectory, attenuates the main absorbing effect by about
-40 percent, from $-0.0111$ to $-0.0066$ (Table~\ref{tab:region_check}). The
-within-province effect remains significant at the 5 percent level under village
-clustering ($p = 0.015$) but is only marginal under the more conservative kabupaten
-clustering ($p = 0.15$), and the definition-stable \emph{warga} margin does not
-survive province trends. The communal decline is therefore partly regional: a
-within-province component persists but is smaller and less robust than the pooled
-estimate. Because province$\times$wave fixed effects absorb most of the regional
-variation from which communal conflict is identified, we treat this specification as
-a demanding lower bound rather than the preferred estimate.
-
-\begin{table}[H]
-  \centering
-  \caption{Region-Type Check: Main Effect under Province-Specific Trends\\
-    \textit{Adding province$\times$wave fixed effects attenuates the effect by about
-    40 percent; a within-province component persists but is smaller and less robust.}}
-  \label{tab:region_check}
-  \footnotesize
-  \input{tables/tab_region_check_nb2005.tex}
-\end{table}
+The villages carrying the effect have a prior conflict history, and communal
+conflict in Indonesia is regionally patterned, so the decline could be a regional
+rather than a village-level phenomenon. Village fixed effects absorb region
+\emph{levels}; the sharper test is region-specific \emph{trends}. Adding
+province$\times$wave fixed effects, which let each province follow its own conflict
+trajectory, attenuates the absorbing effect by about 40 percent, from $-0.0111$ to
+$-0.0066$ (significant at 5 percent under village clustering, marginal under
+kabupaten, and the definition-stable \emph{warga} margin does not survive). The
+communal decline is therefore \emph{partly} regional: a within-province component
+persists but is smaller and less robust than the pooled estimate, and because these
+fixed effects absorb most of the regional variation from which communal conflict is
+identified, we read it as a demanding lower bound rather than the preferred estimate
+(Appendix~\ref{app:region_detail}, Table~\ref{tab:region_check}).
 
 \paragraph{Population displacement.}
 A mechanical alternative is depopulation: if shaking drives residents out, the pool
@@ -2667,6 +2649,32 @@ the single largest cohort, the Pidie Jaya event, is the positive Aceh cohort we 
 and set aside in the cohort analysis (Section~\ref{sec:results}); these are the
 exceptions the pooled sign survives. Among the sixteen smaller events the mean is a
 precise zero ($-0.001$), nine of sixteen negative, indistinguishable from noise.
+
+\subsection{Region-Type Check: Descriptive Detail}
+\label{app:region_detail}
+
+This appendix expands the region-type check of Section~\ref{sec:robustness}. Of the
+42,299 in-sample villages, 5,923 (14 percent) ever report communal conflict, with
+the highest rates in the known communal-conflict provinces (Maluku, 55 percent of
+villages; North and Central Sulawesi, 20 to 32 percent; East Nusa Tenggara, 30
+percent) but substantial numbers also in populous Java (roughly 10 to 15 percent);
+Aceh, whose conflict was separatist rather than communal, is low (5 percent), a sign
+the outcome captures communal rather than armed-separatist violence. Adding
+province$\times$wave fixed effects attenuates the main absorbing effect from
+$-0.0111$ to $-0.0066$ (Table~\ref{tab:region_check}); the within-province effect
+remains significant at 5 percent under village clustering ($p = 0.015$) but only
+marginal under kabupaten clustering ($p = 0.15$), and the \emph{warga} margin does
+not survive province trends.
+
+\begin{table}[H]
+  \centering
+  \caption{Region-Type Check: Main Effect under Province-Specific Trends\\
+    \textit{Adding province$\times$wave fixed effects attenuates the effect by about
+    40 percent; a within-province component persists but is smaller and less robust.}}
+  \label{tab:region_check}
+  \footnotesize
+  \input{tables/tab_region_check_nb2005.tex}
+\end{table}
 
 \subsection{Treatment-Outcome Timing: Full Audit}
 \label{app:timing_detail}
