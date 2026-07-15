@@ -154,7 +154,10 @@ not assumed silently. An episodic design in which treatment can switch off
 \citep{dechaisemartin_dhaultfoeuille2024} gives a similar fresh-exposure effect
 of $-1.7$ percentage points, and the dynamic estimates show no immediate reversal.
 The identifying assumption is conditional parallel trends within the
-hazard-zone sample. The aggregate pre-trend does not reject ($p = 0.71$), and the
+hazard-zone sample. The average pre-trend does not reject ($p = 0.71$), though a
+joint test of the composite leads does ($p = 0.017$), driven by two adjacent
+opposite-signed leads rather than a monotone trend; we address this with HonestDiD
+bounds and by carrying the pre-trend-clean \emph{warga} outcome as co-primary. The
 main robustness section tests the result against pre-trends, placebo timing,
 alternative exposure measures, spatial dependence, and earthquake-level
 assignment.
@@ -910,7 +913,10 @@ $z = -2.12$, $p = 0.034$, $N = 220{,}575$); for the definition-consistent
 $-0.0035$ (SE = 0.0046, $p = 0.45$), though its CS(2021) dynamic effect is
 concentrated one wave after onset ($t_{+1} = -0.0096^{**}$, $p = 0.027$). The
 pre-trend average coefficient is small and insignificant for both ($p = 0.71$
-composite and $0.62$ \emph{warga}). Panel~B reports the
+composite and $0.62$ \emph{warga}), but a joint Wald test of all pre-treatment
+leads rejects for the composite outcome ($\chi^2(10) = 21.6$, $p = 0.017$) while
+the \emph{warga} outcome passes it cleanly ($\chi^2(10) = 9.4$, $p = 0.49$);
+Section~\ref{sec:robustness} dissects this. Panel~B reports the
 Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
 immediate effects ($t_0 = -0.0174^{***}$ composite; $-0.0072^{**}$
 definition-consistent); its pre-treatment leads are individually insignificant
@@ -1121,15 +1127,18 @@ dose-response evidence.
 Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
 the nb2005 primary baseline, with the pre-treatment periods shown
 explicitly. The pre-period dynamic ATTs show no monotonic trend toward the
-post-treatment decline: the aggregate Wald test does not reject
-($\text{Pre\_avg} = -0.002$, $p = 0.71$). This is not a perfectly
-clean visual pass, and we disclose the individual leads rather than summarize
-them away: Tm2 is positive ($+0.022$, $p = 0.003$) and Tm1 is negative
-($-0.020$, $p = 0.012$), two modest, opposite-signed movements that cancel
-in the aggregate and do not form a trend toward the treatment-period
-pattern; the Sun--Abraham leads are individually cleaner (only a marginal
-Tm2, $p = 0.08$), while the definition-consistent \emph{warga} outcome also
-carries a small marginal Tm2 lead ($+0.012$, $p = 0.05$), and the HonestDiD
+post-treatment decline. The aggregate average does not reject
+($\text{Pre\_avg} = -0.002$, $p = 0.71$), but this is not a clean pass, and we
+report the sharper test rather than summarize it away: a joint Wald test of all
+pre-treatment leads rejects for the composite outcome
+($\chi^2(10) = 21.6$, $p = 0.017$). The rejection is driven by two adjacent,
+opposite-signed leads, Tm2 ($+0.022$, $p = 0.003$) and Tm1 ($-0.020$,
+$p = 0.012$), that cancel in the average and form an oscillation rather than a
+monotone trend toward the treatment-period pattern; the Sun--Abraham leads are
+individually cleaner (only a marginal Tm2, $p = 0.08$). The definition-consistent
+\emph{warga} outcome carries only a small marginal Tm2 lead ($+0.012$, $p = 0.05$)
+and passes the joint test cleanly ($\chi^2(10) = 9.4$, $p = 0.49$), one reason we
+treat it as a co-primary outcome; and the HonestDiD
 bounds in Section~\ref{subsec:honestdid} quantify how much residual pre-trend
 violation the result can absorb. Post-treatment ATTs are negative at four of
 the five horizons: Tp0 $-0.013$ ($p = 0.23$), Tp1 $-0.018^{***}$
