@@ -1313,58 +1313,24 @@ table does not understate uncertainty.
 
 That weighting matters, and we report both readings. Clustered at the village
 level the pooled estimate is significant at the 1 percent level; clustered at the
-earthquake-event level (26 clusters) it is $-0.0172$ (SE $=0.0097$,
-$t = -1.8$), marginal at the 10 percent level. Because control villages are reused
-across stacks, we also cluster two-way on earthquake event and original village;
-this leaves the standard error essentially unchanged (SE $=0.0098$, $p = 0.089$),
-which tells us that the binding dimension for inference is the number of distinct
-earthquakes rather than the reuse of controls.\footnote{With only 26 clusters on
-the event dimension the two-way variance matrix is itself imprecisely estimated
-and required the \citet{cameron_gelbach_miller2011} non-positive-definite
-adjustment, so we read it only as corroborating the event-clustered inference
-rather than as a sharper test.} A more direct check settles the reuse question:
-rebuilding the design so that each control village belongs to exactly one
-earthquake, by drawing controls only from never-treated villages and randomly
-assigning each to a single shock, removes the reuse entirely and leaves the
-estimates essentially unchanged (pooled $-0.017$, treated-village-weighted
-$-0.018$, earthquake-level bootstrap $p = 0.06$). Because the stacked design
-already draws controls from the whole hazard zone rather than from the immediate
-neighbourhood of each shock, this random partition splits the same national pool
-rather than substituting distant controls for local ones. Nor does the result
-depend on a single lucky allocation: repeating the random partition 300 times, the
-pooled estimate is tightly distributed around $-0.017$ (standard deviation $0.001$,
-90 percent of draws between $-0.018$ and $-0.015$, every draw negative). Reuse is
-therefore not what makes
-the estimate marginal; the small number of distinct earthquakes is. Those 26 are
-genuinely independent shocks rather than one rupture counted many times: under a
-standard aftershock window (epicentres within 100 km and origin times within 180
-days) all 26 fall in separate seismic episodes, and even a generous window
-(200 km, one year) leaves 24, so treating them as independent units for inference
-is appropriate. The cleanest
-event-level inference is then
-to estimate one difference-in-differences per earthquake and test the mean of the
-26 event-specific coefficients: that mean is $-0.0063$ ($t = -0.53$, $p = 0.60$),
-with 15 of the 26 events negative. The split between large and small earthquakes
-is stark and informative. Among the ten events with the largest first-treated
-cohorts (roughly 80 to 620 villages each) the mean effect is $-0.015$, six of ten
-are negative and four significantly so, with the strongest suppression in the
-largest shocks reaching $-0.03$ to $-0.08$ ($p < 0.01$). We are equally candid
-that three of the ten are positive, one significantly ($+0.029$), and that the
-single largest cohort, the Pidie Jaya event, is the positive Aceh cohort we
-already flag and set aside in the cohort analysis (Section~\ref{sec:results});
-these are the exceptions the pooled sign survives. Among the sixteen smaller
-events the mean is a precise zero ($-0.001$), nine of sixteen negative,
-indistinguishable from noise. In other words, the pooled evidence is concentrated
-among the major earthquakes that carry most of the exposure, which is what the
-pooled and variance-weighted estimators recover, but it is not uniformly present
-across every smaller event, and treating all 26 earthquakes as equally weighted
-independent experiments yields a negative but imprecise average. We regard this as
-an honest ceiling on how much the staggered result can claim, and it clarifies the
-register of the paper's contribution: the finding is
-carried by the large shocks, not evenly by all of them, and we disclose it
-alongside the province-level wild bootstrap. Figure~\ref{fig:event_forest} shows
-the full distribution of the 26 event-specific estimates rather than the
-large-versus-small summary alone.
+earthquake-event level (26 clusters) it is $-0.0172$ (SE $=0.0097$, $t = -1.8$),
+marginal at 10 percent. The marginality is driven by the small number of distinct
+earthquakes, not by the reuse of control villages across stacks: two-way clustering
+on event and village, a disjoint-control design that assigns each control to a
+single shock (repeated over 300 random partitions, every draw near $-0.017$), and a
+check that the 26 shocks are genuinely independent seismic episodes under standard
+aftershock windows all leave the estimate essentially unchanged
+(Appendix~\ref{app:event_inference_detail}). The cleanest event-level test is the
+mean of the 26 event-specific difference-in-differences coefficients: that mean is
+$-0.0063$ ($p = 0.60$, 15 of 26 negative), but the equal-event average masks a
+stark split. Among the ten largest-cohort earthquakes the mean effect is $-0.015$,
+with four significantly negative and the strongest suppression reaching $-0.03$ to
+$-0.08$ ($p < 0.01$); among the sixteen smaller events the mean is a precise zero.
+The pooled evidence is therefore carried by the major earthquakes, not evenly by
+all of them. We regard this as the honest ceiling on how much the staggered result
+can claim, and we disclose it alongside the province-level wild bootstrap.
+Figure~\ref{fig:event_forest} shows the full distribution of the 26
+event-specific estimates.
 
 Table~\ref{tab:event_inference} collects every event-level estimand in one place so
 that no single p-value is read in isolation. It reports, for both the global design
