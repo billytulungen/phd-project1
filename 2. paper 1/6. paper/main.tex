@@ -797,14 +797,15 @@ treatment-effect homogeneity \citep[Remark~1]{sant_anna_zhao2020}, which is one
 reason we take CS(2021) rather than TWFE as the primary estimate. We assess
 pre-trends in two ways, and report both because they disagree. The average
 pre-treatment coefficient does not reject for either outcome ($-0.002$, $p = 0.71$
-composite; $-0.002$, $p = 0.62$ \emph{warga}). A joint Wald test of all
-pre-treatment leads, which does not net offsetting signs against each other,
-tells a less reassuring story for the composite outcome: it rejects
-($\chi^2(10) = 21.6$, $p = 0.017$), driven by two adjacent, opposite-signed leads
-($t_{-2} = +0.022$, $p<0.01$; $t_{-1} = -0.020$, $p<0.05$) rather than a monotone
-differential trend of the kind that would systematically bias the estimate. The
-definition-stable \emph{warga} outcome, by contrast, passes the same joint test
-cleanly ($\chi^2(10) = 9.4$, $p = 0.49$). We therefore do not rest identification
+composite; $-0.002$, $p = 0.62$ \emph{warga}). A joint Wald test of all ten
+pre-treatment group-time ATT($g,t$) coefficients, which does not net offsetting
+signs against each other, tells a less reassuring story for the composite outcome:
+it rejects ($\chi^2(10) = 21.6$, $p = 0.017$). The aggregated event-study leads
+oscillate in sign ($t_{-2} = +0.022$, $t_{-1} = -0.020$) rather than forming a
+monotone differential trend of the kind that would systematically bias the estimate,
+but we do not read that aggregation as the source of the joint rejection, which is
+over the underlying group-time cells. The definition-stable \emph{warga} outcome, by
+contrast, passes the same joint test cleanly ($\chi^2(10) = 9.4$, $p = 0.49$). We therefore do not rest identification
 on an unconditional parallel-trends claim. We treat conditional parallel trends as
 an assumption to probe rather than assert:
 Section~\ref{subsec:covtrends} documents the covariate trajectories being
@@ -846,10 +847,11 @@ one wave for about 21 percent of ever-treated villages. Re-timing first exposure
 to the first survey wave enumerated \emph{after} the initial MMI$\geq$VI event
 removes that calendar artifact and returns the average pre-trend to insignificance
 (composite $p = 0.71$; \emph{warga} $p = 0.62$). A residual signal remains in the
-composite leads, however: the joint Wald test of all pre-treatment leads rejects
-($\chi^2(10) = 21.6$, $p = 0.017$), concentrated in two adjacent opposite-signed
-leads rather than a monotone trend, while the definition-stable \emph{warga} leads
-pass the joint test cleanly ($\chi^2(10) = 9.4$, $p = 0.49$).
+composite, however: the joint Wald test of all ten pre-treatment group-time
+ATT($g,t$) coefficients rejects ($\chi^2(10) = 21.6$, $p = 0.017$), with the
+aggregated leads oscillating in sign rather than trending, while the
+definition-stable \emph{warga} outcome passes the joint test cleanly
+($\chi^2(10) = 9.4$, $p = 0.49$).
 Section~\ref{sec:robustness} discloses the residual individual
 leads in full, shows that the Sun--Abraham leads are
 individually cleaner and that part of the residual reflects the 2008 conflict-definition
@@ -901,9 +903,9 @@ $-0.0035$ (SE = 0.0046, $p = 0.45$), though its CS(2021) dynamic effect is
 concentrated one wave after onset ($t_{+1} = -0.0096^{**}$, $p = 0.027$). The
 pre-trend average coefficient is small and insignificant for both ($p = 0.71$
 composite and $0.62$ \emph{warga}), but a joint Wald test of all pre-treatment
-leads rejects for the composite outcome ($\chi^2(10) = 21.6$, $p = 0.017$) while
-the \emph{warga} outcome passes it cleanly ($\chi^2(10) = 9.4$, $p = 0.49$);
-Section~\ref{sec:robustness} dissects this. Panel~B reports the
+group-time ATT($g,t$) coefficients rejects for the composite outcome
+($\chi^2(10) = 21.6$, $p = 0.017$) while the \emph{warga} outcome passes it cleanly
+($\chi^2(10) = 9.4$, $p = 0.49$); Section~\ref{sec:robustness} dissects this. Panel~B reports the
 Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
 immediate effects ($t_0 = -0.0174^{***}$ composite; $-0.0072^{**}$
 definition-consistent); its pre-treatment leads are individually insignificant
@@ -1121,12 +1123,13 @@ the nb2005 primary baseline, with the pre-treatment periods shown
 explicitly. The pre-period dynamic ATTs show no monotonic trend toward the
 post-treatment decline. The aggregate average does not reject
 ($\text{Pre\_avg} = -0.002$, $p = 0.71$), but this is not a clean pass, and we
-report the sharper test rather than summarize it away: a joint Wald test of all
-pre-treatment leads rejects for the composite outcome
-($\chi^2(10) = 21.6$, $p = 0.017$). The rejection is driven by two adjacent,
-opposite-signed leads, Tm2 ($+0.022$, $p = 0.003$) and Tm1 ($-0.020$,
-$p = 0.012$), that cancel in the average and form an oscillation rather than a
-monotone trend toward the treatment-period pattern; the Sun--Abraham leads are
+report the sharper test rather than summarize it away: a joint Wald test of all ten
+pre-treatment group-time ATT($g,t$) coefficients rejects for the composite outcome
+($\chi^2(10) = 21.6$, $p = 0.017$). The aggregated event-study leads Tm2 ($+0.022$,
+$p = 0.003$) and Tm1 ($-0.020$, $p = 0.012$) cancel in the average and form an
+oscillation rather than a monotone trend toward the treatment-period pattern, though
+the joint rejection is over the underlying group-time cells, not those two leads
+alone; the Sun--Abraham leads are
 individually cleaner (only a marginal Tm2, $p = 0.08$). The definition-consistent
 \emph{warga} outcome carries only a small marginal Tm2 lead ($+0.012$, $p = 0.05$)
 and passes the joint test cleanly ($\chi^2(10) = 9.4$, $p = 0.49$), one reason we
