@@ -148,3 +148,18 @@ PROPOSED CUT PLAN (main->appendix, est. savings): §6.2 Identification Threats d
 event_inference + Table local_stacked (~2-3pp), §5.5 Displacement detail (~1-2pp), §5.1 group-het/dose
 (~1pp), §6.4 Conditional Trends (~1pp), §4 Identification Assumptions detail (~1-2pp), Intro+Concl prose
 tighten (~2-3pp). Realistic reach ~52-57pp without touching core; 45pp needs cutting into core = author call.
+
+## Addendum 7: #7 length cut — 5 moves done, honest efficiency finding (2026-07-15)
+Safe autonomous moves (user chose ~52-57pp target, substance PRESERVED via verbatim appendix moves):
+1. §6.1 event-inference detail -> app:event_inference_detail
+2. §6.2 timing audit + Table timing_clean -> app:timing_detail
+3. §6.2 region-type descriptive detail + Table region_check -> app:region_detail (kept "partly regional" caveat in main)
+4. §6.1 local-design matched detail -> app:local_detail (kept onset-null +0.003 in main)
+5. §5.5 displacement ring-detail -> app:displacement_detail (kept headline + Amarasinghe contrast in main)
+All compile clean, refs intact. RESULT: main text 72pp -> 70pp (conclusion PDF page 70 -> 68); total 118->120
+(appendix grew). EFFICIENCY FINDING: move-to-appendix nets <0.5 main-page each (appendix framing added +
+freed main space reflows into float gaps), so 70->55pp needs ~30 more such moves = impractical in bulk while
+preserving ALL substance. Most PAGE-efficient remaining: move major FLOATS (data-section descriptive tables,
+mechanism composition tables) to appendix + compress largest prose blocks (§3 Data, §7.1 Discriminating
+Evidence). To truly hit 45-55pp likely needs some DELETION of redundancy (conflicts w/ "no substance loss")
+OR author calls on core compression. RECOMMEND continue with table-moves next.
