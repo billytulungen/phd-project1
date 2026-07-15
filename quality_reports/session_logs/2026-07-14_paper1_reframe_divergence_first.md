@@ -85,3 +85,30 @@ STILL OPEN = identification/inference (reviewer says this, not narrative, is the
      bands; #3 composite & warga as CO-PRIMARY; #4 exact timing/repeated shocks/event-local
      exposure; #6 Susenas (data-blocked, BPS pending); #7 cut main text 73pp -> ~40-45pp.
   #1-#4 need Stata MCP + verified numbers (do NOT hand-edit table cells).
+
+## Addendum 3: identification/inference upgrades (2026-07-15, Stata MCP verified)
+Reviewer #1 (earthquake-level inference into Table 3) + #2 (joint pre-trend Wald) DONE.
+All numbers from live Stata MCP runs on the EXACT published windowed spec.
+
+#2 JOINT pre-trend Wald (new do-file 26_pretrend_joint_nb2005.do; windowed spec,
+csdid dripw notyet, ATT composite -0.0117 p=0.034 / warga -0.0035 p=0.45 both MATCH paper):
+  - composite: Pre_avg -0.002 (p=0.71) looks clean BUT joint chi2(10)=21.60, p=0.017 REJECTS,
+    driven by two adjacent opposite-signed leads Tm2 +0.0223 (p=0.003) & Tm1 -0.0198 (p=0.012)
+    (matches reviewer's quoted leads exactly) -> oscillation not monotone trend.
+  - warga (definition-stable): joint chi2(10)=9.40, p=0.49 PASSES cleanly.
+  Interpretation: Pre_avg masked the composite pre-trend; warga cleaner -> strengthens co-primary
+  framing. Written into intro, §4.3 parallel-trends, §4.5 resolving-signal, §5.1 results, event-study.
+
+#1 Earthquake-level inference into Table 3 Panel C (20_event_bootstrap + new 27_equal_event):
+  - treated-village-weighted ATT -0.0179, event block-bootstrap SE 0.0094, p=0.054,
+    95% CI [-0.0364, +0.0004], 26 events; naive village SE 0.0031 = 3x too small.
+  - equal-event mean -0.0063, boot SE 0.0114, p=0.60 (t-test p=0.599), 15/26 events negative.
+  All MATCH reviewer's quoted numbers + paper §5.1. Rebuilt tab_staggered_windowed_nb2005.tex:
+  added Panel A joint-Wald row + Panel C earthquake-level inference (composite col; warga "---"),
+  rewrote notes. Rendered page = clean, no overflow. Cross-ref added from §5.1 to Panel C.
+  Compiles 118pp, 0 undefined refs.
+NOTE reproducibility: Table 3 numbers verified from do-files 26/20/27 logs but hand-assembled
+into the .tex; TODO fold Panel A joint-Wald + Panel C into 11_export_staggered_windowed for
+single-do regenerability (AEA standard). Estimates unchanged; only diagnostics/inference surfaced.
+STILL OPEN: #3 warga co-primary (partly done via framing), #4 timing/repeated-shocks, #6 Susenas
+(data-blocked), #7 length cut 73pp->~45pp.
