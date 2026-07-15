@@ -1,7 +1,7 @@
 %==============================================================================
-% Deck konferensi/seminar (Bahasa Indonesia): "Motif Tanpa Mobilisasi"
-% Tema Beamer profesional self-contained (tanpa dependensi font eksotis).
-% Compile: latexmk -pdf slides_motif_tanpa_mobilisasi_id.tex
+% Deck konferensi/seminar (Bahasa Indonesia) -- versi NARATIF & mudah dipahami
+% "Motif Tanpa Mobilisasi" -- untuk akademisi maupun publik umum.
+% Tema Beamer profesional self-contained. Compile: latexmk -pdf <file>.tex
 %==============================================================================
 \documentclass[aspectratio=169,11pt]{beamer}
 
@@ -55,13 +55,15 @@
 \newcommand{\emphc}[1]{{\color{accent}\textbf{#1}}}
 \newcommand{\good}[1]{{\color{teal}\textbf{#1}}}
 \newcommand{\takeaway}[1]{\begin{block}{}\centering #1\end{block}}
+% "metode" -- catatan kecil untuk audiens akademik, tak mengganggu narasi
+\newcommand{\metode}[1]{{\scriptsize\color{mut}\textit{Metode: #1}}}
 
 %==============================================================================
 \title{\textbf{Motif Tanpa Mobilisasi?}\\[0.2em]
-\large Gempa Bumi dan Konflik Komunal di Indonesia}
+\large Apa yang gempa bumi lakukan pada konflik antar-warga}
 \author{Billy Tulungen}
 \institute{Departemen Ilmu Ekonomi, Universitas Indonesia}
-\date{Presentasi seminar / konferensi \\ \small Juli 2026 \;\textit{(draf, jangan dikutip)}}
+\date{Juli 2026 \;\textit{(draf, jangan dikutip)}}
 
 \begin{document}
 
@@ -71,378 +73,301 @@
   \vfill
   {\color{teal}\rule{\textwidth}{2pt}}\\[0.6em]
   {\usebeamerfont{title}\color{primary}\Large Motif Tanpa Mobilisasi?}\\[0.3em]
-  {\color{ink}\large Gempa Bumi dan Konflik Komunal di Indonesia}\\[0.4em]
+  {\color{ink}\large Apa yang gempa bumi lakukan pada konflik antar-warga di Indonesia}\\[0.4em]
   {\color{teal}\rule{\textwidth}{2pt}}\\[1.2em]
   {\large\textbf{Billy Tulungen}}\\[0.2em]
   {\color{mut}Departemen Ilmu Ekonomi, Universitas Indonesia}\\[1.0em]
-  {\color{mut}\small Presentasi seminar / konferensi \quad$\bullet$\quad Juli 2026 \quad$\bullet$\quad \textit{draf, jangan dikutip}}
+  {\color{mut}\small Presentasi seminar / konferensi \quad$\bullet$\quad Juli 2026}
   \vfill
 \end{frame}}
 
 %==============================================================================
-\section{Motivasi}
+\section{Teka-teki}
 
-\begin{frame}{Apakah bencana menaikkan atau menurunkan konflik?}
-  \begin{itemize}
-    \item Guncangan fisik besar adalah ciri berulang kehidupan di negara
-      berkembang rawan bencana.
-    \item Kekerasan komunal itu sendiri adalah \emph{outcome} pembangunan:
-      merusak aset, menghambat investasi, mengikis kerja sama lokal.
-    \item \textbf{Namun buktinya berbeda bahkan pada tandanya:}
-  \end{itemize}
-  \vspace{0.6em}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Bencana \emphc{menaikkan} konflik}
-        \small Brancati (2007); Nel \& Righarts (2008); Bai (2023, Tiongkok imperial)
-      \end{block}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Bencana \good{menurunkan} konflik}
-        \small Slettebak (2012); Amarasinghe dkk. (2025, secara lokal)
-      \end{block}
-    \end{column}
-  \end{columns}
-  \vspace{0.6em}
-  \takeaway{Tandanya tidak bisa diasumsikan dari teori: kanal-kanal utama
-    memprediksi tanda yang \emphc{berlawanan}.}
-\end{frame}
-
-\begin{frame}{Dua kanal, prediksi berlawanan}
-  \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \textbf{\color{accent}Penghancuran pendapatan}\\[0.3em]
-      \small
-      Aset \& pendapatan turun $\Rightarrow$ biaya-peluang kekerasan turun
-      $\Rightarrow$ konflik \emphc{naik}.\\[0.4em]
-      (Becker 1968; Dube \& Vargas 2013)
-    \end{column}
-    \begin{column}{0.5\textwidth}
-      \textbf{\color{teal}Disrupsi kapasitas}\\[0.3em]
-      \small
-      Tempat berkumpul, jalan, rumah ibadah rusak; pemantau eksternal datang
-      $\Rightarrow$ kekerasan kolektif \good{turun}.\\[0.4em]
-      (De Juan 2020; Aldrich 2012)
-    \end{column}
-  \end{columns}
+\begin{frame}{Bayangkan sebuah desa baru saja diguncang gempa kuat}
+  \vspace{0.4em}
+  \begin{center}
+  {\large Apa yang terjadi pada \textbf{kekerasan dan konflik} di desa itu?}
+  \end{center}
   \vspace{1.0em}
-  \begin{block}{Fungsi produksi kekerasan kolektif}
-    \centering
-    $\text{Konflik} = \mathbf{1}\{\, \underbrace{G}_{\text{motif}} \times
-    \underbrace{C \times M}_{\text{kapasitas}} \times \underbrace{(1-S)}_{\text{pemantauan}} > \tau \,\}$
-  \end{block}
-  \small Bersifat multiplikatif: menghilangkan \textit{salah satu} input kapasitas
-  menekan kekerasan kolektif, meskipun motif meningkat.
-\end{frame}
-
-\begin{frame}{Paper ini}
-  \begin{enumerate}
-    \item Estimasi \textbf{kausal tingkat-desa} pertama atas hubungan
-      gempa--konflik untuk Indonesia --- ekonomi besar paling aktif secara
-      seismik, dengan sejarah kekerasan komunal lokal.
-    \item \textbf{Langkah kuncinya:} melacak \textit{satu} guncangan lintas
-      \emph{outcome} yang berbeda \emphc{intensitas-koordinasi}. Sensus yang sama
-      mencatat konflik komunal \emph{dan} pencurian, perampokan, penganiayaan.
-  \end{enumerate}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Tebakan A: kekacauan \emphc{naik}}
+        \small Rumah hancur, orang kehilangan penghasilan dan menjadi putus asa.
+        Keputusasaan memicu perebutan sumber daya dan kekerasan.
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Tebakan B: kekacauan \good{turun}}
+        \small Jalan dan tempat berkumpul rusak; tentara dan bantuan berdatangan.
+        Orang sibuk bertahan hidup, sulit untuk bertikai.
+      \end{block}
+    \end{column}
+  \end{columns}
   \vspace{0.8em}
-  \takeaway{Entah guncangan menaikkan atau menurunkan konflik, \textbf{margin
-    disorder mana yang digerakkannya} mengungkap mekanismenya.}
+  \takeaway{Keduanya masuk akal. Bahkan penelitian dunia \emphc{berbeda pendapat}
+    soal tandanya. Jadi: apa yang \emph{sebenarnya} terjadi?}
 \end{frame}
 
-\begin{frame}[label=main_findings]{Temuan utama dalam satu slide}
-  Setelah gempa merusak pertama sebuah desa (MMI\,$\geq$\,VI):
+\begin{frame}{Kenapa jawabannya penting}
+  \begin{itemize}
+    \item Bencana besar adalah bagian rutin dari kehidupan di negara berkembang
+      yang rawan bencana.
+    \item Kekerasan antar-warga merusak pembangunan: menghancurkan aset,
+      mengusir investasi, dan mematikan kerja sama warga.
+    \item Pasca-bencana, pemerintah harus memutuskan: berapa untuk pemulihan,
+      berapa untuk mencegah konflik?
+  \end{itemize}
+  \vspace{0.8em}
+  \takeaway{Kalau kita salah menebak arahnya, kita salah mengalokasikan bantuan
+    di saat yang paling genting.}
+\end{frame}
+
+%==============================================================================
+\section{Cara kita mencari tahu}
+
+\begin{frame}{Bagaimana kita bisa tahu sebab-akibatnya?}
+  Tantangannya: daerah rawan gempa memang berbeda dari daerah lain.
+  Sekadar membandingkan ``daerah gempa'' dan ``daerah aman'' bisa menyesatkan.
+  \vspace{0.6em}
+  \begin{block}{Ide utama: gempa itu seperti undian dari alam}
+    \small Di mana dan seberapa keras sebuah gempa mengguncang ditentukan oleh
+    \textbf{geologi} (letak sesar, kedalaman) --- bukan oleh ketegangan sosial
+    sebuah desa. Jadi kita bisa membandingkan \emphc{desa yang sama, sebelum dan
+    sesudah} ia terguncang, relatif terhadap desa serupa yang belum terkena.
+  \end{block}
+  \vspace{0.5em}
+  \metode{difference-in-differences bertahap (Callaway--Sant'Anna 2021), panel
+    desa, treatment $=$ guncangan kuat (MMI $\geq$ VI).}
+\end{frame}
+
+\begin{frame}{Bahan bakunya: dua data langka yang bertemu}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Konflik --- PODES}
+        \small \textbf{Sensus seluruh desa} Indonesia, tiap 3 tahun (2005--2024).
+        Kepala desa melaporkan: adakah tawuran/konflik antar-kelompok, \emph{dan}
+        pencurian, perampokan, penganiayaan?
+        \\[0.2em]{\scriptsize\color{mut} Karena sensus, liputannya tak bergantung
+        perhatian media --- kelemahan utama data berita.}
+      \end{block}
+      \begin{block}{Guncangan --- USGS ShakeMap}
+        \small Seberapa keras tiap desa terguncang (skala MMI). ``Kuat'' $=$ MMI
+        VI ke atas, saat tembok bata mulai retak.
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{fig_map_treated_nb2005.pdf}\\
+      {\scriptsize\color{mut} Desa yang pernah terguncang kuat, per tahun kejadian.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%==============================================================================
+\section{Kejutan}
+
+\begin{frame}{Kejutan pertama: konflik antar-warga tidak naik}
+  \vspace{0.3em}
+  Setelah gempa kuat pertama sebuah desa, tawuran dan konflik antar-kelompok yang
+  dilaporkan \good{tidak meningkat} --- bahkan pada ukuran yang luas, cenderung
+  \good{turun} sekitar \textbf{1,2 poin persen}.
+  \vspace{0.7em}
+  \begin{block}{Seberapa besar itu?}
+    \small Kecil dalam angka mutlak, tetapi desa-desa ini punya tingkat konflik
+    sekitar 4,8\%. Jadi penurunan 1,2 poin $\approx$ \emphc{seperempat} dari
+    konflik yang biasanya mereka alami.
+  \end{block}
+  \vspace{0.6em}
+  \begin{center}
+  {\large Jadi\ldots apakah gempa \emph{menenangkan} desa?}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Kejutan kedua: tapi pencurian justru melonjak}
+  \vspace{0.5em}
+  \begin{center}
+  {\large Bukan. Ketenangan itu \emphc{menipu}.}
+  \end{center}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item Di sensus yang sama, \emphc{pencurian melonjak} sekitar \textbf{7 poin
+      persen} setelah gempa.
+    \item Penganiayaan tidak berubah. Ukuran konflik antar-warga yang paling ketat
+      definisinya juga tidak naik.
+  \end{itemize}
+  \vspace{0.8em}
+  \takeaway{Gempa tidak membuat desa damai. Ia mengubah \emphc{jenis} kekacauannya:
+    dari kekerasan kelompok ke kejahatan perorangan.}
+\end{frame}
+
+%==============================================================================
+\section{Petunjuk yang memecahkan teka-teki}
+
+\begin{frame}{Kenapa pencurian naik tapi kekerasan kelompok tidak?}
+  \vspace{0.6em}
+  \begin{center}
+  {\large Karena keduanya membutuhkan \textbf{hal yang berbeda}.}
+  \end{center}
+  \vspace{0.8em}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \textbf{\color{accent}Mencuri}\\[0.3em]
+      \small Cukup \emphc{satu orang} yang putus asa. Tidak perlu berkumpul,
+      tidak perlu koordinasi.
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{\color{teal}Tawuran antar-kelompok}\\[0.3em]
+      \small Butuh \good{banyak orang} berkumpul, sepakat, dan bertindak
+      \emph{bersama} --- kapasitas untuk mengorganisir.
+    \end{column}
+  \end{columns}
+  \vspace{0.9em}
+  \takeaway{Dan gempa merusak persis kapasitas itu.}
+\end{frame}
+
+\begin{frame}{Inti temuan: motif tanpa mobilisasi}
+  Sebuah gempa kuat, di saat bersamaan:
   \vspace{0.5em}
   \begin{itemize}
-    \item[\good{$\downarrow$}] Konflik komunal yang dilaporkan \good{turun}
-      $\approx$\,\textbf{1,2 pp} (vs basis 4,8\% desa treated) ---
-      \textit{namun rapuh di bawah inferensi tingkat-gempa}.
-    \item[\emphc{$\uparrow$}] Pencurian \emphc{naik} tajam
-      $\approx$\,\textbf{7 pp}; penganiayaan datar; ukuran komunal
-      definisi-stabil \textbf{tidak} naik.
-    \item[\good{$\checkmark$}] \textbf{Divergensi pencurian-vs-komunal} signifikan
-      \emphc{di tingkat gempa itu sendiri} ($p=0{,}03$) --- inti yang robust.
+    \item[\emphc{$\uparrow$}] \textbf{Menaikkan motif} untuk berbuat nekat ---
+      orang kehilangan penghasilan, menjadi putus asa. \emph{Lonjakan pencurian
+      adalah buktinya.}
+    \item[\good{$\downarrow$}] \textbf{Menghancurkan kemampuan berkumpul} ---
+      jalan, tempat berkumpul, dan sinyal komunikasi rusak; tentara dan bantuan
+      berdatangan dan mengawasi.
   \end{itemize}
-  \vspace{0.6em}
-  \takeaway{\emphc{Motif tanpa mobilisasi}: guncangan menaikkan motif predasi
-    sekaligus menurunkan kapasitas untuk kekerasan \emph{kolektif}.}
-\end{frame}
-
-%==============================================================================
-\section{Latar \& Data}
-
-\begin{frame}{Latar: zona seismik Indonesia}
-  \begin{columns}[c]
-    \begin{column}{0.52\textwidth}
-      \begin{itemize}
-        \item Enam gempa besar, 2005--2024: Sumatra--Andaman, Yogyakarta,
-          Padang, Lombok, Palu, Cianjur.
-        \item Organisasi sosial tingkat-desa yang padat; kekerasan komunal lokal.
-        \item Identifikasi dari variasi \textbf{dalam-desa} antar waktu, di dalam
-          zona bahaya yang dipetakan secara resmi.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \centering
-      \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{fig_map_treated_nb2005.pdf}\\
-      {\scriptsize\color{mut} Desa pernah-treated per kohort eksposur-pertama.}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{Data}
-  \begin{block}{Outcome --- PODES (Potensi Desa)}
-    \small \textbf{Sensus} seluruh desa, 7 gelombang 2005--2024. Kepala desa
-    melaporkan adanya konflik antar-kelompok / tawuran massal, \emph{dan}
-    pencurian, perampokan, penganiayaan, dalam 12 bulan terakhir. Sensus
-    menghindari bias perhatian-media pada data kejadian.
-  \end{block}
-  \begin{block}{Treatment --- USGS ShakeMap MMI}
-    \small Modified Mercalli Intensity dari raster ground-motion. Eksposur kuat
-    $=$ MMI\,$\geq$\,VI (tembok bata mulai retak). \emphc{Spasial}, bukan magnitude.
-  \end{block}
-  \begin{block}{Sampel --- zona bahaya KRB sedang/tinggi}
-    \small 42.299 desa yang berbagi pita risiko seismik yang sama, sehingga desa
-    pembanding berasal dari kelompok risiko yang sama.
-  \end{block}
-\end{frame}
-
-\begin{frame}[label=main_treatment]{Treatment adalah intensitas, bukan magnitude}
-  \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \textbf{Magnitude}\\[0.3em]
-      \small Satu skalar per gempa (energi di sumber). Aspasial.
-    \end{column}
-    \begin{column}{0.5\textwidth}
-      \textbf{MMI (ShakeMap)}\\[0.3em]
-      \small \emphc{Medan spasial}: guncangan yang dialami tiap desa. Bervariasi
-      menurut kedalaman, jarak, geologi.
-    \end{column}
-  \end{columns}
   \vspace{0.8em}
-  \begin{itemize}
-    \item Yang penting bagi desa adalah guncangan yang sampai ke daratan, bukan
-      energi sumber. Mega-gempa lepas pantai yang dalam (M8,4, M8,6) mengirim
-      sedikit guncangan merusak ke daratan $\Rightarrow$ efek $\approx$ nol.
-    \item Efek scaling dengan \textbf{footprint merusak di darat}
-      (\# desa MMI\,$\geq$\,VI), \emph{bukan} magnitude seismik.
-    \item Standar dalam literatur (Kirchberger 2017 memakai MMI, bukan magnitude).
-  \end{itemize}
-  \vspace{0.2em}\hfill\hyperlink{bk_mag}{\beamerbutton{magnitude vs footprint}}
+  \takeaway{Motifnya ada, tetapi \emphc{mobilisasinya runtuh}. Itulah
+    ``motif tanpa mobilisasi''.}
 \end{frame}
 
-%==============================================================================
-\section{Strategi Empiris}
-
-\begin{frame}{Strategi empiris}
-  \begin{itemize}
-    \item \textbf{Difference-in-differences staggered.} Sebuah desa pertama
-      treated pada gelombang survei pertama setelah kejadian MMI\,$\geq$\,VI
-      pertamanya (window-aligned).
-    \item \textbf{Eksposur pertama sebagai state absorbing} --- kerusakan,
-      rekonstruksi, kehadiran darurat melampaui guncangan. Diuji, bukan diasumsikan.
-    \item \textbf{Estimator primer: Callaway--Sant'Anna (2021)}, doubly-robust,
-      kontrol not-yet-treated. Dilaporkan bersama Sun--Abraham, de~Chaisemartin--
-      D'Haultf\oe uille (episodik), dan TWFE.
-    \item \textbf{Dua outcome co-primary:} ukuran composite yang luas (lebih kuat)
-      dan ukuran \emph{warga} yang definisi-stabil (lebih bersih, kurang presisi).
-  \end{itemize}
-  \vspace{0.4em}
-  \takeaway{Asumsi pengidentifikasi: \textbf{conditional parallel trends} di dalam
-    sampel zona-bahaya.}
-\end{frame}
-
-\begin{frame}[label=main_pretrend]{Identifikasi: jujur soal pre-trend}
-  \begin{itemize}
-    \item Eksogenitas fisik: geometri sesar, magnitude, kedalaman ortogonal
-      terhadap kondisi desa jangka-pendek, given restriksi zona-bahaya + village FE.
-    \item Pre-trend --- kami \textbf{laporkan kedua} tes karena keduanya berbeda:
-  \end{itemize}
-  \vspace{0.4em}
+\begin{frame}[label=main_divergence]{Bukti bahwa ini bukan kebetulan}
+  \small Di desa, tahun, dan lembar survei yang \emphc{persis sama}, satu guncangan
+  menggerakkan berbagai jenis kekacauan ke arah yang berbeda:
   \begin{center}
   \begin{tabular}{lcc}
     \toprule
-    & Composite & \emph{Warga} (stabil) \\
+    Jenis kekacauan & Perlu koordinasi? & Setelah gempa \\
     \midrule
-    Pre-trend rata-rata ($p$)      & $0{,}71$ & $0{,}62$ \\
-    \textbf{Uji Wald gabungan} ($p$) & \emphc{$0{,}017$ (menolak)} & \good{$0{,}49$ (bersih)} \\
+    Pencurian             & tidak (1 orang)   & \emphc{naik tajam} \\
+    Penganiayaan          & tidak             & tidak berubah \\
+    Tawuran antar-warga   & \textbf{ya (banyak orang)} & \good{tidak naik} \\
     \bottomrule
   \end{tabular}
   \end{center}
-  \vspace{0.2em}
-  \small
-  Penolakan composite didorong dua \emph{lead berdekatan berlawanan-tanda}
-  (osilasi, bukan tren monoton). Kami probe dengan \textbf{HonestDiD}
-  ($\bar M\!\approx\!0{,}5$) dan bersandar pada outcome \emph{warga} yang
-  pre-trend-nya bersih.
-  \par\vspace{0.2em}\hfill\hyperlink{bk_leads}{\beamerbutton{lead individual}}\;%
+  \vspace{0.4em}
+  \small Pola ini \textbf{menyingkirkan penjelasan lain:} kalau sekadar
+  ``orang melarat'', pencurian \emph{dan} tawuran mestinya sama-sama naik; kalau
+  sekadar ``kepala desa malas melapor'', semuanya mestinya turun. Yang kita lihat:
+  hanya kejahatan perorangan yang naik.
+  \par\hfill\hyperlink{bk_report}{\beamerbutton{tapi, artefak pelaporan?}}
+\end{frame}
+
+%==============================================================================
+\section{Seberapa kuat buktinya}
+
+\begin{frame}[label=main_robust]{Kami jujur: mana yang kokoh, mana yang rapuh}
+  \begin{block}{Yang \good{sangat kokoh}}
+    \small Perbedaan arah antara \textbf{pencurian dan tawuran} bertahan di
+    berbagai pengujian --- bahkan ketika kita perlakukan setiap gempa (bukan
+    setiap desa) sebagai satu ``percobaan''. Inilah inti temuan.
+  \end{block}
+  \begin{block}{Yang \emphc{lebih rapuh}}
+    \small Penurunan konflik komunal itu \emph{nyata}, tetapi lebih lemah: ia
+    dibawa terutama oleh gempa-gempa besar, dan kurang tajam pada uji yang paling
+    ketat. Kami laporkan apa adanya, tidak kami sembunyikan.
+  \end{block}
+  \vspace{0.3em}
+  \metode{CS(2021), Sun--Abraham, dCdH, HonestDiD, Conley, wild-cluster bootstrap,
+    tanpa restriksi KRB, repeated-shock, dll.}
+  \par\hfill\hyperlink{bk_result}{\beamerbutton{angka lengkap}}\;%
+  \hyperlink{bk_robust}{\beamerbutton{daftar uji}}\;%
+  \hyperlink{bk_krb}{\beamerbutton{tanpa KRB}}
+\end{frame}
+
+\begin{frame}[label=main_pretrend]{Apakah ``percobaan alami'' ini benar-benar bersih?}
+  Kekhawatiran wajar: mungkin desa yang \emph{akan} terkena gempa sudah berbeda
+  trennya sebelum gempa datang?
+  \vspace{0.5em}
+  \begin{itemize}
+    \item Untuk ukuran konflik yang \good{definisinya konsisten}, tren
+      sebelum-gempa \good{bersih} --- tidak ada tanda perbedaan.
+    \item Untuk ukuran yang lebih luas, ada sedikit riak sebelum-gempa (naik lalu
+      turun, saling meniadakan --- bukan tren searah).
+    \item Kami uji seberapa besar riak itu bisa ditoleransi tanpa membalik
+      kesimpulan (analisis \emph{HonestDiD}).
+  \end{itemize}
+  \vspace{0.4em}
+  \takeaway{Kesimpulan bersandar pada ukuran yang trennya bersih dan pada uji
+    sensitivitas --- bukan pada klaim ``tren pasti paralel''.}
+  \par\hfill\hyperlink{bk_leads}{\beamerbutton{detail pre-trend}}\;%
   \hyperlink{bk_honest}{\beamerbutton{HonestDiD}}
 \end{frame}
 
 %==============================================================================
-\section{Hasil}
+\section{Menutup celah}
 
-\begin{frame}[label=main_result]{Hasil utama}
-  \begin{center}
-  \begin{tabular}{lcc}
-    \toprule
-    & \emph{Warga} (stabil) & Komunal apa pun (composite) \\
-    \midrule
-    \textbf{ATT CS(2021)}         & $-0{,}0035$        & $-0{,}0117^{**}$ \\
-                                  & $(0{,}0046)$       & $(0{,}0055)$ \\
-    \midrule
-    \multicolumn{3}{l}{\textit{Inferensi tingkat-gempa (26 gempa):}}\\
-    ATT bobot-desa-treated        & $-0{,}0080$        & $-0{,}0179$ \\
-    \quad SE bootstrap $[p]$      & $(0{,}0051)\,[0{,}11]$ & $(0{,}0094)\,[0{,}05]$ \\
-    Rerata equal-event $[p]$      & $-0{,}0015\,[0{,}88]$  & $-0{,}0063\,[0{,}60]$ \\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \vspace{0.3em}
-  \small
-  Basis: desa treated $=4{,}8\%$ (dua kali pooled $2{,}5\%$). Penurunan $1{,}2$ pp
-  $\approx$ seperempat counterfactual treated.
-  \good{Jujur:} dibawa gempa berfootprint-lebih-besar; marginal di tingkat gempa;
-  rerata equal-event mendekati nol.
-  \par\vspace{0.2em}\hfill\hyperlink{bk_event}{\beamerbutton{detail tingkat-gempa}}\;%
-  \hyperlink{bk_est}{\beamerbutton{semua estimator}}
-\end{frame}
-
-\begin{frame}{Dinamika: event study}
-  \centering
-  \includegraphics[height=0.66\textheight]{fig_eventstudy_csdid_nb2005.pdf}\\
-  {\scriptsize\color{mut} CS(2021), window-aligned first exposure, CI 95\%.}
-  \\[0.3em]
-  \small Terbesar di $t{+}1$ ($-1{,}8$ pp); jangka-panjang negatif tapi imprecise
-  --- \textbf{tanpa reversal, tetapi persistence tidak terbukti}.
-\end{frame}
-
-\begin{frame}[label=main_robust]{Seberapa robust? Kami tandai batasnya}
-  \good{Bertahan terhadap:} threshold MMI, exposure turunan-PGA, Conley spatial-HAC,
-  clustering desa/kabupaten, HonestDiD, Goodman--Bacon (96\% bobot bersih),
-  leave-one-cohort-out, \textbf{sampel nasional penuh tanpa restriksi KRB}
-  (TWFE $-0{,}017$), tanpa efek repeated-shock, tanpa displacement spasial.\\[0.6em]
-  \emphc{Genuinely sensitif:}
-  \begin{itemize}\small
-    \item Pooled CS signifikan hanya pada 5\%; \emph{warga} imprecise di pool.
-    \item Marginal di inferensi tingkat-gempa ($p=0{,}05$) dan province
-      wild-cluster bootstrap ($p\approx0{,}16$).
-    \item Rerata equal-event $-0{,}006$ ($p=0{,}60$): dibawa gempa besar.
-  \end{itemize}
-  \vspace{0.3em}
-  \takeaway{Tak satu pun membalik tanda atau mekanisme --- tetapi plafon jujurnya
-    adalah penurunan yang \emph{terkonsentrasi di gempa besar}, bukan hukum universal.}
-  \par\hfill\hyperlink{bk_robust}{\beamerbutton{robustness}}\;%
-  \hyperlink{bk_krb}{\beamerbutton{tanpa KRB}}\;%
-  \hyperlink{bk_repeat}{\beamerbutton{repeated shock}}
-\end{frame}
-
-%==============================================================================
-\section{Mekanisme: Komposisi Disorder}
-
-\begin{frame}[label=main_divergence]{Bukti kunci: guncangan sama, margin berbeda}
-  \small Pada desa, gelombang, dan form survei yang \emphc{identik}, kami estimasi
-  efek pada \emph{outcome} yang berbeda intensitas-koordinasi.
-  \begin{center}
-  \begin{tabular}{lcc}
-    \toprule
-    Outcome & Jenis & Efek \\
-    \midrule
-    Pencurian             & individual, ekonomi    & \emphc{$+0{,}054^{***}$} \\
-    Perampokan            & individual, kekerasan  & $-0{,}008^{**}$ \\
-    Penganiayaan          & individual, kekerasan  & $\approx 0$ (null) \\
-    \emph{Warga} komunal  & \textbf{kolektif}      & $-0{,}002$ (null presisi) \\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \vspace{0.3em}
-  \begin{itemize}\small
-    \item Uji kesamaan efek \textbf{ditolak}: $F=62$, $p<0{,}001$.
-    \item Bertahan inferensi \textbf{tingkat-gempa} ($p=0{,}03$) dan koreksi
-      multiple-testing (FWER $<0{,}01$).
-  \end{itemize}
-  \takeaway{Predasi individual naik persis di tempat kekerasan kolektif tidak.}
-  \par\hfill\hyperlink{bk_report}{\beamerbutton{artefak pelaporan?}}
-\end{frame}
-
-\begin{frame}{Motif tanpa mobilisasi}
-  Divergensi ini \textbf{menyingkirkan alternatif-alternatif utama}:
-  \vspace{0.5em}
+\begin{frame}{Apakah kapasitas berkumpul benar-benar yang rusak?}
+  Bukti yang searah dengan cerita ``mobilisasi runtuh'':
+  \vspace{0.4em}
   \begin{itemize}
-    \item[\emphc{$\times$}] \textbf{Opportunity cost murni:} memprediksi pencurian
-      \emph{dan} komunal sama-sama naik. \good{Kenyataannya pencurian naik, komunal tidak.}
-    \item[\emphc{$\times$}] \textbf{Reporting collapse:} memprediksi \emph{semua}
-      item form turun bersama. \good{Kenyataannya pencurian naik.}
-    \item[\emphc{$\times$}] \textbf{Depopulasi:} memprediksi populasi turun.
-      \good{Kenyataannya populasi naik; efek bertahan setelah mengontrolnya.}
+    \item \textbf{Komunikasi:} desa dengan \emphc{sinyal ponsel kuat berkurang}
+      sekitar 2,2 poin persen setelah gempa --- padahal cakupan sinyal secara umum
+      justru meluas. Koordinasi terganggu.
+    \item \textbf{Bukan gelombang solidaritas:} gotong royong, Karang Taruna,
+      jumlah rumah ibadah tidak meningkat ke arah yang dibutuhkan cerita
+      ``warga jadi lebih rukun''.
   \end{itemize}
   \vspace{0.6em}
-  \takeaway{Yang tersisa: penurunan spesifik pada \textbf{kekerasan kolektif
-    terorganisir} --- konsisten dengan degradasi input kontak, koordinasi, dan
-    penghindaran-pemantauan yang tidak dibutuhkan pencurian.}
-\end{frame}
-
-\begin{frame}{Bukti yang konsisten dengan mekanisme}
-  \begin{itemize}
-    \item \textbf{Kapasitas komunikasi / mobilisasi:} sinyal ponsel kuat turun
-      \emphc{$-2{,}2$ pp} setelah eksposur ($p<0{,}01$, pre-trend bersih), meskipun
-      ada ekspansi cakupan sekuler.
-    \item \textbf{Bukan lonjakan solidaritas:} gotong royong, Karang Taruna, jumlah
-      tempat ibadah tidak bergerak ke arah yang dibutuhkan cerita kohesi.
-    \item \textbf{Pemantauan:} kehadiran pos polisi yang durable justru
-      \emph{menurun} --- lonjakan bekerja lewat aktor eksternal sementara yang tak
-      terekam PODES.
-  \end{itemize}
-  \vspace{0.6em}
-  \begin{alertblock}{Apa bukti ini, dan apa yang bukan}
-    \small Diskriminasi \textbf{reduced-form antar kanal}, bukan identifikasi kanal
-    pendapatan. Pengukuran welfare/pasar-kerja langsung (Susenas) adalah langkah berikutnya.
+  \begin{alertblock}{Sejauh mana kami boleh mengklaim}
+    \small Ini bukti yang \emph{konsisten} dengan mekanisme, belum pengukuran
+    langsung kesejahteraan. Data rumah tangga (Susenas) adalah langkah berikutnya.
   \end{alertblock}
 \end{frame}
 
-%==============================================================================
-\section{Validitas Eksternal \& Kesimpulan}
-
-\begin{frame}[label=main_displace]{Apakah penurunan ini sekadar berpindah?}
+\begin{frame}[label=main_displace]{Apakah konflik cuma pindah ke desa tetangga?}
   \begin{columns}[c]
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.52\textwidth}
       \small
+      Kekhawatiran lain: mungkin kekerasan hanya \emph{berpindah}, bukan berkurang?
+      \vspace{0.4em}
       \begin{itemize}
-        \item Bencana bisa menurunkan konflik secara lokal sambil menaikkannya di
-          dekatnya (Amarasinghe dkk. 2025).
-        \item Kami tetapkan desa never-treated ke ring proximity lalu uji.
-        \item \good{Tanpa displacement positif:} konflik di tetangga \emph{juga}
-          turun; tak ada ring yang signifikan positif.
-        \item Konflik komunal bersifat \textbf{place-bound}, tak seperti kelompok
-          bersenjata yang mobile.
+        \item Kami periksa desa-desa \emph{tetangga} yang tidak terguncang kuat.
+        \item \good{Tidak ada perpindahan:} konflik di tetangga pun \emph{ikut
+          turun}, bukan naik.
+        \item Konflik antar-warga bersifat \textbf{lekat-tempat} --- beda dari
+          kelompok bersenjata yang bisa berpindah medan.
       \end{itemize}
     \end{column}
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.48\textwidth}
       \centering
-      \includegraphics[height=0.6\textheight]{fig_event_forest_nb2005.pdf}\\
-      {\scriptsize\color{mut} Estimasi per-gempa; efek terkonsentrasi di gempa
-      berfootprint-besar.}
+      \includegraphics[height=0.58\textheight]{fig_event_forest_nb2005.pdf}\\
+      {\scriptsize\color{mut} Tiap titik: satu gempa. Efek terkuat pada gempa besar.}
     \end{column}
   \end{columns}
 \end{frame}
 
+%==============================================================================
+\section{Kesimpulan}
+
 \begin{frame}{Kesimpulan}
   \begin{itemize}
-    \item Gempa kuat \textbf{membentuk ulang komposisi disorder lokal}: predasi
-      individual naik; kekerasan kolektif tidak.
-    \item Tandanya \emph{berlawanan} dengan prediksi penghancuran-pendapatan ---
-      konsisten dengan disrupsi kapasitas yang mendominasi motif ekonomi.
-    \item \textbf{Metode:} melacak satu guncangan lintas \emph{outcome} berbeda
-      intensitas-koordinasi membuat jejak mekanisme dapat diamati.
+    \item Gempa kuat tidak sekadar menaikkan atau menurunkan konflik --- ia
+      \textbf{mengubah bentuknya}: dari kekerasan kelompok ke kejahatan perorangan.
+    \item Arahnya \emph{berlawanan} dengan dugaan ``kemiskinan memicu kekerasan''.
+      Yang menentukan bukan hilangnya motif, melainkan \textbf{runtuhnya kemampuan
+      berkumpul dan berkoordinasi}.
   \end{itemize}
   \vspace{0.5em}
-  \begin{block}{Kebijakan}
-    \small Hitungan konflik komunal yang tenang pasca-bencana \emphc{bukan} bukti
-    bahwa tidak ada kerugian ekonomi --- kejahatan properti naik. Tangani mata
-    pencaharian dan keamanan properti secara langsung.
+  \begin{block}{Pesan kebijakan}
+    \small Konflik yang tampak sepi setelah bencana \emphc{bukan} berarti tidak ada
+    kerugian --- kejahatan dan keputusasaan justru naik. Bantuan pasca-bencana harus
+    langsung menyasar mata pencaharian dan keamanan warga.
   \end{block}
   \vspace{0.3em}
-  \small \textbf{Berikutnya:} welfare rumah tangga (Susenas) untuk mengubah kanal
-  motif dari sekadar konsistensi menjadi pengukuran.
+  \small \textbf{Langkah berikutnya:} data kesejahteraan rumah tangga (Susenas)
+  untuk membuktikan sisi ``motif'' secara langsung, bukan sekadar menyimpulkannya.
 \end{frame}
 
 {\setbeamertemplate{footline}{}
@@ -459,23 +384,44 @@
 %==============================================================================
 \appendix
 \section{Slide cadangan}
-% footer slide cadangan: tautan "kembali ke presentasi"
 \setbeamertemplate{footline}{%
   \hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1ex,leftskip=1em,rightskip=1em]{}%
-    {\color{mut}\scriptsize Cadangan \hfill
+    {\color{mut}\scriptsize Cadangan (detail teknis) \hfill
      \hyperlink{main_findings}{{\color{teal}$\hookleftarrow$ kembali}} \hfill
      \insertframenumber}%
   \end{beamercolorbox}}%
 }
 
 {\setbeamertemplate{footline}{}
-\begin{frame}[plain]
+\begin{frame}[plain,label=main_findings]
   \vfill\centering
   {\color{teal}\rule{0.4\textwidth}{2pt}}\\[0.8em]
   {\Large\color{primary}\textbf{Slide cadangan}}\\[0.4em]
-  {\color{mut}\small Untuk sesi tanya-jawab}
+  {\color{mut}\small Detail teknis untuk sesi tanya-jawab}
   \vfill
 \end{frame}}
+
+\begin{frame}[label=bk_result]{Hasil utama (angka lengkap)}
+  \begin{center}
+  \begin{tabular}{lcc}
+    \toprule
+    & \emph{Warga} (definisi stabil) & Komunal luas (composite) \\
+    \midrule
+    \textbf{ATT CS(2021)}         & $-0{,}0035$        & $-0{,}0117^{**}$ \\
+                                  & $(0{,}0046)$       & $(0{,}0055)$ \\
+    \midrule
+    \multicolumn{3}{l}{\textit{Inferensi tingkat-gempa (26 gempa):}}\\
+    ATT bobot-desa-treated        & $-0{,}0080$        & $-0{,}0179$ \\
+    \quad SE bootstrap $[p]$      & $(0{,}0051)\,[0{,}11]$ & $(0{,}0094)\,[0{,}05]$ \\
+    Rerata equal-event $[p]$      & $-0{,}0015\,[0{,}88]$  & $-0{,}0063\,[0{,}60]$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.3em}
+  \small Basis desa treated $=4{,}8\%$ (dua kali pooled $2{,}5\%$); penurunan
+  $1{,}2$ pp $\approx$ seperempat counterfactual treated. Marginal di tingkat gempa;
+  rerata equal-event mendekati nol.
+\end{frame}
 
 \begin{frame}[label=bk_est]{B1 $\;$ Semua estimator sepakat pada tanda}
   \begin{center}
@@ -491,15 +437,12 @@
   \end{tabular}
   \end{center}
   \vspace{0.6em}
-  \small
-  Lintas estimator heterogeneity-robust maupun konvensional, dan pada definisi
-  absorbing maupun episodik, estimasi tetap negatif, $-0{,}011$ hingga $-0{,}019$.
+  \small Estimasi tetap negatif, $-0{,}011$ hingga $-0{,}019$, lintas estimator.
   Goodman--Bacon: \textbf{96,2\%} bobot pada perbandingan treated-vs-never yang bersih.
 \end{frame}
 
 \begin{frame}[label=bk_event]{B2 $\;$ Hanya 26 gempa? Inferensi tingkat-gempa}
-  \small Unit penugasan adalah \textbf{gempa}, jadi kami dorong inferensi ke sana.
-  \vspace{0.3em}
+  \small Unit penugasan adalah \textbf{gempa}, jadi inferensi didorong ke sana.
   \begin{center}
   \begin{tabular}{lc}
     \toprule
@@ -511,13 +454,12 @@
     \bottomrule
   \end{tabular}
   \end{center}
-  \vspace{0.3em}
+  \vspace{0.2em}
   \small
   \begin{itemize}
-    \item \textbf{Bukan reuse kontrol:} desain disjoint-control (tiap kontrol ke
-      satu gempa, 300 partisi acak) tetap $-0{,}017$.
-    \item \textbf{Gempa independen:} ke-26 berada pada episode seismik terpisah
-      (jendela aftershock 100 km / 180 hari).
+    \item \textbf{Bukan reuse kontrol:} desain disjoint-control (300 partisi acak)
+      tetap $-0{,}017$.
+    \item \textbf{Gempa independen:} 26 gempa pada episode seismik terpisah.
     \item Jujur: dibawa gempa berfootprint-besar.
   \end{itemize}
 \end{frame}
@@ -538,11 +480,9 @@
   \end{tabular}
   \end{center}
   \vspace{0.2em}
-  \small
-  Penolakan composite didorong \textbf{lead berdekatan berlawanan-tanda} yang
-  \emph{saling meniadakan} dalam rata-rata --- osilasi, bukan tren monoton. Lead
-  Sun--Abraham individual lebih bersih. Bukan artefak definisi-2008: wave 2005
-  dikeluarkan dari estimasi (lag wave-pertama), jadi sampel seluruhnya 2008--2024.
+  \small Penolakan composite didorong lead berdekatan berlawanan-tanda yang saling
+  meniadakan --- osilasi, bukan tren monoton. \emph{Warga} lolos bersih. Bukan
+  artefak definisi-2008: wave 2005 sudah keluar dari estimasi (lag wave-pertama).
 \end{frame}
 
 \begin{frame}[label=bk_honest]{B4 $\;$ Sensitivitas HonestDiD}
@@ -551,8 +491,7 @@
   {\scriptsize\color{mut} Restriksi relative-magnitude, target $t_0$.}
   \\[0.3em]
   \small Tanda composite robust terhadap pelanggaran pre-trend hingga
-  $\bar M \approx 0{,}5$ (slope pasca-perlakuan hingga separuh perubahan
-  pra-perlakuan terbesar).
+  $\bar M \approx 0{,}5$.
 \end{frame}
 
 \begin{frame}[label=bk_report]{B5 $\;$ Apakah penurunan ini artefak pelaporan?}
@@ -560,15 +499,12 @@
   \begin{enumerate}\small
     \item \textbf{Pencurian \emphc{naik}} sementara komunal turun --- collapse
       seragam akan menekan keduanya.
-    \item \textbf{Item form placebo} (usia, jenis kelamin kepala desa) tak bergerak
-      berarti di bawah estimator primer.
-    \item \textbf{ACLED (berbasis media):} kejadian naik, tetapi 16/24 aksi mob di
-      desa treated bersifat \emph{sasaran-individual} (main hakim sendiri / tuduhan
-      pencurian), bukan komunal.
+    \item \textbf{Item placebo} (usia, jenis kelamin kepala desa) tak bergerak berarti.
+    \item \textbf{ACLED (berbasis media):} kejadian naik, tetapi 16/24 aksi mob
+      bersifat sasaran-individual (main hakim sendiri), bukan komunal.
     \item \textbf{Heterogenitas polarisasi:} penurunan \emph{lebih besar} di tempat
-      polarisasi kelompok pra-perlakuan lebih tinggi (agama $-0{,}020^{***}$) ---
-      guncangan pelaporan tak punya alasan bervariasi dengan polarisasi; mekanisme
-      antar-kelompok punya.
+      polarisasi lebih tinggi (agama $-0{,}020^{***}$) --- guncangan pelaporan tak
+      punya alasan bervariasi dengan polarisasi; mekanisme antar-kelompok punya.
   \end{enumerate}
 \end{frame}
 
@@ -585,101 +521,46 @@
   \end{tabular}
   \end{center}
   \vspace{0.2em}
-  \small
-  Magnitude adalah satu skalar per gempa (energi sumber); MMI adalah medan spasial
-  (guncangan yang dialami). Dua gempa magnitude-terbesar (M8,4, M8,6) adalah rupture
-  \emph{lepas pantai} yang dalam $\Rightarrow$ footprint kecil, efek $\approx$ nol.
-  Efek scaling dengan \textbf{footprint merusak di darat} --- notasi intensitas yang
-  dipakai Kirchberger (2017).
+  \small Magnitude $=$ satu angka per gempa (energi sumber); MMI $=$ guncangan yang
+  dialami tiap lokasi. Dua gempa magnitude-terbesar (M8,4, M8,6) adalah rupture
+  lepas pantai dalam $\Rightarrow$ footprint kecil, efek $\approx$ nol. Efek scaling
+  dengan \textbf{footprint merusak di darat} --- notasi intensitas (Kirchberger 2017).
 \end{frame}
 
-\begin{frame}[label=bk_krb]{B7 $\;$ Seleksi sampel KRB?}
+\begin{frame}[label=bk_krb]{B7 $\;$ Apakah pemilihan sampel (peta KRB) memengaruhi hasil?}
   \begin{itemize}\small
-    \item Peta bahaya 2010 diterapkan ke sebagian kohort pra-2010 --- kekhawatiran:
-      seleksi pada peta yang terbit belakangan.
+    \item Peta bahaya 2010 dipakai pada sebagian kohort pra-2010 --- kekhawatiran seleksi.
     \item \textbf{Peta tidak menyeleksi kelompok treated:} sampel KRB dan nasional
-      memuat pada dasarnya desa-gelombang treated yang sama (50.372 vs 51.310) ---
-      hampir semua desa terguncang kuat sudah berada di zona bahaya.
-    \item \textbf{Buang restriksi sepenuhnya:} pada sampel nasional penuh efek
-      bertahan, TWFE $-0{,}017$ composite dan $-0{,}007$ \emph{warga} (keduanya
-      $p<0{,}01$), vs $-0{,}019$ / $-0{,}009$ in-sample.
+      memuat desa-gelombang treated yang praktis sama (50.372 vs 51.310).
+    \item \textbf{Buang restriksi sepenuhnya:} pada sampel nasional efek bertahan,
+      TWFE $-0{,}017$ composite dan $-0{,}007$ \emph{warga} (keduanya $p<0{,}01$).
   \end{itemize}
   \vspace{0.4em}
-  \takeaway{KRB memperbaiki counterfactual; ia tidak menciptakan hasil.}
+  \takeaway{Peta KRB memperbaiki pembanding; ia tidak menciptakan hasil.}
 \end{frame}
 
-\begin{frame}[label=bk_repeat]{B8 $\;$ Treatment absorbing / repeated shock}
+\begin{frame}[label=bk_repeat]{B8 $\;$ Bagaimana kalau desa terguncang lebih dari sekali?}
   \begin{itemize}\small
-    \item Kekhawatiran: desain absorbing first-exposure mengabaikan bahwa sebagian
-      desa terguncang lebih dari sekali.
-    \item \textbf{Jarang:} 96,6\% desa treated terguncang di atas threshold hanya
-      pada satu jendela survei; 3,4\% pada dua atau lebih.
-    \item \textbf{Re-eksposur tak menambah apa pun yang terdeteksi:} indikator
-      guncangan-kedua yang terpisah bernilai kecil dan tak signifikan $+0{,}004$
-      ($p=0{,}75$).
-    \item Konsisten dengan \textbf{state change guncangan-pertama}, bukan dosis yang
-      menumpuk --- persis yang diasumsikan desain absorbing.
+    \item \textbf{Jarang:} 96,6\% desa treated terguncang kuat hanya pada satu
+      gelombang survei; 3,4\% pada dua atau lebih.
+    \item \textbf{Guncangan kedua tak menambah efek:} indikator guncangan-kedua
+      bernilai kecil dan tak signifikan $+0{,}004$ ($p=0{,}75$).
+    \item Konsisten dengan \textbf{perubahan-keadaan sekali}, bukan dosis yang
+      menumpuk.
   \end{itemize}
 \end{frame}
 
-\begin{frame}[label=bk_robust]{B9 $\;$ Robustness: exposure \& inferensi}
+\begin{frame}[label=bk_robust]{B9 $\;$ Daftar uji ketahanan}
   \begin{itemize}\small
     \item \textbf{Gradien intensitas:} MMI$\geq$V $-0{,}007^{***}$; MMI$\geq$VII
-      lebih besar pada bentuk reduced --- dose-responsive, bukan knife-edge di VI.
-    \item \textbf{MMI turunan-PGA} (ukuran instrumental independen): mereproduksi
-      efek, CS $-0{,}012$ ($p=0{,}04$) vs MMI-ShakeMap $-0{,}012$.
-    \item \textbf{Conley} spatial-HAC (50--150 km): signifikan pada 1\%.
-    \item \textbf{Oster (2019):} set kontrol penuh menggeser estimasi \emph{menjauh}
-      dari nol --- seleksi pada unobservable harus berlawanan dengan seleksi teramati.
+      lebih besar --- dose-responsive, bukan knife-edge di VI.
+    \item \textbf{MMI turunan-PGA} (ukuran independen): mereproduksi efek,
+      CS $-0{,}012$ ($p=0{,}04$).
+    \item \textbf{Conley} spatial-HAC (50--150 km): signifikan 1\%.
+    \item \textbf{Oster (2019):} kontrol penuh menggeser estimasi \emph{menjauh} dari nol.
     \item \textbf{Wild-cluster bootstrap} (28 provinsi): tidak menolak
       ($p\approx0{,}16$) --- dilaporkan, tidak disembunyikan.
   \end{itemize}
-\end{frame}
-
-\begin{frame}[label=bk_disp]{B10 $\;$ Tanpa displacement spasial}
-  \small Di antara 35.103 desa never-treated, ditetapkan ke ring proximity menurut
-  jarak ke desa treated terdekat:
-  \vspace{0.3em}
-  \begin{center}
-  \begin{tabular}{lc}
-    \toprule
-    Ring & Efek pada konflik \\
-    \midrule
-    Langsung (treated)   & $-0{,}0126$ \\
-    0--25 km             & $-0{,}0084$ \\
-    25--50 km            & $-0{,}0044$ \\
-    50--100 km           & $-0{,}0089$ \\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \vspace{0.2em}
-  \small
-  Displacement memprediksi ring \emph{positif}; setiap ring negatif, tak ada yang
-  signifikan positif. Penurunan lokal \textbf{tidak} dipindah ke tetangga. Konflik
-  komunal bersifat place-bound, tak seperti kelompok bersenjata mobile (kontras:
-  Amarasinghe dkk. 2025).
-\end{frame}
-
-\begin{frame}[label=bk_balance]{B11 $\;$ Balance pra-perlakuan}
-  \small Eventually-treated vs never-treated pada wave 2005 (sampel KRB):
-  \vspace{0.3em}
-  \begin{center}
-  \begin{tabular}{lccc}
-    \toprule
-    Variabel & Treated & Never & Norm. diff. \\
-    \midrule
-    Konflik komunal       & 0,029 & 0,024 & $0{,}031$ \\
-    Populasi              & 3.026 & 3.304 & $-0{,}069$ \\
-    Listrik rumah tangga  & 0,932 & 0,954 & $-0{,}094$ \\
-    Puskesmas             & 0,514 & 0,431 & $0{,}147$ \\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \vspace{0.2em}
-  \small
-  Kesepuluh normalized difference jauh di bawah threshold 0,25. Desa treated, kalau
-  ada, justru \emph{lebih kecil} populasinya --- berlawanan dengan cerita bahwa gempa
-  memilih tempat lebih padat. Perbedaan level diserap village FE.
 \end{frame}
 
 \end{document}
