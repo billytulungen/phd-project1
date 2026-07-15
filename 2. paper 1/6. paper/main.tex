@@ -1435,34 +1435,15 @@ designs of the rest of this section, not on the local comparison.
 
 \paragraph{Treatment-outcome timing.}
 Because PODES conflict at wave $t$ covers the twelve months before May enumeration,
-an earthquake that falls \emph{inside} that window gives a partial-exposure $t=0$
-outcome, mixing pre- and post-shock months, while a shock that predates the window
-gives a clean, fully-post outcome. We audit every earthquake by exact date
-(Table~\ref{tab:timing_clean}, Panel A): among the 26 stacked earthquakes, 90
-percent of first-treated villages are clean-post, and the partial-exposure share is
-dominated by the 2005-wave mega-events (the December 2004 Aceh tsunami and March 2005
-Nias earthquake), the early cohorts we already treat separately, while every major
-earthquake that carries the effect (Padang 2009, Pidie Jaya 2016, Lombok and Palu
-2018) is clean-post. Restricting the estimate to clean-post cohorts, which drops the
-$23{,}198$ partial-exposure village-waves, does not weaken the result: if anything it
-is slightly larger ($-0.0130$ versus $-0.0111$, Panel B, a within-noise move
-consistent with attenuation of the partial-exposure $t=0$ outcome), and it turns the
-definition-stable \emph{warga} outcome marginally significant ($-0.0041$,
-$p = 0.06$). This restriction excludes the partial cohorts, chiefly the 2004--05
-Aceh and Nias mega-events, rather than re-timing them to a later clean wave, so it
-changes cohort composition; re-timing is the stricter alternative we do not
-implement. The finding is therefore not an artifact of outcomes measured across,
-rather than after, the shock.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Treatment-Outcome Timing: Clean-Post versus Partial Exposure\\
-    \textit{Ninety percent of stacked-design villages are clean-post, and
-    restricting to clean-post cohorts strengthens the effect.}}
-  \label{tab:timing_clean}
-  \footnotesize
-  \input{tables/tab_timing_clean_nb2005.tex}
-\end{table}
+an earthquake inside that window gives a partial-exposure $t=0$ outcome. An
+exact-date audit of all 26 stacked earthquakes shows 90 percent of first-treated
+villages are clean-post, the partial share is dominated by the 2004--05 Aceh and
+Nias mega-events we already treat separately, and every major earthquake that
+carries the effect is clean-post. Restricting to clean-post cohorts leaves the
+estimate slightly larger ($-0.0130$ versus $-0.0111$) and turns the
+definition-stable \emph{warga} outcome marginally significant ($p = 0.06$), so the
+finding is not an artifact of outcomes measured across, rather than after, the shock
+(Appendix~\ref{app:timing_detail}, Table~\ref{tab:timing_clean}).
 
 \paragraph{Parallel trends.}
 
@@ -2686,6 +2667,39 @@ the single largest cohort, the Pidie Jaya event, is the positive Aceh cohort we 
 and set aside in the cohort analysis (Section~\ref{sec:results}); these are the
 exceptions the pooled sign survives. Among the sixteen smaller events the mean is a
 precise zero ($-0.001$), nine of sixteen negative, indistinguishable from noise.
+
+\subsection{Treatment-Outcome Timing: Full Audit}
+\label{app:timing_detail}
+
+This appendix expands the treatment-outcome timing check of
+Section~\ref{sec:robustness}. Because PODES conflict at wave $t$ covers the twelve
+months before May enumeration, an earthquake that falls \emph{inside} that window
+gives a partial-exposure $t=0$ outcome, mixing pre- and post-shock months, while a
+shock that predates the window gives a clean, fully-post outcome. We audit every
+earthquake by exact date (Table~\ref{tab:timing_clean}, Panel A): among the 26
+stacked earthquakes, 90 percent of first-treated villages are clean-post, and the
+partial-exposure share is dominated by the 2005-wave mega-events (the December 2004
+Aceh tsunami and March 2005 Nias earthquake), the early cohorts we already treat
+separately, while every major earthquake that carries the effect (Padang 2009, Pidie
+Jaya 2016, Lombok and Palu 2018) is clean-post. Restricting the estimate to
+clean-post cohorts, which drops the $23{,}198$ partial-exposure village-waves, does
+not weaken the result: if anything it is slightly larger ($-0.0130$ versus
+$-0.0111$, Panel B, a within-noise move consistent with attenuation of the
+partial-exposure $t=0$ outcome), and it turns the definition-stable \emph{warga}
+outcome marginally significant ($-0.0041$, $p = 0.06$). This restriction excludes the
+partial cohorts, chiefly the 2004--05 Aceh and Nias mega-events, rather than
+re-timing them to a later clean wave, so it changes cohort composition; re-timing is
+the stricter alternative we do not implement.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Treatment-Outcome Timing: Clean-Post versus Partial Exposure\\
+    \textit{Ninety percent of stacked-design villages are clean-post, and
+    restricting to clean-post cohorts strengthens the effect.}}
+  \label{tab:timing_clean}
+  \footnotesize
+  \input{tables/tab_timing_clean_nb2005.tex}
+\end{table}
 
 \subsection{Benchmark TWFE: Distributed-Lag Estimates}
 

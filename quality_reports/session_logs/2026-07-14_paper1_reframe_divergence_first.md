@@ -135,3 +135,16 @@ nothing. Cumulative dose n_cum: composite -0.0039 p=0.21, warga -0.0017 p=0.51. 
 change from the FIRST damage-level shock, not an accumulating dose -> VALIDATES the absorbing design against
 the repeated-shocks critique. Added compact paragraph to §6 "Robustness to Design and Spatial Structure"
 (subsec:altmmi). Compiles 118pp clean. STILL OPEN: #6 Susenas (blocked), #7 length 73pp->~45pp.
+
+## Addendum 6: #7 length cut STARTED (2026-07-15)
+Measured: conclusion starts PDF p70, main text ~72pp; target ~45pp => must relocate ~27pp (~1/3 of main).
+One clean MOVE done: §6.1 "How Many Shocks" para 3 (two-way clustering, disjoint-control 300-partition,
+aftershock independence, large-vs-small split detail) -> new appendix subsec app:event_inference_detail
+(VERBATIM move, substance preserved). Main para compressed 54->19 lines. Refs intact, compiles 118pp
+(total unchanged = content moved not deleted). Savings ~1pp main. LESSON: each careful appendix-move ~1pp,
+so 45pp needs ~25 moves -> author-judgment-heavy, needs a per-block plan not blind bulk relocation.
+PROPOSED CUT PLAN (main->appendix, est. savings): §6.2 Identification Threats detail (~3-4pp),
+§3 Data construction detail PODES/Sample/Descriptives (~3-4pp), §6.1 local-design matched detail + Table
+event_inference + Table local_stacked (~2-3pp), §5.5 Displacement detail (~1-2pp), §5.1 group-het/dose
+(~1pp), §6.4 Conditional Trends (~1pp), §4 Identification Assumptions detail (~1-2pp), Intro+Concl prose
+tighten (~2-3pp). Realistic reach ~52-57pp without touching core; 45pp needs cutting into core = author call.
