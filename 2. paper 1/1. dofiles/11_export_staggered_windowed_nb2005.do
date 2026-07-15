@@ -132,6 +132,45 @@ quietly count if tw <= 0
 local ev_tw_p = 2*min(`_pg', r(N)/9999)
 if `ev_tw_p' > 1 local ev_tw_p = 1
 
+* ── Panel C, warga column: same earthquake-level inference on the definition-stable
+* outcome (per-event warga effects built by 31_warga_shocklevel_nb2005.do) ──
+capture confirm file "3. temp/warga_event_specific.dta"
+if _rc == 0 {
+    use "3. temp/warga_event_specific.dta", clear
+    drop if missing(bw)
+    quietly summarize bw [aw=n_treat_event]
+    local evw_tw = r(mean)
+    quietly count if bw < 0
+    local evw_neg = r(N)
+    quietly ttest bw == 0
+    local evw_eq   = r(mu_1)
+    local evw_eq_p = r(p)
+    set seed 42
+    tempname bpfw
+    tempfile drawsw
+    postfile `bpfw' double tw using `drawsw', replace
+    forvalues r = 1/9999 {
+        preserve
+            bsample
+            quietly summarize bw [aw=n_treat_event]
+            post `bpfw' (r(mean))
+        restore
+    }
+    postclose `bpfw'
+    use `drawsw', clear
+    quietly summarize tw
+    local evw_tw_se = r(sd)
+    quietly count if tw >= 0
+    local _pgw = r(N)/9999
+    quietly count if tw <= 0
+    local evw_tw_p = 2*min(`_pgw', r(N)/9999)
+    if `evw_tw_p' > 1 local evw_tw_p = 1
+}
+else {
+    di as error "WARN: warga_event_specific.dta missing; run 31_warga_shocklevel first. Panel C warga -> ---"
+    local evw_tw = .
+}
+
 * ── stars helper (via p) done inline ─────────────────────────────────────────
 * ── Write LaTeX table ────────────────────────────────────────────────────────
 * NOTE: use \(...\) for inline math (NOT $...$) — Stata expands $name as a global

@@ -188,3 +188,22 @@ not the 2005 g4/Padang cell which is unavailable). Reviewer's premise (2005 cont
 RECOMMENDATION: don't build a new design; add ONE clarifying sentence to §3/§4 that estimation excludes the
 2005 wave -> composite definition-consistent -> pre-trend not a definition artifact. Pending user OK (they said
 don't put in paper yet). Pre-trend still defended on merits (HonestDiD + warga + disclosure), unchanged.
+
+## Addendum 10: #10 KRB explored + Tier 1-3 IMPLEMENTED into paper (2026-07-15, Stata MCP verified)
+#10 KRB vintage (do-files 32 timeout/33 TWFE): effect SURVIVES without KRB restriction. TWFE full-national
+composite -0.0171 (p<0.001), warga -0.0071 (p=0.007) vs in-sample -0.0193/-0.0085. Treated village-waves
+near-identical (KRB 50,372 vs full 51,310) -> map does NOT select treated; only changes control pool. CS
+full-national too slow (timeout); TWFE is valid standard robustness. KRB concern CLOSED.
+IMPLEMENTED into main.tex (compiles clean 118pp, verified numbers):
+- #10: §3 sample-restriction para -> added full-national TWFE robustness sentence.
+- #3: §4.3 -> pre-trend rejection NOT a 2008-definition artifact (2005 wave drops for want of lag; 2008-24
+  restriction is a numerical no-op; verified do 29/30).
+- #2 Fig 4 caption: now reports average-lead p=0.71 AND joint group-time Wald p=0.017.
+- #1 footprint reframe: §6.1 "major earthquakes" -> defined as on-land damaging FOOTPRINT (# MMI>=VI villages),
+  NOT seismic magnitude (raw mag doesn't predict; 2 largest-mag offshore events small footprint/near-zero);
+  grounded in Kirchberger(2017) intensity-based exposure. Qualitative (precise corr numbers held for do-file).
+- Tier 3 formalities: added Data Availability + Acknowledgments[placeholder] + Declarations sections after conclusion.
+STILL OPEN: #4 warga->Panel C (numbers ready from do-file 31: -0.0080 SE0.0051 p=0.107, eq -0.0015, 16/26 neg;
+needs reproducible integration into 11_export OR soften "co-primary"); length ~65pp; Susenas (blocked).
+Kirchberger(2017) PDF read: uses MMI ShakeMap NOT magnitude ("earthquake has only one magnitude and one
+epicenter but produces a range of intensities"); MMI as IV for destruction. Validates Paper 1's MMI + footprint.
