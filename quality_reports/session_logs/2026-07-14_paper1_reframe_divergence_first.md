@@ -163,3 +163,14 @@ preserving ALL substance. Most PAGE-efficient remaining: move major FLOATS (data
 mechanism composition tables) to appendix + compress largest prose blocks (§3 Data, §7.1 Discriminating
 Evidence). To truly hit 45-55pp likely needs some DELETION of redundancy (conflicts w/ "no substance loss")
 OR author calls on core compression. RECOMMEND continue with table-moves next.
+
+## Addendum 8: #7 float-packing = the real page win (2026-07-15)
+KEY FINDING: page count was float-dominated, not prose-dominated. 13 of 15 main-text floats used [H]
+(float-here) forcing exact placement + whitespace bloat -- which top journals NEVER use. Changed all
+main-text [H]->[htbp] (perl, only before \appendix; backup /tmp/main_backup_preH.tex). ZERO content change,
+100% substance preserved, top-journal-correct formatting. RESULT: conclusion PDF page 68->63, total 121->117.
+Combined with the 6 content moves this session: main text ~72pp -> ~65pp (conclusion page 70->63). Compiles
+clean, no "too many unprocessed floats", floats now pack at page top (visually verified p26), refs intact.
+#7 STATE: ~65pp main, top-journal float formatting, substance fully preserved. Pushing below ~60pp needs
+author-guided CONTENT compression of robustness/mechanism (reviewer values that robustness) = author call.
+SESSION TOTAL: reviewer #1,2,3,4,5 DONE + reproducibility + #7 to ~65pp; only #6 Susenas (data-blocked) open.
