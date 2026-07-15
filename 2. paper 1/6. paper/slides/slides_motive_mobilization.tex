@@ -452,6 +452,14 @@
 %==============================================================================
 \appendix
 \section{Backup slides}
+% footer for backup slides: a "back to talk" hyperlink
+\setbeamertemplate{footline}{%
+  \hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1ex,leftskip=1em,rightskip=1em]{}%
+    {\color{mut}\scriptsize Backup \hfill
+     \hyperlink{main_findings}{{\color{teal}$\hookleftarrow$ back to talk}} \hfill
+     \insertframenumber}%
+  \end{beamercolorbox}}%
+}
 
 {\setbeamertemplate{footline}{}
 \begin{frame}[plain]
@@ -462,7 +470,7 @@
   \vfill
 \end{frame}}
 
-\begin{frame}{B1 $\;$ All estimators agree in sign}
+\begin{frame}[label=bk_est]{B1 $\;$ All estimators agree in sign}
   \centering
   \begin{tabular}{lcc}
     \toprule
@@ -481,7 +489,7 @@
   Goodman--Bacon: \textbf{96.2\%} of weight on clean treated-vs-never comparisons.
 \end{frame}
 
-\begin{frame}{B2 $\;$ Only 26 earthquakes? Event-level inference}
+\begin{frame}[label=bk_event]{B2 $\;$ Only 26 earthquakes? Event-level inference}
   \small The assignment unit is the \textbf{earthquake}, so we push inference there.
   \vspace{0.3em}
   \centering
@@ -505,7 +513,7 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{B3 $\;$ Pre-trends: the individual leads}
+\begin{frame}[label=bk_leads]{B3 $\;$ Pre-trends: the individual leads}
   \centering
   \begin{tabular}{lcc}
     \toprule
@@ -527,7 +535,7 @@
   excluded from estimation (first-wave lag), so the sample is entirely 2008--2024.
 \end{frame}
 
-\begin{frame}{B4 $\;$ HonestDiD sensitivity}
+\begin{frame}[label=bk_honest]{B4 $\;$ HonestDiD sensitivity}
   \centering
   \includegraphics[height=0.66\textheight]{fig_honestdid_rm_cs_nb2005.pdf}\\
   {\scriptsize\color{mut} Relative-magnitude restriction, target $t_0$.}
@@ -536,7 +544,7 @@
   $\bar M \approx 0.5$ (post-period slope up to half the largest pre-period change).
 \end{frame}
 
-\begin{frame}{B5 $\;$ Is the decline a reporting artifact?}
+\begin{frame}[label=bk_report]{B5 $\;$ Is the decline a reporting artifact?}
   Same village head reports all items. A uniform reporting shock cannot explain:
   \begin{enumerate}\small
     \item \textbf{Theft \emphc{rises}} while communal falls --- a uniform collapse
@@ -552,7 +560,7 @@
   \end{enumerate}
 \end{frame}
 
-\begin{frame}{B6 $\;$ ``Larger earthquakes'' $=$ footprint, not magnitude}
+\begin{frame}[label=bk_mag]{B6 $\;$ ``Larger earthquakes'' $=$ footprint, not magnitude}
   \centering
   \begin{tabular}{lc}
     \toprule
@@ -572,7 +580,7 @@
   notion used by Kirchberger (2017).
 \end{frame}
 
-\begin{frame}{B7 $\;$ KRB sample selection?}
+\begin{frame}[label=bk_krb]{B7 $\;$ KRB sample selection?}
   \begin{itemize}\small
     \item The 2010 hazard map is applied to some pre-2010 cohorts --- concern:
       selection on a post-treatment map.
@@ -587,7 +595,7 @@
   \takeaway{KRB improves the counterfactual; it does not manufacture the result.}
 \end{frame}
 
-\begin{frame}{B8 $\;$ Absorbing treatment / repeated shocks}
+\begin{frame}[label=bk_repeat]{B8 $\;$ Absorbing treatment / repeated shocks}
   \begin{itemize}\small
     \item Concern: absorbing first-exposure ignores that some villages are struck
       more than once.
@@ -600,7 +608,7 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{B9 $\;$ Robustness: exposure \& inference}
+\begin{frame}[label=bk_robust]{B9 $\;$ Robustness: exposure \& inference}
   \begin{itemize}\small
     \item \textbf{Intensity gradient:} MMI$\geq$V $-0.007^{***}$; MMI$\geq$VII larger
       in the reduced form --- dose-responsive, not a knife-edge at VI.
@@ -615,7 +623,7 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{B10 $\;$ No spatial displacement}
+\begin{frame}[label=bk_disp]{B10 $\;$ No spatial displacement}
   \small Among 35{,}103 never-treated villages, assigned to proximity rings by
   distance to the nearest treated village:
   \vspace{0.3em}
@@ -638,7 +646,7 @@
   (contrast: Amarasinghe et al. 2025).
 \end{frame}
 
-\begin{frame}{B11 $\;$ Pre-treatment balance}
+\begin{frame}[label=bk_balance]{B11 $\;$ Pre-treatment balance}
   \small Eventually-treated vs never-treated at the 2005 wave (KRB sample):
   \vspace{0.3em}
   \centering
