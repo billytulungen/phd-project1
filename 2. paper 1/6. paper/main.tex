@@ -529,7 +529,15 @@ which absorb any time-invariant hazard level; identification comes from the timi
 of exposure within this fixed set, not from the map's boundaries. We nonetheless
 treat the earliest cohorts, whose events predate the map, with the same caution we
 apply throughout, and the result is robust to dropping them one cohort at a time
-(Section~\ref{sec:robustness}).
+(Section~\ref{sec:robustness}). Two further facts show the map is not selecting the
+result. First, the restriction barely touches the treated group: virtually all
+strongly shaken villages already fall inside the hazard zones (the KRB and national
+samples contain essentially the same treated village-waves), so the map changes the
+comparison pool rather than which villages are treated. Second, dropping the
+hazard-zone restriction entirely and re-estimating on the full national sample
+leaves the effect intact (TWFE $-0.017$ composite and $-0.007$ \emph{warga}, both
+$p<0.01$, versus $-0.019$ and $-0.009$ in-sample), a mild attenuation as the control
+pool becomes more heterogeneous, not a disappearance.
 
 Figure~\ref{fig:map_treated} makes the design visible: it maps the ever-treated
 villages by first-exposure cohort, with the analysis sample as grey background and
