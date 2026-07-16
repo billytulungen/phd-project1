@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 B = os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1") + "/00. rawdata/PODES"
-T = "/Users/billytulungen/PhD Project/2. paper 1/3. temp"
+T = os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1") + "/3. temp"
 
 # per wave: list of files; key spec; var extraction spec
 # spec entries: out_name -> (list of raw cols, transform)

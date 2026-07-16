@@ -117,6 +117,7 @@ if `run_tierA' {
     * -- A.INT: build Tier-B intermediate inputs (3. temp/*.csv) from the panel +
     *   raw rasters. These feed the robustness/mechanism/event do-files in Tier B.
     *   All read the confidential panel, so they live inside Tier A.
+    _pystep "A.11b" "$GIS_PYTHON" "code/gis/07_build_village_centroids.py"         // -> village_centroids_p2005.csv (Conley + spatial placebo)
     _pystep "A.12" "$GIS_PYTHON" "code/gis/06_build_exposure_windowed.py"          // -> exposure_windowed_nb2005.csv (guard input)
     _pystep "A.13" "$GIS_PYTHON" "code/12_reanchor2005/06_build_exposure_windowed_p2005.py" // -> exposure_windowed_p2005.csv
     _pystep "A.14" "$GIS_PYTHON" "code/gis/04a_pga_spatial_join.py"                // PGA raster -> village
