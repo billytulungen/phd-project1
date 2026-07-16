@@ -172,6 +172,7 @@ if `run_stagg' {
     _step "B2.2" "code/08_analysis_sunab_nb2005.do"                     // Sun-Abraham IW
     _step "B2.3" "code/08_dcdh_absorbing_nb2005.do"                     // dCdH (absorbing)
     _step "B2.4" "code/08_robustness_dcdh_dinterval_nb2005.do"          // dCdH (switching) + D_interval
+    _step "B2.4b" "code/31_warga_shocklevel_nb2005.do"                  // -> warga_event_specific.dta (Panel C of staggered export)
     _step "B2.5" "code/11_export_staggered_windowed_nb2005.do"          // -> tab_staggered_windowed
     _step "B2.6" "code/11_export_dcdh_table_nb2005.do"                  // -> tab_dcdh
 }
@@ -205,6 +206,7 @@ if `run_robust' {
     _step "B3.7" "code/diag_g6_nocontrols_nb2005.do"                   // G6 panel for tab_loco Panel B
     _step "B3.8" "code/33_pga_windowed_robust_nb2005.do"              // PGA-derived MMI -> tab_pga_robust
     _step "B3.9" "code/08_snpk_analysis.do"                            // SNPK companion -> tab_snpk
+    _step "B3.10" "code/08_dropaceh_g6_nb2005.do"                      // -> tab:dropaceh_g6 (drop-G6/Aceh ATT)
 }
 
 ********************************************************************************
@@ -226,6 +228,8 @@ if `run_ident' {
     _step   "B4.8"  "code/28_timing_clean_nb2005.do"                   // -> tab_timing_clean
     _step   "B4.9"  "code/30_region_trends_clean_nb2005.do"            // -> tab_region_check
     _step   "B4.10" "code/08_balance_boottest_nb2005.do"              // -> tab_balance + wild bootstrap
+    _step   "B4.11" "code/08_covariate_pretrends_nb2005.do"           // -> tab:covtrends (covariate pre-trends)
+    _step   "B4.12" "code/08_badcontrol_baseline_nb2005.do"           // -> tab:badcontrol (bad-controls check)
 }
 
 ********************************************************************************
@@ -253,6 +257,7 @@ if `run_mech' {
 if `run_fig' {
     _step "B6.1" "code/10_eventstudy_estcomp_figs_nb2005.do"           // event study + estimator comparison figs
     _step "B6.2" "code/08_honestdid_sa_nb2005.do"                      // HonestDiD (Sun-Abraham; the version in the paper)
+    _step "B6.3" "code/08_export_dcdh_for_r_nb2005.do"                 // -> dcdh_betahat/sigma csv for the HonestDiD R figures
     * NOTE: 08_honestdid_dcdh_nb2005.do is intentionally NOT called — it errors
     *   (r199, malformed /// continuation) and feeds no displayed exhibit; the
     *   paper's HonestDiD table uses the Sun-Abraham run above.
