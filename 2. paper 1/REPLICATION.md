@@ -15,9 +15,18 @@ This document describes how to reproduce every number, table, and figure in
 
 Primary spec: absorbing, survey-window-aligned first exposure, LPM (`reghdfe`),
 `absorb(village_code wave_num) vce(cluster village_code)`.
-Headline: `D_treat` on `conflict_any` = **−0.0266*** (SE 0.0034), N = 228,750**.
-CS(2021) overall ATT = **−0.0288*** (SE 0.0087), N = 223,026** (2.9 pp, ≈ 60% of
-the 4.8% pre-treatment rate among ever-treated villages).
+Headline: `D_treat` on `conflict_any` = **−0.0194*** (SE 0.0033), N = 225,325**.
+CS(2021) overall ATT = **−0.0117** (SE 0.0055), N = 220,575** (1.2 pp, ≈ one
+quarter of the 4.8% pre-treatment rate among ever-treated villages).
+
+**Canonical analysis panel:** `4. cleandata/podes_mmi_p2005_b2005.dta`, harmonized
+to constant 2005 parent boundaries (`id_parent_2005`), built by the
+`1. dofiles/12_reanchor2005/` pipeline. It is unit-equivalent to the legacy
+`podes_mmi_native_b2005.dta` (identical 61,828 villages / `village_code` universe,
+`in_sample` = 296,093) and reproduces every core number to the digit (verified
+2026-07-16 via `12e_battery_p2005` / `12f_csdid_p2005`: CS −0.0117, TWFE −0.0194,
+drop-G6 −0.0202, `warga` −0.0085). Estimation uses PODES waves 2005--2024 only;
+no earlier wave enters the analysis.
 
 ---
 
