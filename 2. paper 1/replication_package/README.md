@@ -93,15 +93,26 @@ Stata command `which` on the machine that produced the results:
 
 ## Instructions to Replicators
 
-1. Set `root` and `GIS_PYTHON` at the top of `00_master_paper1_nb2005.do` to your local paths.
-2. Install the Stata packages listed under Software Requirements.
-3. **Obtain the confidential PODES microdata** from BPS (see Data Availability) and place the required raw inputs; set `run_tierA = 1` to build the panel. If you already have the derived panel, leave `run_tierA = 0` and confirm the guard-clause inputs exist.
-4. From `2. paper 1/`, run:
+1. Edit **`code/config.do`** (the only file you edit): set `$root` to the project
+   root that contains `code/` and the data folders, and, for Tier A only,
+   `$GIS_PYTHON` / `$GISENV` and the GIS environment variables noted there.
+2. Install the Stata packages: change into the `code/` folder and run
+   `do setup.do` (installs the packages under Software Requirements and prints
+   each installed version next to the pinned version for comparison). Also
+   `pip install -r code/gis/requirements.txt` for the Tier-A Python environment.
+3. **Obtain the confidential PODES microdata** from BPS (see Data Availability) and
+   the other raw inputs (`DATA_AVAILABILITY.md`); set `run_tierA = 1` in
+   `code/00_master.do` to build the panel and all `3. temp/` intermediates. If you
+   already have the derived panel and intermediates, leave `run_tierA = 0`; the
+   guard clause confirms the required inputs exist.
+4. Run the master (launch-directory robust: works from `code/` or the project root):
    ```stata
    do "code/00_master.do"
    ```
-5. Finalize HonestDiD figures in R: `Rscript "code/08_honestdid_r_dcdh_nb2005.R"`.
-6. Numbers are written to `2. log/*.log` and `5. output/tables/`; reconcile into `6. paper/tables/*.tex` per the mapping below.
+5. Finalize the HonestDiD publication figures in R (their input CSVs are produced
+   by step [B6.3]): `Rscript "code/08_honestdid_r_dcdh_nb2005.R"`.
+6. Numbers are written to `2. log/*.log` and `5. output/tables/`; reconcile into
+   `6. paper/tables/*.tex` per `code-check.csv`.
 
 ## List of tables and programs
 
