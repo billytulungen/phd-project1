@@ -18,9 +18,10 @@ replication_package/
 ├── codebook.md            Variable codebook for the analysis panel
 ├── code-check.csv         42 exhibits -> program -> log mapping
 ├── REPLICATION.md         Detailed replication guide (canonical panel, numbers)
-└── code/                  ALL code (60 .do + 6 .py + 1 .R), portable
+└── code/                  ALL code (78 .do + 26 .py + 1 .R), portable
     ├── config.do          <- EDIT $root/$GIS_PYTHON/$GISENV here (only file to edit)
-    ├── 00_master.do       <- run this from the code/ folder
+    ├── setup.do           <- install + verify pinned Stata packages
+    ├── 00_master.do       <- run this (launch-dir robust: code/ or project root)
     ├── clean_raw/         PODES cleaning (Tier A)
     ├── gis/               MMI/KRB/event spatial joins + Conley/permutation (Python)
     ├── 12_reanchor2005/   id_parent_2005 canonical panel + core checks
