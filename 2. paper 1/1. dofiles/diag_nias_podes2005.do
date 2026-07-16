@@ -15,17 +15,22 @@ log using "2. log/diag_nias_podes2005.log", replace text
 use "4. cleandata/podes_mmi_native_b2005.dta", clear
 di as text "  N total: " _N
 
-di as text "==== id / geo variables present ===="
-ds *id* *code* *parent* *prov* *kab*
-describe id_parent_2003 village_code, fullnames
-
 * build a 10-digit BPS string key: prefer id_parent_2003 (str10)
 capture confirm string variable id_parent_2003
 if !_rc {
     gen str10 geokey = id_parent_2003
+    di as text "  geokey source: id_parent_2003"
 }
 else {
-    tostring village_code, gen(geokey) format(%010.0f) force
+    capture confirm numeric variable village_code
+    if !_rc {
+        tostring village_code, gen(geokey) format(%010.0f) force
+        di as text "  geokey source: village_code (numeric->str)"
+    }
+    else {
+        gen str10 geokey = string(village_code)
+        di as text "  geokey source: village_code (string)"
+    }
 }
 di as text "  sample geokey values:"
 list geokey in 1/3, clean noobs
