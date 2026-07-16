@@ -43,6 +43,9 @@ capture log close
 do "config.do"           // sets $root, $GIS_PYTHON, $GISENV
 cd "$root"
 capture mkdir "2. log"
+capture mkdir "3. temp"
+capture mkdir "4. cleandata"
+capture mkdir "5. output"
 capture mkdir "5. output/tables"
 capture mkdir "5. output/figures"
 
@@ -76,8 +79,11 @@ end
 capture program drop _pystep
 program define _pystep
     args tag pyexe file
-    di as text _newline "[`tag'] python `file'"
-    shell "$GIS_PYTHON" "`file'"
+    di as text _newline "[`tag'] `pyexe' `file'"
+    shell "`pyexe'" "`file'"
+    // NOTE: Stata `shell' does not propagate the child exit code, so a failed
+    // GIS build will not halt the master. After a Tier-A run, confirm the
+    // expected 3. temp/ and 4. cleandata/ outputs exist before trusting Tier B.
 end
 
 ********************************************************************************
@@ -100,16 +106,42 @@ if `run_tierA' {
     _step   "A.9"  "code/12_reanchor2005/12a_collapse_podes_p2005.do"   // collapse to id_parent_2005
     _step   "A.10" "code/12_reanchor2005/12b_merge_mmi_p2005.do"        // merge MMI -> podes_mmi_p2005_b2005.dta
     _step   "A.11" "code/12_reanchor2005/12d_build_firstexp_p2005.do"   // windowed first exposure (p2005)
+
+    * -- A.INT: build Tier-B intermediate inputs (3. temp/*.csv) from the panel +
+    *   raw rasters. These feed the robustness/mechanism/event do-files in Tier B.
+    *   All read the confidential panel, so they live inside Tier A.
+    _pystep "A.12" "$GIS_PYTHON" "code/gis/06_build_exposure_windowed.py"          // -> exposure_windowed_nb2005.csv (guard input)
+    _pystep "A.13" "$GIS_PYTHON" "code/12_reanchor2005/06_build_exposure_windowed_p2005.py" // -> exposure_windowed_p2005.csv
+    _pystep "A.14" "$GIS_PYTHON" "code/gis/04a_pga_spatial_join.py"                // PGA raster -> village
+    _pystep "A.15" "$GIS_PYTHON" "code/gis/06b_build_pga_windowed.py"              // -> pga_event_raw / pga windowed
+    _pystep "A.16" "$GIS_PYTHON" "code/gis/08_acled_event_join.py"                 // -> acled_event_wave_nb2005.csv
+    _pystep "A.17" "$GIS_PYTHON" "code/gis/08_snpk_build.py"                       // -> snpk_panel_kab_2005_2014.csv
+    _pystep "A.18" "$GIS_PYTHON" "code/gis/08_build_firstexp_loeo_lowint.py"       // -> firstexp_loeo / lowint
+    _pystep "A.19" "$GIS_PYTHON" "code/gis/08_build_thresholds.py"                 // -> firstexp_thresholds_nb2005.csv
+    _pystep "A.20" "$GIS_PYTHON" "code/gis/08_sutva_spatial.py"                    // -> sutva_spatial_nb2005.csv
+    _pystep "A.21" "$GIS_PYTHON" "code/gis/09_build_displacement_rings.py"         // -> displacement_rings_nb2005.csv
+    _pystep "A.22" "$GIS_PYTHON" "code/gis/09_build_mech_fresh.py"                 // -> mech_fresh_nb2005.csv
+    _pystep "A.23" "$GIS_PYTHON" "code/12_reanchor2005/09_build_mech_fresh_p2005.py" // -> mech_fresh_p2005.csv
+    _pystep "A.24" "$GIS_PYTHON" "code/gis/09_build_mech_mobilization.py"          // -> mech_mobilization_nb2005.csv
+    _pystep "A.25" "$GIS_PYTHON" "code/gis/09_build_mech_socialcapital.py"         // -> mech_socialcapital_nb2005.csv
+    _pystep "A.26" "$GIS_PYTHON" "code/gis/09_build_polarization.py"               // -> polarization_kab.csv
+    _pystep "A.27" "$GIS_PYTHON" "code/gis/11_build_spatial_randomization.py"      // -> spatial_placebo_assignments.csv
+    _pystep "A.28" "$GIS_PYTHON" "code/gis/12_build_local_control_stacks.py"       // -> local_control_stacks.csv
+    _pystep "A.29" "$GIS_PYTHON" "code/gis/13b_event_region_labels.py"             // -> event_region_labels.csv
+    _pystep "A.30" "$GIS_PYTHON" "code/gis/13d_timing_audit.py"                    // -> partial_events.csv
+    _pystep "A.31" "$GIS_PYTHON" "code/gis/10_maps_timeline_nb2005.py"             // -> maps + cohort timeline figures
 }
 
 * -- Guard: required inputs for Tier B ----------------------------------------
 foreach f in "4. cleandata/podes_mmi_native_b2005.dta" ///
+             "4. cleandata/podes_mmi_p2005_b2005.dta"   ///
              "4. cleandata/mmi_event_raw.csv"           ///
-             "3. temp/exposure_windowed_nb2005.csv" {
+             "3. temp/exposure_windowed_nb2005.csv"     ///
+             "3. temp/exposure_windowed_p2005.csv" {
     capture confirm file "`f'"
     if _rc {
         di as error "MISSING Tier-A input: `f'"
-        di as error "  Run [A] (set run_tierA=1) or build it per REPLICATION.md."
+        di as error "  Run [A] (set run_tierA=1) or obtain it per README.md / DATA_AVAILABILITY.md."
         error 601
     }
 }
