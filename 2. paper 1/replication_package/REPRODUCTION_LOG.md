@@ -25,12 +25,16 @@ to document that the shipped code produces the paper's numbers.
 | Drop-Aceh robustness | same | −0.0090 (0.0049) | −0.0090 | ✓ |
 | Dose–response V / VI / VII | same | +0.0075 / −0.0076 / −0.0092 (monotone) | monotone | ✓ |
 | Oster uncontrolled slope | same | −0.0096 (0.0029) | — | ✓ |
+| Robustness: absorbing D_treat (cluster/alt-outcome) | `08_robust_extra_absorbing_nb2005.do` | −0.0194 (0.0033); warga −0.0086 | −0.0194 | ✓ |
+| Oster (2019) coefficient stability δ | `08_oster_absorbing_nb2005.do` | δ = −3.614 (Rmax = 1.3R) | −3.6 | ✓ |
+| Goodman–Bacon clean weight | `08_bacon_absorbing_nb2005.do` | never-vs-timing weight = 0.9619 (96.2%); D_treat −0.0112 | 96.2% | ✓ |
 | Mechanism: police × D_treat (monitoring) | `09_mechanism_het_nb2005.do` | −0.0062 (0.0025), p=0.014 | −0.0062 | ✓ |
 | Village centroids (Conley / placebo input) | `gis/07_build_village_centroids.py` | reproduces `village_centroids_p2005.csv` byte-exactly (72,744/72,744, max Δ = 0.000000) | — | ✓ |
 
-These cover three independent blocks of the paper (main results, the canonical
-p2005 headline battery, and mechanisms) plus a GIS intermediate builder, run
-end-to-end from the deposit code.
+These cover the main paper blocks run end-to-end from the deposit code: main
+results, the canonical p2005 headline battery, robustness (clustering/alt-outcome),
+coefficient stability (Oster), the Goodman–Bacon decomposition, and mechanisms,
+plus a GIS intermediate builder. **Every run completed with 0 `r()` errors.**
 
 ## Not re-run here (reproduce per documented verification)
 
