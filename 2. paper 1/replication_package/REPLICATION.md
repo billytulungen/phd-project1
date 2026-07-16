@@ -33,8 +33,10 @@ no earlier wave enters the analysis.
 ## Quick start (Tier B)
 
 ```stata
-cd "/Users/billytulungen/PhD Project/2. paper 1"
-do "1. dofiles/00_master_paper1_nb2005.do"
+* 1. edit code/config.do ($root, and $GIS_PYTHON/$GISENV for Tier A)
+* 2. cd into the code/ folder, then:
+do "setup.do"          // install + verify pinned Stata packages
+do "00_master.do"      // launch-dir robust; leave run_tierA = 0 for Tier B
 ```
 
 - Input: `4. cleandata/podes_mmi_native_b2005.dta` (+ `3. temp/*windowed*`,
@@ -141,21 +143,25 @@ of any shared output, per project data-governance rules.
 
 ---
 
-## Verified headline numbers (live Stata MCP, 2026-07-10)
+## Verified headline numbers (current anchors, 2026-07-16 audit)
+
+These are the current, mutually consistent anchors (they supersede an earlier
+2026-07-10 ledger whose absorbing spec/sample were later revised). They match
+`README.md`, `code/00_master.do`, and `code-check.csv`.
 
 | Quantity | Value | Source do-file |
 |---|---|---|
-| TWFE absorbing D_treat, conflict_any | −0.0266*** (0.0034), N=228,750 | 08_robust_extra_absorbing |
-| TWFE absorbing D_treat, conflict_warga | −0.0145*** (0.0026), N=228,750 | 08_robust_extra_absorbing |
-| Province×wave FE (conflict_any) | −0.0204*** (0.0036) | 08_robust_extra_absorbing |
-| Main table d6_w1 (dummy, non-absorbing) | −0.0078** (0.0031), N=246,726 | 06_analysis_main_windowed |
-| Pooled baseline conflict_any rate | 0.0259 (2.6%) | 06_analysis_main_windowed |
-| Conley spatial-HAC t (any, 50/100/150km) | −3.55 / −2.99 / −2.98 (1% at all) | 08_conley_fwl_export + gis/08_conley_kdtree.py |
-| Randomization inference (any) | β=−0.0203, p<0.0005 (8.1 SD, 2000 draws) | 08_permutation_export + gis/08_permutation.py |
+| Headline TWFE absorbing D_treat, conflict_any | −0.0194*** (0.0033), N=225,325 | 12_reanchor2005/12e_battery_p2005 |
+| CS(2021) overall ATT, conflict_any | −0.0117** (0.0055), N=220,575 | 08_analysis_csdid |
+| Absorbing D_treat, conflict_warga | −0.0085** | 12_reanchor2005/12e_battery_p2005 |
+| Main windowed d6_w1 (dummy) | −0.0085*** (0.0031), N=246,899 | 06_analysis_main_windowed |
+| Pooled baseline conflict_any rate | 0.0255 (2.6%) | 06_analysis_main_windowed |
+| Event-level block-bootstrap ATT | −0.0179 (0.0094), p=0.054 | 20_event_bootstrap |
+| Oster (2019) delta | −3.6 / −0.35 | 08_oster_absorbing |
+| Goodman–Bacon clean weight | 96.2% | 08_bacon_absorbing |
+| xPolice mechanism interaction | −0.0062** | 09_mechanism_het |
 
 **Note on Conley SEs:** use the scalable FWL + Python KD-tree path
 (`08_conley_fwl_export_nb2005.do` → `gis/08_conley_kdtree.py`). The `acreg`-based
-`08_conley_absorbing_nb2005.do` is correct but O(n²) and prohibitively slow (hours) on the
-228k-obs sample; the master uses the KD-tree path.
-
-(Full verified-number ledger: `quality_reports/2026-07-10_paper1_number_verification.md`.)
+alternative is correct but O(n²) and prohibitively slow on the ~225k-obs sample;
+the master uses the KD-tree path (significant at 1% at 50/100/150 km).
