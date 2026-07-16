@@ -1,68 +1,71 @@
-# Replication Package — Assembly Guide
-
-This folder collects the **deposit documentation** for the AEA / openICPSR
-replication package so it does not mix with working files. The **code** stays in
-`../1. dofiles/` and the **data** in `../4. cleandata/` (see below for what is
-deposited vs. withheld).
+# Replication Package — Structure and Assembly
 
 Paper: *Motive Without Mobilization? Earthquakes and Communal Conflict in
 Indonesia* (Billy Tulungen, Universitas Indonesia).
 
----
+This folder is the self-contained deposit. It holds all **code** and all
+**documentation**; raw data are obtained per `DATA_AVAILABILITY.md` (confidential
+BPS/PODES and licensed ACLED/IPUMS are not redistributed).
 
-## 1. What is in this folder
+## 1. Contents
 
-| File | Purpose |
-|------|---------|
-| `README.md` | Deposit README — Data Availability & Provenance, computational requirements, run instructions, exhibit→program map, data citations |
-| `LICENSE.txt` | Code license (BSD-3-Clause); data are not re-licensed |
-| `codebook.md` | Variable codebook for the analysis panel (metadata + ranges only, no confidential row values) |
-| `code-check.csv` | 42-exhibit map: Table/Figure → producing program → verification log → master section |
-| `REPLICATION.md` | Detailed internal replication guide (canonical panel, verified numbers) |
-| `ASSEMBLY.md` | This file |
+```text
+replication_package/
+├── README.md              Deposit README (overview, requirements, instructions)
+├── DATA_AVAILABILITY.md   Source-by-source provenance, license, access
+├── ASSEMBLY.md            This file (structure + assembly checklist)
+├── LICENSE.txt            Code license (BSD-3-Clause); data not re-licensed
+├── codebook.md            Variable codebook for the analysis panel
+├── code-check.csv         42 exhibits -> program -> log mapping
+├── REPLICATION.md         Detailed replication guide (canonical panel, numbers)
+└── code/                  ALL code (60 .do + 6 .py + 1 .R), portable
+    ├── config.do          <- EDIT $root/$GIS_PYTHON/$GISENV here (only file to edit)
+    ├── 00_master.do       <- run this from the code/ folder
+    ├── clean_raw/         PODES cleaning (Tier A)
+    ├── gis/               MMI/KRB/event spatial joins + Conley/permutation (Python)
+    ├── 12_reanchor2005/   id_parent_2005 canonical panel + core checks
+    ├── auxiliary/         crosswalk / MMI merge helpers
+    └── *.do               analysis, robustness, mechanisms, figures (Tier B)
+```
 
-Paths inside `README.md` and `code-check.csv` are written **relative to the project
-root** `2. paper 1/` (e.g. `1. dofiles/00_master_paper1_nb2005.do`), not relative
-to this subfolder.
+## 2. Portability (done)
 
-## 2. What to ADD before uploading
+Every do-file was made machine-independent: the hard-coded
+`cd "/Users/.../2. paper 1"` was replaced by `cd "$root"`, and `$root` is set once
+in `code/config.do`. Verified 2026-07-16 by running a child do-file through Stata
+with only `$root` set: it resolved paths, read the data, ran the regressions, and
+wrote its table with no errors (`clear all` does not clear globals, so `$root`
+survives into each child).
 
-- **Code:** `../1. dofiles/` — preserve the folder structure. Entry point is the
-  master `1. dofiles/00_master_paper1_nb2005.do`. GIS/Python and R scripts live
-  under `1. dofiles/gis/` and alongside the do-files.
-- **Public / derivable data only**, where licensing permits (e.g. ShakeMap-derived
-  MMI aggregates). See README §Data Availability for each source's terms.
+Python/R scripts still contain provider-specific data paths (external USGS/KRB
+raster locations); a replicator sets those at the top of the GIS scripts. These
+run only in Tier A.
 
-## 3. What to EXCLUDE (confidential)
+## 3. How to run
 
-- `../4. cleandata/` analysis panels (`podes_mmi_p2005_b2005.dta`,
-  `podes_mmi_native_b2005.dta`, …) — PODES-derived; carry BPS village identifiers.
-  **Do not upload.**
-- Raw PODES microdata and BPS village-ID / layout files.
-- ACLED raw extract (licensed — cite, do not redistribute).
-- Anything flagged by `PII_stata_scan.do`.
+1. Obtain/download the data sources listed in `DATA_AVAILABILITY.md` into the
+   directory layout shown there (`00. rawdata/`, and, once built, `4. cleandata/`).
+2. Edit `code/config.do`: set `$root` (and `$GIS_PYTHON`, `$GISENV` for Tier A).
+3. In Stata, change directory into `code/`.
+4. Run `do 00_master.do`. Tier A (cleaning) is off by default (`run_tierA = 0`);
+   set it to 1 only if you have the confidential BPS microdata and the GIS env.
+5. Tables land in `5. output/tables/`, figures in `5. output/figures/`; map them
+   to the paper with `code-check.csv`.
 
-The canonical analysis panel is `podes_mmi_p2005_b2005.dta` (id_parent_2005 keys);
-it is unit-equivalent to `podes_mmi_native_b2005.dta` — anchor difference is
-key-label only (verified 2026-07-16).
+## 4. What is and is not included
 
-## 4. Author tasks before submission (cannot be automated)
+- **Included:** all code (portable), full documentation, codebook, exhibit map.
+- **Not included (rebuilt from source):** confidential PODES microdata, BPS village
+  boundaries and identifiers, licensed ACLED/IPUMS extracts, and every derived
+  analysis panel that carries a BPS `village_code`. See `DATA_AVAILABILITY.md`.
 
-1. **Code portability (AEA requirement).** Every do-file currently hardcodes
-   `cd "/Users/billytulungen/PhD Project/2. paper 1"`. Replace with a single
-   configurable root (the master already exposes one) or a relative path so the
-   package runs on any machine. This is the main remaining refactor.
-2. **Run `PII_stata_scan.do`** on the exact files to be deposited; confirm clean.
-3. **Fill placeholders in `README.md`:** data access dates and the openICPSR DOI.
-4. **Confirm software versions** actually used (Stata/MP 19 + packages; R HonestDiD;
-   Python geopandas/rasterio/scipy/scikit-learn) and record them in README.
-5. **Deposit metadata:** title "Data and Code for: Motive Without Mobilization? …",
+## 5. Remaining author tasks before openICPSR submission
+
+1. Run `PII_stata_scan.do` on the exact files to be deposited; confirm clean.
+2. Fill data access dates and the openICPSR DOI in `README.md` /
+   `DATA_AVAILABILITY.md`.
+3. Confirm the exact software/package versions used and record them in `README.md`.
+4. Set the deposit title ("Data and Code for: Motive Without Mobilization? …"),
    JEL codes, and the manuscript number.
-
-## 5. Reproduction summary (for the Data Editor)
-
-Because the PODES panel is confidential, this deposit supports **partial
-reproduction**: all code, the master file, the codebook, and the exhibit map are
-provided; the raw/clean PODES data are obtainable from BPS under their access terms
-(see README §Data Availability). Every headline number is traceable through
-`code-check.csv` to a program and a verification log.
+5. Optionally set the top of each GIS Python script to read a configurable data
+   root, mirroring `config.do`, if full Tier-A portability is required.
