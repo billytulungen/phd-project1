@@ -39,8 +39,15 @@ capture log close
 *   re-running reproduces the NUMBERS, not the polish. See REPLICATION.md.
 ********************************************************************************
 
-* -- Portable paths: edit code/config.do (NOT here), then run this from code/ ---
-do "config.do"           // sets $root, $GIS_PYTHON, $GISENV
+* -- Portable paths: edit code/config.do (NOT here). Robust to launch dir: works
+*    whether you run from the code/ folder or from the project root. ------------
+capture do "config.do"
+if _rc capture do "code/config.do"
+if "$root" == "" {
+    di as error "config.do not found or \$root not set. Edit code/config.do, then"
+    di as error "run this from the code/ folder (or the project root)."
+    error 601
+}
 cd "$root"
 capture mkdir "2. log"
 capture mkdir "3. temp"
