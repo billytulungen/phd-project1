@@ -6,7 +6,7 @@ This README follows the [Social Science Data Editors template](https://social-sc
 
 ## Overview
 
-The code in this replication package constructs the analysis panel from PODES village-census microdata, USGS ShakeMap intensity rasters, and seismic-hazard-zone layers, and then produces every table and figure using Stata, R, and Python. The single master file `1. dofiles/00_master_paper1_nb2005.do` runs the full pipeline (Tier A cleaning → Tier B analysis) in dependency order. Replicators without access to the confidential PODES microdata can inspect all code and reproduce the analysis stage (Tier B) if provided the derived panel under the access conditions below.
+The code in this replication package constructs the analysis panel from PODES village-census microdata, USGS ShakeMap intensity rasters, and seismic-hazard-zone layers, and then produces every table and figure using Stata, R, and Python. The single master file `code/00_master.do` runs the full pipeline (Tier A cleaning → Tier B analysis) in dependency order. Replicators without access to the confidential PODES microdata can inspect all code and reproduce the analysis stage (Tier B) if provided the derived panel under the access conditions below.
 
 **Headline result:** absorbing TWFE `D_treat` on `conflict_any` = −0.0194\*\*\* (SE 0.0033, N = 225,325); CS(2021) overall ATT = −0.0117 (SE 0.0055, N = 220,575).
 
@@ -57,7 +57,7 @@ The **code** in this package is licensed under a Modified BSD (3-clause) license
 ### Software Requirements
 
 - **Stata/MP 19** (primary). SSC/user packages (install before running): `reghdfe`, `ftools`, `estout`, `csdid`, `drdid`, `acreg`, `coefplot`, `wyoung`, `boottest`, `eventstudyinteract`, `did_multiplegt_dyn`, `honestdid`, `grstyle`, `palettes`, `colrspace`.
-- **R 4.x** — HonestDiD publication figures (`1. dofiles/08_honestdid_r_dcdh_nb2005.R`); packages `HonestDiD`, `ggplot2`.
+- **R 4.x** — HonestDiD publication figures (`code/08_honestdid_r_dcdh_nb2005.R`); packages `HonestDiD`, `ggplot2`.
 - **Python 3** (GIS environment) — spatial joins, scalable Conley SEs (KD-tree), randomization inference; packages `geopandas`, `rasterio`, `numpy`, `pandas`, `scipy`, `scikit-learn`.
 
 ### Controlled Randomness
@@ -72,9 +72,9 @@ The **code** in this package is licensed under a Modified BSD (3-clause) license
 
 ## Description of programs/code
 
-- `1. dofiles/00_master_paper1_nb2005.do` — **master file.** Runs the full pipeline in order; section run-flags allow running subsets. Sections: `[A]` Tier-A cleaning; `[B0]` first-exposure + `id_parent_2005` core check; `[B1]` main; `[B2]` staggered + estimator comparison; `[B2b]` event-level inference; `[B3]` robustness; `[B4]` identification/falsification; `[B5]` mechanisms; `[B6]` figures.
-- `1. dofiles/clean_raw/`, `02–07*`, `12_reanchor2005/`, `gis/*.py` — Tier-A cleaning, crosswalk, spatial joins, and panel construction.
-- `1. dofiles/08_*`, `09_*`, `11_*`, `13–33*` — Tier-B analysis, robustness, mechanisms, and table/figure exports.
+- `code/00_master.do` — **master file.** Runs the full pipeline in order; section run-flags allow running subsets. Sections: `[A]` Tier-A cleaning; `[B0]` first-exposure + `id_parent_2005` core check; `[B1]` main; `[B2]` staggered + estimator comparison; `[B2b]` event-level inference; `[B3]` robustness; `[B4]` identification/falsification; `[B5]` mechanisms; `[B6]` figures.
+- `code/clean_raw/`, `02–07*`, `12_reanchor2005/`, `gis/*.py` — Tier-A cleaning, crosswalk, spatial joins, and panel construction.
+- `code/08_*`, `09_*`, `11_*`, `13–33*` — Tier-B analysis, robustness, mechanisms, and table/figure exports.
 - Paper exhibits in `6. paper/tables/*.tex` are **hand-polished** copies (labels, notes, math). Re-running reproduces the **numbers** (to the log / `5. output/tables/`), not the polish.
 
 ## Instructions to Replicators
@@ -84,9 +84,9 @@ The **code** in this package is licensed under a Modified BSD (3-clause) license
 3. **Obtain the confidential PODES microdata** from BPS (see Data Availability) and place the required raw inputs; set `run_tierA = 1` to build the panel. If you already have the derived panel, leave `run_tierA = 0` and confirm the guard-clause inputs exist.
 4. From `2. paper 1/`, run:
    ```stata
-   do "1. dofiles/00_master_paper1_nb2005.do"
+   do "code/00_master.do"
    ```
-5. Finalize HonestDiD figures in R: `Rscript "1. dofiles/08_honestdid_r_dcdh_nb2005.R"`.
+5. Finalize HonestDiD figures in R: `Rscript "code/08_honestdid_r_dcdh_nb2005.R"`.
 6. Numbers are written to `2. log/*.log` and `5. output/tables/`; reconcile into `6. paper/tables/*.tex` per the mapping below.
 
 ## List of tables and programs
