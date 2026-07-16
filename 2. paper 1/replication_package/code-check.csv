@@ -22,7 +22,7 @@ Balance + wild bootstrap,Table,tab:balance_nb2005,code/08_balance_boottest_nb200
 Covariate pre-trends,Table,tab:covtrends,code/08_covariate_pretrends_nb2005.do,2. log/08_covariate_pretrends_nb2005.log,B4,Hand-typed; see README coverage note
 Drop-G6/Aceh,Table,tab:dropaceh_g6,code/08_dropaceh_g6_nb2005.do,2. log/08_dropaceh_g6_nb2005.log,B3,Hand-typed; ATT -0.0202
 Bad-controls,Table,tab:badcontrol,code/08_badcontrol_baseline_nb2005.do,2. log/08_badcontrol_baseline_nb2005.log,B4,Hand-typed
-Mechanism: crime split,Table,tab:mechanism_crime,code/09_mech_crime_split_nb2005.do -> 11_export_mechanism_windowed_nb2005.do,2. log/12g2_mech_crime_all_p2005.log,B5,tab_mechanism_crime_nb2005.tex; theft +0.070
+Mechanism: crime split,Table,tab:mechanism_crime,code/09_mech_crime_split_nb2005.do -> 11_export_mechanism_windowed_nb2005.do,2. log/09_mech_crime_split_nb2005.log,B5,tab_mechanism_crime_nb2005.tex; theft +0.070
 Mechanism: heterogeneity,Table,tab:mechanism_het,code/09_mechanism_het_nb2005.do,2. log/09_mechanism_het_nb2005.log,B5,tab_mechanism_het_nb2005.tex; xPolice -0.0062
 Composition (common sample),Table,tab:composition_common,code/15_common_sample_mechanism_nb2005.do,2. log/15_common_sample_mechanism_nb2005.log,B5,tab_composition_common_nb2005.tex
 Composition (shock-level),Table,tab:composition_shocklevel,code/25_composition_shocklevel_nb2005.do,2. log/25_composition_shocklevel_nb2005.log,B5,tab_composition_shocklevel_nb2005.tex

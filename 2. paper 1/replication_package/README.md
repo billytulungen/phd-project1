@@ -29,6 +29,11 @@ The **code** in this package is licensed under a Modified BSD (3-clause) license
 
 ### Details on each data source
 
+The primary sources are summarized below. **`DATA_AVAILABILITY.md` is the canonical
+classification** and covers all sources (including PGA rasters, IPUMS religious
+composition, Bazzi ethnic polarization, the BPS master village-ID file, and the
+confidential derived panels).
+
 | # | Source | Provider | In package? | Access |
 |---|--------|----------|-------------|--------|
 | 1 | **PODES** (Village Potential Statistics), waves 2005--2024 — outcome + covariates | BPS-Statistics Indonesia | **No (confidential)** | Purchase/apply via [silastik.bps.go.id](https://silastik.bps.go.id/); licensed microdata |

@@ -5,11 +5,10 @@
 *     do setup.do
 *
 * SSC serves only the latest version of each package, so this installs current
-* versions and then ASSERTS the exact versions the results were produced with
-* (README "Exact package versions used"). If a version differs, the run still
-* proceeds but prints a clear warning, so any version-driven discrepancy is
-* visible rather than silent. For a byte-exact environment, install from the
-* archived `ado/` snapshot if one is shipped with the deposit.
+* versions and then PRINTS each installed version next to the pinned version in
+* the README ("Exact package versions used"), so any version drift is visible in
+* the log rather than silent. Compare the two columns; for a byte-exact
+* environment, install from an archived `ado/` snapshot if one is shipped.
 ********************************************************************************
 version 19
 set more off
