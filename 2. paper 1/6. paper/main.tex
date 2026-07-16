@@ -641,7 +641,12 @@ Number of health centers & 0.310 & 0.548 & 0 & 10 \\
   native 2005-boundary (2005--2024) baseline. Total observations: 296,093
   (outcome variable); estimation samples range 220,575--246,899 due to structural missing
   values (lagged controls missing for wave 2005 observations, as no prior
-  PODES wave is available). Source: BPS PODES
+  PODES wave is available). Several size and count controls in Panel~D
+  (population, households, schools, and health centers) are right-skewed, with
+  standard deviations exceeding means, as expected for nonnegative village
+  counts and sizes with long upper tails; they enter the regressions as lagged
+  controls rather than outcomes, so this skewness does not bear on
+  identification. Source: BPS PODES
   and USGS ShakeMap (raster-to-village aggregation).} \\
 \end{tabular}
 \end{table}
