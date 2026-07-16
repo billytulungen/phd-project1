@@ -641,12 +641,11 @@ Number of health centers & 0.310 & 0.548 & 0 & 10 \\
   native 2005-boundary (2005--2024) baseline. Total observations: 296,093
   (outcome variable); estimation samples range 220,575--246,899 due to structural missing
   values (lagged controls missing for wave 2005 observations, as no prior
-  PODES wave is available). Several size and count controls in Panel~D
-  (population, households, schools, and health centers) are right-skewed, with
-  standard deviations exceeding means, as expected for nonnegative village
-  counts and sizes with long upper tails; they enter the regressions as lagged
-  controls rather than outcomes, so this skewness does not bear on
-  identification. Source: BPS PODES
+  PODES wave is available). Population, households, and health-center counts are
+  not recorded in several later PODES waves and are coded zero there, so the
+  pooled means for these rows understate their levels in the waves where they
+  are observed; they enter the analysis only as lagged controls, and the
+  estimate is insensitive to them. Source: BPS PODES
   and USGS ShakeMap (raster-to-village aggregation).} \\
 \end{tabular}
 \end{table}
@@ -2512,7 +2511,7 @@ growth-related pre-trend documented in
 Appendix~\ref{app:covtrends}, whose direction biases a negative effect
 toward zero. Second, dropping the parents whose chain ever used the
 fallback method leaves the estimate essentially unchanged
-($-0.0112$). The harmonization machinery is not what produces the
+($-0.0191$). The harmonization machinery is not what produces the
 finding.
 
 \section{ACLED Mob-Violence Events: Full Coding}
@@ -3176,9 +3175,10 @@ away from zero rather than toward it. Like a large positive $\delta$, this
 sign pattern indicates that the estimate is not an artifact of the kind of
 selection the observables reveal.
 
-Conley \citep{conley1999} spatial-HAC standard errors, computed on the full
-panel with a Bartlett kernel via a scalable KD-tree implementation, give
-SE $= 0.0080$--$0.0095$ for the absorbing TWFE across distance cutoffs of
+Conley \citep{conley1999} spatial-HAC standard errors, computed with a Bartlett
+kernel via a scalable KD-tree implementation on the subset of villages with
+matched centroids ($N = 190{,}279$, about 84 percent of the panel; underlying
+coefficient $-0.0269$), give SE $= 0.0080$--$0.0095$ across distance cutoffs of
 50--150~km ($t \approx -2.8$ to $-3.3$; $p<0.01$ at every cutoff, both outcomes).
 Alternative clustering brackets these: kabupaten-level clustering keeps the
 estimate significant, while province-level clustering (few clusters) is the
