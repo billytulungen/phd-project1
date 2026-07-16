@@ -2053,8 +2053,9 @@ mobile-phone signal, a proxy for the contact and mobilization capacity on which
 collective violence depends \citep{yudhistira_et_al2021}, falls by 2.2 percentage
 points after first exposure (CS $-0.0218$, $p<0.01$, against a 69 percent
 pre-exposure mean, with a clean pre-trend and despite secular coverage expansion).
-Physical road \emph{passability} does not move (four-wheel $+0.3$, $p=0.42$;
-year-round $-0.6$, $p=0.30$), even as the paved-road \emph{share} falls ($-4.7$;
+Physical road \emph{passability} does not move (four-wheel $+0.3$, 95\% CI
+$[-0.4, +1.1]$; year-round $-0.6$, 95\% CI $[-1.7, +0.5]$), even as the
+paved-road \emph{share} falls ($-4.7$;
 Section~\ref{subsec:covtrends}). What deteriorates is coordination capacity and
 surface quality, not basic reachability: villages remain reachable but the
 communication infrastructure that supports assembly degrades. A naive TWFE estimate
@@ -2069,8 +2070,9 @@ Appendix~\ref{app:mech_mobilization} rather than read causally.
 
 Does the decline instead reflect a rise in social cohesion \citep{aldrich2012}?
 The PODES proxies give no support in the direction a cohesion mechanism would
-require, and following \citet{abadie2020} and \citet{imbens2021} we read their
-confidence intervals rather than their significance. Mutual-aid participation
+require, and following \citet{abadie2020}, \citet{imbens2021}, and
+\citet{romer2020} we read their confidence intervals rather than their
+significance. Mutual-aid participation
 (gotong royong) is, if anything, marginally higher after exposure (CS $+0.011$,
 95\% CI $[+0.002, +0.020]$), though its pre-trend is only marginal ($p = 0.06$),
 so we do not over-read even this positive estimate; the count of worship venues
@@ -3108,9 +3110,13 @@ spatial lag alongside the direct treatment indicator. The direct effect is
 stable, and if anything larger, after controlling for the lag (conflict\_any:
 the absorbing $-0.0194$ moves to between $-0.0232$ and $-0.0239$ across radii;
 conflict\_warga is essentially unchanged, near $-0.009$). The spillover
-coefficient itself is small, positive, and statistically insignificant at every
-radius ($+0.006$ to $+0.014$, all $p>0.10$), so there is no evidence that
-treated-neighbor contamination is inflating the direct estimate. Second, we drop
+coefficient itself is small and positive but imprecisely estimated at every
+radius ($+0.006$ to $+0.014$, all $p>0.10$; the 95\% confidence intervals reach
+up to about $+0.03$), so we do not read it as a precise zero. The
+identification-relevant fact is instead that the direct effect is stable, and if
+anything larger, once the spatial lag is included, the pattern we would not
+observe if positive spillover into the controls were biasing the direct estimate
+toward zero. Second, we drop
 never-treated villages that have any treated neighbor within 25 or 50~km
 (a ``donut'' around treated villages) and re-estimate: the direct TWFE estimate
 is essentially unchanged, and CS(2021) on the 25~km donut sample yields
