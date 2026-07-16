@@ -12,10 +12,11 @@ Balanced panel => two-way within transform is one-pass:
 Fully vectorised over the (n_villages x 7) matrix -> thousands of draws in seconds.
 No controls (standard for RI; matches Bacon e(twfe) ~ -0.020 for conflict_any).
 """
+import os
 import numpy as np
 import pandas as pd
 
-BASE = "/Users/billytulungen/PhD Project/2. paper 1/3. temp"
+BASE = os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1") + "/3. temp"
 NPERM = 2000
 RNG = np.random.default_rng(42)
 

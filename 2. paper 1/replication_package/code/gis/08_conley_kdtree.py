@@ -12,10 +12,11 @@ quadratic form -> only ~39k unique locations enter the KD-tree (O(N log N)).
 
 Sanity: Conley SE should sit between village-clustered and kabupaten-clustered SE.
 """
+import os
 import numpy as np
 import pandas as pd
 
-BASE = "/Users/billytulungen/PhD Project/2. paper 1/3. temp"
+BASE = os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1") + "/3. temp"
 R_KM = 6371.0088
 CUTOFFS = [50.0, 100.0, 150.0]
 

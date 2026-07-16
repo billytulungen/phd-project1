@@ -19,6 +19,7 @@ Notes:
   in_sample = 1 if KRB Medium (kelas_num == 3) or High (kelas_num == 4).
 """
 
+import os
 import logging
 import sys
 import time
@@ -34,8 +35,8 @@ from shapely.validation import make_valid
 warnings.filterwarnings("ignore")
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-ROOT     = Path("/Users/billytulungen/PhD Project/2. paper 1")
-ROOT_KRB = Path("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/kawasan rawan gempa/vector")
+ROOT     = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
+ROOT_KRB = Path(os.environ.get("KRB_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/kawasan rawan gempa/vector"))
 KRB_GPKG = ROOT_KRB / "00. INDONESIA_kelas.gpkg"
 LOG_FILE = ROOT / "2. log/krb_spatial_join_native.log"
 

@@ -19,3 +19,11 @@
 global root       "/Users/billytulungen/PhD Project/2. paper 1"   // <-- EDIT: project root
 global GIS_PYTHON "/Users/billytulungen/gis-env/bin/python3"       // <-- EDIT (Tier A only): python in GIS env
 global GISENV     "/Users/billytulungen/gis-env/bin/activate"      // <-- EDIT (Tier A only): GIS venv activate script
+
+* Tier-A GIS scripts (code/gis/*.py, code/*.R) read their paths from environment
+* variables with a fallback default written into each script. To run Tier A on a
+* different machine, either edit the fallback at the top of each GIS script, or
+* export these before launching Stata:
+*     export PROJECT_ROOT="/path/to/2. paper 1"   (project root)
+*     export SHAKEMAP_ROOT="/path/to/ShakeMap rasters"
+*     export KRB_ROOT="/path/to/KRB seismic-hazard vector"

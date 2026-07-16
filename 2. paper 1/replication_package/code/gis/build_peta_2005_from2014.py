@@ -31,6 +31,7 @@ Output:
   - 3. temp/peta_desa_2005.gpkg   (key=id_parent_2005, + kolom `source`)
 """
 
+import os
 import glob
 import logging
 import time
@@ -45,7 +46,7 @@ from shapely.validation import make_valid
 
 warnings.filterwarnings("ignore")
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 LOG_FILE = PROJECT_ROOT / "2. log/build_peta_2005_from2014.log"
 logging.basicConfig(
     level=logging.INFO,

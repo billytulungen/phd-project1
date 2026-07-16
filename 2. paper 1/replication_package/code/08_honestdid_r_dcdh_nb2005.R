@@ -34,7 +34,7 @@ library(ggplot2)
 cat("HonestDiD version:", as.character(packageVersion("HonestDiD")), "\n\n")
 
 # ── Set working directory ─────────────────────────────────────────────────────
-setwd("/Users/billytulungen/PhD Project/2. paper 1")
+setwd(Sys.getenv("PROJECT_ROOT", unset="/Users/billytulungen/PhD Project/2. paper 1"))
 
 # ── Load betahat ──────────────────────────────────────────────────────────────
 beta_df <- read.csv("3. temp/dcdh_betahat_nb2005.csv", stringsAsFactors = FALSE)
