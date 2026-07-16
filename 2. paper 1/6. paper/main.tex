@@ -728,7 +728,12 @@ where $D_{treat,vt} = \mathbf{1}\{t \geq g_{v}\}$ is a binary absorbing
 treatment indicator equal to one from the first treatment wave onward,
 $\mathbf{X}_{vt}$ is a vector of lagged village-level controls (population,
 road access, electrification, primary schools, distance to district capital,
-number of households, internet, mobile phones, police post, health centers),
+number of households, internet, mobile phones, police post, health
+centers),\footnote{The health-center count is not available in the PODES 2008,
+2018, and 2024 waves, so its lagged control equals zero in the 2011 and 2021
+waves. Because a control that is constant within a wave is absorbed by the wave
+fixed effects, the estimate is insensitive to its inclusion: the absorbing TWFE
+coefficient is $-0.0171$ both with and without this control.}
 $\mu_v$ are village fixed effects, and $\lambda_t$ are wave fixed effects.
 Standard errors are clustered at the village level following
 \citet{abadie_et_al2023}; clustering also guards against the serial correlation
