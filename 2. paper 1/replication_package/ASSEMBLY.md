@@ -37,9 +37,11 @@ with only `$root` set: it resolved paths, read the data, ran the regressions, an
 wrote its table with no errors (`clear all` does not clear globals, so `$root`
 survives into each child).
 
-Python/R scripts still contain provider-specific data paths (external USGS/KRB
-raster locations); a replicator sets those at the top of the GIS scripts. These
-run only in Tier A.
+The Tier-A GIS scripts (`code/gis/*.py`, `code/*.R`) are portable too: each reads
+its project and raster paths from environment variables (`PROJECT_ROOT`,
+`SHAKEMAP_ROOT`, `KRB_ROOT`) with an editable fallback default at the top of the
+script. Set those variables (or edit the fallbacks) before running Tier A; see
+`code/config.do`. All six Python scripts pass a syntax check after this change.
 
 ## 3. How to run
 
@@ -64,8 +66,8 @@ run only in Tier A.
 1. Run `PII_stata_scan.do` on the exact files to be deposited; confirm clean.
 2. Fill data access dates and the openICPSR DOI in `README.md` /
    `DATA_AVAILABILITY.md`.
-3. Confirm the exact software/package versions used and record them in `README.md`.
-4. Set the deposit title ("Data and Code for: Motive Without Mobilization? …"),
+3. Set the deposit title ("Data and Code for: Motive Without Mobilization? …"),
    JEL codes, and the manuscript number.
-5. Optionally set the top of each GIS Python script to read a configurable data
-   root, mirroring `config.do`, if full Tier-A portability is required.
+
+(Software/package versions are already recorded in `README.md`, verified
+2026-07-16. GIS Python/R portability via environment variables is done.)
