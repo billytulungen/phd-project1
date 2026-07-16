@@ -439,7 +439,7 @@ robustness check in Section~\ref{sec:robustness}.
 
 \paragraph{Village boundary harmonization and analysis sample.}
 Indonesia underwent extensive administrative subdivision (\textit{pemekaran
-daerah}) between 2002 and 2024, the number of villages growing from roughly
+daerah}) in recent decades, the number of villages growing from roughly
 68,000 to 84,000, which poses a fundamental panel-construction challenge. We
 address it with a chain-linkage crosswalk that maps every village in each wave
 back to the boundary it occupied in 2005, its ``2005 parent'' village, built from
@@ -2454,9 +2454,8 @@ parent. The chain is code-based throughout for the core waves, with a name
 bridge used only for the 2024 wave. The dominant method label is
 \texttt{direct\_mfd} (single- or multi-step MFD chain resolving to the 2005
 code, 82 percent of wave-codes), complemented by \texttt{self\_2005} (the
-2005 baseline itself, 71,654 codes), an inferred unique-child map for
-single-child 2003 parents, and a documented fallback for the residual codes
-absent from the MFD vintage. Outcomes are aggregated to the parent by the maximum (binary
+2005 baseline itself), an inferred unique-child map for residual parent
+codes, and a documented fallback for codes absent from the MFD vintage. Outcomes are aggregated to the parent by the maximum (binary
 outcomes) or sum (counts), so a parent reports conflict if any constituent
 village does; placebo and demographic variables use means
 (Appendix~\ref{app:placebo_admin}).
@@ -3439,8 +3438,8 @@ falls with a clean pre-trend, and a third subcategory relevant to the
 coordination mechanism fails its own pre-trend test and is not
 interpretable.
 
-Kabupaten codes are harmonized to 2003-vintage identifiers using a single
-fixed (2014-vintage) BPS crosswalk. SNPK's own kabupaten codes are recorded
+Kabupaten codes are harmonized using a single fixed (2014-vintage) BPS
+crosswalk. SNPK's own kabupaten codes are recorded
 in one fixed later vintage across all incident-years rather than the code
 administratively valid at the time of each incident: a post-split code
 already appears in the 2005 incident file, years before that split existed
