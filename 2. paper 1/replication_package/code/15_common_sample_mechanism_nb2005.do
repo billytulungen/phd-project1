@@ -19,7 +19,7 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/15_common_sample_mechanism_nb2005.log", replace text
 
 di as text "==== Common-sample composition test — $S_DATE $S_TIME ===="

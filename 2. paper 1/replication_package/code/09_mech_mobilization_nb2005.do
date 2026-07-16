@@ -18,7 +18,7 @@ clear all
 unicode encoding set "utf-8"
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/09_mech_mobilization_nb2005.log", replace text
 
 di as text "==== Mobilization-capacity mechanism battery (raw PODES) ===="

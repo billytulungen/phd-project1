@@ -34,7 +34,7 @@ args baseline_tag
 * Log ditangani oleh batch mode (-b) -- tidak perlu log using internal
 * Output akan masuk ke run_crosswalk.log (atau log yang ditentukan caller)
 
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 
 * -- Folder shortcuts ----------------------------------------------------------
 local CW98  "00. rawdata/Crosswalks/village_crosswalk_1998_2013/"

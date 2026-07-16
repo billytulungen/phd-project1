@@ -16,7 +16,7 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/13_stacked_event_nb2005.log", replace text
 
 di as text "==== Stacked event-by-event DiD — $S_DATE $S_TIME ===="

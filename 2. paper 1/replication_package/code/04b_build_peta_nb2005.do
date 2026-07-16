@@ -10,7 +10,7 @@ version 19
 unicode encoding set "utf-8"
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/04b_build_peta_nb2005.log", replace text
 
 di _dup(70) "="
@@ -39,7 +39,7 @@ if _rc == 0 {
 }
 else {
     di "  Running build_peta_2005_from2014.py..."
-    shell bash -c "source '/Users/billytulungen/gis-env/bin/activate' && python3 '1. dofiles/gis/build_peta_2005_from2014.py'"
+    shell bash -c "source '${GISENV}' && python3 'code/gis/build_peta_2005_from2014.py'"
     confirm file "3. temp/peta_desa_2005.gpkg"
 }
 

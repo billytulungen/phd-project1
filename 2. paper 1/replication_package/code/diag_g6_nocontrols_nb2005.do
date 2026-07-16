@@ -10,7 +10,7 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/diag_g6_nocontrols_nb2005.log", replace text
 
 use "4. cleandata/podes_mmi_native_b2005.dta", clear

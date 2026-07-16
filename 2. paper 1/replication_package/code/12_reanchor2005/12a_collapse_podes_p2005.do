@@ -21,7 +21,7 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/12a_collapse_podes_p2005.log", replace text
 
 di _dup(70) "="

@@ -9,14 +9,14 @@ unicode encoding set "utf-8"    // penting untuk nama desa Indonesia
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/clean_podes_0024.log", replace text
 
 * Folder with logfile
 local logdir "2. log"
 
 * Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 * Folder with PODES data
 local PDS "00. rawdata/PODES"
@@ -5798,10 +5798,10 @@ clear all
 set more off
 
 * Atur folder utama proyek
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 
 * Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 * Folder with PODES data
 local PDS "00. rawdata/PODES"
@@ -7281,10 +7281,10 @@ clear all
 set more off
 
 * Atur folder utama proyek
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 
 * Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 * Folder with PODES data
 local PDS "00. rawdata/PODES"
@@ -9849,9 +9849,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 
 *=============================================================================
@@ -10255,10 +10255,10 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
 local census "00. rawdata/census"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 
 tempfile p1 p2 p3 p4 p5
@@ -10816,9 +10816,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 
 
@@ -10923,9 +10923,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 * Import the second file (d2) and save it as a temporary file
 import dbase "`PDS'/PODES 2011/PODES 2011 Jorong/DATA/podes_jorong_2011_d2.dbf", clear case(lower)
@@ -11086,9 +11086,9 @@ save `joron2011' //podes jorong 2011 done
 ********************************************************************************
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 local x nagari
 
@@ -11340,9 +11340,9 @@ save `nagari2011'  //podes nagari 2011 done
 
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 
 ** Load pre-merged data **
@@ -11676,9 +11676,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 use "`PDS'/PODES 2014/podes14.dta", clear	
 
@@ -12021,9 +12021,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 
 use "`PDS'/PODES 2018/podes18.dta", clear	
@@ -12321,9 +12321,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 use "`PDS'/PODES 2021/podes21_desa_1.dta", clear	
 
@@ -12640,9 +12640,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 * BUG FIX: path was "PODES 2021/podes2024..." → HARUS "PODES 2024/podes2024..."
 use "`PDS'/PODES 2024/podes2024_desa_01.dta", clear
@@ -12874,9 +12874,9 @@ list in 1/5
 ********************************************************************************
 
 clear all
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 * -----------------------------------------------------------------------
 * Step C1a: Load 2003 baseline (anchor/parent)
@@ -17185,9 +17185,9 @@ END OF LEGACY CROSSWALK SECTION (commented out)
 
 clear all
 set more off
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+cd "$root"
 local PDS   "00. rawdata/PODES"
-local dodir "1. dofiles/auxiliary"
+local dodir "code/auxiliary"
 
 * Load 2003 baseline anchor (re-load from CSV — tempfile may be stale if long run)
 import delimited "`PDS'/PODES 2003/podes2003_iddesa_gab.csv", clear varnames(1)

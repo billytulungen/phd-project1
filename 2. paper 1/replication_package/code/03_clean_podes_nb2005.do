@@ -2,7 +2,7 @@ version 19
 unicode encoding set "utf-8"
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/03_clean_podes_nb2005.log", replace text
 
 di _dup(70) "="
@@ -22,7 +22,7 @@ if _rc == 0 {
 }
 else {
     di "  Running clean_podes_0024.do (~45 min)..."
-    do "1. dofiles/clean_raw/clean_podes_0024.do"
+    do "code/clean_raw/clean_podes_0024.do"
 }
 
 confirm file "4. cleandata/podes_panel_b2005_harmonized.dta"

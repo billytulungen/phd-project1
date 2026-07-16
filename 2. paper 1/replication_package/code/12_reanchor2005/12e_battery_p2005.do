@@ -12,7 +12,7 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/12e_battery_p2005.log", replace text
 
 di as text "==== 2005-parent TWFE battery — $S_DATE $S_TIME ===="

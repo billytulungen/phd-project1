@@ -41,7 +41,7 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 
 * Optional arg: req_baseline (nb2005 / nb2008 / nb2011)
 * If supplied, process only that single baseline.

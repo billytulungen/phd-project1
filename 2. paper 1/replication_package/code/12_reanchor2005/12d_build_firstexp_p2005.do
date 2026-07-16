@@ -13,7 +13,7 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/12d_build_firstexp_p2005.log", replace text
 
 di as text "==== Build native-2005 window-aligned first-exposure cohort ===="

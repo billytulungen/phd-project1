@@ -2,7 +2,7 @@ version 19
 unicode encoding set "utf-8"
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/07b_merge_nb2005.log", replace text
 
 di _dup(70) "="
@@ -26,7 +26,7 @@ if _rc == 0 {
 }
 else {
     di "  Running 04_mmi_merge_native.do nb2005..."
-    do "1. dofiles/auxiliary/04_mmi_merge_native.do" "nb2005"
+    do "code/auxiliary/04_mmi_merge_native.do" "nb2005"
     confirm file "4. cleandata/podes_mmi_native_b2005.dta"
 }
 

@@ -20,7 +20,7 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/08_snpk_analysis.log", replace text
 
 di as text "==== SNPK companion analysis: kabupaten x year, 2005-2014 ===="

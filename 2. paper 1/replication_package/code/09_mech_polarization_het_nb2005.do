@@ -17,7 +17,7 @@ clear all
 unicode encoding set "utf-8"
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/09_mech_polarization_het_nb2005.log", replace text
 
 di as text "==== Polarization heterogeneity (ethnic + religious) ===="

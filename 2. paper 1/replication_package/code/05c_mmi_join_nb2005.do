@@ -2,7 +2,7 @@ version 19
 unicode encoding set "utf-8"
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/05c_mmi_join_nb2005.log", replace text
 
 di _dup(70) "="
@@ -25,7 +25,7 @@ if _rc == 0 {
 }
 else {
     di "  Running 04a_mmi_spatial_join_native.py 2005 (~8 min)..."
-    shell bash -c "source '/Users/billytulungen/gis-env/bin/activate' && python3 '1. dofiles/gis/04a_mmi_spatial_join_native.py' '2005'"
+    shell bash -c "source '${GISENV}' && python3 'code/gis/04a_mmi_spatial_join_native.py' '2005'"
     confirm file "3. temp/mmi_annual_raster_native_b2005.csv"
 }
 

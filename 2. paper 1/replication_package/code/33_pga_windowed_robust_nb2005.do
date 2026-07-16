@@ -15,7 +15,7 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+cd "$root"
 log using "2. log/33_pga_windowed_robust_nb2005.log", replace text
 
 di as text "==== PGA-derived MMI robustness, window-aligned — $S_DATE $S_TIME ===="
