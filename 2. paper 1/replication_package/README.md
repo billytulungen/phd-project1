@@ -60,6 +60,20 @@ The **code** in this package is licensed under a Modified BSD (3-clause) license
 - **R 4.x** — HonestDiD publication figures (`code/08_honestdid_r_dcdh_nb2005.R`); packages `HonestDiD`, `ggplot2`.
 - **Python 3** (GIS environment) — spatial joins, scalable Conley SEs (KD-tree), randomization inference; packages `geopandas`, `rasterio`, `numpy`, `pandas`, `scipy`, `scikit-learn`.
 
+#### Exact package versions used (verified 2026-07-16)
+
+Stata command `which` on the machine that produced the results:
+
+| Package | Version | Package | Version |
+| --- | --- | --- | --- |
+| `reghdfe` | 6.13.1 (10Jan2026) | `boottest` | 4.5.0 (18Jun2025) |
+| `ftools` | 2.50.0 (09Jan2026) | `eventstudyinteract` | 0.1 (24Jan2022) |
+| `csdid` | 1.72 | `did_multiplegt_dyn` | (installed) |
+| `drdid` | 1.71 | `honestdid` | 1.3.4 (27Feb2025) |
+| `acreg` | 1.1.0 (Dec2020) | `estout` | 3.33 (23Mar2026) |
+| `coefplot` | 1.8.8 (22Aug2025) | `grstyle` | 1.1.1 (15Sep2020) |
+| `wyoung` | 2.0 (03Dec2024) | | |
+
 ### Controlled Randomness
 
 - Random-seed is set to **42** throughout. Stata `csdid` uses `rseed(42)` with `reps(500)`; the event-level block bootstrap uses `reps(9999)`; the wild-cluster bootstrap uses Webb weights with 9,999 replications; the permutation/randomization-inference routines use `set seed 42` (2,000 draws). Each do-file sets its own seed, so results are deterministic.
@@ -68,7 +82,7 @@ The **code** in this package is licensed under a Modified BSD (3-clause) license
 
 - **Tier A (raw → panel):** requires licensed PODES microdata, USGS rasters (several GB), the Python GIS environment, and QGIS-class spatial operations. Runtime on the order of hours. **Off by default** (`run_tierA = 0`).
 - **Tier B (analysis → tables/figures):** runs from the derived panel. Several `csdid` steps take 5--20 minutes each; a full Tier-B run is on the order of a few hours on a modern laptop (approx. 16 GB RAM).
-- Reproduced on: macOS (Apple Silicon), Stata/MP 19.
+- Reproduced on: macOS (Apple Silicon), StataNow/MP 19.5 (revision 18 Feb 2026).
 
 ## Description of programs/code
 
