@@ -21,7 +21,7 @@ quarter of the 4.8% pre-treatment rate among ever-treated villages).
 
 **Canonical analysis panel:** `4. cleandata/podes_mmi_p2005_b2005.dta`, harmonized
 to constant 2005 parent boundaries (`id_parent_2005`), built by the
-`1. dofiles/12_reanchor2005/` pipeline. It is unit-equivalent to the legacy
+`code/12_reanchor2005/` pipeline. It is unit-equivalent to the legacy
 `podes_mmi_native_b2005.dta` (identical 61,828 villages / `village_code` universe,
 `in_sample` = 296,093) and reproduces every core number to the digit (verified
 2026-07-16 via `12e_battery_p2005` / `12f_csdid_p2005`: CS −0.0117, TWFE −0.0194,
@@ -46,16 +46,13 @@ do "00_master.do"      // launch-dir robust; leave run_tierA = 0 for Tier B
 - Runtime: a few hours. Several steps use `csdid` (Callaway–Sant'Anna) and take
   5–20 min each. Set the `run_*` flags at the top of the master to run subsets.
 - HonestDiD publication figures are finalized in R:
-  `Rscript "1. dofiles/08_honestdid_r_dcdh_nb2005.R"`.
+  `Rscript "code/08_honestdid_r_dcdh_nb2005.R"`.
 
 ### Software
 
-Stata 19 with: `reghdfe`, `ftools`, `estout`/`esttab`, `csdid`, `drdid`,
-`eventstudyinteract`, `did_multiplegt`/`did_multiplegt_dyn`, `boottest`,
-`acreg` (Conley), `honestdid`, `coefplot`, `grstyle`, `palettes`, `colrspace`.
-R (for HonestDiD figures): `HonestDiD`, `did`, `ggplot2`.
-Python (Tier A only): `geopandas`, `rasterio`, `rasterstats`, `shapely`,
-`pandas` in the `gis-env` virtualenv.
+See `README.md` (Computational requirements) for the canonical software list and
+the **exact pinned package versions**. Install and verify them with
+`do code/setup.do`.
 
 ---
 
@@ -88,7 +85,7 @@ and notes; or transcribe the verified log scalars for the hand-built tables.
 | tab_robust_alt_outcome_nb2005 | HAND: 08_robust_extra_absorbing_nb2005 | hand from log |
 | tab_robust_cluster_nb2005 | HAND: 08_robust_extra_absorbing_nb2005 | hand from log |
 | tab_robust_extra_summary | HAND: 08_robust_extra_absorbing_nb2005 | hand from log |
-| tab_robust_mmi_nb2005 | HAND: 08_doseresponse_nb2005 | hand from log |
+| tab_robust_mmi_nb2005 | HAND: M2b_intensity_gradient_p2005 (12_reanchor2005)| hand from log |
 | tab_robust_acled_nb2005 | HAND: 08_acled_mobviolence_nb2005 | hand from log |
 | tab_loco_nb2005 | HAND: 08_loco_loeo_nb2005 + diag_g6_nocontrols_nb2005 | hand from log |
 | tab_balance_nb2005 | HAND: 08_balance_boottest_nb2005 | hand from log |
@@ -106,7 +103,7 @@ and notes; or transcribe the verified log scalars for the hand-built tables.
 | fig_estimator_comparison_nb2005 | 10_eventstudy_estcomp_figs_nb2005 |
 | fig_eventstudy_dcdh_nb2005 | 08_dcdh_absorbing / 08_robustness_dcdh_dinterval |
 | fig_bacon_nb2005 | 08_bacon_absorbing_nb2005 |
-| fig_honestdid_rm/sd_dcdh_nb2005 | 08_honestdid_dcdh_nb2005 + 08_honestdid_r_dcdh_nb2005.R |
+| fig_honestdid_rm/sd_dcdh_nb2005 | 08_export_dcdh_for_r_nb2005 (betahat/sigma CSVs) → 08_honestdid_r_dcdh_nb2005.R |
 | fig_honestdid_rm/sd_cs_nb2005 | 08_honestdid_sa_nb2005 (+ R) |
 | fig_map_sample_nb2005, fig_map_treated_nb2005 | Tier-A GIS (QGIS/Python); not regenerated |
 | fig_timeline_cohorts_nb2005 | Tier-A build; not regenerated |
@@ -115,8 +112,9 @@ and notes; or transcribe the verified log scalars for the hand-built tables.
 
 ## Tier A (raw → clean panel) — documented, not re-run
 
-Reference the legacy orchestrator `1. dofiles/00_master_nb2005.do` (steps [0]–[7b])
-and `1. dofiles/gis/GIS_MMI_KRB_PIPELINE.md`. Outputs feed Tier B.
+Tier A is section `[A]` of `code/00_master.do` (`run_tierA = 1`), which runs the
+cleaning/crosswalk/GIS-join steps and the `[A.INT]` intermediate builders. Outputs
+feed Tier B.
 
 | Step | Script | Output | Notes |
 |---|---|---|---|
