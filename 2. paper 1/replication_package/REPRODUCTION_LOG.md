@@ -29,6 +29,8 @@ to document that the shipped code produces the paper's numbers.
 | Oster (2019) coefficient stability δ | `08_oster_absorbing_nb2005.do` | δ = −3.614 (Rmax = 1.3R) | −3.6 | ✓ |
 | Goodman–Bacon clean weight | `08_bacon_absorbing_nb2005.do` | never-vs-timing weight = 0.9619 (96.2%); D_treat −0.0112 | 96.2% | ✓ |
 | Mechanism: police × D_treat (monitoring) | `09_mechanism_het_nb2005.do` | −0.0062 (0.0025), p=0.014 | −0.0062 | ✓ |
+| Mechanism: individual vs collective crime | `09_mech_crime_split_nb2005.do` | theft (individual) +0.061; communal conflict −0.029 | theft rises, communal falls | ✓ |
+| Independent source (SNPK/NVMS) | `08_snpk_analysis.do` | identity-conflict coefficient negative (~−0.08); 0 errors | negative | ✓ (direction) |
 | Village centroids (Conley / placebo input) | `gis/07_build_village_centroids.py` | reproduces `village_centroids_p2005.csv` byte-exactly (72,744/72,744, max Δ = 0.000000) | — | ✓ |
 
 These cover the main paper blocks run end-to-end from the deposit code: main
