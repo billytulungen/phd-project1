@@ -18532,7 +18532,13 @@ foreach base_year in 2005 2008 2011 {
     * Enforce BALANCED (n_waves == n_max, no missing key vars)
     * conflict_intergroup: only flagged missing for 2008+ because 2003/2005 question
     * structure differs — missing there is structural, not a data failure.
-    gen _key_miss = mi(pop)
+    * pop: only required through 2011. BPS stopped disseminating village population
+    * after PODES 2011, so missing pop from 2014 on is structural too. _maxmiss below
+    * broadcasts one flagged wave to ALL of a village's rows, so requiring pop
+    * unconditionally deletes every observation once pop is coded honestly instead of
+    * being fabricated as zero by collapse (sum). Same guard as the b2003 filter above
+    * and 12a_collapse_podes_p2005.do.
+    gen _key_miss = mi(pop) & year_podes <= 2011
     replace _key_miss = 1 if mi(conflict_intergroup) & year_podes >= 2008
     bysort id_parent_2003 year_podes: egen _nmiss_cell = sum(_key_miss)
     bysort id_parent_2003: egen _maxmiss = max(_nmiss_cell)
