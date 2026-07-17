@@ -18111,15 +18111,27 @@ gen byte _one = 1   // constant: counts raw villages per parent-wave cell in col
 * Ensure match_method exists even if crosswalk was built without it
 cap confirm variable match_method
 if _rc gen str20 match_method = ""
+* NOTE on (sum): collapse (sum) returns 0, not missing, for a group whose members
+* are ALL missing, so a wave that never collected a variable leaves this step as a
+* fabricated zero indistinguishable from a real one. (max)/(min)/(firstnm) do not
+* behave that way. Count the non-missing children alongside the sum and restore
+* missing where the count is 0. Same guard as 12a_collapse_podes_p2005.do.
 collapse ///
     (count)  n_raw_villages = _one ///
+             _nn_pop = pop _nn_n_hh = n_hh _nn_n_puskesmas = n_puskesmas ///
+             _nn_n_schl_prm = n_schl_prm _nn_n_schl_sec = n_schl_sec ///
     (sum)    pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
     (max)    conflict_intergroup conflict_warga conflict_desa conflict_suku ///
-             any_hh_elec rd_asph internet mblphn police ///
+             any_hh_elec rd_asph internet mblphn police pusk_avail ///
     (firstnm) type bps match_method ///
              province region kec desa prov_id region_id kec_id desa_id ///
     (min)    dist_district_cap dist_nearest_district_cap ///
     , by(id_parent_2003 year_podes)
+
+foreach v in pop n_hh n_puskesmas n_schl_prm n_schl_sec {
+    replace `v' = . if _nn_`v' == 0
+    drop _nn_`v'
+}
 
 * PODES 2003 was enumerated in August 2002 — use actual field year as panel year.
 * BPS labels the publication "PODES 2003" but the survey was conducted in 2002.
@@ -18448,14 +18460,23 @@ foreach base_year in 2005 2008 2011 {
 
     * Aggregate children → 2003 parent
     * NOTE: type and bps are categorical identifiers → firstnm (not max)
+    * See the (sum) note at the b2003 collapse above: all-missing groups would
+    * otherwise become fabricated zeros. Same guard applied here.
     collapse ///
+        (count)  _nn_pop = pop _nn_n_hh = n_hh _nn_n_puskesmas = n_puskesmas ///
+                 _nn_n_schl_prm = n_schl_prm _nn_n_schl_sec = n_schl_sec ///
         (sum)    pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
         (max)    conflict_intergroup conflict_warga conflict_desa conflict_suku ///
-                 any_hh_elec rd_asph internet mblphn police ///
+                 any_hh_elec rd_asph internet mblphn police pusk_avail ///
         (firstnm) type bps ///
                  province region kec desa prov_id region_id kec_id desa_id ///
         (min)    dist_district_cap dist_nearest_district_cap ///
         , by(id_parent_2003 year_podes)
+
+    foreach v in pop n_hh n_puskesmas n_schl_prm n_schl_sec {
+        replace `v' = . if _nn_`v' == 0
+        drop _nn_`v'
+    }
 
     * conflict_any: union semua jenis konflik/perkelahian massal
     gen conflict_any = max(conflict_intergroup, conflict_warga, ///
