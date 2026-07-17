@@ -107,8 +107,17 @@ count if b_placebo <= `actual'
 local k_one = r(N)
 local p_one = (`k_one' + 1)/(`Bdone' + 1)
 
-* Two-sided on |b| (DIAGNOSTIC only, not reported): the spatial null is
-* right-shifted, so a symmetric two-sided test is not the relevant comparison.
+* Recentered two-sided (REPORTED as the sensitivity to the right-shifted null):
+* the placebo pool is mildly right-shifted, so ask whether the actual deviation
+* from the null's OWN mean exceeds the placebo deviations from that same mean.
+* This is the direct answer to "does the shift drive the result?".
+local dev_actual = abs(`actual' - `pmean')
+count if abs(b_placebo - `pmean') >= `dev_actual'
+local k_rc = r(N)
+local p_rc = (`k_rc' + 1)/(`Bdone' + 1)
+
+* Two-sided on raw |b| (DIAGNOSTIC only, not reported): ignores the shift, so it
+* is neither the one-sided test nor the recentered one. Kept for transparency.
 count if abs(b_placebo) >= abs(`actual')
 local k_two = r(N)
 local p_two = (`k_two' + 1)/(`Bdone' + 1)
@@ -127,7 +136,11 @@ di as text "  sd / clustered SE      = " %6.2f `sdratio'
 di as text "  ---- REPORTED: one-sided ----"
 di as text "  k (placebo <= actual)  = `k_one'"
 di as text "  RESULT p_one=(k+1)/(B+1) = " %8.5f `p_one'
-di as text "  ---- diagnostic only: two-sided on |b| ----"
+di as text "  ---- REPORTED: recentered two-sided (sensitivity to right-shift) ----"
+di as text "  actual deviation from null mean = " %8.4f `dev_actual'
+di as text "  k (|placebo-mean| >= |actual-mean|) = `k_rc'"
+di as text "  RESULT p_recentered=(k+1)/(B+1) = " %8.5f `p_rc'
+di as text "  ---- diagnostic only: two-sided on raw |b| ----"
 di as text "  k (|placebo| >= |actual|) = `k_two'"
 di as text "  p_two=(k+1)/(B+1)         = " %8.5f `p_two'
 
@@ -146,6 +159,9 @@ file write PT "Placebo sd / clustered SE & " %6.2f (`sdratio') " \\" _n
 file write PT "\midrule" _n
 file write PT "Draws at least as negative ($k$) & `k_one' \\" _n
 file write PT "One-sided $p=(k+1)/(B+1)$ & " %8.4f (`p_one') " \\" _n
+file write PT "\midrule" _n
+file write PT "Recentered: draws deviating at least as far ($k$) & `k_rc' \\" _n
+file write PT "Recentered two-sided $p=(k+1)/(B+1)$ & " %8.4f (`p_rc') " \\" _n
 file write PT "\bottomrule" _n "\end{tabular}" _n
 file close PT
 
@@ -161,8 +177,11 @@ file write PC2 "placebo_min," %9.6f (`pmin') _n
 file write PC2 "sd_over_clustered_se," %9.6f (`sdratio') _n
 file write PC2 "k_one,`k_one'" _n
 file write PC2 "p_one," %9.6f (`p_one') _n
-file write PC2 "k_two,`k_two'" _n
-file write PC2 "p_two," %9.6f (`p_two') _n
+file write PC2 "dev_actual_from_null_mean," %9.6f (`dev_actual') _n
+file write PC2 "k_recentered,`k_rc'" _n
+file write PC2 "p_recentered," %9.6f (`p_rc') _n
+file write PC2 "k_two_raw,`k_two'" _n
+file write PC2 "p_two_raw," %9.6f (`p_two') _n
 file close PC2
 di as text "  wrote 5. output/tables/tab_spatial_placebo_nb2005.{tex,csv}"
 
