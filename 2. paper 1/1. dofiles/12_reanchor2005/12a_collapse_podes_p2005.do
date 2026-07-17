@@ -80,7 +80,7 @@ collapse ///
               _nn_n_schl_prm = n_schl_prm _nn_n_schl_sec = n_schl_sec ///
     (sum)     pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
     (max)     conflict_intergroup conflict_warga conflict_desa conflict_suku ///
-              any_hh_elec rd_asph internet mblphn police ///
+              any_hh_elec rd_asph internet mblphn police pusk_avail ///
     (firstnm) type bps ///
               province region kec desa prov_id region_id kec_id desa_id ///
     (min)     dist_district_cap dist_nearest_district_cap ///
@@ -198,7 +198,7 @@ frame copy default lag_frame
 frame lag_frame {
     keep village_code year_podes ///
          pop n_hh any_hh_elec rd_asph internet mblphn police ///
-         n_puskesmas n_schl_prm dist_district_cap ///
+         n_puskesmas pusk_avail n_schl_prm dist_district_cap ///
          conflict_intergroup conflict
     rename year_podes           prev_wave
     rename pop                  L_pop
@@ -209,6 +209,7 @@ frame lag_frame {
     rename mblphn               L_mblphn
     rename police               L_police
     rename n_puskesmas          L_n_puskesmas
+    rename pusk_avail           L_pusk_avail
     rename n_schl_prm           L_n_schl_prm
     rename dist_district_cap    L_dist_district_cap
     rename conflict_intergroup  L_conflict_intergroup
@@ -216,7 +217,7 @@ frame lag_frame {
 }
 frlink m:1 village_code prev_wave, frame(lag_frame)
 frget L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_mblphn ///
-      L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap ///
+      L_police L_n_puskesmas L_pusk_avail L_n_schl_prm L_dist_district_cap ///
       L_conflict_intergroup L_conflict, from(lag_frame)
 cap drop lag_frame
 cap frame drop lag_frame
@@ -229,6 +230,7 @@ la var L_rd_asph             "Paved road (t-1)"
 la var L_internet            "Internet available (t-1)"
 la var L_police              "Police station present (t-1)"
 la var L_n_puskesmas         "# Health centers (t-1)"
+la var L_pusk_avail          "Any puskesmas/pustu present (t-1)"
 la var L_n_schl_prm          "# Primary schools (t-1)"
 la var L_mblphn              "Mobile phone signal present (t-1)"
 la var L_dist_district_cap   "Distance to district capital (t-1)"

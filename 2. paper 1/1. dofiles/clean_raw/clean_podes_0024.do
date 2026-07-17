@@ -10015,9 +10015,25 @@ gen n_schl_srsec_pub = r601d_2
 gen n_schl_sec_pub   = n_schl_jrsec_pub + n_schl_srsec_pub
 
 gen n_schl_kind_prv  = r601a_3
-gen n_schl_prm_prv   = r601b_3	
+gen n_schl_prm_prv   = r601b_3
 gen n_schl_jrsec_prv = r601c_3
 gen n_schl_srsec_prv = r601d_3
+
+* PODES 2008 codes "no private school" inconsistently: 36% of villages are blank
+* on the private columns where every neighbouring wave (2005, 2011, 2014, 2018) is
+* 0.0% blank and ~71% explicit zero. In 2008 that same ~71% group is split roughly
+* in half between explicit 0 (36.7%) and blank (35.9%), which sum to 72.6%. A blank
+* private count alongside a reported public count is therefore "none", not unknown,
+* and reading it as unknown would propagate through the pub+prv sum and (via the
+* parent collapse) fabricate a zero for 38% of the wave. Recoding it restores the
+* wave's mean to 2.41, in line with 2005 (2.42) and 2011 (2.44).
+* Villages missing the WHOLE block (public also blank, 4,918 of them) stay missing.
+foreach x in kind prm jrsec srsec {
+    quietly count if mi(n_schl_`x'_prv) & !mi(n_schl_`x'_pub)
+    di "  2008 `x': blank private with public reported -> 0 : " r(N)
+    replace n_schl_`x'_prv = 0 if mi(n_schl_`x'_prv) & !mi(n_schl_`x'_pub)
+}
+
 gen n_schl_sec_prv   = n_schl_jrsec_prv + n_schl_srsec_prv
 gen n_schl_prv       = n_schl_prm_prv + n_schl_sec_prv
 
@@ -12719,6 +12735,9 @@ foreach v in province region kec desa {
 gen n_puskesmas = r704ck2 + r704dk2 + r704ek2   // rawat inap + tanpa rawat inap + pustu
 la var n_puskesmas "# Puskesmas + Pustu"
 
+gen pusk_avail = n_puskesmas > 0 if !mi(n_puskesmas)
+la var pusk_avail "=1 if village has any puskesmas/pustu"
+
 * Education
 * 2024 uses the 2021 letter scheme: d=SD, e=MI, f=SMP, g=MTs, h=SMA, i=MA.
 gen n_schl_prm = r701dk2 + r701dk3 + r701ek2 + r701ek3   // SD + MI, negeri + swasta
@@ -12848,7 +12867,7 @@ capture drop r301-r1604d
 * Rename suffix — use a flexible approach since some vars may not exist
 foreach v in type year conflict_warga conflict_desa conflict_intergroup ///
              n_conflict_kelompok n_conflict_desa ///
-             pop n_hh n_puskesmas n_posyandu n_schl_prm n_schl_sec ///
+             pop n_hh n_puskesmas pusk_avail n_posyandu n_schl_prm n_schl_sec ///
              rd_asph any_hh_elec internet mblphn mblphn_strng police ///
              dist_district_cap dist_nearest_district_cap {
     cap rename `v' `v'_2024
@@ -17919,6 +17938,11 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     cap gen pop                       = .
     cap gen n_hh                      = .
     cap gen n_puskesmas               = .
+    * pusk_avail is the only health-infrastructure measure PODES supports in EVERY
+    * wave: 2008 asked ada/tidak but never a count (no r604d_3/e_3 exists), so
+    * n_puskesmas is structurally missing there and its lag would delete wave 2011
+    * from any specification that controls for it.
+    cap gen pusk_avail                = .
     cap gen n_schl_prm                = .
     cap gen n_schl_sec                = .
     cap gen any_hh_elec               = .
@@ -17951,7 +17975,7 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     * ---- Keep only core variables ----
     keep id_raw_str id_parent_2003 year_podes ///
          prov_id province region_id region kec_id kec desa_id desa bps ///
-         type pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
+         type pop n_hh n_puskesmas pusk_avail n_schl_prm n_schl_sec ///
          any_hh_elec rd_asph internet mblphn police ///
          dist_district_cap dist_nearest_district_cap ///
          conflict_warga conflict_desa conflict_suku conflict_intergroup
