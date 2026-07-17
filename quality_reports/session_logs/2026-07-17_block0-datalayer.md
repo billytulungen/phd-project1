@@ -98,8 +98,40 @@ had suggested. Identification is unaffected.
 Phase-3 set = `L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm
 L_dist_district_cap` (pop/n_hh dropped; count -> binary).
 
+## Fable adversarial audit (2026-07-17, post-closeout)
+All 10 core claims independently re-derived; every number matched. Findings against me:
+
+- **F1 (S2) — "headline survives" is OVERBROAD (my claim).** Proven for **TWFE on
+  conflict_any only**. Paper's primary is **CS(2021)**, and `conflict_warga` is marked
+  "(PRIMARY)" at `08_analysis_csdid_nb2005.do:88`; both **UNPROVEN post-fix** (CS −0.0117
+  was estimated with contaminated controls). `:91` uses `capture noisily csdid` -> a
+  post-fix failure prints and continues. Cannot be tested until Phase 3.
+- **F2 (S2) — damage direction was wrong (my claim).** Surviving waves are **2008+2014**
+  (34,784+38,047=69,432), not "2018/2021/2024 drop". `08_displacement_nb2005.do` panel (B)
+  collapses to **wave 2008 only** -> all village-FE singletons. 41 do-files carry L_pop.
+- **F3 (S3)** 2018 non-puskesmas health vars (n_hosp/n_poskesdes/n_polindes/n_posyandu)
+  still have distance-as-count + letter shift. Dormant (Stage 1 `keep` drops them).
+- **F4 (S3) — my comment lies.** 2024 block says "capture is therefore NOT used below"
+  but internet/mblphn/police/dist_district_cap are still `capture`-wrapped.
+- **F5 (S3)** `M1_dropin_2005_inputs.do` prints hardcoded `villages=61828`; actual 61,826.
+- **F6 (S3)** pusk_avail has 3 missing obs (2008) -> "all 7 waves" off by 3 (tabstat
+  `4.2e+04` formatting hid it). 2003 pusk_avail is derivable (`r603dk2+r603ek2` at :7485)
+  but never built.
+- **F7 (S3)** legacy b2003 toothless `di` at :18400 (disclosed); `03_clean_podes_nb2005.do`
+  skips rebuild whenever output exists, with no staleness check.
+
+**Audit stress test (stronger than my own evidence):** ph3 controls on the 69,432 sample
+give **−0.0157** (≈ old −0.0160); NO controls on the ph3 sample give **−0.0202** (≈ −0.0203).
+The coefficient is set entirely by SAMPLE COMPOSITION; controls are inert both ways. The
+Phase-3 set is therefore **not** reverse-engineered through covariate choice.
+
+**C4 verdict:** SOUND but must be **footnoted in the data section with a no-recode (or
+2008-excluded) robustness column**. The mean-restoration argument alone would be motivated
+reasoning; what carries it is the blank-share complementarity (0.359 blank + 0.367 zero =
+0.726 ≈ the ~0.71 zero-share of every other wave).
+
 ## Session End
-Status: **Fase 1-2 DONE, but the pipeline is left in a BROKEN state on purpose-scope**
+Status: **Fase 1-2 DONE + audited, but the pipeline is left in a BROKEN state on purpose-scope**
 
 ⚠️ **URGENT for next session:** every do-file using `$ctrl_base` now silently runs on
 **N=69,432 instead of 225,325**, because L_pop/L_n_hh are honestly missing for waves
