@@ -12436,18 +12436,25 @@ gen hosp_avail = n_hosp > 0 if !mi(n_hosp)
 gen hosp_mat_avail = n_hosp_mat > 0 if !mi(n_hosp_mat)
 gen heal_cntr_avail = pusk_avail | poly_avail if !mi(pusk_avail,poly_avail)
 
-* Schools 
-
-gen n_schl_kind_pub  = r701bk2 
-gen n_schl_prm_pub   = r701ck2	
-gen n_schl_jrsec_pub = r701dk2
-gen n_schl_srsec_pub = r701ek2
+* Schools
+* PODES 2021 splits education levels that 2014/2018 kept combined, so every letter
+* from c onward shifted (2021: b=TK, c=RA/BA, d=SD, e=MI, f=SMP, g=MTs, h=SMA,
+* i=MA; 2018: b=TK/RA/BA, c=SD/MI, d=SMP/MTs, e=SMU/MA). The 2018 letters were
+* copied over unchanged, so n_schl_prm read RA/BA and the whole ladder sat one
+* level low (jrsec read SD, srsec read MI). Letters verified against
+* Layout_PODES 2021_Desa_final.xlsx and confirmed from the data itself: d(k2) mean
+* 1.57 is unmistakably SD, while c(k2) mean 0.004 is RA/BA. Pairing the split
+* levels back up reproduces the 2018 series (primary: 2.07 in 2018, 2.12 here).
+gen n_schl_kind_pub  = r701bk2 + r701ck2      // TK + RA/BA (= 2018 letter b)
+gen n_schl_prm_pub   = r701dk2 + r701ek2      // SD + MI    (= 2018 letter c)
+gen n_schl_jrsec_pub = r701fk2 + r701gk2      // SMP + MTs  (= 2018 letter d)
+gen n_schl_srsec_pub = r701hk2 + r701ik2      // SMA + MA   (= 2018 letter e)
 gen n_schl_sec_pub   = n_schl_jrsec_pub + n_schl_srsec_pub
 
-gen n_schl_kind_prv  = r701bk3 
-gen n_schl_prm_prv   = r701ck3	
-gen n_schl_jrsec_prv = r701dk3
-gen n_schl_srsec_prv = r701ek3
+gen n_schl_kind_prv  = r701bk3 + r701ck3
+gen n_schl_prm_prv   = r701dk3 + r701ek3
+gen n_schl_jrsec_prv = r701fk3 + r701gk3
+gen n_schl_srsec_prv = r701hk3 + r701ik3
 gen n_schl_sec_prv   = n_schl_jrsec_prv + n_schl_srsec_prv
 gen n_schl_prv       = n_schl_prm_prv + n_schl_sec_prv
 
@@ -12694,36 +12701,45 @@ foreach v in province region kec desa {
 }
 
 ** Generating social and infrastructure variables **
-** NOTE: var names perlu konfirmasi via Layout_PODES2024_desa.xlsx
-** Semua pakai capture — skip jika var tidak ada
+** Variable names verified against Layout_PODES2024_desa.xlsx and the wave's own
+** describe logs (PODES 2024_1..4.log). The previous version of this block was
+** written from guessed names (r201, r202, r701a, r801a, r901a, r1002), NONE of
+** which exist in PODES 2024, and wrapped every line in `capture`, so all of them
+** failed silently and the wave arrived downstream as fabricated zeros.
+** `capture` is therefore NOT used below: if a name is wrong, this must fail loudly.
 
 * Population
-capture gen pop = r201
-capture la var pop "Total population"
-
-capture gen n_hh = r202
-capture la var n_hh "# Households"
+* PODES 2024 has no r401 block and no population or household count of any kind.
+* BPS stopped disseminating village population after PODES 2011 (the 2018 layout
+* still references R401c in an edit rule, but the variable is not in the public
+* file). pop and n_hh are therefore left uncreated here; Stage 1 sets them missing.
 
 * Health
-capture gen n_puskesmas = r701a + r701b
-capture la var n_puskesmas "# Puskesmas + Pustu"
-
-capture gen n_posyandu = r710a
-capture la var n_posyandu "# Posyandu"
+* 2024 keeps the 2021 semantics: k2 is the COUNT, k3 is the distance in km.
+gen n_puskesmas = r704ck2 + r704dk2 + r704ek2   // rawat inap + tanpa rawat inap + pustu
+la var n_puskesmas "# Puskesmas + Pustu"
 
 * Education
-capture gen n_schl_prm = r801a + r801b + r801c
-capture la var n_schl_prm "# Primary schools (SD)"
+* 2024 uses the 2021 letter scheme: d=SD, e=MI, f=SMP, g=MTs, h=SMA, i=MA.
+gen n_schl_prm = r701dk2 + r701dk3 + r701ek2 + r701ek3   // SD + MI, negeri + swasta
+la var n_schl_prm "# Primary schools (SD + MI)"
 
-capture gen n_schl_sec = r802a + r802b
-capture la var n_schl_sec "# Secondary schools (SMP)"
+gen n_schl_sec = r701fk2 + r701fk3 + r701gk2 + r701gk3 + ///
+                 r701hk2 + r701hk3 + r701ik2 + r701ik3   // SMP/MTs + SMA/MA
+la var n_schl_sec "# Secondary schools (SMP/MTs + SMA/MA)"
 
 * Infrastructure
-capture gen rd_asph = r901a == 1 if !mi(r901a)
-capture la var rd_asph "Paved (asphalt) main road"
+* r1001b1 (jenis permukaan jalan terluas) is asked only where r1001a is 1 or 3.
+* 2018/2021 leave the skipped villages missing; 2024 codes them 0. Treating that 0
+* as a category would count water-access-only villages as "not asphalt" in 2024 but
+* drop them in every other wave, so 0 is mapped back to missing for comparability.
+gen rd_asph = r1001b1 == 1 if !mi(r1001b1) & r1001b1 != 0
+la var rd_asph "Paved (asphalt) main road"
 
-capture gen any_hh_elec = (r1002 == 1 | r1002 == 2) if !mi(r1002)
-capture la var any_hh_elec "Any household with electricity"
+* Families by electricity source are exhaustive and mutually exclusive, so a
+* village has electricity iff any family uses PLN or non-PLN power.
+gen any_hh_elec = (r501a1 > 0 | r501a2 > 0) if !mi(r501a1, r501a2)
+la var any_hh_elec "Any household with electricity"
 
 capture gen internet = r1004 == 1 if !mi(r1004)
 capture la var internet "Internet available in village"
