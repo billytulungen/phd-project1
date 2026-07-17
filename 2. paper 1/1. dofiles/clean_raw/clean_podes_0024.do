@@ -18223,7 +18223,12 @@ drop _f
 * Nias villages are excluded at this step because n_waves = 7.
 * Villages without complete pop/conflict data also excluded.
 * Additional quality filter: drop parent groups with missing key vars
-gen _key_miss = mi(pop)
+* pop is only required through 2011: BPS stopped disseminating village population
+* after PODES 2011 (no r401 block in the 2014-2024 raw files), so missing pop from
+* 2014 on is structural. _maxmiss below broadcasts one flagged wave to ALL of a
+* village's rows, so an unconditional pop requirement empties the whole panel once
+* pop is coded honestly rather than fabricated as zero.
+gen _key_miss = mi(pop) & year_podes <= 2011
 * conflict_intergroup condition starts at 2008 (NOT 2003/2005) because:
 *   - 2003: "konflik" available via different question (already crosswalked)
 *   - 2005: question structure differs; conflict_intergroup may be legitimately

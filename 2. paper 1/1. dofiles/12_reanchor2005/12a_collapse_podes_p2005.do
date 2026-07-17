@@ -133,7 +133,12 @@ di "p2005 Unbalanced panel saved: N=" _N
 * ── Step 4: Enforce BALANCED (n_waves == 7, no missing key vars) ────────────────
 * Same drop rule as cleaner: conflict_intergroup only required non-missing at 2008+
 * (2005 question structure differs; missing there is structural, not a data error).
-gen _key_miss = mi(pop)
+* pop is only required through 2011: BPS stopped disseminating village population
+* after PODES 2011 (no r401 block exists in the 2014-2024 raw files), so missing pop
+* from 2014 on is structural, not a data error. Note _maxmiss below broadcasts a
+* single flagged wave to ALL of a village's rows, so requiring pop unconditionally
+* would empty the entire panel once pop is coded honestly.
+gen _key_miss = mi(pop) & year_podes <= 2011
 replace _key_miss = 1 if mi(conflict_intergroup) & year_podes >= 2008
 bysort id_parent_2005 year_podes: egen _nmiss_cell = sum(_key_miss)
 bysort id_parent_2005: egen _maxmiss = max(_nmiss_cell)
