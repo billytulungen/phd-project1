@@ -39,6 +39,18 @@ local label_nb2005 "Native 2005 (PRIMARY)"
 local label_nb2011 "Native 2011"
 local label_b2003  "id\_parent\_2003, 8 waves"
 
+* ═══ DEPRECATED 2026-07-17 — DO NOT RUN ═══════════════════════════════════
+* This file's control set still contains L_pop / L_n_hh / L_n_puskesmas. After the
+* data-layer fix those are honestly MISSING for the waves BPS never collected them
+* (they were fabricated zeros before, and a zero never listwise-deletes). Running
+* this file would silently estimate on roughly a third of the intended sample and
+* still write a clean log. It is NOT called by 00_master_paper1_nb2005.do and feeds
+* no paper table. To revive it, port the control set to the Phase-3 definition:
+*   L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap
+* See quality_reports/session_logs/2026-07-17_block0-datalayer.md
+error 601
+* ══════════════════════════════════════════════════════════════════════════
+
 global ctrl_acled "L_pop L_rd_asph L_any_hh_elec L_n_schl_prm L_dist_district_cap"
 
 
