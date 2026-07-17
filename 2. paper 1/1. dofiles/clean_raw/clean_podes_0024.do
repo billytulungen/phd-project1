@@ -12760,13 +12760,15 @@ la var rd_asph "Paved (asphalt) main road"
 gen any_hh_elec = (r501a1 > 0 | r501a2 > 0) if !mi(r501a1, r501a2)
 la var any_hh_elec "Any household with electricity"
 
-capture gen internet = r1004 == 1 if !mi(r1004)
-capture la var internet "Internet available in village"
+* r1004 / r1005c verified present in Layout_PODES2024_desa.xlsx and the wave's
+* describe log, so `capture` is removed here: a future BPS rename must fail loudly.
+gen internet = r1004 == 1 if !mi(r1004)
+la var internet "Internet available in village"
 
-capture gen mblphn = inlist(r1005c,1,2,3) if !mi(r1005c)
-capture la var mblphn "Mobile phone signal (any)"
-capture gen mblphn_strng = inlist(r1005c,1,2) if !mi(r1005c)
-capture la var mblphn_strng "Mobile phone signal (strong)"
+gen mblphn = inlist(r1005c,1,2,3) if !mi(r1005c)
+la var mblphn "Mobile phone signal (any)"
+gen mblphn_strng = inlist(r1005c,1,2) if !mi(r1005c)
+la var mblphn_strng "Mobile phone signal (strong)"
 
 * Communal / intergroup conflict (PODES 2024)
 * CONFIRMED from Kuesioner Podes 2024 - Desa.pdf (page 16):
@@ -12805,15 +12807,16 @@ la var n_conflict_kelompok "# kejadian konflik antar kelompok (count, r1301b1k2)
 gen n_conflict_desa = r1301b2k2 if !mi(r1301b2k2)
 la var n_conflict_desa "# kejadian konflik antar desa (count, r1301b2k2), PODES 2024"
 
-* Police (perlu konfirmasi var name di 2024)
-capture gen police = r1306a == 1 if !mi(r1306a)
-capture la var police "Existence of police station (perlu konfirmasi var 2024)"
+* Police — r1306a verified present in Layout_PODES2024_desa.xlsx (2026-07-17);
+* the "perlu konfirmasi" note is resolved and `capture` removed.
+gen police = r1306a == 1 if !mi(r1306a)
+la var police "Existence of police station"
 
-* Distance to district capital (perlu konfirmasi var name di 2024)
-capture gen dist_district_cap = r1002bk5 if r1002bk5 < 998
-capture la var dist_district_cap "Distance to district capital (km)"
-capture gen dist_nearest_district_cap = r1002dk5 if r1002dk5 < 998
-capture la var dist_nearest_district_cap "Distance to nearest district capital (km)"
+* Distance to district capital — r1002bk5 / r1002dk5 verified present (2026-07-17).
+gen dist_district_cap = r1002bk5 if r1002bk5 < 998
+la var dist_district_cap "Distance to district capital (km)"
+gen dist_nearest_district_cap = r1002dk5 if r1002dk5 < 998
+la var dist_nearest_district_cap "Distance to nearest district capital (km)"
 
 * Year
 
