@@ -1,13 +1,14 @@
 ********************************************************************************
 * diag_block0_final.do
 * Phase 1-2 closeout verification on the rebuilt panel.
-* NOTE on expectations: the plan said the headline must not move because
-* $ctrl_old was untouched. That reasoning was WRONG. The macro is unchanged, but
-* its CONTENTS changed meaning: L_pop/L_n_hh were fabricated zeros (never missing,
-* so never listwise-deleted) and are now honestly missing wherever BPS collected no
-* population. L_pop exists only at 2008/2011/2014, so any $ctrl_old regression now
-* drops waves 2018/2021/2024. That is expected, and it is exactly what Phase 3
-* (drop L_pop + L_n_hh) fixes. This file MEASURES that, it does not fix it.
+* NOTE on expectations: the plan said the headline must not move because the
+* control macro was untouched. That reasoning was WRONG. The macro was unchanged,
+* but its CONTENTS changed meaning: L_pop/L_n_hh were fabricated zeros (never
+* missing, so never listwise-deleted) and are now honestly missing wherever BPS
+* collected no population. L_pop exists only at 2008/2011/2014, so the pre-Phase-3
+* control set now drops waves 2018/2021/2024 from every regression that uses it.
+* That is expected, and it is exactly what Phase 3 fixes. This file MEASURES the
+* gap between the two sets; it does not fix anything.
 * Output: 2. log/diag_block0_final.log
 ********************************************************************************
 version 19
@@ -66,23 +67,23 @@ foreach v of global ctrl_old {
 quietly count if wave_num >= 3
 di as text "  wave>=3 total: " r(N)
 
-di as text _newline "==================== (C) headline: OLD ctrl_base =============="
+di as text _newline "==================== (C) headline: pre-Phase-3 set (ctrl_old) =============="
 merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
     keepusing(g_wave) keep(master match) nogenerate
 replace g_wave = 0 if missing(g_wave)
 drop if g_wave == 2
 gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
 
-di as text "-- no controls (reference; unaffected by ctrl_base) --"
+di as text "-- no controls (reference; unaffected by any control set) --"
 reghdfe conflict_any D_treat, absorb(village_code wave_num) vce(cluster village_code)
 di as text "  D_treat = " %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  N=" e(N)
 
-di as text _newline "-- OLD ctrl_base (expect BIG sample loss: L_pop now honestly missing) --"
+di as text _newline "-- ctrl_old (expect BIG sample loss: L_pop now honestly missing) --"
 reghdfe conflict_any D_treat $ctrl_old, absorb(village_code wave_num) vce(cluster village_code)
 di as text "  D_treat = " %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  N=" e(N)
 di as text "  (pre-fix anchor was -0.0194, N=225,325)"
 
-di as text _newline "==================== (D) headline: PHASE-3 ctrl_base =========="
+di as text _newline "==================== (D) headline: Phase-3 set (ctrl_ph3) =========="
 di as text "-- ctrl_ph3: pop/n_hh dropped, n_puskesmas -> pusk_avail --"
 reghdfe conflict_any D_treat $ctrl_ph3, absorb(village_code wave_num) vce(cluster village_code)
 di as text "  D_treat = " %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  N=" e(N)
