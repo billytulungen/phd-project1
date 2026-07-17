@@ -12079,16 +12079,17 @@ replace n_hosp = r704ak3 if r704ak2 == 1
 gen n_hosp_mat = 0
 replace n_hosp_mat = r704bk3 if r704bk2 == 1
 
-foreach x in c d e {
-	gen n_pusk_`x' = 0
-	replace n_pusk_`x' = r704`x'k3 if r704`x'k2 == 1
-}
+* PODES 2018 changed the block-704 column semantics: k2 is the COUNT of facilities
+* (0-7) and k3 is the DISTANCE in km to the nearest one (0.1-99.9), asked only of
+* villages that have none. The 2014 pattern (k2 = ada/tidak flag, k3 = count) was
+* carried over unchanged, so the old code read a distance as a count and gated it
+* on "exactly one facility". Because k3 is missing precisely where that gate fires,
+* every village ended up missing or zero, and collapse (sum) then made the whole
+* wave read zero. Verified against Layout Podes 2018.xlsx and the wave's own
+* describe log (k2 range 0-7 = count; k3 range 0.1-99.9 = km).
+gen n_puskesmas = r704ck2 + r704dk2 + r704ek2
 
-gen n_puskesmas = n_pusk_c + n_pusk_d + n_pusk_e
-drop n_pusk_c n_pusk_d n_pusk_e
-
-gen n_poliklinik = 0
-replace n_poliklinik = r704fk3 if r704fk2 == 1
+gen n_poliklinik = r704fk2
 
 gen n_poskesdes = 0
 replace n_poskesdes = r704ik3 if r704ik2 == 1
