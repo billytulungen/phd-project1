@@ -32,7 +32,11 @@ di as text " CS(2021) csdid — nb2005 (WINDOW-ALIGNED FIRST EXPOSURE)"
 di as text " Date: $S_DATE $S_TIME"
 di as text "========================================================"
 
-global ctrl_base "L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap"
+* Controls (2026-07-17): pop/n_hh dropped -- absent from raw PODES 2014+ (BPS stopped
+* disseminating them), so they were fabricated zeros and are now honestly missing.
+* Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
+* exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
+global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
 
 * ── Dependency: windowed cohort (run 08_build_firstexp_windowed_nb2005.do first) ──
 capture confirm file "3. temp/firstexp_windowed_nb2005.dta"

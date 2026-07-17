@@ -28,7 +28,11 @@ keep if in_sample == 1
 xtset village_code year_podes
 bysort id_parent_2003 (year_podes): gen wave_num = _n
 
-global ctrl_base "L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap"
+* Controls (2026-07-17): pop/n_hh dropped -- absent from raw PODES 2014+ (BPS stopped
+* disseminating them), so they were fabricated zeros and are now honestly missing.
+* Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
+* exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
+global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
 
 merge m:1 id_parent_2003 year_podes using "3. temp/D_interval_nb2005_temp.dta", ///
     keepusing(D_interval) keep(1 3) nogenerate
