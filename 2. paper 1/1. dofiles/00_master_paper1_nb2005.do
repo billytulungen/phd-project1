@@ -188,6 +188,7 @@ if `run_ident' {
     _pystep "B4.2b" "`GIS_PYTHON'" "1. dofiles/gis/08_conley_kdtree.py"      // Conley SEs 50/100/150km
     _step   "B4.3"  "1. dofiles/08_permutation_export_nb2005.do"             // export perm input
     _pystep "B4.3b" "`GIS_PYTHON'" "1. dofiles/gis/08_permutation.py"        // randomization inference p<0.0005
+    _pystep "B4.4a" "`GIS_PYTHON'" "1. dofiles/gis/11_build_spatial_randomization.py" // build placebo geographies (B=500, seed 42)
     _step   "B4.4"  "1. dofiles/14_spatial_randomization_nb2005.do"          // spatial placebo (relocations)
     _step   "B4.5"  "1. dofiles/08_sutva_estimate_nb2005.do"                 // SUTVA / spillover donut
     _step   "B4.6"  "1. dofiles/09_displacement_rings_nb2005.do"             // -> tab_displacement (spatial rings)
