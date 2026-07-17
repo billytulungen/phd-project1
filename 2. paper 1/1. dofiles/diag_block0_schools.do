@@ -31,6 +31,11 @@ di as text "==== SD private-component missingness across waves — $S_DATE $S_TI
 capture program drop _chk
 program define _chk
     args wave pub prv
+    * raw PODES ships several of these as strings; the cleaner destrings too
+    capture confirm string variable `pub'
+    if !_rc quietly destring `pub', replace
+    capture confirm string variable `prv'
+    if !_rc quietly destring `prv', replace
     quietly count
     local tot = r(N)
     quietly count if mi(`pub')
