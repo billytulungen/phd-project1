@@ -17430,7 +17430,12 @@ save `full_cw_ref'
 use `podes2003', clear
 
 * Strip _2002 suffix (sama dengan special case di dalam loop untuk 2003)
-foreach v in type year pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
+* pusk_avail added 2026-07-17: the 2003 block DOES build it (n_puskesmas = v701d2 +
+* v701e2, then pusk_avail = n_puskesmas > 0), but it was absent from this list, so
+* pusk_avail_2002 stayed stranded and Stage 1's `cap gen pusk_avail = .` made wave
+* 2003 all-missing. Harmless for the p2005 panel (starts 2005) but it would delete
+* wave 2005 from any b2003 run once pusk_avail enters the control set.
+foreach v in type year pop n_hh n_puskesmas pusk_avail n_schl_prm n_schl_sec ///
              any_hh_elec rd_asph internet mblphn police ///
              pubphn phnstall TVRI natcomTV forTV ///
              dist_district_cap dist_nearest_district_cap {
@@ -17501,7 +17506,8 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     *   area_2003 etc.), leaving type_2002, pop_2002, year_2002, etc. stranded.
     *   Fix: explicitly rename key _2002 vars back to base names for 2003 only.
     if `yr' == 2003 {
-        foreach v in type year pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
+        * pusk_avail added 2026-07-17 -- see the note on the twin list above.
+        foreach v in type year pop n_hh n_puskesmas pusk_avail n_schl_prm n_schl_sec ///
                      any_hh_elec rd_asph internet mblphn police ///
                      pubphn phnstall TVRI natcomTV forTV ///
                      dist_district_cap dist_nearest_district_cap {
