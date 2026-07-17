@@ -64,9 +64,20 @@ replace id_parent_2005 = id_raw_str if _mcw == 1
 drop _mcw
 
 * ── Step 2: Aggregate children -> 2005 parent (SAME rules as b2005 loop) ────────
+* NOTE on (sum): Stata's collapse (sum) returns 0, not missing, for a group whose
+* members are ALL missing. Waves that never collected a variable (e.g. pop and n_hh
+* from 2014 on) therefore arrive here as missing and leave as a fabricated zero,
+* which is indistinguishable from a real zero downstream and silently passes every
+* check. (max)/(min)/(firstnm) do not have this behaviour, which is why any_hh_elec
+* and rd_asph correctly stay missing in 2024 while pop does not. We count the
+* non-missing children alongside the sum and restore missing where the count is 0.
+* Partial missingness within a pemekaran group still sums the non-missing children,
+* which is the pre-existing behaviour and is left unchanged.
 gen byte _one = 1
 collapse ///
     (count)   n_raw_villages = _one ///
+              _nn_pop = pop _nn_n_hh = n_hh _nn_n_puskesmas = n_puskesmas ///
+              _nn_n_schl_prm = n_schl_prm _nn_n_schl_sec = n_schl_sec ///
     (sum)     pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
     (max)     conflict_intergroup conflict_warga conflict_desa conflict_suku ///
               any_hh_elec rd_asph internet mblphn police ///
@@ -74,6 +85,14 @@ collapse ///
               province region kec desa prov_id region_id kec_id desa_id ///
     (min)     dist_district_cap dist_nearest_district_cap ///
     , by(id_parent_2005 year_podes)
+
+* restore honest missingness: no non-missing child -> the parent value is unknown
+foreach v in pop n_hh n_puskesmas n_schl_prm n_schl_sec {
+    quietly count if _nn_`v' == 0
+    di as text "  `v': parent-wave cells with no non-missing child = " r(N) "  -> set missing"
+    replace `v' = . if _nn_`v' == 0
+    drop _nn_`v'
+}
 
 gen byte had_pemekaran = (n_raw_villages > 1)
 la var n_raw_villages "Raw PODES villages collapsed into this 2005 parent-wave cell"
@@ -227,8 +246,22 @@ di "Conflict_intergroup rates by wave:"
 tabstat conflict_intergroup, by(year_podes) stat(mean n)
 count if mi(conflict_intergroup) & year_podes >= 2008
 di " missing conflict_intergroup for 2008+ (should be 0)"
-count if (mi(L_pop) | L_pop == 0) & year_podes > 2005
-di " missing/zero L_pop for non-first wave (should be 0)"
+* L_pop invariant, now enforced rather than merely printed. pop is disseminated
+* only for 2005/2008/2011, so its lag can exist only at 2008 and 2011. Anywhere
+* else it must be missing, and it must never be a fabricated zero. The previous
+* version of this block counted violations and printed "(should be 0)" without
+* asserting, so it reported a large non-zero count for years and the build carried
+* on regardless. That silence is what let the all-zero bug survive.
+count if L_pop == 0 & !mi(L_pop)
+di " L_pop fabricated zeros (must be 0): " r(N)
+assert !(L_pop == 0 & !mi(L_pop))
+count if mi(L_pop) & inlist(year_podes, 2008, 2011)
+di " L_pop missing where pop IS collected (must be 0): " r(N)
+assert !mi(L_pop) if inlist(year_podes, 2008, 2011)
+count if !mi(L_pop) & !inlist(year_podes, 2008, 2011)
+di " L_pop present where pop is NOT collected (must be 0): " r(N)
+assert mi(L_pop) if !inlist(year_podes, 2008, 2011)
+
 assert conflict_intergroup == 0 | conflict_intergroup == 1 | mi(conflict_intergroup)
 assert conflict_any == 0 | conflict_any == 1 | mi(conflict_any)
 assert conflict == conflict_any
