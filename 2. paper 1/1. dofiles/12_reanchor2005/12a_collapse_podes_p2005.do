@@ -247,20 +247,21 @@ tabstat conflict_intergroup, by(year_podes) stat(mean n)
 count if mi(conflict_intergroup) & year_podes >= 2008
 di " missing conflict_intergroup for 2008+ (should be 0)"
 * L_pop invariant, now enforced rather than merely printed. pop is disseminated
-* only for 2005/2008/2011, so its lag can exist only at 2008 and 2011. Anywhere
-* else it must be missing, and it must never be a fabricated zero. The previous
-* version of this block counted violations and printed "(should be 0)" without
-* asserting, so it reported a large non-zero count for years and the build carried
-* on regardless. That silence is what let the all-zero bug survive.
+* only for 2005/2008/2011, so its LAG is available exactly at 2008, 2011 and 2014
+* (prev_wave = 2005/2008/2011). Everywhere else it must be missing, and it must
+* never be a fabricated zero. The previous version of this block counted violations
+* and printed "(should be 0)" without asserting, so it reported a large non-zero
+* count for years and the build carried on. That silence is what let the all-zero
+* bug survive undetected.
 count if L_pop == 0 & !mi(L_pop)
 di " L_pop fabricated zeros (must be 0): " r(N)
 assert !(L_pop == 0 & !mi(L_pop))
-count if mi(L_pop) & inlist(year_podes, 2008, 2011)
+count if mi(L_pop) & inlist(year_podes, 2008, 2011, 2014)
 di " L_pop missing where pop IS collected (must be 0): " r(N)
-assert !mi(L_pop) if inlist(year_podes, 2008, 2011)
-count if !mi(L_pop) & !inlist(year_podes, 2008, 2011)
+assert !mi(L_pop) if inlist(year_podes, 2008, 2011, 2014)
+count if !mi(L_pop) & !inlist(year_podes, 2008, 2011, 2014)
 di " L_pop present where pop is NOT collected (must be 0): " r(N)
-assert mi(L_pop) if !inlist(year_podes, 2008, 2011)
+assert mi(L_pop) if !inlist(year_podes, 2008, 2011, 2014)
 
 assert conflict_intergroup == 0 | conflict_intergroup == 1 | mi(conflict_intergroup)
 assert conflict_any == 0 | conflict_any == 1 | mi(conflict_any)
