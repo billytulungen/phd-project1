@@ -119,7 +119,20 @@ foreach f in "4. cleandata/podes_mmi_native_b2005.dta" ///
 * [B0] PREREQUISITE + id_parent_2005 core cross-check
 ********************************************************************************
 if `run_prep' {
-    _step "B0.1" "1. dofiles/08_build_firstexp_windowed_nb2005.do"            // g_wave (native)
+    * B0.0 (added 2026-07-17): M1 is the native-2005 MIGRATION. It renames the
+    * id_parent_2005 artifacts to the legacy nb2005 key names so the whole nb2005
+    * battery runs unchanged on native-2005 exposure. It was never registered here,
+    * so the master silently ran without it.
+    _step "B0.0" "1. dofiles/12_reanchor2005/M1_dropin_2005_inputs.do"        // -> native panel + firstexp/exposure/mech drop-ins
+    * B0.1 DISABLED 2026-07-17. It rebuilt firstexp_windowed_nb2005.dta from
+    * "4. cleandata/mmi_event_raw.csv" (5 May, 2003-anchored, 1,676,710 rows) and so
+    * OVERWROTE B0.0's native-2005 cohort (built from mmi_event_native_b2005.csv,
+    * 1,783,653 rows) on the very first Tier B step. That left the 81 do-files which
+    * consume firstexp_windowed_nb2005.dta on a DIFFERENT exposure vintage from the
+    * headline anchors B0.2/B0.3, which read firstexp_windowed_p2005.dta directly.
+    * Two exposures in one paper. M1 is the single producer; do not re-enable without
+    * deciding which exposure the nb2005 battery should use.
+    * _step "B0.1" "1. dofiles/08_build_firstexp_windowed_nb2005.do"          // DISABLED: clobbers B0.0
     * id_parent_2005 canonical core — reproduces the headline to the digit:
     _step "B0.2" "1. dofiles/12_reanchor2005/12f_csdid_p2005.do"             // CS -0.0117 / drop-G6 -0.0202
     _step "B0.3" "1. dofiles/12_reanchor2005/12e_battery_p2005.do"           // TWFE -0.0194 / warga -0.0085
