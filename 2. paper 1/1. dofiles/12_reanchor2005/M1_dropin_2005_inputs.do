@@ -56,7 +56,12 @@ foreach v in L1_pga_mean L1_pga_mmi_wald L1_D_pga_mmi6 ///
 label var id_parent_2003 "Stable harmonized (native 2005) village boundary [legacy name]"
 compress
 save "4. cleandata/podes_mmi_native_b2005.dta", replace
-di as text "  drop-in panel saved: N=" _N "  villages=" 61828
+* Village count is COMPUTED, not asserted. This line used to print the literal
+* 61828 regardless of the data; after the 2026-07-17 data-layer fix the panel holds
+* 61,826 (two villages have genuinely missing pop at 2008) and the log still
+* dutifully reported 61828. A hardcoded "verification" number is worse than none.
+quietly levelsof village_code, local(_vc)
+di as text "  drop-in panel saved: N=" _N "  villages=" `: word count `_vc''
 
 * ── Step 2: drop-in windowed exposure CSV ──────────────────────────────────────
 import delimited "3. temp/exposure_windowed_p2005.csv", clear stringcols(1)
