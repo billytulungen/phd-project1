@@ -167,3 +167,108 @@ LEARN tags:
 - [LEARN:audit] An auditor's range-based mechanism prediction (2018 share-zero ~0.945)
   was wrong; the real mechanism (k3 missing exactly where the gate fires) only showed
   up when the raw data was actually queried. Verify mechanisms, not just symptoms.
+
+---
+
+# Phase 3a + 3b (same day, after the Fable audit)
+
+## 3a — control-set surface: DONE
+- **73 files** defined `global ctrl_base`, all byte-identical (51 `1. dofiles/` + 22
+  `replication_package/code/`). The "70" and "41" from earlier agents were both wrong;
+  the "one file has double spaces" was `diag_block0_final.do`, i.e. my own throwaway diag.
+- Mechanical regex rewrite (anchored `^\s*global\s+ctrl_base\s+"`, not the literal):
+  `L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap`
+  -> `L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap`
+  plus a 4-line provenance comment so nobody "restores" L_pop without reading why.
+- **Verified: 0 files with the old string, 72 with the new, 1 `ctrl_old`.** 72 not 73
+  because `diag_block0_final.do` legitimately opted out: its whole purpose is to contrast
+  the two sets, so the rewrite had silently turned its "OLD vs PHASE-3" comparison into
+  the same set twice. Renamed its macro to `ctrl_old` and repointed its references.
+- **16 non-master files guarded** with a DEPRECATED header + `error 601`. Verified live:
+  `r(601)` fires. Worst case was `08_robustness_alt_outcome_nb2005.do`, which used BOTH
+  `$ctrl` (old, L53/62) and `$ctrl_base` (rewritten, L74) — half its regressions on each set.
+  `diag_cleanctrl_impact.do` / `diag_puskesmas_impact.do` deliberately NOT guarded: they are
+  comparison diagnostics and guarding them would destroy their purpose.
+
+**SANITY CHECK PASSED** (`diag_block0_final.log`):
+| set | β | SE | N |
+|---|---|---|---|
+| ctrl_old | −0.0160 | 0.0086 | 69,432 |
+| **ctrl_ph3 == new ctrl_base** | **−0.0203** | 0.0034 | **222,335** |
+The new `ctrl_base` string is byte-identical to `ctrl_ph3`, so the 72 rewritten files
+will produce −0.0203.
+
+## 3b-1 — the vintage alarm was FALSE, and it was MINE
+I told the author that B0 mixes a 12-Jul cohort with a 17-Jul panel, amplifying the
+explore agent's claim **without testing it**. Then I found M1 is a *migration* script that
+rename-copies four artifacts, so `firstexp_windowed_nb2005.dta` carried a fresh 16:40
+timestamp over 12-Jul content — which looked like confirmation.
+
+**Tested it instead of arguing it.** `12d_build_firstexp_p2005.do` reads ONLY
+`3. temp/mmi_event_native_b2005.csv` — no panel, no PODES controls, no village universe
+from the panel. The cohort is a pure function of MMI events, which the data-layer fix
+never touched. Re-ran 12d: **datasignature IDENTICAL** (`9158:4(32078):2845445727:2583490986`).
+So **no rebuild cascade is required, and −0.0203 is not built on mixed vintages.**
+Key universe also checks out: 7,196 matched + 35,101 never-treated = **42,297** = in_sample
+villages exactly. (1,962 orphan cohort rows are harmless: merges use `keep(master match)`.)
+
+## 3b-1 — the B0.1 <-> M1 collision was REAL
+Two producers of `firstexp_windowed_nb2005.dta` from genuinely different sources:
+- B0.1 `08_build_firstexp_windowed_nb2005.do` <- `4. cleandata/mmi_event_raw.csv`
+  (**5 May**, 1,676,710 rows, 2003-anchored)
+- B0.0 M1 <- `3. temp/mmi_event_native_b2005.csv` (12 Jul, 1,783,653 rows, native-2005)
+
+Blast radius: **81 do-files** consume the contested file. The headline anchors are SAFE —
+B0.2 (CS) and B0.3 (TWFE) read `firstexp_windowed_p2005.dta` directly and B0.1 never
+touches it. But leaving B0.1 enabled meant 81 files on 2003-anchored exposure while the
+headline used native-2005: two exposures in one paper.
+**Author decision: M1 wins.** Registered M1 as **B0.0**; **B0.1 DISABLED** with the reason
+in-line. M1's four `*_B2003BAK` prerequisites verified present.
+
+**`mmi_event_raw.csv` verdict: NOT stale.** It is a parallel 2003-anchored exposure product,
+still legitimately consumed by B2.4 (`08_robustness_dcdh_dinterval_nb2005.do`, a
+non-absorbing switching design keyed on id_parent_2003) and by the master's prerequisite
+guard. Left alone.
+
+## 3b-3 — audit defects fixed (F4/F5/F6), and verified safe
+- **F5**: `M1` printed a hardcoded `villages=61828` while the panel held 61,826 — a
+  toothless "verification" in the last file of the fixed lineage. Now computed from data.
+- **F4**: my own 2024-block comment claimed "capture is therefore NOT used below" while
+  internet/mblphn/police/dist_district_cap were still `capture`-wrapped. Removed the
+  `capture` (not just the comment) so a future BPS rename fails loudly.
+- **F6**: `pusk_avail` was built in the 2003 block but missing from BOTH `_2002` rename
+  lists, so it stayed stranded and Stage 1 made wave 2003 all-missing. Added to both.
+- **Verified before trusting** (`diag_block0_capcheck.log`): all five de-captured 2024 vars
+  exist with full coverage (r1004 / r1005c / r1306a / r1002bk5 / r1002dk5, 84,276 each), and
+  2003's v701d2 / v701e2 exist (68,816 each). De-capturing will not break the build.
+
+## Session End (Phase 3a+3b)
+Status: **3a DONE. 3b-1 and 3b-3 DONE. 3b-2 NOT DONE.**
+
+NOT done, carried forward:
+- **3b-2: ~11 orphan producers still unregistered** in the master (`gis/08_sutva_spatial.py`,
+  `gis/08_build_thresholds.py`, `gis/08_build_firstexp_loeo_lowint.py`,
+  `gis/08_acled_event_join.py`, `gis/09_build_displacement_rings.py`,
+  `gis/12_build_local_control_stacks.py`, `gis/13b_event_region_labels.py`,
+  `gis/13d_timing_audit.py`, `08_displacement_export_nb2005.do`,
+  `31_warga_shocklevel_nb2005.do`, `08_export_dcdh_for_r_nb2005.do`). Their stale inputs
+  would propagate into a Tier B re-run.
+- **clean_podes_0024.do edits (F4/F6) are not yet exercised by a full run.** They are
+  argued safe by `diag_block0_capcheck` but the file has not been re-run end-to-end since.
+  F6 only affects the b2003 lineage; F4 is functionally inert (those vars already worked).
+- **Open question:** after M1's migration, `id_parent_2003` in the native panel denotes the
+  2005 boundary, while `mmi_event_raw.csv` carries TRUE 2003 units. B2.4 merges them.
+  Memory says the two ID systems share an identical universe, so this is probably fine —
+  but it is unverified and worth closing before 3c.
+
+LEARN tags:
+- [LEARN:verification] I amplified an agent's vintage alarm to the author before testing it.
+  One datasignature comparison refuted it. Test the alarm before repeating it — the same
+  mistake as this morning's placebo preview.
+- [LEARN:stata] A fresh mtime does NOT mean fresh content. M1 rename-copies four artifacts,
+  stamping 12-Jul content with a 16:40 time. Timestamps are a hypothesis, not evidence.
+- [LEARN:process] A global rewrite swept my own comparison diagnostic and silently turned
+  its A/B test into A/A. Anything whose purpose is to hold the OLD value must be named so
+  the sweep cannot match it (`ctrl_old`, not `ctrl_base`).
+- [LEARN:stata] `stata-mp -b` returns exit code 0 even on r(601). Exit codes are worthless;
+  read the log. (Hit this twice today.)
