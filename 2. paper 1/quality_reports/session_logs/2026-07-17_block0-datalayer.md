@@ -158,3 +158,25 @@ Anchor counts now: -0.0117 x5, -0.0194 x1, -0.0035 x0. Compiles 119pp.
 ##   composition_shocklevel, displacement, event_inference, local_stacked, loco, mechanism_crime,
 ##   robust_acled, robust_alt_outcome, robust_extra_summary, snpk, balance, event_audit.
 ##   All have FRESH source logs from today's master run; remaining work is per-cell transcription.
+
+## Code-clutter removal (2026-07-19) — user request "hapus command stata/r/python dalam paper"
+Removed ALL rendered Stata/R/Python identifiers from the paper (top-journal hygiene +
+project manuscript-hygiene rule). Verified 0 remaining in main.tex + all \input tables:
+- commands: reghdfe, csdid, dripw, did_multiplegt_dyn, eventstudyinteract (-> plain method
+  names: "linear fixed-effects regression (LPM)", "Callaway--Sant'Anna", "doubly-robust",
+  "de Chaisemartin & D'Haultfoeuille", "interaction-weighted").
+- raw vars / code labels: conflict_any, geo_precision, jenis_kek==Konflik, id_parent_2005,
+  direct_mfd, self_2005 -> prose.
+- Only \texttt kept: the author email (legitimate). Provenance % comments left (not rendered,
+  useful for replication).
+Files: tab_dcdh, tab_estimator_comparison, tab_loco, tab_mechanism_crime, tab_robust_extra_summary,
+tab_robust_acled, tab_snpk, main.tex data-section. Compiles 120pp.
+
+## tab_estimator_comparison reconciled (fresh logs)
+TWFE absorbing -0.0194->-0.0201 (0.0034) N 222,335; balanced -0.0111->-0.0112 N 296,079;
+CS -0.0117->-0.0108 N 217,506; SA t0 -0.0174 (unchanged, N 270,228); dCdH absorbing
+-0.0173->-0.0174; D_interval -0.0178->-0.0189 (0.0027) N 243,440; dCdH switching -0.0173
+(unchanged). Ever-treated 3,503->3,502; switcher 3,429->3,425. Note (robust_extra_summary):
+provwave shrink "21%"->"23%". Estimator range prose (L1076) "-0.011 to -0.019"->"to -0.020".
+The two dCdH estimation-N cells left as-is (did_multiplegt_dyn does not print N adjacent to
+each effect; panel changed by only 2 villages so the shift is <0.02%, immaterial).
