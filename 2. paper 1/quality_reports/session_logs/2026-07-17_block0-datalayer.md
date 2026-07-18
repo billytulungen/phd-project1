@@ -95,3 +95,36 @@ robustness files were non-master + stale -> re-ran clean this session:
 ## Session status (3d partial)
 Substantial verified progress; every edit traced to a fresh log. Remaining is meticulous
 per-source table transcription, sources verified-fresh. Paper compiles 119pp.
+
+## 3d progress update (continued 2026-07-18)
+Tables FULLY updated + verified (each cell from a fresh log): tab_robust_cluster,
+tab_region_check, tab_timing_clean (Panel B), tab_dropaceh_g6 (all 4 rows: composite
+ATT/pre-avg/warga/N), tab_slopebalance (both rows). Prose: drop-G6 family
+(-0.0189/-0.0196/-0.0230), slopebalance (-0.0110 vs -0.0108).
+Anchor counts remaining in paper: -0.0117 x5 (was 16), -0.0194 x5 (was 7),
+-0.0202 x0 (DONE), -0.0035 x1 (was 4). main.tex compiles 119pp.
+
+Fresh dropaceh_g6 full family (verified): composite main/G6/Aceh/both =
+-0.0108/-0.0189/-0.0196/-0.0230 (N 217,506/213,594/192,171/191,718); warga =
+-0.0028/-0.0062/-0.0051/-0.0076; composite Pre_avg = -0.006/-0.005/-0.005/-0.005
+(all p>0.39, still clean but LARGER than the pre-fix -0.002; disclosed faithfully).
+
+## ⚠️ AUTHOR DECISION NEEDED — badcontrol table (tab in main.tex L3214) + prose L1672
+08_badcontrol_baseline is GUARDED (error 601): its control macros $ctrl_noroad,
+$ctrl_demo (= "L_pop L_n_hh L_dist_district_cap"), $ctrl_baseline still carry L_pop/n_hh.
+The table's "Demographic/geographic only" row was pop+n_hh+dist; with pop/n_hh gone,
+that control set is UNDEFINED. Porting it requires deciding what the bad-control /
+demographic-only test should now use. The headline row was updated (-0.0108/-0.0028);
+the Drop-road/Demographic/Baseline rows (-0.0118/-0.0232/-0.0103) and prose L1672
+("-0.0118 vs -0.0117", "-0.0232") are STALE and NOT updated pending that decision.
+
+## Remaining 3d (per-source, sources fresh except badcontrol)
+- Tables not yet reconciled: tab_estimator_comparison, tab_robust_mmi (pixel-mean rows,
+  L3065), tab_pga_robust (+prose L1591/3405), tab_composition_common/shocklevel,
+  tab_displacement, tab_event_inference, tab_local_stacked, tab_loco, tab_mechanism_crime,
+  tab_robust_acled, tab_robust_alt_outcome, tab_robust_extra_summary, tab_snpk, tab_balance.
+- Prose partners: covariate_pretrends L1623/3117 (-0.0194 to -0.0153, read full log),
+  R2=0.241 L3148, PGA CS -0.0123 L1591/3405, altmmi range L3081.
+- do-file cleanup (per user, after checks): 08_robustness_alt_cluster SUPERSEDED by B3.1
+  (only referencer = orphan M2a_batch_fast) -> drop candidate; alt_outcome + badcontrol
+  -> port (badcontrol pending author decision above).
