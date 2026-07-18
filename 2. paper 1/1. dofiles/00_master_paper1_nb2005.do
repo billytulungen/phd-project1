@@ -154,8 +154,10 @@ if `run_stagg' {
     _step "B2.2" "1. dofiles/08_analysis_sunab_nb2005.do"                     // Sun-Abraham IW
     _step "B2.3" "1. dofiles/08_dcdh_absorbing_nb2005.do"                     // dCdH (absorbing)
     _step "B2.4" "1. dofiles/08_robustness_dcdh_dinterval_nb2005.do"          // dCdH (switching) + D_interval
+    _step "B2.4c" "1. dofiles/31_warga_shocklevel_nb2005.do"                   // -> warga_event_specific (feeds B2.5 Panel C)
     _step "B2.5" "1. dofiles/11_export_staggered_windowed_nb2005.do"          // -> tab_staggered_windowed
     _step "B2.6" "1. dofiles/11_export_dcdh_table_nb2005.do"                  // -> tab_dcdh
+    _step "B2.6c" "1. dofiles/08_export_dcdh_for_r_nb2005.do"                 // -> dcdh_betahat/sigma for the HonestDiD R fig (run manually: Rscript 08_honestdid_r_dcdh_nb2005.R)
 }
 
 ********************************************************************************
@@ -164,10 +166,12 @@ if `run_stagg' {
 ********************************************************************************
 if `run_event' {
     _step "B2b.1" "1. dofiles/13_stacked_event_nb2005.do"                     // stacked event design
+    _pystep "B2b.1c" "`GIS_PYTHON'" "1. dofiles/gis/12_build_local_control_stacks.py" // -> local_control_stacks (feeds B2b.2/B2b.3)
     _step "B2b.2" "1. dofiles/16_local_stacked_nb2005.do"                     // same-earthquake local -> tab_local_stacked
     _step "B2b.3" "1. dofiles/22_local_matched_nb2005.do"                     // matched same-quake (never-prior null)
     _step "B2b.4" "1. dofiles/23_disjoint_controls_nb2005.do"                 // disjoint-control repartition
     _step "B2b.5" "1. dofiles/20_event_bootstrap_nb2005.do"                   // event-block bootstrap -> tab_event_inference
+    _pystep "B2b.5c" "`GIS_PYTHON'" "1. dofiles/gis/13b_event_region_labels.py" // -> event_region_labels (feeds B2b.6)
     _step "B2b.6" "1. dofiles/21_forest_fig_nb2005.do"                        // -> fig_event_forest
 }
 
@@ -180,9 +184,12 @@ if `run_event' {
 if `run_robust' {
     _step "B3.1" "1. dofiles/08_robust_extra_absorbing_nb2005.do"            // cluster + alt_outcome + extra_summary
     _step "B3.2" "1. dofiles/12_reanchor2005/M2b_intensity_gradient_p2005.do" // -> tab_robust_mmi (V/VI/VII, id_parent_2005)
+    _pystep "B3.2c" "`GIS_PYTHON'" "1. dofiles/gis/08_build_thresholds.py"    // -> firstexp_thresholds (feeds B3.3)
     _step "B3.3" "1. dofiles/08_doseresponse_nb2005.do"                      // alt-threshold TWFE (estimator-comparison dose)
     _step "B3.4" "1. dofiles/08_bacon_absorbing_nb2005.do"                   // Goodman-Bacon + fig_bacon
+    _pystep "B3.4c" "`GIS_PYTHON'" "1. dofiles/gis/08_acled_event_join.py"    // -> acled_event_wave (feeds B3.5)
     _step "B3.5" "1. dofiles/08_acled_mobviolence_nb2005.do"                 // ACLED -> tab_robust_acled
+    _pystep "B3.5c" "`GIS_PYTHON'" "1. dofiles/gis/08_build_firstexp_loeo_lowint.py" // -> firstexp_loeo (feeds B3.6)
     _step "B3.6" "1. dofiles/08_loco_loeo_nb2005.do"                         // LOCO/LOEO -> tab_loco
     _step "B3.7" "1. dofiles/diag_g6_nocontrols_nb2005.do"                   // G6 panel for tab_loco Panel B
     _step "B3.8" "1. dofiles/33_pga_windowed_robust_nb2005.do"              // PGA-derived MMI -> tab_pga_robust
@@ -201,11 +208,15 @@ if `run_ident' {
     _pystep "B4.2b" "`GIS_PYTHON'" "1. dofiles/gis/08_conley_kdtree.py"      // Conley SEs 50/100/150km
     _step   "B4.3"  "1. dofiles/08_permutation_export_nb2005.do"             // export perm input
     _pystep "B4.3b" "`GIS_PYTHON'" "1. dofiles/gis/08_permutation.py"        // randomization inference p<0.0005
+    _step   "B4.3c" "1. dofiles/08_displacement_export_nb2005.do"            // -> displacement_input (feeds B4.4a + B4.6)
     _pystep "B4.4a" "`GIS_PYTHON'" "1. dofiles/gis/11_build_spatial_randomization.py" // build placebo geographies (B=500, seed 42)
     _step   "B4.4"  "1. dofiles/14_spatial_randomization_nb2005.do"          // spatial placebo (relocations)
+    _pystep "B4.4c" "`GIS_PYTHON'" "1. dofiles/gis/08_sutva_spatial.py"       // -> sutva_spatial (feeds B4.5)
     _step   "B4.5"  "1. dofiles/08_sutva_estimate_nb2005.do"                 // SUTVA / spillover donut
+    _pystep "B4.5c" "`GIS_PYTHON'" "1. dofiles/gis/09_build_displacement_rings.py" // -> displacement_rings (feeds B4.6)
     _step   "B4.6"  "1. dofiles/09_displacement_rings_nb2005.do"             // -> tab_displacement (spatial rings)
     _step   "B4.7"  "1. dofiles/08_notyet_only_nb2005.do"                    // never-/not-yet-treated only
+    _pystep "B4.7c" "`GIS_PYTHON'" "1. dofiles/gis/13d_timing_audit.py"       // -> partial_events (feeds B4.8)
     _step   "B4.8"  "1. dofiles/28_timing_clean_nb2005.do"                   // -> tab_timing_clean
     _step   "B4.9"  "1. dofiles/30_region_trends_clean_nb2005.do"            // -> tab_region_check
     _step   "B4.10" "1. dofiles/08_balance_boottest_nb2005.do"              // -> tab_balance + wild bootstrap
