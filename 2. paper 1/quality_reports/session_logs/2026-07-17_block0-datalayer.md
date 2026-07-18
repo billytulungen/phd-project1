@@ -128,3 +128,33 @@ the Drop-road/Demographic/Baseline rows (-0.0118/-0.0232/-0.0103) and prose L167
 - do-file cleanup (per user, after checks): 08_robustness_alt_cluster SUPERSEDED by B3.1
   (only referencer = orphan M2a_batch_fast) -> drop candidate; alt_outcome + badcontrol
   -> port (badcontrol pending author decision above).
+
+## 3d further progress (2026-07-18, continued)
+More prose/tables reconciled from fresh logs (each verified):
+- Oster passage (BOTH mentions, L1628 + L3149): beta -0.0194->-0.0203, R2 0.241->0.243,
+  Rmax 0.314->0.316, delta -3.6->-3.9, -0.35->-0.37, uncontrolled/controlled -0.010/-0.019
+  -> -0.001/-0.020 (source 08_oster_absorbing B4.1). Note: delta STRENGTHENED (-3.9).
+- SUTVA spatial-lag donut (L3097): -0.0194->-0.0201, range -0.0232/-0.0239 -> -0.0237/-0.0243
+  (source 08_sutva_estimate B4.5).
+- Province x wave FE (L1623 + L3117): -0.0194->-0.0201, -0.0153->-0.0155 (source B3.1).
+- CS panel-A passage (L914-920): composite z -2.12->-1.96, p .034->.049, N 220,575->217,506;
+  warga pooled -0.0035->-0.0028 (SE .0046->.0045, p .45->.54); pre-trend p .71/.62 -> .40/.35.
+Anchor counts now: -0.0117 x5, -0.0194 x1, -0.0035 x0. Compiles 119pp.
+
+## LEFT DELIBERATELY (interdependent / needs source read / author decision)
+- warga CS t+1 dynamic (L918 "-0.0096** p=0.027"): needs csdid event-study by-period read.
+- PGA pair (L1591 + L3405, "-0.0123 vs ShakeMap -0.0117"): the PGA do-file carries a
+  HARDCODED "-0.0117" ShakeMap reference (itself stale) and its own PGA-CS -0.0123 needs
+  extraction; update as a unit, do not half-edit.
+- robust_mmi table (L3065 pixel-mean row -0.0194/-0.0117; L3081 altmmi range -0.0084/-0.0117):
+  source M2b_intensity_gradient / doseresponse; per-cell.
+- badcontrol table (L3214 rows) + prose L1672: AUTHOR DECISION (demographic-only control set
+  undefined without pop/n_hh).
+
+## 3d tables FULLY done this session (7): robust_cluster, region_check, timing_clean(B),
+##   dropaceh_g6, slopebalance; plus the 4 auto-generated (main_windowed, staggered, dcdh,
+##   mechanism_het) that the master refreshed.
+## 3d tables NOT yet done (~12): estimator_comparison, robust_mmi, pga_robust, composition_common,
+##   composition_shocklevel, displacement, event_inference, local_stacked, loco, mechanism_crime,
+##   robust_acled, robust_alt_outcome, robust_extra_summary, snpk, balance, event_audit.
+##   All have FRESH source logs from today's master run; remaining work is per-cell transcription.
