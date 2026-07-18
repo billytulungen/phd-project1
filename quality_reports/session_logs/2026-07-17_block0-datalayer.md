@@ -344,3 +344,52 @@ Remaining before submission-quality:
   touches b2003 lineage, F4 functionally inert).
 - The B2.4 id-universe question (id_parent_2003-as-2005-boundary vs mmi_event_raw true-2003)
   still unverified.
+
+---
+
+# 3c DONE (2026-07-18) — first-ever clean end-to-end master run
+
+## THREE pre-existing master bugs found (all in HEAD, none mine) — master was NEVER one-command runnable
+1. **Unterminated block comment.** A header comment glob wrote `2. log/` + `*.log`; the
+   slash-star sequence opens a `/* */` block comment that had no closer, so the ENTIRE
+   master body became one comment and zero steps ran (finished in seconds, exit 0). Fixed
+   by rewording the 3 comment/di lines containing that sequence.
+2. **unicode-before-clear r(4).** Every child do-file runs `unicode encoding set "utf-8"`
+   before `clear all` (project header convention). Chained via `do`, the prior step leaves
+   data in memory and `unicode` errors r(4). Fixed: `_step` runs `clear` (not `clear all`,
+   which would drop _step/flags) before each child.
+3. **child clear all drops sibling _pystep r(199).** A child's `clear all` drops the
+   master's `_pystep` program (it is not on the execution stack while a `_step` child runs,
+   so unlike `_step` it does not survive). The first python step (B2b.1c) then fails r(199).
+   Fixed: new `1. dofiles/_reassert_pystep.do`, re-run by `_step` after each child.
+
+These confirm the paper's numbers were always produced by running do-files INDIVIDUALLY;
+`do 00_master.do` would have died at bug #1. An AEA data editor runs exactly that. All
+three fixes improve the replication package, not just today's run.
+
+Also fixed en route: B3.6 `08_loco_loeo` never-completing was DISK-FULL (transient temp
+from csdid on 268k obs), not data — completes clean in ~8 min with space free.
+
+## The run (bepo1sd0p): clean, complete, single-vintage
+- **60/60 steps executed, master reached DONE, r(NNN)=0.** B2b.1c (pystep-fix test) HELD.
+- 50 child logs refreshed. All 10 "FAILED" grep hits are ECHOED else-branch source, not
+  fired — verified none produced bare failure output. No silent csdid/dcdh/bacon failures.
+- All 5 machine-written exhibits regenerated (13:17–14:10).
+
+## Headline reproduces EXACTLY from F1 in the regenerated exhibits
+| anchor | value | N |
+|---|---|---|
+| CS composite | −0.0108 | 217,506 |
+| CS warga (PRIMARY) | −0.0028 | 217,506 |
+| CS drop-G6 | −0.0189 | — |
+| TWFE d6_w1 (windowed) | −0.0090 | 243,440 |
+| TWFE absorbing D_treat | −0.0201 | 222,335 |
+| TWFE drop-Aceh | −0.0093 | 210,629 |
+Sample sizes in exhibits are the honest post-fix values (217,506 / 222,335 / 243,440).
+
+## Session End (3c)
+Status: **3c COMPLETE.** Tier B fully regenerated on the fixed data layer, one vintage.
+Remaining: **3d** — reconcile the 22-of-23 hand-polished `6. paper/tables/*.tex` against the
+regenerated `5. output/` numbers, and sweep the paper text (−0.0111→−0.0112 ×7,
+296,093→296,079, 42,299→42,297, −0.0117→−0.0108, −0.0194→−0.0201, warga −0.0035→−0.0028).
+This is hand-transcription, not compute. NOT started — a conscious stopping point.
