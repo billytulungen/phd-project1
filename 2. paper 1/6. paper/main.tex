@@ -2447,14 +2447,14 @@ mechanically with population growth and state expansion.
 \paragraph{Procedure.}
 \sloppy
 We harmonize all waves to constant 2005 parent boundaries
-(\texttt{id\_parent\_2005}) with a chain-linkage crosswalk built from BPS
+with a chain-linkage crosswalk built from BPS
 Master File Desa (MFD) records: each wave's village code is linked to its
 immediate predecessor code, and the chain is followed back to the 2005
 parent. The chain is code-based throughout for the core waves, with a name
-bridge used only for the 2024 wave. The dominant method label is
-\texttt{direct\_mfd} (single- or multi-step MFD chain resolving to the 2005
-code, 82 percent of wave-codes), complemented by \texttt{self\_2005} (the
-2005 baseline itself), an inferred unique-child map for residual parent
+bridge used only for the 2024 wave. The dominant method is a
+direct MFD chain (single- or multi-step, resolving to the 2005
+code, 82 percent of wave-codes), complemented by the
+2005 baseline self-match, an inferred unique-child map for residual parent
 codes, and a documented fallback for codes absent from the MFD vintage. Outcomes are aggregated to the parent by the maximum (binary
 outcomes) or sum (counts), so a parent reports conflict if any constituent
 village does; placebo and demographic variables use means
