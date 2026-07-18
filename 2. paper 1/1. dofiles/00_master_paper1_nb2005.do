@@ -82,6 +82,10 @@ program define _step
     * added (2026-07-18). `clear` (not `clear all`) so _step and the run-flags survive.
     clear
     do "`file'"
+    * The child just ran `clear all`, which drops the sibling program _pystep
+    * (_step itself survives because it is on the execution stack). Re-establish
+    * _pystep so the next python step is recognised. See _reassert_pystep.do.
+    capture do "1. dofiles/_reassert_pystep.do"
 end
 capture program drop _pystep
 program define _pystep
