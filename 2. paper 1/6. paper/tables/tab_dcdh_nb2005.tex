@@ -29,16 +29,16 @@ Year FE & \multicolumn{2}{c}{Yes} \\
 Controls & Yes & No$^\dagger$ \\
 \midrule
 \multicolumn{3}{p{0.82\textwidth}}{\textit{Notes:} Outcome: binary indicator for
- any communal conflict (\texttt{conflict\_any}). Treatment:
+ any communal conflict. Treatment:
  $D_{\text{interval},it}=1$ if any earthquake with MMI$\geq$VI occurred in
  $[\text{enum}(t{-}1)+1\text{mo},\,\text{enum}(t){-}1\text{yr}{-}1\text{mo}]$;
  non-absorbing (can switch from 0 to 1 and back to 0). Source: USGS ShakeMap event-level
  rasters; PODES 2005--2024. Sample: KRB Medium/High seismic hazard; nb2005
  denotes the 2005--2024 analysis window on constant 2005-parent boundaries.
  Column (1) TWFE:
- \texttt{reghdfe} with lagged controls; SE clustered at village level.
- Column (2) dCdH: \texttt{did\_multiplegt\_dyn} (de Chaisemartin \&
- D'Haultf\oe{}ille, 2024), Effect$_\ell$ = ATT for switchers $\ell$ waves
+ a linear fixed-effects regression (LPM) with lagged controls; SE clustered at
+ village level. Column (2) dCdH: the de Chaisemartin \&
+ D'Haultf\oe{}ille (2024) estimator, Effect$_\ell$ = ATT for switchers $\ell$ waves
  after first switch; Placebo$_\ell$ tests parallel trends $\ell$ waves before
  first switch (joint test does not reject). $\dagger$ Controls omitted in dCdH:
  lagged controls missing at wave 2005 (first nb2005 wave). * $p<0.1$ **
