@@ -297,3 +297,50 @@ Every move ≤ 0.0013; all keep sign and significance status. Pre-trends still c
 (CS Pre_avg: warga −0.0065 se 0.0069; any −0.0062 se 0.0073). This is the strongest
 possible answer: the data-layer fix does not move anything that matters, and the
 earlier "TWFE-only" caveat is now discharged.
+
+---
+
+# 3b-2 DONE (2026-07-18) — orphan producers registered
+
+All 11 orphan producers registered in 00_master_paper1_nb2005.do, each placed
+immediately BEFORE its consumer (verified producer step-number < consumer step-number):
+
+| producer | new step | feeds |
+|---|---|---|
+| 31_warga_shocklevel_nb2005.do | B2.4c | B2.5 (Panel C warga) |
+| gis/12_build_local_control_stacks.py | B2b.1c | B2b.2 / B2b.3 |
+| gis/13b_event_region_labels.py | B2b.5c | B2b.6 |
+| gis/08_build_thresholds.py | B3.2c | B3.3 |
+| gis/08_acled_event_join.py | B3.4c | B3.5 |
+| gis/08_build_firstexp_loeo_lowint.py | B3.5c | B3.6 |
+| 08_displacement_export_nb2005.do | B4.3c | B4.4a + B4.6 |
+| gis/08_sutva_spatial.py | B4.4c | B4.5 |
+| gis/09_build_displacement_rings.py | B4.5c | B4.6 |
+| gis/13d_timing_audit.py | B4.7c | B4.8 |
+| 08_export_dcdh_for_r_nb2005.do | B2.6c | Rscript 08_honestdid_r_dcdh (manual) |
+
+Rationale for registering (not just guarding): these producers' OUTPUTS were dated
+13-15 Jul, built on the OLD panel. Registering them makes Tier B rebuild them on the
+FRESH panel -- the actual precision gain. Their MMI/geometry INPUTS (village_centroids,
+event_assignment, mmi_event_native) are invariant to the PODES data-layer fix (proven
+for the analogous 12d cohort via datasignature), so Tier B is sufficient; Tier A is not
+required. All 11 producer files and all 4 producer-less geometry inputs confirmed present.
+
+Smoke test: ran 31_warga_shocklevel_nb2005.do standalone on the fresh panel -> clean
+(r(NNN)=0), warga_event_specific.dta refreshed 15 Jul -> 18 Jul. The producer->consumer
+pattern works.
+
+## Session End (3b-2)
+Status: **3b COMPLETE. Phase 3a+3b done.**
+
+Remaining before submission-quality:
+- **3c Tier B re-run (~75-90 min compute).** NOT started -- a conscious scope decision,
+  not something to kick off silently. Known blocker: B3.6 08_loco_loeo_nb2005.do has a
+  log that never closed (killed/hung on 12 Jul); investigate before/at 3c.
+- **3d: 19 hand-transcribed exhibits + 22 of 23 paper tables need manual reconciliation**
+  after 3c. Paper number sweep then: -0.0111 -> -0.0112 (x7), 296,093 -> 296,079 (x1),
+  42,299 -> 42,297 (x3); -0.0117 -> -0.0108, -0.0194 -> -0.0201, warga -0.0035 -> -0.0028.
+- clean_podes F4/F6 edits still not exercised by a full re-run (argued safe, F6 only
+  touches b2003 lineage, F4 functionally inert).
+- The B2.4 id-universe question (id_parent_2003-as-2005-boundary vs mmi_event_raw true-2003)
+  still unverified.
