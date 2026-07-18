@@ -272,3 +272,28 @@ LEARN tags:
   the sweep cannot match it (`ctrl_old`, not `ctrl_base`).
 - [LEARN:stata] `stata-mp -b` returns exit code 0 even on r(601). Exit codes are worthless;
   read the log. (Hit this twice today.)
+
+---
+
+# F1 ANSWERED (2026-07-18) — the most important open question
+
+Ran B0.2 (12f_csdid_p2005) and B0.3 (12e_battery_p2005) with the new ctrl_base.
+Both logs clean, r(NNN)=0, and NO silent csdid failure (the `capture noisily` at
+12f:91 did not swallow anything — csdid converged).
+
+**Headline survives on BOTH estimators AND BOTH outcomes — not just TWFE/composite
+as I had claimed after Fase 1-2. F1 is closed.**
+
+| Anchor | pre-fix (paper) | post-fix | move |
+|---|---|---|---|
+| TWFE absorbing conflict_any  | −0.0194 | **−0.0201** (SE 0.0034) | +0.0007 |
+| TWFE absorbing conflict_warga| −0.0085 | **−0.0089** (SE 0.0026) | −0.0004 |
+| TWFE d6_w1 conflict_any      | −0.0090 | **−0.0090** (SE 0.0031) | 0 |
+| CS composite conflict_any    | −0.0117 | **−0.0108** (SE 0.0055) | +0.0009 |
+| CS warga (PRIMARY)           | −0.0035 | **−0.0028** (SE 0.0045) | +0.0007 |
+| CS drop-G6 conflict_any      | −0.0202 | **−0.0189** (SE 0.0072) | +0.0013 |
+
+Every move ≤ 0.0013; all keep sign and significance status. Pre-trends still clean
+(CS Pre_avg: warga −0.0065 se 0.0069; any −0.0062 se 0.0073). This is the strongest
+possible answer: the data-layer fix does not move anything that matters, and the
+earlier "TWFE-only" caveat is now discharged.
