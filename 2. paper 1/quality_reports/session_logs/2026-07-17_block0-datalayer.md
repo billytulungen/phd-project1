@@ -41,3 +41,57 @@ I stopped rather than transcribe from stale sources.
 Status: verified prose sweep landed (sample sizes, placebo, all absorbing -0.0111 anchors);
 paper compiles 119pp. Rest of 3d BLOCKED on re-running/porting non-master robustness files
 and is per-exhibit reconciliation, not a global find-replace.
+
+---
+
+# 3d table reconciliation IN PROGRESS (2026-07-18)
+
+## Approach confirmed: 19 of 23 tables are hand-transcribed; their SOURCE LOGS are fresh
+Only 4 tables auto-refresh (tab_main_windowed, tab_staggered_windowed, tab_dcdh,
+tab_mechanism_het). The other 19 are hand-polished .tex whose numbers come from logs.
+Most source logs ARE fresh from today's master run (B3-B5). A handful of prose-cited
+robustness files were non-master + stale -> re-ran clean this session:
+  slopebalance, covariate_pretrends, minctrl_pretrend, pretrend_joint, nonlinear_clogit,
+  altmmi_ctrl (batch, r(NNN)=0), and 08_dropaceh_g6 (running; composite family done).
+
+## Tables/prose FULLY updated + verified this pass (each cell from a fresh log)
+- **tab_robust_cluster**: any -0.0193->-0.0203 (SE .0033->.0034, prov .0117->.0120),
+  warga -0.0085->-0.0089, N 225,325->222,335, clusters 38,330->38,325, wild-boot p
+  0.156/0.152->0.144/0.145. Source: 08_robust_extra_absorbing (B3.1) + 08_balance_boottest.
+- **tab_region_check**: baseline -0.0111->-0.0112, provwave p .015->.014, warga p .72->.70,
+  N->296,079, villages/ever 42,297/5,921. Source: 30_region_trends_clean.
+- **tab_timing_clean** Panel B: full -0.0111->-0.0112, dropped 23,198->23,191,
+  "-0.0130 vs -0.0111"->"vs -0.0112". Source: 28_timing_clean.
+- Prose: sample sizes (x4); spatial placebo passage; all -0.0111 absorbing anchors->-0.0112
+  (region-check, clean-post); 5 CS-composite -0.0117->-0.0108; 2 TWFE -0.0194->-0.0201;
+  drop-G6 prose -0.0202/-0.0205/-0.0238 -> -0.0189/-0.0196/-0.0230 versus -0.0108.
+- main.tex compiles clean, 119pp throughout.
+
+## Verified fresh anchors (for the remaining transcription)
+- CS: main -0.0108 (0.0055), warga -0.0028 (0.0045); drop-G6 -0.0189 (0.0072),
+  drop-Aceh -0.0196 (0.0075), drop-both -0.0230 (0.0077); N 217,506/213,594/192,171/191,718.
+- TWFE absorbing -0.0201 (0.0034), warga -0.0089; d6_w1 windowed -0.0090; drop-Aceh -0.0093.
+
+## AMBIGUITIES to resolve by reading the do-file (do NOT guess)
+- tab_dropaceh_g6 "Pre_avg (p)" column shows -0.002 while the log prints Pre_avg=-0.0062:
+  DIFFERENT statistics -> must read 08_dropaceh_g6 to map the reported pre-trend cell.
+- slopebalance prose (L1658 "-0.0120 vs -0.0117"): fresh log shows main -0.0108 AND
+  slope-adjusted -0.01076 (both ~-0.0108) -> the pairing/wording needs care.
+- road-access prose (L1672 "-0.0118 vs -0.0117", "-0.0232"): source file unclear, may be
+  a guarded (error 601) control-varying file -> verify source before editing.
+- covariate_pretrends prose (L1623/3117 "-0.0194 to -0.0153"): fresh log has many numbers;
+  needs full-context read to map the covariate-trends spec.
+
+## Remaining 3d (per-source, sources fresh)
+- ~13 more hand-polished tables: tab_balance, tab_composition_common/shocklevel,
+  tab_displacement, tab_estimator_comparison, tab_event_inference, tab_local_stacked,
+  tab_loco, tab_mechanism_crime, tab_pga_robust, tab_robust_acled, tab_robust_alt_outcome,
+  tab_robust_extra_summary, tab_robust_mmi, tab_snpk. Plus tab_dropaceh_g6 finish.
+- Remaining prose anchors: -0.0117 table-cell + comparison occurrences; -0.0035 table cells;
+  the ambiguities above.
+- do-file decisions (per user): 08_robustness_alt_cluster = SUPERSEDED by B3.1 (drop
+  candidate; only referencer is orphan M2a_batch_fast); alt_outcome + badcontrol = port.
+
+## Session status (3d partial)
+Substantial verified progress; every edit traced to a fresh log. Remaining is meticulous
+per-source table transcription, sources verified-fresh. Paper compiles 119pp.
