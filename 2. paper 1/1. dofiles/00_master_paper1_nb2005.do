@@ -75,6 +75,12 @@ program define _step
     di as text _newline _dup(78) "-"
     di as text "[`tag'] do `file'"
     di as text _dup(78) "-"
+    * Empty the data before each child. The child do-files run `unicode encoding
+    * set "utf-8"` before `clear all` (project header convention), and that command
+    * errors r(4) if any data is in memory -- which the PREVIOUS step leaves behind.
+    * Chaining them via `do` therefore died at the second heavy step until this was
+    * added (2026-07-18). `clear` (not `clear all`) so _step and the run-flags survive.
+    clear
     do "`file'"
 end
 capture program drop _pystep
