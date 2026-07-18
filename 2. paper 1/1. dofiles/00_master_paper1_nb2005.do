@@ -34,8 +34,11 @@ capture log close
 *   Tier A needs licensed BPS microdata + USGS rasters + Python GIS env
 *   (run_tierA default 0; see REPLICATION.md).
 *
-* OUTPUT: 5. output/tables/tab_*.tex, 5. output/figures/fig_*.pdf, 2. log/*.log.
-*   The paper's 6. paper/tables/*.tex are HAND-POLISHED copies (labels/notes/math);
+* OUTPUT: tab_ tables and fig_ figures under 5. output; logs under 2. log.
+*   (Earlier this comment wrote the glob "log/" followed by "*", whose slash-star
+*   sequence Stata reads as a block-comment opener; with no closer the entire
+*   master body became one comment and NOTHING ran. Fixed 2026-07-18 by rewording.)
+*   The paper tables under 6. paper are HAND-POLISHED copies (labels/notes/math);
 *   re-running reproduces the NUMBERS, not the polish. See REPLICATION.md.
 ********************************************************************************
 
@@ -258,6 +261,6 @@ if `run_fig' {
 di as text _newline(2) _dup(78) "="
 di as text "00_master_paper1_nb2005.do  DONE  $S_DATE $S_TIME"
 di as text "Tables -> 5. output/tables/   Figures -> 5. output/figures/   Logs -> 2. log/"
-di as text "Reconcile numbers into 6. paper/tables/*.tex per REPLICATION.md (hand-polished)."
+di as text "Reconcile numbers into the 6. paper hand-polished tables per REPLICATION.md."
 di as text _dup(78) "="
 capture log close
