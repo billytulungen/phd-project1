@@ -97,6 +97,27 @@ foreach y in conflict_any conflict_warga {
     drop rt_* Dpre
 }
 
+* ── Crossover-control exclusion (added 2026-07-19) ────────────────────────────
+* The table note for tab_local_stacked claims that excluding felt-controls which
+* themselves cross MMI>=VI during the [-2,+2] window moves the estimate only
+* immaterially. That number was published without any code producing it. This
+* block computes it. A control is a "crossover" if its own window-aligned first
+* exposure wave (g_wave, from firstexp_windowed) falls inside this stack's window.
+di as text ""
+di as text "==== CROSSOVER-CONTROL EXCLUSION ===="
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+gen byte crossover = (treated == 0) & g_wave >= 2 & inrange(g_wave - e_onset, -2, 2)
+quietly count if crossover == 1 & post == 0
+di as text "  crossover control pre-cells = " r(N)
+quietly levelsof village_code if crossover == 1, local(xv)
+foreach y in conflict_any conflict_warga {
+    reghdfe `y' D if crossover == 0, absorb(sv sw) vce(cluster village_code)
+    di as text "  RESULT `y'_nocrossover: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) " N=" e(N)
+}
+drop crossover g_wave
+
 * event-specific (composite): one local DiD per event + t-test on the mean
 di as text ""
 di as text "==== EVENT-SPECIFIC local DiDs (composite) ===="

@@ -656,3 +656,70 @@ LEARN tags:
 - [LEARN:verification] Check that each cell of a multi-outcome table came from the regression
   its column claims. Row 5's warga cell held a conflict_any estimate for months; only reading
   the log's three regressions in order exposed it.
+
+---
+
+# 3d LEG 4 (2026-07-19) — final four live tables reconciled; 3d table sweep COMPLETE
+
+All four remaining live counterpart-less tables checked against their post-fix logs.
+
+## tab_composition_shocklevel — NO CHANGES NEEDED (every cell already correct)
+Checked all 9 cells against `25_composition_shocklevel_nb2005.log` (18 Jul 14:10):
+theft +0.0567, warga −0.0029, D_e +0.0596, equal-event +0.0427, boot-SE 0.0270,
+CI [0.0058, 0.1120], p 0.0310, LOO [0.0454, 0.0748], 14/26 positive. **All match.**
+This is direct evidence for the standing finding that the MECHANISM side is invariant
+to the data-layer fix (cf. [[project_reanchor_2005_audit]]): the theft-vs-warga
+divergence is numerically identical pre- and post-fix.
+
+## tab_local_stacked — small drifts
+warga −0.0057 → **−0.0058** (all three clustering columns); N 175,744 → **175,740**;
+treated pre-cells 5,937 → **5,936** (felt-control 64,034 unchanged); last-pre-wave warga
+−0.0038 (p .22) → **−0.0039 (p .21)**. Composite −0.0127 and all its pre-trend
+diagnostics unchanged.
+
+## tab_balance — rounding-level drifts + cohort size
+pop 3,025.9/3,304.0 → **3,025.5/3,304.1**; n_hh 766.4 → **765.9**, nd −0.061 → **−0.062**;
+rd_asph nd 0.004 → **0.003**; distance 27.8 → **27.9**, nd −0.064 → **−0.063**;
+n_puskesmas nd 0.147 → **0.146** (note's "largest: 0.147" updated too); n 3,503 → **3,502**.
+Conclusion unchanged: all ten normalized differences far below the 0.25 threshold.
+Note: pop and n_hh remain legitimate here because this table is measured AT THE 2005 WAVE,
+where BPS did collect them; only 2014+ is missing.
+
+## ★ tab_event_audit — a genuine miscount, not a data-fix drift
+Recounted directly from `3. temp/event_summary_nb2005.csv`. Event counts are pure MMI
+geometry and invariant to the PODES fix, so any discrepancy here was always an error:
+- small-event tail listed as **58 events / 345 villages**; actually **59 / 348**
+- total therefore **87 events / 4,474** -> **88 events / 4,477**
+- the >=20-village block (29 events, 4,129) was correct
+In-sample staggered count 3,503 -> **3,502**, verified against the g_wave tabulation in
+`12f_csdid_p2005.log`: 296,079 obs / 7 waves = 42,297 villages = 35,102 never + 3,693
+always-treated + 3,502 staggered. That decomposition now closes exactly.
+The note's "4,681 always-treated" is CORRECT but refers to ALL 2005 boundaries (verified by
+summing the CSV's onset_wave==2 rows), not the in-sample 3,693 — an easy misread given the
+surrounding sentence is about the estimation sample. Left as-is; flagged for the author.
+
+main.tex compiles clean, 0 errors, 121 pages.
+
+## Session End (3d leg 4)
+Status: **3d table sweep COMPLETE.** Every live paper table has now been reconciled against
+a post-fix log or verified as already correct.
+
+Still open (all pre-existing, none introduced here):
+- `+0.003` (p=0.07) no-prior-conflict matched split (L1376/L1468) — source unlocated. UNVERIFIED.
+- `−0.019 with no covariates` (L1417) — no fresh log produces it. UNVERIFIED.
+- `−0.0126` crossover-exclusion figure in the tab_local_stacked note — not in the fresh log
+  (the only `0126` hit is a coincidental CI bound). UNVERIFIED.
+- `439 of Padang's 852 in-sample` (tab_event_audit note) — not recomputed.
+- 14 unused tables still in `6. paper/tables/` (12 legacy b2008/b2011 + tab_local_intensity +
+  tab_mechanism_direct). Confirmed referenced 0 times. **NOT deleted** — they are author
+  artifacts of dropped baselines and deleting 14 files is the author's call, not mine.
+- `clean_podes` F4/F6 edits still not exercised by a full re-run (argued safe).
+
+LEARN tags:
+- [LEARN:verification] Distinguish "stale because the data changed" from "wrong all along".
+  tab_event_audit's counts derive from MMI geometry, which the PODES fix cannot touch, so its
+  58-vs-59 discrepancy was a pre-existing miscount. Ask what a number DEPENDS on before
+  attributing a mismatch to the fix.
+- [LEARN:verification] A dropped variable is not automatically illegitimate everywhere. pop and
+  n_hh are dead in the 2014+ panel but perfectly valid in tab_balance, which measures the 2005
+  wave. Scope the retirement to the waves it applies to.

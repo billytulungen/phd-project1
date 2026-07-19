@@ -1,0 +1,84 @@
+********************************************************************************
+* diag_event_audit_insample_nb2005.do
+* Provenance for the in-sample figures quoted in the tab_event_audit note.
+*
+* Created 2026-07-19. The note states "(e.g. 439 of Padang's 852 are in-sample)"
+* and "3,502 staggered-treated villages in-sample", but no do-file computed the
+* per-event in-sample breakdown: the event_summary CSV is built by
+* gis/10_build_event_assignment.py under ALL native-2005 boundaries, with no KRB
+* hazard-zone restriction. This file supplies the missing Stata-side step so both
+* figures are reproducible from a log.
+*
+* Input:  3. temp/event_assignment_nb2005.csv (village -> first event, all boundaries)
+*         4. cleandata/podes_mmi_native_b2005.dta (for in_sample)
+* Output: 2. log/diag_event_audit_insample_nb2005.log
+*         5. output/tables/tab_event_audit_insample_nb2005.csv
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/diag_event_audit_insample_nb2005.log", replace text
+
+di as text "==== Event audit: in-sample breakdown — $S_DATE $S_TIME ===="
+
+* ---- village-level in_sample flag (one row per village) ----
+use "4. cleandata/podes_mmi_native_b2005.dta", clear
+keep if in_sample == 1
+bysort id_parent_2003: keep if _n == 1
+keep id_parent_2003
+gen byte in_sample_v = 1
+tempfile insamp
+save `insamp'
+di as text "  in-sample villages: " _N
+
+* ---- village -> first event assignment (all native-2005 boundaries) ----
+import delimited "3. temp/event_assignment_nb2005.csv", clear stringcols(_all)
+describe, short
+di as text "  assignment rows (all boundaries): " _N
+
+* keep the identifiers we need; the file is village x first-event
+capture confirm variable id_parent_2003
+if _rc {
+    di as error "  id_parent_2003 not found — inspect the CSV layout before trusting this file"
+    log close
+    exit 111
+}
+
+destring onset_wave, replace force
+merge m:1 id_parent_2003 using `insamp', keep(master match) nogenerate
+replace in_sample_v = 0 if missing(in_sample_v)
+
+* ---- headline reconciliation ----
+di as text ""
+di as text "==== TOTALS ===="
+count if onset_wave > 2 & !missing(onset_wave)
+di as text "  staggered-treated, ALL boundaries      = " r(N)
+count if onset_wave > 2 & !missing(onset_wave) & in_sample_v == 1
+di as text "  staggered-treated, IN-SAMPLE           = " r(N)
+count if onset_wave == 2
+di as text "  always-treated (pre-2005), ALL bounds   = " r(N)
+count if onset_wave == 2 & in_sample_v == 1
+di as text "  always-treated (pre-2005), IN-SAMPLE    = " r(N)
+
+* ---- per-event breakdown, largest first ----
+di as text ""
+di as text "==== PER-EVENT: first-treated villages, all vs in-sample ===="
+preserve
+    keep if onset_wave > 2 & !missing(onset_wave)
+    gen byte one = 1
+    collapse (sum) n_all = one (sum) n_insample = in_sample_v, by(event_id onset_wave)
+    gsort -n_all
+    format n_all n_insample %9.0fc
+    list event_id onset_wave n_all n_insample in 1/15, noobs clean
+    count if n_insample >= 20
+    di as text "  events with >=20 IN-SAMPLE first-treated villages = " r(N)
+    export delimited using "5. output/tables/tab_event_audit_insample_nb2005.csv", replace
+    di as text "  Saved: 5. output/tables/tab_event_audit_insample_nb2005.csv"
+restore
+
+di as text ""
+di as text "diag_event_audit_insample_nb2005.do DONE $S_DATE $S_TIME"
+log close
