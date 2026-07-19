@@ -1584,11 +1584,13 @@ yields $-0.0067^{***}$ and narrower MMI$\geq$VII the largest effect
 ($-0.0299^{***}$), tracing the dose-response. Measurement error in the
 raster-to-village mapping is not driving it: four aggregation rules across all
 1,423 event ShakeMaps, and dropping the largest 5 percent of villages by area, leave
-the estimate stable (TWFE $-0.016$ to $-0.020$; CS $-0.008$ to $-0.012$). Nor is it
+the estimate stable in sign and broad magnitude (TWFE $-0.017$ to $-0.021$; CS
+$-0.006$ to $-0.011$, losing conventional significance only under the
+pixel-maximum rule). Nor is it
 an artifact of ShakeMap's blended intensity construction: rebuilding exposure from
 an MMI derived independently from instrumental Peak Ground Acceleration, holding the
 window-aligned timing fixed, reproduces the effect on every specification (CS
-$-0.0123$, $p = 0.04$, against the ShakeMap-MMI $-0.0117$;
+$-0.0113$, $p = 0.06$, against the ShakeMap-MMI $-0.0108$;
 Appendix~\ref{app:pga_note}).
 Re-clustering at the kabupaten (350 clusters) level keeps both outcomes significant
 at 5 percent, while the conservative 28-cluster province inference leaves neither
@@ -3405,9 +3407,11 @@ level.
 Re-estimating the main design on this independent measure, holding the
 window-aligned first-exposure timing and all else fixed, reproduces the result
 across every specification (Table~\ref{tab:pga_robust_nb2005}): the primary
-CS(2021) estimate is $-0.0123$ ($p = 0.04$) against the ShakeMap-MMI $-0.0117$,
+CS(2021) estimate is $-0.0113$ ($p = 0.06$) against the ShakeMap-MMI $-0.0108$,
 and the definition-stable \emph{warga} outcome is likewise negative and
-significant. The communal decline is therefore not an artifact of ShakeMap's
+significant. Both columns of that table are computed in a single run on the
+identical panel, so the comparison is exact rather than assembled across
+specifications. The communal decline is therefore not an artifact of ShakeMap's
 intensity construction.
 
 \begin{table}[H]
