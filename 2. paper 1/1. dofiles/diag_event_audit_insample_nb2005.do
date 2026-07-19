@@ -88,6 +88,25 @@ preserve
     di as text "  Saved: 5. output/tables/tab_event_audit_insample_nb2005.csv"
 restore
 
+* ---- reconcile against the cohort the REGRESSIONS actually use ----------------
+* The CSV is a GIS-side product (gis/10_build_event_assignment.py). The estimation
+* instead uses g_wave from firstexp_windowed_nb2005.dta. These must agree; if they
+* do not, the regressions are authoritative and the gap needs explaining.
+di as text ""
+di as text "==== RECONCILE: CSV onset_wave vs estimation g_wave ===="
+rename id_parent_2005 id_parent_2003
+merge 1:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+count if in_sample_v == 1 & onset_wave > 2 & !missing(onset_wave)
+di as text "  in-sample, CSV says staggered      = " r(N)
+count if in_sample_v == 1 & g_wave > 2
+di as text "  in-sample, g_wave says staggered   = " r(N)
+count if in_sample_v == 1 & onset_wave != g_wave & !missing(onset_wave)
+di as text "  in-sample villages where they DISAGREE = " r(N)
+list id_parent_2003 first_event_id onset_wave g_wave ///
+    if in_sample_v == 1 & onset_wave != g_wave & !missing(onset_wave), noobs clean
+
 di as text ""
 di as text "diag_event_audit_insample_nb2005.do DONE $S_DATE $S_TIME"
 log close
