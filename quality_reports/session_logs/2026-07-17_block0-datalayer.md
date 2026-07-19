@@ -558,3 +558,101 @@ LEARN tags:
   because the numbers DO appear in a log, as echoed text. Search pattern: `di as text ".*Compare`.
 - [LEARN:scoping] Before costing remediation, check `grep -c <tablename> main.tex`. 14 of 26
   "problem" tables were never referenced by the paper at all.
+
+---
+
+# 3d LEG 3 (2026-07-19) — two orphan do-files revived, tab:badcontrol + tab_event_inference closed
+
+## ★★ A deprecation guard was applied on a FALSE premise
+`08_badcontrol_baseline_nb2005.do` was guarded with `error 601` during 3b-1. Its header
+claimed the file "is NOT called by 00_master and **feeds no paper table**".
+
+**That is wrong.** It is the sole source of Appendix Table `tab:badcontrol` (main.tex L3211)
+and of prose at L1421, L1674, L1686. The guard left a published appendix table backed by
+deliberately disabled code, and the paper kept quoting its 12-Jul pre-fix numbers.
+
+The hazard the guard identified was real, though, and is now fixed properly rather than by
+disabling: the file's auxiliary control globals still named the dead variables.
+**The Phase-3a sweep only rewrote `$ctrl_base`; hand-rolled control globals were missed.**
+- `ctrl_noroad` had `L_pop L_n_hh ... L_n_puskesmas` -> ported to ctrl_base minus `L_rd_asph`
+- `ctrl_demo` had `L_pop L_n_hh L_dist_district_cap` -> **cannot remain "demographic"**;
+  pop/n_hh do not exist in honest PODES 2014+. Now `L_dist_district_cap` only.
+- the `ctrl_baseline` loop built `b_pop`/`b_n_hh`/`b_n_puskesmas` -> would have listwise-
+  deleted the sample from an all-missing `b_pop`. Ported to the Phase-3 variable list.
+
+**AUTHOR DECISION NEEDED:** row 3 of `tab:badcontrol` is no longer a demographic-geographic
+check, it is geographic-only (distance to district capital). Table label, note, and the
+L1674 sentence now say "geographic". The check is genuinely narrower than in earlier drafts;
+the note discloses why. If a richer parsimonious set is wanted, it has to be built from
+variables that survive the honest data layer.
+
+Re-ran via MCP, clean r(NNN)=0. **The `base` row reproduces the headline exactly
+(-0.0108 composite / -0.0028 warga), which validates the whole revival.**
+
+| control set | old CS | new CS | old warga | new warga |
+|---|---|---|---|---|
+| headline lagged | −0.0117 | **−0.0108\*\*** | −0.0028 | −0.0028 |
+| drop paved road | −0.0118 | **−0.0107\*\*** | −0.0032 | −0.0024 |
+| geographic only (redefined) | −0.0232 | **−0.0127\*\*\*** | −0.0101\*\* | **−0.0048 n.s.** |
+| baseline 2005 fixed | −0.0103\*\*\* | **−0.0101\*\*** | −0.0036 | −0.0035 |
+| baseline 2005 x wave | −0.0114 | **−0.0114\*\*\*** | −0.0096\*\* | **−0.0033 n.s.** |
+
+## ★ A column-mislabel found in tab:badcontrol row 5
+`08_baseline_x_wave_nb2005.do` (also unregistered, also 12-Jul log) runs three regressions:
+conflict_any, conflict_any+leads, conflict_warga. **The paper's row-5 `warga` cell held
+−0.0096\*\*, which is the conflict_ANY-with-leads estimate**, not warga. The true warga
+value is −0.0033 (SE 0.0029), insignificant. The table therefore reported a significant
+definition-stable effect where the data show none. Corrected.
+Re-ran it: clean, N=243,488, D_treat −0.0114 (0.0027) unchanged; joint lead F=3.17 p=0.042
+(composite, matches the published "p=0.04") and F=1.53 p=0.216 (warga, passes).
+Its `b05_*` covariates are built from the 2005 wave where pop/n_hh DO exist, so unlike
+badcontrol this file needed no control-set surgery.
+
+**Both files registered in 00_master as B4.11 / B4.12** so they cannot go stale silently again.
+
+## tab_event_inference rebuilt (all 5 source logs were fresh; it just was never updated)
+| row | old | new |
+|---|---|---|
+| pooled var-wtd | −0.0172 (0.0031) | **−0.0173** |
+| same, eq-clustered | −0.0172 (0.0097) | **−0.0173**, p .09 |
+| treated-village-wtd (event boot) | −0.0179, p .054 | **−0.0180**, p **.052**, CI [−0.037,+0.000] |
+| equal-event mean | −0.0063 (0.0118), p .60 | **−0.0065** (0.0117), p **.58** |
+| disjoint controls | −0.0177, p .064 | **−0.0180** (0.0096), p **.060** |
+| unmatched pooled / eq-clust | −0.0127 | unchanged ✓ |
+| unmatched equal-event | −0.0063 (0.0078), p .42 | **−0.0065** (0.0077), p **.41** |
+| matched pooled (eq-clust) | −0.0168 (0.0063), p .01, 28 ev | **−0.0162** (0.0065), p **.019**, **29** ev |
+| matched treated-village-wtd | −0.0191 (0.0073), p **0.003** | **−0.0181** (0.0077), p **0.010** |
+
+**The sharpest number in the paper moved from p=0.003 to p=0.010.** The table note claimed
+"the introduction's p = 0.003" — the introduction no longer quotes any p there, so that
+cross-reference was itself stale; rewritten to describe the row directly.
+Also corrected in prose: matched composite −0.017 -> **−0.016**; narrow MMI band −0.008
+(p=.04) -> **−0.009 (p=.02)**; baseline-x-wave warga −0.0031 -> −0.0033; t −4.2 -> −4.3.
+
+main.tex compiles clean, 0 errors, 121 pages.
+
+## Session End (3d leg 3)
+Status: `tab:badcontrol` and `tab_event_inference` now log-backed and master-registered.
+
+Still open:
+- `+0.003` (p=0.07) no-prior-conflict matched split at L1376/L1468 is NOT in
+  `22_local_matched`; source not located. Probably from the removed hazard-decomp work
+  (see [[project_hazard_decomp_removed]]). UNVERIFIED.
+- `−0.019 with no covariates` at L1417: no fresh log produces it. The paired `−0.012` was
+  updated to the verified `−0.011`-equivalent context but the `−0.019` itself is unsourced.
+- Not yet checked: `tab_balance`, `tab_event_audit`, `tab_local_stacked`,
+  `tab_composition_shocklevel`.
+- 14 unused tables still sitting in `6. paper/tables/`.
+
+LEARN tags:
+- [LEARN:pipeline] **A deprecation guard is a claim about the paper, and must be verified
+  against the paper.** Before writing `error 601` + "feeds no paper table", run
+  `grep -n <table-label> 6. paper/main.tex`. Guarding a live producer is worse than leaving
+  it stale: it converts a stale number into an unreproducible one.
+- [LEARN:pipeline] A global-variable sweep (`$ctrl_base`) does NOT reach hand-rolled control
+  globals (`ctrl_noroad`, `ctrl_demo`) or `foreach` variable lists. After any variable-set
+  migration, grep for the RETIRED names (`L_pop`, `L_n_hh`, `L_n_puskesmas`) across all
+  do-files, not for the new one.
+- [LEARN:verification] Check that each cell of a multi-outcome table came from the regression
+  its column claims. Row 5's warga cell held a conflict_any estimate for months; only reading
+  the log's three regressions in order exposed it.
