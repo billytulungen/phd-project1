@@ -233,6 +233,12 @@ if `run_ident' {
     _step   "B4.8"  "1. dofiles/28_timing_clean_nb2005.do"                   // -> tab_timing_clean
     _step   "B4.9"  "1. dofiles/30_region_trends_clean_nb2005.do"            // -> tab_region_check
     _step   "B4.10" "1. dofiles/08_balance_boottest_nb2005.do"              // -> tab_balance + wild bootstrap
+    // Registered 2026-07-19: both were unregistered orphans whose numbers are
+    // published in Appendix Table tab:badcontrol and cited at main.tex L1421,
+    // L1674, L1686. Their logs had gone stale (12 Jul, pre-data-layer-fix) while
+    // the paper still quoted them.
+    _step   "B4.11" "1. dofiles/08_badcontrol_baseline_nb2005.do"           // -> tab:badcontrol rows 1-4
+    _step   "B4.12" "1. dofiles/08_baseline_x_wave_nb2005.do"               // -> tab:badcontrol row 5
 }
 
 ********************************************************************************
