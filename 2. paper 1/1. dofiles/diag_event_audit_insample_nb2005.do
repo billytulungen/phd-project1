@@ -56,6 +56,12 @@ if _rc {
 }
 
 destring onset_wave, replace force
+* onset_wave carries a 99 sentinel = first exposure AFTER the last PODES wave.
+* Those villages are never-treated within the panel window, so every staggered
+* count below uses inrange(3,8), never "> 2". Filtering on "> 2" silently adds
+* the sentinel and inflates the totals to 88 events / 4,477 villages.
+count if onset_wave == 99
+di as text "  post-2024 sentinel (onset_wave==99) villages, excluded = " r(N)
 replace id_parent_2005 = string(real(id_parent_2005), "%010.0f") if !mi(real(id_parent_2005))
 merge m:1 id_parent_2005 using `insamp', keep(master match) nogenerate
 replace in_sample_v = 0 if missing(in_sample_v)
@@ -63,9 +69,9 @@ replace in_sample_v = 0 if missing(in_sample_v)
 * ---- headline reconciliation ----
 di as text ""
 di as text "==== TOTALS ===="
-count if onset_wave > 2 & !missing(onset_wave)
+count if inrange(onset_wave, 3, 8)
 di as text "  staggered-treated, ALL boundaries      = " r(N)
-count if onset_wave > 2 & !missing(onset_wave) & in_sample_v == 1
+count if inrange(onset_wave, 3, 8) & in_sample_v == 1
 di as text "  staggered-treated, IN-SAMPLE           = " r(N)
 count if onset_wave == 2
 di as text "  always-treated (pre-2005), ALL bounds   = " r(N)
@@ -76,7 +82,7 @@ di as text "  always-treated (pre-2005), IN-SAMPLE    = " r(N)
 di as text ""
 di as text "==== PER-EVENT: first-treated villages, all vs in-sample ===="
 preserve
-    keep if onset_wave > 2 & !missing(onset_wave)
+    keep if inrange(onset_wave, 3, 8)
     gen byte one = 1
     collapse (sum) n_all = one (sum) n_insample = in_sample_v, by(first_event_id onset_wave)
     gsort -n_all
@@ -98,7 +104,7 @@ rename id_parent_2005 id_parent_2003
 merge 1:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
     keepusing(g_wave) keep(master match) nogenerate
 replace g_wave = 0 if missing(g_wave)
-count if in_sample_v == 1 & onset_wave > 2 & !missing(onset_wave)
+count if in_sample_v == 1 & inrange(onset_wave, 3, 8)
 di as text "  in-sample, CSV says staggered      = " r(N)
 count if in_sample_v == 1 & g_wave > 2
 di as text "  in-sample, g_wave says staggered   = " r(N)
