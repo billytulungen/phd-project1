@@ -723,3 +723,91 @@ LEARN tags:
 - [LEARN:verification] A dropped variable is not automatically illegitimate everywhere. pop and
   n_hh are dead in the 2014+ panel but perfectly valid in tab_balance, which measures the 2005
   wave. Scope the retirement to the waves it applies to.
+
+---
+
+# 3d LEG 5 (2026-07-19) — all four unverified numbers traced; one was MY error
+
+Each of the four numbers flagged in leg 4 was chased to a source rather than deleted.
+Where no producing code existed, the code was written and run, so the claim is now
+reproducible instead of merely plausible.
+
+## #1 `+0.003 (p=0.07)` no-prior-conflict matched split — FOUND, p corrected
+It IS in `22_local_matched_nb2005.log` (line 320); my leg-3 grep pattern was too narrow.
+Verified: `ever_pre==0` gives **D = +0.0034 (SE 0.0018), p = 0.0610**, 5,416 treated
+pre-cells; `ever_pre==1` gives **−0.0106 (SE 0.0185), p = 0.57**, 489 cells.
+Paper said p = 0.07 -> **0.06** (two sites). The companion claim "the aggregate local
+decline loads on the minority with prior conflict (−0.018, imprecise)" -> **−0.011**.
+"roughly nine in ten" is right: 5,416/5,905 = 91.7%.
+
+## #2 `−0.019 with no covariates` — WAS WRONG; claim rewritten, and it now reads BETTER
+No do-file estimated an unconditional CS ATT on this cohort, so the number was
+unreproducible. Added a `ctrl_none` spec to `08_badcontrol_baseline_nb2005.do` and ran it:
+**ATT = −0.0096 (SE 0.0037), N = 270,228, Pre_avg = +0.0071 (p = 0.041)**.
+So the published "moves the estimate from −0.019 with no covariates to −0.012 with the
+full set" is wrong on both endpoints. The truth is **−0.0096 -> −0.0108**: the ATT barely
+moves while the pre-trend goes from significantly positive to insignificant
+(+0.007, p=.04 -> −0.006, p=.40). **This strengthens the paper's own argument**: the old
+numbers implied conditioning shrank the effect by a third, which invites the suspicion the
+covariates are doing the work; the verified numbers show conditioning removes the trend and
+leaves the effect alone, which is exactly "de-noising, not manufacturing". Passage rewritten.
+The unconditional pre-trends quoted in the same sentence were also stale:
+**+0.011/p=.001 -> +0.007/p=.04** composite, **+0.007/p=.02 -> +0.006/p=.03** warga
+(independently cross-checked against `08_minctrl_pretrend_nb2005.log`, which reports the
+same +0.0071/p=.0409).
+
+## #3 `−0.0126` crossover exclusion — claim CORRECT, code did not exist
+`16_local_stacked_nb2005.do` had no exclusion logic anywhere; the table note's number was
+asserted. Added a crossover block (a felt-control is a crossover if its own g_wave falls
+inside that stack's [-2,+2] window) and ran it: 3,435 crossover control pre-cells,
+**D = −0.0126 (SE 0.0032), N = 166,103** (warga −0.0053, p=.036).
+**The published −0.0126 is exactly right.** It is now reproducible.
+
+## #4 `439 of Padang's 852 in-sample` — CONFIRMED EXACTLY
+Built `diag_event_audit_insample_nb2005.do` (registered B4.13) to supply the Stata-side
+in-sample breakdown the GIS event_summary CSV cannot give (it is unrestricted by KRB).
+Padang `usp000h237`: **852 all boundaries, 439 in-sample**. Also confirms 4,681 always-treated
+all-boundaries, 3,693 in-sample, and 26 events with >=20 in-sample first-treated.
+
+## ★★ SELF-CORRECTION: my leg-4 "miscount" of tab_event_audit was MY OWN BUG
+In leg 4 I "corrected" the event totals from 87 events / 4,474 to 88 / 4,477 and the small
+tail from 58/345 to 59/348. **That was wrong and is now reverted.**
+`event_summary_nb2005.csv` carries an **`onset_wave == 99` sentinel** (1 event, 3 villages)
+meaning first exposure AFTER the last PODES wave. My `$5>2` awk filter counted it as
+staggered. Filtering `inrange(3,8)` reproduces the ORIGINAL published figures exactly:
+87 events, 4,474 villages, 29 events >=20 (4,129), 58 smaller (345). The table was right
+all along; I introduced the error and shipped it for one leg.
+The same sentinel explains the "two products disagree by one village" puzzle: the CSV route
+gave 3,503 in-sample staggered against g_wave's 3,502, and the single disagreeing village
+(`6405030007`, event `us7000ne1t`) is the onset_wave==99 case. Once excluded **both routes
+give 3,502**, so the in-sample correction (3,503 -> 3,502) stands and is now confirmed twice.
+Guard added to the diagnostic do-file and to the table's header comment.
+
+main.tex compiles clean, 0 errors, 121 pages.
+
+## Session End (3d leg 5)
+Status: **all four leg-4 unknowns closed.** Two claims confirmed exactly (−0.0126, 439/852),
+one p-value corrected (0.07 -> 0.06), one claim found wrong and rewritten (−0.019 -> −0.0096),
+one self-inflicted error found and reverted (event totals).
+Three do-files gained the code that produces numbers the paper had been asserting:
+`08_badcontrol_baseline` (ctrl_none), `16_local_stacked` (crossover block),
+`diag_event_audit_insample` (new, B4.13).
+
+Still open:
+- 14 unused tables in `6. paper/tables/` (author's call).
+- `clean_podes` F4/F6 edits still not exercised by a full re-run (argued safe).
+- A full `00_master` re-run would now be worth it: B4.11/B4.12/B4.13 are newly registered
+  and have never been exercised inside the master chain.
+
+LEARN tags:
+- [LEARN:verification] **Check for sentinel values before aggregating a CSV.** `onset_wave==99`
+  (post-window exposure) turned a correct table into a "miscount" and cost a whole leg. Run a
+  value-count on any grouping column before filtering it with an inequality.
+- [LEARN:verification] When two products disagree by a tiny amount, the gap usually IS the bug
+  and it is usually mine. One village of disagreement led straight to the sentinel.
+- [LEARN:pipeline] "The number is unverifiable" is not a reason to delete the claim. Three of
+  the four here were correct; the right fix was to write the missing producing code. Deleting
+  would have removed true results and lost the one genuinely wrong claim (#2).
+- [LEARN:writing] Verified numbers can serve the argument better than the stale ones they
+  replace. The corrected #2 turns a suspicious-looking one-third shrinkage into clean evidence
+  that covariates de-noise rather than manufacture. Do not assume a correction weakens a paper.
