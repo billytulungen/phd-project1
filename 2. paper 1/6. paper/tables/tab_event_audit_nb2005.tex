@@ -2,12 +2,17 @@
 % gis/10_build_event_assignment.py). first-treated = villages whose EARLIEST
 % MMI>=VI exposure is this event; onset wave = first PODES wave enumerated after
 % the event (May-1 cutoffs). 29 events with >=20 first-treated villages account for
-% 4,129 of the 4,477 staggered-treated villages (onset 2008-2024); the largest events
+% 4,129 of the 4,474 staggered-treated villages (onset 2008-2024); the largest events
 % are shown, with the remainder summarised.
-% Recounted 2026-07-19 direct from the CSV: the small-event tail was previously
-% listed as 58 events / 345 villages (total 4,474); it is 59 / 348 (total 4,477).
+% Re-verified 2026-07-19 via diag_event_audit_insample_nb2005.do. The all-boundary
+% event counts (87 events / 4,474; 29 events >=20 villages / 4,129; 58 smaller / 345)
+% are CONFIRMED correct. NOTE for anyone recounting from event_summary_nb2005.csv:
+% that file carries an onset_wave==99 sentinel (1 event, 3 villages) meaning first
+% exposure AFTER the last PODES wave. A naive "onset_wave > 2" filter counts it as
+% staggered and yields a spurious 88 / 4,477. Filter it out.
 % Event counts are pure MMI geometry and invariant to the PODES data-layer fix;
-% only the in-sample figure moved (3,503 -> 3,502), verified in 12f_csdid_p2005.log.
+% only the in-sample figure moved (3,503 -> 3,502), confirmed two ways: the g_wave
+% tabulation in 12f_csdid_p2005.log and the CSV route once the 99 sentinel is excluded.
 \begin{tabular}{llccc}
 \toprule
 Earthquake (region) & Date & Max MMI & First-treated & Onset PODES \\
@@ -27,15 +32,15 @@ Cianjur (West Java)   & Nov 2022 & 8.3 & 149 & 2024 \\
 Maluku (Tanimbar)     & Jan 2023 & 7.4 & 113 & 2024 \\
 \addlinespace
 \multicolumn{2}{l}{17 further events ($\geq$20 villages each)} & --- & 703 & 2008--2024 \\
-\multicolumn{2}{l}{59 smaller events ($<$20 villages each)} & --- & 348 & 2008--2024 \\
+\multicolumn{2}{l}{58 smaller events ($<$20 villages each)} & --- & 345 & 2008--2024 \\
 \midrule
-\textbf{Total (88 events, 2008--2024 onset)} & & & \textbf{4,477} & \\
+\textbf{Total (87 events, 2008--2024 onset)} & & & \textbf{4,474} & \\
 \bottomrule
 \multicolumn{5}{p{0.90\textwidth}}{\footnotesize\textit{Notes:} Each village is
  assigned to the earliest earthquake that exposed it to mean MMI$\geq$VI over
  2000--2024; the table lists the 12 largest such events, the 17 further events
  with at least 20 first-treated villages (which together account for 4,129 of the
- 4,477 staggered-treated villages), and the 59 smaller events. ``First-treated
+ 4,474 staggered-treated villages), and the 58 smaller events. ``First-treated
  villages'' counts villages whose \emph{first} MMI$\geq$VI exposure is this event,
  i.e.\ the size of the staggered treatment cohort it induces; a village exposed to
  several earthquakes is counted only for its first. The onset wave is the first
