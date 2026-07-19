@@ -9,7 +9,7 @@
 * hazard-zone restriction. This file supplies the missing Stata-side step so both
 * figures are reproducible from a log.
 *
-* Input:  3. temp/event_assignment_nb2005.csv (village -> first event, all boundaries)
+* Input:  3. temp/event_assignment_nb2005.csv (village -> first event, all boundaries; keyed id_parent_2005)
 *         4. cleandata/podes_mmi_native_b2005.dta (for in_sample)
 * Output: 2. log/diag_event_audit_insample_nb2005.log
 *         5. output/tables/tab_event_audit_insample_nb2005.csv
@@ -27,8 +27,16 @@ di as text "==== Event audit: in-sample breakdown — $S_DATE $S_TIME ===="
 * ---- village-level in_sample flag (one row per village) ----
 use "4. cleandata/podes_mmi_native_b2005.dta", clear
 keep if in_sample == 1
-bysort id_parent_2003: keep if _n == 1
-keep id_parent_2003
+* the panel stores this key under its legacy name id_parent_2003; it IS the
+* native-2005 parent id (see 16_local_stacked_nb2005.do:29), which is how the
+* event_assignment CSV names it. Rename so both sides agree.
+rename id_parent_2003 id_parent_2005
+bysort id_parent_2005: keep if _n == 1
+keep id_parent_2005
+* normalise the key to the zero-padded 10-char string form used across the project
+capture confirm string variable id_parent_2005
+if _rc tostring id_parent_2005, replace format(%010.0f)
+replace id_parent_2005 = string(real(id_parent_2005), "%010.0f") if !mi(real(id_parent_2005))
 gen byte in_sample_v = 1
 tempfile insamp
 save `insamp'
@@ -40,15 +48,16 @@ describe, short
 di as text "  assignment rows (all boundaries): " _N
 
 * keep the identifiers we need; the file is village x first-event
-capture confirm variable id_parent_2003
+capture confirm variable id_parent_2005
 if _rc {
-    di as error "  id_parent_2003 not found — inspect the CSV layout before trusting this file"
+    di as error "  id_parent_2005 not found — inspect the CSV layout before trusting this file"
     log close
     exit 111
 }
 
 destring onset_wave, replace force
-merge m:1 id_parent_2003 using `insamp', keep(master match) nogenerate
+replace id_parent_2005 = string(real(id_parent_2005), "%010.0f") if !mi(real(id_parent_2005))
+merge m:1 id_parent_2005 using `insamp', keep(master match) nogenerate
 replace in_sample_v = 0 if missing(in_sample_v)
 
 * ---- headline reconciliation ----
@@ -69,10 +78,10 @@ di as text "==== PER-EVENT: first-treated villages, all vs in-sample ===="
 preserve
     keep if onset_wave > 2 & !missing(onset_wave)
     gen byte one = 1
-    collapse (sum) n_all = one (sum) n_insample = in_sample_v, by(event_id onset_wave)
+    collapse (sum) n_all = one (sum) n_insample = in_sample_v, by(first_event_id onset_wave)
     gsort -n_all
     format n_all n_insample %9.0fc
-    list event_id onset_wave n_all n_insample in 1/15, noobs clean
+    list first_event_id onset_wave n_all n_insample in 1/15, noobs clean
     count if n_insample >= 20
     di as text "  events with >=20 IN-SAMPLE first-treated villages = " r(N)
     export delimited using "5. output/tables/tab_event_audit_insample_nb2005.csv", replace
