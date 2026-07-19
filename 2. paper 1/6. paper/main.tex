@@ -3217,10 +3217,10 @@ controls.
   Control set & CS(2021) ATT & (SE) & Pre\_avg ($p$) & CS(2021) ATT \\
   \midrule
   Headline lagged controls        & $-0.0108^{**}$ & (0.0055) & $-0.006$ (0.40) & $-0.0028$ \\
-  Drop paved-road access          & $-0.0118^{**}$ & (0.0055) & $-0.000$ (0.99) & $-0.0032$ \\
-  Demographic/geographic only     & $-0.0232^{***}$ & (0.0060) & $+0.003$ (0.30) & $-0.0101^{**}$ \\
-  Baseline (2005) levels, fixed   & $-0.0103^{***}$ & (0.0039) & $+0.010$ (0.01) & $-0.0036$ \\
-  Baseline (2005) levels $\times$ wave$^{\dagger}$ & $-0.0114^{***}$ & (0.0027) & joint lead $p=0.04$ & $-0.0096^{**}$ \\
+  Drop paved-road access          & $-0.0107^{**}$ & (0.0055) & $-0.005$ (0.47) & $-0.0024$ \\
+  Geographic only (distance)      & $-0.0127^{***}$ & (0.0046) & $-0.000$ (0.99) & $-0.0048$ \\
+  Baseline (2005) levels, fixed   & $-0.0101^{**}$ & (0.0039) & $+0.010$ (0.01) & $-0.0035$ \\
+  Baseline (2005) levels $\times$ wave$^{\dagger}$ & $-0.0114^{***}$ & (0.0027) & joint lead $p=0.04$ & $-0.0033$ \\
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
     Each row re-estimates
@@ -3228,8 +3228,12 @@ controls.
     controls) with a different covariate set. ``Drop paved-road
     access'' removes lagged paved-road access, which
     Section~\ref{subsec:covtrends} shows is itself moved by the shock.
-    ``Demographic/geographic only'' keeps lagged population, household count,
-    and distance to the district capital. ``Baseline (2005) levels, fixed''
+    ``Geographic only'' keeps only lagged distance to the district capital, the
+    one control that is neither an infrastructure outcome nor affected by the
+    shock. This row previously also held lagged population and household count;
+    those two series are not collected by PODES from 2014 onward and are now
+    honestly missing rather than imputed as zero, so the check is necessarily
+    narrower than in earlier drafts. ``Baseline (2005) levels, fixed''
     replaces every lagged control with its time-invariant value in the first
     (2005) wave, which is pre-treatment for every estimable cohort. Pre\_avg is
     the aggregate pre-treatment event-study coefficient (a conditional
