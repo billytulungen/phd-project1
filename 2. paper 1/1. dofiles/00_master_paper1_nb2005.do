@@ -239,6 +239,10 @@ if `run_ident' {
     // the paper still quoted them.
     _step   "B4.11" "1. dofiles/08_badcontrol_baseline_nb2005.do"           // -> tab:badcontrol rows 1-4
     _step   "B4.12" "1. dofiles/08_baseline_x_wave_nb2005.do"               // -> tab:badcontrol row 5
+    // Registered 2026-07-19: supplies the in-sample event breakdown quoted in the
+    // tab_event_audit note (439 of Padang's 852; 3,502 staggered in-sample), which
+    // the GIS-side event_summary CSV cannot give because it is unrestricted by KRB.
+    _step   "B4.13" "1. dofiles/diag_event_audit_insample_nb2005.do"        // -> tab_event_audit note figures
 }
 
 ********************************************************************************
