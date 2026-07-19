@@ -50,6 +50,11 @@ global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_s
 
 global ctrl_noroad "L_any_hh_elec L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
 global ctrl_demo   "L_dist_district_cap"
+* (4) no covariates at all. Added 2026-07-19: main.tex L1417 claims the covariates
+* move the estimate "from -0.019 with no covariates to -0.012 with the full set",
+* but no do-file estimated the unconditional CS ATT on this cohort, so the -0.019
+* was unreproducible. This spec supplies it.
+global ctrl_none   ""
 
 use "4. cleandata/podes_mmi_native_b2005.dta", clear
 keep if in_sample == 1
@@ -95,7 +100,7 @@ postfile `pf' str14 outcome str12 spec double att se p pre pre_p post post_p n /
     using "3. temp/badcontrol_baseline_nb2005.dta", replace
 
 foreach y in conflict_any conflict_warga {
-    foreach s in base baseline noroad demo {
+    foreach s in none base baseline noroad demo {
         di as text " "
         di as text "==== `y' | controls = `s' ===="
         set seed 42
