@@ -468,3 +468,93 @@ LEARN tags:
   cheap, reliable staleness detector after any pipeline re-run. Run it FIRST in any 3d-style
   reconciliation. Its blind spot is paper tables with no output counterpart, which are
   invisible to it and need a separate provenance audit.
+
+---
+
+# 3d CONTINUED (2026-07-19) — provenance audit + PGA do-file fix
+
+## Scoping first: the "26 unverifiable tables" collapses to 6
+Instead of re-running pipelines blind, checked which counterpart-less tables main.tex
+actually `\input`s. **14 of 26 are dead weight**: all 12 b2008/b2011 legacy tables
+(`tab_robust_cluster_nb2008/11`, `tab_robust_mmi_*`, `tab_robust_pga_*`, `tab_twfe_dl_*`)
+plus `tab_local_intensity_nb2005` and `tab_mechanism_direct_nb2005` are referenced ZERO
+times. Of the 12 live ones, 6 were already touched by the Jul 18-19 leg. **Real remaining
+scope was 6 tables, not 26.**
+
+## ★ The PGA table was structurally unverifiable — fixed at the root
+`33_pga_windowed_robust_nb2005.log` WAS refreshed by the 3c run (Jul 18 13:52), so my
+earlier claim that PGA "needs a pipeline re-run" was WRONG: the analysis had already
+re-run, only the hand-built `.tex` lagged.
+
+But the deeper defect: **the do-file computed only the PGA column. The ShakeMap comparison
+column was a hardcoded `di` string** (`:97`, "any no-ctrl -0.019, any ctrl -0.0192, csdid
+ATT -0.0117") carrying pre-fix numbers and computing nothing. Half of a published table was
+reproducible from no log at all.
+
+Fix: added block (D) to `33_pga_windowed_robust_nb2005.do` that re-loads the same panel,
+merges the ShakeMap cohort from `3. temp/firstexp_windowed_nb2005.dta` (fresh, Jul 18 13:13),
+and runs the identical four specs. Re-ran via MCP: **clean, r(NNN)=0**, both columns now
+from one run on one sample.
+
+| spec | ShakeMap (computed, was hardcoded) | PGA |
+|---|---|---|
+| CS(2021) ATT | **−0.0108** (0.0055) p=.049 | **−0.0113** (0.0060) p=.059 |
+| TWFE no ctrl | **−0.0112** (0.0026) | **−0.0125** (0.0031) |
+| TWFE + ctrl | **−0.0201** (0.0034) | **−0.0221** (0.0044) |
+| warga + ctrl | **−0.0089** (0.0026) | **−0.0073** (0.0035) |
+| ever-treated | 3,502 (was 3,503) | 3,614 (was 3,615) |
+
+Note the PGA CS estimate drops from `**` to `*` (p .04 -> **.059**): the point estimate is
+slightly LARGER than ShakeMap, the SE is wider. Table note and both prose sites now say so
+explicitly rather than claiming uniform significance.
+
+## Alt-MMI appendix table was self-contradicting
+`tab:altmmi_nb2005` (inline in main.tex, not an \input) had a note already citing the
+post-fix headline (TWFE −0.0201, CS −0.0108) while its own rows still showed −0.0194/−0.0117.
+Rebuilt all 5 rows from fresh `08_altmmi_ctrl_nb2005.log`:
+mean −0.0203/−0.0108, max −0.0165/−0.0063, median −0.0198/−0.0101, centroid −0.0191/−0.0089,
+drop-large −0.0211/−0.0099. N range 215,725--225,325 -> **212,817--222,335**.
+**The pixel-maximum CS estimate loses significance entirely** (−0.0084 n.s. -> −0.0063,
+p=.25) and drop-large loses its star; note and the L1587 range sentence rewritten to
+disclose this instead of asserting flat stability.
+Also: the caption said "no controls" while the note and every log line said controls were
+included. Caption corrected to "lagged controls".
+
+## Dose-response prose was stale (fresh log existed)
+From `08_doseresponse_nb2005.log` (Jul 18 13:34): TWFE −0.0067/−0.0193/−0.0299 ->
+**−0.0075/−0.0211/−0.0311** (gradient still monotone, now steeper); CS ≥VII −0.0101 ->
+**−0.0100** (SE .0067 -> .0069); ≥VII cohort **833 -> 794**. Reframed the VII-vs-VI
+comparison to use the ≥VI estimate from the SAME exercise (−0.0118) rather than the
+headline −0.0108, which came from a different cohort universe.
+
+main.tex compiles clean, 0 errors, 121 pages.
+
+## Session End (3d continued)
+Status: **3d substantially advanced.** PGA + alt-MMI + dose-response closed and now
+log-backed. Live-table scope reduced from 26 to a short list.
+
+Still open:
+- **`08_csdid_sensitivity_nb2005.log` is from Jun 29 — pre-fix and NOT refreshed by 3c**,
+  meaning that do-file is likely an orphan not registered in the master. main.tex L1674
+  cites "−0.0118 vs −0.0117" (drop-paved-road sensitivity) and "−0.0232" parsimonious from
+  it. UNVERIFIED; needs the do-file registered + re-run, same treatment as the 11 orphans
+  handled in 3b-2.
+- `tab_event_inference_nb2005` still unverified (main.tex L1279/L1291 cite −0.0172, SE 0.0097).
+  Fresh logs exist (`20_event_bootstrap`, `23_disjoint_controls`, `13_stacked_event`) so this
+  is checkable, just not done.
+- Remaining live counterpart-less tables not yet checked: `tab_balance`, `tab_event_audit`,
+  `tab_local_stacked`, `tab_composition_shocklevel`.
+- L2589 `−0.0193` in an estimator-comparison table: same digits as a stale value but a
+  different quantity; not confirmed either way.
+- 14 dead tables could be deleted from `6. paper/tables/` to shrink the deposit.
+
+LEARN tags:
+- [LEARN:verification] "Table has no `5. output/` counterpart" does NOT mean "needs a re-run".
+  Check the LOG first: the PGA analysis was already fresh; only the hand-built .tex lagged.
+  I told the author it needed a pipeline re-run before checking. Check log mtimes before
+  estimating remediation cost.
+- [LEARN:pipeline] Grep do-files for hardcoded comparison `di` strings. A published table can
+  have half its cells sourced from a literal in the code, which no log-based audit will catch
+  because the numbers DO appear in a log, as echoed text. Search pattern: `di as text ".*Compare`.
+- [LEARN:scoping] Before costing remediation, check `grep -c <tablename> main.tex`. 14 of 26
+  "problem" tables were never referenced by the paper at all.
