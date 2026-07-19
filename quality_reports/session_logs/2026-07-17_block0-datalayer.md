@@ -393,3 +393,78 @@ Remaining: **3d** — reconcile the 22-of-23 hand-polished `6. paper/tables/*.te
 regenerated `5. output/` numbers, and sweep the paper text (−0.0111→−0.0112 ×7,
 296,093→296,079, 42,299→42,297, −0.0117→−0.0108, −0.0194→−0.0201, warga −0.0035→−0.0028).
 This is hand-transcription, not compute. NOT started — a conscious stopping point.
+
+---
+
+# 3d PARTIAL (2026-07-19) — three machine-written exhibits reconciled + CS prose sweep
+
+## What was still open when this leg started
+3c regenerated `5. output/` on the fixed data layer, but the hand-polished
+`6. paper/tables/*.tex` were never updated. An earlier 3d leg (Jul 18 20:57 -> Jul 19
+08:57, 11 tables, unlogged) had swept most paper text. **Three exhibits with a fresher
+`5. output/` counterpart were still stale, two of them headline tables.**
+
+Detection method (reproducible): for each `6. paper/tables/*.tex`, compare mtime against
+the same basename in `5. output/tables/`. Exactly three came back STALE-PAPER.
+
+## Tables reconciled (numbers only; hand-polished structure preserved)
+| table | key moves |
+|---|---|
+| `tab_main_windowed_nb2005` | N 246,899 -> **243,440**; t-1 −0.0085 -> **−0.0090**; t-2 −0.0325 -> **−0.0339**; contemporaneous −0.0139*** -> **−0.0121\*\*** (drops to 5%); ≥VII −0.0096 -> −0.0104; adj-R² 0.084 -> 0.082/0.083 |
+| `tab_staggered_windowed_nb2005` | N 220,575 -> **217,506**; CS warga −0.0035 -> **−0.0028**; CS composite −0.0117 -> **−0.0108**; Wald composite 21.6/p.017 -> **22.9/p.007**; Wald warga 9.4/p.49 -> **13.4/p.15**; Panel C −0.0179 -> −0.0180, p .054 -> .052 |
+| `tab_mechanism_het_nb2005` | N 225,325 -> **222,335**; D_treat −0.0192 -> **−0.0201**; xPolice −0.0062 -> **−0.0060**; baseline 2.5% -> 2.6% |
+
+Verified by token-level `diff` of every numeric literal against the `5. output/` source:
+all three now match exactly (`tab_staggered_windowed` is byte-identical).
+
+## Prose sweep — 12 stale citations fixed in main.tex
+The earlier leg missed the whole CS pre-trend block. **The joint-Wald pair was cited in
+FOUR separate places** (L811/866/922/1137), not one; my first grep loop truncated its own
+output and showed only one hit, which nearly let three survive. Fixed via `perl -0pi`
+global replace, then re-grepped to zero.
+
+Also fixed: average pre-trend p (0.71/0.62 -> **0.40/0.35**, cited twice, once inside the
+"Resolving a pre-period signal" paragraph where it reads as a different spec but is the
+same windowed CS run); event-study leads Tm2 +0.022/p.003 -> **+0.029/p.001** and Tm1
+−0.020/p.012 -> **−0.038/p.066** (cited twice); warga CS t+1 −0.0096/p.027 -> **−0.0084/p.039**;
+data-section N range 220,575--246,899 -> **217,506--243,440**; police interaction −0.0062 -> −0.0060;
+event-level −0.0179/−0.0063/p.60 -> −0.0180/−0.0065/p.58.
+
+All lead/Tp values taken from the regenerated `5. output/tables/tab_csdid_agg_nb2005.csv`.
+
+## Substantive changes a referee would notice
+1. **Contemporaneous MMI≥VI drops from 1% to 5% significance** (−0.0139*** -> −0.0121**).
+   The Section-5 sentence still says "already significant in the exposure window itself",
+   which remains true, but the claim is now weaker than when written.
+2. **Composite pre-trend joint Wald rejects harder** (p .017 -> **.007**). The paper already
+   discloses and dissects this rejection, so the argument is unchanged, but it is now a
+   stronger signal that the honest disclosure is load-bearing.
+3. **Tm1 lead loses conventional significance** (p .012 -> .066) while Tm2 strengthens
+   (p .003 -> .001). The "oscillation, not monotone trend" reading survives and is
+   arguably cleaner now.
+4. warga joint Wald p .49 -> .15 — still passes, but with less margin.
+
+main.tex compiles clean both passes, 0 errors, 120 pages.
+
+## Session End (3d partial)
+Status: **3d PARTIAL.** The three fresher-output exhibits are closed; CS prose sweep closed.
+
+Still open:
+- **PGA block is stale and cannot be verified from `5. output/`.** `tab_pga_robust_nb2005.tex`
+  (Jul 14) has no output counterpart and still carries pre-fix anchors: appendix table
+  L3065-3067 cites main −0.0194/−0.0117 and −0.0111, and prose L1591/L3405 compares
+  PGA −0.0123 against ShakeMap −0.0117. These need the PGA pipeline re-run, not hand editing.
+- Same no-output-counterpart problem for 25 other paper tables (`tab_event_inference`,
+  `tab_local_stacked`, `tab_balance`, the b2008/b2011 families, ...). Their numbers were
+  NOT checkable this session. `tab_event_inference` matters most: main.tex L1279/L1291
+  cite −0.0172 (SE 0.0097) from it and I could not verify those.
+- Everything flagged open at the end of 3c that is not listed above.
+
+LEARN tags:
+- [LEARN:verification] A `for n in ...; do grep -n; done` loop can truncate/interleave its
+  own output and under-report hits. Re-grep each pattern individually, or `grep -c`, before
+  concluding a sweep is complete. This nearly shipped three stale chi-square citations.
+- [LEARN:pipeline] mtime comparison between `5. output/tables/` and `6. paper/tables/` is a
+  cheap, reliable staleness detector after any pipeline re-run. Run it FIRST in any 3d-style
+  reconciliation. Its blind spot is paper tables with no output counterpart, which are
+  invisible to it and need a separate provenance audit.

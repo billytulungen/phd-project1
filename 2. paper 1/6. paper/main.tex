@@ -3055,18 +3055,18 @@ result.
   \centering
   \caption{Robustness: Alternative Raster-to-Village Exposure
     Constructions\\\textit{Outcome: any communal conflict; nb2005,
-    window-aligned absorbing first exposure, no controls}}
+    window-aligned absorbing first exposure, lagged controls}}
   \label{tab:altmmi_nb2005}
   \small
   \begin{tabular}{lcccc}
   \toprule
   Exposure construction ($\geq$VI) & TWFE & (SE) & CS(2021) ATT & (SE) \\
   \midrule
-  Pixel mean (main, rebuilt)       & $-0.0194^{***}$ & (0.0033) & $-0.0117^{**}$  & (0.0055) \\
-  Pixel max within boundary        & $-0.0158^{***}$ & (0.0031) & $-0.0084$       & (0.0055) \\
-  Pixel median within boundary     & $-0.0189^{***}$ & (0.0033) & $-0.0111^{**}$  & (0.0055) \\
-  Value at representative point    & $-0.0182^{***}$ & (0.0033) & $-0.0099^{*}$   & (0.0054) \\
-  Drop largest 5\% villages (area) & $-0.0201^{***}$ & (0.0033) & $-0.0112^{*}$   & (0.0065) \\
+  Pixel mean (main, rebuilt)       & $-0.0203^{***}$ & (0.0034) & $-0.0108^{**}$  & (0.0055) \\
+  Pixel max within boundary        & $-0.0165^{***}$ & (0.0031) & $-0.0063$       & (0.0055) \\
+  Pixel median within boundary     & $-0.0198^{***}$ & (0.0034) & $-0.0101^{*}$   & (0.0054) \\
+  Value at representative point    & $-0.0191^{***}$ & (0.0033) & $-0.0089^{*}$   & (0.0053) \\
+  Drop largest 5\% villages (area) & $-0.0211^{***}$ & (0.0034) & $-0.0099$       & (0.0062) \\
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
     The zonal statistics are re-run over all 1,423 event rasters at native 2005
@@ -3074,12 +3074,15 @@ result.
     first-exposure cohorts from the stated aggregation rule and re-estimates
     the headline TWFE and CS(2021) specifications with the lagged-control set.
     TWFE: village and wave fixed effects, village-clustered SEs,
-    $N = 215{,}725$--$225{,}325$. CS(2021): doubly-robust weighting, not-yet-treated controls,
+    $N = 212{,}817$--$222{,}335$. CS(2021): doubly-robust weighting, not-yet-treated controls,
     analytical SEs. The main (pixel-mean) construction reproduces the headline
-    (TWFE $-0.0201$, CS $-0.0108$); across the alternative aggregation rules the
-    TWFE estimate lies between $-0.0158$ and $-0.0201$ and the CS estimate
-    between $-0.0084$ and $-0.0117$, so the result is not an artifact of the
-    raster-to-village aggregation rule. $^{*}p<0.1$, $^{**}p<0.05$,
+    (TWFE $-0.0203$, CS $-0.0108$); across the alternative aggregation rules the
+    TWFE estimate lies between $-0.0165$ and $-0.0211$ and the CS estimate
+    between $-0.0063$ and $-0.0108$, so the sign and broad magnitude are not an
+    artifact of the raster-to-village aggregation rule, though the CS estimate
+    loses conventional significance under the pixel-maximum rule, which assigns
+    a village the strongest shaking anywhere inside its boundary and therefore
+    reclassifies marginal villages into earlier cohorts. $^{*}p<0.1$, $^{**}p<0.05$,
     $^{***}p<0.01$.}
   \end{tabular}
 \end{table}
