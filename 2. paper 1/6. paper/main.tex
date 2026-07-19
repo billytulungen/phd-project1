@@ -1411,12 +1411,14 @@ finding is not an artifact of outcomes measured across, rather than after, the s
 Our identifying assumption is \emph{conditional}, not unconditional, parallel
 trends. Treated villages select into high-hazard zones and differ on pre-shock
 characteristics that predict conflict, so the unconditional pre-trend is positive
-(CS Pre\_avg $+0.011$, $p = 0.001$ composite; $+0.007$, $p = 0.02$ \emph{warga}).
+(CS Pre\_avg $+0.007$, $p = 0.04$ composite; $+0.006$, $p = 0.03$ \emph{warga}).
 Every covariate is a one-wave-lagged, pre-treatment quantity used as a base-period
 balancing variable \citep{sant_anna_zhao2020}, so conditioning absorbs no outcome
-of the shock: it moves the estimate from $-0.019$ with no covariates to $-0.012$
-with the full set and turns the positive pre-trend insignificant, de-noising a
-selection-driven trend rather than manufacturing the effect, and the estimate stays
+of the shock. What conditioning does is remove the pre-trend, not create the
+effect: the ATT is essentially unchanged, moving from $-0.0096$ with no covariates
+to $-0.0108$ with the full set, while the positive pre-trend turns insignificant
+($+0.007$, $p = 0.04$, to $-0.006$, $p = 0.40$). The covariates therefore de-noise a
+selection-driven trend rather than manufacture the effect, and the estimate stays
 negative and significant ($-0.010$ to $-0.013$) across every control set (Appendix
 Table~\ref{tab:badcontrol}). Conditional on the covariates, the nb2005 baseline
 does not reject differential pre-trends: CS Pre\_avg $-0.006$ ($p = 0.40$
