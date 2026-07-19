@@ -180,3 +180,30 @@ CS -0.0117->-0.0108 N 217,506; SA t0 -0.0174 (unchanged, N 270,228); dCdH absorb
 provwave shrink "21%"->"23%". Estimator range prose (L1076) "-0.011 to -0.019"->"to -0.020".
 The two dCdH estimation-N cells left as-is (did_multiplegt_dyn does not print N adjacent to
 each effect; panel changed by only 2 villages so the shift is <0.02%, immaterial).
+
+## More tables + TWO MATERIAL FINDINGS (2026-07-19)
+Tables reconciled: tab_robust_extra_summary (Panel A/B/D), tab_robust_alt_outcome,
+tab_composition_common (villages 42,299->42,297), and tab_robust_cluster standardized.
+
+### ⚠️ MATERIAL FINDING 1 — forward-lag (anticipation) placebo is now SIGNIFICANT
+The forward-lag placebo lead term moved from t=-1.87 (marginal, disclosed as "not
+significant") to **t=-2.02, p=0.044 (significant at 5%)**. Values: lead -0.0101->-0.0113,
+current -0.0241->-0.0258 (fresh 08_robust_extra_absorbing, with $ctrl_base; the old
+Panel D used a no-controls N=270,242, the fresh uses controls N=222,335). Updated the
+table (Panel D) AND both prose mentions (L1625, L3128) + note. The paper already framed
+this honestly ("cannot rule out a small anticipatory adjustment"); the number is now
+significant, so "marginal/not significant" -> "significant at 5%, flagging some small
+anticipatory adjustment". The paper's fragility audit (warga lead t=-1.2, reverses with
+2021, etc.) still stands. AUTHOR should be aware this identification-adjacent disclosure
+strengthened.
+
+### ⚠️ MATERIAL FINDING 2 — cross-do-file absorbing discrepancy -0.0201 vs -0.0203
+The absorbing headline estimate is -0.0201 in the 12e battery (B0.3, canonical headline
+producer) but **-0.0203 in FIVE other do-files** (08_robust_extra_absorbing/B3.1, Oster,
+SUTVA, balance_boottest) at the identical N=222,335. A 0.0002 last-digit difference, same
+SE (0.0034), immaterial to any conclusion, but real. STANDARDIZED the paper on -0.0201
+(the headline) everywhere, computing t-stats as -0.0201/SE. Worth a one-line reconciliation
+(likely a singleton/collinearity-drop ordering difference between 12e and the others).
+
+Bonus code cleanup: conflict_any/conflict_warga column headers in tab_robust_cluster and
+tab_robust_alt_outcome -> "composite"/"warga". Compiles 120pp.
