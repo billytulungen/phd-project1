@@ -1026,3 +1026,95 @@ LEARN tags:
 - [LEARN:verification] `capture` is only consequential when the wrapped command fails. To prove
   a de-capturing edit inert, show the wrapped commands succeeded, i.e. full coverage of the
   variables they produce. No re-run required.
+
+---
+
+# 3d LEG 9 (2026-07-20) — figure audit + inherited-table audit. Both found real defects.
+
+The user asked whether every number is right. The honest answer was no, and this leg
+attacked the two categories with the weakest coverage: **figures (zero coverage)** and the
+**six tables I had assumed were reconciled on 19 Jul without checking**.
+
+## Figures: 5 defects, all fixed
+Figures resolve through `\graphicspath{{../5. output/figures/}}`, so the paper renders the
+regenerated files directly (good). But:
+
+1. **`fig_eventstudy_dcdh_nb2005.pdf` had NO producer anywhere.** Dated **12 May**, and its
+   only mention in the whole repo was a comment in the DEPRECATED `00_master.do`. It sits in
+   the paper's appendix paired with a CS panel regenerated 20 Jul. Fixed by building it from
+   `e(b)`/`e(V)` inside `08_dcdh_absorbing_nb2005.do`; re-ran, figure now dated 20 Jul 18:48
+   with the verified composite path (Effect_1 −0.0174, Effect_2 −0.0124, Effect_3 −0.0018).
+2. **★ `fig_eventstudy_csdid_nb2005.pdf` had a stale statistic BAKED INTO THE IMAGE.** Its
+   `note()` hardcoded "aggregate pre-trend p = 0.71". The figure was regenerated on 20 Jul,
+   so the current PDF in the paper displayed a pre-fix number that **no sweep of main.tex
+   could ever find**. Fixed to compute the value (`_ev[4,1]`); regenerated, now shows p = 0.40.
+3. **`gis/10_maps_timeline_nb2005.py` was an unregistered orphan** producing three figures in
+   the paper, last run 14 Jul (pre-fix), and its sample-map legend PRINTS the village count.
+   Registered as **B6.3**, re-ran: in_sample now 42,297 (was 42,299), total 72,744.
+4. **Caption arithmetic**: the map caption said "42,297 villages" in-sample (already fixed by
+   someone) but "30,445" outside. 72,744 − 42,299 = 30,445 is the PRE-FIX complement;
+   the correct value is **30,447**. A partial update that fixed one half of a subtraction.
+5. **CS figure caption** carried three stale values: p = 0.71 → **0.40**, p = 0.017 → **0.007**,
+   and $N = 220{,}575$ → **217,506**. This is the FOURTH place that p-value pair appeared.
+
+## Inherited tables: my assumption was wrong
+I had classified six tables as "already reconciled 19 Jul". Their mtimes were 19 Jul but their
+**provenance headers said 5 or 12 Jul** — the 19 Jul touch was prose polish, numbers untouched.
+Same trap as `tab_dcdh`.
+
+- **`tab_mechanism_crime_nb2005` was stale**: CS composite −0.0117, Pre_avg −0.002 (0.71),
+  N 220,575. Its source `12g2_mech_crime_all_p2005.do` was **another unregistered orphan**
+  (log 12 Jul). Registered as **B5.2b**, re-ran clean: theft +0.0704 (0.0111) Pre_avg +0.0024
+  (p .849), robbery +0.0004, assault **−0.0028**, N **188,163**. Column (1) updated to the
+  verified headline: **−0.0108**, Pre_avg **−0.006 (0.40)**, N **217,506**.
+
+## ★★ A systematic error: three different "absorbing TWFE" numbers, mixed up
+Tracing `−0.0201` exposed that the pipeline produces THREE distinct absorbing-with-controls
+estimates depending on cohort construction:
+
+| source | coef | SE | N |
+|---|---|---|---|
+| `12e_battery`, PGA block D | −0.0201 | 0.0034 | **243,440** |
+| `08_robust_extra_absorbing`, `08_altmmi_ctrl` | **−0.0203** | 0.0034 | **222,335** |
+| `08_doseresponse` (MMI≥VI) | −0.0211 | 0.0035 | 223,716 |
+
+Several tables paired **−0.0201 with N = 222,335 — a combination that exists in no log.**
+Project memory records the Phase-3 anchor as **−0.0203 at N=222,335**, the direct successor of
+the pre-fix −0.0194 at N=225,325. So −0.0201 (the 243,440 windowed spec) had been substituted
+for it during the earlier sweep.
+Corrected to −0.0203 in: `tab_estimator_comparison`, `tab_robust_extra_summary` (3 rows),
+`tab_robust_alt_outcome`, `tab_robust_cluster` (plus its t-statistics −5.91/−2.36/−1.68 →
+**−6.03/−2.39/−1.69**), and four prose sites (L1627, L2402, L3104, L3124).
+**Deliberately left at −0.0201**: `tab_pga_robust` (genuinely the 243,440 spec, from my own
+block D run) and `tab_mechanism_het` (main effects estimated WITH interactions).
+
+Also swept out three further "Pre_avg −0.002, p = 0.71" prose sites and the data-section
+sentence citing $N = 225{,}325$ / $220{,}575$ → **222,335 / 217,506**.
+Rest of `tab_robust_extra_summary` re-verified against the log and correct
+(−0.0155/0.0036, −0.0258/0.0043, F1 −0.0113/0.0056, t=−2.02, p=0.044).
+
+main.tex compiles clean, 0 errors, 0 missing files, 121 pages.
+
+## Session End (3d leg 9)
+Status: figures and all six inherited tables now verified. Numeric layer materially stronger
+than at the start of this leg.
+
+Still open (the audit is NOT finished):
+- 57 distinct 3-dp and 57 distinct 2-dp prose values, and 53 p-values, still only screened for
+  "exists in some log", not matched to a specific quantity/spec.
+- Table notes (numbers outside cells) not systematically audited.
+- 14 unused tables (author's call).
+
+LEARN tags:
+- [LEARN:verification] **Numbers can live inside images.** A hardcoded statistic in a Stata
+  `note()` is invisible to every text sweep of the paper and survives figure regeneration.
+  Grep figure-producing code for literal statistics, and prefer computed macros in annotations.
+- [LEARN:verification] **A provenance header outranks an mtime.** Six tables looked reconciled
+  because they were touched on 19 Jul; their headers said 5/12 Jul and their numbers were stale.
+  Read the header, then verify against the log; never infer freshness from a timestamp.
+- [LEARN:econometrics] **Check that a coefficient and its N come from the same regression.**
+  −0.0201 paired with N=222,335 was a chimera. When a pipeline yields several near-identical
+  specifications, the (coef, SE, N) triple is the unit of verification, not the coefficient.
+- [LEARN:verification] Partial updates are a distinct failure mode: the map caption had its
+  in-sample count corrected and its complement left stale. When one number in an arithmetic
+  relation changes, re-derive the others rather than editing in place.
