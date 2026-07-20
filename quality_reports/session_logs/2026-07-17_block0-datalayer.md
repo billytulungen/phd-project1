@@ -1231,3 +1231,59 @@ LEARN tags:
 - [LEARN:verification] **Internal contradictions are free findings.** The bootstrap p-values
   differed between the prose and the paper's own table. Cross-checking a paper against itself
   costs nothing and needs no logs.
+
+---
+
+# 3d LEG 12 (2026-07-20) — CORRECTION to leg 11, and the composition table
+
+## ★★ I was wrong in leg 11: the mechanism F-tests ARE sourced
+Leg 11 reported that $F = 62.1$, $F = 10.7$ and $F = 9.3$ "are unsourced" and needed either a
+producing do-file or removal. **That was my error, not a defect in the paper.** The source is
+`15_common_sample_mechanism_nb2005.log` (regenerated in the 20 Jul run, master step B5.5).
+My search failed because I grepped the log corpus for the literal string "62.1" and took the
+coincidental substring hits in unrelated files as evidence of absence, instead of opening the
+one log whose name matches the claim.
+
+Everything in that passage verifies exactly:
+| claim | log |
+|---|---|
+| theft $+0.0539^{***}$ | 0.0539021 (SE 0.0074778) |
+| communal $-0.0079$ | −0.0078909 (SE 0.0029433) |
+| \emph{warga} precise null $-0.0023$ (SE 0.0024) | −0.0023293 (SE 0.0023591) |
+| gap $+0.062$ | 0.0539 − (−0.0079) = 0.0618 |
+| theft vs communal $F = 62.1$ | F(1, 42296) = **62.11** |
+| theft vs \emph{warga} $F = 53.9$ | **53.96** |
+| theft vs assault $F = 43.8$ | **43.85** |
+| kabupaten-clustered $F = 10.7$ / $9.3$ | F(1, 349) = **10.66** / **9.33** |
+All five baseline means in `tab_composition_common` also match
+(0.0236/0.4112/0.0288/0.0535/0.0156 → 0.024/0.411/0.029/0.053/0.016), as do every coefficient
+and SE in the table. **The composition result, which is the paper's second contribution, is
+fully reproducible.**
+
+## The one real defect here: an N that does not decompose
+`tab_composition_common` stated "N=209,430 (42,297 villages $\times$ 5 waves)" in both its
+header comment and its note. Two problems:
+- the log reports **N = 209,421**, not 209,430;
+- **42,297 × 5 = 211,485**, so the stated decomposition never held. And 209,421 is not
+  divisible by 5, so the common sample is not a complete village-by-wave grid at all.
+Corrected to "209,421 village-waves, namely those in which all five outcomes are non-missing",
+with the arithmetic trap recorded in the header comment for the next reader.
+(The stacked form's 1,047,105 = 209,421 × 5 does check out.)
+
+main.tex compiles clean, 0 errors, 121 pages.
+
+## Session End (3d leg 12)
+Still open: remaining Mechanisms/appendix prose lines; table notes elsewhere.
+
+LEARN tags:
+- [LEARN:verification] **Absence of a grep hit is not absence of a source.** I declared a
+  verified result unsourced because I searched for a formatted string across all logs rather
+  than opening the one log the claim belongs to. Identify the producing step from the claim's
+  content FIRST, then read that log; use corpus-wide grep only to find candidates, never to
+  conclude nothing exists.
+- [LEARN:reporting] A false positive in an audit is not harmless. Reporting a sound result as
+  a defect invites the author to weaken or delete correct work. Verify a suspected defect
+  against its own source before reporting it, at the same standard demanded for a number.
+- [LEARN:verification] **Check that a stated decomposition actually multiplies out.**
+  "N (V villages × W waves)" is two claims and an arithmetic identity; here all three were
+  wrong at once and none of the individual numbers looked odd in isolation.
