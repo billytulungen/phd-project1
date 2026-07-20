@@ -1583,15 +1583,28 @@ a capacity channel.
 
 HonestDiD sensitivity analysis \citep{rambachan_roth2023} asks how large a
 violation of parallel trends the result can absorb before its sign is no
-longer identified. Applied to the Sun--Abraham event study, which has the
-cleanest lead structure of our estimators, the identified set for the composite
-immediate effect stays negative and excludes zero up to a relative-magnitudes
-violation of $\bar{M} \approx 0.5$: the sign survives post-treatment violations
-as large as half the largest observed pre-treatment deviation. The
-definition-consistent \emph{warga} target is more fragile, its identified set
-already including zero once the allowed violation reaches $\bar{M} = 0.5$. These
-are honest, moderate bounds, and we present them alongside the
-not-yet-treated-only estimate rather than as a stand-alone guarantee. The
+longer identified. We apply it first to the primary estimator, targeting the
+aggregated ATT that the paper reports rather than the first post-treatment
+period. Under exact parallel trends the identified set for the composite
+outcome is $[-0.020,\ +0.001]$, which is simply the confidence interval of the
+headline estimate and reflects its marginal significance. Once a
+relative-magnitudes violation of $\bar{M} = 0.5$ is allowed the set widens to
+$[-0.142,\ +0.130]$, and the \emph{warga} set behaves similarly. On the primary
+estimator, then, the sign is not robust to moderate relative-magnitudes
+violations, and we say so rather than reporting only the more favourable
+version.
+
+Applied instead to the Sun--Abraham event study, the identified set for the
+immediate composite effect stays negative and excludes zero up to
+$\bar{M} \approx 0.5$, while the \emph{warga} target already admits zero at that
+point. The gap between the two estimators is mechanical rather than evidential,
+and it matters for how $\bar{M}$ should be read. The relative-magnitudes
+restriction is scaled by the largest pre-treatment deviation actually observed,
+so a given $\bar{M}$ permits a much larger absolute violation for CS(2021),
+whose leads oscillate at $+0.029$ and $-0.038$, than for Sun--Abraham, whose
+leads are small. $\bar{M}$ is therefore not a common yardstick across
+estimators, and the Sun--Abraham bounds should be read as a cross-check on an
+estimator with tighter leads, not as a bound on the headline estimate. The
 doubly-robust property of the estimator is a distinct safeguard: it protects
 against misspecification of the propensity-score or outcome model, not against
 failure of the conditional parallel-trends assumption on which identification

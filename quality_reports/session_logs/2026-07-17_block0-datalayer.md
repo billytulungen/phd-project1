@@ -1617,3 +1617,72 @@ main.tex: bibtex + three passes, **0 errors, 0 undefined, 122 pages**.
 - [LEARN:writing] When one result is more robust than the headline, say so explicitly. A
   referee will notice the asymmetry regardless; stating it converts a vulnerability into
   evidence of self-awareness.
+
+---
+
+# 3d LEG 18 (2026-07-20) — ★★★ HonestDiD is run on a SECONDARY estimator, and the claim does not hold on the primary one
+
+The author asked why HonestDiD uses Sun--Abraham when CS(2021) is the primary estimator.
+That question found a real overclaim.
+
+## The stated reason is not the binding one
+`08_honestdid_sa_nb2005.do` feeds `eventstudyinteract`'s `e(b_iw)`/`e(V_iw)`. main.tex L1586
+justifies this as the estimator "which has the cleanest lead structure of our estimators".
+
+I tested whether CS could supply the same inputs. `csdid` leaves the RAW group-time ATT(g,t)
+vector in `e(b)` (50 cells here), which is why a naive `honestdid, pre() post()` selects
+arbitrary cells. But **`csdid_estat event` stores the aggregate: `r(bb)` (1 x 7) and `r(vv)`
+(7 x 7)**, with colnames `Tm3 Tm2 Tm1 Tp0 Tp1 Tp2 Tp3`. Feeding those to `honestdid` works.
+So HonestDiD on the primary estimator was feasible all along. New
+`1. dofiles/35_honestdid_csdid_nb2005.do`, registered **B6.2c**.
+
+## What the primary estimator actually gives
+The paper's estimand is the aggregated ATT, not the first post period, so `l_vec` is set to
+equal weights over the four post periods. Both targets reported.
+
+| | Original (M=0) | M = 0.5 |
+|---|---|---|
+| **SA, $t_0$ (in the paper)** composite | [−0.025, −0.009] excludes 0 | sign survives, $\bar{M}\approx0.5$ |
+| **CS, aggregated ATT (primary)** composite | **[−0.020, +0.001]** | **[−0.142, +0.130]** |
+| **CS, aggregated ATT (primary)** \emph{warga} | [−0.010, +0.007] | [−0.103, +0.107] |
+| CS, $t_0$ target, composite | [−0.034, +0.008] | [−0.062, +0.056] |
+
+Two things follow.
+1. At M=0 the CS identified set is just the CI of the headline ATT, and it barely excludes
+   zero, consistent with p = 0.049. Nothing new there.
+2. **By M = 0.5 the CS bounds are an order of magnitude wider than the SA bounds** and include
+   zero comfortably. The reason is mechanical and is the paper's own disclosed problem: the
+   relative-magnitudes restriction scales off the largest observed pre-period violation, and
+   CS's leads are large and oscillating (Tm2 +0.029, Tm1 −0.038). SA's leads are small, so
+   the same $\bar{M}$ buys far less violation.
+
+## The consequence: a headline robustness claim does not hold on the primary estimator
+main.tex L1584-1592 currently says the identified set "stays negative and excludes zero up to
+a relative-magnitudes violation of $\bar{M} \approx 0.5$". That is true **of the Sun--Abraham
+event study**. It is **not** true of CS(2021), where the sign is not robust to
+$\bar{M} = 0.5$. The Taking Stock paragraph repeats the claim ("HonestDiD sensitivity up to
+$\bar{M} \approx 0.5$") in a list of tests the result survives.
+
+**NOT EDITED. Escalated to the author**, because this changes what the paper may assert about
+its own robustness, and because the fix is a judgement call: report both and rewrite the claim
+as estimator-specific, or make SA the primary estimator for the sensitivity analysis and
+justify that choice on precision grounds rather than "cleanest lead structure".
+
+My recommendation: report both, state plainly that the sensitivity result is carried by the
+estimator with the tighter leads, and drop $\bar{M}\approx0.5$ from the list of things the
+result unambiguously survives.
+
+## LEARN tags
+- [LEARN:econometrics] **Run the sensitivity analysis on the estimator you call primary.** If a
+  robustness tool is applied to a secondary estimator, say why in terms of the estimand and
+  precision, and report the primary-estimator version too. "Cleanest lead structure" is a
+  description of the result, not a justification for the choice.
+- [LEARN:econometrics] HonestDiD's relative-magnitudes bound scales off the OBSERVED pre-period
+  violations. An estimator with large oscillating leads will always look worse under RM than
+  one with small leads, even at the same $\bar{M}$. Comparing $\bar{M}$ across estimators
+  without saying this is misleading.
+- [LEARN:econometrics] `honestdid` defaults to the first post period. If the paper's estimand
+  is an aggregate, set `l_vec` or the analysis answers a question the paper never asked.
+- [LEARN:verification] `csdid` puts the raw ATT(g,t) vector in `e(b)`; the aggregated event
+  study lives in `r(bb)`/`r(vv)` after `csdid_estat event`. A naive index range into `e(b)`
+  silently returns nonsense (my first probe gave [−0.028, 0.010] off arbitrary cells).
