@@ -1730,3 +1730,54 @@ main.tex: bibtex + three passes, **0 errors, 0 undefined, 123 pages**.
 - [LEARN:writing] Moving a result from the "survives" list to the "sensitive" list is a
   one-line edit with a large credibility payoff. The Taking Stock paragraph is where a referee
   checks whether the author knows which results are weak.
+
+---
+
+# 3d LEG 20 (2026-07-20) — pretrends moved onto the primary estimator too
+
+Same alignment problem as HonestDiD, same fix. Extended
+`34_pretrends_power_nb2005.do` to run Roth (2022) on CS(2021) via `r(bb)`/`r(vv)`.
+
+**The CS version is technically better than the SA one**: `csdid_estat event, window(-3 3)`
+gives THREE evenly spaced pre-periods (Tm3, Tm2, Tm1), against the two the published
+Sun--Abraham spec allows once its leads are binned at $\leq -3$. `pretrends` models a linear
+trend across evenly spaced pre-periods, so more unbinned leads is a better-supported input.
+
+| | CS(2021) primary | Sun--Abraham |
+|---|---|---|
+| composite: 50%-power slope | **0.00544** | 0.00481 |
+| composite: conditional displacement | **+0.00447** | +0.00568 |
+| composite: benchmark | ATT **−0.0108** | $t_0$ −0.0148 |
+| ratio | **41%** | 38% |
+| \emph{warga}: 50%-power slope | **0.00433** | 0.00378 |
+| \emph{warga}: conditional displacement | **+0.00359** | +0.00439 |
+| \emph{warga}: benchmark | ATT **−0.0028** | $t_0$ −0.0053 |
+| ratio | **128%** | 82% |
+
+The composite conclusion is unchanged and now rests on the primary estimator: displacement is
+positive (so the effect is understated) and is about 40 percent of the ATT.
+
+**The \emph{warga} conclusion is sharper and worse.** On the primary estimator the conditional
+displacement (+0.0036) **exceeds** the warga ATT (−0.0028) outright. The paragraph now says
+the exercise "offers no reassurance at all" rather than the softer "far less reassuring", and
+the definition-stability argument rests entirely on the composition contrast.
+
+Paragraph rewritten to lead with CS and report SA as the cross-check, matching the structure
+adopted for HonestDiD in leg 19. All six numbers verified against
+`tab_pretrends_power_nb2005.csv` and `tab_csdid_agg_nb2005.csv`.
+
+Also fixed: the postfile used `str16` for the outcome label, which silently truncated
+`cs_conflict_warga` to `cs_conflict_warg` in the exported CSV. Widened to `str24`.
+
+main.tex: **0 errors, 0 undefined, 123 pages**.
+
+## LEARN tags
+- [LEARN:econometrics] The estimator-alignment problem is not specific to HonestDiD. Any
+  event-study-based diagnostic (HonestDiD, pretrends, and anything else taking $\hat\beta$ and
+  $\hat V$) inherits whichever estimator you feed it. Check every such tool against the
+  estimator the paper calls primary.
+- [LEARN:econometrics] Binning the endpoint leads costs pre-periods. The published SA spec bins
+  at $\leq -3$ and yields numpre = 2; CS via `csdid_estat event` yields numpre = 3 unbinned,
+  which better supports a linear-trend power model.
+- [LEARN:verification] `postfile` string widths truncate silently. `str16` cut a 17-character
+  label in the exported table with no warning.
