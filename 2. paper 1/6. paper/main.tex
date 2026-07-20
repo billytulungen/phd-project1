@@ -454,8 +454,8 @@ Appendix~\ref{app:boundary} documents the procedure, match rates by wave, and
 two crosswalk-robustness re-estimations. Because each control enters lagged by one
 wave (for example, lagged village population), the controls are unavailable for the
 first analysis wave; after dropping observations with missing controls or
-outcomes, the analysis sample is $N = 225{,}325$ village-waves for the absorbing
-two-way fixed-effects specification and $N = 220{,}575$ for our primary
+outcomes, the analysis sample is $N = 222{,}335$ village-waves for the absorbing
+two-way fixed-effects specification and $N = 217{,}506$ for our primary
 Callaway--Sant'Anna estimator, which identifies villages first shaken in waves
 3--8 (2008--2024). This effective restriction to
 2008--2024 is a by-design feature of the nb2005 baseline, not a data error.
@@ -1131,7 +1131,7 @@ Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
 the nb2005 primary baseline, with the pre-treatment periods shown
 explicitly. The pre-period dynamic ATTs show no monotonic trend toward the
 post-treatment decline. The aggregate average does not reject
-($\text{Pre\_avg} = -0.002$, $p = 0.71$), but this is not a clean pass, and we
+($\text{Pre\_avg} = -0.006$, $p = 0.40$), but this is not a clean pass, and we
 report the sharper test rather than summarize it away: a joint Wald test of all ten
 pre-treatment group-time ATT($g,t$) coefficients rejects for the composite outcome
 ($\chi^2(10) = 22.9$, $p = 0.007$). The aggregated event-study leads Tm2 ($+0.029$,
@@ -1654,8 +1654,8 @@ so we run the CS event-study with each covariate as the outcome
 positive pre-trends (Pre\_avg $\approx +5$ percent, $p < 0.001$), consistent with
 earthquakes striking growing areas, while police and schools show none and internet
 a small negative one ($p = 0.03$). This has an outcome-side counterpart we disclose:
-the unconditional outcome pre-trend is positive ($+0.011$, $p \approx 0.001$) but
-doubly-robust conditioning removes it (Pre\_avg $-0.002$, $p = 0.71$), so the
+the unconditional outcome pre-trend is positive ($+0.007$, $p = 0.04$) but
+doubly-robust conditioning removes it (Pre\_avg $-0.006$, $p = 0.40$), so the
 assumption we rely on is \emph{conditional} parallel trends
 \citep{sant_anna_zhao2020}; the imbalance biases against our negative effect, and
 conditioning on pre-treatment growth slopes directly leaves the estimate unchanged
@@ -1679,7 +1679,7 @@ strictly pre-treatment 2005 level and letting each trace a wave-specific path st
 recovers a negative significant composite ($-0.0114^{***}$, $t = -4.3$; \emph{warga}
 a smaller insignificant $-0.0033$), but its joint pre-trend test marginally rejects
 for the composite ($p = 0.04$; \emph{warga} does not, $p = 0.22$), unlike the
-aggregate CS diagnostic ($p = 0.71$). We disclose this rather than resolve it by
+aggregate CS diagnostic ($p = 0.40$). We disclose this rather than resolve it by
 choice of test: the imbalance is a growth \emph{slope}, so more flexible pre-trend
 specifications detect more residual slope. Our response is the combination of the
 doubly-robust estimator and the HonestDiD analysis \citep{rambachan_roth2023}, under
