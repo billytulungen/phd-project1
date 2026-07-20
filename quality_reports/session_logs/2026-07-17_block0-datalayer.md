@@ -1118,3 +1118,62 @@ LEARN tags:
 - [LEARN:verification] Partial updates are a distinct failure mode: the map caption had its
   in-sample count corrected and its complement left stale. When one number in an arithmetic
   relation changes, re-derive the others rather than editing in place.
+
+---
+
+# 3d LEG 10 (2026-07-20) — Results-section claim audit; the appendix cohort table was largely stale
+
+Continued the claim-by-claim audit into the Results section (271 prose lines carry a numeric
+claim; this leg worked the Results block and everything it references).
+
+## Event-study dynamics were stale in prose
+Against the regenerated `tab_csdid_agg_nb2005.csv`:
+- composite $t_{+1}$: **−0.0184 (p 0.001) → −0.0167 (p 0.002)**; and the quoted path endpoints
+  "−1.8 points ... +0.1 points at $t_{+2}$" → **−1.7 ... +0.2** (Tp2 = +0.0022).
+  The surrounding claims survive: negative at 4 of 5 horizons, significant only at $t_{+1}$.
+- \emph{warga} Tm2 lead: **+0.012 (p 0.05) → +0.018 (p 0.011)**.
+
+## ★★ Appendix Table `tab:group_att` was stale in ~two thirds of its cells
+Verified all three panels against `csdid_estat group` in the regenerated
+`08_analysis_csdid_nb2005.log` and `diag_g6_nocontrols_nb2005.log`.
+- **Panel A (composite, controls)**: G4 −0.015→**−0.014** (z −1.82→**−1.65**, p .069→**.099**);
+  G5 SE .016→**.017**, z −1.38→**−1.28**, p .168→**.202**; G6 z +3.41→**+3.31**;
+  G7 −0.034→**−0.033**, SE .020→**.019**; G8 p .765→**.768**; and the Simple ATT row
+  **−0.012/0.006/−2.12/0.034 → −0.011/0.005/−1.97/0.049**.
+- **Panel B (warga)**: five of six rows moved, e.g. G4 −0.005/−0.91/.364 →
+  **−0.004/−0.72/.471**; Simple ATT −0.004/−0.75/.453 → **−0.003/−0.62/.537**.
+- **Panel C (no controls)**: mostly correct; G3 z −0.34→**−0.41**, p .734→**.679**, and the
+  group average z −3.26→**−3.29**.
+Prose citing this table corrected too: G7 **−3.4→−3.3 points**, G4 **−1.5→−1.4 points** with
+**p 0.07→0.10**.
+
+**What survived, and matters:** the paper's substantive claims about this table are all
+confirmed on fresh output. Five of six no-controls cohorts are negative; the cohort-share
+group average is **−0.0123, p = 0.001**, i.e. the "−1.2 percentage points, significant at 1
+percent" claim is exactly right; G6 is the sole positive cohort; and the 591-village
+Pidie Jaya modal count is confirmed by the regenerated maps run. The heterogeneity argument
+is intact; its supporting table simply had not been refreshed.
+
+## ★ Figure filename collision (latent, not yet harmful)
+`08_analysis_csdid_nb2005.do` exported the **warga** event study to
+`fig_eventstudy_csdid_nb2005.pdf`, the same path `10_eventstudy_estcomp_figs_nb2005.do` uses
+for the **composite**. Whichever step ran last silently won. B6.1 does run after B2, and the
+caption says composite, so the rendered figure was correct by ordering alone. Renamed the
+warga export to `fig_eventstudy_csdid_warga_nb2005.pdf`.
+
+main.tex compiles clean, 0 errors, 121 pages.
+
+## Session End (3d leg 10)
+Still open: Robustness/Mechanisms/Appendix prose claims not yet worked line by line; table
+notes not yet audited; 14 unused tables (author's call).
+
+LEARN tags:
+- [LEARN:verification] **z-statistics and p-values go stale independently of coefficients.**
+  Several cells here had a coefficient that rounded to the same 3 dp while z and p had moved
+  materially (G4: p .069 → .099 crosses the 10 percent line). Verify the whole row, not the
+  point estimate.
+- [LEARN:verification] Two do-files writing the same `graph export` path is a silent
+  last-writer-wins race. Grep the pipeline for duplicate output filenames.
+- [LEARN:reporting] Distinguish "the table is stale" from "the claim is wrong". Here two thirds
+  of the cells moved while every substantive claim the paper draws from them held. Report both
+  facts; only the first needs fixing, but only the second determines whether the paper changes.
