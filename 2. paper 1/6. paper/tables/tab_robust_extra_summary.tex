@@ -1,7 +1,9 @@
-% Rewritten 2026-07-05 from verified 08_robust_extra_absorbing_nb2005.log:
-% absorbing D_treat (windowed first exposure), same design as the headline
-% estimate (-0.0266***, N=228,750). Replaces a stale single-lag-spec table
-% that also had internally inconsistent significance stars.
+% Re-verified 2026-07-20 against 08_robust_extra_absorbing_nb2005.log (regenerated
+% in the 20 Jul master run): absorbing D_treat (windowed first exposure), the same
+% design as the headline estimate, -0.0203*** (SE 0.0034) at N=222,335.
+% The prior header cited "-0.0266***, N=228,750", a pre-data-layer-fix vintage, and
+% the baseline rows carried -0.0201, which is the N=243,440 windowed spec and does
+% not belong with an N of 222,335. Every row below now matches the log.
 \begin{sidewaystable}[p]
 \centering
 \caption{Additional Robustness Checks: nb2005 Baseline (Primary)}
@@ -12,12 +14,12 @@
 Specification & $\hat{\beta}$ & SE & $N$ & Note \\
 \midrule
 \multicolumn{5}{l}{\textit{Panel A: Province $\times$ Wave Fixed Effects}} \\
-Village + wave FE (baseline) & $-0.0201^{***}$ & $(0.0034)$ & 222,335 & Headline specification \\
+Village + wave FE (baseline) & $-0.0203^{***}$ & $(0.0034)$ & 222,335 & Headline specification \\
 Village + province$\times$wave FE & $-0.0155^{***}$ & $(0.0036)$ & 222,335 & Absorbs province-level shocks \\
 \addlinespace
 \multicolumn{5}{l}{\textit{Panel B: Balanced Panel}} \\
-Unbalanced (baseline) & $-0.0201^{***}$ & $(0.0034)$ & 222,335 & All villages \\
-Balanced (7 waves) & $-0.0201^{***}$ & $(0.0034)$ & 222,335 & Identical; sample already balanced (0 obs dropped) \\
+Unbalanced (baseline) & $-0.0203^{***}$ & $(0.0034)$ & 222,335 & All villages \\
+Balanced (7 waves) & $-0.0203^{***}$ & $(0.0034)$ & 222,335 & Identical; sample already balanced (0 obs dropped) \\
 \addlinespace
 \multicolumn{5}{l}{\textit{Panel C: Always-Treated Villages}} \\
 \multicolumn{5}{p{0.95\linewidth}}{\footnotesize Under the absorbing windowed-first-exposure design, villages already exposed at the survey baseline ($g\_wave = 2$, i.e., first exposure at or before the 2005 wave) are excluded from $g$ by construction, so there is no separate always-treated group left to drop as an ablation; this concern is structural to the design rather than a further robustness check.} \\
