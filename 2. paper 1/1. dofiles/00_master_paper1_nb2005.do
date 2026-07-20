@@ -272,6 +272,11 @@ if `run_mech' {
     // before the data-layer fix, so the table still carried CS -0.0117 / Pre_avg
     // -0.002 (0.71) / N 220,575. Uses no controls, so no ctrl_base porting needed.
     _step "B5.2b" "1. dofiles/12_reanchor2005/12g2_mech_crime_all_p2005.do"  // -> tab_mechanism_crime (all crime outcomes, one spec)
+    // Registered 2026-07-20: unregistered orphan (log 12 Jul, pre-fix) that
+    // decomposes conflict_any into its warga / desa / suku subtypes. Its results
+    // are not currently in the paper but answer a natural referee question about
+    // which kind of communal conflict drives the composite decline.
+    _step "B5.2c" "1. dofiles/08_composite_decomp_nb2005.do"                 // subtype decomposition of conflict_any
     _step "B5.3" "1. dofiles/11_export_mechanism_windowed_nb2005.do"         // -> tab_mechanism_crime
     _step "B5.4" "1. dofiles/09_mechanism_het_nb2005.do"                     // -> tab_mechanism_het
     _step "B5.5" "1. dofiles/15_common_sample_mechanism_nb2005.do"           // -> tab_composition_common
