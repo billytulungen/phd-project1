@@ -1144,10 +1144,28 @@ individually cleaner (only a marginal Tm2, $p = 0.08$). The definition-consisten
 and passes the joint test cleanly ($\chi^2(10) = 13.4$, $p = 0.15$), one reason we
 treat it as a co-primary outcome; and the HonestDiD
 bounds in Section~\ref{subsec:honestdid} quantify how much residual pre-trend
-violation the result can absorb. Post-treatment ATTs are negative at four of
-the five horizons: Tp0 $-0.013$ ($p = 0.23$), Tp1 $-0.018^{***}$
-($p = 0.001$), Tp2 a near-zero $+0.001$, Tp3 $-0.010$, and Tp4 $-0.016$
-($p = 0.10$). The effect is individually significant only at $t_{+1}$; the
+violation the result can absorb.
+
+We also ask the prior question, which passing a pre-trend test does not settle:
+whether the test had the power to detect a violation in the first place
+\citep{roth2022}. Against a linear pre-trend, our pre-test has 50 percent power at
+a slope of $0.0048$ per wave for the composite outcome and $0.0038$ for
+\emph{warga}. Conditional on such a trend being present and the test nonetheless
+passing, the expected coefficient at $t_0$ is displaced by $+0.0057$ (composite)
+and $+0.0044$ (\emph{warga}). Two things follow, and we report both. The
+displacement is \emph{positive}, so an undetected pre-trend of this size pushes the
+estimate toward zero rather than manufacturing a negative one: against an observed
+$t_0$ of $-0.0148$ the composite effect would if anything be understated, which is
+the same direction as the growth imbalance documented in
+Appendix~\ref{app:covtrends}. But the \emph{warga} estimate is small enough that
+the same exercise is far less reassuring: a displacement of $+0.0044$ is most of
+its observed $-0.0053$. We therefore do not read ``\emph{warga} passes its
+pre-trend test'' as strong evidence on its own, and we rest the
+definition-stability argument on the cross-outcome composition contrast of
+Section~\ref{subsec:composition}, which does not depend on a pre-test. Post-treatment ATTs are negative at four of
+the five horizons: Tp0 $-0.013$ ($p = 0.24$), Tp1 $-0.017^{***}$
+($p = 0.002$), Tp2 a near-zero $+0.002$, Tp3 $-0.009$, and Tp4 $-0.015$
+($p = 0.13$). The effect is individually significant only at $t_{+1}$; the
 longer-run horizons are imprecise and do not establish persistence, though they
 show no sign of reversal, the direct empirical check on the absorbing-treatment
 assumption discussed in
