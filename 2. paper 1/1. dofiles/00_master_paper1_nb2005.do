@@ -289,6 +289,10 @@ if `run_mech' {
 if `run_fig' {
     _step "B6.1" "1. dofiles/10_eventstudy_estcomp_figs_nb2005.do"           // event study + estimator comparison figs
     _step "B6.2" "1. dofiles/08_honestdid_sa_nb2005.do"                      // HonestDiD (Sun-Abraham; the version in the paper)
+    // Added 2026-07-20: Roth (2022) pre-test power. HonestDiD asks how large a
+    // violation the sign survives; this asks whether the pre-test could have
+    // detected one, and what conditioning on passing does to the estimate.
+    _step "B6.2b" "1. dofiles/34_pretrends_power_nb2005.do"                   // -> tab_pretrends_power
     // Registered 2026-07-20: unregistered orphan producing THREE figures that are in
     // the paper (fig_map_sample, fig_map_treated, fig_timeline_cohorts). It reads
     // podes_mmi_native_b2005.dta, so its 14-Jul outputs predate the data-layer fix,
