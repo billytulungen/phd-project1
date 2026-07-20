@@ -1482,3 +1482,70 @@ LEARN tags:
 - [LEARN:verification] Do not assume the first log match is the referenced estimate. The SNPK
   "8.2 percentage points" is the CS ATT (−0.0824), not the TWFE (−0.0765) sitting nearer the
   top of the same log. I nearly filed a correct number as an error for the second time.
+
+---
+
+# 3d LEG 16 (2026-07-20) — Roth (2022) pre-test power added to the paper
+
+## The gap
+`pretrends` (Roth 2022, *Pretest with Caution*) was **installed but never called**. The only
+"pretrends" strings in the repo were the filename of a do-file about COVARIATE pre-trends.
+What the paper had was HonestDiD (Rambachan--Roth 2023), which answers a different question:
+how large a violation the sign survives, not whether the test could have detected one.
+
+This mattered more after the audit than before it. The corrections moved the composite joint
+Wald pre-trend from p .017 to **p .007**, so the paper's defence now leans harder on
+"\emph{warga} passes its pre-trend test cleanly" (p .15). Roth's argument attacks exactly that
+move: passing is weak evidence when power is low, and conditioning on passing induces bias.
+
+## Implementation
+New `1. dofiles/34_pretrends_power_nb2005.do`, registered as **B6.2b**. Sun--Abraham
+interaction-weighted event study (same estimator as the paper's heterogeneity-robust
+cross-check) but with the leads **unbinned**, because `pretrends` models a linear trend across
+evenly spaced pre-periods and a binned "$\leq -3$" endpoint would misstate the spacing.
+numpre = 2 (Tm3, Tm2; reference $-1$). Ran clean, r(NNN)=0, both outcomes.
+
+## Results
+| | composite | \emph{warga} |
+|---|---|---|
+| slope with 50% power | **0.00481** | **0.00378** |
+| conditional displacement at $t_0$ | **+0.00568** | **+0.00439** |
+| conditional displacement at $t_1$ | +0.01054 | +0.00823 |
+| observed $t_0$ | −0.01478 | −0.00533 |
+| realised power (check) | 0.5000 | 0.5014 |
+
+**It cuts both ways, and the paper now says so.**
+- The displacement is **positive**, so an undetected pre-trend of the size the test half-misses
+  pushes the estimate toward zero rather than manufacturing a negative one. Against the
+  composite $t_0 = -0.0148$ the effect would if anything be understated. This independently
+  confirms, and for the first time quantifies, the direction the paper already argued from the
+  growth imbalance.
+- But for \emph{warga} the displacement (+0.0044) is **most of the observed −0.0053**. So
+  "\emph{warga} passes its pre-trend test" is NOT strong evidence on its own. The paper now
+  says this plainly and rests the definition-stability argument on the cross-outcome
+  composition contrast instead, which involves no pre-test.
+
+Added `roth2022` to references.bib (AER: Insights 4(3), 305--322) and corrected a dangling
+`\ref{subsec:composition}` to the real label `subsec:crime_discrimination`.
+
+## Incidental catch while editing
+The identification passage still carried stale CS event-study values:
+Tp1 **−0.018 (p .001) → −0.017 (p .002)**, Tp2 +0.001 → **+0.002**, Tp3 −0.010 → **−0.009**,
+Tp4 −0.016 (p .10) → **−0.015 (p .13)**, Tp0 p .23 → **.24**. My earlier sweeps missed these
+because I searched for known-stale strings rather than re-verifying every event-study cell.
+
+main.tex: bibtex + three passes, **0 errors, 0 undefined citations, 0 undefined references,
+122 pages** (up one from the new paragraph).
+
+## Session End (3d leg 16)
+LEARN tags:
+- [LEARN:econometrics] HonestDiD and `pretrends` answer different questions and a paper that
+  discloses a failing pre-trend needs both: one bounds the damage a violation could do, the
+  other says whether the test could see it. Having only the first invites the obvious referee
+  question.
+- [LEARN:econometrics] `pretrends` assumes evenly spaced pre-periods. Feeding it a binned lead
+  ("$\leq -3$") silently misstates the trend geometry; unbin the leads for this analysis even
+  if the published event study bins them.
+- [LEARN:verification] A targeted sweep for KNOWN-stale strings does not substitute for
+  re-verifying a block cell by cell. Five event-study values survived four sweeps and were
+  only caught when I opened the paragraph for an unrelated edit.
