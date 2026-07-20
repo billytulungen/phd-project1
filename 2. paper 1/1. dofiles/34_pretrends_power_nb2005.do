@@ -92,7 +92,7 @@ foreach v in g_Tm3 g_Tm2 g_Tp0 g_Tp1 g_Tp2 g_Tp3 {
 
 * ---- postfile for the summary table ----
 tempname pf
-postfile `pf' str16 outcome str24 quantity double value ///
+postfile `pf' str24 outcome str24 quantity double value ///
     using "3. temp/pretrends_power_nb2005.dta", replace
 
 foreach y in conflict_any conflict_warga {
