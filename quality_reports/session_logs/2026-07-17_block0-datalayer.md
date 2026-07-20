@@ -1340,3 +1340,61 @@ LEARN tags:
   log line that shares its name.
 - [LEARN:memory] Project memory can be staler than the paper. The "signal_strong −3.1pp" note
   matches neither current estimate; memory notes need the same re-verification as tables.
+
+---
+
+# 3d LEG 14 (2026-07-20) — Appendix audit; a claim describing an analysis the pipeline no longer performs
+
+## Another unregistered orphan feeding the appendix
+`08_crosswalk_robust_nb2005.do` (log 12 Jul, pre-fix, **unregistered**) is the sole source of
+the Village Boundary Harmonization appendix. Uses no controls and reads the regenerated panel,
+so re-running was safe. Registered as **B4.14**, re-ran clean:
+
+| claim | old | verified |
+|---|---|---|
+| never-split TWFE | −0.0161, t −5.58, N 207,116 | −0.0161, t −5.58, **N 207,109** |
+| full-sample comparator | −0.0112 | **−0.0113** (this file's own full sample, N 270,228) |
+| never-split CS ATT | −0.0148, p 0.001 | **−0.0149, p 0.0005** |
+| fallback-drop TWFE | −0.0191 | −0.0191 ✓ exact |
+
+Note the comparator subtlety: this file's "full sample" is N=270,228, not the 296,079 that
+produces the −0.0112 quoted elsewhere. The sentence now says "against −0.0113 on the
+corresponding full sample" so the contrast is like-for-like.
+
+## ★★ A prose claim describing a specification that no longer exists
+Main text asserted: "Estimating the direct and ring effects in one system, the direct effect
+is $-0.0126$ and the three ring effects ($-0.0084$, $-0.0044$, $-0.0089$) are all negative."
+- The regenerated `09_displacement_rings_nb2005.log` gives **−0.0076 / −0.0037 / −0.0082**,
+  which is exactly what `tab_displacement_nb2005` reports and what the appendix at L2669
+  already states correctly. **The main body contradicted the paper's own table.**
+- More fundamentally, **the joint system cannot be estimated at all right now**:
+  `displacement_rings_nb2005.csv` contains ring exposure for never-treated villages ONLY by
+  construction, so there are no ring values for treated villages to put alongside `D_treat`.
+  This is not a stale number; it is a claim about an analysis the pipeline does not perform.
+- I did not fabricate the specification or leave the contradiction. Rewrote the sentence to
+  report the three verified ring coefficients, which preserves the argument (all rings
+  negative, no displacement) and aligns the body with the table and appendix.
+  **AUTHOR REVIEW REQUESTED**: this is a substantive edit to a described analysis, not a
+  number correction. If the joint system is wanted, the rings CSV must be rebuilt for all
+  villages, which is a GIS change.
+
+## Verified correct in the appendix, no change
+- Displacement rings table: −0.0076 (0.0027) / −0.0037 (0.0022) / −0.0082 (0.0016), N 245,714,
+  and the kabupaten-clustered and province×wave columns. All exact.
+- SUTVA spatial lag: baseline −0.0203 moving to −0.0243 / −0.0243 / −0.0237 across radii,
+  matching "between −0.0237 and −0.0243".
+- Appendix L2669 ring sentence ("0--25 km −0.0076; 50--100 km −0.0082, both p<0.01"): exact.
+
+main.tex compiles clean, 0 errors, 121 pages.
+
+## Session End (3d leg 14)
+LEARN tags:
+- [LEARN:verification] **A number can be wrong because the analysis behind it no longer exists.**
+  The ring "one system" values were not a stale vintage of a current regression; the current
+  data cannot produce that regression at all. Before correcting a number, confirm the pipeline
+  still performs the specification the sentence describes.
+- [LEARN:verification] **Comparators need their own provenance.** "−0.0161 against −0.0112 full
+  sample" mixed a within-file estimate with an anchor from a different file and sample
+  (270,228 vs 296,079). When a sentence contrasts two numbers, both must come from the same run.
+- [LEARN:reporting] When a fix changes what the paper claims to have done, rather than what a
+  number is, flag it for author review explicitly instead of folding it in silently.
