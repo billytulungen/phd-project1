@@ -1686,3 +1686,47 @@ result unambiguously survives.
 - [LEARN:verification] `csdid` puts the raw ATT(g,t) vector in `e(b)`; the aggregated event
   study lives in `r(bb)`/`r(vv)` after `csdid_estat event`. A naive index range into `e(b)`
   silently returns nonsense (my first probe gave [−0.028, 0.010] off arbitrary cells).
+
+---
+
+# 3d LEG 19 (2026-07-20) — HonestDiD claim rewritten as estimator-specific
+
+Author approved the rewrite. The paper now leads its sensitivity analysis with the PRIMARY
+estimator and treats Sun--Abraham as a cross-check.
+
+## What the passage now says (main HonestDiD paragraph, L1584+)
+- Applies HonestDiD to CS(2021) **targeting the aggregated ATT**, not the first post period,
+  because the aggregate is the estimand the paper reports.
+- Under exact parallel trends the composite identified set is $[-0.020,\ +0.001]$, i.e. the CI
+  of the headline estimate, reflecting its marginal significance.
+- At $\bar{M} = 0.5$ it widens to $[-0.142,\ +0.130]$. **States plainly that on the primary
+  estimator the sign is not robust to moderate relative-magnitudes violations.**
+- Reports the Sun--Abraham result second, and explains the gap as **mechanical**: the RM
+  restriction is scaled by the largest observed pre-treatment deviation, so a given $\bar{M}$
+  buys a much larger absolute violation for CS (leads $+0.029$ and $-0.038$) than for SA
+  (small leads). **$\bar{M}$ is therefore not a common yardstick across estimators.**
+
+## Every other $\bar{M}$ claim qualified
+Four further sites asserted the $\bar{M}\approx0.5$ robustness without naming the estimator:
+- L833 (identification assumptions), L877 (pre-trend discussion), L1721 (bad-control /
+  growth-imbalance passage): each now reads "on the Sun--Abraham event study, though not on the
+  primary estimator".
+- **Taking Stock**: HonestDiD MOVED out of the list of tests the result survives and into the
+  "genuinely sensitive" list, with the reason given.
+
+## Net effect on the paper
+This weakens a robustness claim and strengthens the paper. The previous text let a reader
+believe the headline estimate was bounded away from zero up to $\bar{M}\approx0.5$; it is not.
+A referee running `csdid_estat event` and feeding `r(bb)`/`r(vv)` to `honestdid` would have
+found this in minutes. The paper now states the limitation, explains its mechanism, and does
+not present the more favourable estimator as if it bounded the headline.
+
+main.tex: bibtex + three passes, **0 errors, 0 undefined, 123 pages**.
+
+## LEARN tags
+- [LEARN:econometrics] When a sensitivity tool is applied to a non-primary estimator, EVERY
+  site that cites its bound must name the estimator. Here the qualification was missing in five
+  places, including the identification-assumptions paragraph where it does the most work.
+- [LEARN:writing] Moving a result from the "survives" list to the "sensitive" list is a
+  one-line edit with a large credibility payoff. The Taking Stock paragraph is where a referee
+  checks whether the author knows which results are weak.

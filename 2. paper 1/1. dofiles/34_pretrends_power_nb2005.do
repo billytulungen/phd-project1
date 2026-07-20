@@ -176,6 +176,80 @@ foreach y in conflict_any conflict_warga {
     else di as error "  pretrends power failed for `y' rc=" _rc
 }
 
+* ═══════════════════════════════════════════════════════════════════════════
+* SAME ANALYSIS ON THE PRIMARY ESTIMATOR, CS(2021)   [added 2026-07-20]
+* ═══════════════════════════════════════════════════════════════════════════
+* csdid leaves the raw ATT(g,t) vector in e(b), but csdid_estat event stores the
+* AGGREGATED event study in r(bb) / r(vv). Those are what pretrends needs, so the
+* power analysis can be run on the estimator the paper actually calls primary.
+* This also gives THREE evenly spaced pre-periods (Tm3, Tm2, Tm1) against the
+* two the binned Sun-Abraham spec allows, so the linear-trend model is better
+* supported here than in the SA version above.
+
+global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+
+foreach y in conflict_any conflict_warga {
+
+    di as text ""
+    di as text "════════════════════════════════════════════════════════"
+    di as text " Roth (2022) pretrends on CS(2021) — outcome = `y'"
+    di as text "════════════════════════════════════════════════════════"
+
+    set seed 42
+    capture noisily csdid `y' $ctrl_base, ivar(village_code) time(wave_num) ///
+        gvar(g_wave) method(dripw) notyet
+    if _rc {
+        di as error "  csdid failed for `y' rc=" _rc
+        continue
+    }
+    capture noisily csdid_estat event, window(-3 3)
+    if _rc {
+        di as error "  csdid_estat event failed rc=" _rc
+        continue
+    }
+
+    matrix bcs = r(bb)
+    matrix vcs = r(vv)
+    local Kcs = colsof(bcs)
+    local cncs : colnames bcs
+    di as text "  CS event-study vector (K = `Kcs'): `cncs'"
+
+    * count pre-periods from the names rather than assuming
+    local npre_cs = 0
+    forvalues j = 1/`Kcs' {
+        local nm : word `j' of `cncs'
+        if strpos("`nm'", "m") local ++npre_cs
+    }
+    di as text "  detected numpre = `npre_cs'"
+
+    di as text ""
+    di as text "  ---- slope with 50% power (CS primary) ----"
+    capture noisily pretrends, power(0.50) numpre(`npre_cs') b(bcs) v(vcs)
+    if !_rc {
+        local s50cs = r(slope)
+        di as text "    RESULT CS `y' slope50 = " %9.6f `s50cs'
+        post `pf' ("cs_`y'") ("slope_power50") (`s50cs')
+
+        capture noisily pretrends, slope(`s50cs') numpre(`npre_cs') b(bcs) v(vcs)
+        if !_rc {
+            capture confirm matrix r(results)
+            if !_rc {
+                matrix ptcs = r(results)
+                matrix list ptcs
+                * first post-treatment row is numpre+2 (pre rows, then the
+                * normalised reference row, then the post rows)
+                local r0 = `npre_cs' + 2
+                di as text "    RESULT CS `y' condbias_t0 = " %9.6f ptcs[`r0',6]
+                di as text "    RESULT CS `y' observed_t0 = " %9.6f ptcs[`r0',2]
+                post `pf' ("cs_`y'") ("condbias_t0") (ptcs[`r0',6])
+                post `pf' ("cs_`y'") ("observed_t0") (ptcs[`r0',2])
+            }
+            capture post `pf' ("cs_`y'") ("Power") (r(Power))
+        }
+    }
+    else di as error "  pretrends failed on CS for `y' rc=" _rc
+}
+
 postclose `pf'
 
 preserve
