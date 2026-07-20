@@ -54,13 +54,19 @@ mat _ev = r(table)
 di as text "  Pre_avg  = " %9.6f _ev[1,1] "  SE=" %8.6f _ev[2,1] "  p=" %6.4f _ev[4,1]
 di as text "  Post_avg = " %9.6f _ev[1,2] "  SE=" %8.6f _ev[2,2] "  p=" %6.4f _ev[4,2]
 
+* The pre-trend p in the note is COMPUTED (fix 2026-07-20). It was hardcoded as
+* "p = 0.71", a pre-data-layer-fix value, so the regenerated figure carried a stale
+* number baked into the PDF where no sweep of main.tex could ever catch it.
+local pre_p : display %4.2f _ev[4,1]
+local pre_p = trim("`pre_p'")
+
 csdid_plot, ///
     xtitle("PODES waves relative to first MMI{&ge}VI exposure") ///
     ytitle("ATT on P(any communal conflict)") ///
     title("CS(2021) Event Study: Composite Communal Conflict") ///
     subtitle("nb2005 primary baseline; window-aligned first exposure") ///
     note("csdid dripw, not-yet-treated controls, wave-ordinal time. 95% CI." ///
-         "Pre-treatment periods left of dashed line; aggregate pre-trend p = 0.71.") ///
+         "Pre-treatment periods left of dashed line; aggregate pre-trend p = `pre_p'.") ///
     yline(0, lcolor(gs8) lpattern(solid)) ///
     xline(-0.5, lcolor(red) lpattern(dash)) ///
     graphregion(color(white)) bgcolor(white)

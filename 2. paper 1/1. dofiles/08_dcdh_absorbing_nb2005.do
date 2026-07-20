@@ -67,6 +67,59 @@ foreach y in conflict_warga conflict_any {
     capture di as text "  Effects joint p = " %6.4f e(p_jointeffects)
     capture di as text "  Placebo joint p = " %6.4f e(p_jointplacebo)
     capture di as text "  N switchers (Effect_1) = " e(N_switchers_effect_1)
+
+    * ── Event-study figure (added 2026-07-20) ────────────────────────────────
+    * The paper's Appendix "Event Study Figures" pairs the CS(2021) panel with a
+    * dCdH panel, but NOTHING in the pipeline produced fig_eventstudy_dcdh_nb2005.pdf:
+    * the file in 5. output/figures was dated 12 May, predating the data-layer fix,
+    * and its only mention anywhere was a comment in the DEPRECATED 00_master.do.
+    * Built here from e(b)/e(V) so the panel is reproducible and matches the run.
+    if "`y'" == "conflict_any" {
+        preserve
+            clear
+            set obs 6
+            gen double rel = .
+            gen double coef = .
+            gen double se = .
+            * placebos sit before treatment, effects after; rel = 0 is the
+            * normalised reference period (coefficient identically zero).
+            replace rel = -2 in 1
+            replace rel = -1 in 2
+            replace rel =  0 in 3
+            replace rel =  1 in 4
+            replace rel =  2 in 5
+            replace rel =  3 in 6
+            replace coef = b[1,5] in 1
+            replace coef = b[1,4] in 2
+            replace coef = 0      in 3
+            replace coef = b[1,1] in 4
+            replace coef = b[1,2] in 5
+            replace coef = b[1,3] in 6
+            replace se = sqrt(V[5,5]) in 1
+            replace se = sqrt(V[4,4]) in 2
+            replace se = 0            in 3
+            replace se = sqrt(V[1,1]) in 4
+            replace se = sqrt(V[2,2]) in 5
+            replace se = sqrt(V[3,3]) in 6
+            gen double lo = coef - 1.96*se
+            gen double hi = coef + 1.96*se
+
+            twoway (rcap hi lo rel, lcolor(navy)) ///
+                   (scatter coef rel, mcolor(navy) msymbol(O)), ///
+                xtitle("PODES waves relative to first MMI{&ge}VI exposure") ///
+                ytitle("Effect on P(any communal conflict)") ///
+                title("dCdH Event Study: Composite Communal Conflict") ///
+                subtitle("nb2005 primary baseline; absorbing window-aligned first exposure") ///
+                note("did_multiplegt_dyn, village-clustered SEs, 95% CI." ///
+                     "Period 0 is the normalised reference; placebos left of the dashed line.") ///
+                yline(0, lcolor(gs8) lpattern(solid)) ///
+                xline(-0.5, lcolor(red) lpattern(dash)) ///
+                xlabel(-2(1)3) legend(off) ///
+                graphregion(color(white)) bgcolor(white)
+            graph export "5. output/figures/fig_eventstudy_dcdh_nb2005.pdf", replace
+            di as text "  Saved: fig_eventstudy_dcdh_nb2005.pdf"
+        restore
+    }
 }
 
 di as text ""
