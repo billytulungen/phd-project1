@@ -249,6 +249,10 @@ if `run_ident' {
     // tab_event_audit note (439 of Padang's 852; 3,502 staggered in-sample), which
     // the GIS-side event_summary CSV cannot give because it is unrestricted by KRB.
     _step   "B4.13" "1. dofiles/diag_event_audit_insample_nb2005.do"        // -> tab_event_audit note figures
+    // Registered 2026-07-20: unregistered orphan (log was 12 Jul, pre-data-layer-fix)
+    // feeding the Village Boundary Harmonization appendix (main.tex L2490-2499:
+    // -0.0161, N 207,116, CS -0.0148, fallback-drop -0.0191). Uses no controls.
+    _step   "B4.14" "1. dofiles/08_crosswalk_robust_nb2005.do"              // -> crosswalk/harmonization appendix
 }
 
 ********************************************************************************
