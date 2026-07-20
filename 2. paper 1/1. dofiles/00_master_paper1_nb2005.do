@@ -276,6 +276,12 @@ if `run_mech' {
 if `run_fig' {
     _step "B6.1" "1. dofiles/10_eventstudy_estcomp_figs_nb2005.do"           // event study + estimator comparison figs
     _step "B6.2" "1. dofiles/08_honestdid_sa_nb2005.do"                      // HonestDiD (Sun-Abraham; the version in the paper)
+    // Registered 2026-07-20: unregistered orphan producing THREE figures that are in
+    // the paper (fig_map_sample, fig_map_treated, fig_timeline_cohorts). It reads
+    // podes_mmi_native_b2005.dta, so its 14-Jul outputs predate the data-layer fix,
+    // and the sample map PRINTS the village count in its legend -- a stale number
+    // baked inside a PDF, invisible to any sweep of main.tex.
+    _pystep "B6.3" "`GIS_PYTHON'" "1. dofiles/gis/10_maps_timeline_nb2005.py"    // -> fig_map_sample / fig_map_treated / fig_timeline_cohorts
     * NOTE: 08_honestdid_dcdh_nb2005.do is intentionally NOT called — it errors
     *   (r199, malformed /// continuation) and feeds no displayed exhibit; the
     *   paper's HonestDiD table uses the Sun-Abraham run above.
