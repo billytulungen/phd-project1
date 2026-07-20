@@ -253,6 +253,10 @@ if `run_ident' {
     // feeding the Village Boundary Harmonization appendix (main.tex L2490-2499:
     // -0.0161, N 207,116, CS -0.0148, fallback-drop -0.0191). Uses no controls.
     _step   "B4.14" "1. dofiles/08_crosswalk_robust_nb2005.do"              // -> crosswalk/harmonization appendix
+    // Registered 2026-07-20: unregistered orphan (log 13 Jul, pre-fix) and the sole
+    // source of the 300-random-partition claim in the event-inference appendix
+    // (main.tex L2641-2642). No controls, reads the regenerated panel.
+    _step   "B4.15" "1. dofiles/23b_disjoint_repartition_nb2005.do"         // -> 300-partition distribution
 }
 
 ********************************************************************************
