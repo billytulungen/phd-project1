@@ -293,6 +293,10 @@ if `run_fig' {
     // violation the sign survives; this asks whether the pre-test could have
     // detected one, and what conditioning on passing does to the estimate.
     _step "B6.2b" "1. dofiles/34_pretrends_power_nb2005.do"                   // -> tab_pretrends_power
+    // Added 2026-07-20: HonestDiD on CS(2021), the PRIMARY estimator. The paper's
+    // existing HonestDiD (B6.2) runs on Sun-Abraham. csdid_estat event stores the
+    // aggregated event study in r(bb)/r(vv), so the primary estimator can be used.
+    _step "B6.2c" "1. dofiles/35_honestdid_csdid_nb2005.do"                   // -> tab_honestdid_csdid
     // Registered 2026-07-20: unregistered orphan producing THREE figures that are in
     // the paper (fig_map_sample, fig_map_treated, fig_timeline_cohorts). It reads
     // podes_mmi_native_b2005.dta, so its 14-Jul outputs predate the data-layer fix,
