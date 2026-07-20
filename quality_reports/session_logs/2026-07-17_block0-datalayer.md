@@ -1398,3 +1398,87 @@ LEARN tags:
   (270,228 vs 296,079). When a sentence contrasts two numbers, both must come from the same run.
 - [LEARN:reporting] When a fix changes what the paper claims to have done, rather than what a
   number is, flag it for author review explicitly instead of folding it in silently.
+
+---
+
+# 3d LEG 15 (2026-07-20) — appendix audit COMPLETE; paper clean of all known stale values
+
+Worked the remaining 94 appendix numeric claims. Autonomous mode, no approval pauses.
+
+## Two more unregistered orphans found and registered
+- **`08_crosswalk_robust_nb2005.do`** -> **B4.14** (leg 14).
+- **`23b_disjoint_repartition_nb2005.do`** -> **B4.15**. Log was 13 Jul; sole source of the
+  300-random-partition claim. Re-ran clean: N=300, mean **−0.01663**, SD **0.00118**,
+  p5 **−0.01858**, p95 **−0.01466**, max −0.01302 (every draw negative).
+  Paper said "90 percent of draws between −0.018 and −0.015" -> **−0.019 and −0.015**.
+
+That makes **six orphan producers registered this session** (B4.11-B4.15, B5.2b, B6.3),
+on top of the eleven registered in 3b-2.
+
+## ★★ The large-vs-small earthquake split was wrong throughout
+`13_stacked_event_nb2005.do` defines MAJOR as `n_treat_event >= 150`, which yields **7**
+events, not the "ten" the paper claimed in two places. The minor side was never computed at
+all, so "sixteen smaller events" had no source. Added a MINOR block to the do-file and re-ran:
+
+| claim | paper | verified |
+|---|---|---|
+| large events | ten | **seven** |
+| their mean | −0.015 | **−0.022** |
+| negative among them | six of ten | **four of seven** (all four significant) |
+| positive among them | three of ten | **three of seven** |
+| small events | sixteen | **nineteen** |
+| their mean | −0.001 | −0.001 ✓ |
+| negative among them | nine of sixteen | **eleven of nineteen** |
+Corrected in both the Results body (L1304-1306) and the appendix (L2650-2658). The claims
+that survived unchanged: four significantly negative, strongest suppression −0.03 to −0.08,
+one significantly positive (+0.029).
+
+## Other appendix corrections
+- **`tab_slopebalance`**: composite ATT **−0.0120 -> −0.0110** (CSV: −0.011030).
+- **Region trends**: village-clustered p **0.015 -> 0.014** (log 0.0139).
+- **Two-way clustered p**: **0.089 -> 0.088** (log 0.0878).
+- **★ HonestDiD table**: \emph{warga} upper bound at $\bar{M}=1.0$ **+0.014 -> +0.013**. The
+  composite/warga column assignment was checked against each outcome's $t_0$ and is correct.
+- **★ Internal contradiction**: prose cited the \emph{warga} absorbing estimate as
+  **−0.0086** in two places while its own table and the log give **−0.0089**. Fixed.
+- **Unreproducible aggregate removed**: the "village-weighted total spatial effect −0.0089
+  (SE 0.0014), roughly 1,590 fewer conflict village-waves" has no producing code, and my
+  reconstruction from the ring exposure shares gives −0.0040 / ~990, not −0.0089 / 1,590.
+  The paper already said it does not lean on the magnitude, so the sentence now makes the
+  qualitative point without the two unverifiable figures. **AUTHOR REVIEW.**
+
+## Verified correct, no change (a large share of the appendix)
+- **SNPK fully correct**: identitas CS ATT **−0.0824** (p .004) = the "8.2 percentage points"
+  claim (it is the CS ATT, not the TWFE −0.0765, which I initially misread as a mismatch);
+  pre-trend p **0.218** and **0.069** exact; baselines 0.699 / 0.273 exact.
+- Clean-post timing restriction: **−0.01296 vs −0.01121**, warga **−0.00410 p 0.0627**,
+  23,191 partial-exposure village-waves. All exact.
+- Drop-G6 **−0.0189**, drop-Aceh **−0.0196**, drop-both **−0.0230**. All exact.
+- Disjoint controls: pooled −0.0171, treated-weighted −0.0180, bootstrap p 0.0604. Exact.
+- Ring own-shaking spec −0.0076 / −0.0082, middle ring under province×wave +0.002 (p .63). Exact.
+- Local matched: −0.0127, placebo p 0.37, matched −0.016, narrow band −0.009 (p .02). Exact.
+- Spatial randomization: placebo min −0.0094, one-sided p 0.002, recentered p 0.008. Exact.
+- Stacked pre-treatment treated baseline 0.0477 = the 4.8 percent figure. Exact.
+
+## Final state
+Newline-insensitive sweep over `main.tex` + all 40 table files for every stale value
+accumulated this session returns **zero** live hits. The four remaining string matches are
+an SE (0.0117), an unused legacy table (0.0194), my own documentation comment (3,503), and
+five SEs in unused nb2008/nb2011 tables (0.0086).
+Anchors are internally consistent between prose and tables.
+main.tex: **0 errors, 0 missing files, 0 undefined references, 121 pages.**
+
+## Session End (3d leg 15)
+Coverage now: abstract, all body sections, all figures and captions, all 23 tables the paper
+inputs, and all appendix sections.
+
+LEARN tags:
+- [LEARN:verification] **A threshold in code beats a number in prose.** "Ten largest
+  earthquakes" was never a definition; the code says `n_treat_event >= 150`, which yields
+  seven. When prose describes a subset, find the selection rule in the code and count.
+- [LEARN:verification] **Half a contrast is not a source.** The major/minor split cited both
+  sides, but only the major side was ever computed. If a sentence compares two groups, check
+  that both were estimated, not just the one that is easy to find.
+- [LEARN:verification] Do not assume the first log match is the referenced estimate. The SNPK
+  "8.2 percentage points" is the CS ATT (−0.0824), not the TWFE (−0.0765) sitting nearer the
+  top of the same log. I nearly filed a correct number as an error for the second time.
