@@ -259,6 +259,11 @@ if `run_ident' {
 if `run_mech' {
     _step "B5.1" "1. dofiles/09_mech_fresh_firststage_nb2005.do"             // theft/assault first stage
     _step "B5.2" "1. dofiles/09_mech_crime_split_nb2005.do"                  // individual vs collective split
+    // Registered 2026-07-20: unregistered orphan, and the SOLE source of
+    // tab_mechanism_crime_nb2005 (used in the paper). Its log was 12 Jul, i.e. built
+    // before the data-layer fix, so the table still carried CS -0.0117 / Pre_avg
+    // -0.002 (0.71) / N 220,575. Uses no controls, so no ctrl_base porting needed.
+    _step "B5.2b" "1. dofiles/12_reanchor2005/12g2_mech_crime_all_p2005.do"  // -> tab_mechanism_crime (all crime outcomes, one spec)
     _step "B5.3" "1. dofiles/11_export_mechanism_windowed_nb2005.do"         // -> tab_mechanism_crime
     _step "B5.4" "1. dofiles/09_mechanism_het_nb2005.do"                     // -> tab_mechanism_het
     _step "B5.5" "1. dofiles/15_common_sample_mechanism_nb2005.do"           // -> tab_composition_common
