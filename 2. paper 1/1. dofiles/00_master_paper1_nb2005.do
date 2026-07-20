@@ -3,6 +3,7 @@ clear all
 unicode encoding set "utf-8"
 set more off
 capture log close
+capture log close master   // in case a previous master run was interrupted
 
 ********************************************************************************
 * 00_master_paper1_nb2005.do
@@ -51,7 +52,12 @@ capture mkdir "5. output/tables"
 capture mkdir "5. output/figures"
 
 local ts = subinstr(subinstr("$S_DATE $S_TIME"," ","_",.),":","-",.)
-log using "2. log/00_master_paper1_nb2005_`ts'.log", replace text
+* NAMED log (fix 2026-07-20). Every child do-file opens with `capture log close`
+* per the project header convention. That command closes the UNNAMED log, which
+* is the master's own -- so from the first child onward the master silently
+* stopped recording, and this file could not be used to verify that the run
+* completed. A named log is independent of the children's unnamed ones.
+log using "2. log/00_master_paper1_nb2005_`ts'.log", replace text name(master)
 di as text _newline(2) _dup(78) "="
 di as text "00_master_paper1_nb2005.do  START  $S_DATE $S_TIME"
 di as text "Root: `root'"
@@ -283,4 +289,4 @@ di as text "00_master_paper1_nb2005.do  DONE  $S_DATE $S_TIME"
 di as text "Tables -> 5. output/tables/   Figures -> 5. output/figures/   Logs -> 2. log/"
 di as text "Reconcile numbers into the 6. paper hand-polished tables per REPLICATION.md."
 di as text _dup(78) "="
-capture log close
+capture log close master

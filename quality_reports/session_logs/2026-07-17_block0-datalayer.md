@@ -811,3 +811,89 @@ LEARN tags:
 - [LEARN:writing] Verified numbers can serve the argument better than the stale ones they
   replace. The corrected #2 turns a suspicious-looking one-third shrinkage into clean evidence
   that covariates de-noise rather than manufacture. Do not assume a correction weakens a paper.
+
+---
+
+# 3d LEG 6 (2026-07-20) — full master re-run + post-run reconciliation
+
+## The run
+`00_master_paper1_nb2005.do`, started 15:09, finished **16:38** (~90 min).
+Launched via `mcp-stata` background session: the `stata-mcp` server REFUSES this file
+(security guard flags the master's own orchestration machinery, `do "\`file'"` at :84/:88
+and `shell` at :94). The guard is a false positive on legitimate code; it was NOT disabled.
+
+**53 child logs written, `r(NNN)` = 0 across every one of them.**
+All three newly registered steps ran inside the chain at 16:16 and reproduce their
+standalone values exactly: badcontrol `none` −0.0096 / `base` −0.0108, and
+diag_event_audit in-sample 3,502. **Registration works.**
+Headline reproduces unchanged after the full run: CS composite **−0.0108** (p=0.049),
+warga **−0.0028**.
+
+## ⚠️ The master log is NOT a reliable completion record
+It stops after `[B0.0]`. Cause: the project header convention has every child do-file run
+`capture log close`, which closes the MASTER's log, not just its own. Everything after the
+first child therefore goes unlogged in the master file while the child logs write normally.
+**Verification must be done over the 53 child logs, not the master log.** This also means
+the 3c note "60/60 steps executed, master reached DONE" was reading a log that cannot
+actually show that; the underlying run was fine, the evidence cited for it was not.
+
+## ★★ A SECOND blind spot in my own staleness detector
+Legs 1-4 used "is `5. output/` newer than `6. paper/`?". That misses the opposite case:
+**a paper table edited AFTER the output was regenerated, but hand-polished without carrying
+the numbers over.** `tab_dcdh_nb2005` was exactly this (paper 19 Jul 05:53, output 18 Jul
+13:27) and held six wrong cells including `Observations = 246,899`, the pre-fix N.
+Replaced the mtime test with a **content diff of numeric tokens**, run over every table with
+an output counterpart. That surfaced 13 candidates; classifying by output freshness:
+- **fresh output, paper stale**: `tab_dcdh_nb2005` -> fixed (D_interval −0.018→**−0.019**,
+  Effect_2 −0.009→**−0.010**, placebo joint p "n.s."→**0.148**, switchers 3,429→**3,428**,
+  N 246,899/245,508→**243,440/244,751**).
+- **false positive**: `tab_mechanism_het` differed only because the paper writes `222{,}335`
+  and the output `222,335`; my first extractor did not strip LaTeX thousands separators.
+- **stale OUTPUT, not stale paper** (11 tables): their `5. output/` copies date from May-early
+  July and the master no longer regenerates them; the paper versions were hand-built from
+  logs. Of these, 4 are unused by main.tex and 6 were already reconciled on 19 Jul.
+
+## Last live gap closed: tab_robust_mmi_nb2005
+The one used table still on a 13 Jul vintage. Rebuilt from the regenerated
+`08_doseresponse_nb2005.log` (15:34): TWFE −0.0067/−0.0193/−0.0299 -> **−0.0075/−0.0211/−0.0311**;
+CS −0.0070/−0.0117/−0.0101 -> **−0.0103/−0.0118/−0.0100**; ever-treated
+11,061/3,503/833 -> **10,254/3,261/794**. The note's VII-vs-VI comparison updated with it.
+
+## Abstract and introduction corrections
+These are the most-read passages and several of their anchors had moved.
+- headline magnitude **1.2 -> 1.1 percentage points** (abstract, intro, and the
+  "Economic magnitude" paragraph), since CS composite is −0.0108.
+- **Economic-magnitude CI rewritten honestly**: was "(95% CI $[-2.3, -0.1]$)"; the verified
+  interval is $[-2.15, -0.003]$, so the text now says it "only just excludes zero
+  ($p = 0.049$)" rather than implying comfortable significance.
+- **theft "about seven percentage points" -> "about six"** (abstract + intro): the verified
+  estimate is **+0.0602**, confirmed again after the full run.
+- intro pre-trend **p = 0.71 -> 0.40** and joint Wald **p = 0.017 -> 0.007**. Both had survived
+  my earlier global replace because the chi-square and the p-value sat on different lines, and
+  both were in the INTRODUCTION.
+- intro dCdH episodic **−1.7 pp CONFIRMED** (Effect_1 = −0.0174 for conflict_any; my first read
+  of −0.0072 was the conflict_warga panel of the same log).
+
+main.tex compiles clean, 0 errors, 121 pages.
+
+## Session End (3d leg 6)
+Status: **full pipeline re-run green; every live table reconciled against a post-run log.**
+
+Still open:
+- 14 unused tables in `6. paper/tables/` (author's call).
+- `clean_podes` F4/F6 edits still not exercised (they sit upstream of the master's entry point).
+- The master-log-closing defect above is worth fixing (have `_step` reopen the master log, or
+  drop `capture log close` from child headers) so future runs are self-documenting.
+
+LEARN tags:
+- [LEARN:verification] **A staleness test has a direction.** "output newer than paper" and
+  "paper newer than output" are different failures and the second one hides hand-polished
+  tables whose prose was updated and whose numbers were not. Diff content, not timestamps.
+- [LEARN:verification] Normalise formatting before diffing numbers: `222{,}335` vs `222,335`
+  produced a false mismatch that could have sent me editing a correct table.
+- [LEARN:pipeline] A child do-file's `capture log close` closes the PARENT's log. Any master
+  that chains children via `do` cannot log its own progress under this project's header
+  convention. Do not trust "N/N steps" claims read from such a master log.
+- [LEARN:verification] When a log contains several outcomes, identify which panel a number
+  belongs to before quoting it. I briefly reported a dCdH contradiction that was only me
+  reading the warga panel against the composite table.

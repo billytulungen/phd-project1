@@ -1,4 +1,4 @@
-% Rewritten from verified 08_doseresponse_nb2005.log (2026-07-04):
+% Rewritten from verified 08_doseresponse_nb2005.log (regenerated 2026-07-20 master run):
 % absorbing window-aligned first exposure at alternative MMI thresholds.
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{lccc}
@@ -7,13 +7,13 @@
  & MMI$\geq$V & MMI$\geq$VI & MMI$\geq$VII \\
  & (weak) & (strong, main) & (very strong) \\
 \midrule
-TWFE $D_{treat}$ (absorbing) & $-0.0067$\sym{***} & $-0.0193$\sym{***} & $-0.0299$\sym{***} \\
- & $(0.0020)$ & $(0.0033)$ & $(0.0053)$ \\
+TWFE $D_{treat}$ (absorbing) & $-0.0075$\sym{***} & $-0.0211$\sym{***} & $-0.0311$\sym{***} \\
+ & $(0.0021)$ & $(0.0035)$ & $(0.0056)$ \\
 \addlinespace
-CS(2021) overall ATT & $-0.0070$\sym{**} & $-0.0117$\sym{**} & $-0.0101$ \\
- & $(0.0031)$ & $(0.0055)$ & $(0.0067)$ \\
+CS(2021) overall ATT & $-0.0103$\sym{**} & $-0.0118$\sym{**} & $-0.0100$ \\
+ & $(0.0041)$ & $(0.0055)$ & $(0.0069)$ \\
 \midrule
-Ever-treated villages & 11{,}061 & 3{,}503 & 833 \\
+Ever-treated villages & 10{,}254 & 3{,}261 & 794 \\
 Village + wave FE & Yes & Yes & Yes \\
 Controls & Yes & Yes & Yes \\
 \bottomrule
@@ -22,8 +22,8 @@ Controls & Yes & Yes & Yes \\
  (cohort = first PODES wave enumerated after the first event above threshold);
  always-treated (first observed 2005) excluded. The TWFE gradient is monotone in
  intensity, but the primary CS(2021) estimator does not separate the two higher
- bins (MMI$\geq$VII $-0.0101$, n.s., 833 treated villages, versus MMI$\geq$VI
- $-0.0117$), and changing the threshold also changes cohort composition, so we
+ bins (MMI$\geq$VII $-0.0100$, n.s., 794 treated villages, versus MMI$\geq$VI
+ $-0.0118$), and changing the threshold also changes cohort composition, so we
  read the gradient as suggestive rather than clean dose-response. SE clustered at
  village level.
  \sym{*} $p<0.1$, \sym{**} $p<0.05$, \sym{***} $p<0.01$.} \\
