@@ -2,8 +2,10 @@
 % COMMON-SAMPLE composition test: five outcomes on the IDENTICAL villages,
 % waves (2005, 2008, 2018, 2021, 2024), no controls, same absorbing D_treat,
 % village-clustered SEs. Stacked outcome-interacted FE = five separate
-% regressions but permits formal cross-outcome tests. N=209,430 (42,297
-% villages x 5 waves).
+% regressions but permits formal cross-outcome tests. N=209,421 village-waves
+% in which all five outcomes are non-missing. NOTE: this is NOT 42,297 x 5 =
+% 211,485; the common-sample restriction drops village-waves with a missing
+% outcome, so the panel is not a complete village-by-wave grid.
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{lccccc}
 \toprule
@@ -22,8 +24,9 @@ FDR $q$ (Benjamini--Hochberg)  & $0.017$ & $<0.001$ & $0.017$ & $0.679$ & $0.405
 Baseline mean         & 0.024 & 0.411 & 0.029 & 0.053 & 0.016 \\
 \bottomrule
 \multicolumn{6}{p{0.95\textwidth}}{\footnotesize\textit{Notes:} All five outcomes
- estimated on the \emph{same} 209,430 village-waves (42,297 villages $\times$ the
- five waves 2005, 2008, 2018, 2021, 2024 in which the crime module is fielded),
+ estimated on the \emph{same} 209,421 village-waves, namely those in which all five
+ outcomes are non-missing across the waves 2005, 2008, 2018, 2021 and 2024 in which
+ the crime module is fielded,
  with the same absorbing window-aligned first-exposure treatment, no controls, and
  village and wave fixed effects. Estimated jointly by stacking the outcomes with
  outcome-interacted fixed effects, which reproduces five separate regressions

@@ -1177,3 +1177,57 @@ LEARN tags:
 - [LEARN:reporting] Distinguish "the table is stale" from "the claim is wrong". Here two thirds
   of the cells moved while every substantive claim the paper draws from them held. Report both
   facts; only the first needs fixing, but only the second determines whether the paper changes.
+
+---
+
+# 3d LEG 11 (2026-07-20) — Robustness-section claim audit
+
+## Stale values found and fixed
+- **The composite CS lead pair appeared TWICE MORE** in Robustness (L1428, L1447) as
+  "Tm2 $+0.022$ / Tm1 $-0.020$". Fixed to **+0.029 / −0.038**. Together with leg 6 and the
+  figure caption in leg 9, that pair has now been corrected in FIVE separate places.
+  The \emph{warga} Tm2 at L1429 likewise **+0.012/p .05 → +0.018/p .011** (third instance).
+- **★ Wild cluster bootstrap p-values contradicted the paper's own table.** Prose said
+  $p = 0.156$ (composite) and $0.152$ (\emph{warga}) at L1550 and L2989; the verified
+  `boottest` output is **0.1438** and **0.1451**, and `tab_robust_cluster` already carried
+  0.144/0.145. The paper disagreed with itself in two places; prose now matches the log.
+- **LOCO range**: verified all seven no-controls estimates
+  (baseline −0.0096; G3 −0.0124, G4 −0.0083, G5 −0.0083, G6 −0.0144, G7 −0.0046, G8 −0.0097).
+  Paper's "$-0.004$ to $-0.014$ around the $-0.009$ benchmark" → **$-0.005$ to $-0.014$ around
+  $-0.010$** (two sites), and the Padang drop's $p=0.05$ → **0.04**.
+
+## Verified correct, no change needed
+- Spatial randomization: placebo min **−0.0094**, one-sided **p = 0.002**, recentered
+  **p = 0.008** with 3 of 500 draws exceeding — all three match the paper exactly.
+- Province×wave attenuation: **−0.0112 → −0.0066** matches `30_region_trends_clean` exactly.
+- Equal-weight cohort average **−0.013**: recomputed from the six no-controls cohort ATTs
+  ((−0.0028−0.0119−0.0283+0.0158−0.0470−0.0017)/6 = −0.01265). Correct.
+- Bad-control range "$-0.010$ to $-0.013$", unconditional pre-trend +0.007/p .04: correct
+  (fixed in leg 5, re-confirmed here).
+
+## Another hardcoded comparison string
+`09_mech_crime_split_nb2005.do` prints
+`"Compare: theft +0.061*** (Pre p=.995); communal conflict -0.029***"` as a literal `di`.
+Both numbers are stale (theft is +0.0602; the communal anchor is −0.0108/−0.0203 by spec).
+It feeds no table, so no paper number is affected, but it is the same defect pattern as the
+PGA ShakeMap column and will mislead the next reader of that log.
+
+main.tex compiles clean, 0 errors, 121 pages.
+
+## Session End (3d leg 11)
+NOT yet verified, stated plainly:
+- **Mechanism equality tests are unsourced**: $F = 62.1$ with gap $+0.062$ (L~1611),
+  $F = 10.7$ and $F = 9.3$ (L~1629). No regenerated log produces them; the apparent grep hits
+  were coincidental substrings in unrelated files. These need either a producing do-file or
+  removal, exactly like the dCdH figure in leg 9.
+- Mechanisms section beyond those tests, and the appendix, not yet worked line by line.
+- Table notes not yet audited.
+
+LEARN tags:
+- [LEARN:verification] **A number corrected once is not corrected everywhere.** The composite
+  lead pair needed five separate fixes across prose, a figure caption, and two Robustness
+  passages. After fixing any anchor, re-grep the whole document for the OLD value before
+  declaring it done.
+- [LEARN:verification] **Internal contradictions are free findings.** The bootstrap p-values
+  differed between the prose and the paper's own table. Cross-checking a paper against itself
+  costs nothing and needs no logs.
