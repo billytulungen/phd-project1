@@ -150,6 +150,19 @@ foreach y in conflict_any conflict_warga {
             if !_rc {
                 matrix _pt = r(results)
                 matrix list _pt
+                * column 6 is meanAfterPretesting: the expected coefficient
+                * CONDITIONAL on having passed the pre-test, when the true trend
+                * is the slope the test detects only half the time. Row 4 is t=0.
+                local bias0 = _pt[4,6]
+                local bias1 = _pt[5,6]
+                di as text "    RESULT `y' condbias_t0 = " %9.6f `bias0'
+                di as text "    RESULT `y' condbias_t1 = " %9.6f `bias1'
+                post `pf' ("`y'") ("condbias_t0") (`bias0')
+                post `pf' ("`y'") ("condbias_t1") (`bias1')
+                * observed t0 for the comparison the paper needs
+                local obs0 = _pt[4,2]
+                di as text "    RESULT `y' observed_t0 = " %9.6f `obs0'
+                post `pf' ("`y'") ("observed_t0") (`obs0')
             }
             foreach s in Power BayesFactor LikelihoodRatio {
                 capture confirm scalar r(`s')
