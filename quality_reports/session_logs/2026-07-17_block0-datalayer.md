@@ -1549,3 +1549,71 @@ LEARN tags:
 - [LEARN:verification] A targeted sweep for KNOWN-stale strings does not substitute for
   re-verifying a block cell by cell. Five event-study values survived four sweeps and were
   only caught when I opened the paragraph for an unrelated edit.
+
+---
+
+# 3d LEG 17 (2026-07-20) — editorial elevation pass (top-journal-paper skill)
+
+Ran the project's `top-journal-paper` skill in `elevate` mode against
+`references/section-standards.md`. Numbers were already verified, so this pass targeted
+argument and framing. It also surfaced five more stale values in the 3-decimal layer.
+
+## ★ Structural fix: the abstract was inverted
+The abstract stacked **three consecutive hedging sentences** (marginal under earthquake-level
+inference; \emph{warga} imprecise; no decline without prior conflict) before reaching its
+strongest result, which arrived at sentence 7 of 9. That is backwards: the composition
+contrast is the paper's most robust finding, and it survives the very inference the headline
+decline fails.
+
+Restructured so the caveats are consolidated into ONE sentence rather than three, and the
+composition finding gets a short declarative topic sentence ("The sharper evidence is
+compositional"). **Every substantive caveat was kept**, including the prior-conflict
+concentration; none was dropped to make the abstract read better. 183 -> **180 words**,
+longest sentence 44 (rubric ceiling 45).
+
+## Introduction: stated the robustness asymmetry
+The intro described the composition evidence as the "second contribution" but never told the
+reader that it is the *more robust* of the two findings. Added one sentence making the
+asymmetry explicit: the theft-versus-communal divergence survives earthquake-level inference,
+which the pooled decline does not. This is a factual strengthening, not a reframing.
+
+**FLAGGED FOR THE AUTHOR, NOT CHANGED**: the contribution ordering still presents the causal
+decline first and the composition second, and the title carries a question mark
+("Motive Without Mobilization?"). Given that the composition contrast is the empirically
+stronger result and is precisely the motive-without-mobilization evidence, both are worth
+reconsidering. Per the skill's rules I do not restructure an author's contribution claim
+unilaterally.
+
+## Five more stale 3-dp values found and fixed
+This layer had survived every earlier sweep because I had been searching for known-stale
+4-decimal strings, not re-deriving 3-dp roundings:
+- Taking Stock: pooled CS composite **−0.012 -> −0.011**; \emph{warga} **−0.004, p 0.45 ->
+  −0.003, p 0.54**; equal-event mean **−0.006, p 0.60 -> −0.007, p 0.58**.
+- dCdH comparison: pooled CS ATT **−0.012 -> −0.011**.
+- Alt-MMI appendix (the twin of a main-text sentence already fixed in leg 3): TWFE range
+  **−0.016..−0.020 -> −0.017..−0.021**, CS range **−0.008..−0.012 -> −0.006..−0.011**, and the
+  significance clause corrected, since only the mean- and median-based constructions clear
+  5 percent.
+
+main.tex: bibtex + three passes, **0 errors, 0 undefined, 122 pages**.
+
+## Rubric status
+| Section | Before | After |
+|---|---|---|
+| Abstract | FAIL (strongest result buried at sentence 7; three stacked hedges) | PASS |
+| Introduction | PASS on structure; missing the robustness asymmetry | PASS |
+| Results | PASS | PASS |
+| Robustness / Taking Stock | PASS on structure; 3 stale values | PASS |
+| Conclusion | PASS (fixed in leg 7) | PASS |
+
+## LEARN tags
+- [LEARN:writing] **Caveat order is an editorial choice with real cost.** Stacking three hedges
+  before any strength makes an honest paper read as a weak one. Consolidate caveats into one
+  sentence and let the most robust result carry a short declarative topic sentence. Nothing
+  needs to be hidden for this to work.
+- [LEARN:verification] Rounding layers are separate verification surfaces. A 4-dp sweep does
+  not clean the 3-dp prose that quotes the same estimate. After correcting an anchor, grep for
+  its OLD 3-dp and 2-dp roundings too.
+- [LEARN:writing] When one result is more robust than the headline, say so explicitly. A
+  referee will notice the asymmetry regardless; stating it converts a vulnerability into
+  evidence of self-awareness.
