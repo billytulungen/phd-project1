@@ -1287,3 +1287,56 @@ LEARN tags:
 - [LEARN:verification] **Check that a stated decomposition actually multiplies out.**
   "N (V villages × W waves)" is two claims and an arithmetic identity; here all three were
   wrong at once and none of the individual numbers looked odd in isolation.
+
+---
+
+# 3d LEG 13 (2026-07-20) — Mechanisms section verified; audit of the main body complete
+
+## Mechanisms: essentially clean, one digit corrected
+Verified every numeric claim in the Mechanisms section against its regenerated log.
+
+**Corrected (1):** mobile-signal CS estimate **−0.0218 → −0.0219**
+(`09_mech_mobilization`: b = −0.0219, SE 0.0085, p = 0.0099).
+
+**Verified correct, no change:**
+- signal pre-exposure mean **69 percent** (PREMEAN 0.6881).
+- road passability: four-wheel **+0.0031** (SE 0.0039) → "+0.3, CI [−0.4, +1.1]" (computed
+  CI [−0.45, +1.08]); year-round **−0.0060** (SE 0.0058) → "−0.6, CI [−1.7, +0.5]"
+  (computed [−1.74, +0.54]). Both exact.
+- gotong royong **CS +0.0106**, CI [+0.0016, +0.0197] → "+0.011, CI [+0.002, +0.020]" exact;
+  its marginal pre-trend **p = 0.062** → "p = 0.06" exact.
+- worship venues **+0.0059**, CI [−0.0027, +0.0145] → "+0.006, CI [−0.003, +0.015]" exact.
+- Karang Taruna **+0.0072** (SE 0.0118), CI [−0.0159, +0.0303] → "+0.007, CI [−0.016, +0.030]" exact.
+
+**A sign discrepancy that is NOT an error.** The TWFE estimate for strong mobile signal is
+**+0.0363**, the opposite sign from the CS estimate the paper reports. Project memory records
+this outcome as "−3.1pp", which matches neither. The paper is right and explicit: it reports
+the CS estimate and states that "a naive TWFE estimate for signal has the opposite sign,
+driven by the secular build-out". I nearly filed this as a defect; reading the paragraph
+before the log settled it. The stale "−3.1pp" is in the memory note, not the paper.
+
+## Final consistency state
+Newline-insensitive sweep for every known pre-fix value returns **zero** across main.tex and
+all table files: −0.0117, −0.0194, −0.0201-with-N-222,335, 220,575, 225,325, 246,899, 209,430,
+0.156, 0.152, +0.022 lead, 35,103, 30,445, 3,503.
+Anchor occurrence counts are internally consistent (−0.0108 ×21, −0.0203 ×15, −0.0112 ×13,
+217,506 ×9, 222,335 ×14, 42,297 ×5, 3,502 ×4).
+main.tex compiles clean, 0 errors, 0 missing files, 121 pages.
+
+## Session End (3d leg 13)
+The **main body** (Introduction, Data, Empirical Framework, Results, Robustness, Mechanisms,
+Conclusion), all figures and captions, and every table the paper `\input`s have now been
+checked claim by claim against post-run logs.
+
+Still not audited:
+- Appendix prose beyond the tables already covered.
+- Table notes in files not yet opened this session.
+- 14 unused tables (author's call).
+
+LEARN tags:
+- [LEARN:verification] **Read the paper's own sentence before filing a mismatch.** The TWFE/CS
+  sign flip on mobile signal looked like a serious error until the paragraph turned out to
+  discuss precisely that flip. Compare a number to the claim it supports, not to the first
+  log line that shares its name.
+- [LEARN:memory] Project memory can be staler than the paper. The "signal_strong −3.1pp" note
+  matches neither current estimate; memory notes need the same re-verification as tables.
