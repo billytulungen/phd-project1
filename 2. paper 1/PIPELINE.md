@@ -164,8 +164,8 @@ usgs_earthquakes_indonesia.csv   (input dari Step 1)
         pga_mean.flt   ← PGA (untuk robustness check)
 ```
 
-**Coverage terakhir:** 1,270/1,275 events punya `mmi_mean.flt` (99.6%)
-- 5 events permanently missing (USGS tidak punya ShakeMap)
+**Coverage terakhir (verified 2026-07-21, direct file count):** 1,672/1,679 events punya `mmi_mean.flt` (99.58%)
+- 7 events permanently missing (USGS tidak punya ShakeMap)
 - Resolusi: 82% pada ~1 km, 17% pada ~2 km, 1% pada ~3 km
 
 **Cek skip:** event dianggap selesai jika `mmi_mean.flt` sudah ada → tidak download ulang
@@ -311,7 +311,7 @@ USGS ComCat API
 usgs_earthquakes_indonesia.csv
     │ download_shakemap.py   (Step 2)
     ▼
-mmi_mean.flt  (per event, ~1,270 events)
+mmi_mean.flt  (per event, ~1,672 events)
     │ 04a_mmi_spatial_join.py  (Step 4)
     ├── peta_desa_2003.gpkg  (Step 3)
     ▼

@@ -26,9 +26,13 @@ capture log close master   // in case a previous master run was interrupted
 *
 * PRIMARY SPEC: absorbing window-aligned first exposure, LPM (reghdfe),
 *   absorb(village_code wave_num) vce(cluster village_code).
-*   Headline: D_treat on conflict_any = -0.0194*** (SE 0.0033), N=225,325.
-*   CS(2021) overall ATT = -0.0117 (SE 0.0055), N=220,575 (1.2 pp; ~one quarter of
+*   Headline: D_treat on conflict_any = -0.0203*** (SE 0.0034), N=222,335.
+*   CS(2021) overall ATT = -0.0108 (SE 0.0055), N=217,506 (1.1 pp; ~one quarter of
 *   the 4.8% pre-treatment rate among ever-treated villages).
+*   (Fable audit 2026-07-21: the previous version of this comment, -0.0194/
+*   N=225,325 and -0.0117/N=220,575, was stale and did not match any current
+*   log or table; reproduced fresh via 08_robust_extra_absorbing_nb2005.do and
+*   12_reanchor2005/12f_csdid_p2005.do on 2026-07-21.)
 *
 * PORTABILITY: set `root' and `GIS_PYTHON' below to local paths before running.
 * RUNTIME: several csdid steps are slow (5-20 min); full Tier-B run ~ a few hours.

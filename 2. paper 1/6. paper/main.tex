@@ -315,6 +315,17 @@ channel implies a \textit{positive} reduced-form effect, in which damage lowers
 income, lower income lowers the opportunity cost of fighting, and a lower
 opportunity cost raises conflict.
 
+% Fable audit note (2026-07-21): dejuan2020 (De Juan, Pierskalla & Schwarz 2020,
+% World Development) was previously co-cited here, and was the sole citation for
+% the parallel "post-disaster monitoring" passage in the mechanisms section
+% below, for an external-monitoring/deterrence claim. On inspection, De Juan
+% et al.'s actual mechanism is social cohesion from a common threat, moderated
+% by aid-distribution equity, not external-actor deterrence; it is a better fit
+% for the aid/institutional-persistence claim two paragraphs below (kept there)
+% and for the social-cohesion question in Section~\ref{subsec:mech_socialcapital}
+% (kept there too). Left only \citet{berman_et_al2011} here, which is
+% specifically about troop presence and the cost of violence; the parallel
+% passage below is updated the same way.
 \paragraph{Contact disruption and emergency coordination.}
 The competing channel runs the other way. Communal conflict requires
 inter-group contact: shared spaces, mobility, and the capacity to coordinate.
@@ -323,7 +334,7 @@ points. When affected communities are physically cut off from each other,
 potential violence is suppressed regardless of grievances. At the same time,
 disaster response can bring a temporary surge of external monitoring, namely
 military deployments, emergency teams, and external NGOs, that raises the cost
-of organizing violence \citep{dejuan2020, berman_et_al2011}; whether this
+of organizing violence \citep{berman_et_al2011}; whether this
 external presence, rather than durable village policing, is what changes is an
 empirical question we return to below. Prior work shows that
 disasters can redirect social participation and preferences toward recovery-oriented
@@ -336,7 +347,7 @@ evidence points to disrupted communication, contact, and mobilization capacity r
 than to rising solidarity. And households in recovery mode
 concentrate resources on reconstruction rather than conflict, which itself
 changes the opportunity-cost calculus in the opposite direction from the
-income-destruction prediction \citep{aldrich2012}.
+income-destruction prediction \citep{dube_vargas2013}.
 
 \paragraph{Why a temporary shock can have persistent effects.}
 The shaking lasts seconds, but a strong earthquake is a temporary shock to the
@@ -816,12 +827,12 @@ pre-treatment coefficient does not reject for either outcome ($-0.0062$, $p = 0.
 composite; $-0.0065$, $p = 0.35$ \emph{warga}). A joint Wald test of all ten
 pre-treatment group-time ATT($g,t$) coefficients, which does not net offsetting
 signs against each other, tells a less reassuring story for the composite outcome:
-it rejects ($\chi^2(10) = 22.9$, $p = 0.007$). The aggregated event-study leads
+it rejects ($\chi^2(9) = 22.9$, $p = 0.007$). The aggregated event-study leads
 oscillate in sign ($t_{-2} = +0.029$, $t_{-1} = -0.038$) rather than forming a
 monotone differential trend of the kind that would systematically bias the estimate,
 but we do not read that aggregation as the source of the joint rejection, which is
 over the underlying group-time cells. The definition-stable \emph{warga} outcome, by
-contrast, passes the same joint test cleanly ($\chi^2(10) = 13.4$, $p = 0.15$). The
+contrast, passes the same joint test cleanly ($\chi^2(9) = 13.4$, $p = 0.15$). The
 composite rejection is also not an artifact of the 2008 conflict-definition change:
 because every control enters lagged by one wave, the first (2005) wave drops out of
 the estimation for want of a prior wave to lag, so the estimation sample is entirely
@@ -871,11 +882,12 @@ one wave for about 21 percent of ever-treated villages. Re-timing first exposure
 to the first survey wave enumerated \emph{after} the initial MMI$\geq$VI event
 removes that calendar artifact and returns the average pre-trend to insignificance
 (composite $p = 0.40$; \emph{warga} $p = 0.35$). A residual signal remains in the
-composite, however: the joint Wald test of all ten pre-treatment group-time
-ATT($g,t$) coefficients rejects ($\chi^2(10) = 22.9$, $p = 0.007$), with the
+composite, however: the joint Wald test of the nine estimable pre-treatment
+group-time ATT($g,t$) coefficients (one is collinear with the model and
+dropped) rejects ($\chi^2(9) = 22.9$, $p = 0.007$), with the
 aggregated leads oscillating in sign rather than trending, while the
 definition-stable \emph{warga} outcome passes the joint test cleanly
-($\chi^2(10) = 13.4$, $p = 0.15$).
+($\chi^2(9) = 13.4$, $p = 0.15$).
 Section~\ref{sec:robustness} discloses the residual individual
 leads in full, shows that the Sun--Abraham leads are
 individually cleaner and that part of the residual reflects the 2008 conflict-definition
@@ -929,8 +941,8 @@ concentrated one wave after onset ($t_{+1} = -0.0084^{**}$, $p = 0.039$). The
 pre-trend average coefficient is small and insignificant for both ($p = 0.40$
 composite and $0.35$ \emph{warga}), but a joint Wald test of all pre-treatment
 group-time ATT($g,t$) coefficients rejects for the composite outcome
-($\chi^2(10) = 22.9$, $p = 0.007$) while the \emph{warga} outcome passes it cleanly
-($\chi^2(10) = 13.4$, $p = 0.15$); Section~\ref{sec:robustness} dissects this. Panel~B reports the
+($\chi^2(9) = 22.9$, $p = 0.007$) while the \emph{warga} outcome passes it cleanly
+($\chi^2(9) = 13.4$, $p = 0.15$); Section~\ref{sec:robustness} dissects this. Panel~B reports the
 Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
 immediate effects ($t_0 = -0.0174^{***}$ composite; $-0.0072^{**}$
 definition-consistent); its pre-treatment leads are individually insignificant
@@ -1144,14 +1156,14 @@ post-treatment decline. The aggregate average does not reject
 ($\text{Pre\_avg} = -0.006$, $p = 0.40$), but this is not a clean pass, and we
 report the sharper test rather than summarize it away: a joint Wald test of all ten
 pre-treatment group-time ATT($g,t$) coefficients rejects for the composite outcome
-($\chi^2(10) = 22.9$, $p = 0.007$). The aggregated event-study leads Tm2 ($+0.029$,
+($\chi^2(9) = 22.9$, $p = 0.007$). The aggregated event-study leads Tm2 ($+0.029$,
 $p = 0.001$) and Tm1 ($-0.038$, $p = 0.066$) cancel in the average and form an
 oscillation rather than a monotone trend toward the treatment-period pattern, though
 the joint rejection is over the underlying group-time cells, not those two leads
 alone; the Sun--Abraham leads are
 individually cleaner (only a marginal Tm2, $p = 0.08$). The definition-consistent
 \emph{warga} outcome carries only a small marginal Tm2 lead ($+0.018$, $p = 0.011$)
-and passes the joint test cleanly ($\chi^2(10) = 13.4$, $p = 0.15$), one reason we
+and passes the joint test cleanly ($\chi^2(9) = 13.4$, $p = 0.15$), one reason we
 treat it as a co-primary outcome; and the HonestDiD
 bounds in Section~\ref{subsec:honestdid} quantify how much residual pre-trend
 violation the result can absorb.
@@ -2058,7 +2070,7 @@ effects that fade as infrastructure rebuilds; that felt-but-non-damaging shaking
 \paragraph{Post-disaster monitoring.}
 Large earthquakes bring a temporary surge of \emph{external} actors (military,
 emergency teams, NGOs) that raises the cost of organizing violence
-\citep{dejuan2020}. We flag this as the most tentative channel, because PODES
+\citep{berman_et_al2011}. We flag this as the most tentative channel, because PODES
 cannot measure the temporary surge directly and the one durable state-presence
 proxy it records, police-post presence, in fact \emph{declines} after exposure
 (Section~\ref{subsec:covtrends}). Monitoring therefore operates through this
@@ -2070,7 +2082,7 @@ lasting village policing.
 During reconstruction, resources shift toward rebuilding and transfers, and
 post-earthquake labor demand can reallocate into construction and raise wages
 rather than collapse \citep{kirchberger2017}, lowering the return from conflict, a
-force opposite to the income-destruction channel \citep{aldrich2012}.
+force opposite to the income-destruction channel \citep{dube_vargas2013}.
 
 The rising theft signals active individual-predation incentives, though on its own
 it does not identify one. Theft can rise because lost income lowers the return to
@@ -2172,7 +2184,15 @@ $-0.0014$, SE $= 0.002$) or distance to the district capital ($+0.0007$,
 SE $= 0.004$); we read the road null as a null on this moderator rather than against
 the contact channel, whose relevant margin is the communication infrastructure the
 shock disrupts rather than road access, which typically stays passable after
-moderate shaking \citep{civelli_et_al2023}.
+moderate shaking.
+% Fable audit note (2026-07-21): civelli_et_al2023 (Civelli, Gaduh, Rothenberg &
+% Wang 2023, Economic Journal) was previously cited here. That paper is about
+% urban sprawl and social capital in Indonesian cities and does not discuss
+% earthquakes or road damage; it was a mis-citation and is removed rather than
+% replaced. % TODO(author): if this road-passability claim needs a citation,
+% a source on road/infrastructure damage thresholds from moderate MMI shaking
+% (e.g. an engineering seismology or post-disaster infrastructure survey) would
+% fit better than any source currently in references.bib.
 
 The fourth prediction of Section~\ref{sec:theory} concerns group structure.
 Because communal violence is fought \emph{between} groups, the contact and

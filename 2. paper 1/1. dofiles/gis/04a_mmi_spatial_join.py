@@ -213,7 +213,28 @@ def join_raster(
         src = cast(Any, src_raw)
         nodata = float(src.nodata) if src.nodata is not None else 999.0
         crs_obj = src.crs
-        epsg = int(crs_obj.to_epsg()) if crs_obj is not None else 4326
+        if crs_obj is None:
+            # Fable audit note (2026-07-21): ShakeMap .flt rasters carry no
+            # embedded CRS tag (confirmed on the current raster set), so this
+            # branch runs for essentially every event. Per gis-pipeline-paper1.md
+            # ("ShakeMap rasters are already WGS 84 -- no reprojection needed,
+            # but verify anyway"), we assume EPSG:4326 explicitly rather than
+            # silently defaulting, and log it once per process so the assumption
+            # is visible in the run log instead of buried in a ternary.
+            if not getattr(join_raster, "_warned_missing_crs", False):
+                log.warning(
+                    "Raster %s has no embedded CRS; assuming EPSG:4326 (WGS 84) "
+                    "per project convention. This warning is logged once per run.",
+                    raster_path,
+                )
+                join_raster._warned_missing_crs = True
+            epsg = 4326
+        else:
+            epsg = int(crs_obj.to_epsg())
+            assert epsg == 4326, (
+                f"Raster {raster_path} has unexpected CRS EPSG:{epsg}, expected "
+                "EPSG:4326 (WGS 84). Reproject explicitly before joining."
+            )
         raster_bounds = src.bounds
 
     if centroid_coords is not None:
