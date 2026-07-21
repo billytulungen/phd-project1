@@ -1099,7 +1099,15 @@ ranging from $-0.011$ to $-0.020$ (the pooled CS ATT significant at 5 percent,
 the remaining estimators at 1 percent); the modest variation
 across rows reflects sample, controls, and estimand rather than the sign or
 direction of the result, and every confidence interval lies below
-zero.
+zero. The suite includes the imputation estimator of
+\citet{borusyak_et_al2024}, the efficient heterogeneity-robust estimator
+recommended alongside Callaway--Sant'Anna in the current
+difference-in-differences synthesis \citep{roth_et_al2023}. At $-0.0152$
+($p < 0.01$) it is more precise than the doubly-robust CS ATT, as its
+efficiency under homogeneity predicts. It also imposes a stronger identifying
+assumption, namely parallel trends in all periods rather than only after
+treatment, so we retain CS(2021) as the primary estimator and read the
+imputation estimate as an efficiency benchmark.
 
 \input{tables/tab_estimator_comparison.tex}
 

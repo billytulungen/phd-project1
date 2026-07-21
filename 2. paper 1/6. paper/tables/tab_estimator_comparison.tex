@@ -16,6 +16,7 @@
 TWFE ($D_{\text{treat}}$)                & $-0.0203^{***}$ & $(0.0034)$ & Yes & 222{,}335 \\
 TWFE ($D_{\text{treat}}$, balanced)      & $-0.0112^{***}$ & $(0.0026)$ & No  & 296{,}079 \\
 CS(2021) overall ATT                     & $-0.0108^{**}$  & $(0.0055)$ & Yes & 217{,}506 \\
+BJS imputation (Borusyak et al.)         & $-0.0152^{***}$ & $(0.0042)$ & Yes & 217{,}777 \\
 Sun--Abraham IW, effect at $t_0$         & $-0.0174^{***}$ & $(0.0042)$ & No  & 270{,}228 \\
 dCdH, Effect$_1$ (absorbing)             & $-0.0174^{***}$ & $(0.0042)$ & No  & 221{,}855 \\[6pt]
 \multicolumn{5}{l}{\textit{Panel B: Episodic exposure ($D_{\text{interval}}$, non-absorbing, can switch from 0 to 1 and back to 0)}} \\[3pt]
@@ -31,10 +32,13 @@ conflict. All rows use the survey-window-aligned exposure timing (first
 PODES wave enumerated after the event). Point estimates differ across rows
 because of sample (balanced vs.\ unbalanced), controls (lagged controls
 unavailable at the 2005 baseline wave, so no-controls rows retain it), and
-estimand (overall ATT vs.\ effect at $t_0$ vs.\ switcher effect); all seven
+estimand (overall ATT vs.\ effect at $t_0$ vs.\ switcher effect); all eight
 estimates are negative and significant, the pooled CS(2021) ATT at the 5
-percent level and the remaining six at the 1 percent level.
+percent level and the remaining seven at the 1 percent level.
 CS(2021): doubly-robust, not-yet-treated control, analytical SEs.
+BJS: Borusyak, Jaravel \& Spiess imputation estimator, efficient under
+homogeneity but requiring parallel trends in all periods (a stronger
+assumption than CS, which requires it only post-treatment).
 Sun--Abraham: interaction-weighted, never-treated control cohort.
 dCdH: de Chaisemartin \& D'Haultf\oe{}ille. SE clustered at village level.
 * $p<0.1$ ** $p<0.05$ *** $p<0.01$} \\
