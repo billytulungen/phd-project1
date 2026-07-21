@@ -48,7 +48,15 @@ cd "/Users/billytulungen/PhD Project/2. paper 1"
 * Omit for full run (all 3 native baselines, backward-compatible).
 args req_baseline
 
-log using "2. log/04_mmi_merge_native.log", replace text
+* Fable audit fix (2026-07-21): this file used to log to one shared filename
+* regardless of which baseline was requested. Because it is invoked once per
+* baseline by separate wrapper do-files (e.g. 07b_merge_nb2005.do passes
+* req_baseline="nb2005"), each single-baseline invocation silently overwrote
+* the previous baseline's log, so only the last-run baseline ever kept an
+* audit trail. Suffix the log filename by the requested baseline (or "_all"
+* when run without an argument) so every vintage keeps its own log.
+local _logsuffix = cond("`req_baseline'" != "", "_`req_baseline'", "_all")
+log using "2. log/04_mmi_merge_native`_logsuffix'.log", replace text
 
 di _dup(70) "="
 di "04_mmi_merge_native.do  $S_DATE  $S_TIME"
