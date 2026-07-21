@@ -34,7 +34,9 @@
       "Bash(awk '/\\\\\\\\section\\\\{Mechanisms\\\\}/{f=1} f&&/\\\\\\\\subsection\\\\{/{print NR\": \"$0} /\\\\\\\\section\\\\{External Evidence/{f=0}' main.tex)",
       "Bash(awk '/\\\\\\\\section\\\\{Mechanisms\\\\}/{f=1} /\\\\\\\\section\\\\{External Evidence/{f=0} f&&/\\\\\\\\subsection\\\\{/{print NR}' main.tex)",
       "Bash(pdflatex -interaction=nonstopmode -halt-on-error main.tex)",
-      "Bash(bibtex main *)"
+      "Bash(bibtex main *)",
+      "Bash(ogrinfo -so \"3. temp/peta_desa_2003.gpkg\" peta_desa_2003)",
+      "Bash(ogrinfo -so \"3. temp/peta_desa_2005.gpkg\")"
     ]
   },
   "hooks": {
