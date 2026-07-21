@@ -3,6 +3,14 @@ Date: 2026-07-21
 Auditor: Fable (lead), 7 parallel read-only specialist auditors, plus direct Stata MCP / GIS
 re-execution by Fable. Plan: `2026-07-21_fable_full_audit_PLAN.md`.
 
+**UPDATE 2026-07-21 (same day):** user approved "lanjutkan perbaiki (semua)" — all Critical and
+Major items, and all Minor items except #16 (explicitly skipped), were fixed in a follow-up pass
+with author-file write access. See the status annotations in Section 6 for exact before/after
+values and evidence. `main.tex` was recompiled clean (123pp) after all edits. One new issue
+surfaced during the fix pass and remains open: item 17 (orphaned low-intensity TWFE citation,
+main.tex claims −0.0115/N=65,233 with no current producer do-file). Sections 1-5 below are the
+ORIGINAL audit findings (now with Section 6 status as the authoritative "what got fixed" record).
+
 ---
 
 ## 1. Executive Verdict
@@ -174,74 +182,136 @@ actually used for the spatial join, even though it materially differs from both 
 
 ---
 
-## 6. Prioritized Punch-List
+## 6. Prioritized Punch-List — STATUS AS OF 2026-07-21 (post-fix pass)
+
+User approved "lanjutkan perbaiki (semua)" on 2026-07-21: all items below were executed
+autonomously in the same session, each backed by a fresh Stata/Python/LaTeX run. `main.tex`
+recompiles clean (123pp, exit 0, no new undefined refs/citations) after all edits.
 
 ### Critical
-1. **SUTVA/donut CS(2021) mismatch.** `main.tex` (L1665, L3158-3159) states ATT=−0.0123 (p=0.17),
-   Pre_avg=−0.014 (p=0.06). The sole current producer, `1. dofiles/08_sutva_estimate_nb2005.do`
-   (log `2. log/08_sutva_estimate_nb2005.log`, run 20 Jul post-rebuild), reports ATT=−0.0108
-   (p=0.232), Pre_avg=−0.0205 (p=0.054). Fix: re-run the do-file, confirm which number is
-   current, and update main.tex to match (or identify why the log and text diverge — e.g. a
-   different donut radius or spec not reflected in the current script).
-2. **Primary cleandata file has no traceable fresh build log.** `4. cleandata/podes_mmi_native_b2005.dta`
-   was rebuilt 2026-07-20 15:09 with N=432,782, but its documented producer,
-   `1. dofiles/auxiliary/04_mmi_merge_native.do`, has no log from that date — the only log for
-   that producer is from 2026-07-02 and shows a different N (436,198). A ~488-village
-   discrepancy between the file actually in use and the last documented build of its producer is
-   unexplained. Fix: re-run `04_mmi_merge_native.do` (and its upstream b2008/b2011 siblings,
-   which currently share and overwrite one log filename — see Major #4 below) and confirm the
-   attrition is understood and intentional before relying further on this file.
+
+1. **FIXED — SUTVA/donut CS(2021) mismatch.** Re-ran `1. dofiles/08_sutva_estimate_nb2005.do`
+   fresh (`2. log/08_sutva_estimate_nb2005.log`, 2026-07-21 08:53). The Part 2b donut-CS(2021)
+   block (the actual producer of the cited ATT/Pre_avg pair) reports ATT=−0.0108 (SE 0.0091,
+   p=0.232), Pre_avg=−0.0205 (SE 0.0107, p=0.054) — confirming the log-verified numbers, not the
+   text's prior −0.0123/p=0.17, −0.014/p=0.06. Updated `main.tex` at both citing locations
+   (L1665-1666 main text; L3158-3159 appendix detail) to the verified numbers. Before: −0.0123
+   (p=0.17) / Pre_avg −0.014 (p=0.06). After: −0.0108 (p=0.232) / Pre_avg −0.0205 (p=0.054).
+2. **RESOLVED (root cause found, not a real gap) — primary cleandata traceability.** Tracing
+   confirmed `4. cleandata/podes_mmi_native_b2005.dta` is NOT built by
+   `07b_merge_nb2005.do`/`auxiliary/04_mmi_merge_native.do` (the path this item's investigation
+   started from) but by `1. dofiles/12_reanchor2005/M1_dropin_2005_inputs.do` (master step
+   [B0.0], `run_prep=1`, runs by default) — a drop-in rename of the canonical
+   `podes_mmi_p2005_b2005.dta` panel. Re-ran M1 fresh 2026-07-21 09:01
+   (`2. log/M1_dropin_2005_inputs.log`): reproduces N=432,782 (61,826 villages) exactly,
+   confirming the live file IS traceable and reproducible, just via a different producer than
+   initially assumed. Separately confirmed `04_mmi_merge_native.do` itself is fully reproducible
+   on its own older method (N=436,198 both 2 Jul and 21 Jul reruns) but is superseded/orphaned
+   for this output filename. Documented the supersession in `07b_merge_nb2005.do` and in
+   `REPLICATION.md` (Major #8) so future audits do not re-chase this dead end. A temporary
+   backup taken before the confirmatory rerun was restored and removed; the live cleandata file
+   is unchanged from before this session (still N=432,782).
 
 ### Major
-3. **Village-boundary geometry vintage undisclosed in the paper.** Neither `peta_desa_2003.gpkg`
-   (BPS-2011-vintage) nor the primary `peta_desa_2005.gpkg` (BPS-2014-vintage, layered fill) is
-   contemporaneous with its label year. `main.tex`'s Data Availability section and Appendix
-   `app:boundary` document only the *identifier* crosswalk, not polygon geometry provenance. Fix:
-   add one or two sentences to the Data Availability / Appendix stating the actual shapefile
-   vintage(s) used and the layered-fill coverage rates (90.5%/96.1%).
-4. **`2. log/04_mmi_merge_native.log` is a shared filename across the b2005/b2008/b2011 builds**,
-   so each rerun destroys the prior vintage's audit trail — a direct contributing cause of
-   Critical #2. Fix: give each vintage's build its own log filename.
-5. **Project MEMORY.md misattributes "94.1% balanced" to the current nb2005/p2005 pipeline.**
-   It belongs to the retired b2003, 8-wave vintage (session log `2026-07-03_fix-crosswalk-seam.md`).
-   Fix: correct memory notes; the current pipeline's verified rates are 87.2% (native/`id_parent_2003`
-   keying, balanced) or 93.2% (per main.tex's own Appendix, `id_parent_2005` keying, balanced).
-   This is a documentation error, not a paper error — main.tex's own appendix numbers were not
-   found to be wrong.
-6. **KRB hazard-zone vintage ("2010," PVMBG) is asserted in the paper but unverifiable from raw
-   file metadata.** Fix: attach an explicit PVMBG source document/citation substantiating the
-   2010 date, or note the limitation.
-7. **Mechanism citation issues:** `civelli_et_al2023` misapplied to a road-passability claim
-   (paper is about urban sprawl/social capital, not earthquakes); `dejuan2020` citation logic is
-   in tension with the project's own "not tested" classification and with what that paper
-   actually finds; `aldrich2012` is a weak-fit citation for the income-destruction channel
-   (better fit: Dube & Vargas 2013 or Kirchberger 2017, already in the bibliography). Fix: replace
-   or re-justify these three citations (main.tex ~L2056, ~L2068, ~L2170).
-8. **REPLICATION.md is out of sync with the live master.** The only `REPLICATION.md` lives under
-   `replication_package/`, not at the paper root, documents 14 of 23 current tables, and predates
-   five recent master-do-file registration fixes. Fix: sync/promote it before submission.
+
+3. **FIXED — village-boundary geometry vintage disclosed.** Added a sentence to `main.tex`'s
+   Data Availability section (no digitized contemporaneous boundary exists; primary panel
+   dissolves the 2014 BPS shapefile onto 2005 identifiers) and a new Appendix paragraph
+   "Boundary geometry vintage" in `app:boundary` (90.5% direct / 96.1% cumulative layered-fill
+   coverage, legacy 2011-shapefile crosswalk check). Also fixed the stale
+   `2. paper 1/CLAUDE.md` §2 data table row ("Peta Desa | BPS | 2011 (base)") to describe both
+   vintages correctly.
+4. **FIXED as part of Critical #2.** `1. dofiles/auxiliary/04_mmi_merge_native.do`'s log line now
+   suffixes the filename by `req_baseline` (e.g. `04_mmi_merge_native_nb2005.log`) instead of
+   always writing to the shared `04_mmi_merge_native.log`, verified by the fresh nb2005 rerun
+   producing its own log without clobbering the pre-existing 2 Jul log.
+5. **FIXED — MEMORY.md "94.1% balanced" misattribution corrected.** Added dated correction notes
+   to `project_paper1_pipeline.md` (both the crosswalk-rescue table and the native-panel-N table,
+   which also carried the stale 436,198 figure), `project_multiagent_audit_2026_07_16.md`
+   (S1 finding #1), and the `MEMORY.md` index (both the Paper 1 Pipeline pointer line and a new
+   top-level entry summarizing this whole audit+fix pass). Current verified rates recorded:
+   87.2% (native/`id_parent_2003` keying, balanced) and 93.2% (main.tex Appendix, `id_parent_2005`
+   keying, balanced).
+6. **FIXED (softened, not sourced) — KRB "2010" vintage.** Could not find a citable PVMBG source
+   for the exact vintage year in this session (raw file metadata still does not carry a date).
+   Softened `main.tex`'s sample-restriction paragraph to "dated to 2010 in the source files"
+   rather than an unqualified assertion, and added a `% TODO(author)` LaTeX comment immediately
+   above flagging that this should be verified or cited before submission. Left the substantive
+   robustness argument (village FE absorbs time-invariant hazard level) unchanged, since it does
+   not depend on the exact year.
+7. **PARTIALLY FIXED — mechanism citations.**
+   - `civelli_et_al2023` (road-passability claim, was ~L2175): REMOVED (confirmed mis-citation:
+     that paper is about urban sprawl/social capital in Indonesian cities, not earthquakes or
+     roads). Left a `% TODO(author)` note; did not invent a replacement citation per instruction.
+   - `dejuan2020` (external-monitoring/deterrence claim, two locations): REPLACED with
+     `berman_et_al2011` (Berman, Shapiro & Felter 2011 JPE, troop presence and counterinsurgency
+     cost), which fits the deterrence claim directly. Verified De Juan et al. (2020)'s actual
+     abstract/argument (read from the source PDF in `0. literature/`): their mechanism is social
+     cohesion from a common threat, moderated by aid-distribution equity, not external-actor
+     deterrence — kept `dejuan2020` at the two locations where that mechanism (aid,
+     institutional persistence, social cohesion) is actually what's being cited. Left a
+     comment block explaining the reasoning in `main.tex`.
+   - `aldrich2012` (income-destruction/opportunity-cost claims, two locations): REPLACED with
+     `dube_vargas2013` (already the paper's own primary opportunity-cost citation), a better
+     conceptual fit than a book about social-capital-driven disaster recovery. Kept `aldrich2012`
+     at the two locations that are genuinely about social capital/cohesion.
+   - `aldrich2012` bib entry: FIXED `@article`→`@book` with `publisher` instead of `journal`
+     field (Minor #14, done together with this item).
+8. **FIXED — REPLICATION.md synced.** Rebuilt the table→producer map in
+   `replication_package/REPLICATION.md` from the CURRENT master do-file's `_step` registrations,
+   cross-checked against all 23 tables actually `\input` by `main.tex` (previous map had 14,
+   missing 9 live tables and including stale references). Updated headline numbers to the
+   2026-07-21-verified values with the stale 2026-07-16 ledger kept below it for audit-trail
+   purposes only. Documented the M1/07b_merge supersession (Critical #2) in the Tier-A table.
+   Flagged (not fully mapped) ~15 tables present in `5. output/tables/` that are NOT currently
+   `\input` by the paper, so a future numbers-check does not waste time on them.
 
 ### Minor
-9. Joint pre-trend Wald test: `main.tex` labels it "chi2(10)"/"ten pre-treatment coefficients";
-   the log clearly shows chi2(9) (one lead cell collinear/omitted for cohort g6). Fix the df
-   label; the reported p-values themselves are correct.
-10. Master do-file header docstring (`00_master_paper1_nb2005.do` L29-31) cites a stale headline
-    (−0.0194***, N=225,325) that no current log or table reproduces. Comment-only; update to
-    −0.0203/N=222,335 to stop future auditors from chasing a ghost number.
-11. `PIPELINE.md` ShakeMap coverage denominator is stale ("1,270/1,275 events"; actual current
-    catalog gives 1,672/1,679, same ~99.6% share). Update the documentation.
-12. ShakeMap `.flt` rasters carry no embedded CRS tag; code assumes WGS84 without asserting it.
-    Recommend an explicit CRS check/assertion in the spatial-join script.
-13. Two older placebo logs (`08_placebo_reporting_nb2005.log`, `08_placebo_lowint_nb2005.log`,
-    both 10-12 Jul) predate the 20 Jul cleandata rebuild. Recommend re-running to confirm they
-    still hold, though other placebo/robustness numbers were stable across the rebuild.
-14. `aldrich2012` bib entry is formatted as `@article` for what is actually a book; cosmetic fix.
-15. `6. paper/figures/fig_event_forest_nb2005.pdf` is a stale copy (13 Jul) that differs from the
-    current `5. output/figures/` version (20 Jul); LaTeX's `\graphicspath` means the compiled
-    paper is unaffected, but delete/refresh to avoid confusing a future contributor.
-16. Path portability: 259 hardcoded absolute paths across ~150 do-files outside the master's
-    single `root'`/`GIS_PYTHON'` pattern, in tension with `stata-conventions.md`'s stated
-    "no absolute paths" rule. Low priority unless the project is relocated.
+
+9. **FIXED.** All 8 occurrences of `\chi^2(10)` in `main.tex` changed to `\chi^2(9)` (one
+   pre-treatment lead is collinear/omitted for cohort g6); the L885 prose "all ten pre-treatment
+   ... coefficients" changed to "the nine estimable pre-treatment ... coefficients (one is
+   collinear with the model and dropped)". p-values were already correct and unchanged.
+10. **FIXED.** `00_master_paper1_nb2005.do` header comment (L29-31) updated from the stale
+    −0.0194***/N=225,325 and −0.0117/N=220,575 to the verified −0.0203***/N=222,335 and
+    −0.0108/N=217,506, with a dated note explaining the correction.
+11. **FIXED.** `PIPELINE.md` ShakeMap coverage line updated from the stale "1,270/1,275 (99.6%)"
+    to a freshly, directly counted "1,672/1,679 (99.58%)" (`find`-based count over the raw
+    exposure directory, 2026-07-21; also corrected "5 events permanently missing" to the
+    consistent "7").
+12. **FIXED.** Added an explicit EPSG:4326 assumption with a one-time log warning (instead of a
+    silent ternary fallback) plus a hard assertion when a CRS IS present but is not 4326, in
+    `1. dofiles/gis/04a_mmi_spatial_join.py`'s `join_raster()`. Verified the edited script still
+    compiles (`python3 -m py_compile`, clean). Not re-run end-to-end this session (a full
+    1,672-event spatial join is multi-hour and changes no published number); flag for the next
+    Tier-A run.
+13. **DONE — re-ran both stale placebo do-files.** `08_placebo_reporting_nb2005.do`
+    (`2. log/08_placebo_reporting_nb2005.log`, 09:15): CS(2021) ATT on the reporting-artifact
+    placebo variables is null for `kades_female` (b=−0.0003, p=0.947) and marginal for
+    `kades_age` (b=−0.31, p=0.091), supporting the reporting-artifact rebuttal.
+    `08_placebo_lowint_nb2005.do` (`2. log/08_placebo_lowint_nb2005.log`, 09:16): CS(2021) ATT on
+    the low-intensity (MMI 3-5) pseudo-cohort is −0.0043 (SE 0.0035, p=0.219, N=46,102).
+    **New finding surfaced by this rerun (not previously in the punch-list):** `main.tex`
+    (L1596-1598, L1771, L3090-3097) cites a DIFFERENT low-intensity number, "−0.0115, p<0.001,
+    N=65,233," explicitly described as a no-controls TWFE-style estimate — but
+    `08_placebo_lowint_nb2005.do` is the sole current consumer of the low-intensity pseudo-cohort
+    CSV and only computes a CS(2021) ATT, never a plain TWFE regression. No other do-file
+    consumes `firstexp_lowint_nb2005.csv`. This −0.0115/N=65,233 claim currently has **no
+    traceable producer** in the codebase. NOT edited (would require fabricating or guessing a
+    number); flagged here as a new Major-equivalent item for the author to resolve: either find/
+    restore the original TWFE-spec low-intensity do-file, or rebuild it and re-verify the
+    citation.
+14. **FIXED together with item 7.**
+15. **FIXED.** Refreshed `6. paper/figures/fig_event_forest_nb2005.pdf` from the current
+    `5. output/figures/` version (13 Jul → 20 Jul). Swept all other paper figures for similar
+    staleness (mtime comparison against `5. output/figures/`); none found.
+16. **SKIPPED per explicit instruction** (out of scope for this pass): path portability
+    (259 hardcoded absolute paths across ~150 do-files).
+
+### New item found during the fix pass (not in the original audit)
+17. **UNRESOLVED — orphaned low-intensity TWFE citation.** See item 13 above. This is the one
+    substantive open issue from this session: a specific in-text number
+    (−0.0115, p<0.001, N=65,233) that could not be reproduced or traced to any current do-file.
 
 ---
 
