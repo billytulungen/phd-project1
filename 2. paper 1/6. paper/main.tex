@@ -513,8 +513,13 @@ similar tectonic settings, making the comparison group more coherent.
 The restricted sample covers Sumatra, Java, Bali, Nusa Tenggara, Sulawesi,
 Maluku, and Papua.
 
+% TODO(author): the "2010" vintage below is taken from the source PVMBG raster and
+% vector file set as we received them; we have not been able to independently
+% confirm this date against a citable published PVMBG document, so it should be
+% verified (or an explicit PVMBG source added) before submission.
 A natural concern is whether the hazard classification is itself endogenous to the
-earthquakes we study. The KRB zones we use date from 2010, so they postdate the
+earthquakes we study. The KRB zones we use are dated to 2010 in the source files;
+on that vintage they postdate the
 2004--2009 events (Aceh, Yogyakarta, Padang) and predate the later ones (Aceh
 Singkil 2011, Pidie Jaya 2016, Lombok and Palu 2018, Cianjur 2022). Two features
 make this unlikely to introduce post-treatment conditioning. First, the KRB
@@ -2325,8 +2330,9 @@ digitized boundary shapefile exists for years contemporaneous with every panel w
 so we dissolve the most accurate available BPS vintage onto the target identifiers
 (the 2014 BPS shapefile onto 2005 parent identifiers for the primary panel, with a
 layered fallback described in Appendix~\ref{app:boundary}). The
-seismic-hazard zones from the Center for Volcanology and Geological Hazard Mitigation
-(PVMBG) are from the 2010 kawasan rawan gempa map. The conflict outcomes and village covariates come from the Village Potential
+seismic-hazard zones are from the kawasan rawan gempa map of the Center for
+Volcanology and Geological Hazard Mitigation (PVMBG); Section~\ref{sec:data} discusses
+the map's vintage and its implications for the sample restriction. The conflict outcomes and village covariates come from the Village Potential
 Survey (PODES), and the household mechanism data (not yet used) from the National
 Socio-Economic Survey (Susenas); both are restricted BPS microdata available to
 researchers on application to BPS. The replication package, including all code and the
@@ -2520,6 +2526,24 @@ villages. Unmatched codes
 are concentrated in newly created administrative areas whose MFD chains
 are broken and in territory reorganizations (notably new provinces in
 Papua).
+
+\paragraph{Boundary geometry vintage.}
+The match rates above concern village identifiers, which are distinct from the
+underlying polygon geometry used for the spatial join to ShakeMap MMI and the
+KRB hazard zones. No BPS shapefile digitized contemporaneously with 2005
+exists, so we build the primary boundary layer by dissolving the BPS 2014
+administrative shapefile onto 2005 parent identifiers: a direct dissolve
+covers 90.5 percent of villages, and a layered fallback (borrowing, in order,
+from alternate-vintage Master File Desa codes, then from an earlier
+2011-shapefile-based boundary layer, then from the 2003-parent boundary
+layer, each fallback validated against the province recorded in PODES GPS
+coordinates) raises cumulative coverage to 96.1 percent. The 2003-parent
+crosswalk check reported below (\citet{cassidy2025}-style robustness) uses an
+analogous boundary layer dissolved from the BPS 2011 shapefile. Because the
+treatment variable is a spatial join of raster MMI values to these polygons,
+using the most accurate digitized shapefile available, rather than a shapefile
+contemporaneous with the label year, is the more accurate choice for
+measuring exposure; we record it here for transparency.
 
 \paragraph{Why the analysis begins in 2005.}
 The analysis window is 2005--2024, and all village units are harmonized to
