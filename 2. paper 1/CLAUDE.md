@@ -100,7 +100,7 @@ Primary channel: **Economic Opportunity-Cost** (Becker 1968; Dube & Vargas 2013)
 | ACLED | ACLED Project | 2015–2024, event-level | **Robustness** conflict outcome |
 | USGS ShakeMap (MMI) | USGS | Per-earthquake, raster | Treatment variable |
 | KRB Map | PVMBG/ESDM | 2010 | Sample restriction |
-| Peta Desa | BPS | 2011 (base), harmonized | Village spatial boundary |
+| Peta Desa | BPS | 2014 shapefile dissolved onto 2005 parent IDs (primary, 96.1% cumulative coverage); 2011 shapefile dissolved onto 2003 IDs (legacy crosswalk check) | Village spatial boundary. Verified 2026-07-21: neither map is contemporaneous with its label year; see main.tex Appendix `app:boundary`, "Boundary geometry vintage." |
 
 ### PODES Wave & Field Month (CRITICAL)
 
