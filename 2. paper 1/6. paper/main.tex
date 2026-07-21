@@ -1594,12 +1594,18 @@ agrees but is not design-based on its own. A conservative province-level wild
 cluster bootstrap returns $p = 0.144$ (composite) and $p = 0.145$ (\emph{warga}),
 so under this demanding 28-cluster inference neither is individually significant,
 which we disclose. A low-intensity check using felt-but-non-damaging shaking (mean
-MMI in $[3,5)$) yields a negative effect ($-0.0115$, $p < 0.001$) that, on a common
-no-controls basis, is smaller than the no-controls MMI$\geq$VI effect ($-0.019$),
-so the gradient extends downward rather than collapsing to zero; the same band is
+MMI in $[3,5)$) yields a smaller, only marginally significant negative effect
+($-0.0047$, $p = 0.07$) that, on a common no-controls basis, is about 40 percent of
+the no-controls MMI$\geq$VI effect ($-0.0113$). The point estimate stays negative
+and scales down with intensity rather than reversing sign, so the intensity gradient
+runs downward even if it is faint at the lowest band; the same band is
 what \citet{bai2023} uses to identify a legitimacy-driven \emph{increase} in
-historical China, whereas here it moves conflict the opposite way, consistent with
-a capacity channel.
+historical China, whereas here it moves conflict, if weakly, in the opposite
+direction, consistent with a capacity channel.
+% TODO(author): numbers reverified 2026-07-21 (diag_lowint_nocontrols_nb2005.log).
+% The low-intensity effect is now a marginal -0.0047 (p=0.07), not the pre-rebuild
+% -0.0115 (p<0.001); please confirm the softened "faint gradient" framing reads as
+% intended.
 
 \paragraph{HonestDiD sensitivity.}
 \label{subsec:honestdid}
@@ -1768,9 +1774,9 @@ $-0.017$ (marginal at 10 percent under event clustering), but the equal-weighted
 mean of the 26 event-specific effects is $-0.007$ ($p = 0.58$), with 15 of 26
 events negative.
 The forward-lag placebo is marginally negative rather than a clean null. The
-low-intensity (felt-but-non-damaging) check shows a negative effect, smaller than
-the no-controls MMI$\geq$VI benchmark, where a pure damage story predicts
-zero. Finally, parallel trends holds
+low-intensity (felt-but-non-damaging) check shows a smaller, only marginally
+significant negative effect, well below the no-controls MMI$\geq$VI benchmark,
+where a pure damage story predicts zero. Finally, parallel trends holds
 conditionally on the lagged covariates, but a baseline-covariate-by-wave test is
 marginally rejected ($p = 0.04$), a growth drift whose direction biases against
 the finding (Section~\ref{subsec:covtrends}). None of these overturns the
@@ -2754,7 +2760,7 @@ precise zero ($-0.001$), eleven of nineteen negative, indistinguishable from noi
 This appendix expands the displacement test of Section~\ref{subsec:displacement}.
 Two non-displacement readings fit the negative ring coefficients. These ring
 villages typically felt the same earthquakes at sub-VI intensities, and our
-low-intensity placebo shows felt shaking itself lowers conflict
+low-intensity placebo suggests felt shaking itself may somewhat lower conflict
 (Section~\ref{subsec:placebo_ri}); but the ring effect is not merely each village's
 own sub-VI dose, since conditioning on own continuous shaking leaves it essentially
 unchanged (0--25 km $-0.0076$; 50--100 km $-0.0082$, both $p<0.01$). And part
@@ -3090,15 +3096,23 @@ effect significant.
 Fourth, a low-intensity exposure check. We construct pseudo first-exposure
 cohorts from events with mean MMI in the felt-but-non-damaging $[3,5)$
 band, restricted to villages that never experience any event of MMI~V or
-above, and re-estimate the design ($N = 65{,}233$; pre-trend $p = 0.12$).
-The estimate is $-0.0115$ ($p < 0.001$). Because this check is estimated without
+above, and re-estimate the design ($N = 46{,}102$; pre-treatment average
+insignificant, $p = 0.54$). The two-way fixed-effects estimate is $-0.0047$
+($p = 0.07$), and the doubly-robust CS(2021) counterpart is a null $-0.0043$
+($p = 0.22$). Because this check is estimated without
 covariates, the like-for-like comparison is to the no-controls MMI$\geq$VI effect
-($-0.019$) and MMI$\geq$VII effect ($-0.030$), not to the covariate-adjusted
-headline; on that common basis the low-intensity effect is smaller, so the
-intensity gradient extends downward, but it is not the zero that a pure
-structural-damage story would predict. We read this honestly rather than
-as a failed placebo: felt shaking without damage still triggers emergency
+($-0.0113$) and MMI$\geq$VII effect ($-0.0232$), not to the covariate-adjusted
+headline; on that common basis the low-intensity effect is the smallest of the
+three and only marginally significant, so the intensity gradient extends downward
+without reaching the zero that a pure structural-damage story would predict. We
+read this cautiously rather than as either a clean effect or a failed placebo:
+felt shaking without damage still triggers emergency
 response and community mobilization, and villages in this band are also
+% TODO(author): numbers reverified 2026-07-21 (diag_lowint_nocontrols_nb2005.log,
+% diag_lowint_extras_nb2005.log, diag_lowint_pretrend_nb2005.log). Gradient
+% -0.0047 < -0.0113 < -0.0232 is monotone under TWFE; under CS the VII cell is
+% noisy (-0.0072, p=0.24, few >=VII clusters), so this passage reports TWFE for
+% the like-for-like gradient. Please confirm framing.
 disproportionately neighbors of harder-hit areas. What this check rules
 out is an artifact specific to the MMI~VI damage threshold; what it
 qualifies is any claim that physical destruction is the only operative

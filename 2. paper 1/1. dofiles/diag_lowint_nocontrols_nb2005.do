@@ -48,7 +48,18 @@ scalar b1 = _b[D_treat]
 scalar se1 = _se[D_treat]
 scalar p1 = 2*ttail(e(df_r), abs(_b[D_treat]/_se[D_treat]))
 scalar n1 = e(N)
-di as text "  RESULT MMI>=VI no-ctrl: b=" %8.4f b1 " SE=" %7.4f se1 " p=" %6.4f p1 " N=" %12.0fc n1
+di as text "  RESULT MMI>=VI no-ctrl (TWFE): b=" %8.4f b1 " SE=" %7.4f se1 " p=" %6.4f p1 " N=" %12.0fc n1
+
+di as text " "
+di as text "==== (1b) MMI>=VI, no controls, CS(2021) ===="
+set seed 42
+csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+csdid_estat simple
+mat RS1 = r(table)
+scalar cb1 = el(RS1,1,1)
+scalar cse1 = el(RS1,2,1)
+scalar cp1 = el(RS1,4,1)
+di as text "  RESULT MMI>=VI no-ctrl (CS): b=" %8.4f cb1 " SE=" %7.4f cse1 " p=" %6.4f cp1 " N=" %12.0fc e(N)
 
 * ================================================================
 * (2) PLACEBO: low-intensity MMI[3,5) absorbing D_low, NO CONTROLS
@@ -89,11 +100,24 @@ scalar b2 = _b[D_low]
 scalar se2 = _se[D_low]
 scalar p2 = 2*ttail(e(df_r), abs(_b[D_low]/_se[D_low]))
 scalar n2 = e(N)
-di as text "  RESULT low-int no-ctrl: b=" %8.4f b2 " SE=" %7.4f se2 " p=" %6.4f p2 " N=" %12.0fc n2
+di as text "  RESULT low-int no-ctrl (TWFE): b=" %8.4f b2 " SE=" %7.4f se2 " p=" %6.4f p2 " N=" %12.0fc n2
+
+di as text " "
+di as text "==== (2b) low-intensity, no controls, CS(2021) ===="
+set seed 42
+csdid conflict_any, ivar(village_code) time(wave_num) gvar(g_wave_low) method(dripw) notyet
+csdid_estat simple
+mat RS2 = r(table)
+scalar cb2 = el(RS2,1,1)
+scalar cse2 = el(RS2,2,1)
+scalar cp2 = el(RS2,4,1)
+di as text "  RESULT low-int no-ctrl (CS): b=" %8.4f cb2 " SE=" %7.4f cse2 " p=" %6.4f cp2 " N=" %12.0fc e(N)
 
 di as text " "
 di as text "==== SUMMARY (item #17) ===="
-di as text "  (1) MMI>=VI no-ctrl : b=" %8.4f b1 "  SE=" %7.4f se1 "  p=" %6.4f p1 "  N=" %12.0fc n1
-di as text "  (2) low-int no-ctrl : b=" %8.4f b2 "  SE=" %7.4f se2 "  p=" %6.4f p2 "  N=" %12.0fc n2
+di as text "  (1)  MMI>=VI no-ctrl TWFE : b=" %8.4f b1 "  SE=" %7.4f se1 "  p=" %6.4f p1 "  N=" %12.0fc n1
+di as text "  (1b) MMI>=VI no-ctrl CS   : b=" %8.4f cb1 "  SE=" %7.4f cse1 "  p=" %6.4f cp1
+di as text "  (2)  low-int no-ctrl TWFE : b=" %8.4f b2 "  SE=" %7.4f se2 "  p=" %6.4f p2 "  N=" %12.0fc n2
+di as text "  (2b) low-int no-ctrl CS   : b=" %8.4f cb2 "  SE=" %7.4f cse2 "  p=" %6.4f cp2
 di as text "==== DONE $S_DATE $S_TIME ===="
 log close
