@@ -4,8 +4,8 @@
 *     (event-time Tm4..Tp4, composite outcome conflict_any, pre-treatment
 *     visible). The previous saved figure was a stale group-ATT plot of the
 *     warga outcome that did not match the paper caption.
-* (2) NEW fig_estimator_comparison_nb2005.pdf: forest plot of the 7 verified
-*     estimates in tab_estimator_comparison.tex.
+* (2) fig_estimator_comparison_nb2005.pdf: forest plot of the 8 verified
+*     estimates in tab_estimator_comparison.tex (7 original + BJS imputation).
 * (Brace-free.) Output: 2. log/10_eventstudy_estcomp_figs_nb2005.log
 ********************************************************************************
 version 19
@@ -74,16 +74,21 @@ graph export "5. output/figures/fig_eventstudy_csdid_nb2005.pdf", replace
 di as text "  Saved: fig_eventstudy_csdid_nb2005.pdf"
 
 * ================= (2) estimator-comparison forest plot =================
-* Verified numbers from tab_estimator_comparison.tex (all from prior MCP logs)
+* Verified numbers matching tab_estimator_comparison.tex (rows 1-3,5-8) plus the
+* BJS imputation estimator (Borusyak-Jaravel-Spiess 2024; Roth et al. 2023 Table 2),
+* from diag_roth2023_bjs_nb2005.log 2026-07-21 (controls, N=217,777).
+* NOTE 2026-07-21: rows updated to current table values; the prior hardcode was a
+* stale pre-rebuild set (TWFE -0.0194, CS -0.0117, episodic -0.0178).
 clear
 input order double b double se str44 lbl
-1 -0.0194 0.0033 "TWFE, absorbing (controls)"
-2 -0.0111 0.0026 "TWFE, absorbing (balanced, no controls)"
-3 -0.0117 0.0055 "CS(2021) overall ATT"
-4 -0.0174 0.0042 "Sun-Abraham IW, effect at t0"
-5 -0.0173 0.0042 "dCdH Effect(1), absorbing"
-6 -0.0178 0.0027 "TWFE, episodic D_interval (controls)"
-7 -0.0173 0.0041 "dCdH Effect(1), switching (episodic)"
+1 -0.0203 0.0034 "TWFE, absorbing (controls)"
+2 -0.0112 0.0026 "TWFE, absorbing (balanced, no controls)"
+3 -0.0108 0.0055 "CS(2021) overall ATT"
+4 -0.0152 0.0042 "BJS imputation (controls)"
+5 -0.0174 0.0042 "Sun-Abraham IW, effect at t0"
+6 -0.0174 0.0042 "dCdH Effect(1), absorbing"
+7 -0.0189 0.0027 "TWFE, episodic D_interval (controls)"
+8 -0.0173 0.0041 "dCdH Effect(1), switching (episodic)"
 end
 gen double lo = b - 1.96*se
 gen double hi = b + 1.96*se
@@ -91,18 +96,19 @@ gen negorder = -order
 label define estlbl -1 "TWFE, absorbing (controls)" ///
     -2 "TWFE, absorbing (balanced, no controls)" ///
     -3 "CS(2021) overall ATT" ///
-    -4 "Sun-Abraham IW, effect at t0" ///
-    -5 "dCdH Effect(1), absorbing" ///
-    -6 "TWFE, episodic D_interval (controls)" ///
-    -7 "dCdH Effect(1), switching (episodic)"
+    -4 "BJS imputation (controls)" ///
+    -5 "Sun-Abraham IW, effect at t0" ///
+    -6 "dCdH Effect(1), absorbing" ///
+    -7 "TWFE, episodic D_interval (controls)" ///
+    -8 "dCdH Effect(1), switching (episodic)"
 label values negorder estlbl
 twoway (rcap lo hi negorder, horizontal lcolor(navy)) ///
        (scatter negorder b, mcolor(navy) msymbol(circle)), ///
     xline(0, lcolor(gs8) lpattern(solid)) ///
     xlabel(-0.05(0.01)0) ///
-    ylabel(-1(-1)-7, valuelabel angle(0) labsize(small)) ///
+    ylabel(-1(-1)-8, valuelabel angle(0) labsize(small)) ///
     ytitle("") xtitle("Estimated effect on P(any communal conflict)") ///
-    title("Estimator Comparison: Seven Estimates, One Sign") ///
+    title("Estimator Comparison: Eight Estimates, One Sign") ///
     subtitle("nb2005 baseline; 95% confidence intervals") ///
     legend(off) graphregion(color(white)) bgcolor(white)
 graph export "5. output/figures/fig_estimator_comparison_nb2005.pdf", replace
