@@ -6,10 +6,22 @@ re-execution by Fable. Plan: `2026-07-21_fable_full_audit_PLAN.md`.
 **UPDATE 2026-07-21 (same day):** user approved "lanjutkan perbaiki (semua)" — all Critical and
 Major items, and all Minor items except #16 (explicitly skipped), were fixed in a follow-up pass
 with author-file write access. See the status annotations in Section 6 for exact before/after
-values and evidence. `main.tex` was recompiled clean (123pp) after all edits. One new issue
-surfaced during the fix pass and remains open: item 17 (orphaned low-intensity TWFE citation,
-main.tex claims −0.0115/N=65,233 with no current producer do-file). Sections 1-5 below are the
+values and evidence. `main.tex` was recompiled clean (123pp) after all edits. Sections 1-5 below are the
 ORIGINAL audit findings (now with Section 6 status as the authoritative "what got fixed" record).
+
+**Item 17 RESOLVED 2026-07-21 (Opus, first-hand Stata reruns).** The orphaned low-intensity
+placebo numbers were reconstructed on a common no-controls basis (producers now registered:
+`diag_lowint_nocontrols_nb2005.do`, `diag_lowint_extras_nb2005.do`,
+`diag_lowint_pretrend_nb2005.do`; logs of the same name). Verified vs. stale:
+low-intensity MMI[3,5) effect −0.0115/p<0.001/N=65,233 → **−0.0047 (TWFE, p=0.07)**,
+CS(2021) counterpart **−0.0043 (p=0.22, null)**, **N=46,102**, pre-treatment average
+insignificant **p=0.54** (was "p=0.12"); no-controls MMI≥VI benchmark −0.019 → **−0.0113**
+(TWFE; CS −0.0096, matching main.tex L1462); no-controls MMI≥VII −0.030 → **−0.0232** (TWFE;
+CS −0.0072/p=0.24, noisy). The TWFE gradient −0.0047 < −0.0113 < −0.0232 is monotone; under CS
+the VII cell is too noisy to be monotone, so the gradient passage now reports TWFE and labels it
+as such. main.tex updated at the two citing locations (subsec:placebo_ri and app placebo) plus
+two qualitative cross-refs, with `% TODO(author)` flags on the softened "faint/marginal gradient"
+framing (a genuine interpretive change: the low band is now marginal-to-null, not p<0.001).
 
 ---
 
