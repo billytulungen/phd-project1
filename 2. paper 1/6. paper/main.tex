@@ -2320,9 +2320,13 @@ it as a hypothesis for future work rather than a conclusion in its own right.
 \addcontentsline{toc}{section}{Data Availability}
 The earthquake exposure data are constructed from publicly available USGS ShakeMap
 products (\url{https://earthquake.usgs.gov/data/shakemap/}) and the USGS earthquake
-catalog. The village-boundary shapefiles are from Statistics Indonesia (BPS) and the
+catalog. The village-boundary shapefiles are from Statistics Indonesia (BPS); no
+digitized boundary shapefile exists for years contemporaneous with every panel wave,
+so we dissolve the most accurate available BPS vintage onto the target identifiers
+(the 2014 BPS shapefile onto 2005 parent identifiers for the primary panel, with a
+layered fallback described in Appendix~\ref{app:boundary}). The
 seismic-hazard zones from the Center for Volcanology and Geological Hazard Mitigation
-(PVMBG). The conflict outcomes and village covariates come from the Village Potential
+(PVMBG) are from the 2010 kawasan rawan gempa map. The conflict outcomes and village covariates come from the Village Potential
 Survey (PODES), and the household mechanism data (not yet used) from the National
 Socio-Economic Survey (Susenas); both are restricted BPS microdata available to
 researchers on application to BPS. The replication package, including all code and the
