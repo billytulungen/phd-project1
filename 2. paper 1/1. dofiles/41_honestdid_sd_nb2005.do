@@ -84,13 +84,17 @@ foreach y in conflict_any conflict_warga {
 
     * Fine M grid on the SAME 0-1 range as the RM breakdown file, for direct
     * comparability of the two breakdown Mbars.
+    * NOTE: for delta(sd), honestdid does NOT populate r(table) (confirmed
+    * empirically 2026-07-22: only r(k_omit)/r(omit) are set). The CI grid is
+    * stored in the Mata results object instead, so pull it via matasave().
     capture noisily honestdid, numpre(`npre') b(bagg) vcov(vagg) l_vec(lvec) ///
-        delta(sd) mvec(0 0.001 0.002 0.003 0.005 0.0075 0.01 0.015 0.02 0.03 0.05 0.075 0.1) omit
+        delta(sd) mvec(0 0.001 0.002 0.003 0.005 0.0075 0.01 0.015 0.02 0.03 0.05 0.075 0.1) omit ///
+        matasave(HDSD_`y')
     if _rc {
         di as error "  honestdid delta(sd) failed for `y' rc=" _rc
         continue
     }
-    matrix hd = r(table)
+    mata: st_matrix("hd", HDSD_`y'.CI)
     di as text "  HonestDiD SD robust CIs (row1=original, rest=SD Mbar):"
     matrix list hd
     local nr = rowsof(hd)
