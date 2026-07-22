@@ -831,9 +831,10 @@ an assumption to probe rather than assert:
 Section~\ref{subsec:covtrends} documents the covariate trajectories being
 conditioned on and shows that the direction of the residual growth imbalance is
 conservative for our finding; we report HonestDiD sensitivity bounds
-\citep{rambachan_roth2023}, which show the composite sign robust to violations up to
-$\bar{M} \approx 0.5$ on the Sun--Abraham event study but not on the primary
-estimator, a gap we trace to the leads rather than to the evidence; and we carry the pre-trend-clean
+\citep{rambachan_roth2023}, under which the composite sign is robust on the
+Sun--Abraham event study but not on the primary estimator
+(Section~\ref{subsec:honestdid}), a gap we trace to the leads rather than to the
+evidence; and we carry the pre-trend-clean
 \emph{warga} series as a co-primary outcome rather than a mere robustness check.
 
 \paragraph{No anticipation.}
@@ -875,9 +876,8 @@ signal.
 Section~\ref{sec:robustness} discloses the residual individual
 leads in full, shows that the Sun--Abraham leads are
 individually cleaner and that part of the residual reflects the 2008 conflict-definition
-change, and reports HonestDiD sensitivity bounds \citep{rambachan_roth2023}
-showing the composite sign robust to remaining violations up to $\bar{M} \approx 0.5$ on
-the Sun--Abraham event study, though not on the primary estimator.
+change, and reports the HonestDiD sensitivity bounds in full
+(Section~\ref{subsec:honestdid}).
 
 \subsection{Pre-Treatment Balance}
 
@@ -1351,7 +1351,8 @@ finding is not an artifact of outcomes measured across, rather than after, the s
 Our identifying assumption is \emph{conditional}, not unconditional, parallel
 trends. Treated villages select into high-hazard zones and differ on pre-shock
 characteristics that predict conflict, so the unconditional pre-trend is positive
-(CS Pre\_avg $+0.007$, $p = 0.04$ composite; $+0.006$, $p = 0.03$ \emph{warga}).
+(the average pre-treatment coefficient is $+0.007$ for the composite and $+0.006$ for
+\emph{warga}).
 Every covariate is a one-wave-lagged, pre-treatment quantity used as a base-period
 balancing variable \citep{sant_anna_zhao2020}, so conditioning absorbs no outcome
 of the shock. What conditioning does is remove the pre-trend, not create the
@@ -1361,25 +1362,27 @@ to $-0.0108$ with the full set, while the positive pre-trend turns insignificant
 selection-driven trend rather than manufacture the effect, and the estimate stays
 negative and significant ($-0.010$ to $-0.013$) across every control set (Appendix
 Table~\ref{tab:badcontrol}). Conditional on the covariates, the nb2005 baseline
-does not reject differential pre-trends: CS Pre\_avg $-0.006$ ($p = 0.40$
-composite) and $-0.007$ ($p = 0.35$ \emph{warga}); the dCdH joint placebo does not reject
-($p = 0.148$, though its first lead is individually significant and disclosed); and
+does not reject differential pre-trends: the conditional average pre-trend is small
+and insignificant ($-0.006$ composite, $-0.007$ \emph{warga}); the dCdH joint placebo
+does not reject; and
 the individual leads are mixed, forming no trend toward the post-treatment pattern
-(the two composite CS leads, Tm2 $+0.029$ and Tm1 $-0.038$, are opposite-signed and
-cancel; the definition-consistent Tm2 is small and marginal, $+0.018$, $p = 0.011$;
-Figure~\ref{fig:eventstudy_nb2005}). A HonestDiD analysis
+(the two composite leads, two and one waves before exposure, are opposite-signed
+($+0.029$ and $-0.038$) and cancel; the definition-consistent lead two waves before is
+small and marginal, $+0.018$; Figure~\ref{fig:eventstudy_nb2005}). A HonestDiD analysis
 (Section~\ref{subsec:honestdid}) bounds how much residual violation the sign can
 absorb.
 
 A skeptical reader might read the significant composite leads as mean reversion: a
-transitory pre-exposure conflict dip (Tm1 $= -0.020$) reverting upward could partly
+transitory pre-exposure conflict dip (the coefficient one wave before exposure is
+$-0.020$) reverting upward could partly
 drive the post-treatment decline. Four facts argue against this. First, the sign is
 wrong: reversion of a \emph{negative} dip pushes outcomes \emph{up}, biasing against
 the negative effect rather than manufacturing it. Second, the dip vanishes where the
 design is most demanding: dropping all never-treated villages and identifying purely
 off timing, the $t{-}1$ lead is essentially zero and the ATT is negative and larger
 ($-0.0346$, $p = 0.013$). Third, the composite lead pair is opposite-signed and
-cancels (Tm2 $+0.029$ against Tm1 $-0.038$), a wiggle rather than a trend, and
+cancels (the lead two waves before, $+0.029$, against the lead one wave before,
+$-0.038$), a wiggle rather than a trend, and
 reproduces as a coherent pre-trend under no estimator. Fourth, the effect survives
 two reversion controls: adding the lagged conflict indicator leaves it at $-0.019$,
 and letting villages with different fixed \emph{2005-baseline} conflict follow their
@@ -1579,7 +1582,7 @@ carries most of the identification weight: adding neighbours' treated share with
 10--50~km as a spatial lag leaves the direct effect stable with small, insignificant
 spillover coefficients; a 25~km ``donut'' dropping never-treated villages with
 treated neighbours keeps the sign negative but loses precision ($-0.0108$,
-$p = 0.232$, marginal pre-trend Pre\_avg $-0.0205$, $p = 0.054$); province$\times$wave
+$p = 0.232$, marginal average pre-trend of $-0.0205$); province$\times$wave
 fixed effects shrink the coefficient from $-0.0203^{***}$ to $-0.0155^{***}$ but
 leave it significant; and a forward-lag placebo is negative and significant at
 the 5 percent level ($t = -2.02$) rather than a clean null, which we disclose
@@ -1913,7 +1916,7 @@ distortion should surface in other items filed by the same respondent on the
 same form. We construct two placebo outcomes with no plausible earthquake
 channel, the village head's age and an indicator for a female head. Under the
 primary estimator the female-head indicator is a precise null with a clean
-aggregate pre-trend ($-0.0003$, $p = 0.95$; Pre\_avg $p = 0.25$, though its joint
+aggregate pre-trend ($-0.0003$, $p = 0.95$; average pre-trend $p = 0.25$, though its joint
 $\chi^2$ is marginal), and the head's age is at most marginal
 ($-0.31$ years, $p = 0.09$, clean pre-trend $p = 0.15$) in a direction more
 naturally read as genuine post-disaster leadership turnover than as reporting
