@@ -1585,33 +1585,32 @@ leave it significant; and a forward-lag placebo is negative and significant at
 the 5 percent level ($t = -2.02$) rather than a clean null, which we disclose
 (Appendix~\ref{app:robust_detail}).
 
-On coefficient stability, under \citet{oster2019} at $R^2_{\max} = 1.3 \times R^2$
-the full control set moves the coefficient \emph{away} from zero ($-0.001$ to
-$-0.020$), so the implied $\delta = -3.9$ is negative: selection on unobservables
-would have to run opposite to the observed selection on covariates to explain the
-effect away. Conley \citep{conley1999} spatial-HAC errors keep it significant at 1
-percent across 50--150~km cutoffs (Appendix~\ref{app:robust_detail}).
+Selection on unobservables is an unlikely explanation: under the \citet{oster2019}
+coefficient-stability test, adding the controls moves the estimate \emph{away} from
+zero, so unobserved selection would have to run opposite to the observed selection on
+covariates to overturn the result. Nor is the effect an artifact of spatial
+correlation in the errors: Conley spatial-HAC standard errors \citep{conley1999} keep
+it significant at 1 percent (Appendix~\ref{app:robust_detail}).
 
 \subsection{Conditional Trends and Functional Form}
 
 \paragraph{Rare-outcome functional form.}
 \label{subsec:clogit}
-Communal conflict is rare (2.5 percent pooled), so the linear estimates could
-misbehave near the boundary \citep{roth_sant_anna2023}. A conditional logit finds
-the effect if anything stronger: first exposure lowers the odds by a third to 40
-percent (odds ratio $0.75$ without controls, $0.62$ with, $z = -4.5$), so the linear
-estimates are not a functional-form artifact (Appendix~\ref{app:robust_detail}).
+Because communal conflict is rare, the linear probability estimates could in
+principle misbehave near the zero boundary \citep{roth_sant_anna2023}. They do not: a
+conditional logit gives an if-anything-stronger effect, so the result is not a
+functional-form artifact of the rare binary outcome (Appendix~\ref{app:robust_detail}).
 
 \paragraph{Covariate trajectories.}
 \label{subsec:covtrends}
 Parallel trends in the outcome can hold while treated villages drift on observables,
 so we run the CS event-study with each covariate as the outcome
 (Appendix~\ref{app:covtrends}). The results are mixed: population and households show
-positive pre-trends (Pre\_avg $\approx +5$ percent, $p < 0.001$), consistent with
+positive pre-trends of about $+5$ percent, consistent with
 earthquakes striking growing areas, while police and schools show none and internet
-a small negative one ($p = 0.03$). This has an outcome-side counterpart we disclose:
-the unconditional outcome pre-trend is positive ($+0.007$, $p = 0.04$) but
-doubly-robust conditioning removes it (Pre\_avg $-0.006$, $p = 0.40$), so the
+a small negative one. This has an outcome-side counterpart we disclose:
+the unconditional outcome pre-trend is positive but
+doubly-robust conditioning removes it, so the
 assumption we rely on is \emph{conditional} parallel trends
 \citep{sant_anna_zhao2020}; the imbalance biases against our negative effect, and
 conditioning on pre-treatment growth slopes directly leaves the estimate unchanged
