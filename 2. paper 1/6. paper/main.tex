@@ -1120,53 +1120,31 @@ dose-response evidence.
 \subsection{Event Study}
 
 Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
-the nb2005 primary baseline, with the pre-treatment periods shown
-explicitly. The pre-period dynamic ATTs show no monotonic trend toward the
-post-treatment decline. The aggregate average does not reject
-($\text{Pre\_avg} = -0.006$, $p = 0.40$), but this is not a clean pass, and we
-report the sharper test rather than summarize it away: a joint Wald test of all ten
-pre-treatment group-time ATT($g,t$) coefficients rejects for the composite outcome
-($\chi^2(9) = 22.9$, $p = 0.007$). The aggregated event-study leads Tm2 ($+0.029$,
-$p = 0.001$) and Tm1 ($-0.038$, $p = 0.066$) cancel in the average and form an
-oscillation rather than a monotone trend toward the treatment-period pattern, though
-the joint rejection is over the underlying group-time cells, not those two leads
-alone; the Sun--Abraham leads are
-individually cleaner (only a marginal Tm2, $p = 0.08$). The definition-consistent
-\emph{warga} outcome carries only a small marginal Tm2 lead ($+0.018$, $p = 0.011$)
-and passes the joint test cleanly ($\chi^2(9) = 13.4$, $p = 0.15$), one reason we
-treat it as a co-primary outcome; and the HonestDiD
-bounds in Section~\ref{subsec:honestdid} quantify how much residual pre-trend
+the nb2005 primary baseline. The pre-treatment coefficients show no trend building
+toward the post-treatment decline; the two leads are opposite-signed and average
+close to zero. As Section~\ref{sec:identification} discloses, the composite outcome
+nonetheless fails a stricter joint pre-trend test, over the underlying group-time
+cells rather than those two leads, while the definition-stable \emph{warga} outcome
+passes it. This is one reason we carry \emph{warga} as a co-primary outcome, and the
+HonestDiD bounds of Section~\ref{subsec:honestdid} quantify how much residual
 violation the result can absorb.
 
-We also ask the prior question, which passing a pre-trend test does not settle:
-whether the test had the power to detect a violation in the first place
-\citep{roth2022}. On the primary estimator, our pre-test has 50 percent power
-against a linear pre-trend of $0.0054$ per wave for the composite outcome and
-$0.0043$ for \emph{warga}. Conditional on a trend of that size being present and
-the test nonetheless passing, the expected post-treatment coefficient is displaced
-by $+0.0045$ and $+0.0036$ respectively. Two things follow, and we report both.
+We also ask whether the test had the power to detect a violation in the first place
+\citep{roth2022}, and two points follow. First, a pre-trend large enough to survive
+the test would displace the estimate \emph{toward} zero, not away from it, so it
+would understate rather than manufacture the negative composite effect, the same
+direction as the growth imbalance in Appendix~\ref{app:covtrends}. Second, and less
+comfortably, the \emph{warga} effect is small enough that this displacement, about
+$+0.004$ per wave, exceeds its own point estimate of $-0.0028$; we therefore do not
+read ``\emph{warga} passes its pre-trend test'' as evidence in its own right, and
+rest the definition-stability argument on the cross-outcome composition contrast of
+Section~\ref{subsec:crime_discrimination}, which involves no pre-test.
 
-The displacement is \emph{positive}, so an undetected pre-trend of this size pushes
-the estimate toward zero rather than manufacturing a negative one. Against a
-composite ATT of $-0.0108$ the effect would if anything be understated, which is
-the same direction as the growth imbalance documented in
-Appendix~\ref{app:covtrends}. The \emph{warga} estimate, however, is small enough
-that the exercise offers no reassurance at all: a displacement of $+0.0036$ exceeds
-its ATT of $-0.0028$. We therefore do not read ``\emph{warga} passes its pre-trend
-test'' as evidence in its own right, and we rest the definition-stability argument
-on the cross-outcome composition contrast of
-Section~\ref{subsec:crime_discrimination}, which involves no pre-test. The
-Sun--Abraham event study gives the same qualitative picture, with a 50 percent
-power slope of $0.0048$ and a displacement of $+0.0057$ against its $t_0$ of
-$-0.0148$. Post-treatment ATTs are negative at four of
-the five horizons: Tp0 $-0.013$ ($p = 0.24$), Tp1 $-0.017^{***}$
-($p = 0.002$), Tp2 a near-zero $+0.002$, Tp3 $-0.009$, and Tp4 $-0.015$
-($p = 0.13$). The effect is individually significant only at $t_{+1}$; the
-longer-run horizons are imprecise and do not establish persistence, though they
-show no sign of reversal, the direct empirical check on the absorbing-treatment
-assumption discussed in
-Section~\ref{sec:identification}: the post-earthquake state, not merely the
-shock window itself, carries the effect.
+The post-treatment effect is negative at four of the five waves after exposure and
+individually significant one wave after the shock; the longer-run estimates are
+imprecise but show no sign of reversal, the direct check on the absorbing-treatment
+assumption of Section~\ref{sec:identification}: the post-earthquake state, not the
+shock window alone, carries the effect.
 
 \begin{figure}[htbp]
   \centering
