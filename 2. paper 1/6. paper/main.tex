@@ -1344,7 +1344,15 @@ table does not understate uncertainty.
 That weighting matters, and we report both readings. Clustered at the village
 level the pooled estimate is significant at the 1 percent level; clustered at the
 earthquake-event level (26 clusters) it is $-0.0173$ (SE $=0.0097$, $t = -1.8$),
-marginal at 10 percent. The marginality is driven by the small number of distinct
+marginal at 10 percent. A wild-cluster restricted bootstrap at the earthquake
+level, the finite-sample procedure appropriate when the number of treated
+clusters is small \citep{roth_et_al2023}, using Webb six-point weights over
+$9{,}999$ replications, returns $p = 0.13$, close to the asymptotic value; and
+the effective number of clusters, a leverage-weighted count that downweights
+each earthquake by how little identifying variation it contributes, is only
+$G^{*} \approx 9.5$ of the $26$ raw clusters, a quantitative counterpart to the
+finding below that a handful of large-footprint earthquakes carry the estimate.
+The marginality is driven by the small number of distinct
 earthquakes, not by the reuse of control villages across stacks: two-way clustering
 on event and village, a disjoint-control design that assigns each control to a
 single shock (repeated over 300 random partitions, every draw near $-0.017$), and a
@@ -1593,9 +1601,13 @@ fall to marginal precision, which we report, but the equal-weight cohort average
 Three exercises probe chance assignment. The sharpest is a \emph{spatial}
 randomization that relocates each earthquake's footprint to a random never-treated
 location, approximately preserving its size, compactness, and onset timing, and
-re-estimates the effect; over 500 relocations the actual estimate ($-0.0112$) is
-more negative than every placebo, the most extreme reaching only $-0.0094$
-(one-sided $p = 0.002$). This is the design-based benchmark a naive cohort
+re-estimates the effect; over $2{,}000$ relocations only two placebo draws are
+at least as negative as the actual estimate ($-0.0112$), a one-sided
+$p = 0.0015$, and recentering the null on its own mean leaves a two-sided
+$p = 0.011$. Because the earthquake is the unit of assignment and the
+super-population of shocks is not well defined, this randomization is the
+appropriate primary inference for the level effect \citep{roth_et_al2023}. This
+is the design-based benchmark a naive cohort
 permutation cannot provide, since scattering treatment village-by-village destroys
 the spatial structure of real earthquakes; that permutation, in the appendix,
 agrees but is not design-based on its own. A conservative province-level wild
@@ -1629,7 +1641,15 @@ relative-magnitudes violation of $\bar{M} = 0.5$ is allowed the set widens to
 $[-0.142,\ +0.130]$, and the \emph{warga} set behaves similarly. On the primary
 estimator, then, the sign is not robust to moderate relative-magnitudes
 violations, and we say so rather than reporting only the more favourable
-version.
+version. The smoothness restriction $\Delta^{SD}$, which instead bounds how far
+the post-treatment trend may depart from a linear extrapolation of the
+pre-trend, tells the identical story: the robust set for the aggregated
+composite ATT already includes zero at the mildest allowed deviation,
+$[-0.012,\ +0.014]$, so under either restriction family the breakdown value at
+which the identified set first admits zero is effectively $\bar{M} \approx 0$.
+Reporting both families follows the current difference-in-differences synthesis
+\citep{roth_et_al2023}, since they encode different prior knowledge about the
+shape a trend violation would take.
 
 Applied instead to the Sun--Abraham event study, the identified set for the
 immediate composite effect stays negative and excludes zero up to
@@ -3058,7 +3078,7 @@ chance assignment or of shaking too weak to cause damage.
 
 First, spatial randomization inference. Because earthquakes strike spatially
 clustered sets of villages rather than villages drawn independently, a design-based
-placebo must relocate the shocks while preserving their geography. For each of 500
+placebo must relocate the shocks while preserving their geography. For each of $2{,}000$
 placebo draws we move every earthquake footprint to a random location among the
 never-treated villages, assigning placebo treatment to the nearest villages so as
 to approximately preserve each footprint's size and compactness (relocated
@@ -3074,11 +3094,12 @@ the distribution is mildly right-shifted (mean $+0.004$), which we attribute to 
 placebo pool rather than to any mechanical effect: uniform-in-area placement
 oversamples sparser never-treated regions whose conflict levels and trends differ
 from the denser struck areas. The actual estimate ($-0.0112$) nonetheless lies
-below \emph{every} placebo draw, the most negative of which reaches only $-0.0094$;
-with $k = 0$ of $B = 500$ draws at least as negative, the randomization-inference
-convention $p = (k+1)/(B+1)$ gives a one-sided $p = 0.002$. The result does not rest
-on the shift: recentering the null on its own mean, the actual deviation ($0.0156$)
-is exceeded by only three of the 500 draws (recentered two-sided $p = 0.008$). No
+below all but two placebo draws; with $k = 2$ of $B = 2{,}000$ draws at least as
+negative, the randomization-inference convention $p = (k+1)/(B+1)$ gives a
+one-sided $p = 0.0015$, now resolved off the grid floor that a smaller $B$
+imposes. The result does not rest on the shift: recentering the null on its own
+mean, the actual deviation is exceeded by only $21$ of the $2{,}000$ draws
+(recentered two-sided $p = 0.011$). No
 random spatial placement of the shocks reproduces the observed suppression.
 
 Second, for completeness we also permute the treatment cohort assignment

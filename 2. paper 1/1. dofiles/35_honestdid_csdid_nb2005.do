@@ -115,15 +115,18 @@ foreach y in conflict_any conflict_warga {
     di as text ""
     di as text "  ---- (B) target = aggregated ATT (the paper's estimand) ----"
     capture noisily honestdid, numpre(`npre') b(bagg) vcov(vagg) ///
-        l_vec(lvec) mvec(0 0.5 1 1.5 2) omit
+        l_vec(lvec) mvec(0 0.5 1 1.5 2) omit matasave(HD_`y')
     if _rc {
         di as error "  honestdid failed for `y' rc=" _rc
         continue
     }
 
-    capture confirm matrix r(table)
+    * BUG FIX 2026-07-22: this honestdid install (v1.3.4) never populates
+    * r(table) for delta(rm)/delta(sd), so the old `matrix hd = r(table)' path
+    * silently produced an all-missing hd and a header-only CSV. Pull the CI
+    * matrix from the Mata results object instead.
+    capture mata: st_matrix("hd", HD_`y'.CI)
     if !_rc {
-        matrix hd = r(table)
         matrix list hd
         local nr = rowsof(hd)
         forvalues r = 1/`nr' {
