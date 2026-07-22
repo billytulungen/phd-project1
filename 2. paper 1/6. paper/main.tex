@@ -1354,12 +1354,10 @@ each earthquake by how little identifying variation it contributes, is only
 $G^{*} \approx 9.5$ of the $26$ raw clusters, a quantitative counterpart to the
 finding below that a handful of large-footprint earthquakes carry the estimate.
 The marginality is driven by the small number of distinct
-earthquakes, not by the reuse of control villages across stacks: two-way clustering
-on event and village, a disjoint-control design that assigns each control to a
-single shock (repeated over 300 random partitions, every draw near $-0.017$), and a
-check that the 26 shocks are genuinely independent seismic episodes under standard
-aftershock windows all leave the estimate essentially unchanged
-(Appendix~\ref{app:event_inference_detail}). The cleanest event-level test is the
+earthquakes, not by the reuse of control villages across stacks: a battery of checks
+(two-way event-village clustering, a disjoint-control design over 300 random
+partitions, and aftershock-window independence of the 26 shocks) leaves the estimate
+essentially unchanged (Appendix~\ref{app:event_inference_detail}). The cleanest event-level test is the
 mean of the 26 event-specific difference-in-differences coefficients: that mean is
 $-0.0065$ ($p = 0.58$, 15 of 26 negative), but the equal-event average masks a
 stark split. Among the seven earthquakes with the largest on-land damaging footprints
@@ -1492,33 +1490,21 @@ Figure~\ref{fig:eventstudy_nb2005}). A HonestDiD analysis
 (Section~\ref{subsec:honestdid}) bounds how much residual violation the sign can
 absorb.
 
-A skeptical reader might read the individually significant composite
-leads as mean reversion: if treated villages happened to be in a
-transitory conflict dip just before exposure (Tm1 $= -0.020$), the
-post-treatment decline could partly reflect reversion of that dip rather
-than a treatment effect. Four facts argue against this reading. First,
-the sign pattern is wrong for mean reversion: reversion of a
-\emph{negative} pre-treatment dip would push post-treatment outcomes
-\emph{up} toward the mean, biasing against the negative effect we find,
-not manufacturing it. Second, the dip is not present where the design is
-most demanding: when we drop all never-treated villages and identify
-purely off treatment timing, the $t{-}1$ lead is essentially zero, there
-is no pre-treatment spike or dip, and the ATT remains negative and larger
-($-0.0346$, $p = 0.013$). Third, the composite lead pair is opposite-signed
-and cancels in the aggregate (Tm2 $+0.029$ against Tm1 $-0.038$), so it is a
-wiggle rather than a trend building toward the post-treatment decline, and it
-does not reproduce as a coherent pre-trend in the aggregate pre-test of any
-estimator. Fourth, the effect is robust to two partial controls for reversion:
-adding the lagged conflict indicator to the absorbing specification leaves the
-estimate at $-0.019$, and letting villages with different \emph{2005 baseline}
-conflict, measured before any exposure, follow their own wave trends leaves it at
-$-0.010$, both significant at the 1 percent level. We read the second as the more
-credible of the two, since a village's realized lagged outcome can itself be
-affected by the earthquake in post-treatment waves, whereas the 2005 baseline is
-fixed before treatment. These controls address the transitory-dip version of the
-concern, and the
-HonestDiD bounds quantify how much of the opposite-signed lead pair the estimate
-could absorb in any case.
+A skeptical reader might read the significant composite leads as mean reversion: a
+transitory pre-exposure conflict dip (Tm1 $= -0.020$) reverting upward could partly
+drive the post-treatment decline. Four facts argue against this. First, the sign is
+wrong: reversion of a \emph{negative} dip pushes outcomes \emph{up}, biasing against
+the negative effect rather than manufacturing it. Second, the dip vanishes where the
+design is most demanding: dropping all never-treated villages and identifying purely
+off timing, the $t{-}1$ lead is essentially zero and the ATT is negative and larger
+($-0.0346$, $p = 0.013$). Third, the composite lead pair is opposite-signed and
+cancels (Tm2 $+0.029$ against Tm1 $-0.038$), a wiggle rather than a trend, and
+reproduces as a coherent pre-trend under no estimator. Fourth, the effect survives
+two reversion controls: adding the lagged conflict indicator leaves it at $-0.019$,
+and letting villages with different fixed \emph{2005-baseline} conflict follow their
+own wave trends leaves it at $-0.010$ (both $p < 0.01$); we favour the latter, since
+a realized lagged outcome can itself be moved by the shock while the 2005 baseline is
+pre-fixed. HonestDiD (Section~\ref{subsec:honestdid}) bounds the residual in any case.
 
 What the controls do not change is \emph{where} the communal decline lives, and on
 this we are candid. Splitting the treated cohort by pre-exposure conflict history on
