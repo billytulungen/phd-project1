@@ -89,10 +89,10 @@
     evidence is compositional. On identical villages and waves, theft rises by about
     six percentage points while assault does not move and communal violence does not
     rise, and this divergence is the one result that survives shock-level inference.
-    The pattern rejects a general improvement in local security. It is consistent
-    with economic incentives for individual predation rising while the capacity for
-    organized collective violence weakens. We do not identify the income or
-    mobilization channels directly.
+    The pattern rejects a general improvement in local security. Although we do not
+    identify the income or mobilization channels directly, it is consistent with a
+    large physical shock raising the economic incentive for individual predation
+    while degrading the capacity to organize collective violence.
   \end{abstract}
 
   \vspace{1cm}
@@ -243,14 +243,17 @@ by a rise in conflict among nearby never-treated villages, so the suppression we
 estimate is not merely the spatial relocation that \citet{amarasinghe_et_al2025}
 document (Section~\ref{subsec:displacement}).
 
-Second, and more narrowly, we provide the first village-level causal estimate of
-the earthquake--conflict relationship for Indonesia, a country with both the
-highest tectonic activity among large economies and a documented history of
-localized communal violence \citep{barron_et_al2009}, and we document a
-methodological pitfall for survey panels with unequally spaced waves:
-calendar-year exposure lags misaligned with the survey enumeration month
-manufacture spurious coefficients, including a sign-flipped distributed lag,
-that vanish once exposure windows are aligned to the survey calendar.
+Second, we document a methodological pitfall that travels well beyond this
+setting. In survey panels with unequally spaced waves, calendar-year exposure
+lags misaligned with the survey enumeration month manufacture spurious
+coefficients, including a sign-flipped distributed lag, that vanish once exposure
+windows are aligned to the survey calendar. This is a general caution for the
+growing body of work that merges the timing of physical shocks onto periodic
+household or village surveys, not a concern specific to our data. In showing it,
+we also provide the first village-level causal estimate of the
+earthquake--conflict relationship for Indonesia, a country with both the highest
+tectonic activity among large economies and a documented history of localized
+communal violence \citep{barron_et_al2009}.
 
 The remainder of the paper is organized as follows.
 Section~\ref{sec:theory} develops the conceptual framework,
@@ -882,12 +885,10 @@ one wave for about 21 percent of ever-treated villages. Re-timing first exposure
 to the first survey wave enumerated \emph{after} the initial MMI$\geq$VI event
 removes that calendar artifact and returns the average pre-trend to insignificance
 (composite $p = 0.40$; \emph{warga} $p = 0.35$). A residual signal remains in the
-composite, however: the joint Wald test of the nine estimable pre-treatment
-group-time ATT($g,t$) coefficients (one is collinear with the model and
-dropped) rejects ($\chi^2(9) = 22.9$, $p = 0.007$), with the
-aggregated leads oscillating in sign rather than trending, while the
-definition-stable \emph{warga} outcome passes the joint test cleanly
-($\chi^2(9) = 13.4$, $p = 0.15$).
+composite, however: as reported above, its joint Wald test rejects while the
+definition-stable \emph{warga} outcome passes cleanly, so the re-timing removes
+the calendar artifact without eliminating the composite's underlying group-time
+signal.
 Section~\ref{sec:robustness} discloses the residual individual
 leads in full, shows that the Sun--Abraham leads are
 individually cleaner and that part of the residual reflects the 2008 conflict-definition
@@ -939,10 +940,10 @@ $z = -1.96$, $p = 0.049$, $N = 217{,}506$); for the definition-consistent
 $-0.0028$ (SE = 0.0045, $p = 0.54$), though its CS(2021) dynamic effect is
 concentrated one wave after onset ($t_{+1} = -0.0084^{**}$, $p = 0.039$). The
 pre-trend average coefficient is small and insignificant for both ($p = 0.40$
-composite and $0.35$ \emph{warga}), but a joint Wald test of all pre-treatment
-group-time ATT($g,t$) coefficients rejects for the composite outcome
-($\chi^2(9) = 22.9$, $p = 0.007$) while the \emph{warga} outcome passes it cleanly
-($\chi^2(9) = 13.4$, $p = 0.15$); Section~\ref{sec:robustness} dissects this. Panel~B reports the
+composite and $0.35$ \emph{warga}), but a joint Wald test of the group-time
+coefficients rejects for the composite outcome while the \emph{warga} outcome
+passes it cleanly (Section~\ref{sec:identification}), a contrast
+Section~\ref{sec:robustness} dissects. Panel~B reports the
 Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
 immediate effects ($t_0 = -0.0174^{***}$ composite; $-0.0072^{**}$
 definition-consistent); its pre-treatment leads are individually insignificant
@@ -1818,7 +1819,7 @@ estimated, not a universal or mechanism-decomposed law.
 \section{Mechanisms}
 \label{sec:mechanism}
 
-The aggregate ATT of $-1.2$ percentage points is, on its face, puzzling.
+The aggregate ATT of $-1.1$ percentage points is, on its face, puzzling.
 A large literature links negative income shocks to \emph{more} conflict
 \citep{miguel_et_al2004, dube_vargas2013, bazzi_blattman2014}, and the
 cross-national evidence on disasters is contested: \citet{brancati2007} and
