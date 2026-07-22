@@ -152,12 +152,12 @@ reconstruction, and emergency-state presence outlast the shaking itself. This is
 not assumed silently. An episodic design in which treatment can switch off
 \citep{dechaisemartin_dhaultfoeuille2024} gives a similar fresh-exposure effect
 of $-1.7$ percentage points, and the dynamic estimates show no immediate reversal.
-The identifying assumption is conditional parallel trends within the
-hazard-zone sample. The average pre-trend does not reject ($p = 0.40$), though a
-joint Wald test of the composite pre-treatment group-time coefficients does
-($p = 0.007$), with the aggregated leads oscillating in sign rather than trending;
-we address this with HonestDiD bounds and by carrying the pre-trend-clean
-\emph{warga} outcome as co-primary. The
+The identifying assumption is that exposed and not-yet-exposed villages in the same
+hazard zone would have followed parallel conflict trends. The design passes standard
+pre-trend checks on our preferred, definition-stable outcome; a stricter joint test
+raises a caveat on the broader composite measure, which we address directly in
+Section~\ref{sec:identification} and carry through the paper as a disclosed
+limitation rather than resolve away. The
 main robustness section tests the result against pre-trends, placebo timing,
 alternative exposure measures, spatial dependence, and earthquake-level
 assignment.
@@ -463,7 +463,8 @@ wave, an indicator equal to one if the village reports any intergroup conflict
 or mass brawl. Because the specific categories that make up this measure expand
 from 2008 onward, comparability across waves is a real concern, and we address it
 directly in two ways: with a narrower subtype whose wording is stable across all
-seven waves, namely a civilian-versus-civilian brawl, and with a dedicated
+seven waves, namely a civilian-versus-civilian brawl, which we call the
+\emph{warga} outcome throughout, and with a dedicated
 robustness check in Section~\ref{sec:robustness}.
 
 \paragraph{Village boundary harmonization and analysis sample.}
@@ -471,7 +472,8 @@ Indonesia underwent extensive administrative subdivision (\textit{pemekaran
 daerah}) in recent decades, the number of villages growing from roughly
 68,000 to 84,000, which poses a fundamental panel-construction challenge. We
 address it with a chain-linkage crosswalk that maps every village in each wave
-back to the boundary it occupied in 2005, its ``2005 parent'' village, built from
+back to the boundary it occupied in 2005, its ``2005 parent'' village (we refer to
+this native-2005-boundary panel as the nb2005 baseline), built from
 BPS Master File Desa records and supplemented by GPS spatial joins and manual
 verification where name matching fails; the balanced panel achieves match rates
 of 96 to 100 percent by wave. This chain-linkage approach follows the same logic
@@ -1082,15 +1084,9 @@ ranging from $-0.011$ to $-0.020$ (the pooled CS ATT significant at 5 percent,
 the remaining estimators at 1 percent); the modest variation
 across rows reflects sample, controls, and estimand rather than the sign or
 direction of the result, and every confidence interval lies below
-zero. The suite includes the imputation estimator of
-\citet{borusyak_et_al2024}, the efficient heterogeneity-robust estimator
-recommended alongside Callaway--Sant'Anna in the current
-difference-in-differences synthesis \citep{roth_et_al2023}. At $-0.0152$
-($p < 0.01$) it is more precise than the doubly-robust CS ATT, as its
-efficiency under homogeneity predicts. It also imposes a stronger identifying
-assumption, namely parallel trends in all periods rather than only after
-treatment, so we retain CS(2021) as the primary estimator and read the
-imputation estimate as an efficiency benchmark.
+zero. A separate imputation-based estimator \citep{borusyak_et_al2024} gives a
+similar, more precisely estimated effect ($-0.0152$, $p < 0.01$), at the cost of a
+stronger identifying assumption, so we retain CS(2021) as primary.
 
 \input{tables/tab_estimator_comparison.tex}
 
@@ -1491,7 +1487,8 @@ rather than a village-level phenomenon. Village fixed effects absorb region
 province$\times$wave fixed effects, which let each province follow its own conflict
 trajectory, attenuates the absorbing effect by about 40 percent, from $-0.0112$ to
 $-0.0066$ (significant at 5 percent under village clustering, marginal under
-kabupaten, and the definition-stable \emph{warga} margin does not survive). The
+kabupaten (Indonesia's district level, above the village and below the province),
+and the definition-stable \emph{warga} margin does not survive). The
 communal decline is therefore \emph{partly} regional: a within-province component
 persists but is smaller and less robust than the pooled estimate, and because these
 fixed effects absorb most of the regional variation from which communal conflict is
@@ -1835,13 +1832,10 @@ property-\emph{violent} act, does not rise ($-0.0077^{**}$), and assault is null
 The composition is therefore not an artifact of comparing outcomes measured on
 different samples, waves, or control sets: individual economic predation rises
 exactly where collective and property-violent acts do not. Nor is it an artifact of
-testing several outcomes at once. Adjusting the five per-outcome $p$-values for
-multiple testing across the family, theft's rise is unaffected (family-wise
-error-rate $p < 0.01$ by the Westfall--Young step-down bootstrap
-\citep{jones_molitor_reif2019}, false-discovery rate $q < 0.001$
-\citep{benjamini_hochberg1995}), and the communal and robbery declines survive at
-the 5 percent
-level under both corrections; only assault and \emph{warga}, the two outcomes we do
+testing several outcomes at once. Correcting the five per-outcome $p$-values for
+multiple testing \citep{jones_molitor_reif2019, benjamini_hochberg1995} leaves
+theft's rise and the communal and robbery declines significant at the 5 percent
+level; only assault and \emph{warga}, the two outcomes we do
 not read as moving, adjust to clear nulls
 (Table~\ref{tab:composition_common_nb2005}).
 
@@ -2157,11 +2151,9 @@ than ethnicity. To guard against selective emphasis, we
 estimate all five moderator interactions (police, road access, distance to the
 district capital, ethnic and religious polarization) on a common
 kabupaten-clustered specification (samples differ slightly by moderator coverage)
-and correct their $p$-values for multiple testing across the family: only the police-monitoring and religious-polarization
-interactions survive a Benjamini--Hochberg false-discovery-rate correction at the
-5 percent level ($q = 0.046$ and $q = 0.043$), and these are the two the discussion
-emphasizes; the ethnic-polarization, road, and distance interactions do not
-($q \geq 0.69$). Because these moderators are fixed
+and correct their $p$-values for multiple testing: only the police-monitoring and
+religious-polarization interactions survive, and these are the two the discussion
+emphasizes; the ethnic-polarization, road, and distance interactions do not. Because these moderators are fixed
 pre-treatment characteristics, the religious gradient also addresses the
 measurement concern of Section~\ref{sec:identification}: a uniform
 post-disaster reporting shock has no reason to vary with pre-existing group
