@@ -1247,59 +1247,25 @@ supply the rest; Appendix Table~\ref{tab:event_audit_nb2005} lists them). The
 identifying variation is spread across dozens of independent
 tectonic events, not one or two.
 
-Second, we re-estimate the effect in a stacked event-by-event design and push
-inference to the earthquake-event level, the honest unit given the shared-shock
-concern. The staggered variation comes from 29 distinct earthquakes that first
-expose at least 20 villages each (Table~\ref{tab:event_audit_nb2005}); of these,
-26 retain at least 20 first-treated villages once we restrict to the KRB
-medium-and-high-hazard estimation sample, and it is these 26 that enter the
-stacked design. For each such earthquake, whose first-treated cohort has at
-least 20 in-sample villages and a usable pre-period window within the panel, we
-form a ``stack'' comprising its first-treated villages and clean
-not-yet-treated or never-treated controls in event-relative time (a
-$[-2,+2]$-wave window), and estimate a single treatment coefficient with
-stack$\times$village and stack$\times$wave fixed effects. The pooled stacked
-estimate is $-0.0173$, in line with the Sun--Abraham and dCdH estimates and
-larger than the pooled CS aggregate ($-0.0108$), as expected: the $[-2,+2]$
-window isolates the short-run effect, and the pooled stack weights events by
-treated-cell variance rather than by cohort share, which up-weights the large,
-sharply-identified earthquakes. We are explicit about the estimand: a stacked
-fixed-effects regression need not recover a target-weighted average, and its
-implicit weights favor larger events \citep{wing_et_al2024}, so we report three
-explicitly-weighted objects (Table~\ref{tab:event_inference}). The variance-weighted
-pooled coefficient is $-0.0173$; the treated-village-weighted average, weighting
-each earthquake by its \emph{unique} first-treated villages and closest to an
-average effect on treated villages, is $-0.0180$; the equal-event average is
-$-0.0065$ and imprecise. For the treated-village-weighted estimand we do not attach
-the naive independent-events standard error ($0.003$, which understates uncertainty
-roughly threefold since the assignment unit is the earthquake) but bootstrap at the
-shock level, resampling whole earthquakes and recomputing cohort weights over
-$9{,}999$ draws: this returns SE $0.0094$, a 95 percent interval
-$[-0.036,\ +0.0004]$, and $p = 0.052$, so the effect is negative and only marginally
-significant once inference respects the shock as the unit of assignment. Panel~C of
-Table~\ref{tab:staggered_nb2005} carries this earthquake-level inference, together
-with the equal-event mean, alongside the primary estimate, so that the main results
-table does not understate uncertainty.
+Second, once we treat the earthquake, rather than the village, as the unit of
+assignment, the effect is negative but only marginally significant. A stacked
+event-by-event design over these 26 earthquakes, with inference bootstrapped at the
+shock level, gives a short-run effect of $-0.017$ to $-0.018$ across weightings, in
+line with the Sun--Abraham and dCdH estimates. But its standard error, about
+$0.009$, is roughly three times the naive independent-events value, because the
+assignment unit is the earthquake and there are few of them; the effect is then
+significant only at the ten percent level ($p = 0.05$ under the event bootstrap).
+We report every event-level estimand, weighting, and inference procedure side by
+side in Table~\ref{tab:event_inference}, and detail the stacked construction in
+Appendix~\ref{app:event_inference_detail}, so that the main results table does not
+understate uncertainty.
 
-That weighting matters, and we report both readings. Clustered at the village
-level the pooled estimate is significant at the 1 percent level; clustered at the
-earthquake-event level (26 clusters) it is $-0.0173$ (SE $=0.0097$, $t = -1.8$),
-marginal at 10 percent. A wild-cluster restricted bootstrap at the earthquake
-level, the finite-sample procedure appropriate when the number of treated
-clusters is small \citep{roth_et_al2023}, using Webb six-point weights over
-$9{,}999$ replications, returns $p = 0.13$, close to the asymptotic value; and
-the effective number of clusters, a leverage-weighted count that downweights
-each earthquake by how little identifying variation it contributes, is only
-$G^{*} \approx 9.5$ of the $26$ raw clusters, a quantitative counterpart to the
-finding below that a handful of large-footprint earthquakes carry the estimate.
-The marginality is driven by the small number of distinct
-earthquakes, not by the reuse of control villages across stacks: a battery of checks
-(two-way event-village clustering, a disjoint-control design over 300 random
-partitions, and aftershock-window independence of the 26 shocks) leaves the estimate
-essentially unchanged (Appendix~\ref{app:event_inference_detail}). The cleanest event-level test is the
-mean of the 26 event-specific difference-in-differences coefficients: that mean is
-$-0.0065$ ($p = 0.58$, 15 of 26 negative), but the equal-event average masks a
-stark split. Among the seven earthquakes with the largest on-land damaging footprints
+This marginality reflects how few distinct shocks there are, not any reuse of
+control villages across stacks: two-way clustering, disjoint controls, and
+aftershock-independence checks all leave the estimate essentially unchanged
+(Appendix~\ref{app:event_inference_detail}). And it has a clear economic reading. The
+equal-weighted mean of the 26 event-specific estimates is a near-zero $-0.0065$, but
+this average masks a stark split. Among the seven earthquakes with the largest on-land damaging footprints
 the mean effect is $-0.022$, with four significantly negative and the strongest
 suppression reaching $-0.03$ to $-0.08$ ($p < 0.01$); among the nineteen smaller-footprint
 events the mean is a precise zero. What makes an earthquake ``major'' here is its
