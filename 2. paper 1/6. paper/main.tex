@@ -286,7 +286,7 @@ whose capacity shapes whether grievances escalate into organized violence
 \citep{besley_persson2011}. These inputs are complementary: organized violence
 needs grievance, contact, and mobilization capacity present together and
 monitoring weak, so removing any one of the capacity inputs suppresses it
-regardless of how strong the grievance \citep{blattman_miguel2010,
+regardless of how strong the grievance is \citep{blattman_miguel2010,
 esteban_et_al2012}. This is the classical distinction between individual and
 \emph{organized} violence: organized social conflict, unlike individual
 predation, is rooted in group identity and cross-group antagonism and requires
@@ -658,7 +658,7 @@ Number of health centers & 0.310 & 0.548 & 0 & 10 \\
 \subsection{Primary Estimator: Callaway and Sant'Anna (2021)}
 
 The primary causal estimator is the group-time average treatment effect from
-\citet{callaway_santanna2021}:
+\citet{callaway_santanna2021}, hereafter CS(2021):
 \begin{equation}
   ATT(g,t) = \mathbb{E}\bigl[Y_t(g) - Y_t(0) \,\big|\, G = g\bigr],
   \label{eq:att}
@@ -809,7 +809,7 @@ contrast, implicitly rules out covariate-specific trends and imposes
 treatment-effect homogeneity \citep[Remark~1]{sant_anna_zhao2020}, which is one
 reason we take CS(2021) rather than TWFE as the primary estimate. We assess
 pre-trends in two ways, and report both because they disagree. The average
-pre-treatment coefficient does not reject for either outcome ($-0.0062$, $p = 0.40$
+pre-treatment coefficient is insignificant for either outcome ($-0.0062$, $p = 0.40$
 composite; $-0.0065$, $p = 0.35$ \emph{warga}). A joint Wald test of all ten
 pre-treatment group-time ATT($g,t$) coefficients, which does not net offsetting
 signs against each other, tells a less reassuring story for the composite outcome:
@@ -972,7 +972,7 @@ conflict-prone, faster-growing parts of the hazard zone. The estimand is accordi
 seismic-hazard-zone villages that are actually struck, a more conflict-prone
 subpopulation than the average Indonesian village, and should not be read as the
 effect a hypothetical earthquake would have on an arbitrary village. The ATT
-amounts to a reduction of roughly a quarter relative to
+amounts to a reduction of about 22 percent relative to
 what treated villages would otherwise have experienced. The confidence interval
 is wide, approaching zero at its conservative end, so the pooled staggered
 estimate is best read as evidence of a sizeable average reduction measured with
@@ -983,15 +983,15 @@ tightly. (Pre-treatment cells: $N = 11{,}237$.)
 Is a reduction of this relative size plausible? Two considerations suggest it
 is. First, the absolute change is modest even though the relative change is
 large: communal conflict is a rare, coordination-intensive event, so a
-1.2-percentage-point fall from a 4.8 percent base is a small movement in levels
+1.1-percentage-point fall from a 4.8 percent base is a small movement in levels
 that reads as a large share. A shock that removes any one of several
 complementary inputs (Section~\ref{sec:theory}) produces exactly this
 pattern, a large proportional effect on the coordination-intensive outcome
 alongside a rise in the individual predation that needs none of those inputs.
 Second, the effect is dose-responsive rather than a knife-edge average of
 homogeneous large effects: the more destructive later cohort shows
-the largest cohort ATT ($-3.4$ points) while the least-shaken cohorts
-contribute least. The point estimate implies a reduction of roughly a quarter
+the largest cohort ATT ($-3.3$ points) while the least-shaken cohorts
+contribute least. The point estimate implies a reduction of about 22 percent
 relative to the treated base; the confidence interval is wide, however, spanning
 from about two percent of the base at its conservative end to nearly half at its
 far end, so a quarter is best read as the central estimate rather than a lower
@@ -1249,7 +1249,8 @@ tectonic events, not one or two.
 
 Second, once we treat the earthquake, rather than the village, as the unit of
 assignment, the effect is negative but only marginally significant. A stacked
-event-by-event design over these 26 earthquakes, with inference bootstrapped at the
+event-by-event design over the 26 of these that have a usable pre-period window,
+with inference bootstrapped at the
 shock level, gives a short-run effect of $-0.017$ to $-0.018$ across weightings, in
 line with the Sun--Abraham and dCdH estimates. But its standard error, about
 $0.009$, is roughly three times the naive independent-events value, because the
@@ -1265,7 +1266,7 @@ control villages across stacks: two-way clustering, disjoint controls, and
 aftershock-independence checks all leave the estimate essentially unchanged
 (Appendix~\ref{app:event_inference_detail}). And it has a clear economic reading. The
 equal-weighted mean of the 26 event-specific estimates is a near-zero $-0.0065$, but
-this average masks a stark split. Among the seven earthquakes with the largest on-land damaging footprints
+this average masks a stark split. Among the seven earthquakes with the largest on-land damaging footprints,
 the mean effect is $-0.022$, with four significantly negative and the strongest
 suppression reaching $-0.03$ to $-0.08$ ($p < 0.01$); among the nineteen smaller-footprint
 events the mean is a precise zero. What makes an earthquake ``major'' here is its
@@ -1425,9 +1426,10 @@ rather than a village-level phenomenon. Village fixed effects absorb region
 \emph{levels}; the sharper test is region-specific \emph{trends}. Adding
 province$\times$wave fixed effects, which let each province follow its own conflict
 trajectory, attenuates the absorbing effect by about 40 percent, from $-0.0112$ to
-$-0.0066$ (significant at 5 percent under village clustering, marginal under
-kabupaten (Indonesia's district level, above the village and below the province),
-and the definition-stable \emph{warga} margin does not survive). The
+$-0.0066$. The within-province effect is significant at 5 percent under village
+clustering but only marginal under clustering at the kabupaten level (Indonesia's
+district, above the village and below the province), and the definition-stable
+\emph{warga} margin does not survive. The
 communal decline is therefore \emph{partly} regional: a within-province component
 persists but is smaller and less robust than the pooled estimate, and because these
 fixed effects absorb most of the regional variation from which communal conflict is
@@ -1851,9 +1853,9 @@ must be specific to \emph{organized, collective} violence. Mass communal
 fighting, unlike theft, is a coordination-intensive activity: it requires
 assembly, mobilization along group lines, and arenas of inter-group contact
 \citep{ray_esteban2017, horowitz2001, dipasquale_glaeser1998, esteban_et_al2012,
-yanagizawadrott2014}. What an earthquake disrupts, on this evidence, is not
-the motive for conflict but this social technology of mass fighting: the
-inputs that collective violence requires and individual theft does not.
+yanagizawadrott2014}. On this evidence the shock leaves the motive for conflict intact and instead
+disrupts the social technology of mass fighting: the inputs that collective
+violence requires and individual theft does not.
 
 Crime outcomes are available in five PODES waves and are estimated without
 lagged controls, so their clean pre-trends are unconditional. Adding the standard
@@ -1935,11 +1937,12 @@ move.
 What follows is mechanism-consistent evidence, not a formal mediation
 decomposition: we do not claim to identify any channel's share of the effect. The
 organizing logic is that a strong earthquake raises the economic \emph{motive} for
-disorder, through the destruction of assets and income, while degrading the
+disorder, plausibly through asset and income losses the PODES data cannot directly
+observe, while degrading the
 \emph{capacity} to organize it collectively. The two outcomes resolve that tension
 differently: individual theft, which needs only motive, rises; communal violence,
-which also needs contact, coordination, and the ability to evade monitoring, falls
-because the shock erodes those inputs faster than it raises the motive. This is the
+which also needs contact, coordination, and the ability to evade monitoring, falls,
+on this account, because the shock erodes those inputs faster than it raises the motive. This is the
 sense in which the title separates motive from mobilization. The composition
 contrast above already rules out the pure opportunity-cost, reporting-collapse,
 depopulation, and ACLED-contradiction alternatives; what remains is a fall specific
@@ -1980,7 +1983,7 @@ these requires inter-group coordination, and all push individual predation upwar
 What the composition does establish is that these incentives, however generated, do
 \emph{not} convert into
 collective violence: whatever raises theft leaves assault and communal fighting
-unmoved. The $-1.2$ percentage-point communal estimate is therefore best read as a
+unmoved. The $-1.1$ percentage-point communal estimate is therefore best read as a
 net effect in which the capacity-suppressing channels dominate the economic motive,
 not as an absence of that motive. Direct household evidence on the motive itself,
 whether earthquakes lower consumption, employment, and welfare, and by how much the
@@ -2101,7 +2104,7 @@ kabupaten level and moderate a village-level outcome, but they narrow the
 hypothesis space toward the inter-group contact and mobilization channels.
 
 %===============================================================================
-\subsection{External Event-Data Comparison}
+\section{External Event-Data Comparison}
 \label{sec:external}
 
 ACLED offers a useful but imperfect external check on a village-head-reported
@@ -2134,7 +2137,7 @@ pre-exposure rate. Point estimates are more negative among villages with a prior
 history of conflict, but this heterogeneity is imprecisely estimated and
 particularly vulnerable to mean reversion; among villages that had never reported
 communal conflict, the shock does not suppress conflict onset. What rises instead is
-theft, which shows that the decline in reported conflict does not represent a
+theft, which indicates that the decline in reported conflict does not represent a
 general improvement in local security.
 
 The broad communal-conflict measure falls across the primary staggered estimator,
@@ -2225,7 +2228,7 @@ digitized boundary shapefile exists for years contemporaneous with every panel w
 so we dissolve the most accurate available BPS vintage onto the target identifiers
 (the 2014 BPS shapefile onto 2005 parent identifiers for the primary panel, with a
 layered fallback described in Appendix~\ref{app:boundary}). The
-seismic-hazard zones are from the kawasan rawan gempa map of the Center for
+seismic-hazard zones are from the Kawasan Rawan Bencana map of the Center for
 Volcanology and Geological Hazard Mitigation (PVMBG); Section~\ref{sec:data} discusses
 the map's vintage and its implications for the sample restriction. The conflict outcomes and village covariates come from the Village Potential
 Survey (PODES), and the household mechanism data (not yet used) from the National
