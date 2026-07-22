@@ -566,38 +566,7 @@ event (Yogyakarta 2006, Padang 2009, Aceh Singkil 2011, Pidie Jaya 2016, Lombok 
 Palu 2018, Cianjur 2022), and treatment begins at the first PODES enumeration
 following the event.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{fig_map_treated_nb2005.pdf}
-  \caption{Ever-Treated Villages by First-Exposure Cohort, with the Main
-    Earthquake Behind Each Cohort\\
-    \footnotesize\textit{Note:} Colored dots are villages ever exposed to
-    strong shaking (Modified Mercalli Intensity VI or above), colored by
-    the survey wave at which they are first treated. Stars mark the
-    epicentre of the earthquake that first exposed the largest share of
-    each cohort's villages. The grey background shows the analysis sample
-    (darker grey) within the rest of Indonesia (lighter grey). The 2021
-    cohort combines the Lombok (July 2018) and Palu (September 2018)
-    earthquakes, both of which struck after the May 2018 enumeration.
-    Colorblind-safe palette (Okabe--Ito). Shaking data from USGS ShakeMap.}
-  \label{fig:map_treated}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{fig_timeline_cohorts_nb2005.pdf}
-  \caption{Treatment Cohorts on the Survey Calendar\\
-    \footnotesize\textit{Note:} Vertical lines mark the May enumeration of
-    each Village Potential Survey (PODES) wave. Bars are the identified
-    treatment cohorts with their village counts (bar heights
-    proportional). Arrows point from the main earthquake generating each
-    cohort's first exposure (magnitudes from USGS) to the survey wave at
-    which those villages enter treatment. A village joins a cohort at the
-    first enumeration after its first strong-shaking event, so the 2018
-    Lombok and Palu earthquakes, which struck after the May 2018
-    enumeration, form the 2021 cohort.}
-  \label{fig:timeline}
-\end{figure}
+% fig:map_treated and fig:timeline moved to Appendix (Additional Data Figures)
 
 \subsection{Alternative Conflict Measure: ACLED}
 
@@ -1092,8 +1061,9 @@ overread this as decade-long persistence: the dynamic effect is strongest one wa
 after exposure, and the longer-horizon estimates, while predominantly negative,
 are imprecise and rest on fewer cohorts.
 
-Table~\ref{tab:estimator_comparison} and Figure~\ref{fig:estimator_comparison}
-collect every estimator for the primary baseline in one place. Across
+Table~\ref{tab:estimator_comparison} collects every estimator for the primary
+baseline in one place (Figure~\ref{fig:estimator_comparison} in the appendix plots
+the same estimates). Across
 heterogeneity-robust and conventional estimators, and across both the absorbing
 and episodic treatment definitions, the estimate stays negative and significant,
 ranging from $-0.011$ to $-0.020$ (the pooled CS ATT significant at 5 percent,
@@ -1112,24 +1082,7 @@ imputation estimate as an efficiency benchmark.
 
 \input{tables/tab_estimator_comparison.tex}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.85\textwidth]{fig_estimator_comparison_nb2005.pdf}
-  \caption{Estimator Comparison: Eight Estimates, One Sign\\
-    \footnotesize\textit{Note:} Point estimates and 95\% confidence
-    intervals for the eight specifications in
-    Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict.
-    Baseline: nb2005, window-aligned exposure timing. The takeaway is not the
-    exact equality of coefficients across estimators but the stability of the
-    sign and magnitude: all eight estimates are negative and significant (the
-    pooled CS ATT at 5 percent, the rest at 1 percent) and lie in a narrow band
-    of roughly $-1.1$ to $-2.0$
-    percentage points, so the result is not an artifact of a single estimator or
-    treatment definition. These are not eight independent tests, since they draw
-    on the same data and identifying variation; the point is robustness to
-    estimator choice, not independent replication.}
-  \label{fig:estimator_comparison}
-\end{figure}
+% fig:estimator_comparison moved to Appendix (Additional Data Figures)
 
 The sample period, by contrast, reflects a measurement choice rather than a
 robustness margin. We begin the analysis in 2005, the first wave in which the
@@ -1398,23 +1351,7 @@ transparent rather than letting the reader compare a single number across design
   \input{tables/tab_event_inference_nb2005.tex}
 \end{table}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.72\textwidth]{fig_event_forest_nb2005.pdf}
-  \caption{Event-Specific Difference-in-Differences Estimates\\
-    \footnotesize\textit{Note:} Each row is one earthquake's own
-    difference-in-differences estimate of the effect on communal conflict, with a
-    95\% confidence interval. Rows are ordered by treated-cohort size and labelled
-    by the earthquake's nearest place (USGS ShakeMap catalogue) and year; marker
-    area is proportional to the treated cohort, counted as unique first-treated
-    villages. The solid grey line is zero. The dashed navy line is the pooled stacked
-    estimate ($-0.017$), variance-weighted toward the large, sharply-identified
-    shocks. The solid maroon line is the treated-village-weighted estimate
-    ($-0.018$), with its event-level bootstrap 95\% confidence interval shown as
-    dashed maroon lines. Fifteen of the twenty-six estimates are negative, and the
-    effect is concentrated in, though not exclusive to, the major earthquakes.}
-  \label{fig:event_forest}
-\end{figure}
+% fig:event_forest moved to Appendix (Additional Data Figures)
 
 Third, we tighten the counterfactual with the same-earthquake \emph{local} design:
 for each shock, treated villages (mean MMI$\geq$VI) are compared to villages in the
@@ -2493,6 +2430,76 @@ reported estimates.
     seismic-hazard map of the Center for Volcanology and Geological Hazard
     Mitigation (PVMBG); village polygons from Statistics Indonesia (BPS).}
   \label{fig:map_sample}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_map_treated_nb2005.pdf}
+  \caption{Ever-Treated Villages by First-Exposure Cohort, with the Main
+    Earthquake Behind Each Cohort\\
+    \footnotesize\textit{Note:} Colored dots are villages ever exposed to
+    strong shaking (Modified Mercalli Intensity VI or above), colored by
+    the survey wave at which they are first treated. Stars mark the
+    epicentre of the earthquake that first exposed the largest share of
+    each cohort's villages. The grey background shows the analysis sample
+    (darker grey) within the rest of Indonesia (lighter grey). The 2021
+    cohort combines the Lombok (July 2018) and Palu (September 2018)
+    earthquakes, both of which struck after the May 2018 enumeration.
+    Colorblind-safe palette (Okabe--Ito). Shaking data from USGS ShakeMap.}
+  \label{fig:map_treated}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_timeline_cohorts_nb2005.pdf}
+  \caption{Treatment Cohorts on the Survey Calendar\\
+    \footnotesize\textit{Note:} Vertical lines mark the May enumeration of
+    each Village Potential Survey (PODES) wave. Bars are the identified
+    treatment cohorts with their village counts (bar heights
+    proportional). Arrows point from the main earthquake generating each
+    cohort's first exposure (magnitudes from USGS) to the survey wave at
+    which those villages enter treatment. A village joins a cohort at the
+    first enumeration after its first strong-shaking event, so the 2018
+    Lombok and Palu earthquakes, which struck after the May 2018
+    enumeration, form the 2021 cohort.}
+  \label{fig:timeline}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_estimator_comparison_nb2005.pdf}
+  \caption{Estimator Comparison: Eight Estimates, One Sign\\
+    \footnotesize\textit{Note:} Point estimates and 95\% confidence
+    intervals for the eight specifications in
+    Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict.
+    Baseline: nb2005, window-aligned exposure timing. The takeaway is not the
+    exact equality of coefficients across estimators but the stability of the
+    sign and magnitude: all eight estimates are negative and significant (the
+    pooled CS ATT at 5 percent, the rest at 1 percent) and lie in a narrow band
+    of roughly $-1.1$ to $-2.0$
+    percentage points, so the result is not an artifact of a single estimator or
+    treatment definition. These are not eight independent tests, since they draw
+    on the same data and identifying variation; the point is robustness to
+    estimator choice, not independent replication.}
+  \label{fig:estimator_comparison}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{fig_event_forest_nb2005.pdf}
+  \caption{Event-Specific Difference-in-Differences Estimates\\
+    \footnotesize\textit{Note:} Each row is one earthquake's own
+    difference-in-differences estimate of the effect on communal conflict, with a
+    95\% confidence interval. Rows are ordered by treated-cohort size and labelled
+    by the earthquake's nearest place (USGS ShakeMap catalogue) and year; marker
+    area is proportional to the treated cohort, counted as unique first-treated
+    villages. The solid grey line is zero. The dashed navy line is the pooled stacked
+    estimate ($-0.017$), variance-weighted toward the large, sharply-identified
+    shocks. The solid maroon line is the treated-village-weighted estimate
+    ($-0.018$), with its event-level bootstrap 95\% confidence interval shown as
+    dashed maroon lines. Fifteen of the twenty-six estimates are negative, and the
+    effect is concentrated in, though not exclusive to, the major earthquakes.}
+  \label{fig:event_forest}
 \end{figure}
 
 \section{Village Boundary Harmonization}
