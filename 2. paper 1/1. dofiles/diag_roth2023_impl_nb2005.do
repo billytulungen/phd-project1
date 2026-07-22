@@ -101,13 +101,24 @@ foreach y in conflict_any conflict_warga {
     di as text "    K=`K'  numpre=`npre'  numpost=`npost' (aggregated-ATT target)"
 
     * Fine Mbar grid to locate the breakdown value
+    * BUG FOUND & FIXED 2026-07-22: this honestdid install (v1.3.4) never
+    * populates r(table) for either delta(rm) or delta(sd) -- confirmed
+    * empirically (capture confirm matrix r(table) returns r(111) every time).
+    * The original `matrix hd = r(table)' therefore silently produced an
+    * ALL-MISSING hd (via the outer `capture noisily'), which fed an
+    * all-missing postfile and printed the false "CI excludes 0 through
+    * Mbar=1 (robust)" conclusion below -- even though the ON-SCREEN printed
+    * M/lb/ub grid (still visible above in this log) shows the CI already
+    * includes zero at M=0. Fixed by pulling the CI matrix from the Mata
+    * results object via matasave() instead of r(table).
     capture noisily honestdid, numpre(`npre') b(bagg) vcov(vagg) l_vec(lvec) ///
-        mvec(0 0.05 0.1 0.15 0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.6 0.8 1) omit
+        mvec(0 0.05 0.1 0.15 0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.6 0.8 1) omit ///
+        matasave(HDRM_`y')
     if _rc {
         di as error "    honestdid failed rc=`_rc'"
         continue
     }
-    matrix hd = r(table)
+    mata: st_matrix("hd", HDRM_`y'.CI)
     di as text "    HonestDiD robust CIs (row1=original, rest=RM Mbar):"
     matrix list hd
     local nr = rowsof(hd)
