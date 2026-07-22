@@ -277,43 +277,35 @@ paper.
 Strong earthquakes can plausibly raise or lower conflict, depending on
 which mechanism dominates. The framework here centers on two competing channels.
 
-\paragraph{A production function for collective violence.}
-It is useful to state the paper's organizing logic in one line. Let
-$G_{vt}$ denote grievance or economic stress in village $v$ at time $t$,
-$C_{vt}$ the opportunity for inter-group contact, $M_{vt}$ the capacity to
-mobilize and coordinate a group, and $S_{vt}$ the intensity of monitoring
-by the state and community, whose capacity shapes whether grievances escalate into
-organized violence \citep{besley_persson2011}. Communal violence occurs when all inputs are
-jointly sufficient:
-\begin{equation}
-  \text{Conflict}_{vt}
-    = \mathbf{1}\bigl\{\, G_{vt} \times C_{vt} \times M_{vt}
-      \times (1 - S_{vt}) > \tau \,\bigr\},
-  \label{eq:production}
-\end{equation}
-for some threshold $\tau$. The multiplicative form encodes the key
-economics: collective violence is produced from complementary inputs, so
-removing any one input suppresses the outcome regardless of the level of
-the others \citep{blattman_miguel2010, esteban_et_al2012}. The separation
-between $G$ and the capacity inputs is the classical distinction between
-individual and \emph{organized} violence: organized social conflict, unlike
-individual predation, is rooted in group identity and cross-group antagonism
-and requires both a grievance-bearing base and the organizational and financial
-capacity to mobilize it \citep{ray_esteban2017}, so a shock that damages that
-organizational infrastructure can suppress $M$ even while raising $G$. An earthquake
-plausibly raises $G$ (asset destruction, income loss), but lowers $C$
-(venues and roads are damaged), lowers $M$ (assembly and coordination are
-disrupted, survivors' time is absorbed by recovery), and raises $S$
-(security forces, responders, and aid organizations arrive). The net
-effect on communal conflict is therefore ambiguous ex ante, and negative
-whenever the capacity inputs bind before the motive input. Individual
-property crime, by contrast, is far less coordination-intensive and less
-dependent on inter-group contact than communal violence: theft loads mainly
-on $G$ and requires little of $C$ or $M$. The same shock should therefore
-move theft and communal violence in opposite directions when it operates
-through the capacity inputs rather than by resolving grievances. This
-contrast is the identification idea behind the mechanism analysis in
-Section~\ref{sec:mechanism}.
+\paragraph{The inputs of collective violence.}
+It is useful to state the paper's organizing logic plainly. Communal violence
+draws on four inputs: grievance or economic stress; the opportunity for
+inter-group contact; the capacity to mobilize and coordinate a group; and,
+working against them, the intensity of monitoring by the state and community,
+whose capacity shapes whether grievances escalate into organized violence
+\citep{besley_persson2011}. These inputs are complementary: organized violence
+needs grievance, contact, and mobilization capacity present together and
+monitoring weak, so removing any one of the capacity inputs suppresses it
+regardless of how strong the grievance \citep{blattman_miguel2010,
+esteban_et_al2012}. This is the classical distinction between individual and
+\emph{organized} violence: organized social conflict, unlike individual
+predation, is rooted in group identity and cross-group antagonism and requires
+both a grievance-bearing base and the organizational and financial capacity to
+mobilize it \citep{ray_esteban2017}, so a shock that damages that organizational
+infrastructure can suppress mobilization even while deepening grievance. A strong
+earthquake plausibly deepens grievance (asset destruction, income loss) but
+damages the venues and roads on which inter-group contact depends, disrupts the
+assembly and coordination that mobilization requires as survivors' time is
+absorbed by recovery, and raises monitoring as security forces, responders, and
+aid organizations arrive. The net effect on communal conflict is therefore
+ambiguous ex ante, and negative whenever the erosion of contact and mobilization
+capacity binds before the rise in grievance. Individual property crime, by
+contrast, is far less coordination-intensive and less dependent on inter-group
+contact: theft needs only motive and requires little contact or mobilization. The
+same shock should therefore move theft and communal violence in opposite
+directions when it operates through the capacity inputs rather than by resolving
+grievances. This contrast is the identification idea behind the mechanism analysis
+in Section~\ref{sec:mechanism}.
 
 \paragraph{Income-destruction channel.}
 The canonical opportunity-cost model \citep{becker1968} predicts that any shock
@@ -383,12 +375,13 @@ effect decays.
 
 \paragraph{Testable implications.}
 The framework yields five predictions, each tested below, and it is the
-mapping from the inputs of Equation~\ref{eq:production} to these predictions,
-rather than the functional form itself, that disciplines the empirical work.
-First, because the shock raises the motive input $G$ but lowers the capacity
-inputs $C$ and $M$ and raises monitoring $S$, its \emph{net} effect on communal
+decomposition into distinct inputs, rather than any functional form, that
+disciplines the empirical work.
+First, because the shock raises the motive for disorder but erodes the contact
+and mobilization capacity that collective violence requires and raises monitoring,
+its \emph{net} effect on communal
 conflict is ambiguous ex ante and negative whenever the capacity inputs bind
-before the motive input (Section~\ref{sec:results}). Second, and most sharply,
+before the motive (Section~\ref{sec:results}). Second, and most sharply,
 the same shock should move \emph{individual} property crime and
 \emph{collective} violence in opposite directions. General-equilibrium models of
 appropriation treat conflict as an activity into which shocks reallocate effort
@@ -402,17 +395,17 @@ predation draw on different inputs. This mirrors the identification logic of
 \citet{dube_vargas2013}, who separate the opportunity-cost and rapacity forces by
 the opposite responses of conflict to labor- and capital-intensive price shocks;
 we separate motive from mobilization capacity by the opposite responses of theft
-and communal violence to the same shock. Theft loads on $G$ and
-requires little of $C$ or $M$, so if the shock operates through capacity rather
-than by resolving grievances, theft should rise even as communal conflict falls
-(Section~\ref{subsec:crime_discrimination}). Third, the capacity inputs should
+and communal violence to the same shock. Theft needs only motive and
+requires little contact or mobilization, so if the shock operates through capacity
+rather than by resolving grievances, theft should rise even as communal conflict
+falls (Section~\ref{subsec:crime_discrimination}). Third, the capacity inputs should
 be observably degraded: direct measures of contact and mobilization capacity
-($C$, $M$) should deteriorate after exposure. The monitoring input ($S$) is the
+should deteriorate after exposure. Monitoring is the
 least directly measured, since its post-disaster surge works through temporary
 external actors PODES does not record; the one durable village-level state-presence
 proxy, police-post presence, if anything falls (Section~\ref{subsec:mech_mobilization}).
-Fourth, because communal violence is fought \emph{between} groups, the $C$ and
-$M$ inputs are more available where the population is more polarized, so the
+Fourth, because communal violence is fought \emph{between} groups, the contact and
+mobilization inputs are more available where the population is more polarized, so the
 conflict-reducing effect should be larger where pre-treatment group
 polarization is higher (Section~\ref{subsec:mech_het}). Fifth, the two channels
 differ in timing and intensity: income destruction should produce its largest
@@ -990,7 +983,7 @@ is. First, the absolute change is modest even though the relative change is
 large: communal conflict is a rare, coordination-intensive event, so a
 1.2-percentage-point fall from a 4.8 percent base is a small movement in levels
 that reads as a large share. A shock that removes any one of several
-complementary inputs (Equation~\ref{eq:production}) produces exactly this
+complementary inputs (Section~\ref{sec:theory}) produces exactly this
 pattern, a large proportional effect on the coordination-intensive outcome
 alongside a rise in the individual predation that needs none of those inputs.
 Second, the effect is dose-responsive rather than a knife-edge average of
@@ -2068,7 +2061,7 @@ rising even as collective violence declines.
 \subsection{Which Capacity Inputs Move: Communication, Access, and Social Capital}
 \label{subsec:mech_mobilization}
 
-PODES measures two capacity inputs of Equation~\ref{eq:production} directly. Strong
+PODES measures two of the framework's capacity inputs directly. Strong
 mobile-phone signal, a proxy for the contact and mobilization capacity on which
 collective violence depends \citep{yudhistira_et_al2021}, falls by 2.2 percentage
 points after first exposure (CS $-0.0219$, $p<0.01$, against a 69 percent
