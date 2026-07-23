@@ -1,0 +1,55 @@
+********************************************************************************
+* diag_covtrends_refresh.do
+* Refresh ALL covariate CS pre/post aggregates with the EXACT tab:covtrends spec
+* (in_sample, window-aligned, drop g_wave==2, no controls), including
+* dist_district_cap (missing from the original producer). Gives current numbers
+* to regenerate the stale appendix table.
+* Output: 2. log/diag_covtrends_refresh.log
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/diag_covtrends_refresh.log", replace text
+
+di as text "==== COVTRENDS REFRESH (exact table spec) — $S_DATE $S_TIME ===="
+
+use "4. cleandata/podes_mmi_native_b2005.dta", clear
+keep if in_sample == 1
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+gen wave_num = .
+replace wave_num = 2 if year_podes == 2005
+replace wave_num = 3 if year_podes == 2008
+replace wave_num = 4 if year_podes == 2011
+replace wave_num = 5 if year_podes == 2014
+replace wave_num = 6 if year_podes == 2018
+replace wave_num = 7 if year_podes == 2021
+replace wave_num = 8 if year_podes == 2024
+drop if g_wave == 2
+
+gen double ln_pop = ln(1 + pop)
+gen double ln_hh  = ln(1 + n_hh)
+
+foreach v in ln_pop ln_hh any_hh_elec rd_asph internet police n_puskesmas pusk_avail n_schl_prm dist_district_cap {
+    capture confirm variable `v'
+    if _rc {
+        di as error "  `v': missing, skipped"
+        continue
+    }
+    capture noisily csdid `v', ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+    if _rc {
+        di as error "  `v': csdid FAILED rc=" _rc
+        continue
+    }
+    capture noisily csdid_estat event
+    matrix EV = r(table)
+    di as result "  RESULT `v':  Pre_avg=" %8.4f EV[1,1] " (p=" %6.4f EV[4,1] ")   Post_avg=" %8.4f EV[1,2] " (p=" %6.4f EV[4,2] ")"
+}
+
+di as text ""
+di as text "==== DONE $S_DATE $S_TIME ===="
+log close
