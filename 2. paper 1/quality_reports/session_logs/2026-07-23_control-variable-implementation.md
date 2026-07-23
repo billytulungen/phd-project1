@@ -24,3 +24,15 @@ frame + disclose without destabilizing headline numbers.
 
 ## Decisions Log
 - [start] Verify CS parsimonious set before editing; if invariant, keep headline, add framing + robustness disclosure.
+- CS ATT invariant across sets (conflict_any): none −0.0096 (p=0.010) / parsi −0.0123 (p=0.006) / full −0.0108 (p=0.049). Kept −0.0108 headline; did NOT re-anchor.
+- DISCOVERY: covariate CS pre-trend for n_schl_prm = +0.090 (p<0.001) under the paper's own method, contradicting main.tex "schools show none."
+- DISCOVERY: tab:covtrends STALE (pre data-layer fake-zero fix). 4 of 8 rows changed with POST sign-flips: ln pop Post +0.160→−0.025; ln hh +0.171→−0.013; health −0.058/+0.001→+0.026/−0.043; schools +0.005/+0.076→+0.090/−0.027. The 4 unaffected rows (elec/rd/internet/police) matched exactly.
+- DISCOVERY: tab:badcontrol note claimed distance-to-capital is "neither an infrastructure outcome nor affected by the shock" — FALSE. dist CS: Pre_avg −1.40 (p<0.001), Post +1.62 (p<0.001); changes within-village in 268,639/270,228 obs (pemekaran re-coding).
+
+## Session End
+Status: DONE (factual corrections implemented + compiled). 4 main.tex edits, 122pp clean, 0 undefined refs.
+Edits: (1) tab:covtrends 8 rows → verified current numbers; (2) prose "schools show none"+"+5%" → schools pre-trend +0.09/pop-hh +1%; (3) tab:badcontrol note false distance claim → honest (dist contaminated); (4) bad-control para → invariance band −0.0096/−0.0123/−0.0108 + "exogenous shock → covariates not needed for ID, only base-period balancing not confounder adjustment."
+Judgment calls FLAGGED to user (not decided unilaterally): (a) keep −0.0108 headline vs re-anchor to parsimonious −0.0123 [recommended keep]; (b) whether to drop/replace the contaminated "Geographic only (distance)" robustness row; (c) re-verify tab:slopebalance + Baseline-2005 rows (may also be pre-fix stale).
+LEARN tags:
+- [LEARN:data-integrity] Hand-built LaTeX diagnostic tables (tab:covtrends) do NOT auto-refresh after a data-layer fix; the fake-zero fix flipped POST signs on pop/hh/health/schools but the table + prose stayed pre-fix for weeks. Re-run producers after any cleaning change and diff every hand-built table.
+- [LEARN:controls] Exogenous-shock DiD: controls are base-period balancing/de-noise, NOT confounder adjustment (no confounder can affect an exogenous shock). Binding risk is bad-control (descendants of treatment) + pre-trending balancers, not omitted confounders. Estimate invariant (−0.0202 TWFE no-cov vs −0.0203 full).

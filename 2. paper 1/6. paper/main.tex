@@ -1612,8 +1612,9 @@ functional-form artifact of the rare binary outcome (Appendix~\ref{app:robust_de
 Parallel trends in the outcome can hold while treated villages drift on observables,
 so we run the CS event-study with each covariate as the outcome
 (Appendix~\ref{app:covtrends}). The results are mixed: population and households show
-positive pre-trends of about $+5$ percent, consistent with
-earthquakes striking growing areas, while police and schools show none and internet
+positive pre-trends of about $+1$ percent, and the primary-school and health-center
+counts also drift up before treatment (school count $+0.09$, $p<0.001$), consistent with
+earthquakes striking growing, expanding areas, while police shows none and internet
 a small negative one. This has an outcome-side counterpart we disclose:
 the unconditional outcome pre-trend is positive but
 doubly-robust conditioning removes it, so the
@@ -1633,9 +1634,16 @@ The lagged controls are time-varying, and paved-road access is itself moved by t
 shock, so conditioning could introduce bad-control bias \citep{angrist_pischke2009}.
 Two features address this. The CS doubly-robust estimator uses covariates as
 base-period balancing variables \citep{sant_anna_zhao2020}, not on a causal path;
-and the result does not depend on the endogenous controls: dropping paved-road
-access leaves the ATT unchanged ($-0.0107$ vs $-0.0108$) and a parsimonious
-geographic-only set gives a larger $-0.0127$. Fixing every covariate at its
+and the result does not depend on the endogenous controls. The shock in fact moves
+most of the covariates, and two of them, the primary-school count and distance to the
+district capital, additionally pre-trend, so a preferred de-noised set that drops both
+returns a slightly larger $-0.0123$ ($p = 0.006$). Dropping paved-road access alone
+leaves the ATT unchanged ($-0.0107$ vs $-0.0108$), and the composite estimate stays in
+a narrow band across every control set, from $-0.0096$ ($p = 0.010$) with no covariates
+to $-0.0123$ parsimonious to $-0.0108$ with the full lagged set. Because the shock is
+physically exogenous, this insensitivity is expected: the covariates are not needed to
+identify the effect and enter only as base-period balancing variables, not as
+confounder adjustment. Fixing every covariate at its
 strictly pre-treatment 2005 level and letting each trace a wave-specific path still
 recovers a negative significant composite ($-0.0114^{***}$, $t = -4.3$; \emph{warga}
 a smaller insignificant $-0.0033$), but its joint pre-trend test marginally rejects
@@ -3279,9 +3287,12 @@ controls.
     controls) with a different covariate set. ``Drop paved-road
     access'' removes lagged paved-road access, which
     Section~\ref{subsec:covtrends} shows is itself moved by the shock.
-    ``Geographic only'' keeps only lagged distance to the district capital, the
-    one control that is neither an infrastructure outcome nor affected by the
-    shock. This row previously also held lagged population and household count;
+    ``Geographic only'' keeps only lagged distance to the district capital.
+    Distance is administratively time-varying (village-to-capital distance shifts
+    with \emph{pemekaran} district splits) and, in a covariate event-study, both
+    pre-trends and responds to the shock, so it is not a clean exogenous control;
+    we report this single-control row only to show the effect survives even a
+    minimal specification, not as a bias-free benchmark. This row previously also held lagged population and household count;
     those two series are not collected by PODES from 2014 onward and are now
     honestly missing rather than imputed as zero, so the check is necessarily
     narrower than in earlier drafts. ``Baseline (2005) levels, fixed''
@@ -3413,14 +3424,14 @@ caution against causal interpretation.
   \toprule
   Covariate (as outcome) & Pre\_avg & $p$ & Post\_avg & $p$ \\
   \midrule
-  ln population & $+0.047$ & 0.000 & $+0.160$ & 0.000 \\
-  ln households & $+0.047$ & 0.000 & $+0.171$ & 0.000 \\
-  Any household electricity & $+0.006$ & 0.094 & $+0.021$ & 0.000 \\
-  Paved road share & $+0.019$ & 0.001 & $-0.047$ & 0.000 \\
-  Internet available & $-0.008$ & 0.026 & $-0.011$ & 0.137 \\
+  ln population & $+0.011$ & 0.006 & $-0.025$ & 0.001 \\
+  ln households & $+0.009$ & 0.038 & $-0.013$ & 0.114 \\
+  Any household electricity & $+0.006$ & 0.094 & $+0.019$ & 0.000 \\
+  Paved road share & $+0.019$ & 0.001 & $-0.046$ & 0.000 \\
+  Internet available & $-0.008$ & 0.026 & $-0.011$ & 0.124 \\
   Police post & $-0.003$ & 0.367 & $-0.012$ & 0.030 \\
-  Health centers (count) & $-0.058$ & 0.000 & $+0.001$ & 0.905 \\
-  Primary schools (count) & $+0.005$ & 0.827 & $+0.076$ & 0.032 \\
+  Health centers (count) & $+0.026$ & 0.002 & $-0.043$ & 0.000 \\
+  Primary schools (count) & $+0.090$ & 0.000 & $-0.027$ & 0.216 \\
   \bottomrule
   \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
     Each row is a
