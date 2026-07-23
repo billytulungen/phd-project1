@@ -3275,6 +3275,7 @@ controls.
   \cmidrule(lr){2-4}\cmidrule(lr){5-5}
   Control set & CS(2021) ATT & (SE) & Pre\_avg ($p$) & CS(2021) ATT \\
   \midrule
+  No covariates (anchor)          & $-0.0096^{**}$ & (0.0037) & $+0.007$ (0.04) & $-0.0035$ \\
   Headline lagged controls        & $-0.0108^{**}$ & (0.0055) & $-0.006$ (0.40) & $-0.0028$ \\
   Drop paved-road access          & $-0.0107^{**}$ & (0.0055) & $-0.005$ (0.47) & $-0.0024$ \\
   Geographic only (distance)      & $-0.0127^{***}$ & (0.0046) & $-0.000$ (0.99) & $-0.0048$ \\
@@ -3284,7 +3285,11 @@ controls.
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
     Each row re-estimates
     the primary CS(2021) specification (doubly-robust weighting, not-yet-treated
-    controls) with a different covariate set. ``Drop paved-road
+    controls) with a different covariate set. ``No covariates (anchor)'' is the
+    pure benchmark: because the shock is physically exogenous, the covariates are
+    not required for identification, and the unconditional pre-trend it carries
+    ($+0.007$) is the selection imbalance that conditioning removes rather than a
+    threat the covariates create. ``Drop paved-road
     access'' removes lagged paved-road access, which
     Section~\ref{subsec:covtrends} shows is itself moved by the shock.
     ``Geographic only'' keeps only lagged distance to the district capital.
