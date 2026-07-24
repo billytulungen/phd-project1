@@ -186,11 +186,12 @@ esttab pf_ethP pf_ethF pf_relP pf_relF pf_race ///
 di as text "Saved: tab_het_pvsf_nb2005.tex"
 
 * ── de-escape esttab's underscore in the D_treat math label ($D\_{...}$ -> $D_{...}$)
-*    (\BS = literal backslash in filefilter's from(); filefilter needs distinct out-file)
+*    \BS = literal backslash in filefilter's from(). filefilter needs a distinct
+*    out-file, so we bounce through a tempfile and back (avoids the copy command).
 foreach f in tab_het_warga_nb2005 tab_het_pvsf_nb2005 {
     tempfile t
     filefilter "5. output/tables/`f'.tex" "`t'", from("D\BS_{") to("D_{") replace
-    copy "`t'" "5. output/tables/`f'.tex", replace
+    filefilter "`t'" "5. output/tables/`f'.tex", from("D\BS_{") to("D_{") replace
     di as text "  de-escaped D_treat label in `f'.tex"
 }
 
