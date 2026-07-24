@@ -11440,6 +11440,10 @@ replace n_hosp = r704ak3 if r704ak2 == 1
 gen n_hosp_mat = 0
 replace n_hosp_mat = r704bk3 if r704bk2 == 1
 
+* [Verified 2026-07-24 via clean_raw/zz_verify_2011_puskesmas.do] r704dk2 and
+* r704ek2 have 0 missing of 77,961 in the raw 2011 file (flags coded 1=ada/2=tidak).
+* The "=0; replace if ==1" idiom therefore yields GENUINE zeros for no-facility
+* villages, not fabricated zeros from a missing item -- no fake-zero risk here.
 gen n_puskesmas = 0
 replace n_puskesmas = r704dk3 if r704dk2 == 1
 replace n_puskesmas = n_puskesmas + r704ek3 if r704ek2 == 1
