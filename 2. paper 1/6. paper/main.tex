@@ -1504,43 +1504,19 @@ direction, consistent with a capacity channel.
 \paragraph{HonestDiD sensitivity.}
 \label{subsec:honestdid}
 
-HonestDiD sensitivity analysis \citep{rambachan_roth2023} asks how large a
-violation of parallel trends the result can absorb before its sign is no
-longer identified. We apply it first to the primary estimator, targeting the
-aggregated ATT that the paper reports rather than the first post-treatment
-period. Under exact parallel trends the identified set for the composite
-outcome is $[-0.020,\ +0.001]$, which is simply the confidence interval of the
-headline estimate and reflects its marginal significance. Once a
-relative-magnitudes violation of $\bar{M} = 0.5$ is allowed the set widens to
-$[-0.142,\ +0.130]$, and the \emph{warga} set behaves similarly. On the primary
-estimator, then, the sign is not robust to moderate relative-magnitudes
-violations, and we say so rather than reporting only the more favourable
-version. The smoothness restriction $\Delta^{SD}$, which instead bounds how far
-the post-treatment trend may depart from a linear extrapolation of the
-pre-trend, tells the identical story: the robust set for the aggregated
-composite ATT already includes zero at the mildest allowed deviation,
-$[-0.012,\ +0.014]$, so under either restriction family the breakdown value at
-which the identified set first admits zero is effectively $\bar{M} \approx 0$.
-Reporting both families follows the current difference-in-differences synthesis
-\citep{roth_et_al2023}, since they encode different prior knowledge about the
-shape a trend violation would take.
-
-Applied instead to the Sun--Abraham event study, the identified set for the
-immediate composite effect stays negative and excludes zero up to
-$\bar{M} \approx 0.5$, while the \emph{warga} target already admits zero at that
-point. The gap between the two estimators is mechanical rather than evidential,
-and it matters for how $\bar{M}$ should be read. The relative-magnitudes
-restriction is scaled by the largest pre-treatment deviation actually observed,
-so a given $\bar{M}$ permits a much larger absolute violation for CS(2021),
-whose leads oscillate at $+0.029$ and $-0.038$, than for Sun--Abraham, whose
-leads are small. $\bar{M}$ is therefore not a common yardstick across
-estimators, and the Sun--Abraham bounds should be read as a cross-check on an
-estimator with tighter leads, not as a bound on the headline estimate. The
-doubly-robust property of the estimator is a distinct safeguard: it protects
-against misspecification of the propensity-score or outcome model, not against
-failure of the conditional parallel-trends assumption on which identification
-ultimately rests. The full identified sets appear in
-Appendix~\ref{app:honestdid}, Table~\ref{tab:honestdid_nb2005}.
+HonestDiD \citep{rambachan_roth2023} asks how large a violation of parallel
+trends the result can absorb before its sign is no longer identified, and on the
+primary estimator the answer is honest and unfavourable: the aggregated composite
+set already admits zero at the mildest allowed deviation, so the sign is not
+robust to moderate relative-magnitudes violations, and we say so rather than
+report only the more favourable version. On the Sun--Abraham event study, whose
+leads are tighter, the immediate composite effect stays negative and excludes zero
+up to $\bar{M} \approx 0.5$, while the \emph{warga} target admits zero at that
+point. Because $\bar{M}$ is scaled by the largest observed pre-treatment
+deviation, it is not a common yardstick across estimators, so the Sun--Abraham
+bounds are a cross-check on a tighter-lead estimator, not a bound on the headline.
+The full identified sets under both restriction families, and this scaling issue,
+are in Appendix~\ref{app:honestdid}, Table~\ref{tab:honestdid_nb2005}.
 
 \subsection{Robustness to Design and Spatial Structure}
 \label{subsec:altmmi}
@@ -3703,6 +3679,22 @@ quantitative statement of how much residual violation the result can absorb,
 alongside the not-yet-treated-only estimate. The doubly-robust property of the
 estimator is a separate safeguard, against misspecification of the nuisance models
 rather than against failure of conditional parallel trends itself.
+
+The same analysis applied to the \emph{primary} Callaway--Sant'Anna estimator is
+less forgiving. Under exact parallel trends the identified set for the aggregated
+composite ATT is $[-0.020,\ +0.001]$, simply the headline confidence interval;
+once a relative-magnitudes violation of $\bar{M} = 0.5$ is allowed it widens to
+$[-0.142,\ +0.130]$, and the smoothness restriction $\Delta^{SD}$, which bounds how
+far the post-treatment trend may depart from a linear extrapolation of the
+pre-trend, already includes zero at its mildest deviation ($[-0.012,\ +0.014]$).
+The breakdown value on the primary estimator is therefore effectively
+$\bar{M} \approx 0$, and reporting both restriction families follows the current
+difference-in-differences synthesis \citep{roth_et_al2023}. The gap from the
+Sun--Abraham bounds is mechanical, not evidential: the relative-magnitudes
+restriction is scaled by the largest pre-treatment deviation actually observed, and
+the CS leads oscillate at $+0.029$ and $-0.038$ while the Sun--Abraham leads are
+small, so a given $\bar{M}$ permits a much larger absolute violation for CS(2021).
+$\bar{M}$ is thus not a common yardstick across estimators.
 
 \begin{table}[H]
   \centering
