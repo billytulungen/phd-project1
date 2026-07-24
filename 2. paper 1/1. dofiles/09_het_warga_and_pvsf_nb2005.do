@@ -185,5 +185,14 @@ esttab pf_ethP pf_ethF pf_relP pf_relF pf_race ///
         "* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
 di as text "Saved: tab_het_pvsf_nb2005.tex"
 
+* ── de-escape esttab's underscore in the D_treat math label ($D\_{...}$ -> $D_{...}$)
+*    (\BS = literal backslash in filefilter's from(); filefilter needs distinct out-file)
+foreach f in tab_het_warga_nb2005 tab_het_pvsf_nb2005 {
+    tempfile t
+    filefilter "5. output/tables/`f'.tex" "`t'", from("D\BS_{") to("D_{") replace
+    copy "`t'" "5. output/tables/`f'.tex", replace
+    di as text "  de-escaped D_treat label in `f'.tex"
+}
+
 di _n "09_het_warga_and_pvsf_nb2005.do  DONE  $S_TIME"
 log close
