@@ -395,6 +395,25 @@ else {
 
 
 * ==============================================================================
+* [14] Heterogeneity: warga salvage + polarization vs fractionalization
+*      (Bellemare 2020 sec 6.3; standalone, NOT folded into the MHT family)
+*      Output: 5. output/tables/tab_het_warga_nb2005.tex
+*              5. output/tables/tab_het_pvsf_nb2005.tex
+* ==============================================================================
+
+di as text _newline(2) _dup(70) "-"
+di as text "[14] HETEROGENEITY: WARGA SALVAGE + POLARIZATION vs FRACTIONALIZATION"
+di as text _dup(70) "-"
+
+if `skip_14' {
+    di as text "  SKIPPED (skip_14=1)"
+}
+else {
+    do "1. dofiles/09_het_warga_and_pvsf_nb2005.do"
+}
+
+
+* ==============================================================================
 * FINAL SUMMARY
 * ==============================================================================
 
