@@ -615,42 +615,35 @@ treated-cohort baseline rather than the pooled mean.
 \toprule
 Variable & Mean & Std.\ Dev. & Min & Max \\
 \midrule
-\multicolumn{5}{l}{\textit{Panel A: Outcome}} \\
-Communal conflict (binary) & 0.025 & 0.158 & 0 & 1 \\
+\multicolumn{5}{l}{\textit{Panel A: Outcomes}} \\
+Any communal conflict (composite) & 0.025 & 0.158 & 0 & 1 \\
+Communal conflict, definition-stable (\emph{warga}) & 0.016 & 0.126 & 0 & 1 \\
 \addlinespace
-\multicolumn{5}{l}{\textit{Panel B: Treatment, Continuous MMI (mean then max)}} \\
-MMI lag 1 ($t{-}1$) & 1.924 & 1.867 & 0 & 7.93 \\
-MMI lag 2 ($t{-}2$) & 1.969 & 1.915 & 0 & 8.34 \\
-MMI lag 3 ($t{-}3$) & 1.785 & 1.890 & 0 & 8.48 \\
+\multicolumn{5}{l}{\textit{Panel B: Treatment, Survey-Window Exposure}} \\
+MMI intensity (mean-then-max, window $t{-}1$) & 2.029 & 1.910 & 0 & 8.34 \\
+Strong shaking, MMI$\geq$VI (window $t{-}1$) & 0.008 & 0.090 & 0 & 1 \\
 \addlinespace
-\multicolumn{5}{l}{\textit{Panel C: Treatment, Binary Dummy MMI$\geq$VI}} \\
-$D_{mmi6}$ lag 1 & 0.006 & 0.076 & 0 & 1 \\
-$D_{mmi6}$ lag 2 & 0.008 & 0.088 & 0 & 1 \\
-$D_{mmi6}$ lag 3 & 0.014 & 0.116 & 0 & 1 \\
-\addlinespace
-\multicolumn{5}{l}{\textit{Panel D: Lagged Control Variables (one PODES wave lag)}} \\
-Population & 1,649.2 & 3,545.8 & 0 & 160,222 \\
-Share of households with paved road access & 0.730 & 0.444 & 0 & 1 \\
-Share of households with electricity & 0.983 & 0.129 & 0 & 1 \\
-Number of primary schools & 1.962 & 2.281 & 0 & 41 \\
-Distance to district capital (km) & 34.6 & 35.9 & 0 & 989 \\
-Number of households & 433.3 & 922.7 & 0 & 33,333 \\
+\multicolumn{5}{l}{\textit{Panel C: Lagged Control Variables (one PODES wave lag)}} \\
+Any household electricity & 0.983 & 0.128 & 0 & 1 \\
+Paved road access & 0.730 & 0.444 & 0 & 1 \\
 Internet available & 0.208 & 0.406 & 0 & 1 \\
-Mobile phone ownership & 0.920 & 0.271 & 0 & 1 \\
 Police post present & 0.122 & 0.327 & 0 & 1 \\
-Number of health centers & 0.310 & 0.548 & 0 & 10 \\
+Health centre present & 0.424 & 0.494 & 0 & 1 \\
+Number of primary schools & 2.435 & 2.282 & 0 & 41 \\
+Distance to district capital (km) & 34.6 & 35.9 & 0 & 989 \\
 \bottomrule
 \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
-  Sample: KRB Medium/High seismic hazard zones, PODES waves 2005--2024,
-  native 2005-boundary (2005--2024) baseline. Total observations: 296,079
-  (outcome variable); estimation samples range 217,506--243,440 due to structural missing
-  values (lagged controls missing for wave 2005 observations, as no prior
-  PODES wave is available). Population, households, and health-center counts are
-  not recorded in several later PODES waves and are coded zero there, so the
-  pooled means for these rows understate their levels in the waves where they
-  are observed; they enter the analysis only as lagged controls, and the
-  estimate is insensitive to them. Source: BPS PODES
-  and USGS ShakeMap (raster-to-village aggregation).} \\
+  Sample: KRB Medium/High seismic-hazard zones, PODES waves 2005--2024, native
+  2005-boundary baseline. The outcomes are observed for all 296,079 in-sample
+  village-waves; estimation samples run 217,506--243,440 once the exposure windows
+  and the lagged controls (missing for the 2005 wave, which has no prior PODES wave)
+  are imposed. Exposure is the survey-window-aligned measure used throughout: MMI is
+  aggregated mean-then-max over the twelve months preceding each wave's May
+  enumeration, and the dummy marks damage-level shaking (MMI$\geq$VI) in that window.
+  The seven lagged controls are the base-period covariate set. Village population,
+  household counts, and facility counts are not recorded consistently across the later
+  PODES waves and are therefore excluded from the analysis and from this table.
+  Source: BPS PODES and USGS ShakeMap (raster-to-village aggregation).} \\
 \end{tabular}
 \end{table}
 
