@@ -1,4 +1,17 @@
 ********************************************************************************
+* DEPRECATED / ORPHAN -- DO NOT RUN (flagged 2026-07-24 pipeline audit)
+* Not called by any master; only reachable from the orphaned
+* 05_merge_panel_mmi_krb.do, which itself has no caller.
+* BUG: sets in_sample via krb_kelas_num >= 2, wrongly INCLUDING KRB "Rendah"
+* (Low). The LIVE path uses kelas_num >= 3 (Medium/High only):
+*   b2003 : 06_krb_join_b2003.do -> 06b_krb_convert_b2003.do (KRB_MIN_KELAS=3)
+*   nb2005: gis/04b_krb_spatial_join_native.py (kelas_num in [3,4])
+* Kept for history only; to revive, port the sample rule to kelas_num>=3.
+********************************************************************************
+di as error "DEPRECATED orphan (04b_krb_overlay.do) -- KRB>=2 bug; see header."
+error 9999
+
+********************************************************************************
 * 04b_krb_overlay.do
 * Tujuan : Spatial overlay KRB (Kawasan Rawan Bencana Gempa Bumi) →
 *          peta desa 2003 → flag seismic hazard zone per desa

@@ -1,4 +1,15 @@
 ********************************************************************************
+* DEPRECATED / ORPHAN -- DO NOT RUN (flagged 2026-07-24 pipeline audit)
+* Not called by any master. Chains the orphaned 04a_mmi_overlay.do and
+* 04b_krb_overlay.do and inherits the latter's in_sample_krb = (kelas_num>=2)
+* bug (wrongly includes KRB "Rendah"). The LIVE estimation panel is built by
+* the b2003 path (06_krb_join / 06b_krb_convert / 07_merge_b2003.do, kelas_num>=3)
+* and the nb2005 path (07b_merge_nb2005.do + gis native joins). History only.
+********************************************************************************
+di as error "DEPRECATED orphan (05_merge_panel_mmi_krb.do) -- see header."
+error 9999
+
+********************************************************************************
 * 05_merge_panel_mmi_krb.do
 * Tujuan : Gabungkan panel balanced PODES + MMI + KRB → dataset estimasi final
 *
