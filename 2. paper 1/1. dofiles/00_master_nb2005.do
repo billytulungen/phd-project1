@@ -85,6 +85,7 @@ local skip_10  = 1   // [10]  robustness: placebo + TWFE variants
 local skip_11  = 1   // [11]  robustness: HonestDiD sensitivity
 local skip_12  = 1   // [12]  robustness: ACLED alternative outcome
 local skip_13  = 1   // [13]  figures: event study
+local skip_14  = 1   // [14]  heterogeneity: warga salvage + polarization vs fractionalization
 
 
 * ==============================================================================
