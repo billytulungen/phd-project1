@@ -1,4 +1,14 @@
 ********************************************************************************
+* DEPRECATED / ORPHAN -- DO NOT RUN (flagged 2026-07-24 pipeline audit)
+* Not called by any master; only reachable from the orphaned
+* 05_merge_panel_mmi_krb.do, which itself has no caller. The LIVE MMI overlay is
+* gis/04a_mmi_spatial_join.py (b2003) / gis/04a_mmi_spatial_join_native.py
+* (nb2005), both verified mean-then-max. Kept for history only.
+********************************************************************************
+di as error "DEPRECATED orphan (04a_mmi_overlay.do) -- see header. Do not run."
+error 9999
+
+********************************************************************************
 * 04a_mmi_overlay.do
 * Tujuan : Spatial overlay MMI ShakeMap → peta desa 2003
 *          Menghasilkan mmi_panel.dta: id_parent_2003 × year_podes × mmi_mean
