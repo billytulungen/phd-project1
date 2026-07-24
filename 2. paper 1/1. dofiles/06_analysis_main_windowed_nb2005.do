@@ -84,7 +84,9 @@ reghdfe conflict_warga d6_w1 $ctrl_base, absorb(village_code wave_num) vce(clust
 di as text "  [warga] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
 
 esttab m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", replace ///
-    booktabs label                                                     ///
+    booktabs label nomtitles                                           ///
+    mgroups("Outcome: any communal conflict (binary)", pattern(1 0 0 0 0 0) ///
+        prefix(\multicolumn{@span}{c}{) suffix(}) span erepeat(\cmidrule(lr){@span})) ///
     b(4) se(4) star(* 0.1 ** 0.05 *** 0.01)                            ///
     keep(mmi_w1 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 d6_w0)                   ///
     order(mmi_w1 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1)                  ///
