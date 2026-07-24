@@ -91,7 +91,8 @@ esttab m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", 
     stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R-squared")) ///
     nonotes addnotes(                                                  ///
         "Standard errors clustered at village level in parentheses."   ///
-        "All specifications include village and wave fixed effects and lagged controls." ///
+        "All specifications include village and wave fixed effects and seven lagged controls:" ///
+        "household electricity, paved road, internet access, police post, health centre, primary schools, and distance to district capital." ///
         "Exposure windows are May-to-May 12-month blocks aligned to PODES enumeration;" ///
         "window t-1 lies fully before the conflict reference window." ///
         "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")
