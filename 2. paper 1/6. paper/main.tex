@@ -1695,6 +1695,47 @@ reported communal conflict after strong shaking within hazard-zone villages, wit
 no evidence of reversal but with only the first post-exposure horizon precisely
 estimated, not a universal or mechanism-decomposed law.
 
+\subsection{Limitations}
+\label{subsec:limitations}
+
+Three kinds of limitation bound how far these results travel. The first is
+internal validity, set out in full above (Section~\ref{sec:robustness}):
+identification rests on parallel trends conditional on lagged covariates rather
+than on experimental assignment, the sign of the primary staggered estimate does
+not survive moderate relative-magnitudes violations of that assumption on the
+composite outcome, and only the first post-exposure horizon is estimated
+precisely. We report these sensitivities plainly rather than resolve them away,
+and we lean on the definition-stable \emph{warga} contrast rather than the pooled
+level as the sharper piece of evidence.
+
+The second limitation is external validity. Our estimand is a local,
+intent-to-treat effect. The sample is restricted to villages inside Indonesia's
+officially mapped medium and high seismic-hazard zones, and within that sample the
+treated villages are a more conflict-prone and faster-growing subpopulation,
+reporting communal conflict at 4.8 percent before exposure against a pooled rate
+of 2.5 percent. The estimate therefore describes what a first damaging earthquake
+does to a village that is actually struck in a seismically active setting, and it
+should not be read as the effect of a hypothetical shock on an arbitrary
+Indonesian village, nor extrapolated to settings whose conflict institutions
+differ from Indonesia's. The same-earthquake design is narrower still, in that it
+identifies the incremental effect of crossing the damage threshold rather than the
+total effect of exposure.
+
+The third limitation is that both the treatment and the outcome are proxies for
+the concepts of interest. Communal conflict is recorded by the village head in a
+periodic survey, a proxy for actual mass fighting that may be under-reported or
+shaped by reporting conventions. We confront this with a definition-stable
+outcome, with dedicated reporting-artifact placebo outcomes
+(Section~\ref{sec:mechanism}), and with independent newspaper-based event data
+(Section~\ref{sec:external}), but we cannot rule it out entirely. Seismic exposure,
+in turn, is a modeled ShakeMap intensity rather than a direct reading of local
+ground motion, so classical measurement error in exposure is likely to attenuate
+our estimates toward zero, which means the reduced-form magnitudes are best read
+as conservative. Village boundaries are harmonized from BPS shapefiles that are
+not exactly contemporaneous with every wave (Appendix~\ref{app:boundary}), which
+introduces some spatial-assignment error near boundaries. We return to these
+limits in the conclusion.
+
 %===============================================================================
 \section{Mechanisms}
 \label{sec:mechanism}
