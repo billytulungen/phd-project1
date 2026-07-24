@@ -2141,7 +2141,16 @@ rather than private and divisible \citep{esteban_et_al2012, ray_esteban2017}. Et
 polarization \citep{bazzi_gudgeon2021} points the same way in the continuous
 interaction but is not robust and we do not lean on it, consistent with religion
 proxying this public-prize axis of Indonesian communal contestation more cleanly
-than ethnicity. To guard against selective emphasis, we
+than ethnicity. We do not, however, read this as isolating polarization from
+fractionalization. For religious divisions in Indonesia, where a large majority
+faces smaller minorities, the two indices are nearly collinear and a joint
+horse-race cannot separate them, with both moderating the effect at almost
+identical magnitude (interaction $-0.0215$ and $-0.0205$, both $p = 0.01$) while
+the corresponding ethnic interactions are insignificant
+(Appendix Table~\ref{tab:het_pvsf}). We therefore read the gradient as evidence of
+an inter-group group-structure channel in the sense of \citet{esteban_et_al2012},
+without attributing it to polarization rather than fractionalization specifically.
+To guard against selective emphasis, we
 estimate all five moderator interactions (police, road access, distance to the
 district capital, ethnic and religious polarization) on a common
 kabupaten-clustered specification (samples differ slightly by moderator coverage)
@@ -2155,6 +2164,19 @@ polarization, whereas a genuine inter-group mechanism does. These patterns are
 suggestive rather than conclusive, since the moderators are measured at the
 kabupaten level and moderate a village-level outcome, but they narrow the
 hypothesis space toward the inter-group contact and mobilization channels.
+
+One further exercise speaks to the definition-stable \emph{warga} outcome, whose
+pooled staggered estimate is negative but imprecise and is therefore weak evidence
+on its own. Because an average effect can mask heterogeneity, we ask whether the
+\emph{warga} response is concentrated where the inter-group mechanism should bite.
+It is. Interacting first exposure with pre-treatment religious polarization, the
+effect on \emph{warga} deepens with polarization (interaction $-0.0103$,
+$p = 0.05$), the same gradient we estimate for the composite outcome, whereas the
+monitoring interaction does not carry over to \emph{warga} ($-0.0020$, $p = 0.33$;
+Appendix Table~\ref{tab:het_warga}). The cleanest, definition-consistent measure of
+inter-group conflict thus responds to the inter-group moderator and not to the
+general monitoring channel, which is what a contact-and-mobilization account,
+rather than a generic restoration of order, would predict.
 
 %===============================================================================
 \section{External Event-Data Comparison}
@@ -3457,6 +3479,41 @@ caution against causal interpretation.
     Pre\_avg is the aggregate pre-treatment event-study mean with its $p$-value
     in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
   \end{tabular}
+\end{table}
+
+\section{Heterogeneity: Warga Salvage and Group Structure}
+\label{app:het_extra}
+
+This appendix reports two heterogeneity exercises discussed in
+Section~\ref{subsec:mech_het}. Table~\ref{tab:het_warga} re-estimates the two
+surviving composite moderators, police monitoring and religious polarization, on
+the definition-stable \emph{warga} outcome alongside the composite outcome: the
+\emph{warga} response concentrates where religious polarization is high but not
+where monitoring is high, so the imprecise pooled \emph{warga} effect reflects
+heterogeneity rather than absence of an effect. Table~\ref{tab:het_pvsf} interacts
+first exposure with ethnic and religious polarization \emph{and} fractionalization,
+separately and in a religious horse-race. Religious group structure moderates the
+effect while ethnic group structure does not, but for religion the polarization and
+fractionalization indices are nearly collinear and the horse-race cannot separate
+them, so the moderation is read as a group-structure channel rather than as
+polarization specifically.
+
+\begin{table}[H]
+  \centering
+  \caption{Warga Salvage: Composite versus Definition-Stable Outcome by Moderator
+    (nb2005 Baseline)}
+  \label{tab:het_warga}
+  \footnotesize
+  \input{tables/tab_het_warga_nb2005.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Polarization versus Fractionalization, Ethnic and Religious
+    (nb2005 Baseline)}
+  \label{tab:het_pvsf}
+  \footnotesize
+  \input{tables/tab_het_pvsf_nb2005.tex}
 \end{table}
 
 \section{Covariate Trajectories: CS(2021) on Observables}
