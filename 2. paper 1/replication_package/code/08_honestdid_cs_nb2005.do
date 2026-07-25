@@ -95,8 +95,16 @@ foreach y in conflict_warga conflict_any {
 
     use "3. temp/honestcs_panel_nb2005.dta", clear
     set seed 42
+    * long2 is REQUIRED here, not optional. csdid's default uses SHORT
+    * pre-treatment gaps (help lines 203-206): each pre-period ATT compares T-1 to
+    * T, so the leads are period-to-period changes and the t-1 reference is
+    * reported as a non-zero coefficient. HonestDiD models an event study of
+    * deviations from a single OMITTED reference period. long2 delivers exactly
+    * that: it drops Tm1 and returns cumulative leads (verified in
+    * diag_csdid_basegap_nb2005.do, where Pre_avg moves from -0.0021 to +0.0148
+    * while every post-treatment ATT is unchanged).
     capture noisily csdid `y' $ctrl_base, ivar(village_code) time(wave_num) ///
-        gvar(g_wave) method(dripw) notyet
+        gvar(g_wave) method(dripw) notyet long2
     if _rc {
         di as error "  csdid `y' FAILED rc=" _rc
         continue

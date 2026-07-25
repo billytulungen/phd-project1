@@ -1,4 +1,14 @@
 ********************************************************************************
+* ############################ SUPERSEDED 2026-07-25 ###########################
+* DO NOT RUN THIS COPY. The live version is
+*   replication_package/code/34_pretrends_power_nb2005.do
+* registered as master step B4.14. This file was an orphan: it produced the
+* Roth (2022) power numbers cited in main.tex but sat outside the replication
+* package and outside 00_master.do. The package copy adds the 80% power slope,
+* the README-style visualisation, and fixes a silent bug that discarded the
+* Bayes factor and likelihood ratio on every run made from this file.
+* Kept only so the 2026-07-20 log remains traceable to the code that wrote it.
+* ##############################################################################
 * 34_pretrends_power_nb2005.do
 * ROTH (2022, "Pretest with Caution") power analysis of the pre-trend test.
 *

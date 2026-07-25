@@ -227,8 +227,14 @@ foreach y in conflict_any conflict_warga {
     di as text "════════════════════════════════════════════════════════"
 
     set seed 42
+    * long2 REQUIRED: csdid's default uses SHORT pre-treatment gaps, so the leads
+    * are period-to-period changes and the t-1 reference is reported rather than
+    * omitted. pretrends models a linear violation in an event study of deviations
+    * from ONE omitted reference period. Verified in diag_csdid_basegap_nb2005.do.
+    * Every earlier CS run in this file used the default and therefore fed
+    * pretrends the wrong object; those numbers are superseded.
     capture noisily csdid `y' $ctrl_base, ivar(village_code) time(wave_num) ///
-        gvar(g_wave) method(dripw) notyet
+        gvar(g_wave) method(dripw) notyet long2
     if _rc {
         di as error "  csdid failed for `y' rc=" _rc
         continue
