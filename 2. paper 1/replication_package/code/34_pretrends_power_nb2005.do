@@ -22,6 +22,15 @@
 * Input:  4. cleandata/podes_mmi_native_b2005.dta, 3. temp/firstexp_windowed_nb2005.dta
 * Output: 2. log/34_pretrends_power_nb2005.log
 *         5. output/tables/tab_pretrends_power_nb2005.csv
+*         5. output/figures/fig_pretrends_{sa,cs}_{any,warga}_nb2005.pdf
+*
+* Revised 2026-07-25: (i) added the 80% power slope alongside 50%; (ii) added the
+*   README-style visualisation (hypothesised linear violation in red, expected
+*   coefficients conditional on the pre-test not rejecting in dashed blue);
+*   (iii) FIXED a silent bug: the Bayes factor and likelihood ratio were read as
+*   r(BayesFactor) and r(LikelihoodRatio), names the package never returns, so
+*   neither was ever recorded on any earlier run. They are r(Bayes) and r(LR).
+*   (iv) graph export moved after all r() reads, since it can clear r().
 ********************************************************************************
 version 19
 unicode encoding set "utf-8"
