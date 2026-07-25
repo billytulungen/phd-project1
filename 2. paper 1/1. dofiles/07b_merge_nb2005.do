@@ -21,6 +21,10 @@ di _dup(70) "="
 * M1_dropin_2005_inputs.do reproduces the live N=432,782. If this step ever
 * becomes load-bearing again (e.g. run_tierA=1 on a machine with no prior
 * output), confirm which N the paper should use before trusting it silently.
+* [Re-verified 2026-07-25] A full from-raw re-run confirmed this: the live chain
+* clean_podes_0024 -> 12a_collapse -> 12b_merge -> M1_dropin reproduces the live
+* N=432,782 BYTE-IDENTICAL; this step's 04_mmi_merge_native path (now carrying a
+* warning banner) reproduces the stale N=436,198.
 
 foreach dep in "3. temp/mmi_annual_raster_native_b2005.csv" ///
                "4. cleandata/krb_flag_native_b2005.csv"      ///

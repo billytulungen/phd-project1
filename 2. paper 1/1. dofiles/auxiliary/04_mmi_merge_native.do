@@ -1,4 +1,15 @@
 ********************************************************************************
+* WARNING -- STALE MERGE PATH (flagged 2026-07-25 full-reproduction run)
+* This file produces N=436,198 via an OLDER method that aggregates native
+* children back UP to id_parent_2003. It is NOT the live clean-data path.
+* The LIVE canonical clean data (podes_mmi_native_b2005.dta, N=432,782) is built
+* by the p2005 chain:
+*     12a_collapse_podes_p2005 -> 12b_merge_mmi_p2005 -> M1_dropin_2005_inputs.do
+* This file is called ONLY by 07b_merge_nb2005.do, which is skip-guarded (runs
+* this only when the output is absent). Verified 2026-07-25 by a fresh from-raw
+* re-run: the 12a->12b->M1 chain reproduces N=432,782 BYTE-IDENTICAL, while this
+* path reproduces the stale N=436,198. Do NOT trust this path's output silently.
+********************************************************************************
 * 04_mmi_merge_native.do
 * Build podes_mmi_native_b{2005,2008,2011}.dta — same structure as existing
 * podes_mmi_b*.dta but with:
