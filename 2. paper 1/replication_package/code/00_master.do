@@ -241,6 +241,7 @@ if `run_ident' {
     _step   "B4.10" "code/08_balance_boottest_nb2005.do"              // -> tab_balance + wild bootstrap
     _step   "B4.11" "code/08_covariate_pretrends_nb2005.do"           // -> tab:covtrends (covariate pre-trends)
     _step   "B4.12" "code/08_badcontrol_baseline_nb2005.do"           // -> tab:badcontrol (bad-controls check)
+    _step   "B4.13" "code/08_uniform_bands_nb2005.do"                 // -> tab_uniform_bands: sup-t simultaneous CIs on the event study
 }
 
 ********************************************************************************
