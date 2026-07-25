@@ -1,9 +1,24 @@
 # Reproduction Log
 
+> **UPDATE 2026-07-25 — the 2026-07-16 exhibit table below PREDATES the 2026-07-17
+> data-layer fix (fabricated-zero controls → honest missing) and its numbers are
+> SUPERSEDED.** A full from-raw re-run on 2026-07-25 reproduced the current clean
+> data **BYTE-IDENTICAL** via the live chain
+> `clean_podes_0024 → 12a_collapse_podes_p2005 → 12b_merge_mmi_p2005 → M1_dropin_2005_inputs`:
+> `podes_mmi_native_b2005.dta` N=**432,782** (91 vars), conflict_any 0.0250,
+> warga 0.0159, in_sample==1 = 296,079 — all matching the paper. Directly re-run
+> and matching the current paper this session: benchmark d6_w1 = −0.0090 (0.0031),
+> N=243,440; CS(2021) composite overall ATT = −0.0108 (p=0.049), warga −0.0028;
+> pre-trend joint Wald composite p=0.007 / warga p=0.15. The `code/` folder was
+> re-synced to the live do-files on 2026-07-25 (21 updated + 2 new: warga-salvage /
+> polarization-vs-fractionalization and the verified descriptive stats). The
+> exhibit table below should be regenerated end-to-end (`do code/00_master.do`,
+> `run_tierA=0`) to refresh the remaining rows to post-fix numbers.
+
 Clean-room reproduction of the core exhibits **from the deposit `code/` folder**,
 to document that the shipped code produces the paper's numbers.
 
-- **Date:** 2026-07-16
+- **Date:** 2026-07-16 (PRE data-layer fix — see the 2026-07-25 update above)
 - **Environment:** StataNow/MP 19.5 (Apple Silicon), rev. 18 Feb 2026; packages
   per `README.md` (Exact package versions used).
 - **Method:** each do-file was run from the deposit `code/` copy with `$root` set
