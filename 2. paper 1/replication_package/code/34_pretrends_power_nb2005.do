@@ -188,6 +188,11 @@ foreach y in conflict_any conflict_warga {
                     post `pf' ("`y'") ("`s'") (r(`s'))
                 }
             }
+            * Export LAST: graph export can clear r(), so every r() result above
+            * must be read before this point.
+            capture graph export ///
+                "5. output/figures/fig_pretrends_sa_`=cond("`y'"=="conflict_warga","warga","any")'_nb2005.pdf", replace
+            if _rc == 0 di as text "    Saved figure: fig_pretrends_sa_...pdf"
         }
     }
     else di as error "  pretrends power failed for `y' rc=" _rc
