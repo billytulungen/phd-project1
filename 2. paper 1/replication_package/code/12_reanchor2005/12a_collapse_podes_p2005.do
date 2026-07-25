@@ -64,16 +64,35 @@ replace id_parent_2005 = id_raw_str if _mcw == 1
 drop _mcw
 
 * ── Step 2: Aggregate children -> 2005 parent (SAME rules as b2005 loop) ────────
+* NOTE on (sum): Stata's collapse (sum) returns 0, not missing, for a group whose
+* members are ALL missing. Waves that never collected a variable (e.g. pop and n_hh
+* from 2014 on) therefore arrive here as missing and leave as a fabricated zero,
+* which is indistinguishable from a real zero downstream and silently passes every
+* check. (max)/(min)/(firstnm) do not have this behaviour, which is why any_hh_elec
+* and rd_asph correctly stay missing in 2024 while pop does not. We count the
+* non-missing children alongside the sum and restore missing where the count is 0.
+* Partial missingness within a pemekaran group still sums the non-missing children,
+* which is the pre-existing behaviour and is left unchanged.
 gen byte _one = 1
 collapse ///
     (count)   n_raw_villages = _one ///
+              _nn_pop = pop _nn_n_hh = n_hh _nn_n_puskesmas = n_puskesmas ///
+              _nn_n_schl_prm = n_schl_prm _nn_n_schl_sec = n_schl_sec ///
     (sum)     pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
     (max)     conflict_intergroup conflict_warga conflict_desa conflict_suku ///
-              any_hh_elec rd_asph internet mblphn police ///
+              any_hh_elec rd_asph internet mblphn police pusk_avail ///
     (firstnm) type bps ///
               province region kec desa prov_id region_id kec_id desa_id ///
     (min)     dist_district_cap dist_nearest_district_cap ///
     , by(id_parent_2005 year_podes)
+
+* restore honest missingness: no non-missing child -> the parent value is unknown
+foreach v in pop n_hh n_puskesmas n_schl_prm n_schl_sec {
+    quietly count if _nn_`v' == 0
+    di as text "  `v': parent-wave cells with no non-missing child = " r(N) "  -> set missing"
+    replace `v' = . if _nn_`v' == 0
+    drop _nn_`v'
+}
 
 gen byte had_pemekaran = (n_raw_villages > 1)
 la var n_raw_villages "Raw PODES villages collapsed into this 2005 parent-wave cell"
@@ -133,7 +152,12 @@ di "p2005 Unbalanced panel saved: N=" _N
 * ── Step 4: Enforce BALANCED (n_waves == 7, no missing key vars) ────────────────
 * Same drop rule as cleaner: conflict_intergroup only required non-missing at 2008+
 * (2005 question structure differs; missing there is structural, not a data error).
-gen _key_miss = mi(pop)
+* pop is only required through 2011: BPS stopped disseminating village population
+* after PODES 2011 (no r401 block exists in the 2014-2024 raw files), so missing pop
+* from 2014 on is structural, not a data error. Note _maxmiss below broadcasts a
+* single flagged wave to ALL of a village's rows, so requiring pop unconditionally
+* would empty the entire panel once pop is coded honestly.
+gen _key_miss = mi(pop) & year_podes <= 2011
 replace _key_miss = 1 if mi(conflict_intergroup) & year_podes >= 2008
 bysort id_parent_2005 year_podes: egen _nmiss_cell = sum(_key_miss)
 bysort id_parent_2005: egen _maxmiss = max(_nmiss_cell)
@@ -174,7 +198,7 @@ frame copy default lag_frame
 frame lag_frame {
     keep village_code year_podes ///
          pop n_hh any_hh_elec rd_asph internet mblphn police ///
-         n_puskesmas n_schl_prm dist_district_cap ///
+         n_puskesmas pusk_avail n_schl_prm dist_district_cap ///
          conflict_intergroup conflict
     rename year_podes           prev_wave
     rename pop                  L_pop
@@ -185,6 +209,7 @@ frame lag_frame {
     rename mblphn               L_mblphn
     rename police               L_police
     rename n_puskesmas          L_n_puskesmas
+    rename pusk_avail           L_pusk_avail
     rename n_schl_prm           L_n_schl_prm
     rename dist_district_cap    L_dist_district_cap
     rename conflict_intergroup  L_conflict_intergroup
@@ -192,7 +217,7 @@ frame lag_frame {
 }
 frlink m:1 village_code prev_wave, frame(lag_frame)
 frget L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_mblphn ///
-      L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap ///
+      L_police L_n_puskesmas L_pusk_avail L_n_schl_prm L_dist_district_cap ///
       L_conflict_intergroup L_conflict, from(lag_frame)
 cap drop lag_frame
 cap frame drop lag_frame
@@ -205,6 +230,7 @@ la var L_rd_asph             "Paved road (t-1)"
 la var L_internet            "Internet available (t-1)"
 la var L_police              "Police station present (t-1)"
 la var L_n_puskesmas         "# Health centers (t-1)"
+la var L_pusk_avail          "Any puskesmas/pustu present (t-1)"
 la var L_n_schl_prm          "# Primary schools (t-1)"
 la var L_mblphn              "Mobile phone signal present (t-1)"
 la var L_dist_district_cap   "Distance to district capital (t-1)"
@@ -222,8 +248,23 @@ di "Conflict_intergroup rates by wave:"
 tabstat conflict_intergroup, by(year_podes) stat(mean n)
 count if mi(conflict_intergroup) & year_podes >= 2008
 di " missing conflict_intergroup for 2008+ (should be 0)"
-count if (mi(L_pop) | L_pop == 0) & year_podes > 2005
-di " missing/zero L_pop for non-first wave (should be 0)"
+* L_pop invariant, now enforced rather than merely printed. pop is disseminated
+* only for 2005/2008/2011, so its LAG is available exactly at 2008, 2011 and 2014
+* (prev_wave = 2005/2008/2011). Everywhere else it must be missing, and it must
+* never be a fabricated zero. The previous version of this block counted violations
+* and printed "(should be 0)" without asserting, so it reported a large non-zero
+* count for years and the build carried on. That silence is what let the all-zero
+* bug survive undetected.
+count if L_pop == 0 & !mi(L_pop)
+di " L_pop fabricated zeros (must be 0): " r(N)
+assert !(L_pop == 0 & !mi(L_pop))
+count if mi(L_pop) & inlist(year_podes, 2008, 2011, 2014)
+di " L_pop missing where pop IS collected (must be 0): " r(N)
+assert !mi(L_pop) if inlist(year_podes, 2008, 2011, 2014)
+count if !mi(L_pop) & !inlist(year_podes, 2008, 2011, 2014)
+di " L_pop present where pop is NOT collected (must be 0): " r(N)
+assert mi(L_pop) if !inlist(year_podes, 2008, 2011, 2014)
+
 assert conflict_intergroup == 0 | conflict_intergroup == 1 | mi(conflict_intergroup)
 assert conflict_any == 0 | conflict_any == 1 | mi(conflict_any)
 assert conflict == conflict_any

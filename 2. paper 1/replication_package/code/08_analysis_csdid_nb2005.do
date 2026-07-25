@@ -17,7 +17,7 @@
 *   analytical influence-function SEs. wave_num grid 2..8 (regular).
 *
 * Output: 5. output/tables/tab_csdid_agg_nb2005.csv (both outcomes)
-*         5. output/figures/fig_eventstudy_csdid_nb2005.pdf (primary outcome)
+*         5. output/figures/fig_eventstudy_csdid_warga_nb2005.pdf (warga outcome)
 ********************************************************************************
 version 19
 unicode encoding set "utf-8"
@@ -129,8 +129,14 @@ foreach y in conflict_warga conflict_any {
             xtitle("Waves relative to first exposure") ytitle("ATT") ///
             yline(0, lcolor(gray) lpattern(dash)) legend(off)
         if _rc == 0 {
-            graph export "5. output/figures/fig_eventstudy_csdid_nb2005.pdf", replace
-            di as text "  Saved figure: fig_eventstudy_csdid_nb2005.pdf"
+            * Renamed 2026-07-20: this block plots the WARGA outcome, but it was
+            * writing fig_eventstudy_csdid_nb2005.pdf, the same filename that
+            * 10_eventstudy_estcomp_figs_nb2005.do writes for the COMPOSITE outcome.
+            * Whichever step ran last silently won. The paper's caption says
+            * composite, and B6.1 does run after this step, so the rendered figure
+            * happened to be right; the collision was still a live hazard.
+            graph export "5. output/figures/fig_eventstudy_csdid_warga_nb2005.pdf", replace
+            di as text "  Saved figure: fig_eventstudy_csdid_warga_nb2005.pdf"
         }
     }
 }

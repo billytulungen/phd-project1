@@ -8,7 +8,8 @@
 *   (1) baseline covariates fixed at 2005, time-invariant  = $ctrl_baseline
 *       (unambiguously pre-treatment for every estimable cohort g>=3)
 *   (2) drop rd_asph from lagged set (road is a mechanism) = $ctrl_noroad
-*   (3) demographic/geographic only (pop, hh, distance)    = $ctrl_demo
+*   (3) exogenous-geographic only (distance to district cap) = $ctrl_demo
+*       (was "demographic/geographic"; pop and n_hh no longer exist post-fix)
 * For each: csdid ATT + Pre_avg + Post_avg, outcomes conflict_any & _warga.
 * (Brace-free.) Output: 2. log/08_badcontrol_baseline_nb2005.log
 ********************************************************************************
@@ -28,20 +29,32 @@ di as text " Date: $S_DATE $S_TIME"
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
 global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
-* ═══ DEPRECATED 2026-07-17 — DO NOT RUN ═══════════════════════════════════
-* This file's control set still contains L_pop / L_n_hh / L_n_puskesmas. After the
-* data-layer fix those are honestly MISSING for the waves BPS never collected them
-* (they were fabricated zeros before, and a zero never listwise-deletes). Running
-* this file would silently estimate on roughly a third of the intended sample and
-* still write a clean log. It is NOT called by 00_master_paper1_nb2005.do and feeds
-* no paper table. To revive it, port the control set to the Phase-3 definition:
-*   L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap
-* See quality_reports/session_logs/2026-07-17_block0-datalayer.md
-error 601
+* ═══ REVIVED 2026-07-19 ═══════════════════════════════════════════════════
+* The 2026-07-17 deprecation guard (error 601) is REMOVED. Its stated premise was
+* wrong: the header claimed this file "feeds no paper table", but it is the sole
+* source of Appendix Table~\ref{tab:badcontrol} and of three prose claims in
+* main.tex (L1421, L1674, L1686). Guarding it left a published table backed by
+* deliberately disabled code.
+* The underlying hazard the guard identified was REAL, and is fixed here instead:
+* the auxiliary control sets below still named L_pop / L_n_hh / L_n_puskesmas,
+* which are honestly missing post-fix and would have listwise-deleted most of the
+* sample while still writing a clean log. All three sets are now ported to the
+* Phase-3 definition.
+* NOTE FOR THE AUTHOR: set (3) can no longer be "demographic/geographic". Its two
+* demographic members (pop, n_hh) do not exist in honest PODES 2014+ data, so it
+* is now a minimal EXOGENOUS-GEOGRAPHIC set (distance to district capital only).
+* This preserves the intent (a maximally pre-treatment, minimal control set) but
+* changes what the row measures; the paper text must say "geographic" not
+* "demographic-geographic".
 * ══════════════════════════════════════════════════════════════════════════
 
-global ctrl_noroad "L_pop L_n_hh L_any_hh_elec L_internet L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap"
-global ctrl_demo "L_pop L_n_hh L_dist_district_cap"
+global ctrl_noroad "L_any_hh_elec L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+global ctrl_demo   "L_dist_district_cap"
+* (4) no covariates at all. Added 2026-07-19: main.tex L1417 claims the covariates
+* move the estimate "from -0.019 with no covariates to -0.012 with the full set",
+* but no do-file estimated the unconditional CS ATT on this cohort, so the -0.019
+* was unreproducible. This spec supplies it.
+global ctrl_none   ""
 
 use "4. cleandata/podes_mmi_native_b2005.dta", clear
 keep if in_sample == 1
@@ -61,7 +74,10 @@ xtset village_code year_podes
 * ---- baseline (2005) covariates, fixed & time-invariant ----
 * 2005 (wave_num==2) is pre-treatment for EVERY estimable cohort (earliest g=3).
 global ctrl_baseline ""
-foreach v in pop n_hh any_hh_elec rd_asph internet police n_puskesmas n_schl_prm dist_district_cap {
+* Phase-3 port (2026-07-19): pop/n_hh dropped (honestly missing 2014+),
+* n_puskesmas -> pusk_avail (2008 has no count). Building b_pop from an
+* all-missing pop would have deleted the whole estimation sample.
+foreach v in any_hh_elec rd_asph internet police pusk_avail n_schl_prm dist_district_cap {
     capture confirm variable `v'
     if _rc {
         di as error "  MISSING contemporaneous var `v' — cannot build baseline"
@@ -73,8 +89,8 @@ foreach v in pop n_hh any_hh_elec rd_asph internet police n_puskesmas n_schl_prm
     global ctrl_baseline "$ctrl_baseline b_`v'"
 }
 di as text "  baseline covariate set: $ctrl_baseline"
-count if !missing(b_pop) & wave_num == 2
-di as text "  villages with 2005 baseline pop: " r(N)
+count if !missing(b_any_hh_elec) & wave_num == 2
+di as text "  villages with 2005 baseline covariates: " r(N)
 
 drop if g_wave == 2
 
@@ -84,7 +100,7 @@ postfile `pf' str14 outcome str12 spec double att se p pre pre_p post post_p n /
     using "3. temp/badcontrol_baseline_nb2005.dta", replace
 
 foreach y in conflict_any conflict_warga {
-    foreach s in base baseline noroad demo {
+    foreach s in none base baseline noroad demo {
         di as text " "
         di as text "==== `y' | controls = `s' ===="
         set seed 42

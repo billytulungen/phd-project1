@@ -16,7 +16,7 @@ log using "2. log/clean_podes_0024.log", replace text
 local logdir "2. log"
 
 * Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 * Folder with PODES data
 local PDS "00. rawdata/PODES"
@@ -5798,10 +5798,10 @@ clear all
 set more off
 
 * Atur folder utama proyek
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 
 * Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 * Folder with PODES data
 local PDS "00. rawdata/PODES"
@@ -7281,10 +7281,10 @@ clear all
 set more off
 
 * Atur folder utama proyek
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 
 * Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 * Folder with PODES data
 local PDS "00. rawdata/PODES"
@@ -9849,9 +9849,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 
 *=============================================================================
@@ -10015,9 +10015,25 @@ gen n_schl_srsec_pub = r601d_2
 gen n_schl_sec_pub   = n_schl_jrsec_pub + n_schl_srsec_pub
 
 gen n_schl_kind_prv  = r601a_3
-gen n_schl_prm_prv   = r601b_3	
+gen n_schl_prm_prv   = r601b_3
 gen n_schl_jrsec_prv = r601c_3
 gen n_schl_srsec_prv = r601d_3
+
+* PODES 2008 codes "no private school" inconsistently: 36% of villages are blank
+* on the private columns where every neighbouring wave (2005, 2011, 2014, 2018) is
+* 0.0% blank and ~71% explicit zero. In 2008 that same ~71% group is split roughly
+* in half between explicit 0 (36.7%) and blank (35.9%), which sum to 72.6%. A blank
+* private count alongside a reported public count is therefore "none", not unknown,
+* and reading it as unknown would propagate through the pub+prv sum and (via the
+* parent collapse) fabricate a zero for 38% of the wave. Recoding it restores the
+* wave's mean to 2.41, in line with 2005 (2.42) and 2011 (2.44).
+* Villages missing the WHOLE block (public also blank, 4,918 of them) stay missing.
+foreach x in kind prm jrsec srsec {
+    quietly count if mi(n_schl_`x'_prv) & !mi(n_schl_`x'_pub)
+    di "  2008 `x': blank private with public reported -> 0 : " r(N)
+    replace n_schl_`x'_prv = 0 if mi(n_schl_`x'_prv) & !mi(n_schl_`x'_pub)
+}
+
 gen n_schl_sec_prv   = n_schl_jrsec_prv + n_schl_srsec_prv
 gen n_schl_prv       = n_schl_prm_prv + n_schl_sec_prv
 
@@ -10255,10 +10271,10 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
 local census "00. rawdata/census"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 
 tempfile p1 p2 p3 p4 p5
@@ -10816,9 +10832,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 
 
@@ -10923,9 +10939,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 * Import the second file (d2) and save it as a temporary file
 import dbase "`PDS'/PODES 2011/PODES 2011 Jorong/DATA/podes_jorong_2011_d2.dbf", clear case(lower)
@@ -11086,9 +11102,9 @@ save `joron2011' //podes jorong 2011 done
 ********************************************************************************
 
 * Set your main project folder directory
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 local x nagari
 
@@ -11340,9 +11356,9 @@ save `nagari2011'  //podes nagari 2011 done
 
 
 * Set your main project folder directory
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 
 ** Load pre-merged data **
@@ -11424,6 +11440,10 @@ replace n_hosp = r704ak3 if r704ak2 == 1
 gen n_hosp_mat = 0
 replace n_hosp_mat = r704bk3 if r704bk2 == 1
 
+* [Verified 2026-07-24 via clean_raw/zz_verify_2011_puskesmas.do] r704dk2 and
+* r704ek2 have 0 missing of 77,961 in the raw 2011 file (flags coded 1=ada/2=tidak).
+* The "=0; replace if ==1" idiom therefore yields GENUINE zeros for no-facility
+* villages, not fabricated zeros from a missing item -- no fake-zero risk here.
 gen n_puskesmas = 0
 replace n_puskesmas = r704dk3 if r704dk2 == 1
 replace n_puskesmas = n_puskesmas + r704ek3 if r704ek2 == 1
@@ -11676,9 +11696,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 use "`PDS'/PODES 2014/podes14.dta", clear	
 
@@ -12021,9 +12041,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 
 use "`PDS'/PODES 2018/podes18.dta", clear	
@@ -12079,16 +12099,17 @@ replace n_hosp = r704ak3 if r704ak2 == 1
 gen n_hosp_mat = 0
 replace n_hosp_mat = r704bk3 if r704bk2 == 1
 
-foreach x in c d e {
-	gen n_pusk_`x' = 0
-	replace n_pusk_`x' = r704`x'k3 if r704`x'k2 == 1
-}
+* PODES 2018 changed the block-704 column semantics: k2 is the COUNT of facilities
+* (0-7) and k3 is the DISTANCE in km to the nearest one (0.1-99.9), asked only of
+* villages that have none. The 2014 pattern (k2 = ada/tidak flag, k3 = count) was
+* carried over unchanged, so the old code read a distance as a count and gated it
+* on "exactly one facility". Because k3 is missing precisely where that gate fires,
+* every village ended up missing or zero, and collapse (sum) then made the whole
+* wave read zero. Verified against Layout Podes 2018.xlsx and the wave's own
+* describe log (k2 range 0-7 = count; k3 range 0.1-99.9 = km).
+gen n_puskesmas = r704ck2 + r704dk2 + r704ek2
 
-gen n_puskesmas = n_pusk_c + n_pusk_d + n_pusk_e
-drop n_pusk_c n_pusk_d n_pusk_e
-
-gen n_poliklinik = 0
-replace n_poliklinik = r704fk3 if r704fk2 == 1
+gen n_poliklinik = r704fk2
 
 gen n_poskesdes = 0
 replace n_poskesdes = r704ik3 if r704ik2 == 1
@@ -12321,9 +12342,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 use "`PDS'/PODES 2021/podes21_desa_1.dta", clear	
 
@@ -12435,18 +12456,25 @@ gen hosp_avail = n_hosp > 0 if !mi(n_hosp)
 gen hosp_mat_avail = n_hosp_mat > 0 if !mi(n_hosp_mat)
 gen heal_cntr_avail = pusk_avail | poly_avail if !mi(pusk_avail,poly_avail)
 
-* Schools 
-
-gen n_schl_kind_pub  = r701bk2 
-gen n_schl_prm_pub   = r701ck2	
-gen n_schl_jrsec_pub = r701dk2
-gen n_schl_srsec_pub = r701ek2
+* Schools
+* PODES 2021 splits education levels that 2014/2018 kept combined, so every letter
+* from c onward shifted (2021: b=TK, c=RA/BA, d=SD, e=MI, f=SMP, g=MTs, h=SMA,
+* i=MA; 2018: b=TK/RA/BA, c=SD/MI, d=SMP/MTs, e=SMU/MA). The 2018 letters were
+* copied over unchanged, so n_schl_prm read RA/BA and the whole ladder sat one
+* level low (jrsec read SD, srsec read MI). Letters verified against
+* Layout_PODES 2021_Desa_final.xlsx and confirmed from the data itself: d(k2) mean
+* 1.57 is unmistakably SD, while c(k2) mean 0.004 is RA/BA. Pairing the split
+* levels back up reproduces the 2018 series (primary: 2.07 in 2018, 2.12 here).
+gen n_schl_kind_pub  = r701bk2 + r701ck2      // TK + RA/BA (= 2018 letter b)
+gen n_schl_prm_pub   = r701dk2 + r701ek2      // SD + MI    (= 2018 letter c)
+gen n_schl_jrsec_pub = r701fk2 + r701gk2      // SMP + MTs  (= 2018 letter d)
+gen n_schl_srsec_pub = r701hk2 + r701ik2      // SMA + MA   (= 2018 letter e)
 gen n_schl_sec_pub   = n_schl_jrsec_pub + n_schl_srsec_pub
 
-gen n_schl_kind_prv  = r701bk3 
-gen n_schl_prm_prv   = r701ck3	
-gen n_schl_jrsec_prv = r701dk3
-gen n_schl_srsec_prv = r701ek3
+gen n_schl_kind_prv  = r701bk3 + r701ck3
+gen n_schl_prm_prv   = r701dk3 + r701ek3
+gen n_schl_jrsec_prv = r701fk3 + r701gk3
+gen n_schl_srsec_prv = r701hk3 + r701ik3
 gen n_schl_sec_prv   = n_schl_jrsec_prv + n_schl_srsec_prv
 gen n_schl_prv       = n_schl_prm_prv + n_schl_sec_prv
 
@@ -12640,9 +12668,9 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 * BUG FIX: path was "PODES 2021/podes2024..." → HARUS "PODES 2024/podes2024..."
 use "`PDS'/PODES 2024/podes2024_desa_01.dta", clear
@@ -12693,44 +12721,58 @@ foreach v in province region kec desa {
 }
 
 ** Generating social and infrastructure variables **
-** NOTE: var names perlu konfirmasi via Layout_PODES2024_desa.xlsx
-** Semua pakai capture — skip jika var tidak ada
+** Variable names verified against Layout_PODES2024_desa.xlsx and the wave's own
+** describe logs (PODES 2024_1..4.log). The previous version of this block was
+** written from guessed names (r201, r202, r701a, r801a, r901a, r1002), NONE of
+** which exist in PODES 2024, and wrapped every line in `capture`, so all of them
+** failed silently and the wave arrived downstream as fabricated zeros.
+** `capture` is therefore NOT used below: if a name is wrong, this must fail loudly.
 
 * Population
-capture gen pop = r201
-capture la var pop "Total population"
-
-capture gen n_hh = r202
-capture la var n_hh "# Households"
+* PODES 2024 has no r401 block and no population or household count of any kind.
+* BPS stopped disseminating village population after PODES 2011 (the 2018 layout
+* still references R401c in an edit rule, but the variable is not in the public
+* file). pop and n_hh are therefore left uncreated here; Stage 1 sets them missing.
 
 * Health
-capture gen n_puskesmas = r701a + r701b
-capture la var n_puskesmas "# Puskesmas + Pustu"
+* 2024 keeps the 2021 semantics: k2 is the COUNT, k3 is the distance in km.
+gen n_puskesmas = r704ck2 + r704dk2 + r704ek2   // rawat inap + tanpa rawat inap + pustu
+la var n_puskesmas "# Puskesmas + Pustu"
 
-capture gen n_posyandu = r710a
-capture la var n_posyandu "# Posyandu"
+gen pusk_avail = n_puskesmas > 0 if !mi(n_puskesmas)
+la var pusk_avail "=1 if village has any puskesmas/pustu"
 
 * Education
-capture gen n_schl_prm = r801a + r801b + r801c
-capture la var n_schl_prm "# Primary schools (SD)"
+* 2024 uses the 2021 letter scheme: d=SD, e=MI, f=SMP, g=MTs, h=SMA, i=MA.
+gen n_schl_prm = r701dk2 + r701dk3 + r701ek2 + r701ek3   // SD + MI, negeri + swasta
+la var n_schl_prm "# Primary schools (SD + MI)"
 
-capture gen n_schl_sec = r802a + r802b
-capture la var n_schl_sec "# Secondary schools (SMP)"
+gen n_schl_sec = r701fk2 + r701fk3 + r701gk2 + r701gk3 + ///
+                 r701hk2 + r701hk3 + r701ik2 + r701ik3   // SMP/MTs + SMA/MA
+la var n_schl_sec "# Secondary schools (SMP/MTs + SMA/MA)"
 
 * Infrastructure
-capture gen rd_asph = r901a == 1 if !mi(r901a)
-capture la var rd_asph "Paved (asphalt) main road"
+* r1001b1 (jenis permukaan jalan terluas) is asked only where r1001a is 1 or 3.
+* 2018/2021 leave the skipped villages missing; 2024 codes them 0. Treating that 0
+* as a category would count water-access-only villages as "not asphalt" in 2024 but
+* drop them in every other wave, so 0 is mapped back to missing for comparability.
+gen rd_asph = r1001b1 == 1 if !mi(r1001b1) & r1001b1 != 0
+la var rd_asph "Paved (asphalt) main road"
 
-capture gen any_hh_elec = (r1002 == 1 | r1002 == 2) if !mi(r1002)
-capture la var any_hh_elec "Any household with electricity"
+* Families by electricity source are exhaustive and mutually exclusive, so a
+* village has electricity iff any family uses PLN or non-PLN power.
+gen any_hh_elec = (r501a1 > 0 | r501a2 > 0) if !mi(r501a1, r501a2)
+la var any_hh_elec "Any household with electricity"
 
-capture gen internet = r1004 == 1 if !mi(r1004)
-capture la var internet "Internet available in village"
+* r1004 / r1005c verified present in Layout_PODES2024_desa.xlsx and the wave's
+* describe log, so `capture` is removed here: a future BPS rename must fail loudly.
+gen internet = r1004 == 1 if !mi(r1004)
+la var internet "Internet available in village"
 
-capture gen mblphn = inlist(r1005c,1,2,3) if !mi(r1005c)
-capture la var mblphn "Mobile phone signal (any)"
-capture gen mblphn_strng = inlist(r1005c,1,2) if !mi(r1005c)
-capture la var mblphn_strng "Mobile phone signal (strong)"
+gen mblphn = inlist(r1005c,1,2,3) if !mi(r1005c)
+la var mblphn "Mobile phone signal (any)"
+gen mblphn_strng = inlist(r1005c,1,2) if !mi(r1005c)
+la var mblphn_strng "Mobile phone signal (strong)"
 
 * Communal / intergroup conflict (PODES 2024)
 * CONFIRMED from Kuesioner Podes 2024 - Desa.pdf (page 16):
@@ -12769,15 +12811,16 @@ la var n_conflict_kelompok "# kejadian konflik antar kelompok (count, r1301b1k2)
 gen n_conflict_desa = r1301b2k2 if !mi(r1301b2k2)
 la var n_conflict_desa "# kejadian konflik antar desa (count, r1301b2k2), PODES 2024"
 
-* Police (perlu konfirmasi var name di 2024)
-capture gen police = r1306a == 1 if !mi(r1306a)
-capture la var police "Existence of police station (perlu konfirmasi var 2024)"
+* Police — r1306a verified present in Layout_PODES2024_desa.xlsx (2026-07-17);
+* the "perlu konfirmasi" note is resolved and `capture` removed.
+gen police = r1306a == 1 if !mi(r1306a)
+la var police "Existence of police station"
 
-* Distance to district capital (perlu konfirmasi var name di 2024)
-capture gen dist_district_cap = r1002bk5 if r1002bk5 < 998
-capture la var dist_district_cap "Distance to district capital (km)"
-capture gen dist_nearest_district_cap = r1002dk5 if r1002dk5 < 998
-capture la var dist_nearest_district_cap "Distance to nearest district capital (km)"
+* Distance to district capital — r1002bk5 / r1002dk5 verified present (2026-07-17).
+gen dist_district_cap = r1002bk5 if r1002bk5 < 998
+la var dist_district_cap "Distance to district capital (km)"
+gen dist_nearest_district_cap = r1002dk5 if r1002dk5 < 998
+la var dist_nearest_district_cap "Distance to nearest district capital (km)"
 
 * Year
 
@@ -12831,7 +12874,7 @@ capture drop r301-r1604d
 * Rename suffix — use a flexible approach since some vars may not exist
 foreach v in type year conflict_warga conflict_desa conflict_intergroup ///
              n_conflict_kelompok n_conflict_desa ///
-             pop n_hh n_puskesmas n_posyandu n_schl_prm n_schl_sec ///
+             pop n_hh n_puskesmas pusk_avail n_posyandu n_schl_prm n_schl_sec ///
              rd_asph any_hh_elec internet mblphn mblphn_strng police ///
              dist_district_cap dist_nearest_district_cap {
     cap rename `v' `v'_2024
@@ -12874,9 +12917,9 @@ list in 1/5
 ********************************************************************************
 
 clear all
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 * -----------------------------------------------------------------------
 * Step C1a: Load 2003 baseline (anchor/parent)
@@ -17185,9 +17228,9 @@ END OF LEGACY CROSSWALK SECTION (commented out)
 
 clear all
 set more off
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 local PDS   "00. rawdata/PODES"
-local dodir "code/auxiliary"
+local dodir "1. dofiles/auxiliary"
 
 * Load 2003 baseline anchor (re-load from CSV — tempfile may be stale if long run)
 import delimited "`PDS'/PODES 2003/podes2003_iddesa_gab.csv", clear varnames(1)
@@ -17391,7 +17434,12 @@ save `full_cw_ref'
 use `podes2003', clear
 
 * Strip _2002 suffix (sama dengan special case di dalam loop untuk 2003)
-foreach v in type year pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
+* pusk_avail added 2026-07-17: the 2003 block DOES build it (n_puskesmas = v701d2 +
+* v701e2, then pusk_avail = n_puskesmas > 0), but it was absent from this list, so
+* pusk_avail_2002 stayed stranded and Stage 1's `cap gen pusk_avail = .` made wave
+* 2003 all-missing. Harmless for the p2005 panel (starts 2005) but it would delete
+* wave 2005 from any b2003 run once pusk_avail enters the control set.
+foreach v in type year pop n_hh n_puskesmas pusk_avail n_schl_prm n_schl_sec ///
              any_hh_elec rd_asph internet mblphn police ///
              pubphn phnstall TVRI natcomTV forTV ///
              dist_district_cap dist_nearest_district_cap {
@@ -17462,7 +17510,8 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     *   area_2003 etc.), leaving type_2002, pop_2002, year_2002, etc. stranded.
     *   Fix: explicitly rename key _2002 vars back to base names for 2003 only.
     if `yr' == 2003 {
-        foreach v in type year pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
+        * pusk_avail added 2026-07-17 -- see the note on the twin list above.
+        foreach v in type year pop n_hh n_puskesmas pusk_avail n_schl_prm n_schl_sec ///
                      any_hh_elec rd_asph internet mblphn police ///
                      pubphn phnstall TVRI natcomTV forTV ///
                      dist_district_cap dist_nearest_district_cap {
@@ -17902,6 +17951,11 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     cap gen pop                       = .
     cap gen n_hh                      = .
     cap gen n_puskesmas               = .
+    * pusk_avail is the only health-infrastructure measure PODES supports in EVERY
+    * wave: 2008 asked ada/tidak but never a count (no r604d_3/e_3 exists), so
+    * n_puskesmas is structurally missing there and its lag would delete wave 2011
+    * from any specification that controls for it.
+    cap gen pusk_avail                = .
     cap gen n_schl_prm                = .
     cap gen n_schl_sec                = .
     cap gen any_hh_elec               = .
@@ -17934,7 +17988,7 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     * ---- Keep only core variables ----
     keep id_raw_str id_parent_2003 year_podes ///
          prov_id province region_id region kec_id kec desa_id desa bps ///
-         type pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
+         type pop n_hh n_puskesmas pusk_avail n_schl_prm n_schl_sec ///
          any_hh_elec rd_asph internet mblphn police ///
          dist_district_cap dist_nearest_district_cap ///
          conflict_warga conflict_desa conflict_suku conflict_intergroup
@@ -18070,15 +18124,27 @@ gen byte _one = 1   // constant: counts raw villages per parent-wave cell in col
 * Ensure match_method exists even if crosswalk was built without it
 cap confirm variable match_method
 if _rc gen str20 match_method = ""
+* NOTE on (sum): collapse (sum) returns 0, not missing, for a group whose members
+* are ALL missing, so a wave that never collected a variable leaves this step as a
+* fabricated zero indistinguishable from a real one. (max)/(min)/(firstnm) do not
+* behave that way. Count the non-missing children alongside the sum and restore
+* missing where the count is 0. Same guard as 12a_collapse_podes_p2005.do.
 collapse ///
     (count)  n_raw_villages = _one ///
+             _nn_pop = pop _nn_n_hh = n_hh _nn_n_puskesmas = n_puskesmas ///
+             _nn_n_schl_prm = n_schl_prm _nn_n_schl_sec = n_schl_sec ///
     (sum)    pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
     (max)    conflict_intergroup conflict_warga conflict_desa conflict_suku ///
-             any_hh_elec rd_asph internet mblphn police ///
+             any_hh_elec rd_asph internet mblphn police pusk_avail ///
     (firstnm) type bps match_method ///
              province region kec desa prov_id region_id kec_id desa_id ///
     (min)    dist_district_cap dist_nearest_district_cap ///
     , by(id_parent_2003 year_podes)
+
+foreach v in pop n_hh n_puskesmas n_schl_prm n_schl_sec {
+    replace `v' = . if _nn_`v' == 0
+    drop _nn_`v'
+}
 
 * PODES 2003 was enumerated in August 2002 — use actual field year as panel year.
 * BPS labels the publication "PODES 2003" but the survey was conducted in 2002.
@@ -18223,7 +18289,12 @@ drop _f
 * Nias villages are excluded at this step because n_waves = 7.
 * Villages without complete pop/conflict data also excluded.
 * Additional quality filter: drop parent groups with missing key vars
-gen _key_miss = mi(pop)
+* pop is only required through 2011: BPS stopped disseminating village population
+* after PODES 2011 (no r401 block in the 2014-2024 raw files), so missing pop from
+* 2014 on is structural. _maxmiss below broadcasts one flagged wave to ALL of a
+* village's rows, so an unconditional pop requirement empties the whole panel once
+* pop is coded honestly rather than fabricated as zero.
+gen _key_miss = mi(pop) & year_podes <= 2011
 * conflict_intergroup condition starts at 2008 (NOT 2003/2005) because:
 *   - 2003: "konflik" available via different question (already crosswalked)
 *   - 2005: question structure differs; conflict_intergroup may be legitimately
@@ -18402,14 +18473,23 @@ foreach base_year in 2005 2008 2011 {
 
     * Aggregate children → 2003 parent
     * NOTE: type and bps are categorical identifiers → firstnm (not max)
+    * See the (sum) note at the b2003 collapse above: all-missing groups would
+    * otherwise become fabricated zeros. Same guard applied here.
     collapse ///
+        (count)  _nn_pop = pop _nn_n_hh = n_hh _nn_n_puskesmas = n_puskesmas ///
+                 _nn_n_schl_prm = n_schl_prm _nn_n_schl_sec = n_schl_sec ///
         (sum)    pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
         (max)    conflict_intergroup conflict_warga conflict_desa conflict_suku ///
-                 any_hh_elec rd_asph internet mblphn police ///
+                 any_hh_elec rd_asph internet mblphn police pusk_avail ///
         (firstnm) type bps ///
                  province region kec desa prov_id region_id kec_id desa_id ///
         (min)    dist_district_cap dist_nearest_district_cap ///
         , by(id_parent_2003 year_podes)
+
+    foreach v in pop n_hh n_puskesmas n_schl_prm n_schl_sec {
+        replace `v' = . if _nn_`v' == 0
+        drop _nn_`v'
+    }
 
     * conflict_any: union semua jenis konflik/perkelahian massal
     gen conflict_any = max(conflict_intergroup, conflict_warga, ///
@@ -18465,7 +18545,13 @@ foreach base_year in 2005 2008 2011 {
     * Enforce BALANCED (n_waves == n_max, no missing key vars)
     * conflict_intergroup: only flagged missing for 2008+ because 2003/2005 question
     * structure differs — missing there is structural, not a data failure.
-    gen _key_miss = mi(pop)
+    * pop: only required through 2011. BPS stopped disseminating village population
+    * after PODES 2011, so missing pop from 2014 on is structural too. _maxmiss below
+    * broadcasts one flagged wave to ALL of a village's rows, so requiring pop
+    * unconditionally deletes every observation once pop is coded honestly instead of
+    * being fabricated as zero by collapse (sum). Same guard as the b2003 filter above
+    * and 12a_collapse_podes_p2005.do.
+    gen _key_miss = mi(pop) & year_podes <= 2011
     replace _key_miss = 1 if mi(conflict_intergroup) & year_podes >= 2008
     bysort id_parent_2003 year_podes: egen _nmiss_cell = sum(_key_miss)
     bysort id_parent_2003: egen _maxmiss = max(_nmiss_cell)

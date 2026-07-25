@@ -24,7 +24,7 @@ if _rc == 0 {
 }
 else {
     di "  Running 04b_krb_spatial_join_native.py 2005 (~3 min)..."
-    shell bash -c "source '${GISENV}' && python3 'code/gis/04b_krb_spatial_join_native.py' '2005'"
+    shell bash -c "source '/Users/billytulungen/gis-env/bin/activate' && python3 '1. dofiles/gis/04b_krb_spatial_join_native.py' '2005'"
     confirm file "3. temp/krb_flag_native_b2005.csv"
 }
 

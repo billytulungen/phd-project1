@@ -14,7 +14,7 @@ di _dup(70) "="
 capture confirm file "3. temp/chain_crosswalk_to_2003.csv"
 if _rc != 0 {
     di "  Building full chain crosswalk from scratch..."
-    do "code/auxiliary/build_chain_crosswalk.do"
+    do "1. dofiles/auxiliary/build_chain_crosswalk.do"
 }
 
 capture confirm file "3. temp/chain_crosswalk_nb2005.csv"

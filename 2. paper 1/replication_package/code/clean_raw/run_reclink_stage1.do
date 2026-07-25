@@ -4,7 +4,7 @@ set more off
 capture log close _reclink
 
 * cd HARUS sebelum log using (log pakai relative path)
-cd "$root"
+cd "/Users/billytulungen/PhD Project/2. paper 1/"
 
 log using "2. log/run_reclink_stage1.log", replace text name(_reclink)
 

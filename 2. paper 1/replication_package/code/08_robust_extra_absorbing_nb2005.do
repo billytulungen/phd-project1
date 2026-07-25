@@ -3,7 +3,7 @@
 * Regenerates THREE robustness tables that were stuck on a stale single-lag
 * spec (N=214,965, beta~-0.005 n.s.) predating the windowed absorbing design.
 * All checks below use the SAME absorbing D_treat (windowed first exposure)
-* on the native panel (a robustness variant; the paper's headline -0.0194 is from the canonical p2005 battery, code/12_reanchor2005/12e_battery_p2005.do)
+* as the paper's headline estimate (conflict_any -0.0266***, N=246,726).
 *   (A) Clustering: village / kabupaten / province, both outcomes
 *   (B) Outcome comparability: conflict_any vs conflict_warga, side by side
 *   (C) Province x Wave FE

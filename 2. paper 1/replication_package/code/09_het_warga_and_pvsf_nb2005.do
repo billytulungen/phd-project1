@@ -1,0 +1,199 @@
+********************************************************************************
+* 09_het_warga_and_pvsf_nb2005.do
+* Two theory-directed heterogeneity exercises, both on the ABSORBING windowed
+* first-exposure treatment (D_treat), headline design (village + wave FE):
+*
+*  PART A  WARGA SALVAGE. The pooled CS/TWFE effect on the definition-stable
+*          warga outcome is imprecise. Bellemare (2020, sec 6.3): an average null
+*          can mask heterogeneity. We re-run the two surviving composite
+*          moderators -- police monitoring (village cluster) and religious
+*          polarization (kabupaten cluster) -- on conflict_warga, side by side
+*          with conflict_any, to see whether the warga effect concentrates where
+*          the mechanism binds.
+*
+*  PART B  POLARIZATION vs FRACTIONALIZATION (Esteban-Mayoral-Ray 2012). For a
+*          PUBLIC prize (group dominance), conflict weights POLARIZATION above
+*          FRACTIONALIZATION; both indices enter, P carries more weight. We
+*          interact D_treat with ethnic/religious polarization AND
+*          fractionalization (Bazzi All2000Kab; IPUMS 2000), separately and in a
+*          religious horse-race. Kabupaten-clustered. Framing is RELATIVE weight,
+*          not P-binds/F-null. This is a standalone test, NOT folded into the
+*          5-moderator MHT family (would dilute the FDR correction).
+*
+* Moderators: 3. temp/polarization_kab.csv (kab = first 4 digits of id_parent_2003).
+* Output: 5. output/tables/tab_het_warga_nb2005.tex
+*         5. output/tables/tab_het_pvsf_nb2005.tex
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "$root"
+log using "2. log/09_het_warga_and_pvsf_nb2005.log", replace text
+
+di _dup(70) "="
+di "09_het_warga_and_pvsf_nb2005.do  START  $S_DATE  $S_TIME"
+di _dup(70) "="
+
+* Controls (2026-07-17): pop/n_hh dropped; puskesmas -> binary pusk_avail. See session log.
+global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+
+* ── polarization/fractionalization moderators (kabupaten level) ────────────────
+preserve
+import delimited "3. temp/polarization_kab.csv", clear stringcols(1)
+tempfile pol
+save `pol'
+restore
+
+* ── panel + absorbing windowed first-exposure treatment (headline design) ──────
+use "4. cleandata/podes_mmi_native_b2005.dta", clear
+keep if in_sample == 1
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+gen wave_num = .
+replace wave_num = 2 if year_podes == 2005
+replace wave_num = 3 if year_podes == 2008
+replace wave_num = 4 if year_podes == 2011
+replace wave_num = 5 if year_podes == 2014
+replace wave_num = 6 if year_podes == 2018
+replace wave_num = 7 if year_podes == 2021
+replace wave_num = 8 if year_podes == 2024
+drop if g_wave == 2                       // drop 2008 pilot cohort (as in headline)
+gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
+
+gen kab = substr(id_parent_2003,1,4)
+merge m:1 kab using `pol', keep(master match) nogenerate
+egen kabid = group(kab)                   // moderators vary at kabupaten level
+
+* ── standardize moderators (mean zero, unit SD over non-missing) ───────────────
+foreach x in L_police eth_polar00 eth_frac00 rel_polar00 rel_frac00 {
+    quietly summarize `x'
+    gen double z_`x' = (`x' - r(mean))/r(sd)
+    di as text "  std `x': mean=" %8.4f r(mean) " sd=" %8.4f r(sd) " N=" r(N)
+}
+
+quietly summarize conflict_any
+scalar bm_any = r(mean)
+quietly summarize conflict_warga
+scalar bm_warga = r(mean)
+di as text "  baseline mean: any=" %6.4f bm_any "  warga=" %6.4f bm_warga
+
+********************************************************************************
+* PART A — WARGA SALVAGE
+********************************************************************************
+di _n _dup(70) "-"
+di "PART A: warga salvage (police monitoring; religious polarization)"
+di _dup(70) "-"
+
+* police monitoring — village-clustered (matches paper col 1)
+eststo wA_any_pol:   reghdfe conflict_any   c.D_treat##c.z_L_police $ctrl_base, ///
+    absorb(village_code wave_num) vce(cluster village_code)
+eststo wA_wrg_pol:   reghdfe conflict_warga c.D_treat##c.z_L_police $ctrl_base, ///
+    absorb(village_code wave_num) vce(cluster village_code)
+* religious polarization — kabupaten-clustered
+eststo wA_any_rpol:  reghdfe conflict_any   c.D_treat##c.z_rel_polar00 $ctrl_base, ///
+    absorb(village_code wave_num) vce(cluster kabid)
+eststo wA_wrg_rpol:  reghdfe conflict_warga c.D_treat##c.z_rel_polar00 $ctrl_base, ///
+    absorb(village_code wave_num) vce(cluster kabid)
+
+foreach m in wA_any_pol wA_wrg_pol wA_any_rpol wA_wrg_rpol {
+    estimates restore `m'
+    local iv = cond(strpos("`m'","pol")>0 & strpos("`m'","rpol")==0, "c.D_treat#c.z_L_police", "c.D_treat#c.z_rel_polar00")
+    local t = _b[`iv']/_se[`iv']
+    di as text "  RESULT `m': main D_treat=" %8.4f _b[D_treat] " (" %6.4f _se[D_treat] ")" ///
+        " | interaction=" %8.4f _b[`iv'] " (" %6.4f _se[`iv'] ") t=" %6.2f `t' ///
+        " p=" %6.4f (2*ttail(e(df_r), abs(`t'))) " N=" e(N)
+}
+
+esttab wA_any_pol wA_wrg_pol wA_any_rpol wA_wrg_rpol ///
+    using "5. output/tables/tab_het_warga_nb2005.tex", replace booktabs ///
+    keep(D_treat c.D_treat#c.z_L_police c.D_treat#c.z_rel_polar00) ///
+    order(D_treat c.D_treat#c.z_L_police c.D_treat#c.z_rel_polar00) ///
+    coeflabels( ///
+        D_treat                        "\$D_{\text{treat}}\$" ///
+        "c.D_treat#c.z_L_police"       "\$D_{\text{treat}}\$ \$\times\$ Police (std.)" ///
+        "c.D_treat#c.z_rel_polar00"    "\$D_{\text{treat}}\$ \$\times\$ Relig.\ polar.\ (std.)") ///
+    b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
+    stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R\$^2\$")) ///
+    mgroups("Police (village cluster)" "Relig.\ polar.\ (kab.\ cluster)", ///
+        pattern(1 0 1 0) prefix(\multicolumn{@span}{c}{) suffix(}) span ///
+        erepeat(\cmidrule(lr){@span})) ///
+    mtitles("Composite" "Warga" "Composite" "Warga") ///
+    nonotes addnotes( ///
+        "Standard errors in parentheses, clustered at village level (police) or" ///
+        "kabupaten level (religious polarization). Absorbing windowed first-exposure" ///
+        "treatment; village and wave fixed effects and the lagged-control set throughout." ///
+        "Moderators standardized (mean zero, unit standard deviation)." ///
+        "* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
+di as text "Saved: tab_het_warga_nb2005.tex"
+
+********************************************************************************
+* PART B — POLARIZATION vs FRACTIONALIZATION (Esteban-Mayoral-Ray 2012)
+********************************************************************************
+di _n _dup(70) "-"
+di "PART B: polarization vs fractionalization (kabupaten-clustered)"
+di _dup(70) "-"
+
+eststo pf_ethP: reghdfe conflict_any c.D_treat##c.z_eth_polar00 $ctrl_base, ///
+    absorb(village_code wave_num) vce(cluster kabid)
+eststo pf_ethF: reghdfe conflict_any c.D_treat##c.z_eth_frac00  $ctrl_base, ///
+    absorb(village_code wave_num) vce(cluster kabid)
+eststo pf_relP: reghdfe conflict_any c.D_treat##c.z_rel_polar00 $ctrl_base, ///
+    absorb(village_code wave_num) vce(cluster kabid)
+eststo pf_relF: reghdfe conflict_any c.D_treat##c.z_rel_frac00  $ctrl_base, ///
+    absorb(village_code wave_num) vce(cluster kabid)
+* religious horse-race: polarization and fractionalization together
+eststo pf_race: reghdfe conflict_any c.D_treat c.z_rel_polar00 c.z_rel_frac00 ///
+    c.D_treat#c.z_rel_polar00 c.D_treat#c.z_rel_frac00 $ctrl_base, ///
+    absorb(village_code wave_num) vce(cluster kabid)
+
+* explicit RESULT echo
+estimates restore pf_ethP
+di as text "  eth POLAR:  int=" %8.4f _b[c.D_treat#c.z_eth_polar00] " (" %6.4f _se[c.D_treat#c.z_eth_polar00] ") p=" %6.4f (2*ttail(e(df_r),abs(_b[c.D_treat#c.z_eth_polar00]/_se[c.D_treat#c.z_eth_polar00]))) " Nclust=" e(N_clust)
+estimates restore pf_ethF
+di as text "  eth FRAC:   int=" %8.4f _b[c.D_treat#c.z_eth_frac00]  " (" %6.4f _se[c.D_treat#c.z_eth_frac00]  ") p=" %6.4f (2*ttail(e(df_r),abs(_b[c.D_treat#c.z_eth_frac00]/_se[c.D_treat#c.z_eth_frac00]))) " Nclust=" e(N_clust)
+estimates restore pf_relP
+di as text "  rel POLAR:  int=" %8.4f _b[c.D_treat#c.z_rel_polar00] " (" %6.4f _se[c.D_treat#c.z_rel_polar00] ") p=" %6.4f (2*ttail(e(df_r),abs(_b[c.D_treat#c.z_rel_polar00]/_se[c.D_treat#c.z_rel_polar00]))) " Nclust=" e(N_clust)
+estimates restore pf_relF
+di as text "  rel FRAC:   int=" %8.4f _b[c.D_treat#c.z_rel_frac00]  " (" %6.4f _se[c.D_treat#c.z_rel_frac00]  ") p=" %6.4f (2*ttail(e(df_r),abs(_b[c.D_treat#c.z_rel_frac00]/_se[c.D_treat#c.z_rel_frac00]))) " Nclust=" e(N_clust)
+estimates restore pf_race
+di as text "  HORSE-RACE rel: polar int=" %8.4f _b[c.D_treat#c.z_rel_polar00] " (" %6.4f _se[c.D_treat#c.z_rel_polar00] ")" ///
+    "  frac int=" %8.4f _b[c.D_treat#c.z_rel_frac00] " (" %6.4f _se[c.D_treat#c.z_rel_frac00] ") Nclust=" e(N_clust)
+
+esttab pf_ethP pf_ethF pf_relP pf_relF pf_race ///
+    using "5. output/tables/tab_het_pvsf_nb2005.tex", replace booktabs ///
+    keep(D_treat c.D_treat#c.z_eth_polar00 c.D_treat#c.z_eth_frac00 ///
+         c.D_treat#c.z_rel_polar00 c.D_treat#c.z_rel_frac00) ///
+    order(D_treat c.D_treat#c.z_eth_polar00 c.D_treat#c.z_eth_frac00 ///
+          c.D_treat#c.z_rel_polar00 c.D_treat#c.z_rel_frac00) ///
+    coeflabels( ///
+        D_treat                        "\$D_{\text{treat}}\$" ///
+        "c.D_treat#c.z_eth_polar00"    "\$\times\$ Ethnic polarization (std.)" ///
+        "c.D_treat#c.z_eth_frac00"     "\$\times\$ Ethnic fractionalization (std.)" ///
+        "c.D_treat#c.z_rel_polar00"    "\$\times\$ Religious polarization (std.)" ///
+        "c.D_treat#c.z_rel_frac00"     "\$\times\$ Religious fractionalization (std.)") ///
+    b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
+    stats(N N_clust r2_a, fmt(%9.0fc %9.0fc %9.3f) labels("Observations" "Kabupaten clusters" "Adj. R\$^2\$")) ///
+    mtitles("Eth.\ P" "Eth.\ F" "Relig.\ P" "Relig.\ F" "Relig.\ race") ///
+    nonotes addnotes( ///
+        "Kabupaten-clustered standard errors in parentheses. Absorbing windowed" ///
+        "first-exposure treatment; village and wave fixed effects and the lagged-control" ///
+        "set throughout. Moderators standardized (mean zero, unit standard deviation)." ///
+        "Column 5 is a religious horse-race with polarization and fractionalization jointly." ///
+        "* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
+di as text "Saved: tab_het_pvsf_nb2005.tex"
+
+* ── de-escape esttab's underscore in the D_treat math label ($D\_{...}$ -> $D_{...}$)
+*    \BS = literal backslash in filefilter's from(). filefilter needs a distinct
+*    out-file, so we bounce through a tempfile and back (avoids the copy command).
+foreach f in tab_het_warga_nb2005 tab_het_pvsf_nb2005 {
+    tempfile t
+    filefilter "5. output/tables/`f'.tex" "`t'", from("D\BS_{") to("D_{") replace
+    filefilter "`t'" "5. output/tables/`f'.tex", from("D\BS_{") to("D_{") replace
+    di as text "  de-escaped D_treat label in `f'.tex"
+}
+
+di _n "09_het_warga_and_pvsf_nb2005.do  DONE  $S_TIME"
+log close

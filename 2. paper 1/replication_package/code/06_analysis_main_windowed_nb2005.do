@@ -84,14 +84,17 @@ reghdfe conflict_warga d6_w1 $ctrl_base, absorb(village_code wave_num) vce(clust
 di as text "  [warga] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
 
 esttab m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", replace ///
-    booktabs label                                                     ///
+    booktabs label nomtitles                                           ///
+    mgroups("Outcome: any communal conflict (binary)", pattern(1 0 0 0 0 0) ///
+        prefix(\multicolumn{@span}{c}{) suffix(}) span erepeat(\cmidrule(lr){@span})) ///
     b(4) se(4) star(* 0.1 ** 0.05 *** 0.01)                            ///
     keep(mmi_w1 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 d6_w0)                   ///
     order(mmi_w1 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1)                  ///
     stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R-squared")) ///
     nonotes addnotes(                                                  ///
         "Standard errors clustered at village level in parentheses."   ///
-        "All specifications include village and wave fixed effects and lagged controls." ///
+        "All specifications include village and wave fixed effects and seven lagged controls:" ///
+        "household electricity, paved road, internet access, police post, health centre, primary schools, and distance to district capital." ///
         "Exposure windows are May-to-May 12-month blocks aligned to PODES enumeration;" ///
         "window t-1 lies fully before the conflict reference window." ///
         "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")

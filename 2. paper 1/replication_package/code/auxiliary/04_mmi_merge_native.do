@@ -1,4 +1,15 @@
 ********************************************************************************
+* WARNING -- STALE MERGE PATH (flagged 2026-07-25 full-reproduction run)
+* This file produces N=436,198 via an OLDER method that aggregates native
+* children back UP to id_parent_2003. It is NOT the live clean-data path.
+* The LIVE canonical clean data (podes_mmi_native_b2005.dta, N=432,782) is built
+* by the p2005 chain:
+*     12a_collapse_podes_p2005 -> 12b_merge_mmi_p2005 -> M1_dropin_2005_inputs.do
+* This file is called ONLY by 07b_merge_nb2005.do, which is skip-guarded (runs
+* this only when the output is absent). Verified 2026-07-25 by a fresh from-raw
+* re-run: the 12a->12b->M1 chain reproduces N=432,782 BYTE-IDENTICAL, while this
+* path reproduces the stale N=436,198. Do NOT trust this path's output silently.
+********************************************************************************
 * 04_mmi_merge_native.do
 * Build podes_mmi_native_b{2005,2008,2011}.dta — same structure as existing
 * podes_mmi_b*.dta but with:
@@ -48,7 +59,15 @@ cd "$root"
 * Omit for full run (all 3 native baselines, backward-compatible).
 args req_baseline
 
-log using "2. log/04_mmi_merge_native.log", replace text
+* Fable audit fix (2026-07-21): this file used to log to one shared filename
+* regardless of which baseline was requested. Because it is invoked once per
+* baseline by separate wrapper do-files (e.g. 07b_merge_nb2005.do passes
+* req_baseline="nb2005"), each single-baseline invocation silently overwrote
+* the previous baseline's log, so only the last-run baseline ever kept an
+* audit trail. Suffix the log filename by the requested baseline (or "_all"
+* when run without an argument) so every vintage keeps its own log.
+local _logsuffix = cond("`req_baseline'" != "", "_`req_baseline'", "_all")
+log using "2. log/04_mmi_merge_native`_logsuffix'.log", replace text
 
 di _dup(70) "="
 di "04_mmi_merge_native.do  $S_DATE  $S_TIME"

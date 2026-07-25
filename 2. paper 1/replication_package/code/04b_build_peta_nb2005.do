@@ -39,7 +39,7 @@ if _rc == 0 {
 }
 else {
     di "  Running build_peta_2005_from2014.py..."
-    shell bash -c "source '${GISENV}' && python3 'code/gis/build_peta_2005_from2014.py'"
+    shell bash -c "source '/Users/billytulungen/gis-env/bin/activate' && python3 '1. dofiles/gis/build_peta_2005_from2014.py'"
     confirm file "3. temp/peta_desa_2005.gpkg"
 }
 

@@ -78,7 +78,7 @@ di as text "    D_treat b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  | sl
 * ================= Part 2: DONUT (drop contaminated never-treated) =================
 di as text " "
 di as text "==== Part 2: DONUT — reghdfe D_treat after dropping contaminated never-treated ===="
-di as text "  [conflict_any] full sample D_treat (ref) = -0.0194"
+di as text "  [conflict_any] full sample D_treat (ref) = -0.0266"
 
 preserve
 drop if donut_r25 == 1

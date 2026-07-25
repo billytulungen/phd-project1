@@ -182,6 +182,22 @@ preserve
     count if major & tstat < -1.64
     di as text "    " r(N)
     list b_event se_event n_treat_event tstat if major, noobs
+    count if major & b_event > 0
+    di as text "    positive: " r(N)
+    count if major & b_event > 0 & tstat > 1.64
+    di as text "    sig-positive(t>1.64): " r(N)
+    * MINOR events (added 2026-07-20). The paper contrasts the large-footprint
+    * events with "the smaller-footprint events ... a precise zero", but only the
+    * MAJOR side was ever computed, so that contrast had no source.
+    di as text "  --- MINOR events (n_treat<150) ---"
+    qui summ b_event if !major
+    di as text "  RESULT minor_events: n=" r(N) "  mean b=" %8.4f r(mean) "  SD=" %8.4f r(sd)
+    local mn_n = r(N)
+    local mn_m = r(mean)
+    local mn_se = r(sd)/sqrt(r(N))
+    di as text "    SE(mean)=" %7.4f `mn_se' "  t=" %6.2f `mn_m'/`mn_se'
+    count if !major & b_event < 0
+    di as text "    negative: " r(N) "/" `mn_n'
 restore
 
 di as text ""
