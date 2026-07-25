@@ -138,11 +138,25 @@ foreach y in conflict_any conflict_warga {
         di as text "    RESULT `y' slope50 = " %9.6f `slope50'
         post `pf' ("`y'") ("slope_power50") (`slope50')
 
+        * 80% power as well: Roth's README notes the threshold is the researcher's
+        * choice, and 80% is the conventional RCT-style minimum detectable effect.
+        capture noisily pretrends, power(0.80) numpre(`npre') b(b_iw) v(V_iw)
+        if !_rc {
+            di as text "    RESULT `y' slope80 = " %9.6f r(slope)
+            post `pf' ("`y'") ("slope_power80") (r(slope))
+        }
+
         * ---- (2) distortion from conditioning on passing, at that slope ----
         di as text ""
         di as text "  ---- (2) conditioning on passing the pre-test, at slope50 ----"
-        capture noisily pretrends, slope(`slope50') numpre(`npre') b(b_iw) v(V_iw)
+        capture noisily pretrends, slope(`slope50') numpre(`npre') b(b_iw) v(V_iw) coefplot ///
+            title("Roth (2022) pre-trend power: Sun-Abraham, `y'") ///
+            subtitle("Red: linear violation the pre-test detects half the time") ///
+            xtitle("Waves relative to first exposure") ytitle("Coefficient")
         if !_rc {
+            capture graph export ///
+                "5. output/figures/fig_pretrends_sa_`=cond("`y'"=="conflict_warga","warga","any")'_nb2005.pdf", replace
+            if _rc == 0 di as text "    Saved figure: fig_pretrends_sa_...pdf"
             di as text ""
             di as text "    -- returned results from pretrends slope() --"
             return list
