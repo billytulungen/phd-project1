@@ -130,21 +130,33 @@ foreach y in conflict_warga conflict_any {
                 continue
             }
 
-            * honestdid leaves the identified sets in r(table): rows are M values,
-            * columns the lower and upper bounds of the robust confidence set.
-            capture matrix H = r(table)
+            * honestdid returns the identified sets in e(HonestDiD). The first row
+            * is the original (unrestricted) CI, flagged by a missing M. Layout is
+            * checked rather than assumed: either 3 columns (M, lb, ub) or 2
+            * columns (lb, ub) with M in the row names.
+            capture matrix H = e(HonestDiD)
             if _rc {
-                di as error "    no r(table) returned"
+                di as error "    no e(HonestDiD) returned"
                 continue
             }
+            matrix list H
             local nr = rowsof(H)
+            local nc = colsof(H)
             local rn : rownames H
             forvalues i = 1/`nr' {
-                local mval : word `i' of `rn'
-                post `pf' ("`y'") ("`tgt'") ("`d'") ///
-                    (real("`mval'")) (H[`i',1]) (H[`i',2])
+                if `nc' >= 3 {
+                    local mval = H[`i',1]
+                    local lbv  = H[`i',2]
+                    local ubv  = H[`i',3]
+                }
+                else {
+                    local nm : word `i' of `rn'
+                    local mval = real("`nm'")
+                    local lbv  = H[`i',1]
+                    local ubv  = H[`i',2]
+                }
+                post `pf' ("`y'") ("`tgt'") ("`d'") (`mval') (`lbv') (`ubv')
             }
-            matrix list H
         }
     }
 }
