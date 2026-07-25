@@ -268,10 +268,6 @@ foreach y in conflict_any conflict_warga {
             subtitle("Red: linear violation detected only half the time") ///
             xtitle("Waves relative to first exposure") ytitle("Coefficient")
         if !_rc {
-            capture graph export ///
-                "5. output/figures/fig_pretrends_cs_`=cond("`y'"=="conflict_warga","warga","any")'_nb2005.pdf", replace
-            if _rc == 0 di as text "    Saved figure: fig_pretrends_cs_...pdf"
-
             capture confirm matrix r(results)
             if !_rc {
                 matrix ptcs = r(results)
@@ -291,6 +287,10 @@ foreach y in conflict_any conflict_warga {
                     post `pf' ("cs_`y'") ("`s'") (r(`s'))
                 }
             }
+            * Export LAST: graph export can clear r().
+            capture graph export ///
+                "5. output/figures/fig_pretrends_cs_`=cond("`y'"=="conflict_warga","warga","any")'_nb2005.pdf", replace
+            if _rc == 0 di as text "    Saved figure: fig_pretrends_cs_...pdf"
         }
     }
     else di as error "  pretrends failed on CS for `y' rc=" _rc
