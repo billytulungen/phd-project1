@@ -130,32 +130,30 @@ foreach y in conflict_warga conflict_any {
                 continue
             }
 
-            * honestdid returns the identified sets in e(HonestDiD). The first row
-            * is the original (unrestricted) CI, flagged by a missing M. Layout is
-            * checked rather than assumed: either 3 columns (M, lb, ub) or 2
-            * columns (lb, ub) with M in the row names.
-            capture matrix H = e(HonestDiD)
+            * honestdid leaves a mata object whose .CI field holds the identified
+            * sets (rows = M values, columns = lb, ub) and whose .options.Mvec
+            * holds the M grid. e(HonestDiD) is NOT the table: it is a single row,
+            * which silently wrote an empty CSV on the first attempt.
+            local hs = s(HonestEventStudy)
+            capture mata st_matrix("HCI", `hs'.CI)
             if _rc {
-                di as error "    no e(HonestDiD) returned"
+                di as error "    could not read `hs'.CI"
                 continue
             }
-            matrix list H
-            local nr = rowsof(H)
-            local nc = colsof(H)
-            local rn : rownames H
-            forvalues i = 1/`nr' {
-                if `nc' >= 3 {
-                    local mval = H[`i',1]
-                    local lbv  = H[`i',2]
-                    local ubv  = H[`i',3]
-                }
-                else {
-                    local nm : word `i' of `rn'
-                    local mval = real("`nm'")
-                    local lbv  = H[`i',1]
-                    local ubv  = H[`i',2]
-                }
-                post `pf' ("`y'") ("`tgt'") ("`d'") (`mval') (`lbv') (`ubv')
+            capture mata st_matrix("HM", `hs'.options.Mvec')
+            if _rc {
+                di as error "    could not read `hs'.options.Mvec"
+                continue
+            }
+            local nCI = rowsof(HCI)
+            local nM  = rowsof(HM)
+            * .CI carries one leading row for the original unrestricted CI when it
+            * has one more row than the M grid; offset accordingly.
+            local off = `nCI' - `nM'
+            forvalues i = 1/`nM' {
+                local r = `i' + `off'
+                post `pf' ("`y'") ("`tgt'") ("`d'") ///
+                    (HM[`i',1]) (HCI[`r',1]) (HCI[`r',2])
             }
         }
     }
