@@ -256,6 +256,7 @@ if `run_mech' {
     _step "B5.7" "code/09_mech_mobilization_nb2005.do"                 // mobilization channel
     _step "B5.8" "code/09_mech_socialcapital_nb2005.do"               // social capital channel
     _step "B5.9" "code/09_mech_polarization_het_nb2005.do"             // polarization heterogeneity
+    _step "B5.10" "code/09_het_warga_and_pvsf_nb2005.do"               // -> tab_het_warga, tab_het_pvsf (warga salvage + polarization vs fractionalization)
 }
 
 ********************************************************************************
