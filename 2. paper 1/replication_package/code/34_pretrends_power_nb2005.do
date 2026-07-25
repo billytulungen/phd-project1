@@ -181,7 +181,10 @@ foreach y in conflict_any conflict_warga {
                 di as text "    RESULT `y' observed_t0 = " %9.6f `obs0'
                 post `pf' ("`y'") ("observed_t0") (`obs0')
             }
-            foreach s in Power BayesFactor LikelihoodRatio {
+            * FIXED 2026-07-25: these were named BayesFactor / LikelihoodRatio,
+            * which the package never returns, so both were silently skipped on
+            * every prior run. pretrends returns r(Power), r(Bayes), r(LR).
+            foreach s in Power Bayes LR {
                 capture confirm scalar r(`s')
                 if !_rc {
                     di as text "    RESULT `y' `s' = " %9.6f r(`s')
