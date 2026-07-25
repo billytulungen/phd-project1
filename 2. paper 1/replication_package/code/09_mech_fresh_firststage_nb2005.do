@@ -73,35 +73,35 @@ di as text "  agri_income:  b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  
 di as text " "
 di as text "==== csdid gotong_any ===="
 set seed 42
-capture noisily csdid gotong_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+capture noisily csdid gotong_any, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 
 di as text " "
 di as text "==== csdid siskam_build ===="
 set seed 42
-capture noisily csdid siskam_build, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+capture noisily csdid siskam_build, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 
 di as text " "
 di as text "==== csdid ihs_tki ===="
 set seed 42
-capture noisily csdid ihs_tki, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+capture noisily csdid ihs_tki, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 
 di as text " "
 di as text "==== csdid crime_theft (discriminator) ===="
 set seed 42
-capture noisily csdid crime_theft, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+capture noisily csdid crime_theft, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 
 di as text " "
 di as text "==== csdid ln_worship ===="
 set seed 42
-capture noisily csdid ln_worship, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+capture noisily csdid ln_worship, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 

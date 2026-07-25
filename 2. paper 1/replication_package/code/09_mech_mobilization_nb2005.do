@@ -70,7 +70,7 @@ foreach y in rd_pass_any rd_pass_allyr signal_strong signal_none light_street {
     di as text "==== csdid `y' (dripw, notyet, no controls) ===="
     set seed 42
     capture noisily csdid `y', ivar(village_code) time(wave_num) gvar(g_wave) ///
-        method(dripw) notyet
+        method(dripw) notyet long2
     if _rc {
         di as error "  csdid `y' FAILED rc=" _rc
         continue

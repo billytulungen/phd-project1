@@ -63,7 +63,7 @@ foreach y in conflict_any crime_theft crime_robbery crime_assault {
     quietly summarize `y'
     local base_`y' = r(mean)
     set seed 42
-    quietly csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet
+    quietly csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet long2
     local N_`y' = e(N)
     quietly csdid_estat simple
     matrix S = r(table)
