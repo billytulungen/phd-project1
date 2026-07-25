@@ -169,6 +169,7 @@ if `run_prep' {
 ********************************************************************************
 if `run_main' {
     _step "B1.1" "code/06_analysis_main_windowed_nb2005.do"
+    _step "B1.2" "code/11_descriptive_nb2005.do"                       // verified summary stats -> numbers for tab:descriptive (hand-built in paper)
 }
 
 ********************************************************************************
