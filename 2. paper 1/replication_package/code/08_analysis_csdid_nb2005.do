@@ -92,8 +92,16 @@ foreach y in conflict_warga conflict_any {
     di as text " csdid — outcome = `y'  " cond("`y'"=="conflict_warga","(PRIMARY)","(composite)")
     di as text "════════════════════════════════════════════════════════"
     set seed 42
+    * long2 (2026-07-25): standard event-study convention. csdid's default uses
+    * SHORT pre-treatment gaps, so leads are period-to-period changes and the t-1
+    * reference is reported as a non-zero coefficient rather than omitted. long2
+    * returns cumulative deviations from the omitted t-1 reference, which is the
+    * object every downstream tool assumes (pretrends, HonestDiD, sup-t bands) and
+    * the object readers expect from an event-study plot. Post-treatment ATTs are
+    * IDENTICAL under both conventions; only the leads and Pre_avg change. See
+    * diag_csdid_basegap_nb2005.do for the side-by-side verification.
     capture noisily csdid `y' $ctrl_base, ///
-        ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+        ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
     if _rc {
         di as error "csdid `y' FAILED (rc=" _rc ")"
         continue

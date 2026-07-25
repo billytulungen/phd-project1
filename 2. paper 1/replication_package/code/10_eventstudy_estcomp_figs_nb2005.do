@@ -45,7 +45,12 @@ drop if g_wave == 2
 di as text " "
 di as text "==== csdid conflict_any (with controls) ===="
 set seed 42
-csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+* long2 (2026-07-25): standard event-study convention for the paper's main
+* event-study figure. Under the csdid default the plotted "leads" are
+* period-to-period changes and t-1 appears as a non-zero point rather than the
+* normalised reference, which is not what a reader reads off an event-study plot.
+* Post-treatment ATTs are unchanged. See diag_csdid_basegap_nb2005.do.
+csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 di as text "  csdid N = " e(N)
 
 di as text "==== estat event (dynamic ATTs, pre + post) ===="

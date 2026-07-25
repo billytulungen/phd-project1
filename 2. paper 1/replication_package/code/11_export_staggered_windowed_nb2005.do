@@ -50,7 +50,11 @@ gen g_wave_cs = g_wave
 replace g_wave_cs = 0 if missing(g_wave_cs)
 foreach y in conflict_warga conflict_any {
     set seed 42
-    quietly csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet
+    * long2 (2026-07-25): standard event-study convention, so that the reported
+    * average lead AND the joint Wald test over pre-treatment ATT(g,t) cells refer
+    * to cumulative deviations from the omitted t-1 reference rather than to
+    * period-to-period changes. Post-treatment ATTs are unchanged.
+    quietly csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet long2
     local cs_N_`y' = e(N)
     quietly csdid_estat simple
     matrix S = r(table)
