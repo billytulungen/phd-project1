@@ -247,6 +247,8 @@ if `run_ident' {
     _step   "B4.16" "code/35_export_cs_eventstudy_for_r_nb2005.do"    // -> cs_es_beta/sigma csv for Roth's R pretrends
     * Roth's reference R implementation (event_plot + event_plot_pretest, df_power):
     *   Rscript "code/35_pretrends_r_cs_nb2005.R"      (run after B4.16)
+    * Non-linear hypothesised violations (transitory spike, persistent level, quadratic):
+    *   Rscript "code/36_pretrends_nonlinear_r_cs_nb2005.R"   (run after B4.16)
 }
 
 ********************************************************************************

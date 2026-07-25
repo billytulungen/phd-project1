@@ -15,8 +15,15 @@
 *   multiplier bootstrap of Callaway and Sant'Anna 2021); "pointwise" is the
 *   opt-out. We report both so the widening is visible.
 *
-* Specification is identical to the primary 08_analysis_csdid_nb2005.do:
-*   dripw, not-yet-treated controls, window-aligned first exposure, $ctrl_base.
+* Specification follows the primary 08_analysis_csdid_nb2005.do (dripw,
+*   not-yet-treated controls, window-aligned first exposure, $ctrl_base) with ONE
+*   addition: long2. csdid's default reports SHORT pre-treatment gaps, so the
+*   leads are period-to-period changes and the t-1 reference appears as a
+*   non-zero coefficient. A band over the "event-study path" is only meaningful
+*   for the standard object, which is what long2 returns. Post-treatment ATTs are
+*   identical either way (see diag_csdid_basegap_nb2005.do), so only the leads
+*   and Pre_avg change. The 2026-07-25 13:27 run of this file predates this fix
+*   and its lead results are superseded.
 * Nothing here changes the headline estimate; only the inference reported around
 * the event-study path.
 *
@@ -95,7 +102,7 @@ foreach y in conflict_warga conflict_any {
     di as text "  ── (a) POINTWISE 95% CI (asymptotic influence-function SEs) ──"
     capture noisily csdid `y' $ctrl_base, ///
         ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet ///
-        agg(event)
+        long2 agg(event)
     if _rc {
         di as error "csdid `y' pointwise FAILED (rc=" _rc ")"
     }
@@ -120,7 +127,7 @@ foreach y in conflict_warga conflict_any {
     di as text "  ── (b) UNIFORM 95% band (multiplier bootstrap, 999 reps) ──"
     capture noisily csdid `y' $ctrl_base, ///
         ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet ///
-        agg(event) wboot reps(999) rseed(42)
+        long2 agg(event) wboot reps(999) rseed(42)
     if _rc {
         di as error "csdid `y' wboot FAILED (rc=" _rc ")"
     }
