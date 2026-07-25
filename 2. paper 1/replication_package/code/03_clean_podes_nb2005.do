@@ -22,7 +22,7 @@ if _rc == 0 {
 }
 else {
     di "  Running clean_podes_0024.do (~45 min)..."
-    do "1. dofiles/clean_raw/clean_podes_0024.do"
+    do "code/clean_raw/clean_podes_0024.do"
 }
 
 confirm file "4. cleandata/podes_panel_b2005_harmonized.dta"
