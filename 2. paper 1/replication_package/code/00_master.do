@@ -244,6 +244,9 @@ if `run_ident' {
     _step   "B4.13" "code/08_uniform_bands_nb2005.do"                 // -> tab_uniform_bands: sup-t simultaneous CIs on the event study
     _step   "B4.14" "code/34_pretrends_power_nb2005.do"               // -> tab_pretrends_power: Roth (2022) pre-test power, SA and CS
     _step   "B4.15" "code/08_honestdid_cs_nb2005.do"                  // -> tab_honestdid_cs: HonestDiD on the PRIMARY estimator, matched targets
+    _step   "B4.16" "code/35_export_cs_eventstudy_for_r_nb2005.do"    // -> cs_es_beta/sigma csv for Roth's R pretrends
+    * Roth's reference R implementation (event_plot + event_plot_pretest, df_power):
+    *   Rscript "code/35_pretrends_r_cs_nb2005.R"      (run after B4.16)
 }
 
 ********************************************************************************
