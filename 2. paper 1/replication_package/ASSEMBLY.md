@@ -18,7 +18,7 @@ replication_package/
 ├── codebook.md            Variable codebook for the analysis panel
 ├── code-check.csv         42 exhibits -> program -> log mapping
 ├── REPLICATION.md         Detailed replication guide (canonical panel, numbers)
-└── code/                  ALL code (79 .do + 27 .py + 1 .R), portable
+├── code/                  ALL code (81 .do + 27 .py + 1 .R), portable
     ├── config.do          <- EDIT $root/$GIS_PYTHON/$GISENV here (only file to edit)
     ├── setup.do           <- install + verify pinned Stata packages
     ├── 00_master.do       <- run this (launch-dir robust: code/ or project root)
@@ -27,6 +27,12 @@ replication_package/
     ├── 12_reanchor2005/   id_parent_2005 canonical panel + core checks
     ├── auxiliary/         crosswalk / MMI merge helpers
     └── *.do               analysis, robustness, mechanisms, figures (Tier B)
+└── paper/                 Compilable manuscript (added 2026-07-25)
+    ├── main.tex           paper source (graphicspath -> figures/)
+    ├── main.pdf           compiled manuscript (124 pp)
+    ├── main.bbl           pre-built bibliography (aer style); references.bib included
+    ├── tables/            the 25 hand-polished exhibit tables main.tex \inputs
+    └── figures/           the 8 figures main.tex includes
 ```
 
 ## 2. Portability (done)
