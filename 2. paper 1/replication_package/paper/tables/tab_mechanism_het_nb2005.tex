@@ -1,0 +1,31 @@
+% Regenerated 2026-07-18 (post data-layer fix) from verified 2. log/09_mechanism_het_nb2005.log:
+% absorbing windowed first-exposure D_treat interacted with standardized
+% pre-treatment moderators, same design as the headline estimate (village and
+% wave FE, cluster village, lagged controls). Replaces a prior table that could
+% not be reproduced from the committed code (see quality_reports/2026-07-10
+% number-verification report).
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{3}{c}}
+\toprule
+            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+            &\multicolumn{1}{c}{Monitoring}&\multicolumn{1}{c}{Contact disruption}&\multicolumn{1}{c}{State capacity}\\
+\midrule
+$D_{\text{treat}}$&     $-0.0201$\sym{***}&     $-0.0200$\sym{***}&     $-0.0203$\sym{***}\\
+            &     (0.0034)         &     (0.0034)         &     (0.0034)         \\
+\addlinespace
+$D_{\text{treat}}\times$ Police (std.)&      $-0.0060$\sym{**}&                     &                     \\
+            &     (0.0025)         &                     &                     \\
+\addlinespace
+$D_{\text{treat}}\times$ Road access (std.)&                     &      $-0.0013$        &                     \\
+            &                     &     (0.0022)         &                     \\
+\addlinespace
+$D_{\text{treat}}\times$ Dist.\ to capital (std.)&                     &                     &      $0.0004$        \\
+            &                     &                     &     (0.0035)         \\
+\midrule
+Observations&     222{,}335         &     222{,}335         &     222{,}335         \\
+Adj. R$^2$  &       0.084         &       0.084         &       0.084         \\
+\bottomrule
+\multicolumn{4}{p{0.88\textwidth}}{\footnotesize\textit{Notes:} Absorbing windowed first-exposure treatment ($D_{\text{treat}}$) interacted with one standardized pre-treatment moderator per column, using the headline design (village and wave fixed effects, the lagged-control set, standard errors clustered at village level). Moderators are standardized to mean zero and unit standard deviation, so each interaction is the change in the treatment effect per one-standard-deviation increase in the moderator. The monitoring interaction (Column 1) is negative and significant at the 5 percent level: the conflict decline is larger where pre-existing police presence is higher. The road-access and distance interactions (Columns 2--3) are small and statistically insignificant. Across the full five-moderator family (these three plus ethnic and religious polarization), estimated on a common kabupaten-clustered specification and corrected for multiple testing, only the monitoring and religious-polarization interactions survive a Benjamini--Hochberg false-discovery-rate correction at the 5 percent level (text, Section~\ref{subsec:mech_het}). Baseline conflict incidence: 2.6 percent. * $p<0.1$, ** $p<0.05$, *** $p<0.01$.}\\
+\end{tabular}
+}

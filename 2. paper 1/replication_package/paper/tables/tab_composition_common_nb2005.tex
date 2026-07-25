@@ -1,0 +1,58 @@
+% Built 2026-07-13 from verified 2. log/15_common_sample_mechanism_nb2005.log.
+% COMMON-SAMPLE composition test: five outcomes on the IDENTICAL villages,
+% waves (2005, 2008, 2018, 2021, 2024), no controls, same absorbing D_treat,
+% village-clustered SEs. Stacked outcome-interacted FE = five separate
+% regressions but permits formal cross-outcome tests. N=209,421 village-waves
+% in which all five outcomes are non-missing. NOTE: this is NOT 42,297 x 5 =
+% 211,485; the common-sample restriction drops village-waves with a missing
+% outcome, so the panel is not a complete village-by-wave grid.
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lccccc}
+\toprule
+ & Communal & Theft & Robbery & Assault & Warga \\
+ & conflict & & & & (comm., \\
+ & (collective, & (individual, & (property, & (individual, & def.- \\
+ & violent) & economic) & violent) & violent) & stable) \\
+ & (1) & (2) & (3) & (4) & (5) \\
+\midrule
+Absorbing $D_{treat}$ & $-0.0079$\sym{***} & $+0.0539$\sym{***} & $-0.0077$\sym{**} & $+0.0016$ & $-0.0023$ \\
+                      & $(0.0029)$ & $(0.0075)$ & $(0.0030)$ & $(0.0038)$ & $(0.0024)$ \\
+\addlinespace
+FWER $p$ (Westfall--Young)     & $0.02$ & $<0.01$ & $0.03$ & $0.72$ & $0.52$ \\
+FDR $q$ (Benjamini--Hochberg)  & $0.017$ & $<0.001$ & $0.017$ & $0.679$ & $0.405$ \\
+\midrule
+Baseline mean         & 0.024 & 0.411 & 0.029 & 0.053 & 0.016 \\
+\bottomrule
+\multicolumn{6}{p{0.95\textwidth}}{\footnotesize\textit{Notes:} All five outcomes
+ estimated on the \emph{same} 209,421 village-waves, namely those in which all five
+ outcomes are non-missing across the waves 2005, 2008, 2018, 2021 and 2024 in which
+ the crime module is fielded,
+ with the same absorbing window-aligned first-exposure treatment, no controls, and
+ village and wave fixed effects. Estimated jointly by stacking the outcomes with
+ outcome-interacted fixed effects, which reproduces five separate regressions
+ while permitting cross-outcome tests; standard errors clustered at the village
+ level account for the correlation of a village's outcomes. Column (5),
+ \emph{warga}, is the civilian-versus-civilian communal subtype whose survey
+ definition is stable across all waves, so it is not subject to the 2008 change in
+ the composite conflict question. Formal composition tests reject equality of the
+ treatment effect across outcomes: theft versus communal composite $F = 62.1$,
+ $p < 0.001$ (difference $+0.062$); theft versus the definition-stable
+ \emph{warga} outcome $F = 53.9$, $p < 0.001$ (difference $+0.056$); theft versus
+ assault $F = 43.8$, $p < 0.001$. The theft-versus-\emph{warga} divergence is what
+ the composition claim rests on, since it does not depend on the composite
+ definition. Because treatment arrives in earthquake footprints, we re-run the two
+ key contrasts with spatial (kabupaten-level) clustering; both survive at the 1
+ percent level (theft versus communal $F = 10.7$, $p = 0.001$; theft versus
+ \emph{warga} $F = 9.3$, $p = 0.002$). The communal and \emph{warga} coefficients
+ taken alone are imprecise under kabupaten clustering; it is the cross-outcome
+ contrast with theft that survives. Individual economic predation (theft) rises
+ while collective violence does not, on identical data. Because the composition
+ compares five outcomes, we adjust the per-outcome $p$-values for multiple testing
+ across the family: FWER $p$ is the Westfall--Young step-down family-wise
+ error-rate correction \citep{jones_molitor_reif2019}, a village block bootstrap
+ (100 resamples, seed 42) run on the native fixed-effects model, and FDR $q$ is the
+ Benjamini--Hochberg false-discovery-rate value \citep{benjamini_hochberg1995}. Theft's rise is unaffected
+ ($p<0.01$, $q<0.001$), the communal and robbery declines survive at the 5 percent
+ level under both corrections, and assault and \emph{warga} remain the nulls we read
+ them as. \sym{*} $p<0.1$, \sym{**} $p<0.05$, \sym{***} $p<0.01$.} \\
+\end{tabular}

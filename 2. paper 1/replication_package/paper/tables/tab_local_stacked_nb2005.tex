@@ -1,0 +1,46 @@
+% Rebuilt 2026-07-19 from verified post-fix 2. log/16_local_stacked_nb2005.log (18 Jul).
+% LOCAL-comparison stacked design: treated (MMI>=VI) vs villages that felt the
+% SAME earthquake at MMI in [4,6), event x village + event x wave FE, 29 events.
+% N=175,740 stacked village-waves; treated pre-cells 5,936, felt-control 64,034.
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lccc}
+\toprule
+ & Village & Earthquake-event & Kabupaten \\
+Outcome & cluster & cluster (29) & cluster \\
+\midrule
+Composite (any communal) & $-0.0127$\sym{***} & $-0.0127$\sym{*} & $-0.0127$\sym{**} \\
+                         & $(0.0032)$ & $(0.0069)$ & $(0.0049)$ \\
+\emph{Warga} (definition-consistent) & $-0.0058$\sym{**} & $-0.0058$ & $-0.0058$\sym{*} \\
+                         & $(0.0025)$ & $(0.0038)$ & $(0.0031)$ \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Pre-trend diagnostics (village-clustered)}} \\
+Pre-lead ($t_{-2}$, base $t_{-1}$) & \multicolumn{3}{c}{composite $+0.008$ ($p=0.15$); \emph{warga} $+0.006$ ($p=0.17$)} \\
+Last-pre-wave baseline only & \multicolumn{3}{c}{composite $-0.0101^{**}$ ($p=0.01$); \emph{warga} $-0.0039$ ($p=0.21$)} \\
+Pre-window placebo ($t_{-1}$ vs $t_{-2}$) & \multicolumn{3}{c}{composite $p=0.37$; \emph{warga} $p=0.36$} \\
+\bottomrule
+\multicolumn{4}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} Each of 29
+ earthquakes forms a stack in which treated villages (mean MMI$\geq$VI) are
+ compared to villages that felt the \emph{same} earthquake at sub-damaging
+ intensity (mean MMI in $[4,6)$) and are not themselves MMI$\geq$VI-treated as of
+ that event (a small share cross the threshold in a later wave of the window;
+ excluding them moves the estimate to $-0.0126$, immaterially), in event-relative
+ time (a $[-2,+2]$-wave window), with
+ event$\times$village and event$\times$wave fixed effects. This holds the
+ earthquake and the survey wave fixed, but not region, soil, or topography, since
+ treated and felt-control villages differ; it identifies the incremental effect of
+ shaking crossing the damage threshold within a common earthquake. $N = 175{,}740$ stacked village-waves (5,936 treated and 64,034
+ felt-control pre-treatment cells). The same coefficient is shown under three
+ clustering choices. The composite effect is significant at the 1 percent level
+ under village clustering, 5 percent under kabupaten clustering, and 10 percent
+ under the most demanding 29-cluster earthquake-level inference, and it survives
+ the pre-trend diagnostics: no significant pre-lead, an insignificant pre-window
+ placebo, and a last-pre-wave-only baseline that leaves it at $-0.0101$
+ ($p = 0.01$). The definition-consistent \emph{warga} estimate is negative and
+ significant under village clustering, but we do \emph{not} read it as overturning
+ its pooled CS(2021) null: it is imprecise under event-level inference and falls to
+ $-0.0039$ ($p = 0.21$) once only the last pre-wave anchors the baseline, so its
+ village-clustered significance is sensitive to the pre-period. Across the 29
+ event-specific local estimates, 19 are negative (mean $-0.006$), though the
+ equal-weight average remains imprecise. \sym{*} $p<0.1$, \sym{**} $p<0.05$,
+ \sym{***} $p<0.01$.} \\
+\end{tabular}

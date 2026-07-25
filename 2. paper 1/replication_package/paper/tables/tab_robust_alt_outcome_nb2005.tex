@@ -1,0 +1,21 @@
+{
+% Rewritten 2026-07-05 from verified 08_robust_extra_absorbing_nb2005.log:
+% absorbing D_treat (windowed first exposure), village clustering, same
+% design as the headline estimate. Replaces a stale single-lag-spec table.
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{2}{c}}
+\toprule
+            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}\\
+            &\multicolumn{1}{c}{Composite}&\multicolumn{1}{c}{\emph{Warga}}\\
+\midrule
+$D_{\text{treat}}$&     -0.0203\sym{***}         &     -0.0089\sym{***}         \\
+            &    (0.0034)         &    (0.0027)         \\
+            $t$-statistic&    -5.91         &    -3.37         \\
+\midrule
+Observations&     222,335         &     222,335         \\
+Village + wave FE&        Yes         &        Yes         \\
+\bottomrule
+\multicolumn{3}{p{0.8\textwidth}}{\footnotesize Notes: Standard errors clustered at village level in parentheses. All specifications use the absorbing $D_{\text{treat}}$ (windowed first exposure) and include village and wave fixed effects plus the standard lagged-control set. conflict\_any is the composite outcome (warga + antar-desa + suku) used in the headline result; conflict\_warga restricts to civilian-vs-civilian conflict only, the subtype defined consistently across all PODES waves (see Section~\ref{sec:data}). Both point estimates are negative and significant at the 1 percent level; the smaller magnitude for conflict\_warga is consistent with part of the headline effect operating through the broader antar-desa/suku subtypes as well.}\\
+\multicolumn{3}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}

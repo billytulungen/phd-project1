@@ -1,0 +1,43 @@
+% Rebuilt 2026-07-13 from verified 2. log/09_displacement_rings_nb2005.log
+% (STABLE key id_parent_2003; never-treated guard; g=2 cohort retained).
+% Never-treated villages only, N=245,714. Time-varying proximity rings to the
+% nearest treated village (g_wave>=2, first exposure <= current wave);
+% >100 km = omitted pure control.
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lccc}
+\toprule
+ & (1) & (2) & (3) \\
+Proximity ring to nearest & Village + wave FE & Village + wave FE & Village + \\
+treated village & (village cluster) & (kabupaten cluster) & prov.$\times$wave FE \\
+\midrule
+Within 0--25 km      & $-0.0076$\sym{***} & $-0.0076$\sym{**} & $-0.0011$ \\
+                     & $(0.0027)$ & $(0.0037)$ & $(0.0052)$ \\
+25--50 km            & $-0.0037$\sym{*} & $-0.0037$ & $+0.0019$ \\
+                     & $(0.0022)$ & $(0.0031)$ & $(0.0040)$ \\
+50--100 km           & $-0.0082$\sym{***} & $-0.0082$\sym{***} & $-0.0040$ \\
+                     & $(0.0016)$ & $(0.0027)$ & $(0.0030)$ \\
+\midrule
+Villages             & \multicolumn{3}{c}{never-treated only} \\
+Observations         & \multicolumn{3}{c}{245,714} \\
+Baseline conflict mean & \multicolumn{3}{c}{0.025} \\
+\bottomrule
+\multicolumn{4}{p{0.94\textwidth}}{\footnotesize\textit{Notes:} Sample: villages
+ in the KRB Medium/High zone that are \emph{never} directly exposed to
+ MMI$\geq$VI (35,102 villages $\times$ 7 waves). Each ring indicator equals one
+ when the village's nearest treated village (any window-aligned first exposure
+ $\leq$ the current wave, including the always-treated 2005 cohort) falls in that
+ distance band, zero otherwise; rings are mutually exclusive (assigned by nearest
+ treated village) and time-varying. Villages more than 100 km from any treated
+ village are the omitted pure-control group. Column (3) adds
+ province$\times$wave fixed effects, which absorb the regional earthquake-year
+ shock that drives ring exposure and therefore also much of the identifying
+ variation. The ring coefficients are negative, not positive: conflict in
+ never-treated villages near treated areas \emph{falls} rather than rises, the
+ opposite of a spatial-displacement pattern, and consistent with the felt-but-
+ non-damaging shaking channel documented in the low-intensity placebo
+ (Section~\ref{subsec:placebo_ri}). Conditioning column (1) on the village's own
+ continuous (sub-VI) shaking leaves the ring coefficients essentially unchanged
+ (0--25 km $-0.0076$, 50--100 km $-0.0082$, both $p<0.01$), so the neighbour
+ effect is not merely the village's own dose. SE clustered as indicated.
+ $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.} \\
+\end{tabular}
