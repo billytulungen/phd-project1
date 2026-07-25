@@ -72,14 +72,14 @@ tab g_wave if wave_num == 2
 di as text " "
 di as text "---- csdid conflict_any (not-yet-treated controls only) ----"
 set seed 42
-capture noisily csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+capture noisily csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 
 di as text " "
 di as text "---- csdid conflict_warga (not-yet-treated controls only) ----"
 set seed 42
-capture noisily csdid conflict_warga $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+capture noisily csdid conflict_warga $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 

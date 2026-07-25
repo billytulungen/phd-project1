@@ -70,6 +70,11 @@ foreach y in conflict_warga conflict_any {
     quietly estat pretrend
     local cs_prechi_`y'  = r(chi2)
     local cs_prechip_`y' = r(pchi2)
+    * Capture the degrees of freedom rather than hardcoding them in the table.
+    * The number of pre-treatment ATT(g,t) cells depends on the base-period
+    * convention, so it is not a constant: under the csdid default it was 10,
+    * under long2 it is 9. The old table printed a hardcoded chi^2(10).
+    local cs_predf_`y'   = r(df)
     * Pre-treatment mean among identified (ever-treated) cohorts g_wave 3-8
     quietly summarize `y' if g_wave_cs >= 3 & wave_num < g_wave_cs
     local cs_pretmean_`y' = r(mean)
@@ -203,7 +208,7 @@ local sup_a = cond("`star_a'"=="","","^{`star_a'}")
 file write fh "Overall ATT (simple) & \(" %6.4f (`cs_att_conflict_warga') "`sup_w'\) & \(" %6.4f (`cs_att_conflict_any') "`sup_a'\) \\" _n
 file write fh " & (" %6.4f (`cs_se_conflict_warga') ") & (" %6.4f (`cs_se_conflict_any') ") \\" _n
 file write fh "Pre-trend, average lead (\(p\)) & \(" %6.4f (`cs_preb_conflict_warga') "\) (" %4.2f (`cs_prep_conflict_warga') ") & \(" %6.4f (`cs_preb_conflict_any') "\) (" %4.2f (`cs_prep_conflict_any') ") \\" _n
-file write fh "Pre-trend, joint Wald \(\chi^2(10)\) (\(p\)) & \(" %4.1f (`cs_prechi_conflict_warga') "\) (`jwp_w') & \(" %4.1f (`cs_prechi_conflict_any') "\) (`jwp_a') \\" _n
+file write fh "Pre-trend, joint Wald \(\chi^2(`cs_predf_conflict_any')\) (\(p\)) & \(" %4.1f (`cs_prechi_conflict_warga') "\) (`jwp_w') & \(" %4.1f (`cs_prechi_conflict_any') "\) (`jwp_a') \\" _n
 file write fh "\midrule" _n
 file write fh "\multicolumn{3}{l}{\emph{Panel B: Sun--Abraham (2021) IW, never-treated control}} \\" _n
 local z=`sa_tp0_conflict_warga'/`sa_tp0se_conflict_warga'
@@ -257,7 +262,7 @@ file write fh "Baseline mean (pooled) & " %5.3f (`base_conflict_warga') " & " %5
 file write fh "Pre-treatment mean, ever-treated & " %5.3f (`cs_pretmean_conflict_warga') " & " %5.3f (`cs_pretmean_conflict_any') " \\" _n
 file write fh "Observations & " %9.0fc (`cs_N_conflict_warga') " & " %9.0fc (`cs_N_conflict_any') " \\" _n
 file write fh "\bottomrule" _n
-file write fh "\multicolumn{3}{p{0.92\linewidth}}{\footnotesize\emph{Notes:} Panel~A reports analytical influence-function SEs and Panel~B village-clustered SEs in parentheses. The average pre-trend does not reject, but a joint Wald test of all pre-treatment group-time ATT(\(g,t\)) coefficients rejects for the composite outcome (the aggregated event-study leads oscillate in sign rather than trending toward the post-treatment decline), while the definition-stable \emph{warga} outcome passes cleanly. Panel~C treats the earthquake, not the village, as the unit of assignment: the treated-village-weighted ATT is stacked across the `ev_N' earthquakes and its SE comes from an event-level block bootstrap that resamples whole earthquakes (9{,}999 draws); the naive village-clustered SE for this estimand understates uncertainty because treatment is driven by `ev_N' shocks. The equal-event mean weights each earthquake equally (`ev_neg' of `ev_N' negative). Conley spatial-HAC SEs at 50--150 km cutoffs and kabupaten-level clustering leave the composite reduced-form estimate significant at the 1 percent level (Section~6); under a deliberately conservative province-level wild-cluster bootstrap (few clusters), the pooled staggered ATT does not reject at conventional levels (\(p=0.16\)), which we report rather than suppress. Pre-treatment mean = mean outcome among ever-treated villages before first exposure. \(^{*}p<0.1\), \(^{**}p<0.05\), \(^{***}p<0.01\).}\\" _n
+file write fh "\multicolumn{3}{p{0.92\linewidth}}{\footnotesize\emph{Notes:} Panel~A reports analytical influence-function SEs and Panel~B village-clustered SEs in parentheses. Pre-treatment coefficients are cumulative deviations from the omitted period immediately before first exposure, the standard event-study convention (csdid option \texttt{long2}). Neither pre-trend diagnostic rejects for either outcome: the average lead is insignificant, and so is a joint Wald test of all pre-treatment group-time ATT(\(g,t\)) coefficients. Panel~C treats the earthquake, not the village, as the unit of assignment: the treated-village-weighted ATT is stacked across the `ev_N' earthquakes and its SE comes from an event-level block bootstrap that resamples whole earthquakes (9{,}999 draws); the naive village-clustered SE for this estimand understates uncertainty because treatment is driven by `ev_N' shocks. The equal-event mean weights each earthquake equally (`ev_neg' of `ev_N' negative). Conley spatial-HAC SEs at 50--150 km cutoffs and kabupaten-level clustering leave the composite reduced-form estimate significant at the 1 percent level (Section~6); under a deliberately conservative province-level wild-cluster bootstrap (few clusters), the pooled staggered ATT does not reject at conventional levels (\(p=0.16\)), which we report rather than suppress. Pre-treatment mean = mean outcome among ever-treated villages before first exposure. \(^{*}p<0.1\), \(^{**}p<0.05\), \(^{***}p<0.01\).}\\" _n
 file write fh "\end{tabular}" _n
 file close fh
 di as text "Wrote: 5. output/tables/tab_staggered_windowed_nb2005.tex"

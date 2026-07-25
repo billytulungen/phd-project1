@@ -103,7 +103,7 @@ di as text " "
 di as text "==== Part 2b: DONUT csdid conflict_any (25km) ===="
 drop if donut_r25 == 1
 set seed 42
-capture noisily csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+capture noisily csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 

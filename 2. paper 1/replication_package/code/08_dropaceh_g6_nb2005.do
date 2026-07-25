@@ -69,7 +69,7 @@ foreach y in conflict_any conflict_warga {
         di as text "==== `y' | `s' ===="
         set seed 42
         capture noisily csdid `y' $ctrl_base, ///
-            ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+            ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
         if _rc {
             di as error "  csdid `y' `s' FAILED rc=" _rc
             restore

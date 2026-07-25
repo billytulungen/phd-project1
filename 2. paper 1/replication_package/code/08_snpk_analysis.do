@@ -80,21 +80,21 @@ di as text "  [d_konflik, Bazzi-Gudgeon def] b=" %8.4f _b[D_treat] "  SE=" %7.4f
 di as text ""
 di as text "==== csdid: d_identitas ===="
 set seed 42
-capture noisily csdid d_identitas, ivar(kab2003) time(year) gvar(g_use) method(dripw) notyet
+capture noisily csdid d_identitas, ivar(kab2003) time(year) gvar(g_use) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 
 di as text ""
 di as text "==== csdid: d_mainhakim ===="
 set seed 42
-capture noisily csdid d_mainhakim, ivar(kab2003) time(year) gvar(g_use) method(dripw) notyet
+capture noisily csdid d_mainhakim, ivar(kab2003) time(year) gvar(g_use) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 
 di as text ""
 di as text "==== csdid: d_konflik (Bazzi-Gudgeon 'any social conflict' definition) ===="
 set seed 42
-capture noisily csdid d_konflik, ivar(kab2003) time(year) gvar(g_use) method(dripw) notyet
+capture noisily csdid d_konflik, ivar(kab2003) time(year) gvar(g_use) method(dripw) notyet long2
 capture noisily csdid_estat simple
 capture noisily csdid_estat event
 

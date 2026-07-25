@@ -48,7 +48,7 @@ foreach y in conflict_warga conflict_any {
     di as text ""
     di as text "──── csdid `y' (full) ────"
     set seed 42
-    capture noisily csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+    capture noisily csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
     if !_rc {
         qui csdid_estat simple
         mat T = r(table)
@@ -78,7 +78,7 @@ di as text "──── csdid conflict_any dropping cohort G6 (2018 wave) ─�
 preserve
     drop if g_wave == 6
     set seed 42
-    capture noisily csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+    capture noisily csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
     if !_rc {
         qui csdid_estat simple
         mat T = r(table)
