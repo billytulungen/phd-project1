@@ -147,13 +147,16 @@ foreach y in conflict_warga conflict_any {
             }
             local nCI = rowsof(HCI)
             local nM  = rowsof(HM)
-            * .CI carries one leading row for the original unrestricted CI when it
+            * .CI is nrow x 3 with columns (M, lb, ub) -- verified against the ado,
+            * which builds its plot matrix as CI[., 2::3]'. Reading columns 1:2
+            * instead silently wrote M into the lb column on an earlier attempt.
+            * It carries one leading row for the original unrestricted CI when it
             * has one more row than the M grid; offset accordingly.
             local off = `nCI' - `nM'
             forvalues i = 1/`nM' {
                 local r = `i' + `off'
                 post `pf' ("`y'") ("`tgt'") ("`d'") ///
-                    (HM[`i',1]) (HCI[`r',1]) (HCI[`r',2])
+                    (HM[`i',1]) (HCI[`r',2]) (HCI[`r',3])
             }
         }
     }
