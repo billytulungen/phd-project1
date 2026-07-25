@@ -85,27 +85,22 @@ foreach y in conflict_warga conflict_any {
     di as text " outcome = `y'"
     di as text "════════════════════════════════════════════════════════════"
 
+    * ---- (a) asymptotic, POINTWISE: reproduces what the paper plots ----------
+    * NOTE: saverif() takes a Stata NAME, not a path, so it cannot be pointed at
+    * "3. temp/" (spaces and a dot). We therefore re-estimate rather than reuse a
+    * saved RIF file; the specification is identical across the two runs.
     use "3. temp/uniband_panel_nb2005.dta", clear
     set seed 42
-
-    * RIF file lets the wild bootstrap run on saved influence functions rather
-    * than re-estimating every ATT(g,t), which is what makes 999 reps feasible.
-    capture noisily csdid `y' $ctrl_base, ///
-        ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet ///
-        saverif("3. temp/rif_uniband_`y'") replace
-    if _rc {
-        di as error "csdid `y' FAILED (rc=" _rc ")"
-        continue
-    }
-    di as text "  N = " e(N) "   Control: " e(control_group)
-
-    use "3. temp/rif_uniband_`y'", clear
-
-    * ---- (a) asymptotic, POINTWISE: reproduces what the paper plots ----------
     di as text ""
     di as text "  ── (a) POINTWISE 95% CI (asymptotic influence-function SEs) ──"
-    capture noisily csdid_stats event
-    if _rc == 0 {
+    capture noisily csdid `y' $ctrl_base, ///
+        ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet ///
+        agg(event)
+    if _rc {
+        di as error "csdid `y' pointwise FAILED (rc=" _rc ")"
+    }
+    else {
+        di as text "  N = " e(N) "   Control: " e(control_group)
         capture matrix E = r(table)
         if _rc == 0 {
             local cn : colnames E
@@ -119,10 +114,17 @@ foreach y in conflict_warga conflict_any {
     }
 
     * ---- (b) wild bootstrap, UNIFORM band (csdid default under wboot) -------
+    use "3. temp/uniband_panel_nb2005.dta", clear
+    set seed 42
     di as text ""
     di as text "  ── (b) UNIFORM 95% band (multiplier bootstrap, 999 reps) ──"
-    capture noisily csdid_stats event, wboot reps(999) seed(42)
-    if _rc == 0 {
+    capture noisily csdid `y' $ctrl_base, ///
+        ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet ///
+        agg(event) wboot reps(999) rseed(42)
+    if _rc {
+        di as error "csdid `y' wboot FAILED (rc=" _rc ")"
+    }
+    else {
         capture matrix U = r(table)
         if _rc == 0 {
             local cn : colnames U
