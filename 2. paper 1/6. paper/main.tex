@@ -722,9 +722,10 @@ As a benchmark, we estimate a two-way fixed-effects linear probability model
 \end{equation}
 where $D_{treat,vt} = \mathbf{1}\{t \geq g_{v}\}$ is a binary absorbing
 treatment indicator equal to one from the first treatment wave onward,
-$\mathbf{X}_{vt}$ is a vector of lagged village-level controls (population,
-road access, electrification, primary schools, distance to district capital,
-number of households, internet, mobile phones, police post, health centers),
+$\mathbf{X}_{vt}$ is a vector of seven lagged village-level controls (household
+electrification, paved road access, internet availability, police post,
+health-centre presence, number of primary schools, and distance to the district
+capital),
 $\mu_v$ are village fixed effects, and $\lambda_t$ are wave fixed effects.
 Standard errors are clustered at the village level following
 \citet{abadie_et_al2023}; clustering also guards against the serial correlation
