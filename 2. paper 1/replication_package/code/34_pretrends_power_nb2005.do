@@ -154,9 +154,6 @@ foreach y in conflict_any conflict_warga {
             subtitle("Red: linear violation the pre-test detects half the time") ///
             xtitle("Waves relative to first exposure") ytitle("Coefficient")
         if !_rc {
-            capture graph export ///
-                "5. output/figures/fig_pretrends_sa_`=cond("`y'"=="conflict_warga","warga","any")'_nb2005.pdf", replace
-            if _rc == 0 di as text "    Saved figure: fig_pretrends_sa_...pdf"
             di as text ""
             di as text "    -- returned results from pretrends slope() --"
             return list
@@ -250,8 +247,26 @@ foreach y in conflict_any conflict_warga {
         di as text "    RESULT CS `y' slope50 = " %9.6f `s50cs'
         post `pf' ("cs_`y'") ("slope_power50") (`s50cs')
 
-        capture noisily pretrends, slope(`s50cs') numpre(`npre_cs') b(bcs) v(vcs)
+        capture noisily pretrends, power(0.80) numpre(`npre_cs') b(bcs) v(vcs)
         if !_rc {
+            di as text "    RESULT CS `y' slope80 = " %9.6f r(slope)
+            post `pf' ("cs_`y'") ("slope_power80") (r(slope))
+        }
+
+        * Visualisation as in the pretrends README: the hypothesised linear
+        * violation in red, and in dashed blue what the coefficients would look
+        * like ON AVERAGE conditional on the pre-test not rejecting, if that
+        * violation were the truth. Three evenly spaced CS pre-periods support the
+        * linear-trend model better than the binned Sun-Abraham leads above.
+        capture noisily pretrends, slope(`s50cs') numpre(`npre_cs') b(bcs) v(vcs) coefplot ///
+            title("Roth (2022) pre-trend power: CS(2021) primary, `y'") ///
+            subtitle("Red: linear violation detected only half the time") ///
+            xtitle("Waves relative to first exposure") ytitle("Coefficient")
+        if !_rc {
+            capture graph export ///
+                "5. output/figures/fig_pretrends_cs_`=cond("`y'"=="conflict_warga","warga","any")'_nb2005.pdf", replace
+            if _rc == 0 di as text "    Saved figure: fig_pretrends_cs_...pdf"
+
             capture confirm matrix r(results)
             if !_rc {
                 matrix ptcs = r(results)
@@ -264,7 +279,13 @@ foreach y in conflict_any conflict_warga {
                 post `pf' ("cs_`y'") ("condbias_t0") (ptcs[`r0',6])
                 post `pf' ("cs_`y'") ("observed_t0") (ptcs[`r0',2])
             }
-            capture post `pf' ("cs_`y'") ("Power") (r(Power))
+            foreach s in Power Bayes LR {
+                capture confirm scalar r(`s')
+                if !_rc {
+                    di as text "    RESULT CS `y' `s' = " %9.6f r(`s')
+                    post `pf' ("cs_`y'") ("`s'") (r(`s'))
+                }
+            }
         }
     }
     else di as error "  pretrends failed on CS for `y' rc=" _rc
