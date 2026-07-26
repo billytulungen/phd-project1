@@ -41,3 +41,5 @@ Figure: HonestDiD,Figure,fig:honestdid,code/08_honestdid_sa_nb2005.do + 08_hones
 Figure: sample map,Figure,fig:map_sample,code/gis/ (Tier A),-,A,Tier-A GIS asset; not regenerated in Tier B
 Figure: treated map,Figure,fig:map_treated,code/gis/ (Tier A),-,A,Tier-A GIS asset
 Figure: cohort timeline,Figure,fig:timeline_cohorts,code/gis/ (Tier A),-,A,Tier-A GIS asset
+Heterogeneity: warga salvage,Table (app),tab:het_warga,code/09_het_warga_and_pvsf_nb2005.do,2. log/09_het_warga_and_pvsf_nb2005.log,B5,tab_het_warga_nb2005.tex; warga x relig-polar -0.0103 (p=0.05)
+Heterogeneity: polarization vs fractionalization,Table (app),tab:het_pvsf,code/09_het_warga_and_pvsf_nb2005.do,2. log/09_het_warga_and_pvsf_nb2005.log,B5,tab_het_pvsf_nb2005.tex; relig polar -0.0215 / frac -0.0205 (near-collinear)
