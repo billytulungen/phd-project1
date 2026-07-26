@@ -1118,14 +1118,21 @@ dose-response evidence.
 \subsection{Event Study}
 
 Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
-the nb2005 primary baseline. The pre-treatment coefficients show no trend building
-toward the post-treatment decline; the two leads are opposite-signed and average
-close to zero. As Section~\ref{sec:identification} discloses, the composite outcome
-nonetheless fails a stricter joint pre-trend test, over the underlying group-time
-cells rather than those two leads, while the definition-stable \emph{warga} outcome
-passes it. This is one reason we carry \emph{warga} as a co-primary outcome, and the
-HonestDiD bounds of Section~\ref{subsec:honestdid} quantify how much residual
-violation the result can absorb.
+the nb2005 primary baseline. Pre-treatment coefficients are cumulative deviations
+from the omitted wave immediately before first exposure. All four leads are
+positive, none is individually significant, the closest being the lead two waves
+before exposure ($+0.038$, $p = 0.07$), and they show no trend building toward the
+post-treatment decline. Both pre-trend diagnostics now agree for both outcomes: the
+average lead does not reject ($p = 0.12$ composite, $p = 0.12$ \emph{warga}), and
+neither does a joint Wald test over all nine pre-treatment group-time cells
+($p = 0.22$ composite, $p = 0.69$ \emph{warga}). We do not read this as a clean
+pass, however. The pre-test has roughly even odds of missing a violation large
+enough to matter here (Section~\ref{sec:identification}), and the HonestDiD bounds
+of Section~\ref{subsec:honestdid} show that the aggregate post-treatment estimate
+carries almost no margin against residual violation. We therefore carry the
+definition-stable \emph{warga} measure as a co-primary outcome on comparability
+grounds, not because the two outcomes differ in their pre-trend diagnostics, which
+they no longer do.
 
 We also ask whether the test had the power to detect a violation in the first place
 \citep{roth2022}, and two points follow. First, a pre-trend large enough to survive
@@ -1154,12 +1161,18 @@ shock window alone, carries the effect.
     Outcome: any communal conflict (composite). Baseline: nb2005 (primary).
     Estimator: Callaway--Sant'Anna (2021) with doubly-robust weighting,
     not-yet-treated controls, and analytical influence-function standard
-    errors. The average-lead pre-trend does not reject ($p = 0.40$), but a joint
-    Wald test of all pre-treatment group-time coefficients does ($p = 0.007$);
-    individual composite leads are noisy and move in opposite directions, so
-    the figure should be read together with the definition-consistent outcome,
-    the Sun--Abraham leads, and the HonestDiD bounds rather than as a clean
-    visual pass. $N = 217{,}506$. Event time $t=0$ is the first treatment wave.
+    errors. Pre-treatment coefficients are cumulative deviations from the
+    omitted wave immediately before first exposure, the standard event-study
+    convention (\texttt{csdid} option \texttt{long2}), so the reference wave is
+    normalised to zero and is not plotted. Neither pre-trend diagnostic rejects:
+    the average lead is insignificant ($p = 0.12$), and so is a joint Wald test
+    of all nine pre-treatment group-time coefficients ($\chi^{2}(9) = 11.95$,
+    $p = 0.22$). No individual lead is significant, the closest being the lead
+    two waves before exposure ($p = 0.07$). These tests are low powered, however,
+    so the figure should be read together with the pre-test power analysis of
+    Section~\ref{sec:identification} and the HonestDiD bounds of
+    Section~\ref{subsec:honestdid} rather than as dispositive on its own.
+    $N = 217{,}506$. Event time $t=0$ is the first treatment wave.
     Treatment timing is window-aligned first exposure.}
   \label{fig:eventstudy_nb2005}
 \end{figure}
