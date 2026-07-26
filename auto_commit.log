@@ -18412,3 +18412,18 @@ Changes not staged for commit:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 fatal: could not read Username for 'https://github.com': Device not configured
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+  (commit or discard the untracked or modified content in submodules)
+	modified:   my-academic-tools (modified content, untracked content)
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	2. paper 1/replication_package/code/diag_csdid_pretrend_verify_nb2005.do
+
+no changes added to commit (use "git add" and/or "git commit -a")
+fatal: could not read Username for 'https://github.com': Device not configured
