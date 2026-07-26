@@ -116,6 +116,8 @@ longer `\input`). Master step tags in brackets refer to
 | tab_mechanism_het_nb2005 | 09_mechanism_het_nb2005 | B5.4 | esttab |
 | tab_composition_common_nb2005 | 15_common_sample_mechanism_nb2005 | B5.5 | hand from log |
 | tab_composition_shocklevel_nb2005 | 25_composition_shocklevel_nb2005 | B5.6 | hand from log |
+| tab_het_warga_nb2005 (app) | 09_het_warga_and_pvsf_nb2005 | B5.10 | esttab |
+| tab_het_pvsf_nb2005 (app) | 09_het_warga_and_pvsf_nb2005 | B5.10 | esttab |
 
 **Not currently `\input` by `6. paper/main.tex`** (present in `5. output/tables/`
 but not live paper tables as of 2026-07-21; do not assume they need updating for

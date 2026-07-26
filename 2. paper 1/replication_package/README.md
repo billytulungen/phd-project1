@@ -2,6 +2,8 @@
 
 Billy Tulungen (Universitas Indonesia)
 
+**Package version:** 2026-07-26 &nbsp;|&nbsp; matches manuscript title page "This version: 26 July 2026". Code (`code/`) re-synced to the live analysis do-files on 2026-07-25; headline numbers below reflect the current paper (post 2026-07-17 data-layer fix).
+
 This README follows the [Social Science Data Editors template](https://social-science-data-editors.github.io/template_README/) and documents how to reproduce the tables, figures, and in-text numbers in the manuscript. The analysis is a staggered difference-in-differences study (Callaway and Sant'Anna 2021 primary; TWFE benchmark) of the effect of strong earthquake shaking on communal conflict in Indonesian villages, 2005--2024.
 
 ## Overview
