@@ -8,7 +8,7 @@ This README follows the [Social Science Data Editors template](https://social-sc
 
 The code in this replication package constructs the analysis panel from PODES village-census microdata, USGS ShakeMap intensity rasters, and seismic-hazard-zone layers, and then produces every table and figure using Stata, R, and Python. The single master file `code/00_master.do` runs the full pipeline (Tier A cleaning → Tier B analysis) in dependency order. Replicators without access to the confidential PODES microdata can inspect all code and reproduce the analysis stage (Tier B) if provided the derived panel under the access conditions below.
 
-**Headline result:** absorbing TWFE `D_treat` on `conflict_any` = −0.0194\*\*\* (SE 0.0033, N = 225,325); CS(2021) overall ATT = −0.0117 (SE 0.0055, N = 220,575).
+**Headline result:** absorbing TWFE `D_treat` on `conflict_any` = −0.0203\*\*\* (SE 0.0034, N = 222,335); CS(2021) overall ATT = −0.0108 (SE 0.0055, N = 217,506).
 
 ## Data Availability and Provenance Statements
 

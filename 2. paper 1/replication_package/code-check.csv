@@ -1,7 +1,7 @@
 Exhibit,Type,tex_label,Producing program,Verification log,Master section,Notes
 Table 1 (Descriptive stats),Table,tab:descriptive,code/06_analysis_main_windowed_nb2005.do,2. log/06_analysis_main_windowed_nb2005.log,B1,Hand-polished in main.tex
 Main TWFE (absorbing),Table,tab:main_nb2005,code/06_analysis_main_windowed_nb2005.do,2. log/06_analysis_main_windowed_nb2005.log,B1,tab_main_windowed_nb2005.tex
-Staggered CS(2021),Table,tab:staggered_nb2005,code/08_analysis_csdid_nb2005.do -> 11_export_staggered_windowed_nb2005.do,2. log/08_analysis_csdid_nb2005.log,B2,tab_staggered_windowed_nb2005.tex; ATT -0.0117
+Staggered CS(2021),Table,tab:staggered_nb2005,code/08_analysis_csdid_nb2005.do -> 11_export_staggered_windowed_nb2005.do,2. log/08_analysis_csdid_nb2005.log,B2,tab_staggered_windowed_nb2005.tex; ATT -0.0108
 dCdH (episodic),Table,tab:dcdh_nb2005,code/08_dcdh_absorbing_nb2005.do + 08_robustness_dcdh_dinterval_nb2005.do -> 11_export_dcdh_table_nb2005.do,2. log/08_dcdh_absorbing_nb2005.log,B2,tab_dcdh_nb2005.tex
 Estimator comparison,Table,(in-text/tab),code/{08_analysis_csdid,08_analysis_sunab,08_dcdh_absorbing,08_bacon_absorbing,08_doseresponse}_nb2005.do,2. log/08_*.log,B2/B3,Hand-assembled tab_estimator_comparison.tex; range -0.011..-0.019
 Group-level ATT panels,Table,tab:group_att,code/08_analysis_csdid_nb2005.do + diag_g6_nocontrols_nb2005.do,2. log/08_analysis_csdid_nb2005.log; diag_g6_nocontrols_nb2005.log,B2,Hand-typed in main.tex; values verified
