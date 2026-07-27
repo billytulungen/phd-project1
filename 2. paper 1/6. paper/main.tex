@@ -1153,9 +1153,9 @@ the composite pre-period as a clean pass. The pre-test has roughly even odds of 
 enough to matter here (Section~\ref{sec:identification}), and the HonestDiD bounds
 of Section~\ref{subsec:honestdid} show that the aggregate post-treatment estimate
 carries almost no margin against residual violation. We therefore carry the
-definition-stable \emph{warga} measure as a co-primary outcome on comparability
-grounds, not because the two outcomes differ in their pre-trend diagnostics, which
-they no longer do.
+definition-stable \emph{warga} measure as a co-primary outcome on two grounds: it is
+fully comparable across all seven waves, and, unlike the composite, its joint
+pre-trend test does not reject ($p = 0.15$ versus $p = 0.007$).
 
 We also ask whether the test had the power to detect a violation in the first place
 \citep{roth2022}, and two points follow. First, a pre-trend large enough to survive
@@ -1187,11 +1187,13 @@ shock window alone, carries the effect.
     errors. Pre-treatment coefficients are cumulative deviations from the
     omitted wave immediately before first exposure, the standard event-study
     convention (\texttt{csdid} option \texttt{long2}), so the reference wave is
-    normalised to zero and is not plotted. Neither pre-trend diagnostic rejects:
-    the average lead is insignificant ($p = 0.12$), and so is a joint Wald test
-    of all nine pre-treatment group-time coefficients ($\chi^{2}(9) = 11.95$,
-    $p = 0.22$). No individual lead is significant, the closest being the lead
-    two waves before exposure ($p = 0.07$). These tests are low powered, however,
+    normalised to zero and is not plotted. The two pre-trend diagnostics give a
+    mixed verdict for this composite outcome: the average lead is insignificant
+    ($p = 0.40$), but a joint Wald test of all pre-treatment group-time
+    coefficients rejects ($\chi^{2}(10) = 22.9$, $p = 0.007$), driven by a
+    significant lead two waves before exposure ($+0.029$, $p = 0.001$). The
+    definition-stable \emph{warga} outcome passes the same joint test
+    ($\chi^{2}(10) = 13.4$, $p = 0.15$). These tests are low powered, however,
     so the figure should be read together with the pre-test power analysis of
     Section~\ref{sec:identification} and the HonestDiD bounds of
     Section~\ref{subsec:honestdid} rather than as dispositive on its own.
@@ -3702,7 +3704,7 @@ supports.
   \hfill
   \subfloat[dCdH, nb2005]{%
     \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_nb2005.pdf}}
-  \caption{Event Study: nb2005 Primary Baseline (Aggregate Pre-Trend Does Not Reject)}
+  \caption{Event Study: nb2005 Primary Baseline (Average Lead Insignificant; Joint Test Rejects for the Composite)}
 \end{figure}
 
 \section{HonestDiD Sensitivity Bounds}
