@@ -11045,24 +11045,60 @@ gen share_hh_elec_pln = n_hh_elec_pln/n_hh
 gen share_hh_elec_nonpln = n_hh_elec_nonpln/n_hh
 	la var share_hh_elec_nonpln "Share of households using non-PLN electricity"	
 
-* Komunal conflict — nagari/jorong 2011 (questionnaire r1101 series — berbeda dari desa r1301)
-* r1101a = gate, r1101bck2 & r1101bdk2 = sub-types (pending layout audit untuk nagari questionnaire)
-* PLACEHOLDER: conflict_intergroup = . (to be filled after layout audit for r1101 series)
-* fight_sec/fight_state retained for now as legacy vars (audit before removing)
+* ------------------------------------------------------------------------------
+* Komunal conflict — jorong 2011 (kuesioner r1101, padanan desa r1301)
+* LAYOUT AUDIT SELESAI 2026-07-27. Sumber: BPS
+*   "00. rawdata/PODES/PODES 2011/PODES 2011 Jorong/
+*    Layout Podes 2011 desa jorong nagari.xlsx", sheet Jorong2011_d1_d2.
+* Sheet itu memuat kolom padanan desa secara EKSPLISIT, jadi pemetaan di bawah
+* bukan inferensi:
+*   r1101a     <-> 1301a     gate "Keberadaan Kejadian perkelahian massal"
+*   r1101bak2  <-> 1301b1k2  antar kelompok warga        -> conflict_warga
+*   r1101bbk2  <-> 1301b2k2  antar warga antar NAGARI    -> conflict_desa
+*   r1101bck2  <-> 1301b3k2  warga vs aparat KEAMANAN    (SKIP — bukan komunal)
+*   r1101bdk2  <-> 1301b4k2  warga vs aparat PEMERINTAH  (SKIP — bukan komunal)
+*   r1101bek2  <-> 1301b5k2  antar pelajar/mahasiswa     (SKIP)
+*   r1101bfk2  <-> 1301b6k2  antar SUKU                  -> conflict_suku
+*   r1101bgk2  <-> 1301b7k2  lainnya                     (SKIP)
+* "1301b2 = antar desa/kelurahan" di kuesioner desa berbunyi "antar nagari" di
+* kuesioner jorong: konsep sama, unit administratif menyesuaikan Sumatera Barat.
+* Cek struktur (audit_r1101_nagari.log): sub-tipe non-missing HANYA saat gate==1
+* (60/60), tidak ada sub-tipe > 0 saat gate != 1, dan tidak ada gate==1 tanpa
+* sub-tipe positif. Jadi max(a,b,f) aman.
+* ------------------------------------------------------------------------------
 
+* Legacy vars — pemetaannya ternyata BENAR (c = aparat keamanan, d = aparat
+* pemerintah); dipertahankan apa adanya.
 gen fight_sec = 0
 replace fight_sec = r1101bck2 if r1101a == 1
 
 gen fight_state = 0
 replace fight_state = r1101bdk2 if r1101a == 1
 
-* Placeholder conflict vars — consistent with main desa 2011 section
-* (will be missing for all nagari obs; to be filled after r1101 layout audit)
-gen conflict_warga      = .
-gen conflict_desa       = .
-gen conflict_suku       = .
-gen conflict_intergroup = .
-la var conflict_intergroup "Communal conflict — nagari 2011, PENDING layout audit (r1101 series)"
+* Konstruksi identik dengan blok desa 2011 (lihat ~baris 11583 dst)
+gen conflict_warga = 0
+replace conflict_warga = 1 if r1101a == 1 & r1101bak2 > 0 & !mi(r1101bak2)
+replace conflict_warga = . if mi(r1101a)
+la var conflict_warga "Konflik antar warga/kelompok masyarakat, PODES 2011 jorong (r1101bak2)"
+
+gen conflict_desa = 0
+replace conflict_desa = 1 if r1101a == 1 & r1101bbk2 > 0 & !mi(r1101bbk2)
+replace conflict_desa = . if mi(r1101a)
+la var conflict_desa "Konflik antar nagari (padanan antar desa), PODES 2011 jorong (r1101bbk2)"
+
+gen conflict_suku = 0
+replace conflict_suku = 1 if r1101a == 1 & r1101bfk2 > 0 & !mi(r1101bfk2)
+replace conflict_suku = . if mi(r1101a)
+la var conflict_suku "Konflik antar suku/etnik, PODES 2011 jorong (r1101bfk2)"
+
+gen conflict_intergroup = max(conflict_warga, conflict_desa, conflict_suku)
+replace conflict_intergroup = . if mi(r1101a)
+la var conflict_intergroup "=1 jika ada konflik komunal (warga+nagari+suku), 12 bln terakhir, PODES 2011 jorong"
+
+* Gate mentah level jorong, dibawa naik untuk divalidasi terhadap r1101a milik
+* kuesioner NAGARI (dua instrumen berbeda; keduanya harus memberi 0.0617).
+gen byte gate_jorong = (r1101a == 1) if !mi(r1101a)
+la var gate_jorong "Gate perkelahian massal level jorong (r1101a), untuk validasi silang"
 
 * Aggregate up to desa/nagari level
 
@@ -11082,7 +11118,27 @@ foreach v of varlist *_avail any_* fight_* {
 	drop temp
 }
 
+* Konflik: nagari dihitung berkonflik bila SALAH SATU jorong-nya melaporkannya.
+* egen max mengabaikan missing, jadi nagari yang SEMUA jorong-nya missing tetap
+* missing — itu perilaku yang diinginkan.
+* CATATAN KOMPARABILITAS: satu nagari berisi median 5 jorong (mean 5.6, maks 28),
+* sehingga agregasi max menaikkan tingkat konflik nagari ke 6.17% versus 3.23%
+* untuk desa di provinsi lain (~1.9x). Itu perbedaan UNIT OBSERVASI, bukan galat
+* koding; village FE menyerap levelnya. Wajib diberi catatan kaki di tabel
+* deskriptif — lihat quality_reports/2026-07-27_r1101_nagari_layout_audit.md §6.
+foreach v of varlist conflict_warga conflict_desa conflict_suku ///
+                     conflict_intergroup gate_jorong {
+	by `codes': egen temp = max(`v')
+	replace `v' = temp
+	drop temp
+}
+
 by `codes': keep if _n == 1
+
+* Validasi silang dilakukan setelah merge ke kuesioner nagari (lihat blok Nagari).
+quietly summarize gate_jorong
+di as text "  [jorong->nagari] gate perkelahian massal, agregat max = " %6.4f r(mean) ///
+   "  (n=" r(N) ")  -- harus sama dengan r1101a kuesioner nagari"
 
 drop joron_id joron
 
