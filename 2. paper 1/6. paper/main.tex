@@ -1388,24 +1388,28 @@ finding is not an artifact of outcomes measured across, rather than after, the s
 Our identifying assumption is \emph{conditional}, not unconditional, parallel
 trends. Treated villages select into high-hazard zones and differ on pre-shock
 characteristics that predict conflict, which is why we condition on them. The
-pre-trend evidence itself, however, does not discriminate sharply between the
-conditional and unconditional versions: the unconditional average pre-trend is
-$-0.0065$ ($p = 0.30$) and the conditional one is $+0.0145$ ($p = 0.12$), and
-neither rejects.
+pre-trend evidence is consistent with needing that conditioning: the unconditional
+average pre-trend is a marginally significant $+0.007$ ($p = 0.04$), while
+conditioning on the lagged covariates removes it ($-0.006$, $p = 0.40$).
 Every covariate is a one-wave-lagged, pre-treatment quantity used as a base-period
 balancing variable \citep{sant_anna_zhao2020}, so conditioning absorbs no outcome
-of the shock. What the covariates demonstrably do not do is manufacture the effect.
+of the shock, and because the residual unconditional trend is \emph{positive} it
+biases a subsequent decline toward zero rather than manufacturing it. What the
+covariates demonstrably do not do is create the effect.
 The ATT is essentially unchanged across every control set, from $-0.0096$ with no
 covariates to $-0.0108$ with the full lagged set and $-0.0127$ with an exogenous
 geographic control only, all significant (Appendix Table~\ref{tab:badcontrol}). The
 specification least exposed to bad-control concerns, with every covariate fixed at
-its strictly pre-treatment 2005 level, gives $-0.0101$ alongside a clean pre-trend
-($-0.0024$, $p = 0.70$). Conditional on the covariates, the nb2005 baseline does not
-reject differential pre-trends on any test we run: the average lead is insignificant,
-the joint Wald over the nine pre-treatment group-time cells does not reject, no
-individual lead is significant, and the dCdH joint placebo does not reject
-(Figure~\ref{fig:eventstudy_nb2005}). What limits the claim is not these tests but
-their power and the sensitivity bounds, which we turn to next.
+its strictly pre-treatment 2005 level, gives $-0.0101$; its own pre-trend is itself
+positive and marginally rejects ($+0.010$, $p = 0.01$), which again works against
+the finding rather than for it. Conditional on the covariates, the two summary
+pre-trend diagnostics give a mixed verdict: the average lead is insignificant for
+both outcomes, but a joint Wald test over the pre-treatment group-time cells rejects
+for the composite ($\chi^{2}(10) = 22.9$, $p = 0.007$), driven by a significant lead
+two waves before exposure, while the definition-stable \emph{warga} outcome passes
+($\chi^{2}(10) = 13.4$, $p = 0.15$; Figure~\ref{fig:eventstudy_nb2005}). We therefore
+do not treat the composite pre-period as clean. What further limits the claim is the
+power of these tests and the sensitivity bounds, which we turn to next.
 
 Mean reversion remains a legitimate concern even though no lead is individually
 significant, because treated villages enter the window from elevated conflict
@@ -3382,10 +3386,16 @@ controls.
     the primary CS(2021) specification (doubly-robust weighting, not-yet-treated
     controls) with a different covariate set. ``No covariates (anchor)'' is the
     pure benchmark: because the shock is physically exogenous, the covariates are
-    not required for identification, and the pre-trend it carries is already
-    insignificant without them ($-0.007$, $p = 0.30$). No control set produces a
-    rejecting pre-trend, and the ATT is stable across all of them, so the
-    covariates neither create the effect nor are needed to clean a trend away.
+    not required for identification, and the ATT is negative and significant without
+    them ($-0.0096$). It does, however, carry a marginally significant
+    \emph{positive} pre-trend ($+0.007$, $p = 0.04$), as do the specifications that
+    fix covariates at their 2005 levels; the specifications that include the lagged
+    time-varying controls (headline and drop-paved-road) are the ones with a clean
+    pre-trend ($-0.006$, $p = 0.40$). Because a positive pre-trend biases a
+    subsequent decline \emph{toward} zero, the covariates that remove it make the
+    estimate slightly larger rather than smaller. The ATT is stable across every
+    control set, so the covariates neither create the effect nor reverse its sign;
+    where a residual pre-trend remains it is positive and works against the finding.
     ``Drop paved-road
     access'' removes lagged paved-road access, which
     Section~\ref{subsec:covtrends} shows is itself moved by the shock.
