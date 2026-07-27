@@ -11144,10 +11144,13 @@ drop joron_id joron
 
 * Tidying
 
+* conflict_* dan gate_jorong di-order EKSPLISIT ke depan supaya tidak pernah
+* masuk rentang posisi `drop r107-r1201bk5` di bawah (varlist a-b terikat urutan).
 order prov_id province region_id region kec_id kec ///
-	  desa_id desa pop n_hh n_* share* *avail any_hh* fight*
-	  
-drop r107-r1201bk5	  
+	  desa_id desa pop n_hh n_* share* *avail any_hh* fight* ///
+	  conflict_warga conflict_desa conflict_suku conflict_intergroup gate_jorong
+
+drop r107-r1201bk5
 
 tempfile joron2011
 save `joron2011' //podes jorong 2011 done
@@ -11388,6 +11391,13 @@ order id* nm2011* prov_id province region_id region kec_id kec ///
 	  internet TVRI locTV natcomTV forTV mblphn mblphn_strng ///
 	  main_inc* dist_*_cap
 
+* Simpan gate perkelahian massal versi kuesioner NAGARI sebelum blok r11xx
+* dibuang. Ini instrumen yang BERBEDA dari kuesioner jorong (nagari r1101a =
+* "Apakah ada perkelahian massal setahun terakhir?"), jadi perbandingannya
+* merupakan validasi independen, bukan tautologi.
+gen byte gate_nagari = (r1101a == 1) if !mi(r1101a)
+la var gate_nagari "Gate perkelahian massal, kuesioner NAGARI (r1101a)"
+
 drop r106-r1203bk5
 
 ** Merge with jorong dataset **
@@ -11399,6 +11409,24 @@ merge 1:1 prov_id region_id kec_id desa_id using `joron2011'
 	count if _merge == 2
 	di " joron records unmatched to nagari (_merge==2, unexpected)"
 	drop _merge
+
+* ---- VALIDASI SILANG: gate agregat jorong vs gate langsung nagari ----------
+* Dua kuesioner terpisah harus memberi tingkat yang sama (audit 2026-07-27
+* mengukur keduanya 0.0617). Selisih besar = pemetaan atau agregasi salah.
+quietly summarize gate_nagari
+local _gn = r(mean)
+quietly summarize gate_jorong
+local _gj = r(mean)
+di as text "  [validasi] gate NAGARI  = " %6.4f `_gn'
+di as text "  [validasi] gate JORONG(max) = " %6.4f `_gj'
+di as text "  [validasi] selisih = " %7.4f `_gn' - `_gj'
+quietly count if !mi(gate_nagari) & !mi(gate_jorong) & gate_nagari != gate_jorong
+di as text "  [validasi] nagari dengan gate berbeda antar instrumen: " r(N)
+* Toleransi longgar: yang dicegah adalah kesalahan pemetaan kolom, bukan
+* ketidaksepakatan responden pada segelintir nagari.
+assert abs(`_gn' - `_gj') < 0.02
+di as text "  [validasi] LULUS"
+drop gate_nagari gate_jorong
 
 foreach v of varlist type-conflict_intergroup {
 	ren `v' `v'_2011
