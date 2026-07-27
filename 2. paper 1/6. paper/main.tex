@@ -1606,8 +1606,8 @@ $p = 0.232$), and is the one specification whose average pre-trend rejects
 ($+0.0287$, $p = 0.028$), which we report rather than suppress; province$\times$wave
 fixed effects shrink the coefficient from $-0.0203^{***}$ to $-0.0155^{***}$ but
 leave it significant; and a forward-lag placebo is negative and significant at
-the 5 percent level ($t = -2.02$) rather than a clean null, which we disclose
-(Appendix~\ref{app:robust_detail}).
+the 5 percent level ($-0.0123$, $t = -2.26$) rather than a clean null, which we
+disclose (Appendix~\ref{app:robust_detail}).
 
 Selection on unobservables is an unlikely explanation: under the \citet{oster2019}
 coefficient-stability test, adding the controls moves the estimate \emph{away} from
@@ -1663,10 +1663,11 @@ physically exogenous, this insensitivity is expected: the covariates are not nee
 identify the effect and enter only as base-period balancing variables, not as
 confounder adjustment. Fixing every covariate at its
 strictly pre-treatment 2005 level and letting each trace a wave-specific path still
-recovers a negative significant composite ($-0.0114^{***}$, $t = -4.3$; \emph{warga}
-a smaller insignificant $-0.0033$), but its joint pre-trend test marginally rejects
-for the composite ($p = 0.04$; \emph{warga} does not, $p = 0.22$), unlike the
-aggregate CS diagnostic ($p = 0.40$). We disclose this rather than resolve it by
+recovers a negative significant composite ($-0.0110^{***}$, $t = -4.2$; \emph{warga}
+a smaller insignificant $-0.0043$), and its joint pre-trend test does not reject at
+the 5 percent level for the composite ($p = 0.09$) and passes comfortably for
+\emph{warga} ($p = 0.38$), broadly consistent with the aggregate CS average-lead
+diagnostic ($p = 0.40$). We disclose this rather than resolve it by
 choice of test: the imbalance is a growth \emph{slope}, so more flexible pre-trend
 specifications detect more residual slope. Our response is the combination of the
 doubly-robust estimator and the HonestDiD analysis of
@@ -1697,7 +1698,8 @@ The stacked event design is carried by the larger earthquakes: pooled it is
 $-0.017$ (marginal at 10 percent under event clustering), but the equal-weighted
 mean of the 26 event-specific effects is $-0.007$ ($p = 0.58$), with 15 of 26
 events negative.
-The forward-lag placebo is marginally negative rather than a clean null. The
+The forward-lag placebo is negative and significant at the 5 percent level rather
+than a clean null, concentrated in the composite outcome and specific cohorts. The
 low-intensity (felt-but-non-damaging) check shows a smaller, only marginally
 significant negative effect, well below the no-controls MMI$\geq$VI benchmark,
 where a pure damage story predicts zero. Finally, parallel trends holds
@@ -3268,9 +3270,10 @@ toward zero. Second, we drop
 never-treated villages that have any treated neighbor within 25 or 50~km
 (a ``donut'' around treated villages) and re-estimate: the direct TWFE estimate
 is essentially unchanged, and CS(2021) on the 25~km donut sample yields
-ATT $-0.0108$ (negative but imprecise, $p=0.232$) with a pre-trend that rejects
-(Pre\_avg $+0.0287$, $p=0.028$), the only specification in the paper for which it
-does.
+ATT $-0.0108$ (negative but imprecise, $p=0.232$) with an average-lead pre-trend
+that rejects (Pre\_avg $+0.0287$, $p=0.028$). This is one of the specifications,
+along with the composite joint Wald test and the covariate-free anchors, in which a
+pre-trend signal appears, and we report it rather than suppress it.
 Excluding potentially contaminated controls does not overturn the estimate,
 the pattern we would expect if spillover contamination were not a material
 threat to identification here.
@@ -3288,17 +3291,19 @@ windowed first-exposure design (any village already exposed at the 2005
 survey baseline is dropped from $g$), so there is no separate ablation to
 report for that concern. Finally, a forward-lag placebo that leads
 $D_{\text{treat}}$ by one wave finds a lead coefficient that is negative and
-significant at the 5 percent level ($t=-2.02$), roughly two-fifths
+significant at the 5 percent level ($-0.0123$, $t=-2.26$), about half
 the magnitude of the contemporaneous effect and less precisely estimated. We
-report this honestly rather than as a clean null: it is now statistically
-significant at conventional levels, flagging some small anticipatory
-adjustment, and readers should weigh the headline effect with
-that caveat in mind. A closer audit indicates the lead is fragile rather than a
-systematic anticipatory pattern: it is insignificant on the definition-consistent
-\emph{warga} outcome ($t=-1.2$), reverses sign and turns positive once the 2021
-cohort is excluded, and does not appear on assault ($t=0.3$), the individual-crime
-placebo. We therefore read it as noise consistent with the marginal $t$-statistic
-rather than genuine anticipation, while retaining it as a disclosed caveat. The HonestDiD bounds in
+report this honestly rather than as a clean null: it is statistically
+significant at conventional levels, flagging some anticipatory adjustment or
+residual pre-trend, and readers should weigh the headline effect with
+that caveat in mind. It is, however, specific to the composite outcome and to
+particular cohorts rather than a systematic anticipatory pattern: it is
+insignificant on the definition-consistent \emph{warga} outcome ($t=-1.6$),
+reverses sign and turns positive once the 2021 cohort is excluded, and does not
+appear on assault ($t=0.8$), the individual-crime placebo. This mirrors the split
+in the pre-trend tests, where the composite pre-period is not clean while
+\emph{warga} passes; we retain it as a disclosed caveat and lean on the
+definition-stable outcome and the composition contrast accordingly. The HonestDiD bounds in
 Section~\ref{subsec:honestdid} quantify exactly how much residual
 violation of this kind the estimate can absorb before the sign is no
 longer identified.
