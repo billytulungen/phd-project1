@@ -10921,11 +10921,15 @@ drop r???
 
 cap format %10.0f id?*
 
-order id* prov_id region_id kec_id desa_id area year *_avail n_* 
+* `year` di-order SEBELUM `area` supaya tidak ikut tertelan rentang posisi
+* `varlist area-n_mwiv_pusk` di bawah (bug yang sama dengan cabang nagari).
+order id* prov_id region_id kec_id desa_id year area *_avail n_*
 
 foreach v of varlist area-n_mwiv_pusk {
 	ren `v' `v'_2011
 }
+cap ren year_2011 year
+confirm variable year
 
 tempfile podes2011infr
 save `podes2011infr', replace //podes infra 2011 done
@@ -11779,7 +11783,17 @@ append using `nagari2011'
 
 * Merge world bank infrastructure dataset 
 
-merge 1:1 id2011_1 using `podes2011infr', nogenerate update
+* `update` dipertahankan: pada run 2026-07-27 ia mengisi 633 sel master yang
+* missing pada baris yang match, jadi ia mengerjakan sesuatu yang nyata.
+* Yang DIBUANG adalah baris using-only: 9 rekaman daftar fasilitas yang tidak
+* punya baris kuesioner PODES 2011 sama sekali (tanpa outcome, tanpa kovariat).
+* Sampai 2026-07-27 baris-baris itu masuk panel sebagai desa fiktif dengan
+* year_podes missing -- sumber terakhir dari phantom wave.
+merge 1:1 id2011_1 using `podes2011infr', update gen(_minfr)
+count if _minfr == 2
+di " infra-only records dropped (no PODES 2011 village questionnaire): " r(N)
+drop if _minfr == 2
+drop _minfr
 
 tempfile podes2011
 save `podes2011', replace  //podes 2011 done

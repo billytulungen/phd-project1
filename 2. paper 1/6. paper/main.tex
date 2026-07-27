@@ -805,18 +805,21 @@ two nuisance models. Second, the linear two-way fixed-effects estimator, by
 contrast, implicitly rules out covariate-specific trends and imposes
 treatment-effect homogeneity \citep[Remark~1]{sant_anna_zhao2020}, which is one
 reason we take CS(2021) rather than TWFE as the primary estimate. We assess
-pre-trends in two ways, and they agree. Pre-treatment coefficients are cumulative
-deviations from the omitted wave immediately before first exposure, the standard
-event-study convention. The average pre-treatment coefficient is insignificant for
-either outcome ($+0.0145$, $p = 0.12$ composite; $+0.0133$, $p = 0.12$
-\emph{warga}). A joint Wald test of all nine pre-treatment group-time ATT($g,t$)
-coefficients, which does not net offsetting signs against each other, also fails to
-reject, for the composite ($\chi^{2}(9) = 11.95$, $p = 0.22$) and more comfortably
-for the definition-stable \emph{warga} outcome ($\chi^{2}(9) = 6.52$, $p = 0.69$).
-No individual lead is significant for either outcome, the closest being the
-composite lead two waves before exposure ($+0.038$, $p = 0.07$).
-We do not read this agreement as decisive, for reasons of statistical power that we
-take up below. One feature of the estimation sample is worth stating here because it
+pre-trends in two ways, and they give a mixed verdict that we report plainly.
+Pre-treatment coefficients are cumulative deviations from the omitted wave
+immediately before first exposure, the standard event-study convention. The average
+pre-treatment coefficient is small and insignificant for either outcome
+($-0.0062$, $p = 0.40$ composite; $-0.0065$, $p = 0.35$ \emph{warga}). A joint Wald
+test of all pre-treatment group-time ATT($g,t$) coefficients, which does not net
+offsetting signs against each other, is less reassuring: it \emph{rejects} for the
+composite outcome ($\chi^{2}(10) = 22.9$, $p = 0.007$) but not for the
+definition-stable \emph{warga} outcome ($\chi^{2}(10) = 13.4$, $p = 0.15$). The
+rejection is driven by an individually significant composite lead two waves before
+exposure ($+0.029$, $p = 0.001$) that the averaged diagnostic masks. We therefore do
+not treat the composite pre-period as clean; we carry the \emph{warga} outcome as
+the definition-stable co-primary, and, for reasons of statistical power we take up
+below, rest the paper's sharpest evidence on the cross-outcome composition contrast,
+which requires no pre-test. One feature of the estimation sample is worth stating here because it
 forecloses a natural objection: because every control enters lagged by one wave, the
 first (2005) wave drops out of the estimation for want of a prior wave to lag, so the
 estimation sample is entirely 2008--2024 and the composite outcome carries the
@@ -865,12 +868,14 @@ in, say, October 2010 was mechanically coded to treatment wave 2011 even though
 the event postdated the wave-2011 conflict reference window, misplacing onset by
 one wave for about 21 percent of ever-treated villages. Re-timing first exposure
 to the first survey wave enumerated \emph{after} the initial MMI$\geq$VI event
-removes that calendar artifact and returns the average pre-trend to insignificance
-(composite $p = 0.12$; \emph{warga} $p = 0.12$). No residual signal survives in
-either outcome once first exposure is timed to the survey window: the joint Wald
-test over the pre-treatment group-time cells does not reject for the composite
-($p = 0.22$) or for \emph{warga} ($p = 0.69$), and no individual lead is
-significant. Section~\ref{sec:robustness} discloses the individual
+removes that calendar artifact and returns the \emph{average} pre-trend to
+insignificance (composite $p = 0.40$; \emph{warga} $p = 0.35$). The averaged
+diagnostic is not the whole story, however: a joint Wald test over the
+pre-treatment group-time cells still rejects for the composite outcome
+($\chi^{2}(10) = 22.9$, $p = 0.007$), driven by a single significant lead two waves
+before exposure, while the definition-stable \emph{warga} outcome passes
+($\chi^{2}(10) = 13.4$, $p = 0.15$). We therefore carry the composite pre-trend as
+an open caveat rather than a settled diagnostic. Section~\ref{sec:robustness} discloses the individual
 leads in full and reports the HonestDiD sensitivity bounds
 (Section~\ref{subsec:honestdid}), which are the binding constraint on what this
 design can claim, rather than the pre-trend tests.
@@ -918,11 +923,13 @@ $z = -1.96$, $p = 0.049$, $N = 217{,}506$); for the definition-consistent
 \emph{warga} outcome the pooled ATT is a smaller and statistically insignificant
 $-0.0028$ (SE = 0.0045, $p = 0.54$), though its CS(2021) dynamic effect is
 concentrated one wave after onset ($t_{+1} = -0.0084^{**}$, $p = 0.039$). The
-pre-trend average coefficient is small and insignificant for both ($p = 0.12$
-composite and $0.12$ \emph{warga}), and a joint Wald test of the group-time
-coefficients also fails to reject for either ($p = 0.22$ composite, $p = 0.69$
-\emph{warga}; Section~\ref{sec:identification}). Section~\ref{sec:robustness} sets
-out why we do not read that agreement as settling the matter. Panel~B reports the
+pre-trend average coefficient is small and insignificant for both ($p = 0.40$
+composite and $0.35$ \emph{warga}), but a joint Wald test of the group-time
+coefficients rejects for the composite outcome ($p = 0.007$) while not rejecting
+for the definition-stable \emph{warga} outcome ($p = 0.15$;
+Section~\ref{sec:identification}). Section~\ref{sec:robustness} sets
+out why this mixed diagnostic leads us to lean on the \emph{warga} reading and on
+the cross-outcome contrast rather than on the composite level alone. Panel~B reports the
 Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
 immediate effects ($t_0 = -0.0174^{***}$ composite; $-0.0072^{**}$
 definition-consistent); its pre-treatment leads are individually insignificant
@@ -935,10 +942,11 @@ neither dominates. The composite ``any communal conflict'' measure is the more
 powerful, but its component categories expand after 2008
 (Table~\ref{tab:staggered_nb2005}). The
 \emph{warga} civilian-conflict measure is definition-stable across all seven waves,
-but it is rarer and therefore less precise. Both outcomes now pass the joint
-pre-trend test, so the choice between them turns on comparability against power, not
-on a difference in pre-trend diagnostics. We therefore report both and state the claim in two parts we weight
-equally. First, the broad communal-conflict measure falls after strong exposure
+but it is rarer and therefore less precise. The two also differ in their pre-trend
+diagnostics: the joint Wald test rejects for the composite ($p = 0.007$) but not for
+\emph{warga} ($p = 0.15$), so the definition-stable outcome is also the one with the
+cleaner pre-period. We therefore report both and state the claim in two parts we
+weight equally. First, the broad communal-conflict measure falls after strong exposure
 ($-0.0108$), the more precise but less definition-stable reading. Second, the fully
 comparable, pre-trend-clean \emph{warga} series does not rise, and is negative on
 the absorbing TWFE, Sun--Abraham onset, and CS dynamic margins, the cleaner but
@@ -1133,14 +1141,15 @@ dose-response evidence.
 
 Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
 the nb2005 primary baseline. Pre-treatment coefficients are cumulative deviations
-from the omitted wave immediately before first exposure. All four leads are
-positive, none is individually significant, the closest being the lead two waves
-before exposure ($+0.038$, $p = 0.07$), and they show no trend building toward the
-post-treatment decline. Both pre-trend diagnostics now agree for both outcomes: the
-average lead does not reject ($p = 0.12$ composite, $p = 0.12$ \emph{warga}), and
-neither does a joint Wald test over all nine pre-treatment group-time cells
-($p = 0.22$ composite, $p = 0.69$ \emph{warga}). We do not read this as a clean
-pass, however. The pre-test has roughly even odds of missing a violation large
+from the omitted wave immediately before first exposure. The average lead is
+small and insignificant for both outcomes ($p = 0.40$ composite, $p = 0.35$
+\emph{warga}), and the leads show no monotone trend building toward the
+post-treatment decline. But the averaged diagnostic conceals a significant
+individual lead two waves before exposure ($+0.029$, $p = 0.001$), and a joint Wald
+test over all pre-treatment group-time cells rejects for the composite outcome
+($\chi^{2}(10) = 22.9$, $p = 0.007$) while not rejecting for the definition-stable
+\emph{warga} outcome ($\chi^{2}(10) = 13.4$, $p = 0.15$). We therefore do not read
+the composite pre-period as a clean pass. The pre-test has roughly even odds of missing a violation large
 enough to matter here (Section~\ref{sec:identification}), and the HonestDiD bounds
 of Section~\ref{subsec:honestdid} show that the aggregate post-treatment estimate
 carries almost no margin against residual violation. We therefore carry the
