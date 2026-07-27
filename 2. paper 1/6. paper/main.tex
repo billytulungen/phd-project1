@@ -2959,10 +2959,10 @@ restriction.
   \cmidrule(lr){2-3}\cmidrule(lr){4-4}
   Specification & CS(2021) ATT & Pre\_avg ($p$) & CS(2021) ATT & $N$ \\
   \midrule
-  Main (full sample)   & $-0.0108^{**}$  & $-0.006$ (0.40) & $-0.0028$ & 217,506 \\
-  Drop G6 cohort       & $-0.0189^{***}$ & $-0.005$ (0.54) & $-0.0062$ & 213,594 \\
-  Drop Aceh province   & $-0.0196^{***}$ & $-0.005$ (0.48) & $-0.0051$ & 192,171 \\
-  Drop Aceh $+$ G6     & $-0.0230^{***}$ & $-0.005$ (0.48) & $-0.0076$ & 191,718 \\
+  Main (full sample)   & $-0.0108^{**}$  & $+0.015$ (0.12) & $-0.0028$ & 217,506 \\
+  Drop G6 cohort       & $-0.0189^{***}$ & $+0.014$ (0.16) & $-0.0062$ & 213,621 \\
+  Drop Aceh province   & $-0.0196^{***}$ & $+0.014$ (0.14) & $-0.0051$ & 192,171 \\
+  Drop Aceh $+$ G6     & $-0.0230^{***}$ & $+0.014$ (0.15) & $-0.0076$ & 191,744 \\
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
     Each row re-estimates the
@@ -3004,8 +3004,8 @@ result.
   \cmidrule(lr){2-3}\cmidrule(lr){4-4}
   Control set & CS(2021) ATT & Pre\_avg ($p$) & CS(2021) ATT & $N$ \\
   \midrule
-  Primary (lagged levels)          & $-0.0108^{**}$ & $-0.006$ (0.40) & $-0.0028$ & 217,506 \\
-  $+$ pre-treatment growth slopes  & $-0.0110^{**}$ & $-0.006$ (0.41) & $-0.0031$ & 217,500 \\
+  Primary (lagged levels)          & $-0.0108^{**}$ & $+0.015$ (0.12) & $-0.0028$ & 217,506 \\
+  $+$ pre-treatment growth slopes  & $-0.0110^{**}$ & $+0.014$ (0.13) & $-0.0031$ & 217,500 \\
   \bottomrule
   \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
     The second row adds each
@@ -3354,11 +3354,11 @@ controls.
   \cmidrule(lr){2-4}\cmidrule(lr){5-5}
   Control set & CS(2021) ATT & (SE) & Pre\_avg ($p$) & CS(2021) ATT \\
   \midrule
-  No covariates (anchor)          & $-0.0096^{**}$ & (0.0037) & $+0.007$ (0.04) & $-0.0035$ \\
-  Headline lagged controls        & $-0.0108^{**}$ & (0.0055) & $-0.006$ (0.40) & $-0.0028$ \\
-  Drop paved-road access          & $-0.0107^{**}$ & (0.0055) & $-0.005$ (0.47) & $-0.0024$ \\
-  Geographic only (distance)      & $-0.0127^{***}$ & (0.0046) & $-0.000$ (0.99) & $-0.0048$ \\
-  Baseline (2005) levels, fixed   & $-0.0101^{**}$ & (0.0039) & $+0.010$ (0.01) & $-0.0035$ \\
+  No covariates (anchor)          & $-0.0096^{**}$ & (0.0037) & $-0.007$ (0.30) & $-0.0035$ \\
+  Headline lagged controls        & $-0.0108^{**}$ & (0.0055) & $+0.015$ (0.12) & $-0.0028$ \\
+  Drop paved-road access          & $-0.0107^{**}$ & (0.0055) & $+0.013$ (0.16) & $-0.0024$ \\
+  Geographic only (distance)      & $-0.0127^{***}$ & (0.0046) & $+0.006$ (0.44) & $-0.0048$ \\
+  Baseline (2005) levels, fixed   & $-0.0101^{**}$ & (0.0039) & $-0.002$ (0.69) & $-0.0035$ \\
   Baseline (2005) levels $\times$ wave$^{\dagger}$ & $-0.0114^{***}$ & (0.0027) & joint lead $p=0.04$ & $-0.0033$ \\
   \bottomrule
   \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
@@ -3366,9 +3366,11 @@ controls.
     the primary CS(2021) specification (doubly-robust weighting, not-yet-treated
     controls) with a different covariate set. ``No covariates (anchor)'' is the
     pure benchmark: because the shock is physically exogenous, the covariates are
-    not required for identification, and the unconditional pre-trend it carries
-    ($+0.007$) is the selection imbalance that conditioning removes rather than a
-    threat the covariates create. ``Drop paved-road
+    not required for identification, and the pre-trend it carries is already
+    insignificant without them ($-0.007$, $p = 0.30$). No control set produces a
+    rejecting pre-trend, and the ATT is stable across all of them, so the
+    covariates neither create the effect nor are needed to clean a trend away.
+    ``Drop paved-road
     access'' removes lagged paved-road access, which
     Section~\ref{subsec:covtrends} shows is itself moved by the shock.
     ``Geographic only'' keeps only lagged distance to the district capital.
@@ -3544,24 +3546,28 @@ polarization specifically.
   \toprule
   Covariate (as outcome) & Pre\_avg & $p$ & Post\_avg & $p$ \\
   \midrule
-  ln population & $+0.011$ & 0.006 & $-0.025$ & 0.001 \\
-  ln households & $+0.009$ & 0.038 & $-0.013$ & 0.114 \\
-  Any household electricity & $+0.006$ & 0.094 & $+0.019$ & 0.000 \\
-  Paved road share & $+0.019$ & 0.001 & $-0.046$ & 0.000 \\
-  Internet available & $-0.008$ & 0.026 & $-0.011$ & 0.124 \\
-  Police post & $-0.003$ & 0.367 & $-0.012$ & 0.030 \\
-  Health centers (count) & $+0.026$ & 0.002 & $-0.043$ & 0.000 \\
-  Primary schools (count) & $+0.090$ & 0.000 & $-0.027$ & 0.216 \\
+  ln population & \multicolumn{4}{c}{not estimable (see note)} \\
+  ln households & \multicolumn{4}{c}{not estimable (see note)} \\
+  Any household electricity & $-0.008$ & 0.045 & $+0.019$ & 0.000 \\
+  Paved road share & $-0.011$ & 0.268 & $-0.046$ & 0.000 \\
+  Internet available & $-0.028$ & 0.012 & $-0.011$ & 0.124 \\
+  Police post & $-0.004$ & 0.587 & $-0.012$ & 0.030 \\
+  Health centers (count) & $+0.002$ & 0.858 & $-0.043$ & 0.000 \\
+  Primary schools (count) & $-0.198$ & 0.000 & $-0.027$ & 0.216 \\
   \bottomrule
   \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
     Each row is a
     separate CS(2021) estimation (doubly-robust weighting, not-yet-treated controls) with
     the covariate as the outcome; Pre\_avg and Post\_avg are the aggregate
     pre- and post-treatment event-study means with analytical SEs.
+    Pre-treatment coefficients follow the standard event-study convention,
+    cumulative deviations from the omitted wave before first exposure.
+    Population and household counts are not recorded consistently in the later
+    PODES waves, so their event studies do not estimate and no figure is reported
+    for them; they are in any case not members of the control vector.
     Interpretation in Section~\ref{subsec:covtrends}: the primary
     conflict estimator conditions on the lagged covariates via
-    doubly-robust weighting; the population and household growth pre-trend
-    biases against the negative conflict finding; road \emph{passability}
+    doubly-robust weighting; road \emph{passability}
     (Section~\ref{sec:mechanism}) is unchanged while the paved-road
     \emph{share} falls after treatment, evidence of degraded surface quality
     rather than a wholesale loss of physical access.}

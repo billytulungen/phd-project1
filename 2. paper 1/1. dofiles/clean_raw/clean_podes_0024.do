@@ -11319,12 +11319,19 @@ foreach v in id2011_1 id2011_2 id_podes11 id_ppls11 {
 
 cap format %10.0f id?*
 
+* NB: `year` HARUS di-order SEBELUM `type` supaya tidak ikut di-rename oleh
+* `foreach v of varlist type-conflict_intergroup` di bawah (varlist a-b terikat
+* pada URUTAN variabel saat ini, bukan pada nama). Sampai 2026-07-27 `year`
+* berada tepat setelah `type`, jadi ia ikut jadi `year_2011` dan tidak pernah
+* dikembalikan -- akibatnya 657 baris nagari masuk panel dengan year_podes == .
+* dan 465 desa Sumatera Barat kehilangan gelombang 2011. Cabang desa (baris
+* ~11665) sudah benar sejak awal; cabang nagari ini tertinggal.
 order id* nm2011* prov_id province region_id region kec_id kec ///
-	  desa_id desa type year topog slope coastal forest ///
+	  desa_id desa year type topog slope coastal forest ///
 	  n_* *avail rd_* pubphn phnstall ///
 	  internet TVRI locTV natcomTV forTV mblphn mblphn_strng ///
 	  main_inc* dist_*_cap
-	  
+
 drop r106-r1203bk5
 
 ** Merge with jorong dataset **
@@ -11345,6 +11352,12 @@ cap ren conflict_intergroup_2011 conflict_intergroup
 cap ren conflict_warga_2011      conflict_warga
 cap ren conflict_desa_2011       conflict_desa
 cap ren conflict_suku_2011       conflict_suku
+* Belt-and-braces: `year` must survive the rename above. If a future edit moves it
+* back inside the varlist range, restore it here rather than shipping missing years.
+cap ren year_2011 year
+confirm variable year
+assert year == 2011
+assert !mi(year)
 
 tempfile nagari2011
 save `nagari2011'  //podes nagari 2011 done
@@ -17545,6 +17558,15 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     }
 
     gen year_podes = year    // year = 20XX (no suffix in any wave)
+
+    * A missing year_podes is never benign: downstream `keep if year_podes >= 2005`
+    * TREATS MISSING AS PASSING, so such rows enter the collapse as a phantom wave
+    * and silently cost the affected villages a real wave. Fail here instead.
+    quietly count if mi(year_podes)
+    if r(N) > 0 {
+        di as error "  wave `yr': " r(N) " obs with MISSING year_podes -- STOP"
+        assert !mi(year_podes)
+    }
 
     * ---- Tipe A recode: normalisasi kode administratif SEBELUM merge ----
     * Sesuai crosswalk_protocol.md Bagian 2 & 5:

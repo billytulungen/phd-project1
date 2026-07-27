@@ -16,6 +16,14 @@ clear all
 unicode encoding set "utf-8"
 set more off
 capture log close
+* ######################### SUPERSEDED 2026-07-27 #############################
+* DO NOT RUN THIS COPY. The live version is
+*   replication_package/code/08_slopebalance_nb2005.do  (master step B4.17)
+* This file was an orphan: it is the sole producer of tab_slopebalance_nb2005.csv,
+* which main.tex cites, yet it sat outside the shipped replication package. The
+* package copy adds the $root fallback and the long2 event-study convention.
+* Kept only so the pre-2026-07-27 log remains traceable to the code that wrote it.
+* #############################################################################
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 log using "2. log/08_slopebalance_nb2005.log", replace text
 

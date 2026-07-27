@@ -48,7 +48,13 @@ di "  crosswalk_to_2005 entries (waves 2005-2024): " r(N)
 
 * ── Step 1: Load pre-aggregate, keep 2005+, attach id_parent_2005 ──────────────
 use "3. temp/podes_full_preaggregate.dta", clear
-keep if year_podes >= 2005
+* `keep if year_podes >= 2005` alone RETAINS missing, because missing exceeds any
+* number in Stata. Rows with a missing wave then collapse into a phantom
+* (parent, .) cell and cost the village a real wave. Assert first, filter second.
+quietly count if mi(year_podes)
+di as text "  rows with missing year_podes (must be 0): " r(N)
+assert !mi(year_podes)
+keep if year_podes >= 2005 & !mi(year_podes)
 * normalise id_raw_str to the same format as the crosswalk key
 replace id_raw_str = string(real(id_raw_str), "%010.0f") if !mi(real(id_raw_str))
 
