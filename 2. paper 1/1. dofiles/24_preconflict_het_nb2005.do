@@ -107,6 +107,24 @@ foreach g in 0 1 {
     di as text "  ever_pre==`g': D=" %8.4f _b[D] " (event-SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  treated-pre-cells=`ng'  N=" e(N)
 }
 
+di as text ""
+di as text "==== (A2) FORMAL difference test: D x ever_pre in one regression, event-clustered ===="
+* Base group = no-prior treated (ever_pre==0); Dpre = extra effect for prior-conflict
+* treated. Coefficient on Dpre and its p-value ARE the formal test of whether the
+* treatment effect differs between prior-conflict and never-prior villages.
+gen byte Dpre = D * ever_pre
+reghdfe conflict_any D Dpre if treated==1 | treated==0, absorb(sv sw) vce(cluster stack_id)
+local b_np = _b[D]
+local b_diff = _b[Dpre]
+local se_diff = _se[Dpre]
+local p_diff = 2*ttail(e(df_r), abs(_b[Dpre]/_se[Dpre]))
+lincom D + Dpre
+local b_pr = r(estimate)
+local se_pr = r(se)
+local p_pr = 2*ttail(r(df), abs(r(estimate)/r(se)))
+di as text "  no-prior D=" %8.4f `b_np' "   prior D=" %8.4f `b_pr' " (SE " %6.4f `se_pr' ", p=" %6.4f `p_pr' ")"
+di as text "  DIFFERENCE (Dpre) = " %8.4f `b_diff' " (event-SE " %6.4f `se_diff' ")  FORMAL p=" %6.4f `p_diff' "   N=" e(N)
+
 * =====================================================================
 tempfile stackdata
 save `stackdata'
