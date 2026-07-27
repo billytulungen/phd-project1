@@ -1,4 +1,8 @@
-# Paper 1: "Crack Beneath and Between: Earthquakes and Communal Conflict in Indonesia's Seismic Zone"
+# Paper 1: "Motive Without Mobilization? Earthquakes and Communal Conflict in Indonesia"
+
+> Judul lama "Crack Beneath and Between: Earthquakes and Communal Conflict in
+> Indonesia's Seismic Zone" sudah tidak dipakai (diganti 2026-07-07). Judul di
+> atas disalin dari `6. paper/main.tex` baris 64-65, sumber kebenaran.
 
 Konteks spesifik Paper 1. Standar umum (econometrics, do-file rules, stack, output) ada di root CLAUDE.md.
 
@@ -406,15 +410,32 @@ Aturan GIS: lihat `.claude/rules/gis-pipeline-paper1.md` (path-scoped untuk file
 
 ## 8. Current Status
 
+*Diperbarui 2026-07-27 malam. Semua angka dari eksekusi Stata MCP langsung.*
+
 | Component | Status | Notes |
 |-----------|--------|-------|
-| PODES cleaning | In progress | `clean_podes_0024.do` |
-| MMI spatial join | Done | `mmi_annual_raster_only.csv` |
-| KRB spatial join | Done | `krb_flag_b{year}.csv` |
-| Panel construction | In progress | `podes_panel_harmonized.dta` |
-| Main regressions | Not started | Waiting on full panel |
-| Staggered DiD | Not started | After main regressions |
-| Robustness checks | Not started | After staggered DiD |
-| Paper draft | Not started | |
+| PODES cleaning | Done | `clean_podes_0024.do`; perbaikan nagari West Sumatra 2026-07-27 |
+| MMI spatial join | Done | `mmi_event_native_b2005.csv` (vintage 12 Jul, terverifikasi mutakhir) |
+| KRB spatial join | Done | `krb_flag_native_b2005.csv` |
+| Panel construction | Done | `podes_mmi_native_b2005.dta` — **435.981 baris, 62.283 desa**, `in_sample`=299.201 |
+| Main regressions | Done, sedang di-run ulang | Primer `D_treat` = **−0.01857\*\*\*** (0.00326), N=245.657 |
+| Staggered DiD | Done, sedang di-run ulang | CS(2021) `long2` penuh = **−0.0259** (0.0112), p=0.021 |
+| Robustness checks | Sedang di-run ulang | master B3/B4 pasca-perbaikan panel |
+| Paper draft | Draf lengkap, angka sedang direkonsiliasi | `6. paper/main.tex`, 127 hlm, ±18.031 kata badan utama |
+
+### Catatan penting yang mudah menjebak
+
+- **`D_treat` (absorbing) adalah spesifikasi primer, bukan `d6_w1` (episodik).**
+  Pasca-perbaikan West Sumatra, `D_treat` bertahan (−0.0186\*\*\*) sementara `d6_w1`
+  jatuh ke nol (−0.0032, p=0.325). Jangan simpulkan "headline runtuh" dari `d6_w1`.
+- **`$ctrl_base` seluruhnya kovariat ter-lag dan kosong di gelombang 2.**
+  Mengondisikan pada kontrol menghapus gelombang pertama, dan bersamanya setiap
+  observasi `rel = −2`. Uji pre-trend berkontrol lebih lemah dari tampilannya.
+- **Unit nagari (`type==3`, 457 desa)** membawa seluruh anomali West Sumatra pada
+  spesifikasi episodik, tetapi tidak signifikan pada `D_treat` (p=0.126). Sampel
+  primer tetap penuh; tidak ada unit dibuang. Detail:
+  `quality_reports/2026-07-27_nagari_decision_REPORT.md`.
+- **11,78% baris in-sample tidak punya catatan exposure dan di-set 0.** Akarnya
+  ketersediaan ShakeMap USGS, bukan bug. Perlu disclosure + baris robustness.
 
 *Update this table as you progress.*
