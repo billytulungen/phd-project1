@@ -689,7 +689,7 @@ the longer-horizon estimates are imprecise, so the data cannot cleanly
 distinguish genuine persistence from gradual attenuation
 (Section~\ref{sec:results}). Third,
 the absorbing and episodic definitions answer different questions and we estimate
-both: the absorbing design identifies the cumulative effect of being in the
+both: the absorbing design identifies the average post-entry effect of being in the
 post-earthquake state, the episodic design (Section~\ref{subsec:dcdh}) the effect
 of fresh exposure regardless of history, and the two agree in sign and are close
 in magnitude ($-0.019$ versus $-0.017$).
@@ -932,11 +932,12 @@ Section~\ref{sec:robustness} addresses directly.
 We treat the two columns as co-primary outcomes rather than a headline plus a
 robustness check, because each trades one desirable property for another and
 neither dominates. The composite ``any communal conflict'' measure is the more
-powerful, but its component categories expand after 2008 and its pre-treatment
-leads fail the joint Wald test (Table~\ref{tab:staggered_nb2005}). The
-\emph{warga} civilian-conflict measure is definition-stable across all seven waves
-and its leads pass the joint pre-trend test cleanly, but it is rarer and therefore
-less precise. We therefore report both and state the claim in two parts we weight
+powerful, but its component categories expand after 2008
+(Table~\ref{tab:staggered_nb2005}). The
+\emph{warga} civilian-conflict measure is definition-stable across all seven waves,
+but it is rarer and therefore less precise. Both outcomes now pass the joint
+pre-trend test, so the choice between them turns on comparability against power, not
+on a difference in pre-trend diagnostics. We therefore report both and state the claim in two parts we weight
 equally. First, the broad communal-conflict measure falls after strong exposure
 ($-0.0108$), the more precise but less definition-stable reading. Second, the fully
 comparable, pre-trend-clean \emph{warga} series does not rise, and is negative on
@@ -1102,8 +1103,22 @@ TWFE estimator is broadly consistent with one: under the absorbing
 first-exposure design the effect rises monotonically with intensity, from
 $-0.0075^{***}$ (SE $=0.0021$) at MMI$\geq$V to $-0.0211^{***}$ (SE $=0.0035$)
 at MMI$\geq$VI and $-0.0311^{***}$ (SE $=0.0056$) at MMI$\geq$VII (``Very
-Strong''). We read this as suggestive rather than a clean causal
-dose-response, for two reasons we state plainly. First, the primary CS(2021)
+Strong'').\footnote{A natural question is why we do not exploit the MMI~VI
+threshold directly in a regression-discontinuity design. Two obstacles rule it
+out. First, MMI~VI is a classification boundary chosen by the analyst, not an
+institutional trigger, so nothing in treatment receipt changes discontinuously
+there. Second, and decisively, the running variable is not continuous in the
+neighbourhood of the cutoff. ShakeMap intensities reach villages through contoured
+raster bands, and the resulting village-event distribution is heavily heaped: 11.8
+percent of the 138,580 village-event observations fall within 0.01 of an integer
+against roughly 2 percent under continuity, the 0.1-wide bins at 5.7, 6.2 and 6.7
+are empty, the bin at 5.2 contains a single observation, and the cutoff itself is a
+mass point of 2,004 observations. Local-polynomial estimation is not identified on
+such a support. The band comparison reported in
+Section~\ref{sec:robustness}, which contrasts villages at MMI~$[6,7)$ with those at
+$[5,6)$ struck by the same earthquake, is the defensible version of the same
+intuition and is unaffected by heaping within bands.} We read this as suggestive
+rather than a clean causal dose-response, for two reasons we state plainly. First, the primary CS(2021)
 estimator does \emph{not} separate the two higher bins: the MMI$\geq$VII
 estimate ($-0.0100$, SE $=0.0069$, n.s.) is if anything slightly smaller in
 magnitude than the MMI$\geq$VI estimate from the same exercise ($-0.0118$),
@@ -1572,7 +1587,8 @@ carries most of the identification weight: adding neighbours' treated share with
 10--50~km as a spatial lag leaves the direct effect stable with small, insignificant
 spillover coefficients; a 25~km ``donut'' dropping never-treated villages with
 treated neighbours keeps the sign negative but loses precision ($-0.0108$,
-$p = 0.232$, marginal average pre-trend of $-0.0205$); province$\times$wave
+$p = 0.232$), and is the one specification whose average pre-trend rejects
+($+0.0287$, $p = 0.028$), which we report rather than suppress; province$\times$wave
 fixed effects shrink the coefficient from $-0.0203^{***}$ to $-0.0155^{***}$ but
 leave it significant; and a forward-lag placebo is negative and significant at
 the 5 percent level ($t = -2.02$) rather than a clean null, which we disclose
@@ -1598,17 +1614,17 @@ functional-form artifact of the rare binary outcome (Appendix~\ref{app:robust_de
 \label{subsec:covtrends}
 Parallel trends in the outcome can hold while treated villages drift on observables,
 so we run the CS event-study with each covariate as the outcome
-(Appendix~\ref{app:covtrends}). The results are mixed: population and households show
-positive pre-trends of about $+1$ percent, and the primary-school and health-center
-counts also drift up before treatment (school count $+0.09$, $p<0.001$), consistent with
-earthquakes striking growing, expanding areas, while police shows none and internet
-a small negative one. This has an outcome-side counterpart we disclose:
-the unconditional outcome pre-trend is positive but
-doubly-robust conditioning removes it, so the
-assumption we rely on is \emph{conditional} parallel trends
-\citep{sant_anna_zhao2020}; the imbalance biases against our negative effect, and
-conditioning on pre-treatment growth slopes directly leaves the estimate unchanged
-($-0.0110$ vs $-0.0108$; Table~\ref{tab:slopebalance}). Two post-treatment movements
+(Appendix~\ref{app:covtrends}). The results are mixed. Two covariates drift
+before treatment, internet availability ($-0.028$, $p = 0.01$) and the
+primary-school count ($-0.198$, $p<0.001$), while paved-road share, health-centre
+availability and police posts show no pre-trend. Village population and household
+counts cannot be assessed at all: they are not recorded consistently in the later
+PODES waves, and the event study for them does not estimate. The assumption we rely
+on is \emph{conditional} parallel trends \citep{sant_anna_zhao2020}, and the
+conditional outcome pre-trend is positive but insignificant ($+0.0145$,
+$p = 0.12$). Its direction is conservative for a negative finding, since a
+positive differential trend continuing into the post period would push the estimate
+toward zero rather than away from it. Two post-treatment movements
 are informative: road \emph{passability} is unchanged ($+0.3$ pp, insignificant) but
 the paved-road \emph{share} falls ($-4.7$ pp, $p < 0.001$), so contact disruption
 operates through connection quality not basic access; and police-post presence
@@ -1860,8 +1876,11 @@ observed.
 
 The pattern is a gradient and is consistent across the two specifications. Theft
 \emph{rises} sharply, by 7.0 percentage points under CS(2021) ($p<0.001$, about
-17 percent of its 41 percent base) and by 5.4 points on the common sample, with a
-clean pre-trend. Assault is null in both. Robbery does not rise: it is a precise
+17 percent of its 41 percent base) and by 5.4 points on the common sample. Its own
+pre-trend does not pass ($+0.031$, $p = 0.038$), so we do not read the theft
+magnitude as a causal estimate; what the comparison establishes is the
+\emph{contrast} with communal conflict, which does not require it, and we return to
+this below. Assault is null in both. Robbery does not rise: it is a precise
 zero under CS ($+0.0004$) and weakly negative on the common sample
 ($-0.0077^{**}$); either way it does not move with theft, so what climbs is
 specifically the non-violent, economic act.
@@ -1895,11 +1914,14 @@ disrupts the social technology of mass fighting: the inputs that collective
 violence requires and individual theft does not.
 
 Crime outcomes are available in five PODES waves and are estimated without
-lagged controls, so their clean pre-trends are unconditional. Adding the standard
-lagged controls leaves the theft point estimate similar ($+0.059$, $p<0.001$),
-but conditioning requires a lagged base wave and so shortens the pre-period,
-which then no longer passes the pre-trend test; we therefore prefer the
-no-controls specification, whose pre-trend is clean. Because the
+lagged controls, so their pre-trend diagnostics are unconditional. Adding the
+standard lagged controls leaves the theft point estimate similar ($+0.059$,
+$p<0.001$). Neither specification passes the pre-trend test, which is why we treat
+theft as a discriminating comparison rather than as an independent causal estimate.
+The role it plays does not depend on that test: rejecting a uniform collapse in
+reporting capacity requires only that the same respondent, in the same villages and
+the same recall window, recorded more theft while not recording more communal
+conflict. Because the
 crime module was dropped in 2011 and 2014, the immediate ($t_0$) theft effect is
 identified by the more recent cohorts (70 percent of ever-treated villages),
 while the Padang 2009 cohort enters only at longer horizons. The theft ATT is
@@ -2037,7 +2059,9 @@ PODES measures two of the framework's capacity inputs directly. Strong
 mobile-phone signal, a proxy for the contact and mobilization capacity on which
 collective violence depends \citep{yudhistira_et_al2021}, falls by 2.2 percentage
 points after first exposure (CS $-0.0219$, $p<0.01$, against a 69 percent
-pre-exposure mean, with a clean pre-trend and despite secular coverage expansion).
+pre-exposure mean, and despite secular coverage expansion). Its pre-trend does not
+pass ($-0.045$, $p<0.001$), so we read it as suggestive of the mobilisation channel
+rather than as an identified mechanism estimate.
 Physical road \emph{passability} does not move (four-wheel $+0.3$, 95\% CI
 $[-0.4, +1.1]$; year-round $-0.6$, 95\% CI $[-1.7, +0.5]$), even as the
 paved-road \emph{share} falls ($-4.7$;
@@ -2054,7 +2078,8 @@ A rise in social cohesion \citep{aldrich2012} does not explain the decline eithe
 Reading confidence intervals rather than significance \citep{abadie2020,
 imbens2021, romer2020}, the PODES social-capital proxies show no solidarity surge:
 mutual-aid (gotong royong) participation is at most marginally higher (CS $+0.011$,
-95\% CI $[+0.002, +0.020]$, marginal pre-trend $p = 0.06$), worship-venue counts do
+95\% CI $[+0.002, +0.020]$), though its pre-trend does not pass ($-0.019$,
+$p = 0.001$), so we do not interpret it causally; worship-venue counts do
 not move ($+0.006$ in logs, 95\% CI $[-0.003, +0.015]$), and Karang Taruna presence
 is unchanged and imprecise ($+0.007$, 95\% CI $[-0.016, +0.030]$); none reaches the
 magnitude a cohesion mechanism would require. Conceptually, denser associational
@@ -2201,8 +2226,11 @@ general improvement in local security.
 
 The broad communal-conflict measure falls across the primary staggered estimator,
 the Sun--Abraham onset estimate, the episodic estimator, alternative shaking
-thresholds, a PGA-derived exposure measure, and HonestDiD sensitivity bounds. The
-estimate is nonetheless concentrated in Indonesia's larger earthquakes and marginal
+thresholds, and a PGA-derived exposure measure. Its robustness to departures from
+parallel trends is, however, thin rather than reassuring: the HonestDiD identified
+sets admit zero at the mildest relative-magnitudes restriction, and we report that
+rather than confine the sensitivity analysis to targets where it could not bite. The
+estimate is also concentrated in Indonesia's larger earthquakes and marginal
 under shock-level inference. We carry the composite and a definition-stable
 \emph{warga} measure as co-primary outcomes: the \emph{warga} series passes the
 joint pre-trend test cleanly and does not rise, agreeing in sign with the composite
@@ -3220,8 +3248,9 @@ toward zero. Second, we drop
 never-treated villages that have any treated neighbor within 25 or 50~km
 (a ``donut'' around treated villages) and re-estimate: the direct TWFE estimate
 is essentially unchanged, and CS(2021) on the 25~km donut sample yields
-ATT $-0.0108$ (negative but imprecise, $p=0.232$) with a marginal pre-trend
-(Pre\_avg $-0.0205$, $p=0.054$).
+ATT $-0.0108$ (negative but imprecise, $p=0.232$) with a pre-trend that rejects
+(Pre\_avg $+0.0287$, $p=0.028$), the only specification in the paper for which it
+does.
 Excluding potentially contaminated controls does not overturn the estimate,
 the pattern we would expect if spillover contamination were not a material
 threat to identification here.
@@ -3698,11 +3727,30 @@ pre-trend, already includes zero at its mildest deviation ($[-0.012,\ +0.014]$).
 The breakdown value on the primary estimator is therefore effectively
 $\bar{M} \approx 0$, and reporting both restriction families follows the current
 difference-in-differences synthesis \citep{roth_et_al2023}. The gap from the
-Sun--Abraham bounds is mechanical, not evidential: the relative-magnitudes
-restriction is scaled by the largest pre-treatment deviation actually observed, and
-the CS leads oscillate at $+0.029$ and $-0.038$ while the Sun--Abraham leads are
-small, so a given $\bar{M}$ permits a much larger absolute violation for CS(2021).
-$\bar{M}$ is thus not a common yardstick across estimators.
+Sun--Abraham bounds is mechanical, not evidential, and in two distinct senses.
+First, the two bound different target parameters on different comparison groups:
+the Sun--Abraham figure is an immediate effect estimated without covariates on
+never-treated controls, while the primary estimator conditions on covariates and
+uses not-yet-treated controls. Second, $\bar{M}$ is scaled by each estimator's own
+largest pre-treatment deviation, so an estimator with smoother leads mechanically
+reports a larger $\bar{M}$ on identical data. Converting both to absolute permitted
+deviation removes the illusion: the primary estimator tolerates up to about $0.009$
+and the Sun--Abraham estimate about $0.009$ to $0.017$, so in outcome units the two
+are close to tied despite reported breakdown values that differ by a factor of two.
+$\bar{M}$ is thus not a common yardstick across estimators, and we do not treat the
+Sun--Abraham figure as evidence that its identifying assumption is stronger.
+
+A further bound is worth reporting because it is the one place the sensitivity
+analysis does real work rather than restating an insignificant target. The effect
+one wave after exposure, $-0.0167$ ($p = 0.002$), is the only event-study
+coefficient whose unrestricted interval excludes zero and the only one that survives
+a simultaneous band across the whole path. Applying the same analysis to it gives a
+breakdown between $\bar{M} = 0$ and $\bar{M} = 0.25$ under relative magnitudes, and
+no margin at all under smoothness. The reason is arithmetic rather than estimator
+choice: the largest deviation between consecutive pre-treatment leads is $0.037$,
+about $2.2$ times the effect being defended, so even a small multiple of that
+yardstick swamps the estimate. We report this rather than confine the sensitivity
+discussion to targets where it could not have bitten.
 
 \begin{table}[H]
   \centering
