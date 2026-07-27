@@ -45,13 +45,17 @@ merge m:1 id_parent_2003 year_podes using `expo', keep(master match) nogenerate
 foreach v of varlist mmi_w0 mmi_w1 mmi_w2 mmi_w3 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 {
     replace `v' = 0 if missing(`v')
 }
-label var mmi_w1 "MMI (max, window \\(t{-}1\\))"
-label var d6_w1  "MMI\\(\\geq\\)VI (window \\(t{-}1\\))"
-label var d6_w2  "MMI\\(\\geq\\)VI (window \\(t{-}2\\))"
-label var d6_w3  "MMI\\(\\geq\\)VI (window \\(t{-}3\\))"
-label var d6_w0  "MMI\\(\\geq\\)VI (contemporaneous)"
-label var d5_w1  "MMI\\(\\geq\\)V (window \\(t{-}1\\))"
-label var d7_w1  "MMI\\(\\geq\\)VII (window \\(t{-}1\\))"
+* Backslash tunggal, bukan ganda. Stata menyimpan backslash secara literal, jadi
+* "\\(" menghasilkan "\\(" di .tex -- dan di dalam tabular LaTeX "\\" adalah
+* pemutus baris, sehingga label pecah dan tabel rusak. Itulah sebabnya tabel di
+* 6. paper/ selama ini harus dipoles tangan. Diperbaiki 2026-07-28.
+label var mmi_w1 "MMI (max, window \(t{-}1\))"
+label var d6_w1  "MMI\(\geq\)VI (window \(t{-}1\))"
+label var d6_w2  "MMI\(\geq\)VI (window \(t{-}2\))"
+label var d6_w3  "MMI\(\geq\)VI (window \(t{-}3\))"
+label var d6_w0  "MMI\(\geq\)VI (contemporaneous)"
+label var d5_w1  "MMI\(\geq\)V (window \(t{-}1\))"
+label var d7_w1  "MMI\(\geq\)VII (window \(t{-}1\))"
 quietly summarize conflict_any
 local base_any = r(mean)
 di as text "  baseline conflict_any = " %6.4f `base_any' "   N in_sample = " _N
