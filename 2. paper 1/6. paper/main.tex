@@ -1887,11 +1887,14 @@ observed.
 
 The pattern is a gradient and is consistent across the two specifications. Theft
 \emph{rises} sharply, by 7.0 percentage points under CS(2021) ($p<0.001$, about
-17 percent of its 41 percent base) and by 5.4 points on the common sample. Its own
-pre-trend does not pass ($+0.031$, $p = 0.038$), so we do not read the theft
-magnitude as a causal estimate; what the comparison establishes is the
-\emph{contrast} with communal conflict, which does not require it, and we return to
-this below. Assault is null in both. Robbery does not rise: it is a precise
+17 percent of its 41 percent base) and by 5.4 points on the common sample. In the
+headline no-controls specification its pre-trend is clean ($+0.002$, $p = 0.85$),
+though it no longer passes once lagged controls shorten the pre-period
+(Table~\ref{tab:mechanism_crime_nb2005}). For that reason, and because theft can
+also rise from weaker guardianship, aid inflows, or changed reporting, we do not
+read the theft magnitude as a standalone causal estimate; what the comparison
+establishes is the \emph{contrast} with communal conflict, which does not require
+it, and we return to this below. Assault is null in both. Robbery does not rise: it is a precise
 zero under CS ($+0.0004$) and weakly negative on the common sample
 ($-0.0077^{**}$); either way it does not move with theft, so what climbs is
 specifically the non-violent, economic act.
@@ -1927,8 +1930,10 @@ violence requires and individual theft does not.
 Crime outcomes are available in five PODES waves and are estimated without
 lagged controls, so their pre-trend diagnostics are unconditional. Adding the
 standard lagged controls leaves the theft point estimate similar ($+0.059$,
-$p<0.001$). Neither specification passes the pre-trend test, which is why we treat
-theft as a discriminating comparison rather than as an independent causal estimate.
+$p<0.001$) but, by shortening the pre-period, causes it to fail the pre-trend test;
+we therefore prefer the no-controls specification, whose pre-trend is clean
+($+0.002$, $p = 0.85$). Either way we treat theft as a discriminating comparison
+rather than as an independent causal estimate.
 The role it plays does not depend on that test: rejecting a uniform collapse in
 reporting capacity requires only that the same respondent, in the same villages and
 the same recall window, recorded more theft while not recording more communal
@@ -3015,8 +3020,8 @@ result.
   \cmidrule(lr){2-3}\cmidrule(lr){4-4}
   Control set & CS(2021) ATT & Pre\_avg ($p$) & CS(2021) ATT & $N$ \\
   \midrule
-  Primary (lagged levels)          & $-0.0108^{**}$ & $+0.015$ (0.12) & $-0.0028$ & 217,506 \\
-  $+$ pre-treatment growth slopes  & $-0.0110^{**}$ & $+0.014$ (0.13) & $-0.0031$ & 217,500 \\
+  Primary (lagged levels)          & $-0.0108^{**}$ & $-0.006$ (0.40) & $-0.0028$ & 217,506 \\
+  $+$ pre-treatment growth slopes  & $-0.0110^{**}$ & $-0.006$ (0.41) & $-0.0031$ & 217,500 \\
   \bottomrule
   \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
     The second row adds each
