@@ -40,6 +40,13 @@ di as text "========================================================"
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
 global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
+* [2026-07-28 fix] $ctrl_base holds LEVEL baseline covariates for csdid.
+* Those are time-invariant, so inside reghdfe with absorb(village_code ...)
+* they are collinear with the village FE and are SILENTLY DROPPED -- a
+* "Controls: Yes" table row would then be false. reghdfe must use the
+* baseline x wave interactions instead.
+global ctrl_bxw "bxw_any_hh_elec_3 bxw_any_hh_elec_4 bxw_any_hh_elec_5 bxw_any_hh_elec_6 bxw_any_hh_elec_7 bxw_any_hh_elec_8 bxw_rd_asph_3 bxw_rd_asph_4 bxw_rd_asph_5 bxw_rd_asph_6 bxw_rd_asph_7 bxw_rd_asph_8 bxw_internet_3 bxw_internet_4 bxw_internet_5 bxw_internet_6 bxw_internet_7 bxw_internet_8 bxw_police_3 bxw_police_4 bxw_police_5 bxw_police_6 bxw_police_7 bxw_police_8 bxw_pusk_avail_3 bxw_pusk_avail_4 bxw_pusk_avail_5 bxw_pusk_avail_6 bxw_pusk_avail_7 bxw_pusk_avail_8 bxw_n_schl_prm_3 bxw_n_schl_prm_4 bxw_n_schl_prm_5 bxw_n_schl_prm_6 bxw_n_schl_prm_7 bxw_n_schl_prm_8 bxw_dist_district_cap_3 bxw_dist_district_cap_4 bxw_dist_district_cap_5 bxw_dist_district_cap_6 bxw_dist_district_cap_7 bxw_dist_district_cap_8"
+
 
 * ── Dependency: windowed cohort (run 08_build_firstexp_windowed_nb2005.do first) ──
 capture confirm file "3. temp/firstexp_windowed_nb2005.dta"
@@ -81,7 +88,7 @@ di as text "Estimable ever-treated villages (cohorts 3-8): " r(N)
 gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
 di as text ""
 di as text "TWFE benchmark (D_treat absorbing, window-aligned):"
-reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code year_podes) vce(cluster village_code)
+reghdfe conflict_warga D_treat $ctrl_bxw, absorb(village_code year_podes) vce(cluster village_code)
 di as text "  [conflict_warga] TWFE D_treat: b=" %7.4f _b[D_treat] "  SE=" %7.4f _se[D_treat]
 
 * ── Results storage ──────────────────────────────────────────────────────────

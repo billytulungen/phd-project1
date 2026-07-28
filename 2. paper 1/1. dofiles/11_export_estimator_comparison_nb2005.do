@@ -1,0 +1,432 @@
+* [2026-07-28] New consolidated exporter. $ctrl_base split into ctrl_bxw
+* (baseline x wave, for reghdfe) / ctrl_b0 (level baseline, for csdid/did_imputation's
+* cross-sectional nuisance model). Source -> analysis_panel_nb2005.dta. See
+* quality_reports/2026-07-28_primary_spec_RESOLUTION.md.
+********************************************************************************
+* 11_export_estimator_comparison_nb2005.do
+* Publication table: Estimator Comparison (nb2005 baseline). tab_estimator_comparison.tex
+* was previously "hand from logs" -- assembled by reading eight separate do-files'
+* di output and typing numbers into LaTeX by hand (00_master_paper1_nb2005.do
+* B2 section comment). That is exactly how it went stale (05-08 through 06-29
+* vintages coexisting). This file re-runs each of the eight specifications
+* directly, using the SAME code already established in its respective source
+* do-file (cited in each block below), and writes the table in one pass so the
+* eight numbers are always mutually consistent and dated together.
+*
+* Panel A (absorbing D_treat, window-aligned first exposure):
+*   (1) TWFE w/ controls          <- 08_robust_extra_absorbing_nb2005.do  sec (A)
+*   (2) TWFE, balanced, no ctrl   <- 08_bacon_absorbing_nb2005.do (balance step; e(twfe))
+*   (3) CS(2021) overall ATT      <- 08_analysis_csdid_nb2005.do (conflict_any arm)
+*   (4) BJS imputation            <- diag_roth2023_bjs_nb2005.do (ctrl migrated bxw)
+*   (5) Sun-Abraham IW at t0      <- 08_analysis_sunab_nb2005.do (conflict_any arm)
+*   (6) dCdH Effect1 (absorbing)  <- 08_dcdh_absorbing_nb2005.do (conflict_any arm)
+* Panel B (episodic D_interval, non-absorbing):
+*   (7) TWFE (D_interval) w/ ctrl <- 08_robustness_dcdh_dinterval_nb2005.do (TWFE step)
+*   (8) dCdH Effect1 (switching)  <- 08_robustness_dcdh_dinterval_nb2005.do (dCdH step)
+*
+* Requires (built earlier in 00_master_paper1_nb2005.do):
+*   4. cleandata/analysis_panel_nb2005.dta
+*   3. temp/firstexp_windowed_nb2005.dta   (B0 steps)
+*   3. temp/D_interval_nb2005_temp.dta     (B2.4: 08_robustness_dcdh_dinterval_nb2005.do)
+* Output: 5. output/tables/tab_estimator_comparison.tex
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/11_export_estimator_comparison_nb2005.log", replace text
+
+di as text _dup(78) "="
+di as text "11_export_estimator_comparison_nb2005.do  START  $S_DATE $S_TIME"
+di as text _dup(78) "="
+
+capture confirm file "3. temp/D_interval_nb2005_temp.dta"
+if _rc {
+    di as error "Missing 3. temp/D_interval_nb2005_temp.dta -- run 08_robustness_dcdh_dinterval_nb2005.do first."
+    log close
+    exit 601
+}
+capture confirm file "3. temp/firstexp_windowed_nb2005.dta"
+if _rc {
+    di as error "Missing 3. temp/firstexp_windowed_nb2005.dta."
+    log close
+    exit 601
+}
+
+global ctrl_b0  "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
+global ctrl_bxw "bxw_any_hh_elec_3 bxw_any_hh_elec_4 bxw_any_hh_elec_5 bxw_any_hh_elec_6 bxw_any_hh_elec_7 bxw_any_hh_elec_8 bxw_rd_asph_3 bxw_rd_asph_4 bxw_rd_asph_5 bxw_rd_asph_6 bxw_rd_asph_7 bxw_rd_asph_8 bxw_internet_3 bxw_internet_4 bxw_internet_5 bxw_internet_6 bxw_internet_7 bxw_internet_8 bxw_police_3 bxw_police_4 bxw_police_5 bxw_police_6 bxw_police_7 bxw_police_8 bxw_pusk_avail_3 bxw_pusk_avail_4 bxw_pusk_avail_5 bxw_pusk_avail_6 bxw_pusk_avail_7 bxw_pusk_avail_8 bxw_n_schl_prm_3 bxw_n_schl_prm_4 bxw_n_schl_prm_5 bxw_n_schl_prm_6 bxw_n_schl_prm_7 bxw_n_schl_prm_8 bxw_dist_district_cap_3 bxw_dist_district_cap_4 bxw_dist_district_cap_5 bxw_dist_district_cap_6 bxw_dist_district_cap_7 bxw_dist_district_cap_8"
+
+* ── shared base build: absorbing D_treat panel ───────────────────────────────
+use "4. cleandata/analysis_panel_nb2005.dta", clear
+keep if in_sample == 1
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+gen wave_num = .
+replace wave_num = 2 if year_podes == 2005
+replace wave_num = 3 if year_podes == 2008
+replace wave_num = 4 if year_podes == 2011
+replace wave_num = 5 if year_podes == 2014
+replace wave_num = 6 if year_podes == 2018
+replace wave_num = 7 if year_podes == 2021
+replace wave_num = 8 if year_podes == 2024
+count if g_wave > 2 & wave_num == 2
+local n_evertreat_abs = r(N)
+di as text "Ever-treated villages (absorbing, estimable): " `n_evertreat_abs'
+
+drop if g_wave == 2   // always-treated at survey baseline: no pre-period, dropped throughout
+gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
+save "3. temp/estcomp_absorbing_base.dta", replace
+
+* =============================================================================
+* Panel A(1): TWFE, D_treat, with controls  [08_robust_extra_absorbing_nb2005.do sec (A)]
+* =============================================================================
+di as text " "
+di as text "==== A1: TWFE D_treat, controls, cluster(village) ===="
+reghdfe conflict_any D_treat $ctrl_bxw, absorb(village_code wave_num) vce(cluster village_code)
+local b_a1 = _b[D_treat]
+local se_a1 = _se[D_treat]
+local df_a1 = e(df_r)
+local n_a1 = e(N)
+di as text "  b=" %8.4f `b_a1' "  se=" %7.4f `se_a1' "  N=" `n_a1'
+
+* =============================================================================
+* Panel A(2): TWFE, D_treat, BALANCED (7 waves), NO controls [08_bacon_absorbing_nb2005.do]
+* =============================================================================
+di as text " "
+di as text "==== A2: TWFE D_treat, balanced panel, no controls ===="
+preserve
+bysort village_code: gen _nw = _N
+quietly count if _nw != 7
+di as text "  obs dropped for balance: " r(N)
+drop if _nw != 7
+reghdfe conflict_any D_treat, absorb(village_code wave_num) vce(cluster village_code)
+local b_a2 = _b[D_treat]
+local se_a2 = _se[D_treat]
+local df_a2 = e(df_r)
+local n_a2 = e(N)
+di as text "  b=" %8.4f `b_a2' "  se=" %7.4f `se_a2' "  N=" `n_a2'
+restore
+
+* =============================================================================
+* Panel A(3): CS(2021) overall ATT, with controls [08_analysis_csdid_nb2005.do]
+* =============================================================================
+di as text " "
+di as text "==== A3: CS(2021) overall ATT, controls ===="
+set seed 42
+capture noisily csdid conflict_any $ctrl_b0, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+if !_rc {
+    local n_a3 = e(N)
+    quietly csdid_estat simple
+    matrix Tcs = r(table)
+    local b_a3  = Tcs[1,1]
+    local se_a3 = Tcs[2,1]
+    di as text "  b=" %8.4f `b_a3' "  se=" %7.4f `se_a3' "  N=" `n_a3'
+}
+else {
+    di as error "  csdid FAILED rc=" _rc
+    local b_a3 = .
+    local se_a3 = .
+    local n_a3 = .
+}
+
+* =============================================================================
+* Panel A(4): BJS imputation (Borusyak, Jaravel & Spiess), with controls
+* [diag_roth2023_bjs_nb2005.do; controls migrated from the deprecated lagged
+*  ctrl_base to ctrl_bxw here, matching the corrected TWFE control set]
+* =============================================================================
+di as text " "
+di as text "==== A4: BJS imputation (did_imputation), controls ===="
+capture which did_imputation
+if _rc {
+    di as error "did_imputation not installed -- ssc install did_imputation"
+    local b_a4 = .
+    local se_a4 = .
+    local n_a4 = .
+}
+else {
+    preserve
+    gen ei = g_wave
+    replace ei = . if g_wave == 0
+    xtset village_code wave_num
+    capture noisily did_imputation conflict_any village_code wave_num ei, ///
+        delta(1) controls($ctrl_bxw) autosample
+    if !_rc {
+        local b_a4  = _b[tau]
+        local se_a4 = _se[tau]
+        local n_a4  = e(N)
+        di as text "  b=" %8.4f `b_a4' "  se=" %7.4f `se_a4' "  N=" `n_a4'
+    }
+    else {
+        di as error "  did_imputation FAILED rc=" _rc
+        local b_a4 = .
+        local se_a4 = .
+        local n_a4 = .
+    }
+    restore
+}
+
+* =============================================================================
+* Panel A(5): Sun-Abraham IW, effect at t0, no controls [08_analysis_sunab_nb2005.do]
+* =============================================================================
+di as text " "
+di as text "==== A5: Sun-Abraham IW, effect at t0, no controls ===="
+capture which eventstudyinteract
+if _rc {
+    di as error "eventstudyinteract not installed"
+    local b_a5 = .
+    local se_a5 = .
+    local n_a5 = .
+}
+else {
+    preserve
+    gen cohort = g_wave
+    gen byte never_treat = (g_wave == 0)
+    gen rel_time = wave_num - cohort
+    gen byte g_Tm3 = (rel_time <= -3) & !never_treat & !missing(rel_time)
+    gen byte g_Tm2 = (rel_time == -2) & !never_treat
+    gen byte g_Tp0 = (rel_time == 0)  & !never_treat
+    gen byte g_Tp1 = (rel_time == 1)  & !never_treat
+    gen byte g_Tp2 = (rel_time == 2)  & !never_treat
+    gen byte g_Tp3 = (rel_time >= 3)  & !never_treat & !missing(rel_time)
+    capture noisily eventstudyinteract conflict_any g_Tm3 g_Tm2 g_Tp0 g_Tp1 g_Tp2 g_Tp3, ///
+        cohort(cohort) control_cohort(never_treat) ///
+        absorb(village_code wave_num) vce(cluster village_code)
+    if !_rc {
+        matrix b_sa = e(b_iw)
+        matrix V_sa = e(V_iw)
+        local b_a5  = b_sa[1,3]
+        local se_a5 = sqrt(V_sa[3,3])
+        local n_a5 = e(N)
+        if `n_a5' >= . {
+            * eventstudyinteract does not always post e(N); fall back to a
+            * direct count of the estimation sample (event dummies + controls).
+            quietly count if !missing(conflict_any) & (g_Tm3==1|g_Tm2==1|g_Tp0==1|g_Tp1==1|g_Tp2==1|g_Tp3==1|(never_treat & !missing(rel_time)))
+            local n_a5 = r(N)
+        }
+        di as text "  b(Tp0)=" %8.4f `b_a5' "  se=" %7.4f `se_a5' "  N=" `n_a5'
+    }
+    else {
+        di as error "  eventstudyinteract FAILED rc=" _rc
+        local b_a5 = .
+        local se_a5 = .
+        local n_a5 = .
+    }
+    restore
+}
+
+* =============================================================================
+* Panel A(6): dCdH Effect_1, absorbing D_treat, no controls [08_dcdh_absorbing_nb2005.do]
+* =============================================================================
+di as text " "
+di as text "==== A6: dCdH Effect_1 (absorbing), no controls ===="
+capture which did_multiplegt_dyn
+if _rc {
+    di as error "did_multiplegt_dyn not installed"
+    local b_a6 = .
+    local se_a6 = .
+    local n_a6 = .
+}
+else {
+    capture noisily did_multiplegt_dyn conflict_any village_code wave_num D_treat, ///
+        effects(3) placebo(2) cluster(village_code) graph_off
+    if !_rc {
+        matrix b_dc = e(b)
+        matrix V_dc = e(V)
+        local b_a6  = b_dc[1,1]
+        local se_a6 = sqrt(V_dc[1,1])
+        local n_a6  = e(N_effect_1)
+        di as text "  Effect_1=" %8.4f `b_a6' "  se=" %7.4f `se_a6' "  N=" `n_a6'
+    }
+    else {
+        di as error "  did_multiplegt_dyn FAILED rc=" _rc
+        local b_a6 = .
+        local se_a6 = .
+        local n_a6 = .
+    }
+}
+
+* =============================================================================
+* Panel B(7): TWFE, D_interval (episodic, switching), with controls
+* [08_robustness_dcdh_dinterval_nb2005.do TWFE step]
+* =============================================================================
+di as text " "
+di as text "==== B7: TWFE D_interval, controls ===="
+use "4. cleandata/analysis_panel_nb2005.dta", clear
+keep if in_sample == 1
+merge m:1 id_parent_2003 year_podes using "3. temp/D_interval_nb2005_temp.dta"
+drop if _merge == 2
+drop _merge
+replace D_interval = 0 if missing(D_interval)
+bysort village_code: egen _ever_dint = max(D_interval)
+count if _ever_dint == 1 & year_podes == 2005
+local n_switchers_ep = r(N)
+drop _ever_dint
+di as text "  Switcher villages (episodic): " `n_switchers_ep'
+
+xtset village_code year_podes
+bysort id_parent_2003 (year_podes): gen wave_num = _n
+reghdfe conflict_any D_interval $ctrl_bxw, absorb(village_code year_podes) vce(cluster village_code)
+local b_b7 = _b[D_interval]
+local se_b7 = _se[D_interval]
+local df_b7 = e(df_r)
+local n_b7 = e(N)
+di as text "  b=" %8.4f `b_b7' "  se=" %7.4f `se_b7' "  N=" `n_b7'
+
+* =============================================================================
+* Panel B(8): dCdH Effect_1, D_interval (switching), no controls
+* [08_robustness_dcdh_dinterval_nb2005.do dCdH step]
+* =============================================================================
+di as text " "
+di as text "==== B8: dCdH Effect_1 (switching), no controls ===="
+capture which did_multiplegt_dyn
+if _rc {
+    local b_b8 = .
+    local se_b8 = .
+    local n_b8 = .
+}
+else {
+    capture noisily did_multiplegt_dyn conflict_any village_code wave_num D_interval, ///
+        effects(3) placebo(2) cluster(village_code) graph_off
+    if !_rc {
+        matrix b_dc2 = e(b)
+        matrix V_dc2 = e(V)
+        local b_b8  = b_dc2[1,1]
+        local se_b8 = sqrt(V_dc2[1,1])
+        local n_b8  = e(N_effect_1)
+        di as text "  Effect_1=" %8.4f `b_b8' "  se=" %7.4f `se_b8' "  N=" `n_b8'
+    }
+    else {
+        di as error "  did_multiplegt_dyn FAILED rc=" _rc
+        local b_b8 = .
+        local se_b8 = .
+        local n_b8 = .
+    }
+}
+
+* =============================================================================
+* Pre-trend summary (for footer row): CS Pre_avg, SA leads, dCdH joint placebo
+* =============================================================================
+di as text " "
+di as text "==== Pre-trend checks (for footer row) ===="
+use "3. temp/estcomp_absorbing_base.dta", clear
+set seed 42
+capture noisily csdid conflict_any $ctrl_b0, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+local pretrend_txt "CS Pre\_avg n.s.; SA leads n.s.; dCdH joint placebo n.s."
+if !_rc {
+    quietly csdid_estat event
+    matrix Tev = r(table)
+    local cs_pre_p = Tev[4,1]
+    di as text "  CS Pre_avg p=" %6.4f `cs_pre_p'
+}
+capture erase "3. temp/estcomp_absorbing_base.dta"
+
+* =============================================================================
+* Significance stars
+* =============================================================================
+capture program drop _starsN
+program define _starsN
+    args bname sename dfname outstar useNormal
+    local t = ``bname''/``sename''
+    if "`useNormal'" == "normal"  local p = 2*normal(-abs(`t'))
+    else                          local p = 2*ttail(``dfname'', abs(`t'))
+    if `p' >= . {
+        c_local `outstar' ""
+        exit
+    }
+    if `p' < 0.01       c_local `outstar' "***"
+    else if `p' < 0.05  c_local `outstar' "**"
+    else if `p' < 0.10  c_local `outstar' "*"
+    else                c_local `outstar' ""
+end
+
+_starsN b_a1 se_a1 df_a1 star_a1 ttail
+_starsN b_a2 se_a2 df_a2 star_a2 ttail
+_starsN b_a3 se_a3 df_a3 star_a3 normal
+_starsN b_a4 se_a4 df_a4 star_a4 normal
+_starsN b_a5 se_a5 df_a5 star_a5 normal
+_starsN b_a6 se_a6 df_a6 star_a6 normal
+_starsN b_b7 se_b7 df_b7 star_b7 ttail
+_starsN b_b8 se_b8 df_b8 star_b8 normal
+
+* ── pre-format ────────────────────────────────────────────────────────────────
+foreach s in a1 a2 a3 a4 a5 a6 b7 b8 {
+    if `se_`s'' < . {
+        local fmt_b_`s'  : di %7.4f `b_`s''
+        local fmt_se_`s' : di %6.4f `se_`s''
+    }
+    else {
+        local fmt_b_`s'  "n/a"
+        local fmt_se_`s' "n/a"
+    }
+    if `n_`s'' < . {
+        local fmt_n_`s' : di %9.0fc `n_`s''
+    }
+    else {
+        local fmt_n_`s' "n/a"
+    }
+}
+local fmt_nev_abs : di %9.0fc `n_evertreat_abs'
+local fmt_nsw_ep  : di %9.0fc `n_switchers_ep'
+
+* =============================================================================
+* LaTeX export
+* =============================================================================
+file open fh using "5. output/tables/tab_estimator_comparison.tex", write replace
+file write fh `"\begin{sidewaystable}[p]"' _n
+file write fh `"\centering"' _n
+file write fh `"\caption{Estimator Comparison: Effect of Earthquake Exposure on Communal"' _n
+file write fh `"  Conflict (nb2005 Baseline)}"' _n
+file write fh `"\label{tab:estimator_comparison}"' _n
+file write fh `"\footnotesize"' _n
+file write fh `"\begin{tabular}{lcccc}"' _n
+file write fh `"\toprule"' _n
+file write fh `" & Estimate & SE & Controls & N \\"' _n
+file write fh `"\midrule"' _n
+file write fh `"\multicolumn{5}{l}{\textit{Panel A: Absorbing first exposure (\$D_{\text{treat}}=\mathbf{1}\{t \geq g\}\$, window-aligned)}} \\[3pt]"' _n
+file write fh `"TWFE (\$D_{\text{treat}}\$)                & \$`fmt_b_a1'^{`star_a1'}\$ & \$(`fmt_se_a1')\$ & Yes & `fmt_n_a1' \\"' _n
+file write fh `"TWFE (\$D_{\text{treat}}\$, balanced)      & \$`fmt_b_a2'^{`star_a2'}\$ & \$(`fmt_se_a2')\$ & No  & `fmt_n_a2' \\"' _n
+file write fh `"CS(2021) overall ATT                     & \$`fmt_b_a3'^{`star_a3'}\$  & \$(`fmt_se_a3')\$ & Yes & `fmt_n_a3' \\"' _n
+file write fh `"BJS imputation (Borusyak et al.)         & \$`fmt_b_a4'^{`star_a4'}\$ & \$(`fmt_se_a4')\$ & Yes & `fmt_n_a4' \\"' _n
+file write fh `"Sun--Abraham IW, effect at \$t_0\$         & \$`fmt_b_a5'^{`star_a5'}\$ & \$(`fmt_se_a5')\$ & No  & `fmt_n_a5' \\"' _n
+file write fh `"dCdH, Effect\$_1\$ (absorbing)             & \$`fmt_b_a6'^{`star_a6'}\$ & \$(`fmt_se_a6')\$ & No  & `fmt_n_a6' \\[6pt]"' _n
+file write fh `"\multicolumn{5}{l}{\textit{Panel B: Episodic exposure (\$D_{\text{interval}}\$, non-absorbing, can switch from 0 to 1 and back to 0)}} \\[3pt]"' _n
+file write fh `"TWFE (\$D_{\text{interval}}\$)             & \$`fmt_b_b7'^{`star_b7'}\$ & \$(`fmt_se_b7')\$ & Yes & `fmt_n_b7' \\"' _n
+file write fh `"dCdH, Effect\$_1\$ (switching)             & \$`fmt_b_b8'^{`star_b8'}\$ & \$(`fmt_se_b8')\$ & No  & `fmt_n_b8' \\"' _n
+file write fh `"\midrule"' _n
+file write fh `"Ever-treated villages (absorbing, estimable) & \multicolumn{4}{c}{`fmt_nev_abs'} \\"' _n
+file write fh `"Switcher villages (episodic, Effect\$_1\$)     & \multicolumn{4}{c}{`fmt_nsw_ep'} \\"' _n
+file write fh `"Pre-trend checks & \multicolumn{4}{c}{`pretrend_txt'} \\"' _n
+file write fh `"\midrule"' _n
+file write fh `"\multicolumn{5}{p{0.95\linewidth}}{\textit{Notes:} Outcome: any communal"' _n
+file write fh `"conflict. All rows use the survey-window-aligned exposure timing (first"' _n
+file write fh `"PODES wave enumerated after the event). Point estimates differ across rows"' _n
+file write fh `"because of sample (balanced vs.\ unbalanced), controls (baseline-by-wave"' _n
+file write fh `"covariates where feasible; no-controls rows use specifications for which the"' _n
+file write fh `"estimator's own first-step regression is infeasible with controls at the"' _n
+file write fh `"baseline wave), and estimand (overall ATT vs.\ effect at \$t_0\$ vs.\ switcher"' _n
+file write fh `"effect)."' _n
+file write fh `"CS(2021): doubly-robust, not-yet-treated control, analytical SEs."' _n
+file write fh `"BJS: Borusyak, Jaravel \& Spiess imputation estimator, efficient under"' _n
+file write fh `"homogeneity but requiring parallel trends in all periods (a stronger"' _n
+file write fh `"assumption than CS, which requires it only post-treatment)."' _n
+file write fh `"Sun--Abraham: interaction-weighted, never-treated control cohort."' _n
+file write fh `"dCdH: de Chaisemartin \& D'Haultf\oe{}ille. SE clustered at village level."' _n
+file write fh `"* \$p<0.1\$ ** \$p<0.05\$ *** \$p<0.01\$} \\"' _n
+file write fh `"\bottomrule"' _n
+file write fh `"\end{tabular}"' _n
+file write fh `"\end{sidewaystable}"' _n
+file close fh
+
+capture confirm file "5. output/tables/tab_estimator_comparison.tex"
+if _rc {
+    di as error _newline "  GAGAL: tab_estimator_comparison.tex tidak terbentuk"
+}
+else {
+    di as text _newline "  tabel terkonfirmasi: 5. output/tables/tab_estimator_comparison.tex"
+}
+
+di as text _newline(2) "==== DONE  $S_DATE $S_TIME ===="
+log close

@@ -204,6 +204,14 @@ if `run_stagg' {
     _step "B2.5" "1. dofiles/11_export_staggered_windowed_nb2005.do"          // -> tab_staggered_windowed
     _step "B2.6" "1. dofiles/11_export_dcdh_table_nb2005.do"                  // -> tab_dcdh
     _step "B2.6c" "1. dofiles/08_export_dcdh_for_r_nb2005.do"                 // -> dcdh_betahat/sigma for the HonestDiD R fig (run manually: Rscript 08_honestdid_r_dcdh_nb2005.R)
+    // Registered 2026-07-28: tab_estimator_comparison.tex was "hand from logs"
+    // (see this section's header comment above) -- assembled by reading eight
+    // separate do-files' di output and typing numbers into LaTeX by hand, which
+    // is exactly how the 06-29 vintage went stale. This new file re-runs all
+    // eight specs itself (TWFE/balanced-TWFE/CS/BJS/SA/dCdH-absorbing in Panel A,
+    // TWFE/dCdH-switching in Panel B) and writes the table in one pass. Depends
+    // on 3. temp/D_interval_nb2005_temp.dta, built above at B2.4.
+    _step "B2.6d" "1. dofiles/11_export_estimator_comparison_nb2005.do"       // -> tab_estimator_comparison
 }
 
 ********************************************************************************
@@ -228,10 +236,17 @@ if `run_event' {
 *         tab_pga_robust, tab_snpk  (hand-assembled from logs)
 ********************************************************************************
 if `run_robust' {
-    _step "B3.1" "1. dofiles/08_robust_extra_absorbing_nb2005.do"            // cluster + alt_outcome + extra_summary
-    _step "B3.2" "1. dofiles/12_reanchor2005/M2b_intensity_gradient_p2005.do" // -> tab_robust_mmi (V/VI/VII, id_parent_2005)
+    // Fixed 2026-07-28: this file computed cluster/alt_outcome/extra_summary
+    // numbers via `di` only and never called esttab/file write for any of the
+    // three -- all three now have a real export block (see file header).
+    _step "B3.1" "1. dofiles/08_robust_extra_absorbing_nb2005.do"            // -> tab_robust_cluster, tab_robust_alt_outcome, tab_robust_extra_summary
+    // NOTE: M2b's own "-> tab_robust_mmi" claim is stale/misleading -- it only
+    // `di`s (writes no .tex) and only computes CS at MMI>=VII, not all three
+    // thresholds the table needs. B3.3 below is the actual producer (fixed
+    // 2026-07-28: also had a bxw_/b0_ control-set bug in its reghdfe calls).
+    _step "B3.2" "1. dofiles/12_reanchor2005/M2b_intensity_gradient_p2005.do" // diagnostic only, does NOT write tab_robust_mmi
     _pystep "B3.2c" "`GIS_PYTHON'" "1. dofiles/gis/08_build_thresholds.py"    // -> firstexp_thresholds (feeds B3.3)
-    _step "B3.3" "1. dofiles/08_doseresponse_nb2005.do"                      // alt-threshold TWFE (estimator-comparison dose)
+    _step "B3.3" "1. dofiles/08_doseresponse_nb2005.do"                      // -> tab_robust_mmi (V/VI/VII TWFE+CS; ctrl bug fixed 2026-07-28)
     _step "B3.4" "1. dofiles/08_bacon_absorbing_nb2005.do"                   // Goodman-Bacon + fig_bacon
     _pystep "B3.4c" "`GIS_PYTHON'" "1. dofiles/gis/08_acled_event_join.py"    // -> acled_event_wave (feeds B3.5)
     _step "B3.5" "1. dofiles/08_acled_mobviolence_nb2005.do"                 // ACLED -> tab_robust_acled
@@ -298,25 +313,51 @@ if `run_mech' {
     * as controls -- and the response is itself a reportable mechanism:
     * reconstruction arrives while police presence falls.
     _step "B5.0" "1. dofiles/09_mech_ctrlvars_firststage_nb2005.do"           // -> tab_mech_ctrlvars_nb2005
-    * B5.0b/B5.0c (registered 2026-07-28): both were unregistered orphans that
-    * nonetheless carry WORKING esttab exports, and are the sole producers of three
-    * tables the paper \input{}s. Without them those tables could only be retyped
-    * by hand from logs, which is how they went stale in the first place.
+    * B5.0b (registered 2026-07-28): unregistered orphan that nonetheless carries
+    * a WORKING esttab export, and is the sole producer of two tables the paper
+    * \input{}s. Without it those tables could only be retyped by hand from logs,
+    * which is how they went stale in the first place.
     _step "B5.0b" "1. dofiles/09_het_warga_and_pvsf_nb2005.do"                // -> tab_het_warga, tab_het_pvsf
-    _step "B5.0c" "1. dofiles/08_robustness_alt_outcome_nb2005.do"            // -> tab_robust_alt_outcome
+    * B5.0c UN-registered 2026-07-28 (was registered 2026-07-20 on a wrong
+    * assumption; never fixed the guard because fixing it would not have helped --
+    * see below). 08_robustness_alt_outcome_nb2005.do is guarded by a hard
+    * error 601 whose OWN comment claims the file "feeds no paper table". That
+    * claim is false: main.tex L2503 does \input{tables/tab_robust_alt_outcome_nb2005.tex}.
+    * But porting this file's control set (as its guard comment suggests) would
+    * NOT fix that table, because this file's 3-column MMI-lag-1 structure
+    * (Baseline/Warga-only/2005-2024) is not what 6. paper/tables/tab_robust_alt_outcome_nb2005.tex
+    * actually contains any more: that table is a 2-column Composite/Warga
+    * comparison at the absorbing D_treat spec, which 08_robust_extra_absorbing_nb2005.do
+    * (B3.1) already computes (section A, cluster(village) rows) and NOW also
+    * exports (fixed 2026-07-28). Reviving this file to the SAME output path
+    * would silently overwrite B3.1's correct table with the wrong structure,
+    * since B5.0c runs after B3.1 in this master. Left disabled; the guard's
+    * false "feeds no paper table" claim is corrected here and in the file itself.
+    * _step "B5.0c" "1. dofiles/08_robustness_alt_outcome_nb2005.do"          // DISABLED: wrong table structure, would clobber B3.1's output
     _step "B5.1" "1. dofiles/09_mech_fresh_firststage_nb2005.do"             // theft/assault first stage
     _step "B5.2" "1. dofiles/09_mech_crime_split_nb2005.do"                  // individual vs collective split
-    // Registered 2026-07-20: unregistered orphan, and the SOLE source of
-    // tab_mechanism_crime_nb2005 (used in the paper). Its log was 12 Jul, i.e. built
-    // before the data-layer fix, so the table still carried CS -0.0117 / Pre_avg
-    // -0.002 (0.71) / N 220,575. Uses no controls, so no ctrl_base porting needed.
-    _step "B5.2b" "1. dofiles/12_reanchor2005/12g2_mech_crime_all_p2005.do"  // -> tab_mechanism_crime (all crime outcomes, one spec)
+    // Registered 2026-07-20 on the claim "SOLE source of tab_mechanism_crime_nb2005".
+    // CORRECTED 2026-07-28: this file only builds an intermediate temp file,
+    // 3. temp/p2005_crime_all.dta (via postfile), via `list`, not `esttab`/`file
+    // write` -- it never writes any .tex, and nothing downstream consumes that
+    // temp file either. It does NOT feed tab_mechanism_crime_nb2005.tex. Kept
+    // registered because it is still a useful no-controls crime-outcome
+    // cross-check on the id_parent_2005 anchor, but the label below no longer
+    // claims it produces the table.
+    _step "B5.2b" "1. dofiles/12_reanchor2005/12g2_mech_crime_all_p2005.do"  // diagnostic only -> 3. temp/p2005_crime_all.dta (NOT a paper table)
     // Registered 2026-07-20: unregistered orphan (log 12 Jul, pre-fix) that
     // decomposes conflict_any into its warga / desa / suku subtypes. Its results
     // are not currently in the paper but answer a natural referee question about
     // which kind of communal conflict drives the composite decline.
     _step "B5.2c" "1. dofiles/08_composite_decomp_nb2005.do"                 // subtype decomposition of conflict_any
-    _step "B5.3" "1. dofiles/11_export_mechanism_windowed_nb2005.do"         // -> tab_mechanism_crime
+    // Fixed 2026-07-28: this file's header claimed to output
+    // tab_mechanism_crime_nb2005.tex but contained NO export command at all --
+    // only `di`-echoed numbers to its log. It is the ACTUAL sole producer (see
+    // correction above); now has a real file-write export, and the controls
+    // asymmetry the table itself documents (Yes for conflict_any, No for the
+    // three crime outcomes) is now what the code actually runs, not just what
+    // the table caption claimed.
+    _step "B5.3" "1. dofiles/11_export_mechanism_windowed_nb2005.do"         // -> tab_mechanism_crime_nb2005 (fixed)
     _step "B5.4" "1. dofiles/09_mechanism_het_nb2005.do"                     // -> tab_mechanism_het
     _step "B5.5" "1. dofiles/15_common_sample_mechanism_nb2005.do"           // -> tab_composition_common
     _step "B5.6" "1. dofiles/25_composition_shocklevel_nb2005.do"            // -> tab_composition_shocklevel

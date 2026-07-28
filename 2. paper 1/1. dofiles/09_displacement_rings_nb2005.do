@@ -124,15 +124,13 @@ summ conflict_any
 * ================================================================
 * Export tab_displacement_nb2005.tex (added 2026-07-28)
 * ================================================================
-label variable ring0_25   "Within 0\(\endash\)25 km"
-label variable ring25_50  "25\(\endash\)50 km"
-label variable ring50_100 "50\(\endash\)100 km"
+label variable ring0_25   "Within 0--25 km"
+label variable ring25_50  "25--50 km"
+label variable ring50_100 "50--100 km"
 
 esttab m1 m2 m3 using "5. output/tables/tab_displacement_nb2005.tex", replace ///
-    booktabs label nomtitles ///
-    mgroups("Village + wave FE" "Village + wave FE" "Village + prov.\ x wave FE", ///
-        pattern(1 1 1) prefix(\multicolumn{@span}{c}{) suffix(}) span) ///
-    mtitles("(village cluster)" "(kabupaten cluster)" "") ///
+    booktabs label ///
+    mtitles("Village+wave FE (village cl.)" "Village+wave FE (kabupaten cl.)" "Village+prov.\ x wave FE (kabupaten cl.)") ///
     b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
     stats(basemean N, fmt(%9.3f %9.0fc) labels("Baseline conflict mean" "Observations")) ///
     nonotes addnotes( ///

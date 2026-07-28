@@ -28,15 +28,35 @@ di "Outcome comparability robustness -- nb2005 baseline"
 di _dup(70) "="
 
 * Full control set (includes L_mblphn — drops waves 2002 and 2005)
-* ═══ DEPRECATED 2026-07-17 — DO NOT RUN ═══════════════════════════════════
-* This file's control set still contains L_pop / L_n_hh / L_n_puskesmas. After the
-* data-layer fix those are honestly MISSING for the waves BPS never collected them
-* (they were fabricated zeros before, and a zero never listwise-deletes). Running
-* this file would silently estimate on roughly a third of the intended sample and
-* still write a clean log. It is NOT called by 00_master_paper1_nb2005.do and feeds
-* no paper table. To revive it, port the control set to the Phase-3 definition:
-*   L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap
-* See quality_reports/session_logs/2026-07-17_block0-datalayer.md
+* ═══ DEPRECATED 2026-07-17 — DO NOT RUN — CORRECTED 2026-07-28 ═════════════
+* This file's Col.(1)-(2) control set ($ctrl) still contains L_pop / L_n_hh /
+* L_n_puskesmas. After the data-layer fix those are honestly MISSING for the
+* waves BPS never collected them (they were fabricated zeros before, and a zero
+* never listwise-deletes). Running this file would silently estimate on
+* roughly a third of the intended sample and still write a clean log. That
+* part of the 2026-07-17 diagnosis stands.
+*
+* CORRECTION (2026-07-28): the sentence "feeds no paper table" below was FALSE
+* -- main.tex L2503 does \input{tables/tab_robust_alt_outcome_nb2005.tex}, and
+* this file's declared Output (line ~15) is exactly that path. But porting the
+* control set to the Phase-3 baseline-x-wave definition would NOT make this
+* file reproduce the paper's table, because the table's STRUCTURE changed
+* independently of the control-set bug: 6. paper/tables/tab_robust_alt_outcome_nb2005.tex
+* is now a 2-column Composite/Warga comparison on the absorbing D_treat spec
+* (matching Table tab:robust_cluster_nb2005's village-cluster column), not this
+* file's 3-column MMI(lag1) design (Baseline / Warga-only / 2005-2024). The
+* correct producer is 08_robust_extra_absorbing_nb2005.do (section A), which
+* now exports that table directly (fixed 2026-07-28). Porting the control set
+* here and removing the guard would produce a table with the RIGHT sample but
+* the WRONG columns, and -- because 00_master_paper1_nb2005.do previously ran
+* this step (B5.0c) after 08_robust_extra_absorbing_nb2005.do (B3.1) -- it
+* would silently overwrite the correct table with it. B5.0c has been removed
+* from the master (2026-07-28) rather than fixed, and this file stays disabled.
+*   Old ctrl_base (still used in Col.1-2 below, uncorrected): L_pop L_n_hh
+*   L_any_hh_elec L_rd_asph L_internet L_police L_n_puskesmas L_n_schl_prm
+*   L_mblphn L_dist_district_cap
+* See quality_reports/session_logs/2026-07-17_block0-datalayer.md and
+* quality_reports/2026-07-28_primary_spec_RESOLUTION.md.
 error 601
 * ══════════════════════════════════════════════════════════════════════════
 

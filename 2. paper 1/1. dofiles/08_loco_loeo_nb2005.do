@@ -198,7 +198,6 @@ di as text "  RESULT loeo_cianjur2022: ATT=" %8.4f el(RS,1,1) " SE=" %7.4f el(RS
 * Rows are separate csdid models (samples), columns are ATT/SE/p/N -- a
 * "one-model-per-row" layout, not the standard one-coefficient-per-row esttab
 * layout, so built directly with file write (as in 11_export_staggered_windowed).
-tempname LT
 local rows "full G3 G4 G5 G6 G7 G8"
 foreach r of local rows {
     local star_`r' = cond(`p_`r''<0.01,"***",cond(`p_`r''<0.05,"**",cond(`p_`r''<0.1,"*","")))

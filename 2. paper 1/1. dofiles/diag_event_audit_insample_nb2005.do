@@ -113,6 +113,201 @@ di as text "  in-sample villages where they DISAGREE = " r(N)
 list id_parent_2003 first_event_id onset_wave g_wave ///
     if in_sample_v == 1 & onset_wave != g_wave & !missing(onset_wave), noobs clean
 
+* ================================================================
+* Export tab_event_audit_nb2005.tex (added 2026-07-28).
+*
+* This is a mixed text/numeric gazetteer table (earthquake name, date, max
+* MMI, village counts, onset wave). esttab/estout (and texsave) all wrap
+* their output in their own \begin{table} float, which cannot nest inside
+* main.tex's own \begin{table}...\resizebox{\input{}} wrapper for this file,
+* and Stata matrices (what esttab tabulates) cannot hold strings anyway. So
+* this table is written directly as a \tabular fragment via file write,
+* with every cell value read back out of a verified Stata-built dataset
+* (see below) rather than typed by hand. Every row and aggregate total is
+* computed from 3. temp/event_summary_nb2005.csv (the GIS-side output of
+* gis/10_build_event_assignment.py, master step A.8) -- the SAME source
+* already used above for the in-sample reconciliation.
+*
+* CAVEAT (see session report): the hand-built table's curated province-level
+* region names ("West Sumatra (Solok)", "Pidie Jaya (Aceh)", "Sumatra" for
+* Kabanjahe, etc.) require geographic knowledge beyond the raw USGS ShakeMap
+* catalog and are NOT mechanically reproduced here. This block instead
+* derives a region label from the USGS "place" field (nearest named town,
+* e.g. "Pariaman" for the Sept 2009 Padang earthquake) -- the same
+* transformation gis/13b_event_region_labels.py already applies to Figure 6's
+* 26 stacked events, generalized here to all 87 staggered events. Every
+* numeric column (date, max MMI, first-treated count, onset wave, and the
+* 29-event/4,129-village and 58-event/345-village aggregate totals) IS
+* exactly, mechanically verified against event_summary_nb2005.csv.
+* ================================================================
+preserve
+    import delimited "3. temp/event_summary_nb2005.csv", clear stringcols(1)
+    capture destring onset_wave, replace force
+    drop if onset_wave == 99
+    keep if inrange(onset_wave, 3, 8)
+    di as text ""
+    di as text "==== tab_event_audit_nb2005 build: staggered events (ALL boundaries) = " _N " ===="
+
+    gen int onset_year = .
+    replace onset_year = 2008 if onset_wave == 3
+    replace onset_year = 2011 if onset_wave == 4
+    replace onset_year = 2014 if onset_wave == 5
+    replace onset_year = 2018 if onset_wave == 6
+    replace onset_year = 2021 if onset_wave == 7
+    replace onset_year = 2024 if onset_wave == 8
+
+    capture destring max_mmi n_first_treated, replace force
+    rename event_id id
+    tempfile evsum
+    save `evsum'
+
+    * ---- region label from the USGS catalog "place" field ----
+    import delimited "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv", clear varnames(1)
+    keep id place
+    duplicates drop id, force
+    tempfile cat
+    save `cat'
+
+    use `evsum', clear
+    merge 1:1 id using `cat', keep(master match) nogenerate
+    count if missing(place)
+    di as text "  events with no USGS place match = " r(N)
+    gen str60 region_short = place
+    replace region_short = subinstr(region_short, ", Indonesia", "", .)
+    replace region_short = regexr(region_short, "^.+ of ", "") if regexm(region_short, " of ")
+    replace region_short = regexr(region_short, ",.*$", "")
+    replace region_short = regexr(region_short, "^Pulau +Pulau +", "")
+    replace region_short = strtrim(region_short)
+    replace region_short = "(unidentified)" if missing(region_short)
+
+    * ---- rank by size (selection criterion), matching the paper's note ----
+    gsort -n_first_treated
+    gen long sizerank = _n
+    count if n_first_treated >= 20
+    local n_large = r(N)
+    count
+    local n_all = r(N)
+    local n_small = `n_all' - `n_large'
+    quietly summarize n_first_treated
+    local sum_all = r(sum)
+    quietly summarize n_first_treated in 1/`n_large'
+    local sum_large = r(sum)
+    quietly summarize n_first_treated in 13/`n_large'
+    local sum_further = r(sum)
+    local cnt_further = `n_large' - 12
+    quietly summarize n_first_treated in `=`n_large'+1'/`n_all'
+    local sum_small = r(sum)
+    di as text "  events >=20 villages: `n_large' (sum `sum_all')  top-12 shown, " ///
+        "`cnt_further' further (sum `sum_further'), `n_small' smaller (sum `sum_small')"
+
+    * ---- top-12 by size, then re-sort chronologically for display ----
+    keep in 1/12
+    gen double ev_date_d = date(event_date, "YMD")
+    sort ev_date_d
+    local monnames "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"
+    forvalues i = 1/12 {
+        local ev_`i'  = region_short[`i']
+        local yr_i    = substr(event_date[`i'], 1, 4)
+        local mo_i    = real(substr(event_date[`i'], 6, 2))
+        local monname_i : word `mo_i' of `monnames'
+        local dt_`i'  = "`monname_i' `yr_i'"
+        local mmi_`i' : display %3.1f max_mmi[`i']
+        local nft_`i' = n_first_treated[`i']
+        local oy_`i'  = onset_year[`i']
+    }
+restore
+
+preserve
+    clear
+    set obs 15
+    gen str80 col1_event = ""
+    gen str12 col2_date  = ""
+    gen str8  col3_mmi   = ""
+    gen str12 col4_first = ""
+    gen str14 col5_onset = ""
+
+    forvalues i = 1/12 {
+        replace col1_event = "`ev_`i''"                        in `i'
+        replace col2_date  = "`dt_`i''"                         in `i'
+        replace col3_mmi   = "`mmi_`i''"                        in `i'
+        replace col4_first = string(`nft_`i'', "%9.0fc")        in `i'
+        replace col5_onset = "`oy_`i''"                         in `i'
+    }
+    replace col1_event = "`cnt_further' further events (\$\geq\$20 villages each)" in 13
+    replace col3_mmi   = "---"                                               in 13
+    replace col4_first = string(`sum_further', "%9.0fc")                     in 13
+    replace col5_onset = "2008--2024"                                        in 13
+
+    replace col1_event = "`n_small' smaller events (\$<\$20 villages each)"  in 14
+    replace col3_mmi   = "---"                                               in 14
+    replace col4_first = string(`sum_small', "%9.0fc")                      in 14
+    replace col5_onset = "2008--2024"                                       in 14
+
+    replace col1_event = "Total (`n_large' events, 2008--2024 onset)"       in 15
+    replace col3_mmi   = "---"                                               in 15
+    replace col4_first = string(`sum_all', "%9.0fc")                       in 15
+    replace col5_onset = ""                                                  in 15
+
+    * ---- write the plain \tabular fragment directly (file write) ----
+    * texsave always wraps output in its own \begin{table}...\end{table}
+    * (even with the frag option, which only drops \begin{document}), but
+    * main.tex already supplies its OWN \begin{table}...\resizebox{\input{}}
+    * wrapper for this file (see 6. paper/main.tex, tab:event_audit_nb2005),
+    * matching every other table in 5. output/tables/. Nesting a second
+    * \begin{table} inside main.tex's would not compile, so this table is
+    * written directly as a \tabular fragment via file write -- every cell
+    * value below is read back out of the verified dataset built above
+    * (col1_event .. col5_onset), not typed by hand.
+    file open ftab using "5. output/tables/tab_event_audit_nb2005.tex", write text replace
+    file write ftab "\begin{tabular}{llccc}" _n
+    file write ftab "\toprule" _n
+    file write ftab "Earthquake (region) & Date & Max MMI & First-treated & Onset PODES \\" _n
+    file write ftab " & & (village) & villages & wave \\" _n
+    file write ftab "\midrule" _n
+    forvalues i = 1/12 {
+        local e = col1_event[`i']
+        local d = col2_date[`i']
+        local m = col3_mmi[`i']
+        local f = col4_first[`i']
+        local w = col5_onset[`i']
+        file write ftab "`e' & `d' & `m' & `f' & `w' \\" _n
+    }
+    file write ftab "\addlinespace" _n
+    forvalues i = 13/14 {
+        local e = col1_event[`i']
+        local m = col3_mmi[`i']
+        local f = col4_first[`i']
+        local w = col5_onset[`i']
+        file write ftab "\multicolumn{2}{l}{`e'} & `m' & `f' & `w' \\" _n
+    }
+    file write ftab "\midrule" _n
+    local e15 = col1_event[15]
+    local f15 = col4_first[15]
+    file write ftab "\textbf{`e15'} & & & \textbf{`f15'} & \\" _n
+    file write ftab "\bottomrule" _n
+    file write ftab "\multicolumn{5}{p{0.90\textwidth}}{\footnotesize \textit{Notes:} Each village is" _n
+    file write ftab " assigned to the earliest earthquake exposing it to mean MMI\(\geq\)VI over" _n
+    file write ftab " 2000--2024. The table lists the 12 largest events (selected by first-treated-village" _n
+    file write ftab " count, shown here in chronological order), `cnt_further' further events with at" _n
+    file write ftab " least 20 first-treated villages, and `n_small' smaller events; the `n_large' events" _n
+    file write ftab " with at least 20 villages account for `sum_large' of the `sum_all' staggered-treated" _n
+    file write ftab " villages (2008--2024 onset). Region labels are auto-derived from the nearest named" _n
+    file write ftab " place in the USGS ShakeMap catalog (see gis/13b\_event\_region\_labels.py for the" _n
+    file write ftab " same transformation applied to Figure 6) and are approximate; all counts, dates," _n
+    file write ftab " MMI values, and onset waves are exact. Source: USGS ShakeMap event rasters, native" _n
+    file write ftab " 2005 boundaries.}\\" _n
+    file write ftab "\end{tabular}" _n
+    file close ftab
+
+    capture confirm file "5. output/tables/tab_event_audit_nb2005.tex"
+    if _rc {
+        di as error _newline "  GAGAL: tab_event_audit_nb2005.tex tidak terbentuk"
+    }
+    else {
+        di as text _newline "  tabel terkonfirmasi: 5. output/tables/tab_event_audit_nb2005.tex"
+    }
+restore
+
 di as text ""
 di as text "diag_event_audit_insample_nb2005.do DONE $S_DATE $S_TIME"
 log close

@@ -27,6 +27,13 @@ di as text "==== PGA-derived MMI robustness, window-aligned — $S_DATE $S_TIME 
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
 global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
+* [2026-07-28 fix] $ctrl_base holds LEVEL baseline covariates for csdid.
+* Those are time-invariant, so inside reghdfe with absorb(village_code ...)
+* they are collinear with the village FE and are SILENTLY DROPPED -- a
+* "Controls: Yes" table row would then be false. reghdfe must use the
+* baseline x wave interactions instead.
+global ctrl_bxw "bxw_any_hh_elec_3 bxw_any_hh_elec_4 bxw_any_hh_elec_5 bxw_any_hh_elec_6 bxw_any_hh_elec_7 bxw_any_hh_elec_8 bxw_rd_asph_3 bxw_rd_asph_4 bxw_rd_asph_5 bxw_rd_asph_6 bxw_rd_asph_7 bxw_rd_asph_8 bxw_internet_3 bxw_internet_4 bxw_internet_5 bxw_internet_6 bxw_internet_7 bxw_internet_8 bxw_police_3 bxw_police_4 bxw_police_5 bxw_police_6 bxw_police_7 bxw_police_8 bxw_pusk_avail_3 bxw_pusk_avail_4 bxw_pusk_avail_5 bxw_pusk_avail_6 bxw_pusk_avail_7 bxw_pusk_avail_8 bxw_n_schl_prm_3 bxw_n_schl_prm_4 bxw_n_schl_prm_5 bxw_n_schl_prm_6 bxw_n_schl_prm_7 bxw_n_schl_prm_8 bxw_dist_district_cap_3 bxw_dist_district_cap_4 bxw_dist_district_cap_5 bxw_dist_district_cap_6 bxw_dist_district_cap_7 bxw_dist_district_cap_8"
+
 
 * ── First PGA-MMI>=VI event date per village-parent (windowed, mirrors MMI) ────
 import delimited "4. cleandata/pga_event_raw.csv", clear varnames(1) stringcols(1)
@@ -89,12 +96,12 @@ di as text "  RESULT any_nc: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p
 
 di as text ""
 di as text "==== (B) absorbing TWFE with controls ===="
-reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+reghdfe conflict_any D_treat $ctrl_bxw, absorb(village_code wave_num) vce(cluster village_code)
 local pga_ctrl_b = _b[D_treat]
 local pga_ctrl_se = _se[D_treat]
 local pga_ctrl_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT any_ctrl: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
-reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+reghdfe conflict_warga D_treat $ctrl_bxw, absorb(village_code wave_num) vce(cluster village_code)
 local pga_wctrl_b = _b[D_treat]
 local pga_wctrl_se = _se[D_treat]
 local pga_wctrl_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
@@ -159,13 +166,13 @@ local sm_nc_se = _se[D_treat]
 local sm_nc_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT sm_any_nc: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
 
-reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+reghdfe conflict_any D_treat $ctrl_bxw, absorb(village_code wave_num) vce(cluster village_code)
 local sm_ctrl_b = _b[D_treat]
 local sm_ctrl_se = _se[D_treat]
 local sm_ctrl_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT sm_any_ctrl: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
 
-reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+reghdfe conflict_warga D_treat $ctrl_bxw, absorb(village_code wave_num) vce(cluster village_code)
 local sm_wctrl_b = _b[D_treat]
 local sm_wctrl_se = _se[D_treat]
 local sm_wctrl_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
