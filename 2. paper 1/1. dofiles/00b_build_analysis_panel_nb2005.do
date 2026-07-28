@@ -154,6 +154,15 @@ di "    baseline(2005) x gelombang = -0.01043 (0.00261)"
 di "    tanpa kontrol              = -0.01120 (0.00251)"
 di "    ctrl_base lama (cacat)     = -0.01857 (0.00326)"
 
+* ── 6b. buang variabel bentukan agar tidak bertabrakan di hilir ──────────────
+* Do-file hilir membangun sendiri wave_num, g_wave, D_treat, dan me-merge
+* exposure. Kalau panel ikut membawanya, `gen` gagal r(110) dan `merge` bentrok.
+* Nilai bxw_* sudah terlanjur dihitung memakai wave_num, jadi aman dibuang di
+* sini: yang tersisa hanyalah TAMBAHAN yang tidak dimiliki panel lama.
+drop wave_num g_wave D_treat first_event
+drop mmi_w0 mmi_w1 mmi_w2 mmi_w3 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1
+di _newline "  variabel bentukan dibuang; panel = panel lama + b0_* + bxw_* + nagari"
+
 * ── 7. kompatibilitas drop-in ────────────────────────────────────────────────
 * Do-file hilir merge pada id_parent_2003 (yang di panel lama SEBENARNYA berisi
 * id_parent_2005 setelah rename M1). Simpan kedua nama dengan isi identik supaya

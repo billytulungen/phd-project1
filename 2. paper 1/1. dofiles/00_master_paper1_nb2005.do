@@ -147,6 +147,14 @@ if `run_prep' {
     * battery runs unchanged on native-2005 exposure. It was never registered here,
     * so the master silently ran without it.
     _step "B0.0" "1. dofiles/12_reanchor2005/M1_dropin_2005_inputs.do"        // -> native panel + firstexp/exposure/mech drop-ins
+    * B0.0b (added 2026-07-28): builds analysis_panel_nb2005.dta = native panel
+    * PLUS baseline covariates from PODES 2003 (enumerated August 2002). The old
+    * $ctrl_base was all LAGGED covariates, which (a) deleted the entire first
+    * wave, 17.9% of the panel, doubling the estimate, and (b) contained three
+    * variables that earthquakes move (primary schools, asphalt road, police),
+    * i.e. bad controls. Every downstream step now loads this panel.
+    * See quality_reports/2026-07-28_primary_spec_RESOLUTION.md.
+    _step "B0.0b" "1. dofiles/00b_build_analysis_panel_nb2005.do"             // -> analysis_panel_nb2005.dta (b0_*, bxw_*)
     * B0.1 DISABLED 2026-07-17. It rebuilt firstexp_windowed_nb2005.dta from
     * "4. cleandata/mmi_event_raw.csv" (5 May, 2003-anchored, 1,676,710 rows) and so
     * OVERWROTE B0.0's native-2005 cohort (built from mmi_event_native_b2005.csv,
@@ -269,6 +277,12 @@ if `run_ident' {
 *         tab_composition_shocklevel  (hand from logs)
 ********************************************************************************
 if `run_mech' {
+    * B5.0 (added 2026-07-28): the seven variables formerly used as controls,
+    * now estimated as OUTCOMES. Three respond to exposure (primary schools
+    * +0.114, asphalt road +0.038, police -0.013), which is why they cannot serve
+    * as controls -- and the response is itself a reportable mechanism:
+    * reconstruction arrives while police presence falls.
+    _step "B5.0" "1. dofiles/09_mech_ctrlvars_firststage_nb2005.do"           // -> tab_mech_ctrlvars_nb2005
     _step "B5.1" "1. dofiles/09_mech_fresh_firststage_nb2005.do"             // theft/assault first stage
     _step "B5.2" "1. dofiles/09_mech_crime_split_nb2005.do"                  // individual vs collective split
     // Registered 2026-07-20: unregistered orphan, and the SOLE source of
