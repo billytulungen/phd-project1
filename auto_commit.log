@@ -18647,3 +18647,14 @@ fatal: unable to access 'https://github.com/billytulungen/phd-dissertation.git/'
  create mode 100644 2. paper 1/1. dofiles/00b_build_analysis_panel_nb2005.do
  create mode 100644 2. paper 1/1. dofiles/09_mech_ctrlvars_firststage_nb2005.do
 fatal: unable to access 'https://github.com/billytulungen/phd-dissertation.git/': Failed to connect to github.com port 443 after 75018 ms: Couldn't connect to server
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+  (commit or discard the untracked or modified content in submodules)
+	modified:   my-academic-tools (modified content, untracked content)
+
+no changes added to commit (use "git add" and/or "git commit -a")
+fatal: could not read Username for 'https://github.com': Device not configured
