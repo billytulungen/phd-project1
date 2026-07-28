@@ -38,6 +38,19 @@ di _dup(70) "="
 * Lihat quality_reports/2026-07-28_primary_spec_RESOLUTION.md.
 
 use "4. cleandata/analysis_panel_nb2005.dta", clear
+
+* Panel analisis sengaja TIDAK membawa wave_num/g_wave/D_treat (lihat 00b):
+* do-file hilir membangunnya sendiri agar tidak bertabrakan r(110).
+gen wave_num = .
+forvalues i = 2/8 {
+    local yr : word `=`i'-1' of 2005 2008 2011 2014 2018 2021 2024
+    replace wave_num = `i' if year_podes == `yr'
+}
+merge m:1 id_parent_2005 using "3. temp/firstexp_windowed_p2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if mi(g_wave)
+gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
+
 drop if g_wave == 2                       // drop 2008 pilot cohort (as in headline)
 
 local CTRL "any_hh_elec rd_asph internet police pusk_avail n_schl_prm dist_district_cap"

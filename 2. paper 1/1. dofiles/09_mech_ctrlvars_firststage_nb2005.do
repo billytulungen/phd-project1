@@ -35,6 +35,21 @@ di _dup(78) "="
 use "4. cleandata/analysis_panel_nb2005.dta", clear
 di "  panel: N=" _N
 
+* Panel analisis sengaja TIDAK membawa wave_num/g_wave/D_treat: do-file hilir
+* membangunnya sendiri, dan kalau panel ikut membawanya `gen` gagal r(110).
+* Jadi bangun di sini, sama persis seperti spesifikasi utama.
+gen wave_num = .
+forvalues i = 2/8 {
+    local yr : word `=`i'-1' of 2005 2008 2011 2014 2018 2021 2024
+    replace wave_num = `i' if year_podes == `yr'
+}
+merge m:1 id_parent_2005 using "3. temp/firstexp_windowed_p2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if mi(g_wave)
+gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
+qui count if D_treat == 1
+di "  village-waves terpapar: " r(N)
+
 local CTRL "n_schl_prm rd_asph any_hh_elec police pusk_avail internet dist_district_cap"
 
 label var L_n_schl_prm        "Primary schools"

@@ -47,7 +47,10 @@ use "4. cleandata/analysis_panel_nb2005.dta", clear
 keep if in_sample == 1
 * NOTE: id_parent_2003 is the legacy name for the 2005 boundary; the threshold
 * cohorts are keyed on id_parent_2005 = same codes. Rebuild that key for merge.
-gen id_parent_2005 = id_parent_2003
+* [2026-07-28] analysis_panel_nb2005.dta sudah memuat id_parent_2005;
+* gen telanjang gagal r(110). Buat hanya bila belum ada.
+capture confirm variable id_parent_2005
+if _rc gen id_parent_2005 = id_parent_2003
 gen wave_num = .
 replace wave_num = 2 if year_podes==2005
 replace wave_num = 3 if year_podes==2008
