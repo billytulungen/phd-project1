@@ -92,6 +92,79 @@ which is expected: it discards the already-treated comparisons that TWFE retains
   built-in cross-validation (jorong-aggregated gate versus the nagari questionnaire's
   own gate, 0.0617 vs 0.0617, zero of 648 nagari disagreeing) is unaffected.
 
+## Addendum: the covariates were also bad controls
+
+The wave-deletion defect was only half the problem. Regressing each covariate on
+`D_treat` itself (village and wave fixed effects, baseline controls, clustered by
+village) shows that exposure **moves three of the seven**:
+
+| Covariate | b | SE | p | Untreated mean | Relative |
+|---|---|---|---|---|---|
+| Primary schools | **+0.1139** | 0.0204 | <0.0001 | 2.545 | +4.5% |
+| Asphalt road | **+0.0379** | 0.0067 | <0.0001 | 0.737 | +5.1 pp |
+| Police post | **−0.0131** | 0.0042 | 0.0020 | 0.125 | −10.4% |
+| HH electricity | +0.0036 | 0.0025 | 0.156 | 0.985 | — |
+| Health centre | +0.0036 | 0.0050 | 0.476 | 0.425 | — |
+| Internet | +0.0044 | 0.0055 | 0.423 | 0.217 | — |
+| Distance to capital | −0.1268 | 0.2648 | 0.632 | 33.85 | — |
+
+The signs matter. Schools and roads *rise* after exposure: this is reconstruction,
+not damage. Police presence *falls* by a tenth. Conditioning on lagged values of
+these variables therefore closes the post-disaster reconstruction channel, which is
+one of the most plausible explanations for the conflict decline itself. Lagging does
+not help, because `D_treat` is absorbing: for a village already treated at *t*−1,
+the lagged covariate at *t* is a post-treatment quantity.
+
+**Resolution: covariates enter as baseline (PODES 2003, August 2002) values
+interacted with wave dummies.** Baseline values are pre-treatment by construction, so
+they are admissible even for the responsive variables. The responsive variables
+additionally enter the mechanism section as *outcomes*
+(`tab_mech_ctrlvars_nb2005.tex`), where their response is the finding rather than a
+nuisance.
+
+Control ladder, `conflict_any`, absorbing `D_treat`:
+
+| Spec | b | SE | p |
+|---|---|---|---|
+| No controls (immune) | −0.01120 | 0.00251 | <0.0001 |
+| Baseline(2005) × wave (immune) | −0.01043 | 0.00261 | 0.0001 |
+| **Baseline(2002) × wave (adopted)** | **−0.01232** | **0.00256** | **<0.0001** |
+| Lagged covariates (contaminated) | −0.01857 | 0.00326 | <0.0001 |
+
+Baseline 2002 is preferred over baseline 2005 because it is contaminated for only
+793 of 9,158 ever-treated villages (8.7%) versus 4,681 (51.1%).
+
+### The episodic specification recovers
+
+The `d6_w1` estimate whose collapse triggered this entire investigation returns once
+the covariates are fixed:
+
+| | b | SE | p | N |
+|---|---|---|---|---|
+| Old panel, lagged covariates | −0.0090 | 0.0031 | 0.003 | 243,440 |
+| New panel, lagged covariates | −0.0032 | 0.0032 | 0.325 | 245,657 |
+| **New panel, baseline covariates** | **−0.0084** | **0.0029** | **~0.004** | **289,303** |
+
+`conflict_warga` is likewise significant at −0.0052 (SE 0.0025). The collapse was
+never about West Sumatra.
+
+### Knock-on: the heterogeneity results were also contaminated
+
+`09_mechanism_het_nb2005.do` used `z_L_police` and `z_L_rd_asph` as moderators while
+`$ctrl_base` contained `L_police` and `L_rd_asph` — the same variable entered twice,
+and the moderator was itself a post-treatment quantity that exposure moves. With
+baseline moderators and the moderator's own baseline excluded from the controls:
+
+| Moderator | Before | After |
+|---|---|---|
+| Police post | −0.0096\*\*\* ("monitoring channel") | **−0.00003, t = −0.01** |
+| Asphalt road | null | **−0.0061, t = −2.48** |
+| Distance to capital | null | **+0.0061, t = +2.10** |
+
+The paper's "monitoring/police channel" claim does not survive. What replaces it is
+coherent: the conflict-reducing effect is concentrated in better-connected villages,
+which is consistent with reconstruction reaching them.
+
 ## Required follow-up
 
 1. Change the primary specification in the analysis do-files to missing-indicator
