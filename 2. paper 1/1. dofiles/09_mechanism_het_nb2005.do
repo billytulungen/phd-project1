@@ -24,42 +24,58 @@ di _dup(70) "="
 * disseminating them), so they were fabricated zeros and are now honestly missing.
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
-global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+* DIPERBAIKI 2026-07-28. Dua cacat sekaligus di versi lama:
+*  (a) MODERATOR IKUT JADI KONTROL. Regresi memakai c.D_treat##c.z_L_police
+*      sementara $ctrl_base memuat L_police, jadi variabel yang sama masuk dua
+*      kali. Sama untuk rd_asph dan dist_district_cap.
+*  (b) MODERATOR TERKONTAMINASI. z_L_police dan z_L_rd_asph dibangun dari nilai
+*      PASCA-perlakuan, dan uji tahap-pertama membuktikan gempa menggerakkan
+*      keduanya (police -0.0131 p=0.002; rd_asph +0.0379 p<0.001). Moderator yang
+*      dipengaruhi perlakuan tidak bisa menjawab "apakah efeknya berbeda menurut
+*      kondisi awal".
+* Perbaikan: moderator dan kontrol sama-sama memakai nilai BASELINE 2002
+* (pra-perlakuan), dan baseline milik moderator dikeluarkan dari vektor kontrol.
+* Lihat quality_reports/2026-07-28_primary_spec_RESOLUTION.md.
 
-use "4. cleandata/podes_mmi_native_b2005.dta", clear
-keep if in_sample == 1
-
-* ── Absorbing windowed first-exposure treatment (same as headline) ─────────────
-merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
-    keepusing(g_wave) keep(master match) nogenerate
-replace g_wave = 0 if missing(g_wave)
-gen wave_num = .
-replace wave_num = 2 if year_podes == 2005
-replace wave_num = 3 if year_podes == 2008
-replace wave_num = 4 if year_podes == 2011
-replace wave_num = 5 if year_podes == 2014
-replace wave_num = 6 if year_podes == 2018
-replace wave_num = 7 if year_podes == 2021
-replace wave_num = 8 if year_podes == 2024
+use "4. cleandata/analysis_panel_nb2005.dta", clear
 drop if g_wave == 2                       // drop 2008 pilot cohort (as in headline)
-gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
+
+local CTRL "any_hh_elec rd_asph internet police pusk_avail n_schl_prm dist_district_cap"
 
 * ── Baseline mean ─────────────────────────────────────────────────────────────
 summarize conflict_any
 scalar baseline_mean = r(mean)
 di "Baseline conflict mean: " baseline_mean "   N: " _N
 
-* ── Standardize moderators (mean zero, unit SD) ────────────────────────────────
-foreach v in L_police L_rd_asph L_dist_district_cap {
-    quietly summarize `v'
-    gen z_`v' = (`v' - r(mean)) / r(sd)
-    di "Standardized `v': mean=" r(mean) " sd=" r(sd)
+* ── Standardize moderators, dari nilai BASELINE (pra-perlakuan) ───────────────
+foreach v in police rd_asph dist_district_cap {
+    quietly summarize b0_`v'
+    gen z_L_`v' = (b0_`v' - r(mean)) / r(sd)
+    label var z_L_`v' "Baseline `v', standardised"
+    di "Standardized baseline `v': mean=" r(mean) " sd=" r(sd)
 }
+
+* ── Vektor kontrol per moderator: baseline x gelombang, KECUALI milik moderator
+capture program drop _ctrlx
+program define _ctrlx, rclass
+    args own
+    local CTRL "any_hh_elec rd_asph internet police pusk_avail n_schl_prm dist_district_cap"
+    local out ""
+    foreach c of local CTRL {
+        if "`c'" != "`own'" {
+            forvalues w = 3/8 {
+                local out "`out' bxw_`c'_`w'"
+            }
+        }
+    }
+    return local ctrl "`out'"
+end
 
 * ── Column 1: Police presence x D_treat (monitoring channel) ──────────────────
 di ""
 di "--- COL 1: D_treat x z_L_police (monitoring/coordination) ---"
-reghdfe conflict_any c.D_treat##c.z_L_police $ctrl_base, ///
+_ctrlx police
+reghdfe conflict_any c.D_treat##c.z_L_police `r(ctrl)', ///
     absorb(village_code wave_num) vce(cluster village_code)
 eststo het1
 di "N col1: " e(N)
@@ -70,7 +86,8 @@ di "b(interact):    " _b[c.D_treat#c.z_L_police] " SE=" _se[c.D_treat#c.z_L_poli
 * ── Column 2: Road access x D_treat (contact disruption channel) ──────────────
 di ""
 di "--- COL 2: D_treat x z_L_rd_asph (contact disruption) ---"
-reghdfe conflict_any c.D_treat##c.z_L_rd_asph $ctrl_base, ///
+_ctrlx rd_asph
+reghdfe conflict_any c.D_treat##c.z_L_rd_asph `r(ctrl)', ///
     absorb(village_code wave_num) vce(cluster village_code)
 eststo het2
 di "N col2: " e(N)
@@ -81,7 +98,8 @@ di "b(interact):    " _b[c.D_treat#c.z_L_rd_asph] " SE=" _se[c.D_treat#c.z_L_rd_
 * ── Column 3: Distance to capital x D_treat (state capacity channel) ──────────
 di ""
 di "--- COL 3: D_treat x z_L_dist_district_cap (state capacity / reach) ---"
-reghdfe conflict_any c.D_treat##c.z_L_dist_district_cap $ctrl_base, ///
+_ctrlx dist_district_cap
+reghdfe conflict_any c.D_treat##c.z_L_dist_district_cap `r(ctrl)', ///
     absorb(village_code wave_num) vce(cluster village_code)
 eststo het3
 di "N col3: " e(N)
