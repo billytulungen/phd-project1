@@ -1,0 +1,31 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{5}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}&\multicolumn{1}{c}{(5)}\\
+                    &\multicolumn{1}{c}{Communal}&\multicolumn{1}{c}{Theft}&\multicolumn{1}{c}{Robbery}&\multicolumn{1}{c}{Assault}&\multicolumn{1}{c}{Warga}\\
+\midrule
+Absorbing $D\_{treat}$&     -0.0083\sym{***}&      0.0537\sym{***}&     -0.0073\sym{**} &      0.0001         &     -0.0023         \\
+                    &    (0.0029)         &    (0.0072)         &    (0.0029)         &    (0.0038)         &    (0.0023)         \\
+\midrule
+FWER p (Westfall-Young)&        0.02         &        0.00         &        0.05         &        0.98         &        0.50         \\
+FDR q (Benjamini-Hochberg)&       0.010         &       0.000         &       0.019         &       0.988         &       0.383         \\
+Baseline mean       &       0.024         &       0.412         &       0.029         &       0.054         &       0.016         \\
+Observations        &     211,257         &     211,257         &     211,257         &     211,257         &     211,257         \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize Each column is a separate absorbing regression (village and wave fixed effects, no controls) of the}\\
+\multicolumn{6}{l}{\footnotesize indicated outcome on window-aligned exposure D\_treat, on the common sample of five crime-module}\\
+\multicolumn{6}{l}{\footnotesize waves (2005, 2008, 2018, 2021, 2024) restricted to village-waves where all five outcomes are}\\
+\multicolumn{6}{l}{\footnotesize non-missing. Communal is the collective violent composite conflict indicator; Theft is individual}\\
+\multicolumn{6}{l}{\footnotesize economic crime; Robbery is property crime with violence; Assault is individual violent crime; Warga}\\
+\multicolumn{6}{l}{\footnotesize is the civilian-versus-civilian communal subtype whose survey definition is stable across all waves.}\\
+\multicolumn{6}{l}{\footnotesize FWER p is the Westfall--Young step-down family-wise error-rate correction (500 village-block}\\
+\multicolumn{6}{l}{\footnotesize bootstrap resamples, seed 42); FDR q is the Benjamini--Hochberg false-discovery-rate value computed}\\
+\multicolumn{6}{l}{\footnotesize on the five per-outcome p-values. Formal cross-outcome composition tests (village-clustered, from}\\
+\multicolumn{6}{l}{\footnotesize the outcome-interacted stacked model on this same sample): theft vs.\ communal F=   66.62 p= 0.000;}\\
+\multicolumn{6}{l}{\footnotesize theft vs.\ warga F=   57.17 p= 0.000; theft vs.\ assault F=   48.97 p= 0.000.}\\
+\multicolumn{6}{l}{\footnotesize Kabupaten-clustered robustness: theft vs.\ communal F=   11.92 p= 0.001;}\\
+\multicolumn{6}{l}{\footnotesize theft vs.\ warga F=   10.33 p= 0.001. Standard errors clustered at the village level}\\
+\multicolumn{6}{l}{\footnotesize in parentheses. * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}
