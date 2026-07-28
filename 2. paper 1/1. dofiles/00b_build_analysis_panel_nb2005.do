@@ -163,6 +163,12 @@ drop wave_num g_wave D_treat first_event
 drop mmi_w0 mmi_w1 mmi_w2 mmi_w3 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1
 di _newline "  variabel bentukan dibuang; panel = panel lama + b0_* + bxw_* + nagari"
 
+* prov_id_2005: dipakai 12e (uji drop-Aceh) dan hanya dibuat oleh 12a, yang tidak
+* dipanggil di jalur ini. Aman ditambahkan; tidak ada do-file hilir yang membuatnya
+* sendiri, jadi tidak akan bertabrakan r(110).
+gen int prov_id_2005 = real(substr(id_parent_2005, 1, 2))
+label var prov_id_2005 "Kode provinsi (2 digit pertama id_parent_2005)"
+
 * ── 7. kompatibilitas drop-in ────────────────────────────────────────────────
 * Do-file hilir merge pada id_parent_2003 (yang di panel lama SEBENARNYA berisi
 * id_parent_2005 setelah rename M1). Simpan kedua nama dengan isi identik supaya

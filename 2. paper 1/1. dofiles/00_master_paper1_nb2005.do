@@ -79,6 +79,9 @@ local run_mech    = 1   // [B5] mechanisms
 local run_fig     = 1   // [B6] figures (Stata part)
 
 * -- helpers ------------------------------------------------------------------
+global FAILED   ""
+global N_FAILED = 0
+
 capture program drop _step
 program define _step
     args tag file
@@ -91,7 +94,19 @@ program define _step
     * Chaining them via `do` therefore died at the second heavy step until this was
     * added (2026-07-18). `clear` (not `clear all`) so _step and the run-flags survive.
     clear
-    do "`file'"
+    * RESILIENT (2026-07-28). Previously this was a bare `do`, so the FIRST child
+    * error aborted the entire master. On 28 Jul that cost five hours: the run died
+    * at step 4 of ~92 on a single missing variable and never resumed, while the
+    * log looked merely "quiet". Each step is now captured; failures are recorded
+    * and the run continues, so ONE pass surfaces EVERY failure instead of one per
+    * run. The summary at the end is the authoritative pass/fail list -- an empty
+    * $FAILED is the only acceptable outcome.
+    capture noisily do "`file'"
+    if _rc {
+        di as error "[`tag'] FAILED rc=" _rc "  (`file')"
+        global FAILED "$FAILED `tag'(rc=`_rc')"
+        global N_FAILED = $N_FAILED + 1
+    }
     * The child just ran `clear all`, which drops the sibling program _pystep
     * (_step itself survives because it is on the execution stack). Re-establish
     * _pystep so the next python step is recognised. See _reassert_pystep.do.
@@ -338,5 +353,16 @@ di as text _newline(2) _dup(78) "="
 di as text "00_master_paper1_nb2005.do  DONE  $S_DATE $S_TIME"
 di as text "Tables -> 5. output/tables/   Figures -> 5. output/figures/   Logs -> 2. log/"
 di as text "Reconcile numbers into the 6. paper hand-polished tables per REPLICATION.md."
+di as text _dup(78) "="
+di as text _newline "STEP FAILURE SUMMARY (authoritative; added 2026-07-28)"
+di as text _dup(78) "-"
+if $N_FAILED == 0 {
+    di as text "  All steps completed with rc=0."
+}
+else {
+    di as error "  $N_FAILED step(s) FAILED:"
+    di as error "  $FAILED"
+    di as error "  -> fix these before trusting any table or figure from this run."
+}
 di as text _dup(78) "="
 capture log close master
