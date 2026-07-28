@@ -18642,3 +18642,8 @@ Changes not staged for commit:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 fatal: unable to access 'https://github.com/billytulungen/phd-dissertation.git/': Failed to connect to github.com port 443 after 75063 ms: Couldn't connect to server
+[main a4ad864] auto: sync 2026-07-28 09:00
+ 3 files changed, 298 insertions(+), 25 deletions(-)
+ create mode 100644 2. paper 1/1. dofiles/00b_build_analysis_panel_nb2005.do
+ create mode 100644 2. paper 1/1. dofiles/09_mech_ctrlvars_firststage_nb2005.do
+fatal: unable to access 'https://github.com/billytulungen/phd-dissertation.git/': Failed to connect to github.com port 443 after 75018 ms: Couldn't connect to server
