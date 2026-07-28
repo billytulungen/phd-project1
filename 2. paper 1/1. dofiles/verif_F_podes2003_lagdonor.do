@@ -39,10 +39,14 @@ keep id_parent_2003 id_parent_2005
 drop if mi(id_parent_2003) | mi(id_parent_2005)
 duplicates drop
 di "  pasangan unik (2003,2005): " _N
-qui levelsof id_parent_2003
-di "  induk 2003 unik: " r(r)
-qui levelsof id_parent_2005
-di "  induk 2005 unik: " r(r)
+* levelsof gagal r(198) pada kardinalitas segini (batas panjang makro) -- pakai tag
+qui bysort id_parent_2003: gen byte _t3 = (_n == 1)
+qui count if _t3
+di "  induk 2003 unik: " r(N)
+qui bysort id_parent_2005: gen byte _t5 = (_n == 1)
+qui count if _t5
+di "  induk 2005 unik: " r(N)
+drop _t3 _t5
 tempfile bridge
 qui save `bridge'
 
