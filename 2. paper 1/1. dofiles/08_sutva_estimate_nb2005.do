@@ -1,3 +1,6 @@
+* [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
+* sumber data -> analysis_panel_nb2005.dta. Lihat
+* quality_reports/2026-07-28_primary_spec_RESOLUTION.md
 ********************************************************************************
 * 08_sutva_estimate_nb2005.do
 * SUTVA / spatial-spillover test for absorbing windowed first exposure (nb2005).
@@ -23,14 +26,14 @@ di as text " Date: $S_DATE $S_TIME"
 * disseminating them), so they were fabricated zeros and are now honestly missing.
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
-global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
 
 * spatial objects
 import delimited "3. temp/sutva_spatial_nb2005.csv", clear
 tempfile sp
 save `sp'
 
-use "4. cleandata/podes_mmi_native_b2005.dta", clear
+use "4. cleandata/analysis_panel_nb2005.dta", clear
 keep if in_sample == 1
 merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
     keepusing(g_wave) keep(master match) nogenerate

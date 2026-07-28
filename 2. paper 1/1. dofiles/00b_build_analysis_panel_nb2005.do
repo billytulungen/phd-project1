@@ -154,6 +154,16 @@ di "    baseline(2005) x gelombang = -0.01043 (0.00261)"
 di "    tanpa kontrol              = -0.01120 (0.00251)"
 di "    ctrl_base lama (cacat)     = -0.01857 (0.00326)"
 
+* ── 7. kompatibilitas drop-in ────────────────────────────────────────────────
+* Do-file hilir merge pada id_parent_2003 (yang di panel lama SEBENARNYA berisi
+* id_parent_2005 setelah rename M1). Simpan kedua nama dengan isi identik supaya
+* panel ini bisa menggantikan podes_mmi_native_b2005.dta tanpa menyunting merge.
+gen str10 id_parent_2003 = id_parent_2005
+label var id_parent_2003 "Alias id_parent_2005 (kompatibilitas hilir; isi identik)"
+qui count if id_parent_2003 != id_parent_2005
+assert r(N) == 0
+di _newline "  alias id_parent_2003 dibuat (identik dengan id_parent_2005)"
+
 compress
 save "4. cleandata/analysis_panel_nb2005.dta", replace
 di _newline "  disimpan: 4. cleandata/analysis_panel_nb2005.dta"

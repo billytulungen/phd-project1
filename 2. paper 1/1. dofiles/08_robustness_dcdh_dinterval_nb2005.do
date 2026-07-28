@@ -1,3 +1,6 @@
+* [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
+* sumber data -> analysis_panel_nb2005.dta. Lihat
+* quality_reports/2026-07-28_primary_spec_RESOLUTION.md
 ********************************************************************************
 * 08_robustness_dcdh_dinterval_nb2005.do
 * Construct D_interval and run dCdH (did_multiplegt_dyn) for nb2005 baseline
@@ -105,7 +108,7 @@ save "3. temp/D_interval_nb2005_temp.dta", replace
 di as text "Saved: 3. temp/D_interval_nb2005_temp.dta"
 
 * ── Step 8: Load main nb2005 panel ──────────────────────────────────────────
-use "4. cleandata/podes_mmi_native_b2005.dta", clear
+use "4. cleandata/analysis_panel_nb2005.dta", clear
 keep if in_sample == 1
 di as text "N in_sample: " _N
 
@@ -140,7 +143,7 @@ label var wave_num "Survey wave ordinal (1=earliest)"
 * disseminating them), so they were fabricated zeros and are now honestly missing.
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
-global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+global ctrl_base "bxw_any_hh_elec_3 bxw_any_hh_elec_4 bxw_any_hh_elec_5 bxw_any_hh_elec_6 bxw_any_hh_elec_7 bxw_any_hh_elec_8 bxw_rd_asph_3 bxw_rd_asph_4 bxw_rd_asph_5 bxw_rd_asph_6 bxw_rd_asph_7 bxw_rd_asph_8 bxw_internet_3 bxw_internet_4 bxw_internet_5 bxw_internet_6 bxw_internet_7 bxw_internet_8 bxw_police_3 bxw_police_4 bxw_police_5 bxw_police_6 bxw_police_7 bxw_police_8 bxw_pusk_avail_3 bxw_pusk_avail_4 bxw_pusk_avail_5 bxw_pusk_avail_6 bxw_pusk_avail_7 bxw_pusk_avail_8 bxw_n_schl_prm_3 bxw_n_schl_prm_4 bxw_n_schl_prm_5 bxw_n_schl_prm_6 bxw_n_schl_prm_7 bxw_n_schl_prm_8 bxw_dist_district_cap_3 bxw_dist_district_cap_4 bxw_dist_district_cap_5 bxw_dist_district_cap_6 bxw_dist_district_cap_7 bxw_dist_district_cap_8"
 
 * ── Step 12: TWFE benchmark with D_interval ──────────────────────────────────
 di as text ""

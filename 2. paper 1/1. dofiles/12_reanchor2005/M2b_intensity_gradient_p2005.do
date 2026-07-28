@@ -1,3 +1,6 @@
+* [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
+* sumber data -> analysis_panel_nb2005.dta. Lihat
+* quality_reports/2026-07-28_primary_spec_RESOLUTION.md
 ********************************************************************************
 * M2b_intensity_gradient_p2005.do
 * Absorbing first-exposure intensity gradient at native 2005: MMI>=V/VI/VII.
@@ -15,7 +18,7 @@ log using "2. log/M2b_intensity_gradient_p2005.log", replace text
 * disseminating them), so they were fabricated zeros and are now honestly missing.
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
-global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
 
 di as text "==== Intensity gradient (native 2005 absorbing first exposure) ===="
 
@@ -40,7 +43,7 @@ foreach thr in 5 6 7 {
     save `coh`thr''
 }
 
-use "4. cleandata/podes_mmi_native_b2005.dta", clear
+use "4. cleandata/analysis_panel_nb2005.dta", clear
 keep if in_sample == 1
 * NOTE: id_parent_2003 is the legacy name for the 2005 boundary; the threshold
 * cohorts are keyed on id_parent_2005 = same codes. Rebuild that key for merge.

@@ -1,3 +1,6 @@
+* [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
+* sumber data -> analysis_panel_nb2005.dta. Lihat
+* quality_reports/2026-07-28_primary_spec_RESOLUTION.md
 ********************************************************************************
 * 35_honestdid_csdid_nb2005.do
 * HonestDiD (Rambachan & Roth 2023) on the PRIMARY estimator, CS(2021).
@@ -35,7 +38,7 @@ if _rc {
     exit 199
 }
 
-use "4. cleandata/podes_mmi_native_b2005.dta", clear
+use "4. cleandata/analysis_panel_nb2005.dta", clear
 keep if in_sample == 1
 gen wave_num = .
 local yrs "2005 2008 2011 2014 2018 2021 2024"
@@ -48,7 +51,7 @@ merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 replace g_wave = 0 if missing(g_wave)
 drop if g_wave == 2
 
-global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
 
 tempname pf
 postfile `pf' str16 outcome double mbar double lb double ub ///

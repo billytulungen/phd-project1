@@ -1,3 +1,6 @@
+* [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
+* sumber data -> analysis_panel_nb2005.dta. Lihat
+* quality_reports/2026-07-28_primary_spec_RESOLUTION.md
 ********************************************************************************
 * 33_pga_windowed_robust_nb2005.do
 * Measurement robustness (referee 11 / CLAUDE.md): re-estimate the main design
@@ -23,7 +26,7 @@ di as text "==== PGA-derived MMI robustness, window-aligned — $S_DATE $S_TIME 
 * disseminating them), so they were fabricated zeros and are now honestly missing.
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
-global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
 
 * ── First PGA-MMI>=VI event date per village-parent (windowed, mirrors MMI) ────
 import delimited "4. cleandata/pga_event_raw.csv", clear varnames(1) stringcols(1)
@@ -58,7 +61,7 @@ tempfile pga
 save `pga'
 
 * ── Merge to panel, absorbing D_treat ─────────────────────────────────────────
-use "4. cleandata/podes_mmi_native_b2005.dta", clear
+use "4. cleandata/analysis_panel_nb2005.dta", clear
 keep if in_sample == 1
 merge m:1 id_parent_2003 using `pga', keep(master match) nogenerate
 replace g_wave = 0 if missing(g_wave)
@@ -99,7 +102,7 @@ capture noisily csdid_estat simple
 * Now both columns of the table come from this one run.
 di as text ""
 di as text "==== (D) ShakeMap-MMI comparison column (same panel, same specs) ===="
-use "4. cleandata/podes_mmi_native_b2005.dta", clear
+use "4. cleandata/analysis_panel_nb2005.dta", clear
 keep if in_sample == 1
 merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
     keepusing(g_wave) keep(master match) nogenerate

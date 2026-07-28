@@ -1,0 +1,152 @@
+********************************************************************************
+* 08_balance_boottest_nb2005.do
+* (A) PRE-TREATMENT BALANCE at the 2005 wave: eventually-treated (g_wave 3-8)
+*     vs never-treated within KRB Medium/High. Means + normalized difference.
+* (B) WILD CLUSTER BOOTSTRAP (boottest, Webb weights) for the province-level
+*     clustering of the absorbing TWFE (only 18 clusters).
+* (Brace-free.) Output: 2. log/08_balance_boottest_nb2005.log
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/08_balance_boottest_nb2005.log", replace text
+
+di as text "==== Balance (2005 wave) + wild cluster bootstrap ===="
+di as text " Date: $S_DATE $S_TIME"
+
+* Controls (2026-07-17): pop/n_hh dropped -- absent from raw PODES 2014+ (BPS stopped
+* disseminating them), so they were fabricated zeros and are now honestly missing.
+* Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
+* exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
+global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+
+use "4. cleandata/podes_mmi_native_b2005.dta", clear
+keep if in_sample == 1
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+gen wave_num = .
+replace wave_num = 2 if year_podes == 2005
+replace wave_num = 3 if year_podes == 2008
+replace wave_num = 4 if year_podes == 2011
+replace wave_num = 5 if year_podes == 2014
+replace wave_num = 6 if year_podes == 2018
+replace wave_num = 7 if year_podes == 2021
+replace wave_num = 8 if year_podes == 2024
+drop if g_wave == 2
+gen byte evtreat = (g_wave >= 3 & g_wave <= 8)
+gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
+gen prov = real(substr(id_parent_2003,1,2))
+
+* ================= (A) balance at the 2005 baseline wave =================
+preserve
+keep if year_podes == 2005
+di as text " "
+di as text "==== BALANCE at 2005 wave: evtreat(1) vs never(0) ===="
+di as text "  N evtreat: "
+count if evtreat == 1
+di as text "  N never: "
+count if evtreat == 0
+
+* variables measured in levels at the 2005 wave
+summarize conflict_any if evtreat == 1
+scalar m1 = r(mean)
+scalar s1 = r(sd)
+summarize conflict_any if evtreat == 0
+scalar m0 = r(mean)
+scalar s0 = r(sd)
+di as text "  BAL conflict_any: T=" %9.4f m1 " C=" %9.4f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+
+summarize pop if evtreat == 1
+scalar m1 = r(mean)
+scalar s1 = r(sd)
+summarize pop if evtreat == 0
+scalar m0 = r(mean)
+scalar s0 = r(sd)
+di as text "  BAL pop: T=" %9.1f m1 " C=" %9.1f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+
+summarize n_hh if evtreat == 1
+scalar m1 = r(mean)
+scalar s1 = r(sd)
+summarize n_hh if evtreat == 0
+scalar m0 = r(mean)
+scalar s0 = r(sd)
+di as text "  BAL n_hh: T=" %9.1f m1 " C=" %9.1f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+
+summarize rd_asph if evtreat == 1
+scalar m1 = r(mean)
+scalar s1 = r(sd)
+summarize rd_asph if evtreat == 0
+scalar m0 = r(mean)
+scalar s0 = r(sd)
+di as text "  BAL rd_asph: T=" %9.4f m1 " C=" %9.4f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+
+summarize any_hh_elec if evtreat == 1
+scalar m1 = r(mean)
+scalar s1 = r(sd)
+summarize any_hh_elec if evtreat == 0
+scalar m0 = r(mean)
+scalar s0 = r(sd)
+di as text "  BAL any_hh_elec: T=" %9.4f m1 " C=" %9.4f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+
+summarize dist_district_cap if evtreat == 1
+scalar m1 = r(mean)
+scalar s1 = r(sd)
+summarize dist_district_cap if evtreat == 0
+scalar m0 = r(mean)
+scalar s0 = r(sd)
+di as text "  BAL dist_district_cap: T=" %9.1f m1 " C=" %9.1f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+
+summarize n_schl_prm if evtreat == 1
+scalar m1 = r(mean)
+scalar s1 = r(sd)
+summarize n_schl_prm if evtreat == 0
+scalar m0 = r(mean)
+scalar s0 = r(sd)
+di as text "  BAL n_schl_prm: T=" %9.2f m1 " C=" %9.2f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+
+summarize police if evtreat == 1
+scalar m1 = r(mean)
+scalar s1 = r(sd)
+summarize police if evtreat == 0
+scalar m0 = r(mean)
+scalar s0 = r(sd)
+di as text "  BAL police: T=" %9.4f m1 " C=" %9.4f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+
+summarize n_puskesmas if evtreat == 1
+scalar m1 = r(mean)
+scalar s1 = r(sd)
+summarize n_puskesmas if evtreat == 0
+scalar m0 = r(mean)
+scalar s0 = r(sd)
+di as text "  BAL n_puskesmas: T=" %9.3f m1 " C=" %9.3f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+
+summarize internet if evtreat == 1
+scalar m1 = r(mean)
+scalar s1 = r(sd)
+summarize internet if evtreat == 0
+scalar m0 = r(mean)
+scalar s0 = r(sd)
+di as text "  BAL internet: T=" %9.4f m1 " C=" %9.4f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+restore
+
+* ================= (B) wild cluster bootstrap, province level =================
+di as text " "
+di as text "==== BOOTTEST province-level (18 clusters), absorbing TWFE ===="
+* boottest does not support reghdfe with 2+ absorbed FEs; use areg + i.wave_num
+areg conflict_any D_treat $ctrl_base i.wave_num, absorb(village_code) vce(cluster prov)
+di as text "  analytic: b=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " t=" %6.2f _b[D_treat]/_se[D_treat]
+boottest D_treat, cluster(prov) weighttype(webb) reps(9999) seed(42) nograph
+di as text "  BOOTTEST_ANY p = " r(p)
+
+areg conflict_warga D_treat $ctrl_base i.wave_num, absorb(village_code) vce(cluster prov)
+di as text "  analytic: b=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " t=" %6.2f _b[D_treat]/_se[D_treat]
+boottest D_treat, cluster(prov) weighttype(webb) reps(9999) seed(42) nograph
+di as text "  BOOTTEST_WARGA p = " r(p)
+
+di as text " "
+di as text "==== DONE $S_DATE $S_TIME ===="
+log close

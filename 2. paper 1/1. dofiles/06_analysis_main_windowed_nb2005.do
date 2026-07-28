@@ -1,3 +1,6 @@
+* [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
+* sumber data -> analysis_panel_nb2005.dta. Lihat
+* quality_reports/2026-07-28_primary_spec_RESOLUTION.md
 ********************************************************************************
 * 06_analysis_main_windowed_nb2005.do
 * Main TWFE-LPM on SURVEY-WINDOW-ALIGNED exposure (May-to-May windows from event
@@ -25,13 +28,13 @@ di as text " Date: $S_DATE $S_TIME"
 * disseminating them), so they were fabricated zeros and are now honestly missing.
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
-global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+global ctrl_base "bxw_any_hh_elec_3 bxw_any_hh_elec_4 bxw_any_hh_elec_5 bxw_any_hh_elec_6 bxw_any_hh_elec_7 bxw_any_hh_elec_8 bxw_rd_asph_3 bxw_rd_asph_4 bxw_rd_asph_5 bxw_rd_asph_6 bxw_rd_asph_7 bxw_rd_asph_8 bxw_internet_3 bxw_internet_4 bxw_internet_5 bxw_internet_6 bxw_internet_7 bxw_internet_8 bxw_police_3 bxw_police_4 bxw_police_5 bxw_police_6 bxw_police_7 bxw_police_8 bxw_pusk_avail_3 bxw_pusk_avail_4 bxw_pusk_avail_5 bxw_pusk_avail_6 bxw_pusk_avail_7 bxw_pusk_avail_8 bxw_n_schl_prm_3 bxw_n_schl_prm_4 bxw_n_schl_prm_5 bxw_n_schl_prm_6 bxw_n_schl_prm_7 bxw_n_schl_prm_8 bxw_dist_district_cap_3 bxw_dist_district_cap_4 bxw_dist_district_cap_5 bxw_dist_district_cap_6 bxw_dist_district_cap_7 bxw_dist_district_cap_8"
 
 import delimited "3. temp/exposure_windowed_nb2005.csv", clear stringcols(1)
 tempfile expo
 save `expo'
 
-use "4. cleandata/podes_mmi_native_b2005.dta", clear
+use "4. cleandata/analysis_panel_nb2005.dta", clear
 keep if in_sample == 1
 gen wave_num = .
 replace wave_num = 2 if year_podes == 2005
@@ -97,8 +100,13 @@ esttab m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", 
     stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R-squared")) ///
     nonotes addnotes(                                                  ///
         "Standard errors clustered at village level in parentheses."   ///
-        "All specifications include village and wave fixed effects and seven lagged controls:" ///
-        "household electricity, paved road, internet access, police post, health centre, primary schools, and distance to district capital." ///
+        "All specifications include village and survey-wave fixed effects, plus seven baseline village" ///
+        "characteristics interacted with wave dummies: household electricity, paved road, internet access," ///
+        "police post, health centre, primary schools, and distance to the district capital." ///
+        "Baseline values are taken from PODES 2003 (enumerated August 2002), before the sample period," ///
+        "so they cannot themselves respond to exposure. Lagged rather than baseline covariates would be" ///
+        "bad controls: exposure raises primary schools and paved roads and lowers police presence" ///
+        "(see Table \ref{tab:mech_ctrlvars})." ///
         "Exposure windows are May-to-May 12-month blocks aligned to PODES enumeration;" ///
         "window t-1 lies fully before the conflict reference window." ///
         "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")

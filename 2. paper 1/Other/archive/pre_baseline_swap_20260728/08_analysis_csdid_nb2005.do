@@ -1,0 +1,154 @@
+********************************************************************************
+* 08_analysis_csdid_nb2005.do
+* CS(2021) staggered DiD — nb2005 baseline (PRIMARY staggered estimator)
+*
+* Treatment: WINDOW-ALIGNED FIRST EXPOSURE to MMI>=VI (absorbing).
+*   Cohort g_wave from 08_build_firstexp_windowed_nb2005.do:
+*   first PODES wave whose May enumeration is AFTER the first MMI>=VI event.
+*   (Corrects calendar-year mis-timing that manufactured a spurious t-1 pre-trend;
+*    see diag_windowed_firstexp_nb2005.do and diag_tm1_bump_nb2005.do.)
+*   g_wave = 2 (first observed at wave 2005) = always-treated -> dropped by notyet.
+*
+* Outcomes (reported side by side):
+*   conflict_warga  = PRIMARY (definition-consistent across all 8 waves)
+*   conflict_any    = composite (definition changes at 2008; comparability caveat)
+*
+* Estimator: csdid (dripw), time=wave_num, gvar=g_wave, notyet control,
+*   analytical influence-function SEs. wave_num grid 2..8 (regular).
+*
+* Output: 5. output/tables/tab_csdid_agg_nb2005.csv (both outcomes)
+*         5. output/figures/fig_eventstudy_csdid_warga_nb2005.pdf (warga outcome)
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/08_analysis_csdid_nb2005.log", replace text
+
+di as text "========================================================"
+di as text " CS(2021) csdid — nb2005 (WINDOW-ALIGNED FIRST EXPOSURE)"
+di as text " Date: $S_DATE $S_TIME"
+di as text "========================================================"
+
+* Controls (2026-07-17): pop/n_hh dropped -- absent from raw PODES 2014+ (BPS stopped
+* disseminating them), so they were fabricated zeros and are now honestly missing.
+* Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
+* exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
+global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+
+* ── Dependency: windowed cohort (run 08_build_firstexp_windowed_nb2005.do first) ──
+capture confirm file "3. temp/firstexp_windowed_nb2005.dta"
+if _rc {
+    di as error "Missing 3. temp/firstexp_windowed_nb2005.dta"
+    di as error "Run 08_build_firstexp_windowed_nb2005.do first."
+    log close
+    exit 601
+}
+
+* ── Load panel + merge window-aligned cohort ─────────────────────────────────
+use "4. cleandata/podes_mmi_native_b2005.dta", clear
+keep if in_sample == 1
+di as text "N in_sample: " _N
+
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)   // never treated in panel
+label var g_wave "Window-aligned first-exposure wave (0=never; 2=always-treated)"
+
+xtset village_code year_podes
+gen wave_num = .
+replace wave_num = 2 if year_podes == 2005
+replace wave_num = 3 if year_podes == 2008
+replace wave_num = 4 if year_podes == 2011
+replace wave_num = 5 if year_podes == 2014
+replace wave_num = 6 if year_podes == 2018
+replace wave_num = 7 if year_podes == 2021
+replace wave_num = 8 if year_podes == 2024
+label var wave_num "PODES wave ordinal (2=2005 ... 8=2024)"
+
+di as text ""
+di as text "g_wave distribution (0=never, 2=always-treated dropped, 3-8=cohorts):"
+tab g_wave, missing
+count if g_wave > 2 & year_podes == 2005
+di as text "Estimable ever-treated villages (cohorts 3-8): " r(N)
+
+* ── TWFE benchmark (absorbing D_treat) ───────────────────────────────────────
+gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
+di as text ""
+di as text "TWFE benchmark (D_treat absorbing, window-aligned):"
+reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code year_podes) vce(cluster village_code)
+di as text "  [conflict_warga] TWFE D_treat: b=" %7.4f _b[D_treat] "  SE=" %7.4f _se[D_treat]
+
+* ── Results storage ──────────────────────────────────────────────────────────
+tempname pf
+postfile `pf' str14 outcome str10 stat double b se z p using "3. temp/csdid_agg_win_nb2005.dta", replace
+
+* ── Loop over outcomes: conflict_warga (primary), conflict_any ───────────────
+foreach y in conflict_warga conflict_any {
+    di as text ""
+    di as text "════════════════════════════════════════════════════════"
+    di as text " csdid — outcome = `y'  " cond("`y'"=="conflict_warga","(PRIMARY)","(composite)")
+    di as text "════════════════════════════════════════════════════════"
+    set seed 42
+    capture noisily csdid `y' $ctrl_base, ///
+        ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+    if _rc {
+        di as error "csdid `y' FAILED (rc=" _rc ")"
+        continue
+    }
+    di as text "  N = " e(N) "   Control: " e(control_group)
+
+    di as text ""
+    di as text "  ── Overall ATT (simple) ──"
+    csdid_estat simple
+    mat T = r(table)
+    post `pf' ("`y'") ("ATT") (T[1,1]) (T[2,1]) (T[3,1]) (T[4,1])
+
+    di as text ""
+    di as text "  ── Event study (Pre_avg = parallel-trends test) ──"
+    csdid_estat event
+    mat E = r(table)
+    local ecn : colnames E
+    local j = 1
+    foreach cn of local ecn {
+        post `pf' ("`y'") ("`cn'") (E[1,`j']) (E[2,`j']) (E[3,`j']) (E[4,`j'])
+        local ++j
+    }
+
+    di as text ""
+    di as text "  ── By cohort (group) ──"
+    csdid_estat group
+
+    * event-study figure for the primary outcome
+    if "`y'" == "conflict_warga" {
+        capture csdid_plot, ///
+            title("CS(2021): First Earthquake Exposure (MMI>=VI) on Conflict") ///
+            subtitle("Window-aligned first exposure; outcome = warga conflict") ///
+            xtitle("Waves relative to first exposure") ytitle("ATT") ///
+            yline(0, lcolor(gray) lpattern(dash)) legend(off)
+        if _rc == 0 {
+            * Renamed 2026-07-20: this block plots the WARGA outcome, but it was
+            * writing fig_eventstudy_csdid_nb2005.pdf, the same filename that
+            * 10_eventstudy_estcomp_figs_nb2005.do writes for the COMPOSITE outcome.
+            * Whichever step ran last silently won. The paper's caption says
+            * composite, and B6.1 does run after this step, so the rendered figure
+            * happened to be right; the collision was still a live hazard.
+            graph export "5. output/figures/fig_eventstudy_csdid_warga_nb2005.pdf", replace
+            di as text "  Saved figure: fig_eventstudy_csdid_warga_nb2005.pdf"
+        }
+    }
+}
+
+postclose `pf'
+use "3. temp/csdid_agg_win_nb2005.dta", clear
+export delimited using "5. output/tables/tab_csdid_agg_nb2005.csv", replace
+di as text ""
+di as text "Saved: 5. output/tables/tab_csdid_agg_nb2005.csv"
+
+di as text ""
+di as text "========================================================"
+di as text " DONE: $S_DATE $S_TIME"
+di as text "========================================================"
+log close

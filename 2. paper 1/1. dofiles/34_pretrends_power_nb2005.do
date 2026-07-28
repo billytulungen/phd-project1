@@ -1,3 +1,6 @@
+* [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
+* sumber data -> analysis_panel_nb2005.dta. Lihat
+* quality_reports/2026-07-28_primary_spec_RESOLUTION.md
 ********************************************************************************
 * ############################ SUPERSEDED 2026-07-25 ###########################
 * DO NOT RUN THIS COPY. The live version is
@@ -57,7 +60,7 @@ if _rc {
 }
 
 * ---- panel + windowed first-exposure cohort (same construction as the paper) ----
-use "4. cleandata/podes_mmi_native_b2005.dta", clear
+use "4. cleandata/analysis_panel_nb2005.dta", clear
 keep if in_sample == 1
 gen wave_num = .
 replace wave_num = 2 if year_podes == 2005
@@ -196,7 +199,7 @@ foreach y in conflict_any conflict_warga {
 * two the binned Sun-Abraham spec allows, so the linear-trend model is better
 * supported here than in the SA version above.
 
-global ctrl_base "L_any_hh_elec L_rd_asph L_internet L_police L_pusk_avail L_n_schl_prm L_dist_district_cap"
+global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
 
 foreach y in conflict_any conflict_warga {
 
