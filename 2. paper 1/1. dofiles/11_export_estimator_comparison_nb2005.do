@@ -359,6 +359,15 @@ program define _starsN
     else                c_local `outstar' ""
 end
 
+* [2026-07-28 fix] Argumen POSISIONAL + local kosong = bencana senyap.
+* Cabang csdid/dCdH/BJS tidak pernah menetapkan df_*, sehingga `_starsN `b' `se'
+* `df' star ...` kehilangan satu argumen dan SEMUA argumen berikutnya bergeser:
+* `star_a3` terbaca sebagai derajat kebebasan, lalu gagal r(111). Pastikan setiap
+* df_* terdefinisi sebelum dipakai; estimator normal-approx tidak memakainya.
+foreach k in a1 a2 a3 a4 a5 a6 b7 b8 {
+    if "`df_`k''" == "" local df_`k' "."
+}
+
 _starsN `b_a1' `se_a1' `df_a1' star_a1 ttail
 _starsN `b_a2' `se_a2' `df_a2' star_a2 ttail
 _starsN `b_a3' `se_a3' `df_a3' star_a3 normal
