@@ -298,6 +298,12 @@ if `run_mech' {
     * as controls -- and the response is itself a reportable mechanism:
     * reconstruction arrives while police presence falls.
     _step "B5.0" "1. dofiles/09_mech_ctrlvars_firststage_nb2005.do"           // -> tab_mech_ctrlvars_nb2005
+    * B5.0b/B5.0c (registered 2026-07-28): both were unregistered orphans that
+    * nonetheless carry WORKING esttab exports, and are the sole producers of three
+    * tables the paper \input{}s. Without them those tables could only be retyped
+    * by hand from logs, which is how they went stale in the first place.
+    _step "B5.0b" "1. dofiles/09_het_warga_and_pvsf_nb2005.do"                // -> tab_het_warga, tab_het_pvsf
+    _step "B5.0c" "1. dofiles/08_robustness_alt_outcome_nb2005.do"            // -> tab_robust_alt_outcome
     _step "B5.1" "1. dofiles/09_mech_fresh_firststage_nb2005.do"             // theft/assault first stage
     _step "B5.2" "1. dofiles/09_mech_crime_split_nb2005.do"                  // individual vs collective split
     // Registered 2026-07-20: unregistered orphan, and the SOLE source of

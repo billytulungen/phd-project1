@@ -59,11 +59,15 @@ egen kab_id = group(kabu)
 di as text ""
 di as text "==== stacked local dataset ===="
 di as text "  obs=" _N
+local n_stacked_obs = _N
 quietly levelsof stack_id, local(sids)
-di as text "  events(stacks) = " `: word count `sids''
+local n_events : word count `sids'
+di as text "  events(stacks) = " `n_events'
 count if treated == 1 & post == 0
+local n_treat_pre = r(N)
 di as text "  treated pre-cells = " r(N)
 count if treated == 0 & post == 0
+local n_control_pre = r(N)
 di as text "  local-control pre-cells = " r(N)
 summ conflict_any conflict_warga if treated == 1 & post == 0
 
@@ -71,11 +75,21 @@ foreach y in conflict_any conflict_warga {
     di as text ""
     di as text "==== OUTCOME: `y' ===="
     reghdfe `y' D, absorb(sv sw) vce(cluster village_code)
+    local b_vclust_`y'  = _b[D]
+    local se_vclust_`y' = _se[D]
+    local p_vclust_`y'  = 2*ttail(e(df_r),abs(_b[D]/_se[D]))
+    local N_`y' = e(N)
     di as text "  RESULT `y'_vclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) " N=" e(N)
     reghdfe `y' D, absorb(sv sw) vce(cluster stack_id)
+    local b_eclust_`y'  = _b[D]
+    local se_eclust_`y' = _se[D]
+    local p_eclust_`y'  = 2*ttail(e(df_r),abs(_b[D]/_se[D]))
     di as text "  RESULT `y'_eclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") nclust=" e(N_clust)
     reghdfe `y' D, absorb(sv sw) vce(cluster kab_id)
-    di as text "  RESULT `y'_kclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ")"
+    local b_kclust_`y'  = _b[D]
+    local se_kclust_`y' = _se[D]
+    local p_kclust_`y'  = 2*ttail(e(df_r),abs(_b[D]/_se[D]))
+    di as text "  RESULT `y'_kclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f `p_kclust_`y''
 
     * --- pre-trend diagnostics ---
     * event study: leads/lags relative to rel==-1 (last pre-wave) as base
@@ -85,14 +99,19 @@ foreach y in conflict_any conflict_warga {
     gen rt_p1 = treated*(rel==1)
     gen rt_p2 = treated*(rel==2)
     reghdfe `y' rt_m2 rt_p0 rt_p1 rt_p2, absorb(sv sw) vce(cluster village_code)
+    local b_lead_`y' = _b[rt_m2]
+    local p_lead_`y' = 2*ttail(e(df_r),abs(_b[rt_m2]/_se[rt_m2]))
     di as text "  RESULT `y'_eventstudy (base rel=-1): m2=" %8.4f _b[rt_m2] " (p=" %5.3f 2*ttail(e(df_r),abs(_b[rt_m2]/_se[rt_m2])) ")" ///
         "  p0=" %8.4f _b[rt_p0] "  p1=" %8.4f _b[rt_p1] "  p2=" %8.4f _b[rt_p2]
     * robustness: DiD using ONLY rel-1 as the pre-baseline (drop rel==-2)
     reghdfe `y' D if rel != -2, absorb(sv sw) vce(cluster village_code)
+    local b_lastpre_`y' = _b[D]
+    local p_lastpre_`y' = 2*ttail(e(df_r),abs(_b[D]/_se[D]))
     di as text "  RESULT `y'_lastpre: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D]))
     * pre-window placebo: within pre-period, rel==-1 vs rel==-2
     gen byte Dpre = treated*(rel==-1)
     reghdfe `y' Dpre if rel < 0, absorb(sv sw) vce(cluster village_code)
+    local p_placebo_`y' = 2*ttail(e(df_r),abs(_b[Dpre]/_se[Dpre]))
     di as text "  RESULT `y'_placebo (pre rel-1 vs -2): b=" %8.4f _b[Dpre] " p=" %6.4f 2*ttail(e(df_r),abs(_b[Dpre]/_se[Dpre]))
     drop rt_* Dpre
 }
@@ -114,6 +133,7 @@ di as text "  crossover control pre-cells = " r(N)
 quietly levelsof village_code if crossover == 1, local(xv)
 foreach y in conflict_any conflict_warga {
     reghdfe `y' D if crossover == 0, absorb(sv sw) vce(cluster village_code)
+    local b_nocross_`y' = _b[D]
     di as text "  RESULT `y'_nocrossover: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) " N=" e(N)
 }
 drop crossover g_wave
@@ -144,5 +164,82 @@ preserve
         "  SE(mean)=" %7.4f `se' "  t=" %6.2f `t' "  p=" %6.4f 2*ttail(`nn'-1, abs(`t')) ///
         "  negative=" `neg' "/" `nn'
 restore
+
+* ── LaTeX table export ────────────────────────────────────────────────────────
+* Mixed numeric + narrative-diagnostic layout (2 outcome rows x 3 clustering
+* columns, plus a text-only pre-trend-diagnostics panel and a long interpretive
+* note citing several of the scalars above): no single esttab call can produce
+* this, so it is built directly with file write, following the same pattern as
+* 11_export_staggered_windowed_nb2005.do.
+foreach y in conflict_any conflict_warga {
+    local star_v_`y' = cond(`p_vclust_`y''<0.01,"***",cond(`p_vclust_`y''<0.05,"**",cond(`p_vclust_`y''<0.1,"*","")))
+    local star_e_`y' = cond(`p_eclust_`y''<0.01,"***",cond(`p_eclust_`y''<0.05,"**",cond(`p_eclust_`y''<0.1,"*","")))
+    local star_k_`y' = cond(`p_kclust_`y''<0.01,"***",cond(`p_kclust_`y''<0.05,"**",cond(`p_kclust_`y''<0.1,"*","")))
+    local star_lastpre_`y' = cond(`p_lastpre_`y''<0.01,"***",cond(`p_lastpre_`y''<0.05,"**",cond(`p_lastpre_`y''<0.1,"*","")))
+}
+local sigword_v  = cond("`star_v_conflict_any'"=="***","1 percent",cond("`star_v_conflict_any'"=="**","5 percent",cond("`star_v_conflict_any'"=="*","10 percent","no")))
+local sigword_k  = cond("`star_k_conflict_any'"=="***","1 percent",cond("`star_k_conflict_any'"=="**","5 percent",cond("`star_k_conflict_any'"=="*","10 percent","no")))
+local sigword_e  = cond("`star_e_conflict_any'"=="***","1 percent",cond("`star_e_conflict_any'"=="**","5 percent",cond("`star_e_conflict_any'"=="*","10 percent","no")))
+
+capture file close fh
+file open fh using "5. output/tables/tab_local_stacked_nb2005.tex", write replace
+file write fh "% Auto-generated by 16_local_stacked_nb2005.do." _n
+file write fh "% LOCAL-comparison stacked design: treated (MMI>=VI) vs villages that felt the" _n
+file write fh "% SAME earthquake at MMI in [4,6), event x village + event x wave FE, `n_events' events." _n
+file write fh "% N=`n_stacked_obs' stacked village-waves; treated pre-cells `n_treat_pre', felt-control `n_control_pre'." _n
+file write fh "\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}" _n
+file write fh "\begin{tabular}{lccc}" _n
+file write fh "\toprule" _n
+file write fh " & Village & Earthquake-event & Kabupaten \\" _n
+file write fh "Outcome & cluster & cluster (`n_events') & cluster \\" _n
+file write fh "\midrule" _n
+file write fh "Composite (any communal) & \(" %7.4f (`b_vclust_conflict_any') "\)\sym{`star_v_conflict_any'} & \(" %7.4f (`b_eclust_conflict_any') "\)\sym{`star_e_conflict_any'} & \(" %7.4f (`b_kclust_conflict_any') "\)\sym{`star_k_conflict_any'} \\" _n
+file write fh "                         & (\(" %6.4f (`se_vclust_conflict_any') "\)) & (\(" %6.4f (`se_eclust_conflict_any') "\)) & (\(" %6.4f (`se_kclust_conflict_any') "\)) \\" _n
+file write fh "\emph{Warga} (definition-consistent) & \(" %7.4f (`b_vclust_conflict_warga') "\)\sym{`star_v_conflict_warga'} & \(" %7.4f (`b_eclust_conflict_warga') "\)\sym{`star_e_conflict_warga'} & \(" %7.4f (`b_kclust_conflict_warga') "\)\sym{`star_k_conflict_warga'} \\" _n
+file write fh "                         & (\(" %6.4f (`se_vclust_conflict_warga') "\)) & (\(" %6.4f (`se_eclust_conflict_warga') "\)) & (\(" %6.4f (`se_kclust_conflict_warga') "\)) \\" _n
+file write fh "\addlinespace" _n
+file write fh "\multicolumn{4}{l}{\textit{Pre-trend diagnostics (village-clustered)}} \\" _n
+local lead_a = cond(`b_lead_conflict_any'>=0,"+","") + string(`b_lead_conflict_any',"%5.3f")
+local lead_w = cond(`b_lead_conflict_warga'>=0,"+","") + string(`b_lead_conflict_warga',"%5.3f")
+file write fh "Pre-lead (\(t_{-2}\), base \(t_{-1}\)) & \multicolumn{3}{c}{composite \(`lead_a'\) (\(p=" %4.2f (`p_lead_conflict_any') "\)); \emph{warga} \(`lead_w'\) (\(p=" %4.2f (`p_lead_conflict_warga') "\))} \\" _n
+file write fh "Last-pre-wave baseline only & \multicolumn{3}{c}{composite \(" %7.4f (`b_lastpre_conflict_any') "\)\sym{`star_lastpre_conflict_any'} (\(p=" %4.2f (`p_lastpre_conflict_any') "\)); \emph{warga} \(" %7.4f (`b_lastpre_conflict_warga') "\) (\(p=" %4.2f (`p_lastpre_conflict_warga') "\))} \\" _n
+file write fh "Pre-window placebo (\(t_{-1}\) vs \(t_{-2}\)) & \multicolumn{3}{c}{composite \(p=" %4.2f (`p_placebo_conflict_any') "\); \emph{warga} \(p=" %4.2f (`p_placebo_conflict_warga') "\)} \\" _n
+file write fh "\bottomrule" _n
+file write fh "\multicolumn{4}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} Each of `n_events'" _n
+file write fh " earthquakes forms a stack in which treated villages (mean MMI\(\geq\)VI) are" _n
+file write fh " compared to villages that felt the \emph{same} earthquake at sub-damaging" _n
+file write fh " intensity (mean MMI in \([4,6)\)) and are not themselves MMI\(\geq\)VI-treated as of" _n
+file write fh " that event (a small share cross the threshold in a later wave of the window;" _n
+file write fh " excluding them moves the estimate to \(" %7.4f (`b_nocross_conflict_any') "\), immaterially), in event-relative" _n
+file write fh " time (a \([-2,+2]\)-wave window), with" _n
+file write fh " event\(\times\)village and event\(\times\)wave fixed effects. This holds the" _n
+file write fh " earthquake and the survey wave fixed, but not region, soil, or topography, since" _n
+file write fh " treated and felt-control villages differ; it identifies the incremental effect of" _n
+file write fh " shaking crossing the damage threshold within a common earthquake. \(N = " %9.0fc (`n_stacked_obs') "\) stacked village-waves (" %9.0fc (`n_treat_pre') " treated and" _n
+file write fh " " %9.0fc (`n_control_pre') " felt-control pre-treatment cells). The same coefficient is shown under three" _n
+file write fh " clustering choices. The composite effect is significant at the `sigword_v' level" _n
+file write fh " under village clustering, `sigword_k' under kabupaten clustering, and `sigword_e'" _n
+file write fh " under the most demanding `n_events'-cluster earthquake-level inference, and it survives" _n
+file write fh " the pre-trend diagnostics: no significant pre-lead, an insignificant pre-window" _n
+file write fh " placebo, and a last-pre-wave-only baseline that leaves it at \(" %7.4f (`b_lastpre_conflict_any') "\)" _n
+file write fh " (\(p = " %4.2f (`p_lastpre_conflict_any') "\)). The definition-consistent \emph{warga} estimate is negative and" _n
+file write fh " significant under village clustering, but we do \emph{not} read it as overturning" _n
+file write fh " its pooled CS(2021) null: it is imprecise under event-level inference and falls to" _n
+file write fh " \(" %7.4f (`b_lastpre_conflict_warga') "\) (\(p = " %4.2f (`p_lastpre_conflict_warga') "\)) once only the last pre-wave anchors the baseline, so its" _n
+file write fh " village-clustered significance is sensitive to the pre-period. Across the `n_events'" _n
+file write fh " event-specific local estimates, `neg' are negative (mean \(" %6.3f (`mean') "\)), though the" _n
+file write fh " equal-weight average remains imprecise. \sym{*} \(p<0.1\), \sym{**} \(p<0.05\)," _n
+file write fh " \sym{***} \(p<0.01\).} \\" _n
+file write fh "\end{tabular}" _n
+file close fh
+
+capture confirm file "5. output/tables/tab_local_stacked_nb2005.tex"
+if _rc {
+    di as error _newline "  GAGAL: tab_local_stacked_nb2005.tex tidak terbentuk"
+}
+else {
+    di _newline "  tabel terkonfirmasi: 5. output/tables/tab_local_stacked_nb2005.tex"
+}
+
 di as text "16_local_stacked_nb2005.do DONE $S_DATE $S_TIME"
 log close
