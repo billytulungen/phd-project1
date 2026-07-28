@@ -336,10 +336,19 @@ if !_rc {
 * =============================================================================
 capture program drop _starsN
 program define _starsN
-    args bname sename dfname outstar useNormal
-    local t = ``bname''/``sename''
+    * [2026-07-28 fix] Versi sebelumnya menerima NAMA local lalu mencoba
+    * mengembangkannya di dalam program (``bname''). Local Stata TIDAK menembus
+    * batas program: ekspansi itu menghasilkan string kosong, sehingga
+    * `local t = /` dan seluruh do-file mati r(198) sebelum menulis tabel.
+    * Sekarang program menerima NILAI, bukan nama.
+    args b se df outstar useNormal
+    if "`b'" == "" | "`se'" == "" | "`se'" == "0" {
+        c_local `outstar' ""
+        exit
+    }
+    local t = `b'/`se'
     if "`useNormal'" == "normal"  local p = 2*normal(-abs(`t'))
-    else                          local p = 2*ttail(``dfname'', abs(`t'))
+    else                          local p = 2*ttail(`df', abs(`t'))
     if `p' >= . {
         c_local `outstar' ""
         exit
@@ -350,14 +359,14 @@ program define _starsN
     else                c_local `outstar' ""
 end
 
-_starsN b_a1 se_a1 df_a1 star_a1 ttail
-_starsN b_a2 se_a2 df_a2 star_a2 ttail
-_starsN b_a3 se_a3 df_a3 star_a3 normal
-_starsN b_a4 se_a4 df_a4 star_a4 normal
-_starsN b_a5 se_a5 df_a5 star_a5 normal
-_starsN b_a6 se_a6 df_a6 star_a6 normal
-_starsN b_b7 se_b7 df_b7 star_b7 ttail
-_starsN b_b8 se_b8 df_b8 star_b8 normal
+_starsN `b_a1' `se_a1' `df_a1' star_a1 ttail
+_starsN `b_a2' `se_a2' `df_a2' star_a2 ttail
+_starsN `b_a3' `se_a3' `df_a3' star_a3 normal
+_starsN `b_a4' `se_a4' `df_a4' star_a4 normal
+_starsN `b_a5' `se_a5' `df_a5' star_a5 normal
+_starsN `b_a6' `se_a6' `df_a6' star_a6 normal
+_starsN `b_b7' `se_b7' `df_b7' star_b7 ttail
+_starsN `b_b8' `se_b8' `df_b8' star_b8 normal
 
 * ── pre-format ────────────────────────────────────────────────────────────────
 foreach s in a1 a2 a3 a4 a5 a6 b7 b8 {
