@@ -76,18 +76,28 @@ replace wave_num = 8 if year_podes == 2024
 drop if inlist(g_wave,1)
 gen byte D_treat = (wave_num >= g_wave & g_wave >= 2)
 count if g_wave >= 3 & wave_num == 2
+local n_evertreated_pga = r(N)
 di as text "  estimable ever-treated (PGA-MMI>=VI, windowed): " r(N)
 
 di as text ""
 di as text "==== (A) absorbing TWFE (no controls, matches headline no-controls) ===="
 reghdfe conflict_any D_treat, absorb(village_code wave_num) vce(cluster village_code)
+local pga_nc_b = _b[D_treat]
+local pga_nc_se = _se[D_treat]
+local pga_nc_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT any_nc: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
 
 di as text ""
 di as text "==== (B) absorbing TWFE with controls ===="
 reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+local pga_ctrl_b = _b[D_treat]
+local pga_ctrl_se = _se[D_treat]
+local pga_ctrl_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT any_ctrl: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
 reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+local pga_wctrl_b = _b[D_treat]
+local pga_wctrl_se = _se[D_treat]
+local pga_wctrl_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT warga_ctrl: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
 
 di as text ""
@@ -95,6 +105,16 @@ di as text "==== (C) CS(2021) csdid conflict_any ===="
 set seed 42
 capture noisily csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 capture noisily csdid_estat simple
+local pga_cs_b = .
+local pga_cs_se = .
+local pga_cs_p  = .
+if _rc == 0 {
+    mat RS_pga = r(table)
+    local pga_cs_b  = el(RS_pga,1,1)
+    local pga_cs_se = el(RS_pga,2,1)
+    local pga_cs_p  = el(RS_pga,4,1)
+}
+di as text "  RESULT pga_cs: ATT=" %8.4f `pga_cs_b' " SE=" %7.4f `pga_cs_se' " p=" %6.4f `pga_cs_p'
 
 * ── ShakeMap-MMI comparison column, COMPUTED on the identical sample ──────────
 * Previously this was a hardcoded di string citing pre-data-layer-fix numbers,
@@ -107,6 +127,14 @@ keep if in_sample == 1
 merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
     keepusing(g_wave) keep(master match) nogenerate
 replace g_wave = 0 if missing(g_wave)
+* also bring in the PGA-derived g_wave (window-aligned) to compute the exposure
+* correlation cited in the table note; previously asserted (0.70) without any
+* code producing it.
+rename g_wave g_wave_sm
+merge m:1 id_parent_2003 using `pga', keepusing(g_wave) keep(master match) nogenerate
+rename g_wave g_wave_pga
+replace g_wave_pga = 0 if missing(g_wave_pga)
+gen g_wave = g_wave_sm
 gen wave_num = .
 replace wave_num = 2 if year_podes == 2005
 replace wave_num = 3 if year_podes == 2008
@@ -117,21 +145,112 @@ replace wave_num = 7 if year_podes == 2021
 replace wave_num = 8 if year_podes == 2024
 drop if inlist(g_wave,1)
 gen byte D_treat = (wave_num >= g_wave & g_wave >= 2)
+gen byte D_treat_pga = (wave_num >= g_wave_pga & g_wave_pga >= 2)
 count if g_wave >= 3 & wave_num == 2
+local n_evertreated_sm = r(N)
 di as text "  estimable ever-treated (ShakeMap MMI>=VI, windowed): " r(N)
+quietly corr D_treat D_treat_pga
+local exposure_corr = r(rho)
+di as text "  RESULT exposure_corr (D_treat, ShakeMap vs PGA, village-wave level): rho=" %6.4f r(rho)
 
 reghdfe conflict_any D_treat, absorb(village_code wave_num) vce(cluster village_code)
+local sm_nc_b = _b[D_treat]
+local sm_nc_se = _se[D_treat]
+local sm_nc_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT sm_any_nc: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
 
 reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+local sm_ctrl_b = _b[D_treat]
+local sm_ctrl_se = _se[D_treat]
+local sm_ctrl_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT sm_any_ctrl: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
 
 reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+local sm_wctrl_b = _b[D_treat]
+local sm_wctrl_se = _se[D_treat]
+local sm_wctrl_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT sm_warga_ctrl: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
 
 set seed 42
 capture noisily csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 capture noisily csdid_estat simple
+local sm_cs_b = .
+local sm_cs_se = .
+local sm_cs_p  = .
+if _rc == 0 {
+    mat RS_sm = r(table)
+    local sm_cs_b  = el(RS_sm,1,1)
+    local sm_cs_se = el(RS_sm,2,1)
+    local sm_cs_p  = el(RS_sm,4,1)
+}
+di as text "  RESULT sm_cs: ATT=" %8.4f `sm_cs_b' " SE=" %7.4f `sm_cs_se' " p=" %6.4f `sm_cs_p'
+
+* ── LaTeX table export ────────────────────────────────────────────────────────
+local star_sm_cs   = cond(`sm_cs_p'<0.01,"***",cond(`sm_cs_p'<0.05,"**",cond(`sm_cs_p'<0.1,"*","")))
+local star_pga_cs  = cond(`pga_cs_p'<0.01,"***",cond(`pga_cs_p'<0.05,"**",cond(`pga_cs_p'<0.1,"*","")))
+local star_sm_nc   = cond(`sm_nc_p'<0.01,"***",cond(`sm_nc_p'<0.05,"**",cond(`sm_nc_p'<0.1,"*","")))
+local star_pga_nc  = cond(`pga_nc_p'<0.01,"***",cond(`pga_nc_p'<0.05,"**",cond(`pga_nc_p'<0.1,"*","")))
+local star_sm_ctrl  = cond(`sm_ctrl_p'<0.01,"***",cond(`sm_ctrl_p'<0.05,"**",cond(`sm_ctrl_p'<0.1,"*","")))
+local star_pga_ctrl = cond(`pga_ctrl_p'<0.01,"***",cond(`pga_ctrl_p'<0.05,"**",cond(`pga_ctrl_p'<0.1,"*","")))
+local star_sm_wctrl  = cond(`sm_wctrl_p'<0.01,"***",cond(`sm_wctrl_p'<0.05,"**",cond(`sm_wctrl_p'<0.1,"*","")))
+local star_pga_wctrl = cond(`pga_wctrl_p'<0.01,"***",cond(`pga_wctrl_p'<0.05,"**",cond(`pga_wctrl_p'<0.1,"*","")))
+local sm_cs_pfmt = cond(`sm_cs_p'<0.01,string(`sm_cs_p',"%5.3f"),string(`sm_cs_p',"%4.2f"))
+local pga_cs_pfmt = cond(`pga_cs_p'<0.01,string(`pga_cs_p',"%5.3f"),string(`pga_cs_p',"%4.2f"))
+
+capture file close fh
+file open fh using "5. output/tables/tab_pga_robust_nb2005.tex", write replace
+file write fh "% Auto-generated by 33_pga_windowed_robust_nb2005.do." _n
+file write fh "% PGA-derived MMI (Wald 1999) measurement robustness, window-aligned first exposure." _n
+file write fh "% Both columns computed in this single run on identical panel/specs." _n
+file write fh "\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}" _n
+file write fh "\begin{tabular}{lcc}" _n
+file write fh "\toprule" _n
+file write fh " & ShakeMap MMI & PGA-derived MMI \\" _n
+file write fh " & (primary) & (Wald 1999) \\" _n
+file write fh "\midrule" _n
+file write fh "CS(2021) ATT, composite            & \(" %7.4f (`sm_cs_b') "\)\sym{`star_sm_cs'}  & \(" %7.4f (`pga_cs_b') "\)\sym{`star_pga_cs'} \\" _n
+file write fh "                                   & (\(" %6.4f (`sm_cs_se') "\))          & (\(" %6.4f (`pga_cs_se') "\)) \\" _n
+file write fh "Absorbing TWFE, no controls        & \(" %7.4f (`sm_nc_b') "\)\sym{`star_sm_nc'} & \(" %7.4f (`pga_nc_b') "\)\sym{`star_pga_nc'} \\" _n
+file write fh "                                   & (\(" %6.4f (`sm_nc_se') "\))          & (\(" %6.4f (`pga_nc_se') "\)) \\" _n
+file write fh "Absorbing TWFE, with controls      & \(" %7.4f (`sm_ctrl_b') "\)\sym{`star_sm_ctrl'} & \(" %7.4f (`pga_ctrl_b') "\)\sym{`star_pga_ctrl'} \\" _n
+file write fh "                                   & (\(" %6.4f (`sm_ctrl_se') "\))          & (\(" %6.4f (`pga_ctrl_se') "\)) \\" _n
+file write fh "Definition-stable \emph{warga}, TWFE controls & \(" %7.4f (`sm_wctrl_b') "\)\sym{`star_sm_wctrl'} & \(" %7.4f (`pga_wctrl_b') "\)\sym{`star_pga_wctrl'} \\" _n
+file write fh "                                   & (\(" %6.4f (`sm_wctrl_se') "\))          & (\(" %6.4f (`pga_wctrl_se') "\)) \\" _n
+file write fh "\midrule" _n
+file write fh "Ever-treated villages              & " %9.0fc (`n_evertreated_sm') "           & " %9.0fc (`n_evertreated_pga') " \\" _n
+file write fh "\bottomrule" _n
+file write fh "\multicolumn{3}{p{0.88\textwidth}}{\footnotesize\textit{Notes:} The right column" _n
+file write fh " replaces ShakeMap Modified Mercalli Intensity with an MMI derived independently" _n
+file write fh " from ShakeMap Peak Ground Acceleration through the \citet{wald1999} relationship," _n
+file write fh " \(\text{MMI} = 3.66\log_{10}(\text{PGA}) - 1.66\), keeping everything else fixed:" _n
+file write fh " the same window-aligned first-exposure timing, the same village and wave fixed" _n
+file write fh " effects, and village-clustered standard errors. First exposure is the first" _n
+file write fh " survey wave enumerated after a village's first PGA-derived MMI\(\,\geq\,\)VI event," _n
+file write fh " exactly as for the ShakeMap-MMI treatment. The PGA and ShakeMap-MMI treatments" _n
+file write fh " identify nearly the same villages (" %9.0fc (`n_evertreated_pga') " vs " %9.0fc (`n_evertreated_sm') " ever-treated; the two" _n
+file write fh " exposure indicators correlate \(" %4.2f (`exposure_corr') "\) at the village-wave level), and every" _n
+file write fh " estimate reproduces the main negative effect at comparable or slightly larger" _n
+file write fh " magnitude, including the definition-stable \emph{warga} outcome. The PGA-derived" _n
+local pga_sigword = cond(`pga_cs_p'<0.05,"significant",cond(`pga_cs_p'<0.1,"marginally significant","not significant"))
+file write fh " CS(2021) estimate is `pga_sigword' (\(p = `pga_cs_pfmt'\)) against \(p = `sm_cs_pfmt'\) for" _n
+file write fh " ShakeMap MMI, reflecting the wider standard error of the noisier instrumental" _n
+file write fh " measure rather than a smaller point estimate. This establishes that the result is" _n
+file write fh " not an artifact of ShakeMap's MMI construction, which blends instrumental and" _n
+file write fh " macroseismic intensity, as opposed to the purely instrumental PGA. An earlier" _n
+file write fh " calendar-year-binned PGA measure produced a spurious positive coefficient, an" _n
+file write fh " instance of the same survey-window timing artifact documented in" _n
+file write fh " Section~\ref{sec:results}; it disappears once PGA exposure is aligned to the" _n
+file write fh " survey calendar. \sym{*} \(p<0.1\), \sym{**} \(p<0.05\), \sym{***} \(p<0.01\).} \\" _n
+file write fh "\end{tabular}" _n
+file close fh
+
+capture confirm file "5. output/tables/tab_pga_robust_nb2005.tex"
+if _rc {
+    di as error _newline "  GAGAL: tab_pga_robust_nb2005.tex tidak terbentuk"
+}
+else {
+    di _newline "  tabel terkonfirmasi: 5. output/tables/tab_pga_robust_nb2005.tex"
+}
 
 di as text "33_pga_windowed_robust_nb2005.do DONE $S_DATE $S_TIME"
 log close

@@ -69,6 +69,75 @@ di as text ""
 di as text "==== baseline means (common sample) ===="
 summ y1 y2 y3 y4 y5
 
+* ================================================================
+* Added 2026-07-28: build tab_composition_common_nb2005.tex.
+* Everything below runs on the WIDE common sample (y1..y5, D_treat)
+* before the reshape to long, so it must come before "reshape long".
+* ================================================================
+local outnames communal theft robbery assault warga
+
+di as text ""
+di as text "==== per-outcome baseline means (D_treat==0 not required; table" ///
+    " uses the unconditional common-sample mean already computed above) ===="
+forvalues j = 1/5 {
+    quietly summarize y`j'
+    scalar bmean`j' = r(mean)
+}
+
+* ---- Westfall--Young FWER across the 5-outcome family (native reghdfe) ----
+di as text ""
+di as text "==== WESTFALL-YOUNG FWER adjusted p-values (5-outcome family) ===="
+wyoung y1 y2 y3 y4 y5, ///
+    cmd("reghdfe OUTCOMEVAR D_treat, absorb(village_code wave_num) vce(cluster village_code)") ///
+    familyp(D_treat) cluster(village_code) reps(500) seed(42)
+matrix W_fwer = r(table)
+di as text "  W_fwer (rows y1..y5 in order; col 4 = pwyoung):"
+matrix list W_fwer
+
+* ---- per-outcome p-values for Benjamini--Hochberg FDR ----
+forvalues j = 1/5 {
+    quietly reghdfe y`j' D_treat, absorb(village_code wave_num) vce(cluster village_code)
+    scalar pD`j' = 2*ttail(e(df_r), abs(_b[D_treat]/_se[D_treat]))
+}
+di as text ""
+di as text "==== BENJAMINI-HOCHBERG FDR q-values ===="
+preserve
+clear
+set obs 5
+gen str10 nm = ""
+gen double p = .
+forvalues j = 1/5 {
+    local nm : word `j' of `outnames'
+    replace nm = "`nm'" in `j'
+    replace p = scalar(pD`j') in `j'
+}
+sort p
+gen rank = _n
+gen double bh = p*5/rank
+gen double qval = bh
+replace qval = 1 if qval > 1
+forvalues i = 4(-1)1 {
+    replace qval = qval[`i'+1] if qval[`i'] > qval[`i'+1] in `i'
+}
+list nm p rank qval, noobs
+forvalues j = 1/5 {
+    local nm : word `j' of `outnames'
+    qui summarize qval if nm == "`nm'"
+    scalar q`j' = r(mean)
+}
+restore
+
+* ---- per-outcome eststo (columns of tab_composition_common_nb2005) ----
+label variable D_treat "Absorbing \$D_{treat}\$"
+eststo clear
+forvalues j = 1/5 {
+    local nm : word `j' of `outnames'
+    eststo `nm': reghdfe y`j' D_treat, absorb(village_code wave_num) vce(cluster village_code)
+    estadd scalar fwerp    = W_fwer[`j',4]
+    estadd scalar fdrq     = q`j'
+    estadd scalar basemean = bmean`j'
+}
+
 * stack outcomes long
 gen str4 kabu = substr(id_parent_2005, 1, 4)
 egen kab_id = group(kabu)
@@ -96,19 +165,29 @@ di as text "  H0: theft == communal"
 test 2.outcome#c.D_treat = 1.outcome#c.D_treat
 di as text "  RESULT theft_vs_communal: F=" %8.3f r(F) "  p=" %6.4f r(p) ///
     "  diff=" %8.4f (_b[2.outcome#c.D_treat]-_b[1.outcome#c.D_treat])
+scalar F_theft_communal    = r(F)
+scalar p_theft_communal    = r(p)
+scalar diff_theft_communal = (_b[2.outcome#c.D_treat]-_b[1.outcome#c.D_treat])
 
 di as text "  H0: theft == warga (definition-stable subtype)"
 test 2.outcome#c.D_treat = 5.outcome#c.D_treat
 di as text "  RESULT theft_vs_warga: F=" %8.3f r(F) "  p=" %6.4f r(p) ///
     "  diff=" %8.4f (_b[2.outcome#c.D_treat]-_b[5.outcome#c.D_treat])
+scalar F_theft_warga    = r(F)
+scalar p_theft_warga    = r(p)
+scalar diff_theft_warga = (_b[2.outcome#c.D_treat]-_b[5.outcome#c.D_treat])
 
 di as text "  H0: theft == assault"
 test 2.outcome#c.D_treat = 4.outcome#c.D_treat
 di as text "  RESULT theft_vs_assault: F=" %8.3f r(F) "  p=" %6.4f r(p)
+scalar F_theft_assault = r(F)
+scalar p_theft_assault = r(p)
 
 di as text "  H0: assault == communal"
 test 4.outcome#c.D_treat = 1.outcome#c.D_treat
 di as text "  RESULT assault_vs_communal: F=" %8.3f r(F) "  p=" %6.4f r(p)
+scalar F_assault_communal = r(F)
+scalar p_assault_communal = r(p)
 
 di as text ""
 di as text "==== SPATIAL robustness: KABUPATEN-clustered composition test ===="
@@ -119,8 +198,59 @@ di as text "  kabu-clustered: communal=" %8.4f _b[1.outcome#c.D_treat] " (SE " %
     "  warga=" %8.4f _b[5.outcome#c.D_treat] " (SE " %6.4f _se[5.outcome#c.D_treat] ")"
 test 2.outcome#c.D_treat = 1.outcome#c.D_treat
 di as text "  RESULT theft_vs_communal_KABU: F=" %8.3f r(F) "  p=" %6.4f r(p)
+scalar F_theft_communal_kabu = r(F)
+scalar p_theft_communal_kabu = r(p)
 test 2.outcome#c.D_treat = 5.outcome#c.D_treat
 di as text "  RESULT theft_vs_warga_KABU: F=" %8.3f r(F) "  p=" %6.4f r(p)
+scalar F_theft_warga_kabu = r(F)
+scalar p_theft_warga_kabu = r(p)
+
+* ================================================================
+* Export tab_composition_common_nb2005.tex (added 2026-07-28).
+* Uses the 5 eststo models (communal theft robbery assault warga) built
+* above on the wide common sample, augmented with fwerp/fdrq/basemean,
+* plus the cross-outcome F-tests computed just above (village- and
+* kabupaten-clustered) for the table notes.
+* ================================================================
+local fmt_Ftc    : display %8.2f F_theft_communal
+local fmt_ptc    : display %6.3f p_theft_communal
+local fmt_Ftw    : display %8.2f F_theft_warga
+local fmt_ptw    : display %6.3f p_theft_warga
+local fmt_Fta    : display %8.2f F_theft_assault
+local fmt_pta    : display %6.3f p_theft_assault
+local fmt_Ftck   : display %8.2f F_theft_communal_kabu
+local fmt_ptck   : display %6.3f p_theft_communal_kabu
+local fmt_Ftwk   : display %8.2f F_theft_warga_kabu
+local fmt_ptwk   : display %6.3f p_theft_warga_kabu
+
+esttab communal theft robbery assault warga using "5. output/tables/tab_composition_common_nb2005.tex", replace ///
+    booktabs label mtitles("Communal" "Theft" "Robbery" "Assault" "Warga") ///
+    keep(D_treat) b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
+    stats(fwerp fdrq basemean N, fmt(%9.2f %9.3f %9.3f %9.0fc) ///
+        labels("FWER p (Westfall-Young)" "FDR q (Benjamini-Hochberg)" "Baseline mean" "Observations")) ///
+    nonotes addnotes( ///
+        "Each column is a separate absorbing regression (village and wave fixed effects, no controls) of the" ///
+        "indicated outcome on window-aligned exposure D_treat, on the common sample of five crime-module" ///
+        "waves (2005, 2008, 2018, 2021, 2024) restricted to village-waves where all five outcomes are" ///
+        "non-missing. Communal is the collective violent composite conflict indicator; Theft is individual" ///
+        "economic crime; Robbery is property crime with violence; Assault is individual violent crime; Warga" ///
+        "is the civilian-versus-civilian communal subtype whose survey definition is stable across all waves." ///
+        "FWER p is the Westfall--Young step-down family-wise error-rate correction (500 village-block" ///
+        "bootstrap resamples, seed 42); FDR q is the Benjamini--Hochberg false-discovery-rate value computed" ///
+        "on the five per-outcome p-values. Formal cross-outcome composition tests (village-clustered, from" ///
+        "the outcome-interacted stacked model on this same sample): theft vs.\ communal F=`fmt_Ftc' p=`fmt_ptc';" ///
+        "theft vs.\ warga F=`fmt_Ftw' p=`fmt_ptw'; theft vs.\ assault F=`fmt_Fta' p=`fmt_pta'." ///
+        "Kabupaten-clustered robustness: theft vs.\ communal F=`fmt_Ftck' p=`fmt_ptck';" ///
+        "theft vs.\ warga F=`fmt_Ftwk' p=`fmt_ptwk'. Standard errors clustered at the village level" ///
+        "in parentheses. * p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
+
+capture confirm file "5. output/tables/tab_composition_common_nb2005.tex"
+if _rc {
+    di as error _newline "  GAGAL: tab_composition_common_nb2005.tex tidak terbentuk"
+}
+else {
+    di as text _newline "  tabel terkonfirmasi: 5. output/tables/tab_composition_common_nb2005.tex"
+}
 
 di as text "15_common_sample_mechanism_nb2005.do DONE $S_DATE $S_TIME"
 log close

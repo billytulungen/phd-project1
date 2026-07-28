@@ -102,18 +102,22 @@ local nev = r(N)
 di as text ""
 di as text "  events with estimates = `nev'"
 summ att_theft [aw=n_treat]
-di as text "  treated-wtd ATT theft = " %8.4f r(mean)
+local bt_wtd = r(mean)
+di as text "  treated-wtd ATT theft = " %8.4f `bt_wtd'
 summ att_warga [aw=n_treat]
-di as text "  treated-wtd ATT warga = " %8.4f r(mean)
+local bw_wtd = r(mean)
+di as text "  treated-wtd ATT warga = " %8.4f `bw_wtd'
 summ d_e [aw=n_treat]
 local theta = r(mean)
 di as text "  treated-wtd divergence D_e (theft-warga) = " %8.4f `theta'
 count if d_e > 0
-di as text "  events with D_e>0 (theft rises more) = " r(N) "/" `nev'
+local n_pos = r(N)
+di as text "  events with D_e>0 (theft rises more) = " `n_pos' "/" `nev'
 
 * equal-event mean
 summ d_e
-di as text "  equal-event mean D_e = " %8.4f r(mean)
+local eqmean = r(mean)
+di as text "  equal-event mean D_e = " %8.4f `eqmean'
 
 * leave-one-earthquake-out range of the treated-weighted mean
 tempfile allev
@@ -156,6 +160,56 @@ if `pv' > 1 local pv = 1
 di as text ""
 di as text "  RESULT composition_shocklevel: D_e(theft-warga) treated-wtd=" %8.4f `theta' ///
     "  boot-SE=" %7.4f `seb' "  95% CI [" %7.4f `lo' ", " %7.4f `hi' "]  p=" %6.4f `pv'
+
+* ================================================================
+* Export tab_composition_shocklevel_nb2005.tex (added 2026-07-28).
+* esttab/estout matrix cells hold a single number each, so the hand-built
+* table's bracketed "95% CI [lo, hi]" and "14 of 26" cells are split into
+* separate numeric rows here (CI lower bound / CI upper bound; positive-
+* divergence event count / total usable events) rather than reproduced as
+* a single bracketed or "X of Y" string cell. See do-file header / report.
+* ================================================================
+matrix shocktab = J(10,3,.)
+matrix shocktab[1,1]  = `bt_wtd'
+matrix shocktab[1,2]  = `bw_wtd'
+matrix shocktab[1,3]  = `theta'
+matrix shocktab[2,3]  = `eqmean'
+matrix shocktab[3,3]  = `seb'
+matrix shocktab[4,3]  = `lo'
+matrix shocktab[5,3]  = `hi'
+matrix shocktab[6,3]  = `pv'
+matrix shocktab[7,3]  = `lomin'
+matrix shocktab[8,3]  = `lomax'
+matrix shocktab[9,3]  = `n_pos'
+matrix shocktab[10,3] = `nev'
+matrix rownames shocktab = "Treated-village-weighted mean" "Equal-event mean" ///
+    "Bootstrap standard error" "95% CI lower bound" "95% CI upper bound" ///
+    "Two-sided bootstrap p-value" "Leave-one-out min" "Leave-one-out max" ///
+    "Events with D_e greater than 0" "Usable earthquakes (total)"
+matrix colnames shocktab = "Theft" "Warga" "Divergence"
+
+esttab matrix(shocktab, fmt(%9.3f %9.3f %9.3f)) using "5. output/tables/tab_composition_shocklevel_nb2005.tex", ///
+    replace booktabs ///
+    addnotes( ///
+        "For each of the `nev' usable earthquakes (onset PODES wave 2008-2024, at least 20 in-sample" ///
+        "first-treated villages) we estimate the absorbing treated-cohort effect on theft and on the" ///
+        "definition-stable warga outcome against never-treated controls, with village and wave fixed" ///
+        "effects, and form the per-event divergence \$D_e = ATT^{theft}_e - ATT^{warga}_e\$. The treated-" ///
+        "village-weighted mean weights each earthquake by its number of unique first-treated villages; the" ///
+        "equal-event mean weights every earthquake alike (blank cells are not defined for that row)." ///
+        "The earthquake bootstrap resamples whole earthquakes with replacement (9,999 draws, seed 42) and" ///
+        "recomputes cohort weights each draw; the leave-one-out rows give the range of the treated-weighted" ///
+        "divergence when each earthquake in turn is dropped. Divergence is positive (theft rises faster" ///
+        "than warga) in `n_pos' of `nev' events. Missing cells (Theft/Warga columns below row 1) are" ///
+        "statistics defined only for the divergence.")
+
+capture confirm file "5. output/tables/tab_composition_shocklevel_nb2005.tex"
+if _rc {
+    di as error _newline "  GAGAL: tab_composition_shocklevel_nb2005.tex tidak terbentuk"
+}
+else {
+    di as text _newline "  tabel terkonfirmasi: 5. output/tables/tab_composition_shocklevel_nb2005.tex"
+}
 
 di as text "25_composition_shocklevel_nb2005.do DONE $S_DATE $S_TIME"
 log close

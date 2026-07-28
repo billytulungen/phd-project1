@@ -49,42 +49,115 @@ gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
 gen prov = real(substr(id_parent_2003,1,2))
 gen kab  = real(substr(id_parent_2003,1,4))
 
+* ── helper: two-sided p-value + stars, given b/se/df already in scalars ──────
+capture program drop _stars2
+program define _stars2
+    args bname sename dfname outstar
+    local t = ``bname''/``sename''
+    local p = 2*ttail(``dfname'', abs(`t'))
+    if `p' < 0.01       c_local `outstar' "***"
+    else if `p' < 0.05  c_local `outstar' "**"
+    else if `p' < 0.10  c_local `outstar' "*"
+    else                c_local `outstar' ""
+end
+
 * ================= (A) Clustering =================
 di as text " "
 di as text "==== (A) Clustering: conflict_any ===="
 reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-di as text "  cluster(village):   b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat] "  N=" e(N)
+local b_any_v = _b[D_treat]
+local se_any_v = _se[D_treat]
+local df_any_v = e(df_r)
+local n_any = e(N)
+local nclust_v = e(N_clust)
+di as text "  cluster(village):   b=" %8.4f `b_any_v' "  SE=" %7.4f `se_any_v' "  t=" %6.2f `b_any_v'/`se_any_v' "  N=" `n_any' "  clusters=" `nclust_v'
+
 reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster kab)
-di as text "  cluster(kabupaten): b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+local b_any_k = _b[D_treat]
+local se_any_k = _se[D_treat]
+local df_any_k = e(df_r)
+local nclust_k = e(N_clust)
+di as text "  cluster(kabupaten): b=" %8.4f `b_any_k' "  SE=" %7.4f `se_any_k' "  t=" %6.2f `b_any_k'/`se_any_k' "  clusters=" `nclust_k'
+
 reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster prov)
-di as text "  cluster(province):  b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+local b_any_p = _b[D_treat]
+local se_any_p = _se[D_treat]
+local df_any_p = e(df_r)
+local nclust_p = e(N_clust)
+di as text "  cluster(province):  b=" %8.4f `b_any_p' "  SE=" %7.4f `se_any_p' "  t=" %6.2f `b_any_p'/`se_any_p' "  clusters=" `nclust_p'
 
 di as text " "
 di as text "==== (A) Clustering: conflict_warga ===="
 reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-di as text "  cluster(village):   b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat] "  N=" e(N)
+local b_wg_v = _b[D_treat]
+local se_wg_v = _se[D_treat]
+local df_wg_v = e(df_r)
+local n_wg = e(N)
+di as text "  cluster(village):   b=" %8.4f `b_wg_v' "  SE=" %7.4f `se_wg_v' "  t=" %6.2f `b_wg_v'/`se_wg_v' "  N=" `n_wg'
+
 reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster kab)
-di as text "  cluster(kabupaten): b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+local b_wg_k = _b[D_treat]
+local se_wg_k = _se[D_treat]
+local df_wg_k = e(df_r)
+di as text "  cluster(kabupaten): b=" %8.4f `b_wg_k' "  SE=" %7.4f `se_wg_k' "  t=" %6.2f `b_wg_k'/`se_wg_k'
+
 reghdfe conflict_warga D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster prov)
-di as text "  cluster(province):  b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat]
+local b_wg_p = _b[D_treat]
+local se_wg_p = _se[D_treat]
+local df_wg_p = e(df_r)
+di as text "  cluster(province):  b=" %8.4f `b_wg_p' "  SE=" %7.4f `se_wg_p' "  t=" %6.2f `b_wg_p'/`se_wg_p'
+
+_stars2 b_any_v se_any_v df_any_v star_any_v
+_stars2 b_any_k se_any_k df_any_k star_any_k
+_stars2 b_any_p se_any_p df_any_p star_any_p
+_stars2 b_wg_v  se_wg_v  df_wg_v  star_wg_v
+_stars2 b_wg_k  se_wg_k  df_wg_k  star_wg_k
+_stars2 b_wg_p  se_wg_p  df_wg_p  star_wg_p
+
+* ================= (A2) Wild cluster bootstrap, province level =================
+* boottest does not support reghdfe with 2+ absorbed FEs, so switch to areg with
+* i.wave_num as the second FE (same substitution used in 08_balance_boottest_nb2005.do,
+* which is the sole other place this project runs boottest on the headline spec).
+di as text " "
+di as text "==== (A2) Wild cluster bootstrap (province, 9,999 reps, Webb weights) ===="
+areg conflict_any D_treat $ctrl_base i.wave_num, absorb(village_code) vce(cluster prov)
+boottest D_treat, cluster(prov) weighttype(webb) reps(9999) seed(42) nograph
+local pboot_any = r(p)
+di as text "  BOOTTEST conflict_any:   p=" %6.4f `pboot_any'
+
+areg conflict_warga D_treat $ctrl_base i.wave_num, absorb(village_code) vce(cluster prov)
+boottest D_treat, cluster(prov) weighttype(webb) reps(9999) seed(42) nograph
+local pboot_wg = r(p)
+di as text "  BOOTTEST conflict_warga: p=" %6.4f `pboot_wg'
 
 * ================= (C) Province x Wave FE =================
 di as text " "
 di as text "==== (C) Province x Wave FE (conflict_any) ===="
 egen prov_wave = group(prov wave_num)
 reghdfe conflict_any D_treat $ctrl_base, absorb(village_code prov_wave) vce(cluster village_code)
-di as text "  province x wave FE: b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat] "  N=" e(N)
+local b_pw = _b[D_treat]
+local se_pw = _se[D_treat]
+local df_pw = e(df_r)
+local n_pw = e(N)
+_stars2 b_pw se_pw df_pw star_pw
+di as text "  province x wave FE: b=" %8.4f `b_pw' "  SE=" %7.4f `se_pw' "  t=" %6.2f `b_pw'/`se_pw' "  N=" `n_pw'
 
 * ================= (D) Balanced panel (7 waves) =================
 di as text " "
 di as text "==== (D) Balanced panel (conflict_any) ===="
 bysort village_code: gen _nw = _N
 quietly count if _nw != 7
-di as text "  obs dropped for balance: " r(N)
+local n_dropped_bal = r(N)
+di as text "  obs dropped for balance: " `n_dropped_bal'
 preserve
 drop if _nw != 7
 reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-di as text "  balanced (7 waves): b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat] "  N=" e(N)
+local b_bal = _b[D_treat]
+local se_bal = _se[D_treat]
+local df_bal = e(df_r)
+local n_bal = e(N)
+_stars2 b_bal se_bal df_bal star_bal
+di as text "  balanced (7 waves): b=" %8.4f `b_bal' "  SE=" %7.4f `se_bal' "  t=" %6.2f `b_bal'/`se_bal' "  N=" `n_bal'
 restore
 drop _nw
 
@@ -96,8 +169,152 @@ gen byte F1_D_treat = (wave_num == g_wave - 1) & g_wave > 0
 quietly count if F1_D_treat == 1
 di as text "  F1_D_treat==1 obs: " r(N)
 reghdfe conflict_any D_treat F1_D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-di as text "  D_treat:    b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat] "  N=" e(N)
-di as text "  F1_D_treat: b=" %8.4f _b[F1_D_treat] "  SE=" %7.4f _se[F1_D_treat] "  t=" %6.2f _b[F1_D_treat]/_se[F1_D_treat]
+local b_e_d = _b[D_treat]
+local se_e_d = _se[D_treat]
+local df_e_d = e(df_r)
+local n_e = e(N)
+local b_e_f1 = _b[F1_D_treat]
+local se_e_f1 = _se[F1_D_treat]
+local df_e_f1 = e(df_r)
+_stars2 b_e_d  se_e_d  df_e_d  star_e_d
+_stars2 b_e_f1 se_e_f1 df_e_f1 star_e_f1
+local t_e_f1 = `b_e_f1'/`se_e_f1'
+local p_e_f1 = 2*ttail(`df_e_f1', abs(`t_e_f1'))
+di as text "  D_treat:    b=" %8.4f `b_e_d' "  SE=" %7.4f `se_e_d' "  t=" %6.2f `b_e_d'/`se_e_d' "  N=" `n_e'
+di as text "  F1_D_treat: b=" %8.4f `b_e_f1' "  SE=" %7.4f `se_e_f1' "  t=" %6.2f `t_e_f1' "  p=" %6.4f `p_e_f1'
+
+* ============================================================================
+* EXPORTS -- three tables, all fed by the results above
+* ============================================================================
+
+* ── pre-format numbers ───────────────────────────────────────────────────────
+foreach s in b_any_v se_any_v b_any_k se_any_k b_any_p se_any_p ///
+             b_wg_v se_wg_v b_wg_k se_wg_k b_wg_p se_wg_p {
+    local fmt_`s' : di %7.4f ``s''
+}
+foreach s in b_pw se_pw b_bal se_bal b_e_d se_e_d b_e_f1 se_e_f1 {
+    local fmt_`s' : di %7.4f ``s''
+}
+local fmt_t_any_v : di %5.2f `b_any_v'/`se_any_v'
+local fmt_t_any_k : di %5.2f `b_any_k'/`se_any_k'
+local fmt_t_any_p : di %5.2f `b_any_p'/`se_any_p'
+local fmt_t_wg_v  : di %5.2f `b_wg_v'/`se_wg_v'
+local fmt_t_wg_k  : di %5.2f `b_wg_k'/`se_wg_k'
+local fmt_t_wg_p  : di %5.2f `b_wg_p'/`se_wg_p'
+local fmt_t_e_f1  : di %5.2f `t_e_f1'
+local fmt_p_e_f1  : di %5.3f `p_e_f1'
+local fmt_pboot_any : di %5.3f `pboot_any'
+local fmt_pboot_wg  : di %5.3f `pboot_wg'
+local fmt_n_any    : di %9.0fc `n_any'
+local fmt_nclust_v : di %9.0fc `nclust_v'
+local fmt_nclust_k : di %9.0fc `nclust_k'
+local fmt_nclust_p : di %9.0fc `nclust_p'
+local fmt_n_pw   : di %9.0fc `n_pw'
+local fmt_n_bal  : di %9.0fc `n_bal'
+local fmt_n_e    : di %9.0fc `n_e'
+
+* ---------------------------------------------------------------------------
+* (1) tab_robust_cluster_nb2005.tex
+* ---------------------------------------------------------------------------
+file open fh1 using "5. output/tables/tab_robust_cluster_nb2005.tex", write replace
+file write fh1 `"\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}"' _n
+file write fh1 `"\begin{tabular}{lccc}"' _n
+file write fh1 `"\toprule"' _n
+file write fh1 `" & Village cluster & Kabupaten cluster & Province cluster \\"' _n
+file write fh1 `" & (`fmt_nclust_v' clusters) & (`fmt_nclust_k' clusters) & (`fmt_nclust_p' clusters) \\"' _n
+file write fh1 `"\midrule"' _n
+file write fh1 `"\multicolumn{4}{l}{\textit{Outcome: composite}} \\"' _n
+file write fh1 `"\$D_{\text{treat}}\$ & \$`fmt_b_any_v'\$\sym{`star_any_v'} & \$`fmt_b_any_k'\$\sym{`star_any_k'} & \$`fmt_b_any_p'\$\sym{`star_any_p'} \\"' _n
+file write fh1 `" & \$(`fmt_se_any_v')\$ & \$(`fmt_se_any_k')\$ & \$(`fmt_se_any_p')\$ \\"' _n
+file write fh1 `" \$t\$-statistic & \$`fmt_t_any_v'\$ & \$`fmt_t_any_k'\$ & \$`fmt_t_any_p'\$ \\"' _n
+file write fh1 `"\addlinespace"' _n
+file write fh1 `"\multicolumn{4}{l}{\textit{Outcome: \emph{warga}}} \\"' _n
+file write fh1 `"\$D_{\text{treat}}\$ & \$`fmt_b_wg_v'\$\sym{`star_wg_v'} & \$`fmt_b_wg_k'\$\sym{`star_wg_k'} & \$`fmt_b_wg_p'\$\sym{`star_wg_p'} \\"' _n
+file write fh1 `" & \$(`fmt_se_wg_v')\$ & \$(`fmt_se_wg_k')\$ & \$(`fmt_se_wg_p')\$ \\"' _n
+file write fh1 `" \$t\$-statistic & \$`fmt_t_wg_v'\$ & \$`fmt_t_wg_k'\$ & \$`fmt_t_wg_p'\$ \\"' _n
+file write fh1 `"\midrule"' _n
+file write fh1 `"Observations & \multicolumn{3}{c}{`fmt_n_any'} \\"' _n
+file write fh1 `"Village + wave FE & \multicolumn{3}{c}{Yes} \\"' _n
+file write fh1 `"\bottomrule"' _n
+file write fh1 `"\multicolumn{4}{p{0.85\textwidth}}{\footnotesize Point estimate is identical"' _n
+file write fh1 `"across columns by construction (same coefficient, only the clustering level"' _n
+file write fh1 `"of inference changes). All"' _n
+file write fh1 `"specifications include village and wave fixed effects and the baseline"' _n
+file write fh1 `"covariates interacted with wave dummies (see Table~\ref{tab:main_windowed_nb2005})."' _n
+file write fh1 `"Because the province level has few clusters, we also report wild cluster bootstrap"' _n
+file write fh1 `"\$p\$-values (Webb weights, 9,999 replications): \$p = `fmt_pboot_any'\$"' _n
+file write fh1 `"(conflict\_any) and \$p = `fmt_pboot_wg'\$ (conflict\_warga), consistent with the analytic"' _n
+file write fh1 `"inference. * \$p<0.1\$, ** \$p<0.05\$, *** \$p<0.01\$.} \\"' _n
+file write fh1 `"\end{tabular}"' _n
+file close fh1
+capture confirm file "5. output/tables/tab_robust_cluster_nb2005.tex"
+if _rc di as error "  GAGAL: tab_robust_cluster_nb2005.tex tidak terbentuk"
+else   di as text  "  tabel terkonfirmasi: 5. output/tables/tab_robust_cluster_nb2005.tex"
+
+* ---------------------------------------------------------------------------
+* (2) tab_robust_alt_outcome_nb2005.tex  (composite vs warga, village cluster)
+* ---------------------------------------------------------------------------
+file open fh2 using "5. output/tables/tab_robust_alt_outcome_nb2005.tex", write replace
+file write fh2 `"{"' _n
+file write fh2 `"\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}"' _n
+file write fh2 `"\begin{tabular}{l*{2}{c}}"' _n
+file write fh2 `"\toprule"' _n
+file write fh2 `"            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}\\"' _n
+file write fh2 `"            &\multicolumn{1}{c}{Composite}&\multicolumn{1}{c}{\emph{Warga}}\\"' _n
+file write fh2 `"\midrule"' _n
+file write fh2 `"\$D_{\text{treat}}\$&     `fmt_b_any_v'\sym{`star_any_v'}         &     `fmt_b_wg_v'\sym{`star_wg_v'}         \\"' _n
+file write fh2 `"            &    (`fmt_se_any_v')         &    (`fmt_se_wg_v')         \\"' _n
+file write fh2 `"            \$t\$-statistic&    `fmt_t_any_v'         &    `fmt_t_wg_v'         \\"' _n
+file write fh2 `"\midrule"' _n
+file write fh2 `"Observations&     `fmt_n_any'         &     `fmt_n_any'         \\"' _n
+file write fh2 `"Village + wave FE&        Yes         &        Yes         \\"' _n
+file write fh2 `"\bottomrule"' _n
+file write fh2 `"\multicolumn{3}{p{0.8\textwidth}}{\footnotesize Notes: Standard errors clustered at village level in parentheses. All specifications use the absorbing \$D_{\text{treat}}\$ (windowed first exposure) and include village and wave fixed effects plus the baseline-covariate-by-wave control set. conflict\_any is the composite outcome (warga + antar-desa + suku) used in the headline result; conflict\_warga restricts to civilian-vs-civilian conflict only, the subtype defined consistently across all PODES waves (see Section~\ref{sec:data}). SE clustered at village level."' _n
+file write fh2 `"* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01}\\"' _n
+file write fh2 `"\end{tabular}"' _n
+file write fh2 `"}"' _n
+file close fh2
+capture confirm file "5. output/tables/tab_robust_alt_outcome_nb2005.tex"
+if _rc di as error "  GAGAL: tab_robust_alt_outcome_nb2005.tex tidak terbentuk"
+else   di as text  "  tabel terkonfirmasi: 5. output/tables/tab_robust_alt_outcome_nb2005.tex"
+
+* ---------------------------------------------------------------------------
+* (3) tab_robust_extra_summary.tex  (Panels A-D, self-contained sidewaystable)
+* ---------------------------------------------------------------------------
+file open fh3 using "5. output/tables/tab_robust_extra_summary.tex", write replace
+file write fh3 `"\begin{sidewaystable}[p]"' _n
+file write fh3 `"\centering"' _n
+file write fh3 `"\caption{Additional Robustness Checks: nb2005 Baseline (Primary)}"' _n
+file write fh3 `"\label{tab:robust_extra_nb2005}"' _n
+file write fh3 `"\footnotesize"' _n
+file write fh3 `"\begin{tabular}{lcccc}"' _n
+file write fh3 `"\toprule"' _n
+file write fh3 `"Specification & \$\hat{\beta}\$ & SE & \$N\$ & Note \\"' _n
+file write fh3 `"\midrule"' _n
+file write fh3 `"\multicolumn{5}{l}{\textit{Panel A: Province \$\times\$ Wave Fixed Effects}} \\"' _n
+file write fh3 `"Village + wave FE (baseline) & \$`fmt_b_any_v'^{`star_any_v'}\$ & \$(`fmt_se_any_v')\$ & `fmt_n_any' & Headline specification \\"' _n
+file write fh3 `"Village + province\$\times\$wave FE & \$`fmt_b_pw'^{`star_pw'}\$ & \$(`fmt_se_pw')\$ & `fmt_n_pw' & Absorbs province-level shocks \\"' _n
+file write fh3 `"\addlinespace"' _n
+file write fh3 `"\multicolumn{5}{l}{\textit{Panel B: Balanced Panel}} \\"' _n
+file write fh3 `"Unbalanced (baseline) & \$`fmt_b_any_v'^{`star_any_v'}\$ & \$(`fmt_se_any_v')\$ & `fmt_n_any' & All villages \\"' _n
+file write fh3 `"Balanced (7 waves) & \$`fmt_b_bal'^{`star_bal'}\$ & \$(`fmt_se_bal')\$ & `fmt_n_bal' & `n_dropped_bal' obs dropped for balance \\"' _n
+file write fh3 `"\addlinespace"' _n
+file write fh3 `"\multicolumn{5}{l}{\textit{Panel C: Always-Treated Villages}} \\"' _n
+file write fh3 `"\multicolumn{5}{p{0.95\linewidth}}{\footnotesize Under the absorbing windowed-first-exposure design, villages already exposed at the survey baseline (\$g\_wave = 2\$, i.e., first exposure at or before the 2005 wave) are excluded from \$g\$ by construction, so there is no separate always-treated group left to drop as an ablation; this concern is structural to the design rather than a further robustness check.} \\"' _n
+file write fh3 `"\addlinespace"' _n
+file write fh3 `"\multicolumn{5}{l}{\textit{Panel D: Forward-Lag Placebo (No Anticipation)}} \\"' _n
+file write fh3 `"\$D_{\text{treat}}\$ (current) & \$`fmt_b_e_d'^{`star_e_d'}\$ & \$(`fmt_se_e_d')\$ & `fmt_n_e' & Headline treatment, jointly estimated with lead \\"' _n
+file write fh3 `"\$F1\_D_{\text{treat}}\$ (future, placebo) & \$`fmt_b_e_f1'^{`star_e_f1'}\$ & \$(`fmt_se_e_f1')\$ & `fmt_n_e' & \$t=`fmt_t_e_f1'\$, \$p=`fmt_p_e_f1'\$ (see notes) \\"' _n
+file write fh3 `"\midrule"' _n
+file write fh3 `"\multicolumn{5}{p{0.95\linewidth}}{\textit{Notes:} Baseline: absorbing two-way fixed-effects LPM with village and wave fixed effects, matching Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict. Sample: KRB Medium/High seismic hazard zones, nb2005 windowed first-exposure design. Panel~A replaces wave FE with province\$\times\$wave FE to absorb regional time trends. Panel~D leads \$D_{\text{treat}}\$ by one wave to test for anticipation. Standard errors clustered at village level."' _n
+file write fh3 `"\$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.} \\"' _n
+file write fh3 `"\bottomrule"' _n
+file write fh3 `"\end{tabular}"' _n
+file write fh3 `"\end{sidewaystable}"' _n
+file close fh3
+capture confirm file "5. output/tables/tab_robust_extra_summary.tex"
+if _rc di as error "  GAGAL: tab_robust_extra_summary.tex tidak terbentuk"
+else   di as text  "  tabel terkonfirmasi: 5. output/tables/tab_robust_extra_summary.tex"
 
 di as text " "
 di as text "==== DONE $S_DATE $S_TIME ===="

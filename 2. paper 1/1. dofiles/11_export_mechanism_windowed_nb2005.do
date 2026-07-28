@@ -56,17 +56,27 @@ gen byte g_Tp3 = (rel_time >= 3)  & !never_treat & !missing(rel_time)
 
 gen g_wave_cs = g_wave
 
-* ---- estimates per outcome (csdid WITH standard controls = main spec) ----
+* ---- estimates per outcome ----
 * Controls (2026-07-17): pop/n_hh dropped -- absent from raw PODES 2014+ (BPS stopped
 * disseminating them), so they were fabricated zeros and are now honestly missing.
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
+* Structural spec (6. paper/tables/tab_mechanism_crime_nb2005.tex): column (1)
+* communal conflict is the MAIN specification and carries the baseline covariates
+* (Controls: Yes); columns (2)-(4) crime outcomes are estimated WITHOUT controls
+* (Controls: No) because lagged/baseline controls are unavailable for part of the
+* 5-wave crime coverage window and including them would shorten the pre-period
+* used for the pre-trend test. This mirrors the table's own "Controls" row, which
+* previously did not match what this do-file actually ran (all four outcomes used
+* the same control set) -- fixed here.
 global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
 foreach y in conflict_any crime_theft crime_robbery crime_assault {
     quietly summarize `y'
     local base_`y' = r(mean)
+    if "`y'" == "conflict_any" local usectrl "$ctrl_base"
+    else                       local usectrl ""
     set seed 42
-    quietly csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet
+    quietly csdid `y' `usectrl', ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet
     local N_`y' = e(N)
     quietly csdid_estat simple
     matrix S = r(table)
@@ -83,7 +93,68 @@ foreach y in conflict_any crime_theft crime_robbery crime_assault {
     di as text "         Pre=" %7.4f `pre_b_`y'' " (p " %4.2f `pre_p_`y'' ")  Post=" %7.4f `post_b_`y'' " (p " %4.2f `post_p_`y'' ")  N=" %9.0fc `N_`y''
 }
 
-* Verified numbers echoed above; final LaTeX written from this log
-* (see 5. output/tables/tab_mechanism_crime_nb2005.tex).
+* ── significance stars ────────────────────────────────────────────────────────
+foreach y in conflict_any crime_theft crime_robbery crime_assault {
+    if `cs_p_`y'' < 0.01       local star_`y' "***"
+    else if `cs_p_`y'' < 0.05  local star_`y' "**"
+    else if `cs_p_`y'' < 0.10  local star_`y' "*"
+    else                       local star_`y' ""
+}
+
+* ── pre-format numbers ───────────────────────────────────────────────────────
+foreach y in conflict_any crime_theft crime_robbery crime_assault {
+    local fmt_cs_b_`y'  : di %+7.4f `cs_b_`y''
+    local fmt_cs_se_`y' : di %6.4f `cs_se_`y''
+    local fmt_pre_b_`y' : di %+6.3f `pre_b_`y''
+    local fmt_pre_p_`y' : di %4.2f `pre_p_`y''
+    local fmt_base_`y'  : di %5.3f `base_`y''
+    local fmt_N_`y'      : di %9.0fc `N_`y''
+}
+local ctrl_conflict_any "Yes"
+local ctrl_crime_theft "No"
+local ctrl_crime_robbery "No"
+local ctrl_crime_assault "No"
+
+* ── LaTeX export ──────────────────────────────────────────────────────────────
+* Structural spec: 6. paper/tables/tab_mechanism_crime_nb2005.tex. Communal
+* conflict uses the full 7-wave panel; the three crime outcomes are only asked
+* in PODES 2005/2008/2018/2021/2024 (5 waves; see header note above).
+file open fh using "5. output/tables/tab_mechanism_crime_nb2005.tex", write replace
+file write fh `"\begin{tabular}{lcccc}"' _n
+file write fh `"\toprule"' _n
+file write fh `" & Communal & Theft & Robbery & Assault \\"' _n
+file write fh `" & conflict & & & \\"' _n
+file write fh `" & (collective, & (individual, & (property, & (individual, \\"' _n
+file write fh `" & violent) & economic) & violent) & violent) \\"' _n
+file write fh `" & (1) & (2) & (3) & (4) \\"' _n
+file write fh `"\midrule"' _n
+file write fh `"CS(2021) overall ATT & \$`fmt_cs_b_conflict_any'^{`star_conflict_any'}\$ & \$`fmt_cs_b_crime_theft'^{`star_crime_theft'}\$ & \$`fmt_cs_b_crime_robbery'^{`star_crime_robbery'}\$ & \$`fmt_cs_b_crime_assault'^{`star_crime_assault'}\$ \\"' _n
+file write fh `"                     & \$(`fmt_cs_se_conflict_any')\$      & \$(`fmt_cs_se_crime_theft')\$      & \$(`fmt_cs_se_crime_robbery')\$ & \$(`fmt_cs_se_crime_assault')\$ \\"' _n
+file write fh `"Pre-trend Pre\_avg (\$p\$) & \$`fmt_pre_b_conflict_any'\$ (`fmt_pre_p_conflict_any') & \$`fmt_pre_b_crime_theft'\$ (`fmt_pre_p_crime_theft') & \$`fmt_pre_b_crime_robbery'\$ (`fmt_pre_p_crime_robbery') & \$`fmt_pre_b_crime_assault'\$ (`fmt_pre_p_crime_assault') \\"' _n
+file write fh `"\midrule"' _n
+file write fh `"Baseline mean        & `fmt_base_conflict_any' & `fmt_base_crime_theft' & `fmt_base_crime_robbery' & `fmt_base_crime_assault' \\"' _n
+file write fh `"Waves                & 7     & 5     & 5     & 5     \\"' _n
+file write fh `"Observations         & `fmt_N_conflict_any' & `fmt_N_crime_theft' & `fmt_N_crime_robbery' & `fmt_N_crime_assault' \\"' _n
+file write fh `"Controls             & `ctrl_conflict_any'   & `ctrl_crime_theft'    & `ctrl_crime_robbery'    & `ctrl_crime_assault'    \\"' _n
+file write fh `"\bottomrule"' _n
+file write fh `"\multicolumn{5}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} Callaway--Sant'Anna"' _n
+file write fh `" (doubly-robust, not-yet-treated control), window-aligned first exposure to MMI\$\geq\$VI,"' _n
+file write fh `" nb2005 KRB Medium/High sample. Column (1) is the main specification (baseline-by-wave"' _n
+file write fh `" controls; conditional parallel trends). Crime outcomes (PODES: any incident in"' _n
+file write fh `" the past year) are available in waves 2005, 2008, 2018, 2021, 2024 and are"' _n
+file write fh `" estimated without controls because lagged/baseline controls shorten the pre-period"' _n
+file write fh `" available for the pre-trend test in this narrower 5-wave subsample. SE clustered at village level."' _n
+file write fh `" \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.} \\"' _n
+file write fh `"\end{tabular}"' _n
+file close fh
+
+capture confirm file "5. output/tables/tab_mechanism_crime_nb2005.tex"
+if _rc {
+    di as error _newline "  GAGAL: tab_mechanism_crime_nb2005.tex tidak terbentuk"
+}
+else {
+    di as text _newline "  tabel terkonfirmasi: 5. output/tables/tab_mechanism_crime_nb2005.tex"
+}
+
 di as text "DONE $S_DATE $S_TIME"
 log close

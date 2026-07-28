@@ -65,19 +65,24 @@ egen kab_id = group(kabu)
 di as text ""
 di as text "==== ring exposure means ===="
 summ ring0_25 ring25_50 ring50_100 conflict_any
+* r(mean) here reflects the LAST variable processed by summ, i.e. conflict_any
+scalar basemean_disp = r(mean)
 
 di as text ""
 di as text "==== (1) village + wave FE, village-clustered ===="
-reghdfe conflict_any ring0_25 ring25_50 ring50_100, ///
+eststo clear
+eststo m1: reghdfe conflict_any ring0_25 ring25_50 ring50_100, ///
     absorb(village_code wave_num) vce(cluster village_code)
+estadd scalar basemean = basemean_disp
 di as text "  RESULT vclust: r0_25=" %8.4f _b[ring0_25] " (SE " %6.4f _se[ring0_25] ")" ///
     "  r25_50=" %8.4f _b[ring25_50] " (SE " %6.4f _se[ring25_50] ")" ///
     "  r50_100=" %8.4f _b[ring50_100] " (SE " %6.4f _se[ring50_100] ")  N=" e(N)
 
 di as text ""
 di as text "==== (2) village + wave FE, kabupaten-clustered ===="
-reghdfe conflict_any ring0_25 ring25_50 ring50_100, ///
+eststo m2: reghdfe conflict_any ring0_25 ring25_50 ring50_100, ///
     absorb(village_code wave_num) vce(cluster kab_id)
+estadd scalar basemean = basemean_disp
 di as text "  RESULT kclust: r0_25=" %8.4f _b[ring0_25] " (SE " %6.4f _se[ring0_25] ")" ///
     "  r25_50=" %8.4f _b[ring25_50] " (SE " %6.4f _se[ring25_50] ")" ///
     "  r50_100=" %8.4f _b[ring50_100] " (SE " %6.4f _se[ring50_100] ")  N=" e(N)
@@ -87,8 +92,9 @@ di as text "==== (3) province x wave FE (absorbs regional shocks) ===="
 gen str2 dprov = substr(id_parent_2003, 1, 2)
 egen dprov_id = group(dprov)
 egen dprov_wave = group(dprov_id wave_num)
-reghdfe conflict_any ring0_25 ring25_50 ring50_100, ///
+eststo m3: reghdfe conflict_any ring0_25 ring25_50 ring50_100, ///
     absorb(village_code dprov_wave) vce(cluster kab_id)
+estadd scalar basemean = basemean_disp
 di as text "  RESULT provwave: r0_25=" %8.4f _b[ring0_25] " (SE " %6.4f _se[ring0_25] ")" ///
     "  r25_50=" %8.4f _b[ring25_50] " (SE " %6.4f _se[ring25_50] ")" ///
     "  r50_100=" %8.4f _b[ring50_100] " (SE " %6.4f _se[ring50_100] ")  N=" e(N)
@@ -114,5 +120,38 @@ else di as error "  L_mmi_mean not found; skipped own-dose control"
 di as text ""
 di as text "==== baseline conflict mean (never-treated) ===="
 summ conflict_any
+
+* ================================================================
+* Export tab_displacement_nb2005.tex (added 2026-07-28)
+* ================================================================
+label variable ring0_25   "Within 0\(\endash\)25 km"
+label variable ring25_50  "25\(\endash\)50 km"
+label variable ring50_100 "50\(\endash\)100 km"
+
+esttab m1 m2 m3 using "5. output/tables/tab_displacement_nb2005.tex", replace ///
+    booktabs label nomtitles ///
+    mgroups("Village + wave FE" "Village + wave FE" "Village + prov.\ x wave FE", ///
+        pattern(1 1 1) prefix(\multicolumn{@span}{c}{) suffix(}) span) ///
+    mtitles("(village cluster)" "(kabupaten cluster)" "") ///
+    b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
+    stats(basemean N, fmt(%9.3f %9.0fc) labels("Baseline conflict mean" "Observations")) ///
+    nonotes addnotes( ///
+        "Sample: never-treated villages in the KRB Medium/High zone (villages whose nearest already-treated" ///
+        "village is used to build a time-varying proximity ring). Ring dummies indicate the distance band" ///
+        "(0-25, 25-50, 50-100 km) to the nearest treated village (any window-aligned first exposure at or" ///
+        "before the current wave, including the always-treated 2005 cohort); rings are mutually exclusive" ///
+        "and time-varying. Villages more than 100 km from any treated village are the omitted pure-control" ///
+        "group. Column (3) adds province x wave fixed effects, absorbing the regional earthquake-year shock" ///
+        "that drives ring exposure. Standard errors clustered as indicated in parentheses." ///
+        "* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
+
+capture confirm file "5. output/tables/tab_displacement_nb2005.tex"
+if _rc {
+    di as error _newline "  GAGAL: tab_displacement_nb2005.tex tidak terbentuk"
+}
+else {
+    di as text _newline "  tabel terkonfirmasi: 5. output/tables/tab_displacement_nb2005.tex"
+}
+
 di as text "09_displacement_rings_nb2005.do DONE $S_DATE $S_TIME"
 log close
