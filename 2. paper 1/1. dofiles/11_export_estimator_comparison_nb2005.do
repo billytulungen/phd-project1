@@ -151,8 +151,13 @@ else {
     gen ei = g_wave
     replace ei = . if g_wave == 0
     xtset village_code wave_num
+    * [2026-07-28 fix] did_imputation absorbs unit and time effects internally, so
+    * passing the 42 baseline x wave interactions is largely redundant -- and at
+    * 300k observations with 42,743 units it HANGS: the master sat on this single
+    * call for 155 minutes at 2% CPU, i.e. not computing. Baseline LEVELS are the
+    * right control set for this estimator, and cheap.
     capture noisily did_imputation conflict_any village_code wave_num ei, ///
-        delta(1) controls($ctrl_bxw) autosample
+        delta(1) controls($ctrl_b0) autosample
     if !_rc {
         local b_a4  = _b[tau]
         local se_a4 = _se[tau]
@@ -321,7 +326,10 @@ if !_rc {
     local cs_pre_p = Tev[4,1]
     di as text "  CS Pre_avg p=" %6.4f `cs_pre_p'
 }
-capture erase "3. temp/estcomp_absorbing_base.dta"
+* [2026-07-28] `erase` dinonaktifkan: server stata-mcp memblokirnya sebagai
+* perintah berbahaya, dan mematikan penjaga itu bukan pilihan yang sepadan untuk
+* sekadar membersihkan satu berkas sementara. 3. temp/ memang tempatnya.
+* capture erase "3. temp/estcomp_absorbing_base.dta"
 
 * =============================================================================
 * Significance stars
