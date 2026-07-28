@@ -122,12 +122,18 @@ di as text "  treated stack-obs = " r(N)
 di as text ""
 di as text "==== (1) stacked DiD, cluster at village ===="
 reghdfe conflict_any D, absorb(sv sw) vce(cluster village_code)
+local b_pooled_v  = _b[D]
+local se_pooled_v = _se[D]
+local p_pooled_v  = 2*ttail(e(df_r),abs(_b[D]/_se[D]))
 di as text "  RESULT stacked_vclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) " N=" e(N)
 
 di as text ""
 di as text "==== (2) stacked DiD, cluster at EARTHQUAKE EVENT (honest unit) ===="
 reghdfe conflict_any D, absorb(sv sw) vce(cluster stack_id)
-di as text "  RESULT stacked_eclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") N=" e(N) " nclust=" e(N_clust)
+local b_pooled_e  = _b[D]
+local se_pooled_e = _se[D]
+local p_pooled_e  = 2*ttail(e(df_r),abs(_b[D]/_se[D]))
+di as text "  RESULT stacked_eclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f `p_pooled_e' " N=" e(N) " nclust=" e(N_clust)
 
 di as text ""
 di as text "==== (2c) TWO-WAY cluster: event AND original village (reused controls) ===="
@@ -168,8 +174,9 @@ preserve
     count if b_event < 0
     local neg = r(N)
     qui summ b_event, detail
+    local p_es = 2*ttail(`nn'-1, abs(`t'))
     di as text "  RESULT event_specific: n=" `nn' "  mean=" %8.4f `m' "  median=" %8.4f r(p50) ///
-        "  SE(mean)=" %7.4f `se' "  t=" %6.2f `t' "  p=" %6.4f 2*ttail(`nn'-1, abs(`t')) ///
+        "  SE(mean)=" %7.4f `se' "  t=" %6.2f `t' "  p=" %6.4f `p_es' ///
         "  negative=" `neg' "/" `nn'
     * MAJOR events (>=150 pre-treated stack cells ~ the large earthquakes)
     gen byte major = n_treat_event >= 150
@@ -203,5 +210,51 @@ restore
 di as text ""
 di as text "==== baseline conflict (stacked pre-treatment, treated) ===="
 summ conflict_any if treated == 1 & post == 0
+
+* ================================================================
+* Contribution to tab_event_inference_nb2005.tex, Panel A rows 1-2 and 4
+* (added 2026-07-28). This do-file's own pooled + event-specific results are
+* saved to a small results file; a single assembler (20_event_bootstrap_nb2005.do,
+* the last do-file in this block per the master, step B2b.5) collects this
+* together with the matching files from 20/16/22/23 and does the final
+* esttab matrix() export. See that file's tail for the assembly + export code.
+* ================================================================
+preserve
+    clear
+    set obs 3
+    gen byte roworder = .
+    gen str48 rowlabel = ""
+    gen double estimate = .
+    gen double se = .
+    gen double cilo = .
+    gen double cihi = .
+    gen double p = .
+    gen double events = .
+
+    replace roworder = 1 in 1
+    replace rowlabel  = "Pooled, variance-weighted (village clustered)" in 1
+    replace estimate  = `b_pooled_v' in 1
+    replace se        = `se_pooled_v' in 1
+    replace p         = `p_pooled_v' in 1
+    replace events    = `NEV' in 1
+
+    replace roworder = 2 in 2
+    replace rowlabel  = "same, earthquake clustered" in 2
+    replace estimate  = `b_pooled_e' in 2
+    replace se        = `se_pooled_e' in 2
+    replace p         = `p_pooled_e' in 2
+    replace events    = `NEV' in 2
+
+    replace roworder = 4 in 3
+    replace rowlabel  = "Equal-event mean" in 3
+    replace estimate  = `m' in 3
+    replace se        = `se' in 3
+    replace p         = `p_es' in 3
+    replace events    = `nn' in 3
+
+    save "3. temp/tab_evinf_panelA_stacked.dta", replace
+    di as text "  Saved: 3. temp/tab_evinf_panelA_stacked.dta (3 rows)"
+restore
+
 di as text "13_stacked_event_nb2005.do DONE $S_DATE $S_TIME"
 log close

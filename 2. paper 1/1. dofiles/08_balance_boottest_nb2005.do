@@ -134,6 +134,70 @@ summarize internet if evtreat == 0
 scalar m0 = r(mean)
 scalar s0 = r(sd)
 di as text "  BAL internet: T=" %9.4f m1 " C=" %9.4f m0 " nd=" %6.3f (m1-m0)/sqrt((s1^2+s0^2)/2)
+
+* ================================================================
+* Export tab_balance_nb2005.tex (added 2026-07-28). esttab is built for
+* estimation results, not descriptive balance tables, so this uses
+* esttab's own "tabulate a matrix" mode (see help estout, "Tabulating a
+* matrix"): matrix rownames are set to the actual dataset variable names
+* (conflict_any, pop, ...), and esttab's label option then substitutes
+* each variable's `label variable` text for the row stub, exactly as it
+* would for a variable name in a regression table.
+* ================================================================
+quietly count if evtreat == 1
+local n_evtreat = r(N)
+quietly count if evtreat == 0
+local n_never = r(N)
+
+local balvars "conflict_any pop n_hh rd_asph any_hh_elec dist_district_cap n_schl_prm police n_puskesmas internet"
+matrix baltab = J(10,3,.)
+local i = 0
+foreach v of local balvars {
+    local ++i
+    quietly summarize `v' if evtreat == 1
+    local bm1 = r(mean)
+    local bs1 = r(sd)
+    quietly summarize `v' if evtreat == 0
+    local bm0 = r(mean)
+    local bs0 = r(sd)
+    matrix baltab[`i',1] = `bm1'
+    matrix baltab[`i',2] = `bm0'
+    matrix baltab[`i',3] = (`bm1' - `bm0')/sqrt((`bs1'^2 + `bs0'^2)/2)
+}
+matrix rownames baltab = `balvars'
+matrix colnames baltab = "Eventually treated" "Never treated" "Norm. diff."
+
+label variable conflict_any      "Communal conflict (binary)"
+label variable pop               "Population"
+label variable n_hh              "Number of households"
+label variable rd_asph           "Paved road access"
+label variable any_hh_elec       "Household electricity"
+label variable dist_district_cap "Distance to district capital (km)"
+label variable n_schl_prm        "Number of primary schools"
+label variable police            "Police post present"
+label variable n_puskesmas       "Number of health centers"
+label variable internet          "Internet available"
+
+esttab matrix(baltab, fmt(%9.3f %9.3f %9.3f)) using "5. output/tables/tab_balance_nb2005.tex", ///
+    replace booktabs label ///
+    addnotes( ///
+        "Village characteristics measured in levels at the 2005 PODES wave, which pre-dates first" ///
+        "exposure for every identified treatment cohort. Eventually treated: villages with" ///
+        "window-aligned first MMI\(\geq\)VI exposure in 2008--2024 (n = `n_evtreat'); never treated:" ///
+        "villages in the same KRB Medium/High hazard zones with no MMI\(\geq\)VI exposure through 2024" ///
+        "(n = `n_never'). Norm.\ diff.\ is the normalized difference of Imbens and Wooldridge (2009)," ///
+        "\((m_T - m_C)/\sqrt{(s_T^2 + s_C^2)/2}\), a scale-free measure; the conventional threshold for" ///
+        "concern is 0.25. This is a descriptive balance check, not a hypothesis test, so no standard" ///
+        "errors or significance stars apply. Numeric formatting here (3 decimal places, no thousands" ///
+        "separator) differs cosmetically from the hand-typeset version of this table.")
+
+capture confirm file "5. output/tables/tab_balance_nb2005.tex"
+if _rc {
+    di as error _newline "  GAGAL: tab_balance_nb2005.tex tidak terbentuk"
+}
+else {
+    di as text _newline "  tabel terkonfirmasi: 5. output/tables/tab_balance_nb2005.tex"
+}
 restore
 
 * ================= (B) wild cluster bootstrap, province level =================

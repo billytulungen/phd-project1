@@ -98,7 +98,8 @@ local ntreat_m = r(N)
 di as text ""
 di as text "  treated pre-cells: all=`ntreat_all'  on common support=`ntreat_m'"
 quietly levelsof stack_id if matched == 1, local(msids)
-di as text "  earthquakes with matched support = " `: word count `msids''
+local n_matched_events : word count `msids'
+di as text "  earthquakes with matched support = `n_matched_events'"
 
 * =====================================================================
 di as text ""
@@ -108,7 +109,10 @@ foreach y in conflict_any conflict_warga {
     local pv = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
     di as text "  `y' [matched, vclust]: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f `pv' " N=" e(N)
     reghdfe `y' D if matched == 1, absorb(sv sw) vce(cluster stack_id)
-    di as text "  `y' [matched, eclust]: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") nclust=" e(N_clust)
+    local b_matched_e_`y'  = _b[D]
+    local se_matched_e_`y' = _se[D]
+    local p_matched_e_`y'  = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
+    di as text "  `y' [matched, eclust]: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f `p_matched_e_`y'' " nclust=" e(N_clust)
 }
 
 di as text ""
@@ -191,6 +195,46 @@ local pv = 2*min(`pg', `pl')
 if `pv' > 1 local pv = 1
 di as text "  RESULT matched_boot: theta=" %8.4f `theta' "  SE=" %7.4f `seb' ///
     "  95% CI [" %7.4f `lo' ", " %7.4f `hi' "]  p=" %6.4f `pv'
+
+* ================================================================
+* Contribution to tab_event_inference_nb2005.tex, Panel B rows 9-10 (added
+* 2026-07-28). Row 9 is the composite (conflict_any) matched, earthquake-
+* clustered pooled estimate from part (A) above; row 10 is the matched
+* treated-village-weighted bootstrap from part (C) above. Assembled by
+* 20_event_bootstrap_nb2005.do (master step B2b.5); see that file's tail
+* for the esttab/file-write export code.
+* ================================================================
+preserve
+    clear
+    set obs 2
+    gen byte roworder = .
+    gen str48 rowlabel = ""
+    gen double estimate = .
+    gen double se = .
+    gen double cilo = .
+    gen double cihi = .
+    gen double p = .
+    gen double events = .
+
+    replace roworder = 9 in 1
+    replace rowlabel  = "Matched pooled (earthquake clustered)" in 1
+    replace estimate  = `b_matched_e_conflict_any' in 1
+    replace se        = `se_matched_e_conflict_any' in 1
+    replace p         = `p_matched_e_conflict_any' in 1
+    replace events    = `n_matched_events' in 1
+
+    replace roworder = 10 in 2
+    replace rowlabel  = "Matched treated-village-weighted (event boot.)" in 2
+    replace estimate  = `theta' in 2
+    replace se        = `seb' in 2
+    replace cilo       = `lo' in 2
+    replace cihi       = `hi' in 2
+    replace p         = `pv' in 2
+    replace events    = `nev' in 2
+
+    save "3. temp/tab_evinf_panelB_matched.dta", replace
+    di as text "  Saved: 3. temp/tab_evinf_panelB_matched.dta (2 rows)"
+restore
 
 di as text "22_local_matched_nb2005.do DONE $S_DATE $S_TIME"
 log close

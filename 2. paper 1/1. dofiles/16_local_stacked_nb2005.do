@@ -241,5 +241,49 @@ else {
     di _newline "  tabel terkonfirmasi: 5. output/tables/tab_local_stacked_nb2005.tex"
 }
 
+* ================================================================
+* Contribution to tab_event_inference_nb2005.tex, Panel B rows 6-8 (added
+* 2026-07-28). Uses the composite (conflict_any) vclust/eclust locals and
+* the local_event_specific equal-event-mean stats already computed above.
+* Assembled by 20_event_bootstrap_nb2005.do (master step B2b.5); see that
+* file's tail for the esttab/file-write export code.
+* ================================================================
+preserve
+    clear
+    set obs 3
+    gen byte roworder = .
+    gen str48 rowlabel = ""
+    gen double estimate = .
+    gen double se = .
+    gen double cilo = .
+    gen double cihi = .
+    gen double p = .
+    gen double events = .
+
+    replace roworder = 6 in 1
+    replace rowlabel  = "Unmatched pooled (village clustered)" in 1
+    replace estimate  = `b_vclust_conflict_any' in 1
+    replace se        = `se_vclust_conflict_any' in 1
+    replace p         = `p_vclust_conflict_any' in 1
+    replace events    = `n_events' in 1
+
+    replace roworder = 7 in 2
+    replace rowlabel  = "same, earthquake clustered" in 2
+    replace estimate  = `b_eclust_conflict_any' in 2
+    replace se        = `se_eclust_conflict_any' in 2
+    replace p         = `p_eclust_conflict_any' in 2
+    replace events    = `n_events' in 2
+
+    replace roworder = 8 in 3
+    replace rowlabel  = "Unmatched equal-event mean" in 3
+    replace estimate  = `mean' in 3
+    replace se        = `se' in 3
+    replace p         = 2*ttail(`nn'-1, abs(`mean'/`se')) in 3
+    replace events    = `nn' in 3
+
+    save "3. temp/tab_evinf_panelB_local.dta", replace
+    di as text "  Saved: 3. temp/tab_evinf_panelB_local.dta (3 rows)"
+restore
+
 di as text "16_local_stacked_nb2005.do DONE $S_DATE $S_TIME"
 log close

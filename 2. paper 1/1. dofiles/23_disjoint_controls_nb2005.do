@@ -181,5 +181,26 @@ if `pv' > 1 local pv = 1
 di as text "  RESULT disjoint_boot: theta=" %8.4f `theta' "  SE=" %7.4f `seb' ///
     "  95% CI [" %7.4f `lo' ", " %7.4f `hi' "]  p=" %6.4f `pv'
 
+* ================================================================
+* Contribution to tab_event_inference_nb2005.tex, Panel A row 5 (added
+* 2026-07-28). Assembled by 20_event_bootstrap_nb2005.do (master step B2b.5,
+* the last do-file in this block); see that file's tail for the esttab/
+* file-write export code.
+* ================================================================
+preserve
+    clear
+    set obs 1
+    gen byte roworder = 5
+    gen str48 rowlabel = "Disjoint controls, treated-wtd (event boot.)"
+    gen double estimate = `theta'
+    gen double se       = `seb'
+    gen double cilo      = `lo'
+    gen double cihi      = `hi'
+    gen double p         = `pv'
+    gen double events    = `nev'
+    save "3. temp/tab_evinf_panelA_disjoint.dta", replace
+    di as text "  Saved: 3. temp/tab_evinf_panelA_disjoint.dta (1 row)"
+restore
+
 di as text "23_disjoint_controls_nb2005.do DONE $S_DATE $S_TIME"
 log close
