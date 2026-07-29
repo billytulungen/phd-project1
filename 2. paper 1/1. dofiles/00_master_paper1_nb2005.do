@@ -401,6 +401,14 @@ di as text "00_master_paper1_nb2005.do  DONE  $S_DATE $S_TIME"
 di as text "Tables -> 5. output/tables/   Figures -> 5. output/figures/   Logs -> 2. log/"
 di as text "Reconcile numbers into the 6. paper hand-polished tables per REPLICATION.md."
 di as text _dup(78) "="
+* ── PASCA-EKSPOR: de-escape garis bawah di mode matematika ───────────────────
+* esttab meng-escape "_" menjadi "\_" di SEMUA label. Di dalam $...$ itu salah:
+* menghasilkan garis bawah harfiah, bukan subskrip, sehingga $D\_{treat}$ tercetak
+* "D_{treat}". LaTeX tidak mengeluh -- sintaksnya sah, cetakannya salah. Sapuan
+* 2026-07-29 menemukan 11 kemunculan di 4 tabel. Langkah ini WAJIB berjalan
+* setelah semua pengekspor, kalau tidak perbaikannya hilang setiap run.
+_step "Z.1" "1. dofiles/_deescape_math_tables.do"
+
 di as text _newline "STEP FAILURE SUMMARY (authoritative; added 2026-07-28)"
 di as text _dup(78) "-"
 if $N_FAILED == 0 {
