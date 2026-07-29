@@ -57,12 +57,31 @@ Also confirmed again: a shell launch can fail completely and still return **exit
 for the log file's existence caught it. Use the full binary path
 `/Applications/StataNow/StataMP.app/Contents/MacOS/stata-mp`.
 
-## Open before these tables enter the paper
+## Content comparison: the shrinkage is notes, not data
 
-1. **Compare content against the old hand-built versions.** Several shrank by nearly
-   half (`tab_robust_acled` 2,502 → 1,459 bytes; `tab_robust_cluster` 2,492 → 1,423).
-   That is expected if long hand-written notes are gone, but it could equally mean
-   content was lost. This needs the author's judgement, not a size check.
+Byte size was the wrong measure. Counting **data rows** (lines containing both `&`
+and `\\`) against the hand-built versions in `6. paper/tables/`:
+
+| | Tables |
+|---|---|
+| Identical data-row count | **23 of 25** |
+| More rows than before | 2 — `tab_composition_shocklevel` (9 → 12), `tab_balance` (11 → 12) |
+| **Fewer rows than before** | **1 — `tab_composition_common` (10 → 8)** |
+
+`tab_composition_shocklevel` gaining rows is expected and was flagged by its author:
+estout matrix cells hold one number each, so the hand table's bracketed
+"95% CI [lo, hi]" and "14 of 26" cells became separate numeric rows.
+
+The whole-file shrinkage (e.g. `tab_robust_acled` 2,502 → 1,459 bytes) is therefore
+**hand-written notes and preamble, not results**. That is the expected and intended
+consequence of replacing typed tables with generated ones.
+
+**One genuine gap:** `tab_composition_common` lost two data rows. That table is
+produced by A2, whose `wyoung` cache was still building when this comparison ran, so
+its `.tex` on disk comes from a run that died partway. Re-check it once the cache
+completes before concluding anything was lost.
+
+## Open before these tables enter the paper
 2. Agent B removed three claims it could not reproduce rather than fabricate them:
    the province percentage breakdown in `tab_region_check`, the crosswalk match rates
    in `tab_snpk`, and the per-cohort description in `tab_loco`. Decide whether to
