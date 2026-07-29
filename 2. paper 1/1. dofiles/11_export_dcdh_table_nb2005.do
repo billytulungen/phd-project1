@@ -65,7 +65,12 @@ di as text "TWFE D_interval: b=" %7.4f `twfe_b' "  SE=" %7.4f `twfe_se' "  N=" `
 * ── dCdH main (no controls) ──────────────────────────────────────────────────
 di as text ""
 di as text "Running dCdH (no controls)..."
-capture did_multiplegt_dyn conflict_any village_code wave_num D_interval, ///
+* [2026-07-29] `capture' tanpa `noisily' MENELAN pesan error, sehingga run
+* master hanya melaporkan rc=693 tanpa sebab. Panggilan identik di
+* 11_export_estimator_comparison (B8) BERHASIL dengan opsi yang sama, jadi
+* perbedaannya ada di keadaan data -- dan itu hanya terlihat kalau pesannya
+* dibiarkan tercetak.
+capture noisily did_multiplegt_dyn conflict_any village_code wave_num D_interval, ///
     effects(3) placebo(2)                                                    ///
     cluster(village_code)                                                    ///
     graph_off

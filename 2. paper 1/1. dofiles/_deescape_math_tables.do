@@ -35,8 +35,19 @@ di _dup(78) "="
 di "De-escape garis bawah dalam mode matematika   $S_DATE $S_TIME"
 di _dup(78) "="
 
+* ⚠️ [2026-07-29] DIPERSEMPIT KE SATU POLA SAJA.
+* Versi pertama memakai 6 pola dan MERUSAK dua tabel:
+*   - composition_shocklevel: "Events with D_e ..." ada di mode TEKS, di mana
+*     "\_" justru benar. Membuangnya memicu "Missing $ inserted".
+*   - robust_extra_summary: "$F1\_D_{treat}$" -> "$F1_D_{treat}$" = dua subskrip
+*     pada satu simbol -> "Double subscript".
+* filefilter tidak bisa membedakan mode matematika dari mode teks, jadi sapuan
+* buta selalu berisiko. Hanya pola "D\_{" -> "D_{" yang dipertahankan: itu
+* preseden terdokumentasi di 09_het_warga_and_pvsf_nb2005.do dan hanya muncul di
+* dalam $...$. Kasus lain harus diperbaiki di LABEL do-file sumbernya, bukan di
+* sini.
 * pasangan: dari -> ke. \BS = backslash harfiah untuk filefilter.
-local n_pairs = 6
+local n_pairs = 1
 local from1 "D\BS_{"      // $D\_{treat}$, $D\_{\text{treat}}$
 local to1   "D_{"
 local from2 "D\BS_e"      // $D\_e = ...$
