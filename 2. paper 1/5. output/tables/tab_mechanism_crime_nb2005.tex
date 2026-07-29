@@ -1,5 +1,3 @@
-% Auto-generated from 11_export_mechanism_windowed_nb2005.do +
-% 09_mech_fresh_firststage_nb2005.do / 09_mech_crime_split_nb2005.do (verified logs)
 \begin{tabular}{lcccc}
 \toprule
  & Communal & Theft & Robbery & Assault \\
@@ -8,24 +6,21 @@
  & violent) & economic) & violent) & violent) \\
  & (1) & (2) & (3) & (4) \\
 \midrule
-CS(2021) overall ATT & $-0.0288^{***}$ & $+0.0608^{***}$ & $-0.0009$ & $-0.0032$ \\
-                     & $(0.0087)$      & $(0.0121)$      & $(0.0048)$ & $(0.0068)$ \\
-Pre-trend Pre\_avg ($p$) & $-0.003$ (0.64) & $-0.000$ (0.99) & $-0.008$ (0.23) & $-0.001$ (0.92) \\
-Post\_avg            & $-0.0282^{***}$ & $+0.0626^{***}$ & $-0.001$ & $+0.000$ \\
+CS(2021) overall ATT & $-0.0108^{***}$ & $ 0.0650^{***}$ & $-0.0010^{}$ & $-0.0033^{}$ \\
+                     & $(0.0037)$      & $(0.0105)$      & $(0.0041)$ & $(0.0060)$ \\
+Pre-trend Pre\_avg ($p$) & $ 0.010$ (0.00) & $ 0.005$ (0.69) & $-0.000$ (0.97) & $ 0.002$ (0.84) \\
 \midrule
-Baseline mean        & 0.026 & 0.425 & 0.031 & 0.056 \\
+Baseline mean        & 0.026 & 0.423 & 0.030 & 0.056 \\
 Waves                & 7     & 5     & 5     & 5     \\
-Observations         & 223{,}026 & 191{,}831 & 191{,}831 & 191{,}831 \\
+Observations         &   264,915 &   189,426 &   189,426 &   189,426 \\
 Controls             & Yes   & No    & No    & No    \\
 \bottomrule
-\multicolumn{5}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} \texttt{csdid}
- (dripw, not-yet-treated control), window-aligned first exposure to MMI$\geq$VI,
- nb2005 KRB Medium/High sample. Column (1) is the main specification (lagged
+\multicolumn{5}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} Callaway--Sant'Anna
+ (doubly-robust, not-yet-treated control), window-aligned first exposure to MMI$\geq$VI,
+ nb2005 KRB Medium/High sample. Column (1) is the main specification (baseline-by-wave
  controls; conditional parallel trends). Crime outcomes (PODES: any incident in
  the past year) are available in waves 2005, 2008, 2018, 2021, 2024 and are
- estimated without controls because lagged controls are unavailable for the 2005
- baseline wave; their \emph{unconditional} pre-trends are clean (Pre\_avg
- $p=0.99$, $0.23$, $0.92$). The theft result is robust to including controls
- ($+0.062^{***}$). SE clustered at village level.
+ estimated without controls because lagged/baseline controls shorten the pre-period
+ available for the pre-trend test in this narrower 5-wave subsample. SE clustered at village level.
  $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.} \\
 \end{tabular}
