@@ -106,7 +106,7 @@ esttab m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", 
         "Baseline values are taken from PODES 2003 (enumerated August 2002), before the sample period," ///
         "so they cannot themselves respond to exposure. Lagged rather than baseline covariates would be" ///
         "bad controls: exposure raises primary schools and paved roads and lowers police presence" ///
-        "(see Table \ref{tab:mech_ctrlvars})." ///
+        "(see the mechanism table on village characteristics)." ///   // [2026-07-29] \ref{} dibuang: esttab meng-escape garis bawah menjadi \_ di dalam nama label, dan LaTeX menolaknya "Missing \endcsname"
         "Exposure windows are May-to-May 12-month blocks aligned to PODES enumeration;" ///
         "window t-1 lies fully before the conflict reference window." ///
         "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")

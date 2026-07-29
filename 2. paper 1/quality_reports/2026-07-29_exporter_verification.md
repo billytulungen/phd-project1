@@ -81,6 +81,28 @@ produced by A2, whose `wyoung` cache was still building when this comparison ran
 its `.tex` on disk comes from a run that died partway. Re-check it once the cache
 completes before concluding anything was lost.
 
+## LaTeX compile test: two bugs no other check would have caught
+
+Every new table was compiled standalone with `pdflatex`. This catches a failure mode
+invisible to everything above: Stata returns `rc=0`, the file is written, its size
+changes, and LaTeX still refuses it. Without this test the breakage would surface
+only when the paper is compiled, most likely after the table had been copied in.
+
+| Table | Cause |
+|---|---|
+| `tab_main_windowed_nb2005.tex` | The table note contained `\ref{tab:mech_ctrlvars}`. `esttab` escapes the underscore to `\_`, and a LaTeX label name cannot contain it: `Missing \endcsname`. **Introduced by the note added on 2026-07-28** — a cross-reference written into an `addnotes()` string. Replaced with plain text. |
+| `tab_spatial_placebo_nb2005.tex` | `14_spatial_randomization_nb2005.do:151` writes `"Placebo draws ($B$) & ..."`. In Stata `$B` is a **global macro reference**, expanded to nothing, leaving a bare `($)` and `Missing $ inserted`. Present in two do-files and never caught. Escaped as `\$B\$`. |
+
+Two further failures were **artifacts of the test harness**, not real: `tab_pga_robust`
+and `tab_snpk` use `\citet`/`\citep`, and the minimal test preamble lacked natbib.
+Both compile cleanly with a faithful preamble. Verified before reporting.
+
+Result after fixes: **25 of 26 tables compile clean**. `tab_spatial_placebo` needs
+regeneration (its do-file runs 500 permutations, so it is slow).
+
+**Rule this establishes:** a generated table is not verified until it has been
+compiled. `rc=0` plus a changed file size is necessary but not sufficient.
+
 ## Open before these tables enter the paper
 2. Agent B removed three claims it could not reproduce rather than fabricate them:
    the province percentage breakdown in `tab_region_check`, the crosswalk match rates
