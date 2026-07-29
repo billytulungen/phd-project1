@@ -1,5 +1,3 @@
-% Rewritten from verified 08_doseresponse_nb2005.log (2026-07-04):
-% absorbing window-aligned first exposure at alternative MMI thresholds.
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{lccc}
 \toprule
@@ -7,21 +5,23 @@
  & MMI$\geq$V & MMI$\geq$VI & MMI$\geq$VII \\
  & (weak) & (strong, main) & (very strong) \\
 \midrule
-TWFE $D_{treat}$ (absorbing) & $-0.0116$\sym{***} & $-0.0266$\sym{***} & $-0.0311$\sym{***} \\
- & $(0.0020)$ & $(0.0034)$ & $(0.0055)$ \\
+TWFE $D_{treat}$ (absorbing) & $-0.0043\sym{***}$ & $-0.0134\sym{***}$ & $-0.0215\sym{***}$ \\
+ & $(0.0016)$ & $(0.0027)$ & $(0.0044)$ \\
 \addlinespace
-CS(2021) overall ATT & $-0.0109$\sym{***} & $-0.0288$\sym{***} & $-0.0105$ \\
- & $(0.0030)$ & $(0.0087)$ & $(0.0068)$ \\
+CS(2021) overall ATT & $-0.0074\sym{***}$ & $-0.0124\sym{***}$ & $-0.0089\sym{}$ \\
+ & $(0.0024)$ & $(0.0039)$ & $(0.0063)$ \\
 \midrule
-Ever-treated villages & 9{,}935 & 2{,}928 & 797 \\
+Ever-treated villages &    10,565 &     3,681 &     1,045 \\
 Village + wave FE & Yes & Yes & Yes \\
 Controls & Yes & Yes & Yes \\
 \bottomrule
 \multicolumn{4}{p{0.86\textwidth}}{\footnotesize\textit{Notes:} Outcome:
  any communal conflict. Window-aligned first exposure at each threshold
  (cohort = first PODES wave enumerated after the first event above threshold);
- always-treated (first observed 2005) excluded. TWFE gradient is monotone in
- intensity. The CS(2021) MMI$\geq$VII estimate is imprecise (797 treated
- villages), not evidence of non-monotonicity. SE clustered at village level.
+ always-treated (first observed 2005) excluded. Controls are baseline (PODES
+ 2003, enumerated August 2002) village characteristics interacted with wave
+ dummies for the TWFE rows, and the corresponding level baseline for CS(2021)'s
+ doubly-robust nuisance model. SE clustered at
+ village level.
  \sym{*} $p<0.1$, \sym{**} $p<0.05$, \sym{***} $p<0.01$.} \\
 \end{tabular}
