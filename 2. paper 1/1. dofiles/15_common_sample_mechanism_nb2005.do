@@ -87,10 +87,36 @@ forvalues j = 1/5 {
 * ---- Westfall--Young FWER across the 5-outcome family (native reghdfe) ----
 di as text ""
 di as text "==== WESTFALL-YOUNG FWER adjusted p-values (5-outcome family) ===="
-wyoung y1 y2 y3 y4 y5, ///
-    cmd("reghdfe OUTCOMEVAR D_treat, absorb(village_code wave_num) vce(cluster village_code)") ///
-    familyp(D_treat) cluster(village_code) reps(500) seed(42)
-matrix W_fwer = r(table)
+* [2026-07-29] CACHE. wyoung dengan 500 replikasi x 5 regresi reghdfe pada
+* ~300rb observasi tidak selesai dalam 3 jam, sehingga langkah ini menyandera
+* setiap run master. Perhitungan mahal tidak boleh berada di dalam pengekspor
+* tabel: hitung SEKALI, simpan, lalu baca. Untuk memaksa hitung ulang, hapus
+* 3. temp/wyoung_fwer_cache.dta (atau set global FORCE_WYOUNG = 1).
+local need_wy = 1
+if "$FORCE_WYOUNG" != "1" {
+    capture confirm file "3. temp/wyoung_fwer_cache.dta"
+    if !_rc {
+        preserve
+            use "3. temp/wyoung_fwer_cache.dta", clear
+            mkmat c1 c2 c3 c4 c5, matrix(W_fwer)
+        restore
+        local need_wy = 0
+        di as text "  W_fwer dibaca dari cache (3. temp/wyoung_fwer_cache.dta)"
+    }
+}
+if `need_wy' {
+    di as text "  menghitung wyoung 500 replikasi -- INI LAMA (berjam-jam)..."
+    wyoung y1 y2 y3 y4 y5, ///
+        cmd("reghdfe OUTCOMEVAR D_treat, absorb(village_code wave_num) vce(cluster village_code)") ///
+        familyp(D_treat) cluster(village_code) reps(500) seed(42)
+    matrix W_fwer = r(table)
+    preserve
+        clear
+        svmat W_fwer, names(c)
+        save "3. temp/wyoung_fwer_cache.dta", replace
+    restore
+    di as text "  W_fwer disimpan ke cache"
+}
 di as text "  W_fwer (rows y1..y5 in order; col 4 = pwyoung):"
 matrix list W_fwer
 
