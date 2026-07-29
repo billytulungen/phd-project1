@@ -1,23 +1,18 @@
 {
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
-\begin{tabular}{l*{3}{c}}
+\begin{tabular}{l*{2}{c}}
 \toprule
-            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
-            &\multicolumn{1}{c}{Baseline}&\multicolumn{1}{c}{Warga only}&\multicolumn{1}{c}{2005--2024}\\
+            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}\\
+            &\multicolumn{1}{c}{Composite}&\multicolumn{1}{c}{\emph{Warga}}\\
 \midrule
-MMI $\geq$ VI (lag 1)&     -0.0070         &     -0.0028         &     -0.0070         \\
-            &    (0.0048)         &    (0.0040)         &    (0.0048)         \\
+$D_{\text{treat}}$&     -0.0125\sym{***}         &     -0.0040\sym{**}         \\
+            &    ( 0.0026)         &    ( 0.0020)         \\
+            $t$-statistic&    -4.87         &    -1.97         \\
 \midrule
-Observations&     246,899         &     246,899         &     246,899         \\
-Adj. R$^2$  &       0.084         &       0.070         &       0.084         \\
+Observations&       264,915         &       264,915         \\
+Village + wave FE&        Yes         &        Yes         \\
 \bottomrule
-\multicolumn{4}{l}{\footnotesize Notes: Standard errors clustered at village level in parentheses.}\\
-\multicolumn{4}{l}{\footnotesize Village and year fixed effects in all specifications.}\\
-\multicolumn{4}{l}{\footnotesize The nb2005 baseline dataset excludes field-year 2002 (PODES 2003 wave).}\\
-\multicolumn{4}{l}{\footnotesize Col. (1)--(2): full control set; waves 2002 and 2005 excluded due to}\\
-\multicolumn{4}{l}{\footnotesize   missing lagged controls (mobile coverage and some infrastructure vars).}\\
-\multicolumn{4}{l}{\footnotesize Col. (3): mobile coverage removed from controls; confirms sample composition}\\
-\multicolumn{4}{l}{\footnotesize   unchanged --- the 2005 wave is also excluded due to other missing lags.}\\
-\multicolumn{4}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\multicolumn{3}{p{0.8\textwidth}}{\footnotesize Notes: Standard errors clustered at village level in parentheses. All specifications use the absorbing $D_{\text{treat}}$ (windowed first exposure) and include village and wave fixed effects plus the baseline-covariate-by-wave control set. conflict\_any is the composite outcome (warga + antar-desa + suku) used in the headline result; conflict\_warga restricts to civilian-vs-civilian conflict only, the subtype defined consistently across all PODES waves (see Section~\ref{sec:data}). SE clustered at village level.
+* p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
 \end{tabular}
 }
