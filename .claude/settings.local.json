@@ -38,7 +38,9 @@
       "Bash(ogrinfo -so \"3. temp/peta_desa_2003.gpkg\" peta_desa_2003)",
       "Bash(ogrinfo -so \"3. temp/peta_desa_2005.gpkg\")",
       "Bash(ps -eo pid,etime,comm)",
-      "Bash(echo \"--- exit: $? \\(1 = none found\\) ---\")"
+      "Bash(echo \"--- exit: $? \\(1 = none found\\) ---\")",
+      "Bash(curl -sI --max-time 25 \"https://copernicus-dem-90m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_30_S07_00_E107_00_DEM/Copernicus_DSM_COG_30_S07_00_E107_00_DEM.tif\")",
+      "Bash(curl -sI --max-time 25 \"https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SMOD_GLOBE_R2023A/GHS_SMOD_E2020_GLOBE_R2023A_54009_1000/V2-0/GHS_SMOD_E2020_GLOBE_R2023A_54009_1000_V2_0.zip\")"
     ]
   },
   "hooks": {
