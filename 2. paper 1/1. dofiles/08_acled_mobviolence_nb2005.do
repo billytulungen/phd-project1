@@ -52,9 +52,23 @@ di as text "  base mobviol=" %6.4f `base_mobviol'
 * ── helper: two-sided p-value + stars from a reghdfe estimate already in memory ──
 capture program drop _stars
 program define _stars
-    args bname sename dfname outstar
-    local t = ``bname''/``sename''
-    local p = 2*ttail(``dfname'', abs(`t'))
+    * [2026-07-29 fix] Versi agen menerima NAMA local lalu mencoba mengembangkannya
+    * di dalam program (``bname''). Local Stata TIDAK menembus batas program, jadi
+    * ekspansi itu kosong, `local t = /` dan seluruh do-file mati r(198) sebelum
+    * menulis satu baris tabel pun. Sekarang menerima NILAI. Bug identik terjadi di
+    * _starsN (11_export_estimator_comparison) dan _stars/_stars2/_stars3.
+    args b se df outstar
+    if "`b'" == "" | "`se'" == "" | "`se'" == "0" {
+        c_local `outstar' ""
+        exit
+    }
+    if "`df'" == "" local df = 1e9
+    local t = `b'/`se'
+    local p = 2*ttail(`df', abs(`t'))
+    if `p' >= . {
+        c_local `outstar' ""
+        exit
+    }
     if `p' < 0.01       c_local `outstar' "***"
     else if `p' < 0.05  c_local `outstar' "**"
     else if `p' < 0.10  c_local `outstar' "*"
@@ -105,12 +119,12 @@ local n_podes = e(N)
 di as text "  [PODES any]    b=" %8.4f `b_podes' "  SE=" %7.4f `se_podes' "  t=" %6.2f `b_podes'/`se_podes' "  N=" `n_podes'
 
 * ── significance stars (project convention: * .1 ** .05 *** .01) ─────────────
-_stars b_podes se_podes df_podes star_podes
-_stars b_dany se_dany df_dany star_dany
-_stars b_mobviol se_mobviol df_mobviol star_mobviol
-_stars b_vdemo se_vdemo df_vdemo star_vdemo
-_stars b_vac se_vac df_vac star_vac
-_stars b_battles se_battles df_battles star_battles
+_stars `b_podes' `se_podes' `df_podes' star_podes
+_stars `b_dany' `se_dany' `df_dany' star_dany
+_stars `b_mobviol' `se_mobviol' `df_mobviol' star_mobviol
+_stars `b_vdemo' `se_vdemo' `df_vdemo' star_vdemo
+_stars `b_vac' `se_vac' `df_vac' star_vac
+_stars `b_battles' `se_battles' `df_battles' star_battles
 
 * ── pre-format numbers into locals (avoids file-write format-spec pitfalls) ──
 local fmt_b_podes    : di %6.4f `b_podes'

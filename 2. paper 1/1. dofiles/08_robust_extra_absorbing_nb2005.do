@@ -52,9 +52,23 @@ gen kab  = real(substr(id_parent_2003,1,4))
 * ── helper: two-sided p-value + stars, given b/se/df already in scalars ──────
 capture program drop _stars2
 program define _stars2
-    args bname sename dfname outstar
-    local t = ``bname''/``sename''
-    local p = 2*ttail(``dfname'', abs(`t'))
+    * [2026-07-29 fix] Versi agen menerima NAMA local lalu mencoba mengembangkannya
+    * di dalam program (``bname''). Local Stata TIDAK menembus batas program, jadi
+    * ekspansi itu kosong, `local t = /` dan seluruh do-file mati r(198) sebelum
+    * menulis satu baris tabel pun. Sekarang menerima NILAI. Bug identik terjadi di
+    * _starsN (11_export_estimator_comparison) dan _stars/_stars2/_stars3.
+    args b se df outstar
+    if "`b'" == "" | "`se'" == "" | "`se'" == "0" {
+        c_local `outstar' ""
+        exit
+    }
+    if "`df'" == "" local df = 1e9
+    local t = `b'/`se'
+    local p = 2*ttail(`df', abs(`t'))
+    if `p' >= . {
+        c_local `outstar' ""
+        exit
+    }
     if `p' < 0.01       c_local `outstar' "***"
     else if `p' < 0.05  c_local `outstar' "**"
     else if `p' < 0.10  c_local `outstar' "*"
@@ -107,12 +121,12 @@ local se_wg_p = _se[D_treat]
 local df_wg_p = e(df_r)
 di as text "  cluster(province):  b=" %8.4f `b_wg_p' "  SE=" %7.4f `se_wg_p' "  t=" %6.2f `b_wg_p'/`se_wg_p'
 
-_stars2 b_any_v se_any_v df_any_v star_any_v
-_stars2 b_any_k se_any_k df_any_k star_any_k
-_stars2 b_any_p se_any_p df_any_p star_any_p
-_stars2 b_wg_v  se_wg_v  df_wg_v  star_wg_v
-_stars2 b_wg_k  se_wg_k  df_wg_k  star_wg_k
-_stars2 b_wg_p  se_wg_p  df_wg_p  star_wg_p
+_stars2 `b_any_v' `se_any_v' `df_any_v' star_any_v
+_stars2 `b_any_k' `se_any_k' `df_any_k' star_any_k
+_stars2 `b_any_p' `se_any_p' `df_any_p' star_any_p
+_stars2 `b_wg_v' `se_wg_v' `df_wg_v' star_wg_v
+_stars2 `b_wg_k' `se_wg_k' `df_wg_k' star_wg_k
+_stars2 `b_wg_p' `se_wg_p' `df_wg_p' star_wg_p
 
 * ================= (A2) Wild cluster bootstrap, province level =================
 * boottest does not support reghdfe with 2+ absorbed FEs, so switch to areg with
@@ -139,7 +153,7 @@ local b_pw = _b[D_treat]
 local se_pw = _se[D_treat]
 local df_pw = e(df_r)
 local n_pw = e(N)
-_stars2 b_pw se_pw df_pw star_pw
+_stars2 `b_pw' `se_pw' `df_pw' star_pw
 di as text "  province x wave FE: b=" %8.4f `b_pw' "  SE=" %7.4f `se_pw' "  t=" %6.2f `b_pw'/`se_pw' "  N=" `n_pw'
 
 * ================= (D) Balanced panel (7 waves) =================
@@ -156,7 +170,7 @@ local b_bal = _b[D_treat]
 local se_bal = _se[D_treat]
 local df_bal = e(df_r)
 local n_bal = e(N)
-_stars2 b_bal se_bal df_bal star_bal
+_stars2 `b_bal' `se_bal' `df_bal' star_bal
 di as text "  balanced (7 waves): b=" %8.4f `b_bal' "  SE=" %7.4f `se_bal' "  t=" %6.2f `b_bal'/`se_bal' "  N=" `n_bal'
 restore
 drop _nw
@@ -176,8 +190,8 @@ local n_e = e(N)
 local b_e_f1 = _b[F1_D_treat]
 local se_e_f1 = _se[F1_D_treat]
 local df_e_f1 = e(df_r)
-_stars2 b_e_d  se_e_d  df_e_d  star_e_d
-_stars2 b_e_f1 se_e_f1 df_e_f1 star_e_f1
+_stars2 `b_e_d' `se_e_d' `df_e_d' star_e_d
+_stars2 `b_e_f1' `se_e_f1' `df_e_f1' star_e_f1
 local t_e_f1 = `b_e_f1'/`se_e_f1'
 local p_e_f1 = 2*ttail(`df_e_f1', abs(`t_e_f1'))
 di as text "  D_treat:    b=" %8.4f `b_e_d' "  SE=" %7.4f `se_e_d' "  t=" %6.2f `b_e_d'/`se_e_d' "  N=" `n_e'

@@ -62,9 +62,23 @@ di as text "  baseline means: any=" %6.4f `base_any' "  warga=" %6.4f `base_warg
 * ── helper: two-sided p-value + stars, given b/se/df already in scalars ──────
 capture program drop _stars3
 program define _stars3
-    args bname sename dfname outstar
-    local t = ``bname''/``sename''
-    local p = 2*ttail(``dfname'', abs(`t'))
+    * [2026-07-29 fix] Versi agen menerima NAMA local lalu mencoba mengembangkannya
+    * di dalam program (``bname''). Local Stata TIDAK menembus batas program, jadi
+    * ekspansi itu kosong, `local t = /` dan seluruh do-file mati r(198) sebelum
+    * menulis satu baris tabel pun. Sekarang menerima NILAI. Bug identik terjadi di
+    * _starsN (11_export_estimator_comparison) dan _stars/_stars2/_stars3.
+    args b se df outstar
+    if "`b'" == "" | "`se'" == "" | "`se'" == "0" {
+        c_local `outstar' ""
+        exit
+    }
+    if "`df'" == "" local df = 1e9
+    local t = `b'/`se'
+    local p = 2*ttail(`df', abs(`t'))
+    if `p' >= . {
+        c_local `outstar' ""
+        exit
+    }
     if `p' < 0.01       c_local `outstar' "***"
     else if `p' < 0.05  c_local `outstar' "**"
     else if `p' < 0.10  c_local `outstar' "*"
@@ -116,7 +130,7 @@ foreach thr in 5 6 7 {
 
 * ── significance stars ────────────────────────────────────────────────────────
 foreach thr in 5 6 7 {
-    _stars3 twfe_b_`thr' twfe_se_`thr' twfe_df_`thr' star_twfe_`thr'
+    _stars3 `twfe_b_`thr'' `twfe_se_`thr'' `twfe_df_`thr'' star_twfe_`thr'
     if `cs_se_`thr'' < . {
         local t = `cs_b_`thr''/`cs_se_`thr''
         local p = 2*normal(-abs(`t'))
