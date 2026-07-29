@@ -359,6 +359,23 @@ program define _starsN
     else                c_local `outstar' ""
 end
 
+* [2026-07-29] Uji presisi: A5 (Sun-Abraham Tp0) dan A6 (dCdH Effect_1) sama-sama
+* tercetak -0.0160 (0.0041) pada N yang BERBEDA (273.273 vs 222.645). Empat desimal
+* tidak cukup untuk membedakan kebetulan-pembulatan dari bug. Cetak presisi penuh.
+di as text _newline _dup(70) "="
+di as text "UJI PRESISI A5 vs A6"
+di as text "  A5 Sun-Abraham b = " %20.12f `b_a5'  "   se = " %20.12f `se_a5'
+di as text "  A6 dCdH        b = " %20.12f `b_a6'  "   se = " %20.12f `se_a6'
+if abs(`b_a5' - `b_a6') < 1e-12 & abs(`se_a5' - `se_a6') < 1e-12 {
+    di as error "  IDENTIK BIT-PER-BIT -> BUG NYATA, salah satu estimator salah sumber"
+}
+else {
+    di as text "  BERBEDA -> hanya pembulatan tampilan, tabel benar"
+    di as text "  selisih b  = " %20.12f (`b_a5' - `b_a6')
+    di as text "  selisih se = " %20.12f (`se_a5' - `se_a6')
+}
+di as text _dup(70) "="
+
 * [2026-07-28 fix] Argumen POSISIONAL + local kosong = bencana senyap.
 * Cabang csdid/dCdH/BJS tidak pernah menetapkan df_*, sehingga `_starsN `b' `se'
 * `df' star ...` kehilangan satu argumen dan SEMUA argumen berikutnya bergeser:
