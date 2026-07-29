@@ -102,14 +102,19 @@ foreach y in conflict_any crime_theft crime_robbery crime_assault {
 }
 
 * ── pre-format numbers ───────────────────────────────────────────────────────
+* [2026-07-29 fix] `local x : di %fmt `y'' pada local KOSONG memicu
+* "invalid %format" r(120) dan mematikan do-file SEBELUM tabel ditulis. Estimasi
+* mana pun yang gagal di atas meninggalkan localnya kosong, jadi SETIAP local
+* yang diformat harus dijaga -- bukan hanya base_ (percobaan pertama menjaga
+* base_ saja dan tetap gagal: yang kosong ternyata pre_b_/pre_p_).
 foreach y in conflict_any crime_theft crime_robbery crime_assault {
+    foreach v in cs_b cs_se pre_b pre_p base N {
+        if "``v'_`y''" == "" local `v'_`y' = .
+    }
     local fmt_cs_b_`y'  : di %+7.4f `cs_b_`y''
     local fmt_cs_se_`y' : di %6.4f `cs_se_`y''
     local fmt_pre_b_`y' : di %+6.3f `pre_b_`y''
     local fmt_pre_p_`y' : di %4.2f `pre_p_`y''
-    * [2026-07-29 fix] `di %5.3f' pada local KOSONG memicu "invalid %format" r(120)
-    * dan mematikan do-file sebelum tabel ditulis. Beri nilai sentinel dulu.
-    if "`base_`y''" == "" local base_`y' = .
     local fmt_base_`y'  : di %5.3f `base_`y''
     local fmt_N_`y'      : di %9.0fc `N_`y''
 }
