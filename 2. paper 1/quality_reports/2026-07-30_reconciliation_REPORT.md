@@ -118,10 +118,36 @@ master run dan label tanpa angka itu tidak berarti apa-apa.
   95,9 utk 2018; dst). Biaya membangunnya: satu do-file yang harus membaca berkas gelombang
   mentah Tier A, karena `chain_crosswalk_to_2005.csv` hanya memuat baris yang berhasil
   dipetakan (100% tiap gelombang) sehingga penyebutnya tidak ada di dalamnya.
-- **Rincian persentase provinsi `tab_region_check`: tetap tak tereproduksi.** Catatan tabel
-  menyebut provinsinya secara kualitatif tanpa satu angka pun. Paragraf yang sama juga
-  memuat pasangan stale yang sudah pasti: 42.297→42.743, 5.921→6.030, −0,0066→−0,0060,
-  p 0,014→0,025, p 0,15→0,18.
+- **Rincian persentase provinsi `tab_region_check`: SUDAH DIBANGUN PRODUSERNYA.**
+  `1. dofiles/31_region_province_shares_nb2005.do` (log `31_region_province_shares_nb2005.log`,
+  rc=0). Angka prosa ternyata BENAR semua, hanya belum bersumber:
+
+  | Provinsi | Prosa | Terverifikasi |
+  |---|---|---|
+  | Maluku (81) | 55% | 54,9% |
+  | Sulawesi Utara (71) | "20–32%" | 32,3% |
+  | Sulawesi Tengah (72) | idem | 19,8% |
+  | NTT (53) | 30% | 30,3% |
+  | Aceh (11) | 5% | 4,8% |
+  | Jawa (32–36) | "10–15%" | 9,8–15,2 |
+
+  **Satu keputusan penulis tersisa: DKI Jakarta (31) = 47,1%**, jauh di luar rentang
+  "10 sampai 15 persen" yang kalimatnya berikan untuk Jawa. Basisnya kecil (136 desa
+  in-sample) dan Jawa non-DKI memang 9,8–15,2, tetapi kalimatnya saat ini menyapu
+  seluruh Jawa tanpa pengecualian.
+
+  Angka induk paragraf itu yang stale, bukan persentasenya: 42.297→**42.743**,
+  5.921→**6.030**, −0,0066→−0,0060, p 0,014→0,025, p 0,15→0,18.
+
+- **Match rate per gelombang: dikonfirmasi butuh Tier A, setelah diuji lebih dalam.**
+  Petunjuk penulis bahwa desa dapat ditelusuri di semua wave diuji dan berbuah sebagian:
+  panel harmonisasi memang seimbang sempurna, 61.493 desa × 8 gelombang, dan
+  61.493/65.894 = **93,3%** mengonfirmasi klaim retention 93,2%. Tetapi penyebut
+  per-gelombang tetap tidak ada di artefak bersih: `podes_panel_unbalanced.dta` sudah
+  dikolaps ke induk-2003 sehingga `bps` bukan semesta desa mentah, dan
+  `chain_crosswalk_to_2005.csv` memuat 553.108 baris yang semuanya punya induk (100%
+  menurut konstruksi). Memakai `matchrate_stage1.csv` sebagai penyebut memberi
+  2005 = 71.654/68.635 = 104%, mustahil.
 
 ## Sisa pekerjaan
 
