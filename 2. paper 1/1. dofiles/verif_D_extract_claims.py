@@ -20,7 +20,9 @@ from pathlib import Path
 
 PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
 SRC = PROJECT_ROOT / "6. paper" / "main.tex"
-DEST = PROJECT_ROOT / "quality_reports" / "2026-07-27_claim_inventory.csv"
+# Inventaris 2026-07-27 DIPERTAHANKAN sebagai jejak; keluaran sekarang bertanggal
+# sendiri karena pola sample_size diperluas dan jumlah klaimnya berubah.
+DEST = PROJECT_ROOT / "quality_reports" / "2026-07-30_claim_inventory.csv"
 
 # Pola klaim yang relevan untuk paper ini.
 PATTERNS = [
@@ -30,8 +32,14 @@ PATTERNS = [
     ("percent",     re.compile(r"\d+(?:\.\d+)?\s*(?:percent|percentage points?|pp\b|\\%|%)")),
     # p-value
     ("p_value",     re.compile(r"[pP]\s*[=<>]\s*\$?\s*0?\.\d+")),
-    # N / ukuran sampel dengan pemisah ribuan
-    ("sample_size", re.compile(r"(?<![\d.])\d{1,3}(?:,\d{3})+(?![\d])")),
+    # N / ukuran sampel dengan pemisah ribuan.
+    # Menerima koma biasa DAN bentuk LaTeX "{,}". Versi pertama hanya menerima koma
+    # biasa, sehingga 12 angka unik (20 kemunculan) tidak pernah terekstrak sama
+    # sekali dan karena itu tidak pernah ikut direkonsiliasi: 222{,}335 (N TWFE yang
+    # dikutip di badan utama), 190{,}279, 274{,}288, 212{,}817, 207{,}109, 46{,}102,
+    # 38{,}871, 23{,}191, 11{,}237, dan lainnya. Ditemukan 2026-07-30 saat menelusuri
+    # pasangan angka untuk koreksi N.
+    ("sample_size", re.compile(r"(?<![\d.])\d{1,3}(?:(?:,|\{,\})\d{3})+(?![\d])")),
     # standard error dalam kurung setelah koefisien
     ("se_paren",    re.compile(r"\(\s*0\.\d{3,4}\s*\)")),
 ]

@@ -55,7 +55,7 @@ PATTERNS = [
     ("coefficient", re.compile(r"(?<![\w.])[-−]?\$?[-−]?0\.0\d{2,4}\$?(?![\d])")),
     ("percent",     re.compile(r"\d+(?:\.\d+)?\s*(?:percent|percentage points?|pp\b|\\%|%)")),
     ("p_value",     re.compile(r"[pP]\s*[=<>]\s*\$?\s*0?\.\d+")),
-    ("sample_size", re.compile(r"(?<![\d.])\d{1,3}(?:,\d{3})+(?![\d])")),
+    ("sample_size", re.compile(r"(?<![\d.])\d{1,3}(?:(?:,|\{,\})\d{3})+(?![\d])")),
     ("se_paren",    re.compile(r"\(\s*0\.\d{3,4}\s*\)")),
 ]
 
