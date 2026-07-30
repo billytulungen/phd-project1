@@ -103,3 +103,37 @@ angka placebo setiap run supaya pembaca laporan selalu tahu arti kedua label itu
   terdekat 67.932; itu pembulatan sah. Ditambahkan toleransi pembulatan prosa yang hanya
   berlaku bila angkanya memang ditulis bulat, dan kecocokannya tetap ditandai di catatan.
   Placebo pasca-perbaikan: CONFIRMED 2,2%, WEAK 32,1%.
+
+### [11:50] Prep Fase 4 sambil master jalan: tiga klaim tertunda ditelusuri
+
+Dikerjakan karena tidak bergantung pada hasil master run, dan supaya pertanyaan ke penulis
+nanti punya harga yang diketahui, bukan dugaan.
+
+**Koreksi atas alarm saya sendiri pagi ini.** Saya melaporkan `"match rates of 96 to 100
+percent by wave"` sebagai kemungkinan salah. Itu tidak berdiri: appendix merinci 95,9-100 per
+gelombang sehingga intro konsisten dengannya, dan `93.2 percent` retention memang angka
+terverifikasi. Saya membandingkannya dengan 87,2/93,2 yang besaran berbeda (retention panel
+seimbang, yang justru dilaporkan paper secara terpisah).
+
+Yang benar-benar terbuka: angka **per-gelombang** (98,4 utk 2011; 95,9 utk 2018; dst) tidak
+punya produser di pipeline hidup. `matchrate_stage1.csv` adalah keluaran `run_reclink_stage1.do`,
+yaitu tahap pencocokan nama, besaran berbeda; memakainya sebagai penyebut memberi
+2005 = 71.654/68.635 = 104%, mustahil. `_check_matchrate_postclean.do` mengaudit crosswalk 2003
+(vintage yang ditinggalkan) dan tidak dipanggil master. Teks klaimnya sendiri berbunyi
+"verified from the raw wave files" = diverifikasi manual sekali waktu, tanpa kode.
+BIAYA membangun produsernya: satu do-file yang harus membaca ulang berkas gelombang mentah
+(Tier A, berlisensi), karena `chain_crosswalk_to_2005.csv` hanya memuat baris yang BERHASIL
+dipetakan (100% di tiap gelombang) sehingga penyebutnya tidak ada di dalamnya. Bukan murah.
+
+**`tab_loco`: klaim per-kohort ternyata SUDAH terpenuhi.** Tabel memuat delapan baris berlabel
+kohort (Drop G3 2008 ... Drop G8 2024 + equal-weight average), produser `08_loco_loeo_nb2005.do`.
+Butir "deskripsi per-kohort dihapus" di laporan exporter sudah tidak berlaku.
+
+**`tab_region_check`: ditemukan pasangan stale yang sudah pasti.** Prosa main.tex versus catatan
+tabel yang di-generate: desa in-sample 42.297 vs **42.743**; pernah-konflik 5.921 vs **6.030**;
+efek province x wave -0,0066 vs **-0,0060**; p village-clustered 0,014 vs **0,025**;
+p kabupaten 0,15 vs **0,18**. Tabelnya yang benar (spesifikasi baru, N=299.201); 42.297 adalah
+angka pra-perbaikan dari `tab_matchrate_peta2005` dan 42.743 cocok dengan `F(3, 42742)` di
+laporan resolusi 28 Jul. Yang benar-benar tak tereproduksi dari paragraf itu HANYA rincian
+persentase provinsinya (Maluku 55%, Sulut/Sulteng 20-32%, NTT 30%, Jawa 10-15%, Aceh 5%);
+catatan tabel menyebut provinsi-provinsi itu secara kualitatif tanpa satu angka pun.
