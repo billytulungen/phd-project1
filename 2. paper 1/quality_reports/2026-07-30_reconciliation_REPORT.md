@@ -16,30 +16,93 @@ Hasil per klaim: `2026-07-30_reconciliation.csv`.
 
 ## Hasil
 
-| Status | Jumlah | Arti (kesalahan positif terukur) |
+> **DIKOREKSI 2026-07-30 setelah audit adversarial.** Versi pertama laporan ini
+> mengklaim "529 klaim (64,2%) terkonfirmasi kuat pada kesalahan positif 2,2%".
+> Klaim itu SALAH, karena dua cacat yang dijelaskan di bagian "Cacat yang ditemukan
+> audit" di bawah. Angka di tabel ini adalah hasil setelah keduanya diperbaiki.
+
+| Status | Jumlah | Arti |
 |---|---|---|
-| CONFIRMED | 412 (50,0%) | klaim + pendamping cocok, toleransi klaim. **2,2%** |
-| CONFIRMED_VARIANT | 117 (14,2%) | idem, setelah penskalaan persen/tanda. **2,2%** |
-| CONFIRMED_PRECISION | 125 (15,2%) | cocok hanya pada presisi sumber yang lebih kasar. **23%** |
+| CONFIRMED | 268 (32,5%) | klaim + pendamping cocok, toleransi klaim |
+| CONFIRMED_VARIANT | 44 (5,3%) | idem, setelah penskalaan persen/tanda |
+| CONFIRMED_PRECISION | 113 (13,7%) | cocok hanya pada presisi sumber yang lebih kasar |
 | DERIVED | 2 | rasio turunan; verifikasi aritmetikanya |
-| WEAK | 77 (9,3%) | hanya nilainya sendiri ditemukan. **32,9%**, BUKAN konfirmasi |
-| AMBIGUOUS | 57 (6,9%) | beberapa nilai sumber berbeda dalam toleransi |
+| WEAK | 321 (39,0%) | hanya nilainya sendiri ditemukan, BUKAN konfirmasi |
+| AMBIGUOUS | 42 (5,1%) | beberapa nilai sumber berbeda dalam toleransi |
 | UNMATCHED | 34 (4,1%) | tidak ada sumber sama sekali |
 
-**529 klaim (64,2%) terkonfirmasi kuat pada kesalahan positif 2,2%.**
+### Kesalahan positif diukur PER BUCKET PRESISI
+
+| Presisi klaim | CONFIRMED | CONFIRMED_PRECISION | WEAK |
+|---|---|---|---|
+| 4 desimal | **1,5%** | 42,9% | 39,1% |
+| 3 desimal | **52,1%** | 58,7% | 93,5% |
+| 2 desimal | **100%** | 100% | 100% |
+
+**Metode ini hanya bekerja pada klaim 4 desimal.** Pada 3 desimal separuh nilai acak
+lolos; pada 2 desimal semuanya lolos. Karena itu:
+
+**Hanya 71 klaim terkonfirmasi pada tingkat kesalahan yang layak dipercaya.**
+241 konfirmasi lainnya ditulis pada 3 desimal atau lebih kasar dan tidak boleh
+diperlakukan sebagai terverifikasi.
+
+### Asimetri yang menyelamatkan deliverable ini
+
+Toleransi yang lebih longgar membuat KETIDAKHADIRAN makin bermakna, bukan makin lemah:
+makin lebar jendelanya, makin sulit sebuah nilai tetap tidak ditemukan. Karena itu
+
+- **UNMATCHED dapat dipercaya** (temuan angka stale), dan
+- **CONFIRMED di bawah 4 desimal tidak dapat dipercaya** (klaim keterverifikasian).
+
+Seluruh temuan operasional laporan ini, yaitu 33 ukuran sampel dan 7 p-value yang
+stale, bersandar pada arah yang dapat dipercaya. Yang runtuh adalah klaim menenangkan
+"64% sudah terverifikasi", bukan daftar kerjanya.
+
+## Cacat yang ditemukan audit adversarial
+
+1. **`companions_of()` memperlakukan posisi yang tidak diketahui sebagai wildcard.**
+   Syaratnya berbunyi `if pos < 0 or opos < 0 or abs(...) <= N`, sehingga ketika posisi
+   tidak ditemukan SETIAP klaim lain di blok yang sama diterima sebagai pendamping.
+   Bukan kasus langka: ekstraktor memotong kalimat di 400 karakter dan pemisahnya hanya
+   memecah di `[.!?]\s+[A-Z\\$]`, pola yang nyaris tak pernah muncul di dalam
+   `\begin{table}`, sehingga satu blok tabel menjadi satu "kalimat" raksasa.
+   Terukur: 261 dari 824 klaim (31,7%) terkena, rata-rata pendamping 22,9 lawan 2,7,
+   dan 206 konfirmasi bersandar pada lebih dari 10 pendamping. Cocok palsu terverifikasi:
+   klaim #384 (`0.090`, p-value baris kohort G7) "dikonfirmasi" lewat 47 pendamping dari
+   `08_sutva_estimate_nb2005.log`, do-file yang tidak memproduksi tabel itu.
+2. **Placebo hanya menguji kasus tersempit.** Ia mengundi 4 desimal, satu pendamping,
+   dan koefisien negatif saja, padahal hanya 43% klaim koefisien dan 2% p-value ditulis
+   4 desimal, 40% koefisien nyata bertanda positif, dan jalur sungguhan mencari
+   pendamping terbaik dari banyak kandidat. Angka 2,2% yang dilaporkan menggambarkan
+   kondisi yang jarang berlaku.
+
+Satu temuan audit yang saya periksa dan TOLAK: klaim bahwa "66 langkah" salah. Log
+memuat 66 tag langkah unik (`grep -oE '^\[[AB][0-9.]+[a-z]*\]' | sort -u`); angka 76
+adalah jumlah do-file yang tertulis di master termasuk 11 langkah Tier A yang dilewati.
+
+242 klaim (29,4%) kini ditandai `in_table_block`: "kalimat"-nya sebenarnya potongan blok
+tabel LaTeX, sehingga kedekatan teks di dalamnya bukan bukti dua angka dilaporkan bersama.
 
 ## Temuan utama: koefisien bertahan, N tidak
 
-| Jenis | Total | Terkonfirmasi kuat | Tanpa sumber |
-|---|---|---|---|
-| Koefisien | 483 | 362 (75%) | **0** |
-| p-value | 164 | 99 (60%) | 7 |
-| Persen | 113 | 44 (39%) | 0 |
-| SE | 31 | 24 (77%) | 2 |
-| **Ukuran sampel** | **33** | **0 (0%)** | **25** |
+| Jenis | Total | Terkonfirmasi | dari itu, 4 desimal (dapat dipercaya) | Tanpa sumber |
+|---|---|---|---|---|
+| Koefisien | 483 | 182 | **68** | **0** |
+| p-value | 164 | 92 | 3 | 7 |
+| Persen | 113 | 38 | 0 | 0 |
+| SE | 31 | 0 | 0 | 2 |
+| **Ukuran sampel** | **33** | **0** | **0** | **25** |
 
-**Nol koefisien tanpa sumber.** Estimasi yang dilaporkan paper cocok dengan output segar.
-Ini kabar terpenting: perbaikan spesifikasi 28 Jul tidak menggugurkan hasil.
+**Nol koefisien tanpa sumber.** Tidak satu pun dari 483 koefisien gagal menemukan nilai
+di output segar, dan karena arah ketidakhadiran dapat dipercaya (lihat asimetri di atas),
+ini adalah pernyataan yang sah: tidak ada koefisien yang terbukti stale. Perbaikan
+spesifikasi 28 Jul tidak menggugurkan hasil.
+
+Perlu dibaca dengan tepat: "tidak ada yang terbukti stale" LEBIH LEMAH daripada
+"semuanya terverifikasi". Hanya 68 koefisien terverifikasi pada tingkat kesalahan yang
+layak dipercaya. Sisanya ditulis pada presisi yang membuat pencocokan nilai tidak
+informatif, dan harus diverifikasi secara kontekstual, yaitu dengan menelusuri tabel mana
+yang memproduksinya, bukan dengan pencarian nilai.
 
 **Nol dari 33 ukuran sampel terkonfirmasi.** Setiap N di paper mewarisi sampel
 pra-perbaikan. Pergeserannya kecil tetapi sistematis, dan arahnya konsisten dengan panel
