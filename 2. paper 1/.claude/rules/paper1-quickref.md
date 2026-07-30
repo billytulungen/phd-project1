@@ -37,16 +37,28 @@ Fast lookup for Paper 1-specific facts. For full conventions, see project-level 
 
 ---
 
-## Confirmed Dataset Sizes (verified via Stata MCP, 2026-06-22)
+## Dataset Sizes
 
-Active baselines: **b2003** (canonical) and **nb2005** (primary analysis). b2008/b2011 dropped.
+Baseline aktif: **nb2005 / p2005** saja. b2003 pensiun; b2008/b2011 dibuang.
 
-| File | All obs | in\_sample==1 | Notes |
-|------|---------|--------------|-------|
-| `podes_mmi_b2003.dta` | **489,824** | **298,704** | 61,228 villages × 8 waves (balanced) |
-| `podes_panel_harmonized.dta` | **489,824** | — | PODES-only panel (no MMI/KRB merge, no `in_sample`) |
-| `podes_panel_unbalanced.dta` | **547,370** | — | before balance enforcement |
-| `podes_mmi_native_b2005.dta` | TBC | TBC | nb2005 — re-run 00_master_nb2005.do |
+⚠️ Angka di tabel ini berasal dari run 2026-06-22, **sebelum** perbaikan nagari West
+Sumatra (2026-07-27) yang mengubah ukuran panel. Jangan kutip dari sini. Sumber angka
+yang berlaku, urut prioritas:
+
+1. log dari run master terakhir di `2. log/`;
+2. `quality_reports/2026-07-30_reconciliation_REPORT.md` dan laporan bertanggal
+   setelahnya;
+3. `2. paper 1/CLAUDE.md` §8 (tabel status, diperbarui 2026-07-27).
+
+Kalau butuh angka pasti, jalankan lagi dan baca log — jangan pakai tabel ini.
+
+| File | All obs | in\_sample==1 | Status |
+|------|---------|--------------|--------|
+| `podes_mmi_native_b2005.dta` | — | — | panel primer; ambil dari log run terakhir |
+| `podes_mmi_p2005_b2005.dta` | — | — | anchor `id_parent_2005`; ambil dari log run terakhir |
+| `podes_mmi_b2003.dta` | 489,824 | 298,704 | PENSIUN (b2003), angka per 2026-06-22 |
+| `podes_panel_harmonized.dta` | 489,824 | — | angka per 2026-06-22, pra-perbaikan nagari |
+| `podes_panel_unbalanced.dta` | 547,370 | — | angka per 2026-06-22, pra-perbaikan nagari |
 
 ---
 
@@ -172,27 +184,31 @@ Decision pending — document in footnote when finalized.
 
 ## Pipeline Step Reference
 
-Run `00_master_b2003.do` (canonical) or `00_master_nb2005.do` (primary analysis).
-Each step has paired `_b2003.do` / `_nb2005.do` variants unless noted.
+**Satu master kanonik: `1. dofiles/00_master_paper1_nb2005.do`.**
 
-| Step | Do-file | Output | b2003 | nb2005 |
-|------|---------|--------|-------|--------|
-| [0] Raw PODES | — | `00. rawdata/` | Done | Done |
-| [1] Build crosswalk | `02_build_crosswalk_b2003.do` | `chain_crosswalk_to_2003.csv` | Done | Done |
-| [2] Clean PODES | `clean_raw/clean_podes_0024.do` → `03_clean_podes_b2003.do` | `podes_panel_harmonized.dta` | Done | Done |
-| [3] Build peta | `04_build_peta_b2003.do` | `map_baseline_*.gpkg` (in temp) | Done | Done |
-| [4] GIS: MMI join | `gis/04a_mmi_spatial_join.py` + `05_mmi_join_b2003.do` | `mmi_annual_raster_only.csv` | Done | Done |
-| [4b] GIS: PGA join | `gis/04a_pga_spatial_join.py` + `05b_pga_join_b2003.do` | `pga_annual_raster_only.csv` | Done | — |
-| [5] GIS: KRB join | `gis/04b_krb_spatial_join.py` + `06_krb_join_b2003.do` | `krb_flag_b2003.csv` | Done | Done |
-| [6] Merge panel | `07_merge_b2003.do` | `podes_mmi_b2003.dta` | Done | Done |
-| [7] Mechanisms | `09_generate_mechanism_variables.do` (shared) | `mechanism_podes_b2003.dta` | In progress | In progress |
-| [8] Main analysis | `08_analysis_main_b2003.do` | `tab_main_b2003.tex` | Done | Done |
-| [9] Staggered DiD | `08_analysis_staggered_b2003.do` | `tab_dcdh_b2003.tex` | Done | Done |
-| [10] Robustness | `08_robustness_placebo_b2003.do` | `tab_robust_*_b2003.tex` | Done | Done |
-| [11] HonestDiD | `08_robustness_honestdid_b2003.do` | `fig_honestdid_*_b2003.pdf` | Done | Done |
-| [12] ACLED | `08_robustness_acled_b2003.do` | `tab_robust_acled_b2003.tex` | Done | Done |
-| [13] Figures | `10_figures_b2003.do` | `fig_eventstudy_b2003.pdf` | Done | Done |
-| [13b] Figures (year) | `10b_figures_year_b2003.do` | `fig_eventstudy_year_b2003.pdf` | Done | — |
+Baseline b2003 sudah PENSIUN (pre-trend gagal; `main.tex` tidak menyebutnya sama sekali).
+Semua do-file `*_b2003.do` ada di `1. dofiles/_archive/b2003_retired/` sejak konsolidasi
+2026-07-30. Jangan pakai sebagai referensi spesifikasi.
+
+Master itu mendokumentasikan dirinya sendiri: setiap step punya tag (`A.1`…`A.11`,
+`B0`…`B6`, `Z.1`) plus komentar inline berisi output yang dihasilkan. Baca master
+langsung untuk urutan step; jangan duplikasi tabelnya di sini, karena salinan itulah
+yang dulu jadi stale.
+
+| Tier | Tag | Isi |
+|------|-----|-----|
+| A | `A.1`–`A.11` | PODES mentah + GIS → panel analisis (`podes_mmi_native_b2005.dta`, `podes_mmi_p2005_b2005.dta`) |
+| B0 | `B0.0`–`B0.3` | drop-in input + panel analisis + anchor core (TWFE/CS) |
+| B1–B2 | `B1.1`–`B2b.6` | spesifikasi utama, staggered DiD, stacked/local event |
+| B3–B4 | `B3.1`–`B4.15` | robustness, inference spasial, placebo, bad-control |
+| B5 | `B5.0`–`B5.9` | mekanisme + heterogenitas |
+| B6 | `B6.1`–`B6.3` | figur, HonestDiD, pre-trend power, peta |
+| Z | `Z.1` | de-escape math di tabel LaTeX |
+
+Struktur folder pasca-konsolidasi ada di `PIPELINE.md`. Jebakan yang harus diingat:
+`auxiliary/standardize_nm*.do` dipanggil `clean_podes_0024.do` **tanpa ekstensi**
+(`do "\`dodir'/standardize_nm1993"`), jadi pencarian nama berbasis ekstensi tidak
+akan menemukannya.
 
 ---
 

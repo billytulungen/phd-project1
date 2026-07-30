@@ -26,6 +26,20 @@ Konteks spesifik Paper 1. Standar umum (econometrics, do-file rules, stack, outp
 | KRB Raster | `/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/kawasan rawan gempa/raster` |
 | KRB Vector | `/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/kawasan rawan gempa/vector` |
 
+### Entry Point Kanonik
+
+**Satu-satunya master:** `1. dofiles/00_master_paper1_nb2005.do`
+
+Baseline primer nb2005/p2005. Vintage **b2003 pensiun** (pre-trend gagal; `main.tex`
+tidak menyebutnya). Konsolidasi 2026-07-30 menyisakan **134 script live** dari 422;
+254 do-file pensiun pindah ke `1. dofiles/_archive/` (lihat `_archive/README.md`),
+dan 34 script `stage1`–`stage8` laporan promotor pindah ke `1. dofiles/promoter_report/`.
+Detail struktur: `PIPELINE.md`.
+
+Jebakan: `auxiliary/standardize_nm*.do` dan `def_id2000_agg.do` dipanggil
+`clean_podes_0024.do` **tanpa ekstensi** (`do "\`dodir'/standardize_nm1993"`), jadi
+pencarian berbasis nama+ekstensi tidak menemukannya. Jangan pindahkan file-file itu.
+
 ---
 
 ## 1. Research Design

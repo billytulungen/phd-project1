@@ -36,38 +36,60 @@ Struktur `1. dofiles/` setelah konsolidasi 2026-07-30 (134 script live):
 
 ## Cara Menjalankan Manual Per Step
 
-### Opsi 2: Manual Per Step
+Hanya untuk debugging satu tahap. Untuk run penuh, pakai master kanonik di atas.
+
+Urutan di bawah adalah Tier A master (tag step `A.*`), disalin dari
+`00_master_paper1_nb2005.do` baris 128-141. Tier B (analisis, robustness, mekanisme,
+tabel, figur) hanya dijalankan lewat master, karena banyak step Stata bergantung pada
+output step Python sebelumnya.
+
+Prasyarat sekali saja, di luar master:
 
 ```bash
-# Terminal (Python)
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+python3 "00. rawdata/Earthquake/fetch_usgs_catalog.py"    # katalog USGS, ~5 menit
+python3 "00. rawdata/Earthquake/download_shakemap.py"     # raster ShakeMap, berjam-jam, bisa dilanjutkan
+```
+
+Tier A, urut:
+
+```stata
+* Stata 19 — jalankan dari root paper
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 
-# [0] Fetch earthquake catalog (~5 menit)
-python3 "00. rawdata/Earthquake/fetch_usgs_catalog.py"
+do "1. dofiles/clean_raw/clean_podes_0024.do"                    // A.1  PODES mentah -> panel harmonized, ~45 menit
+do "1. dofiles/02_build_crosswalk_nb2005.do"                     // A.2  chain_crosswalk_to_2005.csv
+do "1. dofiles/03_clean_podes_nb2005.do"                         // A.3  panel outcome + kovariat
+do "1. dofiles/04b_build_peta_nb2005.do"                         // A.4  poligon batas desa
+```
 
-# [1] Download ShakeMap rasters (~beberapa jam, bisa diinterupsi & dilanjutkan)
-python3 "00. rawdata/Earthquake/download_shakemap.py"
-
-# [2] Build chain crosswalk desa (~10 menit)
-python3 "1. dofiles/auxiliary/build_chain_crosswalk.py"
-
-# [4] Build peta desa 2003 (~10 menit) — jalankan setelah [2]
-python3 "1. dofiles/auxiliary/build_peta_2003.py"
-
-# [5] Spatial join MMI × peta desa (~20–60 menit)
-python3 "1. dofiles/gis/04a_mmi_spatial_join.py"
-
-# [6] KRB spatial join (~5–15 menit)
-python3 "1. dofiles/gis/04b_krb_spatial_join.py"
+```bash
+# A.5a — MMI raster -> desa (butuh gis-env)
+source /Users/billytulungen/gis-env/bin/activate
+python3 "1. dofiles/gis/04a_mmi_spatial_join_native.py"
 ```
 
 ```stata
-* Stata 19
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+do "1. dofiles/05c_mmi_join_nb2005.do"                           // A.5b mean-then-max -> MMI desa-tahun
+```
 
-do "1. dofiles/clean_raw/clean_podes_0024.do"  // [3] ~45 menit
-do "1. dofiles/gis/04_mmi_merge.do"            // [7] ~2 menit
-do "1. dofiles/06_analysis_main.do"            // [8]
+```bash
+python3 "1. dofiles/gis/04b_krb_spatial_join_native.py"          # A.6a zona KRB -> desa
+```
+
+```stata
+do "1. dofiles/06c_krb_join_nb2005.do"                           // A.6b flag in_sample (KRB Med/High)
+do "1. dofiles/07b_merge_nb2005.do"                              // A.7  -> podes_mmi_native_b2005.dta
+```
+
+```bash
+python3 "1. dofiles/gis/10_build_event_assignment.py"            # A.8  assignment event-desa
+```
+
+```stata
+do "1. dofiles/12_reanchor2005/12a_collapse_podes_p2005.do"      // A.9  collapse ke id_parent_2005
+do "1. dofiles/12_reanchor2005/12b_merge_mmi_p2005.do"           // A.10 -> podes_mmi_p2005_b2005.dta
+do "1. dofiles/12_reanchor2005/12d_build_firstexp_p2005.do"      // A.11 first exposure windowed
 ```
 
 ---
