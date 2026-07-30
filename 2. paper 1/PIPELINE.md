@@ -1,20 +1,40 @@
 # Pipeline: Raw Data → Analysis Panel
-# Paper: "Crack Beneath and Between: Earthquakes and Communal Conflict in Indonesia's Seismic Zone"
+# Paper: "Motive Without Mobilization: Earthquakes and Communal Conflict in Indonesia"
 
 Root: `/Users/billytulungen/PhD Project/2. paper 1`
 
 ---
 
-## Cara Menjalankan
+## Master Kanonik
 
-### Opsi 1: Sekali Jalan via Master (Rekomendasi)
+Satu-satunya entry point pipeline Paper 1:
 
 ```stata
 cd "/Users/billytulungen/PhD Project/2. paper 1"
-do "1. dofiles/00_master.do"
+do "1. dofiles/00_master_paper1_nb2005.do"
 ```
 
-Skip step yang outputnya sudah ada dengan set `local skip_* = 1` di bagian SKIP FLAGS.
+Baseline primer adalah **nb2005 / p2005** (`id_parent_2005`). Vintage **b2003 sudah
+pensiun**: uji pre-trend-nya gagal dan `main.tex` tidak menyebutnya sama sekali. Do-file
+b2003 ada di `1. dofiles/_archive/b2003_retired/`.
+
+Toggle blok Tier A / Tier B lewat flag `run_*` di bagian atas master. Setiap step
+di-`capture`, jadi satu kegagalan tidak membatalkan seluruh run; `$FAILED` yang kosong di
+ringkasan akhir adalah satu-satunya hasil yang bisa diterima.
+
+Struktur `1. dofiles/` setelah konsolidasi 2026-07-30 (134 script live):
+
+| Lokasi | Isi |
+|---|---|
+| `1. dofiles/*.do` | 85 do-file analisis (Tier B) |
+| `auxiliary/` | 13 helper cleaning; dipanggil `clean_podes_0024.do` **tanpa ekstensi** (`do "\`dodir'/standardize_nm1993"`) — jangan pindahkan |
+| `clean_raw/` | 2 file cleaning PODES mentah |
+| `gis/` | 26 script spatial join MMI/PGA/KRB |
+| `12_reanchor2005/` | 8 file panel `id_parent_2005` |
+| `promoter_report/` | 34 script `stage1`–`stage8`, deliverable laporan promotor (terpisah dari paper) |
+| `_archive/` | 254 do-file pensiun; lihat `_archive/README.md` |
+
+## Cara Menjalankan Manual Per Step
 
 ### Opsi 2: Manual Per Step
 
