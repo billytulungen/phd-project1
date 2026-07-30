@@ -247,16 +247,55 @@ def main() -> None:
         by_sentence[c["sentence"]].append(c)
 
     def companions_of(c):
+        """Klaim lain di kalimat yang sama, dalam jarak COMPANION_CHARS.
+
+        CACAT YANG DIPERBAIKI 2026-07-30 (ditemukan audit adversarial). Versi
+        sebelumnya berbunyi `if pos < 0 or opos < 0 or abs(...) <= N`. Ketika posisi
+        tidak ditemukan, `pos < 0` membuat syarat itu SELALU benar, sehingga SETIAP
+        klaim lain di blok yang sama diterima sebagai pendamping.
+
+        Itu bukan kasus langka. `verif_D_extract_claims.py` memotong kalimat di 400
+        karakter dan pemisah kalimatnya hanya memecah di `[.!?]\\s+[A-Z\\\\$]`, pola
+        yang nyaris tidak pernah muncul di dalam blok `\\begin{table}`. Akibatnya satu
+        blok tabel LaTeX menjadi satu "kalimat" raksasa, dan nilai yang letaknya
+        melewati karakter ke-400 mendapat pos = -1.
+
+        Terukur: 261 dari 824 klaim (31,7%) mengalaminya, rata-rata pendampingnya
+        22,9 lawan 2,7 pada klaim yang posisinya ketemu, dan 206 konfirmasi bersandar
+        pada lebih dari 10 pendamping. Satu cocok palsu terverifikasi: klaim #384
+        (`0.090`, p-value baris kohort G7 pada tabel ATT kelompok) "dikonfirmasi"
+        lewat 47 pendamping dari `08_sutva_estimate_nb2005.log`, do-file yang sama
+        sekali tidak memproduksi tabel itu.
+
+        Sekarang posisi yang tidak diketahui berarti TIDAK ADA pendamping, bukan
+        semua pendamping. Klaim yang kehilangan konfirmasi karenanya turun ke WEAK
+        dan masuk daftar baca manusia, dan itu memang jawaban yang benar: konfirmasi
+        yang tidak bisa didukung tidak boleh diklaim.
+        """
         sent = c["sentence"]
         pos = sent.find(c["value"])
+        if pos < 0:
+            return []
         out = []
         for o in by_sentence[sent]:
             if o["id"] == c["id"]:
                 continue
             opos = sent.find(o["value"])
-            if pos < 0 or opos < 0 or abs(opos - pos) <= COMPANION_CHARS:
+            if opos >= 0 and abs(opos - pos) <= COMPANION_CHARS:
                 out.append(o)
         return out
+
+    def in_table_block(c):
+        """Apakah 'kalimat' klaim ini sebenarnya potongan blok tabel LaTeX.
+
+        Untuk klaim semacam ini, kedekatan karakter di dalam blok bukan bukti bahwa
+        dua angka memang dilaporkan bersama, karena sel-sel tabel yang berjauhan
+        secara logis bisa berdekatan secara tekstual. Ditandai agar pembaca laporan
+        bisa memisahkannya, bukan dibuang diam-diam.
+        """
+        s = c["sentence"]
+        return int(any(t in s for t in
+                       (r"\begin{table}", r"\begin{tabular}", r"\caption{", r"\label{tab:")))
 
     rows = []
     for c in claims:
@@ -342,6 +381,7 @@ def main() -> None:
             "status": status, "match_type": how,
             "n_companions": len(comps), "n_source_hits": n_src,
             "source": src, "nearest_verified": nearest, "note": note,
+            "in_table_block": in_table_block(c),
             "in_appendix": c["in_appendix"], "sentence": c["sentence"][:300],
         })
 
@@ -363,12 +403,20 @@ def main() -> None:
             print(f"  {st:20s}: {tally[st]:>4}  ({tally[st] / total:5.1%})")
     print(f"\njendela sumber    : {len(windows):,} (log master dikecualikan)")
 
+    # rows masih di memori, jadi nilainya int 1, bukan string "1" seperti di CSV.
+    intab = sum(1 for r in rows if r["in_table_block"] == 1)
+    print(f"klaim yang 'kalimat'-nya blok tabel LaTeX, bukan prosa: {intab} "
+          f"({intab / total:.1%}) -- kedekatan teks di sini bukan bukti dilaporkan bersama")
+
     if not args.no_placebo:
-        fpr_j, fpr_l, fpr_s = placebo(windows)
-        print(f"\nUJI PLACEBO (nilai acak plausibel yang BUKAN dari paper):")
-        print(f"  gabungan, toleransi klaim    : {fpr_j:5.1%}  <- arti 'CONFIRMED'")
-        print(f"  gabungan, presisi sumber     : {fpr_l:5.1%}  <- arti 'CONFIRMED_PRECISION'")
-        print(f"  nilai tunggal 4-desimal      : {fpr_s:5.1%}  <- arti 'WEAK'")
+        pl = placebo(windows)
+        print(f"\nUJI PLACEBO per bucket presisi (nilai acak yang BUKAN dari paper):")
+        print(f"  {'desimal':>8}  {'CONFIRMED':>10}  {'…_PRECISION':>12}  {'WEAK':>8}")
+        for dec in (4, 3, 2):
+            j, l, s = pl[dec]
+            print(f"  {dec:>8}  {j:>10.1%}  {l:>12.1%}  {s:>8.1%}")
+        print("  Bucket yang berlaku untuk sebuah klaim = jumlah desimal yang ditulis")
+        print("  paper. Hanya 43% klaim koefisien dan 2% p-value yang ditulis 4 desimal.")
 
     todo = [r for r in rows if r["status"] in ("UNMATCHED", "AMBIGUOUS", "WEAK")]
     print(f"\nPERLU DIBACA MANUSIA (Fase 4): {len(todo)}")
@@ -387,28 +435,37 @@ def placebo(windows):
 
     Angka ini yang memberi arti pada label CONFIRMED dan WEAK. Dihitung ulang
     setiap kali, bukan dihardcode, karena kepadatan index berubah tiap run.
+
+    Diukur PER BUCKET PRESISI, karena toleransi bergantung pada berapa desimal yang
+    ditulis klaim: 4 desimal -> 0.00005, 3 -> 0.0005, 2 -> 0.005. Versi pertama skrip
+    ini hanya mengundi 4 desimal dan melaporkan satu angka, padahal hanya 43% klaim
+    koefisien dan 2% p-value yang ditulis 4 desimal. Audit adversarial 2026-07-30
+    menunjukkan angka tunggal itu menggambarkan kasus paling sempit dan paling aman,
+    bukan mayoritas pencocokan yang sungguh terjadi.
+
+    Undian juga mencakup koefisien POSITIF (40% klaim nyata positif) dan rentang SE
+    yang sesungguhnya, bukan hanya [0.002, 0.012].
     """
     random.seed(20260730)
     vals = list(windows.values())
     flat = [(v, r) for w in vals for v, r in w if -0.06 <= v <= 0.06]
 
-    # Toleransi persis seperti jalur pencocokan sungguhan, termasuk aturan
-    # presisi-sumber. Kalau placebo memakai toleransi lain, angka FPR yang
-    # dilaporkan tidak menggambarkan apa pun.
-    T4 = 0.5 * (10 ** -4)
-
-    hj = hl = hs = 0
-    for _ in range(PLACEBO_DRAWS):
-        a = round(random.uniform(-0.05, -0.005), 4)
-        b = round(random.uniform(0.002, 0.012), 4)
-        if any(hits_in(w, a, T4) and hits_in(w, b, T4) for w in vals):
-            hj += 1
-        if any(hits_in(w, a, T4, True) and hits_in(w, b, T4, True) for w in vals):
-            hl += 1
-        if hits_in(flat, a, T4):
-            hs += 1
-    n = PLACEBO_DRAWS
-    return hj / n, hl / n, hs / n
+    out = {}
+    for dec in (4, 3, 2):
+        tol = 0.5 * (10 ** -dec)
+        hj = hl = hs = 0
+        for _ in range(PLACEBO_DRAWS):
+            a = round(random.uniform(-0.05, 0.05), dec)      # kedua tanda
+            b = round(random.uniform(0.001, 0.05), dec)      # rentang SE nyata
+            if any(hits_in(w, a, tol) and hits_in(w, b, tol) for w in vals):
+                hj += 1
+            if any(hits_in(w, a, tol, True) and hits_in(w, b, tol, True) for w in vals):
+                hl += 1
+            if hits_in(flat, a, tol):
+                hs += 1
+        n = PLACEBO_DRAWS
+        out[dec] = (hj / n, hl / n, hs / n)
+    return out
 
 
 if __name__ == "__main__":
