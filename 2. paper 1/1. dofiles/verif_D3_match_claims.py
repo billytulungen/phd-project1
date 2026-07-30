@@ -54,7 +54,7 @@ KONSEKUENSINYA UNTUK PEMBACAAN HASIL
               keberadaannya di log.
   AMBIGUOUS   beberapa nilai sumber berbeda jatuh dalam toleransi.
 
-Input:  quality_reports/2026-07-27_claim_inventory.csv
+Input:  quality_reports/*_claim_inventory.csv  (TERBARU; lihat latest_claims())
         quality_reports/YYYY-MM-DD_value_index.csv
 Output: quality_reports/YYYY-MM-DD_reconciliation.csv
 """
@@ -69,7 +69,27 @@ from pathlib import Path
 
 PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
 QR = PROJECT_ROOT / "quality_reports"
-DEFAULT_CLAIMS = QR / "2026-07-27_claim_inventory.csv"
+MAIN_TEX = PROJECT_ROOT / "6. paper" / "main.tex"
+
+
+def latest_claims() -> Path:
+    """Inventory klaim terbaru menurut tanggal di nama berkasnya.
+
+    Sebelumnya nilai ini di-hardcode ke `2026-07-27_claim_inventory.csv`. Ketika
+    `verif_D_extract_claims.py` diperluas 2026-07-30 (pola `sample_size` menerima
+    bentuk LaTeX `{,}`) ia mulai menulis inventory bertanggal baru, dan D3 diam-diam
+    terus menyaring yang lama. Akibatnya 20 klaim N yang justru menjadi alasan
+    perluasan itu tidak pernah dicocokkan, termasuk `222{,}335`, N TWFE yang dikutip
+    di badan utama. Kegagalan itu tanpa gejala: skrip tetap rc=0 dan tetap mencetak
+    ringkasan yang terlihat wajar. Karena itu berkasnya dipilih, bukan ditulis tetap.
+    """
+    found = sorted(QR.glob("*_claim_inventory.csv"))
+    if not found:
+        raise SystemExit(
+            f"BERHENTI: tidak ada *_claim_inventory.csv di {QR}. "
+            "Jalankan verif_D_extract_claims.py lebih dulu."
+        )
+    return found[-1]
 
 WINDOW_LINES = 25    # tinggi jendela kedekatan di log; satu blok output regresi
 COMPANION_CHARS = 150  # jarak maksimum sebuah pendamping dalam kalimat
@@ -242,14 +262,29 @@ def hits_in(window_vals, target: float, tol: float, loose: bool = False):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", required=True)
-    ap.add_argument("--claims", default=str(DEFAULT_CLAIMS))
+    ap.add_argument("--claims", default=None,
+                    help="Inventory klaim. Kosong = yang terbaru di quality_reports/.")
     ap.add_argument("--out", default=None)
     ap.add_argument("--no-placebo", action="store_true",
                     help="Lewati uji placebo. Tidak disarankan: tanpa angka itu "
                          "pembaca tidak tahu arti 'CONFIRMED'.")
     args = ap.parse_args()
 
-    claims = list(csv.DictReader(open(args.claims, encoding="utf-8")))
+    claims_path = Path(args.claims) if args.claims else latest_claims()
+
+    # Inventory yang lebih tua daripada main.tex berarti klaim yang baru ditulis
+    # atau disunting tidak ikut disaring, dan itu tidak terlihat dari hasilnya.
+    if MAIN_TEX.exists() and claims_path.stat().st_mtime < MAIN_TEX.stat().st_mtime:
+        raise SystemExit(
+            f"BERHENTI: {claims_path.name} lebih tua daripada main.tex "
+            f"({datetime.fromtimestamp(claims_path.stat().st_mtime):%Y-%m-%d %H:%M} "
+            f"< {datetime.fromtimestamp(MAIN_TEX.stat().st_mtime):%Y-%m-%d %H:%M}). "
+            "Klaim yang disunting setelah ekstraksi tidak akan disaring. "
+            "Jalankan verif_D_extract_claims.py lebih dulu."
+        )
+
+    print(f"inventory klaim   : {claims_path.name}")
+    claims = list(csv.DictReader(open(claims_path, encoding="utf-8")))
     index = list(csv.DictReader(open(args.index, encoding="utf-8")))
     if not index:
         raise SystemExit(
