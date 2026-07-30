@@ -49,3 +49,57 @@ nilai, dan hasil suntingan di-screen ulang dari awal alih-alih diperiksa mata.
   yang baru diregenerasi (`p = 0.0100`), dan `"match rates of 96 to 100 percent by wave"`
   versus 87,2%/93,2% terverifikasi untuk pipeline nb2005. Yang kedua bukan hanya tak
   tereproduksi, kemungkinan besar salah: 94,1% milik vintage b2003 yang sudah ditinggalkan.
+- [11:30] Cache `wyoung` (29 Jul 16:44) lebih tua daripada panel (29 Jul 17:28), jadi perlu
+  diputuskan pakai atau hapus. Dipakai, dengan alasan yang bisa diverifikasi:
+  `15_common_sample_mechanism` memakai NOL kontrol (`reghdfe y D_treat, absorb(...)`), jadi
+  imun terhadap perbaikan vektor kontrol, dan isi panel tidak berubah sejak 27 Jul karena
+  rebuild B0.0 byte-identical. Ditemukan sekalian: cache divalidasi HANYA lewat
+  `capture confirm file`, tanpa pemeriksaan apa pun terhadap panel. Itu lubang nyata, karena
+  tabel hasilnya akan bermtime baru padahal isinya dari komputasi lama. Perlu diperbaiki
+  saat repository cleanup.
+- [11:35] Master run diluncurkan, task `2bbd81de29174366a9a894dca76eeb6b`. Cutoff index
+  Fase 2 dicatat sebelum peluncuran: **2026-07-30 11:34:50**.
+
+### [12:00] Desain Fase 3 dibatalkan dan diganti setelah diukur
+
+Rancangan yang disetujui mencocokkan tiap nilai klaim ke seluruh index. Sebelum
+mempercayainya saya uji placebo: ambil nilai plausibel acak yang BUKAN dari paper, hitung
+berapa yang tetap menemukan "sumber".
+
+| Cara | Cocok kebetulan |
+|---|---|
+| Nilai tunggal, index penuh, 4-desimal | 32,8% |
+| Nilai tunggal, index penuh, 3-desimal | 85,4% |
+| Nilai tunggal, hanya sel tabel, 4-desimal | 15,8% |
+| **Gabungan koef+SE, jendela 25 baris, tanpa log master** | **1,5%** |
+
+Sebabnya kepadatan: 518 koefisien unik dalam ~1.200 slot 4-desimal di rentang khas paper ini,
+okupansi 43%. Pada kepadatan itu "MATCHED" dari nilai tunggal nyaris tidak membawa informasi.
+Mitigasi yang saya tulis di rencana ("cocokkan eksak lebih dulu") ternyata tidak menolong:
+justru klaim 3-desimal yang paling mudah cocok kebetulan, dan pada 3 desimal pencocokan eksak
+sama saja dengan pencocokan toleran.
+
+Dua penyelamat yang saya coba dan tolak: scoping lewat `\ref{tab:...}` hanya menjangkau 5%
+klaim (48% kalau token seperti "warga"/"csdid" diikutkan), dan pencocokan gabungan
+"file yang sama" masih 24,8% palsu karena log master memuat 1.418 nilai unik sehingga
+"file yang sama" nyaris bukan batasan.
+
+Yang dipakai: **gabungan dalam jendela kedekatan, log master dikeluarkan.** Sebuah klaim baru
+CONFIRMED bila ia dan sekurang-kurangnya satu angka pendamping dari kalimat yang sama muncul
+di satu jendela sumber yang sama. Koefisien yang cocok kebetulan tidak akan membawa SE atau
+p-value yang benar di sebelahnya. 93% dari 824 klaim punya pendamping semacam itu; 57 klaim
+sendirian dan hanya bisa diperiksa lemah.
+
+Label WEAK sengaja dibuat dan sengaja tidak disebut MATCHED, dan skrip menghitung ulang
+angka placebo setiap run supaya pembaca laporan selalu tahu arti kedua label itu.
+
+- [12:05] Smoke test kedua skrip di atas log stale (cutoff 29 Jul) menemukan dua bug, keduanya
+  lewat mencetak state bukan menebak dari pesan error:
+  **(1) toleransi tidak diskalakan bersama varian** — kandidat 0.048 dari "4.8 percent" diuji
+  dengan toleransi 0.05 yang berasal dari satu desimal pada angka 4.8, jendelanya ±0.05 di
+  sekitar 0.048 sehingga hampir semua koefisien masuk; ini sendiri menyebabkan 86 klaim
+  dilaporkan AMBIGUOUS tanpa sebab (turun ke 54 setelah diperbaiki).
+  **(2) angka bulat prosa dihukum** — "68,000 villages" dilaporkan UNMATCHED padahal sumber
+  terdekat 67.932; itu pembulatan sah. Ditambahkan toleransi pembulatan prosa yang hanya
+  berlaku bila angkanya memang ditulis bulat, dan kecocokannya tetap ditandai di catatan.
+  Placebo pasca-perbaikan: CONFIRMED 2,2%, WEAK 32,1%.

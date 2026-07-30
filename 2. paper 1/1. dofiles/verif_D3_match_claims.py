@@ -3,35 +3,50 @@
 verif_D3_match_claims.py
 ------------------------
 Cocokkan setiap klaim numerik main.tex terhadap nilai yang benar-benar muncul di
-log Stata dan tabel yang diregenerasi. Keluarannya adalah daftar kerja: klaim mana
-yang punya sumber, klaim mana yang tidak, dan untuk yang tidak, nilai terverifikasi
-mana yang paling mungkin menjadi penggantinya.
+log Stata dan tabel yang diregenerasi, lalu laporkan status per klaim beserta
+tingkat kesalahan positif yang terukur.
 
 Rantai:
-  verif_D_extract_claims.py   -> claim_inventory.csv   (824 klaim dari main.tex)
-  verif_D2_build_value_index  -> value_index.csv       (nilai dari log + tabel)
-  verif_D3_match_claims.py    -> reconciliation.csv    <- ini
+  verif_D_extract_claims.py   -> claim_inventory.csv  (824 klaim dari main.tex)
+  verif_D2_build_value_index  -> value_index.csv      (nilai dari log + tabel)
+  verif_D3_match_claims.py    -> reconciliation.csv   <- ini
 
-MENGAPA MEKANIS. Kebiasaan paling mahal dalam pekerjaan paper ini, tercatat tiga
-kali dalam satu hari di quality_reports/2026-07-29_exporter_verification.md, adalah
-memperbaiki satu instansi sebuah cacat dan meninggalkan saudaranya. 824 angka
-melampaui kapasitas pemeriksaan mata. Skrip ini menyapu seluruh ruang nilai supaya
-tidak ada instansi yang tertinggal.
+===========================================================================
+MENGAPA PENCOCOKAN NILAI TUNGGAL DITOLAK (diukur, bukan diduga, 2026-07-30)
+===========================================================================
+Rancangan pertama skrip ini mencari tiap nilai klaim di seluruh index. Uji
+placebo, yaitu mengambil nilai 4-desimal acak yang plausibel namun BUKAN dari
+paper lalu menghitung berapa yang tetap menemukan "sumber":
 
-TIGA KELAS PENCOCOKAN YANG TIDAK BOLEH DISAMAKAN
-------------------------------------------------
-1. EXACT      -- bentuk kanonik klaim identik dengan bentuk kanonik sumber.
-2. ROUNDED    -- klaim adalah pembulatan sumber. Paper menulis 3-4 angka penting,
-                 log lebih presisi: -0.0115 adalah pembulatan sah dari -0.011503.
-                 Toleransi = setengah unit terakhir yang ditampilkan, bukan epsilon
-                 sembarang, supaya -0.0115 TIDAK cocok dengan -0.0121.
-3. VARIANT    -- cocok hanya setelah transformasi yang sah namun perlu dilihat
-                 mata: skala persen (1.1 percent <-> -0.0115) atau tanda dibuang
-                 (paper kadang menulis magnitudo). Ini TIDAK dilaporkan sebagai
-                 MATCHED biasa. Ia diberi label sendiri justru supaya kelihatan.
+    nilai tunggal, index penuh, 4-desimal          32.8% cocok kebetulan
+    nilai tunggal, index penuh, 3-desimal          85.4%
+    nilai tunggal, hanya sel tabel, 4-desimal      15.8%
+    GABUNGAN koef+SE, jendela 25 baris, non-master  1.5%
 
-Toleransi pembulatan adalah tempat false match paling mungkin lahir, karena itu
-EXACT dicari lebih dulu dan AMBIGUOUS dilaporkan terpisah alih-alih dianggap cocok.
+Sebabnya kepadatan: index memuat 518 koefisien unik dalam ~1.200 slot 4-desimal
+di rentang khas paper ini, okupansi 43%. Pada kepadatan itu "MATCHED" dari
+pencarian nilai tunggal nyaris tidak membawa informasi, dan mencari EXACT lebih
+dulu tidak menolong karena justru klaim 3-desimal yang paling gampang cocok
+kebetulan. Membatasi ke sel tabel saja juga tidak cukup (15.8%).
+
+Yang membuatnya valid adalah PENCOCOKAN GABUNGAN: klaim baru dianggap
+terkonfirmasi bila ia DAN sekurang-kurangnya satu angka pendamping dari kalimat
+yang sama ditemukan di satu jendela sumber yang sama. Sebuah koefisien yang
+kebetulan cocok tidak akan membawa SE atau p-value yang benar di sebelahnya.
+93% dari 824 klaim punya pendamping semacam itu.
+
+Log master (00_master*.log) DIKELUARKAN: ia mengagregasi seluruh output anaknya
+sehingga satu berkas memuat 1.418 nilai unik, dan "jendela yang sama" di dalamnya
+nyaris bukan batasan. Angka yang sama tetap ada di log anaknya.
+
+KONSEKUENSINYA UNTUK PEMBACAAN HASIL
+  CONFIRMED   klaim + pendamping cocok di satu jendela. Kesalahan positif ~1.5%.
+  WEAK        hanya nilainya sendiri yang ditemukan. INI BUKAN KONFIRMASI:
+              kesalahan positif 16-33%. Perlu dibaca manusia.
+  UNMATCHED   tidak ditemukan sama sekali.
+  DERIVED     angka turunan (mis. rasio); verifikasi aritmetikanya, bukan
+              keberadaannya di log.
+  AMBIGUOUS   beberapa nilai sumber berbeda jatuh dalam toleransi.
 
 Input:  quality_reports/2026-07-27_claim_inventory.csv
         quality_reports/YYYY-MM-DD_value_index.csv
@@ -40,6 +55,7 @@ Output: quality_reports/YYYY-MM-DD_reconciliation.csv
 
 import argparse
 import csv
+import random
 import re
 from collections import defaultdict
 from datetime import datetime
@@ -49,30 +65,47 @@ PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
 QR = PROJECT_ROOT / "quality_reports"
 DEFAULT_CLAIMS = QR / "2026-07-27_claim_inventory.csv"
 
-# Berapa kandidat terdekat ditampilkan untuk klaim tanpa sumber. Prinsip
-# "cetak state sebelum menambal": jangan menduga penggantinya dari pesan error,
-# tampilkan nilai terverifikasi yang ada beserta asalnya.
+WINDOW_LINES = 25    # tinggi jendela kedekatan di log; satu blok output regresi
+COMPANION_CHARS = 150  # jarak maksimum sebuah pendamping dalam kalimat
 N_NEAREST = 3
+PLACEBO_DRAWS = 4000
 
 
-def to_float(norm: str):
+# ---------------------------------------------------------------------------
+# normalisasi (harus sepadan dengan verif_D2_build_value_index.py)
+# ---------------------------------------------------------------------------
+def to_float(s):
     try:
-        return float(norm)
+        return float(s)
     except (TypeError, ValueError):
         return None
 
 
+def norm_claim(raw: str, kind: str) -> str:
+    s = raw.strip().replace("$", "").replace("−", "-").replace("\\%", "%")
+    s = re.sub(r"\s+", "", s)
+    if kind == "sample_size":
+        return re.sub(r"[^\d]", "", s)
+    m = re.search(r"-?[\d.]+", s)
+    if not m:
+        return s
+    v = to_float(m.group(0))
+    if v is None:
+        return s
+    out = f"{v:.10f}".rstrip("0").rstrip(".")
+    return out if out not in ("", "-") else "0"
+
+
 def displayed_decimals(raw: str) -> int:
-    """Jumlah desimal yang BENAR-BENAR ditulis paper, penentu toleransi."""
     m = re.search(r"\.(\d+)", raw.replace("$", ""))
     return len(m.group(1)) if m else 0
 
 
 def tolerance(raw: str, kind: str) -> float:
-    """Setengah unit terakhir yang ditampilkan.
+    """Setengah unit terakhir yang ditampilkan paper.
 
-    -0.0115 (4 desimal) -> 0.00005, jadi ia cocok dengan -0.011503 tetapi tidak
-    dengan -0.0121. Untuk N tidak ada toleransi: jumlah observasi harus persis.
+    -0.0115 (4 desimal) -> 0.00005: cocok dengan -0.011503, tidak dengan -0.0121.
+    N harus persis; tidak ada toleransi untuk jumlah observasi.
     """
     if kind == "sample_size":
         return 0.0
@@ -80,123 +113,196 @@ def tolerance(raw: str, kind: str) -> float:
     return 0.5 * (10 ** -d) if d else 0.5
 
 
-def variants(v: float, kind: str):
-    """Transformasi sah yang perlu dicoba, dengan labelnya.
+def candidates(raw: str, kind: str):
+    """Nilai numerik yang sah untuk sebuah klaim: (nilai, skala_toleransi, label).
 
     Klaim persen adalah alasan utama fungsi ini ada: "1.1 percent" dan koefisien
-    -0.0115 di log adalah nilai yang sama dan tidak akan pernah cocok secara
-    numerik tanpa penskalaan.
+    -0.0115 di log adalah besaran yang sama dan tak akan pernah cocok tanpa
+    penskalaan.
+
+    SKALA TOLERANSI IKUT DITRANSFORMASI. Ini bukan hiasan. Pada versi pertama,
+    kandidat 0.048 (dari "4.8 percent") diuji dengan toleransi 0.05, yang berasal
+    dari satu desimal pada angka 4.8. Jendelanya menjadi +-0.05 di sekitar 0.048,
+    sehingga hampir setiap koefisien di index masuk dan 86 klaim dilaporkan
+    AMBIGUOUS tanpa sebab. Toleransi harus diskalakan bersama nilainya.
     """
-    out = [(v, "")]
+    v = to_float(norm_claim(raw, kind))
+    if v is None:
+        return []
+    out = [(v, 1.0, "")]
     if kind == "percent":
-        out += [(v / 100.0, "percent/100"), (-v / 100.0, "-percent/100")]
-    if v > 0:
-        out.append((-v, "sign"))
-    elif v < 0:
-        out.append((abs(v), "sign"))
+        out += [(v / 100.0, 0.01, "percent/100"),
+                (-v / 100.0, 0.01, "-percent/100")]
+    out.append((-v, 1.0, "sign"))
     return out
+
+
+def round_prose_tol(raw: str, kind: str) -> float:
+    """Toleransi tambahan untuk angka bulat dalam prosa.
+
+    "approximately 68,000 villages" adalah pembulatan sah dari 67,932, bukan klaim
+    stale. Tanpa aturan ini setiap angka bulat dalam prosa masuk daftar kerja dan
+    menenggelamkan cacat yang sungguhan. Hanya berlaku bila angkanya memang ditulis
+    bulat (berakhir >=2 nol), dan hanya sampai setengah unit pembulatannya.
+    """
+    if kind != "sample_size":
+        return 0.0
+    digits = re.sub(r"[^\d]", "", raw)
+    m = re.search(r"(0{2,})$", digits)
+    if not m:
+        return 0.0
+    return 0.5 * (10 ** len(m.group(1)))
+
+
+# ---------------------------------------------------------------------------
+def build_windows(index_rows):
+    """Kelompokkan nilai sumber menjadi jendela kedekatan.
+
+    Log: (berkas, blok WINDOW_LINES baris). Tabel .tex: satu berkas satu jendela,
+    karena tabel memang kecil dan seluruh selnya memang dilaporkan bersama.
+    Log master dibuang; lihat catatan di docstring.
+    """
+    win = defaultdict(list)
+    for r in index_rows:
+        src = r["source_file"]
+        if src.startswith("00_master"):
+            continue
+        v = to_float(r["value_norm"])
+        if v is None:
+            continue
+        if src.endswith(".tex"):
+            key = (src, -1)
+        else:
+            key = (src, int(r["source_line"]) // WINDOW_LINES)
+        win[key].append((v, r))
+    return win
+
+
+def eff_tol(raw: str, kind: str, scale: float) -> float:
+    """Toleransi efektif sebuah kandidat, sudah diskalakan bersama nilainya."""
+    base = max(tolerance(raw, kind), round_prose_tol(raw, kind))
+    return base * abs(scale)
+
+
+def hits_in(window_vals, target: float, tol: float):
+    return [r for v, r in window_vals if abs(v - target) <= tol]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--index", required=True, help="value_index.csv dari verif_D2")
+    ap.add_argument("--index", required=True)
     ap.add_argument("--claims", default=str(DEFAULT_CLAIMS))
     ap.add_argument("--out", default=None)
+    ap.add_argument("--no-placebo", action="store_true",
+                    help="Lewati uji placebo. Tidak disarankan: tanpa angka itu "
+                         "pembaca tidak tahu arti 'CONFIRMED'.")
     args = ap.parse_args()
 
     claims = list(csv.DictReader(open(args.claims, encoding="utf-8")))
     index = list(csv.DictReader(open(args.index, encoding="utf-8")))
     if not index:
         raise SystemExit(
-            "BERHENTI: value_index kosong. Setiap klaim akan tampak tidak punya "
-            "sumber, yang merupakan hasil palsu, bukan temuan."
+            "BERHENTI: value_index kosong. Setiap klaim akan tampak tanpa sumber, "
+            "dan itu hasil palsu, bukan temuan."
         )
 
-    # Bentuk kanonik -> daftar sumber, dan daftar numerik untuk pencarian toleran.
-    by_norm = defaultdict(list)
-    numeric = []
-    for r in index:
-        by_norm[r["value_norm"]].append(r)
-        f = to_float(r["value_norm"])
-        if f is not None:
-            numeric.append((f, r))
-    numeric.sort(key=lambda t: t[0])
+    windows = build_windows(index)
+    all_numeric = [(v, r) for vals in windows.values() for v, r in vals]
 
-    # Klaim per kalimat, untuk mendeteksi angka turunan di Fase 4.
-    per_sentence = defaultdict(list)
+    # pendamping: klaim lain di kalimat yang sama, dalam jarak COMPANION_CHARS
+    by_sentence = defaultdict(list)
     for c in claims:
-        per_sentence[c["sentence"]].append(c)
+        by_sentence[c["sentence"]].append(c)
+
+    def companions_of(c):
+        sent = c["sentence"]
+        pos = sent.find(c["value"])
+        out = []
+        for o in by_sentence[sent]:
+            if o["id"] == c["id"]:
+                continue
+            opos = sent.find(o["value"])
+            if pos < 0 or opos < 0 or abs(opos - pos) <= COMPANION_CHARS:
+                out.append(o)
+        return out
 
     rows = []
     for c in claims:
         raw, kind = c["value"], c["kind"]
-        norm = _norm_claim(raw, kind)
-        cf = to_float(norm)
-        tol = tolerance(raw, kind)
+        cands = candidates(raw, kind)
+        comps = companions_of(c)
 
-        status, how, srcs, note = "UNMATCHED", "", [], ""
+        best = None       # (n_companion_hits, key, label, hits, distinct)
+        weak = None       # (key, label, hits, distinct)
 
-        # (1) EXACT
-        if norm in by_norm:
-            status, how, srcs = "MATCHED", "exact", by_norm[norm]
-
-        # (2) ROUNDED / (3) VARIANT
-        elif cf is not None:
-            for cand, label in variants(cf, kind):
-                hits = [r for f, r in numeric if abs(f - cand) <= tol]
+        for target, tscale, label in cands:
+            tol = eff_tol(raw, kind, tscale)
+            for key, vals in windows.items():
+                hits = hits_in(vals, target, tol)
                 if not hits:
                     continue
                 distinct = {r["value_norm"] for r in hits}
-                if len(distinct) > 1:
-                    # Tidak bisa ditentukan sumber mana yang dimaksud. Ini
-                    # ambiguitas sungguhan, bukan kecocokan.
-                    status = "AMBIGUOUS"
-                    how = f"tol{'+' + label if label else ''}"
-                    srcs = hits
-                    note = f"{len(distinct)} nilai sumber berbeda dalam toleransi: " \
-                           + ", ".join(sorted(distinct)[:5])
-                else:
-                    status = "MATCHED" if not label else "VARIANT"
-                    how = "rounded" if not label else label
-                    srcs = hits
-                break
+                # berapa pendamping juga hadir di jendela yang sama
+                n_comp = 0
+                for o in comps:
+                    if any(hits_in(vals, ov, eff_tol(o["value"], o["kind"], os_))
+                           for ov, os_, _ in candidates(o["value"], o["kind"])):
+                        n_comp += 1
+                if n_comp and (best is None or n_comp > best[0]):
+                    best = (n_comp, key, label, hits, distinct)
+                if weak is None:
+                    weak = (key, label, hits, distinct)
 
-        # Klaim turunan: persen tanpa sumber langsung, tetapi kalimatnya memuat
-        # dua klaim lain yang punya sumber (mis. "22 percent" = 0.0115/0.048).
-        if status == "UNMATCHED" and kind == "percent":
-            sibs = [s for s in per_sentence[c["sentence"]] if s["id"] != c["id"]]
-            if len(sibs) >= 2:
-                status = "DERIVED"
-                note = "kandidat rasio turunan; verifikasi aritmetikanya, " \
-                       "bukan keberadaan nilainya di log"
+        if best:
+            n_comp, key, label, hits, distinct = best
+            status = "CONFIRMED" if not label else "CONFIRMED_VARIANT"
+            if len(distinct) > 1:
+                status = "AMBIGUOUS"
+            how = f"joint({n_comp} pendamping)" + (f"+{label}" if label else "")
+            src = f"{key[0]}" + (f":~{key[1] * WINDOW_LINES}" if key[1] >= 0 else "")
+            note = "" if len(distinct) == 1 else \
+                f"{len(distinct)} nilai sumber berbeda dalam toleransi: {', '.join(sorted(distinct)[:5])}"
+            n_src = len(hits)
+        elif weak:
+            key, label, hits, distinct = weak
+            status = "WEAK"
+            how = "nilai-tunggal" + (f"+{label}" if label else "")
+            src = f"{key[0]}" + (f":~{key[1] * WINDOW_LINES}" if key[1] >= 0 else "")
+            note = "BUKAN konfirmasi: tanpa pendamping, kesalahan positif 16-33%"
+            n_src = len(hits)
+        else:
+            status, how, src, note, n_src = "UNMATCHED", "", "", "", 0
+
+        # Tandai kecocokan yang bergantung pada pembulatan prosa, supaya tetap
+        # kelihatan bahwa yang cocok adalah angka bulatnya, bukan nilai persisnya.
+        if round_prose_tol(raw, kind) > 0 and status.startswith("CONFIRMED"):
+            note = (note + "; " if note else "") + \
+                "angka bulat prosa, cocok dalam setengah unit pembulatan"
+
+        # angka turunan: persen tanpa sumber langsung tapi kalimatnya punya >=2 klaim lain
+        if status == "UNMATCHED" and kind == "percent" and len(comps) >= 2:
+            status = "DERIVED"
+            note = "kandidat rasio turunan; verifikasi aritmetikanya, bukan keberadaannya di log"
 
         nearest = ""
-        if status in ("UNMATCHED", "AMBIGUOUS") and cf is not None:
-            cands = sorted(numeric, key=lambda t: abs(t[0] - cf))[:N_NEAREST]
-            nearest = " | ".join(
-                f"{r['value_raw']} <- {r['source_file']}:{r['source_line']}"
-                for _, r in cands
-            )
+        if status in ("UNMATCHED", "AMBIGUOUS", "WEAK"):
+            cv = to_float(norm_claim(raw, kind))
+            if cv is not None:
+                near = sorted(all_numeric, key=lambda t: abs(t[0] - cv))[:N_NEAREST]
+                nearest = " | ".join(
+                    f"{r['value_raw']} <- {r['source_file']}:{r['source_line']}"
+                    for _, r in near
+                )
 
-        files = sorted({r["source_file"] for r in srcs})
         rows.append({
-            "id": c["id"],
-            "kind": kind,
-            "value": raw,
-            "value_norm": norm,
-            "status": status,
-            "match_type": how,
-            "n_sources": len(srcs),
-            "source_files": ", ".join(files[:4]) + ("  (+%d)" % (len(files) - 4) if len(files) > 4 else ""),
-            "nearest_verified": nearest,
-            "note": note,
-            "in_appendix": c["in_appendix"],
-            "sentence": c["sentence"][:300],
+            "id": c["id"], "kind": kind, "value": raw,
+            "status": status, "match_type": how,
+            "n_companions": len(comps), "n_source_hits": n_src,
+            "source": src, "nearest_verified": nearest, "note": note,
+            "in_appendix": c["in_appendix"], "sentence": c["sentence"][:300],
         })
 
-    dest = Path(args.out) if args.out else (
-        QR / f"{datetime.now():%Y-%m-%d}_reconciliation.csv"
-    )
+    dest = Path(args.out) if args.out else QR / f"{datetime.now():%Y-%m-%d}_reconciliation.csv"
     with dest.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
@@ -207,49 +313,53 @@ def main() -> None:
     for r in rows:
         tally[r["status"]] += 1
     total = len(rows)
-    print(f"klaim diperiksa : {total:,}")
-    for st in ("MATCHED", "VARIANT", "DERIVED", "AMBIGUOUS", "UNMATCHED"):
-        n = tally[st]
-        print(f"  {st:10s}: {n:>4}  ({n / total:5.1%})")
-    print()
-    mt = defaultdict(int)
-    for r in rows:
-        if r["match_type"]:
-            mt[r["match_type"]] += 1
-    if mt:
-        print("cara cocok:")
-        for k, n in sorted(mt.items(), key=lambda kv: -kv[1]):
-            print(f"  {k:16s}: {n:>4}")
-    print()
-    print("KLAIM TANPA SUMBER (daftar kerja Fase 4):")
-    todo = [r for r in rows if r["status"] in ("UNMATCHED", "AMBIGUOUS")]
+    print(f"klaim diperiksa   : {total:,}")
+    for st in ("CONFIRMED", "CONFIRMED_VARIANT", "DERIVED", "WEAK", "AMBIGUOUS", "UNMATCHED"):
+        if tally[st]:
+            print(f"  {st:18s}: {tally[st]:>4}  ({tally[st] / total:5.1%})")
+    print(f"\njendela sumber    : {len(windows):,} (log master dikecualikan)")
+
+    if not args.no_placebo:
+        fpr_j, fpr_s = placebo(windows)
+        print(f"\nUJI PLACEBO (nilai acak plausibel yang BUKAN dari paper):")
+        print(f"  gabungan koef+SE dalam satu jendela : {fpr_j:.1%}  <- arti 'CONFIRMED'")
+        print(f"  nilai tunggal 4-desimal             : {fpr_s:.1%}  <- arti 'WEAK'")
+
+    todo = [r for r in rows if r["status"] in ("UNMATCHED", "AMBIGUOUS", "WEAK")]
+    print(f"\nPERLU DIBACA MANUSIA (Fase 4): {len(todo)}")
     for r in todo[:40]:
         loc = "app" if r["in_appendix"] == "1" else "main"
         print(f"  #{r['id']:>4} [{loc}] {r['status']:9s} {r['kind']:11s} {r['value']}")
         if r["nearest_verified"]:
             print(f"        terdekat: {r['nearest_verified']}")
-        if r["note"]:
-            print(f"        catatan : {r['note']}")
     if len(todo) > 40:
         print(f"  ... dan {len(todo) - 40} lagi, lihat CSV")
-    print(f"\ntersimpan       : {dest}")
+    print(f"\ntersimpan         : {dest}")
 
 
-def _norm_claim(raw: str, kind: str) -> str:
-    """Normalisasi klaim dengan aturan yang sama seperti verif_D2 sisi sumber."""
-    s = raw.strip().replace("$", "").replace("−", "-").replace("\\%", "%")
-    s = re.sub(r"\s+", "", s)
-    if kind == "sample_size":
-        return re.sub(r"[^\d]", "", s)
-    m = re.search(r"-?[\d.]+", s)
-    if not m:
-        return s
-    try:
-        v = float(m.group(0))
-    except ValueError:
-        return s
-    out = f"{v:.10f}".rstrip("0").rstrip(".")
-    return out if out not in ("", "-") else "0"
+def placebo(windows):
+    """Ukur kesalahan positif dengan nilai acak yang bukan dari paper.
+
+    Angka ini yang memberi arti pada label CONFIRMED dan WEAK. Dihitung ulang
+    setiap kali, bukan dihardcode, karena kepadatan index berubah tiap run.
+    """
+    random.seed(20260730)
+    vals = list(windows.values())
+    flat = sorted({v for w in vals for v, _ in w if -0.06 <= v <= 0.06})
+
+    hj = 0
+    for _ in range(PLACEBO_DRAWS):
+        a = round(random.uniform(-0.05, -0.005), 4)
+        b = round(random.uniform(0.002, 0.012), 4)
+        if any(any(abs(v - a) <= 5e-5 for v, _ in w) and any(abs(v - b) <= 5e-5 for v, _ in w)
+               for w in vals):
+            hj += 1
+    hs = 0
+    for _ in range(PLACEBO_DRAWS):
+        a = round(random.uniform(-0.05, -0.005), 4)
+        if any(abs(v - a) <= 5e-5 for v in flat):
+            hs += 1
+    return hj / PLACEBO_DRAWS, hs / PLACEBO_DRAWS
 
 
 if __name__ == "__main__":
