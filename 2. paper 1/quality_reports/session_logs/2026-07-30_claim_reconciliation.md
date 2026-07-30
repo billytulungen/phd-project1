@@ -137,3 +137,60 @@ angka pra-perbaikan dari `tab_matchrate_peta2005` dan 42.743 cocok dengan `F(3, 
 laporan resolusi 28 Jul. Yang benar-benar tak tereproduksi dari paragraf itu HANYA rincian
 persentase provinsinya (Maluku 55%, Sulut/Sulteng 20-32%, NTT 30%, Jawa 10-15%, Aceh 5%);
 catatan tabel menyebut provinsi-provinsi itu secara kualitatif tanpa satu angka pun.
+
+### [rescreen] Fase 2→3 dijalankan ulang di atas log pasca-batch
+
+Dijalankan atas permintaan, memakai cutoff yang sama (11:34:50) supaya log yang lahir
+setelah reconciliation 15:59, yaitu 4 do-file yang dimigrasi 16:03 dan dua batch 16:20/17:16,
+ikut terindeks. Index tumbuh dari 64 log/17.935 nilai menjadi **73 log + 27 tabel / 20.129
+nilai (1.516 unik)**. Keluaran bertanda `b`: `2026-07-30b_value_index.csv`,
+`2026-07-30b_reconciliation.csv`.
+
+**Dua cacat ditemukan sebelum hasilnya boleh dipercaya, keduanya lewat mencetak state.**
+
+1. **`DEFAULT_CLAIMS` di D3 masih di-hardcode ke inventory 07-27 (824 klaim).** Ketika
+   `verif_D_extract_claims.py` diperluas 15:58 (pola `sample_size` menerima bentuk LaTeX
+   `{,}`) ia mulai menulis `2026-07-30_claim_inventory.csv` (842 klaim), dan D3 diam-diam
+   terus menyaring yang lama. **20 klaim N yang justru menjadi alasan perluasan itu tidak
+   pernah dicocokkan**, dan 15 di antaranya UNMATCHED, termasuk `222{,}335` dan `217{,}506`
+   yaitu kedua N headline yang dikutip di badan utama. Tidak ada gejalanya: rc=0, ringkasan
+   tetap terlihat wajar. Diperbaiki menjadi `latest_claims()` (pilih inventory terbaru) plus
+   gate yang berhenti kalau inventory lebih tua daripada `main.tex`.
+2. **Pengecualian log agregator hanya mencocokkan `00_master`.** Batch runner ad-hoc
+   `_run_*_batch.log` memakai satu `log using` untuk 4 dan 2 do-file, sifat yang sama dengan
+   master. Diperluas lewat `is_aggregator()`. **Diukur, dan dampaknya NOL:** 0 dari 842 klaim
+   berubah status. Sebabnya jendela agregator hanya duplikat, karena setiap anak menulis log
+   sendiri. Perbaikannya benar secara prinsip tetapi tidak menyelamatkan apa pun di sini, dan
+   saya catat begitu alih-alih mengklaimnya sebagai temuan.
+
+**Laporan 15:32 juga stale terhadap CSV 15:59 yang seharusnya ia gambarkan**, 824 klaim /
+34 UNMATCHED versus 844 / 49 yang sebenarnya. Persis kebiasaan yang prinsip #1 melarang,
+kali ini pada laporannya sendiri. Tabel hasilnya diperbarui.
+
+**Temuan pokok bertahan dan menguat.** Nol dari 481 koefisien UNMATCHED. Yang runtuh adalah
+ukuran sampel dan SE: **35 dari 53 N tanpa sumber sama sekali, hanya 3 terkonfirmasi**, dan
+**0 dari 31 SE terkonfirmasi** (29 WEAK, 2 UNMATCHED).
+
+**Yang lebih besar daripada angkanya: satu paragraf badan utama stale pada ARGUMENnya.**
+Kalimat yang memuat `N = 222{,}335` berbunyi "because each control enters lagged by one wave
+... the controls are unavailable for the first analysis wave; after dropping observations with
+missing controls or outcomes". Itu justifikasi spesifikasi kontrol ter-lag, yaitu cacat yang
+dibuang 28 Juli. Spesifikasi hidup memakai `baseline(2002) × wave` dan TIDAK menghapus
+gelombang pertama: `08_baseline_x_wave_nb2005.log` memberi `D_treat = -0.0110 SE 0.0026
+t = -4.20 N=246.449`. Jadi kalimat itu menjelaskan pembatasan sampel yang sudah tidak berlaku
+sambil mengutip N yang sudah tidak ada. Ini suntingan prosa, bukan penggantian angka.
+
+Sekaligus konfirmasi peringatan "nilai terdekat BUKAN nilai yang benar": `nearest_verified`
+untuk `222{,}335` adalah 222.467, yang ternyata **jumlah missing yang dihasilkan `gen rel`**,
+bukan ukuran sampel apa pun. N CS 217.506 juga tidak ada di output segar; log csdid 11:50
+memberi 264.915 dan 289.303, bergerak naik seperti yang diperkirakan dari kembalinya
+gelombang pertama dan pemulihan nagari.
+
+**Corrections pass 16:01 ditemukan lewat diff inventory, bukan dari catatan.** Membandingkan
+inventory 15:59 dengan rescreen memperlihatkan `main.tex` disunting 16:01 tanpa tercatat di
+laporan atau session log. Ia menerapkan sebagian rekomendasi laporan dengan benar, `42.297`
+→ `42.743` disapu di ketiga kemunculannya, juga `5.921`→`6.030`, `35.102`→`35.112`, dan dua
+p-value. Tetapi tiga nilai yang ia tulis UNMATCHED pada output sekarang: `3.677` (2×, laporan
+merekomendasikan 3.493, kandidat segar 3.681) dan `30.001` (rekomendasi 30.275, kandidat segar
+29.996). Perlu diperiksa penulis apakah bergeser akibat migrasi 16:03 atau salah sumber sejak
+awal. Ini bentuk risiko "kelihatan terverifikasi karena baru disunting".
