@@ -1208,7 +1208,7 @@ shock window alone, carries the effect.
 A within-village fall in reported communal conflict need not mean less conflict
 overall: disasters can \emph{lower} conflict where they strike while \emph{raising}
 it nearby, so total conflict rises through displacement
-\citep{amarasinghe_et_al2025}. We test this directly. Among the 35,102
+\citep{amarasinghe_et_al2025}. We test this directly. Among the 35,112
 \emph{never}-treated villages, we assign each to a mutually exclusive proximity ring
 (0--25, 25--50, 50--100 km) by distance to the nearest treated village, time-varying
 so the ring switches on only once a neighbour is treated; with village and wave
@@ -1269,7 +1269,7 @@ answer, and its bearing on the main claim.
 \subsection{How Many Shocks? Stacked Event Design and Event-Level Inference}
 \label{subsec:stacked}
 
-The design has 3,502 ever-treated villages, but they are not 3,502 independent
+The design has 3,677 ever-treated villages, but they are not 3,677 independent
 treatment assignments: villages in the same earthquake footprint receive the
 same shock, so village-clustered standard errors may overstate precision. We
 address this in two steps. First, we document that the staggered variation is
@@ -1612,9 +1612,9 @@ On spatial spillovers, which could bias the never-treated counterfactual that
 carries most of the identification weight: adding neighbours' treated share within
 10--50~km as a spatial lag leaves the direct effect stable with small, insignificant
 spillover coefficients; a 25~km ``donut'' dropping never-treated villages with
-treated neighbours keeps the sign negative but loses precision ($-0.0108$,
-$p = 0.232$), and is the one specification whose average pre-trend rejects
-($+0.0287$, $p = 0.028$), which we report rather than suppress; province$\times$wave
+treated neighbours keeps the sign negative but loses precision ($-0.0057$,
+$p = 0.236$), with an average pre-trend that does not reject
+($+0.0034$, $p = 0.559$); province$\times$wave
 fixed effects shrink the coefficient from $-0.0203^{***}$ to $-0.0155^{***}$ but
 leave it significant; and a forward-lag placebo is negative and significant at
 the 5 percent level ($-0.0123$, $t = -2.26$) rather than a clean null, which we
@@ -1817,7 +1817,7 @@ interpersonal violence.
 
 To make the composition a formally tested result rather than a comparison of
 separate regressions, we estimate five outcomes on a single
-\emph{common sample}: the same 42,297 villages, the same five waves in which the
+\emph{common sample}: the same 42,743 villages, the same five waves in which the
 crime module is fielded, the same absorbing treatment, and no controls, stacking
 the outcomes with outcome-interacted fixed effects so that the standard errors
 account for the correlation of a village's outcomes
@@ -2224,7 +2224,7 @@ on its own. Because an average effect can mask heterogeneity, we ask whether the
 It is. Interacting first exposure with pre-treatment religious polarization, the
 effect on \emph{warga} deepens with polarization (interaction $-0.0103$,
 $p = 0.05$), the same gradient we estimate for the composite outcome, whereas the
-monitoring interaction does not carry over to \emph{warga} ($-0.0020$, $p = 0.33$;
+monitoring interaction does not carry over to \emph{warga} ($-0.0020$, $p = 0.307$;
 Appendix Table~\ref{tab:het_warga}). The cleanest, definition-consistent measure of
 inter-group conflict thus responds to the inter-group moderator and not to the
 general monitoring channel, which is what a contact-and-mobilization account,
@@ -2512,8 +2512,8 @@ reported estimates.
   \caption{Analysis Sample: Medium/High Seismic-Hazard Zones\\
     \footnotesize\textit{Note:} Each village is drawn as its constant 2005
     boundary polygon. Blue: the analysis sample, villages in the medium/high
-    seismic-hazard zone (42,297 villages); light grey: the rest of Indonesia,
-    outside the sample (30,447 villages). Hazard zones from the official
+    seismic-hazard zone (42,743 villages); light grey: the rest of Indonesia,
+    outside the sample (30,001 villages). Hazard zones from the official
     seismic-hazard map of the Center for Volcanology and Geological Hazard
     Mitigation (PVMBG); village polygons from Statistics Indonesia (BPS).}
   \label{fig:map_sample}
@@ -2876,7 +2876,7 @@ the definition-consistent outcome any more cleanly than the pooled estimator doe
 \label{app:region_detail}
 
 This appendix expands the region-type check of Section~\ref{sec:robustness}. Of the
-42,297 in-sample villages, 5,921 (14 percent) ever report communal conflict, with
+42,743 in-sample villages, 6,030 (14 percent) ever report communal conflict, with
 the highest rates in the known communal-conflict provinces (Maluku, 55 percent of
 villages; North and Central Sulawesi, 20 to 32 percent; East Nusa Tenggara, 30
 percent) but substantial numbers also in populous Java (roughly 10 to 15 percent);
@@ -3292,10 +3292,10 @@ toward zero. Second, we drop
 never-treated villages that have any treated neighbor within 25 or 50~km
 (a ``donut'' around treated villages) and re-estimate: the direct TWFE estimate
 is essentially unchanged, and CS(2021) on the 25~km donut sample yields
-ATT $-0.0108$ (negative but imprecise, $p=0.232$) with an average-lead pre-trend
-that rejects (Pre\_avg $+0.0287$, $p=0.028$). This is one of the specifications,
-along with the composite joint Wald test and the covariate-free anchors, in which a
-pre-trend signal appears, and we report it rather than suppress it.
+ATT $-0.0057$ (negative but imprecise, $p=0.236$) with an average-lead pre-trend
+that does not reject (Pre\_avg $+0.0034$, $p=0.559$). The composite joint Wald test
+and the covariate-free anchors remain the specifications in which a pre-trend signal
+appears, and we report them rather than suppress them.
 Excluding potentially contaminated controls does not overturn the estimate,
 the pattern we would expect if spillover contamination were not a material
 threat to identification here.
