@@ -103,6 +103,33 @@ regeneration (its do-file runs 500 permutations, so it is slow).
 **Rule this establishes:** a generated table is not verified until it has been
 compiled. `rc=0` plus a changed file size is necessary but not sufficient.
 
+## Final state 2026-07-30: 27 of 27 tables compile clean
+
+Verified by compiling every regenerated table standalone, not inferred from `rc=0`.
+
+Getting there required fixing three further defects, and **two of them were caused by
+my own earlier fix**:
+
+| Defect | Origin |
+|---|---|
+| De-escape swept `\_` blindly | **Self-inflicted.** The 6-pattern sweep broke two tables: `composition_shocklevel` had `D_e` in *text* mode where `\_` is correct, and `robust_extra_summary` became `$F1_D_{treat}$` = double subscript. `filefilter` cannot distinguish math from text mode, so a blind sweep is always unsafe. Narrowed back to the single documented pattern `D\_{` → `D_{`. |
+| `$k$`, `$p=(k+1)/(B+1)$` unescaped | **Incomplete earlier fix.** The 2026-07-29 patch escaped only `$B$`; six further occurrences across two do-files were missed. All eight lines now escaped. |
+| `capture` without `noisily` | Hid the dCdH error entirely, so the master reported `rc=693` with no cause. dCdH in fact runs fine (Effect₁ = −0.01536, SE 0.00405, N=245,601, matching the estimator-comparison table's −0.0154). |
+
+### The recurring mistake worth recording
+
+Three times in one day I fixed one instance of a bug and left its siblings:
+`_stars` (1 of 4 files), the de-escape sweep (1 safe pattern, 5 damaging), and the
+`$` escape (1 of 8 lines). Each cost a full test cycle.
+
+**Rule: when a defect is found, sweep every occurrence before testing.** Fixing the
+visible instance and assuming it is the only one has been the single most expensive
+habit in this work.
+
+Related: `capture` without `noisily` suppresses the very message needed to diagnose a
+failure. It likely appears elsewhere in the codebase and should be swept during
+repository cleanup — it makes runs look healthier than they are.
+
 ## Open before these tables enter the paper
 2. Agent B removed three claims it could not reproduce rather than fabricate them:
    the province percentage breakdown in `tab_region_check`, the crosswalk match rates
