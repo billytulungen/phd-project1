@@ -184,8 +184,40 @@ def eff_tol(raw: str, kind: str, scale: float) -> float:
     return base * abs(scale)
 
 
-def hits_in(window_vals, target: float, tol: float):
-    return [r for v, r in window_vals if abs(v - target) <= tol]
+def source_half_unit(value_raw: str) -> float:
+    """Setengah unit terakhir yang ditampilkan SUMBER.
+
+    Diperlukan karena presisi tampilan kedua sisi bisa berbeda, dan toleransi harus
+    memakai yang lebih kasar. Log Stata sering mencetak 3 desimal (%8.3f) sementara
+    paper menulis 4. Sumber "-0.034" sesungguhnya berarti rentang [-0.0345, -0.0335],
+    yang MEMUAT klaim -0.0339: keduanya angka yang sama pada presisi berbeda.
+
+    Tanpa aturan ini, 20 dari 26 klaim "tanpa sumber" pada run pertama 2026-07-30
+    sesungguhnya cocok dan hanya berbeda digit terakhir (-0.0161 vs -0.0160,
+    -0.0191 vs -0.019, 0.0612 vs 0.061). Melaporkannya sebagai stale akan menjadi
+    temuan palsu, yang lebih merugikan daripada tidak memeriksa.
+    """
+    m = re.search(r"\.(\d+)", value_raw.replace("$", ""))
+    return 0.5 * (10 ** -len(m.group(1))) if m else 0.5
+
+
+def hits_in(window_vals, target: float, tol: float, loose: bool = False):
+    """Cocokkan nilai dalam satu jendela.
+
+    loose=False  toleransi HANYA dari presisi klaim. Standar konfirmasi; ketat.
+    loose=True   toleransi memakai yang lebih kasar dari kedua sisi, sehingga
+                 sumber 3-desimal "-0.034" menerima klaim 4-desimal "-0.0339".
+
+    Kedua jalur dipakai berurutan, tidak dilebur. Melebur keduanya pernah dicoba
+    2026-07-30 dan menaikkan konfirmasi ke 78% sambil menaikkan kesalahan positif
+    dari 2.2% ke 23%: labelnya jadi hampir tanpa isi. Dipisah, klaim yang cocok
+    ketat tetap bernilai 2.2%, dan klaim yang hanya cocok pada presisi sumber
+    dilaporkan sendiri dengan angka placebo-nya sendiri.
+    """
+    if not loose:
+        return [r for v, r in window_vals if abs(v - target) <= tol]
+    return [r for v, r in window_vals
+            if abs(v - target) <= max(tol, source_half_unit(r["value_raw"]))]
 
 
 def main() -> None:
@@ -234,31 +266,42 @@ def main() -> None:
 
         best = None       # (n_companion_hits, key, label, hits, distinct)
         weak = None       # (key, label, hits, distinct)
+        loose_used = False
 
-        for target, tscale, label in cands:
-            tol = eff_tol(raw, kind, tscale)
-            for key, vals in windows.items():
-                hits = hits_in(vals, target, tol)
-                if not hits:
-                    continue
-                distinct = {r["value_norm"] for r in hits}
-                # berapa pendamping juga hadir di jendela yang sama
-                n_comp = 0
-                for o in comps:
-                    if any(hits_in(vals, ov, eff_tol(o["value"], o["kind"], os_))
-                           for ov, os_, _ in candidates(o["value"], o["kind"])):
-                        n_comp += 1
-                if n_comp and (best is None or n_comp > best[0]):
-                    best = (n_comp, key, label, hits, distinct)
-                if weak is None:
-                    weak = (key, label, hits, distinct)
+        # Jalur 1 ketat, lalu jalur 2 yang menghormati presisi sumber. Berurutan,
+        # supaya konfirmasi kuat tidak tercampur dengan yang hanya kompatibel.
+        for loose in (False, True):
+            for target, tscale, label in cands:
+                tol = eff_tol(raw, kind, tscale)
+                for key, vals in windows.items():
+                    hits = hits_in(vals, target, tol, loose)
+                    if not hits:
+                        continue
+                    distinct = {r["value_norm"] for r in hits}
+                    # berapa pendamping juga hadir di jendela yang sama
+                    n_comp = 0
+                    for o in comps:
+                        if any(hits_in(vals, ov, eff_tol(o["value"], o["kind"], os_), loose)
+                               for ov, os_, _ in candidates(o["value"], o["kind"])):
+                            n_comp += 1
+                    if n_comp and (best is None or n_comp > best[0]):
+                        best = (n_comp, key, label, hits, distinct)
+                    if weak is None:
+                        weak = (key, label, hits, distinct)
+            if best:
+                loose_used = loose
+                break          # jalur ketat sudah cukup; jangan longgarkan
 
         if best:
             n_comp, key, label, hits, distinct = best
-            status = "CONFIRMED" if not label else "CONFIRMED_VARIANT"
+            if loose_used:
+                status = "CONFIRMED_PRECISION"
+            else:
+                status = "CONFIRMED" if not label else "CONFIRMED_VARIANT"
             if len(distinct) > 1:
                 status = "AMBIGUOUS"
-            how = f"joint({n_comp} pendamping)" + (f"+{label}" if label else "")
+            how = f"joint({n_comp} pendamping)" + (f"+{label}" if label else "") \
+                  + ("+presisi-sumber" if loose_used else "")
             src = f"{key[0]}" + (f":~{key[1] * WINDOW_LINES}" if key[1] >= 0 else "")
             note = "" if len(distinct) == 1 else \
                 f"{len(distinct)} nilai sumber berbeda dalam toleransi: {', '.join(sorted(distinct)[:5])}"
@@ -314,16 +357,18 @@ def main() -> None:
         tally[r["status"]] += 1
     total = len(rows)
     print(f"klaim diperiksa   : {total:,}")
-    for st in ("CONFIRMED", "CONFIRMED_VARIANT", "DERIVED", "WEAK", "AMBIGUOUS", "UNMATCHED"):
+    for st in ("CONFIRMED", "CONFIRMED_VARIANT", "CONFIRMED_PRECISION",
+               "DERIVED", "WEAK", "AMBIGUOUS", "UNMATCHED"):
         if tally[st]:
-            print(f"  {st:18s}: {tally[st]:>4}  ({tally[st] / total:5.1%})")
+            print(f"  {st:20s}: {tally[st]:>4}  ({tally[st] / total:5.1%})")
     print(f"\njendela sumber    : {len(windows):,} (log master dikecualikan)")
 
     if not args.no_placebo:
-        fpr_j, fpr_s = placebo(windows)
+        fpr_j, fpr_l, fpr_s = placebo(windows)
         print(f"\nUJI PLACEBO (nilai acak plausibel yang BUKAN dari paper):")
-        print(f"  gabungan koef+SE dalam satu jendela : {fpr_j:.1%}  <- arti 'CONFIRMED'")
-        print(f"  nilai tunggal 4-desimal             : {fpr_s:.1%}  <- arti 'WEAK'")
+        print(f"  gabungan, toleransi klaim    : {fpr_j:5.1%}  <- arti 'CONFIRMED'")
+        print(f"  gabungan, presisi sumber     : {fpr_l:5.1%}  <- arti 'CONFIRMED_PRECISION'")
+        print(f"  nilai tunggal 4-desimal      : {fpr_s:5.1%}  <- arti 'WEAK'")
 
     todo = [r for r in rows if r["status"] in ("UNMATCHED", "AMBIGUOUS", "WEAK")]
     print(f"\nPERLU DIBACA MANUSIA (Fase 4): {len(todo)}")
@@ -345,21 +390,25 @@ def placebo(windows):
     """
     random.seed(20260730)
     vals = list(windows.values())
-    flat = sorted({v for w in vals for v, _ in w if -0.06 <= v <= 0.06})
+    flat = [(v, r) for w in vals for v, r in w if -0.06 <= v <= 0.06]
 
-    hj = 0
+    # Toleransi persis seperti jalur pencocokan sungguhan, termasuk aturan
+    # presisi-sumber. Kalau placebo memakai toleransi lain, angka FPR yang
+    # dilaporkan tidak menggambarkan apa pun.
+    T4 = 0.5 * (10 ** -4)
+
+    hj = hl = hs = 0
     for _ in range(PLACEBO_DRAWS):
         a = round(random.uniform(-0.05, -0.005), 4)
         b = round(random.uniform(0.002, 0.012), 4)
-        if any(any(abs(v - a) <= 5e-5 for v, _ in w) and any(abs(v - b) <= 5e-5 for v, _ in w)
-               for w in vals):
+        if any(hits_in(w, a, T4) and hits_in(w, b, T4) for w in vals):
             hj += 1
-    hs = 0
-    for _ in range(PLACEBO_DRAWS):
-        a = round(random.uniform(-0.05, -0.005), 4)
-        if any(abs(v - a) <= 5e-5 for v in flat):
+        if any(hits_in(w, a, T4, True) and hits_in(w, b, T4, True) for w in vals):
+            hl += 1
+        if hits_in(flat, a, T4):
             hs += 1
-    return hj / PLACEBO_DRAWS, hs / PLACEBO_DRAWS
+    n = PLACEBO_DRAWS
+    return hj / n, hl / n, hs / n
 
 
 if __name__ == "__main__":
