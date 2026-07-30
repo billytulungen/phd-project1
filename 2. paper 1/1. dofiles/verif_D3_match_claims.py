@@ -161,17 +161,30 @@ def round_prose_tol(raw: str, kind: str) -> float:
 
 
 # ---------------------------------------------------------------------------
+def is_aggregator(src: str) -> bool:
+    """Berkas yang menampung output banyak do-file sekaligus.
+
+    Bukan hanya master: batch runner ad-hoc `_run_*_batch.do` memakai satu
+    `log using` untuk seluruh anaknya, sehingga jendela kedekatan di dalamnya
+    tidak lagi berarti "dilaporkan bersama". Anaknya punya log sendiri, jadi
+    tidak ada nilai yang hilang.
+    """
+    return src.startswith("00_master") or (
+        src.startswith("_run_") and src.endswith("_batch.log")
+    )
+
+
 def build_windows(index_rows):
     """Kelompokkan nilai sumber menjadi jendela kedekatan.
 
     Log: (berkas, blok WINDOW_LINES baris). Tabel .tex: satu berkas satu jendela,
     karena tabel memang kecil dan seluruh selnya memang dilaporkan bersama.
-    Log master dibuang; lihat catatan di docstring.
+    Log agregator dibuang; lihat catatan di docstring.
     """
     win = defaultdict(list)
     for r in index_rows:
         src = r["source_file"]
-        if src.startswith("00_master"):
+        if is_aggregator(src):
             continue
         v = to_float(r["value_norm"])
         if v is None:
@@ -407,7 +420,7 @@ def main() -> None:
                "DERIVED", "WEAK", "AMBIGUOUS", "UNMATCHED"):
         if tally[st]:
             print(f"  {st:20s}: {tally[st]:>4}  ({tally[st] / total:5.1%})")
-    print(f"\njendela sumber    : {len(windows):,} (log master dikecualikan)")
+    print(f"\njendela sumber    : {len(windows):,} (log agregator dikecualikan)")
 
     # rows masih di memori, jadi nilainya int 1, bukan string "1" seperti di CSV.
     intab = sum(1 for r in rows if r["in_table_block"] == 1)
