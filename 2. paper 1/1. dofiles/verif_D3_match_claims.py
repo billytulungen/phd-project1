@@ -35,9 +35,15 @@ yang sama ditemukan di satu jendela sumber yang sama. Sebuah koefisien yang
 kebetulan cocok tidak akan membawa SE atau p-value yang benar di sebelahnya.
 93% dari 824 klaim punya pendamping semacam itu.
 
-Log master (00_master*.log) DIKELUARKAN: ia mengagregasi seluruh output anaknya
-sehingga satu berkas memuat 1.418 nilai unik, dan "jendela yang sama" di dalamnya
-nyaris bukan batasan. Angka yang sama tetap ada di log anaknya.
+SELURUH LOG AGREGATOR DIKELUARKAN, bukan hanya log master. Log master
+(`00_master*.log`) mengagregasi output seluruh anaknya sehingga satu berkas memuat
+1.418 nilai unik, dan "jendela yang sama" di dalamnya nyaris bukan batasan. Sifat
+itu bukan milik master saja: batch runner ad-hoc (`_run_*_batch.log`) melakukan hal
+yang sama untuk beberapa do-file sekaligus. Ditemukan 2026-07-30 saat rescreen,
+ketika `_run_migrated_batch.log` (4 do-file) dan `_run_nocontrol_batch.log` (2
+do-file) masuk index dan lolos pengecualian yang hanya mencocokkan `00_master`.
+Membuang keduanya tidak menghilangkan nilai apa pun, karena setiap anak menulis
+log sendiri lewat `log using`-nya masing-masing.
 
 KONSEKUENSINYA UNTUK PEMBACAAN HASIL
   CONFIRMED   klaim + pendamping cocok di satu jendela. Kesalahan positif ~1.5%.
