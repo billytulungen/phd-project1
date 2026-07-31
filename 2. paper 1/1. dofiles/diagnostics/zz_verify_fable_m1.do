@@ -26,6 +26,10 @@ di _dup(70) "="
 *── 2005 raw: is the gate coded 1 regardless of subtype? ───────────────────────
 di _newline "=== 2005 RAW: gate r1202a vs type r1203a ==="
 use r1202a r1203a using "`PDS'/PODES 2005/podes05.dta", clear
+* raw 2005 stores these as strings; production destrings them at line ~7778
+* before building the outcome, so the audit must do the same to compare like
+* with like.
+destring r1202a r1203a, replace
 qui count
 di "  raw 2005 villages: " r(N)
 qui count if r1202a == 1
@@ -56,6 +60,7 @@ di "  pre-aggregate 2005 conflict_warga==1     : " r(N)
 *── 2008 for contrast: gate-positive but coded 0? ──────────────────────────────
 di _newline "=== 2008 RAW: gate-positive villages coded 0 because no communal subtype ==="
 use r1201a r1201ba_ r1201bb_ r1201bf_ using "`PDS'/PODES 2008/podes08.dta", clear
+destring r1201a r1201ba_ r1201bb_ r1201bf_, replace ignore(" ")
 qui count if r1201a == 1
 local g8 = r(N)
 gen byte _com = (r1201ba_ > 0 & !mi(r1201ba_)) | (r1201bb_ > 0 & !mi(r1201bb_)) ///
