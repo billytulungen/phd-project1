@@ -104,7 +104,7 @@ log `2. log/zz_verify_fable_m1.log`):
 - 2005 `conflict_intergroup` is the **bare gate** `r1202a==1` (production code
   `clean_podes_0024.do:7780`), so it keeps every mass brawl regardless of type.
   Of the 1,588 gate-positive villages, **294 have a non-communal primary type**
-  (`r1203a` ∈ {2 = vs security forces, 3, 5 = pelajar} ) and 69 are unclassified,
+  (`r1203a` ∈ {2, 3, 5}) and 69 are unclassified,
   so **22.86% of the 2005 outcome would be excluded under the 2008+ rule**.
 - 2008+ `conflict_intergroup` is `max(warga, desa, suku)` from subtype counts, so
   a gate-positive village with no communal subtype is coded **0**: 258 of 2,278
