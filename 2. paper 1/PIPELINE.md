@@ -31,8 +31,57 @@ Struktur `1. dofiles/` setelah konsolidasi 2026-07-30 (134 script live):
 | `clean_raw/` | 2 file cleaning PODES mentah |
 | `gis/` | 26 script spatial join MMI/PGA/KRB |
 | `12_reanchor2005/` | 8 file panel `id_parent_2005` |
+| `diagnostics/` | 10 skrip audit `zz_*` (match rate, crosswalk, validasi IPE); tidak dipanggil master |
 | `promoter_report/` | 34 script `stage1`–`stage8`, deliverable laporan promotor (terpisah dari paper) |
 | `_archive/` | 254 do-file pensiun; lihat `_archive/README.md` |
+
+---
+
+## Manajemen `3. temp/` (DURABLE vs SCRATCH)
+
+**`3. temp/` bukan folder scratch meski namanya begitu.** Isinya dua jenis file
+yang tercampur, dan membedakannya penting karena folder ini `.gitignore`-d,
+sehingga penghapusan tidak bisa dibatalkan lewat git.
+
+| Kelas | Isi | Boleh dihapus? |
+|---|---|---|
+| **DURABLE** | Keluaran Tier A yang mahal dan dipakai lintas sesi: `peta_desa_*.gpkg`, `podes_full_preaggregate.dta`, `chain_crosswalk_*`, `mmi_annual_raster_native_b2005.csv`, `mmi_event_native_b2005.csv`, input + guard M1 | **Tidak pernah otomatis.** Membangun ulang berarti menjalankan `clean_podes_0024.do` (~45 mnt) atau spatial join ShakeMap (~47 mnt) |
+| **SCRATCH** | Ditulis satu step, dibaca step berikutnya dalam run yang sama. Dibangun ulang oleh run master penuh | Ya |
+
+Jebakan yang sudah menelan korban: **`peta_desa_2005_OLD_2011shp.gpkg.bak`
+berakhiran `.bak` tetapi merupakan input hidup** (sumber lapis L2 di
+`build_peta_2005_from2014.py`), dan `exposure_windowed_nb2005_B2003BAK.csv`
+serta `mech_fresh_nb2005_B2003BAK.csv` dipakai `confirm file` di
+`M1_dropin_2005_inputs.do`, jadi M1 gagal kalau file itu hilang. Jangan pernah
+menghapus berdasarkan pola nama.
+
+### Pembersih
+
+```bash
+source /Users/billytulungen/gis-env/bin/activate
+python3 "1. dofiles/99_cleanup_temp.py"                    # laporan saja (default)
+python3 "1. dofiles/99_cleanup_temp.py" --apply            # buang scratch regenerable
+python3 "1. dofiles/99_cleanup_temp.py" --apply --include-archive
+```
+
+Skrip ini tidak menebak. DURABLE adalah whitelist terkurasi; sisanya
+diklasifikasi dengan memindai seluruh korpus skrip (`1. dofiles/` non-arsip,
+`replication_package/`, `replication-template-master/`) untuk nama file
+tersebut. Keluarga shapefile dilindungi utuh, jadi sidecar `.dbf`/`.shx` tidak
+ikut terhapus ketika `.shp`-nya dipakai.
+
+- `regenerable` — ada skrip live yang membuatnya → aman dibuang
+- `archive-only` — hanya do-file pensiun yang membuatnya → butuh `--include-archive`
+- `orphan` — tidak dirujuk apa pun → butuh `--include-archive`
+
+Master memanggilnya sebagai langkah **Z.2** dalam mode dry-run. Setelah
+`--apply`, run Tier B berikutnya wajib mulai dari **B0.0**
+(`M1_dropin_2005_inputs.do`) supaya input drop-in ditulis ulang.
+
+Pembersihan 2026-07-31 membebaskan **2,06 GB** (`3. temp/` 4,2 → 2,7 GB;
+`4. cleandata/` 3,1 → 2,7 GB). Daftar lengkap file yang dihapus beserta alasan
+dan cara memulihkannya ada di
+`quality_reports/2026-07-31_cleanup_manifest.md`.
 
 ## Cara Menjalankan Manual Per Step
 

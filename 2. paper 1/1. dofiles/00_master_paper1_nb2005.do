@@ -409,6 +409,20 @@ di as text _dup(78) "="
 * setelah semua pengekspor, kalau tidak perbaikannya hilang setiap run.
 _step "Z.1" "1. dofiles/_deescape_math_tables.do"
 
+* ── Z.2: bersihkan scratch di 3. temp ────────────────────────────────────────
+* `3. temp/` bukan folder scratch meski namanya begitu: di dalamnya bercampur
+* file DURABLE (keluaran Tier A yang mahal, dipakai lintas sesi) dengan file
+* SCRATCH (ditulis satu step, dibaca step berikutnya dalam run yang sama).
+* 99_cleanup_temp.py memisahkannya lewat whitelist durable yang dikurasi plus
+* pemindaian rujukan ke seluruh korpus skrip, lalu hanya membuang yang pasti
+* dibangun ulang oleh skrip live. Default-nya DRY RUN, jadi baris di bawah
+* aman; ganti ke --apply kalau ingin ruang benar-benar dibebaskan tiap run.
+* CATATAN: setelah --apply, run Tier B berikutnya WAJIB mulai dari B0.0
+* (M1_dropin_2005_inputs.do) supaya input drop-in ditulis ulang.
+* Tidak dibungkus _step karena bukan tahap analisis dan tidak boleh menambah
+* $FAILED kalau lingkungan python tidak aktif.
+capture noisily shell bash -c "source '/Users/billytulungen/gis-env/bin/activate' && python3 '1. dofiles/99_cleanup_temp.py'"
+
 di as text _newline "STEP FAILURE SUMMARY (authoritative; added 2026-07-28)"
 di as text _dup(78) "-"
 if $N_FAILED == 0 {
