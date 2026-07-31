@@ -94,10 +94,31 @@ and matched against USGS ShakeMap event dates.
 | 2011 (nagari) | 2011 | PLACEHOLDER | `r1101` series | **`= .`** — layout audit PENDING for West Sumatra nagari |
 | 2014–2024 | 2014–2024 | `r1301a` | `r1301a` series | `max(warga, desa, suku)` |
 
-**Comparability warning:** 2003/2005 capture mass brawl only (narrower). 2008+ capture
-any of warga+desa+suku (broader composite). This may affect conflict rates across waves.
-Paper must acknowledge the definition change. Robustness: restrict to `conflict_warga` subtype
-(warga-only indicator, available in all waves, missing=1 only) for a comparability check.
+**Comparability warning — CORRECTED 2026-07-31, the old wording here was wrong.**
+This block used to say 2003/2005 were "mass brawl only (narrower)" than the 2008+
+composite. That is misleading: the two definitions do **not nest**.
+
+Verified against raw microdata (`diagnostics/zz_verify_fable_m1.do`,
+log `2. log/zz_verify_fable_m1.log`):
+
+- 2005 `conflict_intergroup` is the **bare gate** `r1202a==1` (production code
+  `clean_podes_0024.do:7780`), so it keeps every mass brawl regardless of type.
+  Of the 1,588 gate-positive villages, **294 have a non-communal primary type**
+  (`r1203a` ∈ {2 = vs security forces, 3, 5 = pelajar} ) and 69 are unclassified,
+  so **22.86% of the 2005 outcome would be excluded under the 2008+ rule**.
+- 2008+ `conflict_intergroup` is `max(warga, desa, suku)` from subtype counts, so
+  a gate-positive village with no communal subtype is coded **0**: 258 of 2,278
+  (**11.3%**) in 2008, rising to 31.1% by 2024.
+- The pre-aggregate confirms it: 2005 `conflict_intergroup==1` is exactly 1,588,
+  identical to the raw gate, while `conflict_warga==1` is exactly 1,167 (`r1203a==1`).
+
+So the 2005 question is narrower in *framing* ("perkelahian massal") but the coded
+indicator is broader in *content*. Since 2005 is the baseline wave of the primary
+p2005 panel, wave FE absorb the level shift but not any treatment-correlated
+composition change. Paper must disclose this and carry a 2008+-only robustness row.
+`conflict_warga` remains the closest-to-consistent outcome, but the 2005
+single-choice construction ("most frequent type") mechanically undercounts it
+relative to the 2008+ any-count version when several types co-occur.
 
 **`conflict_warga` rates (verified MCP 2026-06-26):** 2002=3.75%, 2005=1.71%, 2008-2024=1.1–2.0%.
 The 2002–2005 drop likely reflects post-Reformasi conflict decline AND the gate-variable change.
