@@ -47,7 +47,8 @@
       "Bash(grep -q \"^DONE\\\\|DONE$\" \"/Users/billytulungen/PhD Project/2. paper 1/2. log/zz_fable2b_ipe_reverify.log\")",
       "Read(//Users/billytulungen/3. temp/**)",
       "Bash(grep -n -B2 -A8 \"merge m:1 id_parent_2003 using \\\\`cent\" \"/Users/billytulungen/PhD Project/2. paper 1/2. log/zz_fable2c_diag3.log\")",
-      "Bash(grep -niE \"0.0056|0.0093|0.0094|spatial.{0,15}HAC\" main.tex)"
+      "Bash(grep -niE \"0.0056|0.0093|0.0094|spatial.{0,15}HAC\" main.tex)",
+      "Bash(cd \"/Users/billytulungen/.claude/projects/-Users-billytulungen-PhD-Project/memory\" && grep -n \"missing-indicator\\\\|missing indicator\" MEMORY.md project_primary_spec_resolution_20260728.md 2>/dev/null | head)"
     ]
   },
   "hooks": {

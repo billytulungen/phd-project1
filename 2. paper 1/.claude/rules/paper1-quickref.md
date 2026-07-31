@@ -112,6 +112,14 @@ log `2. log/zz_verify_fable_m1.log`):
 - The pre-aggregate confirms it: 2005 `conflict_intergroup==1` is exactly 1,588,
   identical to the raw gate, while `conflict_warga==1` is exactly 1,167 (`r1203a==1`).
 
+**Subtype coding, verified from `Kuesioner Podes 2003.pdf` p.19** (the 2003
+`v1704a` scheme; 2005 `r1203a` is assumed to follow the same BPS series, which is
+BELUM TERVERIFIKASI): **1 = antar warga, 2 = warga vs aparat, 3 = pelajar,
+4 = antar suku, 5 = keamanan lainnya**. Note code 5 is "lainnya", NOT "pelajar" —
+an earlier note here had that backwards. Communal = codes 1 and 4 only. In the
+2003 wave, category 5 is 1,662 of 4,872 gate-positives (34.1%) while pelajar is
+only 122 (2.5%).
+
 So the 2005 question is narrower in *framing* ("perkelahian massal") but the coded
 indicator is broader in *content*. Since 2005 is the baseline wave of the primary
 p2005 panel, wave FE absorb the level shift but not any treatment-correlated
