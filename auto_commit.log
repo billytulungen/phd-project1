@@ -19167,3 +19167,54 @@ Changes not staged for commit:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 fatal: could not read Username for 'https://github.com': Device not configured
+[main 95479b5] auto: sync 2026-07-31 06:00
+ 1 file changed, 187 insertions(+)
+ create mode 100644 2. paper 1/1. dofiles/zz_diag_matchrate_p2005.do
+fatal: could not read Username for 'https://github.com': Device not configured
+[main 2af9211] auto: sync 2026-07-31 09:00
+ 7 files changed, 652 insertions(+)
+ create mode 100644 2. paper 1/1. dofiles/zz_diag_balance_rate_p2005.do
+ create mode 100644 2. paper 1/1. dofiles/zz_diag_crosswalk_deep_p2005.do
+ create mode 100644 2. paper 1/1. dofiles/zz_diag_crosswalk_names.py
+ create mode 100644 2. paper 1/1. dofiles/zz_diag_cw_attrition_p2005.do
+fatal: could not read Username for 'https://github.com': Device not configured
+[main b90878d] auto: sync 2026-07-31 10:05
+ 2 files changed, 446 insertions(+)
+ create mode 100644 2. paper 1/1. dofiles/zz_diag_crosswalk_flips.py
+ create mode 100644 2. paper 1/1. dofiles/zz_ipe_validation_p2005.py
+fatal: unable to access 'https://github.com/billytulungen/phd-dissertation.git/': Could not resolve host: github.com
+[main df6c0ed] auto: sync 2026-07-31 12:00
+ 1 file changed, 237 insertions(+)
+ create mode 100644 2. paper 1/1. dofiles/zz_ipe_validation2_p2005.py
+fatal: unable to access 'https://github.com/billytulungen/phd-dissertation.git/': Could not resolve host: github.com
+[main f2c9155] auto: sync 2026-07-31 13:00
+ 1 file changed, 310 insertions(+)
+ create mode 100644 2. paper 1/1. dofiles/zz_ipe_gap_pre2013_p2005.py
+fatal: could not read Username for 'https://github.com': Device not configured
+[main ea3a91d] auto: sync 2026-07-31 14:00
+ 1 file changed, 40 insertions(+), 9 deletions(-)
+fatal: could not read Username for 'https://github.com': Device not configured
+[main 264f0ab] auto: sync 2026-07-31 15:01
+ 13 files changed, 264 insertions(+)
+ create mode 100644 2. paper 1/1. dofiles/99_cleanup_temp.py
+ rename 2. paper 1/1. dofiles/{ => diagnostics}/zz_diag_balance_rate_p2005.do (100%)
+ create mode 100644 2. paper 1/1. dofiles/diagnostics/zz_diag_crosswalk_dbf_universe.do
+ rename 2. paper 1/1. dofiles/{ => diagnostics}/zz_diag_crosswalk_deep_p2005.do (100%)
+ rename 2. paper 1/1. dofiles/{ => diagnostics}/zz_diag_crosswalk_flips.py (100%)
+ rename 2. paper 1/1. dofiles/{ => diagnostics}/zz_diag_crosswalk_names.py (100%)
+ rename 2. paper 1/1. dofiles/{ => diagnostics}/zz_diag_cw_attrition_p2005.do (100%)
+ rename 2. paper 1/1. dofiles/{ => diagnostics}/zz_diag_matchrate_p2005.do (100%)
+ rename 2. paper 1/1. dofiles/{ => diagnostics}/zz_ipe_gap_pre2013_p2005.py (100%)
+ rename 2. paper 1/1. dofiles/{ => diagnostics}/zz_ipe_validation2_p2005.py (100%)
+ rename 2. paper 1/1. dofiles/{ => diagnostics}/zz_ipe_validation_p2005.py (100%)
+fatal: could not read Username for 'https://github.com': Device not configured
+[main 5328c77] auto: sync 2026-07-31 16:03
+ 1 file changed, 105 insertions(+)
+ create mode 100644 2. paper 1/1. dofiles/diagnostics/zz_fable_cleanraw_diag1.do
+fatal: could not read Username for 'https://github.com': Device not configured
+[main 5102bd5] auto: sync 2026-07-31 20:00
+ 3 files changed, 298 insertions(+)
+ create mode 100644 2. paper 1/1. dofiles/diagnostics/zz_fable_cleanraw_diag2.do
+ create mode 100644 2. paper 1/1. dofiles/diagnostics/zz_fable_cleanraw_diag3.do
+ create mode 100644 2. paper 1/1. dofiles/diagnostics/zz_fable_cleanraw_diag4.do
+fatal: could not read Username for 'https://github.com': Device not configured
