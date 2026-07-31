@@ -451,5 +451,18 @@ Aturan GIS: lihat `.claude/rules/gis-pipeline-paper1.md` (path-scoped untuk file
   `quality_reports/2026-07-27_nagari_decision_REPORT.md`.
 - **11,78% baris in-sample tidak punya catatan exposure dan di-set 0.** Akarnya
   ketersediaan ShakeMap USGS, bukan bug. Perlu disclosure + baris robustness.
+  ⚠️ Angka 11,78% ini belum berhasil direproduksi pada audit 2026-07-31. Yang
+  terukur langsung: **44,05% baris `in_sample==1` adalah zero-fill di lag L1**
+  (167.402/299.201 = 55,95% punya catatan ShakeMap nyata). Sejak 2026-07-31
+  panel membawa flag `has_geometry` dan `L1/L2/L3_has_mmi_record`, jadi baris
+  robustness measured-vs-imputed sudah bisa dijalankan. Sumber angka:
+  `quality_reports/2026-07-31_match_rate_audit_REPORT.md`.
+- **"Match rate" pipeline ini ada EMPAT, jangan kutip satu saja:** crosswalk
+  97,80%; retensi panel balanced 87,79% (desa 90,84%); geometri/KRB 99,40%;
+  catatan exposure L1 50,94%. Atrisi bersifat selektif: desa yang ada di
+  crosswalk bertahan 93,92%, yang tidak ada hanya 18,87%.
+- **Cakupan ShakeMap USGS punya patahan di 2013.** Untuk gempa M≥5,5: 41–68%
+  per tahun sebelum 2013, **100% sejak 2013**. Bukan bug pipeline (dicek ke API
+  ComCat), tapi berarti exposure gelombang 2005/2008/2011 under-measured.
 
 *Update this table as you progress.*

@@ -249,6 +249,14 @@ for spec in NATIVE_SPECS:
 
     # ── Loop over annual windows ───────────────────────────────────────────────
     all_event_rows: list[pd.DataFrame] = []
+    # Skip reasons are counted separately. Lumping them together (the pre-2026-07-31
+    # behaviour) hides the only reason that is a pipeline gap rather than a fact about
+    # USGS: an event whose folder WAS downloaded but holds no mmi_mean.flt, because
+    # USGS published shape.zip/grid.xml for it but no raster.zip. Those events are
+    # dropped from exposure entirely and nothing in the log said so.
+    skipped_no_folder: list[dict] = []   # event never downloaded (no ShakeMap at USGS)
+    skipped_no_raster: list[dict] = []   # downloaded, but no mmi_mean.flt  <-- pipeline gap
+    skipped_no_overlap: list[dict] = []  # raster read, but covers no village polygon
     t_spec = time.time()
 
     for year, w_start, w_end in WINDOWS:
@@ -266,19 +274,26 @@ for spec in NATIVE_SPECS:
             ev_id = str(ev["id"])
             raw_year = ev["event_year"]
             ev_year = year if pd.isna(raw_year) else int(raw_year)
+            _audit = {"event_id": ev_id, "year": year, "mag": ev.get("mag"),
+                      "place": ev.get("place")}
 
             folder = find_event_folder(ev_id, ev_year)
             if folder is None:
+                skipped_no_folder.append(_audit)
                 n_skip += 1
                 continue
 
             raster_path = folder / "mmi_mean.flt"
             if not raster_path.exists():
+                _audit["has_mi_shp"] = (folder / "mi.shp").exists()
+                _audit["has_grid_xml"] = (folder / "grid.xml").exists()
+                skipped_no_raster.append(_audit)
                 n_skip += 1
                 continue
 
             res = sample_raster_zonal_stats(raster_path, key, key_vals, peta)
             if res is None or res.empty:
+                skipped_no_overlap.append(_audit)
                 n_skip += 1
                 continue
 
@@ -291,6 +306,24 @@ for spec in NATIVE_SPECS:
             log.info(
                 f"  {yr} | {year}: {n_total} events | {n_proc} processed | {n_skip} skipped"
             )
+
+    # ── Skip audit ─────────────────────────────────────────────────────────────
+    log.info("")
+    log.info("  Skip reasons (previously reported as one undifferentiated count):")
+    log.info(f"    no event folder  (no ShakeMap published by USGS) : "
+             f"{len(skipped_no_folder):,}")
+    log.info(f"    folder but NO mmi_mean.flt  (PIPELINE GAP)       : "
+             f"{len(skipped_no_raster):,}")
+    log.info(f"    raster read but no village overlap               : "
+             f"{len(skipped_no_overlap):,}")
+    if skipped_no_raster:
+        gap_csv = ROOT / f"3. temp/mmi_skipped_no_raster_{bdta}.csv"
+        pd.DataFrame(skipped_no_raster).to_csv(gap_csv, index=False, encoding="utf-8")
+        log.warning(f"    -> {len(skipped_no_raster)} downloaded events carry no raster "
+                    f"and are absent from exposure. Audit: {gap_csv.name}")
+        for r in skipped_no_raster:
+            log.warning(f"       {r['event_id']} {r['year']} M{r.get('mag')} "
+                        f"mi.shp={r.get('has_mi_shp')} grid.xml={r.get('has_grid_xml')}")
 
     # ── Aggregate to annual and save ───────────────────────────────────────────
     if not all_event_rows:

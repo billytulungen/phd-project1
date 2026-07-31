@@ -71,6 +71,13 @@ qui count if _mkrb == 1
 local n_krb_unmatched = r(N)
 qui count if _mkrb == 1 & year_podes == 2005
 di "  KRB unmatched obs: `n_krb_unmatched'  (village-waves with no native KRB record)"
+* The KRB CSV carries exactly one row per polygon in peta_desa_2005, so failing to
+* match it means the village has NO boundary geometry at all. Such a village can
+* never appear in the MMI CSV either, so its exposure is not "no earthquake" but
+* "unmeasurable" — and Step 5 below would otherwise zero-fill it into a silent
+* never-treated control. Keep the distinction as a variable instead of losing it.
+gen byte has_geometry = (_mkrb == 3)
+label var has_geometry "=1 village has a peta_desa_2005 polygon (exposure is measurable)"
 drop _mkrb
 label var in_sample ///
     "=1 KRB Medium/High at native 2005 boundaries (PVMBG 2010; DIRECT id_parent_2005)"
@@ -87,12 +94,28 @@ foreach lag in 1 2 3 {
     rename D_mmi7            L`lag'_D_mmi7
     rename n_events_with_mmi L`lag'_n_events
 
+    * Provenance: did this village-wave actually carry a ShakeMap record for the
+    * lag year, or is its exposure an imputed zero? Roughly half of all rows are
+    * zero-filled, and until now nothing in the panel distinguished the two, so no
+    * robustness check could condition on measured-vs-imputed exposure.
+    gen byte L`lag'_has_mmi_record = (_ml`lag' == 3)
+    label var L`lag'_has_mmi_record ///
+        "=1 a ShakeMap record exists for (village, field_year-`lag'); 0 = zero-filled"
+
     * In coverage but no earthquake that year → MMI = 0
     foreach v in L`lag'_mmi_mean L`lag'_D_mmi5 L`lag'_D_mmi6 L`lag'_D_mmi7 L`lag'_n_events {
         replace `v' = 0 if mi(`v') & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
     }
     drop year _ml`lag'
 }
+
+* A zero-filled row is only honest when the village HAS geometry (a real polygon
+* that no ShakeMap footprint reached). A zero-filled row for a village with no
+* polygon is a fabricated zero. Those villages also have in_sample missing, so
+* they never enter the estimation sample; assert that rather than trust it.
+qui count if has_geometry == 0 & in_sample == 1
+di "  fabricated zeros inside the estimation sample (must be 0): " r(N)
+assert !(has_geometry == 0 & in_sample == 1)
 
 * ── Step 6: Interval exposure (windowed, native 2005) ───────────────────────────
 bysort id_parent_2005 (year_podes): gen int _prev_fy = year_podes[_n-1]
@@ -155,6 +178,19 @@ preserve
     qui count if mi(L1_mmi_mean)
     di "  villages with missing L1 MMI (should be ~0): " r(N)
 restore
+
+di ""
+di "  Boundary geometry and exposure provenance:"
+qui count if has_geometry == 0
+di "    village-waves with NO polygon (exposure unmeasurable): " r(N)
+qui count if L1_has_mmi_record == 1
+di "    L1 exposure from a real ShakeMap record: " r(N) " / `N' (" %5.2f 100*r(N)/`N' "%)"
+qui count if L1_has_mmi_record == 0
+di "    L1 exposure zero-filled (no footprint that year): " r(N)
+qui count if L1_has_mmi_record == 1 & in_sample == 1
+local nrec = r(N)
+qui count if in_sample == 1
+di "    within in_sample==1: " `nrec' " / " r(N) " (" %5.2f 100*`nrec'/r(N) "%) from a record"
 
 di ""
 di "  L1_D_mmi6 treated share (in_sample==1):"
