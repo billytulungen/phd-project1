@@ -43,7 +43,8 @@
       "Bash(curl -sI --max-time 25 \"https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SMOD_GLOBE_R2023A/GHS_SMOD_E2020_GLOBE_R2023A_54009_1000/V2-0/GHS_SMOD_E2020_GLOBE_R2023A_54009_1000_V2_0.zip\")",
       "Bash(grep -vE \"^\\\\. |^> |^$|^  [0-9]+\\\\. \" \"2. log/12e_battery_p2005.log\")",
       "Bash(grep -vE \"^\\\\. |^> |^$\")",
-      "Bash(grep -rnE '3\\\\. temp/\\(`|\\\\$\\)' \"1. dofiles\")"
+      "Bash(grep -rnE '3\\\\. temp/\\(`|\\\\$\\)' \"1. dofiles\")",
+      "Bash(grep -q \"^DONE\\\\|DONE$\" \"/Users/billytulungen/PhD Project/2. paper 1/2. log/zz_fable2b_ipe_reverify.log\")"
     ]
   },
   "hooks": {

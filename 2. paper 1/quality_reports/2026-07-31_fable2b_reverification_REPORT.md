@@ -1,0 +1,127 @@
+# Adversarial Re-verification (fable2b): Match-Rate Audit and IPE Validation Claims
+
+Date: 2026-07-31
+Scope: claims in `quality_reports/2026-07-31_match_rate_audit_REPORT.md` and
+`quality_reports/2026-07-31_ipe_vs_shakemap_VALIDATION.md`.
+Method: independent recomputation with fresh scripts (`1. dofiles/diagnostics/zz_fable2b_*`),
+never re-running the originals. All data READ-ONLY.
+
+STATUS: IN PROGRESS — sections are appended as each verdict lands.
+
+## Verdict table (updated as work completes)
+
+| # | Claim | Verdict | Their number | My number |
+|---|---|---|---|---|
+| 1 | Crosswalk defect (1,071 / 936 / 0 survive / 390 fused / 688 orphaned / 359 carriers 5.61% vs 2.49%) | **CONFIRMED** (understated if anything; fused/orphaned counts overlap by 21) | 1,071 / 936 / 0 / 390 / 688 / 359 / 5.61 vs 2.49 | 1,072 / 937 / 0 / 402 / 691 (overlap 21) / 369 / 5.61 vs 2.49; broad count without the same-name filter is **1,385** |
+| 2 | Four match rates 97.80 / 87.79 (90.84) / 99.40 / 50.94 (55.95) | **CONFIRMED** (all five figures exact) | 97.80 / 87.79 / 90.84 / 99.40 / 50.94 / 55.95 | 97.80 / 87.79 / 90.84 / 99.40 / 50.94 / 55.95 |
+| 3 | Balance rate 62,744 = 91.51% of 68,566; 62,283 = 90.84% | **CONFIRMED**, incl. denominator choice | 62,744 / 68,566 / 91.51% / 461 quality-rule gap | identical, recomputed from the unbalanced panel |
+| 4 | Selective attrition 93.92% vs 18.87% | **CONFIRMED**, with a caveat the report omits | 61,751/65,747 and 532/2,819 | identical; but absent villages are smaller (median pop 1,279 vs 2,022), 8.9% nagari (vs 0.4%), and 38.8% appear in only one PODES wave ever |
+| 5 | IPE ceiling 64.0% sens @ 37.1% prec; 64.3% per-event offset; split honest | PENDING | — | — |
+| 6 | Pre-2013 gap = 18–87 treated village-waves (1–5%) | PENDING | — | — |
+
+## Details
+
+### Claim 1 — the crosswalk re-anchoring defect: CONFIRMED
+
+Script: `1. dofiles/diagnostics/zz_fable2b_crosswalk_claims.py`,
+`zz_fable2b_claim1_subset.py` (logs of same names in `2. log/`). Written from
+scratch; independent of the original `zz_diag_crosswalk_flips.py` logic.
+
+Recomputed from `podes_full_preaggregate.dta` + `chain_crosswalk_to_2005.csv`:
+
+- 2005-roster ids (68,566 distinct) appearing in a later wave: 58,940.
+- With >=1 later wave anchored to a parent that is not their own id: **1,385**
+  (broad definition, no name filter).
+- Restricting to villages that carry the SAME name across waves (sim >= 85,
+  the original's implicit definition): **1,072** vs their 1,071 — a one-unit
+  tie-break difference in the string similarity, not a substantive gap.
+- Of the subset, observed in all 7 waves under their own id: **937** (claim 936).
+- Surviving as their own balanced-panel unit: **0** — confirmed even on the
+  broader 1,385 set.
+- Fused into an existing 2005 village: **402**; orphaned onto a non-2005
+  parent: **691**; overlap (both) **21**. Their 390 + 688 = 1,078 > 1,071
+  is explained by this overlap — the categories are not disjoint. This is the
+  small counting error; it changes nothing material.
+- Balanced units carrying a fused different-name village: **369** (their 359;
+  the ±10 is definition sensitivity in the name threshold). Their conflict rate
+  differential replicates EXACTLY: **5.61% vs 2.49%**.
+
+**The merger/renumbering alternative is refuted for this subset.** Tested
+directly: 87.4% of the 1,072 appear in ALL seven PODES waves under their own
+id, and 89.1% are still enumerated in 2024, with the same village name
+(examples verified by name across waves: TANAH PUTIH anchored to MERDEKA,
+NGASO to ALIANTAN, TEMAJUK to SEBUBUS, PANJO to BANCEA — names identical in
+every wave). A village genuinely absorbed by another stops being enumerated; a
+BPS renumbering changes the name attached to the code. Neither happens here.
+The counter-argument in the original report is sound.
+
+Nuances the original underplays:
+
+1. The same-name restriction is conservative: the broad count is 1,385. The
+   ~313 different-name cases are plausibly correct re-pointing after code
+   recycling, so 1,071 is the right headline, but it is a floor, not a ceiling.
+2. Zero villages are re-anchored at the 2005 wave itself (verified: 0), so the
+   defect is purely a later-wave phenomenon — consistent with the report's
+   "pre-2005 MFD lineage wins" diagnosis.
+3. Fused (390) and orphaned (688) overlap by ~21 villages; the report presents
+   them as a partition of 1,071. Cosmetic.
+
+### Claims 2 and 3 — the four match rates and the balance rate: CONFIRMED
+
+Every figure replicates exactly from independent code paths:
+
+| Stage | Mine | Theirs |
+|---|---|---|
+| Crosswalk raw rows 2005–2024 | 544,873 / 557,115 = 97.80% | same |
+| Per-wave rates | 2005 95.89 / 2008 97.34 / 2011 99.17 / 2014 98.67 / 2018 98.57 / 2021 97.48 / 2024 97.21 | same |
+| Balanced retention (rows) | 435,981 / 496,613 = 87.79% | same |
+| Balanced villages / anchor | 62,283 / 68,566 = 90.84% | same |
+| All-7-wave villages | 62,744 = 91.51% of 68,566; quality-rule gap 461 | same |
+| Geometry | 371 / 62,283 villages no polygon; 433,384/435,981 = 99.40% village-waves | same |
+| in_sample split | 299,201 / 134,057 / 2,723 | same |
+| L1 exposure record | 222,106 / 435,981 = 50.94%; in-sample 167,402 / 299,201 = 55.95% | same |
+| Treated village-waves | 1,824 | same |
+
+Denominator checks requested: 68,566 is the count of `id_parent_2005` units
+with a row at the 2005 wave of the unbalanced panel AND equals the count of
+distinct raw ids in PODES 2005 (68,635 raw rows contain 69 duplicate ids).
+All 62,744 all-7-wave parents are present at the anchor (0 exceptions), all
+62,283 balanced villages are genuine raw-2005 ids (0 phantoms), and the
+80,933 denominator is indeed inflated by 10.17% single-wave parents. The
+report's preference for 68,566 is defensible. The exposure-record rates were
+recomputed directly from `mmi_annual_raster_native_b2005.csv` (not from the
+stored flags); the stored `L1_has_mmi_record` and `has_geometry` flags agree
+100.000% with the independent reconstruction.
+
+### Claim 4 — selective attrition: CONFIRMED, one caveat
+
+Exact replication: crosswalk-present 2005 villages survive 61,751/65,747 =
+**93.92%**; absent survive 532/2,819 = **18.87%**.
+
+Confounding check (new): the absent villages are not a random slice —
+median population 1,279 vs 2,022, share nagari 8.9% vs 0.4%, concentrated in
+North Sumatra (13.2%), Papua (12.6%), West Sumatra (9.0%). But composition
+does not explain the gap: reweighting present-village survival to the absent
+province mix moves it only from 93.92% to 90.51%, nowhere near 18.87%.
+Also relevant: 38.8% of the absent villages appear in only ONE PODES wave
+ever (real disappearance/absorption, not crosswalk failure), while 50.1%
+appear in all 7 waves — the latter are lost because later-wave crosswalk rows
+re-anchor them, i.e. the same mechanism as claim 1. So "the crosswalk is the
+reason" is right for roughly half the absent villages; for the other ~40% the
+village genuinely leaves PODES and no crosswalk could save it.
+
+### Context for claims 5-6 — ShakeMap coverage premise: CONFIRMED
+
+Recomputed from `usgs_earthquakes_indonesia.csv` + `download_logs/no_shakemap.csv`:
+catalogue 59,976 events (they wrote 59,975), 1,680 with a ShakeMap = 2.80%
+(they wrote 1,679; both off-by-one, immaterial). M>=5.5 per-year coverage
+2000–2012 runs 40–68% (they wrote 41–68%; 2006 rounds to 40%), and is 100%
+in every year 2013–2024. Pre-2013 pooled coverage 53.2% exactly as stated.
+
+### Claim 5 — IPE validation (in progress)
+
+Split check (independent reconstruction, seed 42): 1,423 events, 996 train /
+427 holdout, zero overlap; rows 1,311,733 / 471,919; holdout village-events
+MMI>=6 = 2,533; holdout village-years 351,456 of which 2,521 treated. All
+match the report exactly. Near-duplicate events (same rounded lat/lon/mag/year
+under two catalogue ids) straddling the split: **0** — no soft leakage.
