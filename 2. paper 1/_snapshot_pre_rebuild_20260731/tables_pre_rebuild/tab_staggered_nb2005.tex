@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\caption{Staggered DiD: Effect of First MMI$\geq Earthquake on Communal Conflict}
+\label{tab:staggered_nb2005}
+\begin{tabular}{lcc}
+\toprule
+ & (1) TWFE & (2) CS(2021) \\
+\midrule
+Treatment ({treat}$ / ATT) & -0.0296*** & -0.0442*** \\
+ & (0.0065) & (0.0090) \\
+\addlinespace
+Pre-trend avg (Wald $) & --- & 0.608 \\
+\midrule
+Observations & 214,965 & 205,290 \\
+Village FE & Yes & --- \\
+Year/Wave FE & Yes & --- \\
+\bottomrule
+\multicolumn{3}{l}{\footnotesize\textit{Notes}: SE clustered at village level in parentheses.} \\
+\multicolumn{3}{l}{\footnotesize Baseline: nb2005 (native 2005 boundaries). Sample: KRB Medium/High seismic zones.} \\
+\multicolumn{3}{l}{\footnotesize CS(2021): \texttt{csdid}, dripw, not-yet-treated control, reps(500). Wave-ordinal time.} \\
+\multicolumn{3}{l}{\footnotesize g\_wave=1,2 always-treated $\rightarrow$ excluded from CS(2021). Identified cohorts: G4--G8 (2011--2024).} \\
+\multicolumn{3}{l}{\footnotesize * p$<$0.1 ** p$<$0.05 *** p$<$0.01}
+\end{tabular}
+\end{table}

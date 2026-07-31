@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{Uji Robustness: Baseline nb2005 (Utama)}
+\label{tab:robust_nb2005}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & $\hat{\beta}$ & SE & N & Keterangan \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Threshold MMI Alternatif}} \\
+MMI$\geq (L1) & -0.0280. & (0.0238) &   214,965 & Wald et al. (1999) \\
+MMI$\geq (baseline) & -0.0280. & (0.0238) &   214,965 & Wald et al. (1999) \\
+MMI$\geq (L1) & -0.0280. & (0.0238) &   214,965 & Wald et al. (1999) \\
+PGA-MMI$\geq & -0.0280. & (0.0238) &   214,965 & Wald et al. (1999) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel B: Standard Error Alternatif}} \\
+Village cluster (baseline) & -0.0050. & (0.0049) &   214,965 & Standar \\
+Kabupaten cluster & -0.0050. & (0.0066) &   214,965 & region\_id \\
+Conley HAC 100km &      .. & (     .) &         . & acreg, 100km, lag=3 \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel C: Outcome Alternatif}} \\
+PODES (2018-2024 saja) & -0.0005. & (0.0096) &   109,778 & Sub-sample untuk ACLED \\
+ACLED communal conflict & 0.0013. & (0.0056) &   109,778 & 2018, 2021, 2024 waves \\
+\midrule
+\multicolumn{5}{p{0.95\textwidth}}{\textit{Catatan:} Semua estimasi TWFE LPM dengan village dan year FE. Variabel dependen: konflik komunal (PODES) atau konflik komunal (ACLED). Sample: KRB Menengah/Tinggi (\texttt{in\_sample}=1). * p$<$0.1, ** p$<$0.05, *** p$<$0.01} \\
+\bottomrule
+\end{tabular}
+\end{table}

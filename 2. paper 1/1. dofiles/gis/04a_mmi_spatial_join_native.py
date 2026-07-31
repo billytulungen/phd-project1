@@ -39,7 +39,28 @@ import rasterio
 import geopandas as gpd
 import pandas as pd
 import numpy as np
+from affine import Affine
 from rasterstats import zonal_stats
+
+# Supersampling factor for the area-weighted overlay (see sample_raster_zonal_stats).
+# K=5 resolves overlap area to ~4% of a pixel, which is far finer than the
+# village-size distribution needs, and is capped by MAX_UPSAMPLED_CELLS so a large
+# ShakeMap raster cannot blow up memory.
+SUPERSAMPLE_K = 5
+MAX_UPSAMPLED_CELLS = 60_000_000
+
+DROP_AUDIT: dict[str, Any] = {
+    "fallback_all_touched": 0,   # fine grid missed it, native all_touched caught it
+    "fallback_point": 0,         # both grids missed it, representative point caught it
+    "outside_footprint": 0,      # genuinely no raster coverage — correct to omit
+    "k_used": {},
+}
+
+
+def src_sample(raster_path: Path, points) -> list:
+    """Sample a raster at point geometries; returns raw values (may be nodata)."""
+    with rasterio.open(str(raster_path)) as s:
+        return [v[0] for v in s.sample([(p.x, p.y) for p in points])]
 
 warnings.filterwarnings("ignore")
 
@@ -118,8 +139,29 @@ def sample_raster_zonal_stats(
 ) -> Optional[pd.DataFrame]:
     """
     Area-weighted mean MMI across raster pixels intersecting each village polygon.
-    Pre-filters to raster bounding box before zonal_stats (ShakeMap covers local area only).
-    Returns DataFrame(key_col, mmi_mean_event) or None if no valid hits.
+
+    [2026-07-31] REWRITTEN. The previous version called zonal_stats with the
+    library default all_touched=False and then kept only polygons with count>0.
+    That default counts a pixel only when its CENTRE falls inside the polygon, so
+    a village smaller than one pixel that happened to contain no pixel centre
+    produced no row at all and was silently zero-filled downstream as untreated.
+    56.8% of the 72,744 villages are smaller than one 0.025 deg (~2.8 km) pixel,
+    and for the 2004 Aceh M9.1 roughly 77% of the villages that should have been
+    treated were missing. The docstring's "area-weighted" claim was also false:
+    the statistic was an unweighted mean over pixel centres.
+
+    The fix supersamples the raster by an integer factor before the overlay.
+    Each original pixel becomes K x K identical sub-pixels, so the count of
+    sub-pixel centres inside a polygon is proportional to the pixel's overlap
+    AREA, which makes the mean genuinely area-weighted, and a village far below
+    one original pixel still captures sub-pixel centres instead of vanishing.
+    Simply flipping all_touched=True would have fixed the dropout but replaced a
+    downward bias with an upward one, since a village clipping the corner of one
+    high-MMI pixel would take that pixel at full weight.
+
+    Two fallbacks guarantee no village is ever dropped for geometric reasons:
+    all_touched=True on the native grid, then a representative-point sample.
+    Both are counted in DROP_AUDIT so any residual is visible in the log.
     """
     with rasterio.open(str(raster_path)) as src_raw:
         src = cast(Any, src_raw)
@@ -140,20 +182,71 @@ def sample_raster_zonal_stats(
         return None
     key_vals_local = list(peta_local[key_col].astype(str))
 
+    # Supersample so sub-pixel-centre counts approximate overlap area. K is capped
+    # so the upsampled array stays bounded regardless of the raster's own size.
+    with rasterio.open(str(raster_path)) as src_raw:
+        src = cast(Any, src_raw)
+        arr = src.read(1)
+        aff = src.transform
+    k = SUPERSAMPLE_K
+    while k > 1 and arr.size * k * k > MAX_UPSAMPLED_CELLS:
+        k -= 1
+    if k > 1:
+        arr_up = np.repeat(np.repeat(arr, k, axis=0), k, axis=1)
+        aff_up = Affine(aff.a / k, aff.b, aff.c, aff.d, aff.e / k, aff.f)
+    else:
+        arr_up, aff_up = arr, aff
+    DROP_AUDIT["k_used"][k] = DROP_AUDIT["k_used"].get(k, 0) + 1
+
     stats = cast(list[dict[str, Any]], zonal_stats(
-        cast(Any, peta_local),
-        str(raster_path),
-        stats=["mean", "count"],
-        nodata=nodata
+        cast(Any, peta_local), arr_up, affine=aff_up,
+        stats=["mean", "count"], nodata=nodata
     ))
 
-    rows = []
-    for vid, s in zip(key_vals_local, stats):
-        val_mean  = s.get("mean")
-        val_count = s.get("count")
-        if val_mean is not None and val_count is not None and int(val_count) > 0:
-            rows.append({key_col: vid, "mmi_mean_event": float(val_mean)})
-    return pd.DataFrame(rows) if rows else None
+    vals: dict[str, float] = {}
+    missing_idx = []
+    for i, (vid, s) in enumerate(zip(key_vals_local, stats)):
+        m, c = s.get("mean"), s.get("count")
+        if m is not None and c is not None and int(c) > 0:
+            vals[vid] = float(m)
+        else:
+            missing_idx.append(i)
+
+    # Fallback 1: native grid with all_touched, for anything the fine grid missed.
+    if missing_idx:
+        sub = cast(gpd.GeoDataFrame, peta_local.iloc[missing_idx])
+        st2 = cast(list[dict[str, Any]], zonal_stats(
+            cast(Any, sub), arr, affine=aff, stats=["mean", "count"],
+            nodata=nodata, all_touched=True
+        ))
+        still = []
+        for i, s in zip(missing_idx, st2):
+            m, c = s.get("mean"), s.get("count")
+            if m is not None and c is not None and int(c) > 0:
+                vals[key_vals_local[i]] = float(m)
+                DROP_AUDIT["fallback_all_touched"] += 1
+            else:
+                still.append(i)
+        # Fallback 2: representative point. Only fires for geometries that miss
+        # the raster entirely, which is legitimate (outside the footprint).
+        if still:
+            sub2 = cast(gpd.GeoDataFrame, peta_local.iloc[still])
+            pts = sub2.geometry.representative_point()
+            try:
+                samp = list(src_sample(raster_path, pts))
+            except Exception:                                   # noqa: BLE001
+                samp = [None] * len(still)
+            for i, v in zip(still, samp):
+                if v is not None and not np.isnan(v) and v != nodata:
+                    vals[key_vals_local[i]] = float(v)
+                    DROP_AUDIT["fallback_point"] += 1
+                else:
+                    DROP_AUDIT["outside_footprint"] += 1
+
+    if not vals:
+        return None
+    return pd.DataFrame({key_col: list(vals.keys()),
+                         "mmi_mean_event": list(vals.values())})
 
 
 def aggregate_to_annual(event_rows: list[pd.DataFrame], key_col: str) -> pd.DataFrame:
@@ -306,6 +399,18 @@ for spec in NATIVE_SPECS:
             log.info(
                 f"  {yr} | {year}: {n_total} events | {n_proc} processed | {n_skip} skipped"
             )
+
+    # ── Overlay audit (area-weighted supersampling, 2026-07-31 fix) ────────────
+    log.info("")
+    log.info("  Overlay method: supersampled area-weighted zonal mean")
+    log.info(f"    supersample factor used (K -> n events): {DROP_AUDIT['k_used']}")
+    log.info(f"    caught by native all_touched fallback : "
+             f"{DROP_AUDIT['fallback_all_touched']:,}")
+    log.info(f"    caught by representative-point fallback: "
+             f"{DROP_AUDIT['fallback_point']:,}")
+    log.info(f"    genuinely outside the footprint        : "
+             f"{DROP_AUDIT['outside_footprint']:,}")
+    log.info("    (the first two used to be silent dropouts zero-filled as untreated)")
 
     # ── Skip audit ─────────────────────────────────────────────────────────────
     log.info("")

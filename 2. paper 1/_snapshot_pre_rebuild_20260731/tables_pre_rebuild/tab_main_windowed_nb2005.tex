@@ -1,0 +1,44 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{6}{c}}
+\toprule
+                    &\multicolumn{6}{c}{Outcome: any communal conflict (binary)}                                                                        \\\cmidrule(lr){2-7}
+                    &\multicolumn{1}{c}{(1)}         &\multicolumn{1}{c}{(2)}         &\multicolumn{1}{c}{(3)}         &\multicolumn{1}{c}{(4)}         &\multicolumn{1}{c}{(5)}         &\multicolumn{1}{c}{(6)}         \\
+\midrule
+MMI (max, window \(t{-}1\))&      0.0003         &                     &                     &                     &                     &                     \\
+                    &    (0.0002)         &                     &                     &                     &                     &                     \\
+\addlinespace
+MMI\(\geq\)VI (contemporaneous)&                     &                     &                     &                     &                     &     -0.0043\sym{*}  \\
+                    &                     &                     &                     &                     &                     &    (0.0023)         \\
+\addlinespace
+MMI\(\geq\)VI (window \(t{-}1\))&                     &     -0.0084\sym{***}&     -0.0085\sym{***}&                     &                     &     -0.0084\sym{***}\\
+                    &                     &    (0.0029)         &    (0.0029)         &                     &                     &    (0.0029)         \\
+\addlinespace
+MMI\(\geq\)VI (window \(t{-}2\))&                     &                     &     -0.0225\sym{***}&                     &                     &                     \\
+                    &                     &                     &    (0.0044)         &                     &                     &                     \\
+\addlinespace
+MMI\(\geq\)VI (window \(t{-}3\))&                     &                     &      0.0027         &                     &                     &                     \\
+                    &                     &                     &    (0.0028)         &                     &                     &                     \\
+\addlinespace
+MMI\(\geq\)V (window \(t{-}1\))&                     &                     &                     &      0.0025         &                     &                     \\
+                    &                     &                     &                     &    (0.0020)         &                     &                     \\
+\addlinespace
+MMI\(\geq\)VII (window \(t{-}1\))&                     &                     &                     &                     &     -0.0064         &                     \\
+                    &                     &                     &                     &                     &    (0.0044)         &                     \\
+\midrule
+Observations        &     289,303         &     289,303         &     289,303         &     289,303         &     289,303         &     289,303         \\
+Adj. R-squared      &       0.072         &       0.072         &       0.072         &       0.072         &       0.072         &       0.072         \\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize Standard errors clustered at village level in parentheses.}\\
+\multicolumn{7}{l}{\footnotesize All specifications include village and survey-wave fixed effects, plus seven baseline village}\\
+\multicolumn{7}{l}{\footnotesize characteristics interacted with wave dummies: household electricity, paved road, internet access,}\\
+\multicolumn{7}{l}{\footnotesize police post, health centre, primary schools, and distance to the district capital.}\\
+\multicolumn{7}{l}{\footnotesize Baseline values are taken from PODES 2003 (enumerated August 2002), before the sample period,}\\
+\multicolumn{7}{l}{\footnotesize so they cannot themselves respond to exposure. Lagged rather than baseline covariates would be}\\
+\multicolumn{7}{l}{\footnotesize bad controls: exposure raises primary schools and paved roads and lowers police presence}\\
+\multicolumn{7}{l}{\footnotesize (see the mechanism table on village characteristics).}\\
+\multicolumn{7}{l}{\footnotesize Exposure windows are May-to-May 12-month blocks aligned to PODES enumeration;}\\
+\multicolumn{7}{l}{\footnotesize window t-1 lies fully before the conflict reference window.}\\
+\multicolumn{7}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}

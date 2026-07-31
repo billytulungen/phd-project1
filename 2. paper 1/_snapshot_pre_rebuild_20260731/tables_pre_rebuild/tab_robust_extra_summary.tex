@@ -1,0 +1,29 @@
+\begin{sidewaystable}[p]
+\centering
+\caption{Additional Robustness Checks: nb2005 Baseline (Primary)}
+\label{tab:robust_extra_nb2005}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Specification & $\hat{\beta}$ & SE & $N$ & Note \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Province $\times$ Wave Fixed Effects}} \\
+Village + wave FE (baseline) & $-0.0125^{***}$ & $( 0.0026)$ &   264,915 & Headline specification \\
+Village + province$\times$wave FE & $-0.0077^{***}$ & $( 0.0027)$ &   264,915 & Absorbs province-level shocks \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel B: Balanced Panel}} \\
+Unbalanced (baseline) & $-0.0125^{***}$ & $( 0.0026)$ &   264,915 & All villages \\
+Balanced (7 waves) & $-0.0125^{***}$ & $( 0.0026)$ &   264,915 & 0 obs dropped for balance \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel C: Always-Treated Villages}} \\
+\multicolumn{5}{p{0.95\linewidth}}{\footnotesize Under the absorbing windowed-first-exposure design, villages already exposed at the survey baseline ($g\_wave = 2$, i.e., first exposure at or before the 2005 wave) are excluded from $g$ by construction, so there is no separate always-treated group left to drop as an ablation; this concern is structural to the design rather than a further robustness check.} \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel D: Forward-Lag Placebo (No Anticipation)}} \\
+$D_{\text{treat}}$ (current) & $-0.0131^{***}$ & $( 0.0030)$ &   264,915 & Headline treatment, jointly estimated with lead \\
+$F1\_D_{\text{treat}}$ (future, placebo) & $-0.0015^{}$ & $( 0.0041)$ &   264,915 & $t=-0.37$, $p=0.712$ (see notes) \\
+\midrule
+\multicolumn{5}{p{0.95\linewidth}}{\textit{Notes:} Baseline: absorbing two-way fixed-effects LPM with village and wave fixed effects, matching Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict. Sample: KRB Medium/High seismic hazard zones, nb2005 windowed first-exposure design. Panel~A replaces wave FE with province$\times$wave FE to absorb regional time trends. Panel~D leads $D_{\text{treat}}$ by one wave to test for anticipation. Standard errors clustered at village level.
+$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.} \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}
