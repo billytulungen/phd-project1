@@ -6,7 +6,18 @@ Scope: claims in `quality_reports/2026-07-31_match_rate_audit_REPORT.md` and
 Method: independent recomputation with fresh scripts (`1. dofiles/diagnostics/zz_fable2b_*`),
 never re-running the originals. All data READ-ONLY.
 
-STATUS: IN PROGRESS — sections are appended as each verdict lands.
+STATUS: COMPLETE. Scripts: `zz_fable2b_crosswalk_claims.py`,
+`zz_fable2b_claim1_subset.py`, `zz_fable2b_ipe_reverify.py`,
+`zz_fable2b_gap_bybin.py` (logs of the same names in `2. log/`).
+
+Bottom line: the match-rate audit is solid — claims 1–4 replicate essentially
+exactly from independent code, and the merger/renumbering alternative to the
+crosswalk defect is refuted by direct name-across-wave checks. The rebuild
+case (claim 1) stands and is, if anything, conservative (broad count 1,385).
+The IPE report's design and conclusion hold, but two quantitative statements
+should not be quoted as-is: the 64.0%/37.1% "ceiling" (beaten by a logistic:
+68.7%/37.5%) and the 18–87 (1–5%) gap bound (a per-bin calibration gives up
+to ~139, i.e. up to ~7.6%).
 
 ## Verdict table (updated as work completes)
 
@@ -16,8 +27,8 @@ STATUS: IN PROGRESS — sections are appended as each verdict lands.
 | 2 | Four match rates 97.80 / 87.79 (90.84) / 99.40 / 50.94 (55.95) | **CONFIRMED** (all five figures exact) | 97.80 / 87.79 / 90.84 / 99.40 / 50.94 / 55.95 | 97.80 / 87.79 / 90.84 / 99.40 / 50.94 / 55.95 |
 | 3 | Balance rate 62,744 = 91.51% of 68,566; 62,283 = 90.84% | **CONFIRMED**, incl. denominator choice | 62,744 / 68,566 / 91.51% / 461 quality-rule gap | identical, recomputed from the unbalanced panel |
 | 4 | Selective attrition 93.92% vs 18.87% | **CONFIRMED**, with a caveat the report omits | 61,751/65,747 and 532/2,819 | identical; but absent villages are smaller (median pop 1,279 vs 2,022), 8.9% nagari (vs 0.4%), and 38.8% appear in only one PODES wave ever |
-| 5 | IPE ceiling 64.0% sens @ 37.1% prec; 64.3% per-event offset; split honest | PENDING | — | — |
-| 6 | Pre-2013 gap = 18–87 treated village-waves (1–5%) | PENDING | — | — |
+| 5 | IPE cannot reproduce D_mmi6; ceiling 64.0% sens @ 37.1% prec; 64.3% per-event offset; split honest | **PARTIALLY WRONG** (conclusion holds; the "ceiling" is not a ceiling) | 64.0% @ 37.1% is "the best any point-source predictor can do" | a richer logistic reaches **68.7% @ 37.5%** and 62.9% @ 45.8% — better, still unusable as treatment. Split honest (0 overlap, 0 near-duplicate leakage); decomposition 64.3% replicates and survives an unbiased split-half check (64.0%) |
+| 6 | Pre-2013 gap = 18–87 treated village-waves (1–5% of 1,824) | **PARTIALLY WRONG** (range too tight at the top; direction and "minor" verdict hold) | 18–87 (global calibration scalars 0.48 / 0.70) | raw ≈ 9 / 66; global-corrected ≈ 18 / 95; **per-magnitude-bin corrected ≈ 139** (7.6% of treated). Calibration is unidentified exactly where the missing events live (M<5.5: 1 and 0 treated holdout rows) |
 
 ## Details
 
@@ -65,6 +76,12 @@ Nuances the original underplays:
    "pre-2005 MFD lineage wins" diagnosis.
 3. Fused (390) and orphaned (688) overlap by ~21 villages; the report presents
    them as a partition of 1,071. Cosmetic.
+4. The "roughly 5% of apparent split cases are crosswalk errors" line checks
+   out: 369 fused carriers / 6,903 balanced villages ever `had_pemekaran==1`
+   = 5.3%.
+5. The flagship example replicates in the raw crosswalk: `1101010012`
+   (LABUHAN BAKTI) has no 2005 crosswalk row and every wave 2008–2024 is
+   `direct_mfd`-anchored to `1101010002` (LABUHAN BAJAU).
 
 ### Claims 2 and 3 — the four match rates and the balance rate: CONFIRMED
 
@@ -149,3 +166,60 @@ verdict survives: even the better frontier never reaches an operating point
 usable as treatment (at ~63% sensitivity, 54% of flags are still false; at
 ~52% precision, a third of true treatments are missed). "IPE cannot replace
 ShakeMap for D_mmi6" stands; the specific ceiling numbers do not.
+
+**Residual decomposition: CONFIRMED, and strengthened.** My independent fit
+reproduces the per-event-offset share at exactly **64.3%**. Because the
+original computes each event's offset from the same holdout rows it then
+explains, the share could in principle be inflated for thin events; an
+unbiased split-half version (offset estimated on one random half of each
+event's rows, variance reduction measured on the other half, 236,359 rows)
+gives **64.0%** — the claim is not an artifact of in-sample offsets.
+
+Verdict on claim 5: PARTIALLY WRONG in one specific sentence ("the best any
+point-source predictor can do with this information" — false, the binned
+lookup is dominated by a smooth logistic in M, R, depth), CONFIRMED in its
+design (split honest, zero leakage, all headline counts replicate) and in its
+operative conclusion (no usable operating point; do not patch `D_mmi6`).
+
+### Claim 6 — the pre-2013 gap bound: PARTIALLY WRONG (upper end understated)
+
+Scripts: `zz_fable2b_ipe_reverify.py` part 4, `zz_fable2b_gap_bybin.py`.
+
+Replication first: global calibration ratios replicate exactly (bins 0.48 =
+1,215/2,533; logistic 0.70 = 1,771/2,533 — all three integers identical to
+the original despite an independent logistic optimizer). Missing
+pre-2013 events above the screen: 10,234, matching. My raw logistic L1
+in-sample count is 66 against their 61 (independent optimizer, same features
+— agreement to within 8%), bins raw 8.8 vs their 9.
+
+The attack the prompt asked for — is a single global rescale defensible? —
+lands. The calibration ratio is strongly heterogeneous across magnitude:
+
+| M bin | holdout actual treated rows | ratio (expected/actual) |
+|---|---|---|
+| 4.0–5.0 | 1 | 0.20 (unidentified) |
+| 5.0–5.5 | 0 | undefined |
+| 5.5–6.0 | 195 | 0.64 |
+| 6.0–6.5 | 190 | 2.22 (OVER-predicts) |
+| 6.5–7.0 | 78 | 2.84 (OVER-predicts) |
+| 7.0+ | 2,069 | 0.48 |
+
+The global 0.70 is dominated by M7+ rows, yet the missing events are
+overwhelmingly small (M<5.5: 9,647 of 10,234). Where do the expected counts
+come from? L1-years in-sample decomposition (sum-of-p): M<5.5 contributes
+33.9 of the 66.3 raw total, M7+ contributes 29.3 — and correcting per bin
+instead of globally moves the total from 95 to **139** (the 0.48 ratio in the
+well-identified M7+ bin inflates its contribution to 61, and the M4–5 bin's
+0.20 ratio — resting on a single treated holdout row — inflates its 7.5 to 37).
+
+So: their 18–87 range is not wrong in direction, but the upper end is not
+robust to the functional form of the correction. A defensible statement is
+**roughly 9 to 139 additional treated village-waves, i.e. 0.5% to 7.6% of the
+1,824 treated**, with the honest caveat that the calibration is essentially
+unidentified below M5.5 (where most missing events sit) because the holdout
+contains at most one treated village-event there. Their own report does flag
+the correction as "order-of-magnitude, not precise", which partially
+anticipates this, but the "1% to 5%" sentence and the 87 upper bound should
+not be quoted as a bound. The qualitative reading — the gap is minor relative
+to 1,824, and the bias direction is attenuation toward zero — survives at 139
+just as it does at 87.

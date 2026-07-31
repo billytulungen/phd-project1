@@ -162,6 +162,14 @@ row** and are nonetheless anchored elsewhere later:
 | Fused into a *different* 2005 village's unit | 390 |
 | Orphaned onto a parent with no 2005 anchor row | 688 |
 
+**Correction, 2026-07-31** (`2026-07-31_fable2b_reverification_REPORT.md`): the
+last two rows are **not a partition** of the 1,071, they overlap by about 21
+villages (390 + 688 = 1,078 > 1,071). Everything else in this section was
+replicated exactly by an independent recomputation, which also found the 1,071
+to be a **floor**: relaxing the same-name filter raises it to 1,385, and 87.4%
+of these villages appear in all seven waves under their own id with the same
+name, which refutes the merger/renumbering explanation directly.
+
 These are not village mergers. A merged village stops appearing in PODES; 936 of
 these appear under their own id in **every** wave. Example: `1101010012`
 LABUHAN BAKTI has its own 2005 row, and from 2008 through 2024 every one of its

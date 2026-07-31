@@ -90,7 +90,16 @@ Weighting buys sensitivity by destroying precision: A3 flags roughly twice as
 many village-years as are truly treated, so about half of its treatment
 assignments are wrong.
 
-**The ceiling.** Replacing the parametric model with a non-parametric lookup,
+**A benchmark, NOT a ceiling** (corrected 2026-07-31 after adversarial
+re-verification, `2026-07-31_fable2b_reverification_REPORT.md`). This block
+originally called the non-parametric lookup a "model-free ceiling" on what any
+point-source predictor could achieve. That was overstated: a logistic in
+M, M², ln R, M·ln R and depth beats it, reaching **68.7% sensitivity at 37.5%
+precision**, and 62.9% at 45.8%. The lookup below is therefore a benchmark, not
+a bound. The operative conclusion is unchanged, because no operating point of
+either model avoids roughly 50% false flags or roughly 35% missed treatments.
+
+Replacing the parametric model with a non-parametric lookup,
 the empirical P(MMI >= VI | magnitude bin, distance bin) estimated on training
 events and applied to held-out events, gives the best any point-source predictor
 can do with this information:
@@ -103,7 +112,8 @@ can do with this information:
 | 0.5 | 1,124 | 23.3% | 52.2% |
 
 At best, 64% of true treatments recovered while 63% of the flagged village-years
-are false positives. There is no operating point that is simultaneously accurate
+are false positives, and the richer logistic noted above only pushes that to
+68.7% at 37.5%. There is no operating point that is simultaneously accurate
 enough to define treatment.
 
 ## Result 4: why, and how much of it is irreducible
@@ -218,10 +228,20 @@ The primary treatment `L1_D_mmi6` lags to 2004, 2007 and 2010 for waves 2005,
 
 ## Reading
 
-The pre-2013 ShakeMap gap plausibly hides on the order of **18 to 87 additional
-treated village-waves**, that is roughly **1% to 5%** of the treated count. By
-year the largest single contribution is 2004 (the Aceh year, where the M9.1 event
-itself is mapped but many aftershocks are not).
+**CORRECTED 2026-07-31** after adversarial re-verification
+(`2026-07-31_fable2b_reverification_REPORT.md`). This section originally read
+"18 to 87 additional treated village-waves, roughly 1% to 5%". That upper end is
+understated, because the single global calibration ratio hides very
+heterogeneous calibration across the magnitude range: roughly 0.64 at M5.5–6,
+**2.2–2.8 over-prediction at M6–7**, 0.48 at M7+, and effectively unidentified
+below M5.5, which is where 9,647 of the 10,234 missing events sit. Correcting
+per bin instead of globally gives about **139** extra L1 in-sample village-waves
+rather than 87.
+
+The defensible statement is therefore a range of roughly **9 to 139 additional
+treated village-waves, that is 0.5% to 7.6%** of the 1,824 treated. Do not quote
+"1–5%" as a bound. By year the largest single contribution is 2004 (the Aceh
+year, where the M9.1 event itself is mapped but many aftershocks are not).
 
 So the gap is large in *event count* and small in *treatment consequence*. The
 direction is the expected one: some genuinely treated villages are coded as
