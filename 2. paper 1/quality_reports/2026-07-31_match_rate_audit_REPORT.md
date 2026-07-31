@@ -244,6 +244,18 @@ ShakeMap:
 | 2000–2012 | 41% – 68% per year |
 | 2013–2024 | **100% every year** |
 
+**Correction, 2026-07-31** (`diagnostics/zz_diag_eq_catalog.py`): "M≥5.5" is not
+the same object on both sides of 2013. USGS switched moment-magnitude reporting
+from mwc/mwb to mww (W-phase) at exactly this boundary; among M≥5.5 events mwc
+fell 58.7%→0.8% while mww rose 8.0%→87.9%, and although the total event count is
+flat (29,679 vs 30,297) the whole magnitude distribution shifted down about 0.1
+(mean 4.594→4.492). Pre-2013 magnitudes are therefore slightly inflated relative
+to the later scale, which inflates the pre-2013 denominator here. At the
+scale-equivalent threshold M≥5.6, pre-2013 coverage is **57.0%** rather than
+53.2% (60.4% at M≥5.7). The cliff is real and survives the correction, since the
+scale shift accounts for only about 4 of the roughly 47 percentage points, but
+the honest figure to quote is **53–57%**, not 53.2%.
+
 This is a property of the USGS archive, not of this pipeline: spot checks on the
 largest missing events (`usp000d0v4` M7.3 2004, `usp000e8ys` M7.6 2006,
 `usp0009y2g` M6.5 2000, `usp000by7z` M6.9 2003, `usp000hz7h` M6.7 2011) confirm
