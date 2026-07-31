@@ -125,3 +125,27 @@ Split check (independent reconstruction, seed 42): 1,423 events, 996 train /
 MMI>=6 = 2,533; holdout village-years 351,456 of which 2,521 treated. All
 match the report exactly. Near-duplicate events (same rounded lat/lon/mag/year
 under two catalogue ids) straddling the split: **0** — no soft leakage.
+
+**The "non-parametric ceiling" is not a ceiling.** Script
+`1. dofiles/diagnostics/zz_fable2b_ipe_reverify.py`. A logistic classifier
+P(MMI>=VI) in M, M², lnR, M·lnR, depth, depth·lnR, lnR² — trained on the same
+996 training events, evaluated on the same held-out village-years — beats the
+report's claimed best operating point (64.0% sensitivity @ 37.1% precision):
+
+| cut | flagged | sensitivity | precision |
+|---|---|---|---|
+| 0.02 | 15,193 | 93.2% | 15.5% |
+| 0.05 | 6,075 | 78.7% | 32.6% |
+| 0.10 | 4,617 | **68.7%** | **37.5%** |
+| 0.20 | 3,463 | 62.9% | 45.8% |
+| 0.30 | 2,678 | 54.8% | 51.6% |
+| 0.50 | 1,440 | 36.3% | 63.6% |
+
+The binned lookup the report used as its "model-free ceiling" is actually
+worse than a smooth parametric probability model (bins waste data in the
+sparse near field), so calling 64.0/37.1 "the best any point-source predictor
+can do with this information" is wrong as stated. However, the substantive
+verdict survives: even the better frontier never reaches an operating point
+usable as treatment (at ~63% sensitivity, 54% of flags are still false; at
+~52% precision, a third of true treatments are missed). "IPE cannot replace
+ShakeMap for D_mmi6" stands; the specific ceiling numbers do not.

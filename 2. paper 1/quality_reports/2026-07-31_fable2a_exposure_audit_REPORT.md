@@ -62,4 +62,42 @@ Quantification of within-village pixel spread on spot-check events below.
 
 ## Verified numbers
 
-(to be appended)
+### V1. Raster inventory (zz_fable2a_raster_inventory.py, executed 2026-07-31)
+- 1,672 mmi_mean.flt rasters. Declared nodata: 999.0 for 1,323; **None for 349**.
+- The 999.0 fallback in `04a_mmi_spatial_join_native.py:126` is SAFE: full scan of all 349
+  None-nodata MMI rasters found ZERO values outside [0,12]; 40-raster random scan also clean.
+  MMI is on the 1-10 intensity scale everywhere sampled (max observed 10.0, 2012 event).
+- **All rasters have CRS=None** (.flt/.hdr without .prj). The pipeline implicitly assumes
+  EPSG:4326; bounds are degree-valued and consistent with lon/lat. Works, but unasserted.
+- Pixel sizes vary by vintage: 0.00833 deg (~0.86 km2), 0.01667 deg (~3.44 km2),
+  0.03333 deg (~13.8 km2 — the 2004 Aceh and 2005 Nias mega-events).
+
+### V2. PGA units (zz_fable2a_pga2012_units.py + zz_fable2a_wald_units_check.py, executed)
+- 1,323 log-scale (ln g) vs 349 linear rasters; autodetect threshold (-0.5) separates them
+  cleanly in the scans run.
+- 6 linear rasters have max>150 "%g" (up to 848.5, 2012 M8.6): SUSPICIOUS but RESOLVED —
+  pixel-level comparison of Wald-1999 MMI vs each event's own mmi_mean.flt shows the %g
+  reading fits (bias +0.2..+1.2 MMI) while a cm/s2 reading misfits badly (-2.4..-3.4).
+  The 848%g pixels are offshore near-fault model extremes, not a unit error.
+  2012 official raster = exactly 100x its own pga.shp contours (g), confirming %g.
+- VERDICT: no repeat of the 100x PGA bug in the current code path.
+
+### V3. Zonal spot-check (zz_fable2a_zonal_spotcheck.py, executed; 3 events)
+- Reproduction: recomputed zonal means match the live `mmi_event_native_b2005.csv`
+  EXACTLY (max|diff| = 0.000000; row counts identical) for usp000ej1c (Yogya 2006),
+  usp000h237 (Padang 2009), us10007ghm (Pidie Jaya 2016). Live CSV = current code.
+- **Small-village dropout (F1) CONFIRMED AND MATERIAL** (production call uses default
+  all_touched=False, pixel-CENTER rule, unweighted mean — NOT area-weighted):
+  - Yogya 2006 (px 0.00833): 556/15,775 in-bbox villages got count==0; 20 of them have
+    all_touched mean>=6 (vs 304 treated).
+  - Padang 2009 (px 0.01667): 1,821/11,719 dropped; **272 with mean>=6** (vs 1,168 treated).
+  - Pidie Jaya 2016 (px 0.00833): 1,236/6,913 dropped; **403 with mean>=6** (vs 705
+    treated = **+57% of the treated set misclassified as unexposed** for this event).
+  These villages are silently zero-filled in 12b Step 5 and become never/not-yet-treated
+  controls in the first-exposure assignment (10_build_event_assignment reads the same CSV).
+- Village sizes vs pixel: 7.6% of the 72,744 valid polygons are smaller than one 0.00833-deg
+  pixel; 34.6% smaller than one 0.01667-deg pixel; 70.5% smaller than one 0.03333-deg pixel.
+- **Threshold conservatism (F6) is MINOR**: within-village pixel spread max-mean has median
+  0.02, p99 0.25-0.61 MMI. Villages with pixel-max>=6 but mean<6: +7.6% (Yogya), +6.7%
+  (Padang), +1.8% (Pidie Jaya) relative to the treated count. ShakeMap fields are smooth at
+  village scale; the mean-vs-max choice is second-order next to the dropout issue above.

@@ -34,7 +34,7 @@ di "cat5 share of gate-positive: " %5.2f 100*r(N)/`gate03' "%"
 *=======================================================================
 di as res _n "===== ITEM 2: PODES 2005 distance 98/99 heap (raw) ====="
 *=======================================================================
-use r902bk21 r902bk22 r902bk3 r902bk4 r902ck21 desa_id prop kab using ///
+use r902bk21 r902bk22 r902bk3 r902bk4 r902ck21 id r101b using ///
     "`PDS'/PODES 2005/podes05.dta", clear
 destring r902bk21 r902bk22 r902bk3 r902bk4 r902ck21, replace
 
@@ -65,10 +65,9 @@ summ r902bk3 if inrange(r902bk21,1,20), detail
 
 di "--- 2d. heap share by province ---"
 gen byte heap = inlist(r902bk21,98,99)
-gen prov2 = prop
-capture confirm string variable prop
-if !_rc destring prop, gen(prov2n) force
-else gen prov2n = prop
+capture confirm string variable r101b
+if !_rc destring r101b, gen(prov2n) force
+else gen prov2n = r101b
 tab prov2n heap, row m
 
 di "--- 2e. transport cost r902bk4 heap vs bands ---"
