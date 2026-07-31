@@ -233,6 +233,13 @@ if not rows_b:
     log.warning("no village-event pairs survived the screen")
     sys.exit(0)
 
+CALIB = {"bins": te_pb.sum() / actual, "logistic": te_pl.sum() / actual}
+log.info("")
+log.info("  Both estimators UNDER-predict on holdout, so raw expected counts are")
+log.info("  biased downward. Every gap figure below is also reported divided by")
+log.info(f"  its calibration ratio (bins {CALIB['bins']:.2f}, "
+         f"logistic {CALIB['logistic']:.2f}).")
+
 res = {}
 for lab, rows in [("bins", rows_b), ("logistic", rows_l)]:
     d = pd.concat(rows, ignore_index=True)
@@ -243,7 +250,22 @@ for lab, rows in [("bins", rows_b), ("logistic", rows_l)]:
     log.info("")
     log.info(f"  [{lab}] village-event pairs with P>0: {len(d):,}")
     log.info(f"  [{lab}] EXPECTED extra MMI>=VI village-YEARS, 2000-2012: "
-             f"{g.p_year.sum():,.0f}")
+             f"{g.p_year.sum():,.0f}  "
+             f"(calibration-corrected {g.p_year.sum()/CALIB[lab]:,.0f})")
+
+# restrict to villages that actually enter the estimation sample
+krb = pd.read_csv(PROJECT_ROOT / "4. cleandata/krb_flag_native_b2005.csv",
+                  dtype={"id_parent_2005": str})
+krb["id_parent_2005"] = krb["id_parent_2005"].str.zfill(10)
+ins = set(krb.loc[krb.in_sample == 1, "id_parent_2005"])
+log.info("")
+log.info(f"  villages with in_sample==1 in the KRB roster: {len(ins):,}")
+for lab, g in res.items():
+    gi = g[g.id_parent_2005.isin(ins)]
+    log.info(f"  [{lab}] of the expected extra, inside in_sample==1: "
+             f"{gi.p_year.sum():,.0f} "
+             f"(corrected {gi.p_year.sum()/CALIB[lab]:,.0f})")
+    res[lab] = g.assign(in_sample=g.id_parent_2005.isin(ins).astype(int))
 
 # ── 5. Put it next to what the panel already has ─────────────────────────────
 ann = pd.read_csv(PROJECT_ROOT / "3. temp/mmi_annual_raster_native_b2005.csv",
@@ -286,16 +308,25 @@ except Exception:                                            # noqa: BLE001
 
 summary = []
 for lab, g in res.items():
-    l1 = g[g.year.isin(L1_YEARS)].p_year.sum()
-    wn = g[g.year.isin(WIN_YEARS)].p_year.sum()
+    gi = g[g.in_sample == 1]
+    l1, wn = gi[gi.year.isin(L1_YEARS)].p_year.sum(), gi[gi.year.isin(WIN_YEARS)].p_year.sum()
+    c = CALIB[lab]
     log.info("")
-    log.info(f"  [{lab}] expected extra treated village-years in L1 lag years "
-             f"(2004/2007/2010): {l1:,.0f}")
-    log.info(f"  [{lab}] expected extra in windowed-exposure years "
-             f"(2006/07/09/10/12): {wn:,.0f}")
-    summary.append({"estimator": lab, "expected_2000_2012": res[lab].p_year.sum(),
-                    "expected_L1_years": l1, "expected_window_years": wn,
+    log.info(f"  [{lab}] in_sample==1, L1 lag years (2004/2007/2010): "
+             f"{l1:,.0f} expected  ->  {l1/c:,.0f} calibration-corrected")
+    log.info(f"  [{lab}] in_sample==1, windowed years (2006/07/09/10/12): "
+             f"{wn:,.0f} expected  ->  {wn/c:,.0f} calibration-corrected")
+    summary.append({"estimator": lab, "calibration_ratio": c,
+                    "expected_2000_2012": g.p_year.sum(),
+                    "expected_2000_2012_corrected": g.p_year.sum() / c,
+                    "expected_L1_insample": l1, "expected_L1_insample_corrected": l1 / c,
+                    "expected_window_insample": wn,
+                    "expected_window_insample_corrected": wn / c,
                     "observed_2000_2012": len(obs_hi)})
+
+log.info("")
+log.info("  BENCHMARK: the panel currently records 1,824 treated village-waves")
+log.info("  (L1_D_mmi6==1 & in_sample==1) across ALL seven waves.")
 
 pd.DataFrame(summary).to_csv(
     PROJECT_ROOT / "5. output/tables/ipe_gap_pre2013_summary.csv", index=False)
