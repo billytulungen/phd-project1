@@ -37,7 +37,7 @@ Line numbers cited in §0 below refer to the **`- layout.txt`** file.
 
 # 0. Map of the Manual
 
-Line numbers refer to `causal.layout.txt`; page numbers to the PDF.
+Line numbers refer to the `- layout.txt` file; page numbers to the PDF.
 
 | # | Entry | Page | Line |
 |---|---|---|---|
