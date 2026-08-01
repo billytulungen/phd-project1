@@ -50,7 +50,9 @@
       "Bash(grep -niE \"0.0056|0.0093|0.0094|spatial.{0,15}HAC\" main.tex)",
       "Bash(cd \"/Users/billytulungen/.claude/projects/-Users-billytulungen-PhD-Project/memory\" && grep -n \"missing-indicator\\\\|missing indicator\" MEMORY.md project_primary_spec_resolution_20260728.md 2>/dev/null | head)",
       "Bash(cp \"3. temp/peta_desa_2005.gpkg\" \"_snapshot_pre_rebuild_20260731/peta_desa_2005_PREFIX.gpkg\")",
-      "Bash(rm -f \"3. temp/peta_desa_2005.gpkg\")"
+      "Bash(rm -f \"3. temp/peta_desa_2005.gpkg\")",
+      "Bash(awk '{print \"  \"$5/1e6\" MB  \"$6\" \"$7\" \"$8\"  \"$NF}')",
+      "Bash(awk '{print \"  panel: \"$5/1e6\" MB  \"$6\" \"$7\" \"$8}')"
     ]
   },
   "hooks": {
