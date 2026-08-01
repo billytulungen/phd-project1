@@ -100,11 +100,23 @@ if len(sys.argv) > 1:
 else:
     NATIVE_SPECS = _ALL_NATIVE_SPECS
 
+# [2026-08-01] Extended back to 1990. The panel itself only ever looks up lags
+# from 2002 on, so the extra years add nothing to the annual exposure the
+# regressions read. They matter for COHORT VALIDITY: 12d assigns a village's
+# first-exposure wave with `collapse (min) first_event` over this event set, so a
+# window starting in 2000 silently labels a village first exposed in 2004 even if
+# its true first strong shaking was in 1994. Under Callaway-Sant'Anna the cohort
+# is the identifying structure and the comparison group must genuinely be
+# not-yet-treated, so a truncated history contaminates it. Aceh and the west
+# coast of Sumatra, which carry most of the identification after the 2026-08-01
+# rebuild, are also the most seismically active parts of the country and thus the
+# most likely to be mislabelled. USGS ShakeMap coverage of M>=5.5 events is flat
+# at roughly 50-60% back to 1980, so 1990 costs little and buys a real check.
+WINDOW_MIN, WINDOW_MAX = 1990, 2024
 WINDOWS = [
     (yr, date(yr, 1, 1), date(yr, 12, 31))
-    for yr in range(2000, 2025)
+    for yr in range(WINDOW_MIN, WINDOW_MAX + 1)
 ]
-WINDOW_MIN, WINDOW_MAX = 2000, 2024
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 logging.basicConfig(
