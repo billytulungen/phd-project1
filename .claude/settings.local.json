@@ -56,7 +56,8 @@
       "Bash(grep -vE \"^\\\\s*$\")",
       "WebFetch(domain:ghsc.code-pages.usgs.gov)",
       "WebFetch(domain:www.iitk.ac.in)",
-      "WebFetch(domain:usgs.github.io)"
+      "WebFetch(domain:usgs.github.io)",
+      "Bash(awk '{print \" \"$5/1000\" KB \"$6\" \"$7\" \"$8}')"
     ]
   },
   "hooks": {
