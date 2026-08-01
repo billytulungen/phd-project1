@@ -53,7 +53,10 @@
       "Bash(rm -f \"3. temp/peta_desa_2005.gpkg\")",
       "Bash(awk '{print \"  \"$5/1e6\" MB  \"$6\" \"$7\" \"$8\"  \"$NF}')",
       "Bash(awk '{print \"  panel: \"$5/1e6\" MB  \"$6\" \"$7\" \"$8}')",
-      "Bash(grep -vE \"^\\\\s*$\")"
+      "Bash(grep -vE \"^\\\\s*$\")",
+      "WebFetch(domain:ghsc.code-pages.usgs.gov)",
+      "WebFetch(domain:www.iitk.ac.in)",
+      "WebFetch(domain:usgs.github.io)"
     ]
   },
   "hooks": {
