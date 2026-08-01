@@ -29,16 +29,16 @@ from collections import defaultdict
 BBOX = ("&minlatitude=-15&maxlatitude=10&minlongitude=90&maxlongitude=145")
 ERAS = [(1990, 1995), (1995, 2000), (2000, 2005), (2005, 2010),
         (2010, 2015), (2015, 2020), (2020, 2025)]
-PER_ERA = 4
-RATE = 0.5
+PER_ERA = 2
+RATE = 2.5
 
 
 def get(url):
-    for _ in range(4):
+    for _ in range(6):
         try:
             return json.load(urllib.request.urlopen(url, timeout=40))
         except Exception:
-            time.sleep(2.0)
+            time.sleep(6.0)
     return None
 
 
