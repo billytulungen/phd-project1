@@ -190,7 +190,11 @@ with **kabupaten × year fixed effects** `α_kt`. Identification: **variation in
 villages within the same kabupaten in the same year.** This differences out prices, aid programmes,
 administrative response, provincial policy, and the drift of Islamic holidays through the Gregorian calendar.
 
-Standard errors clustered at village; kabupaten-level clustering as robustness.
+⚠️ **`Z_v` must include KRB (long-run seismic hazard zone) and VS30 in the CORE specification, not as
+robustness.** They proxy the unobserved history of past shaking, which is correlated with current `MMI_v`
+through fault proximity. Omitting them biases `β` upward. See §7.1.
+
+**Clustering.** See §7.2 — the level is not obvious and is itself a research decision.
 
 **Secondary:** village fixed effects on villages sampled in ≥ 2 waves.
 
