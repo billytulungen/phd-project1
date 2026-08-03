@@ -65,7 +65,8 @@
       "Bash(grep -vE \"^\\\\. |^> |^$\" \"2. log/08_conley_fwl_export_nb2005.log\")",
       "Bash(grep -vE \"^\\\\. |^> |^$\" \"2. log/08_sutva_export_nb2005.log\")",
       "Bash(which stata-mp *)",
-      "Bash(grep -vE \"^$\")"
+      "Bash(grep -vE \"^$\")",
+      "Bash(echo \"=== EXIT $? ===\")"
     ]
   },
   "hooks": {
