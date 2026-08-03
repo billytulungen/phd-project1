@@ -17,7 +17,13 @@ log using "2. log/08_sutva_export_nb2005.log", replace text
 di as text "==== SUTVA export - absorbing first exposure (windowed) ===="
 di as text " Date: $S_DATE $S_TIME"
 
-import delimited "3. temp/village_centroids_2003.csv", clear varnames(1) stringcols(1)
+* [2026-08-03 FIX] Same defect as 08_conley_fwl_export_nb2005.do: the panel's
+* `id_parent_2003` is a LEGACY NAME for the native 2005 boundary (renamed by
+* M1_dropin), so 2003-keyed centroids merged onto it compared two different
+* universes and dropped ~16% of rows without warning. Use the p2005 centroids and
+* rename the key to the legacy name the merge below expects.
+import delimited "3. temp/village_centroids_p2005.csv", clear varnames(1) stringcols(1)
+rename id_parent_2005 id_parent_2003
 destring lon lat, replace force
 tempfile cent
 save `cent'

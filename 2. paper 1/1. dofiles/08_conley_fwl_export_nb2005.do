@@ -27,7 +27,16 @@ di as text " Date: $S_DATE $S_TIME"
 global ctrl_base "bxw_any_hh_elec_3 bxw_any_hh_elec_4 bxw_any_hh_elec_5 bxw_any_hh_elec_6 bxw_any_hh_elec_7 bxw_any_hh_elec_8 bxw_rd_asph_3 bxw_rd_asph_4 bxw_rd_asph_5 bxw_rd_asph_6 bxw_rd_asph_7 bxw_rd_asph_8 bxw_internet_3 bxw_internet_4 bxw_internet_5 bxw_internet_6 bxw_internet_7 bxw_internet_8 bxw_police_3 bxw_police_4 bxw_police_5 bxw_police_6 bxw_police_7 bxw_police_8 bxw_pusk_avail_3 bxw_pusk_avail_4 bxw_pusk_avail_5 bxw_pusk_avail_6 bxw_pusk_avail_7 bxw_pusk_avail_8 bxw_n_schl_prm_3 bxw_n_schl_prm_4 bxw_n_schl_prm_5 bxw_n_schl_prm_6 bxw_n_schl_prm_7 bxw_n_schl_prm_8 bxw_dist_district_cap_3 bxw_dist_district_cap_4 bxw_dist_district_cap_5 bxw_dist_district_cap_6 bxw_dist_district_cap_7 bxw_dist_district_cap_8"
 
 * centroids
-import delimited "3. temp/village_centroids_2003.csv", clear varnames(1) stringcols(1)
+* [2026-08-03 FIX] Was village_centroids_2003.csv, which is keyed on GENUINE 2003
+* boundary ids. The panel's `id_parent_2003` is only a LEGACY NAME: M1_dropin
+* renames id_parent_2005 to id_parent_2003 so the pre-existing battery runs
+* unchanged. Merging the 2003-keyed centroids onto 2005 ids therefore compared
+* two different universes and silently dropped 43,981 of 273,273 rows (16.1%),
+* which moved the Conley benchmark to -0.0177 against a primary of -0.0125.
+* The p2005 centroids are the matching universe; the key is renamed to the same
+* legacy name so the merge below is unchanged.
+import delimited "3. temp/village_centroids_p2005.csv", clear varnames(1) stringcols(1)
+rename id_parent_2005 id_parent_2003
 destring lon lat, replace force
 tempfile cent
 save `cent'
