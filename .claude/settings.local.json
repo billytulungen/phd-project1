@@ -59,7 +59,8 @@
       "WebFetch(domain:usgs.github.io)",
       "Bash(awk '{print \" \"$5/1000\" KB \"$6\" \"$7\" \"$8}')",
       "Bash(grep -vE \"INFO      $\")",
-      "Bash(grep -vE \"^\\\\. |^> |^$|^  [0-9]+\\\\. \" \"2. log/zz_diag_aceh_nias_split.log\")"
+      "Bash(grep -vE \"^\\\\. |^> |^$|^  [0-9]+\\\\. \" \"2. log/zz_diag_aceh_nias_split.log\")",
+      "Bash(grep -vE \"^\\\\. |^> |^$\" \"2. log/zz_diag_aceh_nias_split.log\")"
     ]
   },
   "hooks": {

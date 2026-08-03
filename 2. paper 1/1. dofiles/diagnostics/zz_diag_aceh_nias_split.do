@@ -91,42 +91,45 @@ restore
 *───────────────────────────────────────────────────────────────────────────────
 * The sequence of exclusions
 *───────────────────────────────────────────────────────────────────────────────
-tempname pf
-tempfile res
-postfile `pf' str28 spec double(b se t n nvill) using `res', replace
+* `distinct` is not installed here, and a tempfile handle is not visible inside a
+* program, so results are printed and accumulated in a matrix instead of posted.
+matrix R = J(7, 5, .)
+local rown ""
 
 capture program drop _run
 program define _run
-    args label cond
+    args label cond row
     qui reghdfe conflict_any D_treat $ctrl_base `cond', ///
         absorb(village_code wave_num) vce(cluster village_code)
     local b  = _b[D_treat]
     local se = _se[D_treat]
     local t  = `b'/`se'
     local n  = e(N)
-    qui distinct village_code `cond'
-    local nv = r(ndistinct)
+    * villages = number of clusters, which reghdfe already stores
+    local nv = e(N_clust)
     di as text "  " %-26s "`label'" "  b=" %8.5f `b' "  se=" %7.5f `se' ///
        "  t=" %6.2f `t' "  N=" %9.0fc `n' "  desa=" %7.0fc `nv'
-    post $PF ("`label'") (`b') (`se') (`t') (`n') (`nv')
+    matrix R[`row', 1] = `b'
+    matrix R[`row', 2] = `se'
+    matrix R[`row', 3] = `t'
+    matrix R[`row', 4] = `n'
+    matrix R[`row', 5] = `nv'
 end
-global PF `pf'
 
 di _newline _dup(74) "="
 di "D_treat ON conflict_any, PROGRESSIVE EXCLUSIONS"
 di _dup(74) "="
-_run "1 full sample"            ""
-_run "2 drop Aceh"              "if aceh==0"
-_run "3 drop Nias"              "if nias==0"
-_run "4 drop Aceh AND Nias"     "if aceh==0 & nias==0"
-_run "5 drop 2004-05 cohort"    "if g_wave!=2 | mi(g_wave)"
-_run "6 Aceh+Nias ONLY"         "if aceh==1 | nias==1"
-_run "7 drop Sumatra entirely"  "if !inlist(_p,\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\",\"19\",\"21\")"
+_run "1 full sample"            ""                              1
+_run "2 drop Aceh"              "if aceh==0"                    2
+_run "3 drop Nias"              "if nias==0"                    3
+_run "4 drop Aceh AND Nias"     "if aceh==0 & nias==0"          4
+_run "5 drop 2004-05 cohort"    "if g_wave!=2"                  5
+_run "6 Aceh+Nias ONLY"         "if aceh==1 | nias==1"          6
+_run "7 drop all Sumatra"       "if real(_p)>21"                7
 
-postclose `pf'
-use `res', clear
-export delimited using "5. output/tables/aceh_nias_split.csv", replace
-di _newline "saved: 5. output/tables/aceh_nias_split.csv"
+matrix colnames R = b se t N villages
+matrix rownames R = full dropAceh dropNias dropBoth drop0405cohort acehNiasOnly dropSumatra
+matrix list R
 
 di _newline "  READING: if row 4 is near zero and insignificant while row 6 is"
 di "  large, the estimate is an Aceh-Nias effect, not a general earthquake"
