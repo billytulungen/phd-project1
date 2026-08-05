@@ -90,6 +90,29 @@ di as text "  (6) w0=" %8.4f _b[d6_w0] " (" %6.4f _se[d6_w0] ")  w1=" %8.4f _b[d
 reghdfe conflict_warga d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
 di as text "  [warga] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
 
+* ── [2026-08-05] Kabupaten-clustered inference for the headline column ────────
+* The table below reports village-clustered SEs, the field convention. But
+* treatment here is earthquake exposure, which is strongly spatially clustered,
+* and the 2026-07-31 audit found village clustering understates SEs by roughly a
+* factor of two against kabupaten. A referee will ask. Rather than make them turn
+* to the appendix, compute it here and state it in the note. The point estimate is
+* unchanged by construction; only inference moves.
+capture confirm variable kab_id
+if _rc {
+    capture gen long kab_id = real(substr(id_parent_2005, 1, 4))
+    if _rc gen long kab_id = real(substr(id_parent_2003, 1, 4))
+}
+qui reghdfe conflict_any d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+local b_vil = _b[d6_w1]
+local t_vil = _b[d6_w1]/_se[d6_w1]
+qui reghdfe conflict_any d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster kab_id)
+local se_kab : display %6.4f _se[d6_w1]
+local t_kab  : display %5.2f _b[d6_w1]/_se[d6_w1]
+local p_kab  : display %5.3f 2*ttail(e(N_clust)-1, abs(_b[d6_w1]/_se[d6_w1]))
+local n_kab  = e(N_clust)
+di as text "  [cluster check] d6_w1 village t=" %5.2f `t_vil' ///
+   "   kabupaten SE=`se_kab' t=`t_kab' p=`p_kab' (`n_kab' clusters)"
+
 esttab m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", replace ///
     booktabs label nomtitles                                           ///
     mgroups("Outcome: any communal conflict (binary)", pattern(1 0 0 0 0 0) ///
@@ -100,6 +123,9 @@ esttab m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", 
     stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R-squared")) ///
     nonotes addnotes(                                                  ///
         "Standard errors clustered at village level in parentheses."   ///
+        "Earthquake exposure is spatially clustered, so village-level clustering may understate" ///
+        "uncertainty. Clustering column (3) at the kabupaten level instead (`n_kab' clusters) leaves" ///
+        "the point estimate unchanged and gives SE = `se_kab', t = `t_kab', p = `p_kab'." ///
         "All specifications include village and survey-wave fixed effects, plus seven baseline village" ///
         "characteristics interacted with wave dummies: household electricity, paved road, internet access," ///
         "police post, health centre, primary schools, and distance to the district capital." ///
