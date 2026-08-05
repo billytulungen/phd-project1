@@ -1,44 +1,42 @@
-% Rebuilt 2026-07-19 from verified post-data-layer-fix logs 13_stacked, 16_local,
-% 20_event_bootstrap, 22_local_matched, 23_disjoint_controls (all re-run 18 Jul). Event-level inference summary: every
-% event-level estimand side by side so the treated-village-weighted p-values are
-% anchored and not selectively reported.
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{lccccc}
 \toprule
- & Estimate & \multicolumn{2}{c}{Inference} & $p$ & Events \\
+ & Estimate & \multicolumn{2}{c}{Inference} & \(p\) & Events \\
 \cmidrule(lr){3-4}
  & & SE & 95\% CI & & \\
 \midrule
 \multicolumn{6}{l}{\emph{Panel A. Global staggered design (treated vs never/not-yet-treated controls)}} \\
 \midrule
-Pooled, variance-weighted (village clustered) & $-0.0173$ & $0.0031$ & --- & $<0.001$ & 26 \\
-\quad same, earthquake clustered              & $-0.0173$ & $0.0097$ & --- & $0.09$   & 26 \\
-Treated-village-weighted (event bootstrap)    & $-0.0180$ & $0.0094$ & $[-0.037,\,+0.000]$ & $0.052$ & 26 \\
-Equal-event mean                              & $-0.0065$ & $0.0117$ & --- & $0.58$ & 26 \\
-Disjoint controls, treated-wtd (event boot.)  & $-0.0180$ & $0.0096$ & $[-0.037,\,+0.001]$ & $0.060$ & 26 \\
+Pooled, variance-weighted (village clustered) & \(-0.0205\) & 0.0037 & --- & $<$0.001 & 22 \\
+same, earthquake clustered & \(-0.0205\) & 0.0104 & --- & 0.06 & 22 \\
+Treated-village-weighted (event bootstrap) & \(-0.0214\) & 0.0106 & \([-0.043,\,-0.001]\) & 0.04 & 22 \\
+Equal-event mean & \(-0.0012\) & 0.0156 & --- & 0.94 & 22 \\
+Disjoint controls, treated-wtd (event boot.) & \(-0.0203\) & 0.0120 & \([-0.045,\,0.003]\) & 0.09 & 22 \\
 \midrule
-\multicolumn{6}{l}{\emph{Panel B. Same-earthquake local design (treated vs felt-controls, MMI $\in[4,6)$)}} \\
+\multicolumn{6}{l}{\emph{Panel B. Same-earthquake local design (treated vs felt-controls, MMI \(\in[4,6)\))}} \\
 \midrule
-Unmatched pooled (village clustered)          & $-0.0127$ & $0.0032$ & --- & $<0.001$ & 29 \\
-\quad same, earthquake clustered              & $-0.0127$ & $0.0069$ & --- & $0.08$   & 29 \\
-Unmatched equal-event mean                    & $-0.0065$ & $0.0077$ & --- & $0.41$ & 29 \\
-Matched pooled (earthquake clustered)         & $-0.0162$ & $0.0065$ & --- & $0.019$ & 29 \\
-Matched treated-village-weighted (event boot.)& $-0.0181$ & $0.0077$ & $[-0.034,\,-0.004]$ & $0.010$ & 28 \\
+Unmatched pooled (village clustered) & \(-0.0121\) & 0.0037 & --- & 0.00 & 26 \\
+same, earthquake clustered & \(-0.0121\) & 0.0092 & --- & 0.20 & 26 \\
+Unmatched equal-event mean & \(-0.0021\) & 0.0103 & --- & 0.84 & 26 \\
+Matched pooled (earthquake clustered) & \(-0.0151\) & 0.0089 & --- & 0.10 & 26 \\
+Matched treated-village-weighted (event boot.) & \(-0.0174\) & 0.0102 & \([-0.039,\,0.000]\) & 0.06 & 25 \\
 \bottomrule
-\multicolumn{6}{p{0.96\textwidth}}{\footnotesize\textit{Notes:} Each row is a
- distinct way of aggregating and pricing uncertainty in the same negative effect.
- ``Event bootstrap'' resamples whole earthquakes with replacement ($9{,}999$ draws,
+\multicolumn{6}{p{0.96\textwidth}}{\footnotesize \textit{Notes:} Each row is a
+ distinct way of aggregating and pricing uncertainty in the same effect.
+  resamples whole earthquakes with replacement (9,999 draws,
  seed 42) and recomputes the unique-village cohort weights each draw. The
- treated-village-weighted average weights each earthquake by its number of unique
- first-treated villages; the equal-event mean weights every earthquake alike; the
- pooled variance-weighted coefficient up-weights the large, sharply-identified
- shocks. Panel A compares treated villages to never- and not-yet-treated controls
- (the total effect of exposure); Panel B compares them to villages that felt the
- \emph{same} earthquake at sub-damaging intensity (the incremental effect of
- crossing the damage threshold), matched on pre-exposure conflict history and
- coarsened geography. The sharpest estimate in the table is the matched
- treated-village-weighted local one in the last row ($p = 0.010$); it is sharper
- than the global $p = 0.052$ because same-shock controls are a tighter counterfactual, but it
- identifies a narrower (incremental) estimand and, like every row here, is carried
- by villages with a prior history of conflict.} \\
+ treated-village-weighted average weights each earthquake by its number of
+ unique first-treated villages; the equal-event mean weights every earthquake
+ alike; the pooled row up-weights the large, sharply-identified shocks. Panel A
+ compares treated villages to never- and not-yet-treated controls (the total
+ effect of exposure); Panel B compares them to villages that felt the \emph{same}
+ earthquake at sub-damaging intensity (the incremental effect of crossing the
+ damage threshold), and its \emph{Matched} rows additionally exact-match treated
+ to felt-control villages on pre-treatment conflict and coarsened geography.
+ Outcome is the composite communal-conflict indicator throughout. Village- and
+ wave (or event-relative-wave) fixed effects and village-clustered standard
+ errors unless noted;  rows use the identical point
+ estimate with the standard error re-clustered at the earthquake-event level.
+ Source do-files: 13\_stacked\_event, 20\_event\_bootstrap, 23\_disjoint\_controls,
+ 16\_local\_stacked, 22\_local\_matched (all \_nb2005.do).}\\
 \end{tabular}

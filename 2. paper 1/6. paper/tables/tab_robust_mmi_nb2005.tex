@@ -1,5 +1,3 @@
-% Rewritten from verified 08_doseresponse_nb2005.log (regenerated 2026-07-20 master run):
-% absorbing window-aligned first exposure at alternative MMI thresholds.
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{lccc}
 \toprule
@@ -7,24 +5,23 @@
  & MMI$\geq$V & MMI$\geq$VI & MMI$\geq$VII \\
  & (weak) & (strong, main) & (very strong) \\
 \midrule
-TWFE $D_{treat}$ (absorbing) & $-0.0075$\sym{***} & $-0.0211$\sym{***} & $-0.0311$\sym{***} \\
- & $(0.0021)$ & $(0.0035)$ & $(0.0056)$ \\
+TWFE $D_{treat}$ (absorbing) & $-0.0041\sym{**}$ & $-0.0132\sym{***}$ & $-0.0204\sym{***}$ \\
+ & $(0.0016)$ & $(0.0027)$ & $(0.0044)$ \\
 \addlinespace
-CS(2021) overall ATT & $-0.0103$\sym{**} & $-0.0118$\sym{**} & $-0.0100$ \\
- & $(0.0041)$ & $(0.0055)$ & $(0.0069)$ \\
+CS(2021) overall ATT & $-0.0072\sym{***}$ & $-0.0123\sym{***}$ & $-0.0072\sym{}$ \\
+ & $(0.0023)$ & $(0.0038)$ & $(0.0061)$ \\
 \midrule
-Ever-treated villages & 10{,}254 & 3{,}261 & 794 \\
+Ever-treated villages &    10,585 &     3,689 &     1,045 \\
 Village + wave FE & Yes & Yes & Yes \\
 Controls & Yes & Yes & Yes \\
 \bottomrule
 \multicolumn{4}{p{0.86\textwidth}}{\footnotesize\textit{Notes:} Outcome:
  any communal conflict. Window-aligned first exposure at each threshold
  (cohort = first PODES wave enumerated after the first event above threshold);
- always-treated (first observed 2005) excluded. The TWFE gradient is monotone in
- intensity, but the primary CS(2021) estimator does not separate the two higher
- bins (MMI$\geq$VII $-0.0100$, n.s., 794 treated villages, versus MMI$\geq$VI
- $-0.0118$), and changing the threshold also changes cohort composition, so we
- read the gradient as suggestive rather than clean dose-response. SE clustered at
+ always-treated (first observed 2005) excluded. Controls are baseline (PODES
+ 2003, enumerated August 2002) village characteristics interacted with wave
+ dummies for the TWFE rows, and the corresponding level baseline for CS(2021)'s
+ doubly-robust nuisance model. SE clustered at
  village level.
  \sym{*} $p<0.1$, \sym{**} $p<0.05$, \sym{***} $p<0.01$.} \\
 \end{tabular}

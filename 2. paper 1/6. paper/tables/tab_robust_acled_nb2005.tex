@@ -1,6 +1,4 @@
-% Rewritten 2026-07-05 from verified 08_acled_mobviolence_nb2005.log:
-% scripted event-level pipeline (gis/08_acled_event_join.py), exact May-to-May
-% windows, geo_precision=1 only, direct id_parent_2003 point-in-polygon join.
+{
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{lcccccc}
 \toprule
@@ -8,11 +6,11 @@
  & PODES & ACLED & ACLED mob & ACLED violent & ACLED & ACLED \\
  & communal & any & violence & demonstration & VAC & battles \\
 \midrule
-$D_{\text{treat}}$ & $-0.0371$\sym{***} & $+0.0045$\sym{**} & $+0.0026$\sym{*} & $+0.0022$ & $+0.0016$ & $-0.0002$\sym{***} \\
- & $(0.0090)$ & $(0.0021)$ & $(0.0015)$ & $(0.0014)$ & $(0.0012)$ & $(0.0001)$ \\
+$D_{\text{treat}}$ & -0.0388\sym{***} & 0.0041\sym{**} & 0.0025\sym{*} & 0.0021\sym{} & 0.0015\sym{} & -0.0002\sym{***} \\
+ & (0.0093) & (0.0020) & (0.0015) & (0.0014) & (0.0012) & (0.0001) \\
 \midrule
-Baseline mean & 0.019 & 0.0022 & 0.0009 & --- & --- & --- \\
-Observations & \multicolumn{6}{c}{115{,}818 (identical subsample)} \\
+Baseline mean & 0.025 & 0.002 & 0.001 & --- & --- & --- \\
+Observations & \multicolumn{6}{c}{  104,604 (identical subsample)} \\
 Village + wave FE & \multicolumn{6}{c}{Yes} \\
 \bottomrule
 \multicolumn{7}{p{0.95\linewidth}}{\footnotesize\textit{Notes:} TWFE on the
@@ -22,12 +20,10 @@ Village + wave FE & \multicolumn{6}{c}{Yes} \\
  to Riots, Violence against civilians, and Battles with exact geolocation
  (highest geo-precision only), point-in-polygon matched to village-parent
  boundaries, and assigned to the exact 12-month May-to-May PODES conflict
- reference window (928 events). ``Mob violence'' is ACLED's closest analogue
+ reference window. \textit{Mob violence} is ACLED's closest analogue
  to communal violence but also includes vigilante mob justice, moral-policing
- raids, and looting mobs; reading the 24 treated-village event descriptions
- individually, roughly two-thirds are vigilante, moral-policing, or
- election-related actions against individual targets, and one-third are
- genuine inter-group clashes, concentrated in post-2018-earthquake Lombok.
- SE clustered at village level. \sym{*} $p<0.1$, \sym{**} $p<0.05$,
+ raids, and looting mobs. SE clustered at village level.
+ \sym{*} $p<0.1$, \sym{**} $p<0.05$,
  \sym{***} $p<0.01$.} \\
 \end{tabular}
+}

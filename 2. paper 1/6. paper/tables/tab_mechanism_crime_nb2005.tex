@@ -1,9 +1,3 @@
-% Rebuilt 2026-07-20 from a SINGLE consistent specification (Fable audit fix):
-% 12g2_mech_crime_all_p2005.log — csdid dripw, not-yet-treated, NO controls,
-% native 2005 panel, for all three crime outcomes. Communal conflict column is
-% the main CS(2021) specification (with controls). Replaces the earlier
-% "chimera" table that mixed a with-controls theft run (whose pre-trend fails)
-% with a no-controls header.
 \begin{tabular}{lcccc}
 \toprule
  & Communal & Theft & Robbery & Assault \\
@@ -12,24 +6,21 @@
  & violent) & economic) & violent) & violent) \\
  & (1) & (2) & (3) & (4) \\
 \midrule
-CS(2021) overall ATT & $-0.0108^{**}$ & $+0.0704^{***}$ & $+0.0004$ & $-0.0028$ \\
-                     & $(0.0055)$      & $(0.0111)$      & $(0.0043)$ & $(0.0061)$ \\
-Pre-trend Pre\_avg ($p$) & $-0.006$ (0.40) & $+0.002$ (0.85) & $-0.001$ (0.85) & $+0.003$ (0.74) \\
+CS(2021) overall ATT & $-0.0122^{***}$ & $ 0.0847^{***}$ & $-0.0020^{}$ & $-0.0064^{}$ \\
+                     & $(0.0041)$      & $(0.0104)$      & $(0.0042)$ & $(0.0060)$ \\
+Pre-trend Pre\_avg ($p$) & $ 0.015$ (0.00) & $-0.046$ (0.03) & $-0.011$ (0.28) & $-0.031$ (0.05) \\
 \midrule
-Baseline mean        & 0.026 & 0.411 & 0.029 & 0.054 \\
+Baseline mean        & 0.028 & 0.444 & 0.032 & 0.060 \\
 Waves                & 7     & 5     & 5     & 5     \\
-Observations         & 217{,}506 & 188{,}163 & 188{,}163 & 188{,}163 \\
+Observations         &   236,005 &   167,901 &   167,901 &   167,901 \\
 Controls             & Yes   & No    & No    & No    \\
 \bottomrule
 \multicolumn{5}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} Callaway--Sant'Anna
  (doubly-robust, not-yet-treated control), window-aligned first exposure to MMI$\geq$VI,
- nb2005 KRB Medium/High sample. Column (1) is the main specification (lagged
+ nb2005 KRB Medium/High sample. Column (1) is the main specification (baseline-by-wave
  controls; conditional parallel trends). Crime outcomes (PODES: any incident in
  the past year) are available in waves 2005, 2008, 2018, 2021, 2024 and are
- estimated without controls because lagged controls are unavailable for the 2005
- baseline wave, which would otherwise drop the pre-period; all four pre-trends
- are clean. With lagged controls the theft point estimate is similar
- ($+0.059$) but the shortened pre-period no longer passes the pre-trend test, so
- we prefer the no-controls specification. SE clustered at village level.
+ estimated without controls because lagged/baseline controls shorten the pre-period
+ available for the pre-trend test in this narrower 5-wave subsample. SE clustered at village level.
  $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.} \\
 \end{tabular}
