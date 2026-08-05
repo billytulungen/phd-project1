@@ -63,7 +63,23 @@ quietly summarize conflict_any
 local base_any = r(mean)
 di as text "  baseline conflict_any = " %6.4f `base_any' "   N in_sample = " _N
 
+* ── [2026-08-05] D_treat leads the table ──────────────────────────────────────
+* CLAUDE.md has designated the absorbing D_treat the primary specification since
+* the 2026-07-27 nagari fix, but this table opened with the episodic d6_w1. That
+* mattered once inference was done properly: D_treat survives kabupaten (t=-2.59)
+* and even province clustering (t=-2.29, 28 clusters), while d6_w1 does not
+* (t=-1.64, p=0.102). D_treat is also the specification that survives dropping
+* Aceh, Nias, the whole 2004-05 cohort and all of Sumatra, whereas d6_w1 collapses
+* without Aceh. The strongest and most robust estimate should be read first.
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
+label var D_treat "Ever exposed MMI\(\geq\)VI (absorbing)"
+
 eststo clear
+eststo m0:  reghdfe conflict_any D_treat, absorb(village_code wave_num) vce(cluster village_code)
+eststo m0c: reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
 eststo m1: reghdfe conflict_any mmi_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
 eststo m2: reghdfe conflict_any d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
 eststo m3: reghdfe conflict_any d6_w1 d6_w2 d6_w3 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
@@ -102,30 +118,37 @@ if _rc {
     capture gen long kab_id = real(substr(id_parent_2005, 1, 4))
     if _rc gen long kab_id = real(substr(id_parent_2003, 1, 4))
 }
-qui reghdfe conflict_any d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-local b_vil = _b[d6_w1]
-local t_vil = _b[d6_w1]/_se[d6_w1]
+qui reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster kab_id)
+local se_kabD : display %6.4f _se[D_treat]
+local t_kabD  : display %5.2f _b[D_treat]/_se[D_treat]
+local p_kabD  : display %5.3f 2*ttail(e(N_clust)-1, abs(_b[D_treat]/_se[D_treat]))
+local n_kab   = e(N_clust)
 qui reghdfe conflict_any d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster kab_id)
-local se_kab : display %6.4f _se[d6_w1]
-local t_kab  : display %5.2f _b[d6_w1]/_se[d6_w1]
-local p_kab  : display %5.3f 2*ttail(e(N_clust)-1, abs(_b[d6_w1]/_se[d6_w1]))
-local n_kab  = e(N_clust)
-di as text "  [cluster check] d6_w1 village t=" %5.2f `t_vil' ///
-   "   kabupaten SE=`se_kab' t=`t_kab' p=`p_kab' (`n_kab' clusters)"
+local se_kabE : display %6.4f _se[d6_w1]
+local t_kabE  : display %5.2f _b[d6_w1]/_se[d6_w1]
+local p_kabE  : display %5.3f 2*ttail(e(N_clust)-1, abs(_b[d6_w1]/_se[d6_w1]))
+di as text "  [cluster check, kabupaten, `n_kab' clusters]"
+di as text "    D_treat SE=`se_kabD' t=`t_kabD' p=`p_kabD'"
+di as text "    d6_w1   SE=`se_kabE' t=`t_kabE' p=`p_kabE'"
 
-esttab m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", replace ///
+esttab m0 m0c m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", replace ///
     booktabs label nomtitles                                           ///
-    mgroups("Outcome: any communal conflict (binary)", pattern(1 0 0 0 0 0) ///
+    mgroups("Outcome: any communal conflict (binary)", pattern(1 0 0 0 0 0 0 0) ///
         prefix(\multicolumn{@span}{c}{) suffix(}) span erepeat(\cmidrule(lr){@span})) ///
     b(4) se(4) star(* 0.1 ** 0.05 *** 0.01)                            ///
-    keep(mmi_w1 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 d6_w0)                   ///
-    order(mmi_w1 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1)                  ///
+    keep(D_treat mmi_w1 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 d6_w0)           ///
+    order(D_treat mmi_w1 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1)          ///
     stats(N r2_a, fmt(%9.0fc %9.3f) labels("Observations" "Adj. R-squared")) ///
     nonotes addnotes(                                                  ///
         "Standard errors clustered at village level in parentheses."   ///
+        "Columns (1) and (2) report the primary absorbing specification: a village is treated from" ///
+        "the first survey wave following its first MMI\(\geq\)VI exposure onward. Columns (3) to (8)" ///
+        "report episodic exposure in a given window." ///
         "Earthquake exposure is spatially clustered, so village-level clustering may understate" ///
-        "uncertainty. Clustering column (3) at the kabupaten level instead (`n_kab' clusters) leaves" ///
-        "the point estimate unchanged and gives SE = `se_kab', t = `t_kab', p = `p_kab'." ///
+        "uncertainty. Re-clustering at the kabupaten level (`n_kab' clusters) leaves every point estimate" ///
+        "unchanged and gives, for column (2), SE = `se_kabD', t = `t_kabD', p = `p_kabD'; for column (4)," ///
+        "SE = `se_kabE', t = `t_kabE', p = `p_kabE'. The absorbing estimate is the one that survives" ///
+        "this and province-level clustering; see the clustering robustness table." ///
         "All specifications include village and survey-wave fixed effects, plus seven baseline village" ///
         "characteristics interacted with wave dummies: household electricity, paved road, internet access," ///
         "police post, health centre, primary schools, and distance to the district capital." ///
