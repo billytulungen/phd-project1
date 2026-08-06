@@ -456,9 +456,39 @@ TIDAK bergerak sama sekali. Itu pemeriksaan internal yang lolos: `g_wave` hanya 
 ke jalur kohort. Arahnya konsisten dengan bias atenuasi yang terkoreksi — kontrol yang
 tercemar punya konflik lebih rendah dari kontrol sejati, sehingga selisihnya mengecil.
 
-`Pre_avg` melemah di kedua outcome (warga p=0,320→0,559; komposit p=0,234→0,329),
-TAPI placebo dCdH komposit justru MENGUAT (+0,0073→+0,0140, t≈2,04). Dua uji
-pra-perlakuan bergerak berlawanan; jangan klaim "pre-trend membaik" secara umum.
+### HIPOTESIS SAYA TERBANTAH — perbaikan gempa TIDAK memperbaiki pre-trend
+
+Saya memprediksi: kalau kontrol yang tercemar adalah penyebab sisa pre-trend
+(p=0,032 setelah artefak kuesioner dikeluarkan), maka mengeluarkan 1.577 desa yang
+sebenarnya sudah terpapar akan menyusutkan penolakan. **Prediksi itu salah.**
+
+| Uji pra-perlakuan | Sebelum | Sesudah | Arah |
+|---|---|---|---|
+| Joint Wald warga | χ²(15)=29,0 p=0,016 | **29,4 p=0,014** | sedikit MENGUAT |
+| Joint Wald komposit | χ²(15)=42,6 p=0,000 | **42,9 p=0,000** | sedikit MENGUAT |
+| Pre-lead t−2 komposit | +0,0071 ns | **+0,0138\*\*** | jadi SIGNIFIKAN |
+| Placebo dCdH komposit | +0,0073 | **+0,0140 (t≈2,04)** | MENGUAT |
+| `Pre_avg` warga | p=0,320 | p=0,559 | melemah |
+| `Pre_avg` komposit | p=0,234 | p=0,329 | melemah |
+
+Empat dari enam uji bergerak MENJAUH dari "pre-trend bersih". Hanya `Pre_avg` yang
+melemah, dan itu uji rata-rata yang memang bisa lolos saat lead berosilasi tanda.
+
+**Pemisahan yang harus dipegang: perbaikan gempa memperbaiki ESTIMASI EFEK, bukan
+MASALAH PRE-TREND.** Saya sempat menggabungkan keduanya. Efek menguat di semua
+spesifikasi jalur-kohort (warga p=0,204→0,075; dCdH warga CI kini tidak memuat nol),
+tapi penyebab pre-trend masih belum teridentifikasi. Kandidat tersisa: artefak
+kuesioner (terbukti menyumbang 37% penurunan χ², menyisakan p=0,032) dan sesuatu
+yang belum ditemukan.
+
+**Catatan tabel kini salah dua kali** — masih berbunyi "the definition-stable warga
+outcome passes cleanly" padahal warga joint Wald p=0,014, menolak lebih kuat dari
+sebelumnya. Draf pengganti dari agen jadi lebih mendesak.
+
+Inferensi tingkat-event TIDAK tersentuh dan tetap nol: 22 gempa, mean setara-event
+−0,0012 p=0,94. Perbaikan tidak bisa menambah gempa ke desain stacked karena event
+1990-an semuanya sebelum panel mulai — mereka memindahkan desa ke kohort 2
+(always-treated), bukan menciptakan onset baru di 2005-2024.
 
 LEARN tags:
 - [LEARN:verification] **Jangan pernah diff dua vintage pada indeks turunan.**
