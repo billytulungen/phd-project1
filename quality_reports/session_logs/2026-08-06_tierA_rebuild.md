@@ -295,9 +295,66 @@ Pertanyaan terbuka untuk sesi berikutnya:
   Arsip baseline 1,7 GB sengaja DIPERTAHANKAN atas keputusan user: itu satu-satunya
   rollback dan satu-satunya pembanding untuk menyelidiki cacat permutasi 14,30%.
 
+### KOREKSI BESAR — "permutasi 14,30%" itu artefak kunci perbandingan saya
+
+Agen Fable 5 dilanjutkan untuk mengejar akar penyebab. Ia menolak tersangka utama saya
+dan menawarkan hipotesis tandingan. Saya uji, dan **agen yang benar**.
+
+- [13:40] `village_code` BUKAN identitas. `clean_podes_0024.do:18692-18694`:
+  `sort id_parent_2003 year_podes` lalu `gen village_code = sum(first_obs)` — indeks
+  posisi berurutan, labelnya sendiri berbunyi "Sequential village ID". Ubah satu parent
+  di mana pun dalam urutan itu, dan seluruh village_code sesudahnya bergeser satu.
+  **Saya membandingkan dua vintage pada indeks turunan.**
+- [13:42] **UJI PENENTU.** Himpunan `id_parent_2003`: 62.803 di kedua sisi,
+  **selisih simetris tepat 2** — `1409030015` (Riau) keluar, `3204200021` (Jabar) masuk.
+  Satu pertukaran. Itu menjelaskan pita 14→19→31→32 dan kenapa Sumbar (13) nol: ia
+  berada SEBELUM titik divergensi, bukan istimewa.
+- [13:45] Disejajarkan ulang pada `id_parent_2003 × year_podes` (439.614 sel bersama):
+
+  | Variabel | Saya laporkan | Sebenarnya |
+  |---|---|---|
+  | `id_parent_2003` | 62.860 baris / 8.980 desa | **2 parent** dari 62.803 |
+  | `conflict_intergroup` | 2.075 baris | **1 baris** (parent 1409030010, wave 2008, 0→1) |
+  | `pop` | 26.925 baris | **21 baris** |
+  | `village_code` | — | 62.853 (14,3%) = artefak indeks |
+
+  Yang tersisa nyata: `desa` 23.599 (5,4%), `desa_id` 23.166, `kec` 2.463 — pemilihan
+  desa perwakilan dalam sel pemekaran, tidak stabil. 7 sel hilang + 7 muncul = 1 parent
+  × 7 gelombang.
+- [13:45] **Akar penyebab (dari agen, terverifikasi di kode):** `sort` Stata tanpa
+  `stable` mengacak observasi seri per run, dan `clean_podes_0024.do` tidak punya
+  `set sortseed` sama sekali. Dua mekanisme: (a) tie skor reclink2 di 17833/17875/
+  17963/17970 `bysort _uid (score): keep if _n==_N` — dua parent berskor sama diputus
+  urutan acak; (b) `(firstnm)` di 18259/18604 atas `sort` yang kuncinya tak unik di sel
+  pemekaran. (b) menjelaskan 23.599 beda label DAN kenapa `podes_full_preaggregate.dta`
+  berukuran sama tapi beda sha.
+- [13:45] **Tersangka utama saya GUGUR, dengan bukti jalur:**
+  `crosswalk_all_waves_to_2003.dta` dibaca 13415, disimpan 13423, lalu **tidak pernah
+  dibaca lagi** sebelum dirakit ulang total di 17493-17517 dari empat tempfile yang
+  tidak satu pun turunan darinya. Perannya cuma eksistensi.
+- [13:50] **Konsumen hidup ditemukan dan diverifikasi:** `00b_build_analysis_panel_nb2005.do`
+  (master B0.0b, baris 172) mengambil kovariat baseline 2002 per `id_parent_2003`,
+  menjembatani ke id_parent_2005, jadi kontrol `b0_*` di `analysis_panel_nb2005.dta`.
+  Jadi cacat ini menyentuh spesifikasi primer, tapi hanya lewat nilai kontrol baseline
+  parent yang benar-benar pindah, diencerkan dua `collapse (mean)`.
+- [13:55] Laporan diperbaiki: §4 ditulis ulang dengan blok koreksi eksplisit, ringkasan
+  headline diganti, §7 baru soal konsumen hidup, §8 rekomendasi diurut ulang. Temuan
+  sesungguhnya bukan "14% desa ter-permutasi" melainkan **cleaner tidak deterministik**:
+  tanpa `set sortseed`, dua run dengan input byte-identical tidak akan pernah
+  menghasilkan panel b2003 yang byte-identical.
+
 LEARN tags:
+- [LEARN:verification] **Jangan pernah diff dua vintage pada indeks turunan.**
+  `village_code` di panel ini adalah `sum(first_obs)` atas urutan sort — satu parent
+  berubah menggeser semuanya. Saya melaporkan "14,30% desa ter-permutasi" padahal
+  kebenarannya 2 parent dari 62.803. Sejajarkan pada kunci yang dibangun dari data
+  (`id_parent_2003`), bukan dari posisi.
 - [LEARN:verification] Ukuran byte identik BUKAN bukti isi identik. Permutasi tidak
   mengubah ukuran file. Pakai checksum, selalu.
+- [LEARN:econometrics] `sort` Stata tanpa `stable` tidak mempertahankan urutan observasi
+  seri, dan tanpa `set sortseed` hasilnya berbeda antar-run. Setiap
+  `bysort … : keep if _n==1/_n==_N` dan setiap `(firstnm)` di atas kunci tak unik adalah
+  koin yang dilempar ulang tiap run.
 - [LEARN:verification] Skrip verifikasi wajib diuji pada kasus yang diketahui
   jawabannya. Dua bug di skrip saya sendiri (nodata −999 vs 999; NA-vs-file-hilang)
   keduanya menghasilkan kesimpulan yang salah arah sebelum ketahuan.
