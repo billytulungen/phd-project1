@@ -65,8 +65,13 @@ foreach y in conflict_any conflict_warga {
     di as text "════════════════════════════════════════════════════════"
 
     set seed 42
+    * long2 added 2026-08-06 -- Stage 1 of the long2 migration, same reason as in
+    * 08_analysis_csdid_nb2005.do and 11_export_staggered_windowed_nb2005.do.
+    * HonestDiD consumes the aggregated event-study leads from csdid_estat event
+    * (r(bb)/r(vv)), which is exactly the aggregation long2 governs, so this file
+    * must match the primary csdid spec or its sensitivity results are stale.
     capture noisily csdid `y' $ctrl_base, ivar(village_code) time(wave_num) ///
-        gvar(g_wave) method(dripw) notyet
+        gvar(g_wave) method(dripw) notyet long2
     if _rc {
         di as error "  csdid failed for `y' rc=" _rc
         continue

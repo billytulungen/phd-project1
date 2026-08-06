@@ -69,9 +69,12 @@ foreach y in conflict_warga conflict_any {
     local cs_preb_`y' = E[1,1]
     local cs_prep_`y' = E[4,1]
     * JOINT pre-trend Wald test across all pre-treatment leads (r(chi2), r(pchi2))
+    * [2026-08-06] also capture r(df): the table used to hardcode chi2(10), which
+    * hid any specification change. r-class name verified live via return list.
     quietly estat pretrend
     local cs_prechi_`y'  = r(chi2)
     local cs_prechip_`y' = r(pchi2)
+    local cs_predf_`y'   = r(df)
     * Pre-treatment mean among identified (ever-treated) cohorts g_wave 3-8
     quietly summarize `y' if g_wave_cs >= 3 & wave_num < g_wave_cs
     local cs_pretmean_`y' = r(mean)
@@ -205,7 +208,11 @@ local sup_a = cond("`star_a'"=="","","^{`star_a'}")
 file write fh "Overall ATT (simple) & \(" %6.4f (`cs_att_conflict_warga') "`sup_w'\) & \(" %6.4f (`cs_att_conflict_any') "`sup_a'\) \\" _n
 file write fh " & (" %6.4f (`cs_se_conflict_warga') ") & (" %6.4f (`cs_se_conflict_any') ") \\" _n
 file write fh "Pre-trend, average lead (\(p\)) & \(" %6.4f (`cs_preb_conflict_warga') "\) (" %4.2f (`cs_prep_conflict_warga') ") & \(" %6.4f (`cs_preb_conflict_any') "\) (" %4.2f (`cs_prep_conflict_any') ") \\" _n
-file write fh "Pre-trend, joint Wald \(\chi^2(10)\) (\(p\)) & \(" %4.1f (`cs_prechi_conflict_warga') "\) (`jwp_w') & \(" %4.1f (`cs_prechi_conflict_any') "\) (`jwp_a') \\" _n
+* [2026-08-06] df no longer hardcoded as (10): each column prints its own r(df)
+* from estat pretrend, so a specification change in either outcome is visible.
+local jwdf_w = strtrim(string(`cs_predf_conflict_warga', "%3.0f"))
+local jwdf_a = strtrim(string(`cs_predf_conflict_any',   "%3.0f"))
+file write fh "Pre-trend, joint Wald (\(p\)) & \(\chi^2(`jwdf_w')=" %4.1f (`cs_prechi_conflict_warga') "\) (`jwp_w') & \(\chi^2(`jwdf_a')=" %4.1f (`cs_prechi_conflict_any') "\) (`jwp_a') \\" _n
 file write fh "\midrule" _n
 file write fh "\multicolumn{3}{l}{\emph{Panel B: Sun--Abraham (2021) IW, never-treated control}} \\" _n
 local z=`sa_tp0_conflict_warga'/`sa_tp0se_conflict_warga'
