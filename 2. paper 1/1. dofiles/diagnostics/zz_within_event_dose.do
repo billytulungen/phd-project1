@@ -101,9 +101,18 @@ keep id_parent_2003 village_code wave_num conflict_any conflict_warga conflict_w
 tempfile panel
 save `panel'
 
+* Unique village list. The event-selection step below needs one row per village,
+* not one per village-wave; merging the wave panel with m:1 fails r(459).
+preserve
+    bysort id_parent_2003 (wave_num): keep if _n == 1
+    keep id_parent_2003 village_code
+    tempfile vlist
+    save `vlist'
+restore
+
 * ---- pick usable events -----------------------------------------------------
 use `dose', clear
-merge m:1 id_parent_2003 using `panel', keep(match) nogenerate keepusing(village_code)
+merge m:1 id_parent_2003 using `vlist', keep(match) nogenerate
 bysort ev_id id_parent_2003: keep if _n == 1
 gen byte strong = mmi_mean_event >= 6
 collapse (count) n_foot = mmi_mean_event (sum) n_strong = strong, by(ev_id)
