@@ -419,8 +419,8 @@ vintage sekarang, lihat peringatan di bawah tabel.*
 | MMI spatial join | Done | `mmi_event_native_b2005.csv` (vintage 12 Jul, terverifikasi mutakhir) |
 | KRB spatial join | Done | `krb_flag_native_b2005.csv` |
 | Panel construction | Done | `podes_mmi_native_b2005.dta` — **441.805 baris, 63.115 desa**, `in_sample`=**303.457** (seimbang: 63.115 × 7 = 441.805; 0 duplikat kunci) |
-| Main regressions | ⚠️ N kedaluwarsa | `D_treat` = −0.01857\*\*\* (0.00326), **N=245.657 berasal dari panel 435.981-baris yang sudah tidak ada di disk** |
-| Staggered DiD | ⚠️ N kedaluwarsa | CS(2021) `long2` penuh = −0.0259 (0.0112), p=0.021 — vintage panel sama |
+| Main regressions | ✅ Di-run ulang 2026-08-06 | Primer m0c (kontrol baseline×wave): `D_treat` = **−0.01717\*\*\*** (0.00317), t=−5.43, **N=292.712**. Tanpa kontrol m0: −0.01465\*\*\* (0.00305), N=303.457. Baseline `conflict_any` = 0.0256 → efek −67% dari laju dasar |
+| Staggered DiD | ⚠️ N kedaluwarsa | CS(2021) `long2` penuh = −0.0259 (0.0112), p=0.021 — belum di-run ulang pada panel 2026-08-06 |
 | Robustness checks | Sedang di-run ulang | master B3/B4 pasca-perbaikan panel |
 | Paper draft | Draf lengkap, angka sedang direkonsiliasi | `6. paper/main.tex`, 127 hlm, ±18.031 kata badan utama |
 
@@ -447,9 +447,26 @@ vintage sekarang, lihat peringatan di bawah tabel.*
 > yang mengkonfirmasi klaim master bahwa B0.0/M1 menjadikan panel native sebagai
 > salinan drop-in dari anchor `id_parent_2005`.
 >
-> Rebuild Tier-A from-raw sedang berjalan (2026-08-06). Angka di atas adalah
-> **baseline pembanding**, bukan hasil rebuild. Perbarui lagi setelah diff selesai:
+> Rebuild Tier-A from-raw SELESAI 2026-08-06 (11/11 langkah OK), diikuti B0.0
+> (M1 drop-in) dan B0.0b (analysis panel). Angka panel di tabel adalah baseline
+> pembanding yang tereproduksi; detail:
 > `quality_reports/2026-08-06_tierA_rebuild_REPORT.md`.
+>
+> **⚠️ Koefisien primer bergerak, dan sebabnya BELUM DIPISAHKAN.** Tiga nilai
+> tercatat untuk spesifikasi yang sama-sama disebut "primer":
+>
+> | Sumber | `D_treat` | N |
+> |---|---|---|
+> | Tabel ini per 2026-07-27 (spec kontrol ter-lag, pra-perbaikan bad-control) | −0.01857 (0.00326) | 245.657 |
+> | Resolusi 2026-07-28 (kontrol baseline×wave) | −0.01150 (0.00251) | 299.201 |
+> | **Run 2026-08-06 pada panel rebuild** | **−0.01717 (0.00317)** | **292.712** |
+>
+> Sedikitnya dua hal berubah bersamaan antara 28 Juli dan sekarang: panel tumbuh
+> (441.805 baris, `in_sample` 303.457, naik dari 435.981/299.201), dan rebuild
+> menggeser satu parent crosswalk plus label desa perwakilan di 5,4% baris.
+> **Jangan kutip salah satu angka sebagai "hasilnya" sebelum kontribusi kedua
+> sumber itu dipisahkan.** Tanda dan signifikansi stabil di ketiganya (negatif,
+> p<0.001); yang bergerak adalah magnitudo.
 
 ### Catatan penting yang mudah menjebak
 
