@@ -400,6 +400,66 @@ dan menawarkan hipotesis tandingan. Saya uji, dan **agen yang benar**.
 - [15:04] B2b.1 dijalankan manual, bersih, `stacked_event_specific.dta` terbentuk;
   B2.5 diulang.
 
+### BUG DEKADE SHAKEMAP — satu baris menghapus satu dekade treatment
+
+- [18:0x] Penelusuran berangkat dari pertanyaan penulis: "aneh, gempa kan tidak bisa
+  diprediksi" — kalau ada pre-trend, penyebabnya konstruksi data, bukan perilaku.
+- [18:0x] **Tersangka 1: komponen outcome hilang.** `conflict_desa` punya NOL
+  observasi di gelombang 2005 (tidak ditanyakan PODES 2005). `conflict_any` komposit
+  dari warga+desa+suku, jadi 2005 kehilangan komponen senilai ±0,013. Gelombang 2005
+  adalah gelombang pertama panel → masuk periode-pra SETIAP kohort, dengan porsi yang
+  menurun monoton menurut kohort. **Diuji** dengan membangun `conflict_ws`
+  (warga+suku, konsisten semua gelombang): joint Wald 42,61 → 26,68 (χ² turun 37%),
+  tapi masih menolak p=0,032. Artefak nyata, tapi bukan penjelasan tunggal.
+  Temuan sampingan yang lebih besar: ATT ikut turun −0,0122 (p=0,003) → −0,0044
+  (p=0,182), jadi signifikansi headline bergantung pada komponen yang hilang di
+  gelombang penjangkar.
+- [18:1x] **Tersangka 2, dan inilah bug-nya.** `04a_mmi_spatial_join_native.py:136`
+  menghitung folder sebagai `f"{(year//10)*10}an"` → "1990an" untuk gempa 1992.
+  `download_shakemap.py:get_decade_folder` menaruh SEMUA tahun sebelum 2010 di
+  "2000an". Folder `1990an` tidak pernah ada → `base.exists()` False → event dilewati
+  diam-diam sebagai "tidak ada raster". **430 raster ada di disk, nol terpakai.**
+  Termasuk Flores 1992 M7,8 (37 km dari Maumere), Biak 1996 M8,1, Palu 1996 M7,9,
+  Gorontalo 1990 M7,8.
+- [18:1x] Sebelum menemukan bug, saya sempat menyimpulkan perlu MENGUNDUH data.
+  Audit ketersediaan ke ComCat (query massal `producttype=shakemap`, bukan per-event)
+  menunjukkan USGS punya 424 ShakeMap untuk 1990-an dan proyek punya nol. Ternyata
+  bukan soal unduh — datanya sudah ada, salah folder. **Pelajaran: dry-run skrip
+  unduh (`653 dari 835 sudah ada`) bertentangan dengan log join (`0 diproses`), dan
+  kontradiksi itulah yang menunjuk ke bug. Dua skrip yang sama-sama "berhasil" bisa
+  memakai konvensi berbeda.**
+- [18:2x] Diperbaiki dengan mencerminkan konvensi downloader + fallback lintas-bucket.
+  A.5a dijalankan ulang, 34,8 menit. Event 1990-an diproses: **0 → 359**. Baris
+  `mmi_event_native` 2.068.048 → 2.485.684. Event MMI≥VI: **168 → 203** (+35 dari
+  1990-an). Estimasi skrining saya sebelumnya menebak 38; aktual 35.
+- [19:0x] **Pergeseran kohort, semuanya satu arah.** Desa pernah-terpapar
+  14.116 → 15.693 (+1.577). 246 desa pindah kohort, SELURUHNYA ke kohort 2:
+  111 dari g=4, 79 dari g=7, 30 dari g=3, 15 dari g=6, 10 dari g=8, 1 dari g=5.
+  79 desa sebelumnya dihitung kontrol bersih selama LIMA gelombang padahal sudah
+  dihantam gempa besar sebelum panel mulai.
+
+### Hasil pasca-perbaikan (rantai 18 langkah)
+
+| Spesifikasi | Jalur | Sebelum | Sesudah |
+|---|---|---|---|
+| TWFE `D_treat` m0c | kohort | −0,01717 (0,00317) | **−0,02024 (0,00328)** |
+| CS(2021) komposit | kohort | −0,01224 (0,00411) p=0,003 | **−0,01499 (0,00429) p=0,000** |
+| CS(2021) warga | kohort | −0,00411 p=0,204 | **−0,00597 p=0,075** |
+| dCdH absorbing warga | kohort | −0,00430 CI memuat nol | **−0,00670 CI[−0,0132,−0,0001]** |
+| dCdH absorbing komposit | kohort | — | −0,01706 (0,00425) |
+| TWFE `D_interval` | interval | −0,01401 (0,00261) | **identik** |
+| dCdH switching | interval | −0,0150 (0,0040) | **identik** |
+| `d6_w1`, `mmi_w1` | jendela | −0,0055 / +0,00007 | **identik** |
+
+Spesifikasi jalur-kohort menguat 18–45%; spesifikasi jalur-interval dan jendela
+TIDAK bergerak sama sekali. Itu pemeriksaan internal yang lolos: `g_wave` hanya masuk
+ke jalur kohort. Arahnya konsisten dengan bias atenuasi yang terkoreksi — kontrol yang
+tercemar punya konflik lebih rendah dari kontrol sejati, sehingga selisihnya mengecil.
+
+`Pre_avg` melemah di kedua outcome (warga p=0,320→0,559; komposit p=0,234→0,329),
+TAPI placebo dCdH komposit justru MENGUAT (+0,0073→+0,0140, t≈2,04). Dua uji
+pra-perlakuan bergerak berlawanan; jangan klaim "pre-trend membaik" secara umum.
+
 LEARN tags:
 - [LEARN:verification] **Jangan pernah diff dua vintage pada indeks turunan.**
   `village_code` di panel ini adalah `sum(first_obs)` atas urutan sort — satu parent
@@ -419,6 +479,17 @@ LEARN tags:
   diuji dari keadaan bersih, dan pembersihan `3. temp/` akan MEMBONGKAR bug-bug ini,
   bukan menyebabkannya. Kalau muncul r(601) pasca-cleanup, cek urutan master dulu
   sebelum menyalahkan penghapusan.
+- [LEARN:pipeline] **Dua skrip yang sama-sama "berhasil" bisa memakai konvensi path
+  berbeda, dan tidak ada yang mengeluh.** `download_shakemap.py` menaruh gempa 1990-an
+  di `2000an/`, `04a_mmi_spatial_join_native.py` mencarinya di `1990an/`. Satu dekade
+  data hilang senyap selama entah berapa lama. Yang mengungkapnya: membandingkan
+  KLAIM dua skrip terhadap fakta yang sama ("653 sudah ada" vs "0 diproses"), bukan
+  membaca salah satunya. Kalau dua bagian pipeline melaporkan hal yang tidak bisa
+  sama-sama benar, itu bug, bukan salah baca.
+- [LEARN:econometrics] Spesifikasi yang TIDAK berubah adalah pemeriksaan sekuat yang
+  berubah. Saat `g_wave` diperbaiki, jalur-kohort bergerak 18–45% sementara
+  `D_interval`, `d6_w1`, `mmi_w1` identik sampai digit terakhir — konfirmasi bahwa
+  perubahannya merambat lewat jalur yang benar dan tidak ada efek samping tak terduga.
 - [LEARN:verification] Jangan menebak nama file output untuk pengecekan keberadaan.
   Runner B2 saya melaporkan tabel MISSING padahal ada, karena saya menambahkan sufiks
   `_nb2005` yang tidak dipakai step itu. Cek yang mengarang nama justru memproduksi
