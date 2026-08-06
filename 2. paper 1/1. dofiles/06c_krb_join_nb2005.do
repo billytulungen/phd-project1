@@ -18,14 +18,22 @@ foreach dep in "3. temp/peta_desa_2005.gpkg" {
     }
 }
 
-capture confirm file "3. temp/krb_flag_native_b2005.csv"
+* PATH FIX 2026-08-06. Both the guard and the confirm below used to point at
+* "3. temp/krb_flag_native_b2005.csv", but 04b_krb_spatial_join_native.py:207
+* writes to "4. cleandata/krb_flag_native_b{yr}.csv" and never writes to 3. temp.
+* No copy step exists anywhere in the live corpus. The guard therefore never
+* matched, so this step re-ran the ~3-minute Python join on every pass and then
+* died r(601) on the confirm, tagging A.6b FAILED in the master summary even
+* though the join had in fact succeeded. Downstream was unaffected: 07b:30 and
+* 12b:32 both read the 4. cleandata path that Python actually writes.
+capture confirm file "4. cleandata/krb_flag_native_b2005.csv"
 if _rc == 0 {
     di "  krb_flag_native_b2005.csv already exists — skipping."
 }
 else {
     di "  Running 04b_krb_spatial_join_native.py 2005 (~3 min)..."
     shell bash -c "source '/Users/billytulungen/gis-env/bin/activate' && python3 '1. dofiles/gis/04b_krb_spatial_join_native.py' '2005'"
-    confirm file "3. temp/krb_flag_native_b2005.csv"
+    confirm file "4. cleandata/krb_flag_native_b2005.csv"
 }
 
 di ""

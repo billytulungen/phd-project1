@@ -394,28 +394,13 @@ Classify all mechanism variables as:
 
 ---
 
-## 7. Installed Skills, Commands, and Agents (Paper 1)
+## 7. Pointer Pipeline GIS
 
-This is the short operational list. The full installed-tool reference is
-`.claude/rules/skills-reference.md`; keep that file synchronized when adding or
-removing skills, commands, or agents.
-
-| Tool | Kapan dipakai |
-|---------|---------------|
-| `/run-analysis "2. paper 1"` | Jalankan do-files 00→11 berurutan, cek log |
-| `/make-tables "2. paper 1"` | Pipeline esttab → LaTeX → Word |
-| `/check-id "2. paper 1"` | Audit pre-trend, Oster δ, robustness checklist |
-| `/commit` | Stage + commit + push |
-| `/review-paper` | Full multi-agent referee report: data, exposure, crosswalk, ACLED, identification, robustness, replication, writing |
-| `/paper-summary` | Ringkas paper/literatur ekonomi dengan fokus data, desain, hasil, mekanisme, limitasi, dan relevansi untuk Paper 1 |
-| `/demanding-adviser` | Stress-test ide riset, TOC, mekanisme, identification, dan framing seperti promotor/discussant yang ketat |
-| `/strategic-revision` | Ubah komentar promotor/referee/seminar menjadi revision plan dengan prioritas, dependency, konflik, dan collateral risks |
-| `paper1-orchestrator` | Koordinasi sub-agent untuk tugas besar Paper 1 |
-| `econometrics-reviewer` | Audit identification, estimand, robustness, dan mechanism logic |
-| `stata-reviewer` | Review dan verifikasi do-file Stata dengan MCP/log |
-| `replication-package-auditor` | Audit reproducibility, data lineage, logs, dan restricted-data documentation |
-| `the-editor` | Editorial/referee-style review sebelum dikirim ke promotor/jurnal |
-| `proofreader` | Cek grammar, notation, causal language, dan citation accuracy |
+Daftar skill, command, dan agent yang terpasang **tidak** ditulis ulang di sini:
+Claude Code menyuntikkannya lengkap dengan deskripsi di setiap sesi, jadi salinan
+manual hanya menambah konteks dan cepat menyimpang dari kenyataan. Untuk melihat
+apa yang aktif, baca daftar bawaan sesi atau isi `.claude/skills/`,
+`.claude/commands/`, dan `.claude/agents/`.
 
 **GIS pipeline:** Lihat `1. dofiles/gis/GIS_MMI_KRB_PIPELINE.md` untuk detail langkah-langkah.
 Aturan GIS: lihat `.claude/rules/gis-pipeline-paper1.md` (path-scoped untuk file Python/GIS Paper 1).
@@ -424,18 +409,47 @@ Aturan GIS: lihat `.claude/rules/gis-pipeline-paper1.md` (path-scoped untuk file
 
 ## 8. Current Status
 
-*Diperbarui 2026-07-27 malam. Semua angka dari eksekusi Stata MCP langsung.*
+*Angka panel diperbarui 2026-08-06 dari pembacaan langsung file di disk. Angka
+regresi masih bertanggal 2026-07-27 dan BELUM diverifikasi ulang terhadap panel
+vintage sekarang, lihat peringatan di bawah tabel.*
 
 | Component | Status | Notes |
 |-----------|--------|-------|
 | PODES cleaning | Done | `clean_podes_0024.do`; perbaikan nagari West Sumatra 2026-07-27 |
 | MMI spatial join | Done | `mmi_event_native_b2005.csv` (vintage 12 Jul, terverifikasi mutakhir) |
 | KRB spatial join | Done | `krb_flag_native_b2005.csv` |
-| Panel construction | Done | `podes_mmi_native_b2005.dta` — **435.981 baris, 62.283 desa**, `in_sample`=299.201 |
-| Main regressions | Done, sedang di-run ulang | Primer `D_treat` = **−0.01857\*\*\*** (0.00326), N=245.657 |
-| Staggered DiD | Done, sedang di-run ulang | CS(2021) `long2` penuh = **−0.0259** (0.0112), p=0.021 |
+| Panel construction | Done | `podes_mmi_native_b2005.dta` — **441.805 baris, 63.115 desa**, `in_sample`=**303.457** (seimbang: 63.115 × 7 = 441.805; 0 duplikat kunci) |
+| Main regressions | ⚠️ N kedaluwarsa | `D_treat` = −0.01857\*\*\* (0.00326), **N=245.657 berasal dari panel 435.981-baris yang sudah tidak ada di disk** |
+| Staggered DiD | ⚠️ N kedaluwarsa | CS(2021) `long2` penuh = −0.0259 (0.0112), p=0.021 — vintage panel sama |
 | Robustness checks | Sedang di-run ulang | master B3/B4 pasca-perbaikan panel |
 | Paper draft | Draf lengkap, angka sedang direkonsiliasi | `6. paper/main.tex`, 127 hlm, ±18.031 kata badan utama |
+
+> **Peringatan vintage (ditambahkan 2026-08-06).** Baris "Panel construction" di atas
+> sebelumnya tertulis 435.981 baris / 62.283 desa / `in_sample`=299.201, angka run
+> 2026-07-27. File yang benar-benar ada di disk per 2026-08-06 berukuran **441.805 /
+> 63.115 / 303.457** — selisih **+5.824 baris, +832 desa, +4.256 `in_sample`**. Panel
+> jelas dibangun ulang antara 27 Juli dan 4 Agustus tanpa tabel ini ikut diperbarui.
+>
+> Konsekuensinya: **setiap N regresi di tabel ini dihitung pada panel yang sudah tidak
+> ada lagi.** Koefisiennya boleh jadi masih benar, tetapi itu belum diuji; jangan kutip
+> N-nya sampai regresi dijalankan ulang pada panel sekarang.
+>
+> Sumber angka panel: `haven::read_dta()` dari R atas
+> `4. cleandata/_baseline_20260806/podes_mmi_native_b2005.dta`, direkam di
+> `5. output/tables/tierA_rebuild_R_verify_20260806.csv`. Metrik pendukung:
+> `has_geometry==1` = 439.124; `L1_has_mmi_record==1` = 253.778; mean
+> `conflict_intergroup` = 0,025036; mean `L1_mmi_mean` = 1,938137. `conflict_intergroup`
+> per gelombang (`in_sample==1`, n=43.351 tiap gelombang): 2005 = 0,02394;
+> 2008 = 0,02697; 2011 = 0,02900; 2014 = 0,03193; 2018 = 0,03160; 2021 = 0,01719;
+> 2024 = 0,01866.
+>
+> `podes_mmi_p2005_b2005.dta` identik dengan panel native pada kesepuluh metrik ini,
+> yang mengkonfirmasi klaim master bahwa B0.0/M1 menjadikan panel native sebagai
+> salinan drop-in dari anchor `id_parent_2005`.
+>
+> Rebuild Tier-A from-raw sedang berjalan (2026-08-06). Angka di atas adalah
+> **baseline pembanding**, bukan hasil rebuild. Perbarui lagi setelah diff selesai:
+> `quality_reports/2026-08-06_tierA_rebuild_REPORT.md`.
 
 ### Catatan penting yang mudah menjebak
 
@@ -449,18 +463,35 @@ Aturan GIS: lihat `.claude/rules/gis-pipeline-paper1.md` (path-scoped untuk file
   spesifikasi episodik, tetapi tidak signifikan pada `D_treat` (p=0.126). Sampel
   primer tetap penuh; tidak ada unit dibuang. Detail:
   `quality_reports/2026-07-27_nagari_decision_REPORT.md`.
-- **11,78% baris in-sample tidak punya catatan exposure dan di-set 0.** Akarnya
+- **Sebagian baris in-sample tidak punya catatan exposure dan di-set 0.** Akarnya
   ketersediaan ShakeMap USGS, bukan bug. Perlu disclosure + baris robustness.
-  ⚠️ Angka 11,78% ini belum berhasil direproduksi pada audit 2026-07-31. Yang
-  terukur langsung: **44,05% baris `in_sample==1` adalah zero-fill di lag L1**
-  (167.402/299.201 = 55,95% punya catatan ShakeMap nyata). Sejak 2026-07-31
-  panel membawa flag `has_geometry` dan `L1/L2/L3_has_mmi_record`, jadi baris
-  robustness measured-vs-imputed sudah bisa dijalankan. Sumber angka:
-  `quality_reports/2026-07-31_match_rate_audit_REPORT.md`.
+  Panel membawa flag `has_geometry` dan `L1/L2/L3_has_mmi_record` sejak 2026-07-31,
+  jadi baris robustness measured-vs-imputed sudah bisa dijalankan.
+  **Angka terkini (dihitung ulang 2026-08-06 di R atas panel yang benar-benar ada
+  di disk, `in_sample==1` = 303.457):**
+  | Lag | Punya catatan ShakeMap | Zero-fill |
+  |-----|------------------------|-----------|
+  | L1  | 192.591 (63,47%)       | 36,53%    |
+  | L2  | 185.623 (61,17%)       | 38,83%    |
+  | L3  | 177.725 (58,57%)       | 41,43%    |
+
+  `has_geometry==1` mencakup **seluruh** 303.457 baris in-sample, jadi kehilangan
+  exposure murni soal ketersediaan raster, bukan soal geometri desa.
+  ⚠️ Angka lama di baris ini (11,78%, lalu "44,05% zero-fill di L1" dari
+  167.402/299.201) **sudah tidak berlaku**: penyebutnya panel 299.201-baris yang
+  sudah tidak ada di disk. Angka 11,78% memang tidak pernah berhasil direproduksi
+  pada audit 2026-07-31. Riwayat: `quality_reports/2026-07-31_match_rate_audit_REPORT.md`.
 - **"Match rate" pipeline ini ada EMPAT, jangan kutip satu saja:** crosswalk
   97,80%; retensi panel balanced 87,79% (desa 90,84%); geometri/KRB 99,40%;
   catatan exposure L1 50,94%. Atrisi bersifat selektif: desa yang ada di
   crosswalk bertahan 93,92%, yang tidak ada hanya 18,87%.
+  ⚠️ **Keempat angka ini bertanggal 2026-07-31 dan dihitung pada panel
+  299.201-baris yang sudah tidak ada di disk.** Dua di antaranya sudah diukur ulang
+  2026-08-06 pada panel sekarang (`in_sample==1` = 303.457) dan **bergerak jauh**:
+  catatan exposure L1 **50,94% → 63,47%**, geometri **99,40% → 100,00%**. Dua sisanya
+  (crosswalk, retensi balanced) belum diukur ulang. Jangan kutip satu pun dari baris
+  ini ke dalam paper sebelum dihitung ulang; ambil dari laporan rebuild
+  `quality_reports/2026-08-06_tierA_rebuild_REPORT.md` setelah diff selesai.
 - **Cakupan ShakeMap USGS punya patahan di 2013.** Untuk gempa M≥5,5: 41–68%
   per tahun sebelum 2013, **100% sejak 2013**. Bukan bug pipeline (dicek ke API
   ComCat), tapi berarti exposure gelombang 2005/2008/2011 under-measured.

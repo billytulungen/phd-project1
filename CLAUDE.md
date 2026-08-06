@@ -43,26 +43,7 @@ Untuk konteks spesifik per paper, lihat CLAUDE.md di folder masing-masing paper.
 
 ---
 
-## 4. Do-File Naming Convention
-
-```
-00_master.do              ← jalankan semua; satu-satunya file yang diedit untuk full run
-01_clean_podes_[year].do  ← satu per gelombang PODES
-02_harmonize_podes.do
-03_clean_acled.do
-04_mmi_merge.do
-05_susenas_merge.do
-06_analysis_main.do
-07_analysis_staggered.do
-08_robustness.do
-09_mechanisms.do
-10_figures.do
-11_export_tables.do
-```
-
----
-
-## 5. Output Pipeline
+## 4. Output Pipeline
 
 ```
 Stata → esttab  → 5. output/tables/tab_*.tex  → copy → 6. paper/tables/
@@ -72,45 +53,7 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 
 ---
 
-## 6. Slash Commands (Terinstall)
-
-### Commands (di `~/.claude/commands/`)
-| Command | Fungsi |
-|---------|--------|
-| `/review-paper` | 6-agent pre-submission referee report — specify target journal |
-| `/review-paper-light` | Fast 2-agent check: contribution + identification (~1 menit) |
-| `/review-paper-code` | Reproducibility audit: kode vs klaim paper |
-| `/review-grant` | 6-agent review untuk grant proposal |
-| `/review-pap` | 6-agent review untuk pre-analysis plan |
-
-### Global Skills (di `~/.claude/skills/` — user-level, bukan project-specific)
-
-| Skill | Fungsi |
-|-------|--------|
-| `/paper-review` | Structured paper summary — question, ID, findings, magnitudes |
-| `/paper-editor` | 7-audit editorial review (finance-calibrated) |
-| `/econ-write` | Economics writing assistant — semua section |
-| `/code-audit` | Two-phase code review (Stata/Python/R) |
-| `/data-profiler` | Dataset profiling sebelum analisis |
-| `/r-empirical-finance` | R conventions: fixest, ggplot2, panel data |
-| `/avoid-ai-writing` | Remove AI writing patterns dari prose |
-
-### Project Skills (di `.claude/skills/` — dikustomisasi untuk proyek ini)
-
-| Skill | Fungsi |
-|-------|--------|
-| `/top-journal-paper` | Draft & elevasi paper ke standar top journal: rubrik per-section, verified numbers, referee sim, quality score |
-| `/run-analysis` | Jalankan do-files berurutan, baca log, lapor hasil terverifikasi |
-| `/make-tables` | Pipeline esttab → LaTeX → Word |
-| `/check-id` | Audit pre-trend, Oster δ, robustness inventory |
-| `/commit` | Stage + commit + push dengan structured commit message |
-| `/paper-summary` | Ringkas paper akademik ekonomi |
-| `/demanding-adviser` | Stress-test ide riset dan identification |
-| `/strategic-revision` | Ubah feedback menjadi revision plan terstruktur |
-
----
-
-## 7. Current Project State
+## 5. Current Project State
 
 | Paper | Status | Do-files location |
 |-------|--------|-------------------|
@@ -120,7 +63,7 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 
 ---
 
-## 8. Academic Writing Standards
+## 6. Academic Writing Standards
 
 - **Bahasa:** Formal academic English untuk semua output. Indonesian untuk planning only.
 - **Causal language:** Hindari "proves", "shows causality". Gunakan "consistent with", "suggests", "provides evidence that"
@@ -129,7 +72,7 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 
 ---
 
-## 9. High-Prestige Journal Writing Standard
+## 7. High-Prestige Journal Writing Standard
 
 Use Marc F. Bellemare's *Doing Economics* (2022), especially chapter 2 on writing papers, as a standing writing standard together with `/econ-write`.
 

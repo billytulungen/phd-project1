@@ -1,7 +1,6 @@
 ---
 paths:
   - "**/.claude/skills/**"
-  - "**/.claude/rules/skills-reference.md"
   - "**/CLAUDE.md"
 ---
 
