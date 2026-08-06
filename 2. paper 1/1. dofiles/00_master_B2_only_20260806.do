@@ -72,9 +72,15 @@ else {
     di as error "$N_FAILED step(s) FAILED: $FAILED"
 }
 
+* Filenames read off the writing code, not guessed. The first version of this
+* block looked for tab_estimator_comparison_NB2005.tex and reported it MISSING
+* on a run where B2.6d had in fact written it: that step writes
+* tab_estimator_comparison.tex with no suffix
+* (11_export_estimator_comparison_nb2005.do:420), unlike its siblings. A check
+* that invents filenames manufactures failures, which is worse than no check.
 foreach f in "5. output/tables/tab_staggered_windowed_nb2005.tex" ///
              "5. output/tables/tab_dcdh_nb2005.tex"               ///
-             "5. output/tables/tab_estimator_comparison_nb2005.tex" {
+             "5. output/tables/tab_estimator_comparison.tex" {
     capture confirm file "`f'"
     if _rc  di as error  "  MISSING : `f'"
     else    di as text   "  present : `f'"
