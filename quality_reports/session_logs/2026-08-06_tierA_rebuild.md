@@ -343,6 +343,63 @@ dan menawarkan hipotesis tandingan. Saya uji, dan **agen yang benar**.
   tanpa `set sortseed`, dua run dengan input byte-identical tidak akan pernah
   menghasilkan panel b2003 yang byte-identical.
 
+### B0.0 + B0.0b + B1 + B2 — clean data siap, lalu analisis bertahap
+
+- [13:39] B0.0 (M1 drop-in) bersih. `podes_mmi_native_b2005.dta` diperbaiki dari
+  jalur stale N=436.198 → **N=441.805, 63.115 desa**. `exposure_windowed_nb2005.csv`
+  hasil M1 **byte-identical** dengan yang saya kembalikan manual pasca-cleanup —
+  konfirmasi pemulihan itu tepat.
+- [13:40] B0.0b bersih. `analysis_panel_nb2005.dta` dibangun ulang: 303.457 baris,
+  43.351 unit, 148 kolom — semua metrik identik dengan versi 4 Agustus, termasuk
+  kedelapan kontrol `b0_*`. Itu menjawab prioritas 2 laporan: cacat `id_parent_2003`
+  berdampak NOL pada nilai kontrol baseline.
+- [13:45–13:50] Enam file yang terhapus cleanup dibangun ulang. Whitelist
+  `99_cleanup_temp.py` ditambal: ia hanya memuat satu dari dua output A.8, sehingga
+  **insiden 2026-08-03 terulang persis**. Commit `de42362`.
+- [13:57] **B1.1 bersih.** m0 `D_treat` = −0.0146518 (0.0030485) N=303.457;
+  **m0c (primer) = −0.0171719 (0.0031650) N=292.712**; baseline `conflict_any`
+  0.0256 → efek −67% laju dasar. `mmi_w1` nol (p=0.740).
+- [14:0x] **Uji isolasi: rebuild TIDAK menggeser koefisien.** Konstruksi dan
+  perintah identik pada panel 4 Agt (arsip) vs panel rebuild → **identik sampai
+  tujuh desimal** di kedua sisi. Pergeseran dari −0.01150 (28 Jul) mendahului
+  pekerjaan hari ini: panel 4 Agt sudah `in_sample` 303.457 vs 299.201.
+  **Apa yang berubah antara 27 Jul dan 4 Agt masih belum diketahui.** Commit `d14b2e2`.
+- [14:44–15:01] **B2 (staggered): 8/9 OK.**
+
+  | Estimator | Spesifikasi | Efek | Uji pra-perlakuan |
+  |---|---|---|---|
+  | TWFE `D_treat` | kondisional baseline×wave | −0.01717 (0.00317) p<0.001 | — |
+  | CS(2021) `conflict_any` | kondisional, 7 `b0_*` level | −0.01224 (0.00411) p=0.003 | `Pre_avg` +0.01538 (0.00411) **p=0.000** |
+  | CS(2021) `conflict_warga` (kode menyebut PRIMARY) | kondisional | −0.00411 (0.00324) **p=0.204** | `Pre_avg` +0.01116 (0.00359) **p=0.002** |
+  | dCdH absorbing | **tanpa kontrol** | −0.00430 CI[−0.01063,+0.00204] | joint placebo p=0.0561 |
+
+  Magnitudo menyusut monoton seiring estimator makin tahan heterogenitas.
+
+- [14:49] **PARALLEL TRENDS KONDISIONAL DITOLAK** di kedua outcome. Ini kondisi
+  stop-and-ask eksplisit di `orchestrator-protocol.md`, dan −25 di `quality-gates.md`.
+  Koreksi tafsir saya sendiri: saya sempat menduga csdid berjalan tanpa kontrol —
+  SALAH, `$ctrl_base` didefinisikan di `08_analysis_csdid_nb2005.do:42` (7 kovariat
+  `b0_*` level). Jadi yang ditolak adalah uji kondisional, yaitu asumsi yang
+  `main.tex:788-794` andalkan.
+  **Penjelasan paling didukung bukti sudah ada di CLAUDE.md:484-486 sendiri:**
+  `$ctrl_base` lama seluruhnya ter-lag dan kosong di gelombang 2, sehingga
+  pengondisian menghapus setiap observasi `rel = −2` — "uji pre-trend berkontrol
+  lebih lemah dari tampilannya". Perbaikan bad-control 28 Juli mengembalikan
+  observasi itu, dan log hari ini menunjukkan `Tm2` justru signifikan (+0.0198
+  p=0.017 warga; +0.0333 p=0.001 komposit). Jadi ini kemungkinan besar uji jujur
+  pertama pada data lengkap, bukan regresi baru. BELUM TERVERIFIKASI secara
+  definitif; memisahkannya butuh csdid dengan kedua set kontrol pada panel sama.
+- [14:55] **Bug urutan KETIGA hari ini.** B2.5 gagal r(601): baris 105 membaca
+  `stacked_event_specific.dta`, produsernya B2b.1 di master baris 222 — **18 baris
+  SETELAH** B2.5 di baris 204. Pola identik dengan dua bug Tier-A. Ketiganya tak
+  terlihat selama sisa run sebelumnya masih ada.
+- [15:01] Alarm palsu dari saya sendiri: runner B2 melaporkan
+  `tab_estimator_comparison_nb2005.tex` MISSING, padahal B2.6d menulis
+  `tab_estimator_comparison.tex` tanpa sufiks (baris 420). Saya menebak nama file
+  alih-alih membacanya. Diperbaiki.
+- [15:04] B2b.1 dijalankan manual, bersih, `stacked_event_specific.dta` terbentuk;
+  B2.5 diulang.
+
 LEARN tags:
 - [LEARN:verification] **Jangan pernah diff dua vintage pada indeks turunan.**
   `village_code` di panel ini adalah `sum(first_obs)` atas urutan sort — satu parent
@@ -355,6 +412,17 @@ LEARN tags:
   seri, dan tanpa `set sortseed` hasilnya berbeda antar-run. Setiap
   `bysort … : keep if _n==1/_n==_N` dan setiap `(firstnm)` di atas kunci tak unik adalah
   koin yang dilempar ulang tiap run.
+- [LEARN:pipeline] **Pipeline ini punya SETIDAKNYA TIGA dependensi maju** — langkah
+  membaca file yang baru ditulis langkah berikutnya: `A.1:17434`←A.2,
+  `A.1:13415`←`A.1:17517`, `B2.5`←`B2b.1`. Semuanya tak terlihat selama sisa run
+  sebelumnya ada di disk. Konsekuensi: klaim reproduksi apa pun hanya sah kalau
+  diuji dari keadaan bersih, dan pembersihan `3. temp/` akan MEMBONGKAR bug-bug ini,
+  bukan menyebabkannya. Kalau muncul r(601) pasca-cleanup, cek urutan master dulu
+  sebelum menyalahkan penghapusan.
+- [LEARN:verification] Jangan menebak nama file output untuk pengecekan keberadaan.
+  Runner B2 saya melaporkan tabel MISSING padahal ada, karena saya menambahkan sufiks
+  `_nb2005` yang tidak dipakai step itu. Cek yang mengarang nama justru memproduksi
+  kegagalan palsu — lebih buruk daripada tidak ada cek.
 - [LEARN:verification] Skrip verifikasi wajib diuji pada kasus yang diketahui
   jawabannya. Dua bug di skrip saya sendiri (nodata −999 vs 999; NA-vs-file-hilang)
   keduanya menghasilkan kesimpulan yang salah arah sebelum ketahuan.
