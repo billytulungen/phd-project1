@@ -452,21 +452,29 @@ vintage sekarang, lihat peringatan di bawah tabel.*
 > pembanding yang tereproduksi; detail:
 > `quality_reports/2026-08-06_tierA_rebuild_REPORT.md`.
 >
-> **⚠️ Koefisien primer bergerak, dan sebabnya BELUM DIPISAHKAN.** Tiga nilai
-> tercatat untuk spesifikasi yang sama-sama disebut "primer":
+> **Koefisien primer bergerak sejak catatan 28 Juli, dan sebabnya SUDAH dipisahkan
+> (2026-08-06): bukan rebuild.** Tiga nilai tercatat untuk spesifikasi yang
+> sama-sama disebut "primer":
 >
-> | Sumber | `D_treat` | N |
-> |---|---|---|
-> | Tabel ini per 2026-07-27 (spec kontrol ter-lag, pra-perbaikan bad-control) | −0.01857 (0.00326) | 245.657 |
-> | Resolusi 2026-07-28 (kontrol baseline×wave) | −0.01150 (0.00251) | 299.201 |
-> | **Run 2026-08-06 pada panel rebuild** | **−0.01717 (0.00317)** | **292.712** |
+> | Sumber | `D_treat` | N | `in_sample` panel |
+> |---|---|---|---|
+> | Tabel ini per 2026-07-27 (kontrol ter-lag, pra-perbaikan bad-control) | −0.01857 (0.00326) | 245.657 | 299.201 |
+> | Resolusi 2026-07-28 (kontrol baseline×wave) | −0.01150 (0.00251) | 299.201 | 299.201 |
+> | **Run 2026-08-06** | **−0.01717 (0.00317)** | **292.712** | 303.457 |
 >
-> Sedikitnya dua hal berubah bersamaan antara 28 Juli dan sekarang: panel tumbuh
-> (441.805 baris, `in_sample` 303.457, naik dari 435.981/299.201), dan rebuild
-> menggeser satu parent crosswalk plus label desa perwakilan di 5,4% baris.
-> **Jangan kutip salah satu angka sebagai "hasilnya" sebelum kontribusi kedua
-> sumber itu dipisahkan.** Tanda dan signifikansi stabil di ketiganya (negatif,
-> p<0.001); yang bergerak adalah magnitudo.
+> Uji isolasi `diagnostics/zz_isolate_coef_shift_20260806.do` menjalankan
+> konstruksi dan perintah yang identik pada panel 4 Agustus (diarsipkan sebagai
+> `_baseline_20260806/analysis_panel_nb2005_preB0.dta`) dan panel rebuild 6
+> Agustus, dengan exposure/firstexp ditahan sama. Hasilnya **identik sampai tujuh
+> desimal** di kedua sisi: m0 −0.0146518 (0.0030485) N=303.457; m0c −0.0171719
+> (0.0031650) N=292.712; `D_treat==1` 73.685; mean `conflict_any` 0.0256115.
+>
+> Artinya pergeseran itu **mendahului rebuild**: panel 4 Agustus sudah membawa
+> `in_sample` 303.457, sedangkan catatan 28 Juli memakai 299.201. Panel dibangun
+> ulang antara 27 Juli dan 4 Agustus tanpa angkanya ikut dicatat ulang.
+> **Yang belum diketahui: apa yang berubah pada rentang itu.** Tanda dan
+> signifikansi stabil di ketiga vintage (negatif, p<0.001); yang bergerak
+> magnitudonya. Angka yang berlaku sekarang adalah baris ketiga.
 
 ### Catatan penting yang mudah menjebak
 
