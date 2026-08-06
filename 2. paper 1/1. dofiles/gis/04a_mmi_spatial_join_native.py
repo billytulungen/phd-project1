@@ -132,14 +132,53 @@ log = logging.getLogger()
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
+def decade_folder(year: int) -> str:
+    """Bucket name used ON DISK by download_shakemap.py:get_decade_folder.
+
+    It is NOT a true decade: everything before 2010 goes into "2000an". This
+    function must mirror the downloader exactly, because the downloader is what
+    created the directories.
+    """
+    if year < 2010:
+        return "2000an"
+    if year < 2020:
+        return "2010an"
+    return "2020an"
+
+
 def find_event_folder(event_id: str, event_year: int) -> Optional[Path]:
-    decade = f"{(event_year // 10) * 10}an"
-    base = ROOT_GIS / decade / str(event_year)
-    if not base.exists():
-        return None
-    for d in base.iterdir():
-        if d.is_dir() and d.name == event_id:
-            return d
+    """Locate an event's ShakeMap folder.
+
+    BUG FIX 2026-08-06. This used to compute the bucket arithmetically:
+        decade = f"{(event_year // 10) * 10}an"
+    which yields "1990an" for a 1992 event. download_shakemap.py never creates
+    that folder -- it files everything before 2010 under "2000an" -- so the
+    lookup hit a non-existent path, returned None, and the caller recorded the
+    event as having no raster. Every earthquake from 1990-1999 was therefore
+    dropped in silence: 430 rasters sat on disk unused, including Flores 1992
+    (M7.8, 37 km from Maumere), Biak 1996 (M8.1), Palu 1996 (M7.9) and Gorontalo
+    1990 (M7.8). Verified from the A.5a log: 0 events processed in every year of
+    that decade, against 430 mmi_mean.flt files present under 2000an/199x/.
+
+    Consequence for the design: villages struck in the 1990s were treated as
+    never-exposed for the whole 2005-2024 panel, or assigned to a later cohort on
+    the strength of some weaker later event. They sat in the not-yet-treated
+    control group while in fact having been hit.
+
+    The fallback scan below is deliberate: if the downloader's convention ever
+    changes again, a missing raster should be a real absence, not a path mismatch.
+    """
+    base = ROOT_GIS / decade_folder(event_year) / str(event_year)
+    if base.exists():
+        for d in base.iterdir():
+            if d.is_dir() and d.name == event_id:
+                return d
+
+    # Convention-independent fallback: the year folder is unique across buckets.
+    for bucket in ("2000an", "2010an", "2020an"):
+        cand = ROOT_GIS / bucket / str(event_year) / event_id
+        if cand.is_dir():
+            return cand
     return None
 
 
