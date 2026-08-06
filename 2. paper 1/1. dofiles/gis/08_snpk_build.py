@@ -47,13 +47,46 @@ kab2003_fixed = dict(zip(m.bps_2014.astype(int), m.bps_2003.astype(int)))
 log.info(f"fixed-vintage (bps_2014) crosswalk: {len(kab2003_fixed):,} kabupaten codes mapped")
 
 # ── Part A: kabupaten x year treatment from event dates ─────────────────────
-ev = pd.read_csv(PROJECT_ROOT / "4. cleandata" / "mmi_event_raw.csv",
-                 usecols=["id_parent_2003", "mmi_mean_event", "event_date"],
-                 dtype={"id_parent_2003": str})
+# SOURCE SWITCHED 2026-08-06: mmi_event_raw.csv -> mmi_event_native_b2005.csv.
+#
+# Why. mmi_event_raw.csv is produced by gis/04a_mmi_spatial_join.py, whose
+# find_event_folder (line 183) carries the same decade bug that was fixed today in
+# the native join: it looks for a 1992 event under "1990an" while
+# download_shakemap.py files everything before 2010 under "2000an". That file
+# therefore contains NO events before 2000 (verified: min event_year = 2000,
+# 53,931 rows in 2000 and none earlier), and it has not been rebuilt since 5 May.
+# SNPK's own window is 1998-2014, so the missing decade is precisely where its
+# treatment assignment matters most. The native file was rebuilt today after the
+# fix and does contain the 1990s (359 events processed, 35 of them reaching
+# MMI>=VI).
+#
+# Key vintage. The native file keys on id_parent_2005, so its first four digits
+# are a 2005 kabupaten code, not a 2003 one. Kabupaten split between 2003 and
+# 2005, so taking the first four digits and calling them kab2003 -- as the old
+# code did with the 2003-keyed file -- would silently mis-assign every kabupaten
+# created in that window. The bps_2005 -> bps_2003 step below closes that gap
+# using the same crosswalk already loaded above for the outcome side. Rows whose
+# 2005 code has no 2003 antecedent are dropped and counted, not passed through.
+kab2005_to_2003 = dict(zip(dc.bps_2005.dropna().astype(int),
+                           dc.loc[dc.bps_2005.notna(), "bps_2003"].astype("Int64")))
+log.info(f"bps_2005 -> bps_2003 lookup: {len(kab2005_to_2003):,} codes")
+
+ev = pd.read_csv(PROJECT_ROOT / "3. temp" / "mmi_event_native_b2005.csv",
+                 usecols=["id_parent_2005", "mmi_mean_event", "event_date"],
+                 dtype={"id_parent_2005": str})
 ev["event_date"] = pd.to_datetime(ev["event_date"], errors="coerce")
 ev = ev.dropna(subset=["event_date", "mmi_mean_event"])
 ev = ev[ev.mmi_mean_event >= 6]
-ev["kab2003"] = ev.id_parent_2003.str.zfill(10).str[:4].astype(int)
+ev["kab2005"] = ev.id_parent_2005.str.zfill(10).str[:4].astype(int)
+ev["kab2003"] = ev.kab2005.map(kab2005_to_2003)
+_unmapped = int(ev.kab2003.isna().sum())
+if _unmapped:
+    log.warning(f"  {_unmapped:,} event rows have a 2005 kabupaten code with no "
+                f"2003 antecedent -- dropped")
+ev = ev.dropna(subset=["kab2003"])
+ev["kab2003"] = ev.kab2003.astype(int)
+log.info(f"  event rows after 2005->2003 mapping: {len(ev):,}  "
+         f"years {ev.event_date.dt.year.min()}-{ev.event_date.dt.year.max()}")
 ev["year"] = ev.event_date.dt.year
 expo = (ev.groupby(["kab2003", "year"]).size().rename("n_events_mmi6")
         .reset_index())
