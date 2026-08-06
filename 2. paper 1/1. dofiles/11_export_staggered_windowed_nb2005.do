@@ -53,7 +53,10 @@ gen g_wave_cs = g_wave
 replace g_wave_cs = 0 if missing(g_wave_cs)
 foreach y in conflict_warga conflict_any {
     set seed 42
-    quietly csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet
+    * long2 added 2026-08-06 -- Stage 1 of the long2 migration, same reason as in
+    * 08_analysis_csdid_nb2005.do. This table's Panel A joint-Wald row comes from
+    * `estat pretrend` below, which is exactly the statistic long2 governs.
+    quietly csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet long2
     local cs_N_`y' = e(N)
     quietly csdid_estat simple
     matrix S = r(table)

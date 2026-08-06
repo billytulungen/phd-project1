@@ -102,8 +102,20 @@ foreach y in conflict_warga conflict_any {
     di as text " csdid — outcome = `y'  " cond("`y'"=="conflict_warga","(PRIMARY)","(composite)")
     di as text "════════════════════════════════════════════════════════"
     set seed 42
+    * long2 added 2026-08-06, completing Stage 1 of the csdid long2 migration
+    * approved 2026-07-25 ([[project_long2_migration]]). Without it csdid uses
+    * short gaps and reports a non-zero t-1, so `estat pretrend` tests the wrong
+    * quantity -- see _archive/verification/verif_C_csdid_postfix.do:9-10. The
+    * migration named this file, 11_export_staggered_windowed and
+    * 10_eventstudy_estcomp_figs as "the three do-files producing the paper's
+    * primary pre-trend evidence", but Stage 1 never landed: before today no live
+    * do-file in the repo used long2 at all. On the same panel the joint Wald went
+    * p=0.007 without long2 versus p=0.216 with it (2026-07-26), so this option
+    * decides whether the paper's parallel-trends evidence rejects or not.
+    * `notyet` is retained deliberately: the task was to add long2, not to change
+    * the control group.
     capture noisily csdid `y' $ctrl_base, ///
-        ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+        ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
     if _rc {
         di as error "csdid `y' FAILED (rc=" _rc ")"
         continue
