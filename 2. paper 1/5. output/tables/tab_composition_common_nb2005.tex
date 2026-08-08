@@ -5,11 +5,11 @@
                     &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}&\multicolumn{1}{c}{(5)}\\
                     &\multicolumn{1}{c}{Communal}&\multicolumn{1}{c}{Theft}&\multicolumn{1}{c}{Robbery}&\multicolumn{1}{c}{Assault}&\multicolumn{1}{c}{Warga}\\
 \midrule
-Absorbing $D_{treat}$&     -0.0112\sym{***}&      0.0617\sym{***}&     -0.0103\sym{***}&     -0.0035         &     -0.0020         \\
-                    &    (0.0035)         &    (0.0083)         &    (0.0035)         &    (0.0045)         &    (0.0027)         \\
+Absorbing $D\_{treat}$&     -0.0152\sym{***}&      0.0576\sym{***}&     -0.0137\sym{***}&     -0.0035         &     -0.0054\sym{**} \\
+                    &    (0.0036)         &    (0.0086)         &    (0.0036)         &    (0.0047)         &    (0.0027)         \\
 \midrule
-FWER p (Westfall-Young)&        0.00         &        0.00         &        0.01         &        0.63         &        0.63         \\
-FDR q (Benjamini-Hochberg)&       0.003         &       0.000         &       0.005         &       0.452         &       0.452         \\
+FWER p (Westfall-Young)&        0.00         &        0.00         &        0.00         &        0.44         &        0.10         \\
+FDR q (Benjamini-Hochberg)&       0.000         &       0.000         &       0.000         &       0.450         &       0.062         \\
 Baseline mean       &       0.024         &       0.412         &       0.029         &       0.054         &       0.016         \\
 Observations        &     211,082         &     211,082         &     211,082         &     211,082         &     211,082         \\
 \bottomrule
@@ -22,10 +22,10 @@ Observations        &     211,082         &     211,082         &     211,082   
 \multicolumn{6}{l}{\footnotesize FWER p is the Westfall--Young step-down family-wise error-rate correction (500 village-block}\\
 \multicolumn{6}{l}{\footnotesize bootstrap resamples, seed 42); FDR q is the Benjamini--Hochberg false-discovery-rate value computed}\\
 \multicolumn{6}{l}{\footnotesize on the five per-outcome p-values. Formal cross-outcome composition tests (village-clustered, from}\\
-\multicolumn{6}{l}{\footnotesize the outcome-interacted stacked model on this same sample): theft vs.\ communal F=   69.60 p= 0.000;}\\
-\multicolumn{6}{l}{\footnotesize theft vs.\ warga F=   56.05 p= 0.000; theft vs.\ assault F=   54.25 p= 0.000.}\\
-\multicolumn{6}{l}{\footnotesize Kabupaten-clustered robustness: theft vs.\ communal F=   10.08 p= 0.002;}\\
-\multicolumn{6}{l}{\footnotesize theft vs.\ warga F=    7.97 p= 0.005. Standard errors clustered at the village level}\\
+\multicolumn{6}{l}{\footnotesize the outcome-interacted stacked model on this same sample): theft vs.\ communal F=   64.63 p= 0.000;}\\
+\multicolumn{6}{l}{\footnotesize theft vs.\ warga F=   51.14 p= 0.000; theft vs.\ assault F=   44.62 p= 0.000.}\\
+\multicolumn{6}{l}{\footnotesize Kabupaten-clustered robustness: theft vs.\ communal F=   10.05 p= 0.002;}\\
+\multicolumn{6}{l}{\footnotesize theft vs.\ warga F=    7.79 p= 0.006. Standard errors clustered at the village level}\\
 \multicolumn{6}{l}{\footnotesize in parentheses. * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
 \end{tabular}
 }
