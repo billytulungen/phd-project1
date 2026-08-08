@@ -201,6 +201,13 @@ if `run_stagg' {
     _step "B2.3" "1. dofiles/08_dcdh_absorbing_nb2005.do"                     // dCdH (absorbing)
     _step "B2.4" "1. dofiles/08_robustness_dcdh_dinterval_nb2005.do"          // dCdH (switching) + D_interval
     _step "B2.4c" "1. dofiles/31_warga_shocklevel_nb2005.do"                   // -> warga_event_specific (feeds B2.5 Panel C)
+    * [2026-08-08] B2.4d HOISTED from B2b.1. B2.5 Panel C reads
+    * 3. temp/stacked_event_specific.dta, which this step writes, but the step
+    * used to sit 18 lines LATER at B2b.1. So B2.5 silently exported whatever
+    * stacked file happened to be on disk from a previous run. In the 08-08 run
+    * that produced a Panel C reading "22 events" while the same run's own
+    * 13_stacked log said 19. B2b.1 keeps a copy for when [B2] is skipped.
+    _step "B2.4d" "1. dofiles/13_stacked_event_nb2005.do"                      // -> stacked_event_specific (feeds B2.5 Panel C)
     _step "B2.5" "1. dofiles/11_export_staggered_windowed_nb2005.do"          // -> tab_staggered_windowed
     _step "B2.6" "1. dofiles/11_export_dcdh_table_nb2005.do"                  // -> tab_dcdh
     _step "B2.6c" "1. dofiles/08_export_dcdh_for_r_nb2005.do"                 // -> dcdh_betahat/sigma for the HonestDiD R fig (run manually: Rscript 08_honestdid_r_dcdh_nb2005.R)
@@ -219,6 +226,9 @@ if `run_stagg' {
 *       -> tab_event_inference, tab_local_stacked (hand from logs); fig_event_forest
 ********************************************************************************
 if `run_event' {
+    * [2026-08-08] Now runs at B2.4d (inside [B2]) because B2.5 depends on it.
+    * Repeated here only when [B2] was skipped, so [B2b] stays self-sufficient.
+    if !`run_stagg' ///
     _step "B2b.1" "1. dofiles/13_stacked_event_nb2005.do"                     // stacked event design
     _pystep "B2b.1c" "`GIS_PYTHON'" "1. dofiles/gis/12_build_local_control_stacks.py" // -> local_control_stacks (feeds B2b.2/B2b.3)
     _step "B2b.2" "1. dofiles/16_local_stacked_nb2005.do"                     // same-earthquake local -> tab_local_stacked

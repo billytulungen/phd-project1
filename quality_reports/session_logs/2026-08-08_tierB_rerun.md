@@ -140,6 +140,112 @@ Rebuild Tier-A tidak diulang; exposure pasca-perbaikan sudah ada di disk sejak
   33.604 / 15.693 / 6.274 pada exposure pasca-perbaikan, jadi kedua jalur kini
   sepakat. Sebelum perbaikan, tabel ini memakai file 5 Mei ber-anchor 2003.
 
+### Run selesai 06:02 — satu langkah gagal, dua cacat baru ditemukan
+
+- [06:02] Master selesai, 8 jam 48 menit. `STEP FAILURE SUMMARY`: **1 langkah gagal,
+  B4.5**. Persis satu `r(601)` di seluruh log 1,8 MB; nol error lain.
+
+#### TEMUAN 5 — `08_sutva_export_nb2005.do` tidak terdaftar di master mana pun
+
+- [06:45] Rantainya: B4.5 butuh `sutva_spatial_nb2005.csv` ← B4.4c butuh
+  `sutva_input_nb2005.csv` ← **nol langkah master**. Produsernya ada
+  (`08_sutva_export_nb2005.do`) tetapi tidak pernah didaftarkan.
+- Selama ini lolos hanya karena file itu tergeletak di disk dari run manual, lalu
+  `99_cleanup_temp.py` menghapusnya sebagai "regenerable". **Jebakan yang sama
+  persis dengan `exposure_windowed_nb2005.csv`** (session log 6 Agustus):
+  produser yang ADA tidak sama dengan produser yang BERJALAN di master.
+- Diperbaiki: dijalankan manual (export → python → estimate, semuanya bersih),
+  lalu **B4.4b didaftarkan** di master sebelum B4.4c.
+- Diagnostik SUTVA dari run tersebut: never-treated terkontaminasi
+  10 km = 1.267/30.288 (4,2%), 25 km = 3.586 (11,8%), 50 km = 7.919 (26,1%).
+
+#### TEMUAN 6 — dependensi maju B2.5 ← B2b.1 benar-benar menggigit
+
+- [07:00] `tab_staggered_windowed` Panel C menulis **"22 events"** padahal
+  `13_stacked_event` di run yang SAMA melaporkan **19**. Sebabnya urutan master:
+  B2.5 di baris 204, B2b.1 di baris 222. B2.5 mengekspor file stacked yang
+  kebetulan ada di disk dari run sebelumnya.
+- Kolom warga tidak terkena (B2.4c berjalan sebelum B2.5) dan
+  `tab_event_inference` juga tidak (B2b.5 setelah B2b.1). Hanya kolom komposit
+  Panel C dan baris jumlah event yang stale.
+- Diperbaiki: B2.5 di-run ulang (log bersih), lalu **B2b.1 dinaikkan jadi B2.4d**
+  di dalam blok [B2], dengan salinan bersyarat `if !\`run_stagg'` di [B2b] agar
+  blok itu tetap mandiri.
+- **[LEARN:pipeline]** Timestamp tabel BUKAN bukti isinya segar. `tab_staggered_windowed`
+  bertanggal run ini namun membawa angka run sebelumnya. Yang mengungkap: dua
+  artefak dari run yang sama menyebut jumlah event yang tidak bisa dua-duanya benar.
+
+### Angka terverifikasi (run 2026-08-08/09)
+
+| Spesifikasi | Nilai | Sumber |
+|---|---|---|
+| TWFE m0 (tanpa kontrol) | −0,0186348 (0,0031610), N=303.457 | `06_analysis_main_windowed:185` |
+| **TWFE m0c (primer)** | **−0,0202359 (0,0032841), t=−6,16, N=292.712** | `:215` |
+| `mmi_w1` | +0,0000661 (0,0001995), p=0,740 | `:287` |
+| `d6_w1` | −0,005499 (0,0025582), p=0,032 | `:359` |
+| CS komposit / warga | −0,0150\*\*\* / −0,0060\*, N=227.045 | `tab_staggered_windowed` |
+| Pre-trend joint Wald | warga χ²(15)=29,4 (0,014); komposit 42,9 (0,000) | idem |
+| Pre-trend average lead | warga −0,0038 (0,56); komposit −0,0077 (0,33) | idem |
+| Pre-lead t−2 | warga +0,0077; komposit +0,0138\*\* | idem |
+| Baseline pooled | warga 0,016; komposit 0,026 | idem |
+| Pre-treatment mean, ever-treated | warga 0,036; komposit 0,061 | idem |
+
+Jalur kohort desa **identik sampai digit terakhir** dengan run 6 Agustus, sesuai
+harapan: perbaikan A.8 mengenai jalur event-level, bukan `g_wave`.
+
+**Yang bergerak: inferensi tingkat-event.**
+
+| | 6 Agustus | Run ini |
+|---|---|---|
+| Jumlah event stacked | 22 | **19** |
+| Treated-wtd ATT komposit | −0,0214, p=0,041 | **−0,0242 (0,0102), p=0,009** |
+| Treated-wtd ATT warga | — | −0,0101 (0,0062), p=0,050 |
+| Equal-event mean komposit | −0,0012 [0,94] | −0,0148 [0,34] |
+| Stacked pooled, event-clustered | — | −0,0237 (0,0100), p=0,0296, 19 klaster |
+
+Event turun 22 → 19 justru KARENA perbaikan: lebih banyak desa kini sudah terpapar
+sebelum panel mulai (kohort 2), sehingga bukan lagi *first*-treated, dan beberapa
+event jatuh di bawah ambang ≥20 desa in-sample. Arahnya benar. Catatan sesi
+6 Agustus yang menyatakan inferensi tingkat-event "tetap nol" **sudah tidak berlaku**:
+treated-weighted ATT komposit kini signifikan pada 1%.
+
+### Status tabel
+
+- 27 `tab_*.tex` ter-refresh; **seluruh 25 tabel yang di-`\input` paper segar.**
+- 10 yang tidak ter-refresh semuanya vintage b2003/orphan yang tidak dipakai paper.
+- 22 tabel berubah isinya vs arsip pra-run; 5 yang tidak berubah persis tabel yang
+  memang sudah pasca-perbaikan sejak 6 Agustus (`tab_dcdh`, `tab_estimator_comparison`,
+  `tab_main_windowed`, `tab_robust_acled`, `tab_snpk`). Itu pemeriksaan internal yang lolos.
+- Catatan `tab_staggered_windowed` masih berbunyi *"the definition-stable warga
+  outcome passes cleanly"* padahal barisnya sendiri p=0,014. **Belum disentuh**,
+  masuk inventaris prosa.
+
 ## Session End
 
-(belum)
+Status: **Tier-B selesai dan bersih setelah perbaikan.** Tahap 1-3 rencana selesai.
+
+Yang tercapai:
+- Tier-B penuh dijalankan, 8 jam 48 menit, satu kegagalan ditemukan dan diperbaiki
+- 3 cacat pipeline pre-existing ditemukan dan diperbaiki di master
+  (A.8 tidak terdaftar di rantai perbaikan; B4.4b hilang dari master; urutan B2.5/B2b.1)
+- 1 cacat vintage exposure diperbaiki (`08_build_thresholds.py`)
+- 1 klaim verifikasi yang vacuous diganti uji sungguhan (jalur jendela)
+- Seluruh 25 tabel paper berasal dari satu vintage
+
+Belum dikerjakan (tahap 4-6 rencana):
+- §8 CLAUDE.md belum diperbarui
+- Tabel belum disalin ke `6. paper/tables/` dan `replication_package/paper/tables/`
+- Inventaris prosa yang argumennya berubah belum ditulis
+- Framing pre-trend belum diputuskan (ditunda atas keputusan user)
+
+LEARN tags:
+- [LEARN:pipeline] Produser yang ADA di repo tidak sama dengan produser yang
+  BERJALAN di master. Dua kali cacat ini muncul dengan gejala berbeda
+  (`exposure_windowed`, `sutva_input`). Cek keanggotaan master, bukan keberadaan file.
+- [LEARN:pipeline] Nama kunci tidak menunjukkan anchor. `id_parent_2003` membawa
+  nilai native-2005 sejak `M1_dropin_2005_inputs.do:39`.
+- [LEARN:verification] Timestamp output bukan bukti isi segar. Bandingkan dua
+  artefak dari run yang sama; kalau keduanya tidak bisa sama-sama benar, itu bug.
+- [LEARN:verification] Uji "spesifikasi X tidak bergerak" hanya sah kalau X memang
+  dihitung ulang. Klaim jendela-identik 6 Agustus vacuous karena produsernya tidak
+  pernah jalan.
