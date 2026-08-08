@@ -272,6 +272,14 @@ if `run_ident' {
     _step   "B4.3c" "1. dofiles/08_displacement_export_nb2005.do"            // -> displacement_input (feeds B4.4a + B4.6)
     _pystep "B4.4a" "`GIS_PYTHON'" "1. dofiles/gis/11_build_spatial_randomization.py" // build placebo geographies (B=500, seed 42)
     _step   "B4.4"  "1. dofiles/14_spatial_randomization_nb2005.do"          // spatial placebo (relocations)
+    * [2026-08-08] B4.4b ADDED. It was missing from every master: B4.4c reads
+    * 3. temp/sutva_input_nb2005.csv, but no registered step produced it. The
+    * pipeline only worked while a manual run's output happened to sit on disk;
+    * once 99_cleanup_temp.py removed it as "regenerable", B4.4c died silently
+    * and B4.5 failed r(601). Same trap as exposure_windowed_nb2005.csv
+    * (see session log 2026-08-06): a producer existing somewhere is not the
+    * same as a producer running in the master.
+    _step   "B4.4b" "1. dofiles/08_sutva_export_nb2005.do"                    // -> sutva_input (feeds B4.4c)
     _pystep "B4.4c" "`GIS_PYTHON'" "1. dofiles/gis/08_sutva_spatial.py"       // -> sutva_spatial (feeds B4.5)
     _step   "B4.5"  "1. dofiles/08_sutva_estimate_nb2005.do"                 // SUTVA / spillover donut
     _pystep "B4.5c" "`GIS_PYTHON'" "1. dofiles/gis/09_build_displacement_rings.py" // -> displacement_rings (feeds B4.6)
