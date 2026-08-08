@@ -1,0 +1,29 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{3}{c}}
+\toprule
+            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+            &\multicolumn{1}{c}{Monitoring}&\multicolumn{1}{c}{Contact disruption}&\multicolumn{1}{c}{State capacity}\\
+\midrule
+$D_{\text{treat}}$&     -0.0170\sym{***}&     -0.0165\sym{***}&     -0.0179\sym{***}\\
+            &    (0.0032)         &    (0.0032)         &    (0.0032)         \\
+\addlinespace
+$D_{\text{treat}}$ $\times$ Police (std.)&      0.0004         &                     &                     \\
+            &    (0.0028)         &                     &                     \\
+\addlinespace
+$D_{\text{treat}}$ $\times$ Road access (std.)&                     &     -0.0049         &                     \\
+            &                     &    (0.0032)         &                     \\
+\addlinespace
+$D_{\text{treat}}$ $\times$ Dist. to capital (std.)&                     &                     &      0.0073\sym{**} \\
+            &                     &                     &    (0.0031)         \\
+\midrule
+Observations&     236,005         &     236,005         &     236,005         \\
+Adj. R$^2$  &       0.074         &       0.074         &       0.074         \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Standard errors clustered at village level in parentheses.}\\
+\multicolumn{4}{l}{\footnotesize Absorbing windowed first-exposure treatment; village and wave fixed effects}\\
+\multicolumn{4}{l}{\footnotesize and the lagged-control set in all specifications. Moderators standardized}\\
+\multicolumn{4}{l}{\footnotesize (mean zero, unit standard deviation). Baseline conflict incidence: 2.6\%.}\\
+\multicolumn{4}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}

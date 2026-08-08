@@ -1,0 +1,19 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{7}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}         &\multicolumn{1}{c}{(2)}         &\multicolumn{1}{c}{(3)}         &\multicolumn{1}{c}{(4)}         &\multicolumn{1}{c}{(5)}         &\multicolumn{1}{c}{(6)}         &\multicolumn{1}{c}{(7)}         \\
+\midrule
+D\_treat             &      0.1688\sym{***}&     -0.0115         &      0.0112\sym{***}&     -0.0089         &      0.0102\sym{*}  &      0.0535\sym{***}&      0.4557         \\
+                    &    (0.0276)         &    (0.0071)         &    (0.0031)         &    (0.0055)         &    (0.0062)         &    (0.0071)         &    (0.3424)         \\
+\midrule
+Untreated mean      &      2.7410         &      0.7420         &      0.9846         &      0.1323         &      0.4500         &      0.2264         &     34.9892         \\
+Observations        &     247,449         &     248,067         &     250,896         &     250,646         &     250,896         &     250,896         &     248,591         \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize Each column is a separate regression of a village characteristic on absorbing earthquake exposure.}\\
+\multicolumn{8}{l}{\footnotesize All specifications include village and survey-wave fixed effects, plus baseline covariates}\\
+\multicolumn{8}{l}{\footnotesize (PODES 2003, enumerated August 2002) interacted with wave dummies; the baseline term for the}\\
+\multicolumn{8}{l}{\footnotesize dependent variable itself is excluded. Standard errors clustered at the village level.}\\
+\multicolumn{8}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}

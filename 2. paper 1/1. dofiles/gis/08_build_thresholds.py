@@ -6,14 +6,32 @@ Same windowing rule as 08_build_firstexp_windowed_nb2005.do: cohort = first PODE
 wave whose May enumeration is AFTER the first event above threshold.
 Output: 3. temp/firstexp_thresholds_nb2005.csv (id_parent_2003, g_wave5/6/7)
 Sanity: g_wave6 must match 3. temp/firstexp_windowed_nb2005.dta.
+
+[2026-08-08] MIGRATED to the native-2005 event file. This script previously read
+4. cleandata/mmi_event_raw.csv, which is 2003-anchored and dated 5 May, i.e. it
+predates BOTH the Tier-A rebuild and the 2026-08-06 ShakeMap decade-folder fix.
+That put the dose-response / alt-threshold table on an exposure vintage no other
+table in the paper used. Its sibling gis/08_build_firstexp_loeo_lowint.py had
+already been migrated; this one was missed.
+
+Key convention: the source file keys on id_parent_2005, but the whole nb2005
+battery merges on the LEGACY NAME id_parent_2003, which carries native-2005
+values after M1_dropin_2005_inputs.do:39 renames it. So we read id_parent_2005
+and emit it under the legacy name. Consumers need no change.
 """
 import numpy as np
 import pandas as pd
 
 BASE = "/Users/billytulungen/PhD Project/2. paper 1"
-ev = pd.read_csv(f"{BASE}/4. cleandata/mmi_event_raw.csv",
-                 usecols=["id_parent_2003", "mmi_mean_event", "event_date"],
-                 dtype={"id_parent_2003": str})
+KEY_SRC = "id_parent_2005"   # native key in the source event file
+KEY_OUT = "id_parent_2003"   # legacy name the nb2005 battery merges on
+
+ev = pd.read_csv(f"{BASE}/3. temp/mmi_event_native_b2005.csv",
+                 usecols=[KEY_SRC, "mmi_mean_event", "event_date"],
+                 dtype={KEY_SRC: str})
+ev = ev.rename(columns={KEY_SRC: KEY_OUT})
+# zero-pad to 10 digits to match the analysis panel key
+ev[KEY_OUT] = ev[KEY_OUT].str.zfill(10)
 ev["event_date"] = pd.to_datetime(ev["event_date"], errors="coerce")
 ev = ev.dropna(subset=["event_date", "mmi_mean_event"])
 print(f"[load] events={len(ev):,}")
