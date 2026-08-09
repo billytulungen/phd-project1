@@ -228,6 +228,19 @@ SEMUA gelombang (N=43.351 tiap wave; 2021 mean 0.00046, 2024 0.00048). Komentar
 `clean_podes_0024.do:18068` yang menyatakan ia "stays missing" untuk 2021/2024
 **usang**. `conflict_ws` tidak cacat, dan kesimpulan berbasisnya tetap berlaku.
 
+### Konsolidasi dokumentasi
+
+- §8 `2. paper 1/CLAUDE.md`: baris status baru + bagian "Outcome GATE" berisi tabel
+  wedge, hasil battery, jebakan penamaan sub-tipe per gelombang, dan koreksi
+  komentar `conflict_suku` yang usang.
+- `quality_reports/2026-08-09_prose_argument_changes.md`: bagian **C2** baru.
+  Ini bukan perubahan angka melainkan perubahan **apa yang diukur**, dan menyentuh
+  setiap kalimat di bagian C. Klaim "about 22 percent of the treated counterfactual"
+  ternyata bergantung pada pilihan outcome yang selama ini tidak disadari sebagai
+  pilihan.
+- Memory: `project_gate_outcome_20260809.md` + pointer di MEMORY.md.
+- `main.tex` tetap TIDAK disentuh.
+
 LEARN tags:
 - [LEARN:verification] Inisialisasi ke 0 lalu `replace ... = 1` membuat "variabel
   tidak ditemukan" tidak bisa dibedakan dari "tidak ada kejadian". Inisialisasi ke

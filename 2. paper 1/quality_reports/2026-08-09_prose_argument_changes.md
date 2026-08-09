@@ -209,6 +209,51 @@ menjelaskan sebabnya. Angka lama di audit 5 Agustus (324) sudah tidak berlaku.
 
 ---
 
+## C2. Outcome primer bukan yang dikira paper (ditambahkan 2026-08-09 malam)
+
+Ini bukan perubahan angka melainkan perubahan **apa yang diukur**, dan ia
+menyentuh setiap kalimat di bagian C.
+
+`conflict_any` dideskripsikan di paper sebagai konflik komunal, dan variabelnya
+sendiri berlabel *"APAPUN jenisnya (union semua tipe)"*. Keduanya tidak bisa
+sama-sama benar, dan yang benar adalah yang pertama: ia union sub-tipe **komunal**.
+Masalahnya, di gelombang 2005 `conflict_intergroup` justru gate telanjang, jadi
+outcome primer **luas di gelombang penjangkar dan sempit sesudahnya**.
+
+Wedge terukur pada panel: 0% (2005) → 11,7% (2008) → 23,7% (2018) → **33,7% (2024)**.
+
+| | Sepanjang panel |
+|---|---|
+| `conflict_any` | 0.0239 → 0.0187 (**−22%**) |
+| `conflict_gate` | 0.0239 → 0.0282 (**+18%**) |
+
+**Kenapa ini bukan tukar angka:** penurunan konflik yang jadi latar seluruh
+narasi paper sebagian besar adalah definisi yang menyempit. Dan efek gempanya
+sendiri mengecil ketika diukur dengan outcome yang stabil:
+
+| Outcome | CS ATT | Relatif terhadap basis |
+|---|---|---|
+| `conflict_any` | −0.0150 (0.0043) | **−58,5%** |
+| `conflict_gate` | −0.0093 (0.0045) p=0.040 | **−29,8%** |
+
+Klaim "about 22 percent of the treated counterfactual" (L145-147, L2261-2262)
+karena itu bukan hanya perlu diperbarui angkanya; besaran relatifnya sendiri
+bergantung pada pilihan outcome yang selama ini tidak disadari sebagai pilihan.
+
+**Sisi yang menguntungkan paper, tetapi belum boleh dipakai.** Komunal turun
+sementara non-komunal NAIK (+0.0059, p=0.011), jadi yang terjadi bukan penekanan
+kekacauan sosial umum melainkan pergeseran sasaran — persis yang dibutuhkan klaim
+spesifisitas antar-kelompok. **Tetapi pre-trend `conflict_noncom` menolak
+p=0.0005 dengan `Pre_avg` sebesar ATT-nya.** Ini hipotesis, bukan bukti, dan
+tidak boleh masuk paper sebagai temuan tanpa desain yang menanganinya.
+
+**Yang TIDAK berubah:** gate tidak memperbaiki pre-trend (jointWald p=0.0006).
+Jadi C2 tidak menawarkan jalan keluar untuk bagian B; keduanya masalah terpisah.
+
+Sumber: `2. log/zz_gate_outcome_battery.log` (master B6.4).
+
+---
+
 ## I. Utang teknis yang terungkap, di luar angka
 
 1. **Tidak ada langkah salin otomatis** `5. output/tables` → `6. paper/tables`.
