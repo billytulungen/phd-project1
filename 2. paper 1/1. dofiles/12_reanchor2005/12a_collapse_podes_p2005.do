@@ -86,6 +86,7 @@ collapse ///
               _nn_n_schl_prm = n_schl_prm _nn_n_schl_sec = n_schl_sec ///
     (sum)     pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
     (max)     conflict_intergroup conflict_warga conflict_desa conflict_suku ///
+              conflict_gate conflict_noncom conflict_gate_only ///
               any_hh_elec rd_asph internet mblphn police pusk_avail ///
     (firstnm) type bps ///
               province region kec desa prov_id region_id kec_id desa_id ///

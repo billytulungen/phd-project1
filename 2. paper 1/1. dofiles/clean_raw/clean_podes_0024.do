@@ -18342,6 +18342,25 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     * If 2003 uses `prov` instead of `province`:
     cap replace province = prov if province == "" & prov != ""
 
+    * ---- [2026-08-09] Penjaga gate ----------------------------------------
+    * conflict_gate wajib punya data di 2005-2024. Kalau all-missing di salah
+    * satu wave, penyebabnya bisa rename bersuffix tahun yang tidak ter-strip,
+    * merge part-file yang gagal (2021 desa_4 / 2024 desa_03, keduanya pakai
+    * `capture`), atau blok wave yang terlewat. Ketiganya gagal SENYAP: hasilnya
+    * hanya kolom kosong yang lolos sampai regresi dan terbaca sebagai
+    * "tidak ada konflik". Cek ini mengubahnya jadi kegagalan berisik, di titik
+    * yang benar, sebelum 2 jam berikutnya terbuang.
+    if inlist(`yr', 2005, 2008, 2011, 2014, 2018, 2021, 2024) {
+        quietly count if !mi(conflict_gate)
+        local _ngate = r(N)
+        if `_ngate' == 0 {
+            di as error "  [gate] FATAL: conflict_gate all-missing di wave `yr'"
+            error 9
+        }
+        quietly summarize conflict_gate, meanonly
+        di as text "  [gate] wave `yr': N=" `_ngate' "  mean=" %6.4f r(mean)
+    }
+
     * ---- Keep only core variables ----
     keep id_raw_str id_parent_2003 year_podes ///
          prov_id province region_id region kec_id kec desa_id desa bps ///
@@ -18493,6 +18512,7 @@ collapse ///
              _nn_n_schl_prm = n_schl_prm _nn_n_schl_sec = n_schl_sec ///
     (sum)    pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
     (max)    conflict_intergroup conflict_warga conflict_desa conflict_suku ///
+             conflict_gate conflict_noncom conflict_gate_only ///
              any_hh_elec rd_asph internet mblphn police pusk_avail ///
     (firstnm) type bps match_method ///
              province region kec desa prov_id region_id kec_id desa_id ///
@@ -18838,6 +18858,7 @@ foreach base_year in 2005 2008 2011 {
                  _nn_n_schl_prm = n_schl_prm _nn_n_schl_sec = n_schl_sec ///
         (sum)    pop n_hh n_puskesmas n_schl_prm n_schl_sec ///
         (max)    conflict_intergroup conflict_warga conflict_desa conflict_suku ///
+                 conflict_gate conflict_noncom conflict_gate_only ///
                  any_hh_elec rd_asph internet mblphn police pusk_avail ///
         (firstnm) type bps ///
                  province region kec desa prov_id region_id kec_id desa_id ///
