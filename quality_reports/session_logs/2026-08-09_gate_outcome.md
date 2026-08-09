@@ -91,6 +91,65 @@ Rute kanonik lewat `clean_podes_0024.do`, bukan skrip ekstraksi di luar master.
 - [14:23] Berjalan. Log `2. log/clean_podes_0024.log` bertambah, nol `r(NNN)`.
   Estimasi selesai ±16:20.
 
+### Run pertama selesai 16:14 — gate LULUS semua uji
+
+- [16:14] A.1 tuntas, nol `r(NNN)`. Penjaga gate melaporkan tiap wave punya data.
+- [20:45-20:53] A.9 → A.10 → A.11 → B0.0 → B0.0b, semuanya bersih.
+  Dua di antaranya sempat gagal `r(4)` / "dataset in memory has changed" karena
+  langkah sebelumnya meninggalkan data di sesi MCP persisten; diselesaikan dengan
+  `clear all` sebelum tiap langkah.
+
+**Verifikasi gate (semua lulus):**
+
+| Uji | Hasil |
+|---|---|
+| Panel | 303.457 baris, **43.351 desa** — tidak berubah |
+| 2005 gate == komposit | **0 selisih** |
+| gate < komposit | **0 pelanggaran** |
+| gate missing | **0** |
+| Laju mentah vs `zz_fable_cleanraw_diag3.log` | 2014 3,38% / 2018 3,75% / 2021 1,85% / 2024 2,41% — **cocok persis** |
+
+2011 sedikit lebih tinggi dari diag3 (3,26% vs 3,23%) karena diag3 hanya mengukur
+cabang desa; selisihnya persis 648 baris nagari pada laju ~6%, yang cocok dengan
+assert validasi silang di cleaner. Konsisten secara internal.
+
+**Kuantifikasi wedge (in_sample, panel parent):**
+
+| Wave | gate | conflict_any | wedge |
+|---|---|---|---|
+| 2005 | 0,0239 | 0,0239 | 0,0% |
+| 2008 | 0,0305 | 0,0270 | 11,7% |
+| 2011 | 0,0335 | 0,0290 | 13,4% |
+| 2014 | 0,0385 | 0,0319 | 17,1% |
+| 2018 | 0,0414 | 0,0316 | 23,7% |
+| 2021 | 0,0216 | 0,0172 | 20,5% |
+| 2024 | 0,0282 | 0,0187 | **33,7%** |
+
+Mereproduksi pola yang diperkirakan (11,3% → 31,1%) hampir persis.
+
+**TEMUAN UTAMA:** `conflict_any` turun 0,0239 → 0,0187 (−22%) sepanjang panel,
+sedangkan `conflict_gate` NAIK 0,0239 → 0,0282 (+18%). Arah tren outcome primer
+berbalik ketika definisinya dibuat stabil.
+
+### BUG DI IMPLEMENTASI SAYA — residual 2014
+
+- [20:58] Pola `conflict_noncom`/`conflict_gate_only` ganjil: 2014 noncom persis
+  0,0000 sementara gate_only 0,0067, terbalik dari wave lain.
+- Sebabnya **PODES 2014 memakai akhiran `_`** (`r1301b3_`), bukan `k2`. Loop saya
+  mencari nama yang salah, tidak menemukan apa pun, dan karena
+  `conflict_noncom` diinisialisasi `0`, hasilnya **nol palsu** yang terbaca
+  sebagai "tidak ada konflik non-komunal". Diverifikasi ke `podes14.dta`:
+  `r1301b3_`–`r1301b7_` ADA, `r1301b3k2` tidak.
+- Gate TIDAK terpengaruh; hanya kedua variabel residual, hanya di 2014.
+- [21:00] Diperbaiki dua lapis: (a) loop mencoba kedua konvensi penamaan;
+  (b) kalau NOL sub-tipe ditemukan, `conflict_noncom` tetap **missing**, bukan 0.
+  Lapis (b) yang sebenarnya penting — itulah yang membuat bug (a) senyap.
+  `conflict_gate_only` juga hanya dibuat kalau `conflict_noncom` tidak missing.
+- **[LEARN:verification]** Inisialisasi ke 0 lalu `replace ... = 1` menjadikan
+  "variabel tidak ditemukan" tidak bisa dibedakan dari "tidak ada kejadian".
+  Inisialisasi ke missing, naikkan ke 0 hanya setelah sumbernya terbukti ada.
+- [21:00] A.1 dijalankan ulang dengan perbaikan. Estimasi selesai ±23:00.
+
 ## Session End
 
-(belum)
+(belum — menunggu run kedua)
