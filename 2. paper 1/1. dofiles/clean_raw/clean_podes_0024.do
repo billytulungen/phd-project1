@@ -10164,6 +10164,32 @@ gen conflict_intergroup = max(conflict_warga, conflict_desa, conflict_suku)
 replace conflict_intergroup = . if mi(r1201a)
 la var conflict_intergroup "=1 jika ada konflik komunal (warga+desa+suku), 12 bln terakhir, PODES 2008"
 
+* -------------------------------------------------------------------------
+* [2026-08-09] GATE + RESIDUAL NON-KOMUNAL
+* conflict_intergroup di atas hanya sub-tipe komunal, sehingga perkelahian
+* massal bertipe non-komunal meninggalkan r1201a==1 tetapi conflict_intergroup==0.
+* Di 2005 conflict_intergroup JUSTRU gate telanjang (r1202a==1), jadi outcome
+* primer luas di gelombang penjangkar dan sempit sesudahnya. conflict_gate
+* memberi outcome yang definition-stable 2005-2024.
+* -------------------------------------------------------------------------
+gen byte conflict_gate = (r1201a == 1) if !mi(r1201a)
+quietly count if !mi(conflict_gate)
+assert r(N) > 0   // gate kosong total = r1201a hilang, bukan "tidak ada konflik"
+la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1201a), PODES 2008"
+
+* Sub-tipe non-komunal BERNAMA. 2008 hanya punya dua: keamanan + pemerintah.
+gen byte conflict_noncom = 0 if !mi(r1201a)
+replace conflict_noncom = 1 if r1201a == 1 & ///
+    ((r1201bc_ > 0 & !mi(r1201bc_)) | (r1201bd_ > 0 & !mi(r1201bd_)))
+la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah), PODES 2008"
+
+* Gate positif tetapi NOL sub-tipe apa pun. Kelompok inilah yang tumbuh dari
+* waktu ke waktu dan yang membuat gate != komunal union non-komunal.
+gen byte conflict_gate_only = 0 if !mi(r1201a)
+replace conflict_gate_only = 1 if conflict_gate == 1 & ///
+    conflict_intergroup == 0 & conflict_noncom == 0
+la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2008"
+
 * Police
 
 local x	r1207b_2
@@ -11711,6 +11737,31 @@ la var conflict_suku "Konflik antar suku/etnik, PODES 2011 (r1301b6k2) *** FIXED
 gen conflict_intergroup = max(conflict_warga, conflict_desa, conflict_suku)
 replace conflict_intergroup = . if mi(r1301a)
 la var conflict_intergroup "=1 jika ada konflik komunal (warga+desa+suku), 12 bln terakhir, PODES 2011"
+
+* -------------------------------------------------------------------------
+* [2026-08-09] GATE + RESIDUAL NON-KOMUNAL (PODES 2011, cabang DESA)
+* Non-komunal = b3 keamanan, b4 pemerintah, b5 pelajar, b7 lainnya.
+* b4-b7 di-rename dengan `cap ren` di atas, jadi belum tentu ada; loop di
+* bawah melewati yang tidak ada alih-alih gagal.
+* HARUS setelah conflict_intergroup: conflict_gate_only merujuk ke sana.
+* -------------------------------------------------------------------------
+gen byte conflict_gate = (r1301a == 1) if !mi(r1301a)
+la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), PODES 2011"
+quietly count if !mi(conflict_gate)
+assert r(N) > 0   // gate kosong total = r1301a hilang, bukan "tidak ada konflik"
+
+gen byte conflict_noncom = 0 if !mi(r1301a)
+foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 {
+    capture confirm variable `nc'
+    if !_rc replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
+    else di as text "  [gate] PODES 2011: `nc' tidak ada, dilewati"
+}
+la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2011"
+
+gen byte conflict_gate_only = 0 if !mi(r1301a)
+replace conflict_gate_only = 1 if conflict_gate == 1 & ///
+    conflict_intergroup == 0 & conflict_noncom == 0
+la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2011"
 
 * Police
 
