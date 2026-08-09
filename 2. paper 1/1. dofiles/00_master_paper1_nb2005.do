@@ -406,6 +406,13 @@ if `run_fig' {
     // and the sample map PRINTS the village count in its legend -- a stale number
     // baked inside a PDF, invisible to any sweep of main.tex.
     _pystep "B6.3" "`GIS_PYTHON'" "1. dofiles/gis/10_maps_timeline_nb2005.py"    // -> fig_map_sample / fig_map_treated / fig_timeline_cohorts
+    // Registered 2026-08-09 AT BIRTH, deliberately. Empat diagnostik zz_* yang ada
+    // (pretrend_questionnaire_artifact, pretrend_drop_wave2005, sensitivity_on_new_primary,
+    // within_event_dose) tidak terdaftar di master mana pun, sehingga lognya berasal
+    // dari run manual dan bisa jadi stale tanpa ada yang tahu. Yang ini tidak
+    // mengulangi pola itu. Ia menguji outcome GATE (perkelahian massal apa pun
+    // jenisnya) terhadap conflict_any dan conflict_ws pada panel yang sama.
+    _step "B6.4" "1. dofiles/diagnostics/zz_gate_outcome_battery.do"          // gate/non-komunal vs komposit (log only)
     * NOTE: 08_honestdid_dcdh_nb2005.do is intentionally NOT called — it errors
     *   (r199, malformed /// continuation) and feeds no displayed exhibit; the
     *   paper's HonestDiD table uses the Sun-Abraham run above.

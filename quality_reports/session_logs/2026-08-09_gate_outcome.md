@@ -184,10 +184,49 @@ Yang tercapai:
 - Wedge terkuantifikasi: 0% (2005) → 33,7% (2024)
 - Satu bug implementasi ditemukan lewat pola angka yang ganjil, bukan lewat error
 
-Belum dikerjakan:
-- Battery diagnostik (grid empat sel: gate/noncom/gate_only/any/ws × full/drop-2005)
-- Pendaftaran do-file diagnostik ke master
-- Cek `conflict_suku` 2021/2024 (temuan sampingan dari rencana)
+### Battery diagnostik — selesai 23:45, nol error
+
+`1. dofiles/diagnostics/zz_gate_outcome_battery.do`, **didaftarkan ke master
+sebagai B6.4 sejak lahir** (empat `zz_*` yang ada tidak terdaftar di mana pun).
+
+**Kontrol validitas lolos:** sel A1 mereproduksi run 9 Agustus SAMA PERSIS
+(TWFE −0.020236 (0.003284) N=292.712; CS −0.014988 (0.004288) p=0.0005;
+jointWald 42.9267 df=15 p=0.0002), dan W1/W2 mereproduksi
+`zz_pretrend_drop_wave2005` 6 Agustus persis. Jadi panel yang dibangun ulang
+identik pada variabel lama; hanya kolom baru yang bertambah.
+
+| Sel | Outcome | Basis | TWFE | CS ATT | Pre_avg p | jointWald |
+|---|---|---|---|---|---|---|
+| G1 | gate, penuh | 0.0311 | −0.0166 (0.0035) | **−0.0093 (0.0045) p=0.040** | 0.70 | 39.24 df=15 p=0.0006 |
+| G2 | gate, drop 2005 | 0.0323 | −0.0290 (0.0048) | −0.0146 (0.0060) p=0.015 | 0.11 | 24.30 df=10 p=0.0068 |
+| N1 | non-komunal | 0.0082 | +0.0025 (0.0020) | **+0.0059 (0.0023) p=0.011** | 0.067 | 31.62 df=10 p=0.0005 |
+| O1 | gate_only | 0.0004 | −0.0007 | −0.0010 p=0.61 | 0.38 | 32.40 df=4 p=0.000 |
+| A1 | conflict_any, penuh | 0.0256 | −0.0202 (0.0033) | −0.0150 (0.0043) p=0.0005 | 0.33 | 42.93 df=15 p=0.0002 |
+| A2 | conflict_any, drop 2005 | 0.0259 | −0.0310 (0.0045) | −0.0195 (0.0056) p=0.0006 | 0.23 | 23.67 df=10 p=0.0085 |
+| W1 | conflict_ws, penuh | 0.0166 | −0.0074 (0.0026) | −0.0063 (0.0035) p=0.066 | 0.53 | 27.72 df=15 p=0.0234 |
+| W2 | conflict_ws, drop 2005 | 0.0162 | −0.0139 (0.0035) | −0.0089 (0.0044) p=0.043 | 0.22 | 14.55 df=10 **p=0.1492** |
+
+**Tiga kesimpulan.**
+
+1. **Efeknya nyata tetapi lebih kecil dari klaim paper.** Relatif terhadap basis:
+   gate −29,8%, `conflict_any` −58,5%. Jadi sekitar separuh besaran relatif yang
+   dilaporkan paper berasal dari definisi yang menyempit, bukan dari perilaku.
+2. **Komunal turun, non-komunal NAIK.** `conflict_ws` −0.0063/−0.0089;
+   `conflict_noncom` **+0.0059**. Arahnya berlawanan, jadi yang terjadi bukan
+   penekanan kekacauan sosial secara umum melainkan pergeseran sasaran.
+   **TAPI** pre-trend N1 menolak keras (p=0.0005) dan `Pre_avg` +0.0059 (p=0.067)
+   besarnya SAMA dengan ATT-nya. Hasil positif ini **tidak kredibel sebagai kausal**
+   dalam bentuk sekarang; ia hipotesis, bukan temuan.
+3. **Gate TIDAK menyelamatkan pre-trend.** jointWald tetap menolak (p=0.0006 penuh,
+   p=0.0068 drop-2005). Satu-satunya sel yang lolos tetap `conflict_ws` gelombang
+   3-8 (p=0.1492), sama seperti sebelumnya. Membuat outcome definition-stable
+   memperbaiki BESARAN, bukan identifikasi. Paralel dengan temuan 6 Agustus bahwa
+   perbaikan gempa juga tidak memperbaiki pre-trend.
+
+**Temuan sampingan terjawab, arah melegakan:** `conflict_suku` terisi penuh di
+SEMUA gelombang (N=43.351 tiap wave; 2021 mean 0.00046, 2024 0.00048). Komentar
+`clean_podes_0024.do:18068` yang menyatakan ia "stays missing" untuk 2021/2024
+**usang**. `conflict_ws` tidak cacat, dan kesimpulan berbasisnya tetap berlaku.
 
 LEARN tags:
 - [LEARN:verification] Inisialisasi ke 0 lalu `replace ... = 1` membuat "variabel
