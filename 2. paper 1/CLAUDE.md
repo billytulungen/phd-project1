@@ -489,6 +489,48 @@ bawah bisa ditelusuri ke file:line di log run tersebut.*
 > signifikansi stabil di ketiga vintage (negatif, p<0.001); yang bergerak
 > magnitudonya. Angka yang berlaku sekarang adalah baris ketiga.
 
+### Outcome GATE — `conflict_any` BUKAN "apa pun jenisnya" (2026-08-09)
+
+`conflict_any` berlabel *"ada konflik/perkelahian massal APAPUN jenisnya (union
+semua tipe)"* tetapi dibangun sebagai `max(conflict_intergroup, warga, desa, suku)`.
+Di 2008+ `conflict_intergroup` sendiri sudah union sub-tipe **komunal**, sedangkan
+di 2005 ia adalah **gate telanjang** `r1202a==1`. Jadi outcome primer paper
+**luas di gelombang penjangkar, sempit sesudahnya.** Labelnya menyesatkan.
+
+`conflict_gate` memperbaiki itu: ya/tidak murni, pertanyaan sama 2005-2024
+(`r1202a`/`r1201a`/`r1301a`, semuanya "perkelahian massal"). **Jangan pakai untuk
+gelombang 2002**: `v1703` berbunyi "Konflik setahun terakhir", konsep lebih luas.
+
+| Wave | gate | `conflict_any` | wedge |
+|---|---|---|---|
+| 2005 | 0.0239 | 0.0239 | 0,0% |
+| 2008 | 0.0305 | 0.0270 | 11,7% |
+| 2014 | 0.0385 | 0.0319 | 17,1% |
+| 2018 | 0.0414 | 0.0316 | 23,7% |
+| 2024 | 0.0282 | 0.0187 | **33,7%** |
+
+**`conflict_any` TURUN 22% sepanjang panel; `conflict_gate` NAIK 18%.** Arah tren
+outcome primer berbalik begitu definisinya dibuat stabil.
+
+Hasil battery (B6.4, `2. log/zz_gate_outcome_battery.log`):
+- gate CS ATT **−0.0093 (0.0045) p=0.040** = −29,8% dari basis, versus
+  `conflict_any` −0.0150 = −58,5%. **Efek nyata tetapi kira-kira separuh besaran
+  relatif yang diklaim paper.**
+- `conflict_noncom` **+0.0059 (0.0023) p=0.011** (naik) sementara komunal turun.
+  ⚠️ Pre-trend-nya menolak p=0.0005 dan `Pre_avg` sama besar dengan ATT-nya:
+  **hipotesis, bukan temuan.**
+- **Gate TIDAK memperbaiki pre-trend** (jointWald p=0.0006). Satu-satunya sel yang
+  lolos tetap `conflict_ws` gelombang 3-8 (p=0.1492). Definition-stability
+  memperbaiki BESARAN, bukan IDENTIFIKASI.
+
+⚠️ **Konvensi penamaan sub-tipe berbeda antar gelombang**: 2008 `r1201bc_`/`r1201bd_`;
+2011/2018/2021/2024 `r1301b3k2`…; **2014 `r1301b3_`** (akhiran `_`, bukan `k2`).
+Jangan asumsikan satu pola berlaku semua wave.
+
+✅ **Dikoreksi 2026-08-09:** komentar `clean_podes_0024.do:18068` yang menyatakan
+`conflict_suku` "stays missing" untuk 2021/2024 **usang**. Terverifikasi terisi
+penuh di semua gelombang (N=43.351 tiap wave). `conflict_ws` tidak cacat.
+
 ### Catatan penting yang mudah menjebak
 
 - **Produser yang ADA di repo tidak sama dengan produser yang BERJALAN di master.**
