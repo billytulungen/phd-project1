@@ -220,9 +220,57 @@ treated-weighted ATT komposit kini signifikan pada 1%.
   outcome passes cleanly"* padahal barisnya sendiri p=0,014. **Belum disentuh**,
   masuk inventaris prosa.
 
+### Tahap 4-6 — dokumentasi, sinkronisasi tabel, inventaris prosa
+
+- [08:20] **Klaim "hand-polished" untuk `6. paper/tables/` ternyata tidak berdasar.**
+  Metode uji: bandingkan versi paper terhadap output PRA-run. Identik = tidak ada
+  polish. Hasil: **20 dari 25 identik**. Dari 5 sisanya, 4 murni staleness
+  (`tab_estimator_comparison` dan `tab_main_windowed` identik dengan arsip
+  vintage2; `tab_robust_acled` dan `tab_snpk` hanya beda angka N).
+- [08:22] Satu-satunya yang tampak "polish", `tab_staggered_windowed`, ternyata
+  membawa **angka yang lebih tua lagi** (Pre_avg 0,0112 (0,00), label χ²(**10**)).
+  Mempertahankannya justru melestarikan df yang sekarang salah. Konvensi
+  salin-tangan di `REPLICATION.md:71-79` bisa dipensiunkan.
+- [08:31] 25 tabel disalin ke `6. paper/tables/`, checksum diverifikasi cocok.
+  Auto-commit hook langsung meng-commit (`ea45072`).
+- **`replication_package/paper/tables/` sengaja TIDAK disentuh**: fork ketiga
+  (14-27 Juli) dengan `main.tex` sendiri. Menimpa tabelnya saja akan menghasilkan
+  paket replikasi yang tidak konsisten dengan dirinya sendiri.
+
+### TEMUAN 7 — paper tidak kompilasi, dan itu sudah terjadi sejak 4 Agustus
+
+- [08:34] `pdflatex` gagal fatal: `! LaTeX Error: Not in outer par mode` di
+  `\begin{table}[htbp]`. **Bukan akibat sinkronisasi**: git mengonfirmasi
+  `tab_dcdh_nb2005.tex` tidak berubah oleh salinan saya.
+- Sebabnya `11_export_dcdh_table_nb2005.do:162-165` mengeluarkan **float lengkap**
+  (`\begin{table}`, `\caption`, `\label{tab:dcdh_nb2005}`) padahal 24 tabel lain
+  hanya mengeluarkan `tabular`, dan `main.tex:2969-2975` sudah membungkusnya
+  dengan `\begin{table}[H]` plus caption dan label yang sama. Jadi float bersarang
+  DAN label ganda. `main.pdf` terakhir di-commit **30 Juli**, dan tabel ini masuk
+  ke `6. paper/tables/` 4 Agustus, jadi paper memang belum pernah kompilasi sejak itu.
+- [08:35] Diperbaiki di pengekspor (bukan di tabel, sesuai aturan proyek), B2.6
+  di-run ulang, bersih.
+- [08:36] Satu referensi silang rusak tersisa: catatan `tab_robust_cluster`
+  merujuk `tab:main_windowed_nb2005`, sedangkan `main.tex:2941` melabelinya
+  `tab:main_nb2005`, sehingga tercetak "Table ??". Diperbaiki di
+  `08_robust_extra_absorbing_nb2005.do:257`, B3.1 di-run ulang (52 detik, bersih).
+- [08:40] **Kompilasi akhir: exit 0, 0 error, 0 undefined reference, 125 halaman.**
+  Checksum 25 tabel paper vs `5. output/tables/` cocok seluruhnya.
+- Catatan: percobaan kompilasi pertama menghapus `main.pdf` yang ter-commit
+  (pdflatex membuka file output lalu gagal fatal). Dipulihkan dengan
+  `git checkout --`, lalu digantikan PDF hasil kompilasi bersih.
+  **[LEARN:tooling]** `pdflatex -halt-on-error` atas dokumen yang rusak akan
+  menghancurkan PDF lama. Kompilasi ke direktori sementara, atau pastikan PDF
+  ter-commit sebelum mencoba.
+
+- [08:45] Inventaris prosa ditulis:
+  `2. paper 1/quality_reports/2026-08-09_prose_argument_changes.md`.
+  **`main.tex` tidak disentuh sama sekali**, masih bertanggal 30 Juli.
+
 ## Session End
 
-Status: **Tier-B selesai dan bersih setelah perbaikan.** Tahap 1-3 rencana selesai.
+Status: **Tier-B selesai dan bersih setelah perbaikan.** Tahap 1-6 rencana selesai
+kecuali suntingan prosa, yang memang ditahan menunggu keputusan framing.
 
 Yang tercapai:
 - Tier-B penuh dijalankan, 8 jam 48 menit, satu kegagalan ditemukan dan diperbaiki

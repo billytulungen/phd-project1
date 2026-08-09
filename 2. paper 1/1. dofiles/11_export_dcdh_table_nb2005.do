@@ -158,11 +158,14 @@ local fmt_twfen : di %9.0fc `twfe_n'
 * NOTE: Use \$ for literal dollar signs in file write strings ($ expands Stata globals)
 file open fh using "5. output/tables/tab_dcdh_nb2005.tex", write replace
 
+* [2026-08-09] Float wrapper REMOVED. This exporter was the only one of the 25
+* paper tables that emitted a full float (\begin{table}, \caption, \label);
+* the other 24 emit \begin{tabular} only. main.tex:2969-2975 wraps the \input
+* in its own \begin{table}[H] with its own \caption and \label{tab:dcdh_nb2005},
+* so the emitted wrapper produced a nested float ("! LaTeX Error: Not in outer
+* par mode") plus a duplicate label. main.pdf has not compiled since 2026-07-30,
+* which is when this table last matched the paper. Emit the tabular only.
 file write fh `"\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}"' _n
-file write fh `"\begin{table}[htbp]"' _n
-file write fh `"\centering"' _n
-file write fh `"\caption{dCdH Event-Study Estimates: Effect of Earthquake Exposure on Conflict (nb2005)}"' _n
-file write fh `"\label{tab:dcdh_nb2005}"' _n
 file write fh `"\footnotesize"' _n
 file write fh `"\begin{tabular}{lcc}"' _n
 file write fh `"\toprule"' _n
@@ -215,7 +218,7 @@ file write fh `" as baseline. TWFE with controls (\$-0.013^{***}\$) is the contr
 file write fh `" benchmark. * \$p<0.1\$ ** \$p<0.05\$ *** \$p<0.01\$} \\"' _n
 file write fh `"\bottomrule"' _n
 file write fh `"\end{tabular}"' _n
-file write fh `"\end{table}"' _n
+* [2026-08-09] \end{table} removed with its opening tag; main.tex supplies the float.
 
 file close fh
 di as text "Saved: 5. output/tables/tab_dcdh_nb2005.tex"

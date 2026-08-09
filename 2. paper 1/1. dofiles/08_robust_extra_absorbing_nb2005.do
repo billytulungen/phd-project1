@@ -254,7 +254,9 @@ file write fh1 `"\multicolumn{4}{p{0.85\textwidth}}{\footnotesize Point estimate
 file write fh1 `"across columns by construction (same coefficient, only the clustering level"' _n
 file write fh1 `"of inference changes). All"' _n
 file write fh1 `"specifications include village and wave fixed effects and the baseline"' _n
-file write fh1 `"covariates interacted with wave dummies (see Table~\ref{tab:main_windowed_nb2005})."' _n
+* [2026-08-09] Cross-ref corrected: main.tex:2941 labels that float tab:main_nb2005,
+* not tab:main_windowed_nb2005, so this note rendered as "Table ??" in the PDF.
+file write fh1 `"covariates interacted with wave dummies (see Table~\ref{tab:main_nb2005})."' _n
 file write fh1 `"Because the province level has few clusters, we also report wild cluster bootstrap"' _n
 file write fh1 `"\$p\$-values (Webb weights, 9,999 replications): \$p = `fmt_pboot_any'\$"' _n
 file write fh1 `"(conflict\_any) and \$p = `fmt_pboot_wg'\$ (conflict\_warga), consistent with the analytic"' _n
