@@ -150,6 +150,52 @@ berbalik ketika definisinya dibuat stabil.
   Inisialisasi ke missing, naikkan ke 0 hanya setelah sumbernya terbukti ada.
 - [21:00] A.1 dijalankan ulang dengan perbaikan. Estimasi selesai ±23:00.
 
+### Run kedua selesai 21:44 — perbaikan residual berhasil
+
+- [21:44] A.1 tuntas, nol `r(NNN)`. Laju gate per wave **identik** dengan run
+  pertama, sesuai harapan: perbaikan hanya menyentuh dua variabel residual.
+- [22:36-22:37] A.9 → A.10 → A.11 → B0.0 → B0.0b, semuanya bersih.
+- Verifikasi ulang di panel baru: 303.457 baris, 43.351 desa, UJI-1 = 0,
+  UJI-2 = 0, gate missing = 0. Semua lulus.
+
+**Residual setelah perbaikan:**
+
+| Wave | noncom sebelum | noncom sesudah | gate_only sebelum | sesudah |
+|---|---|---|---|---|
+| 2014 | 0,0000 (palsu) | **0,0094** | 0,0067 | 0,0000 |
+
+Wave lain tidak berubah. Kolom gate dan wedge juga tidak bergerak sama sekali.
+
+Dekomposisi kini koheren: `gate_only` = 0,0000 di 2011-2024, artinya setiap desa
+gate-positif punya minimal satu sub-tipe tercatat, sehingga
+`gate = komunal ∪ non-komunal` persis. Hanya 2008 menyisakan 0,0026 karena
+gelombang itu cuma punya dua sub-tipe non-komunal bernama (keamanan, pemerintah),
+tanpa kategori pelajar/lainnya. `noncom` di 2011 punya 446 missing, yaitu parent
+nagari yang kuesionernya tidak memerinci sub-tipe. Keduanya benar secara desain.
+
 ## Session End
 
-(belum — menunggu run kedua)
+Status: **Lapisan data SELESAI dan terverifikasi.** Battery diagnostik belum jalan.
+
+Yang tercapai:
+- `conflict_gate` dibangun kanonik untuk 2005-2024, lolos empat uji integritas
+  dan cocok persis dengan pengukuran mentah independen
+- `conflict_noncom` + `conflict_gate_only` untuk 2008-2024
+- Wedge terkuantifikasi: 0% (2005) → 33,7% (2024)
+- Satu bug implementasi ditemukan lewat pola angka yang ganjil, bukan lewat error
+
+Belum dikerjakan:
+- Battery diagnostik (grid empat sel: gate/noncom/gate_only/any/ws × full/drop-2005)
+- Pendaftaran do-file diagnostik ke master
+- Cek `conflict_suku` 2021/2024 (temuan sampingan dari rencana)
+
+LEARN tags:
+- [LEARN:verification] Inisialisasi ke 0 lalu `replace ... = 1` membuat "variabel
+  tidak ditemukan" tidak bisa dibedakan dari "tidak ada kejadian". Inisialisasi ke
+  missing, naikkan ke 0 hanya setelah sumbernya terbukti ada.
+- [LEARN:pipeline] Konvensi penamaan sub-tipe konflik BERBEDA antar gelombang
+  PODES: 2008 `r1201bc_`, 2011/2018/2021/2024 `r1301b3k2`, **2014 `r1301b3_`**.
+  Jangan asumsikan satu pola berlaku untuk semua wave.
+- [LEARN:tooling] Do-file dengan `unicode encoding set` sebelum `clear all` tidak
+  aman di sesi MCP persisten; server stateless menolak file ini karena false
+  positive keamanan (baris berawalan makro lokal). Bersihkan memori dulu.
