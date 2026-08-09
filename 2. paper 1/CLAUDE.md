@@ -424,6 +424,7 @@ bawah bisa ditelusuri ke file:line di log run tersebut.*
 | Staggered DiD | ✅ Di-run ulang 2026-08-09 | CS(2021) `long2` `notyet`: komposit **−0.0150\*\*\***, warga **−0.0060\***, N=227.045 keduanya. Pre-trend joint Wald: warga χ²(15)=29.4 (p=**0.014**), komposit χ²(15)=42.9 (p=0.000) |
 | Event-level inference | ✅ Di-run ulang 2026-08-09 | **19 gempa** (bukan 22, bukan 26). Treated-village-weighted ATT komposit **−0.0242** (0.0102) p=**0.009**; warga −0.0101 (0.0062) p=0.050. Equal-event mean komposit −0.0148 [0.34] |
 | Robustness checks | ✅ Di-run ulang 2026-08-09 | Seluruh blok B3/B4/B5/B6 selesai rc=0 setelah B4.4b didaftarkan |
+| Outcome gate (BARU) | ✅ Dibangun 2026-08-09 | `conflict_gate` (2005-2024), `conflict_noncom` + `conflict_gate_only` (2008-2024). Battery = master **B6.4**. Detail di bawah |
 | Paper draft | Draf lengkap, angka sedang direkonsiliasi | `6. paper/main.tex`, 127 hlm, ±18.031 kata badan utama |
 
 > **Peringatan vintage (ditambahkan 2026-08-06).** Baris "Panel construction" di atas
