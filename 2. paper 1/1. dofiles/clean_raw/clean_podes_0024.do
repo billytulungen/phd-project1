@@ -10222,7 +10222,7 @@ la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/peme
 
 * Gate positif tetapi NOL sub-tipe apa pun. Kelompok inilah yang tumbuh dari
 * waktu ke waktu dan yang membuat gate != komunal union non-komunal.
-gen byte conflict_gate_only = 0 if !mi(r1201a)
+gen byte conflict_gate_only = 0 if !mi(r1201a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
 la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2008"
@@ -11813,19 +11813,31 @@ la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), 
 quietly count if !mi(conflict_gate)
 assert r(N) > 0   // gate kosong total = r1301a hilang, bukan "tidak ada konflik"
 
-gen byte conflict_noncom = 0 if !mi(r1301a)
-foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 {
+* [2026-08-09 rev2] Dua perbaikan setelah run pertama:
+*  1. PODES 2014 memakai akhiran `_` (r1301b3_), BUKAN `k2`. Loop versi pertama
+*     mencari nama yang salah, tidak menemukan apa pun, dan conflict_noncom
+*     ter-set 0 di seluruh gelombang itu: nol palsu yang terbaca sebagai
+*     "tidak ada konflik non-komunal". Sekarang kedua konvensi dicoba.
+*  2. Kalau NOL sub-tipe ditemukan, conflict_noncom tetap MISSING, bukan 0.
+*     Ketiadaan data tidak boleh menyamar sebagai ketiadaan konflik. Inilah
+*     yang membuat bug (1) senyap dan hanya ketahuan dari pola angka yang aneh.
+gen byte conflict_noncom = .
+local _nf = 0
+foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
+              r1301b3_ r1301b4_ r1301b5_ r1301b7_ {
     capture confirm variable `nc'
     if !_rc {
         capture confirm numeric variable `nc'
         if _rc destring `nc', replace force
+        if `_nf' == 0 replace conflict_noncom = 0 if !mi(r1301a)
+        local ++_nf
         replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
     }
     else di as text "  [gate] PODES 2011: `nc' tidak ada, dilewati"
 }
 la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2011"
 
-gen byte conflict_gate_only = 0 if !mi(r1301a)
+gen byte conflict_gate_only = 0 if !mi(r1301a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
 la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2011"
@@ -12205,19 +12217,31 @@ la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), 
 quietly count if !mi(conflict_gate)
 assert r(N) > 0   // gate kosong total = r1301a hilang, bukan "tidak ada konflik"
 
-gen byte conflict_noncom = 0 if !mi(r1301a)
-foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 {
+* [2026-08-09 rev2] Dua perbaikan setelah run pertama:
+*  1. PODES 2014 memakai akhiran `_` (r1301b3_), BUKAN `k2`. Loop versi pertama
+*     mencari nama yang salah, tidak menemukan apa pun, dan conflict_noncom
+*     ter-set 0 di seluruh gelombang itu: nol palsu yang terbaca sebagai
+*     "tidak ada konflik non-komunal". Sekarang kedua konvensi dicoba.
+*  2. Kalau NOL sub-tipe ditemukan, conflict_noncom tetap MISSING, bukan 0.
+*     Ketiadaan data tidak boleh menyamar sebagai ketiadaan konflik. Inilah
+*     yang membuat bug (1) senyap dan hanya ketahuan dari pola angka yang aneh.
+gen byte conflict_noncom = .
+local _nf = 0
+foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
+              r1301b3_ r1301b4_ r1301b5_ r1301b7_ {
     capture confirm variable `nc'
     if !_rc {
         capture confirm numeric variable `nc'
         if _rc destring `nc', replace force
+        if `_nf' == 0 replace conflict_noncom = 0 if !mi(r1301a)
+        local ++_nf
         replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
     }
     else di as text "  [gate] PODES 2014: `nc' tidak ada, dilewati"
 }
 la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2014"
 
-gen byte conflict_gate_only = 0 if !mi(r1301a)
+gen byte conflict_gate_only = 0 if !mi(r1301a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
 la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2014"
@@ -12531,19 +12555,31 @@ la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), 
 quietly count if !mi(conflict_gate)
 assert r(N) > 0   // gate kosong total = r1301a hilang, bukan "tidak ada konflik"
 
-gen byte conflict_noncom = 0 if !mi(r1301a)
-foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 {
+* [2026-08-09 rev2] Dua perbaikan setelah run pertama:
+*  1. PODES 2014 memakai akhiran `_` (r1301b3_), BUKAN `k2`. Loop versi pertama
+*     mencari nama yang salah, tidak menemukan apa pun, dan conflict_noncom
+*     ter-set 0 di seluruh gelombang itu: nol palsu yang terbaca sebagai
+*     "tidak ada konflik non-komunal". Sekarang kedua konvensi dicoba.
+*  2. Kalau NOL sub-tipe ditemukan, conflict_noncom tetap MISSING, bukan 0.
+*     Ketiadaan data tidak boleh menyamar sebagai ketiadaan konflik. Inilah
+*     yang membuat bug (1) senyap dan hanya ketahuan dari pola angka yang aneh.
+gen byte conflict_noncom = .
+local _nf = 0
+foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
+              r1301b3_ r1301b4_ r1301b5_ r1301b7_ {
     capture confirm variable `nc'
     if !_rc {
         capture confirm numeric variable `nc'
         if _rc destring `nc', replace force
+        if `_nf' == 0 replace conflict_noncom = 0 if !mi(r1301a)
+        local ++_nf
         replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
     }
     else di as text "  [gate] PODES 2018: `nc' tidak ada, dilewati"
 }
 la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2018"
 
-gen byte conflict_gate_only = 0 if !mi(r1301a)
+gen byte conflict_gate_only = 0 if !mi(r1301a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
 la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2018"
@@ -12890,19 +12926,31 @@ la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), 
 quietly count if !mi(conflict_gate)
 assert r(N) > 0   // gate kosong total = merge podes21_desa_4 gagal, bukan "tidak ada konflik"
 
-gen byte conflict_noncom = 0 if !mi(r1301a)
-foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 {
+* [2026-08-09 rev2] Dua perbaikan setelah run pertama:
+*  1. PODES 2014 memakai akhiran `_` (r1301b3_), BUKAN `k2`. Loop versi pertama
+*     mencari nama yang salah, tidak menemukan apa pun, dan conflict_noncom
+*     ter-set 0 di seluruh gelombang itu: nol palsu yang terbaca sebagai
+*     "tidak ada konflik non-komunal". Sekarang kedua konvensi dicoba.
+*  2. Kalau NOL sub-tipe ditemukan, conflict_noncom tetap MISSING, bukan 0.
+*     Ketiadaan data tidak boleh menyamar sebagai ketiadaan konflik. Inilah
+*     yang membuat bug (1) senyap dan hanya ketahuan dari pola angka yang aneh.
+gen byte conflict_noncom = .
+local _nf = 0
+foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
+              r1301b3_ r1301b4_ r1301b5_ r1301b7_ {
     capture confirm variable `nc'
     if !_rc {
         capture confirm numeric variable `nc'
         if _rc destring `nc', replace force
+        if `_nf' == 0 replace conflict_noncom = 0 if !mi(r1301a)
+        local ++_nf
         replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
     }
     else di as text "  [gate] PODES 2021: `nc' tidak ada, dilewati"
 }
 la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2021"
 
-gen byte conflict_gate_only = 0 if !mi(r1301a)
+gen byte conflict_gate_only = 0 if !mi(r1301a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
 la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2021"
@@ -13129,19 +13177,31 @@ la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), 
 quietly count if !mi(conflict_gate)
 assert r(N) > 0   // gate kosong total = merge podes2024_desa_03 gagal, bukan "tidak ada konflik"
 
-gen byte conflict_noncom = 0 if !mi(r1301a)
-foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 {
+* [2026-08-09 rev2] Dua perbaikan setelah run pertama:
+*  1. PODES 2014 memakai akhiran `_` (r1301b3_), BUKAN `k2`. Loop versi pertama
+*     mencari nama yang salah, tidak menemukan apa pun, dan conflict_noncom
+*     ter-set 0 di seluruh gelombang itu: nol palsu yang terbaca sebagai
+*     "tidak ada konflik non-komunal". Sekarang kedua konvensi dicoba.
+*  2. Kalau NOL sub-tipe ditemukan, conflict_noncom tetap MISSING, bukan 0.
+*     Ketiadaan data tidak boleh menyamar sebagai ketiadaan konflik. Inilah
+*     yang membuat bug (1) senyap dan hanya ketahuan dari pola angka yang aneh.
+gen byte conflict_noncom = .
+local _nf = 0
+foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
+              r1301b3_ r1301b4_ r1301b5_ r1301b7_ {
     capture confirm variable `nc'
     if !_rc {
         capture confirm numeric variable `nc'
         if _rc destring `nc', replace force
+        if `_nf' == 0 replace conflict_noncom = 0 if !mi(r1301a)
+        local ++_nf
         replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
     }
     else di as text "  [gate] PODES 2024: `nc' tidak ada, dilewati"
 }
 la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2024"
 
-gen byte conflict_gate_only = 0 if !mi(r1301a)
+gen byte conflict_gate_only = 0 if !mi(r1301a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
 la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2024"
