@@ -84,6 +84,11 @@ local se_any_v = _se[D_treat]
 local df_any_v = e(df_r)
 local n_any = e(N)
 local nclust_v = e(N_clust)
+* [2026-08-09] Basis komposit dihitung pada e(sample) yang SAMA dengan kolom 3,
+* supaya perbandingan besaran relatif di catatan tabel setara. Jangan pakai
+* angka pooled dari tabel lain: sampelnya berbeda.
+quietly summarize conflict_any if e(sample), meanonly
+local base_any = r(mean)
 di as text "  cluster(village):   b=" %8.4f `b_any_v' "  SE=" %7.4f `se_any_v' "  t=" %6.2f `b_any_v'/`se_any_v' "  N=" `n_any' "  clusters=" `nclust_v'
 
 reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster kab)
@@ -120,6 +125,30 @@ local b_wg_p = _b[D_treat]
 local se_wg_p = _se[D_treat]
 local df_wg_p = e(df_r)
 di as text "  cluster(province):  b=" %8.4f `b_wg_p' "  SE=" %7.4f `se_wg_p' "  t=" %6.2f `b_wg_p'/`se_wg_p'
+
+* ---------------------------------------------------------------------------
+* [2026-08-09] (A) Clustering: conflict_gate — outcome DEFINITION-STABLE
+* conflict_any adalah union sub-tipe KOMUNAL, tetapi di gelombang 2005
+* conflict_intergroup justru gate telanjang (r1202a==1). Jadi outcome primer
+* luas di gelombang penjangkar dan sempit sesudahnya: wedge terukur 0% (2005)
+* -> 33,7% (2024). conflict_gate memakai pertanyaan induk yang sama di seluruh
+* 2005-2024, apa pun jenis perkelahian massalnya (termasuk lawan aparat
+* keamanan, aparat pemerintah, pelajar, dan lainnya).
+* Detail: quality_reports/session_logs/2026-08-09_gate_outcome.md
+* ---------------------------------------------------------------------------
+di as text " "
+di as text "==== (A) Clustering: conflict_gate ===="
+reghdfe conflict_gate D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+local b_gt_v  = _b[D_treat]
+local se_gt_v = _se[D_treat]
+local df_gt_v = e(df_r)
+local n_gt    = e(N)
+di as text "  cluster(village):   b=" %8.4f `b_gt_v' "  SE=" %7.4f `se_gt_v' "  t=" %6.2f `b_gt_v'/`se_gt_v' "  N=" `n_gt'
+quietly summarize conflict_gate if e(sample), meanonly
+local base_gt = r(mean)
+di as text "  baseline mean = " %7.5f `base_gt'
+
+_stars2 `b_gt_v' `se_gt_v' `df_gt_v' star_gt_v
 
 _stars2 `b_any_v' `se_any_v' `df_any_v' star_any_v
 _stars2 `b_any_k' `se_any_k' `df_any_k' star_any_k
@@ -203,9 +232,17 @@ di as text "  F1_D_treat: b=" %8.4f `b_e_f1' "  SE=" %7.4f `se_e_f1' "  t=" %6.2
 
 * ── pre-format numbers ───────────────────────────────────────────────────────
 foreach s in b_any_v se_any_v b_any_k se_any_k b_any_p se_any_p ///
-             b_wg_v se_wg_v b_wg_k se_wg_k b_wg_p se_wg_p {
+             b_wg_v se_wg_v b_wg_k se_wg_k b_wg_p se_wg_p ///
+             b_gt_v se_gt_v {
     local fmt_`s' : di %7.4f ``s''
 }
+local fmt_t_gt_v  : di %5.2f `b_gt_v'/`se_gt_v'
+local fmt_n_gt    : di %9.0fc `n_gt'
+local fmt_base_gt : di %6.4f `base_gt'
+local fmt_base_any : di %6.4f `base_any'
+* Besaran relatif terhadap basis masing-masing, dihitung bukan diketik
+local fmt_rel_gt  : di %4.1f 100*abs(`b_gt_v')/`base_gt'
+local fmt_rel_any : di %4.1f 100*abs(`b_any_v')/`base_any'
 foreach s in b_pw se_pw b_bal se_bal b_e_d se_e_d b_e_f1 se_e_f1 {
     local fmt_`s' : di %7.4f ``s''
 }
@@ -273,19 +310,19 @@ else   di as text  "  tabel terkonfirmasi: 5. output/tables/tab_robust_cluster_n
 file open fh2 using "5. output/tables/tab_robust_alt_outcome_nb2005.tex", write replace
 file write fh2 `"{"' _n
 file write fh2 `"\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}"' _n
-file write fh2 `"\begin{tabular}{l*{2}{c}}"' _n
+file write fh2 `"\begin{tabular}{l*{3}{c}}"' _n
 file write fh2 `"\toprule"' _n
-file write fh2 `"            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}\\"' _n
-file write fh2 `"            &\multicolumn{1}{c}{Composite}&\multicolumn{1}{c}{\emph{Warga}}\\"' _n
+file write fh2 `"            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\"' _n
+file write fh2 `"            &\multicolumn{1}{c}{Composite}&\multicolumn{1}{c}{\emph{Warga}}&\multicolumn{1}{c}{Any mass brawl}\\"' _n
 file write fh2 `"\midrule"' _n
-file write fh2 `"\$D_{\text{treat}}\$&     `fmt_b_any_v'\sym{`star_any_v'}         &     `fmt_b_wg_v'\sym{`star_wg_v'}         \\"' _n
-file write fh2 `"            &    (`fmt_se_any_v')         &    (`fmt_se_wg_v')         \\"' _n
-file write fh2 `"            \$t\$-statistic&    `fmt_t_any_v'         &    `fmt_t_wg_v'         \\"' _n
+file write fh2 `"\$D_{\text{treat}}\$&     `fmt_b_any_v'\sym{`star_any_v'}         &     `fmt_b_wg_v'\sym{`star_wg_v'}         &     `fmt_b_gt_v'\sym{`star_gt_v'}         \\"' _n
+file write fh2 `"            &    (`fmt_se_any_v')         &    (`fmt_se_wg_v')         &    (`fmt_se_gt_v')         \\"' _n
+file write fh2 `"            \$t\$-statistic&    `fmt_t_any_v'         &    `fmt_t_wg_v'         &    `fmt_t_gt_v'         \\"' _n
 file write fh2 `"\midrule"' _n
-file write fh2 `"Observations&     `fmt_n_any'         &     `fmt_n_any'         \\"' _n
-file write fh2 `"Village + wave FE&        Yes         &        Yes         \\"' _n
+file write fh2 `"Observations&     `fmt_n_any'         &     `fmt_n_any'         &     `fmt_n_gt'         \\"' _n
+file write fh2 `"Village + wave FE&        Yes         &        Yes         &        Yes         \\"' _n
 file write fh2 `"\bottomrule"' _n
-file write fh2 `"\multicolumn{3}{p{0.8\textwidth}}{\footnotesize Notes: Standard errors clustered at village level in parentheses. All specifications use the absorbing \$D_{\text{treat}}\$ (windowed first exposure) and include village and wave fixed effects plus the baseline-covariate-by-wave control set. conflict\_any is the composite outcome (warga + antar-desa + suku) used in the headline result; conflict\_warga restricts to civilian-vs-civilian conflict only, the subtype defined consistently across all PODES waves (see Section~\ref{sec:data}). SE clustered at village level."' _n
+file write fh2 `"\multicolumn{4}{p{0.9\textwidth}}{\footnotesize Notes: Standard errors clustered at village level in parentheses. All specifications use the absorbing \$D_{\text{treat}}\$ (windowed first exposure) and include village and wave fixed effects plus the baseline-covariate-by-wave control set. Column 1, conflict\_any, is the composite outcome (warga + antar-desa + suku) used in the headline result. Column 2 restricts to civilian-vs-civilian conflict, the subtype defined consistently across all PODES waves (see Section~\ref{sec:data}). Column 3 is the enumerator's gate question itself, recording whether any mass brawl occurred regardless of type, and so also counts brawls against security or government personnel, student brawls, and other types that columns 1 and 2 exclude by construction. It is the only one of the three whose definition is identical in every wave from 2005 to 2024: in 2005 the composite is the bare gate, whereas from 2008 it is restricted to communal subtypes, so the share of gate-positive villages that the composite records as zero rises from 11.7 percent in 2008 to 33.7 percent in 2024. On the same estimation sample its mean is `fmt_base_gt' against `fmt_base_any' for the composite, so the estimate in column 3 is `fmt_rel_gt' percent of its own base while column 1 is `fmt_rel_any' percent of its own. We report it because a decline measured on a narrowing definition would overstate the effect, not because it resolves the pre-trend evidence discussed in Section~\ref{sec:identification}, which it does not."' _n
 file write fh2 `"* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01}\\"' _n
 file write fh2 `"\end{tabular}"' _n
 file write fh2 `"}"' _n
