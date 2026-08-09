@@ -409,9 +409,10 @@ Aturan GIS: lihat `.claude/rules/gis-pipeline-paper1.md` (path-scoped untuk file
 
 ## 8. Current Status
 
-*Angka panel diperbarui 2026-08-06 dari pembacaan langsung file di disk. Angka
-regresi masih bertanggal 2026-07-27 dan BELUM diverifikasi ulang terhadap panel
-vintage sekarang, lihat peringatan di bawah tabel.*
+*Diperbarui 2026-08-09 dari run Tier-B penuh (`00_master_paper1_nb2005.do`,
+log `2. log/00_master_paper1_nb2005__8_Aug_2026_21-13-59.log`, 8 jam 48 menit).
+Seluruh 25 tabel yang di-`\input` paper berasal dari run ini. Setiap angka di
+bawah bisa ditelusuri ke file:line di log run tersebut.*
 
 | Component | Status | Notes |
 |-----------|--------|-------|
@@ -419,9 +420,10 @@ vintage sekarang, lihat peringatan di bawah tabel.*
 | MMI spatial join | Done | `mmi_event_native_b2005.csv` (vintage 12 Jul, terverifikasi mutakhir) |
 | KRB spatial join | Done | `krb_flag_native_b2005.csv` |
 | Panel construction | Done | `podes_mmi_native_b2005.dta` — **441.805 baris, 63.115 desa**, `in_sample`=**303.457** (seimbang: 63.115 × 7 = 441.805; 0 duplikat kunci) |
-| Main regressions | ✅ Di-run ulang 2026-08-06 | Primer m0c (kontrol baseline×wave): `D_treat` = **−0.01717\*\*\*** (0.00317), t=−5.43, **N=292.712**. Tanpa kontrol m0: −0.01465\*\*\* (0.00305), N=303.457. Baseline `conflict_any` = 0.0256 → efek −67% dari laju dasar |
-| Staggered DiD | ⚠️ N kedaluwarsa | CS(2021) `long2` penuh = −0.0259 (0.0112), p=0.021 — belum di-run ulang pada panel 2026-08-06 |
-| Robustness checks | Sedang di-run ulang | master B3/B4 pasca-perbaikan panel |
+| Main regressions | ✅ Di-run ulang 2026-08-09 | Primer m0c (kontrol baseline×wave): `D_treat` = **−0.0202359\*\*\*** (0.0032841), t=−6.16, **N=292.712**. Tanpa kontrol m0: −0.0186348\*\*\* (0.0031610), N=303.457. Baseline `conflict_any` = 0.026 |
+| Staggered DiD | ✅ Di-run ulang 2026-08-09 | CS(2021) `long2` `notyet`: komposit **−0.0150\*\*\***, warga **−0.0060\***, N=227.045 keduanya. Pre-trend joint Wald: warga χ²(15)=29.4 (p=**0.014**), komposit χ²(15)=42.9 (p=0.000) |
+| Event-level inference | ✅ Di-run ulang 2026-08-09 | **19 gempa** (bukan 22, bukan 26). Treated-village-weighted ATT komposit **−0.0242** (0.0102) p=**0.009**; warga −0.0101 (0.0062) p=0.050. Equal-event mean komposit −0.0148 [0.34] |
+| Robustness checks | ✅ Di-run ulang 2026-08-09 | Seluruh blok B3/B4/B5/B6 selesai rc=0 setelah B4.4b didaftarkan |
 | Paper draft | Draf lengkap, angka sedang direkonsiliasi | `6. paper/main.tex`, 127 hlm, ±18.031 kata badan utama |
 
 > **Peringatan vintage (ditambahkan 2026-08-06).** Baris "Panel construction" di atas
@@ -430,9 +432,11 @@ vintage sekarang, lihat peringatan di bawah tabel.*
 > 63.115 / 303.457** — selisih **+5.824 baris, +832 desa, +4.256 `in_sample`**. Panel
 > jelas dibangun ulang antara 27 Juli dan 4 Agustus tanpa tabel ini ikut diperbarui.
 >
-> Konsekuensinya: **setiap N regresi di tabel ini dihitung pada panel yang sudah tidak
-> ada lagi.** Koefisiennya boleh jadi masih benar, tetapi itu belum diuji; jangan kutip
-> N-nya sampai regresi dijalankan ulang pada panel sekarang.
+> ✅ **DISELESAIKAN 2026-08-09.** Seluruh regresi sudah dijalankan ulang pada panel
+> yang benar-benar ada di disk lewat run Tier-B penuh, jadi peringatan "N dihitung
+> pada panel yang sudah tidak ada" tidak lagi berlaku untuk baris mana pun di tabel
+> status di atas. Riwayat di bawah dipertahankan sebagai catatan bagaimana
+> ketidakcocokan itu muncul.
 >
 > Sumber angka panel: `haven::read_dta()` dari R atas
 > `4. cleandata/_baseline_20260806/podes_mmi_native_b2005.dta`, direkam di
@@ -460,7 +464,15 @@ vintage sekarang, lihat peringatan di bawah tabel.*
 > |---|---|---|---|
 > | Tabel ini per 2026-07-27 (kontrol ter-lag, pra-perbaikan bad-control) | −0.01857 (0.00326) | 245.657 | 299.201 |
 > | Resolusi 2026-07-28 (kontrol baseline×wave) | −0.01150 (0.00251) | 299.201 | 299.201 |
-> | **Run 2026-08-06** | **−0.01717 (0.00317)** | **292.712** | 303.457 |
+> | Run 2026-08-06, pra-perbaikan bug dekade ShakeMap | −0.01717 (0.00317) | 292.712 | 303.457 |
+> | **Run 2026-08-09, pasca-perbaikan** | **−0.0202359 (0.0032841)** | **292.712** | 303.457 |
+>
+> Baris keempat adalah angka yang berlaku. Pergeseran dari baris ketiga
+> seluruhnya berasal dari perbaikan `04a_mmi_spatial_join_native.py:136`
+> (bug folder dekade: 430 raster ShakeMap 1990-an ada di disk tetapi nol
+> terpakai). Sesudah perbaikan: event MMI≥VI 168 → 203, desa pernah-terpapar
+> 14.116 → 15.693. Jalur kohort menguat; jalur jendela dan interval tidak
+> bergerak sama sekali, dan itu sudah **diuji**, bukan diasumsikan (lihat di bawah).
 >
 > Uji isolasi `diagnostics/zz_isolate_coef_shift_20260806.do` menjalankan
 > konstruksi dan perintah yang identik pada panel 4 Agustus (diarsipkan sebagai
@@ -477,6 +489,36 @@ vintage sekarang, lihat peringatan di bawah tabel.*
 > magnitudonya. Angka yang berlaku sekarang adalah baris ketiga.
 
 ### Catatan penting yang mudah menjebak
+
+- **Produser yang ADA di repo tidak sama dengan produser yang BERJALAN di master.**
+  Cacat ini sudah muncul tiga kali dengan gejala berbeda: `exposure_windowed_nb2005.csv`
+  (guard master, 6 Agu), `event_assignment_nb2005.csv` (A.8 tidak masuk rantai
+  perbaikan, 8 Agu), `sutva_input_nb2005.csv` (`08_sutva_export_nb2005.do` tidak
+  terdaftar di master mana pun, 8 Agu → B4.5 mati r(601)). Semuanya lolos bertahun-tahun
+  karena output run manual tergeletak di disk, lalu `99_cleanup_temp.py` menghapusnya
+  sebagai "regenerable". **Cek keanggotaan master, bukan keberadaan file.**
+- **Timestamp tabel BUKAN bukti isinya segar.** Pada run 8 Agustus
+  `tab_staggered_windowed` bertanggal run itu tetapi Panel C-nya membawa angka run
+  sebelumnya, karena B2.5 (baris 204) berjalan sebelum B2b.1 (baris 222) yang
+  menulis inputnya. Terungkap karena dua artefak dari run yang sama menyebut jumlah
+  event yang tidak bisa dua-duanya benar (22 vs 19). Sudah diperbaiki: B2b.1
+  dinaikkan jadi B2.4d.
+- **Nama kunci tidak menunjukkan anchor-nya.** `id_parent_2003` di seluruh battery
+  nb2005 membawa nilai **native-2005**, karena `M1_dropin_2005_inputs.do:39`
+  me-rename `id_parent_2005` → `id_parent_2003`. Jangan simpulkan vintage dari nama
+  variabel, dan jangan "perbaiki" merge key atas dasar namanya.
+- **Jalur jendela terbukti tidak terpengaruh perbaikan gempa, bukan diasumsikan.**
+  Klaim 6 Agustus bahwa `d6_w1`/`mmi_w1`/`D_interval` identik itu vacuous: produsernya
+  (`12_reanchor2005/06_build_exposure_windowed_p2005.py`) tidak terdaftar di master
+  mana pun dan outputnya bertanggal 1 Agustus, jadi identik karena tidak pernah
+  dihitung ulang. Diuji ulang 8 Agustus di atas event file pasca-perbaikan:
+  **byte-identical**. Alasan a-priori-nya juga sahih (jendela paling awal adalah
+  Mei 2001–Mei 2002, sehingga event 1990-an tidak bisa masuk).
+- **Jumlah gempa dalam desain stacked = 19**, bukan 22 dan bukan 26. Turun justru
+  karena perbaikan: lebih banyak desa kini sudah terpapar sebelum panel mulai
+  (kohort 2), sehingga bukan lagi *first*-treated, dan beberapa event jatuh di bawah
+  ambang ≥20 desa in-sample. Setiap pernyataan "of 26" di `main.tex` harus dihitung
+  ulang, bukan diskalakan.
 
 - **`D_treat` (absorbing) adalah spesifikasi primer, bukan `d6_w1` (episodik).**
   Pasca-perbaikan West Sumatra, `D_treat` bertahan (−0.0186\*\*\*) sementara `d6_w1`
