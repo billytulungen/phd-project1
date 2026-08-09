@@ -92,19 +92,43 @@ program define _anat
     matrix vv = r(vv)
     local cn : colnames E
 
+    * Cetak lead dari r(table) -- posisi diambil dari colnames r(table).
     di as text "  lead   koef        se        t"
-    * kumpulkan posisi lead (Tm*) dan indeks waktunya
-    local pos ""
-    local idx ""
     local j = 1
     foreach c of local cn {
         if substr("`c'",1,2) == "Tm" {
             local k = real(substr("`c'",3,.))
             di as text "  t-`k'  " %10.6f E[1,`j'] "  " %9.6f E[2,`j'] "  " %6.2f E[3,`j']
-            local pos "`pos' `j'"
-            local idx "`idx' `k'"
         }
         local ++j
+    }
+
+    * [KOREKSI 2026-08-10] Kontras HARUS dibangun dari colnames r(bb), BUKAN
+    * r(table). Keduanya TIDAK sejajar: r(table) punya 13 kolom karena memuat
+    * Pre_avg dan Post_avg di depan, r(bb) hanya 11 (Tm6..Tp5). Versi pertama
+    * memakai posisi r(table) pada r(bb), sehingga bobot jatuh di
+    * Tm4 Tm3 Tm2 Tp0 Tp1 -- mencampur dua lead dengan dua koefisien PASCA
+    * perlakuan, dan hasilnya tampak signifikan justru karena koefisien pasca
+    * besar dan negatif. Seluruh angka tren dari versi itu batal.
+    local cbb : colnames bb
+    local pos ""
+    local idx ""
+    local j = 1
+    foreach c of local cbb {
+        if substr("`c'",1,2) == "Tm" {
+            local kk = real(substr("`c'",3,.))
+            local pos "`pos' `j'"
+            local idx "`idx' `kk'"
+        }
+        local ++j
+    }
+    * Penjaga: kontras tidak boleh menyentuh satu pun kolom Tp*.
+    foreach p of local pos {
+        local nm : word `p' of `cbb'
+        if substr("`nm'",1,2) != "Tm" {
+            di as error "  KONTRAS SALAH SASARAN: posisi `p' = `nm'"
+            exit 459
+        }
     }
 
     local nlead : word count `pos'
