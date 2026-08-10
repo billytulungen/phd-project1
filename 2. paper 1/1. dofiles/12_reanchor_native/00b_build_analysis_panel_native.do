@@ -205,7 +205,12 @@ di _newline "  \$ctrl_b0  (baseline levels, for csdid): $ctrl_b0"
 di "  \$ctrl_bxw (baseline x wave, for reghdfe): " wordcount("$ctrl_bxw") " variables"
 
 * ── 6. provenance + downstream-compatibility aliases ─────────────────────────
-gen int prov_id_`ANCHOR' = real(substr(`KEY', 1, 2))
+* 12a already creates prov_id_<ANCHOR>; only make it if it is absent, otherwise
+* this is r(110) and the whole panel build dies at the last step.
+capture confirm variable prov_id_`ANCHOR'
+if _rc {
+    gen int prov_id_`ANCHOR' = real(substr(`KEY', 1, 2))
+}
 label var prov_id_`ANCHOR' "Province code (first 2 digits of `KEY')"
 capture confirm variable anchor_year
 if _rc {
