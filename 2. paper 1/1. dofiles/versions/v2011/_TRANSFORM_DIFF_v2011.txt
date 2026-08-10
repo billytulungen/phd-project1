@@ -46,7 +46,7 @@
 +di as text "==== Main TWFE, survey-windowed exposure — v2011 ===="
  di as text " Date: $S_DATE $S_TIME"
  
-@@ -29,20 +46,26 @@
+@@ -29,24 +46,26 @@
  * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
  * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
 -global ctrl_base "bxw_any_hh_elec_3 bxw_any_hh_elec_4 bxw_any_hh_elec_5 bxw_any_hh_elec_6 bxw_any_hh_elec_7 bxw_any_hh_elec_8 bxw_rd_asph_3 bxw_rd_asph_4 bxw_rd_asph_5 bxw_rd_asph_6 bxw_rd_asph_7 bxw_rd_asph_8 bxw_internet_3 bxw_internet_4 bxw_internet_5 bxw_internet_6 bxw_internet_7 bxw_internet_8 bxw_police_3 bxw_police_4 bxw_police_5 bxw_police_6 bxw_police_7 bxw_police_8 bxw_pusk_avail_3 bxw_pusk_avail_4 bxw_pusk_avail_5 bxw_pusk_avail_6 bxw_pusk_avail_7 bxw_pusk_avail_8 bxw_n_schl_prm_3 bxw_n_schl_prm_4 bxw_n_schl_prm_5 bxw_n_schl_prm_6 bxw_n_schl_prm_7 bxw_n_schl_prm_8 bxw_dist_district_cap_3 bxw_dist_district_cap_4 bxw_dist_district_cap_5 bxw_dist_district_cap_6 bxw_dist_district_cap_7 bxw_dist_district_cap_8"
@@ -56,9 +56,9 @@
 +global ctrl_base ""
  
 -import delimited "3. temp/exposure_windowed_nb2005.csv", clear stringcols(1)
-+import delimited "3. temp/exposure_windowed_p2011.csv", clear stringcols(1)
- tempfile expo
- save `expo'
+-tempfile expo
+-save `expo'
++* [version build] windowed exposure is already in the version analysis panel
  
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
 +use "4. cleandata/analysis_panel_v2011.dta", clear
@@ -79,12 +79,18 @@
 -replace wave_num = 6 if year_podes == 2018
 -replace wave_num = 7 if year_podes == 2021
 -replace wave_num = 8 if year_podes == 2024
+-merge m:1 id_parent_2003 year_podes using `expo', keep(master match) nogenerate
+-foreach v of varlist mmi_w0 mmi_w1 mmi_w2 mmi_w3 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 {
+-    replace `v' = 0 if missing(`v')
+-}
 +* [version build] wave_num comes from the version analysis panel (00b),
 +* the only place that knows this anchor's wave list. Fail loudly if absent.
 +confirm variable wave_num
- merge m:1 id_parent_2003 year_podes using `expo', keep(master match) nogenerate
- foreach v of varlist mmi_w0 mmi_w1 mmi_w2 mmi_w3 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 {
-@@ -60,7 +83,7 @@
++* [version build] exposure columns come from the panel; zero-filled there
++confirm variable d6_w1
+ * Backslash tunggal, bukan ganda. Stata menyimpan backslash secara literal, jadi
+ * "\\(" menghasilkan "\\(" di .tex -- dan di dalam tabular LaTeX "\\" adalah
+@@ -60,7 +79,7 @@
  label var d5_w1  "MMI\(\geq\)V (window \(t{-}1\))"
  label var d7_w1  "MMI\(\geq\)VII (window \(t{-}1\))"
 -quietly summarize conflict_any
@@ -94,16 +100,16 @@
 +di as text "  baseline conflict_gate = " %6.4f `base_any' "   N in_sample = " _N
  
  * ── [2026-08-05] D_treat leads the table ──────────────────────────────────────
-@@ -72,19 +95,19 @@
+@@ -72,19 +91,18 @@
  * Aceh, Nias, the whole 2004-05 cohort and all of Sumatra, whereas d6_w1 collapses
  * without Aceh. The strongest and most robust estimate should be read first.
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
-+* [version build] g_wave already merged into the version analysis panel by 00b
-+confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
- replace g_wave = 0 if missing(g_wave)
+-replace g_wave = 0 if missing(g_wave)
 -gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
 -label var D_treat "Ever exposed MMI\(\geq\)VI (absorbing)"
++* [version build] g_wave already merged into the version analysis panel by 00b
++confirm variable g_wave
 +* [version build] D_treat is precomputed in the version analysis panel
 +confirm variable D_treat
  
@@ -126,7 +132,7 @@
 +eststo m6: reghdfe conflict_gate d6_w0 d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
  
  di as text " "
-@@ -103,6 +126,6 @@
+@@ -103,6 +121,6 @@
  di as text "  (6) w0=" %8.4f _b[d6_w0] " (" %6.4f _se[d6_w0] ")  w1=" %8.4f _b[d6_w1] " (" %6.4f _se[d6_w1] ")"
  
 -* conflict_warga for text
@@ -135,7 +141,7 @@
 +reghdfe conflict_communal d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
  di as text "  [warga] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
  
-@@ -116,13 +139,13 @@
+@@ -116,13 +134,13 @@
  capture confirm variable kab_id
  if _rc {
 -    capture gen long kab_id = real(substr(id_parent_2005, 1, 4))
@@ -152,14 +158,14 @@
 +qui reghdfe conflict_gate d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster kab_id)
  local se_kabE : display %6.4f _se[d6_w1]
  local t_kabE  : display %5.2f _b[d6_w1]/_se[d6_w1]
-@@ -132,5 +155,5 @@
+@@ -132,5 +150,5 @@
  di as text "    d6_w1   SE=`se_kabE' t=`t_kabE' p=`p_kabE'"
  
 -esttab m0 m0c m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", replace ///
 +esttab m0 m0c m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_v2011.tex", replace ///
      booktabs label nomtitles                                           ///
      mgroups("Outcome: any communal conflict (binary)", pattern(1 0 0 0 0 0 0 0) ///
-@@ -160,5 +183,5 @@
+@@ -160,5 +178,5 @@
          "window t-1 lies fully before the conflict reference window." ///
          "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")
 -di as text "Saved: 5. output/tables/tab_main_windowed_nb2005.tex"
@@ -252,7 +258,7 @@
 +    di as error "Run 08_build_firstexp_windowed_p2011.do first."
      log close
      exit 601
-@@ -59,46 +79,49 @@
+@@ -59,46 +79,47 @@
  
  * ── Load panel + merge window-aligned cohort ─────────────────────────────────
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
@@ -270,10 +276,10 @@
  
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
+-replace g_wave = 0 if missing(g_wave)   // never treated in panel
+-label var g_wave "Window-aligned first-exposure wave (0=never; 2=always-treated)"
 +* [version build] g_wave already merged into the version analysis panel by 00b
-+confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
- replace g_wave = 0 if missing(g_wave)   // never treated in panel
- label var g_wave "Window-aligned first-exposure wave (0=never; 2=always-treated)"
++confirm variable g_wave
  
  xtset village_code year_podes
 -gen wave_num = .
@@ -322,14 +328,14 @@
 +    di as text " csdid — outcome = `y'  " cond("`y'"=="conflict_communal","(PRIMARY)","(gate)")
      di as text "════════════════════════════════════════════════════════"
      set seed 42
-@@ -145,5 +168,5 @@
+@@ -145,5 +166,5 @@
  
      * event-study figure for the primary outcome
 -    if "`y'" == "conflict_warga" {
 +    if "`y'" == "conflict_communal" {
          capture csdid_plot, ///
              title("CS(2021): First Earthquake Exposure (MMI>=VI) on Conflict") ///
-@@ -153,11 +176,11 @@
+@@ -153,11 +174,11 @@
          if _rc == 0 {
              * Renamed 2026-07-20: this block plots the WARGA outcome, but it was
 -            * writing fig_eventstudy_csdid_nb2005.pdf, the same filename that
@@ -345,7 +351,7 @@
 +            di as text "  Saved figure: fig_eventstudy_csdid_warga_v2011.pdf"
          }
      }
-@@ -165,8 +188,8 @@
+@@ -165,8 +186,8 @@
  
  postclose `pf'
 -use "3. temp/csdid_agg_win_nb2005.dta", clear
@@ -436,7 +442,7 @@
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
 +* [version build] g_wave already merged into the version analysis panel by 00b
-+confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
++confirm variable g_wave
  
  xtset village_code year_podes
 -gen wave_num = .
@@ -502,7 +508,7 @@
 +* Both outcomes. Output: 2. log/08_dcdh_absorbing_v2011.log
  ********************************************************************************
  version 19
-@@ -13,38 +30,41 @@
+@@ -13,38 +30,40 @@
  capture log close
  cd "/Users/billytulungen/PhD Project/2. paper 1"
 -log using "2. log/08_dcdh_absorbing_nb2005.log", replace text
@@ -535,9 +541,9 @@
  keep if in_sample == 1
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
+-replace g_wave = 0 if missing(g_wave)
 +* [version build] g_wave already merged into the version analysis panel by 00b
-+confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
- replace g_wave = 0 if missing(g_wave)
++confirm variable g_wave
  xtset village_code year_podes
 -gen wave_num = .
 -replace wave_num = 2 if year_podes == 2005
@@ -562,7 +568,7 @@
 +foreach y in conflict_communal conflict_gate {
      di as text ""
      di as text "════════════════════════════════════════════════════════"
-@@ -71,9 +91,9 @@
+@@ -71,9 +90,9 @@
      * ── Event-study figure (added 2026-07-20) ────────────────────────────────
      * The paper's Appendix "Event Study Figures" pairs the CS(2021) panel with a
 -    * dCdH panel, but NOTHING in the pipeline produced fig_eventstudy_dcdh_nb2005.pdf:
@@ -574,14 +580,14 @@
 +    if "`y'" == "conflict_gate" {
          preserve
              clear
-@@ -110,5 +130,5 @@
+@@ -110,5 +129,5 @@
                  ytitle("Effect on P(any communal conflict)") ///
                  title("dCdH Event Study: Composite Communal Conflict") ///
 -                subtitle("nb2005 primary baseline; absorbing window-aligned first exposure") ///
 +                subtitle("v2011 primary baseline; absorbing window-aligned first exposure") ///
                  note("did_multiplegt_dyn, village-clustered SEs, 95% CI." ///
                       "Period 0 is the normalised reference; placebos left of the dashed line.") ///
-@@ -117,6 +137,6 @@
+@@ -117,6 +136,6 @@
                  xlabel(-2(1)3) legend(off) ///
                  graphregion(color(white)) bgcolor(white)
 -            graph export "5. output/figures/fig_eventstudy_dcdh_nb2005.pdf", replace
@@ -819,7 +825,7 @@
 +log using "2. log/34_pretrends_power_v2011.log", replace text
  
  di as text "==== Roth (2022) pretrends power analysis — $S_DATE $S_TIME ===="
-@@ -61,17 +78,20 @@
+@@ -61,18 +78,20 @@
  
  * ---- panel + windowed first-exposure cohort (same construction as the paper) ----
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
@@ -844,15 +850,16 @@
 -
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
+-replace g_wave = 0 if missing(g_wave)
 +* [version build] wave_num comes from the version analysis panel (00b),
 +* the only place that knows this anchor's wave list. Fail loudly if absent.
 +confirm variable wave_num
 +
 +* [version build] g_wave already merged into the version analysis panel by 00b
-+confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
- replace g_wave = 0 if missing(g_wave)
++confirm variable g_wave
  
-@@ -107,7 +127,7 @@
+ * always-treated (first exposure at or before the 2005 baseline wave) are not
+@@ -107,7 +126,7 @@
  tempname pf
  postfile `pf' str24 outcome str24 quantity double value ///
 -    using "3. temp/pretrends_power_nb2005.dta", replace
@@ -863,14 +870,14 @@
 +foreach y in conflict_gate conflict_communal {
  
      di as text ""
-@@ -202,5 +222,5 @@
+@@ -202,5 +221,5 @@
  global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
  
 -foreach y in conflict_any conflict_warga {
 +foreach y in conflict_gate conflict_communal {
  
      di as text ""
-@@ -267,11 +287,11 @@
+@@ -267,11 +286,11 @@
  
  preserve
 -    use "3. temp/pretrends_power_nb2005.dta", clear
@@ -953,16 +960,17 @@
 +di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
  gen wave_num = .
-@@ -47,6 +72,6 @@
+@@ -47,7 +72,6 @@
      replace wave_num = `i'+1 if year_podes == `y'
  }
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
+-replace g_wave = 0 if missing(g_wave)
 +* [version build] g_wave already merged into the version analysis panel by 00b
-+confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
- replace g_wave = 0 if missing(g_wave)
++confirm variable g_wave
  drop if g_wave == 2
-@@ -56,7 +81,7 @@
+ 
+@@ -56,7 +80,7 @@
  tempname pf
  postfile `pf' str16 outcome double mbar double lb double ub ///
 -    using "3. temp/honestdid_csdid_nb2005.dta", replace
@@ -972,14 +980,14 @@
 +foreach y in conflict_gate conflict_communal {
  
      di as text ""
-@@ -67,5 +92,5 @@
+@@ -67,5 +91,5 @@
      set seed 42
      * long2 added 2026-08-06 -- Stage 1 of the long2 migration, same reason as in
 -    * 08_analysis_csdid_nb2005.do and 11_export_staggered_windowed_nb2005.do.
 +    * 08_analysis_csdid_v2011.do and 11_export_staggered_windowed_v2011.do.
      * HonestDiD consumes the aggregated event-study leads from csdid_estat event
      * (r(bb)/r(vv)), which is exactly the aggregation long2 governs, so this file
-@@ -147,12 +172,12 @@
+@@ -147,12 +171,12 @@
  
  preserve
 -    use "3. temp/honestdid_csdid_nb2005.dta", clear
@@ -1070,7 +1078,7 @@
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
 +* [version build] g_wave already merged into the version analysis panel by 00b
-+confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
++confirm variable g_wave
  xtset village_code year_podes
 -gen wave_num = .
 -replace wave_num = 2 if year_podes == 2005
@@ -1146,7 +1154,7 @@
 +log using "2. log/10_eventstudy_estcomp_figs_v2011.log", replace text
  
  di as text "==== Event-study + estimator-comparison figures ===="
-@@ -30,24 +47,27 @@
+@@ -30,24 +47,26 @@
  
  * ================= build absorbing windowed panel =================
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
@@ -1162,9 +1170,7 @@
  keep if in_sample == 1
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
-+* [version build] g_wave already merged into the version analysis panel by 00b
-+confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
- replace g_wave = 0 if missing(g_wave)
+-replace g_wave = 0 if missing(g_wave)
 -gen wave_num = .
 -replace wave_num = 2 if year_podes == 2005
 -replace wave_num = 3 if year_podes == 2008
@@ -1173,6 +1179,8 @@
 -replace wave_num = 6 if year_podes == 2018
 -replace wave_num = 7 if year_podes == 2021
 -replace wave_num = 8 if year_podes == 2024
++* [version build] g_wave already merged into the version analysis panel by 00b
++confirm variable g_wave
 +* [version build] wave_num comes from the version analysis panel (00b),
 +* the only place that knows this anchor's wave list. Fail loudly if absent.
 +confirm variable wave_num
@@ -1187,14 +1195,14 @@
 +csdid conflict_gate $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
  di as text "  csdid N = " e(N)
  
-@@ -68,5 +88,5 @@
+@@ -68,5 +87,5 @@
      ytitle("ATT on P(any communal conflict)") ///
      title("CS(2021) Event Study: Composite Communal Conflict") ///
 -    subtitle("nb2005 primary baseline; window-aligned first exposure") ///
 +    subtitle("v2011 primary baseline; window-aligned first exposure") ///
      note("csdid dripw, not-yet-treated controls, wave-ordinal time. 95% CI." ///
           "Pre-treatment periods left of dashed line; aggregate pre-trend p = `pre_p'.") ///
-@@ -74,11 +94,11 @@
+@@ -74,11 +93,11 @@
      xline(-0.5, lcolor(red) lpattern(dash)) ///
      graphregion(color(white)) bgcolor(white)
 -graph export "5. output/figures/fig_eventstudy_csdid_nb2005.pdf", replace
@@ -1209,7 +1217,7 @@
 +* from diag_roth2023_bjs_v2011.log 2026-07-21 (controls, N=217,777).
  * NOTE 2026-07-21: rows updated to current table values; the prior hardcode was a
  * stale pre-rebuild set (TWFE -0.0194, CS -0.0117, episodic -0.0178).
-@@ -113,8 +133,8 @@
+@@ -113,8 +132,8 @@
      ytitle("") xtitle("Estimated effect on P(any communal conflict)") ///
      title("Estimator Comparison: Eight Estimates, One Sign") ///
 -    subtitle("nb2005 baseline; 95% confidence intervals") ///
@@ -1289,7 +1297,7 @@
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
 +* [version build] g_wave already merged into the version analysis panel by 00b
-+confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
++confirm variable g_wave
  xtset village_code year_podes
 -gen wave_num = .
 -replace wave_num = 2 if year_podes == 2005

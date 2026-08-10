@@ -82,17 +82,40 @@ D_TREAT_BLOCK = re.compile(
 )
 D_TREAT_REPL = "* [version build] D_treat is precomputed in the version analysis panel\nconfirm variable D_treat"
 
-GWAVE_MERGE_BLOCK = re.compile(
-    r"^[ \t]*merge[ \t]+m:1[ \t]+id_parent_\d+[ \t]+using[ \t]+\"[^\"]*firstexp_windowed[^\"]*\","
-    r"(?:[ \t]*///\s*\n.*?)?"
-    r"(?:\n[ \t]*replace[ \t]+g_wave[ \t]*=[ \t]*0[ \t]+if[ \t]+missing\(g_wave\).*$)?"
-    r"(?:\n[ \t]*(?:la|label)[ \t]+var[ \t]+g_wave.*$)?",
-    re.MULTILINE | re.DOTALL,
-)
-GWAVE_REPL = (
+GWAVE_MERGE_START = re.compile(
+    r"^[ \t]*merge[ \t]+m:1[ \t]+id_parent_\d+[ \t]+using[ \t]+\"[^\"]*firstexp_windowed[^\"]*\"")
+GWAVE_TRAILER = re.compile(
+    r"^[ \t]*(?:replace[ \t]+g_wave[ \t]*=[ \t]*0[ \t]+if[ \t]+missing\(g_wave\)"
+    r"|(?:la|label)[ \t]+var[ \t]+g_wave)")
+GWAVE_REPL_LINE = (
     "* [version build] g_wave already merged into the version analysis panel by 00b\n"
-    "confirm variable g_wave"
-)
+    "confirm variable g_wave")
+
+
+def strip_gwave_merge(text: str) -> tuple:
+    """Drop the firstexp merge, its `///` continuation lines, and its trailers.
+
+    A regex cannot do this safely: the merge is written across two physical lines
+    joined by `///`, and a pattern that treats the continuation as optional
+    silently leaves the second line orphaned, which Stata then reads as a
+    command of its own (r(101)).
+    """
+    lines = text.split("\n")
+    out, i, n_hits = [], 0, 0
+    while i < len(lines):
+        if GWAVE_MERGE_START.match(lines[i]):
+            n_hits += 1
+            # consume the logical line: keep going while it continues with ///
+            while i < len(lines) and lines[i].rstrip().endswith("///"):
+                i += 1
+            i += 1                       # the final physical line of the merge
+            while i < len(lines) and GWAVE_TRAILER.match(lines[i]):
+                i += 1
+            out.append(GWAVE_REPL_LINE)
+            continue
+        out.append(lines[i])
+        i += 1
+    return "\n".join(out), n_hits
 
 # Both names occur: some files call the hardcoded 42-name list ctrl_bxw, others
 # ctrl_base. A version with 5 or 6 waves has fewer bxw_* variables and the last
@@ -227,7 +250,6 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
     for name, pat, repl in [
         ("wave_num", WAVE_NUM_BLOCK, WAVE_NUM_REPL),
         ("D_treat", D_TREAT_BLOCK, D_TREAT_REPL),
-        ("g_wave merge", GWAVE_MERGE_BLOCK, GWAVE_REPL),
         ("ctrl_bxw", CTRL_BXW_GLOBAL, CTRL_BXW_REPL),
         ("expo import", EXPO_IMPORT, EXPO_IMPORT_REPL),
         ("expo merge", EXPO_MERGE, EXPO_MERGE_REPL),
@@ -236,6 +258,10 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
         text, n = pat.subn(repl, text)
         if n:
             applied.append(f"{name}x{n}")
+
+    text, n = strip_gwave_merge(text)
+    if n:
+        applied.append(f"g_wave mergex{n}")
 
     # OUTCOME SWAP. The 2005-era battery estimates the pair
     # (conflict_any, conflict_warga). The four-version design estimates

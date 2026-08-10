@@ -92,8 +92,7 @@ keep if in_sample == 1
 confirm variable wave_num
 
 * [version build] g_wave already merged into the version analysis panel by 00b
-confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
-replace g_wave = 0 if missing(g_wave)
+confirm variable g_wave
 
 * always-treated (first exposure at or before the 2005 baseline wave) are not
 * identified under this design and are dropped, exactly as elsewhere

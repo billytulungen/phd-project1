@@ -91,9 +91,7 @@ keep if in_sample == 1
 di as text "N in_sample: " _N
 
 * [version build] g_wave already merged into the version analysis panel by 00b
-confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
-replace g_wave = 0 if missing(g_wave)   // never treated in panel
-label var g_wave "Window-aligned first-exposure wave (0=never; 2=always-treated)"
+confirm variable g_wave
 
 xtset village_code year_podes
 * [version build] wave_num comes from the version analysis panel (00b),

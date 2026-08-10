@@ -72,8 +72,7 @@ forvalues i = 1/7 {
     replace wave_num = `i'+1 if year_podes == `y'
 }
 * [version build] g_wave already merged into the version analysis panel by 00b
-confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
-replace g_wave = 0 if missing(g_wave)
+confirm variable g_wave
 drop if g_wave == 2
 
 global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"

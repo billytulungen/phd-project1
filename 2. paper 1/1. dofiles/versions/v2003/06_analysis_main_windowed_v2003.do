@@ -50,9 +50,7 @@ di as text " Date: $S_DATE $S_TIME"
 * with `unab`, instead of being hardcoded to the 8-wave 2005 names.
 global ctrl_base ""
 
-import delimited "3. temp/exposure_windowed_p2003.csv", clear stringcols(1)
-tempfile expo
-save `expo'
+* [version build] windowed exposure is already in the version analysis panel
 
 use "4. cleandata/analysis_panel_v2003.dta", clear
 * [version build] build the baseline-x-wave control list from what this
@@ -67,10 +65,8 @@ keep if in_sample == 1
 * [version build] wave_num comes from the version analysis panel (00b),
 * the only place that knows this anchor's wave list. Fail loudly if absent.
 confirm variable wave_num
-merge m:1 id_parent_2003 year_podes using `expo', keep(master match) nogenerate
-foreach v of varlist mmi_w0 mmi_w1 mmi_w2 mmi_w3 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 {
-    replace `v' = 0 if missing(`v')
-}
+* [version build] exposure columns come from the panel; zero-filled there
+confirm variable d6_w1
 * Backslash tunggal, bukan ganda. Stata menyimpan backslash secara literal, jadi
 * "\\(" menghasilkan "\\(" di .tex -- dan di dalam tabular LaTeX "\\" adalah
 * pemutus baris, sehingga label pecah dan tabel rusak. Itulah sebabnya tabel di
@@ -95,8 +91,7 @@ di as text "  baseline conflict_gate = " %6.4f `base_any' "   N in_sample = " _N
 * Aceh, Nias, the whole 2004-05 cohort and all of Sumatra, whereas d6_w1 collapses
 * without Aceh. The strongest and most robust estimate should be read first.
 * [version build] g_wave already merged into the version analysis panel by 00b
-confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
-replace g_wave = 0 if missing(g_wave)
+confirm variable g_wave
 * [version build] D_treat is precomputed in the version analysis panel
 confirm variable D_treat
 

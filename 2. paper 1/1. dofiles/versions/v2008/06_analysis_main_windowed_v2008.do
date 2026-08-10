@@ -91,8 +91,7 @@ di as text "  baseline conflict_gate = " %6.4f `base_any' "   N in_sample = " _N
 * Aceh, Nias, the whole 2004-05 cohort and all of Sumatra, whereas d6_w1 collapses
 * without Aceh. The strongest and most robust estimate should be read first.
 * [version build] g_wave already merged into the version analysis panel by 00b
-confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
-replace g_wave = 0 if missing(g_wave)
+confirm variable g_wave
 * [version build] D_treat is precomputed in the version analysis panel
 confirm variable D_treat
 
