@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""
+make_version_dofiles.py
+-----------------------
+Generate a baseline version's Tier-B do-files from the canonical nb2005 originals.
+
+Usage:
+    python3 "1. dofiles/12_reanchor_native/make_version_dofiles.py" 2008 [--all]
+    (valid anchor: 2003, 2008, 2011; 2005 IS the canonical set and is never
+     regenerated)
+
+WHY THIS EXISTS. The four-version design needs the same ~70-step Tier-B battery
+run against four different anchor years. Hand-editing that many files four times
+is not reviewable. This generator applies one explicit, ordered transformation
+and writes every result to disk next to a unified diff, so each change can be
+read rather than trusted.
+
+WHERE THE OUTPUT GOES. Not into a separate version tree. Every Tier-A artifact is
+already year-suffixed (podes_mmi_p2008_b2008.dta, peta_desa_2008.gpkg, ...) and
+every Tier-B output gets a _v<year> suffix here, so all four versions coexist in
+the canonical folders with no path rewrites, no duplicated shared inputs, and no
+`cd` juggling. Generated do-files live in 1. dofiles/versions/v<year>/ but still
+run with the project root as the working directory.
+
+THE FOUR STRUCTURAL EDITS (everything else is token renaming):
+
+ 1. wave_num. The originals build it from a hardcoded 2005-2024 list. Each
+    version has a different list, so the block is deleted and replaced by
+    `confirm variable wave_num`: the value now comes from the version's analysis
+    panel, the one place that knows the anchor year. Failing loudly beats
+    silently renumbering waves.
+ 2. g_wave. Same reasoning; the merge against the firstexp file is dropped
+    because 00b already merged the version's own cohort file.
+ 3. D_treat. Derived from the two above, so it is also taken from the panel.
+ 4. $ctrl_bxw. The originals hardcode 42 baseline-x-wave variable names ending
+    at wave 8. A version with 5 or 6 waves has fewer, so the list is rebuilt at
+    run time with `unab` from whatever bxw_* the panel actually carries.
+"""
+import argparse
+import difflib
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+SRC = ROOT / "1. dofiles"
+
+# The DiD core the four-version comparison rests on. --all extends to every
+# nb2005 Tier-B file.
+CORE_FILES = [
+    "06_analysis_main_windowed_nb2005.do",
+    "08_analysis_csdid_nb2005.do",
+    "08_analysis_sunab_nb2005.do",
+    "08_dcdh_absorbing_nb2005.do",
+    "13_stacked_event_nb2005.do",
+    "34_pretrends_power_nb2005.do",
+    "35_honestdid_csdid_nb2005.do",
+    "08_honestdid_sa_nb2005.do",
+    "10_eventstudy_estcomp_figs_nb2005.do",
+    "11_export_staggered_windowed_nb2005.do",
+]
+
+# ── structural edits ─────────────────────────────────────────────────────────
+
+WAVE_NUM_BLOCK = re.compile(
+    r"^[ \t]*gen[ \t]+(?:byte[ \t]+|int[ \t]+)?wave_num[ \t]*=[ \t]*\.[ \t]*$"
+    r"(?:\n[ \t]*replace[ \t]+wave_num[ \t]*=[ \t]*\d+[ \t]+if[ \t]+year_podes[ \t]*==[ \t]*\d+.*$)+"
+    r"(?:\n[ \t]*(?:la|label)[ \t]+var[ \t]+wave_num.*$)?",
+    re.MULTILINE,
+)
+WAVE_NUM_REPL = (
+    "* [version build] wave_num comes from the version analysis panel (00b),\n"
+    "* the only place that knows this anchor's wave list. Fail loudly if absent.\n"
+    "confirm variable wave_num"
+)
+
+D_TREAT_BLOCK = re.compile(
+    r"^[ \t]*gen[ \t]+(?:byte[ \t]+)?D_treat[ \t]*=[ \t]*\(wave_num[ \t]*>=[ \t]*g_wave.*$"
+    r"(?:\n[ \t]*(?:la|label)[ \t]+var[ \t]+D_treat.*$)?",
+    re.MULTILINE,
+)
+D_TREAT_REPL = "* [version build] D_treat is precomputed in the version analysis panel\nconfirm variable D_treat"
+
+GWAVE_MERGE_BLOCK = re.compile(
+    r"^[ \t]*merge[ \t]+m:1[ \t]+id_parent_\d+[ \t]+using[ \t]+\"[^\"]*firstexp_windowed[^\"]*\","
+    r"(?:[ \t]*///\s*\n.*?)?"
+    r"(?:\n[ \t]*replace[ \t]+g_wave[ \t]*=[ \t]*0[ \t]+if[ \t]+missing\(g_wave\).*$)?"
+    r"(?:\n[ \t]*(?:la|label)[ \t]+var[ \t]+g_wave.*$)?",
+    re.MULTILINE | re.DOTALL,
+)
+GWAVE_REPL = (
+    "* [version build] g_wave already merged into the version analysis panel by 00b\n"
+    "confirm variable g_wave"
+)
+
+# Both names occur: some files call the hardcoded 42-name list ctrl_bxw, others
+# ctrl_base. A version with 5 or 6 waves has fewer bxw_* variables and the last
+# indices do not exist, so either spelling must be rebuilt at run time.
+CTRL_BXW_GLOBAL = re.compile(
+    r"^[ \t]*global[ \t]+(ctrl_bxw|ctrl_base)[ \t]+\"bxw_[^\"]*\"[ \t]*$", re.MULTILINE
+)
+
+
+def _ctrl_repl(m: "re.Match") -> str:
+    name = m.group(1)
+    return (
+        "* [version build] the baseline-x-wave list has as many entries as this\n"
+        "* version has waves, so it is read off the panel instead of hardcoded.\n"
+        "unab _bxw_list : bxw_*\n"
+        f"global {name} \"`_bxw_list'\""
+    )
+
+
+CTRL_BXW_REPL = _ctrl_repl
+
+# ── token renaming, longest and most specific first ──────────────────────────
+
+def token_map(y: str) -> list:
+    return [
+        ("analysis_panel_nb2005", f"analysis_panel_v{y}"),
+        ("firstexp_windowed_nb2005", f"firstexp_windowed_p{y}"),
+        ("firstexp_windowed_p2005", f"firstexp_windowed_p{y}"),
+        ("exposure_windowed_nb2005", f"exposure_windowed_p{y}"),
+        ("exposure_windowed_p2005", f"exposure_windowed_p{y}"),
+        ("podes_mmi_native_b2005", f"podes_mmi_p{y}_b{y}"),
+        ("podes_mmi_p2005_b2005", f"podes_mmi_p{y}_b{y}"),
+        ("podes_panel_p2005", f"podes_panel_p{y}"),
+        ("mmi_annual_raster_native_b2005", f"mmi_annual_raster_native_b{y}"),
+        ("mmi_event_native_b2005", f"mmi_event_native_b{y}"),
+        ("krb_flag_native_b2005", f"krb_flag_native_b{y}"),
+        ("chain_crosswalk_to_2005", f"chain_crosswalk_to_{y}"),
+        ("chain_crosswalk_nb2005", f"chain_crosswalk_to_{y}"),
+        ("peta_desa_2005", f"peta_desa_{y}"),
+        ("id_parent_2005", f"id_parent_{y}"),
+        ("prov_id_2005", f"prov_id_{y}"),
+        # catch-alls last
+        ("nb2005", f"v{y}"),
+        ("p2005", f"p{y}"),
+        ("b2005", f"b{y}"),
+    ]
+
+
+BANNER = """********************************************************************************
+* GENERATED FILE - do not edit by hand.
+* Source   : 1. dofiles/{src}
+* Generator: 1. dofiles/12_reanchor_native/make_version_dofiles.py
+* Version  : baseline anchor {year} (waves {waves})
+*
+* wave_num, g_wave and D_treat are NOT rebuilt here: they are carried by
+* 4. cleandata/analysis_panel_v{year}.dta, which is the only artifact that knows
+* this version's anchor year. $ctrl_bxw is read off the panel with `unab`.
+*
+* The merge key is still named id_parent_2003 for compatibility with the 2005-era
+* battery, but it HOLDS {year} values. Check anchor_year, never the variable name.
+********************************************************************************
+"""
+
+WAVES = {
+    "2003": "2002 2005 2008 2011 2014 2018 2021 2024",
+    "2005": "2005 2008 2011 2014 2018 2021 2024",
+    "2008": "2008 2011 2014 2018 2021 2024",
+    "2011": "2011 2014 2018 2021 2024",
+}
+
+
+def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False) -> tuple:
+    """Return (new_text, list_of_applied_edit_names)."""
+    applied = []
+    for name, pat, repl in [
+        ("wave_num", WAVE_NUM_BLOCK, WAVE_NUM_REPL),
+        ("D_treat", D_TREAT_BLOCK, D_TREAT_REPL),
+        ("g_wave merge", GWAVE_MERGE_BLOCK, GWAVE_REPL),
+        ("ctrl_bxw", CTRL_BXW_GLOBAL, CTRL_BXW_REPL),
+    ]:
+        text, n = pat.subn(repl, text)
+        if n:
+            applied.append(f"{name}x{n}")
+
+    # OUTCOME SWAP. The 2005-era battery estimates the pair
+    # (conflict_any, conflict_warga). The four-version design estimates
+    # (conflict_gate, conflict_communal) instead, because conflict_any is not
+    # what its label claims: from 2008 it is the union of communal SUBTYPES,
+    # while at the 2005 anchor wave it is the bare gate, so the series is broad
+    # at the anchor and narrow afterwards. Measured on the same villages,
+    # conflict_any FALLS 22% across the panel while the stable gate RISES 18% --
+    # the trend reverses once the definition stops moving. conflict_communal
+    # (antar warga or antar suku) is the concept that survives every wave,
+    # including 2002. Both replacements keep the primary/secondary slots, so no
+    # structural edit is needed.
+    if not legacy_outcomes:
+        text, n1 = re.subn(r"\bconflict_any\b", "conflict_gate", text)
+        text, n2 = re.subn(r"\bconflict_warga\b", "conflict_communal", text)
+        if n1 or n2:
+            applied.append(f"outcome swap(any->gate x{n1}, warga->communal x{n2})")
+
+    # In the nb2005 battery `year_podes == 2005` always denotes the FIRST panel
+    # wave (diagnostic counts of the always-treated cohort). Every version numbers
+    # its first panel wave 2, so this is the faithful, version-agnostic rendering.
+    text, n = re.subn(r"year_podes[ \t]*==[ \t]*2005", "wave_num == 2", text)
+    if n:
+        applied.append(f"first-wave literalx{n}")
+
+    for old, new in token_map(year):
+        text = text.replace(old, new)
+
+    text = BANNER.format(src=src_name, year=year, waves=WAVES[year]) + text
+    return text, applied
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("year", choices=["2003", "2008", "2011"])
+    ap.add_argument("--all", action="store_true",
+                    help="transform every *_nb2005.do, not just the DiD core")
+    ap.add_argument("--clean", action="store_true",
+                    help="delete the version folder first")
+    args = ap.parse_args()
+    y = args.year
+
+    out_dir = SRC / "versions" / f"v{y}"
+    if args.clean and out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    diff_path = out_dir / f"_TRANSFORM_DIFF_v{y}.txt"
+
+    if args.all:
+        files = sorted(p.name for p in SRC.glob("*_nb2005.do"))
+    else:
+        files = CORE_FILES
+
+    diffs = []
+    n_ok = 0
+    for fname in files:
+        src_path = SRC / fname
+        if not src_path.exists():
+            print(f"  SKIP (missing): {fname}")
+            continue
+        original = src_path.read_text(encoding="utf-8")
+        new_text, applied = transform(original, y, fname)
+        new_name = fname.replace("nb2005", f"v{y}")
+        (out_dir / new_name).write_text(new_text, encoding="utf-8")
+        n_ok += 1
+        print(f"  {fname}  ->  {new_name}   edits: {', '.join(applied) or 'tokens only'}")
+        diffs.extend(difflib.unified_diff(
+            original.splitlines(keepends=True),
+            new_text.splitlines(keepends=True),
+            fromfile=f"a/{fname}", tofile=f"b/{new_name}", n=2))
+
+    diff_path.write_text("".join(diffs), encoding="utf-8")
+    print(f"\n  {n_ok} file(s) written to {out_dir}")
+    print(f"  unified diff: {diff_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

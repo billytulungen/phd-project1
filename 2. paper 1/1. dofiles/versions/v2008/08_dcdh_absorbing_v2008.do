@@ -1,0 +1,137 @@
+********************************************************************************
+* GENERATED FILE - do not edit by hand.
+* Source   : 1. dofiles/08_dcdh_absorbing_nb2005.do
+* Generator: 1. dofiles/12_reanchor_native/make_version_dofiles.py
+* Version  : baseline anchor 2008 (waves 2008 2011 2014 2018 2021 2024)
+*
+* wave_num, g_wave and D_treat are NOT rebuilt here: they are carried by
+* 4. cleandata/analysis_panel_v2008.dta, which is the only artifact that knows
+* this version's anchor year. $ctrl_bxw is read off the panel with `unab`.
+*
+* The merge key is still named id_parent_2003 for compatibility with the 2005-era
+* battery, but it HOLDS 2008 values. Check anchor_year, never the variable name.
+********************************************************************************
+********************************************************************************
+* 08_dcdh_absorbing_v2008.do
+* dCdH (did_multiplegt_dyn) on the ABSORBING window-aligned FIRST-EXPOSURE design
+* — same treatment as csdid/Sun-Abraham — to complete the estimator battery.
+* (Separate from 08_robustness_dcdh_dinterval_v2008.do, which uses the
+*  non-absorbing D_interval switching treatment.)
+* Both outcomes. Output: 2. log/08_dcdh_absorbing_v2008.log
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/08_dcdh_absorbing_v2008.log", replace text
+
+di as text "========================================================"
+di as text " dCdH on ABSORBING first exposure (windowed) — v2008"
+di as text " Date: $S_DATE $S_TIME"
+di as text "========================================================"
+
+capture confirm file "3. temp/firstexp_windowed_p2008.dta"
+if _rc {
+    di as error "Run 08_build_firstexp_windowed_p2008.do first."
+    exit 601
+}
+
+use "4. cleandata/podes_mmi_p2008_b2008.dta", clear
+keep if in_sample == 1
+* [version build] g_wave already merged into the version analysis panel by 00b
+confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+xtset village_code year_podes
+* [version build] wave_num comes from the version analysis panel (00b),
+* the only place that knows this anchor's wave list. Fail loudly if absent.
+confirm variable wave_num
+
+* absorbing treatment from first-exposure wave; drop always-treated (g_wave==2)
+drop if g_wave == 2
+* [version build] D_treat is precomputed in the version analysis panel
+confirm variable D_treat
+
+foreach y in conflict_warga conflict_any {
+    di as text ""
+    di as text "════════════════════════════════════════════════════════"
+    di as text " dCdH (absorbing) — outcome = `y'"
+    di as text "════════════════════════════════════════════════════════"
+    capture noisily did_multiplegt_dyn `y' village_code wave_num D_treat, ///
+        effects(3) placebo(2) cluster(village_code) graph_off
+    if _rc {
+        di as error "  dCdH absorbing `y' FAILED rc=" _rc
+        continue
+    }
+    mat b = e(b)
+    mat V = e(V)
+    di as text ""
+    di as text "  Effect_1 = " %8.4f b[1,1] "  SE = " %7.4f sqrt(V[1,1])
+    di as text "  Effect_2 = " %8.4f b[1,2] "  SE = " %7.4f sqrt(V[2,2])
+    di as text "  Effect_3 = " %8.4f b[1,3] "  SE = " %7.4f sqrt(V[3,3])
+    di as text "  Placebo_1 = " %8.4f b[1,4] "  SE = " %7.4f sqrt(V[4,4])
+    di as text "  Placebo_2 = " %8.4f b[1,5] "  SE = " %7.4f sqrt(V[5,5])
+    capture di as text "  Effects joint p = " %6.4f e(p_jointeffects)
+    capture di as text "  Placebo joint p = " %6.4f e(p_jointplacebo)
+    capture di as text "  N switchers (Effect_1) = " e(N_switchers_effect_1)
+
+    * ── Event-study figure (added 2026-07-20) ────────────────────────────────
+    * The paper's Appendix "Event Study Figures" pairs the CS(2021) panel with a
+    * dCdH panel, but NOTHING in the pipeline produced fig_eventstudy_dcdh_v2008.pdf:
+    * the file in 5. output/figures was dated 12 May, predating the data-layer fix,
+    * and its only mention anywhere was a comment in the DEPRECATED 00_master.do.
+    * Built here from e(b)/e(V) so the panel is reproducible and matches the run.
+    if "`y'" == "conflict_any" {
+        preserve
+            clear
+            set obs 6
+            gen double rel = .
+            gen double coef = .
+            gen double se = .
+            * placebos sit before treatment, effects after; rel = 0 is the
+            * normalised reference period (coefficient identically zero).
+            replace rel = -2 in 1
+            replace rel = -1 in 2
+            replace rel =  0 in 3
+            replace rel =  1 in 4
+            replace rel =  2 in 5
+            replace rel =  3 in 6
+            replace coef = b[1,5] in 1
+            replace coef = b[1,4] in 2
+            replace coef = 0      in 3
+            replace coef = b[1,1] in 4
+            replace coef = b[1,2] in 5
+            replace coef = b[1,3] in 6
+            replace se = sqrt(V[5,5]) in 1
+            replace se = sqrt(V[4,4]) in 2
+            replace se = 0            in 3
+            replace se = sqrt(V[1,1]) in 4
+            replace se = sqrt(V[2,2]) in 5
+            replace se = sqrt(V[3,3]) in 6
+            gen double lo = coef - 1.96*se
+            gen double hi = coef + 1.96*se
+
+            twoway (rcap hi lo rel, lcolor(navy)) ///
+                   (scatter coef rel, mcolor(navy) msymbol(O)), ///
+                xtitle("PODES waves relative to first MMI{&ge}VI exposure") ///
+                ytitle("Effect on P(any communal conflict)") ///
+                title("dCdH Event Study: Composite Communal Conflict") ///
+                subtitle("v2008 primary baseline; absorbing window-aligned first exposure") ///
+                note("did_multiplegt_dyn, village-clustered SEs, 95% CI." ///
+                     "Period 0 is the normalised reference; placebos left of the dashed line.") ///
+                yline(0, lcolor(gs8) lpattern(solid)) ///
+                xline(-0.5, lcolor(red) lpattern(dash)) ///
+                xlabel(-2(1)3) legend(off) ///
+                graphregion(color(white)) bgcolor(white)
+            graph export "5. output/figures/fig_eventstudy_dcdh_v2008.pdf", replace
+            di as text "  Saved: fig_eventstudy_dcdh_v2008.pdf"
+        restore
+    }
+}
+
+di as text ""
+di as text "========================================================"
+di as text " DONE: $S_DATE $S_TIME"
+di as text "========================================================"
+log close
