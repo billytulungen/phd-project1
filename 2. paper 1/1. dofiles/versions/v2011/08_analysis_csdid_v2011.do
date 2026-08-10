@@ -10,6 +10,10 @@
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS 2011 values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 * [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
 * sumber data -> analysis_panel_v2011.dta. Lihat
@@ -26,8 +30,8 @@
 *   g_wave = 2 (first observed at wave 2005) = always-treated -> dropped by notyet.
 *
 * Outcomes (reported side by side):
-*   conflict_warga  = PRIMARY (definition-consistent across all 8 waves)
-*   conflict_any    = composite (definition changes at 2008; comparability caveat)
+*   conflict_communal  = PRIMARY (definition-consistent across all 8 waves)
+*   conflict_gate    = mass-brawl gate (bare mass-brawl gate; missing at wave 2002)
 *
 * Estimator: csdid (dripw), time=wave_num, gvar=g_wave, notyet control,
 *   analytical influence-function SEs. wave_num grid 2..8 (regular).
@@ -99,18 +103,18 @@ di as text "Estimable ever-treated villages (cohorts 3-8): " r(N)
 confirm variable D_treat
 di as text ""
 di as text "TWFE benchmark (D_treat absorbing, window-aligned):"
-reghdfe conflict_warga D_treat $ctrl_bxw, absorb(village_code year_podes) vce(cluster village_code)
-di as text "  [conflict_warga] TWFE D_treat: b=" %7.4f _b[D_treat] "  SE=" %7.4f _se[D_treat]
+reghdfe conflict_communal D_treat $ctrl_bxw, absorb(village_code year_podes) vce(cluster village_code)
+di as text "  [conflict_communal] TWFE D_treat: b=" %7.4f _b[D_treat] "  SE=" %7.4f _se[D_treat]
 
 * ── Results storage ──────────────────────────────────────────────────────────
 tempname pf
 postfile `pf' str14 outcome str10 stat double b se z p using "3. temp/csdid_agg_win_v2011.dta", replace
 
-* ── Loop over outcomes: conflict_warga (primary), conflict_any ───────────────
-foreach y in conflict_warga conflict_any {
+* ── Loop over outcomes: conflict_communal (primary), conflict_gate ───────────────
+foreach y in conflict_communal conflict_gate {
     di as text ""
     di as text "════════════════════════════════════════════════════════"
-    di as text " csdid — outcome = `y'  " cond("`y'"=="conflict_warga","(PRIMARY)","(composite)")
+    di as text " csdid — outcome = `y'  " cond("`y'"=="conflict_communal","(PRIMARY)","(gate)")
     di as text "════════════════════════════════════════════════════════"
     set seed 42
     * long2 added 2026-08-06, completing Stage 1 of the csdid long2 migration
@@ -155,7 +159,7 @@ foreach y in conflict_warga conflict_any {
     csdid_estat group
 
     * event-study figure for the primary outcome
-    if "`y'" == "conflict_warga" {
+    if "`y'" == "conflict_communal" {
         capture csdid_plot, ///
             title("CS(2021): First Earthquake Exposure (MMI>=VI) on Conflict") ///
             subtitle("Window-aligned first exposure; outcome = warga conflict") ///

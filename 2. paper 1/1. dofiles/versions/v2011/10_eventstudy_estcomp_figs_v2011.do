@@ -10,6 +10,10 @@
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS 2011 values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 * [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
 * sumber data -> analysis_panel_v2011.dta. Lihat
@@ -17,7 +21,7 @@
 ********************************************************************************
 * 10_eventstudy_estcomp_figs_v2011.do
 * (1) REGENERATES fig_eventstudy_csdid_v2011.pdf as a TRUE event study
-*     (event-time Tm4..Tp4, composite outcome conflict_any, pre-treatment
+*     (event-time Tm4..Tp4, composite outcome conflict_gate, pre-treatment
 *     visible). The previous saved figure was a stale group-ATT plot of the
 *     warga outcome that did not match the paper caption.
 * (2) fig_estimator_comparison_v2011.pdf: forest plot of the 8 verified
@@ -54,9 +58,9 @@ drop if g_wave == 2
 
 * ================= (1) CS(2021) event study, composite outcome =================
 di as text " "
-di as text "==== csdid conflict_any (with controls) ===="
+di as text "==== csdid conflict_gate (with controls) ===="
 set seed 42
-csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+csdid conflict_gate $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
 di as text "  csdid N = " e(N)
 
 di as text "==== estat event (dynamic ATTs, pre + post) ===="

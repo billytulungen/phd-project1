@@ -10,6 +10,10 @@
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS 2008 values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 * [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
 * sumber data -> analysis_panel_v2008.dta. Lihat
@@ -23,7 +27,7 @@
 *   w0 = contemporaneous (overlaps conflict window); w2, w3 = further lags
 * Columns: (1) continuous mmi_w1  (2) D6_w1  (3) DL D6 w1-w3
 *          (4) D5_w1  (5) D7_w1   (6) D6_w0 + D6_w1
-* Outcome: conflict_any (warga reported in log for text).
+* Outcome: conflict_gate (warga reported in log for text).
 * Output: 5. output/tables/tab_main_windowed_v2008.tex
 ********************************************************************************
 version 19
@@ -70,9 +74,9 @@ label var d6_w3  "MMI\(\geq\)VI (window \(t{-}3\))"
 label var d6_w0  "MMI\(\geq\)VI (contemporaneous)"
 label var d5_w1  "MMI\(\geq\)V (window \(t{-}1\))"
 label var d7_w1  "MMI\(\geq\)VII (window \(t{-}1\))"
-quietly summarize conflict_any
+quietly summarize conflict_gate
 local base_any = r(mean)
-di as text "  baseline conflict_any = " %6.4f `base_any' "   N in_sample = " _N
+di as text "  baseline conflict_gate = " %6.4f `base_any' "   N in_sample = " _N
 
 * ── [2026-08-05] D_treat leads the table ──────────────────────────────────────
 * CLAUDE.md has designated the absorbing D_treat the primary specification since
@@ -89,14 +93,14 @@ replace g_wave = 0 if missing(g_wave)
 confirm variable D_treat
 
 eststo clear
-eststo m0:  reghdfe conflict_any D_treat, absorb(village_code wave_num) vce(cluster village_code)
-eststo m0c: reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-eststo m1: reghdfe conflict_any mmi_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-eststo m2: reghdfe conflict_any d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-eststo m3: reghdfe conflict_any d6_w1 d6_w2 d6_w3 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-eststo m4: reghdfe conflict_any d5_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-eststo m5: reghdfe conflict_any d7_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-eststo m6: reghdfe conflict_any d6_w0 d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+eststo m0:  reghdfe conflict_gate D_treat, absorb(village_code wave_num) vce(cluster village_code)
+eststo m0c: reghdfe conflict_gate D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+eststo m1: reghdfe conflict_gate mmi_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+eststo m2: reghdfe conflict_gate d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+eststo m3: reghdfe conflict_gate d6_w1 d6_w2 d6_w3 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+eststo m4: reghdfe conflict_gate d5_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+eststo m5: reghdfe conflict_gate d7_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+eststo m6: reghdfe conflict_gate d6_w0 d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
 
 di as text " "
 di as text "==== key coefficients (echo) ===="
@@ -113,8 +117,8 @@ di as text "  (5) d7_w1:  " %8.4f _b[d7_w1] " (" %7.4f _se[d7_w1] ")"
 estimates restore m6
 di as text "  (6) w0=" %8.4f _b[d6_w0] " (" %6.4f _se[d6_w0] ")  w1=" %8.4f _b[d6_w1] " (" %6.4f _se[d6_w1] ")"
 
-* conflict_warga for text
-reghdfe conflict_warga d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+* conflict_communal for text
+reghdfe conflict_communal d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
 di as text "  [warga] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
 
 * ── [2026-08-05] Kabupaten-clustered inference for the headline column ────────
@@ -129,12 +133,12 @@ if _rc {
     capture gen long kab_id = real(substr(id_parent_2008, 1, 4))
     if _rc gen long kab_id = real(substr(id_parent_2003, 1, 4))
 }
-qui reghdfe conflict_any D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster kab_id)
+qui reghdfe conflict_gate D_treat $ctrl_base, absorb(village_code wave_num) vce(cluster kab_id)
 local se_kabD : display %6.4f _se[D_treat]
 local t_kabD  : display %5.2f _b[D_treat]/_se[D_treat]
 local p_kabD  : display %5.3f 2*ttail(e(N_clust)-1, abs(_b[D_treat]/_se[D_treat]))
 local n_kab   = e(N_clust)
-qui reghdfe conflict_any d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster kab_id)
+qui reghdfe conflict_gate d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster kab_id)
 local se_kabE : display %6.4f _se[d6_w1]
 local t_kabE  : display %5.2f _b[d6_w1]/_se[d6_w1]
 local p_kabE  : display %5.3f 2*ttail(e(N_clust)-1, abs(_b[d6_w1]/_se[d6_w1]))

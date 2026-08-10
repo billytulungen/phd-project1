@@ -129,8 +129,11 @@ if `run_tierA' {
     * A.8 window-aligned first-exposure cohorts
     _step "A.8" "`NAT'/12d_build_firstexp_native.do" `ANCHOR'
 
-    * A.9 analysis panel: baseline controls + this version's wave arithmetic
-    _step "A.9" "`NAT'/00b_build_analysis_panel_native.do" `ANCHOR'
+    * A.9 event-level first-exposure assignment (backbone of the stacked design)
+    _pystep "A.9" "`NAT'/10_build_event_assignment_native.py" `ANCHOR'
+
+    * A.10 analysis panel: baseline controls + this version's wave arithmetic
+    _step "A.10" "`NAT'/00b_build_analysis_panel_native.do" `ANCHOR'
 }
 
 * guard: Tier B cannot run without the analysis panel

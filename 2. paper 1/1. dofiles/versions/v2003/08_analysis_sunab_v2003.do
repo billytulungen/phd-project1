@@ -10,6 +10,10 @@
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS 2003 values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 ********************************************************************************
 * 08_analysis_sunab_v2003.do
@@ -20,7 +24,7 @@
 *   08_build_firstexp_windowed_p2003.do. Same absorbing first-exposure design;
 *   drops always-treated (first observed at wave 2005). Never-treated = control.
 *
-* Outcomes side by side: conflict_warga (PRIMARY, definition-consistent) + conflict_any.
+* Outcomes side by side: conflict_communal (PRIMARY, definition-consistent) + conflict_gate.
 * Spec: NO controls (baseline wave has no lagged controls; matches dCdH). Village
 *   + year FE; cluster village. Window: leads Tm3(<=-3), Tm2; ref=-1; lags Tp0..Tp2, Tp3(>=3).
 * Output: 2. log/08_analysis_sunab_v2003.log
@@ -98,10 +102,10 @@ foreach v in g_Tm3 g_Tm2 g_Tp0 g_Tp1 g_Tp2 g_Tp3 {
 }
 
 * ── Sun-Abraham IW, both outcomes ────────────────────────────────────────────
-foreach y in conflict_warga conflict_any {
+foreach y in conflict_communal conflict_gate {
     di as text ""
     di as text "════════════════════════════════════════════════════════"
-    di as text " Sun-Abraham IW — outcome = `y'  " cond("`y'"=="conflict_warga","(PRIMARY)","(composite)")
+    di as text " Sun-Abraham IW — outcome = `y'  " cond("`y'"=="conflict_communal","(PRIMARY)","(gate)")
     di as text "════════════════════════════════════════════════════════"
     di as text "  Reference period: rel_time == -1 (omitted)"
     eventstudyinteract `y' g_Tm3 g_Tm2 g_Tp0 g_Tp1 g_Tp2 g_Tp3, ///

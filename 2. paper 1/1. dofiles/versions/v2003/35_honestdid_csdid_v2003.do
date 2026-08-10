@@ -10,6 +10,10 @@
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS 2003 values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 * [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
 * sumber data -> analysis_panel_v2003.dta. Lihat
@@ -70,7 +74,7 @@ tempname pf
 postfile `pf' str16 outcome double mbar double lb double ub ///
     using "3. temp/honestdid_csdid_v2003.dta", replace
 
-foreach y in conflict_any conflict_warga {
+foreach y in conflict_gate conflict_communal {
 
     di as text ""
     di as text "════════════════════════════════════════════════════════"

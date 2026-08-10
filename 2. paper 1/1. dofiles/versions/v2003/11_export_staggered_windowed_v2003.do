@@ -10,6 +10,10 @@
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS 2003 values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 * [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
 * sumber data -> analysis_panel_v2003.dta. Lihat
@@ -17,7 +21,7 @@
 ********************************************************************************
 * 11_export_staggered_windowed_v2003.do
 * Publication LaTeX table for the FINAL staggered DiD spec (v2003):
-* window-aligned first exposure, CS(2021) + Sun-Abraham, conflict_warga & conflict_any.
+* window-aligned first exposure, CS(2021) + Sun-Abraham, conflict_communal & conflict_gate.
 * Self-contained: re-runs estimators, writes table from verified e()/r() results.
 * Output: 5. output/tables/tab_staggered_windowed_v2003.tex (+ copy to 6. paper/tables/)
 ********************************************************************************
@@ -51,7 +55,7 @@ xtset village_code year_podes
 confirm variable wave_num
 
 * baseline means (sample)
-foreach y in conflict_warga conflict_any {
+foreach y in conflict_communal conflict_gate {
     quietly summarize `y'
     local base_`y' = r(mean)
 }
@@ -59,7 +63,7 @@ foreach y in conflict_warga conflict_any {
 * ── CS(2021) csdid: ATT(simple) + Pre_avg, per outcome ───────────────────────
 gen g_wave_cs = g_wave
 replace g_wave_cs = 0 if missing(g_wave_cs)
-foreach y in conflict_warga conflict_any {
+foreach y in conflict_communal conflict_gate {
     set seed 42
     * long2 added 2026-08-06 -- Stage 1 of the long2 migration, same reason as in
     * 08_analysis_csdid_v2003.do. This table's Panel A joint-Wald row comes from
@@ -99,7 +103,7 @@ gen byte g_Tp0 = (rel_time == 0)  & !never_treat
 gen byte g_Tp1 = (rel_time == 1)  & !never_treat
 gen byte g_Tp2 = (rel_time == 2)  & !never_treat
 gen byte g_Tp3 = (rel_time >= 3)  & !never_treat & !missing(rel_time)
-foreach y in conflict_warga conflict_any {
+foreach y in conflict_communal conflict_gate {
     quietly eventstudyinteract `y' g_Tm3 g_Tm2 g_Tp0 g_Tp1 g_Tp2 g_Tp3, ///
         cohort(cohort) control_cohort(never_treat) absorb(village_code year_podes) vce(cluster village_code)
     matrix b = e(b_iw)
@@ -283,7 +287,7 @@ di as text "Wrote: 5. output/tables/tab_staggered_windowed_v2003.tex"
 * ── echo verified numbers to log ─────────────────────────────────────────────
 di as text ""
 di as text "VERIFIED NUMBERS (for paper text):"
-foreach y in conflict_warga conflict_any {
+foreach y in conflict_communal conflict_gate {
     di as text "  [`y'] baseline=" %5.3f `base_`y'' "  CS ATT=" %6.4f `cs_att_`y'' " (SE " %6.4f `cs_se_`y'' ", p " %5.3f `cs_p_`y'' ")  Pre_avg=" %6.4f `cs_preb_`y'' " (p " %4.2f `cs_prep_`y'' ")"
     di as text "        SA Tp0=" %6.4f `sa_tp0_`y'' " (SE " %6.4f `sa_tp0se_`y'' ")  Tp1=" %6.4f `sa_tp1_`y'' " (SE " %6.4f `sa_tp1se_`y'' ")  N=" %9.0fc `cs_N_`y''
 }

@@ -10,6 +10,10 @@
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS 2011 values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 * [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
 * sumber data -> analysis_panel_v2011.dta. Lihat
@@ -116,7 +120,7 @@ tempname pf
 postfile `pf' str24 outcome str24 quantity double value ///
     using "3. temp/pretrends_power_v2011.dta", replace
 
-foreach y in conflict_any conflict_warga {
+foreach y in conflict_gate conflict_communal {
 
     di as text ""
     di as text "════════════════════════════════════════════════════════"
@@ -209,7 +213,7 @@ foreach y in conflict_any conflict_warga {
 
 global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
 
-foreach y in conflict_any conflict_warga {
+foreach y in conflict_gate conflict_communal {
 
     di as text ""
     di as text "════════════════════════════════════════════════════════"

@@ -10,6 +10,10 @@
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS 2003 values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 ********************************************************************************
 * 08_dcdh_absorbing_v2003.do
@@ -53,7 +57,7 @@ drop if g_wave == 2
 * [version build] D_treat is precomputed in the version analysis panel
 confirm variable D_treat
 
-foreach y in conflict_warga conflict_any {
+foreach y in conflict_communal conflict_gate {
     di as text ""
     di as text "════════════════════════════════════════════════════════"
     di as text " dCdH (absorbing) — outcome = `y'"
@@ -82,7 +86,7 @@ foreach y in conflict_warga conflict_any {
     * the file in 5. output/figures was dated 12 May, predating the data-layer fix,
     * and its only mention anywhere was a comment in the DEPRECATED 00_master.do.
     * Built here from e(b)/e(V) so the panel is reproducible and matches the run.
-    if "`y'" == "conflict_any" {
+    if "`y'" == "conflict_gate" {
         preserve
             clear
             set obs 6

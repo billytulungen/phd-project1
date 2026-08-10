@@ -10,6 +10,10 @@
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS 2008 values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 ********************************************************************************
 * 13_stacked_event_v2008.do
@@ -53,7 +57,7 @@ merge m:1 id_parent_2003 using `assign', keep(master match) nogenerate
 * never-treated: onset_wave missing -> set high so they are always "not yet treated"
 gen own_onset = onset_wave
 replace own_onset = 99 if missing(own_onset)
-keep id_parent_2003 village_code wave_num conflict_any own_onset ev_id
+keep id_parent_2003 village_code wave_num conflict_gate own_onset ev_id
 tempfile base
 save `base'
 
@@ -98,7 +102,7 @@ foreach e of local evlist {
     gen byte post = (wave_num >= `oe')
     gen byte D = treated * post
     gen stack = "`e'"
-    keep id_parent_2003 village_code wave_num conflict_any treated post D rel stack
+    keep id_parent_2003 village_code wave_num conflict_gate treated post D rel stack
     if `first' == 1 {
         save `stackacc', replace
         local first = 0
@@ -129,7 +133,7 @@ di as text "  treated stack-obs = " r(N)
 
 di as text ""
 di as text "==== (1) stacked DiD, cluster at village ===="
-reghdfe conflict_any D, absorb(sv sw) vce(cluster village_code)
+reghdfe conflict_gate D, absorb(sv sw) vce(cluster village_code)
 local b_pooled_v  = _b[D]
 local se_pooled_v = _se[D]
 local p_pooled_v  = 2*ttail(e(df_r),abs(_b[D]/_se[D]))
@@ -137,7 +141,7 @@ di as text "  RESULT stacked_vclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p="
 
 di as text ""
 di as text "==== (2) stacked DiD, cluster at EARTHQUAKE EVENT (honest unit) ===="
-reghdfe conflict_any D, absorb(sv sw) vce(cluster stack_id)
+reghdfe conflict_gate D, absorb(sv sw) vce(cluster stack_id)
 local b_pooled_e  = _b[D]
 local se_pooled_e = _se[D]
 local p_pooled_e  = 2*ttail(e(df_r),abs(_b[D]/_se[D]))
@@ -145,7 +149,7 @@ di as text "  RESULT stacked_eclust: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p="
 
 di as text ""
 di as text "==== (2c) TWO-WAY cluster: event AND original village (reused controls) ===="
-reghdfe conflict_any D, absorb(sv sw) vce(cluster stack_id village_code)
+reghdfe conflict_gate D, absorb(sv sw) vce(cluster stack_id village_code)
 di as text "  RESULT stacked_2way: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D]))
 
 di as text ""
@@ -167,7 +171,7 @@ foreach s of local slist {
     capture drop _tv
     quietly summ wave_num if stack_id == `s' & rel == 0, meanonly
     local ow = r(mean)
-    capture reghdfe conflict_any D if stack_id == `s', absorb(village_code wave_num) vce(cluster village_code)
+    capture reghdfe conflict_gate D if stack_id == `s', absorb(village_code wave_num) vce(cluster village_code)
     if !_rc post `EB' (_b[D]) (_se[D]) (`nt') (`ow') (`s')
 }
 postclose `EB'
@@ -217,7 +221,7 @@ restore
 
 di as text ""
 di as text "==== baseline conflict (stacked pre-treatment, treated) ===="
-summ conflict_any if treated == 1 & post == 0
+summ conflict_gate if treated == 1 & post == 0
 
 * ================================================================
 * Contribution to tab_event_inference_v2008.tex, Panel A rows 1-2 and 4

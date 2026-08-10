@@ -10,6 +10,10 @@
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS 2003 values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 ********************************************************************************
 * 08_honestdid_sa_v2003.do
@@ -74,7 +78,7 @@ gen byte g_Tp3 = (rel_time >= 3)  & !never_treat & !missing(rel_time)
 matrix lvec = (1\0\0\0)
 
 * ── HonestDiD per outcome ────────────────────────────────────────────────────
-foreach y in conflict_warga conflict_any {
+foreach y in conflict_communal conflict_gate {
     di as text ""
     di as text "════════════════════════════════════════════════════════"
     di as text " HonestDiD — outcome = `y'"
@@ -100,7 +104,7 @@ foreach y in conflict_warga conflict_any {
         matrix list HS
         capture coefplot e(HonestDiD), vertical yline(0, lcolor(red) lpattern(dash)) ///
             title("HonestDiD RM — SA Tp0, `y'") xtitle("Mbar") ytitle("Identified set")
-        capture graph export "5. output/figures/fig_honestdid_rm_sa_`=cond("`y'"=="conflict_warga","warga","any")'_v2003.pdf", replace
+        capture graph export "5. output/figures/fig_honestdid_rm_sa_`=cond("`y'"=="conflict_communal","warga","any")'_v2003.pdf", replace
     }
 
     * SD: smoothness

@@ -134,6 +134,13 @@ def token_map(y: str) -> list:
         ("peta_desa_2005", f"peta_desa_{y}"),
         ("id_parent_2005", f"id_parent_{y}"),
         ("prov_id_2005", f"prov_id_{y}"),
+        # Intermediates that carry NO year token in the original. Left alone they
+        # would be read and written by every version in turn, so version N would
+        # silently consume version N-1's stacked-event inputs. Suffix them.
+        ("3. temp/stacked_event_specific.dta", f"3. temp/stacked_event_specific_v{y}.dta"),
+        ("3. temp/stacked_event_xwalk.csv", f"3. temp/stacked_event_xwalk_v{y}.csv"),
+        ("3. temp/warga_event_specific.dta", f"3. temp/warga_event_specific_v{y}.dta"),
+        ("3. temp/tab_evinf_panelA_stacked.dta", f"3. temp/tab_evinf_panelA_stacked_v{y}.dta"),
         # catch-alls last
         ("nb2005", f"v{y}"),
         ("p2005", f"p{y}"),
@@ -153,6 +160,10 @@ BANNER = """********************************************************************
 *
 * The merge key is still named id_parent_2003 for compatibility with the 2005-era
 * battery, but it HOLDS {year} values. Check anchor_year, never the variable name.
+*
+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
+* replacing the source file's conflict_warga and conflict_any. Some inherited
+* prose may still read as if describing the old pair.
 ********************************************************************************
 """
 
@@ -191,6 +202,12 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
     if not legacy_outcomes:
         text, n1 = re.subn(r"\bconflict_any\b", "conflict_gate", text)
         text, n2 = re.subn(r"\bconflict_warga\b", "conflict_communal", text)
+        # descriptors inherited from the source described the OLD pair and would
+        # now be false; fix the ones that name the concept rather than the variable
+        text = text.replace('"(composite)"', '"(gate)"')
+        text = text.replace("(definition changes at 2008; comparability caveat)",
+                            "(bare mass-brawl gate; missing at wave 2002)")
+        text = text.replace("= composite (", "= mass-brawl gate (")
         if n1 or n2:
             applied.append(f"outcome swap(any->gate x{n1}, warga->communal x{n2})")
 
@@ -215,6 +232,9 @@ def main() -> int:
                     help="transform every *_nb2005.do, not just the DiD core")
     ap.add_argument("--clean", action="store_true",
                     help="delete the version folder first")
+    ap.add_argument("--legacy-outcomes", action="store_true",
+                    help="keep (conflict_any, conflict_warga) instead of "
+                         "(conflict_gate, conflict_communal)")
     args = ap.parse_args()
     y = args.year
 
@@ -237,7 +257,7 @@ def main() -> int:
             print(f"  SKIP (missing): {fname}")
             continue
         original = src_path.read_text(encoding="utf-8")
-        new_text, applied = transform(original, y, fname)
+        new_text, applied = transform(original, y, fname, args.legacy_outcomes)
         new_name = fname.replace("nb2005", f"v{y}")
         (out_dir / new_name).write_text(new_text, encoding="utf-8")
         n_ok += 1
