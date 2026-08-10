@@ -78,6 +78,14 @@ if _rc {
 
 * ---- panel + windowed first-exposure cohort (same construction as the paper) ----
 use "4. cleandata/analysis_panel_v2008.dta", clear
+* [version build] build the baseline-x-wave control list from what this
+* version's panel actually carries (7 controls x however many waves).
+capture unab _bxw_list : bxw_*
+if _rc == 0 {
+    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
+    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
+}
+di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
 * [version build] wave_num comes from the version analysis panel (00b),
 * the only place that knows this anchor's wave list. Fail loudly if absent.

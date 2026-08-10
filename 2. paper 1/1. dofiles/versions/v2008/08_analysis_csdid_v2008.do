@@ -63,9 +63,9 @@ global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail 
 * "Controls: Yes" table row would then be false. reghdfe must use the
 * baseline x wave interactions instead.
 * [version build] the baseline-x-wave list has as many entries as this
-* version has waves, so it is read off the panel instead of hardcoded.
-unab _bxw_list : bxw_*
-global ctrl_bxw "`_bxw_list'"
+* version has waves, so ctrl_bxw is filled in right after the panel loads,
+* with `unab`, instead of being hardcoded to the 8-wave 2005 names.
+global ctrl_bxw ""
 
 
 * ── Dependency: windowed cohort (run 08_build_firstexp_windowed_p2008.do first) ──
@@ -79,6 +79,14 @@ if _rc {
 
 * ── Load panel + merge window-aligned cohort ─────────────────────────────────
 use "4. cleandata/analysis_panel_v2008.dta", clear
+* [version build] build the baseline-x-wave control list from what this
+* version's panel actually carries (7 controls x however many waves).
+capture unab _bxw_list : bxw_*
+if _rc == 0 {
+    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
+    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
+}
+di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
 di as text "N in_sample: " _N
 

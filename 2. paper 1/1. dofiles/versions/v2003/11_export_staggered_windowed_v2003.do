@@ -46,6 +46,14 @@ if _rc {
 }
 
 use "4. cleandata/analysis_panel_v2003.dta", clear
+* [version build] build the baseline-x-wave control list from what this
+* version's panel actually carries (7 controls x however many waves).
+capture unab _bxw_list : bxw_*
+if _rc == 0 {
+    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
+    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
+}
+di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
 * [version build] g_wave already merged into the version analysis panel by 00b
 confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
@@ -120,7 +128,7 @@ foreach y in conflict_communal conflict_gate {
 * ── Panel C: earthquake-level inference (composite; stacked-event, 26 events) ─
 * Loads the per-earthquake effects and block-bootstraps whole earthquakes so the
 * SE respects the earthquake (not the village) as the unit of assignment.
-use "3. temp/stacked_event_specific.dta", clear
+use "3. temp/stacked_event_specific_v2003.dta", clear
 drop if missing(b_event)
 quietly count
 local ev_N = r(N)
@@ -159,9 +167,9 @@ if `ev_tw_p' > 1 local ev_tw_p = 1
 
 * ── Panel C, warga column: same earthquake-level inference on the definition-stable
 * outcome (per-event warga effects built by 31_warga_shocklevel_v2003.do) ──
-capture confirm file "3. temp/warga_event_specific.dta"
+capture confirm file "3. temp/warga_event_specific_v2003.dta"
 if _rc == 0 {
-    use "3. temp/warga_event_specific.dta", clear
+    use "3. temp/warga_event_specific_v2003.dta", clear
     drop if missing(bw)
     quietly summarize bw [aw=n_treat_event]
     local evw_tw = r(mean)

@@ -46,23 +46,27 @@ di as text " Date: $S_DATE $S_TIME"
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
 * [version build] the baseline-x-wave list has as many entries as this
-* version has waves, so it is read off the panel instead of hardcoded.
-unab _bxw_list : bxw_*
-global ctrl_base "`_bxw_list'"
+* version has waves, so ctrl_base is filled in right after the panel loads,
+* with `unab`, instead of being hardcoded to the 8-wave 2005 names.
+global ctrl_base ""
 
-import delimited "3. temp/exposure_windowed_p2008.csv", clear stringcols(1)
-tempfile expo
-save `expo'
+* [version build] windowed exposure is already in the version analysis panel
 
 use "4. cleandata/analysis_panel_v2008.dta", clear
+* [version build] build the baseline-x-wave control list from what this
+* version's panel actually carries (7 controls x however many waves).
+capture unab _bxw_list : bxw_*
+if _rc == 0 {
+    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
+    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
+}
+di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
 * [version build] wave_num comes from the version analysis panel (00b),
 * the only place that knows this anchor's wave list. Fail loudly if absent.
 confirm variable wave_num
-merge m:1 id_parent_2003 year_podes using `expo', keep(master match) nogenerate
-foreach v of varlist mmi_w0 mmi_w1 mmi_w2 mmi_w3 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 {
-    replace `v' = 0 if missing(`v')
-}
+* [version build] exposure columns come from the panel; zero-filled there
+confirm variable d6_w1
 * Backslash tunggal, bukan ganda. Stata menyimpan backslash secara literal, jadi
 * "\\(" menghasilkan "\\(" di .tex -- dan di dalam tabular LaTeX "\\" adalah
 * pemutus baris, sehingga label pecah dan tabel rusak. Itulah sebabnya tabel di

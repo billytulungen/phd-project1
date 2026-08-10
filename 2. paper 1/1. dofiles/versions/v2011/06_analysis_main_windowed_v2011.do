@@ -46,15 +46,23 @@ di as text " Date: $S_DATE $S_TIME"
 * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
 * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
 * [version build] the baseline-x-wave list has as many entries as this
-* version has waves, so it is read off the panel instead of hardcoded.
-unab _bxw_list : bxw_*
-global ctrl_base "`_bxw_list'"
+* version has waves, so ctrl_base is filled in right after the panel loads,
+* with `unab`, instead of being hardcoded to the 8-wave 2005 names.
+global ctrl_base ""
 
 import delimited "3. temp/exposure_windowed_p2011.csv", clear stringcols(1)
 tempfile expo
 save `expo'
 
 use "4. cleandata/analysis_panel_v2011.dta", clear
+* [version build] build the baseline-x-wave control list from what this
+* version's panel actually carries (7 controls x however many waves).
+capture unab _bxw_list : bxw_*
+if _rc == 0 {
+    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
+    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
+}
+di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
 * [version build] wave_num comes from the version analysis panel (00b),
 * the only place that knows this anchor's wave list. Fail loudly if absent.

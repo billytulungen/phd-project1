@@ -49,6 +49,14 @@ save `assign'
 
 * ---- outcome panel (in-sample, wave-indexed) ----
 use "4. cleandata/podes_mmi_p2003_b2003.dta", clear
+* [version build] build the baseline-x-wave control list from what this
+* version's panel actually carries (7 controls x however many waves).
+capture unab _bxw_list : bxw_*
+if _rc == 0 {
+    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
+    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
+}
+di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
 * [version build] wave_num comes from the version analysis panel (00b),
 * the only place that knows this anchor's wave list. Fail loudly if absent.
@@ -122,7 +130,7 @@ preserve
     keep stack stack_id
     bysort stack_id: keep if _n == 1
     rename stack ev_id
-    export delimited "3. temp/stacked_event_xwalk.csv", replace
+    export delimited "3. temp/stacked_event_xwalk_v2003.csv", replace
 restore
 di as text ""
 di as text "==== stacked dataset: obs=" _N ", stacks="
@@ -159,7 +167,7 @@ di as text "==== (3) EVENT-SPECIFIC DiDs + t-test on the 26 coefficients ===="
 * estimate one DiD per stack (each on its OWN controls) and t-test the mean of
 * the 26 event-specific effects (25 df); this is immune to control duplication.
 tempname EB
-postfile `EB' double b_event double se_event double n_treat_event double onset_wave double stackid using "3. temp/stacked_event_specific.dta", replace
+postfile `EB' double b_event double se_event double n_treat_event double onset_wave double stackid using "3. temp/stacked_event_specific_v2003.dta", replace
 levelsof stack_id, local(slist)
 foreach s of local slist {
     * n_treat_event = UNIQUE first-treated villages (NOT treated village-wave cells):
@@ -176,7 +184,7 @@ foreach s of local slist {
 }
 postclose `EB'
 preserve
-    use "3. temp/stacked_event_specific.dta", clear
+    use "3. temp/stacked_event_specific_v2003.dta", clear
     qui summ b_event
     local m = r(mean)
     local sd = r(sd)
@@ -264,8 +272,8 @@ preserve
     replace p         = `p_es' in 3
     replace events    = `nn' in 3
 
-    save "3. temp/tab_evinf_panelA_stacked.dta", replace
-    di as text "  Saved: 3. temp/tab_evinf_panelA_stacked.dta (3 rows)"
+    save "3. temp/tab_evinf_panelA_stacked_v2003.dta", replace
+    di as text "  Saved: 3. temp/tab_evinf_panelA_stacked_v2003.dta (3 rows)"
 restore
 
 di as text "13_stacked_event_v2003.do DONE $S_DATE $S_TIME"

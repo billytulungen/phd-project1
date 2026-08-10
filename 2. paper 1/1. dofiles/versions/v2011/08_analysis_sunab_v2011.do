@@ -60,6 +60,14 @@ if _rc {
 
 * ── Load panel + merge window-aligned cohort ─────────────────────────────────
 use "4. cleandata/podes_mmi_p2011_b2011.dta", clear
+* [version build] build the baseline-x-wave control list from what this
+* version's panel actually carries (7 controls x however many waves).
+capture unab _bxw_list : bxw_*
+if _rc == 0 {
+    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
+    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
+}
+di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
 di as text "N in_sample: " _N
 

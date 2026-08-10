@@ -46,14 +46,14 @@
 +di as text "==== Main TWFE, survey-windowed exposure — v2003 ===="
  di as text " Date: $S_DATE $S_TIME"
  
-@@ -29,20 +46,18 @@
+@@ -29,20 +46,26 @@
  * Puskesmas count -> binary pusk_avail: PODES 2008 has no count (r604d_3/e_3 do not
  * exist), so L_n_puskesmas alone deletes wave 2011. See session log 2026-07-17.
 -global ctrl_base "bxw_any_hh_elec_3 bxw_any_hh_elec_4 bxw_any_hh_elec_5 bxw_any_hh_elec_6 bxw_any_hh_elec_7 bxw_any_hh_elec_8 bxw_rd_asph_3 bxw_rd_asph_4 bxw_rd_asph_5 bxw_rd_asph_6 bxw_rd_asph_7 bxw_rd_asph_8 bxw_internet_3 bxw_internet_4 bxw_internet_5 bxw_internet_6 bxw_internet_7 bxw_internet_8 bxw_police_3 bxw_police_4 bxw_police_5 bxw_police_6 bxw_police_7 bxw_police_8 bxw_pusk_avail_3 bxw_pusk_avail_4 bxw_pusk_avail_5 bxw_pusk_avail_6 bxw_pusk_avail_7 bxw_pusk_avail_8 bxw_n_schl_prm_3 bxw_n_schl_prm_4 bxw_n_schl_prm_5 bxw_n_schl_prm_6 bxw_n_schl_prm_7 bxw_n_schl_prm_8 bxw_dist_district_cap_3 bxw_dist_district_cap_4 bxw_dist_district_cap_5 bxw_dist_district_cap_6 bxw_dist_district_cap_7 bxw_dist_district_cap_8"
 +* [version build] the baseline-x-wave list has as many entries as this
-+* version has waves, so it is read off the panel instead of hardcoded.
-+unab _bxw_list : bxw_*
-+global ctrl_base "`_bxw_list'"
++* version has waves, so ctrl_base is filled in right after the panel loads,
++* with `unab`, instead of being hardcoded to the 8-wave 2005 names.
++global ctrl_base ""
  
 -import delimited "3. temp/exposure_windowed_nb2005.csv", clear stringcols(1)
 +import delimited "3. temp/exposure_windowed_p2003.csv", clear stringcols(1)
@@ -62,6 +62,14 @@
  
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
 +use "4. cleandata/analysis_panel_v2003.dta", clear
++* [version build] build the baseline-x-wave control list from what this
++* version's panel actually carries (7 controls x however many waves).
++capture unab _bxw_list : bxw_*
++if _rc == 0 {
++    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
++    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
++}
++di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
 -gen wave_num = .
 -replace wave_num = 2 if year_podes == 2005
@@ -76,7 +84,7 @@
 +confirm variable wave_num
  merge m:1 id_parent_2003 year_podes using `expo', keep(master match) nogenerate
  foreach v of varlist mmi_w0 mmi_w1 mmi_w2 mmi_w3 d6_w0 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 {
-@@ -60,7 +75,7 @@
+@@ -60,7 +83,7 @@
  label var d5_w1  "MMI\(\geq\)V (window \(t{-}1\))"
  label var d7_w1  "MMI\(\geq\)VII (window \(t{-}1\))"
 -quietly summarize conflict_any
@@ -86,7 +94,7 @@
 +di as text "  baseline conflict_gate = " %6.4f `base_any' "   N in_sample = " _N
  
  * ── [2026-08-05] D_treat leads the table ──────────────────────────────────────
-@@ -72,19 +87,19 @@
+@@ -72,19 +95,19 @@
  * Aceh, Nias, the whole 2004-05 cohort and all of Sumatra, whereas d6_w1 collapses
  * without Aceh. The strongest and most robust estimate should be read first.
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
@@ -118,7 +126,7 @@
 +eststo m6: reghdfe conflict_gate d6_w0 d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
  
  di as text " "
-@@ -103,6 +118,6 @@
+@@ -103,6 +126,6 @@
  di as text "  (6) w0=" %8.4f _b[d6_w0] " (" %6.4f _se[d6_w0] ")  w1=" %8.4f _b[d6_w1] " (" %6.4f _se[d6_w1] ")"
  
 -* conflict_warga for text
@@ -127,7 +135,7 @@
 +reghdfe conflict_communal d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
  di as text "  [warga] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
  
-@@ -116,13 +131,13 @@
+@@ -116,13 +139,13 @@
  capture confirm variable kab_id
  if _rc {
 -    capture gen long kab_id = real(substr(id_parent_2005, 1, 4))
@@ -144,14 +152,14 @@
 +qui reghdfe conflict_gate d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster kab_id)
  local se_kabE : display %6.4f _se[d6_w1]
  local t_kabE  : display %5.2f _b[d6_w1]/_se[d6_w1]
-@@ -132,5 +147,5 @@
+@@ -132,5 +155,5 @@
  di as text "    d6_w1   SE=`se_kabE' t=`t_kabE' p=`p_kabE'"
  
 -esttab m0 m0c m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", replace ///
 +esttab m0 m0c m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_v2003.tex", replace ///
      booktabs label nomtitles                                           ///
      mgroups("Outcome: any communal conflict (binary)", pattern(1 0 0 0 0 0 0 0) ///
-@@ -160,5 +175,5 @@
+@@ -160,5 +183,5 @@
          "window t-1 lies fully before the conflict reference window." ///
          "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")
 -di as text "Saved: 5. output/tables/tab_main_windowed_nb2005.tex"
@@ -228,9 +236,9 @@
  * baseline x wave interactions instead.
 -global ctrl_bxw "bxw_any_hh_elec_3 bxw_any_hh_elec_4 bxw_any_hh_elec_5 bxw_any_hh_elec_6 bxw_any_hh_elec_7 bxw_any_hh_elec_8 bxw_rd_asph_3 bxw_rd_asph_4 bxw_rd_asph_5 bxw_rd_asph_6 bxw_rd_asph_7 bxw_rd_asph_8 bxw_internet_3 bxw_internet_4 bxw_internet_5 bxw_internet_6 bxw_internet_7 bxw_internet_8 bxw_police_3 bxw_police_4 bxw_police_5 bxw_police_6 bxw_police_7 bxw_police_8 bxw_pusk_avail_3 bxw_pusk_avail_4 bxw_pusk_avail_5 bxw_pusk_avail_6 bxw_pusk_avail_7 bxw_pusk_avail_8 bxw_n_schl_prm_3 bxw_n_schl_prm_4 bxw_n_schl_prm_5 bxw_n_schl_prm_6 bxw_n_schl_prm_7 bxw_n_schl_prm_8 bxw_dist_district_cap_3 bxw_dist_district_cap_4 bxw_dist_district_cap_5 bxw_dist_district_cap_6 bxw_dist_district_cap_7 bxw_dist_district_cap_8"
 +* [version build] the baseline-x-wave list has as many entries as this
-+* version has waves, so it is read off the panel instead of hardcoded.
-+unab _bxw_list : bxw_*
-+global ctrl_bxw "`_bxw_list'"
++* version has waves, so ctrl_bxw is filled in right after the panel loads,
++* with `unab`, instead of being hardcoded to the 8-wave 2005 names.
++global ctrl_bxw ""
  
  
 -* ── Dependency: windowed cohort (run 08_build_firstexp_windowed_nb2005.do first) ──
@@ -244,11 +252,19 @@
 +    di as error "Run 08_build_firstexp_windowed_p2003.do first."
      log close
      exit 601
-@@ -59,46 +79,41 @@
+@@ -59,46 +79,49 @@
  
  * ── Load panel + merge window-aligned cohort ─────────────────────────────────
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
 +use "4. cleandata/analysis_panel_v2003.dta", clear
++* [version build] build the baseline-x-wave control list from what this
++* version's panel actually carries (7 controls x however many waves).
++capture unab _bxw_list : bxw_*
++if _rc == 0 {
++    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
++    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
++}
++di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
  di as text "N in_sample: " _N
  
@@ -306,14 +322,14 @@
 +    di as text " csdid — outcome = `y'  " cond("`y'"=="conflict_communal","(PRIMARY)","(gate)")
      di as text "════════════════════════════════════════════════════════"
      set seed 42
-@@ -145,5 +160,5 @@
+@@ -145,5 +168,5 @@
  
      * event-study figure for the primary outcome
 -    if "`y'" == "conflict_warga" {
 +    if "`y'" == "conflict_communal" {
          capture csdid_plot, ///
              title("CS(2021): First Earthquake Exposure (MMI>=VI) on Conflict") ///
-@@ -153,11 +168,11 @@
+@@ -153,11 +176,11 @@
          if _rc == 0 {
              * Renamed 2026-07-20: this block plots the WARGA outcome, but it was
 -            * writing fig_eventstudy_csdid_nb2005.pdf, the same filename that
@@ -329,7 +345,7 @@
 +            di as text "  Saved figure: fig_eventstudy_csdid_warga_v2003.pdf"
          }
      }
-@@ -165,8 +180,8 @@
+@@ -165,8 +188,8 @@
  
  postclose `pf'
 -use "3. temp/csdid_agg_win_nb2005.dta", clear
@@ -392,7 +408,7 @@
 +di as text " Sun & Abraham (2021) IW — v2003 (WINDOW-ALIGNED FIRST EXPOSURE)"
  di as text " Date: $S_DATE $S_TIME"
  di as text "========================================================"
-@@ -36,27 +53,22 @@
+@@ -36,27 +53,30 @@
      exit 111
  }
 -capture confirm file "3. temp/firstexp_windowed_nb2005.dta"
@@ -406,6 +422,14 @@
  * ── Load panel + merge window-aligned cohort ─────────────────────────────────
 -use "4. cleandata/podes_mmi_native_b2005.dta", clear
 +use "4. cleandata/podes_mmi_p2003_b2003.dta", clear
++* [version build] build the baseline-x-wave control list from what this
++* version's panel actually carries (7 controls x however many waves).
++capture unab _bxw_list : bxw_*
++if _rc == 0 {
++    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
++    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
++}
++di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
  di as text "N in_sample: " _N
  
@@ -428,14 +452,14 @@
 +confirm variable wave_num
  
  gen cohort = g_wave                 // 2..8 for treated; missing = never treated
-@@ -71,5 +83,5 @@
+@@ -71,5 +91,5 @@
  
  * Drop always-treated (cohort 2 = first observed at wave 2005, no pre-period)
 -count if cohort == 2 & year_podes == 2005
 +count if cohort == 2 & wave_num == 2
  di as text "Always-treated villages (cohort==2) dropped: " r(N)
  drop if cohort == 2
-@@ -91,8 +103,8 @@
+@@ -91,8 +111,8 @@
  
  * ── Sun-Abraham IW, both outcomes ────────────────────────────────────────────
 -foreach y in conflict_warga conflict_any {
@@ -478,7 +502,7 @@
 +* Both outcomes. Output: 2. log/08_dcdh_absorbing_v2003.log
  ********************************************************************************
  version 19
-@@ -13,38 +30,33 @@
+@@ -13,38 +30,41 @@
  capture log close
  cd "/Users/billytulungen/PhD Project/2. paper 1"
 -log using "2. log/08_dcdh_absorbing_nb2005.log", replace text
@@ -500,6 +524,14 @@
  
 -use "4. cleandata/podes_mmi_native_b2005.dta", clear
 +use "4. cleandata/podes_mmi_p2003_b2003.dta", clear
++* [version build] build the baseline-x-wave control list from what this
++* version's panel actually carries (7 controls x however many waves).
++capture unab _bxw_list : bxw_*
++if _rc == 0 {
++    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
++    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
++}
++di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
@@ -530,7 +562,7 @@
 +foreach y in conflict_communal conflict_gate {
      di as text ""
      di as text "════════════════════════════════════════════════════════"
-@@ -71,9 +83,9 @@
+@@ -71,9 +91,9 @@
      * ── Event-study figure (added 2026-07-20) ────────────────────────────────
      * The paper's Appendix "Event Study Figures" pairs the CS(2021) panel with a
 -    * dCdH panel, but NOTHING in the pipeline produced fig_eventstudy_dcdh_nb2005.pdf:
@@ -542,14 +574,14 @@
 +    if "`y'" == "conflict_gate" {
          preserve
              clear
-@@ -110,5 +122,5 @@
+@@ -110,5 +130,5 @@
                  ytitle("Effect on P(any communal conflict)") ///
                  title("dCdH Event Study: Composite Communal Conflict") ///
 -                subtitle("nb2005 primary baseline; absorbing window-aligned first exposure") ///
 +                subtitle("v2003 primary baseline; absorbing window-aligned first exposure") ///
                  note("did_multiplegt_dyn, village-clustered SEs, 95% CI." ///
                       "Period 0 is the normalised reference; placebos left of the dashed line.") ///
-@@ -117,6 +129,6 @@
+@@ -117,6 +137,6 @@
                  xlabel(-2(1)3) legend(off) ///
                  graphregion(color(white)) bgcolor(white)
 -            graph export "5. output/figures/fig_eventstudy_dcdh_nb2005.pdf", replace
@@ -611,11 +643,19 @@
 +rename id_parent_2003 id_parent_2003
  rename first_event_id ev_id
  keep id_parent_2003 ev_id onset_wave
-@@ -32,19 +49,14 @@
+@@ -32,19 +49,22 @@
  
  * ---- outcome panel (in-sample, wave-indexed) ----
 -use "4. cleandata/podes_mmi_native_b2005.dta", clear
 +use "4. cleandata/podes_mmi_p2003_b2003.dta", clear
++* [version build] build the baseline-x-wave control list from what this
++* version's panel actually carries (7 controls x however many waves).
++capture unab _bxw_list : bxw_*
++if _rc == 0 {
++    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
++    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
++}
++di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
 -gen wave_num = .
 -replace wave_num = 2 if year_podes == 2005
@@ -636,42 +676,62 @@
 +keep id_parent_2003 village_code wave_num conflict_gate own_onset ev_id
  tempfile base
  save `base'
-@@ -91,5 +103,5 @@
+@@ -91,5 +111,5 @@
      gen byte D = treated * post
      gen stack = "`e'"
 -    keep id_parent_2003 village_code wave_num conflict_any treated post D rel stack
 +    keep id_parent_2003 village_code wave_num conflict_gate treated post D rel stack
      if `first' == 1 {
          save `stackacc', replace
-@@ -122,5 +134,5 @@
+@@ -111,5 +131,5 @@
+     bysort stack_id: keep if _n == 1
+     rename stack ev_id
+-    export delimited "3. temp/stacked_event_xwalk.csv", replace
++    export delimited "3. temp/stacked_event_xwalk_v2003.csv", replace
+ restore
+ di as text ""
+@@ -122,5 +142,5 @@
  di as text ""
  di as text "==== (1) stacked DiD, cluster at village ===="
 -reghdfe conflict_any D, absorb(sv sw) vce(cluster village_code)
 +reghdfe conflict_gate D, absorb(sv sw) vce(cluster village_code)
  local b_pooled_v  = _b[D]
  local se_pooled_v = _se[D]
-@@ -130,5 +142,5 @@
+@@ -130,5 +150,5 @@
  di as text ""
  di as text "==== (2) stacked DiD, cluster at EARTHQUAKE EVENT (honest unit) ===="
 -reghdfe conflict_any D, absorb(sv sw) vce(cluster stack_id)
 +reghdfe conflict_gate D, absorb(sv sw) vce(cluster stack_id)
  local b_pooled_e  = _b[D]
  local se_pooled_e = _se[D]
-@@ -138,5 +150,5 @@
+@@ -138,5 +158,5 @@
  di as text ""
  di as text "==== (2c) TWO-WAY cluster: event AND original village (reused controls) ===="
 -reghdfe conflict_any D, absorb(sv sw) vce(cluster stack_id village_code)
 +reghdfe conflict_gate D, absorb(sv sw) vce(cluster stack_id village_code)
  di as text "  RESULT stacked_2way: D=" %8.4f _b[D] " (SE " %6.4f _se[D] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D]))
  
-@@ -160,5 +172,5 @@
+@@ -148,5 +168,5 @@
+ * the 26 event-specific effects (25 df); this is immune to control duplication.
+ tempname EB
+-postfile `EB' double b_event double se_event double n_treat_event double onset_wave double stackid using "3. temp/stacked_event_specific.dta", replace
++postfile `EB' double b_event double se_event double n_treat_event double onset_wave double stackid using "3. temp/stacked_event_specific_v2003.dta", replace
+ levelsof stack_id, local(slist)
+ foreach s of local slist {
+@@ -160,10 +180,10 @@
      quietly summ wave_num if stack_id == `s' & rel == 0, meanonly
      local ow = r(mean)
 -    capture reghdfe conflict_any D if stack_id == `s', absorb(village_code wave_num) vce(cluster village_code)
 +    capture reghdfe conflict_gate D if stack_id == `s', absorb(village_code wave_num) vce(cluster village_code)
      if !_rc post `EB' (_b[D]) (_se[D]) (`nt') (`ow') (`s')
  }
-@@ -210,10 +222,10 @@
+ postclose `EB'
+ preserve
+-    use "3. temp/stacked_event_specific.dta", clear
++    use "3. temp/stacked_event_specific_v2003.dta", clear
+     qui summ b_event
+     local m = r(mean)
+@@ -210,10 +230,10 @@
  di as text ""
  di as text "==== baseline conflict (stacked pre-treatment, treated) ===="
 -summ conflict_any if treated == 1 & post == 0
@@ -685,10 +745,18 @@
 +* saved to a small results file; a single assembler (20_event_bootstrap_v2003.do,
  * the last do-file in this block per the master, step B2b.5) collects this
  * together with the matching files from 20/16/22/23 and does the final
-@@ -257,4 +269,4 @@
- restore
+@@ -253,8 +273,8 @@
+     replace events    = `nn' in 3
  
+-    save "3. temp/tab_evinf_panelA_stacked.dta", replace
+-    di as text "  Saved: 3. temp/tab_evinf_panelA_stacked.dta (3 rows)"
+-restore
+-
 -di as text "13_stacked_event_nb2005.do DONE $S_DATE $S_TIME"
++    save "3. temp/tab_evinf_panelA_stacked_v2003.dta", replace
++    di as text "  Saved: 3. temp/tab_evinf_panelA_stacked_v2003.dta (3 rows)"
++restore
++
 +di as text "13_stacked_event_v2003.do DONE $S_DATE $S_TIME"
  log close
 --- a/34_pretrends_power_nb2005.do
@@ -751,11 +819,19 @@
 +log using "2. log/34_pretrends_power_v2003.log", replace text
  
  di as text "==== Roth (2022) pretrends power analysis — $S_DATE $S_TIME ===="
-@@ -61,17 +78,12 @@
+@@ -61,17 +78,20 @@
  
  * ---- panel + windowed first-exposure cohort (same construction as the paper) ----
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
 +use "4. cleandata/analysis_panel_v2003.dta", clear
++* [version build] build the baseline-x-wave control list from what this
++* version's panel actually carries (7 controls x however many waves).
++capture unab _bxw_list : bxw_*
++if _rc == 0 {
++    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
++    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
++}
++di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
 -gen wave_num = .
 -replace wave_num = 2 if year_podes == 2005
@@ -776,7 +852,7 @@
 +confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
  replace g_wave = 0 if missing(g_wave)
  
-@@ -107,7 +119,7 @@
+@@ -107,7 +127,7 @@
  tempname pf
  postfile `pf' str24 outcome str24 quantity double value ///
 -    using "3. temp/pretrends_power_nb2005.dta", replace
@@ -787,14 +863,14 @@
 +foreach y in conflict_gate conflict_communal {
  
      di as text ""
-@@ -202,5 +214,5 @@
+@@ -202,5 +222,5 @@
  global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
  
 -foreach y in conflict_any conflict_warga {
 +foreach y in conflict_gate conflict_communal {
  
      di as text ""
-@@ -267,11 +279,11 @@
+@@ -267,11 +287,11 @@
  
  preserve
 -    use "3. temp/pretrends_power_nb2005.dta", clear
@@ -862,14 +938,22 @@
 +log using "2. log/35_honestdid_csdid_v2003.log", replace text
  
  di as text "==== HonestDiD on CS(2021), the primary estimator — $S_DATE $S_TIME ===="
-@@ -39,5 +56,5 @@
+@@ -39,5 +56,13 @@
  }
  
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
 +use "4. cleandata/analysis_panel_v2003.dta", clear
++* [version build] build the baseline-x-wave control list from what this
++* version's panel actually carries (7 controls x however many waves).
++capture unab _bxw_list : bxw_*
++if _rc == 0 {
++    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
++    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
++}
++di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
  gen wave_num = .
-@@ -47,6 +64,6 @@
+@@ -47,6 +72,6 @@
      replace wave_num = `i'+1 if year_podes == `y'
  }
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
@@ -878,7 +962,7 @@
 +confirm variable g_wave    keepusing(g_wave) keep(master match) nogenerate
  replace g_wave = 0 if missing(g_wave)
  drop if g_wave == 2
-@@ -56,7 +73,7 @@
+@@ -56,7 +81,7 @@
  tempname pf
  postfile `pf' str16 outcome double mbar double lb double ub ///
 -    using "3. temp/honestdid_csdid_nb2005.dta", replace
@@ -888,14 +972,14 @@
 +foreach y in conflict_gate conflict_communal {
  
      di as text ""
-@@ -67,5 +84,5 @@
+@@ -67,5 +92,5 @@
      set seed 42
      * long2 added 2026-08-06 -- Stage 1 of the long2 migration, same reason as in
 -    * 08_analysis_csdid_nb2005.do and 11_export_staggered_windowed_nb2005.do.
 +    * 08_analysis_csdid_v2003.do and 11_export_staggered_windowed_v2003.do.
      * HonestDiD consumes the aggregated event-study leads from csdid_estat event
      * (r(bb)/r(vv)), which is exactly the aggregation long2 governs, so this file
-@@ -147,12 +164,12 @@
+@@ -147,12 +172,12 @@
  
  preserve
 -    use "3. temp/honestdid_csdid_nb2005.dta", clear
@@ -960,7 +1044,7 @@
 +di as text " HonestDiD on Sun-Abraham (windowed) — v2003"
  di as text " Date: $S_DATE $S_TIME"
  di as text "========================================================"
-@@ -32,24 +49,19 @@
+@@ -32,24 +49,27 @@
      exit 111
  }
 -capture confirm file "3. temp/firstexp_windowed_nb2005.dta"
@@ -974,6 +1058,14 @@
  * ── Build SA event-study sample (windowed first exposure) ────────────────────
 -use "4. cleandata/podes_mmi_native_b2005.dta", clear
 +use "4. cleandata/podes_mmi_p2003_b2003.dta", clear
++* [version build] build the baseline-x-wave control list from what this
++* version's panel actually carries (7 controls x however many waves).
++capture unab _bxw_list : bxw_*
++if _rc == 0 {
++    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
++    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
++}
++di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
@@ -993,14 +1085,14 @@
 +confirm variable wave_num
  gen cohort = g_wave
  gen byte never_treat = missing(cohort)
-@@ -67,5 +79,5 @@
+@@ -67,5 +87,5 @@
  
  * ── HonestDiD per outcome ────────────────────────────────────────────────────
 -foreach y in conflict_warga conflict_any {
 +foreach y in conflict_communal conflict_gate {
      di as text ""
      di as text "════════════════════════════════════════════════════════"
-@@ -93,5 +105,5 @@
+@@ -93,5 +113,5 @@
          capture coefplot e(HonestDiD), vertical yline(0, lcolor(red) lpattern(dash)) ///
              title("HonestDiD RM — SA Tp0, `y'") xtitle("Mbar") ytitle("Identified set")
 -        capture graph export "5. output/figures/fig_honestdid_rm_sa_`=cond("`y'"=="conflict_warga","warga","any")'_nb2005.pdf", replace
@@ -1054,11 +1146,19 @@
 +log using "2. log/10_eventstudy_estcomp_figs_v2003.log", replace text
  
  di as text "==== Event-study + estimator-comparison figures ===="
-@@ -30,24 +47,19 @@
+@@ -30,24 +47,27 @@
  
  * ================= build absorbing windowed panel =================
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
 +use "4. cleandata/analysis_panel_v2003.dta", clear
++* [version build] build the baseline-x-wave control list from what this
++* version's panel actually carries (7 controls x however many waves).
++capture unab _bxw_list : bxw_*
++if _rc == 0 {
++    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
++    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
++}
++di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
@@ -1087,14 +1187,14 @@
 +csdid conflict_gate $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
  di as text "  csdid N = " e(N)
  
-@@ -68,5 +80,5 @@
+@@ -68,5 +88,5 @@
      ytitle("ATT on P(any communal conflict)") ///
      title("CS(2021) Event Study: Composite Communal Conflict") ///
 -    subtitle("nb2005 primary baseline; window-aligned first exposure") ///
 +    subtitle("v2003 primary baseline; window-aligned first exposure") ///
      note("csdid dripw, not-yet-treated controls, wave-ordinal time. 95% CI." ///
           "Pre-treatment periods left of dashed line; aggregate pre-trend p = `pre_p'.") ///
-@@ -74,11 +86,11 @@
+@@ -74,11 +94,11 @@
      xline(-0.5, lcolor(red) lpattern(dash)) ///
      graphregion(color(white)) bgcolor(white)
 -graph export "5. output/figures/fig_eventstudy_csdid_nb2005.pdf", replace
@@ -1109,7 +1209,7 @@
 +* from diag_roth2023_bjs_v2003.log 2026-07-21 (controls, N=217,777).
  * NOTE 2026-07-21: rows updated to current table values; the prior hardcode was a
  * stale pre-rebuild set (TWFE -0.0194, CS -0.0117, episodic -0.0178).
-@@ -113,8 +125,8 @@
+@@ -113,8 +133,8 @@
      ytitle("") xtitle("Estimated effect on P(any communal conflict)") ///
      title("Estimator Comparison: Eight Estimates, One Sign") ///
 -    subtitle("nb2005 baseline; 95% confidence intervals") ///
@@ -1164,7 +1264,7 @@
 +log using "2. log/11_export_staggered_windowed_v2003.log", replace text
  
  * Controls (2026-07-17): pop/n_hh dropped -- absent from raw PODES 2014+ (BPS stopped
-@@ -23,26 +40,21 @@
+@@ -23,26 +40,29 @@
  global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
  
 -capture confirm file "3. temp/firstexp_windowed_nb2005.dta"
@@ -1177,6 +1277,14 @@
  
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
 +use "4. cleandata/analysis_panel_v2003.dta", clear
++* [version build] build the baseline-x-wave control list from what this
++* version's panel actually carries (7 controls x however many waves).
++capture unab _bxw_list : bxw_*
++if _rc == 0 {
++    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
++    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
++}
++di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
@@ -1200,7 +1308,7 @@
 +foreach y in conflict_communal conflict_gate {
      quietly summarize `y'
      local base_`y' = r(mean)
-@@ -52,8 +64,8 @@
+@@ -52,8 +72,8 @@
  gen g_wave_cs = g_wave
  replace g_wave_cs = 0 if missing(g_wave_cs)
 -foreach y in conflict_warga conflict_any {
@@ -1211,21 +1319,33 @@
 +    * 08_analysis_csdid_v2003.do. This table's Panel A joint-Wald row comes from
      * `estat pretrend` below, which is exactly the statistic long2 governs.
      quietly csdid `y' $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave_cs) method(dripw) notyet long2
-@@ -92,5 +104,5 @@
+@@ -92,5 +112,5 @@
  gen byte g_Tp2 = (rel_time == 2)  & !never_treat
  gen byte g_Tp3 = (rel_time >= 3)  & !never_treat & !missing(rel_time)
 -foreach y in conflict_warga conflict_any {
 +foreach y in conflict_communal conflict_gate {
      quietly eventstudyinteract `y' g_Tm3 g_Tm2 g_Tp0 g_Tp1 g_Tp2 g_Tp3, ///
          cohort(cohort) control_cohort(never_treat) absorb(village_code year_podes) vce(cluster village_code)
-@@ -147,5 +159,5 @@
+@@ -109,5 +129,5 @@
+ * Loads the per-earthquake effects and block-bootstraps whole earthquakes so the
+ * SE respects the earthquake (not the village) as the unit of assignment.
+-use "3. temp/stacked_event_specific.dta", clear
++use "3. temp/stacked_event_specific_v2003.dta", clear
+ drop if missing(b_event)
+ quietly count
+@@ -147,8 +167,8 @@
  
  * ── Panel C, warga column: same earthquake-level inference on the definition-stable
 -* outcome (per-event warga effects built by 31_warga_shocklevel_nb2005.do) ──
+-capture confirm file "3. temp/warga_event_specific.dta"
 +* outcome (per-event warga effects built by 31_warga_shocklevel_v2003.do) ──
- capture confirm file "3. temp/warga_event_specific.dta"
++capture confirm file "3. temp/warga_event_specific_v2003.dta"
  if _rc == 0 {
-@@ -193,6 +205,6 @@
+-    use "3. temp/warga_event_specific.dta", clear
++    use "3. temp/warga_event_specific_v2003.dta", clear
+     drop if missing(bw)
+     quietly summarize bw [aw=n_treat_event]
+@@ -193,6 +213,6 @@
  local jwp_a = cond(`cs_prechip_conflict_any'<0.1,   string(`cs_prechip_conflict_any',"%5.3f"),   string(`cs_prechip_conflict_any',"%4.2f"))
  capture file close fh
 -file open fh using "5. output/tables/tab_staggered_windowed_nb2005.tex", write replace
@@ -1234,14 +1354,14 @@
 +file write fh "% Auto-generated by 11_export_staggered_windowed_v2003.do (\(...\) math; ==$$ equivalent)" _n
  file write fh "% Panel A joint-Wald from estat pretrend; Panel C composite from stacked_event_specific.dta (13_stacked), warga from warga_event_specific.dta (31_warga_shocklevel)." _n
  file write fh "\begin{tabular}{lcc}" _n
-@@ -270,5 +282,5 @@
+@@ -270,5 +290,5 @@
  file write fh "\end{tabular}" _n
  file close fh
 -di as text "Wrote: 5. output/tables/tab_staggered_windowed_nb2005.tex"
 +di as text "Wrote: 5. output/tables/tab_staggered_windowed_v2003.tex"
  * (copy to 6. paper/tables/ done outside Stata)
  
-@@ -276,5 +288,5 @@
+@@ -276,5 +296,5 @@
  di as text ""
  di as text "VERIFIED NUMBERS (for paper text):"
 -foreach y in conflict_warga conflict_any {

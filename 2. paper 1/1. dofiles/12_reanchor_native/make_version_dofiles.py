@@ -104,15 +104,61 @@ CTRL_BXW_GLOBAL = re.compile(
 
 def _ctrl_repl(m: "re.Match") -> str:
     name = m.group(1)
+    # The list cannot be built here: these globals are set at the top of the file,
+    # before any `use`, and `unab` needs variables in memory. The real assignment
+    # is injected immediately after the panel load (see PANEL_LOAD below).
     return (
         "* [version build] the baseline-x-wave list has as many entries as this\n"
-        "* version has waves, so it is read off the panel instead of hardcoded.\n"
-        "unab _bxw_list : bxw_*\n"
-        f"global {name} \"`_bxw_list'\""
+        f"* version has waves, so {name} is filled in right after the panel loads,\n"
+        "* with `unab`, instead of being hardcoded to the 8-wave 2005 names.\n"
+        f"global {name} \"\""
     )
 
 
 CTRL_BXW_REPL = _ctrl_repl
+
+# The windowed exposure columns are already merged into the version panel by 00b,
+# and the version's own CSV is keyed on id_parent_<anchor> rather than the
+# id_parent_2003 alias, so re-merging it here fails on the using file and would
+# collide on mmi_w*/d6_w* even if it did not. Drop the import and the merge.
+EXPO_IMPORT = re.compile(
+    r"^[ \t]*import[ \t]+delimited[ \t]+\"3\. temp/exposure_windowed[^\"]*\"[^\n]*\n"
+    r"(?:[ \t]*tempfile[ \t]+expo[^\n]*\n)?"
+    r"(?:[ \t]*(?:qui[ \t]+|quietly[ \t]+)?save[ \t]+`expo'[^\n]*\n)?",
+    re.MULTILINE,
+)
+EXPO_IMPORT_REPL = (
+    "* [version build] windowed exposure is already in the version analysis panel\n"
+)
+
+EXPO_MERGE = re.compile(
+    r"^[ \t]*merge[ \t]+m:1[ \t]+id_parent_\d+[ \t]+year_podes[ \t]+using[ \t]+`expo'[^\n]*\n"
+    r"(?:[ \t]*foreach[ \t]+v[ \t]+of[ \t]+varlist[ \t]+mmi_w0[^\n]*\{\n"
+    r"(?:[^\n]*\n)*?"
+    r"[ \t]*\}\n)?",
+    re.MULTILINE,
+)
+EXPO_MERGE_REPL = (
+    "* [version build] exposure columns come from the panel; zero-filled there\n"
+    "confirm variable d6_w1\n"
+)
+
+# Injected after the line that loads the analysis panel.
+PANEL_LOAD = re.compile(
+    r"^([ \t]*use[ \t]+\"4\. cleandata/(?:analysis_panel_nb2005|podes_mmi_native_b2005)\.dta\"[^\n]*)$",
+    re.MULTILINE,
+)
+PANEL_LOAD_REPL = (
+    r"\1\n"
+    "* [version build] build the baseline-x-wave control list from what this\n"
+    "* version's panel actually carries (7 controls x however many waves).\n"
+    "capture unab _bxw_list : bxw_*\n"
+    "if _rc == 0 {\n"
+    "    if \"$ctrl_bxw\"  == \"\" global ctrl_bxw  \"`_bxw_list'\"\n"
+    "    if \"$ctrl_base\" == \"\" global ctrl_base \"`_bxw_list'\"\n"
+    "}\n"
+    "di as text \"[version build] baseline x wave controls: \" wordcount(\"$ctrl_bxw\")"
+)
 
 # ── token renaming, longest and most specific first ──────────────────────────
 
@@ -183,6 +229,9 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
         ("D_treat", D_TREAT_BLOCK, D_TREAT_REPL),
         ("g_wave merge", GWAVE_MERGE_BLOCK, GWAVE_REPL),
         ("ctrl_bxw", CTRL_BXW_GLOBAL, CTRL_BXW_REPL),
+        ("expo import", EXPO_IMPORT, EXPO_IMPORT_REPL),
+        ("expo merge", EXPO_MERGE, EXPO_MERGE_REPL),
+        ("panel-load hook", PANEL_LOAD, PANEL_LOAD_REPL),
     ]:
         text, n = pat.subn(repl, text)
         if n:
