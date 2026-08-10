@@ -181,6 +181,12 @@ _anat "G4" conflict_gate "drop if inlist(g_wave_cs, 5, 6)"
 _anat "W1" conflict_ws   ""
 _anat "W4" conflict_ws   "drop if inlist(g_wave_cs, 5, 6)"
 
+* [2026-08-10] Sel penentu: apakah tren sistematis itu memang milik gelombang
+* 2005? P5 sudah menunjukkan tren runtuh untuk conflict_any. Kalau gate dan ws
+* juga runtuh, penyebabnya wave 2005, bukan outcome atau kohort.
+_anat "G5" conflict_gate "drop if wave_num == 2"
+_anat "W5" conflict_ws   "drop if wave_num == 2"
+
 di as text _newline(2) _dup(78) "="
 di as text "CARA BACA"
 di as text "Joint Wald menolak + tren linear TIDAK menolak = sel pra-perlakuan"
