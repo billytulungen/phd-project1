@@ -81,6 +81,11 @@ LOG_FILE = ROOT / "2. log/mmi_spatial_join_native.log"
 LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 
 _ALL_NATIVE_SPECS = [
+    # 2003 reuses the existing map from auxiliary/build_peta_2003.py (2014
+    # shapefile dissolved onto id_parent_2003 via the chain crosswalk), so no
+    # new boundary build is needed for that anchor.
+    {"year": "2003", "bdta": "b2003", "key": "id_parent_2003",
+     "gpkg": ROOT / "3. temp/peta_desa_2003.gpkg", "layer": "peta_desa_2003"},
     {"year": "2005", "bdta": "b2005", "key": "id_parent_2005",
      "gpkg": ROOT / "3. temp/peta_desa_2005.gpkg", "layer": "peta_desa_2005"},
     {"year": "2008", "bdta": "b2008", "key": "id_parent_2008",
@@ -90,12 +95,14 @@ _ALL_NATIVE_SPECS = [
 ]
 
 # Optional command-line argument: python script.py 2005  → process only nb2005
-# Accepts "2005", "2008", "2011", or "nb2005", "nb2008", "nb2011"
+# Accepts "2003", "2005", "2008", "2011", or the same with an "nb" prefix.
+# With no argument every baseline runs, which is rarely what you want: each one
+# is a full raster pass over 2,109 event directories.
 if len(sys.argv) > 1:
     _target = sys.argv[1].replace("nb", "")  # "nb2005" → "2005"
     NATIVE_SPECS = [s for s in _ALL_NATIVE_SPECS if s["year"] == _target]
     if not NATIVE_SPECS:
-        print(f"ERROR: Unknown baseline year '{sys.argv[1]}'. Use 2005, 2008, or 2011.")
+        print(f"ERROR: Unknown baseline year '{sys.argv[1]}'. Use 2003, 2005, 2008, or 2011.")
         sys.exit(1)
 else:
     NATIVE_SPECS = _ALL_NATIVE_SPECS

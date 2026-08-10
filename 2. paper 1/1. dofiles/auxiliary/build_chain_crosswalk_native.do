@@ -36,9 +36,9 @@
 * field year). This file uses the BPS label throughout, matching its input.
 ********************************************************************************
 version 19
-unicode encoding set "utf-8"
-clear all
-set more off
+clear all                        // must precede `unicode encoding set`: with data
+unicode encoding set "utf-8"     // still in memory that command fails with r(4),
+set more off                     // which is how a second call in one session dies
 capture log close
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 

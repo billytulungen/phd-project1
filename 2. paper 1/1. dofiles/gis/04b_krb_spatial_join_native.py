@@ -40,6 +40,8 @@ KRB_GPKG = ROOT_KRB / "00. INDONESIA_kelas.gpkg"
 LOG_FILE = ROOT / "2. log/krb_spatial_join_native.log"
 
 _ALL_NATIVE_SPECS = [
+    # 2003 reuses the existing peta_desa_2003.gpkg from build_peta_2003.py
+    {"year": "2003", "layer": "peta_desa_2003", "key": "id_parent_2003"},
     {"year": "2005", "layer": "peta_desa_2005", "key": "id_parent_2005"},
     {"year": "2008", "layer": "peta_desa_2008", "key": "id_parent_2008"},
     {"year": "2011", "layer": "peta_desa_2011", "key": "id_parent_2011"},
@@ -51,7 +53,7 @@ if len(sys.argv) > 1:
     _target = sys.argv[1].replace("nb", "")
     NATIVE_SPECS = [s for s in _ALL_NATIVE_SPECS if s["year"] == _target]
     if not NATIVE_SPECS:
-        print(f"ERROR: Unknown baseline year '{sys.argv[1]}'. Use 2005, 2008, or 2011.")
+        print(f"ERROR: Unknown baseline year '{sys.argv[1]}'. Use 2003, 2005, 2008, or 2011.")
         sys.exit(1)
 else:
     NATIVE_SPECS = _ALL_NATIVE_SPECS
