@@ -345,7 +345,11 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("year", choices=["2003", "2008", "2011"])
+    # 2005 is allowed even though it is the canonical baseline: running it through
+    # the same generator is what makes the four columns comparable. It picks up
+    # the outcome swap and the take-or-rebuild wave arithmetic, so v2005 is
+    # estimated by the same code path as the other three rather than by its own.
+    ap.add_argument("year", choices=["2003", "2005", "2008", "2011"])
     ap.add_argument("--all", action="store_true",
                     help="transform every *_nb2005.do, not just the DiD core")
     ap.add_argument("--clean", action="store_true",
