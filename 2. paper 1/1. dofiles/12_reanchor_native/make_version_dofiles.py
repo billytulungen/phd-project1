@@ -24,14 +24,14 @@ run with the project root as the working directory.
 
 THE FOUR STRUCTURAL EDITS (everything else is token renaming):
 
- 1. wave_num. The originals build it from a hardcoded 2005-2024 list. Each
-    version has a different list, so the block is deleted and replaced by
-    `confirm variable wave_num`: the value now comes from the version's analysis
-    panel, the one place that knows the anchor year. Failing loudly beats
-    silently renumbering waves.
- 2. g_wave. Same reasoning; the merge against the firstexp file is dropped
-    because 00b already merged the version's own cohort file.
- 3. D_treat. Derived from the two above, so it is also taken from the panel.
+ 1. wave_num. The originals build it from a hardcoded 2005-2024 list, which is
+    wrong for every other anchor. The block becomes: take wave_num from the
+    version analysis panel if it is there, otherwise rebuild it from THIS
+    version's wave list. The fallback matters because several Tier-B files load
+    the raw MMI panel rather than the analysis panel.
+ 2. g_wave. Same shape: use the panel's cohort if present, otherwise merge the
+    version's own firstexp file on the anchor key.
+ 3. D_treat. Derived from the two above, with the same take-or-rebuild pattern.
  4. $ctrl_bxw. The originals hardcode 42 baseline-x-wave variable names ending
     at wave 8. A version with 5 or 6 waves has fewer, so the list is rebuilt at
     run time with `unab` from whatever bxw_* the panel actually carries.
@@ -69,30 +69,71 @@ WAVE_NUM_BLOCK = re.compile(
     r"(?:\n[ \t]*(?:la|label)[ \t]+var[ \t]+wave_num.*$)?",
     re.MULTILINE,
 )
-WAVE_NUM_REPL = (
-    "* [version build] wave_num comes from the version analysis panel (00b),\n"
-    "* the only place that knows this anchor's wave list. Fail loudly if absent.\n"
-    "confirm variable wave_num"
-)
+ALL_WAVES = [2002, 2005, 2008, 2011, 2014, 2018, 2021, 2024]
+
+
+def version_waves(year: str) -> list:
+    first = 2002 if year == "2003" else int(year)
+    return [w for w in ALL_WAVES if w >= first]
+
+
+def wave_num_repl(year: str) -> str:
+    """Take wave_num from the panel; rebuild it if this file loaded something else.
+
+    Not every Tier-B file loads the analysis panel: several load the raw MMI panel
+    (podes_mmi_p<Y>_b<Y>.dta), which carries no wave arithmetic. A bare `confirm`
+    kills those files, so the fallback rebuilds the index with THIS version's wave
+    list rather than the 2005 one.
+    """
+    lines = [
+        "* [version build] wave_num comes from the version analysis panel when that",
+        "* is what was loaded; rebuilt here from this version's wave list otherwise.",
+        "capture confirm variable wave_num",
+        "if _rc {",
+        "    gen wave_num = .",
+    ]
+    waves = version_waves(year)
+    for i, w in enumerate(waves, start=2):
+        lines.append(f"    replace wave_num = {i} if year_podes == {w}")
+    lines.append(f'    label var wave_num "PODES wave index (2 = {waves[0]} ... '
+                 f'{len(waves) + 1} = 2024)"')
+    lines.append("}")
+    return "\n".join(lines)
 
 D_TREAT_BLOCK = re.compile(
     r"^[ \t]*gen[ \t]+(?:byte[ \t]+)?D_treat[ \t]*=[ \t]*\(wave_num[ \t]*>=[ \t]*g_wave.*$"
     r"(?:\n[ \t]*(?:la|label)[ \t]+var[ \t]+D_treat.*$)?",
     re.MULTILINE,
 )
-D_TREAT_REPL = "* [version build] D_treat is precomputed in the version analysis panel\nconfirm variable D_treat"
+D_TREAT_REPL = (
+    "* [version build] D_treat is precomputed in the version analysis panel;\n"
+    "* rebuilt here for files that loaded the raw MMI panel instead.\n"
+    "capture confirm variable D_treat\n"
+    "if _rc gen byte D_treat = (wave_num >= g_wave & g_wave > 0)"
+)
 
 GWAVE_MERGE_START = re.compile(
     r"^[ \t]*merge[ \t]+m:1[ \t]+id_parent_\d+[ \t]+using[ \t]+\"[^\"]*firstexp_windowed[^\"]*\"")
 GWAVE_TRAILER = re.compile(
     r"^[ \t]*(?:replace[ \t]+g_wave[ \t]*=[ \t]*0[ \t]+if[ \t]+missing\(g_wave\)"
     r"|(?:la|label)[ \t]+var[ \t]+g_wave)")
-GWAVE_REPL_LINE = (
-    "* [version build] g_wave already merged into the version analysis panel by 00b\n"
-    "confirm variable g_wave")
+def gwave_repl(year: str) -> str:
+    """00b already merged the cohort into the analysis panel; files that load the
+    raw MMI panel still need the merge, and it must use the anchor key, since the
+    version's firstexp file is keyed on id_parent_<anchor>."""
+    return (
+        "* [version build] g_wave is already in the version analysis panel; files\n"
+        "* that loaded the raw MMI panel still need the merge, on the anchor key.\n"
+        "capture confirm variable g_wave\n"
+        "if _rc {\n"
+        f"    merge m:1 id_parent_{year} using \"3. temp/firstexp_windowed_p{year}.dta\", ///\n"
+        "        keepusing(g_wave) keep(master match) nogenerate\n"
+        "    replace g_wave = 0 if missing(g_wave)\n"
+        "}"
+    )
 
 
-def strip_gwave_merge(text: str) -> tuple:
+def strip_gwave_merge(text: str, repl_line: str) -> tuple:
     """Drop the firstexp merge, its `///` continuation lines, and its trailers.
 
     A regex cannot do this safely: the merge is written across two physical lines
@@ -111,7 +152,7 @@ def strip_gwave_merge(text: str) -> tuple:
             i += 1                       # the final physical line of the merge
             while i < len(lines) and GWAVE_TRAILER.match(lines[i]):
                 i += 1
-            out.append(GWAVE_REPL_LINE)
+            out.append(repl_line)
             continue
         out.append(lines[i])
         i += 1
@@ -248,7 +289,7 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
     """Return (new_text, list_of_applied_edit_names)."""
     applied = []
     for name, pat, repl in [
-        ("wave_num", WAVE_NUM_BLOCK, WAVE_NUM_REPL),
+        ("wave_num", WAVE_NUM_BLOCK, wave_num_repl(year).replace("\\", "\\\\")),
         ("D_treat", D_TREAT_BLOCK, D_TREAT_REPL),
         ("ctrl_bxw", CTRL_BXW_GLOBAL, CTRL_BXW_REPL),
         ("expo import", EXPO_IMPORT, EXPO_IMPORT_REPL),
@@ -259,7 +300,7 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
         if n:
             applied.append(f"{name}x{n}")
 
-    text, n = strip_gwave_merge(text)
+    text, n = strip_gwave_merge(text, gwave_repl(year))
     if n:
         applied.append(f"g_wave mergex{n}")
 

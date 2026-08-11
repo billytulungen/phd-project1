@@ -58,9 +58,18 @@ if _rc == 0 {
 }
 di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
-* [version build] wave_num comes from the version analysis panel (00b),
-* the only place that knows this anchor's wave list. Fail loudly if absent.
-confirm variable wave_num
+* [version build] wave_num comes from the version analysis panel when that
+* is what was loaded; rebuilt here from this version's wave list otherwise.
+capture confirm variable wave_num
+if _rc {
+    gen wave_num = .
+    replace wave_num = 2 if year_podes == 2011
+    replace wave_num = 3 if year_podes == 2014
+    replace wave_num = 4 if year_podes == 2018
+    replace wave_num = 5 if year_podes == 2021
+    replace wave_num = 6 if year_podes == 2024
+    label var wave_num "PODES wave index (2 = 2011 ... 6 = 2024)"
+}
 merge m:1 id_parent_2003 using `assign', keep(master match) nogenerate
 * never-treated: onset_wave missing -> set high so they are always "not yet treated"
 gen own_onset = onset_wave

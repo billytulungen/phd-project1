@@ -65,12 +65,27 @@ if _rc == 0 {
 }
 di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
-* [version build] g_wave already merged into the version analysis panel by 00b
-confirm variable g_wave
+* [version build] g_wave is already in the version analysis panel; files
+* that loaded the raw MMI panel still need the merge, on the anchor key.
+capture confirm variable g_wave
+if _rc {
+    merge m:1 id_parent_2011 using "3. temp/firstexp_windowed_p2011.dta", ///
+        keepusing(g_wave) keep(master match) nogenerate
+    replace g_wave = 0 if missing(g_wave)
+}
 xtset village_code year_podes
-* [version build] wave_num comes from the version analysis panel (00b),
-* the only place that knows this anchor's wave list. Fail loudly if absent.
-confirm variable wave_num
+* [version build] wave_num comes from the version analysis panel when that
+* is what was loaded; rebuilt here from this version's wave list otherwise.
+capture confirm variable wave_num
+if _rc {
+    gen wave_num = .
+    replace wave_num = 2 if year_podes == 2011
+    replace wave_num = 3 if year_podes == 2014
+    replace wave_num = 4 if year_podes == 2018
+    replace wave_num = 5 if year_podes == 2021
+    replace wave_num = 6 if year_podes == 2024
+    label var wave_num "PODES wave index (2 = 2011 ... 6 = 2024)"
+}
 gen cohort = g_wave
 gen byte never_treat = missing(cohort)
 drop if cohort == 2

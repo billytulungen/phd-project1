@@ -62,9 +62,18 @@ if _rc == 0 {
 }
 di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
-* [version build] wave_num comes from the version analysis panel (00b),
-* the only place that knows this anchor's wave list. Fail loudly if absent.
-confirm variable wave_num
+* [version build] wave_num comes from the version analysis panel when that
+* is what was loaded; rebuilt here from this version's wave list otherwise.
+capture confirm variable wave_num
+if _rc {
+    gen wave_num = .
+    replace wave_num = 2 if year_podes == 2011
+    replace wave_num = 3 if year_podes == 2014
+    replace wave_num = 4 if year_podes == 2018
+    replace wave_num = 5 if year_podes == 2021
+    replace wave_num = 6 if year_podes == 2024
+    label var wave_num "PODES wave index (2 = 2011 ... 6 = 2024)"
+}
 * [version build] exposure columns come from the panel; zero-filled there
 confirm variable d6_w1
 * Backslash tunggal, bukan ganda. Stata menyimpan backslash secara literal, jadi
@@ -90,10 +99,18 @@ di as text "  baseline conflict_gate = " %6.4f `base_any' "   N in_sample = " _N
 * (t=-1.64, p=0.102). D_treat is also the specification that survives dropping
 * Aceh, Nias, the whole 2004-05 cohort and all of Sumatra, whereas d6_w1 collapses
 * without Aceh. The strongest and most robust estimate should be read first.
-* [version build] g_wave already merged into the version analysis panel by 00b
-confirm variable g_wave
-* [version build] D_treat is precomputed in the version analysis panel
-confirm variable D_treat
+* [version build] g_wave is already in the version analysis panel; files
+* that loaded the raw MMI panel still need the merge, on the anchor key.
+capture confirm variable g_wave
+if _rc {
+    merge m:1 id_parent_2011 using "3. temp/firstexp_windowed_p2011.dta", ///
+        keepusing(g_wave) keep(master match) nogenerate
+    replace g_wave = 0 if missing(g_wave)
+}
+* [version build] D_treat is precomputed in the version analysis panel;
+* rebuilt here for files that loaded the raw MMI panel instead.
+capture confirm variable D_treat
+if _rc gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
 
 eststo clear
 eststo m0:  reghdfe conflict_gate D_treat, absorb(village_code wave_num) vce(cluster village_code)

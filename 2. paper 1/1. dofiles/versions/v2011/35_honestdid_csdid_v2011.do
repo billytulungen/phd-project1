@@ -71,8 +71,14 @@ forvalues i = 1/7 {
     local y : word `i' of `yrs'
     replace wave_num = `i'+1 if year_podes == `y'
 }
-* [version build] g_wave already merged into the version analysis panel by 00b
-confirm variable g_wave
+* [version build] g_wave is already in the version analysis panel; files
+* that loaded the raw MMI panel still need the merge, on the anchor key.
+capture confirm variable g_wave
+if _rc {
+    merge m:1 id_parent_2011 using "3. temp/firstexp_windowed_p2011.dta", ///
+        keepusing(g_wave) keep(master match) nogenerate
+    replace g_wave = 0 if missing(g_wave)
+}
 drop if g_wave == 2
 
 global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
