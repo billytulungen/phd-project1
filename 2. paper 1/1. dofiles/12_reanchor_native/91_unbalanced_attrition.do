@@ -68,11 +68,40 @@ foreach A of local ANCHORS {
 
     local KEY "id_parent_`A'"
 
-    * ── baseline controls, taken from the balanced panel (one row per village) ──
+    * ── baseline controls, derived for EVERY village, not borrowed ─────────────
+    * Borrowing b0_* from the balanced panel silently defeats the whole exercise:
+    * villages outside the balanced set get no baseline, so the controlled
+    * regression drops them and collapses back to the balanced sample. (That is
+    * exactly what happened on the first run: unbal_ctrl came out identical to
+    * bal_ctrl down to the last digit.) So rebuild the baseline the way 00b does,
+    * from podes_panel_harmonized through the anchor bridge, which covers every
+    * village the crosswalk knows about.
+    local PREWAVE = cond(`A' == 2008, 2005, cond(`A' == 2011, 2008, 2002))
     preserve
-        use "`BAL'", clear
-        keep `KEY' b0_*
-        duplicates drop `KEY', force
+        import delimited "3. temp/chain_crosswalk_to_`A'.csv", clear stringcols(_all)
+        keep id_parent_2003 `KEY'
+        drop if mi(id_parent_2003) | mi(`KEY')
+        duplicates drop
+        tempfile bridge
+        qui save `bridge'
+
+        use "4. cleandata/podes_panel_harmonized.dta", clear
+        keep if year_podes == `PREWAVE'
+        keep id_parent_2003 any_hh_elec rd_asph internet police pusk_avail ///
+             n_schl_prm dist_district_cap
+        collapse (mean) any_hh_elec rd_asph internet police pusk_avail ///
+             n_schl_prm dist_district_cap, by(id_parent_2003)
+        tempfile cpre
+        qui save `cpre'
+
+        use `bridge', clear
+        merge m:1 id_parent_2003 using `cpre', keep(master match) nogenerate
+        collapse (mean) any_hh_elec rd_asph internet police pusk_avail ///
+             n_schl_prm dist_district_cap, by(`KEY')
+        foreach v in any_hh_elec rd_asph internet police pusk_avail ///
+                     n_schl_prm dist_district_cap {
+            rename `v' b0_`v'
+        }
         tempfile b0
         qui save `b0'
     restore
