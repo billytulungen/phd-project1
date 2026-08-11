@@ -49,10 +49,13 @@ postfile `MEMH' str8 anchor str20 outcome double(base_mean m0_b m0_se m0c_b m0c_
 
 foreach A of local ANCHORS {
 
-    * v2005 is the canonical pipeline and uses the legacy filename
-    local PANEL = cond(`A' == 2005, ///
-        "4. cleandata/analysis_panel_nb2005.dta", ///
-        "4. cleandata/analysis_panel_v`A'.dta")
+    * All four columns read the panel built by the SAME native chain. Pointing
+    * v2005 at the legacy analysis_panel_nb2005.dta was a defect: that file carries
+    * neither conflict_communal nor wave_num/g_wave/D_treat, so the fallback fired
+    * and merged the firstexp file on id_parent_2003 while it is keyed
+    * id_parent_2005 -> r(111), uncaptured, and the do-file died at the v2005
+    * column before postclose. No cross-version table could ever be produced.
+    local PANEL "4. cleandata/analysis_panel_v`A'.dta"
 
     capture confirm file "`PANEL'"
     if _rc {
@@ -72,12 +75,12 @@ foreach A of local ANCHORS {
     * panel drops them (its Tier-B files each rebuild them), so rebuild here.
     capture confirm variable wave_num
     if _rc {
-        local FIRSTWAVE = cond(`A' == 2003, 2002, `A')
-        local ALLWAVES "2002 2005 2008 2011 2014 2018 2021 2024"
+        * Wave LABELS, not field years: the panels label the first wave 2003.
+        local ALLWAVES "2003 2005 2008 2011 2014 2018 2021 2024"
         gen wave_num = .
         local i = 1
         foreach w of local ALLWAVES {
-            if `w' >= `FIRSTWAVE' {
+            if `w' >= `A' {
                 local i = `i' + 1
                 replace wave_num = `i' if year_podes == `w'
             }
@@ -86,11 +89,12 @@ foreach A of local ANCHORS {
     }
     capture confirm variable g_wave
     if _rc {
-        local FX = cond(`A' == 2005, "3. temp/firstexp_windowed_p2005.dta", ///
-                                     "3. temp/firstexp_windowed_p`A'.dta")
-        merge m:1 id_parent_2003 using "`FX'", keepusing(g_wave) keep(master match) nogenerate
+        * The firstexp files are keyed on the NATIVE anchor id, never on the
+        * id_parent_2003 alias.
+        merge m:1 id_parent_`A' using "3. temp/firstexp_windowed_p`A'.dta", ///
+            keepusing(g_wave) keep(master match) nogenerate
         replace g_wave = 0 if missing(g_wave)
-        di as text "  g_wave merged from `FX'"
+        di as text "  g_wave merged from 3. temp/firstexp_windowed_p`A'.dta"
     }
     capture confirm variable D_treat
     if _rc {
