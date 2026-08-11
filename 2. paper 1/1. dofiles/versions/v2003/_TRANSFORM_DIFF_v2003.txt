@@ -155,15 +155,17 @@
 +eststo m6: reghdfe conflict_gate d6_w0 d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
  
  di as text " "
-@@ -103,6 +141,6 @@
+@@ -103,7 +141,7 @@
  di as text "  (6) w0=" %8.4f _b[d6_w0] " (" %6.4f _se[d6_w0] ")  w1=" %8.4f _b[d6_w1] " (" %6.4f _se[d6_w1] ")"
  
 -* conflict_warga for text
 -reghdfe conflict_warga d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
+-di as text "  [warga] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
 +* conflict_communal for text
 +reghdfe conflict_communal d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
- di as text "  [warga] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
++di as text "  [communal] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
  
+ * ── [2026-08-05] Kabupaten-clustered inference for the headline column ────────
 @@ -116,13 +154,13 @@
  capture confirm variable kab_id
  if _rc {
@@ -181,13 +183,25 @@
 +qui reghdfe conflict_gate d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster kab_id)
  local se_kabE : display %6.4f _se[d6_w1]
  local t_kabE  : display %5.2f _b[d6_w1]/_se[d6_w1]
-@@ -132,5 +170,5 @@
+@@ -132,7 +170,7 @@
  di as text "    d6_w1   SE=`se_kabE' t=`t_kabE' p=`p_kabE'"
  
 -esttab m0 m0c m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_nb2005.tex", replace ///
 +esttab m0 m0c m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_v2003.tex", replace ///
      booktabs label nomtitles                                           ///
-     mgroups("Outcome: any communal conflict (binary)", pattern(1 0 0 0 0 0 0 0) ///
+-    mgroups("Outcome: any communal conflict (binary)", pattern(1 0 0 0 0 0 0 0) ///
++    mgroups("Outcome: mass brawl, gate item (binary)", pattern(1 0 0 0 0 0 0 0) ///
+         prefix(\multicolumn{@span}{c}{) suffix(}) span erepeat(\cmidrule(lr){@span})) ///
+     b(4) se(4) star(* 0.1 ** 0.05 *** 0.01)                            ///
+@@ -153,6 +191,6 @@
+         "characteristics interacted with wave dummies: household electricity, paved road, internet access," ///
+         "police post, health centre, primary schools, and distance to the district capital." ///
+-        "Baseline values are taken from PODES 2003 (enumerated August 2002), before the sample period," ///
+-        "so they cannot themselves respond to exposure. Lagged rather than baseline covariates would be" ///
++        "Baseline values are taken from its own first wave (2003, enumerated August 2002), which is" ///
++        "contemporaneous with the first sample wave, so it is NOT pre-treatment for villages exposed before August 2002. Lagged rather than baseline covariates would be" ///
+         "bad controls: exposure raises primary schools and paved roads and lowers police presence" ///
+         "(see the mechanism table on village characteristics)." ///   // [2026-07-29] \ref{} dibuang: esttab meng-escape garis bawah menjadi \_ di dalam nama label, dan LaTeX menolaknya "Missing \endcsname"
 @@ -160,5 +198,5 @@
          "window t-1 lies fully before the conflict reference window." ///
          "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")
@@ -376,14 +390,17 @@
 +    di as text " csdid — outcome = `y'  " cond("`y'"=="conflict_communal","(PRIMARY)","(gate)")
      di as text "════════════════════════════════════════════════════════"
      set seed 42
-@@ -145,5 +186,5 @@
+@@ -145,19 +186,19 @@
  
      * event-study figure for the primary outcome
 -    if "`y'" == "conflict_warga" {
 +    if "`y'" == "conflict_communal" {
          capture csdid_plot, ///
              title("CS(2021): First Earthquake Exposure (MMI>=VI) on Conflict") ///
-@@ -153,11 +194,11 @@
+-            subtitle("Window-aligned first exposure; outcome = warga conflict") ///
++            subtitle("Window-aligned first exposure; outcome = communal conflict (warga or suku)") ///
+             xtitle("Waves relative to first exposure") ytitle("ATT") ///
+             yline(0, lcolor(gray) lpattern(dash)) legend(off)
          if _rc == 0 {
              * Renamed 2026-07-20: this block plots the WARGA outcome, but it was
 -            * writing fig_eventstudy_csdid_nb2005.pdf, the same filename that
@@ -667,10 +684,14 @@
 +    if "`y'" == "conflict_gate" {
          preserve
              clear
-@@ -110,5 +149,5 @@
-                 ytitle("Effect on P(any communal conflict)") ///
-                 title("dCdH Event Study: Composite Communal Conflict") ///
+@@ -108,7 +147,7 @@
+                    (scatter coef rel, mcolor(navy) msymbol(O)), ///
+                 xtitle("PODES waves relative to first MMI{&ge}VI exposure") ///
+-                ytitle("Effect on P(any communal conflict)") ///
+-                title("dCdH Event Study: Composite Communal Conflict") ///
 -                subtitle("nb2005 primary baseline; absorbing window-aligned first exposure") ///
++                ytitle("Effect on P(mass brawl, gate)") ///
++                title("dCdH Event Study: Mass Brawl (gate item)") ///
 +                subtitle("v2003 primary baseline; absorbing window-aligned first exposure") ///
                  note("did_multiplegt_dyn, village-clustered SEs, 95% CI." ///
                       "Period 0 is the normalised reference; placebos left of the dashed line.") ///
@@ -781,6 +802,20 @@
 +keep id_parent_2003 village_code wave_num conflict_gate own_onset ev_id
  tempfile base
  save `base'
+@@ -53,5 +85,5 @@
+ use `base', clear
+ preserve
+-    keep if own_onset >= 3 & own_onset <= 8
++    keep if own_onset >= 3 & own_onset <= 9
+     bysort ev_id id_parent_2003: keep if _n == 1
+     contract ev_id own_onset, freq(n_treat)
+@@ -69,5 +101,5 @@
+ tempfile stackacc
+ local first = 1
+-levelsof ev_id if own_onset >= 3 & own_onset <= 8, local(evlist)
++levelsof ev_id if own_onset >= 3 & own_onset <= 9, local(evlist)
+ foreach e of local evlist {
+     * onset wave of this event
 @@ -91,5 +123,5 @@
      gen byte D = treated * post
      gen stack = "`e'"
@@ -1248,146 +1283,6 @@
 +        capture graph export "5. output/figures/fig_honestdid_rm_sa_`=cond("`y'"=="conflict_communal","warga","any")'_v2003.pdf", replace
      }
  
---- a/10_eventstudy_estcomp_figs_nb2005.do
-+++ b/10_eventstudy_estcomp_figs_v2003.do
-@@ -1,14 +1,31 @@
-+********************************************************************************
-+* GENERATED FILE - do not edit by hand.
-+* Source   : 1. dofiles/10_eventstudy_estcomp_figs_nb2005.do
-+* Generator: 1. dofiles/12_reanchor_native/make_version_dofiles.py
-+* Version  : baseline anchor 2003 (waves 2003 2005 2008 2011 2014 2018 2021 2024)
-+*
-+* wave_num, g_wave and D_treat are NOT rebuilt here: they are carried by
-+* 4. cleandata/analysis_panel_v2003.dta, which is the only artifact that knows
-+* this version's anchor year. $ctrl_bxw is read off the panel with `unab`.
-+*
-+* The merge key is still named id_parent_2003 for compatibility with the 2005-era
-+* battery, but it HOLDS 2003 values. Check anchor_year, never the variable name.
-+*
-+* OUTCOMES: this version estimates conflict_communal (primary) and conflict_gate,
-+* replacing the source file's conflict_warga and conflict_any. Some inherited
-+* prose may still read as if describing the old pair.
-+********************************************************************************
- * [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
--* sumber data -> analysis_panel_nb2005.dta. Lihat
-+* sumber data -> analysis_panel_v2003.dta. Lihat
- * quality_reports/2026-07-28_primary_spec_RESOLUTION.md
- ********************************************************************************
--* 10_eventstudy_estcomp_figs_nb2005.do
--* (1) REGENERATES fig_eventstudy_csdid_nb2005.pdf as a TRUE event study
--*     (event-time Tm4..Tp4, composite outcome conflict_any, pre-treatment
-+* 10_eventstudy_estcomp_figs_v2003.do
-+* (1) REGENERATES fig_eventstudy_csdid_v2003.pdf as a TRUE event study
-+*     (event-time Tm4..Tp4, composite outcome conflict_gate, pre-treatment
- *     visible). The previous saved figure was a stale group-ATT plot of the
- *     warga outcome that did not match the paper caption.
--* (2) fig_estimator_comparison_nb2005.pdf: forest plot of the 8 verified
-+* (2) fig_estimator_comparison_v2003.pdf: forest plot of the 8 verified
- *     estimates in tab_estimator_comparison.tex (7 original + BJS imputation).
--* (Brace-free.) Output: 2. log/10_eventstudy_estcomp_figs_nb2005.log
-+* (Brace-free.) Output: 2. log/10_eventstudy_estcomp_figs_v2003.log
- ********************************************************************************
- version 19
-@@ -18,5 +35,5 @@
- capture log close
- cd "/Users/billytulungen/PhD Project/2. paper 1"
--log using "2. log/10_eventstudy_estcomp_figs_nb2005.log", replace text
-+log using "2. log/10_eventstudy_estcomp_figs_v2003.log", replace text
- 
- di as text "==== Event-study + estimator-comparison figures ===="
-@@ -30,24 +47,44 @@
- 
- * ================= build absorbing windowed panel =================
--use "4. cleandata/analysis_panel_nb2005.dta", clear
-+use "4. cleandata/analysis_panel_v2003.dta", clear
-+* [version build] build the baseline-x-wave control list from what this
-+* version's panel actually carries (7 controls x however many waves).
-+capture unab _bxw_list : bxw_*
-+if _rc == 0 {
-+    if "$ctrl_bxw"  == "" global ctrl_bxw  "`_bxw_list'"
-+    if "$ctrl_base" == "" global ctrl_base "`_bxw_list'"
-+}
-+di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
- keep if in_sample == 1
--merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
--    keepusing(g_wave) keep(master match) nogenerate
--replace g_wave = 0 if missing(g_wave)
--gen wave_num = .
--replace wave_num = 2 if year_podes == 2005
--replace wave_num = 3 if year_podes == 2008
--replace wave_num = 4 if year_podes == 2011
--replace wave_num = 5 if year_podes == 2014
--replace wave_num = 6 if year_podes == 2018
--replace wave_num = 7 if year_podes == 2021
--replace wave_num = 8 if year_podes == 2024
-+* [version build] g_wave is already in the version analysis panel; files
-+* that loaded the raw MMI panel still need the merge, on the anchor key.
-+capture confirm variable g_wave
-+if _rc {
-+    merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_p2003.dta", ///
-+        keepusing(g_wave) keep(master match) nogenerate
-+    replace g_wave = 0 if missing(g_wave)
-+}
-+* [version build] wave_num comes from the version analysis panel when that
-+* is what was loaded; rebuilt here from this version's wave list otherwise.
-+capture confirm variable wave_num
-+if _rc {
-+    gen wave_num = .
-+    replace wave_num = 2 if year_podes == 2003
-+    replace wave_num = 3 if year_podes == 2005
-+    replace wave_num = 4 if year_podes == 2008
-+    replace wave_num = 5 if year_podes == 2011
-+    replace wave_num = 6 if year_podes == 2014
-+    replace wave_num = 7 if year_podes == 2018
-+    replace wave_num = 8 if year_podes == 2021
-+    replace wave_num = 9 if year_podes == 2024
-+    label var wave_num "PODES wave index (2 = 2003 ... 9 = 2024)"
-+}
- drop if g_wave == 2
- 
- * ================= (1) CS(2021) event study, composite outcome =================
- di as text " "
--di as text "==== csdid conflict_any (with controls) ===="
-+di as text "==== csdid conflict_gate (with controls) ===="
- set seed 42
--csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
-+csdid conflict_gate $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
- di as text "  csdid N = " e(N)
- 
-@@ -68,5 +105,5 @@
-     ytitle("ATT on P(any communal conflict)") ///
-     title("CS(2021) Event Study: Composite Communal Conflict") ///
--    subtitle("nb2005 primary baseline; window-aligned first exposure") ///
-+    subtitle("v2003 primary baseline; window-aligned first exposure") ///
-     note("csdid dripw, not-yet-treated controls, wave-ordinal time. 95% CI." ///
-          "Pre-treatment periods left of dashed line; aggregate pre-trend p = `pre_p'.") ///
-@@ -74,11 +111,11 @@
-     xline(-0.5, lcolor(red) lpattern(dash)) ///
-     graphregion(color(white)) bgcolor(white)
--graph export "5. output/figures/fig_eventstudy_csdid_nb2005.pdf", replace
--di as text "  Saved: fig_eventstudy_csdid_nb2005.pdf"
-+graph export "5. output/figures/fig_eventstudy_csdid_v2003.pdf", replace
-+di as text "  Saved: fig_eventstudy_csdid_v2003.pdf"
- 
- * ================= (2) estimator-comparison forest plot =================
- * Verified numbers matching tab_estimator_comparison.tex (rows 1-3,5-8) plus the
- * BJS imputation estimator (Borusyak-Jaravel-Spiess 2024; Roth et al. 2023 Table 2),
--* from diag_roth2023_bjs_nb2005.log 2026-07-21 (controls, N=217,777).
-+* from diag_roth2023_bjs_v2003.log 2026-07-21 (controls, N=217,777).
- * NOTE 2026-07-21: rows updated to current table values; the prior hardcode was a
- * stale pre-rebuild set (TWFE -0.0194, CS -0.0117, episodic -0.0178).
-@@ -113,8 +150,8 @@
-     ytitle("") xtitle("Estimated effect on P(any communal conflict)") ///
-     title("Estimator Comparison: Eight Estimates, One Sign") ///
--    subtitle("nb2005 baseline; 95% confidence intervals") ///
-+    subtitle("v2003 baseline; 95% confidence intervals") ///
-     legend(off) graphregion(color(white)) bgcolor(white)
--graph export "5. output/figures/fig_estimator_comparison_nb2005.pdf", replace
--di as text "  Saved: fig_estimator_comparison_nb2005.pdf"
-+graph export "5. output/figures/fig_estimator_comparison_v2003.pdf", replace
-+di as text "  Saved: fig_estimator_comparison_v2003.pdf"
- 
- di as text " "
 --- a/11_export_staggered_windowed_nb2005.do
 +++ b/11_export_staggered_windowed_v2003.do
 @@ -1,11 +1,28 @@
@@ -1530,8 +1425,13 @@
 +    use "3. temp/warga_event_specific_v2003.dta", clear
      drop if missing(bw)
      quietly summarize bw [aw=n_treat_event]
-@@ -193,6 +231,6 @@
- local jwp_a = cond(`cs_prechip_conflict_any'<0.1,   string(`cs_prechip_conflict_any',"%5.3f"),   string(`cs_prechip_conflict_any',"%4.2f"))
+@@ -190,9 +228,9 @@
+ * macro inside file write; and name the handle 'fh' (not 't') to avoid collisions.
+ * joint-Wald p: 3 decimals if <0.1, else 2 (keeps 0.017 sharp, 0.49 clean)
+-local jwp_w = cond(`cs_prechip_conflict_warga'<0.1, string(`cs_prechip_conflict_warga',"%5.3f"), string(`cs_prechip_conflict_warga',"%4.2f"))
+-local jwp_a = cond(`cs_prechip_conflict_any'<0.1,   string(`cs_prechip_conflict_any',"%5.3f"),   string(`cs_prechip_conflict_any',"%4.2f"))
++local jwp_w = cond(`cs_prechip_conflict_communal'<0.1, string(`cs_prechip_conflict_communal',"%5.3f"), string(`cs_prechip_conflict_communal',"%4.2f"))
++local jwp_a = cond(`cs_prechip_conflict_gate'<0.1,   string(`cs_prechip_conflict_gate',"%5.3f"),   string(`cs_prechip_conflict_gate',"%4.2f"))
  capture file close fh
 -file open fh using "5. output/tables/tab_staggered_windowed_nb2005.tex", write replace
 -file write fh "% Auto-generated by 11_export_staggered_windowed_nb2005.do (\(...\) math; ==$$ equivalent)" _n
@@ -1539,7 +1439,84 @@
 +file write fh "% Auto-generated by 11_export_staggered_windowed_v2003.do (\(...\) math; ==$$ equivalent)" _n
  file write fh "% Panel A joint-Wald from estat pretrend; Panel C composite from stacked_event_specific.dta (13_stacked), warga from warga_event_specific.dta (31_warga_shocklevel)." _n
  file write fh "\begin{tabular}{lcc}" _n
-@@ -270,5 +308,5 @@
+@@ -202,44 +240,44 @@
+ file write fh "\midrule" _n
+ file write fh "\multicolumn{3}{l}{\emph{Panel A: Callaway--Sant'Anna (2021), not-yet-treated control}} \\" _n
+-local star_w = cond(`cs_p_conflict_warga'<0.01,"***",cond(`cs_p_conflict_warga'<0.05,"**",cond(`cs_p_conflict_warga'<0.1,"*","")))
+-local star_a = cond(`cs_p_conflict_any'<0.01,"***",cond(`cs_p_conflict_any'<0.05,"**",cond(`cs_p_conflict_any'<0.1,"*","")))
++local star_w = cond(`cs_p_conflict_communal'<0.01,"***",cond(`cs_p_conflict_communal'<0.05,"**",cond(`cs_p_conflict_communal'<0.1,"*","")))
++local star_a = cond(`cs_p_conflict_gate'<0.01,"***",cond(`cs_p_conflict_gate'<0.05,"**",cond(`cs_p_conflict_gate'<0.1,"*","")))
+ local sup_w = cond("`star_w'"=="","","^{`star_w'}")
+ local sup_a = cond("`star_a'"=="","","^{`star_a'}")
+-file write fh "Overall ATT (simple) & \(" %6.4f (`cs_att_conflict_warga') "`sup_w'\) & \(" %6.4f (`cs_att_conflict_any') "`sup_a'\) \\" _n
+-file write fh " & (" %6.4f (`cs_se_conflict_warga') ") & (" %6.4f (`cs_se_conflict_any') ") \\" _n
+-file write fh "Pre-trend, average lead (\(p\)) & \(" %6.4f (`cs_preb_conflict_warga') "\) (" %4.2f (`cs_prep_conflict_warga') ") & \(" %6.4f (`cs_preb_conflict_any') "\) (" %4.2f (`cs_prep_conflict_any') ") \\" _n
++file write fh "Overall ATT (simple) & \(" %6.4f (`cs_att_conflict_communal') "`sup_w'\) & \(" %6.4f (`cs_att_conflict_gate') "`sup_a'\) \\" _n
++file write fh " & (" %6.4f (`cs_se_conflict_communal') ") & (" %6.4f (`cs_se_conflict_gate') ") \\" _n
++file write fh "Pre-trend, average lead (\(p\)) & \(" %6.4f (`cs_preb_conflict_communal') "\) (" %4.2f (`cs_prep_conflict_communal') ") & \(" %6.4f (`cs_preb_conflict_gate') "\) (" %4.2f (`cs_prep_conflict_gate') ") \\" _n
+ * [2026-08-06] df no longer hardcoded as (10): each column prints its own r(df)
+ * from estat pretrend, so a specification change in either outcome is visible.
+-local jwdf_w = strtrim(string(`cs_predf_conflict_warga', "%3.0f"))
+-local jwdf_a = strtrim(string(`cs_predf_conflict_any',   "%3.0f"))
+-file write fh "Pre-trend, joint Wald (\(p\)) & \(\chi^2(`jwdf_w')=" %4.1f (`cs_prechi_conflict_warga') "\) (`jwp_w') & \(\chi^2(`jwdf_a')=" %4.1f (`cs_prechi_conflict_any') "\) (`jwp_a') \\" _n
++local jwdf_w = strtrim(string(`cs_predf_conflict_communal', "%3.0f"))
++local jwdf_a = strtrim(string(`cs_predf_conflict_gate',   "%3.0f"))
++file write fh "Pre-trend, joint Wald (\(p\)) & \(\chi^2(`jwdf_w')=" %4.1f (`cs_prechi_conflict_communal') "\) (`jwp_w') & \(\chi^2(`jwdf_a')=" %4.1f (`cs_prechi_conflict_gate') "\) (`jwp_a') \\" _n
+ file write fh "\midrule" _n
+ file write fh "\multicolumn{3}{l}{\emph{Panel B: Sun--Abraham (2021) IW, never-treated control}} \\" _n
+-local z=`sa_tp0_conflict_warga'/`sa_tp0se_conflict_warga'
++local z=`sa_tp0_conflict_communal'/`sa_tp0se_conflict_communal'
+ local sw=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
+-local z=`sa_tp0_conflict_any'/`sa_tp0se_conflict_any'
++local z=`sa_tp0_conflict_gate'/`sa_tp0se_conflict_gate'
+ local sa=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
+ local supw = cond("`sw'"=="","","^{`sw'}")
+ local supa = cond("`sa'"=="","","^{`sa'}")
+-file write fh "Effect at \(t_{0}\) & \(" %6.4f (`sa_tp0_conflict_warga') "`supw'\) & \(" %6.4f (`sa_tp0_conflict_any') "`supa'\) \\" _n
+-file write fh " & (" %6.4f (`sa_tp0se_conflict_warga') ") & (" %6.4f (`sa_tp0se_conflict_any') ") \\" _n
+-local z=`sa_tp1_conflict_warga'/`sa_tp1se_conflict_warga'
++file write fh "Effect at \(t_{0}\) & \(" %6.4f (`sa_tp0_conflict_communal') "`supw'\) & \(" %6.4f (`sa_tp0_conflict_gate') "`supa'\) \\" _n
++file write fh " & (" %6.4f (`sa_tp0se_conflict_communal') ") & (" %6.4f (`sa_tp0se_conflict_gate') ") \\" _n
++local z=`sa_tp1_conflict_communal'/`sa_tp1se_conflict_communal'
+ local sw=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
+-local z=`sa_tp1_conflict_any'/`sa_tp1se_conflict_any'
++local z=`sa_tp1_conflict_gate'/`sa_tp1se_conflict_gate'
+ local sa=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
+ local supw = cond("`sw'"=="","","^{`sw'}")
+ local supa = cond("`sa'"=="","","^{`sa'}")
+-file write fh "Effect at \(t_{+1}\) & \(" %6.4f (`sa_tp1_conflict_warga') "`supw'\) & \(" %6.4f (`sa_tp1_conflict_any') "`supa'\) \\" _n
+-file write fh " & (" %6.4f (`sa_tp1se_conflict_warga') ") & (" %6.4f (`sa_tp1se_conflict_any') ") \\" _n
+-local z=`sa_tm2_conflict_warga'/`sa_tm2se_conflict_warga'
++file write fh "Effect at \(t_{+1}\) & \(" %6.4f (`sa_tp1_conflict_communal') "`supw'\) & \(" %6.4f (`sa_tp1_conflict_gate') "`supa'\) \\" _n
++file write fh " & (" %6.4f (`sa_tp1se_conflict_communal') ") & (" %6.4f (`sa_tp1se_conflict_gate') ") \\" _n
++local z=`sa_tm2_conflict_communal'/`sa_tm2se_conflict_communal'
+ local sw=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
+-local z=`sa_tm2_conflict_any'/`sa_tm2se_conflict_any'
++local z=`sa_tm2_conflict_gate'/`sa_tm2se_conflict_gate'
+ local sa=cond(abs(`z')>2.576,"***",cond(abs(`z')>1.96,"**",cond(abs(`z')>1.645,"*","")))
+ local supw = cond("`sw'"=="","","^{`sw'}")
+ local supa = cond("`sa'"=="","","^{`sa'}")
+-local tm2w = string(`sa_tm2_conflict_warga',"%6.4f")
+-if `sa_tm2_conflict_warga'>=0 local tm2w "+`tm2w'"
+-local tm2a = string(`sa_tm2_conflict_any',"%6.4f")
+-if `sa_tm2_conflict_any'>=0 local tm2a "+`tm2a'"
++local tm2w = string(`sa_tm2_conflict_communal',"%6.4f")
++if `sa_tm2_conflict_communal'>=0 local tm2w "+`tm2w'"
++local tm2a = string(`sa_tm2_conflict_gate',"%6.4f")
++if `sa_tm2_conflict_gate'>=0 local tm2a "+`tm2a'"
+ file write fh "Pre-lead \(t_{-2}\) (placebo) & \(`tm2w'`supw'\) & \(`tm2a'`supa'\) \\" _n
+ * warga Panel C cells (definition-stable outcome); --- if warga event file absent
+@@ -263,12 +301,12 @@
+ file write fh "Earthquake events (clusters) & `wc4' & `ev_N' \\" _n
+ file write fh "\midrule" _n
+-file write fh "Baseline mean (pooled) & " %5.3f (`base_conflict_warga') " & " %5.3f (`base_conflict_any') " \\" _n
+-file write fh "Pre-treatment mean, ever-treated & " %5.3f (`cs_pretmean_conflict_warga') " & " %5.3f (`cs_pretmean_conflict_any') " \\" _n
+-file write fh "Observations & " %9.0fc (`cs_N_conflict_warga') " & " %9.0fc (`cs_N_conflict_any') " \\" _n
++file write fh "Baseline mean (pooled) & " %5.3f (`base_conflict_communal') " & " %5.3f (`base_conflict_gate') " \\" _n
++file write fh "Pre-treatment mean, ever-treated & " %5.3f (`cs_pretmean_conflict_communal') " & " %5.3f (`cs_pretmean_conflict_gate') " \\" _n
++file write fh "Observations & " %9.0fc (`cs_N_conflict_communal') " & " %9.0fc (`cs_N_conflict_gate') " \\" _n
+ file write fh "\bottomrule" _n
+ file write fh "\multicolumn{3}{p{0.92\linewidth}}{\footnotesize\emph{Notes:} Panel~A reports analytical influence-function SEs and Panel~B village-clustered SEs in parentheses. The average pre-trend does not reject, but a joint Wald test of all pre-treatment group-time ATT(\(g,t\)) coefficients rejects for the composite outcome (the aggregated event-study leads oscillate in sign rather than trending toward the post-treatment decline), while the definition-stable \emph{warga} outcome passes cleanly. Panel~C treats the earthquake, not the village, as the unit of assignment: the treated-village-weighted ATT is stacked across the `ev_N' earthquakes and its SE comes from an event-level block bootstrap that resamples whole earthquakes (9{,}999 draws); the naive village-clustered SE for this estimand understates uncertainty because treatment is driven by `ev_N' shocks. The equal-event mean weights each earthquake equally (`ev_neg' of `ev_N' negative). Conley spatial-HAC SEs at 50--150 km cutoffs and kabupaten-level clustering leave the composite reduced-form estimate significant at the 1 percent level (Section~6); under a deliberately conservative province-level wild-cluster bootstrap (few clusters), the pooled staggered ATT does not reject at conventional levels (\(p=0.16\)), which we report rather than suppress. Pre-treatment mean = mean outcome among ever-treated villages before first exposure. \(^{*}p<0.1\), \(^{**}p<0.05\), \(^{***}p<0.01\).}\\" _n
  file write fh "\end{tabular}" _n
  file close fh
 -di as text "Wrote: 5. output/tables/tab_staggered_windowed_nb2005.tex"

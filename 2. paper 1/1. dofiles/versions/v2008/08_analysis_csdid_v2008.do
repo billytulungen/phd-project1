@@ -186,7 +186,7 @@ foreach y in conflict_communal conflict_gate {
     if "`y'" == "conflict_communal" {
         capture csdid_plot, ///
             title("CS(2021): First Earthquake Exposure (MMI>=VI) on Conflict") ///
-            subtitle("Window-aligned first exposure; outcome = warga conflict") ///
+            subtitle("Window-aligned first exposure; outcome = communal conflict (warga or suku)") ///
             xtitle("Waves relative to first exposure") ytitle("ATT") ///
             yline(0, lcolor(gray) lpattern(dash)) legend(off)
         if _rc == 0 {

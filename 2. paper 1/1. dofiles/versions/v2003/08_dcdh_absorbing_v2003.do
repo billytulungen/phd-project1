@@ -146,8 +146,8 @@ foreach y in conflict_communal conflict_gate {
             twoway (rcap hi lo rel, lcolor(navy)) ///
                    (scatter coef rel, mcolor(navy) msymbol(O)), ///
                 xtitle("PODES waves relative to first MMI{&ge}VI exposure") ///
-                ytitle("Effect on P(any communal conflict)") ///
-                title("dCdH Event Study: Composite Communal Conflict") ///
+                ytitle("Effect on P(mass brawl, gate)") ///
+                title("dCdH Event Study: Mass Brawl (gate item)") ///
                 subtitle("v2003 primary baseline; absorbing window-aligned first exposure") ///
                 note("did_multiplegt_dyn, village-clustered SEs, 95% CI." ///
                      "Period 0 is the normalised reference; placebos left of the dashed line.") ///

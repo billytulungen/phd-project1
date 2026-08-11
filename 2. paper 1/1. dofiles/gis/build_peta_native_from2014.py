@@ -218,7 +218,14 @@ rows = []
 for prio, col in enumerate(ALT_COLS):
     m = mfd_alt[is_desa(mfd_alt[col]) & mfd_alt["id2013_1"].isin(POLY13)][[col, "id2013_1"]].copy()
     m = m[m[col].isin(missing)]
-    m = m[m[col].str[:2] == m["id2013_1"].str[:2]]          # province validation
+    # Province validation alone is far too weak here. Audited on the 2011 anchor:
+    # of 267 L1 fills, only 61.8% carried the same village name as the polygon
+    # they borrowed and 50.6% sat in a different KECAMATAN. BPS resequences codes
+    # between vintages, so the same 10 digits can denote different villages, and a
+    # province gate cannot see that. Requiring the kecamatan prefix (first 7
+    # digits) to agree removes the resequencing cases while keeping genuine
+    # pemekaran children, which stay inside their parent's kecamatan.
+    m = m[m[col].str[:7] == m["id2013_1"].str[:7]]          # kecamatan validation
     m = m.rename(columns={col: KEY, "id2013_1": "id_shp"})
     m["prio"] = prio
     rows.append(m)
@@ -231,7 +238,7 @@ if len(asg):
 else:
     best = asg
 L1 = dissolve_layer(best, "L1_mfd_altvintage")
-log.info(f"  L1 recovered: {len(L1):,} desa (province-validated)")
+log.info(f"  L1 recovered: {len(L1):,} desa (kecamatan-validated)")
 
 # ══ STEP 5: L2 — chain-crosswalk fill (province-validated) ════════════════════
 # The chain carries fuzzy and manual tiers the raw MFD columns do not. Route:

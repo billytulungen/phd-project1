@@ -142,7 +142,7 @@ di as text "  (6) w0=" %8.4f _b[d6_w0] " (" %6.4f _se[d6_w0] ")  w1=" %8.4f _b[d
 
 * conflict_communal for text
 reghdfe conflict_communal d6_w1 $ctrl_base, absorb(village_code wave_num) vce(cluster village_code)
-di as text "  [warga] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
+di as text "  [communal] d6_w1: " %8.4f _b[d6_w1] " (" %7.4f _se[d6_w1] ")  N=" e(N)
 
 * ── [2026-08-05] Kabupaten-clustered inference for the headline column ────────
 * The table below reports village-clustered SEs, the field convention. But
@@ -171,7 +171,7 @@ di as text "    d6_w1   SE=`se_kabE' t=`t_kabE' p=`p_kabE'"
 
 esttab m0 m0c m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_v2003.tex", replace ///
     booktabs label nomtitles                                           ///
-    mgroups("Outcome: any communal conflict (binary)", pattern(1 0 0 0 0 0 0 0) ///
+    mgroups("Outcome: mass brawl, gate item (binary)", pattern(1 0 0 0 0 0 0 0) ///
         prefix(\multicolumn{@span}{c}{) suffix(}) span erepeat(\cmidrule(lr){@span})) ///
     b(4) se(4) star(* 0.1 ** 0.05 *** 0.01)                            ///
     keep(D_treat mmi_w1 d6_w1 d6_w2 d6_w3 d5_w1 d7_w1 d6_w0)           ///
@@ -190,8 +190,8 @@ esttab m0 m0c m1 m2 m3 m4 m5 m6 using "5. output/tables/tab_main_windowed_v2003.
         "All specifications include village and survey-wave fixed effects, plus seven baseline village" ///
         "characteristics interacted with wave dummies: household electricity, paved road, internet access," ///
         "police post, health centre, primary schools, and distance to the district capital." ///
-        "Baseline values are taken from PODES 2003 (enumerated August 2002), before the sample period," ///
-        "so they cannot themselves respond to exposure. Lagged rather than baseline covariates would be" ///
+        "Baseline values are taken from its own first wave (2003, enumerated August 2002), which is" ///
+        "contemporaneous with the first sample wave, so it is NOT pre-treatment for villages exposed before August 2002. Lagged rather than baseline covariates would be" ///
         "bad controls: exposure raises primary schools and paved roads and lowers police presence" ///
         "(see the mechanism table on village characteristics)." ///   // [2026-07-29] \ref{} dibuang: esttab meng-escape garis bawah menjadi \_ di dalam nama label, dan LaTeX menolaknya "Missing \endcsname"
         "Exposure windows are May-to-May 12-month blocks aligned to PODES enumeration;" ///

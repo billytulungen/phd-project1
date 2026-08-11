@@ -37,7 +37,11 @@ warnings.filterwarnings("ignore")
 ROOT     = Path("/Users/billytulungen/PhD Project/2. paper 1")
 ROOT_KRB = Path("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/kawasan rawan gempa/vector")
 KRB_GPKG = ROOT_KRB / "00. INDONESIA_kelas.gpkg"
-LOG_FILE = ROOT / "2. log/krb_spatial_join_native.log"
+# One fixed log path in mode "w" shared by every anchor meant the b2003 run
+# overwrote the 2008 and 2011 logs, destroying the only evidence those joins
+# ever ran. Name the log after the anchor.
+_LOGTAG = "_" + sys.argv[1].replace("nb", "") if len(sys.argv) > 1 else "_all"
+LOG_FILE = ROOT / f"2. log/krb_spatial_join_native{_LOGTAG}.log"
 
 _ALL_NATIVE_SPECS = [
     # 2003 reuses the existing peta_desa_2003.gpkg from build_peta_2003.py

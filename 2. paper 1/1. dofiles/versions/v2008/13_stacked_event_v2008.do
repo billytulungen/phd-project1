@@ -38,12 +38,12 @@ log using "2. log/13_stacked_event_v2008.log", replace text
 
 di as text "==== Stacked event-by-event DiD — $S_DATE $S_TIME ===="
 
-* ---- village -> first-event assignment (stable key id_parent_2003) ----
+* ---- village -> first-event assignment (stable key id_parent_2008) ----
 import delimited "3. temp/event_assignment_v2008.csv", clear stringcols(1)
 replace id_parent_2008 = string(real(id_parent_2008), "%010.0f") if !mi(real(id_parent_2008))
-rename id_parent_2008 id_parent_2003
+rename id_parent_2008 id_parent_2008
 rename first_event_id ev_id
-keep id_parent_2003 ev_id onset_wave
+keep id_parent_2008 ev_id onset_wave
 tempfile assign
 save `assign'
 
@@ -71,19 +71,19 @@ if _rc {
     replace wave_num = 7 if year_podes == 2024
     label var wave_num "PODES wave index (2 = 2008 ... 7 = 2024)"
 }
-merge m:1 id_parent_2003 using `assign', keep(master match) nogenerate
+merge m:1 id_parent_2008 using `assign', keep(master match) nogenerate
 * never-treated: onset_wave missing -> set high so they are always "not yet treated"
 gen own_onset = onset_wave
 replace own_onset = 99 if missing(own_onset)
-keep id_parent_2003 village_code wave_num conflict_gate own_onset ev_id
+keep id_parent_2008 village_code wave_num conflict_gate own_onset ev_id
 tempfile base
 save `base'
 
 * ---- usable events: onset 3-8, >=20 in-sample first-treated villages ----
 use `base', clear
 preserve
-    keep if own_onset >= 3 & own_onset <= 8
-    bysort ev_id id_parent_2003: keep if _n == 1
+    keep if own_onset >= 3 & own_onset <= 7
+    bysort ev_id id_parent_2008: keep if _n == 1
     contract ev_id own_onset, freq(n_treat)
     keep if n_treat >= 20
     sort own_onset n_treat
@@ -98,7 +98,7 @@ di as text "  number of usable events = `NEV'"
 * ---- build stacks ----
 tempfile stackacc
 local first = 1
-levelsof ev_id if own_onset >= 3 & own_onset <= 8, local(evlist)
+levelsof ev_id if own_onset >= 3 & own_onset <= 7, local(evlist)
 foreach e of local evlist {
     * onset wave of this event
     quietly {
@@ -120,7 +120,7 @@ foreach e of local evlist {
     gen byte post = (wave_num >= `oe')
     gen byte D = treated * post
     gen stack = "`e'"
-    keep id_parent_2003 village_code wave_num conflict_gate treated post D rel stack
+    keep id_parent_2008 village_code wave_num conflict_gate treated post D rel stack
     if `first' == 1 {
         save `stackacc', replace
         local first = 0

@@ -84,7 +84,7 @@ save `base'
 * ---- usable events: onset 3-8, >=20 in-sample first-treated villages ----
 use `base', clear
 preserve
-    keep if own_onset >= 3 & own_onset <= 8
+    keep if own_onset >= 3 & own_onset <= 9
     bysort ev_id id_parent_2003: keep if _n == 1
     contract ev_id own_onset, freq(n_treat)
     keep if n_treat >= 20
@@ -100,7 +100,7 @@ di as text "  number of usable events = `NEV'"
 * ---- build stacks ----
 tempfile stackacc
 local first = 1
-levelsof ev_id if own_onset >= 3 & own_onset <= 8, local(evlist)
+levelsof ev_id if own_onset >= 3 & own_onset <= 9, local(evlist)
 foreach e of local evlist {
     * onset wave of this event
     quietly {

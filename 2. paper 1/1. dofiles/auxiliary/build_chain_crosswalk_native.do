@@ -14,9 +14,17 @@
 *   2003    id2003          village_crosswalk_1998_2013   (84.1% reach 2013 polys)
 *   2005    id2005          village_crosswalk_1998_2013   (91.0%)
 *   2008    idpodes         village_crosswalk_1998_2013   (97.8%)
-*   2011    id2011_1        village_crosswalk_2010_2015   (97.8%; the 1998-2013
-*                           file's idpodes11 reaches only 79.6% and is used only
-*                           as a supplement)
+*   2011    id2011_1        village_crosswalk_2010_2015   (97.8%)
+*
+* CORRECTION 2026-08-11. An earlier version of this header claimed idpodes11 in
+* the 1998-2013 file reaches only 79.6%, which was the measurement WITHOUT the
+* `id_podes11 -> idpodes11` rename that line 121 performs (7 of 34 province DBFs
+* use the underscore name, so eight provinces were silently absent). Measured
+* correctly, idpodes11 reaches 97.4%, essentially the same as id2011_1's 97.8%.
+* The CW10 anchor column is retained because it is marginally wider, but the
+* choice is a near-tie, not the four-fifths-versus-all gap once claimed. Note the
+* separate point that WAVE-2011 rows are keyed on idpodes11, not id2011_1: PODES
+* wave ids live in the idpodes11 code space.
 *
 * Routing per wave (waves < ANCHOR are not built):
 *   wave == ANCHOR : self-map, then the PODES-roster self-anchor fix
@@ -227,6 +235,7 @@ di as text "  distinct anchor ids (`ACOL'): " r(N)
 use `anchorlin', clear
 keep id2013_1 `ACOL'
 _isdesa id2013_1
+sort id2013_1 `ACOL'
 duplicates drop id2013_1, force
 rename id2013_1 key13
 rename `ACOL' anchor_via13
@@ -243,7 +252,8 @@ if "`ASRC'" == "CW10" {
     keep id2013_1 _alt
     _isdesa id2013_1
     _isdesa _alt
-    duplicates drop id2013_1, force
+    sort id2013_1 `ACOL'
+duplicates drop id2013_1, force
     rename id2013_1 key13
     rename _alt anchor_via13
     merge 1:1 key13 using `map13toA_primary', keep(1) nogen
@@ -260,6 +270,7 @@ use `lineage10', clear
 keep idpodes14 id2013_1
 _isdesa idpodes14
 _isdesa id2013_1
+sort idpodes14 id2013_1
 duplicates drop idpodes14, force
 rename id2013_1 key13
 merge m:1 key13 using `map13toA', keepusing(anchor_via13) keep(1 3) nogen
@@ -308,7 +319,7 @@ foreach w in 2005 2008 2011 {
     if `w' == `ANCHOR' continue          // handled by the anchor roster
     if `w' == 2005 local WCOL "id2005"
     if `w' == 2008 local WCOL "idpodes"
-    if `w' == 2011 local WCOL "id2011_1"
+    if `w' == 2011 local WCOL "idpodes11"
 
     use `lineage98', clear
     if "`ASRC'" == "CW10" {
@@ -320,12 +331,18 @@ foreach w in 2005 2008 2011 {
         rename anchor_via13 `ACOL'
     }
     if `w' == 2011 {
-        * id2011_1 is sparse in the 1998-2013 file; fall back to idpodes11
-        replace `WCOL' = idpodes11 if mi(`WCOL') | `WCOL'=="" | strlen(`WCOL')!=10
+        * PODES-2011 wave ids are idpodes11 codes, so that is the primary key.
+        * id2011_1 (the MFD 2011 master-file code) is only a fallback: the two
+        * differ on 554 lineage rows, and keying on id2011_1 first sent 157 of
+        * them to a row belonging to a different village.
+        * NOTE: 7 of 34 province DBFs name the column id_podes11; the rename at
+        * the top of this file is what lifts idpodes11 reach from 80.9% to 97.4%.
+        replace `WCOL' = id2011_1 if mi(`WCOL') | `WCOL'=="" | strlen(`WCOL')!=10
     }
     keep `WCOL' `ACOL'
     _isdesa `WCOL'
     _isdesa `ACOL'
+    sort `WCOL' `ACOL'
     duplicates drop `WCOL', force
     rename `WCOL' wave_id
     rename `ACOL' id_parent_`ANCHOR'
@@ -591,9 +608,10 @@ replace anchor_method = "self_`ANCHOR'" if (mi(anchor_method)|anchor_method=="")
 ********************************************************************************
 di as text _newline "=== D2. PODES-roster self-anchor ==="
 
-* the pre-aggregate labels the first wave 2002 (field year), not 2003
+* podes_full_preaggregate labels the first wave 2003 (BPS release label), NOT
+* 2002. Mapping the 2003 anchor to 2002 here made the roster empty and silently
+* turned the PODES-roster self-anchor fix into a no-op. Verified 2026-08-11.
 local ROSTER_YR = `ANCHOR'
-if `ANCHOR' == 2003 local ROSTER_YR 2002
 
 preserve
     use "3. temp/podes_full_preaggregate.dta", clear
@@ -621,7 +639,6 @@ preserve
     rename id_raw_str wave_id
     gen str60 _nmw = upper(subinstr(subinstr(subinstr(desa, " ", "", .), ".", "", .), "-", "", .))
     * re-label the field-year wave back to the BPS wave label used here
-    replace year_podes = `ANCHOR' if year_podes == `ROSTER_YR' & `ROSTER_YR' != `ANCHOR'
     keep wave_id year_podes _nmw
     duplicates drop wave_id year_podes, force
     tempfile wavenames
@@ -655,7 +672,10 @@ replace anchor_method      = "self_`ANCHOR'" if year_podes == `ANCHOR'
 gen byte unresolved = mi(id_parent_`ANCHOR') | id_parent_`ANCHOR'==""
 replace id_parent_`ANCHOR' = id2003          if unresolved
 replace anchor_method      = "fallback_2003" if unresolved
-rename id2003 id_parent_2003
+* For ANCHOR==2003 the anchor variable is already called id_parent_2003, so the
+* rename-back would collide (r(110)). Guard it.
+if `ANCHOR' != 2003 rename id2003 id_parent_2003
+if `ANCHOR' == 2003 drop id2003
 
 ********************************************************************************
 * E. Validation and per-wave anchor rate

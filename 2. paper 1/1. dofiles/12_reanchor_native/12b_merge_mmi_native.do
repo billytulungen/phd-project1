@@ -131,11 +131,14 @@ di "  fabricated zeros inside the estimation sample (must be 0): " r(N)
 assert !(has_geometry == 0 & in_sample == 1)
 
 * ── Step 6: interval exposure (windowed) ───────────────────────────────────────
-bysort `KEY' (year_podes): gen int _prev_fy = year_podes[_n-1]
+* Window bounds come from FIELD years, not wave labels. With labels, the 2005
+* wave's interval would be (2003, 2004] and would miss every calendar-2003 event,
+* even though those fall between the August-2002 enumeration and May 2005.
+bysort `KEY' (year_podes): gen int _prev_fy = field_year[_n-1]
 preserve
-    keep `KEY' year_podes _prev_fy
+    keep `KEY' year_podes field_year _prev_fy
     keep if !missing(_prev_fy)
-    rename year_podes _wave_year
+    rename field_year _wave_year
     expand 7
     bysort `KEY' _wave_year: gen int _offset = _n
     gen int _eq_year = _wave_year - _offset
@@ -145,7 +148,7 @@ preserve
         keep(1 3) keepusing(D_mmi6 D_mmi7) nogen
     replace D_mmi6 = 0 if missing(D_mmi6)
     replace D_mmi7 = 0 if missing(D_mmi7)
-    rename _wave_year year_podes
+    drop _wave_year
     collapse (max)   D_exposure_interval  = D_mmi6 ///
                      D_exposure_interval7 = D_mmi7 ///
              (sum)   n_exposed_years      = D_mmi6 ///

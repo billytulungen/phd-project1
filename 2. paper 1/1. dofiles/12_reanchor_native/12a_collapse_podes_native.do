@@ -281,8 +281,15 @@ foreach w of local WAVES {
     local prev `w'
 }
 
+* field_year is the year the wave was ENUMERATED, which is not the label for the
+* first wave: PODES 2003 was fielded in August 2002. 12b builds the MMI lags as
+* field_year - k, so equating the two sent v2003's first wave looking for lags at
+* 2002/2001/2000 instead of 2001/2000/1999 -- and let calendar-2002 events that
+* happened AFTER the August enumeration count as its L1 exposure.
 gen int field_year = year_podes
-la var field_year "Actual enumeration year (= year_podes for all waves)"
+replace field_year = 2002 if year_podes == 2003
+la var field_year "Actual enumeration year (2003 wave was fielded Aug 2002)"
+assert field_year == year_podes if year_podes != 2003
 
 frame copy default lag_frame
 frame lag_frame {

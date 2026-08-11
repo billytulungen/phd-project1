@@ -77,7 +77,11 @@ ROOT_GIS = Path(
 EQ_CSV_PRIMARY = ROOT / "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv"
 EQ_CSV_LEGACY  = ROOT / "00. rawdata/Earthquake/usgs_earthquakes_combined.csv"
 
-LOG_FILE = ROOT / "2. log/mmi_spatial_join_native.log"
+# One fixed log path in mode "w" shared by every anchor meant the b2003 run
+# overwrote the 2008 and 2011 logs, destroying the only evidence those joins
+# ever ran. Name the log after the anchor.
+_LOGTAG = "_" + sys.argv[1].replace("nb", "") if len(sys.argv) > 1 else "_all"
+LOG_FILE = ROOT / f"2. log/mmi_spatial_join_native{_LOGTAG}.log"
 LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 
 _ALL_NATIVE_SPECS = [

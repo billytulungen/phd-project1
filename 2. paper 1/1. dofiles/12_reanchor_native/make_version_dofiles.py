@@ -48,6 +48,13 @@ SRC = ROOT / "1. dofiles"
 
 # The DiD core the four-version comparison rests on. --all extends to every
 # nb2005 Tier-B file.
+# NOTE: 10_eventstudy_estcomp_figs_nb2005.do is deliberately NOT generated. It
+# does not estimate anything: it `input`s a hardcoded matrix of nb2005
+# conflict_any results and plots them. Token-renamed, it would export those same
+# numbers as fig_estimator_comparison_v<year>.pdf captioned "v<year> baseline",
+# i.e. one version's figure showing another version's estimates of another
+# outcome. It has to be rewritten to read each version's saved estimates before
+# it can join the battery.
 CORE_FILES = [
     "06_analysis_main_windowed_nb2005.do",
     "08_analysis_csdid_nb2005.do",
@@ -57,7 +64,6 @@ CORE_FILES = [
     "34_pretrends_power_nb2005.do",
     "35_honestdid_csdid_nb2005.do",
     "08_honestdid_sa_nb2005.do",
-    "10_eventstudy_estcomp_figs_nb2005.do",
     "11_export_staggered_windowed_nb2005.do",
 ]
 
@@ -254,6 +260,12 @@ def token_map(y: str) -> list:
         ("3. temp/warga_event_specific.dta", f"3. temp/warga_event_specific_v{y}.dta"),
         ("3. temp/tab_evinf_panelA_stacked.dta", f"3. temp/tab_evinf_panelA_stacked_v{y}.dta"),
         # catch-alls last
+        # Use the NATIVE key, not the id_parent_2003 alias. The alias exists only
+        # on the analysis panels; the raw native panels (podes_mmi_p<Y>_b<Y>.dta)
+        # carry id_parent_<Y> alone, so alias-based merges in the files that load
+        # them died with r(111). The native key is present in BOTH, so this is
+        # safe everywhere and removes the dependency on the alias entirely.
+        ("id_parent_2003", f"id_parent_{y}"),
         ("nb2005", f"v{y}"),
         ("p2005", f"p{y}"),
         ("b2005", f"b{y}"),
@@ -302,6 +314,16 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
         if n:
             applied.append(f"{name}x{n}")
 
+    # The stacked design hardcodes the 2005-era wave grid (onset 3..8). A version
+    # with a longer grid silently drops its last cohort: v2003 runs 2..9, so every
+    # earthquake whose onset is the 2024 wave was excluded from its stacked event
+    # set while its own event producer counted them as usable.
+    last_idx = len(version_waves(year)) + 1
+    text, n_on = re.subn(r"own_onset[ \t]*>=[ \t]*3[ \t]*&[ \t]*own_onset[ \t]*<=[ \t]*8",
+                         f"own_onset >= 3 & own_onset <= {last_idx}", text)
+    if n_on:
+        applied.append(f"onset windowx{n_on}")
+
     text, n = strip_gwave_merge(text, gwave_repl(year))
     if n:
         applied.append(f"g_wave mergex{n}")
@@ -318,8 +340,16 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
     # including 2002. Both replacements keep the primary/secondary slots, so no
     # structural edit is needed.
     if not legacy_outcomes:
-        text, n1 = re.subn(r"\bconflict_any\b", "conflict_gate", text)
-        text, n2 = re.subn(r"\bconflict_warga\b", "conflict_communal", text)
+        # `\b` is the wrong boundary here: `_` is a word character, so
+        # \bconflict_any\b does NOT match inside `cs_att_conflict_any`. That
+        # renamed every producer (`local cs_att_conflict_gate`) while leaving the
+        # consumers (`cs_att_conflict_any`) dangling, and the staggered export
+        # crashed on undefined locals in all three versions. Match on
+        # non-alphanumeric boundaries instead so embedded identifiers are caught,
+        # but refuse a trailing underscore so conflict_*_wide survives.
+        _L, _R = r"(?<![A-Za-z0-9])", r"(?![A-Za-z0-9_])"
+        text, n1 = re.subn(_L + r"conflict_any" + _R, "conflict_gate", text)
+        text, n2 = re.subn(_L + r"conflict_warga" + _R, "conflict_communal", text)
         # descriptors inherited from the source described the OLD pair and would
         # now be false; fix the ones that name the concept rather than the variable
         text = text.replace('"(composite)"', '"(gate)"')
@@ -345,6 +375,38 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
     # `replace wave_num = 3 if wave_num == 2` in every v2003 file, which renumbered
     # the anchor wave to 3 and left the 2005 wave with a missing index.
     text = text.replace("@@WAVENUM_FALLBACK@@", wave_num_repl(year))
+
+    # Exhibit text that the outcome swap made FALSE. These strings are printed
+    # into .tex table headers and figure captions, so a stale one becomes a false
+    # claim in the paper rather than a stale comment in a do-file.
+    prewave = {"2003": "its own first wave (2003, enumerated August 2002)",
+               "2005": "PODES 2003 (enumerated August 2002)",
+               "2008": "PODES 2005",
+               "2011": "PODES 2008"}[year]
+    predisc = {"2003": "contemporaneous with the first sample wave, so it is NOT "
+                       "pre-treatment for villages exposed before August 2002",
+               "2005": "before the sample period, so it cannot itself respond to exposure",
+               "2008": "inside the earthquake history; see the b0_contaminated flag",
+               "2011": "inside the earthquake history; see the b0_contaminated flag"}[year]
+    for old, new in [
+        ("Outcome: any communal conflict (binary)",
+         "Outcome: mass brawl, gate item (binary)"),
+        # The note is written across two `///`-continued string literals in the
+        # source, so it has to be matched line by line, not as one sentence.
+        ("Baseline values are taken from PODES 2003 (enumerated August 2002), before the sample period,",
+         f"Baseline values are taken from {prewave}, which is"),
+        ("so they cannot themselves respond to exposure. Lagged rather than baseline covariates would be",
+         f"{predisc}. Lagged rather than baseline covariates would be"),
+        ("Warga conflict (consistent def.)", "Communal conflict (warga or suku)"),
+        ("Any communal conflict (composite)", "Mass brawl (gate item)"),
+        ("outcome = warga conflict", "outcome = communal conflict (warga or suku)"),
+        ("Effect on P(any communal conflict)", "Effect on P(mass brawl, gate)"),
+        ("dCdH Event Study: Composite Communal Conflict",
+         "dCdH Event Study: Mass Brawl (gate item)"),
+        ("ATT on P(any communal conflict)", "ATT on P(mass brawl, gate)"),
+        ("[warga] ", "[communal] "),
+    ]:
+        text = text.replace(old, new)
 
     text = BANNER.format(src=src_name, year=year, waves=WAVES[year]) + text
     return text, applied
