@@ -2,7 +2,7 @@
 * GENERATED FILE - do not edit by hand.
 * Source   : 1. dofiles/10_eventstudy_estcomp_figs_nb2005.do
 * Generator: 1. dofiles/12_reanchor_native/make_version_dofiles.py
-* Version  : baseline anchor 2003 (waves 2002 2005 2008 2011 2014 2018 2021 2024)
+* Version  : baseline anchor 2003 (waves 2003 2005 2008 2011 2014 2018 2021 2024)
 *
 * wave_num, g_wave and D_treat are NOT rebuilt here: they are carried by
 * 4. cleandata/analysis_panel_v2003.dta, which is the only artifact that knows
@@ -70,7 +70,7 @@ capture confirm variable wave_num
 if _rc {
     gen wave_num = .
     replace wave_num = 2 if year_podes == 2003
-    replace wave_num = 3 if wave_num == 2
+    replace wave_num = 3 if year_podes == 2005
     replace wave_num = 4 if year_podes == 2008
     replace wave_num = 5 if year_podes == 2011
     replace wave_num = 6 if year_podes == 2014

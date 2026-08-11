@@ -280,7 +280,7 @@ BANNER = """********************************************************************
 """
 
 WAVES = {
-    "2003": "2002 2005 2008 2011 2014 2018 2021 2024",
+    "2003": "2003 2005 2008 2011 2014 2018 2021 2024",
     "2005": "2005 2008 2011 2014 2018 2021 2024",
     "2008": "2008 2011 2014 2018 2021 2024",
     "2011": "2011 2014 2018 2021 2024",
@@ -291,7 +291,7 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
     """Return (new_text, list_of_applied_edit_names)."""
     applied = []
     for name, pat, repl in [
-        ("wave_num", WAVE_NUM_BLOCK, wave_num_repl(year).replace("\\", "\\\\")),
+        ("wave_num", WAVE_NUM_BLOCK, "@@WAVENUM_FALLBACK@@"),
         ("D_treat", D_TREAT_BLOCK, D_TREAT_REPL),
         ("ctrl_bxw", CTRL_BXW_GLOBAL, CTRL_BXW_REPL),
         ("expo import", EXPO_IMPORT, EXPO_IMPORT_REPL),
@@ -338,6 +338,13 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
 
     for old, new in token_map(year):
         text = text.replace(old, new)
+
+    # Substitute the generated wave_num fallback LAST. It contains literal
+    # `year_podes == <wave>` comparisons, and one of the rewrites above turns
+    # `year_podes == 2005` into `wave_num == 2`. Injecting earlier produced
+    # `replace wave_num = 3 if wave_num == 2` in every v2003 file, which renumbered
+    # the anchor wave to 3 and left the 2005 wave with a missing index.
+    text = text.replace("@@WAVENUM_FALLBACK@@", wave_num_repl(year))
 
     text = BANNER.format(src=src_name, year=year, waves=WAVES[year]) + text
     return text, applied

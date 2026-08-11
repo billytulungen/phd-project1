@@ -2,7 +2,7 @@
 * GENERATED FILE - do not edit by hand.
 * Source   : 1. dofiles/35_honestdid_csdid_nb2005.do
 * Generator: 1. dofiles/12_reanchor_native/make_version_dofiles.py
-* Version  : baseline anchor 2003 (waves 2002 2005 2008 2011 2014 2018 2021 2024)
+* Version  : baseline anchor 2003 (waves 2003 2005 2008 2011 2014 2018 2021 2024)
 *
 * wave_num, g_wave and D_treat are NOT rebuilt here: they are carried by
 * 4. cleandata/analysis_panel_v2003.dta, which is the only artifact that knows
