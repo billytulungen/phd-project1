@@ -45,12 +45,12 @@ if ANCHOR not in VALID:
 ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
 KEY = f"id_parent_{ANCHOR}"
 
-ALL_WAVES = [2002, 2005, 2008, 2011, 2014, 2018, 2021, 2024]
-FIRST_WAVE = 2002 if ANCHOR == "2003" else int(ANCHOR)
+ALL_WAVES = [2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024]
+FIRST_WAVE = int(ANCHOR)
 WAVES = [w for w in ALL_WAVES if w >= FIRST_WAVE]
-ENUM_MONTH = {w: (8 if w == 2002 else 5) for w in ALL_WAVES}
+ENUM_DATE = {w: ((2002, 8) if w == 2003 else (w, 5)) for w in ALL_WAVES}
 
-CUTS = [(pd.Timestamp(year=w, month=ENUM_MONTH[w], day=1), i)
+CUTS = [(pd.Timestamp(year=ENUM_DATE[w][0], month=ENUM_DATE[w][1], day=1), i)
         for i, w in enumerate(WAVES, start=2)]
 LAST_INDEX = CUTS[-1][1]
 log.info(f"anchor={ANCHOR}  waves={WAVES}  wave index {CUTS[0][1]}..{LAST_INDEX}")

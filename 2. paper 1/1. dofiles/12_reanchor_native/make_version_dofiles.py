@@ -69,12 +69,14 @@ WAVE_NUM_BLOCK = re.compile(
     r"(?:\n[ \t]*(?:la|label)[ \t]+var[ \t]+wave_num.*$)?",
     re.MULTILINE,
 )
-ALL_WAVES = [2002, 2005, 2008, 2011, 2014, 2018, 2021, 2024]
+# Wave LABELS as the analysis panels carry them: the first wave is 2003, the BPS
+# release label, even though it was fielded in August 2002. podes_panel_harmonized
+# labels the same wave 2002; the panels built by 12a do not. Verified 2026-08-11.
+ALL_WAVES = [2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024]
 
 
 def version_waves(year: str) -> list:
-    first = 2002 if year == "2003" else int(year)
-    return [w for w in ALL_WAVES if w >= first]
+    return [w for w in ALL_WAVES if w >= int(year)]
 
 
 def wave_num_repl(year: str) -> str:

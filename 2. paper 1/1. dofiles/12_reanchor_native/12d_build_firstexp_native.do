@@ -35,9 +35,9 @@ if !inlist("`ANCHOR'", "2003", "2005", "2008", "2011") {
 log using "2. log/12d_build_firstexp_p`ANCHOR'.log", replace text
 
 local KEY "id_parent_`ANCHOR'"
-local FIRSTWAVE = cond(`ANCHOR' == 2003, 2002, `ANCHOR')
+local FIRSTWAVE = `ANCHOR'
 
-local ALLWAVES "2002 2005 2008 2011 2014 2018 2021 2024"
+local ALLWAVES "2003 2005 2008 2011 2014 2018 2021 2024"
 local WAVES ""
 foreach w of local ALLWAVES {
     if `w' >= `FIRSTWAVE' local WAVES "`WAVES' `w'"
@@ -60,7 +60,10 @@ collapse (min) first_event = ev, by(`KEY')
 format first_event %td
 di as text "Village-parents (`ANCHOR') with >=1 MMI>=VI event: " _N
 
-* Enumeration date per wave: August for the 2002 wave, May for every other.
+* Enumeration DATE per wave label. Wave 2003 was fielded in August 2002, so its
+* date is neither May nor the label year; deriving it from the label would shift
+* that cohort boundary by nine months and misassign every village first hit
+* between May 2002 and August 2002.
 *
 * WAVE INDEXING STARTS AT 2, NOT 1, IN EVERY VERSION. The 2005-era battery was
 * written against a panel whose first wave was index 2 (it inherited the numbering
@@ -74,8 +77,9 @@ gen g_wave   = .
 local i = 1
 foreach w of local WAVES {
     local i = `i' + 1
-    local mm = cond(`w' == 2002, 8, 5)
-    replace coh_year = `w'  if missing(coh_year) & first_event <= mdy(`mm', 1, `w')
+    local mm = cond(`w' == 2003, 8, 5)
+    local yy = cond(`w' == 2003, 2002, `w')
+    replace coh_year = `w'  if missing(coh_year) & first_event <= mdy(`mm', 1, `yy')
     replace g_wave   = `i'  if coh_year == `w' & missing(g_wave)
 }
 label var g_wave      "Window-aligned first-exposure wave index (2..`i'; missing = never/post-2024)"

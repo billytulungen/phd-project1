@@ -29,7 +29,10 @@ if !inlist("`ANCHOR'", "2003", "2005", "2008", "2011") {
 log using "2. log/12b_merge_mmi_p`ANCHOR'.log", replace text
 
 local KEY "id_parent_`ANCHOR'"
-local FIRSTWAVE = cond(`ANCHOR' == 2003, 2002, `ANCHOR')
+* Wave labels follow the pre-aggregate: the first wave is 2003, its FIELD year
+* is 2002. The zero-fill floor below is set from the field year, not the label.
+local FIRSTWAVE = `ANCHOR'
+local FIRSTFIELD = cond(`ANCHOR' == 2003, 2002, `ANCHOR')
 
 di _dup(74) "="
 di "12b_merge_mmi_native.do  ANCHOR = `ANCHOR'  START  $S_DATE  $S_TIME"
@@ -39,7 +42,7 @@ di _dup(74) "="
 * Zero-fill window. Lags reach three years before the first wave, so the floor
 * moves with the anchor instead of sitting at a hardcoded 2000: for the 2003
 * anchor the first wave is 2002 and its L3 lookup year is 1999.
-local WINDOW_MIN = `FIRSTWAVE' - 3
+local WINDOW_MIN = `FIRSTFIELD' - 3
 local WINDOW_MAX = 2024
 di "  zero-fill window: `WINDOW_MIN'-`WINDOW_MAX'"
 

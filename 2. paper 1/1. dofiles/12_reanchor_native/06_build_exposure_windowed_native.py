@@ -46,12 +46,15 @@ PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
 KEY = f"id_parent_{ANCHOR}"
 LAGS = [0, 1, 2, 3]
 
-ALL_WAVES = [2002, 2005, 2008, 2011, 2014, 2018, 2021, 2024]
-FIRST_WAVE = 2002 if ANCHOR == "2003" else int(ANCHOR)
+ALL_WAVES = [2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024]
+FIRST_WAVE = int(ANCHOR)
 WAVES = [w for w in ALL_WAVES if w >= FIRST_WAVE]
 
-# enumeration month/day per wave label; PODES 2003 was fielded in August 2002
-ENUM_MONTH = {w: (8 if w == 2002 else 5) for w in ALL_WAVES}
+# Enumeration DATE per wave LABEL. The wave labelled 2003 was fielded in August
+# 2002, so neither its month nor its year can be read off the label. Upstream
+# files disagree about this label (the pre-aggregate says 2003, the harmonized
+# panel says 2002), which is exactly why the date is tabulated, not derived.
+ENUM_DATE = {w: ((2002, 8) if w == 2003 else (w, 5)) for w in ALL_WAVES}
 
 log.info(f"anchor={ANCHOR}  key={KEY}  waves={WAVES}")
 
@@ -65,17 +68,17 @@ log.info(f"native events loaded: {len(ev):,}  villages={ev[KEY].nunique():,}")
 
 wave_frames = []
 for t in WAVES:
-    m = ENUM_MONTH[t]
+    ey, m = ENUM_DATE[t]
     lag_series = []
     for k in LAGS:
-        lo = pd.Timestamp(year=t - k - 1, month=m, day=1)
-        hi = pd.Timestamp(year=t - k, month=m, day=1)
+        lo = pd.Timestamp(year=ey - k - 1, month=m, day=1)
+        hi = pd.Timestamp(year=ey - k, month=m, day=1)
         sub = ev[(ev.event_date > lo) & (ev.event_date <= hi)]
         lag_series.append(sub.groupby(KEY)["mmi_mean_event"].max().rename(f"mmi_w{k}"))
     w = pd.concat(lag_series, axis=1).reset_index()
     w["year_podes"] = t
     wave_frames.append(w)
-    log.info(f"wave {t} (enumerated {m:02d}/{t}) done  villages={len(w):,}")
+    log.info(f"wave {t} (enumerated {m:02d}/{ey}) done  villages={len(w):,}")
 
 out = pd.concat(wave_frames, ignore_index=True)
 for k in LAGS:

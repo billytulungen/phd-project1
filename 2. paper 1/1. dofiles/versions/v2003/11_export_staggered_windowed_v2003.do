@@ -69,7 +69,7 @@ xtset village_code year_podes
 capture confirm variable wave_num
 if _rc {
     gen wave_num = .
-    replace wave_num = 2 if year_podes == 2002
+    replace wave_num = 2 if year_podes == 2003
     replace wave_num = 3 if wave_num == 2
     replace wave_num = 4 if year_podes == 2008
     replace wave_num = 5 if year_podes == 2011
@@ -77,7 +77,7 @@ if _rc {
     replace wave_num = 7 if year_podes == 2018
     replace wave_num = 8 if year_podes == 2021
     replace wave_num = 9 if year_podes == 2024
-    label var wave_num "PODES wave index (2 = 2002 ... 9 = 2024)"
+    label var wave_num "PODES wave index (2 = 2003 ... 9 = 2024)"
 }
 
 * baseline means (sample)

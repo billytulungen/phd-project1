@@ -52,12 +52,17 @@ log using "2. log/12a_collapse_podes_p`ANCHOR'.log", replace text
 
 local KEY "id_parent_`ANCHOR'"
 
-* The pre-aggregate labels the first wave by FIELD year (2002); the crosswalk
-* labels it by BPS release year (2003). Everything below works in field years,
-* so the crosswalk is re-labelled on load.
-local FIRSTWAVE = cond(`ANCHOR' == 2003, 2002, `ANCHOR')
+* WAVE LABELS DIFFER BETWEEN UPSTREAM FILES. Verified 2026-08-11:
+*   3. temp/podes_full_preaggregate.dta   first wave = 2003  (BPS release label)
+*   3. temp/chain_crosswalk_to_*.csv      first wave = 2003
+*   4. cleandata/podes_panel_harmonized   first wave = 2002  (field year)
+* Two outputs of the same cleaner disagree about the same wave. This file works
+* in the pre-aggregate's labels throughout, so the first wave stays 2003 and the
+* August-2002 field date enters only through the conflict window below. Anything
+* reading podes_panel_harmonized must translate (see 00b).
+local FIRSTWAVE = `ANCHOR'
 
-local ALLWAVES "2002 2005 2008 2011 2014 2018 2021 2024"
+local ALLWAVES "2003 2005 2008 2011 2014 2018 2021 2024"
 local WAVES ""
 local n_max = 0
 foreach w of local ALLWAVES {
@@ -78,8 +83,6 @@ import delimited "3. temp/chain_crosswalk_to_`ANCHOR'.csv", clear ///
     stringcols(_all) varnames(1)
 keep wave_id `KEY' year_podes
 destring year_podes, replace
-* re-label BPS wave 2003 to its field year so it matches the pre-aggregate
-replace year_podes = 2002 if year_podes == 2003
 rename wave_id id_raw_str
 replace id_raw_str = string(real(id_raw_str), "%010.0f") if !mi(real(id_raw_str))
 replace `KEY'      = string(real(`KEY'),      "%010.0f") if !mi(real(`KEY'))
@@ -171,9 +174,12 @@ tabstat conflict_gate conflict_communal conflict_communal_wide conflict_any, ///
 * ── Step 2c: conflict reporting windows (enumeration dates, not wave labels) ───
 gen double conflict_start = .
 gen double conflict_end   = .
-* PODES 2003 was enumerated in August 2002; every later wave in May.
-replace conflict_start = td(01aug2001) if year_podes == 2002
-replace conflict_end   = td(01aug2002) if year_podes == 2002
+* PODES 2003 was enumerated in August 2002; every later wave in May. The wave is
+* LABELLED 2003 here (pre-aggregate convention) but its field date is 2002, which
+* is exactly why the window must be set from the field date and never inferred
+* from the label.
+replace conflict_start = td(01aug2001) if year_podes == 2003
+replace conflict_end   = td(01aug2002) if year_podes == 2003
 replace conflict_start = td(01may2004) if year_podes == 2005
 replace conflict_end   = td(01may2005) if year_podes == 2005
 replace conflict_start = td(01may2007) if year_podes == 2008
@@ -358,10 +364,10 @@ foreach v in conflict_intergroup conflict_any conflict_gate conflict_communal co
 assert conflict == conflict_any
 assert anchor_year == `ANCHOR'
 * conflict_gate is unavailable at 2002 and must be present everywhere after
-if `FIRSTWAVE' == 2002 {
-    count if !mi(conflict_gate) & year_podes == 2002
+if `FIRSTWAVE' == 2003 {
+    count if !mi(conflict_gate) & year_podes == 2003
     di " conflict_gate non-missing at 2002 (must be 0; see header): " r(N)
-    assert mi(conflict_gate) if year_podes == 2002
+    assert mi(conflict_gate) if year_podes == 2003
 }
 count if mi(conflict_gate) & year_podes >= 2005
 di " conflict_gate missing at 2005+ (should be 0): " r(N)

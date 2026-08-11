@@ -56,16 +56,18 @@ if !inlist("`ANCHOR'", "2003", "2005", "2008", "2011") {
 log using "2. log/00b_build_analysis_panel_v`ANCHOR'.log", replace text
 
 local KEY "id_parent_`ANCHOR'"
-local FIRSTWAVE = cond(`ANCHOR' == 2003, 2002, `ANCHOR')
+local FIRSTWAVE = `ANCHOR'
 
-* the wave supplying baseline controls, and its enumeration date
+* The wave supplying baseline controls, and its enumeration date.
+* PREWAVE is expressed in podes_panel_harmonized's labelling, which calls the
+* first wave 2002 where the pre-aggregate calls it 2003. Verified 2026-08-11.
 if `ANCHOR' == 2003      local PREWAVE 2002
 else if `ANCHOR' == 2005 local PREWAVE 2002
 else if `ANCHOR' == 2008 local PREWAVE 2005
 else                     local PREWAVE 2008
 local PREMONTH = cond(`PREWAVE' == 2002, 8, 5)
 
-local ALLWAVES "2002 2005 2008 2011 2014 2018 2021 2024"
+local ALLWAVES "2003 2005 2008 2011 2014 2018 2021 2024"
 local WAVES ""
 local NW = 0
 foreach w of local ALLWAVES {
