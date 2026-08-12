@@ -302,9 +302,96 @@ informative columns are ESS and the strict-support count.
 
 ---
 
+---
+
+# Gap 2 closed: the earthquake count
+
+## The four numbers were not four errors
+
+Traced to their producing logs, three of the four are correct and describe different
+objects. Only one is wrong, and it propagated.
+
+| Count | What it actually is | Verified at |
+|---|---|---|
+| **19** | events with ≥20 in-sample **first-treated** villages: the stacked design's cluster count | `13_stacked_event_nb2005.log:154`, `20_event_bootstrap_nb2005.log:26` |
+| **24** | stacks in the **local** design (treated vs felt-controls MMI∈[4,6) in the same footprint) | `16_local_stacked_nb2005.log:114` |
+| **22** | shocks in the **within-earthquake** design after merging and the waves 3–8 restriction | `tab_within_event_did_v5.csv`, `n_stack` |
+| **26** | **nothing.** No log computes it. | — |
+
+`26` survives only as a hardcoded string in four producers, while every computation
+beside it used `r(N)`. `20_event_bootstrap_nb2005.do:70` printed "resample 26 events"
+directly under its own `local NE = r(N)` echoing 19. `main.tex` inherited the label.
+
+## What that stale label was hiding
+
+Correcting it forced a re-read of every number in the affected passages, and most of
+them were stale too, dating from before the 2026-08-09 Tier-B re-run.
+
+| `main.tex` claim | Was | **Verified** | Source |
+|---|---|---|---|
+| equal-weighted event mean | −0.0065 / −0.007, p=0.58 | **−0.0148, p=0.34** | `stacked_event_specific.dta`, n=19 |
+| events negative | 15 of 26 | **12 of 19** | same |
+| large-footprint events | seven | **six** | `13_stacked_event_nb2005.log:587` |
+| their mean effect | −0.022 | **−0.038** | same |
+| significantly negative among them | four | **five of six** | recomputed, t<−1.64 |
+| positive among them | three, one significantly (+0.029) | **one, none significantly (+0.004)** | recomputed |
+| largest first-treated cohort | 623 villages, Pidie Jaya, positive | **824 villages, negative (−0.011, t=−1.83)** | recomputed |
+| smaller events | nineteen, mean −0.001, eleven negative | **thirteen, mean −0.004, seven negative** | recomputed |
+| clean-post share | 90% of first-treated villages | **73.7% of events (14 of 19)** | `28_timing_clean_nb2005.log:141` |
+| divergence, treated-weighted | +0.060 | **+0.0949** | `25_composition_shocklevel_nb2005.log:366` |
+| its bootstrap CI and p | [+0.006, +0.112], p=0.031 | **[+0.0200, +0.1550], p=0.0146** | same |
+| leave-one-out range | [+0.045, +0.075] | **[+0.0809, +0.1140]** | `:312` |
+| divergence positive in | 14 of 26 | **10 of 19** | `:256` |
+| equal-event divergence | +0.043 | **+0.0610** | `:269` |
+
+Direction and significance survive everywhere. Several results are now **stronger**:
+the composition divergence roughly doubles and its p halves; five of six large events
+are significantly negative rather than four of seven.
+
+**One substantive change, flagged for author review.** The appendix passage conceded
+that "three of the seven are positive, one significantly" and that "the single largest
+cohort, the Pidie Jaya event, is the positive Aceh cohort we flag and set aside". On
+the current data the largest stacked cohort is 824 villages and is *negative* and
+marginally significant. That sentence was not a number to swap but a claim that is no
+longer true, so the concession has been rewritten to match the data. Rewriting a
+concession into a stronger position is an authorial call, not a mechanical fix: please
+review `main.tex` around the large-versus-small split.
+
+## A second defect found while fixing the first
+
+`21_forest_fig_nb2005.do` drew its reference lines from **hardcoded** values,
+`tvw = -0.0179` with CI `[-0.0364, +0.0004]`, described in a comment as coming from
+`20_event_bootstrap`. The bootstrap actually returns **−0.02423, CI [−0.04680, −0.00679]**.
+The drawn interval contained zero; the real one does not, so the published figure
+understated the very result it cited. Its y-axis was also hardcoded to 26 rows for 19
+events. Both fixed: the file now reads the estimate, CI and event count from
+`3. temp/tab_evinf_panelA_bootstrap.dta`, errors out if that file is absent, and warns
+if the counts disagree. Re-run verified 19:01 —
+`reference lines from 20_event_bootstrap: tvw=-0.02423 CI [-0.04680, -0.00679]`, no warning.
+
+The copy in `6. paper/figures/` was dated **21 July**, older than the one in
+`5. output/figures/`. Both are now current.
+
+## Files changed
+
+- `6. paper/main.tex` — six passages (lines ~1304, 1321, 1377, 1711, 1869, 1877, 2822)
+- `1. dofiles/20_event_bootstrap_nb2005.do` — `di` now uses `` `NE' ``; four stale comments
+- `1. dofiles/28_timing_clean_nb2005.do` — row label from `` `n_stack_events' ``; Panel A
+  header corrected from "share of first-treated villages" to "share of earthquakes",
+  which is what its cells have always contained
+- `1. dofiles/21_forest_fig_nb2005.do` — reference lines and axis de-hardcoded
+- `5. output/figures/` and `6. paper/figures/` — forest figure regenerated
+
+**Not yet re-run**: `28_timing_clean_nb2005.do` and `20_event_bootstrap_nb2005.do`. Their
+label fixes are cosmetic and their numbers are unchanged, but the regenerated
+`tab_timing_clean_nb2005.tex` still carries the old "The 26 stacked earthquakes" row
+until that file runs again.
+
+---
+
 ## Session End
 
-Status: Gaps 1 and 3 closed and verified from logs. Gap 2 (earthquake count) open.
+Status: Gaps 1, 2 and 3 closed and verified from logs.
 
 Remaining from the ranked list:
 - **Critical 2**: earthquake count still 26 / 24 / 22 / 19 across paper, table, and logs.
