@@ -423,10 +423,16 @@ foreach y of local OUTCOMES {
         local t    = `b'/`se'
         local p_cl = 2*ttail(`NSE'-1, abs(`t'))
 
-        * (b) FWL: residualise both sides on the same two fixed-effect sets
+        * (b) FWL: residualise both sides on the same two fixed-effect sets.
+        * Both residualisations must run on the SAME rows. conflict_noncom and
+        * conflict_gate_only carry extra missings (N=300,908 against 301,354),
+        * so residualising the treatment on the full esamp sample while the
+        * outcome uses a smaller one breaks the FWL identity and the guard below
+        * skipped those two outcomes on the 2026-08-12 run. Conditioning both on
+        * the outcome's own non-missing sample fixes it.
         capture drop _yr _xr
-        quietly reghdfe `y'  if esamp, absorb(sv sw) residuals(_yr)
-        quietly reghdfe `tv' if esamp, absorb(sv sw) residuals(_xr)
+        quietly reghdfe `y'  if esamp & !missing(`y'), absorb(sv sw) residuals(_yr)
+        quietly reghdfe `tv' if esamp & !missing(`y'), absorb(sv sw) residuals(_xr)
         quietly regress _yr _xr, cluster(stack_id)
         local b_fwl = _b[_xr]
 

@@ -244,6 +244,16 @@ restore
 * ---- figure: score densities, treated vs not-yet-treated --------------------
 * Densities are drawn on the pooled ever-treated comparison, which is the one a
 * reader can interpret without six panels. The cohort table carries the rest.
+* Re-estimated inline rather than carried out of the program above: variables
+* built inside an ado-style program did not survive to this point on the
+* 2026-08-12 run, and a figure that silently disappears is worse than one that
+* costs a second logit. This is the same model as the "ever" row of the table,
+* so the figure and the table cannot drift apart.
+capture drop ps_ever trt_ever
+quietly gen byte trt_ever = inrange(g_wave, 3, 8) if inrange(g_wave, 3, 8) | g_wave == 0
+quietly logit trt_ever $ctrl_base
+quietly predict double ps_ever if e(sample), pr
+
 capture confirm variable ps_ever
 if !_rc {
     twoway (kdensity ps_ever if trt_ever == 1, lwidth(medthick) lcolor(navy))    ///

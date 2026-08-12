@@ -66,7 +66,10 @@ Thin or absent:
 - **Spatial spillover of conflict after disasters** — no paper in the collection treats
   displacement of conflict to neighbouring units as the object of study
 - **Stacked / within-event DiD econometrics** — zero papers, despite the design adopted 2026-08-12
-- **Event-study estimator theory beyond CS** — Sun & Abraham and Borusyak-Jaravel-Spiess absent
+  and despite `13_stacked_event_nb2005.do` / `16_local_stacked_nb2005.do` already existing
+- **Event-study estimator theory** — Borusyak-Jaravel-Spiess absent.
+  (Sun & Abraham 2021 **is** present in `3. methodology/DID/`; an earlier draft of this
+  report wrongly listed it as missing.)
 - Disaster → crime as distinct from communal conflict (only Hombrados 2020; Murillo et al. 2024)
 
 ---
@@ -122,9 +125,9 @@ Two implications for Paper 1:
   This needs an explicit spillover/spatial-lag robustness test, not a footnote.
 
 ### B. Methodological completeness
-- Sun, L., & Abraham, S. (2021), *Journal of Econometrics* — event-study with heterogeneous effects
 - Borusyak, K., Jaravel, X., & Spiess, J. (2024), *Review of Economic Studies* 91(6): 3253 —
   "Revisiting Event-Study Designs: Robust and Efficient Estimation"
+- ~~Sun & Abraham (2021)~~ — already held; see correction in §2
 
 ### C. Worth screening
 - Unnamed (2025), "Unearthing the impact of earthquakes: A review of economic and social
@@ -133,7 +136,40 @@ Two implications for Paper 1:
 
 ---
 
-## 5. Verification status
+## 5. Acquired 2026-08-12
+
+Downloaded from open, author- or publisher-sanctioned sources only. Each file was opened
+and its title page checked against the intended paper before filing.
+
+| File | Source | Filed to |
+|---|---|---|
+| Wing et al. (2024) Stacked difference-in-differences.pdf (37 pp) | NBER WP 32054, public PDF | `3. methodology/DID/` |
+| Borusyak et al. (2024) Revisiting event study designs.pdf (67 pp) | arXiv:2108.12419v5 | `3. methodology/DID/` |
+| Amarasinghe et al. (2026) ... ONLINE APPENDIX.pdf (48 pp) | author site, ashaniamarasinghe.github.io | `1. natural disaster/` |
+
+**Amarasinghe et al. — resolved.** The user retrieved the article directly; it is in fact
+open access (`0014-2921/© 2025 The Authors`), so the library-access route flagged earlier
+was unnecessary. WebFetch's 403 was a ScienceDirect bot block, not a paywall.
+
+Filed as `1. natural disaster/Amarasinghe et al. (2026) How natural disasters spread conflict.pdf`
+— 64 pp = the 16-page article plus the 48-page online appendix bound together (article ends
+with references on p. 16; appendix begins p. 17). The appendix-only copy downloaded earlier
+was retired to Trash as redundant.
+
+Full citation, verified from the PDF:
+
+> Amarasinghe, A., Raschky, P. A., Zenou, Y., & Zhou, J. (2026). How natural disasters spread
+> conflict. *European Economic Review*, 181, 105194.
+> https://doi.org/10.1016/j.euroecorev.2025.105194
+> Received 10 Oct 2024; revised 29 Oct 2025; accepted 31 Oct 2025; online 3 Nov 2025.
+> Previously circulated as "Conflicts in Networks".
+> JEL: D74, D85, O55. Keywords: natural disasters, conflict, Africa, spillovers, networks.
+> Data: UCDP Georeferenced Event Dataset + disaster records; 5,944 districts, 53 African
+> countries, 1989–2020.
+
+---
+
+## 6. Verification status
 
 - All 128 files were opened and their first two pages extracted; no file was classified from
   its filename alone

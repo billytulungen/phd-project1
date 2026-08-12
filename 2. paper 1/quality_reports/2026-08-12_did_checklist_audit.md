@@ -203,13 +203,128 @@ reported p-value in Design C.
 
 ---
 
+---
+
+# Follow-up, same session: gaps 1 and 3 closed
+
+## Gap 1 — wild cluster bootstrap now runs (RSBP Q3)
+
+`zz_within_event_wcb_v6b.do` executed clean 2026-08-12 18:49:07, all 14 calls, no FWL
+mismatch, no `boottest` failure. Table: `5. output/tables/tab_within_event_wcb_v6b.csv`.
+
+| Outcome | Spec | b | cluster-t p | **WCB p** | WCB 95% CI |
+|---|---|---|---|---|---|
+| `conflict_gate` | dose | −0.0060367 | 0.0756 | **0.0310** | [−0.016917, −0.000696] |
+| `conflict_gate` | DiD | −0.0197291 | 0.1299 | **0.0616** | [−0.068254, 0.000585] |
+| `conflict_intergroup` | dose | −0.0049274 | 0.1595 | 0.1193 | [−0.016334, 0.000660] |
+| `conflict_intergroup` | DiD | −0.0195752 | 0.1220 | **0.0330** | [−0.066946, 0.002742] |
+| `conflict_desa` | dose | −0.0041008 | 0.1306 | **0.0616** | [−0.013680, 0.000689] |
+| `conflict_desa` | DiD | −0.0135093 | 0.1316 | **0.0559** | [−0.050355, 0.000731] |
+| `conflict_ws` | DiD | −0.0084198 | 0.1856 | 0.1670 | [−0.030876, 0.001755] |
+| `conflict_warga` | DiD | −0.0080955 | 0.1936 | 0.1873 | [−0.030115, 0.001948] |
+| `conflict_noncom` | DiD | −0.0007428 | 0.8249 | 0.8948 | [−0.010598, 0.008887] |
+| `conflict_gate_only` | DiD | +0.0001646 | 0.4646 | 0.4900 | [−0.000323, 0.001220] |
+
+The cluster-robust t on 21 df was conservative for the focal outcomes, as the do-file's
+header predicted, and the shift is not mechanical: WCB p *rises* for the null outcomes
+(`noncom` 0.32 → 0.40, `gate_only` 0.52 → 0.73) while it falls for the focal ones. Only
+`conflict_gate` dose has a WCB confidence set excluding zero.
+
+## The RI and WCB p-values disagree, and RI is the suspect
+
+`tab_within_event_inference_v6.csv` (RI completed 18:37:13) reports **p = 0.0033 for all
+four focal specifications**, that is 0 of 300 draws at least as extreme, which is the
+smallest value 300 draws can produce (1/301). WCB puts the same four at 0.031–0.062.
+
+The do-file's own stated criterion was "if they agree, the reported p-values do not hinge
+on which framing a referee prefers". They do not agree; the gap is 10–20 fold.
+
+The likely cause is that the permutation destroys the spatial autocorrelation of shaking.
+Real MMI is spatially smooth, so treated villages inside a footprint are contiguous;
+permuting intensity across villages within a footprint scatters them, and a scattered
+treatment can never align with spatially correlated outcome structure. The permutation
+distribution is therefore far too tight and the RI p is anti-conservative.
+
+**Do not quote 0.0033.** The defensible small-G number is the WCB p. A valid design-based
+test would need a permutation that preserves spatial structure, for example rotating or
+translating the MMI field within each footprint, or permuting contiguous blocks rather
+than individual villages.
+
+## Two defects found and fixed in v6b
+
+1. **FWL residualised on mismatched samples.** `conflict_noncom` and `conflict_gate_only`
+   have N=300,908 against 301,354 for the rest. The outcome was residualised on its own
+   sample while the treatment used the full one, breaking the FWL identity by ~1.3e-6 and
+   tripping the guard. Fixed by conditioning both residualisations on
+   `esamp & !missing(y)`. Both outcomes now estimate.
+   *The guard worked exactly as designed: it refused to bootstrap a model it could not
+   verify, rather than reporting a number quietly built on the wrong sample.*
+2. **Duplicated output.** The 18:40 MCP invocation fired the do-file twice concurrently,
+   producing 20 rows for 10 results. A single batch run produces 14 rows. Cause was the
+   harness, not the code.
+
+## Gap 3 — overlap diagnostic built (CS10 #7)
+
+New file `1. dofiles/diagnostics/zz_overlap_pscore_csdid.do`, run 2026-08-12 18:49:43.
+Outputs `tab_overlap_pscore_csdid.csv` and `fig_overlap_pscore_csdid.pdf`. It estimates,
+cohort by cohort, the propensity of first exposure on the covariates the paper actually
+conditions `csdid` on (`$ctrl_base`), against that cohort's own not-yet-treated pool.
+
+**Strict common support: clean.** No treated village in any cohort sits above the entire
+control score distribution (1 of 3,207 in the pooled ever-treated comparison).
+
+**Weight concentration: not clean, and highly uneven across cohorts.**
+
+| Cohort | N treated | N control | **ESS as % of nominal** | Heaviest weight | Top 1% weight share |
+|---|---|---|---|---|---|
+| ever (G3–G8) | 3,207 | 30,288 | 85.9% | 5.1× | 2.6% |
+| G3 | 880 | 32,615 | 82.2% | 5.6× | 2.6% |
+| G4 | 1,145 | 31,470 | 85.7% | 2.7× | 2.2% |
+| **G5** | **37** | 31,433 | **3.5%** | **583×** | **24.9%** |
+| G6 | 203 | 31,230 | 52.4% | 6.7× | 4.4% |
+| **G7** | **721** | 30,509 | **41.0%** | **74×** | **7.9%** |
+| G8 | 221 | 30,288 | 66.5% | 29.5× | 5.5% |
+
+G5's ATT is nominally built on 31,433 controls and effectively on 1,036, with a single
+control village carrying 583 times the mean weight and the heaviest 1 percent holding a
+quarter of all weight. G7 matters more for the paper: it is the cohort whose ATT the text
+highlights as largest (−3.3 points, p=0.09, `main.tex:1020`), and its effective control
+sample is 41 percent of nominal with a maximum weight 74 times the mean.
+
+The pooled comparison is healthy (85.9%), so this is a *cohort-level* fragility, not a
+design-wide failure. It belongs in the text next to the cohort ATTs, which currently
+report N without reporting that two of the six rest on a small fraction of it.
+
+**Do not read the trimming column as alarming.** The [0.1, 0.9] rule drops 93–97 percent
+in every cohort, but that is mechanical: the propensity of belonging to one small cohort
+is tiny by construction (37 of 31,470), so nearly every score falls below 0.1. The
+informative columns are ESS and the strict-support count.
+
+---
+
 ## Session End
 
-Status: Audit complete. No files modified; read-only.
+Status: Gaps 1 and 3 closed and verified from logs. Gap 2 (earthquake count) open.
 
-Open questions:
-- Does `zz_within_event_wcb_v6b.do` actually clear `boottest`? Unrun as of 18:30.
-- Which earthquake count is correct for Design C after the Tier-B re-run?
+Remaining from the ranked list:
+- **Critical 2**: earthquake count still 26 / 24 / 22 / 19 across paper, table, and logs.
+- **Major 4**: no HonestDiD or pre-trend power for Design C.
+- **Major 5**: HonestDiD figures still Jun 29 / Jul 3 vintage.
+- **Major 6**: rollout, cohort-size, cohort-path figures still not in `main.tex`.
+- **Minor 7**: no unconditional event-study figure.
+- **New**: the RI in v6 needs a spatially-structured permutation before it can be quoted.
+
+LEARN tags:
+- `[LEARN:inference]` `boottest` cannot follow `reghdfe` with 2+ absorbed FE sets; use FWL
+  residualisation, and residualise both sides on the outcome's own non-missing sample.
+- `[LEARN:inference]` Randomization inference that permutes a spatially smooth treatment
+  across units destroys the spatial correlation and returns anti-conservative p-values.
+  Compare against a wild cluster bootstrap before quoting an RI p.
+- `[LEARN:verification]` `capture noisily` turns a hard failure into a blank cell in an
+  exported CSV. Any `capture` wrapper needs a failure counter reported at the end.
+- `[LEARN:tooling]` `stata-mp -b do "path with spaces"` fails `r(601)`; the path needs
+  embedded quotes, `'"path"'`. And a stata-mcp call that exceeds 120s can fire the
+  do-file twice, silently doubling postfile output.
 
 LEARN tags:
 - `[LEARN:inference]` `boottest` cannot follow `reghdfe` with 2+ absorbed FE sets.
