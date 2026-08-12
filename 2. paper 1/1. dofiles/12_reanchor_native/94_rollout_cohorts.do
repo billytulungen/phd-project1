@@ -70,22 +70,34 @@ foreach A of local ANCHORS {
     keep if in_sample == 1
 
     di as text _newline "  == [1] ROLLOUT: villages per cohort =="
+    * BUGFIX 2026-08-12. This block used to post (`cw') (0) (`ng') (.), i.e. it
+    * hardcoded cal_wave to 0 and never computed treated_share, so tab_rollout.csv
+    * carried a constant-zero calendar column and an entirely empty treated-share
+    * column. Checklist item 1 asks for the cohort x calendar-wave grid of treated
+    * shares, which is precisely the object those two fields were meant to hold,
+    * so the artifact could not answer the item it was written for. It now posts
+    * one row per (cohort, calendar wave) with the actual treated share.
     preserve
         bysort village_code: keep if _n == 1
         tab g_wave
-        levelsof g_wave, local(GG)
-        foreach g of local GG {
-            qui count if g_wave == `g'
-            local ng = r(N)
-            local cw = .
-            if `g' >= 2 {
-                local pos = `g' - 1
-                local cw : word `pos' of `WAVES'
-            }
-            if "`cw'" == "" local cw = 0
-            post `R' ("`A'") (`cw') (0) (`ng') (.)
-        }
     restore
+
+    levelsof g_wave, local(GG)
+    foreach g of local GG {
+        local cw = 0
+        if `g' >= 2 {
+            local pos = `g' - 1
+            local cw : word `pos' of `WAVES'
+            if "`cw'" == "" local cw = 0
+        }
+        foreach w of local WAVES {
+            qui count if g_wave == `g' & year_podes == `w'
+            local ncell = r(N)
+            if `ncell' == 0 continue
+            qui summarize D_treat if g_wave == `g' & year_podes == `w'
+            post `R' ("`A'") (`cw') (`w') (`ncell') (r(mean))
+        }
+    }
 
     di as text _newline "  treated share by calendar wave:"
     tabstat D_treat, by(year_podes) stat(mean n) format(%9.4f)
