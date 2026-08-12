@@ -428,14 +428,49 @@ the same shock in the same wave so stack×wave fixed effects absorb the event, p
 sign argument above. That is a defensible position but it is a *different* argument from
 the one the retired design made, and the text should say so plainly.
 
-**Still open under Gap 4:** HonestDiD for Design C. With one pre-period the relative
-magnitudes (M̄) approach is the feasible variant; the smoothness restriction needs two.
+## Gap 4, part two: HonestDiD for Design C
+
+`1. dofiles/diagnostics/zz_within_event_honestdid_v8.do` (new), run verified, output
+`tab_within_event_honestdid_v8.csv`. Relative magnitudes (M̄), which is the only feasible
+variant with one pre-period; the smoothness restriction bounds second differences and
+needs two. Targets reported both ways: honestdid's default first-post-period, and the
+paper's actual estimand, the average over rel = 0, +1, +2.
+
+**Breakdown M̄, the largest multiple of the observed pre-period violation at which the
+robust interval still excludes zero:**
+
+| Outcome | first post period | average post effect |
+|---|---|---|
+| `conflict_desa` | none, not even M̄=0 | **M̄ = 0** |
+| `conflict_gate` | none, not even M̄=0 | none, not even M̄=0 |
+| `conflict_intergroup` | none, not even M̄=0 | none, not even M̄=0 |
+
+Only `conflict_desa` on the paper's own estimand has an interval excluding zero at all
+(M̄=0: [−0.0172, −0.0012]), and it dies immediately: at M̄=0.5 the interval is
+[−0.0488, +0.0215]. **The result cannot tolerate a post-treatment violation even half as
+large as the violation already visible before treatment.** `conflict_gate` and
+`conflict_intergroup` never exclude zero, which is consistent with their cluster-t
+p-values of 0.13 and 0.12.
+
+**Read together with v7 this is the binding constraint on Design C.** The pre-test cannot
+see trends 2.3–5.2× the effect, and the effect cannot survive a violation 0.5× the
+pre-period violation. Those two facts close on each other: the design is asking the data
+to rule out something the data has no power to rule out.
+
+**The one thing that is not accounted for is sign.** HonestDiD's relative-magnitudes set
+is two-sided, so it allows exactly the violation that would manufacture a negative
+result. The observed pre-trend runs the other way (positive placebo, negative effect), so
+the violation the data actually hints at attenuates rather than creates the finding.
+Rambachan and Roth provide sign-restricted and monotonicity-restricted variants of the
+same restriction, and imposing the sign the pre-period actually shows would very likely
+move the breakdown M̄ substantially. That is the natural next run and is recommended
+below rather than asserted here, because it is an added assumption, not a free lunch.
 
 ---
 
 ## Session End
 
-Status: Gaps 1, 2, 3 closed. Gap 4 half closed (power done, HonestDiD outstanding).
+Status: Gaps 1, 2, 3, 4 closed and verified from logs.
 
 Remaining from the ranked list:
 - **Critical 2**: earthquake count still 26 / 24 / 22 / 19 across paper, table, and logs.

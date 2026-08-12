@@ -294,6 +294,16 @@ if `run_ident' {
     _step   "B4.5"  "1. dofiles/08_sutva_estimate_nb2005.do"                 // SUTVA / spillover donut
     _pystep "B4.5c" "`GIS_PYTHON'" "1. dofiles/gis/09_build_displacement_rings.py" // -> displacement_rings (feeds B4.6)
     _step   "B4.6"  "1. dofiles/09_displacement_rings_nb2005.do"             // -> tab_displacement (spatial rings)
+    * [2026-08-12] B4.6b/c/d ADDED. Neighbour-treatment spillover (NDIS) at
+    * 10/25/50/100 km, per Amarasinghe, Raschky, Zenou & Zhou (2026, EER 181),
+    * Tables 1 and B.12. This is a PARALLEL chain to B4.4b/c/B4.5 on purpose:
+    * 08_sutva_export_nb2005.do:44 does `drop if g_wave == 2`, which would omit
+    * the always-treated 2004-05 Aceh/Nias cohort from the neighbour set, and
+    * B4.5's output is already in the paper. Registered here on the first run so
+    * it cannot become another "producer exists but never runs in master" defect.
+    _step   "B4.6b" "1. dofiles/08_ndis_export_nb2005.do"                     // -> ndis_input (feeds B4.6c)
+    _pystep "B4.6c" "`GIS_PYTHON'" "1. dofiles/gis/09b_build_ndis.py"         // -> ndis_spatial (feeds B4.6d)
+    _step   "B4.6d" "1. dofiles/09_ndis_spillover_nb2005.do"                  // -> tab_ndis_spillover
     _step   "B4.7"  "1. dofiles/08_notyet_only_nb2005.do"                    // never-/not-yet-treated only
     _pystep "B4.7c" "`GIS_PYTHON'" "1. dofiles/gis/13d_timing_audit.py"       // -> partial_events (feeds B4.8)
     _step   "B4.8"  "1. dofiles/28_timing_clean_nb2005.do"                   // -> tab_timing_clean

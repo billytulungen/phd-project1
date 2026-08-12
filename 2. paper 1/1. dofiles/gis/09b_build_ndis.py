@@ -15,9 +15,15 @@ treated at that wave, for r in {10, 25, 50, 100} km. Two treatment definitions:
               (window-aligned MMI>=VI in that wave's own window; the closer
                analogue of Amarasinghe's one-period DIS_{j,t})
 
-Also emits the continuous neighbour share nshare_* = (treated neighbours within
-r, excluding self) / (all neighbours within r, excluding self), which is the
-continuous analogue already used by 08_sutva_spatial.py at 10/25/50 km.
+Also emits:
+  nshare_*  = (treated neighbours within r, excluding self)
+              / (all neighbours within r, excluding self)
+              the continuous analogue already used by 08_sutva_spatial.py at
+              10/25/50 km
+  nconf_*   = share of other villages within r with conflict == 1 at that wave
+              (Amarasinghe's NConflict, included in their Table 1 cols 3-4).
+              nconf_desa is left missing in wave 2, where inter-village conflict
+              is not in the questionnaire.
 
 Self-exclusion is done on village IDENTITY, not on distance: two distinct
 villages can share a centroid, so "distance == 0" is not a safe self-test.
@@ -30,11 +36,13 @@ cut-offs at once. Counts for the shares use query_ball_point(return_length=True)
 which returns counts without materialising neighbour lists.
 
 Input:  3. temp/ndis_input_nb2005.csv
-        (id_parent_2003, wave_num, g_wave, d6_w1, lat, lon)
+        (id_parent_2003, wave_num, g_wave, d6_w1, conflict_any, conflict_desa,
+         lat, lon)
 Output: 3. temp/ndis_spatial_nb2005.csv
         (id_parent_2003, wave_num,
          ndis_abs_r{10,25,50,100}, ndis_epi_r{10,25,50,100},
          nshare_abs_r{...}, nshare_epi_r{...},
+         nconf_any_r{...}, nconf_desa_r{...},
          near_abs_km, near_epi_km)
 
 Notes:
@@ -108,7 +116,8 @@ def main() -> None:
     log.info(f"Python: {sys.version.split()[0]}   numpy {np.__version__}   pandas {pd.__version__}")
 
     df = pd.read_csv(INP, dtype={"id_parent_2003": str})
-    required = {"id_parent_2003", "wave_num", "g_wave", "d6_w1", "lat", "lon"}
+    required = {"id_parent_2003", "wave_num", "g_wave", "d6_w1",
+                "conflict_any", "conflict_desa", "lat", "lon"}
     assert required.issubset(df.columns), f"missing cols: {required - set(df.columns)}"
     log.info(f"[load] rows={len(df):,}")
 
@@ -139,6 +148,20 @@ def main() -> None:
         (sub["d6_w1"].to_numpy() > 0).astype(np.int8)
     for w in WAVES:
         log.info(f"[episodic] wave {w}: d6_w1==1 villages = {int(d6[w].sum()):,}")
+
+    # ── conflict outcomes as wave x village matrices (for NConflict) ───────
+    # NaN-preserving: conflict_desa is entirely missing in wave 2 (inter-village
+    # conflict is not in the 2005 questionnaire), so its neighbour lag must stay
+    # missing there rather than silently becoming a zero.
+    conf = {}
+    for outcome in ("conflict_any", "conflict_desa"):
+        mat = np.full((max(WAVES) + 1, n), np.nan)
+        s = df[["id_parent_2003", "wave_num", outcome]]
+        r_ = idx.reindex(s["id_parent_2003"].to_numpy()).to_numpy()
+        mat[s["wave_num"].to_numpy().astype(int), r_] = s[outcome].to_numpy()
+        conf[outcome] = mat
+        avail = [w for w in WAVES if np.isfinite(mat[w]).any()]
+        log.info(f"[outcome] {outcome}: waves with data = {avail}")
 
     # ── equirectangular projection (km) ────────────────────────────────────
     lat = np.radians(vil["lat"].to_numpy())
@@ -194,6 +217,35 @@ def main() -> None:
                 f"[wave {w}] {tag}: treated={treated_idx.size:,}  "
                 + "  ".join(
                     f"NDIS{int(r)}={rec[f'ndis_{tag}_r{int(r)}'].mean():.4f}"
+                    for r in RADII
+                )
+            )
+
+        # ── neighbour-conflict spatial lag (Amarasinghe's NConflict) ───────
+        for outcome, short in (("conflict_any", "any"), ("conflict_desa", "desa")):
+            vals = conf[outcome][w]
+            observed = np.isfinite(vals)
+            if not observed.any():
+                for r in RADII:
+                    rec[f"nconf_{short}_r{int(r)}"] = np.full(n, np.nan)
+                log.info(f"[wave {w}] nconf_{short}: outcome missing this wave, set NaN")
+                continue
+
+            hit_idx = np.flatnonzero(observed & (vals > 0))
+            tree_c = cKDTree(xy[hit_idx]) if hit_idx.size else None
+            self_hit = np.zeros(n)
+            self_hit[hit_idx] = 1.0
+            for r in RADII:
+                if tree_c is None:
+                    share_c = np.zeros(n)
+                else:
+                    cnt_c = counts_within(tree_c, xy, r).astype(np.float64) - self_hit
+                    share_c = np.where(denom[r] > 0, cnt_c / denom[r], 0.0)
+                rec[f"nconf_{short}_r{int(r)}"] = np.round(share_c, 6)
+            log.info(
+                f"[wave {w}] nconf_{short}: villages with conflict={hit_idx.size:,}  "
+                + "  ".join(
+                    f"r{int(r)}={np.nanmean(rec[f'nconf_{short}_r{int(r)}']):.4f}"
                     for r in RADII
                 )
             )

@@ -42,3 +42,49 @@ chain is additive and reversible.
 - [18:5x] Binary NDIS built from a single k=2 cKDTree query per wave against the treated set,
   self-match dropped, then compared to all four cut-offs. Avoids materialising a 100 km
   adjacency over ~43k villages, which would be hundreds of millions of nonzeros.
+- [20:31] Export ran clean, 303,457 rows, centroid match 100%. Second run added the two
+  conflict outcomes so the Python step could also build Amarasinghe's NConflict lag.
+- [20:33] Python build 8s. Neighbour density: 56 villages within 10 km, 1,640 within 100 km.
+  Amarasinghe's 518 neighbours at 500 km corresponds to our **50 km**, not our 100 km.
+  Indonesian desa are about an order of magnitude denser than African ADM2 districts.
+- [20:33] `r(4)` on the second Stata run: the MCP session holds data across calls, and the
+  project header puts `unicode encoding set` before `clear all`. Fixed by clearing the
+  session, NOT by reordering the header, which is the documented project convention.
+- [20:39] Pre-flight gate PASSED: no NDIS indicator saturates; within-village SD 0.117-0.282.
+- [20:39] `A0` reproduces the Tier-B anchor exactly: −0.020236 (0.003284), N = 292,712.
+- [20:39] **Unexpected and important.** Absorbing NDIS is NEGATIVE at every radius
+  (diffusion, not displacement), the opposite sign to the source paper. Episodic NDIS is
+  POSITIVE and decays to zero by 100 km, which IS their pattern. So both results hold, on
+  different treatment definitions.
+- [20:39] **Adverse result, must not be buried.** With the CONTINUOUS neighbour share,
+  D_treat collapses to −0.0006 to −0.0062, insignificant at all four radii, while the share
+  carries −0.023 to −0.029 significant. Either the effect is genuinely regional or the share
+  is near-collinear with own treatment. This test cannot separate the two.
+
+## Session End
+Status: Done for the requested scope; one follow-up identified.
+
+Delivered: three new files (`08_ndis_export_nb2005.do`, `gis/09b_build_ndis.py`,
+`09_ndis_spillover_nb2005.do`), registered as master steps B4.6b/c/d, plus
+`5. output/tables/tab_ndis_spillover_nb2005.tex` (4 panels) and
+`2. paper 1/quality_reports/2026-08-12_ndis_spillover_REPORT.md`.
+
+Open questions for next session:
+- Resolve the continuous-share result: re-run with province x wave FE, and report the
+  partial correlation between `D_treat` and `nshare_abs_r*`. Until then the paper cannot
+  claim the local effect is separable from a regional one.
+- At 10 km with kabupaten clustering, D_treat is t = −1.48. Decide whether that column
+  belongs in the paper or the appendix.
+- Panel C (`conflict_desa`) is the most robust of the four. That supports the 2026-08-12
+  focal-outcome decision and is worth a sentence in the paper.
+
+LEARN tags:
+- [LEARN:econometrics] Spillover sign depends on the treatment definition, not just the
+  radius. Absorbing exposure gives diffusion (negative neighbour effect); episodic exposure
+  gives displacement (positive, decaying to zero by 100 km). Reporting only one definition
+  would have produced a confident and wrong conclusion in either direction.
+- [LEARN:stata-mcp] The MCP Stata session persists data between calls, so any project
+  do-file whose header runs `unicode encoding set` before `clear all` fails `r(4)` on the
+  second run. Clear the session; do not reorder the header.
+- [LEARN:spatial] Match spatial designs on neighbour COUNT, not on kilometres. Amarasinghe's
+  500 km in Africa is our 50 km in Indonesia by connectivity.
