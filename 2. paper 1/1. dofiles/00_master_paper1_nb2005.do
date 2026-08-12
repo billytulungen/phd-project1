@@ -26,13 +26,23 @@ capture log close master   // in case a previous master run was interrupted
 *
 * PRIMARY SPEC: absorbing window-aligned first exposure, LPM (reghdfe),
 *   absorb(village_code wave_num) vce(cluster village_code).
-*   Headline: D_treat on conflict_any = -0.0203*** (SE 0.0034), N=222,335.
-*   CS(2021) overall ATT = -0.0108 (SE 0.0055), N=217,506 (1.1 pp; ~one quarter of
-*   the 4.8% pre-treatment rate among ever-treated villages).
+*   Headline: D_treat on conflict_any = -0.0202*** (SE 0.0033), N=292,712.
+*   CS(2021) overall ATT on conflict_any = -0.0150*** (SE 0.0043), N=227,045
+*   (1.5 pp; ~one third of the 4.8% pre-treatment rate among ever-treated
+*   villages). Companion warga ATT = -0.0060* (SE 0.0034), same N.
 *   (Fable audit 2026-07-21: the previous version of this comment, -0.0194/
 *   N=225,325 and -0.0117/N=220,575, was stale and did not match any current
 *   log or table; reproduced fresh via 08_robust_extra_absorbing_nb2005.do and
 *   12_reanchor2005/12f_csdid_p2005.do on 2026-07-21.)
+*   (Corrected 2026-08-13: FOUR numbers above were still stale after the
+*   2026-08-09 Tier-B re-run. N=222,335 and the CS pair -0.0108/N=217,506
+*   matched no log on disk; the headline SE rounded 0.0032841 up to 0.0034.
+*   Verified fresh: m0c re-run of 06_analysis_main_windowed_nb2005.do on
+*   2026-08-13 gives -0.0202359 (0.0032841), t=-6.16, N=292,712; CS figures
+*   read from 2. log/08_analysis_csdid_nb2005.log (2026-08-08) lines 456-526
+*   (conflict_any composite) and 344-414 (conflict_warga). Both agree with
+*   CLAUDE.md section 8. NOT re-verified here: the 4.8% pre-treatment rate,
+*   which is carried over unchanged from the earlier comment.)
 *
 * PORTABILITY: set `root' and `GIS_PYTHON' below to local paths before running.
 * RUNTIME: several csdid steps are slow (5-20 min); full Tier-B run ~ a few hours.
