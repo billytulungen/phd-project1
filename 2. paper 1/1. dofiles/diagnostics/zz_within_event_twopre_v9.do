@@ -549,6 +549,163 @@ use "3. temp/_within_twopre_v9.dta", clear
 export delimited using "5. output/tables/tab_within_event_twopre_v9.csv", replace
 di as text _newline "Saved: 5. output/tables/tab_within_event_twopre_v9.csv"
 
+
+* ============================================================================
+* LaTeX table: the three samples side by side.
+* Built here rather than by hand so the table cannot drift from the estimates,
+* and built for BOTH focal outcomes because the paper's focal outcome is
+* conflict_desa on substantive grounds (the v4 decomposition) while
+* conflict_gate is the definition-stable series. Presenting one without the
+* other would let a reader think the choice was made on p-values.
+* ============================================================================
+capture file close ft
+file open ft using "5. output/tables/tab_within_event_twopre_nb2005.tex", write text replace
+file write ft "\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}" _n
+file write ft "\begin{tabular}{lccc}" _n
+file write ft "\toprule" _n
+file write ft " & (1) & (2) & (3) \\" _n
+file write ft " & Unbalanced & Balanced & Balanced \\" _n
+file write ft " & \([-2,+2]\) & \([-3,0]\) & \([-3,+1]\) \\" _n
+file write ft "\midrule" _n
+
+foreach y in conflict_desa conflict_gate {
+    local ylab = cond("`y'"=="conflict_desa", "Panel A. Village-vs-village conflict", ///
+                                              "Panel B. Definition-stable conflict gate")
+    file write ft "\multicolumn{4}{l}{\emph{`ylab'}} \\" _n
+    file write ft "\midrule" _n
+
+    foreach tm in dm3_s dm2_s d0_s dp1_s dp2_s {
+        local rl = cond("`tm'"=="dm3_s","Event time \(-3\)", ///
+                   cond("`tm'"=="dm2_s","Event time \(-2\)", ///
+                   cond("`tm'"=="d0_s", "Event time \(0\)",  ///
+                   cond("`tm'"=="dp1_s","Event time \(+1\)", "Event time \(+2\)"))))
+        local line "`rl'"
+        local sline " "
+        foreach sm in unbal22 bal14 bal11 {
+            quietly count if outcome=="`y'" & sample=="`sm'" & term=="`tm'"
+            if r(N) == 0 {
+                local line "`line' & ---"
+                local sline "`sline' & "
+            }
+            else {
+                quietly summarize b if outcome=="`y'" & sample=="`sm'" & term=="`tm'", meanonly
+                local bb = r(mean)
+                quietly summarize se if outcome=="`y'" & sample=="`sm'" & term=="`tm'", meanonly
+                local ss = r(mean)
+                quietly summarize p if outcome=="`y'" & sample=="`sm'" & term=="`tm'", meanonly
+                local pp = r(mean)
+                local st = cond(`pp'<0.01,"\sym{***}", cond(`pp'<0.05,"\sym{**}", cond(`pp'<0.10,"\sym{*}","")))
+                local line = "`line' & \(" + string(`bb',"%6.4f") + "\)`st'"
+                local sline = "`sline' & (\(" + string(`ss',"%6.4f") + "\))"
+            }
+        }
+        file write ft "`line' \\" _n
+        file write ft "`sline' \\" _n
+    }
+
+    file write ft "\midrule" _n
+    * diagnostics row block
+    foreach dg in shocks nobs base jointF slope50 ratio hdrm {
+        local dl = cond("`dg'"=="shocks","Earthquakes (clusters)", ///
+                   cond("`dg'"=="nobs",  "Observations",           ///
+                   cond("`dg'"=="base",  "Baseline mean",          ///
+                   cond("`dg'"=="jointF","Joint placebo \(p\)",    ///
+                   cond("`dg'"=="slope50","Detectable slope, 50\% power", ///
+                   cond("`dg'"=="ratio", "\quad as share of the \(t=0\) effect", ///
+                                         "HonestDiD breakdown \(\bar{M}\)"))))))
+        local line "`dl'"
+        foreach sm in unbal22 bal14 bal11 {
+            quietly count if outcome=="`y'" & sample=="`sm'"
+            if r(N) == 0 {
+                local line "`line' & ---"
+                continue
+            }
+            if "`dg'" == "shocks" {
+                quietly summarize n_stack if outcome=="`y'" & sample=="`sm'", meanonly
+                local line = "`line' & " + string(r(mean),"%3.0f")
+            }
+            else if "`dg'" == "nobs" {
+                quietly summarize n_obs if outcome=="`y'" & sample=="`sm'" & term=="d0_s", meanonly
+                local line = "`line' & " + string(r(mean),"%9.0fc")
+            }
+            else if "`dg'" == "base" {
+                quietly summarize base if outcome=="`y'" & sample=="`sm'", meanonly
+                local line = "`line' & \(" + string(r(mean),"%5.4f") + "\)"
+            }
+            else if "`dg'" == "jointF" {
+                quietly count if outcome=="`y'" & sample=="`sm'" & term=="jointF"
+                if r(N) == 0  local line "`line' & ---"
+                else {
+                    quietly summarize p if outcome=="`y'" & sample=="`sm'" & term=="jointF", meanonly
+                    local line = "`line' & \(" + string(r(mean),"%4.2f") + "\)"
+                }
+            }
+            else if "`dg'" == "slope50" {
+                quietly count if outcome=="`y'" & sample=="`sm'" & term=="slope50"
+                if r(N) == 0  local line "`line' & ---"
+                else {
+                    quietly summarize b if outcome=="`y'" & sample=="`sm'" & term=="slope50", meanonly
+                    local line = "`line' & \(" + string(r(mean),"%6.4f") + "\)"
+                }
+            }
+            else if "`dg'" == "ratio" {
+                quietly count if outcome=="`y'" & sample=="`sm'" & term=="slope50"
+                if r(N) == 0  local line "`line' & ---"
+                else {
+                    quietly summarize b if outcome=="`y'" & sample=="`sm'" & term=="slope50", meanonly
+                    local sl = r(mean)
+                    quietly summarize b if outcome=="`y'" & sample=="`sm'" & term=="d0_s", meanonly
+                    local e0 = r(mean)
+                    local line = "`line' & \(" + string(abs(`sl'/`e0'),"%4.2f") + "\)"
+                }
+            }
+            else {
+                * "---" means HonestDiD was not run on this sample at all (numpre=1
+                * there); "none" means it ran and nothing survived. Reporting the
+                * first as the second would read as a failed test rather than an
+                * absent one. And the breakdown is the LARGEST surviving Mbar, so
+                * this takes r(max): an earlier version took r(mean) and printed
+                * 0.25 where the true breakdown was 0.50.
+                quietly count if outcome=="`y'" & sample=="`sm'" & term=="hd_rm"
+                if r(N) == 0  local line "`line' & ---"
+                else {
+                    quietly count if outcome=="`y'" & sample=="`sm'" & term=="hd_rm" & (se > 0 | t < 0) & !missing(se) & !missing(b)
+                    if r(N) == 0  local line "`line' & none"
+                    else {
+                        quietly summarize b if outcome=="`y'" & sample=="`sm'" & term=="hd_rm" & (se > 0 | t < 0) & !missing(se) & !missing(b)
+                        local line = "`line' & \(" + string(r(max),"%4.2f") + "\)"
+                    }
+                }
+            }
+        }
+        file write ft "`line' \\" _n
+    }
+    file write ft "\midrule" _n
+}
+
+file write ft "\bottomrule" _n
+file write ft "\multicolumn{4}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} Each column" _n
+file write ft " compares villages shaken at MMI\(\geq\)VI to villages inside the same" _n
+file write ft " earthquake footprint shaken less, with earthquake\(\times\)village and" _n
+file write ft " earthquake\(\times\)wave fixed effects and standard errors clustered on the" _n
+file write ft " earthquake. Event time \(-1\) is the reference period. Column (1) uses every" _n
+file write ft " earthquake retaining a pre-period, so the event-time \(-3\) cell is unavailable" _n
+file write ft " and the \(-2\) placebo is identified off a subset of the earthquakes that" _n
+file write ft " produce the post-treatment path. Columns (2) and (3) require a full pre-period" _n
+file write ft " window, so every event-time cell is drawn from the same earthquakes; this" _n
+file write ft " restricts the sample to earthquakes first striking in 2015 or later, which are" _n
+file write ft " also the earthquakes for which USGS ShakeMap coverage is complete. The" _n
+file write ft " detectable slope is the linear pre-trend the placebo test would reject half the" _n
+file write ft " time \citep{roth2022}; the row beneath rescales it by the estimated effect, so a" _n
+file write ft " value below one means the test can see trends smaller than the effect. The" _n
+file write ft " breakdown \(\bar{M}\) is the largest violation, as a multiple of the observed" _n
+file write ft " pre-period violation, at which the robust confidence set still excludes zero" _n
+file write ft " \citep{rambachan_roth2023}. \sym{*} \(p<0.1\), \sym{**} \(p<0.05\)," _n
+file write ft " \sym{***} \(p<0.01\).} \\" _n
+file write ft "\end{tabular}" _n
+file close ft
+di as text _newline "Saved: 5. output/tables/tab_within_event_twopre_nb2005.tex"
+
 di as text _newline(2) _dup(78) "="
 di as text "HOW TO READ THIS"
 di as text "  unbal22 is the v5-v8 sample: 22 shocks, ONE pre-period, and a"
