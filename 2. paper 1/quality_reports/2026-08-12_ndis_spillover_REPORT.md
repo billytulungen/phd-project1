@@ -170,6 +170,103 @@ both put the direct effect at zero. The honest statement for the paper is that t
 effect survives neighbour controls in the specification closest to Amarasinghe's, and that
 the estimate is not separable from a regional effect under a continuous exposure measure.
 
+---
+
+# ADDENDUM — Regional resolution, same day
+
+Do-file: `1. dofiles/diagnostics/zz_ndis_regional_resolution_20260812.do`
+Log: `2. log/zz_ndis_regional_resolution_20260812.log`. Diagnostic, not master-registered.
+28 provinces, 361 kabupaten, 303,457 rows.
+
+## A1. The continuous-share collapse was COLLINEARITY, not regionality
+
+Partial correlation between `D_treat` and `nshare_abs_r*`, both residualised on village +
+wave FE and the baseline-by-wave controls:
+
+| Radius | Partial corr | Shared variance |
+|---|---|---|
+| 10 km | 0.9262 | 85.8% |
+| 25 km | 0.8766 | 76.8% |
+| 50 km | 0.8016 | 64.3% |
+| 100 km | 0.7261 | 52.7% |
+
+At 10 km the neighbour share and own treatment share 86% of their residual variance. That
+specification cannot separate the two regressors, so its null on `D_treat` carries no
+information about the design. **Reading (ii) confirmed; the continuous-share column should
+be dropped as uninformative rather than reported as adverse evidence.** Adding province ×
+wave FE does not rescue it (Block 3: `D_treat` t = −0.14 to −0.94), exactly as collinearity
+predicts.
+
+## A2. The effect is partly regional, and the scale can be named
+
+`D_treat` alone, no neighbour variable present, under progressively stronger regional FE:
+
+| Fixed effects | `conflict_any` | t | `conflict_desa` | t |
+|---|---|---|---|---|
+| village + wave | −0.020236 (0.003284) | −6.16 | −0.019142 (0.003231) | −5.92 |
+| village + **province × wave** | **−0.014047 (0.003906)** | **−3.60** | **−0.016974 (0.003833)** | **−4.43** |
+| village + kabupaten × wave | −0.007147 (0.004926) | −1.45 | −0.007458 (0.004442) | −1.68 |
+
+Kabupaten-clustered, `conflict_any`: t = −3.18 (wave), −2.31 (province × wave), −1.21
+(kabupaten × wave).
+
+The effect **survives province × wave fixed effects for both outcomes** and does not survive
+kabupaten × wave. The identifying variation therefore lives at a scale between province and
+kabupaten, which is the natural footprint of a large earthquake.
+
+How much variation each FE structure removes from `D_treat` (raw SD = 0.44478, mean 0.2716):
+
+| Absorbed by | Residual SD | Share of raw |
+|---|---|---|
+| village + wave | 0.11253 | 25.3% |
+| village + province × wave | 0.09179 | 20.6% |
+| village + kabupaten × wave | 0.06935 | 15.6% |
+
+Kabupaten × wave leaves 62% of the village+wave identifying variation, so its null is not
+purely a no-variation artefact. But the SE rises 50% (0.003284 → 0.004926) while the point
+estimate falls 65%. Both attenuation and power loss are real; this test cannot apportion
+them, and the honest description is that the specification is demanding rather than fatal.
+
+## A3. The "diffusion" reading of Section 6(a) is RETRACTED
+
+Binary NDIS re-run under province × wave FE:
+
+| Radius | `conflict_any`: D_treat | t | NDIS | `conflict_desa`: D_treat | t | NDIS |
+|---|---|---|---|---|---|---|
+| 10 km | −0.012722 (0.004891) | −2.60 | −0.001807 (ns) | −0.020971 (0.004635) | −4.52 | +0.005545 (ns) |
+| 25 km | −0.014207 (0.004111) | −3.46 | +0.000289 (ns) | −0.018518 (0.003983) | −4.65 | +0.002936 (ns) |
+| 50 km | −0.015186 (0.003928) | −3.87 | +0.003264 (ns) | −0.019084 (0.003824) | −4.99 | **+0.006887** |
+| 100 km | −0.013185 (0.003900) | −3.38 | **−0.005549** | −0.016626 (0.003818) | −4.35 | −0.002433 (ns) |
+
+Once province × wave shocks are absorbed, the **negative** neighbour coefficients at 10–50 km
+reported in Section 4 Panel A **disappear**. They were regional co-movement, not a diffusion
+of conflict suppression. Section 6(a) overstated the case and is corrected here: there is no
+evidence of negative spillover at short range.
+
+What survives is the displacement pattern of Panels B and D, and, for `conflict_desa`, a
+positive neighbour coefficient at 50 km (+0.006887). Direction of any short-range spillover
+is therefore *positive* (displacement), consistent with Amarasinghe, not negative.
+
+## A4. Revised bottom line
+
+SUTVA is defended more cleanly than Section 7 concluded, and the focal-outcome decision is
+vindicated:
+
+1. The continuous-share result is a collinearity artefact and carries no weight.
+2. `D_treat` survives province × wave FE for both outcomes, with `conflict_desa` attenuating
+   only 11% (−0.019142 → −0.016974) against 31% for `conflict_any`.
+3. Under binary NDIS **and** province × wave FE, `conflict_desa` is the strongest result in
+   the whole exercise: −0.0166 to −0.0210 with t from −4.35 to −4.99 at every radius.
+4. The remaining genuine limitation is that the effect does not survive kabupaten × wave FE
+   (t = −1.45 and −1.68). That should be disclosed, with the residual-variation numbers in
+   A2 so a referee can judge attenuation against power loss.
+
+Recommended for the paper: report `conflict_desa` with province × wave FE as a robustness
+row, disclose the kabupaten × wave result honestly, and drop the continuous-share
+specification entirely.
+
+---
+
 ## 8. Files produced
 
 - `3. temp/ndis_input_nb2005.csv` — 303,457 rows

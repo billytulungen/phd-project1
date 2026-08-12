@@ -468,9 +468,100 @@ below rather than asserted here, because it is an added assumption, not a free l
 
 ---
 
+---
+
+# Recommendation 2 executed: a second pre-period
+
+`1. dofiles/diagnostics/zz_within_event_twopre_v9.do` (new), run verified, output
+`tab_within_event_twopre_v9.csv`. The event window widens from [−2,+2] to [−3,+2] and the
+sample is rebalanced so every event-time cell is drawn from the same shocks.
+
+## What the data allowed, which is not what was planned
+
+A fully balanced [−3,+2] window is **infeasible** on a 7-wave panel and the run proved it
+rather than assuming it: rel=−3 needs onset ≥ 6 while rel=+2 needs onset ≤ 6, so only
+onset=6 qualifies, which is 5 shocks. Observed cell counts were −3:14, −2:14, −1:14, 0:14,
++1:11, +2:5. **The pre side is perfectly balanced at 14 shocks; the imbalance is entirely
+on the post side**, which is the opposite of the original defect and far less damaging,
+since the placebo comparison is now like-for-like.
+
+Two balanced windows are therefore carried, and both verified balanced in the log:
+`bal14` = 14 shocks, cells −3..0; `bal11` = 11 shocks, cells −3..+1.
+
+## The pre-test went from uninformative to informative
+
+Roth (2022) slope detectable at 50% power, and what it implies relative to the effect:
+
+| Outcome | numpre=1 (v7) | **numpre=2 (v9, bal14)** | bias/effect: was → **now** |
+|---|---|---|---|
+| `conflict_desa` | 0.0277 | **0.00442** | 2.78 → **0.31** |
+| `conflict_gate` | 0.0356 | **0.00566** | 2.56 → **0.25** |
+| `conflict_intergroup` | 0.0348 | **0.00503** | 2.33 → **0.26** |
+
+**A roughly sixfold improvement.** The pre-test now detects trends about a quarter to a
+third the size of the effect, instead of trends two to five times larger than it. This is
+the single most consequential result of the audit: it converts the design's pre-period
+from decoration into evidence.
+
+## And the pre-period looks genuinely flat at rel=−3
+
+| Outcome | rel=−3 | rel=−2 | rel=0 | joint placebo p |
+|---|---|---|---|---|
+| `conflict_desa` | −0.00032 (0.95) | +0.01240 (0.36) | **−0.01424 (0.095)** | 0.263 |
+| `conflict_gate` | −0.00101 (0.87) | +0.02161 (0.20) | **−0.02256 (0.041)** | 0.343 |
+| `conflict_intergroup` | +0.00217 (0.69) | +0.02076 (0.21) | −0.01938 (0.104) | 0.403 |
+
+The rel=−3 coefficient is essentially zero for all three. The positive bump sits entirely
+at rel=−2, is insignificant, and now faces a joint test that does not reject.
+
+## The effects also get stronger on the balanced sample
+
+`conflict_gate` at rel=0 moves from −0.0139 (p=0.127) on the 22-shock unbalanced sample to
+**−0.0226 (p=0.041)** on bal14, i.e. significant at 5 percent for the first time in this
+design. `conflict_desa` moves from −0.0100 to −0.0142, `conflict_intergroup` from −0.0149
+to −0.0194.
+
+## HonestDiD, now with the smoothness restriction available
+
+`conflict_gate`, bal14, relative magnitudes: excludes zero at M̄=0 **and M̄=0.5**, breaking
+down between 0.5 and 1.0. In v8 on the unbalanced sample it never excluded zero, not even
+at M̄=0. `conflict_desa` on bal14 does *not* exclude zero even at M̄=0, a reversal from v8,
+because the bal14 target is a single post period (p=0.095) rather than an average of three.
+
+**A methodological defect was found and fixed mid-run.** The first v9 pass fed
+`delta(sd)` the same `mvec(0 0.5 1 1.5 2)` used for `delta(rm)`. For `rm` M̄ is a multiple
+of the observed pre-period violation; for `sd` it is an **absolute** bound on the second
+difference, in outcome units. On a binary outcome with a base rate near 0.02 that grid
+asks whether the result survives a curvature of 50 to 200 percentage points, and the
+returned intervals were ±0.5 to ±2, meaningless. The `sd` grid is now scaled to the
+outcome (0 to 0.01, about half the base rate).
+
+## What this costs, stated plainly
+
+14 shocks instead of 22, and a later, higher-baseline subsample (`conflict_gate` base
+0.0466 against 0.0393). The estimand has shifted toward later, better-measured
+earthquakes, which is a real change in what is being estimated and not only a loss of
+precision. `bal11` adds rel=+1 at the price of three more shocks and wider intervals
+(`conflict_gate` rel=0 p=0.064, rel=+1 p=0.283).
+
+## Standing recommendation, revised
+
+Recommendation 2 has done more than recommendation 1 would have. The sign-restricted
+HonestDiD variant is now **less** urgent, because the honest two-sided bound already
+survives to M̄=0.5 for `conflict_gate` and the pre-test is informative enough that the
+sign argument no longer has to carry the design on its own. It remains worth running, but
+as reinforcement rather than rescue.
+
+The live question is now a different one: **`bal14` and the unbalanced 22-shock sample are
+different estimands, not the same estimand measured better.** Which one the paper leads
+with is an authorial decision that should be made explicitly and defended, not settled by
+whichever has the smaller p-value.
+
+---
+
 ## Session End
 
-Status: Gaps 1, 2, 3, 4 closed and verified from logs.
+Status: Gaps 1, 2, 3, 4 closed. Recommendation 2 executed.
 
 Remaining from the ranked list:
 - **Critical 2**: earthquake count still 26 / 24 / 22 / 19 across paper, table, and logs.
