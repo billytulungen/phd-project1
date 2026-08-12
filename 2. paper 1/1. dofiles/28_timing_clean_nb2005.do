@@ -160,7 +160,10 @@ local star_cleanw = cond(`cleanw_p'<0.01,"***",cond(`cleanw_p'<0.05,"**",cond(`c
 
 local row2 "\multicolumn{3}{p{0.90\textwidth}}{\footnotesize The stacked-design universe (1.\ dofiles/13\_stacked\_event\_nb2005.do) is unavailable; rerun it to populate this row.} \\"
 if `n_stack_events' < . {
-    local row2 = "The 26 stacked earthquakes            & \(" + string(`pct_stack_clean',"%4.1f") + "\%\) (" + string(`n_stack_clean',"%2.0f") + " events) & \(" + string(`pct_stack_partial',"%4.1f") + "\%\) (" + string(`n_stack_partial',"%2.0f") + " events) \\"
+    * The count is written from `n_stack_events', never hardcoded. It used to read
+    * "The 26 stacked earthquakes" while the cells beside it summed to 19, and that
+    * stale label propagated into main.tex in four places (fixed 2026-08-12).
+    local row2 = "The " + string(`n_stack_events',"%2.0f") + " stacked earthquakes            & \(" + string(`pct_stack_clean',"%4.1f") + "\%\) (" + string(`n_stack_clean',"%2.0f") + " events) & \(" + string(`pct_stack_partial',"%4.1f") + "\%\) (" + string(`n_stack_partial',"%2.0f") + " events) \\"
 }
 
 capture file close fh
@@ -171,7 +174,10 @@ file write fh "% restricted to clean-post cohorts." _n
 file write fh "\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}" _n
 file write fh "\begin{tabular}{lcc}" _n
 file write fh "\toprule" _n
-file write fh "\multicolumn{3}{l}{\emph{Panel A. Onset-wave exposure classification (share of first-treated villages)}} \\" _n
+* Panel A counts EVENTS, not villages: every cell below is built from
+* `n_stack_clean'/`n_stack_partial', which are event counts. The header used to say
+* "share of first-treated villages" and main.tex repeated that basis (fixed 2026-08-12).
+file write fh "\multicolumn{3}{l}{\emph{Panel A. Onset-wave exposure classification (share of earthquakes)}} \\" _n
 file write fh "\midrule" _n
 file write fh " & Clean-post & Partial-exposure \\" _n
 file write fh "All events (\(\geq\)20 first-treated, `n_all_events' total)   & \(" %4.1f (`pct_all_clean') "\%\) (`n_all_clean' events) & \(" %4.1f (`pct_all_partial') "\%\) (`n_all_partial' events) \\" _n

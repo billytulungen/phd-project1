@@ -1301,11 +1301,12 @@ This marginality reflects how few distinct shocks there are, not any reuse of
 control villages across stacks: two-way clustering, disjoint controls, and
 aftershock-independence checks all leave the estimate essentially unchanged
 (Appendix~\ref{app:event_inference_detail}). And it has a clear economic reading. The
-equal-weighted mean of the 26 event-specific estimates is a near-zero $-0.0065$, but
-this average masks a stark split. Among the seven earthquakes with the largest on-land damaging footprints,
-the mean effect is $-0.022$, with four significantly negative and the strongest
-suppression reaching $-0.03$ to $-0.08$ ($p < 0.01$); among the nineteen smaller-footprint
-events the mean is a precise zero. What makes an earthquake ``major'' here is its
+equal-weighted mean of the 19 event-specific estimates is $-0.015$, itself not
+distinguishable from zero ($p = 0.34$), but
+this average masks a stark split. Among the six earthquakes with the largest on-land damaging footprints,
+the mean effect is $-0.038$, with five of the six significantly negative and the strongest
+suppression reaching $-0.098$; among the thirteen smaller-footprint
+events the mean is close to zero ($-0.004$). What makes an earthquake ``major'' here is its
 on-land damaging \emph{footprint}, the number of villages it shakes at MMI$\geq$VI,
 not its seismic magnitude: raw magnitude does not predict the per-event effect, and
 the two largest-magnitude events in the window, both deep offshore ruptures that
@@ -1317,7 +1318,7 @@ The pooled evidence is therefore carried by the earthquakes with the largest on-
 damaging footprints, not evenly by all of them. We regard this as the honest ceiling
 on how much the staggered result can claim. Table~\ref{tab:event_inference} collects
 every event-level estimand, weighting, and inference procedure in one place, and
-Appendix Figure~\ref{fig:event_forest} shows the full distribution of the 26
+Appendix Figure~\ref{fig:event_forest} shows the full distribution of the 19
 event-specific estimates; the estimates agree in sign and lie in a narrow band,
 differing only in weighting and in the counterfactual they use.
 
@@ -1374,8 +1375,8 @@ identification rests on the global designs of the rest of this section.
 \paragraph{Treatment-outcome timing.}
 Because PODES conflict at wave $t$ covers the twelve months before May enumeration,
 an earthquake inside that window gives a partial-exposure $t=0$ outcome. An
-exact-date audit of all 26 stacked earthquakes shows 90 percent of first-treated
-villages are clean-post, the partial share is dominated by the 2004--05 Aceh and
+exact-date audit of all 19 stacked earthquakes shows that 74 percent of them are
+clean-post, the partial share is dominated by the 2004--05 Aceh and
 Nias mega-events we already treat separately, and every major earthquake that
 carries the effect is clean-post. Restricting to clean-post cohorts leaves the
 estimate slightly larger ($-0.0130$ versus $-0.0112$) and turns the
@@ -1708,7 +1709,7 @@ margins. Under the most conservative province-level wild-cluster bootstrap (few
 clusters) neither outcome reaches conventional significance ($p \approx 0.15$).
 The stacked event design is carried by the larger earthquakes: pooled it is
 $-0.017$ (marginal at 10 percent under event clustering), but the equal-weighted
-mean of the 26 event-specific effects is $-0.007$ ($p = 0.58$), with 15 of 26
+mean of the 19 event-specific effects is $-0.015$ ($p = 0.34$), with 12 of 19
 events negative.
 The forward-lag placebo is negative and significant at the 5 percent level rather
 than a clean null, concentrated in the composite outcome and specific cohorts. The
@@ -1866,16 +1867,16 @@ not read as moving, adjust to clear nulls
 Because treatment is assigned by earthquakes, we also take the divergence to the
 shock level, the honest unit given the concentration of the communal effect in a
 minority of earthquakes documented in Section~\ref{subsec:stacked}. For each of the
-26 earthquakes we estimate the treated-cohort effect on theft and on \emph{warga}
+19 earthquakes we estimate the treated-cohort effect on theft and on \emph{warga}
 and form the per-event divergence $D_e$, the difference between the two treatment
 effects for earthquake $e$ (Table~\ref{tab:composition_shocklevel}). The
 treated-village-weighted mean divergence is
-$+0.060$, and unlike the communal decline it is significant under earthquake-level
+$+0.095$, and unlike the communal decline it is significant under earthquake-level
 inference: an earthquake bootstrap that resamples whole shocks returns a 95 percent
-interval of $[+0.006,\ +0.112]$ ($p = 0.031$), and no single earthquake drives it
-(leave-one-out range $[+0.045,\ +0.075]$). The divergence is positive in 14 of the
-26 events and the equal-event mean is also positive though not itself significant
-($+0.043$); the significance comes from weighting toward the larger earthquakes,
+interval of $[+0.020,\ +0.155]$ ($p = 0.015$), and no single earthquake drives it
+(leave-one-out range $[+0.081,\ +0.114]$). The divergence is positive in 10 of the
+19 events and the equal-event mean is also positive though not itself significant
+($+0.061$); the significance comes from weighting toward the larger earthquakes,
 which are the more sharply identified. The compositional shift, in other words, is
 the part of the result that holds up at the level of the shock itself, even where
 the communal decline alone is only marginal. The \emph{warga} arm of this divergence
@@ -2819,15 +2820,14 @@ within 100 km and origin times within 180 days) all 26 fall in separate seismic
 episodes, and even a generous window (200 km, one year) leaves 24, so treating them
 as independent units for inference is appropriate.
 
-On the large-versus-small split of the 26 event-specific estimates: among the seven
-events with the largest first-treated cohorts (at least 150 villages each, and up to 623) the
-mean effect is $-0.022$, four of seven are negative and all four significantly so, with the
-strongest suppression reaching $-0.03$ to $-0.08$ ($p < 0.01$). We are equally
-candid that three of the seven are positive, one significantly ($+0.029$), and that
-the single largest cohort, the Pidie Jaya event, is the positive Aceh cohort we flag
-and set aside in the cohort analysis (Section~\ref{sec:results}); these are the
-exceptions the pooled sign survives. Among the nineteen smaller events the mean is a
-precise zero ($-0.001$), eleven of nineteen negative, indistinguishable from noise.
+On the large-versus-small split of the 19 event-specific estimates: among the six
+events with the largest first-treated cohorts (at least 150 villages each, and up to 824) the
+mean effect is $-0.038$, five of six are negative and all five significantly so, with the
+strongest suppression reaching $-0.098$. We are equally
+candid that the sixth is positive, though far from significant ($+0.004$), and that
+the concentration in large-footprint events means six earthquakes carry most of what
+the pooled estimate reports. Among the thirteen smaller events the mean is
+close to zero ($-0.004$), seven of thirteen negative, indistinguishable from noise.
 
 \subsection{Spatial Displacement: Ring-Design Detail}
 \label{app:displacement_detail}

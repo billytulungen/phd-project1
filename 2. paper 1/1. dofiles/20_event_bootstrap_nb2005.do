@@ -3,11 +3,11 @@
 * Referee (main51): the treated-village-weighted stacked ATT (-0.0192) must not
 * be reported with an "independent-events" approximate SE (~0.003); the assignment
 * unit is the earthquake, and event-level inference gives SE ~0.010. The two-way
-* event x village VCV was non-positive-definite (26 event clusters), so we follow
+* event x village VCV was non-positive-definite (19 event clusters), so we follow
 * the referee's fallback: an EVENT-LEVEL block bootstrap that resamples whole
-* earthquakes (with replacement, bsample over the 26 event rows) and recomputes the
+* earthquakes (with replacement, bsample over the 19 event rows) and recomputes the
 * treated-village weights each draw. Delivers a proper small-G SE and p for -0.0192.
-* Input:  3. temp/stacked_event_specific.dta (b_event, se_event, n_treat_event; 26 events)
+* Input:  3. temp/stacked_event_specific.dta (b_event, se_event, n_treat_event; 19 events)
 * Output: 2. log/20_event_bootstrap_nb2005.log
 ********************************************************************************
 version 19
@@ -39,7 +39,7 @@ local se_indep = sqrt(_sumw2se2[1])/_sumw[1]
 di as text "  naive independent-events SE = " %7.5f `se_indep' "  (too optimistic)"
 drop _sumw _w2se2 _sumw2se2
 
-* ---- EVENT-LEVEL block bootstrap: resample the 26 events, recompute weighted mean ----
+* ---- EVENT-LEVEL block bootstrap: resample the 19 events, recompute weighted mean ----
 set seed 42
 tempfile draws
 postfile bpf double theta_b using `draws', replace
@@ -67,7 +67,10 @@ local pval = 2*min(`p_ge0', `p_le0')
 if `pval' > 1 local pval = 1
 
 di as text ""
-di as text "==== RESULT event-level block bootstrap (9,999 draws, resample 26 events) ===="
+* `NE' is the count actually resampled. This line used to hardcode 26 while the
+* bootstrap ran on 19, and that label is where main.tex's "26 events" came from
+* (fixed 2026-08-12).
+di as text "==== RESULT event-level block bootstrap (9,999 draws, resample `NE' events) ===="
 di as text "  theta_hat (treated-village-weighted ATT) = " %8.5f `theta'
 di as text "  bootstrap SE                             = " %8.5f `se_boot'
 di as text "  95% percentile CI                        = [" %8.5f `lo' ", " %8.5f `hi' "]"
