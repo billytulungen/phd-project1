@@ -526,20 +526,47 @@ foreach s in unbal22 bal14 {
     local mb = r(mean)
     di as text "    conflict_desa   = " %10.7f `cd'
     di as text "    miss_share      = " %10.7f `mb' "  p=" %6.4f `mp'
+    * A SIGN-ONLY rule would call this an acquittal on the strength of imprecise
+    * estimates, which is exactly the inference this battery exists to prevent
+    * being made about conflict itself. Counter-directional movement only counts
+    * if it is at least marginally significant; sign agreement without precision
+    * is reported as suggestive, not as exoneration. Items pointing the SAME way
+    * as conflict are counted too, since a reporting story predicts them.
     local nopp = 0
+    local nopp_sig = 0
+    local nsame = 0
     foreach v in crime_theft crime_robbery crime_assault gotong_any gotong_high siskam_build {
         quietly count if outcome=="`v'" & sample=="`s'"
         if r(N) == 0 continue
         quietly summarize b if outcome=="`v'" & sample=="`s'", meanonly
-        if (`r(mean)' > 0 & `cd' < 0) | (`r(mean)' < 0 & `cd' > 0)  local ++nopp
+        local bv = r(mean)
+        quietly summarize p if outcome=="`v'" & sample=="`s'", meanonly
+        local pv = r(mean)
+        if (`bv' > 0 & `cd' < 0) | (`bv' < 0 & `cd' > 0) {
+            local ++nopp
+            if `pv' < 0.10  local ++nopp_sig
+        }
+        else local ++nsame
     }
-    di as text "    same-respondent items moving the OPPOSITE way to conflict: `nopp'"
-    if `mp' > 0.10 & `nopp' > 0 ///
-        di as text "    -> ACQUIT: enumeration quality flat and `nopp' item(s) move against conflict"
-    else if `mp' <= 0.10 ///
+    di as text "    items moving OPPOSITE to conflict: `nopp'  (of which p<0.10: `nopp_sig')"
+    di as text "    items moving the SAME way as conflict: `nsame'"
+    if `mp' <= 0.10 {
         di as text "    -> CONVICT-LEANING: enumeration quality itself shifts at the threshold"
-    else ///
-        di as text "    -> UNRESOLVED: quality flat but nothing moves against conflict"
+    }
+    else if `nopp_sig' > 0 {
+        di as text "    -> ACQUIT: enumeration quality flat and `nopp_sig' item(s) move"
+        di as text "       against conflict at conventional significance"
+    }
+    else if `nopp' > 0 {
+        di as text "    -> SUGGESTIVE, NOT DECISIVE: enumeration quality is flat, which"
+        di as text "       rules out the mechanical version of the artifact story, and"
+        di as text "       `nopp' item(s) point against conflict, but none significantly."
+        di as text "       `nsame' item(s) point the same way, which a reporting story also"
+        di as text "       predicts. The threat is reduced, not closed."
+    }
+    else {
+        di as text "    -> UNRESOLVED: quality flat but every item moves with conflict"
+    }
 }
 
 di as text _newline(2) _dup(78) "="
