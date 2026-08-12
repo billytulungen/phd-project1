@@ -108,6 +108,19 @@ def wave_num_repl(year: str) -> str:
     lines.append("}")
     return "\n".join(lines)
 
+# A SECOND spelling of the same construction. 35_honestdid_csdid builds wave_num
+# with a loop over a wave-list local instead of literal replace lines, so the
+# pattern above misses it entirely, no guard is injected, and the file dies with
+# r(110) the moment it loads a panel that already carries wave_num.
+WAVE_NUM_LOOP = re.compile(
+    r"^[ \t]*gen[ \t]+(?:byte[ \t]+|int[ \t]+)?wave_num[ \t]*=[ \t]*\.[ \t]*$\n"
+    r"[ \t]*local[ \t]+\w+[ \t]+\"[\d ]+\"[ \t]*$\n"
+    r"[ \t]*forvalues[ \t]+\w+[ \t]*=[ \t]*\d+/\d+[ \t]*\{[ \t]*$\n"
+    r"(?:[^\n]*\n)*?"
+    r"[ \t]*\}[ \t]*$",
+    re.MULTILINE,
+)
+
 D_TREAT_BLOCK = re.compile(
     r"^[ \t]*gen[ \t]+(?:byte[ \t]+)?D_treat[ \t]*=[ \t]*\(wave_num[ \t]*>=[ \t]*g_wave.*$"
     r"(?:\n[ \t]*(?:la|label)[ \t]+var[ \t]+D_treat.*$)?",
@@ -304,6 +317,7 @@ def transform(text: str, year: str, src_name: str, legacy_outcomes: bool = False
     applied = []
     for name, pat, repl in [
         ("wave_num", WAVE_NUM_BLOCK, "@@WAVENUM_FALLBACK@@"),
+        ("wave_num loop", WAVE_NUM_LOOP, "@@WAVENUM_FALLBACK@@"),
         ("D_treat", D_TREAT_BLOCK, D_TREAT_REPL),
         ("ctrl_bxw", CTRL_BXW_GLOBAL, CTRL_BXW_REPL),
         ("expo import", EXPO_IMPORT, EXPO_IMPORT_REPL),

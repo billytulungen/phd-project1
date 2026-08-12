@@ -1082,7 +1082,7 @@
 +log using "2. log/35_honestdid_csdid_v2011.log", replace text
  
  di as text "==== HonestDiD on CS(2021), the primary estimator — $S_DATE $S_TIME ===="
-@@ -39,5 +56,13 @@
+@@ -39,15 +56,34 @@
  }
  
 -use "4. cleandata/analysis_panel_nb2005.dta", clear
@@ -1096,9 +1096,22 @@
 +}
 +di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
  keep if in_sample == 1
- gen wave_num = .
-@@ -47,7 +72,12 @@
-     replace wave_num = `i'+1 if year_podes == `y'
+-gen wave_num = .
+-local yrs "2005 2008 2011 2014 2018 2021 2024"
+-forvalues i = 1/7 {
+-    local y : word `i' of `yrs'
+-    replace wave_num = `i'+1 if year_podes == `y'
++* [version build] wave_num comes from the version analysis panel when that
++* is what was loaded; rebuilt here from this version's wave list otherwise.
++capture confirm variable wave_num
++if _rc {
++    gen wave_num = .
++    replace wave_num = 2 if year_podes == 2011
++    replace wave_num = 3 if year_podes == 2014
++    replace wave_num = 4 if year_podes == 2018
++    replace wave_num = 5 if year_podes == 2021
++    replace wave_num = 6 if year_podes == 2024
++    label var wave_num "PODES wave index (2 = 2011 ... 6 = 2024)"
  }
 -merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
 -    keepusing(g_wave) keep(master match) nogenerate
@@ -1113,7 +1126,7 @@
 +}
  drop if g_wave == 2
  
-@@ -56,7 +86,7 @@
+@@ -56,7 +92,7 @@
  tempname pf
  postfile `pf' str16 outcome double mbar double lb double ub ///
 -    using "3. temp/honestdid_csdid_nb2005.dta", replace
@@ -1123,14 +1136,14 @@
 +foreach y in conflict_gate conflict_communal {
  
      di as text ""
-@@ -67,5 +97,5 @@
+@@ -67,5 +103,5 @@
      set seed 42
      * long2 added 2026-08-06 -- Stage 1 of the long2 migration, same reason as in
 -    * 08_analysis_csdid_nb2005.do and 11_export_staggered_windowed_nb2005.do.
 +    * 08_analysis_csdid_v2011.do and 11_export_staggered_windowed_v2011.do.
      * HonestDiD consumes the aggregated event-study leads from csdid_estat event
      * (r(bb)/r(vv)), which is exactly the aggregation long2 governs, so this file
-@@ -147,12 +177,12 @@
+@@ -147,12 +183,12 @@
  
  preserve
 -    use "3. temp/honestdid_csdid_nb2005.dta", clear

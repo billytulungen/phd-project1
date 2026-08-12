@@ -65,11 +65,18 @@ if _rc == 0 {
 }
 di as text "[version build] baseline x wave controls: " wordcount("$ctrl_bxw")
 keep if in_sample == 1
-gen wave_num = .
-local yrs "2005 2008 2011 2014 2018 2021 2024"
-forvalues i = 1/7 {
-    local y : word `i' of `yrs'
-    replace wave_num = `i'+1 if year_podes == `y'
+* [version build] wave_num comes from the version analysis panel when that
+* is what was loaded; rebuilt here from this version's wave list otherwise.
+capture confirm variable wave_num
+if _rc {
+    gen wave_num = .
+    replace wave_num = 2 if year_podes == 2008
+    replace wave_num = 3 if year_podes == 2011
+    replace wave_num = 4 if year_podes == 2014
+    replace wave_num = 5 if year_podes == 2018
+    replace wave_num = 6 if year_podes == 2021
+    replace wave_num = 7 if year_podes == 2024
+    label var wave_num "PODES wave index (2 = 2008 ... 7 = 2024)"
 }
 * [version build] g_wave is already in the version analysis panel; files
 * that loaded the raw MMI panel still need the merge, on the anchor key.
