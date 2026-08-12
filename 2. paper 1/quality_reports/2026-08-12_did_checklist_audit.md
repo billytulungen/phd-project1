@@ -670,14 +670,63 @@ declaring a finding on the strength of imprecise estimates. The rule now require
 counter-directional movement to reach p<0.10 before it counts as exoneration, counts
 same-direction items explicitly, and returns SUGGESTIVE, NOT DECISIVE for both samples.
 
-## What is still needed
+---
 
-The one test that would settle it is the outcome that does not pass through the village
-head: **ACLED or SNPK recorded events, inside the same footprints**. ACLED covers 2015+,
-which is exactly the `bal14` window (2015–2023). If recorded and reported conflict fall
-together inside footprints, the result stands. If only reported conflict falls, the paper
-has found a measurement effect. This is now the highest-value remaining test in the
-project.
+# The ACLED within-footprint cross-check
+
+`1. dofiles/diagnostics/zz_within_event_acled_v11.do` (new), run verified, output
+`tab_within_event_acled_v11.csv`. ACLED records events from news sources, so it cannot be
+suppressed by a disrupted village administration. This is the test that was supposed to
+settle the behavioural version of the reporting threat.
+
+**Feasibility is severe.** ACLED reaches PODES waves 6–8 only (2018, 2021, 2024), so a
+within-event DiD needs onset wave ≥ 7: **9 shocks**, 67,455 rows. The outcome is very rare
+(base 0.26% for `d_any` against 1.88% for `conflict_desa` on the same sample).
+
+**Same specification, two instruments, one sample** (PODES re-estimated on the
+ACLED-feasible sample, or the instrument would be confounded with the sample):
+
+| Outcome | Source | b | p | base | 95% CI |
+|---|---|---|---|---|---|
+| `conflict_desa` | PODES | **−0.0238** | 0.032 | 0.0188 | |
+| `conflict_gate` | PODES | **−0.0371** | 0.005 | 0.0463 | |
+| `d_any` | ACLED | +0.0016 | 0.35 | 0.0026 | [−0.0015, +0.0046] |
+| `d_riots` | ACLED | +0.0015 | 0.41 | 0.0020 | [−0.0018, +0.0047] |
+| `d_mobviol` | ACLED | +0.0012 | 0.35 | 0.0010 | [−0.0011, +0.0035] |
+
+The PODES effects are *stronger* on this 9-shock sample than on `bal14`.
+
+## The result is not the null it first appears to be
+
+The file's first version reported only the minimum detectable effect and concluded
+"UNDERPOWERED, a null here is silence". That reading was incomplete and was corrected:
+power asks what the design *could* have detected, the realised interval asks what it *did*
+exclude, and the two diverge here because the ACLED estimates landed positive.
+
+All three ACLED intervals **exclude a proportionally equivalent decline** (2.1 to 3.1 SE
+away), even though none has 80% power for an effect of that size. So ACLED does not merely
+fail to confirm the PODES decline; on a proportional benchmark it contradicts it.
+
+## Why this still does not convict the design
+
+The rejection rests entirely on **proportional equivalence**, which is an assumption about
+how the two instruments relate, not a fact. ACLED at a 0.26% base captures news-worthy
+riots; PODES at 1.88% captures village-head-reported brawls. If the earthquake suppresses
+small local fights that never reach a newspaper while leaving news-worthy events untouched,
+both patterns follow from a genuine effect with no reporting artifact at all. Nothing in
+these data pins down whether the two instruments should move proportionally under the true
+effect.
+
+**Honest verdict.** The cross-check leans against a purely real-decline interpretation and
+does not exonerate the design. It cannot convict either, because the benchmark that makes
+its rejection possible is itself unverified. Combined with v10 (mechanical artifact ruled
+out, behavioural version unresolved), the reporting threat is now **narrowed and
+characterised but still open**, and it is the most serious open question in the paper.
+
+What would actually settle it: an outcome that is village-head-reported but has **no
+plausible reporting-disruption channel in the same direction**, or SNPK, whose event
+universe is closer to PODES than ACLED's is. The SNPK companion analysis exists in the
+project; whether its coverage reaches these shocks is unverified.
 
 ---
 
