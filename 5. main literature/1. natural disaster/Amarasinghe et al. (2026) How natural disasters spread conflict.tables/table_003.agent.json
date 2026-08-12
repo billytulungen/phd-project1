@@ -1,0 +1,224 @@
+{
+  "index": 3,
+  "self_ref": "#/tables/2",
+  "page": 21,
+  "bbox": [
+    238.54574584960938,
+    460.186279296875,
+    377.3407287597656,
+    702.3341064453125
+  ],
+  "caption": "Table A.1: Disasters by type",
+  "n_rows": 11,
+  "n_cols": 2,
+  "columns": [
+    "0",
+    "1"
+  ],
+  "cells": [
+    {
+      "text": "Disaster Type",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Frequency",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Flood",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "886",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Drought",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "174",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Storm",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "141",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Landslide",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "52",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Earthquake",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "27",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Wildfire",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "25",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Extreme Temp",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "13",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "V olcano",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Wave/Surge",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "3",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Total",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "1,326",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": false,
+    "has_parenthetical_se": false,
+    "looks_like_regression_table": false
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table A.1: Disasters by type}\n\\begin{tabular}{lr}\n\\toprule\n0 & 1 \\\\\n\\midrule\nDisaster Type & Frequency \\\\\nFlood & 886 \\\\\nDrought & 174 \\\\\nStorm & 141 \\\\\nLandslide & 52 \\\\\nEarthquake & 27 \\\\\nWildfire & 25 \\\\\nExtreme Temp & 13 \\\\\nV olcano & 5 \\\\\nWave/Surge & 3 \\\\\nTotal & 1,326 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

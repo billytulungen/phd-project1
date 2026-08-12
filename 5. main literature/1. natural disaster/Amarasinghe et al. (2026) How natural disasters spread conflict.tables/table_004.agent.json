@@ -1,0 +1,462 @@
+{
+  "index": 4,
+  "self_ref": "#/tables/3",
+  "page": 21,
+  "bbox": [
+    122.26253509521484,
+    256.5576171875,
+    494.5531005859375,
+    396.0657653808594
+  ],
+  "caption": "Table A.2: Descriptive statistics for key variables",
+  "n_rows": 8,
+  "n_cols": 6,
+  "columns": [
+    "",
+    "Observations",
+    "Mean",
+    "Std. Dev.",
+    "Min.",
+    "Max."
+  ],
+  "cells": [
+    {
+      "text": "Observations",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Mean",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Std. Dev.",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Min.",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Max.",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Conflict",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "190,208",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0367",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1880",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "1",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "190,208",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0580",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.2337",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "1",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Conflict if DIS > 0",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "11,025",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0309",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1731",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "1",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Conflict if DIS =0",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "179,183",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0370",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1888",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "1",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Spillover e \u21b5 ects",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "190,208",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.4526",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.4978",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "1",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Conflict if NDIS > 0",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "86,094",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0376",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1902",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "1",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Conflict if NDIS =0",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "104,114",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0359",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1861",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "1",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": false,
+    "has_parenthetical_se": false,
+    "looks_like_regression_table": false
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table A.2: Descriptive statistics for key variables}\n\\begin{tabular}{lrrrrr}\n\\toprule\n & Observations & Mean & Std. Dev. & Min. & Max. \\\\\n\\midrule\nConflict & 190,208 & 0.0367 & 0.1880 & 0 & 1 \\\\\nDIS & 190,208 & 0.0580 & 0.2337 & 0 & 1 \\\\\nConflict if DIS > 0 & 11,025 & 0.0309 & 0.1731 & 0 & 1 \\\\\nConflict if DIS =0 & 179,183 & 0.0370 & 0.1888 & 0 & 1 \\\\\nSpillover e \u21b5 ects &  &  &  &  &  \\\\\nNDIS & 190,208 & 0.4526 & 0.4978 & 0 & 1 \\\\\nConflict if NDIS > 0 & 86,094 & 0.0376 & 0.1902 & 0 & 1 \\\\\nConflict if NDIS =0 & 104,114 & 0.0359 & 0.1861 & 0 & 1 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

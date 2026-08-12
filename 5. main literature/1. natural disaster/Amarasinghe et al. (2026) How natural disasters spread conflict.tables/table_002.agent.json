@@ -1,0 +1,266 @@
+{
+  "index": 2,
+  "self_ref": "#/tables/1",
+  "page": 8,
+  "bbox": [
+    37.79243469238281,
+    590.9030303955078,
+    506.01953125,
+    674.2290267944336
+  ],
+  "caption": "",
+  "n_rows": 4,
+  "n_cols": 8,
+  "columns": [
+    "",
+    "\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Direct.Coeff.",
+    "\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Direct.SE",
+    "\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Indirect.Coeff.",
+    "\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Indirect.SE",
+    "\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Total.Coeff.",
+    "\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Total.",
+    "\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Total.SE"
+  ],
+  "cells": [
+    {
+      "text": "\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Direct",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Indirect",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 3,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Total",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 5,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Coeff.",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "SE",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Coeff.",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "SE",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Coeff.",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "SE",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "\u22b3\u22b20 \ud835\udf14 , \ud835\udf00",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "\u03b5 0.0026",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0022)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 \u03b5 1",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "\u03b5 0.0058***",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0022)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "2\u22b3\u22b20 \ud835\udf14 , \ud835\udf00",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0899**",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0400)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0943**",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0417)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "2\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 \u03b5 1",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.1788***",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0494)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1877***",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0508)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": true,
+    "has_parenthetical_se": true,
+    "looks_like_regression_table": true
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\begin{tabular}{lrrrrrrr}\n\\toprule\n & \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Direct.Coeff. & \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Direct.SE & \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Indirect.Coeff. & \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Indirect.SE & \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Total.Coeff. & \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Total. & \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Total.SE \\\\\n\\midrule\n\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 & \u03b5 0.0026 & (0.0022) &  &  &  &  &  \\\\\n\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 \u03b5 1 & \u03b5 0.0058*** & (0.0022) &  &  &  &  &  \\\\\n2\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 &  &  & 0.0899** & (0.0400) &  & 0.0943** & (0.0417) \\\\\n2\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 \u03b5 1 &  &  & 0.1788*** &  & (0.0494) & 0.1877*** & (0.0508) \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

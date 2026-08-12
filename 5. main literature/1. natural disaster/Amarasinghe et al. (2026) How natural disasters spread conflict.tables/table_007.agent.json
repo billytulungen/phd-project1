@@ -1,0 +1,244 @@
+{
+  "index": 7,
+  "self_ref": "#/tables/6",
+  "page": 24,
+  "bbox": [
+    157.32493591308594,
+    378.2774963378906,
+    459.4132995605469,
+    623.2274322509766
+  ],
+  "caption": "Table A.5: Temporal and spatial autocorrelation of natural disasters",
+  "n_rows": 8,
+  "n_cols": 4,
+  "columns": [
+    "",
+    "(1) DIS i,t",
+    "(2) NDIS i,t",
+    "(3) DIS i,t"
+  ],
+  "cells": [
+    {
+      "text": "(1) DIS i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(2) NDIS i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(3) DIS i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "DIS i,t \u0000 1",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0021 (0.0133)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0087 (0.0132)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u0000 2",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0203 (0.0150)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u0000 3 NDIS i,t",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0085 (0.0133)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0176*** (0.0040)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t \u0000 1 NDIS i,t \u0000 2",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0103 (0.0199) -0.0011 (0.0213) -0.0171 (0.0155)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0048 (0.0066)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t \u0000 3",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Observations District FE",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "172,376",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "172,376 YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264 YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Country \u21e5 Year FE",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": true,
+    "has_parenthetical_se": true,
+    "looks_like_regression_table": true
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table A.5: Temporal and spatial autocorrelation of natural disasters}\n\\begin{tabular}{lrrr}\n\\toprule\n & (1) DIS i,t & (2) NDIS i,t & (3) DIS i,t \\\\\n\\midrule\nDIS i,t \u0000 1 & 0.0021 (0.0133) &  & 0.0087 (0.0132) \\\\\nDIS i,t \u0000 2 & -0.0203 (0.0150) &  &  \\\\\nDIS i,t \u0000 3 NDIS i,t & -0.0085 (0.0133) &  & 0.0176*** (0.0040) \\\\\nNDIS i,t \u0000 1 NDIS i,t \u0000 2 &  & 0.0103 (0.0199) -0.0011 (0.0213) -0.0171 (0.0155) & 0.0048 (0.0066) \\\\\nNDIS i,t \u0000 3 &  &  &  \\\\\nObservations District FE & 172,376 & 172,376 YES & 184,264 YES \\\\\n & YES &  &  \\\\\nCountry \u21e5 Year FE & YES & YES & YES \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

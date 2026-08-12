@@ -1,0 +1,199 @@
+{
+  "index": 8,
+  "self_ref": "#/tables/7",
+  "page": 27,
+  "bbox": [
+    129.8567352294922,
+    556.1953430175781,
+    487.2723693847656,
+    722.0283126831055
+  ],
+  "caption": "Table A.6: Direct e \u21b5 ects of natural disasters on conflict at the year level - Stepwise addition of controls",
+  "n_rows": 5,
+  "n_cols": 4,
+  "columns": [
+    "",
+    "(1) Conflict i,t",
+    "(2) Conflict i,t",
+    "(3) Conflict i,t"
+  ],
+  "cells": [
+    {
+      "text": "(1) Conflict i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(2) Conflict i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(3) Conflict i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "DIS i,t",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0129*** (0.0046)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0023 (0.0035)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0026 (0.0035)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u0000 1",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0053*",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0030)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Observations",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "190,208 YES",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "190,208 YES",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264 YES",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "District FE",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "Country \u21e5 Year FE",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "NO",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": true,
+    "has_parenthetical_se": true,
+    "looks_like_regression_table": true
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table A.6: Direct e \u21b5 ects of natural disasters on conflict at the year level - Stepwise addition of controls}\n\\begin{tabular}{lrrr}\n\\toprule\n & (1) Conflict i,t & (2) Conflict i,t & (3) Conflict i,t \\\\\n\\midrule\nDIS i,t & -0.0129*** (0.0046) & -0.0023 (0.0035) & -0.0026 (0.0035) \\\\\nObservations & 190,208 YES & 190,208 YES & 184,264 YES \\\\\nDistrict FE &  &  & -0.0053* \\\\\nDIS i,t \u0000 1 &  &  & (0.0030) \\\\\nCountry \u21e5 Year FE & NO & YES & YES \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

@@ -1,0 +1,388 @@
+{
+  "index": 16,
+  "self_ref": "#/tables/15",
+  "page": 35,
+  "bbox": [
+    140.85215759277344,
+    389.2545166015625,
+    475.71533203125,
+    636.5052795410156
+  ],
+  "caption": "Table B.8: Estimates by conflict type",
+  "n_rows": 9,
+  "n_cols": 4,
+  "columns": [
+    "Conflict Type",
+    "(1) Conflict i,t State",
+    "(2) Conflict i,t Non \u0000 State",
+    "(3) Conflict i,t Onesided"
+  ],
+  "cells": [
+    {
+      "text": "(1) Conflict i,t State",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(2) Conflict i,t Non \u0000 State",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(3) Conflict i,t Onesided",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Conflict Type",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "DIS i,t",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0002 (0.0022)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0002 (0.0019)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0007 (0.0019)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u0000 1",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0034* (0.0020)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0005 (0.0019)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0036* (0.0019)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0031 (0.0028)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0024 (0.0016)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0002 (0.0021)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t \u0000 1",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0049* (0.0027)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0041** (0.0016)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0032 (0.0022)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Observations",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264 500km",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264 500km",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Distance Cut-o \u21b5 District FE",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "500km YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Country \u21e5 Year FE",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NConflict i,t",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NConflict i,t \u0000 1",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": true,
+    "has_parenthetical_se": true,
+    "looks_like_regression_table": true
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table B.8: Estimates by conflict type}\n\\begin{tabular}{lrrr}\n\\toprule\nConflict Type & (1) Conflict i,t State & (2) Conflict i,t Non \u0000 State & (3) Conflict i,t Onesided \\\\\n\\midrule\nDIS i,t & -0.0002 (0.0022) & -0.0002 (0.0019) & -0.0007 (0.0019) \\\\\nDIS i,t \u0000 1 & -0.0034* (0.0020) & -0.0005 (0.0019) & -0.0036* (0.0019) \\\\\nNDIS i,t & 0.0031 (0.0028) & 0.0024 (0.0016) & -0.0002 (0.0021) \\\\\nNDIS i,t \u0000 1 & 0.0049* (0.0027) & 0.0041** (0.0016) & 0.0032 (0.0022) \\\\\nObservations & 184,264 & 184,264 500km & 184,264 500km \\\\\nDistance Cut-o \u21b5 District FE & 500km YES & YES & YES \\\\\nCountry \u21e5 Year FE & YES & YES & YES \\\\\nNConflict i,t & YES & YES & YES \\\\\nNConflict i,t \u0000 1 & YES & YES & YES \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

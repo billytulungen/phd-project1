@@ -1,0 +1,216 @@
+{
+  "index": 19,
+  "self_ref": "#/tables/18",
+  "page": 38,
+  "bbox": [
+    192.2139129638672,
+    470.1033935546875,
+    423.93023681640625,
+    599.8209686279297
+  ],
+  "caption": "Table B.11: Conflict onset and termination",
+  "n_rows": 7,
+  "n_cols": 3,
+  "columns": [
+    "",
+    "(1) Onset i,t",
+    "(2) Termination i,t"
+  ],
+  "cells": [
+    {
+      "text": "(1) Onset i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(2) Termination i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "DIS i,t",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0018",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0007",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0015)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0014)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u0000 1",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0025",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0003",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0016)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0015)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Observations",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "146,805",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "161,534",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "District FE",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Country \u21e5 Year FE",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": false,
+    "has_parenthetical_se": true,
+    "looks_like_regression_table": false
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table B.11: Conflict onset and termination}\n\\begin{tabular}{lrr}\n\\toprule\n & (1) Onset i,t & (2) Termination i,t \\\\\n\\midrule\nDIS i,t & -0.0018 & -0.0007 \\\\\nDIS i,t \u0000 1 & (0.0015) & (0.0014) \\\\\n & -0.0025 & -0.0003 \\\\\n & (0.0016) & (0.0015) \\\\\nObservations & 146,805 & 161,534 \\\\\nDistrict FE & YES & YES \\\\\nCountry \u21e5 Year FE & YES & YES \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

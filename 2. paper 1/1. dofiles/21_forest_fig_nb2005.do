@@ -1,7 +1,7 @@
 ********************************************************************************
 * 21_forest_fig_nb2005.do
 * Referee (main51): Figure 6 must show the treated-village-weighted estimate
-* (-0.0192) and make the 26 earthquakes legible (onset year, treated-cohort size).
+* (-0.0192) and make the individual earthquakes legible (onset year, cohort size).
 * Rebuilds fig_event_forest_nb2005.pdf from the saved per-event estimates: one row
 * per earthquake, ordered by treated-cohort size, marker area proportional to
 * cohort, 95% CI whiskers, a dashed line at the pooled (variance-weighted) -0.0172,
@@ -18,10 +18,13 @@ capture log close
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 log using "2. log/21_forest_fig_nb2005.log", replace text
 
-di as text "==== Forest figure (26 events) — $S_DATE $S_TIME ===="
+* The event count is echoed below from the data, not asserted here: this header
+* read "(26 events)" while the file held 19 (fixed 2026-08-12).
+di as text "==== Forest figure — $S_DATE $S_TIME ===="
 
 use "3. temp/stacked_event_specific.dta", clear
 count
+local NE = r(N)
 di as text "  events = " r(N)
 
 * region labels (nearest USGS place + event year), merged on stackid
@@ -57,16 +60,36 @@ forvalues i = 1/`NN' {
 }
 label values row rowlab
 
-* summary lines
+* Summary lines. These used to be hardcoded at tvw=-0.0179 with CI [-0.0364, 0.0004],
+* values that predated the 2026-08-09 Tier-B re-run: the drawn interval contained zero
+* while the actual bootstrap interval excludes it, so the figure understated the
+* result it was citing (found 2026-08-12). They are now read from the bootstrap's own
+* output file, and the do-file refuses to draw stale reference lines silently.
 local pooled  = -0.0172      // variance-weighted pooled stacked
-local tvw     = -0.0179      // treated-village-weighted (unique-village weights)
-local tvw_lo  = -0.0364      // event-level bootstrap 95% CI (20_event_bootstrap)
-local tvw_hi  =  0.0004
+capture confirm file "3. temp/tab_evinf_panelA_bootstrap.dta"
+if _rc {
+    di as error "  3. temp/tab_evinf_panelA_bootstrap.dta missing:"
+    di as error "  run 20_event_bootstrap_nb2005.do before this file."
+    log close
+    exit 601
+}
+preserve
+    use "3. temp/tab_evinf_panelA_bootstrap.dta", clear
+    local tvw    = estimate[1]
+    local tvw_lo = cilo[1]
+    local tvw_hi = cihi[1]
+    local tvw_ne = events[1]
+restore
+di as text "  reference lines from 20_event_bootstrap: tvw=" %8.5f `tvw' ///
+    "  CI [" %8.5f `tvw_lo' ", " %8.5f `tvw_hi' "]  events=" `tvw_ne'
+if `tvw_ne' != `NE' {
+    di as error "  WARNING: forest plots `NE' events but the bootstrap used `tvw_ne'."
+}
 
 twoway ///
     (rspike lo hi row, horizontal lcolor(gs9) lwidth(thin)) ///
     (scatter row b_event [aw=msz], mcolor(navy%70) msymbol(circle)), ///
-    yscale(range(0.5 26.5)) ylabel(1(1)26, valuelabel labsize(vsmall) angle(0)) ///
+    yscale(range(0.5 `=`NE'+0.5')) ylabel(1(1)`NE', valuelabel labsize(vsmall) angle(0)) ///
     ytitle("") xtitle("Effect on communal conflict (probability)", size(medium)) ///
     xline(0, lcolor(gs8) lpattern(solid)) ///
     xline(`pooled', lcolor(navy) lpattern(dash)) ///

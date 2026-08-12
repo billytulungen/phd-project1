@@ -1,0 +1,2070 @@
+{
+  "index": 6,
+  "self_ref": "#/tables/5",
+  "page": 23,
+  "bbox": [
+    74.05139923095703,
+    296.943603515625,
+    587.198974609375,
+    589.4616394042969
+  ],
+  "caption": "Table A.4: Correlation between natural disaster indicators and district level characteristics - Spillover e \u21b5 ect)",
+  "n_rows": 19,
+  "n_cols": 12,
+  "columns": [
+    "",
+    "(1) N ( Dis )",
+    "(2) N ( LargeDis )",
+    "(3) N ( SmallDis )",
+    "(4) N ( ClimDis )",
+    "(5) N ( GeoDis )",
+    "(6) N ( Flood )",
+    "(7) N ( Storm )",
+    "(8) N ( Quake )",
+    "(9) N ( Slide )",
+    "(10) N ( Wildfire )",
+    "(11) N ( Drought )"
+  ],
+  "cells": [
+    {
+      "text": "(1) N ( Dis )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(2) N ( LargeDis )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(3) N ( SmallDis )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(4) N ( ClimDis )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(5) N ( GeoDis )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(6) N ( Flood )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(7) N ( Storm )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(8) N ( Quake )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(9) N ( Slide )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(10) N ( Wildfire )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(11) N ( Drought )",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Area",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000* (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000** (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000* (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0000)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "PopDensity",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000*** (0.0000)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0000)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0000)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000*** (0.0000) 0.0073",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000** (0.0000)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000* (0.0000)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Temperature",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0048 (0.0041)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0048 (0.0041)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0742*** (0.0084)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0048 (0.0041)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0064 (0.0139)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0313*** (0.0072)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0312* (0.0175)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0067 (0.0109)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0480*** (0.0104)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0829*** (0.0101)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0131)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Precipitation",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0010* (0.0005)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0010** (0.0005)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0034*** (0.0009)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0010* (0.0005)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0061*** (0.0008)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0023* (0.0012)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0036** (0.0016)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0015** (0.0007)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0059*** (0.0008)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0019** (0.0007)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0010 (0.0017)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Elevation",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0001*** (0.0000)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0001*** (0.0000)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0004*** (0.0000)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0001*** (0.0000)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0003*** (0.0001)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0002*** (0.0001)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0003*** (0.0001)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0005*** (0.0001)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0003*** (0.0001)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0002*** (0.0001)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0006*** (0.0001)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Ruggedness",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0005* (0.0003)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0005* (0.0003)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0004 (0.0005)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0005* (0.0003)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0011*** (0.0003) 0.0003",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0011** (0.0005) 0.0027",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0007 (0.0006) -0.0014",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0008* (0.0005) 0.0019",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0010*** (0.0004)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0004 (0.0006)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0002 (0.0006)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NTL",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0001 (0.0013)",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0001 (0.0013)",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0011 (0.0022)",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0001 (0.0013)",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0006 (0.0018)",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0024 (0.0019)",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0022 (0.0027)",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0017)",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0022) 0.0219",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0031) 0.0513",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0021) 0.0795**",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "MineCount",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0118 (0.0097)",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0070 (0.0073)",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0447 (0.0400)",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0118 (0.0097)",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0355 (0.0248) 0.1134",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0090 (0.0193)",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0419 (0.0363)",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0418 (0.0388)",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0229) 0.1227",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0515)",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0379) 0.2004*",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "CroplandShare",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0741 (0.0552)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0740 (0.0553)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0343 (0.0757)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0741 (0.0552)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1982** (0.0979)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1197 (0.1134)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0836 (0.1067)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1356 (0.1029)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.1170)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.1006)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.1093) 0.0004",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "PrimaryRoadKM",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0001** (0.0001)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0001** (0.0001)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0006* (0.0003)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0001** (0.0001)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0009 (0.0006)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0003* (0.0002)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0008 (0.0007)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0008* (0.0004)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0010 (0.0006)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0008** (0.0003)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0006)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "SecondaryRoadKM",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0001** (0.0000)",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0001** (0.0000)",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0005*** (0.0001)",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0001** (0.0000)",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0003 (0.0002) -0.0000",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0002** (0.0001) 0.0000",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0002 (0.0003)",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000 (0.0003)",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0004*** (0.0001) 0.0000",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0004 (0.0003)",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0003* (0.0002)",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Distancetocapital",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000) -0.0298",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000) -0.0281",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000) -0.0332",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000)",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000)",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000)",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0000** (0.0000) -0.1286***",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0000 (0.0000)",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0000) -0.0615",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0000) -0.0010",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0000) -0.0473",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Port",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0298 (0.0202)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0076 (0.0311)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0069 (0.0244)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0467 (0.0418)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0202)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0200)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0602)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0560)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0285)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0553)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0400)",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "PowerPlant",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0243* (0.0141)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0247* (0.0140)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0036 (0.0078)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0243* (0.0141)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0240** (0.0117)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0042 (0.0168)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0022 (0.0084)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0071 (0.0063)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0182 (0.0113)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0284** (0.0137)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0046 (0.0078)",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Pre",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "\u0000 ColonialInst.",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0140",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0149",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0325",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0140",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0422",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0992",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.1150**",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0030",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0865",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0632",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.1129**",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0148)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0146)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0292)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0148)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0553)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0702)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0490)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0343)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0519)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0781)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0552)",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Observations",
+      "row_start": 17,
+      "row_end": 18,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "5,682",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5,682",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5,682",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5,682",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5,682",
+      "row_start": 17,
+      "row_end": 18,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5,682",
+      "row_start": 17,
+      "row_end": 18,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5,682 0.3320",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 7,
+      "col_end": 8,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5,682",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5,682",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5,682",
+      "row_start": 17,
+      "row_end": 18,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "5,682",
+      "row_start": 17,
+      "row_end": 18,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "R-squared",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.1187",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1206",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.7658",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1187",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.4685",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.3790",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.3699",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 8,
+      "col_end": 9,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.4547",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 9,
+      "col_end": 10,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.1763",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 10,
+      "col_end": 11,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.4924",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 11,
+      "col_end": 12,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": true,
+    "has_parenthetical_se": true,
+    "looks_like_regression_table": true
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table A.4: Correlation between natural disaster indicators and district level characteristics - Spillover e \u21b5 ect)}\n\\begin{tabular}{lrrrrrrrrrrr}\n\\toprule\n & (1) N ( Dis ) & (2) N ( LargeDis ) & (3) N ( SmallDis ) & (4) N ( ClimDis ) & (5) N ( GeoDis ) & (6) N ( Flood ) & (7) N ( Storm ) & (8) N ( Quake ) & (9) N ( Slide ) & (10) N ( Wildfire ) & (11) N ( Drought ) \\\\\n\\midrule\nArea & -0.0000* (0.0000) & -0.0000** (0.0000) & -0.0000 (0.0000) & -0.0000* (0.0000) & -0.0000 (0.0000) & -0.0000 (0.0000) & -0.0000 (0.0000) & -0.0000 (0.0000) & -0.0000 (0.0000) & -0.0000 (0.0000) & -0.0000 (0.0000) \\\\\nPopDensity & 0.0000 (0.0000) & 0.0000 (0.0000) & 0.0000 (0.0000) & 0.0000 (0.0000) & 0.0000*** (0.0000) & -0.0000 (0.0000) & 0.0000 (0.0000) & -0.0000 (0.0000) & 0.0000*** (0.0000) 0.0073 & 0.0000** (0.0000) & -0.0000* (0.0000) \\\\\nTemperature & 0.0048 (0.0041) & 0.0048 (0.0041) & 0.0742*** (0.0084) & 0.0048 (0.0041) & 0.0064 (0.0139) & 0.0313*** (0.0072) & 0.0312* (0.0175) & 0.0067 (0.0109) & (0.0131) & -0.0480*** (0.0104) & 0.0829*** (0.0101) \\\\\nPrecipitation & 0.0010* (0.0005) & 0.0010** (0.0005) & 0.0034*** (0.0009) & 0.0010* (0.0005) & 0.0061*** (0.0008) & 0.0023* (0.0012) & 0.0036** (0.0016) & 0.0015** (0.0007) & 0.0059*** (0.0008) & 0.0019** (0.0007) & -0.0010 (0.0017) \\\\\nElevation & 0.0001*** (0.0000) & 0.0001*** (0.0000) & 0.0004*** (0.0000) & 0.0001*** (0.0000) & 0.0003*** (0.0001) & 0.0002*** (0.0001) & 0.0003*** (0.0001) & 0.0005*** (0.0001) & 0.0003*** (0.0001) & -0.0002*** (0.0001) & 0.0006*** (0.0001) \\\\\nRuggedness & -0.0005* (0.0003) & -0.0005* (0.0003) & -0.0004 (0.0005) & -0.0005* (0.0003) & -0.0011*** (0.0003) 0.0003 & -0.0011** (0.0005) 0.0027 & -0.0007 (0.0006) -0.0014 & -0.0008* (0.0005) 0.0019 & -0.0010*** (0.0004) & 0.0004 (0.0006) & 0.0002 (0.0006) \\\\\nNTL & -0.0001 (0.0013) & -0.0001 (0.0013) & 0.0011 (0.0022) & -0.0001 (0.0013) & (0.0017) & (0.0022) 0.0219 & (0.0031) 0.0513 & (0.0021) 0.0795** & 0.0006 (0.0018) & 0.0024 (0.0019) & 0.0022 (0.0027) \\\\\nMineCount & 0.0118 (0.0097) & 0.0070 (0.0073) & 0.0447 (0.0400) & 0.0118 (0.0097) & 0.0355 (0.0248) 0.1134 & (0.0229) 0.1227 & (0.0515) & (0.0379) 0.2004* & 0.0090 (0.0193) & 0.0419 (0.0363) & 0.0418 (0.0388) \\\\\nCroplandShare & 0.0741 (0.0552) & 0.0740 (0.0553) & 0.0343 (0.0757) & 0.0741 (0.0552) & (0.1170) & (0.1006) & 0.1982** (0.0979) & (0.1093) 0.0004 & 0.1197 (0.1134) & -0.0836 (0.1067) & 0.1356 (0.1029) \\\\\nPrimaryRoadKM & 0.0001** (0.0001) & 0.0001** (0.0001) & 0.0006* (0.0003) & 0.0001** (0.0001) & 0.0009 (0.0006) & 0.0003* (0.0002) & 0.0008 (0.0007) & (0.0006) & 0.0008* (0.0004) & 0.0010 (0.0006) & 0.0008** (0.0003) \\\\\nSecondaryRoadKM & 0.0001** (0.0000) & 0.0001** (0.0000) & 0.0005*** (0.0001) & 0.0001** (0.0000) & 0.0003 (0.0002) -0.0000 & 0.0002** (0.0001) 0.0000 & 0.0002 (0.0003) & -0.0000 (0.0003) & 0.0004*** (0.0001) 0.0000 & 0.0004 (0.0003) & 0.0003* (0.0002) \\\\\nDistancetocapital & 0.0000 (0.0000) -0.0298 & 0.0000 (0.0000) -0.0281 & 0.0000 (0.0000) -0.0332 & 0.0000 (0.0000) & (0.0000) -0.0615 & (0.0000) -0.0010 & 0.0000 (0.0000) & 0.0000 (0.0000) & (0.0000) -0.0473 & -0.0000** (0.0000) -0.1286*** & 0.0000 (0.0000) \\\\\nPort & (0.0202) & (0.0200) & (0.0602) & -0.0298 (0.0202) & (0.0560) & (0.0285) & -0.0076 (0.0311) & -0.0069 (0.0244) & (0.0553) & (0.0400) & 0.0467 (0.0418) \\\\\nPowerPlant & -0.0243* (0.0141) & -0.0247* (0.0140) & 0.0036 (0.0078) & -0.0243* (0.0141) & 0.0240** (0.0117) & -0.0042 (0.0168) & -0.0022 (0.0084) & 0.0071 (0.0063) & 0.0182 (0.0113) & -0.0284** (0.0137) & -0.0046 (0.0078) \\\\\nPre & -0.0140 & -0.0149 & -0.0325 & -0.0140 & 0.0422 & -0.0992 & -0.1150** & 0.0030 & 0.0865 & -0.0632 & -0.1129** \\\\\n\u0000 ColonialInst. & (0.0148) & (0.0146) & (0.0292) & (0.0148) & (0.0553) & (0.0702) & (0.0490) & (0.0343) & (0.0519) & (0.0781) & (0.0552) \\\\\nObservations &  &  &  &  & 5,682 & 5,682 &  &  &  & 5,682 & 5,682 \\\\\n & 5,682 & 5,682 & 5,682 & 5,682 &  &  & 5,682 0.3320 & 5,682 & 5,682 &  & 0.4924 \\\\\nR-squared & 0.1187 & 0.1206 & 0.7658 & 0.1187 & 0.4685 & 0.3790 &  & 0.3699 & 0.4547 & 0.1763 &  \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

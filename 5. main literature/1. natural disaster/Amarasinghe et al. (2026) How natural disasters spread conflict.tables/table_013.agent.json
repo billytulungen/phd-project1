@@ -1,0 +1,479 @@
+{
+  "index": 13,
+  "self_ref": "#/tables/12",
+  "page": 32,
+  "bbox": [
+    103.70069122314453,
+    402.8835754394531,
+    513.0771484375,
+    678.3375701904297
+  ],
+  "caption": "Table B.5: Estimates by disaster category",
+  "n_rows": 9,
+  "n_cols": 5,
+  "columns": [
+    "Disaster Category",
+    "(1) Conflict i,t Large",
+    "(2) Conflict i,t Small",
+    "(3) Conflict i,t Climatic",
+    "(4) Conflict i,t Geologic"
+  ],
+  "cells": [
+    {
+      "text": "(1) Conflict i,t Large",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(2) Conflict i,t Small",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(3) Conflict i,t Climatic",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(4) Conflict i,t Geologic",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Disaster Category",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "DIS i,t",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0014 (0.0035)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0021 (0.0043)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0023 (0.0030)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0123 (0.0233)",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u0000 1",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0032 (0.0034)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0061 (0.0039)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0059** (0.0028)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0049 (0.0200)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0044 (0.0042)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0064** (0.0027)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0062* (0.0033)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0147 (0.0144)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t \u0000 1",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0172*** (0.0040)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0013 (0.0028)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0125*** (0.0033)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0017 (0.0114)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Observations Distance Cut-o \u21b5",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "155,494 500km",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "139,480 500km",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "182,576 500km",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "97,752 500km",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "District FE",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Country \u21e5 Year FE",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NConflict i,t",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NConflict i,t \u0000 1",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": true,
+    "has_parenthetical_se": true,
+    "looks_like_regression_table": true
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table B.5: Estimates by disaster category}\n\\begin{tabular}{lrrrr}\n\\toprule\nDisaster Category & (1) Conflict i,t Large & (2) Conflict i,t Small & (3) Conflict i,t Climatic & (4) Conflict i,t Geologic \\\\\n\\midrule\nDIS i,t & -0.0014 (0.0035) & -0.0021 (0.0043) & -0.0023 (0.0030) & -0.0123 (0.0233) \\\\\nDIS i,t \u0000 1 & -0.0032 (0.0034) & -0.0061 (0.0039) & -0.0059** (0.0028) & 0.0049 (0.0200) \\\\\nNDIS i,t & 0.0044 (0.0042) & 0.0064** (0.0027) & 0.0062* (0.0033) & 0.0147 (0.0144) \\\\\nNDIS i,t \u0000 1 & 0.0172*** (0.0040) & 0.0013 (0.0028) & 0.0125*** (0.0033) & 0.0017 (0.0114) \\\\\nObservations Distance Cut-o \u21b5 & 155,494 500km & 139,480 500km & 182,576 500km & 97,752 500km \\\\\nDistrict FE & YES & YES & YES & YES \\\\\nCountry \u21e5 Year FE & YES & YES & YES & YES \\\\\nNConflict i,t & YES & YES & YES & YES \\\\\nNConflict i,t \u0000 1 & YES & YES & YES & YES \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

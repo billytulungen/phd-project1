@@ -1,0 +1,994 @@
+{
+  "index": 24,
+  "self_ref": "#/tables/23",
+  "page": 43,
+  "bbox": [
+    87.3843994140625,
+    282.29620361328125,
+    529.4296264648438,
+    684.0069732666016
+  ],
+  "caption": "Table B.16: Heterogeneity by nighttime light, mining and agriculture",
+  "n_rows": 19,
+  "n_cols": 7,
+  "columns": [
+    "",
+    "(1) Z=Light Conflict i,t",
+    "(2) Z=Light Conflict i,t",
+    "(3) Z=Agri Conflict i,t",
+    "(4) Z=Agri Conflict i,t",
+    "(5) Z=Mine Conflict i,t",
+    "(6) Z=Mine Conflict i,t"
+  ],
+  "cells": [
+    {
+      "text": "(1) Z=Light Conflict i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(2) Z=Light Conflict i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(3) Z=Agri Conflict i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(4) Z=Agri Conflict i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(5) Z=Mine Conflict i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(6) Z=Mine Conflict i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "DIS i,t \u21e5 No Z i",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0067",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0070",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0003",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0008",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0032",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0025",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0045)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0047)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0044)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0044)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0076)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0073) -0.0003",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u21e5 Low Z i",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0049 (0.0037)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0055 (0.0037)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0042 (0.0037)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0051 (0.0037) -0.0021",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0006 (0.0073) 0.0010",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0071)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u21e5 High Z i",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0053 (0.0062)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0051 (0.0061)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0027 (0.0043)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0014",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0043)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0071)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0073)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u0000 1 \u21e5 No Z i",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0071*",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0088**",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0027 (0.0042)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0023 (0.0043)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0018",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0005",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0042)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0042)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0076)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0074) -0.0049",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u0000 1 \u21e5 Low Z i DIS i,t \u0000 1 \u21e5 High Z i",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0080**",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0096***",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0087**",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0095***",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "-0.0033",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0037) -0.0081",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0037) -0.0067",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0036) -0.0074*",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0036) -0.0075*",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0074) -0.0113*",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0071) -0.0114*",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0060)",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0059) 0.0016",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0040)",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0039) 0.0093***",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0067) 184,264",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0068) 0.0001 -0.0039",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t No Z i",
+      "row_start": 12,
+      "row_end": 13,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "\u21e5",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "(0.0033) 0.0049",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0035) 0.0070** (0.0035)",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0062) 0.0054",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t Low Z i",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "\u21e5 NDIS i,t \u21e5 High Z i",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "(0.0039) 0.0060 (0.0046) -0.0045 (0.0037) 0.0137*** (0.0039)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0061)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0020 (0.0046) 0.0093*** (0.0036) 0.0115*** (0.0035)",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0132** (0.0066) 0.0143** (0.0061) 0.0094 (0.0072)",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t \u0000 1 \u21e5 No Z i NDIS i,t \u0000 1 \u21e5 Low Z i NDIS i,t \u0000 1 \u21e5 High Z",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "(0.0062) YES",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0071 (0.0046)",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0109** (0.0045) 184,264",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Observations District FE Country-Year FE",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "184,264",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264 YES",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 13,
+      "row_end": 14,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 15,
+      "row_end": 16,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 14,
+      "row_end": 15,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NConflict i,t",
+      "row_start": 17,
+      "row_end": 18,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 17,
+      "row_end": 18,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 17,
+      "row_end": 18,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 16,
+      "row_end": 17,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 17,
+      "row_end": 18,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NConflict i,t 1",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 18,
+      "row_end": 19,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 5,
+      "col_end": 6,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 19,
+      "row_end": 20,
+      "col_start": 6,
+      "col_end": 7,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": true,
+    "has_parenthetical_se": true,
+    "looks_like_regression_table": true
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table B.16: Heterogeneity by nighttime light, mining and agriculture}\n\\begin{tabular}{lrrrrrr}\n\\toprule\n & (1) Z=Light Conflict i,t & (2) Z=Light Conflict i,t & (3) Z=Agri Conflict i,t & (4) Z=Agri Conflict i,t & (5) Z=Mine Conflict i,t & (6) Z=Mine Conflict i,t \\\\\n\\midrule\nDIS i,t \u21e5 No Z i & 0.0067 & 0.0070 & 0.0003 & -0.0008 & -0.0032 & -0.0025 \\\\\n & (0.0045) & (0.0047) & (0.0044) & (0.0044) & (0.0076) & (0.0073) -0.0003 \\\\\nDIS i,t \u21e5 Low Z i & -0.0049 (0.0037) & -0.0055 (0.0037) & -0.0042 (0.0037) & -0.0051 (0.0037) -0.0021 & 0.0006 (0.0073) 0.0010 & (0.0071) \\\\\nDIS i,t \u21e5 High Z i & -0.0053 (0.0062) & -0.0051 (0.0061) & -0.0027 (0.0043) & 0.0023 (0.0043) & -0.0018 & -0.0014 \\\\\nDIS i,t \u0000 1 \u21e5 No Z i & 0.0071* & 0.0088** &  & (0.0043) & (0.0071) & (0.0073) \\\\\n & (0.0042) & (0.0042) & 0.0027 (0.0042) &  & (0.0076) & -0.0005 \\\\\n & -0.0080** & -0.0096*** & -0.0087** & -0.0095*** & -0.0033 & (0.0074) -0.0049 \\\\\nDIS i,t \u0000 1 \u21e5 Low Z i DIS i,t \u0000 1 \u21e5 High Z i & (0.0037) -0.0081 & (0.0037) -0.0067 & (0.0036) -0.0074* & (0.0036) -0.0075* & (0.0074) -0.0113* & (0.0071) -0.0114* \\\\\nNDIS i,t Low Z i &  & (0.0033) 0.0049 &  & (0.0035) 0.0070** (0.0035) &  & (0.0062) 0.0054 \\\\\n\u21e5 NDIS i,t \u21e5 High Z i &  & (0.0039) 0.0060 (0.0046) -0.0045 (0.0037) 0.0137*** (0.0039) &  & 0.0020 (0.0046) 0.0093*** (0.0036) 0.0115*** (0.0035) &  & (0.0061) \\\\\nNDIS i,t \u0000 1 \u21e5 No Z i NDIS i,t \u0000 1 \u21e5 Low Z i NDIS i,t \u0000 1 \u21e5 High Z &  & 0.0071 (0.0046) & 184,264 & 0.0109** (0.0045) 184,264 &  & 0.0132** (0.0066) 0.0143** (0.0061) 0.0094 (0.0072) \\\\\nNDIS i,t No Z i & (0.0060) & (0.0059) 0.0016 & (0.0040) & (0.0039) 0.0093*** & (0.0067) 184,264 & (0.0068) 0.0001 -0.0039 \\\\\n\u21e5 & YES & 184,264 YES &  & YES & YES & (0.0062) YES \\\\\n &  & YES &  & YES &  & YES \\\\\nObservations District FE Country-Year FE & 184,264 &  & YES &  & YES & 184,264 \\\\\n & YES &  & YES & YES & YES &  \\\\\nNConflict i,t & YES & YES &  &  &  & YES \\\\\nNConflict i,t 1 & YES &  & YES &  &  &  \\\\\n &  & YES & YES & YES & YES & YES \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

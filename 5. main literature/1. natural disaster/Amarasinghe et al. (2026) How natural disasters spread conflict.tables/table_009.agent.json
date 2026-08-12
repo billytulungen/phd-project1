@@ -1,0 +1,254 @@
+{
+  "index": 9,
+  "self_ref": "#/tables/8",
+  "page": 28,
+  "bbox": [
+    103.22734069824219,
+    445.5482177734375,
+    513.2230224609375,
+    636.960205078125
+  ],
+  "caption": "Table B.1: Dynamic di \u21b5 erence-in-di \u21b5 erences estimates as per de Chaisemartin and D'Haultf\u0153uille (2024)",
+  "n_rows": 6,
+  "n_cols": 5,
+  "columns": [
+    "",
+    "Conflict i,t.Panel 1: Direct.Coe \u21b5 .",
+    "Conflict i,t.Panel 1: Direct.SE",
+    "Conflict i,t.Panel 2: Spillover.Coe \u21b5 .",
+    "Conflict i,t.Panel 2: Spillover.SE"
+  ],
+  "cells": [
+    {
+      "text": "Conflict i,t",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Panel 1: Direct",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Panel 2: Spillover",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 3,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Coe \u21b5 .",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "SE",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Coe \u21b5 .",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "SE",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "DIS i,t",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0067**",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0033)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "DIS i,t \u0000 1",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0070*",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0041)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Avg Direct Effect",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "-0.0122**",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0061)",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0082**",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0041)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "NDIS i,t \u0000 1",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0089*",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0054)",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Avg Spillover Effect",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": true,
+      "col_header": false
+    },
+    {
+      "text": "0.0120*",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0062)",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": true,
+    "has_parenthetical_se": true,
+    "looks_like_regression_table": true
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table B.1: Dynamic di \u21b5 erence-in-di \u21b5 erences estimates as per de Chaisemartin and D'Haultf\u0153uille (2024)}\n\\begin{tabular}{lrrrr}\n\\toprule\n & Conflict i,t.Panel 1: Direct.Coe \u21b5 . & Conflict i,t.Panel 1: Direct.SE & Conflict i,t.Panel 2: Spillover.Coe \u21b5 . & Conflict i,t.Panel 2: Spillover.SE \\\\\n\\midrule\nDIS i,t & -0.0067** & (0.0033) &  &  \\\\\nDIS i,t \u0000 1 & -0.0070* & (0.0041) &  &  \\\\\nAvg Direct Effect & -0.0122** & (0.0061) &  &  \\\\\nNDIS i,t &  &  & 0.0082** & (0.0041) \\\\\nNDIS i,t \u0000 1 &  &  & 0.0089* & (0.0054) \\\\\nAvg Spillover Effect &  &  & 0.0120* & (0.0062) \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}

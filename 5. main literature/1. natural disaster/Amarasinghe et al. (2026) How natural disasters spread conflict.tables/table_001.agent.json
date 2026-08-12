@@ -1,0 +1,443 @@
+{
+  "index": 1,
+  "self_ref": "#/tables/0",
+  "page": 7,
+  "bbox": [
+    84.80262756347656,
+    445.5468444824219,
+    458.8838195800781,
+    674.3760528564453
+  ],
+  "caption": "Table 1 Direct and spillover effects of natural disasters on conflict.",
+  "n_rows": 10,
+  "n_cols": 5,
+  "columns": [
+    "",
+    "(1) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Disasters excluding droughts",
+    "(2) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Disasters excluding droughts",
+    "(3) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Disasters excluding droughts",
+    "(4) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Droughts"
+  ],
+  "cells": [
+    {
+      "text": "(1) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(2) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(3) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "(4) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00",
+      "row_start": 0,
+      "row_end": 1,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Disasters excluding droughts",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 1,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "Droughts",
+      "row_start": 1,
+      "row_end": 2,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": true
+    },
+    {
+      "text": "\u22b3\u22b20 \ud835\udf14 , \ud835\udf00",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "\u03b5 0.0026 {0.0021} (0.0035)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "\u03b5 0.0028 {0.0030} (0.0035)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "\u03b5 0.0027 {0.0030} (0.0035)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0049 {0.0075} (0.0094)",
+      "row_start": 2,
+      "row_end": 3,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 \u03b5 1",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "\u03b5 0.0053** {0.0021} (0.0030)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "\u03b5 0.0056** {0.0028} (0.0030)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "\u03b5 0.0056** {0.0028} (0.0030)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0227** {0.0102} (0.0126)",
+      "row_start": 3,
+      "row_end": 4,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "2\u22b3\u22b20 \ud835\udf14 , \ud835\udf00",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0055* {0.0033} (0.0035)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0057* {0.0033} (0.0035)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0116* {0.0070} (0.0093)",
+      "row_start": 4,
+      "row_end": 5,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "2\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 \u03b5 1",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0104*** {0.0033}",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0105*** {0.0033}",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0234*** {0.0081}",
+      "row_start": 5,
+      "row_end": 6,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0037)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0037) 0.0049** {0.0022}",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0112) 0.0024 {0.0031} (0.0035)",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "2\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00",
+      "row_start": 6,
+      "row_end": 7,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "(0.0025) 0.0080*** {0.0023} (0.0025)",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "2\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00 \u03b5 1",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "0.0045 {0.0031} (0.0034) 107,325",
+      "row_start": 7,
+      "row_end": 8,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Observations Distance Cut-off",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264 NA",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264 500 km",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "184,264 500 km",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "500 km",
+      "row_start": 8,
+      "row_end": 9,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "District FE",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 9,
+      "row_end": 10,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "Country \u03d6 Year FE",
+      "row_start": 10,
+      "row_end": 11,
+      "col_start": 0,
+      "col_end": 1,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 1,
+      "col_end": 2,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 2,
+      "col_end": 3,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 3,
+      "col_end": 4,
+      "row_header": false,
+      "col_header": false
+    },
+    {
+      "text": "YES",
+      "row_start": 11,
+      "row_end": 12,
+      "col_start": 4,
+      "col_end": 5,
+      "row_header": false,
+      "col_header": false
+    }
+  ],
+  "regression_semantics": {
+    "has_significance_stars": true,
+    "has_parenthetical_se": true,
+    "looks_like_regression_table": true
+  },
+  "latex": "\\begin{table}[htbp]\n\\centering\n\\caption{Table 1 Direct and spillover effects of natural disasters on conflict.}\n\\begin{tabular}{lrrrr}\n\\toprule\n & (1) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Disasters excluding droughts & (2) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Disasters excluding droughts & (3) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Disasters excluding droughts & (4) \ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00.Droughts \\\\\n\\midrule\n\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 & \u03b5 0.0026 \\{0.0021\\} (0.0035) & \u03b5 0.0028 \\{0.0030\\} (0.0035) & \u03b5 0.0027 \\{0.0030\\} (0.0035) & 0.0049 \\{0.0075\\} (0.0094) \\\\\n\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 \u03b5 1 & \u03b5 0.0053** \\{0.0021\\} (0.0030) & \u03b5 0.0056** \\{0.0028\\} (0.0030) & \u03b5 0.0056** \\{0.0028\\} (0.0030) & 0.0227** \\{0.0102\\} (0.0126) \\\\\n2\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 &  & 0.0055* \\{0.0033\\} (0.0035) & 0.0057* \\{0.0033\\} (0.0035) & 0.0116* \\{0.0070\\} (0.0093) \\\\\n2\u22b3\u22b20 \ud835\udf14 , \ud835\udf00 \u03b5 1 &  & 0.0104*** \\{0.0033\\} & 0.0105*** \\{0.0033\\} & 0.0234*** \\{0.0081\\} \\\\\n2\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00 &  & (0.0037) & (0.0037) 0.0049** \\{0.0022\\} & (0.0112) 0.0024 \\{0.0031\\} (0.0035) \\\\\n2\ud835\udefb\ud835\udf15\u2135\u2136\u2137\ud835\udf14\ud835\udf1b\ud835\udf00 \ud835\udf14 , \ud835\udf00 \u03b5 1 &  &  & (0.0025) 0.0080*** \\{0.0023\\} (0.0025) & 0.0045 \\{0.0031\\} (0.0034) 107,325 \\\\\nObservations Distance Cut-off & 184,264 NA & 184,264 500 km & 184,264 500 km & 500 km \\\\\nDistrict FE & YES & YES & YES & YES \\\\\nCountry \u03d6 Year FE &  &  &  &  \\\\\n & YES & YES & YES & YES \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}"
+}
