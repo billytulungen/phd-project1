@@ -389,9 +389,53 @@ until that file runs again.
 
 ---
 
+---
+
+# Gap 4, part one: Design C now has a pre-trend power analysis
+
+`1. dofiles/diagnostics/zz_within_event_pretrends_v7.do` (new), run verified, output
+`tab_within_event_pretrends_v7.csv`. Roth (2022) applied to the within-earthquake design,
+stack construction inherited unchanged from v5 so the sample matches every other
+within-event number.
+
+**The design has exactly one pre-period.** rel=−1 is the reference, rel=−2 is the only
+pre-coefficient, so `numpre = 1`: the linear trend is pinned by a single point. That is
+the weakest a pre-test can be while still existing.
+
+| Outcome | placebo rel=−2 | p | % of base | slope at 50% power | bias/estimate at rel=0 | at rel=+1 |
+|---|---|---|---|---|---|---|
+| `conflict_desa` | +0.01137 (0.01415) | 0.43 | 69% | 0.0277 | **2.78** | **4.50** |
+| `conflict_gate` | +0.02295 (0.01818) | 0.22 | 58% | 0.0356 | **2.56** | **4.45** |
+| `conflict_intergroup` | +0.01916 (0.01774) | 0.29 | 61% | 0.0348 | **2.33** | **5.17** |
+
+**Reading.** A linear pre-trend that this design's own placebo would catch only half the
+time is **2.3 to 5.2 times the size of the estimated effect**. The comfortable placebo
+p-values (0.22–0.43) therefore carry almost no information: the test cannot see trends
+several times larger than the thing being measured. Quoting "the placebo is
+insignificant" as evidence for parallel trends in Design C would be exactly the error
+Roth (2022) is written against.
+
+**But the direction matters, and it cuts the right way.** All three placebo coefficients
+are *positive* while all three effects are *negative*. A pre-trend of the sign actually
+observed would bias the post coefficients upward, so the true effect would be *more*
+negative, not less. An undetected trend of the estimated sign attenuates the result
+rather than manufacturing it.
+
+**Consequence for the paper.** Design C's credibility cannot rest on its pre-test
+passing, because its pre-test is close to uninformative. It has to rest on the
+within-earthquake logic itself, namely that treated and control villages are struck by
+the same shock in the same wave so stack×wave fixed effects absorb the event, plus the
+sign argument above. That is a defensible position but it is a *different* argument from
+the one the retired design made, and the text should say so plainly.
+
+**Still open under Gap 4:** HonestDiD for Design C. With one pre-period the relative
+magnitudes (M̄) approach is the feasible variant; the smoothness restriction needs two.
+
+---
+
 ## Session End
 
-Status: Gaps 1, 2 and 3 closed and verified from logs.
+Status: Gaps 1, 2, 3 closed. Gap 4 half closed (power done, HonestDiD outstanding).
 
 Remaining from the ranked list:
 - **Critical 2**: earthquake count still 26 / 24 / 22 / 19 across paper, table, and logs.
