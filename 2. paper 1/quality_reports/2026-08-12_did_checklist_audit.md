@@ -614,10 +614,78 @@ authorial decision this report recommends but does not make.
 
 ---
 
+---
+
+# The reporting-disruption battery
+
+`1. dofiles/diagnostics/zz_within_event_reporting_v10.do` (new), run verified, output
+`tab_within_event_reporting_v10.csv`.
+
+**The threat.** Conflict is reported by the kepala desa in a survey enumerated in villages
+physically damaged months earlier, and in this design the treatment/control boundary *is*
+the damage boundary. A negative coefficient is exactly what pure reporting disruption
+predicts. The paper's existing reporting-artifact placebos were built for the retired
+absorbing design and do not speak to this.
+
+**The test.** Run the identical within-earthquake specification on items reported by the
+same respondent, in the same instrument, in the same enumeration visit.
+
+| Item | unbal22 | p | bal14 | p |
+|---|---|---|---|---|
+| `conflict_desa` *(reference)* | −0.0135 | 0.13 | −0.0183 | 0.18 |
+| `conflict_gate` *(reference)* | −0.0197 | 0.13 | −0.0294 | 0.074 |
+| **`miss_share`** (enumeration quality) | **−0.0238** | 0.22 | **−0.0017** | 0.16 |
+| `crime_theft` | **+0.0313** | 0.34 | **+0.0177** | 0.37 |
+| `crime_robbery` | −0.0094 | 0.24 | −0.0012 | 0.89 |
+| `crime_assault` | −0.0051 | 0.47 | +0.0010 | 0.91 |
+| `gotong_any` | **+0.0261** | 0.13 | **+0.0253** | 0.18 |
+| `gotong_high` | −0.0364 | 0.10 | −0.0332 | 0.13 |
+| `siskam_build` | −0.0270 | 0.20 | −0.0303 | 0.21 |
+
+## Verdict: the threat is reduced, not closed
+
+**What passes cleanly.** Enumeration quality does not deteriorate above the damage
+threshold. `miss_share` is flat in both samples and, if anything, *negative* (−0.0017 on
+bal14, p=0.16). This is the strongest test in the battery because it assumes nothing about
+behaviour: it asks only whether the same questionnaire was answered less completely. It
+was not. **The mechanical version of the artifact story is ruled out.**
+
+**What does not settle it.** The behavioural evidence points the right way but is
+underpowered. `crime_theft` and `gotong_any` move opposite to conflict in both samples,
+which reporting suppression cannot produce, but **neither is significant** (p ≥ 0.13).
+Meanwhile `gotong_high` and `siskam_build` move *with* conflict in both samples, which a
+reporting story also predicts.
+
+**A result the project relied on does not survive here.** Theft rising `+0.061***` under
+the retired absorbing design was the strongest counter-directional evidence available.
+Inside the footprint contrast it falls to **+0.0313 (p=0.34)** and **+0.0177 (p=0.37)**.
+The sign holds; the significance does not. Any text citing theft as decisive evidence
+against a reporting artifact must be rewritten, because on the credible design it is
+suggestive only.
+
+**A correction to this file's own first output.** The battery's automated verdict
+originally applied a sign-only rule and returned "ACQUIT" for both samples. That is the
+same inferential error the battery exists to prevent being made about conflict itself:
+declaring a finding on the strength of imprecise estimates. The rule now requires
+counter-directional movement to reach p<0.10 before it counts as exoneration, counts
+same-direction items explicitly, and returns SUGGESTIVE, NOT DECISIVE for both samples.
+
+## What is still needed
+
+The one test that would settle it is the outcome that does not pass through the village
+head: **ACLED or SNPK recorded events, inside the same footprints**. ACLED covers 2015+,
+which is exactly the `bal14` window (2015–2023). If recorded and reported conflict fall
+together inside footprints, the result stands. If only reported conflict falls, the paper
+has found a measurement effect. This is now the highest-value remaining test in the
+project.
+
+---
+
 ## Session End
 
-Status: Gaps 1, 2, 3, 4 closed. Recommendations 1 and 2 executed. The 2013 cliff, which
-the recommendation rests on, is now computed rather than cited.
+Status: Gaps 1, 2, 3, 4 closed. Recommendations 1 and 2 executed. The 2013 cliff is
+computed rather than cited. Reporting-disruption battery built; mechanical artifact ruled
+out, behavioural version unresolved pending an ACLED/SNPK within-footprint cross-check.
 
 Remaining from the ranked list:
 - Sign-restricted HonestDiD, now reinforcement rather than rescue.
