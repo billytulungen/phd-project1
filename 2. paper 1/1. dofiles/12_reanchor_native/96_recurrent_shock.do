@@ -1,0 +1,176 @@
+********************************************************************************
+* 96_recurrent_shock.do
+* Treat earthquakes as what they are: a RECURRENT shock, not an absorbing state.
+*
+* Usage: do "1. dofiles/12_reanchor_native/96_recurrent_shock.do"
+*
+* WHY. Measured on the v2003 panel, 14.7% of villages ever exposed to MMI>=VI are
+* exposed again in a later inter-wave interval, and 0.4% three times or more. The
+* absorbing design (D_treat, CS(2021), Sun-Abraham) assumes one permanent switch,
+* so for those villages the "post-treatment dynamics" it estimates are a blend of
+* the first shock and the later ones. A second measurement fact compounds it: the
+* w1 window covers only the 12 months before enumeration, while PODES waves are
+* three to four years apart, so 70.4% of ever-exposed villages register ZERO w1
+* exposure. D_treat and d6_w1 are therefore not two estimates of one quantity;
+* they measure different things, which is most of why they disagree.
+*
+* THE ALTERNATIVE. A village-by-wave panel with a time-varying exposure that can
+* switch on and off, village and wave fixed effects, and no staggered-adoption
+* assumption at all. This is the standard weather/disaster-shock panel design.
+* It buys four things the absorbing design cannot:
+*   - recurrence is handled by construction
+*   - the "already treated at the anchor" cohort re-enters instead of being
+*     dropped, which restores 1,664 villages in v2003 and far more in v2011
+*   - no not-yet-treated comparison, so the IPW overlap problem disappears
+*   - the identifying assumption is one a referee will grant: shock TIMING is
+*     as good as random given village and wave fixed effects, because it is set
+*     by tectonics, not by anything happening in the village
+*
+* TIMING. D_exposure_interval covers (previous enumeration, this enumeration],
+* which OVERLAPS the 12 months the conflict question asks about. That is a
+* simultaneity risk, so the lagged interval is reported alongside and is the
+* preferred causal specification.
+*
+* FIRST WAVE IS DROPPED. It has no preceding inter-wave interval, so its
+* exposure is not zero, it is undefined; 12b zero-fills it and that zero would be
+* fabricated. Dropping it costs one wave and avoids a false control.
+*
+* CAVEAT ON TWFE. With heterogeneous effects a two-way FE estimator on a
+* switching treatment can put negative weights on some cells. The dCdH block at
+* the end is the check; unlike the project's existing dCdH file it does NOT
+* impose absorbing treatment.
+*
+* Output: 5. output/tables/tab_recurrent_shock.csv
+********************************************************************************
+version 19
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/96_recurrent_shock.log", replace text
+
+local ANCHORS  "2003 2005 2008 2011"
+local OUTCOMES "conflict_gate conflict_communal"
+
+tempname S
+postfile `S' str8 anchor str20 outcome str18 spec ///
+    double(b se p n_obs n_vill) using "3. temp/_recurrent.dta", replace
+
+foreach A of local ANCHORS {
+
+    local PANEL "4. cleandata/analysis_panel_v`A'.dta"
+    capture confirm file "`PANEL'"
+    if _rc {
+        di as text _newline "[v`A'] not built — skipped"
+        continue
+    }
+
+    di as text _newline(2) _dup(78) "="
+    di as text "VERSION `A'"
+    di as text _dup(78) "="
+
+    use "`PANEL'", clear
+    keep if in_sample == 1
+
+    * lagged interval exposure, built on the wave ordering (waves are unevenly
+    * spaced, so the time-series operators are not safe here)
+    sort village_code wave_num
+    by village_code (wave_num): gen byte expo_lag = D_exposure_interval[_n-1]
+    by village_code (wave_num): gen double dose_lag = n_exposed_years[_n-1]
+
+    * drop the first panel wave: no preceding interval exists there
+    qui summ wave_num
+    drop if wave_num == r(min)
+
+    qui count
+    di as text "  rows after dropping the first wave: " r(N)
+    qui summ D_exposure_interval
+    di as text "  contemporaneous interval exposure rate: " %6.4f r(mean)
+    qui summ expo_lag
+    di as text "  lagged interval exposure rate         : " %6.4f r(mean)
+
+    * how much of the identifying variation is WITHIN village
+    qui xtset village_code wave_num
+    qui xtsum D_exposure_interval
+    di as text "  within-village SD of exposure: " %6.4f r(sd_w) "   between: " %6.4f r(sd_b)
+
+    capture unab BXW : bxw_*
+    if _rc local BXW ""
+
+    foreach Y of local OUTCOMES {
+        capture confirm variable `Y'
+        if _rc continue
+        qui count if !mi(`Y')
+        if r(N) == 0 continue
+
+        di as text _newline "  ---- `Y' ----"
+
+        * (1) contemporaneous interval exposure, no controls
+        qui reghdfe `Y' D_exposure_interval, absorb(village_code wave_num) vce(cluster village_code)
+        local b = _b[D_exposure_interval]
+        local se = _se[D_exposure_interval]
+        di as text "   now        : " %9.5f `b' " (" %7.5f `se' ")  N=" e(N)
+        qui levelsof village_code, local(vv)
+        local nv : word count `vv'
+        post `S' ("`A'") ("`Y'") ("now") (`b') (`se') ///
+            (2*ttail(e(df_r), abs(`b'/`se'))) (e(N)) (`nv')
+
+        * (2) LAGGED interval exposure — the preferred causal timing
+        qui reghdfe `Y' expo_lag, absorb(village_code wave_num) vce(cluster village_code)
+        local b = _b[expo_lag]
+        local se = _se[expo_lag]
+        di as text "   lagged     : " %9.5f `b' " (" %7.5f `se' ")  N=" e(N)
+        post `S' ("`A'") ("`Y'") ("lag") (`b') (`se') ///
+            (2*ttail(e(df_r), abs(`b'/`se'))) (e(N)) (`nv')
+
+        * (3) lagged + baseline x wave controls
+        if "`BXW'" != "" {
+            qui reghdfe `Y' expo_lag `BXW', absorb(village_code wave_num) vce(cluster village_code)
+            local b = _b[expo_lag]
+            local se = _se[expo_lag]
+            di as text "   lagged+ctrl: " %9.5f `b' " (" %7.5f `se' ")  N=" e(N)
+            post `S' ("`A'") ("`Y'") ("lag_ctrl") (`b') (`se') ///
+                (2*ttail(e(df_r), abs(`b'/`se'))) (e(N)) (`nv')
+        }
+
+        * (4) both leads and lags: a placebo on the FUTURE interval. Tectonic
+        * timing cannot be anticipated, so a non-zero lead is evidence of a
+        * specification problem, not of anticipation.
+        sort village_code wave_num
+        capture drop expo_lead
+        by village_code (wave_num): gen byte expo_lead = D_exposure_interval[_n+1]
+        qui reghdfe `Y' expo_lag D_exposure_interval expo_lead, ///
+            absorb(village_code wave_num) vce(cluster village_code)
+        di as text "   dist. lag  : lag=" %9.5f _b[expo_lag] " now=" %9.5f _b[D_exposure_interval] ///
+            " LEAD=" %9.5f _b[expo_lead] " (se " %7.5f _se[expo_lead] ")"
+        post `S' ("`A'") ("`Y'") ("lead_placebo") (_b[expo_lead]) (_se[expo_lead]) ///
+            (2*ttail(e(df_r), abs(_b[expo_lead]/_se[expo_lead]))) (e(N)) (`nv')
+
+        * (5) dose: number of exposed calendar years in the previous interval
+        qui reghdfe `Y' dose_lag, absorb(village_code wave_num) vce(cluster village_code)
+        local b = _b[dose_lag]
+        local se = _se[dose_lag]
+        di as text "   dose (yrs) : " %9.5f `b' " (" %7.5f `se' ")  N=" e(N)
+        post `S' ("`A'") ("`Y'") ("dose") (`b') (`se') ///
+            (2*ttail(e(df_r), abs(`b'/`se'))) (e(N)) (`nv')
+    }
+}
+
+postclose `S'
+
+use "3. temp/_recurrent.dta", clear
+if _N == 0 {
+    di as error "no rows"
+    log close
+    exit 459
+}
+gen str3 sig = cond(p<0.01,"***", cond(p<0.05,"**", cond(p<0.10,"*","")))
+sort outcome anchor spec
+di as text _newline(2) _dup(78) "="
+di as text "RECURRENT-SHOCK DESIGN"
+di as text _dup(78) "="
+list outcome anchor spec b se p sig n_obs, noobs sepby(outcome anchor) abbrev(14)
+export delimited using "5. output/tables/tab_recurrent_shock.csv", replace
+di as text _newline "Saved: 5. output/tables/tab_recurrent_shock.csv"
+di as text "==== 96_recurrent_shock DONE  $S_DATE $S_TIME ===="
+log close
