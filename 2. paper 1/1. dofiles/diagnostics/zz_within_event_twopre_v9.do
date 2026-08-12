@@ -533,7 +533,7 @@ foreach y of local FOCAL {
                             local lo = hd9[`r',2]
                             local hi = hd9[`r',3]
                             local ex = cond(`lo' > 0 | `hi' < 0, "excludes 0", "")
-                            di as text "      Mbar=" %5.2f `mb' "  [" %9.6f `lo' ", " %9.6f `hi' "]  `ex'"
+                            di as text "      Mbar=" %7.4f `mb' "  [" %9.6f `lo' ", " %9.6f `hi' "]  `ex'"
                             post `R' ("`y'") ("`lab'") ("hd_`dl'") (`mb') (`lo') (`hi') (.) (`nobs') (`NS_') (`base')
                         }
                     }
