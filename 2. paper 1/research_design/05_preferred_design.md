@@ -147,3 +147,24 @@ placebo failure demonstrating it.
 2013 coverage cliff and its magnitude selection; the shock count after tectonic dependence;
 that the reported effect is below the design's own minimum detectable effect; and that the
 reporting-artefact threat is narrowed but open.
+
+**Added after referee review (see `08_referee_report.md`):**
+
+- **The ACLED contradiction.** On the same nine shocks where PODES gives −0.0238 (p = 0.032),
+  all three ACLED intervals *exclude a proportionally equivalent decline*. This must be
+  disclosed, not omitted, even though the rejection rests on a proportional-equivalence
+  assumption rather than a fact.
+- **Wave 2021 is load-bearing here too.** OQ-004 was applied to Design B and silently waived
+  for Design D. In bal14 the six shocks first observed in wave 2021 supply roughly 37% of
+  treated mass, and Pidie Jaya alone supplies 49%. Stack × wave fixed effects absorb the
+  common pandemic level within footprint; they do not absorb the interaction of pandemic
+  restrictions and disaster aid with damage intensity.
+- **The estimand is a bundle.** Villages above the damage threshold differentially receive
+  BNPB and NGO aid, cash-for-work, and reconstruction. What is estimated is "damage plus the
+  state's response to damage", which reverses the policy reading — it may be the aid rather
+  than the earthquake that reduces conflict. This is untouched anywhere in the project.
+- **bal14 still contains contemporaneous stacks.** Kawalu (horizon 0.0–4.5 months) and Poso
+  (0.0–11.1) have recall windows that open *before* their own shock — the exact defect for
+  which Gate 2 rejected estimand E2. Drop them or justify keeping them.
+- **Villages in overlapping footprints appear in multiple stacks**, so shock-level clusters
+  share units and are not independent.
