@@ -100,3 +100,9 @@ Thumbs.db
 untitled folder/
 *.tmp
 *.bak
+
+# -----------------------------------------------
+# AUTO-COMMIT ARTIFACTS
+# -----------------------------------------------
+# Hourly cron log; pure noise, was being committed into history.
+auto_commit.log
