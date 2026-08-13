@@ -28,6 +28,35 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(
 log = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+
+
+# ── EXTERNAL DATA GUARD (drive BILLY) ─────────────────────────────────────────
+def require_external(path: Path, what: str) -> None:
+    """Fail fast if a licensed source now held on the external drive is unreadable.
+
+    00. rawdata/SNPK was moved to /Volumes/BILLY/PhD-Archive and only a symlink is
+    left behind. Without this check the failure surfaces as a bare pandas
+    FileNotFoundError from read_stata() inside the year loop, which reads as one
+    missing SNPK year rather than an unmounted drive.
+
+    Checked through the effective path (the symlink) rather than a hard-coded
+    /Volumes/BILLY: that also catches a symlink that has been broken or deleted,
+    and stays correct if the drive is renamed.
+    """
+    if not path.exists():
+        raise SystemExit(
+            f"ERROR: {what} tidak terbaca -- {path}\n"
+            "  External drive BILLY kemungkinan tidak ter-mount, atau symlink putus.\n"
+            "  Mount /Volumes/BILLY lalu jalankan ulang."
+        )
+
+
+require_external(
+    PROJECT_ROOT / "00. rawdata" / "SNPK" / "DATA SNPK 2005_JRI 30 11 2015.dta",
+    "SNPK/NVMS incident microdata",
+)
+log.info("[guard] sumber SNPK terkonfirmasi (drive BILLY ter-mount)")
+
 YEARS = list(range(2005, 2015))
 COVERAGE_PROVS = {11, 12, 18, 31, 32, 35, 36, 52, 53, 61, 62, 71, 72, 73, 81, 82, 91, 94}
 

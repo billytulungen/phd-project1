@@ -45,6 +45,37 @@ RAW = PROJECT_ROOT / "00. rawdata"
 OUT = PROJECT_ROOT / "3. temp" / "polarization_kab.csv"
 
 
+# ── EXTERNAL DATA GUARD (drive BILLY) ─────────────────────────────────────────
+def require_external(path: Path, what: str) -> None:
+    """Fail fast if a licensed source now held on the external drive is unreadable.
+
+    00. rawdata/IPUMS was moved to /Volumes/BILLY/PhD-Archive and only a symlink
+    is left behind. Without this check the failure surfaces as a bare pandas
+    FileNotFoundError from read_stata() two screens later, which reads as a
+    missing-file bug rather than an unmounted drive.
+
+    Checked through the effective path (RAW, i.e. the symlink) rather than a
+    hard-coded /Volumes/BILLY: that also catches a symlink that has been broken
+    or deleted, and stays correct if the drive is renamed.
+    """
+    if not path.exists():
+        raise SystemExit(
+            f"ERROR: {what} tidak terbaca -- {path}\n"
+            "  External drive BILLY kemungkinan tidak ter-mount, atau symlink putus.\n"
+            "  Mount /Volumes/BILLY lalu jalankan ulang."
+        )
+
+
+# IPUMS is on the external drive; Bazzi is still on the internal disk, but both
+# are required here so both are checked.
+require_external(RAW / "IPUMS" / "ipumsi_00013.dta", "IPUMS 2000 census microdata")
+require_external(
+    RAW / "Bazzi" / "All2000Kab_Polarization_wdistances.dta",
+    "Bazzi ethnic polarization",
+)
+log.info("[guard] sumber polarization terkonfirmasi (IPUMS + Bazzi terbaca)")
+
+
 def er_polarization(shares: np.ndarray) -> float:
     """Esteban-Ray polarization with equal inter-group distances (eta_jk = 1 for
     j != k), following Bazzi and Gudgeon (2021): P = sum_j s_j^2 (1 - s_j).

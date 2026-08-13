@@ -131,6 +131,36 @@ logging.basicConfig(
 )
 log = logging.getLogger()
 
+
+# ── EXTERNAL DATA GUARD (drive BILLY) ─────────────────────────────────────────
+def require_external(path: Path, what: str) -> None:
+    """Fail fast if a source that lives on the external drive BILLY is unreadable.
+
+    The ShakeMap raster tree was moved to /Volumes/BILLY/PhD-Archive and only a
+    symlink is left at the old location. This script already asserts on PETA, CRS
+    and output volume, but nothing checks ROOT_GIS: with the drive unmounted the
+    per-event lookup finds nothing and the run dies much later at
+    `raise RuntimeError("No PGA data ...")`, which names the wrong cause.
+
+    Checked through the effective path (ROOT_GIS, which honours SHAKEMAP_ROOT)
+    rather than a hard-coded /Volumes/BILLY: that also catches a symlink that has
+    been broken or deleted, and stays correct if the drive is renamed.
+    """
+    if not path.exists():
+        raise SystemExit(
+            f"ERROR: {what} tidak terbaca -- {path}\n"
+            "  External drive BILLY kemungkinan tidak ter-mount, atau symlink putus.\n"
+            "  Mount /Volumes/BILLY lalu jalankan ulang."
+        )
+
+
+require_external(ROOT_GIS, "ShakeMap raster tree")
+require_external(
+    ROOT_GIS / "2000an/2004/usp000cnd7/pga_mean.flt",
+    "sentinel raster PGA (arsip mounted tetapi tidak lengkap?)",
+)
+log.info(f"[guard] sumber eksternal terkonfirmasi: {ROOT_GIS}")
+
 # ── ANNUAL WINDOWS ────────────────────────────────────────────────────────────
 WINDOWS = [
     (year, date(year, 1, 1), date(year, 12, 31))

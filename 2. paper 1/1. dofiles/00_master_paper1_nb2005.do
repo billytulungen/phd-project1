@@ -122,11 +122,28 @@ program define _step
     * _pystep so the next python step is recognised. See _reassert_pystep.do.
     capture do "1. dofiles/_reassert_pystep.do"
 end
+* RETURN CODES (fixed 2026-08-13). Stata's -shell- does NOT propagate the child's
+* exit status into _rc; measured, a bare `shell` after a script exiting 7 leaves
+* _rc == 111. So a python step that DIED looked identical to one that succeeded:
+* never recorded in $FAILED, so the "All steps OK" summary could be printed while
+* A.5a/A.6a/A.8 had produced nothing. The shell now touches a marker file on
+* non-zero exit and we test for that marker. Kept byte-identical to the definition
+* in _reassert_pystep.do, which replaces this one after every _step.
 capture program drop _pystep
 program define _pystep
     args tag pyexe file
     di as text _newline "[`tag'] python `file'"
-    shell "`pyexe'" "`file'"
+    tempfile pyfail
+    shell "`pyexe'" "`file'" || touch "`pyfail'"
+    capture confirm file "`pyfail'"
+    if !_rc {
+        di as error "[`tag'] FAILED (python exited non-zero)  (`file')"
+        global FAILED "$FAILED `tag'(py)"
+        global N_FAILED = $N_FAILED + 1
+    }
+    else {
+        di as text "[`tag'] OK"
+    }
 end
 
 ********************************************************************************
@@ -135,6 +152,29 @@ end
 *     Builds podes_mmi_native_b2005.dta AND the id_parent_2005 canonical panel.
 ********************************************************************************
 if `run_tierA' {
+    * -- EXTERNAL DATA GUARD (drive BILLY) ------------------------------------
+    * The ShakeMap raster tree read by A.5a lives on the external drive BILLY
+    * (/Volumes/BILLY/PhD-Archive); only a symlink is left at the old location.
+    * Without this guard an unmounted drive is not an error: A.5a runs via
+    * _pystep, every _step is `capture`d, and the Tier-B guard below fires much
+    * later with a misleading "MISSING Tier-A input" message that points at the
+    * wrong cause. Deliberately checked through the LOCAL path rather than
+    * /Volumes/BILLY: that also catches a symlink broken or deleted, and stays
+    * correct if the drive is renamed and the symlink repointed.
+    * Placed INSIDE this branch on purpose, so the default run_tierA = 0 run
+    * still works with the drive unplugged (Tier B reads only local 3. temp/
+    * and 4. cleandata/).
+    local EXT_SENTINEL "../0. dataset/gis/gempa bumi/gempa bumi exposure/2000an/2004/usp000cnd7/mmi_mean.flt"
+    capture confirm file "`EXT_SENTINEL'"
+    if _rc {
+        di as error _newline "ERROR [A]: ShakeMap raster tree tidak terbaca."
+        di as error "  sentinel : `EXT_SENTINEL'"
+        di as error "  External drive BILLY kemungkinan tidak ter-mount, atau symlink putus."
+        di as error "  Mount /Volumes/BILLY lalu jalankan ulang, atau set run_tierA = 0."
+        exit 601
+    }
+    di as text "[guard] sumber data eksternal terkonfirmasi (drive BILLY ter-mount)."
+
     _step   "A.1"  "1. dofiles/clean_raw/clean_podes_0024.do"                 // raw PODES 2005-2024 -> harmonized panel
     _step   "A.2"  "1. dofiles/02_build_crosswalk_nb2005.do"                  // chain crosswalk -> chain_crosswalk_to_2005.csv
     _step   "A.3"  "1. dofiles/03_clean_podes_nb2005.do"                      // clean outcome/covariate panel

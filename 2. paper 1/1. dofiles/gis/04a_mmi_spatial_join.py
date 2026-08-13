@@ -165,6 +165,36 @@ logging.basicConfig(
 )
 log = logging.getLogger()
 
+
+# ── EXTERNAL DATA GUARD (drive BILLY) ─────────────────────────────────────────
+def require_external(path: Path, what: str) -> None:
+    """Fail fast if a source that lives on the external drive BILLY is unreadable.
+
+    The ShakeMap raster tree was moved to /Volumes/BILLY/PhD-Archive and only a
+    symlink is left at the old location. Without this check an unmounted drive is
+    NOT an error here: find_event_folder() returns None per event (line ~186), so
+    every event is silently skipped and the only thing that notices is the
+    `assert len(df) > 1_000` sanity check at the very end, after a full pass.
+
+    Checked through the effective path (ROOT_GIS, which honours SHAKEMAP_ROOT)
+    rather than a hard-coded /Volumes/BILLY: that also catches a symlink that has
+    been broken or deleted, and stays correct if the drive is renamed.
+    """
+    if not path.exists():
+        raise SystemExit(
+            f"ERROR: {what} tidak terbaca -- {path}\n"
+            "  External drive BILLY kemungkinan tidak ter-mount, atau symlink putus.\n"
+            "  Mount /Volumes/BILLY lalu jalankan ulang."
+        )
+
+
+require_external(ROOT_GIS, "ShakeMap raster tree")
+require_external(
+    ROOT_GIS / "2000an/2004/usp000cnd7/mmi_mean.flt",
+    "sentinel raster ShakeMap (arsip mounted tetapi tidak lengkap?)",
+)
+log.info(f"[guard] sumber eksternal terkonfirmasi: {ROOT_GIS}")
+
 # ── ANNUAL WINDOWS ────────────────────────────────────────────────────────────
 # One window per calendar year (Jan 1 – Dec 31).
 # Lags L1/L2/L3 are assigned in Stata relative to each PODES wave's field_year.

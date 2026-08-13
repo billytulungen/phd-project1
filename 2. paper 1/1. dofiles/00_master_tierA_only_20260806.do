@@ -101,11 +101,28 @@ program define _step
     capture do "1. dofiles/_reassert_pystep.do"
 end
 
+* RETURN CODES (fixed 2026-08-13). Stata's -shell- does NOT propagate the child's
+* exit status into _rc; measured, a bare `shell` after a script exiting 7 leaves
+* _rc == 111. So a python step that DIED looked identical to one that succeeded:
+* never recorded in $FAILED, and the summary at the end reported "All steps OK"
+* while A.5a/A.6a/A.8 had produced nothing. The shell now touches a marker file on
+* non-zero exit and we test for that marker. Kept byte-identical to the definition
+* in _reassert_pystep.do, which replaces this one after every _step.
 capture program drop _pystep
 program define _pystep
     args tag pyexe file
     di as text _newline "[`tag'] python `file'   ($S_TIME)"
-    shell "`pyexe'" "`file'"
+    tempfile pyfail
+    shell "`pyexe'" "`file'" || touch "`pyfail'"
+    capture confirm file "`pyfail'"
+    if !_rc {
+        di as error "[`tag'] FAILED (python exited non-zero)  (`file')"
+        global FAILED "$FAILED `tag'(py)"
+        global N_FAILED = $N_FAILED + 1
+    }
+    else {
+        di as text "[`tag'] OK   ($S_TIME)"
+    }
 end
 
 ********************************************************************************

@@ -114,6 +114,36 @@ NEVER use `mmi_mean` directly in regressions — always the lagged version (`L_m
 | `krb_desa_raw.csv` → `krb_desa.dta` | `4. cleandata/` | Step 2 + 4 |
 | `analysis_panel.dta` | `4. cleandata/` | Step 5 (FINAL) |
 
+## External Drive BILLY (since 2026-08-13)
+
+Several data folders now live on the external drive **BILLY**
+(`/Volumes/BILLY/PhD-Archive/`), with a **symlink** left at the old path. Code
+paths are unchanged and resolve normally while the drive is mounted.
+
+Moved and relevant to GIS:
+
+| Path (unchanged in code) | Actually on |
+|---|---|
+| `../0. dataset/gis/gempa bumi/gempa bumi exposure/` (~17 GB ShakeMap) | drive BILLY |
+| `../0. dataset/gis/ghs-built-s/`, `ghs-smod/` | drive BILLY |
+| `../0. dataset/gis/batas wilayah/{batas desa, batas kab:kota, batas Indonesia}` | drive BILLY |
+| `../0. dataset/VS30_PROVINCIAL_GRD_2022/` | drive BILLY |
+| `00. rawdata/{BPS, GADMv28, IPUMS, KPU, SIKD, SNPK}` | drive BILLY |
+
+**Still on the internal disk:** `kawasan rawan gempa` (KRB raster + vector),
+`00. rawdata/{PODES, Crosswalks, Earthquake, Map Indonesia (village), Bazzi}`,
+and everything under `3. temp/` and `4. cleandata/`. Tier B therefore runs with
+the drive unplugged; only Tier A and the GIS builders need it.
+
+Preflight guards abort with an explicit message if the drive is unmounted or a
+symlink is broken: `00_master.do`, `00_master_paper1_nb2005.do`,
+`00_master_tierA_only_20260806.do`, `gis/04a_mmi_spatial_join*.py`,
+`gis/04a_pga_spatial_join.py`, `gis/09_build_polarization.py`,
+`gis/08_snpk_build.py`, `00. rawdata/Earthquake/download_shakemap.py`.
+They check the **local** path, not `/Volumes/BILLY`, so a deleted symlink is
+caught too. `download_shakemap.py`'s guard is a WRITE guard: without it a broken
+symlink would let it recreate the raster tree on the internal disk.
+
 ## Post-Step Verification
 
 After Step 1 (Python MMI): `mmi_panel_raw.csv` exists, ~57,989 × earthquake-years rows

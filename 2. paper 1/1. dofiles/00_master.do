@@ -97,6 +97,40 @@ local KRB_MIN_KELAS = 3
 
 
 * ==============================================================================
+* EXTERNAL DATA GUARD (drive BILLY)
+* ==============================================================================
+* The ShakeMap raster tree lives on the external drive BILLY
+* (/Volumes/BILLY/PhD-Archive); only a symlink is left at the old location. This
+* file carries ~90 `capture confirm file` dependency guards, but every one of them
+* checks a LOCAL intermediate: step [1] shells the downloader with no guard at all,
+* and steps [5]/[5b]/[5c] read the raster tree with no guard either.
+*
+* Only these four steps touch the archive. The KRB layers used by [6]/[6c]
+* (0. dataset/gis/gempa bumi/kawasan rawan gempa) are still on the internal disk,
+* so they need no guard.
+*
+* Deliberately checked through the LOCAL path rather than /Volumes/BILLY: that also
+* catches a symlink broken or deleted, and stays correct if the drive is renamed
+* and the symlink repointed.
+local need_ext = (`skip_1' == 0) | (`skip_5' == 0) | (`skip_5b' == 0) | (`skip_5c' == 0)
+if `need_ext' {
+    local EXT_SENTINEL "../0. dataset/gis/gempa bumi/gempa bumi exposure/2000an/2004/usp000cnd7/mmi_mean.flt"
+    capture confirm file "`EXT_SENTINEL'"
+    if _rc != 0 {
+        di as error "ERROR [guard]: ShakeMap raster tree tidak terbaca -- `EXT_SENTINEL'"
+        di as error "  External drive BILLY kemungkinan tidak ter-mount, atau symlink putus."
+        di as error "  Steps [1]/[5]/[5b]/[5c] membutuhkannya. Mount /Volumes/BILLY lalu ulangi,"
+        di as error "  atau set skip_1 = skip_5 = skip_5b = skip_5c = 1 untuk melewatinya."
+        exit 1
+    }
+    di as text "  [guard] sumber data eksternal terkonfirmasi (drive BILLY ter-mount)."
+}
+else {
+    di as text "  [guard] tidak ada step yang butuh drive eksternal; guard dilewati."
+}
+
+
+* ==============================================================================
 * [0] Fetch earthquake catalog from USGS API
 *     Output: 00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv
 * ==============================================================================
