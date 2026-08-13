@@ -10,7 +10,16 @@ Status legend: **OPEN** / **IN PROGRESS** / **RESOLVED** / **UNKNOWN — REQUIRE
 
 ## OQ-001 — Is the conflict recall period 12 months in *every* wave, per the raw instrument?
 
-**Status** IN PROGRESS (delegated to outcome auditor)
+**Status** **RESOLVED 2026-08-13 — yes, uniformly 12 months.** Verified against the original
+questionnaires in `0. dataset/kuesioner/`: every wave 2003–2024 asks "selama setahun
+terakhir". No wave uses a multi-year window or a named calendar year. What changes is the
+*object* — 2003 asks about "konflik" (broader), 2005 onward about "perkelahian massal" —
+and the cleaner already refuses to treat 2002 as comparable
+(`clean_podes_0024.do:7193-7201`). One residual: the 2002 field month is
+**UNKNOWN — REQUIRES USER INPUT** (`CLAUDE.md` says August; the questionnaire prints
+"Juni 2002" as a code-vintage column). Immaterial unless wave 2002 is used.
+
+*Original entry retained below for the record.*
 
 **Why it matters** The whole timing analysis in Gate 1C rests on the recall window being
 `(1 May t-1, 1 May t]`. That is verified in the *pipeline's own* `conflict_start` /
@@ -26,7 +35,11 @@ calculations for that wave are wrong.
 
 ## OQ-002 — Is `L1_D_mmi6` a lag at all?
 
-**Status** OPEN
+**Status** **RESOLVED 2026-08-13 — no.** Confirmed at `12b_merge_mmi_p2005.do:153-157`:
+the merge key is `year = field_year − 1`, a calendar year. Eight of its twelve months fall
+**inside** the May-to-May outcome window. See `DECISIONS.md` D-005. Consequence: the main
+equation declared in `CLAUDE.md` does not estimate a lagged effect, and `L1_*` must not be
+used in any specification presented as causal.
 
 **Why it matters** `CLAUDE.md` states the treatment must "always lag by one period" and the
 main equation uses `L1_mmi_mean`. The variable label in the panel reads
@@ -132,7 +145,21 @@ ACLED covers 2015–2024 at a base rate seven times lower than PODES).
 
 ## OQ-007 — Does exposure change whether a village is observed at all?
 
-**Status** IN PROGRESS (delegated to crosswalk auditor)
+**Status** **RESOLVED 2026-08-13 — no, once wave composition is held fixed.** Wave-stratified
+pooled difference in next-wave attrition between exposed and unexposed villages is
+**−0.12 pp** (one positive cell, 2008, +0.53 pp p = 0.025; one negative, 2018, −0.67 pp
+p = 0.004). The large raw gap (2.11% vs 0.97%) is composition: 12,008 of 15,690 first
+exposures sit in the high-attrition 2005 → 2008 transition. Exposure does not predict
+village splitting (Welch t = −0.18). The conflict gate is missing *less* after exposure
+(−0.018 pp, wave-stratified).
+
+**One residual, carried forward:** `police` is missing for 2.66% of exposed village-waves
+and 0% of unexposed. All 485 cases are West Sumatra 2011, where the *nagari* questionnaire
+layout gap coincides with the Padang 2009 footprint. The conflict gate is unaffected, but
+any 2011 specification whose controls drop those rows differentially trims the treated
+group in that wave's most-exposed province. Check control-driven sample changes in 2011.
+
+*Original entry retained below for the record.*
 
 **Why it matters** If earthquake exposure predicts attrition, village splitting, or
 crosswalk failure, then treatment affects panel membership and the balanced panel is a
@@ -145,9 +172,56 @@ must be primary.
 
 ---
 
+## OQ-009 — Does the horizon-stratified within-earthquake estimate hold up?
+
+**Status** OPEN — **the single highest-priority unanswered question**
+
+**Why it matters** The horizon at which each stack's rel = 0 outcome is measured ranges from
+0.2 to 33.1 months (table in `04_design_feasibility.md`). The panel design was rejected
+partly because its "effect" appeared only at a 24–36 month horizon and decomposed into two
+wave-cells. If the within-earthquake estimate shows the same pattern — concentrated at long
+horizons, driven by the Palu/Lombok stacks whose rel = 0 wave is the pandemic window — then
+the primary design fails for the same reason its predecessor did.
+
+**Encouraging prior**: the two largest stacks, Padang (1,224 treated villages, horizon
+7–19 months) and Pidie Jaya (1,092, horizon 4.8–16.8), sit at short-to-medium horizons and
+together supply roughly half the treated mass. Palu and Lombok (731 combined) sit at
+19–33 months.
+
+**Resolution route** Test F1 in `07_falsification_matrix.md`.
+
+---
+
+## OQ-010 — Is the lead-placebo failure real or mechanical?
+
+**Status** OPEN — put to the referee
+
+**Why it matters** The rejection of the panel design rests on it. Candidate mechanical
+explanations that must be ruled out before the result is reported: overlapping construction
+of the w-bands across adjacent waves; the 6.0% of panel rows unmatched in the
+windowed-exposure merge and zero-filled; serial correlation in conflict combined with
+clustered aftershock sequences; and the fact that a village shaken at *t+1* is often the
+same village shaken at *t−1* in a long rupture sequence, which would induce a lead
+coefficient without any confounding of trends.
+
+That last channel is the most serious and is directly testable: restrict to villages whose
+lead exposure comes from a shock **not** part of a sequence they were already exposed to.
+
+---
+
 ## OQ-008 — Is there any intensive-margin outcome?
 
-**Status** IN PROGRESS (delegated to outcome auditor)
+**Status** **RESOLVED 2026-08-13 — yes, and it is being discarded.** PODES records an event
+**count per conflict type** in every wave from 2008 (`r1201b*_`, `r1301b*k`, `r1301b*_`,
+`r1301b*k2`), top-coded around 8–9. Only the 2024 counts survive cleaning
+(`clean_podes_0024.do:13210-13213`). Casualty counts exist for 2002/2005/2008 but the format
+breaks to binary from 2011, so a harmonized casualty panel is **not** feasible. Cause codes
+exist 2008–2024 but the scheme changes three times; only 2014+ are bitmask-comparable.
+
+Action recorded as `DECISIONS.md` D-008: build the 2008–2024 count outcome, after first
+checking whether the count is effectively binary in practice.
+
+*Original entry retained below for the record.*
 
 **Why it matters** With a binary outcome at a base rate of 1.3–4.1%, power is
 poor and the estimand is confined to the extensive margin. If PODES records counts of

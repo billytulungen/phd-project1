@@ -102,12 +102,36 @@ conflict already reported in a closed window, so these must be zero.
 effects (+0.008 to +0.011 against −0.018 to −0.022), and the joint test rejects for the
 focal outcome at p = 0.006.
 
-Two honest qualifications. First, the leads are **positive** while the effects are
-negative, so if the same confounding operates at lags it would attenuate rather than
-manufacture the negative result — the finding is not created by this bias. Second, a
-non-zero lead is nonetheless direct evidence that villages about to be shaken are on
-different conflict trajectories from villages not about to be shaken, conditional on
-village and wave fixed effects. The design does not deliver a clean magnitude.
+**CORRECTED 2026-08-13 after referee review.** An earlier version of this section said "the
+leads are positive, so the confounding would attenuate rather than manufacture the negative
+result". **That is false for the focal outcome.** For `conflict_desa` the *near* lead is
+`d6_f1 = −0.0087, p = 0.029` — significantly **negative**, the same sign as the claimed
+effect and roughly 70% of its magnitude. Villages about to be shaken within 12 months
+already report less village-versus-village conflict. That is the pattern that *manufactures*
+a negative finding, not one that attenuates it.
+
+The correct reading of the table is that the leads reject in **both** directions: positive
+at the 12–24 month lead, negative at the 0–12 month lead for the focal outcome. The joint
+rejection is not a one-sided attenuation story.
+
+**Robustness of the lead failure, run after the referee flagged a mechanical explanation.**
+The obvious alternative is that lead exposure proxies for past exposure through Sumatran
+aftershock sequences. Restricting to village-waves with **no** exposure in any of w0–w3
+(N = 280,674) makes the failure *stronger*, not weaker:
+
+| outcome | d6_f2 | d6_f1 | joint |
+|---|---|---|---|
+| conflict_gate | +0.0119 (p=0.030) | −0.0036 (p=0.549) | p = 0.080 |
+| conflict_intergroup | +0.0155 (p=0.003) | −0.0035 (p=0.540) | p = 0.0088 |
+| conflict_desa | +0.0121 (p=0.007) | **−0.0095 (p=0.030)** | **p = 0.0027** |
+
+Dropping wave 2021 entirely also leaves the lead rejection intact for the focal outcome
+(joint p = 0.0047) while collapsing the gate's w2 coefficient to −0.0030 (p = 0.500) — a
+further sign that the panel "effect" was the 2021 cell.
+
+**Still unresolved** (OQ-010): whether the 6.0% zero-filled merge or cross-wave band overlap
+contributes. But the two most likely mechanical channels have now been tested and do not
+explain it.
 
 **Verdict: REJECTED as primary.** Fixing the timing does not fix the comparison. Retain the
 distributed lag as a **diagnostic** and report the lead test in the paper — it is the
