@@ -112,6 +112,27 @@ end
 * [A] TIER A — raw BPS microdata + GIS  ->  clean analysis panel
 ********************************************************************************
 
+* -- EXTERNAL DATA GUARD (drive BILLY) ---------------------------------------
+* The ShakeMap raster tree read by A.5a lives on the external drive BILLY
+* (/Volumes/BILLY/PhD-Archive); only a symlink is left at the old location.
+* Without this guard an unmounted drive is not an error: A.5a is launched via
+* _pystep, every _step is `capture`d, and the only existence check in this file
+* runs at the END (line ~150) and is informational. The measured runtime is ~5 h
+* (header, RUNTIME note), so a missing mount costs a five-hour silent no-op.
+* Deliberately checked through the LOCAL path rather than /Volumes/BILLY: that
+* also catches a symlink that has been broken or deleted, and stays correct if
+* the drive is renamed and the symlink repointed.
+local EXT_SENTINEL "../0. dataset/gis/gempa bumi/gempa bumi exposure/2000an/2004/usp000cnd7/mmi_mean.flt"
+capture confirm file "`EXT_SENTINEL'"
+if _rc {
+    di as error _newline "ERROR: ShakeMap raster tree tidak terbaca."
+    di as error "  sentinel : `EXT_SENTINEL'"
+    di as error "  External drive BILLY kemungkinan tidak ter-mount, atau symlink putus."
+    di as error "  Mount /Volumes/BILLY lalu jalankan ulang. Tier B tidak terpengaruh."
+    exit 601
+}
+di as text "[guard] sumber data eksternal terkonfirmasi (drive BILLY ter-mount)."
+
 _step   "A.0"  "1. dofiles/auxiliary/build_chain_crosswalk.do"                // raw BPS MFD .dbf -> chain_crosswalk_to_2003.csv  (see header note 1)
 _step   "A.1"  "1. dofiles/clean_raw/clean_podes_0024.do"                     // raw PODES 2005-2024 -> harmonized panel
 _step   "A.2"  "1. dofiles/02_build_crosswalk_nb2005.do"                      // chain crosswalk -> chain_crosswalk_nb2005.csv
