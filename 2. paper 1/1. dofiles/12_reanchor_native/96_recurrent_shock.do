@@ -1,4 +1,17 @@
 ********************************************************************************
+* ⚠️ [2026-08-15] TABEL DAN LOG YANG ADA SUDAH BASI — BELUM DIJALANKAN ULANG.
+* Seluruh "null presisi" di 2. log/96_recurrent_shock.log dan
+* 5. output/tables/tab_recurrent_shock.csv adalah ATENUASI, bukan bukti ketiadaan
+* efek. D_exposure_interval diperbaiki hari ini: batas bawah tahun-kalender
+* membuang bulan-bulan antara pencacahan Mei gelombang sebelumnya dan 31 Desember.
+* Untuk anchor 2005, wave 2021 naik 132 -> 884 sel; 731 dari 731 desa in-sample
+* yang diguncang Palu (2018-09-28) dan Lombok (2018-08-05) pada MMI>=VI kini
+* tertandai, sebelumnya hanya 2.
+*
+* File ini juga TIDAK TERDAFTAR di master mana pun — pola berulang proyek ini.
+* Daftarkan sebelum hasilnya dipakai.
+* Lihat quality_reports/session_logs/2026-08-15_fix-exposure-interval.md
+********************************************************************************
 * 96_recurrent_shock.do
 * Treat earthquakes as what they are: a RECURRENT shock, not an absorbing state.
 *

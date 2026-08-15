@@ -191,9 +191,15 @@ preserve
     gen byte D_exposure_interval = .
     replace  D_exposure_interval = max(d6_w1, d6_w2)             if _gap <= 3
     replace  D_exposure_interval = max(d6_w1, d6_w2, d6_w3)      if _gap >= 4
-    gen byte D_exposure_interval7 = .
-    replace  D_exposure_interval7 = (max(mmi_w1, mmi_w2) >= 7)   if _gap <= 3
-    replace  D_exposure_interval7 = (max(mmi_w1, mmi_w2, mmi_w3) >= 7) if _gap >= 4
+    * MMI>=VII from the continuous bins. The comparison MUST be guarded against
+    * missing: this merge keeps master-only rows (villages absent from the
+    * windowed file), whose mmi_w* are missing, and in Stata `. >= 7` is TRUE.
+    * Without the guard those villages are flagged MMI>=VII while their MMI>=VI
+    * flag is 0 -- 31,723 such cells on the 2011 anchor before this was caught.
+    gen double _mx7 = max(mmi_w1, mmi_w2)
+    replace    _mx7 = max(mmi_w1, mmi_w2, mmi_w3) if _gap >= 4
+    gen byte D_exposure_interval7 = (_mx7 >= 7) if !missing(_mx7)
+    drop _mx7
     gen byte   n_exposed_years = cond(_gap >= 4, d6_w1 + d6_w2 + d6_w3, ///
                                                  d6_w1 + d6_w2)
     gen byte   window_length   = cond(_gap >= 4, 3, 2)

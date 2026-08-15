@@ -1,3 +1,12 @@
+* ⚠️ [2026-08-15] HASIL DI LOG/TABEL SAAT INI SUDAH BASI — BELUM DIJALANKAN ULANG.
+* D_exposure_interval diperbaiki hari ini (12b_merge_mmi_p2005.do): batas bawah
+* tahun-kalender membuang bulan-bulan pasca-pencacahan gelombang sebelumnya.
+* Wave 2021 naik 132 -> 884 sel, dan 731 dari 731 desa in-sample yang diguncang
+* Palu + Lombok pada MMI>=VI kini tertandai (sebelumnya 2). Estimasi episodik/dCdH
+* mana pun yang dihasilkan sebelum tanggal ini TERATENUASI ke nol dan tidak boleh
+* dikutip. Jalankan ulang sebelum memakai angkanya.
+* Lihat quality_reports/session_logs/2026-08-15_fix-exposure-interval.md
+*
 * [2026-07-28] $ctrl_base diganti kontrol BASELINE (bad-control fix);
 * sumber data -> analysis_panel_nb2005.dta. Lihat
 * quality_reports/2026-07-28_primary_spec_RESOLUTION.md
