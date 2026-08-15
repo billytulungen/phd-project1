@@ -1,0 +1,152 @@
+% references_shakemap.bib
+% ShakeMap provenance references, transcribed from the ShakeMap v4 manual
+% bibliography (ghsc.code-pages.usgs.gov/esi/shakemap/docs2020/manual4_0/
+% sm4_references.html), retrieved 2026-08-15.
+%
+% Kept SEPARATE from references.bib so the existing file is untouched.
+% \addbibresource{} both, or merge once keys are checked for collisions.
+%
+% Companion evidence: quality_reports/2026-08-15_shakemap_manual_quotebank.md
+% and the four CSVs under 5. output/tables/ (shakemap_provenance_census,
+% shakemap_info_probe, shakemap_coverage_api_verified,
+% shakemap_coverage_robustness, shakemap_stationlist_census).
+
+% ---- The MMI conversion actually used for our exposure (gmice = WGRW12) ----
+@article{worden2012gmice,
+  author  = {Worden, C. B. and Gerstenberger, M. C. and Rhoades, D. A. and Wald, D. J.},
+  title   = {Probabilistic Relationships between Ground-Motion Parameters and
+             Modified Mercalli Intensity in California},
+  journal = {Bulletin of the Seismological Society of America},
+  year    = {2012}, volume = {102}, number = {1}, pages = {204--221},
+  doi     = {10.1785/0120110156}
+}
+
+@article{wald1999gmice,
+  author  = {Wald, D. J. and Quitoriano, V. and Heaton, T. H. and Kanamori, H.},
+  title   = {Relationships between Peak Ground Acceleration, Peak Ground Velocity,
+             and Modified Mercalli Intensity in California},
+  journal = {Earthquake Spectra},
+  year    = {1999}, volume = {15}, pages = {557--564}
+}
+
+@article{caprio2015,
+  author  = {Caprio, M. and Tarigan, B. and Worden, C. B. and Wald, D. J. and Wiemer, S.},
+  title   = {Ground Motion to Intensity Conversion Equations ({GMICEs}):
+             A Global Relationship and Evaluation of Regional Dependency},
+  journal = {Bulletin of the Seismological Society of America},
+  year    = {2015}, volume = {105}, number = {3}
+}
+
+@article{atkinson2007,
+  author  = {Atkinson, G. M. and Kaka, S. I.},
+  title   = {Relationships between Felt Intensity and Instrumental Ground Motion
+             in the Central United States and California},
+  journal = {Bulletin of the Seismological Society of America},
+  year    = {2007}, volume = {97}, pages = {497--510}
+}
+
+% ---- The interpolation framework (and what it reduces to with no data) ----
+@article{worden2018mvn,
+  author  = {Worden, C. B. and Thompson, E. M. and Baker, J. W. and Bradley, B. A.
+             and Luco, N. and Wald, D. J.},
+  title   = {Spatial and Spectral Interpolation of Ground Motion Intensity Measure
+             Observations},
+  journal = {Bulletin of the Seismological Society of America},
+  year    = {2018}, volume = {108}, number = {2}, pages = {866--875},
+  doi     = {10.1785/0120170201}
+}
+
+@article{engler2022,
+  author  = {Engler, Davis T. and Worden, C. Bruce and Thompson, Eric M.
+             and Jaiswal, Kishor S.},
+  title   = {Partitioning Ground Motion Uncertainty When Conditioned on Station Data},
+  journal = {Bulletin of the Seismological Society of America},
+  year    = {2022},
+  doi     = {10.1785/0120210177}
+}
+
+@misc{wordenmanual2020,
+  author = {Worden, C. B. and Thompson, E. M. and Hearne, M. and Wald, D. J.},
+  title  = {{ShakeMap} Manual Online: Technical Manual, User's Guide, and
+            Software Guide},
+  year   = {2020},
+  note   = {U.S. Geological Survey,
+            \url{https://ghsc.code-pages.usgs.gov/esi/shakemap/}}
+}
+
+% ---- Site amplification: the topographic-slope Vs30 proxy ----
+@article{allenwald2009vs30,
+  author  = {Allen, T. I. and Wald, D. J.},
+  title   = {On the Use of High-Resolution Topographic Data as a Proxy for
+             Seismic Site Conditions ({VS30})},
+  journal = {Bulletin of the Seismological Society of America},
+  year    = {2009}, volume = {99}, number = {2A}, pages = {935--943}
+}
+
+% ---- The ShakeMap Atlas (our pre-2013 maps) ----
+@techreport{allen2008atlas,
+  author      = {Allen, T. I. and Wald, D. J. and Hotovec, A. J. and Lin, K. W.
+                 and Earle, P. S. and Marano, K. D.},
+  title       = {An Atlas of {ShakeMaps} for Selected Global Earthquakes},
+  institution = {U.S. Geological Survey},
+  type        = {Open-File Report}, number = {2008-1236},
+  year        = {2008}, pages = {35}
+}
+
+@article{garcia2012scheme,
+  author  = {Garcia, D. and Wald, D. J. and Hearne, M. G.},
+  title   = {A Global Earthquake Discrimination Scheme to Optimize Ground-Motion
+             Prediction Equation Selection},
+  journal = {Bulletin of the Seismological Society of America},
+  year    = {2012}, volume = {102}, pages = {185--203}
+}
+
+% ---- GMPEs underlying the predictions ----
+@article{ask14,
+  author  = {Abrahamson, N. A. and Silva, W. J. and Kamai, R.},
+  title   = {Summary of the {ASK14} Ground Motion Relation for Active Crustal Regions},
+  journal = {Earthquake Spectra},
+  year    = {2014}, volume = {30}, number = {3}, pages = {1025--1055}
+}
+
+@article{cy14,
+  author  = {Chiou, B. S.-J. and Youngs, R. R.},
+  title   = {Update of the {Chiou} and {Youngs} {NGA} Model for the Average
+             Horizontal Component of Peak Ground Motion and Response Spectra},
+  journal = {Earthquake Spectra},
+  year    = {2014}, volume = {30}, number = {3}, pages = {1117--1153}
+}
+
+% ---- Horizontal-component definition (max-of-two vs RotD50/geometric mean) ----
+@article{beyer2006,
+  author  = {Beyer, K. and Bommer, J. J.},
+  title   = {Relationships between Median Values and between Aleatory Variabilities
+             for Different Definitions of the Horizontal Component of Motion},
+  journal = {Bulletin of the Seismological Society of America},
+  year    = {2006}, volume = {96}, number = {4A}, pages = {1512--1522}
+}
+
+@article{boore2017,
+  author  = {Boore, D. M. and Kishida, T.},
+  title   = {Relations between Some Horizontal-Component Ground-Motion Intensity
+             Measures Used in Practice},
+  journal = {Bulletin of the Seismological Society of America},
+  year    = {2017}, volume = {107}, number = {1}, pages = {334--343},
+  doi     = {10.1785/0120160250}
+}
+
+% ---- What MMI VI actually means: the calibration base ----
+@article{dengler1998,
+  author  = {Dengler, L. A. and Dewey, J. W.},
+  title   = {An Intensity Survey of Households Affected by the {Northridge},
+             {California}, Earthquake of 17 January 1994},
+  journal = {Bulletin of the Seismological Society of America},
+  year    = {1998}, volume = {88}, number = {2}, pages = {441--462}
+}
+
+% ---- NOT in the ShakeMap bibliography; cited in the manual text only.
+%      Verify against the original sources before use.
+% Hayes, G. (2018). Slab2 - a comprehensive subduction zone geometry model.
+%      [drives the subduction subtype weighting in select.conf]
+% Thompson, E. M. and Worden, C. B. (2018). Point-source to finite-rupture
+%      distance approximations. [used when no rupture model is specified]
