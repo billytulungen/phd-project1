@@ -257,6 +257,15 @@ if `run_stagg' {
     _step "B2.2" "1. dofiles/08_analysis_sunab_nb2005.do"                     // Sun-Abraham IW
     _step "B2.3" "1. dofiles/08_dcdh_absorbing_nb2005.do"                     // dCdH (absorbing)
     _step "B2.4" "1. dofiles/08_robustness_dcdh_dinterval_nb2005.do"          // dCdH (switching) + D_interval
+    * B2.4b REGISTERED 2026-08-15. This file existed and produced
+    * tab_recurrent_shock.csv but ran in NO master -- the fifth instance of that
+    * pattern. It is the switching-treatment counterpart to the absorbing design:
+    * exposure turns on and off, so recurrence is handled by construction and no
+    * never-treated group is needed (which matters, because "never treated" is not
+    * verifiable -- the ShakeMap Atlas only reaches ~1970). Its earlier "precise
+    * nulls" were attenuation from the D_exposure_interval defect fixed today; it
+    * now carries a staleness guard that skips any panel still holding the old build.
+    _step "B2.4b" "1. dofiles/12_reanchor_native/96_recurrent_shock.do"        // recurrent/switching exposure -> tab_recurrent_shock.csv
     _step "B2.4c" "1. dofiles/31_warga_shocklevel_nb2005.do"                   // -> warga_event_specific (feeds B2.5 Panel C)
     * [2026-08-08] B2.4d HOISTED from B2b.1. B2.5 Panel C reads
     * 3. temp/stacked_event_specific.dta, which this step writes, but the step

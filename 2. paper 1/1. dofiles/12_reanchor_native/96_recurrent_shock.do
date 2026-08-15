@@ -8,8 +8,10 @@
 * yang diguncang Palu (2018-09-28) dan Lombok (2018-08-05) pada MMI>=VI kini
 * tertandai, sebelumnya hanya 2.
 *
-* File ini juga TIDAK TERDAFTAR di master mana pun — pola berulang proyek ini.
-* Daftarkan sebelum hasilnya dipakai.
+* [2026-08-15] SUDAH DIDAFTARKAN sebagai master step B2.4b, dan anchor nb2005
+* (baseline hidup) ditambahkan sebagai anchor pertama. Panel yang masih membawa
+* D_exposure_interval versi lama kini DILEWATI oleh staleness guard, bukan
+* dihitung diam-diam.
 * Lihat quality_reports/session_logs/2026-08-15_fix-exposure-interval.md
 ********************************************************************************
 * 96_recurrent_shock.do
@@ -62,7 +64,13 @@ capture log close
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 log using "2. log/96_recurrent_shock.log", replace text
 
-local ANCHORS  "2003 2005 2008 2011"
+* [2026-08-15] nb2005 ADDED as the FIRST anchor. It is the live baseline
+* (CLAUDE.md: "Baseline aktif: nb2005 / p2005 saja"), and after today's
+* D_exposure_interval fix it is the only panel carrying the corrected variable.
+* The v* panels are kept for the vintage comparison but are guarded below: any
+* panel still holding the pre-fix build is SKIPPED rather than silently
+* reproducing the attenuated nulls this file previously reported.
+local ANCHORS  "nb2005 2003 2005 2008 2011"
 local OUTCOMES "conflict_gate conflict_communal"
 
 tempname S
@@ -71,10 +79,12 @@ postfile `S' str8 anchor str20 outcome str18 spec ///
 
 foreach A of local ANCHORS {
 
-    local PANEL "4. cleandata/analysis_panel_v`A'.dta"
+    local PANEL = cond("`A'" == "nb2005", ///
+        "4. cleandata/analysis_panel_nb2005.dta", ///
+        "4. cleandata/analysis_panel_v`A'.dta")
     capture confirm file "`PANEL'"
     if _rc {
-        di as text _newline "[v`A'] not built — skipped"
+        di as text _newline "[`A'] not built — skipped"
         continue
     }
 
@@ -84,6 +94,43 @@ foreach A of local ANCHORS {
 
     use "`PANEL'", clear
     keep if in_sample == 1
+
+    * ---- STALENESS GUARD (added 2026-08-15) ---------------------------------
+    * D_exposure_interval was rebuilt today on May-aligned windows. The defective
+    * calendar-year build dropped 85.7% of wave-2021 exposure, including 729 of
+    * the 731 in-sample villages that Palu and Lombok shook at MMI>=VI. Wave 2021
+    * is therefore a clean signature: >800 flagged cells means the panel carries
+    * the fix, ~130 means it does not. A pre-fix panel would silently reproduce
+    * this file's old "precise nulls", which were attenuation, not evidence.
+    qui count if year_podes == 2021 & D_exposure_interval == 1
+    local _w21 = r(N)
+    if `_w21' < 400 {
+        di as error "  [`A'] SKIPPED: D_exposure_interval looks PRE-FIX " ///
+                    "(wave 2021 flagged = `_w21', expected >800)."
+        di as error "  Rebuild this vintage through 12b_merge_mmi_native.do " ///
+                    "before trusting any estimate from it."
+        continue
+    }
+    di as text "  staleness guard passed (wave 2021 flagged = `_w21')"
+
+    * The v* panels carry wave_num; analysis_panel_nb2005.dta does not (it keys
+    * on year_podes). Build the ordinal index where it is absent so the lag
+    * construction below works identically on both. Wave 1 is the 2002 field
+    * year, which the nb2005 panel does not contain, so it starts at 2.
+    capture confirm variable wave_num
+    if _rc {
+        gen byte wave_num = .
+        replace  wave_num = 2 if year_podes == 2005
+        replace  wave_num = 3 if year_podes == 2008
+        replace  wave_num = 4 if year_podes == 2011
+        replace  wave_num = 5 if year_podes == 2014
+        replace  wave_num = 6 if year_podes == 2018
+        replace  wave_num = 7 if year_podes == 2021
+        replace  wave_num = 8 if year_podes == 2024
+        qui count if missing(wave_num)
+        assert r(N) == 0
+        di as text "  wave_num constructed from year_podes (2005=2 ... 2024=8)"
+    }
 
     * lagged interval exposure, built on the wave ordering (waves are unevenly
     * spaced, so the time-series operators are not safe here)
