@@ -187,6 +187,13 @@ if `run_tierA' {
     _pystep "A.8"  "`GIS_PYTHON'" "1. dofiles/gis/10_build_event_assignment.py"    // event-village assignment -> tab_event_audit
     * id_parent_2005 canonical panel (2005 parent boundaries; unit-equivalent):
     _step   "A.9"  "1. dofiles/12_reanchor2005/12a_collapse_podes_p2005.do"   // collapse to id_parent_2005
+    * A.9b REGISTERED 2026-08-15. This producer existed but ran in no master --
+    * the fifth instance of that pattern here. Its output, the May-aligned 12-month
+    * exposure bins (w0..w3), is what A.10 now builds D_exposure_interval from, so
+    * it must run BEFORE A.10. Do NOT substitute gis/06_build_exposure_windowed.py:
+    * that is the retired b2003 script; it reads mmi_event_raw.csv (66,734 villages,
+    * May vintage) and would overwrite the current native-2005 file (71,755).
+    _pystep "A.9b" "`GIS_PYTHON'" "1. dofiles/12_reanchor2005/06_build_exposure_windowed_p2005.py"  // -> 3. temp/exposure_windowed_p2005.csv
     _step   "A.10" "1. dofiles/12_reanchor2005/12b_merge_mmi_p2005.do"        // merge MMI -> podes_mmi_p2005_b2005.dta
     _step   "A.11" "1. dofiles/12_reanchor2005/12d_build_firstexp_p2005.do"   // windowed first exposure (p2005)
 }

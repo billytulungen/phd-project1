@@ -1,5 +1,28 @@
 #!/usr/bin/env python3
 """
+********************************************************************************
+WARNING -- RETIRED b2003 PATH. DO NOT RUN AGAINST THE LIVE PIPELINE.
+(flagged 2026-08-15)
+
+This script writes 3. temp/exposure_windowed_nb2005.csv, but it builds that file
+from 4. cleandata/mmi_event_raw.csv -- the b2003-vintage event file (66,734
+villages, May vintage). The file currently on disk under that name holds 71,755
+native-2005 villages and therefore did NOT come from here: it is written by
+M1_dropin_2005_inputs.do (master B0.0), which renames the key on
+3. temp/exposure_windowed_p2005.csv.
+
+Running this script would OVERWRITE the current native-2005 file with a smaller
+b2003-vintage one, silently degrading every downstream exposure variable.
+
+The LIVE producer is:
+    12_reanchor2005/06_build_exposure_windowed_p2005.py   (master A.9b)
+        -> 3. temp/exposure_windowed_p2005.csv
+which reads 3. temp/mmi_event_native_b2005.csv (post decade-folder fix) and is
+what 12b_merge_mmi_p2005.do now consumes.
+
+Kept for the b2003 reproduction record only.
+********************************************************************************
+
 06_build_exposure_windowed.py
 -----------------------------
 Survey-window-aligned MMI exposure for the main TWFE (nb2005). PODES conflict

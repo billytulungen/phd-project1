@@ -117,8 +117,34 @@ qui count if has_geometry == 0 & in_sample == 1
 di "  fabricated zeros inside the estimation sample (must be 0): " r(N)
 assert !(has_geometry == 0 & in_sample == 1)
 
-* ── Step 6: Interval exposure (windowed, native 2005) ───────────────────────────
+* ── Step 6: Interval exposure ──────────────────────────────────────────────────
+*
+* FIXED 2026-08-15. The interval used to be built with CALENDAR-YEAR arithmetic
+* on a survey enumerated in MAY:
+*
+*     keep if _eq_year > _prev_fy & _eq_year <= _wave_year - 1
+*
+* The lower bound discards the whole calendar year of the previous wave, and with
+* it the seven months between that wave's May enumeration and 31 December, which
+* genuinely belong to the interval. Measured cost (zz_verify_exposure_interval.do,
+* 2026-08-12): 1,431 of 6,619 truly-exposed village-wave cells never flagged, zero
+* in the other direction -- pure false negative, so every episodic estimate was
+* attenuated toward zero. Wave 7 (2021) lost 85.7%: its interval
+* (May 2018, May 2021] contains Palu (2018-09-28) and Lombok (2018-08-05), and
+* 688 of the 731 in-sample villages those two shook at MMI>=VI were dropped.
+*
+* The UPPER bound was deliberate -- it keeps the earthquake window from
+* overlapping the conflict recall year -- so the fix preserves that intent by
+* building from the May-aligned 12-month bins the project already produces
+* (12_reanchor2005/06_build_exposure_windowed_p2005.py, w0..w3, each
+* (E-k-1, E-k] on the wave's own 1 May enumeration date) and taking the union of
+* w1..w_k. w0 IS the recall year and stays excluded.
+*
+* The old variable is retained as *_calyear so the difference stays auditable.
+
 bysort id_parent_2005 (year_podes): gen int _prev_fy = year_podes[_n-1]
+
+* ---- 6a. LEGACY calendar-year interval — DEFECTIVE, kept for audit only ------
 preserve
     keep id_parent_2005 year_podes _prev_fy
     keep if !missing(_prev_fy)
@@ -133,21 +159,90 @@ preserve
     replace D_mmi6 = 0 if missing(D_mmi6)
     replace D_mmi7 = 0 if missing(D_mmi7)
     rename _wave_year year_podes
-    collapse (max)   D_exposure_interval  = D_mmi6 ///
-                     D_exposure_interval7 = D_mmi7 ///
-             (sum)   n_exposed_years      = D_mmi6 ///
-             (count) window_length        = year, ///
+    collapse (max) D_exposure_interval_calyear  = D_mmi6 ///
+                   D_exposure_interval7_calyear = D_mmi7, ///
         by(id_parent_2005 year_podes)
+    tempfile interval_cal
+    save `interval_cal'
+restore
+merge m:1 id_parent_2005 year_podes using `interval_cal', keep(1 3) nogen
+foreach v of varlist D_exposure_interval_calyear D_exposure_interval7_calyear {
+    replace `v' = 0 if missing(`v') & year_podes > 2005
+}
+drop _prev_fy
+
+* ---- 6b. PRIMARY: May-aligned interval, union of w1..w_k ---------------------
+* k = inter-wave gap in years - 1. Every gap is 3 years except 2014->2018 (4).
+preserve
+    * Read the p2005 file, NOT exposure_windowed_nb2005.csv. The nb2005 copy is
+    * byte-equivalent (verified 2026-08-15: same 71,755 villages, 439,763 rows,
+    * 100% key overlap; only the key COLUMN NAME differs) but it is written by
+    * M1_dropin_2005_inputs.do, which is master step B0.0 -- i.e. AFTER this file
+    * (A.10). Reading it here would consume a previous run's artifact. The p2005
+    * file comes straight from 06_build_exposure_windowed_p2005.py (now A.9b) and
+    * already carries id_parent_2005, so no rename is needed.
+    import delimited "3. temp/exposure_windowed_p2005.csv", ///
+        clear varnames(1) stringcols(1)
+    destring year_podes mmi_w1 mmi_w2 mmi_w3 ///
+             d6_w0 d6_w1 d6_w2 d6_w3, replace force
+
+    gen byte D_exposure_interval = .
+    replace  D_exposure_interval = max(d6_w1, d6_w2) ///
+        if inlist(year_podes, 2008, 2011, 2014, 2021, 2024)
+    replace  D_exposure_interval = max(d6_w1, d6_w2, d6_w3) ///
+        if year_podes == 2018
+
+    * MMI>=VII from the continuous bins: the file carries d7_w1 only
+    gen byte D_exposure_interval7 = .
+    replace  D_exposure_interval7 = (max(mmi_w1, mmi_w2) >= 7) ///
+        if inlist(year_podes, 2008, 2011, 2014, 2021, 2024)
+    replace  D_exposure_interval7 = (max(mmi_w1, mmi_w2, mmi_w3) >= 7) ///
+        if year_podes == 2018
+
+    * intensity: exposed w-bins out of the bins in the interval
+    gen byte   n_exposed_years = .
+    replace    n_exposed_years = d6_w1 + d6_w2 ///
+        if inlist(year_podes, 2008, 2011, 2014, 2021, 2024)
+    replace    n_exposed_years = d6_w1 + d6_w2 + d6_w3 if year_podes == 2018
+    gen byte   window_length   = cond(year_podes == 2018, 3, 2)
     gen double D_exposure_rate = n_exposed_years / window_length
+
+    * COMPANION including w0. This OVERLAPS the conflict recall year, so it is
+    * NOT for causal specifications -- it exists so the cost of excluding w0
+    * (mainly wave 3, whose Sept 2007 Bengkulu shocks sit in w0) is visible
+    * rather than hidden.
+    gen byte D_exposure_interval_full = .
+    replace  D_exposure_interval_full = max(d6_w0, d6_w1, d6_w2) ///
+        if inlist(year_podes, 2008, 2011, 2014, 2021, 2024)
+    replace  D_exposure_interval_full = max(d6_w0, d6_w1, d6_w2, d6_w3) ///
+        if year_podes == 2018
+
+    * wave 2005 is the first panel wave: no preceding interval exists, so these
+    * are UNDEFINED, not zero
+    foreach v in D_exposure_interval D_exposure_interval7 n_exposed_years ///
+                 window_length D_exposure_rate D_exposure_interval_full {
+        replace `v' = . if year_podes == 2005
+    }
+
+    keep id_parent_2005 year_podes D_exposure_interval D_exposure_interval7 ///
+         n_exposed_years window_length D_exposure_rate D_exposure_interval_full
     tempfile interval2005
     save `interval2005'
 restore
 merge m:1 id_parent_2005 year_podes using `interval2005', keep(1 3) nogen
+* a village with no windowed record simply had no exposure; wave 2005 stays missing
 foreach v of varlist D_exposure_interval D_exposure_interval7 ///
-                     n_exposed_years window_length D_exposure_rate {
-    replace `v' = 0 if missing(`v')
+                     n_exposed_years D_exposure_rate D_exposure_interval_full {
+    replace `v' = 0 if missing(`v') & year_podes > 2005
 }
-drop _prev_fy
+replace window_length = cond(year_podes == 2018, 3, 2) ///
+    if missing(window_length) & year_podes > 2005
+
+label var D_exposure_interval          "Def1 FIXED: any MMI>=VI in (prev enum, this enum], excl. recall year (union w1..wk)"
+label var D_exposure_interval7         "Def1 FIXED: any MMI>=VII in same interval"
+label var D_exposure_interval_full     "Companion: interval INCLUDING w0 (overlaps recall year; not for causal specs)"
+label var D_exposure_interval_calyear  "DEFECTIVE calendar-year build: drops May-Dec of the previous wave; audit only"
+label var D_exposure_interval7_calyear "DEFECTIVE calendar-year build (MMI>=VII); audit only"
 
 * ── Step 7: Primary aliases ─────────────────────────────────────────────────────
 gen double L_mmi_mean = L1_mmi_mean
@@ -204,6 +299,38 @@ di ""
 di "  D_exposure_interval (windowed) share (in_sample==1):"
 qui count if D_exposure_interval == 1 & in_sample == 1
 di "  windowed-exposed village-waves: " r(N)
+
+* ── Step 8b: interval fix audit — FIXED vs the defective calendar-year build ────
+* Printed here so the production log itself carries the evidence. Expected from
+* the 2026-08-12 verification: wave 2021 rises 126 -> ~878, wave 2008 FALLS
+* 1,149 -> ~499 (its Sept 2007 Bengkulu shocks sit in w0, the recall year, and
+* the old rule wrongly included them), and no wave except 2008 loses cells.
+di ""
+di as text "  ==== D_exposure_interval: FIXED vs calendar-year (all rows) ===="
+di as text "  wave    calyear=1     FIXED=1     new-only    lost"
+foreach w in 2005 2008 2011 2014 2018 2021 2024 {
+    qui count if year_podes == `w' & D_exposure_interval_calyear == 1
+    local o = r(N)
+    qui count if year_podes == `w' & D_exposure_interval == 1
+    local n = r(N)
+    qui count if year_podes == `w' & D_exposure_interval == 1 & ///
+                 D_exposure_interval_calyear == 0
+    local gain = r(N)
+    qui count if year_podes == `w' & D_exposure_interval == 0 & ///
+                 D_exposure_interval_calyear == 1
+    local lost = r(N)
+    di as text "  `w'" _col(12) %8.0f `o' _col(24) %8.0f `n' ///
+       _col(38) %8.0f `gain' _col(50) %8.0f `lost'
+}
+qui count if missing(D_exposure_interval) & year_podes == 2005
+di as text "  wave 2005 left missing (not zero), as required: " r(N)
+bysort id_parent_2005: egen byte _ever_cal = max(D_exposure_interval_calyear)
+bysort id_parent_2005: egen byte _ever_fix = max(D_exposure_interval)
+qui count if _ever_cal == 1 & year_podes == 2005
+local ec = r(N)
+qui count if _ever_fix == 1 & year_podes == 2005
+di as text "  ever-interval-exposed villages: calyear=" `ec' "  FIXED=" r(N)
+drop _ever_cal _ever_fix
 
 * ── Step 9: Save ────────────────────────────────────────────────────────────────
 compress

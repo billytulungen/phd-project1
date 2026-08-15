@@ -134,7 +134,18 @@ assert !(has_geometry == 0 & in_sample == 1)
 * Window bounds come from FIELD years, not wave labels. With labels, the 2005
 * wave's interval would be (2003, 2004] and would miss every calendar-2003 event,
 * even though those fall between the August-2002 enumeration and May 2005.
+* FIXED 2026-08-15, mirroring 12_reanchor2005/12b_merge_mmi_p2005.do. The
+* calendar-year lower bound `_eq_year > _prev_fy` discards the months between the
+* previous wave's enumeration and 31 December, which genuinely belong to the
+* interval. On the 2005 anchor that cost wave 2021 85.7% of its true exposure,
+* including Palu and Lombok. The interval is now built from the May-aligned
+* 12-month bins produced by 06_build_exposure_windowed_native.py (w0..w3, each
+* (E-k-1, E-k] on the wave's own enumeration date), taking the union of w1..w_k.
+* w0 is the conflict recall year and stays excluded, preserving the intent of the
+* upper bound. The defective build is retained as *_calyear for audit.
 bysort `KEY' (year_podes): gen int _prev_fy = field_year[_n-1]
+
+* ---- 6a. LEGACY calendar-year interval — DEFECTIVE, kept for audit only ------
 preserve
     keep `KEY' year_podes field_year _prev_fy
     keep if !missing(_prev_fy)
@@ -149,21 +160,72 @@ preserve
     replace D_mmi6 = 0 if missing(D_mmi6)
     replace D_mmi7 = 0 if missing(D_mmi7)
     drop _wave_year
-    collapse (max)   D_exposure_interval  = D_mmi6 ///
-                     D_exposure_interval7 = D_mmi7 ///
-             (sum)   n_exposed_years      = D_mmi6 ///
-             (count) window_length        = year, ///
+    collapse (max) D_exposure_interval_calyear  = D_mmi6 ///
+                   D_exposure_interval7_calyear = D_mmi7, ///
         by(`KEY' year_podes)
+    tempfile intervalCal
+    save `intervalCal'
+restore
+merge m:1 `KEY' year_podes using `intervalCal', keep(1 3) nogen
+drop _prev_fy
+
+* ---- 6b. PRIMARY: May-aligned interval, union of w1..w_k ---------------------
+* The gap to the previous wave is read from the data rather than hard-coded,
+* because the first gap differs by anchor (the 2003 wave is enumerated in Aug
+* 2002, not May). k = round(gap) - 1 bins, capped at the 3 lag bins available.
+preserve
+    import delimited "3. temp/exposure_windowed_p`ANCHOR'.csv", ///
+        clear varnames(1) stringcols(1)
+    capture confirm variable `KEY'
+    if _rc rename id_parent_2003 `KEY'
+    destring year_podes mmi_w1 mmi_w2 mmi_w3 d6_w0 d6_w1 d6_w2 d6_w3, ///
+        replace force
+    tempfile winA
+    save `winA'
+restore
+preserve
+    keep `KEY' year_podes field_year
+    bysort `KEY' (year_podes): gen int _gap = field_year - field_year[_n-1]
+    merge 1:1 `KEY' year_podes using `winA', keep(1 3) nogen
+    * bins to union: gap of 3 years -> w1,w2 ; gap of 4 -> w1,w2,w3
+    gen byte D_exposure_interval = .
+    replace  D_exposure_interval = max(d6_w1, d6_w2)             if _gap <= 3
+    replace  D_exposure_interval = max(d6_w1, d6_w2, d6_w3)      if _gap >= 4
+    gen byte D_exposure_interval7 = .
+    replace  D_exposure_interval7 = (max(mmi_w1, mmi_w2) >= 7)   if _gap <= 3
+    replace  D_exposure_interval7 = (max(mmi_w1, mmi_w2, mmi_w3) >= 7) if _gap >= 4
+    gen byte   n_exposed_years = cond(_gap >= 4, d6_w1 + d6_w2 + d6_w3, ///
+                                                 d6_w1 + d6_w2)
+    gen byte   window_length   = cond(_gap >= 4, 3, 2)
     gen double D_exposure_rate = n_exposed_years / window_length
+    * companion including w0 (overlaps the recall year; not for causal specs)
+    gen byte D_exposure_interval_full = .
+    replace  D_exposure_interval_full = max(d6_w0, d6_w1, d6_w2)        if _gap <= 3
+    replace  D_exposure_interval_full = max(d6_w0, d6_w1, d6_w2, d6_w3) if _gap >= 4
+    * first panel wave has no preceding interval: undefined, not zero
+    foreach v in D_exposure_interval D_exposure_interval7 n_exposed_years ///
+                 window_length D_exposure_rate D_exposure_interval_full {
+        replace `v' = . if missing(_gap)
+    }
+    keep `KEY' year_podes D_exposure_interval D_exposure_interval7 ///
+         n_exposed_years window_length D_exposure_rate D_exposure_interval_full
     tempfile intervalA
     save `intervalA'
 restore
 merge m:1 `KEY' year_podes using `intervalA', keep(1 3) nogen
+bysort `KEY' (year_podes): gen byte _isfirst = (_n == 1)
 foreach v of varlist D_exposure_interval D_exposure_interval7 ///
-                     n_exposed_years window_length D_exposure_rate {
-    replace `v' = 0 if missing(`v')
+                     n_exposed_years D_exposure_rate D_exposure_interval_full ///
+                     D_exposure_interval_calyear D_exposure_interval7_calyear {
+    replace `v' = 0 if missing(`v') & _isfirst == 0
 }
-drop _prev_fy
+drop _isfirst
+
+label var D_exposure_interval          "Def1 FIXED: any MMI>=VI in (prev enum, this enum], excl. recall year (union w1..wk)"
+label var D_exposure_interval7         "Def1 FIXED: any MMI>=VII in same interval"
+label var D_exposure_interval_full     "Companion: interval INCLUDING w0 (overlaps recall year; not for causal specs)"
+label var D_exposure_interval_calyear  "DEFECTIVE calendar-year build: drops the previous wave's post-enumeration months; audit only"
+label var D_exposure_interval7_calyear "DEFECTIVE calendar-year build (MMI>=VII); audit only"
 
 * ── Step 7: primary aliases ────────────────────────────────────────────────────
 gen double L_mmi_mean = L1_mmi_mean
