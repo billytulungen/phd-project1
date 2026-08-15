@@ -71,7 +71,17 @@ log using "2. log/96_recurrent_shock.log", replace text
 * panel still holding the pre-fix build is SKIPPED rather than silently
 * reproducing the attenuated nulls this file previously reported.
 local ANCHORS  "nb2005 2003 2005 2008 2011"
-local OUTCOMES "conflict_gate conflict_communal"
+* [2026-08-15] conflict_desa and conflict_warga ADDED. The within-event design
+* attributes 68% of the decline to village-vs-village conflict (conflict_desa)
+* rather than resident-vs-resident (conflict_warga); this switching-treatment
+* design uses different identifying variation and a different treatment variable,
+* so whether the same split appears here is a genuine out-of-sample test of that
+* finding, not a restatement of it.
+* Note conflict_desa is MISSING for wave 2005 (not asked in that questionnaire).
+* That costs nothing: this design drops the first panel wave anyway, since it has
+* no preceding inter-wave interval. Baselines (in_sample): desa 0.0126,
+* warga 0.0162, gate 0.0311, communal 0.0166.
+local OUTCOMES "conflict_gate conflict_communal conflict_desa conflict_warga"
 
 tempname S
 postfile `S' str8 anchor str20 outcome str18 spec ///
