@@ -59,7 +59,8 @@ replace _key_miss = 1 if mi(conflict_intergroup) & year_podes >= 2008
 bysort id_parent_2005 year_podes: egen _nmiss_cell = sum(_key_miss)
 bysort id_parent_2005: egen _maxmiss = max(_nmiss_cell)
 gen byte _bad = (_maxmiss > 0)
-bysort id_parent_2005: egen _nw = nvals(year_podes)
+egen byte _tagw = tag(id_parent_2005 year_podes)
+bysort id_parent_2005: egen _nw = sum(_tagw)
 
 merge m:1 id_parent_2005 using `krb', keep(master match) nogenerate
 merge m:1 id_parent_2005 year_podes using `expo', keep(master match) nogenerate
@@ -110,8 +111,7 @@ foreach s in S1 S2 S3 {
         local bm = r(mean)
         qui reghdfe `y' D_treat if `s' == 1, ///
             absorb(village_code year_podes) vce(cluster village_code)
-        qui distinct village_code if `s' == 1 & e(sample)
-        local nv = r(ndistinct)
+        local nv = e(N_clust)   // clusters = villages in the estimation sample
         post `pf' ("`s'") ("`y'") (_b[D_treat]) (_se[D_treat]) (e(N)) (`nv') (`bm')
         di as text "  `s' `y': b=" %9.6f _b[D_treat] "  se=" %8.6f _se[D_treat] ///
             "  N=" e(N) "  villages=" `nv'
