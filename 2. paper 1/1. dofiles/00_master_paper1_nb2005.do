@@ -239,6 +239,16 @@ if `run_prep' {
     * id_parent_2005 canonical core — reproduces the headline to the digit:
     _step "B0.2" "1. dofiles/12_reanchor2005/12f_csdid_p2005.do"             // CS -0.0117 / drop-G6 -0.0202
     _step "B0.3" "1. dofiles/12_reanchor2005/12e_battery_p2005.do"           // TWFE -0.0194 / warga -0.0085
+    * B0.4 REGISTERED 2026-08-17. Province x wave headline + event-FE decay table.
+    * This is the specification that answers BOTH standard objections at once:
+    * province x wave FE clears the joint pre-trend test (p=0.0039 -> 0.79 on
+    * conflict_any) and dropping the always-treated cohort removes the de
+    * Chaisemartin / Goodman-Bacon forbidden comparisons (measured weight 23.79%,
+    * not the 96.2%-clean figure in main.tex) by construction. csdid cannot do
+    * this because it does not accept region x time fixed effects.
+    * Registered here rather than left in diagnostics/ so it cannot become the
+    * fifth "producer exists but never runs in master" defect.
+    _step "B0.4" "1. dofiles/12_reanchor2005/12h_main_provwave_p2005.do"     // -> tab_main_provwave, tab_decay_eventfe
 }
 
 ********************************************************************************

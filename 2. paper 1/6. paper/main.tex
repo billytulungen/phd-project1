@@ -81,7 +81,7 @@
     village-level USGS ShakeMap intensities. Using a staggered
     difference-in-differences design, we estimate that first observed exposure to
     damage-level shaking (MMI $\geq$ VI) reduces reported communal conflict by
-    approximately 1.1 percentage points against a 4.8 percent pre-exposure mean.
+    approximately 1.5 percentage points against a 6.1 percent pre-exposure mean.
     The decline holds across alternative staggered estimators and a PGA-derived
     exposure measure, but it is carried by the larger earthquakes, concentrated in
     villages with a prior conflict history, and marginal once inference treats the
@@ -692,7 +692,7 @@ the absorbing and episodic definitions answer different questions and we estimat
 both: the absorbing design identifies the average post-entry effect of being in the
 post-earthquake state, the episodic design (Section~\ref{subsec:dcdh}) the effect
 of fresh exposure regardless of history, and the two agree in sign and are close
-in magnitude ($-0.019$ versus $-0.017$).
+in magnitude ($-0.019$ versus $-0.015$).
 
 \paragraph{Uneven wave spacing.}
 Because PODES waves are unevenly spaced (3, 3, 3, 3, 4, 3, 3 years) while the
@@ -1056,20 +1056,32 @@ explicit. An earlier version using calendar-year exposure lags recovered a
 spurious \emph{positive} lag-two coefficient that disappears once the exposure
 window is aligned to the May survey reference, a timing artifact we document as
 a cautionary point for unequally spaced panels rather than a feature of the
-data. Finally, the absorbing benchmark is not a negative-weighting artifact: a
-Goodman--Bacon decomposition assigns 96.2 percent of the weight to
-treated-versus-never-treated comparisons and only 3.8 percent to timing
-comparisons, both negative, so the forbidden already-treated comparisons carry
-negligible weight (Appendix~\ref{app:robust_detail},
+data. Finally, the absorbing benchmark is not a negative-weighting artifact,
+although the reason is not that the forbidden comparisons are rare. A
+Goodman--Bacon decomposition on the current panel assigns 73.1 percent of the
+weight to treated-versus-never-treated comparisons and 3.1 percent to timing
+comparisons, leaving 23.8 percent to the forbidden comparisons that use
+already-treated villages as controls. That weight is not negligible, and we
+report it rather than the smaller figure an earlier version of this paper
+carried. It is, however, uninformative about the sign: the forbidden
+comparisons return $-0.0205$ against $-0.0173$ for the clean ones, so they pull
+the estimate in the same direction rather than against it. We therefore address
+the concern by construction rather than by weight, and report a specification
+that drops the always-treated cohort entirely
+(Table~\ref{tab:provwave}). With no already-treated village left in the
+sample, the forbidden comparisons are absent by definition, and the estimate
+strengthens rather than weakens (Appendix~\ref{app:robust_detail},
 Figure~\ref{fig:bacon_nb2005}).
 
 The de Chaisemartin and D'Haultfoeuille
 \citeyearpar{dechaisemartin_dhaultfoeuille2024} episodic estimator identifies
 the effect only when a village switches into fresh exposure in the current
 interval, rather than the cumulative ever-treatment effect. It gives
-$-0.017^{***}$ (SE $=0.004$); the full estimates and placebo panel are in
-Appendix Table~\ref{tab:dcdh_nb2005}. Its joint placebo test does not reject,
-which we report alongside the point estimates. The
+$-0.015^{***}$ (SE $=0.004$); the full estimates and placebo panel are in
+Appendix Table~\ref{tab:dcdh_nb2005}. Its joint placebo test does not reject at
+conventional levels ($p = 0.056$), but we report the individual placebos rather
+than the joint test alone: the nearest one is $+0.010$ (SE $=0.005$), which is
+significant at 5 percent and carries the opposite sign to the effect. The
 episodic effect is comparable in magnitude to the absorbing estimates (TWFE
 $-0.019$, pooled CS ATT $-0.011$), as expected since it captures only fresh
 switching rather than cumulative exposure. The comparison is still informative:
@@ -1567,6 +1579,71 @@ deviation, it is not a common yardstick across estimators, so the Sun--Abraham
 bounds are a cross-check on a tighter-lead estimator, not a bound on the headline.
 The full identified sets under both restriction families, and this scaling issue,
 are in Appendix~\ref{app:honestdid}, Table~\ref{tab:honestdid_nb2005}.
+
+\subsection{Regional Trends and Forbidden Comparisons}
+\label{subsec:provwave}
+
+% [ADDED 2026-08-17] Numbers verified in
+% quality_reports/2026-08-16_main_tex_reconciliation.md; tables produced by
+% 12h_main_provwave_p2005.do, registered as master step B0.4.
+% Placed here provisionally. If this specification is promoted to the headline,
+% this subsection and its tables move to Section~\ref{sec:results}.
+
+Two objections apply to the absorbing design at once, and they can be answered
+together. The first is that seismic Indonesia is not a random draw of the
+country: the medium and high hazard zones sit largely in the outer islands,
+including several post-conflict provinces that were on their own downward
+conflict path for reasons unrelated to earthquakes. Village fixed effects
+absorb the level of that path but not its slope. The second is the
+already-treated comparison problem of \citet{dechaisemartin2020}, which the
+decomposition above shows carries 23.8 percent of the weight rather than a
+negligible share.
+
+Table~\ref{tab:provwave} addresses both. Replacing wave fixed effects with
+province $\times$ wave fixed effects compares a village only against other
+villages in the same province in the same wave, so any differential regional
+trajectory is absorbed. Dropping the always-treated cohort, the 9,856 villages
+of 43,351 that are already exposed when the panel opens, removes every
+forbidden comparison by construction rather than by argument. The joint
+pre-trend test clears in all four columns, which it does not under wave fixed
+effects, and the estimates do not weaken.
+
+The result is concentrated rather than general. Inter-village conflict falls by
+1.7 percentage points, 45 percent of its pre-exposure mean, while inter-group
+conflict within the village is a precise null. Table~\ref{tab:provwaveprog}
+traces the estimate across fixed-effect structures. The kabupaten $\times$ wave
+column is reported for completeness but is not informative: it absorbs 62
+percent of the remaining treatment variance, its standard-error inflation of
+1.55 tracks that loss almost exactly (1.62 predicted), and its interval still
+contains the province $\times$ wave estimate.
+
+\input{tables/tab_main_provwave_nb2005.tex}
+
+\input{tables/tab_main_provwave_prog_nb2005.tex}
+
+\paragraph{Does the effect fade?}
+\label{para:decay}
+
+An effect that persists undiminished for more than a decade is difficult to
+reconcile with disruption of the capacity to organise, which is inherently
+temporary. Table~\ref{tab:decayevent} therefore estimates the profile against
+months elapsed since the most recent damage-level shaking, with earthquake fixed
+effects added so that each lag coefficient is identified within the same
+earthquake. That addition is essential rather than cosmetic. Without it, each
+lag window is dominated by a different earthquake in a different wave, and the
+profile appears flat for reasons of composition rather than timing.
+
+Inter-village conflict decays: the effect is strongest within the first year,
+around 45 percent of the pre-exposure mean at 36 to 48 months, and
+indistinguishable from zero beyond roughly six years, with the decay test
+rejecting equality between the recent and distant bins. Neither the composite
+nor the mass-brawl gate shows a comparable profile. We note two limits on what
+this estimand can say. Identification is within-exposed and across elapsed time
+rather than exposed against unexposed, since the never-exposed villages and the
+most distant bin are absorbed by the event effects, and the profile is not
+smoothly monotone.
+
+\input{tables/tab_decay_eventfe_nb2005.tex}
 
 \subsection{Robustness to Design and Spatial Structure}
 \label{subsec:altmmi}
@@ -2954,9 +3031,12 @@ the stricter alternative we do not implement.
   \caption{Goodman-Bacon Decomposition of TWFE Absorbing Estimate\\
     \footnotesize\textit{Note:} $x$-axis = weight on each 2$\times$2 DiD;
     $y$-axis = DiD coefficient. Dot size proportional to weight.
-    96.2\% of weight from never-treated vs.\ timing group comparisons.
+    Re-measured 2026-08-17 on the current panel: 73.1\% of weight from
+    never-treated vs.\ timing comparisons, 3.1\% from timing vs.\ timing, and
+    23.8\% from the forbidden already-treated comparisons, which return
+    $-0.0205$ against $-0.0173$ for the clean comparisons.
     Baseline: nb2005, $D_{treat}$ (absorbing, window-aligned first exposure),
-    balanced panel $N = 274{,}288$.
+    balanced panel $N = 303{,}457$.
     Source: \citet{goodman_bacon2021}.}
   \label{fig:bacon_nb2005}
 \end{figure}
