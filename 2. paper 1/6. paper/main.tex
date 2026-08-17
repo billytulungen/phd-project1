@@ -899,12 +899,15 @@ closely comparable before the shocks arrived.
   \input{tables/tab_balance_nb2005.tex}
 \end{table}
 
-All ten normalized differences \citep{imbens_wooldridge2009} are far below
-the conventional 0.25 threshold; the largest are 0.147 (health centers) and
-$-0.094$ (household electricity). Treated villages are, if anything, slightly
-smaller in population (normalized difference $-0.069$), which cuts against a
-story in which earthquakes select denser places. Baseline conflict itself
-differs by only 0.5 percentage points (normalized difference 0.031).
+Nine of the ten normalized differences \citep{imbens_wooldridge2009} fall below
+the conventional 0.25 threshold. The exception is the number of health centers,
+at 0.378, which we flag rather than average away; the next largest are the
+primary-school count (0.197) and distance to the district capital ($-0.169$).
+Eventually treated villages are larger than never-treated ones (4,100 against
+3,653 residents, normalized difference 0.102) and better provisioned on several
+margins, which is what one would expect if seismically active districts differ
+systematically from the rest of the country. Baseline conflict differs by 1.2
+percentage points (0.038 against 0.026, normalized difference 0.072).
 Remaining level differences are absorbed by village fixed effects, and the
 pre-trend tests in Section~\ref{sec:robustness} address differential
 trends.
@@ -1118,12 +1121,18 @@ anchored to mass communal brawl throughout the analysis window.
 
 \subsection{Intensity Gradient}
 
-The conceptual framework predicts a dose-response relationship, and the
-TWFE estimator is broadly consistent with one: under the absorbing
-first-exposure design the effect rises monotonically with intensity, from
-$-0.0075^{***}$ (SE $=0.0021$) at MMI$\geq$V to $-0.0211^{***}$ (SE $=0.0035$)
-at MMI$\geq$VI and $-0.0311^{***}$ (SE $=0.0056$) at MMI$\geq$VII (``Very
-Strong'').\footnote{A natural question is why we do not exploit the MMI~VI
+The conceptual framework predicts a dose-response relationship, and the TWFE
+estimator is consistent with one over the lower part of the range but not the
+upper. Under the absorbing first-exposure design the effect strengthens sharply
+from $-0.0063^{***}$ (SE $=0.0021$) at MMI$\geq$V to $-0.0198^{***}$
+(SE $=0.0033$) at MMI$\geq$VI, and then stops strengthening: at MMI$\geq$VII
+(``Very Strong'') it is $-0.0174^{***}$ (SE $=0.0035$), and the CS(2021)
+counterpart in the same table falls from $-0.0150^{***}$ to $-0.0054$ and loses
+significance. The gradient is therefore not monotone across the full range, and
+we do not read the top threshold as additional support for the dose-response
+interpretation. The flattening is unlikely to be a precision artifact: 5,039
+in-sample villages are shaken at MMI$\geq$VII, and the standard error at that
+threshold is no larger than at MMI$\geq$VI.\footnote{A natural question is why we do not exploit the MMI~VI
 threshold directly in a regression-discontinuity design. Two obstacles rule it
 out. First, MMI~VI is a classification boundary chosen by the analyst, not an
 institutional trigger, so nothing in treatment receipt changes discontinuously
@@ -1316,7 +1325,8 @@ aftershock-independence checks all leave the estimate essentially unchanged
 equal-weighted mean of the 19 event-specific estimates is $-0.015$, itself not
 distinguishable from zero ($p = 0.34$), but
 this average masks a stark split. Among the six earthquakes with the largest on-land damaging footprints,
-the mean effect is $-0.038$, with five of the six significantly negative and the strongest
+the mean effect is $-0.038$, with five of the six negative at the 10 percent
+level (four at 5 percent) and the strongest
 suppression reaching $-0.098$; among the thirteen smaller-footprint
 events the mean is close to zero ($-0.004$). What makes an earthquake ``major'' here is its
 on-land damaging \emph{footprint}, the number of villages it shakes at MMI$\geq$VI,
