@@ -908,6 +908,14 @@ Eventually treated villages are larger than never-treated ones (4,100 against
 margins, which is what one would expect if seismically active districts differ
 systematically from the rest of the country. Baseline conflict differs by 1.2
 percentage points (0.038 against 0.026, normalized difference 0.072).
+
+Because the health-centre difference sits above the conventional threshold, we
+ask directly whether it is load-bearing. Adding the baseline health-centre count
+interacted with wave moves the estimate by less than one percent on every
+outcome, and trimming villages in the top decile of baseline health-centre
+provision leaves every estimate significant, with a largest movement of 10
+percent on inter-village conflict. The imbalance is visible but it is not doing
+the work.
 Remaining level differences are absorbed by village fixed effects, and the
 pre-trend tests in Section~\ref{sec:robustness} address differential
 trends.
@@ -1229,7 +1237,7 @@ shock window alone, carries the effect.
 A within-village fall in reported communal conflict need not mean less conflict
 overall: disasters can \emph{lower} conflict where they strike while \emph{raising}
 it nearby, so total conflict rises through displacement
-\citep{amarasinghe_et_al2025}. We test this directly. Among the 35,112
+\citep{amarasinghe_et_al2025}. We test this directly. Among the 30,288
 \emph{never}-treated villages, we assign each to a mutually exclusive proximity ring
 (0--25, 25--50, 50--100 km) by distance to the nearest treated village, time-varying
 so the ring switches on only once a neighbour is treated; with village and wave
@@ -1290,7 +1298,7 @@ answer, and its bearing on the main claim.
 \subsection{How Many Shocks? Stacked Event Design and Event-Level Inference}
 \label{subsec:stacked}
 
-The design has 3,677 ever-treated villages, but they are not 3,677 independent
+The design has 3,207 ever-treated villages, but they are not 3,207 independent
 treatment assignments: villages in the same earthquake footprint receive the
 same shock, so village-clustered standard errors may overstate precision. We
 address this in two steps. First, we document that the staggered variation is
@@ -1905,7 +1913,7 @@ interpersonal violence.
 
 To make the composition a formally tested result rather than a comparison of
 separate regressions, we estimate five outcomes on a single
-\emph{common sample}: the same 42,743 villages, the same five waves in which the
+\emph{common sample}: the same 42,840 villages, the same five waves in which the
 crime module is fielded, the same absorbing treatment, and no controls, stacking
 the outcomes with outcome-interacted fixed effects so that the standard errors
 account for the correlation of a village's outcomes
@@ -2603,7 +2611,7 @@ reported estimates.
   \caption{Analysis Sample: Medium/High Seismic-Hazard Zones\\
     \footnotesize\textit{Note:} Each village is drawn as its constant 2005
     boundary polygon. Blue: the analysis sample, villages in the medium/high
-    seismic-hazard zone (42,743 villages); light grey: the rest of Indonesia,
+    seismic-hazard zone (43,351 villages); light grey: the rest of Indonesia,
     outside the sample (30,001 villages). Hazard zones from the official
     seismic-hazard map of the Center for Volcanology and Geological Hazard
     Mitigation (PVMBG); village polygons from Statistics Indonesia (BPS).}
@@ -2966,7 +2974,7 @@ the definition-consistent outcome any more cleanly than the pooled estimator doe
 \label{app:region_detail}
 
 This appendix expands the region-type check of Section~\ref{sec:robustness}. Of the
-42,743 in-sample villages, 6,030 (14 percent) ever report communal conflict, with
+43,351 in-sample villages, 6,123 (14 percent) ever report communal conflict, with
 the highest rates in the known communal-conflict provinces (Maluku, 55 percent of
 villages; North and Central Sulawesi, 20 to 32 percent; East Nusa Tenggara, 30
 percent) but substantial numbers also in populous Java (roughly 10 to 15 percent);
