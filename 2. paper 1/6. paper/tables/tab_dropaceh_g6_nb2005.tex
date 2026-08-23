@@ -1,0 +1,32 @@
+% Auto-generated — jangan diedit tangan. Sumber: 08_dropaceh_g6_nb2005.do
+% CS(2021) dripw, notyet, long2, kontrol baseline level (b0_*). Panel: analysis_panel_nb2005.
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Dropping the G6 Cohort and Aceh Province\\
+    \textit{Baseline: nb2005, window-aligned first exposure, CS(2021) with
+    baseline controls. Takeaway: the headline estimate is stable when the
+    positive-outlier G6/Aceh cohort is removed, so the outlier neither
+    drives nor materially attenuates the result.}}
+  \label{tab:dropaceh_g6}
+  \small
+  \begin{tabular}{lcccc}
+  \toprule
+   & \multicolumn{2}{c}{Composite (\emph{conflict\_any})} & \emph{Warga} & \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-4}
+  Specification & CS(2021) ATT & Pre\_avg ($p$) & CS(2021) ATT & $N$ \\
+  \midrule
+  Main (full sample)   & $-0.0150^{***}$ & $-0.0077$ (0.33) & $-0.0060^{*}$ & 227,045 \\
+  Drop G6 cohort       & $-0.0172^{***}$ & $-0.0088$ (0.30) & $-0.0074^{**}$ & 225,757 \\
+  Drop Aceh province   & $-0.0157^{***}$ & $-0.0083$ (0.32) & $-0.0059^{*}$ & 217,119 \\
+  Drop Aceh $+$ G6     & $-0.0170^{***}$ & $-0.0088$ (0.30) & $-0.0070^{**}$ & 216,650 \\
+  \bottomrule
+  \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
+    Each row re-estimates the primary CS(2021) specification (doubly-robust
+    weighting, not-yet-treated controls, \texttt{long2}, baseline covariates)
+    on a restricted sample. G6 is the Aceh Pidie Jaya cohort, the only cohort
+    with a positive ATT; Aceh province is identified by the first two digits of
+    the village identifier. Pre\_avg is the aggregate pre-treatment event-study
+    coefficient (a conditional parallel-trends test).
+    $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+  \end{tabular}
+\end{table}

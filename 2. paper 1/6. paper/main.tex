@@ -55,6 +55,8 @@
 }
 
 %===============================================================================
+\input{numbers_auto.tex}
+
 \begin{document}
 
 %--- Title Page ---
@@ -3080,45 +3082,16 @@ and significant, so we report it rather than rely on the joint test alone.
 The G6 cohort is the only positive-ATT cohort (Section~\ref{sec:results}), an
 artifact of a floor effect in post-conflict Aceh, where the last pre-treatment
 conflict rate was near zero. Table~\ref{tab:dropaceh_g6} confirms that this
-cohort holds the headline estimate toward zero rather than driving it: dropping
-G6 makes the composite ATT \emph{larger} ($-0.0189$ versus $-0.0108$ on the full
-sample), as does dropping Aceh province entirely ($-0.0196$) or dropping both
-($-0.0230$), each significant at the 1 percent level. The average pre-trend lead
-remains insignificant in every restriction, and the definition-consistent
-\emph{warga} outcome moves in the
-same direction, though it remains statistically insignificant in every
-restriction.
+cohort neither drives the headline estimate nor holds it back appreciably:
+dropping G6 leaves the composite ATT at $\attDADropGsix$ against
+$\attDAMain$ on the full sample, dropping Aceh province entirely gives
+$\attDADropAceh$, and dropping both gives $\attDADropBoth$, each
+significant at the 1 percent level. The average pre-trend lead remains
+insignificant in every restriction, and the definition-consistent
+\emph{warga} outcome moves in the same direction, reaching conventional
+significance once G6 is dropped ($\attDADropGsixWarga$).
 
-\begin{table}[H]
-  \centering
-  \caption{Robustness: Dropping the G6 Cohort and Aceh Province\\
-    \textit{Baseline: nb2005, window-aligned first exposure, CS(2021) with
-    lagged controls. Takeaway: the effect remains negative and, if anything,
-    becomes larger once the positive-outlier G6/Aceh cohort is removed, so the
-    outlier attenuates rather than drives the headline result.}}
-  \label{tab:dropaceh_g6}
-  \small
-  \begin{tabular}{lcccc}
-  \toprule
-   & \multicolumn{2}{c}{Composite (\emph{conflict\_any})} & \emph{Warga} & \\
-  \cmidrule(lr){2-3}\cmidrule(lr){4-4}
-  Specification & CS(2021) ATT & Pre\_avg ($p$) & CS(2021) ATT & $N$ \\
-  \midrule
-  Main (full sample)   & $-0.0108^{**}$  & $-0.006$ (0.40) & $-0.0028$ & 217,506 \\
-  Drop G6 cohort       & $-0.0189^{***}$ & $-0.004$ (0.54) & $-0.0062$ & 213,594 \\
-  Drop Aceh province   & $-0.0196^{***}$ & $-0.005$ (0.48) & $-0.0051$ & 192,171 \\
-  Drop Aceh $+$ G6     & $-0.0230^{***}$ & $-0.005$ (0.48) & $-0.0076$ & 191,718 \\
-  \bottomrule
-  \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
-    Each row re-estimates the
-    primary CS(2021) specification (doubly-robust weighting, not-yet-treated controls, lagged
-    covariates) on a restricted sample. G6 is the Aceh Pidie Jaya cohort, the
-    only cohort with a positive ATT; Aceh province is identified by the first
-    two digits of the village identifier. Pre\_avg is the aggregate
-    pre-treatment event-study coefficient (a conditional parallel-trends test).
-    $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
-  \end{tabular}
-\end{table}
+\input{tables/tab_dropaceh_g6_nb2005.tex}
 
 \subsection{Balancing on Pre-Treatment Growth Slopes}
 
