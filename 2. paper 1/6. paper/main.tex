@@ -515,6 +515,21 @@ each event, we compute the average MMI across the grid cells that fall inside a
 village's boundary; across events within a calendar year, we keep the maximum, so
 the measure reflects the most severe shaking a village experienced that year.
 
+The event catalogue is drawn from the USGS Comprehensive Catalog (ComCat) for
+Indonesia and covers \textbf{1990--2024}, comprising 72,745 events at
+$M \geq 4.0$; the catalogue snapshot was retrieved on 1 August 2026 and event
+parameters are those current at that date. It deliberately extends fifteen years
+before the first analysis wave. The absorbing cohort assignment is defined by
+whether a village was \emph{ever} exposed, including before the panel opens, so a
+village shaken in the 1990s that was invisible to a shorter catalogue would be
+assigned to a spuriously late cohort or, worse, to the never-treated comparison
+group while in fact carrying a decade-old treatment. Extending the catalogue from
+2000 to 1990 raises the count of events reaching MMI $\geq$ VI from 168 to 203 and
+the count of ever-exposed villages from 14,116 to 15,693. The windowed exposure
+measures are unaffected either way, since the earliest outcome window opens in May
+2001. Appendix~\ref{app:robust_detail} reports the sensitivity of the headline
+estimate to the catalogue start year.
+
 Treatment is defined two ways: (1) \textbf{continuous}: the
 village-year MMI value; and (2) \textbf{binary}:
 $D_{mmi6} = \mathbf{1}\{\text{MMI} \geq \text{VI}\}$, corresponding to
@@ -2934,6 +2949,26 @@ notes for every event ship with the replication package.
 This appendix reports the full results for the robustness exercises
 summarized in Section~\ref{sec:robustness}.
 
+\subsection{Catalogue Start Year}
+
+The absorbing cohort is defined by ever-exposure, so it depends on how far back
+the earthquake catalogue reaches. Table~\ref{tab:lookback} rebuilds the
+first-exposure cohort from three start years and re-estimates both headline
+specifications. The result is robust in sign and significance throughout, but the
+magnitude attenuates monotonically as the catalogue shortens: shortening it to
+2000 moves 1,373 villages out of the always-treated cohort and into the comparison
+group, and shrinks the estimate by 15 percent under TWFE and 18 percent under
+Callaway--Sant'Anna. We retain the 1990 start, which is the only one under which
+cohort assignment is not contaminated by unobserved pre-panel exposure, and report
+the shorter windows rather than resolve the question by assertion.
+
+\begin{table}[H]
+  \centering
+  \caption{Sensitivity to the Earthquake Catalogue Start Year\label{tab:lookback}}
+  \small
+  \input{tables/tab_lookback_nb2005.tex}
+\end{table}
+
 \subsection{Event-Level Inference: Robustness Detail}
 \label{app:event_inference_detail}
 
@@ -3141,6 +3176,7 @@ significance once G6 is dropped ($\attDADropGsixWarga$).
 \input{tables/tab_dropaceh_g6_nb2005.tex}
 
 \subsection{Balancing on Pre-Treatment Growth Slopes}
+\label{subsec:slopebalance}
 
 Section~\ref{subsec:covtrends} shows that villages later struck by earthquakes
 trend differentially before exposure on several margins, so the primary
