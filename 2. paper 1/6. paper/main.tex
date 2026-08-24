@@ -1077,7 +1077,7 @@ is wide, approaching zero at its conservative end, so the pooled staggered
 estimate is best read as evidence of a sizeable average reduction measured with
 modest precision; the more precisely estimated benchmark and episodic estimators
 below, together with the reduced-form window estimates, bound the effect more
-tightly. (Pre-treatment cells: $N = 11{,}237$.)
+tightly. (Pre-treatment cells: $N = 9{,}024$.)
 
 Is a reduction of this relative size plausible? Two considerations suggest it
 is. First, the absolute change is modest even though the relative change is
@@ -1249,14 +1249,15 @@ therefore not monotone across the full range.\footnote{A natural question is why
 threshold directly in a regression-discontinuity design. Two obstacles rule it
 out. First, MMI~VI is a classification boundary chosen by the analyst, not an
 institutional trigger, so nothing in treatment receipt changes discontinuously
-there. Second, and decisively, the running variable is not continuous in the
+there. Second, the running variable is not smooth in the
 neighbourhood of the cutoff. ShakeMap intensities reach villages through contoured
-raster bands, and the resulting village-event distribution is heavily heaped: 11.8
-percent of the 138,580 village-event observations fall within 0.01 of an integer
-against roughly 2 percent under continuity, the 0.1-wide bins at 5.7, 6.2 and 6.7
-are empty, the bin at 5.2 contains a single observation, and the cutoff itself is a
-mass point of 2,004 observations. Local-polynomial estimation is not identified on
-such a support. The band comparison reported in
+raster bands, and the resulting village-event distribution is visibly heaped: 5.4
+percent of the 1,961,850 in-sample village-event observations fall within 0.01 of
+an integer against roughly 2 percent under continuity, and MMI~6.0 is itself a mass
+point. The density is not so degenerate as to make local-polynomial estimation
+mechanically impossible, but combined with the first objection, that the cutoff is
+a classification convention rather than a treatment assignment rule, there is no
+discontinuity for such an estimator to recover. The band comparison reported in
 Section~\ref{sec:robustness}, which contrasts villages at MMI~$[6,7)$ with those at
 $[5,6)$ struck by the same earthquake, is the defensible version of the same
 intuition and is unaffected by heaping within bands.} We withdraw the dose-response reading
