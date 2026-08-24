@@ -618,40 +618,7 @@ treated-cohort baseline rather than the pooled mean.
 \caption{Descriptive Statistics: KRB Medium/High Hazard Zones, nb2005 Baseline}
 \label{tab:descriptive}
 \small
-\begin{tabular}{lrrrr}
-\toprule
-Variable & Mean & Std.\ Dev. & Min & Max \\
-\midrule
-\multicolumn{5}{l}{\textit{Panel A: Outcomes}} \\
-Any communal conflict (composite) & 0.025 & 0.158 & 0 & 1 \\
-Communal conflict, definition-stable (\emph{warga}) & 0.016 & 0.126 & 0 & 1 \\
-\addlinespace
-\multicolumn{5}{l}{\textit{Panel B: Treatment, Survey-Window Exposure}} \\
-MMI intensity (mean-then-max, window $t{-}1$) & 2.029 & 1.910 & 0 & 8.34 \\
-Strong shaking, MMI$\geq$VI (window $t{-}1$) & 0.008 & 0.090 & 0 & 1 \\
-\addlinespace
-\multicolumn{5}{l}{\textit{Panel C: Lagged Control Variables (one PODES wave lag)}} \\
-Any household electricity & 0.983 & 0.128 & 0 & 1 \\
-Paved road access & 0.730 & 0.444 & 0 & 1 \\
-Internet available & 0.208 & 0.406 & 0 & 1 \\
-Police post present & 0.122 & 0.327 & 0 & 1 \\
-Health centre present & 0.424 & 0.494 & 0 & 1 \\
-Number of primary schools & 2.435 & 2.282 & 0 & 41 \\
-Distance to district capital (km) & 34.6 & 35.9 & 0 & 989 \\
-\bottomrule
-\multicolumn{5}{p{0.9\textwidth}}{\footnotesize
-  Sample: KRB Medium/High seismic-hazard zones, PODES waves 2005--2024, native
-  2005-boundary baseline. The outcomes are observed for all 296,079 in-sample
-  village-waves; estimation samples run 217,506--243,440 once the exposure windows
-  and the lagged controls (missing for the 2005 wave, which has no prior PODES wave)
-  are imposed. Exposure is the survey-window-aligned measure used throughout: MMI is
-  aggregated mean-then-max over the twelve months preceding each wave's May
-  enumeration, and the dummy marks damage-level shaking (MMI$\geq$VI) in that window.
-  The seven lagged controls are the base-period covariate set. Village population,
-  household counts, and facility counts are not recorded consistently across the later
-  PODES waves and are therefore excluded from the analysis and from this table.
-  Source: BPS PODES and USGS ShakeMap (raster-to-village aggregation).} \\
-\end{tabular}
+\input{tables/tab_descriptive_nb2005.tex}
 \end{table}
 
 %===============================================================================
@@ -936,22 +903,21 @@ trends.
 Table~\ref{tab:staggered_nb2005} presents the primary results for two outcomes:
 the composite ``any communal conflict'' indicator and the definition-consistent
 \emph{warga} (civilian) conflict indicator. Panel~A reports the CS(2021)
-aggregate ATT. For the composite outcome it is $-0.0108^{**}$ (SE = 0.0055,
-$z = -1.96$, $p = 0.049$, $N = 217{,}506$); for the definition-consistent
-\emph{warga} outcome the pooled ATT is a smaller and statistically insignificant
-$-0.0028$ (SE = 0.0045, $p = 0.54$), though its CS(2021) dynamic effect is
-concentrated one wave after onset ($t_{+1} = -0.0084^{**}$, $p = 0.039$). The
-pre-trend average coefficient is small and insignificant for both ($p = 0.40$
-composite and $0.35$ \emph{warga}), but a joint Wald test of the group-time
-coefficients rejects for the composite outcome ($p = 0.007$) while not rejecting
-for the definition-stable \emph{warga} outcome ($p = 0.15$;
-Section~\ref{sec:identification}). Section~\ref{sec:robustness} sets
-out why this mixed diagnostic leads us to lean on the \emph{warga} reading and on
-the cross-outcome contrast rather than on the composite level alone. Panel~B reports the
-Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which yields significant
-immediate effects ($t_0 = -0.0174^{***}$ composite; $-0.0072^{**}$
-definition-consistent); its pre-treatment leads are individually insignificant
-apart from a marginal composite lead at $t_{-2}$ ($p = 0.08$), which
+aggregate ATT. For the composite outcome it is $-0.0150^{***}$ (SE = 0.0043,
+$p < 0.001$, $N = 227{,}045$); for the definition-consistent \emph{warga} outcome
+the pooled ATT is a smaller and marginally significant $-0.0060^{*}$
+(SE = 0.0034, $p = 0.075$). The pre-trend average coefficient is small and
+insignificant for both ($p = 0.33$ composite and $0.56$ \emph{warga}), but a
+joint Wald test of the group-time coefficients rejects for both
+($p < 0.001$ composite, $p = 0.014$ \emph{warga};
+Section~\ref{sec:identification}). Neither outcome therefore has a clean joint pre-trend under wave fixed effects;
+Section~\ref{sec:robustness} shows that the test is passed once province-by-wave
+effects are absorbed, and Section~\ref{sec:robustness} sets out why we lean on the
+cross-outcome contrast rather than on either level alone. Panel~B reports the
+Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which
+yields significant immediate effects ($t_0 = -0.0199^{***}$ composite;
+$-0.0075^{*}$ definition-consistent); its composite lead at $t_{-2}$ is positive
+and significant at 5 percent ($+0.0138$), which
 Section~\ref{sec:robustness} addresses directly.
 
 We treat the two columns as co-primary outcomes rather than a headline plus a
@@ -960,12 +926,12 @@ neither dominates. The composite ``any communal conflict'' measure is the more
 powerful, but its component categories expand after 2008
 (Table~\ref{tab:staggered_nb2005}). The
 \emph{warga} civilian-conflict measure is definition-stable across all seven waves,
-but it is rarer and therefore less precise. The two also differ in their pre-trend
-diagnostics: the joint Wald test rejects for the composite ($p = 0.007$) but not for
-\emph{warga} ($p = 0.15$), so the definition-stable outcome is also the one with the
-cleaner pre-period. We therefore report both and state the claim in two parts we
-weight equally. First, the broad communal-conflict measure falls after strong exposure
-($-0.0108$), the more precise but less definition-stable reading. Second, the fully
+but it is rarer and therefore less precise. The joint Wald test rejects for
+both under wave fixed effects, so neither outcome can claim a cleaner pre-period on
+that margin; the test is passed only once province-by-wave effects are absorbed
+(Section~\ref{sec:robustness}). We therefore report both and state the claim in two
+parts we weight equally. First, the broad communal-conflict measure falls after
+strong exposure ($-0.0150$), the more precise but less definition-stable reading. Second, the fully
 comparable, pre-trend-clean \emph{warga} series does not rise, and is negative on
 the absorbing TWFE, Sun--Abraham onset, and CS dynamic margins, the cleaner but
 less precise reading. The two agree in sign and differ mainly in precision. The
@@ -985,7 +951,7 @@ ask what kind of disorder the shock moves.
 
 \paragraph{Economic magnitude.}
 A village experiencing its first strong earthquake sees its communal
-conflict probability fall by 1.1 percentage points, with a 95 percent interval
+conflict probability fall by 1.5 percentage points, with a 95 percent interval
 that only just excludes zero ($[-2.15,\, -0.003]$, $p = 0.049$). The appropriate benchmark is not the pooled sample
 mean of 2.5 percent but the treated villages' own counterfactual:
 ever-treated villages reported conflict at 4.8 percent across their
@@ -995,7 +961,7 @@ conflict-prone, faster-growing parts of the hazard zone. The estimand is accordi
 seismic-hazard-zone villages that are actually struck, a more conflict-prone
 subpopulation than the average Indonesian village, and should not be read as the
 effect a hypothetical earthquake would have on an arbitrary village. The ATT
-amounts to a reduction of about 22 percent relative to
+amounts to a reduction of about 25 percent relative to
 what treated villages would otherwise have experienced. The confidence interval
 is wide, approaching zero at its conservative end, so the pooled staggered
 estimate is best read as evidence of a sizeable average reduction measured with
@@ -1125,6 +1091,27 @@ similar, more precisely estimated effect ($-0.0152$, $p < 0.01$), at the cost of
 stronger identifying assumption, so we retain CS(2021) as primary.
 
 \input{tables/tab_estimator_comparison.tex}
+
+Table~\ref{tab:convergence} makes the same point on a common sample and control
+set, and adds the design that holds the earthquake itself fixed. Six estimates
+built on different identifying assumptions, from an absorbing staggered
+difference-in-differences with province-by-wave effects to a stacked comparison of
+villages that felt the \emph{same} earthquake at damaging versus sub-damaging
+intensity, fall between $-0.0137$ and $-0.0175$, or between 22 and 29 percent of
+the 6.1 percent pre-exposure mean. The stacked row is the most demanding of the
+six: because treated and control villages experienced the same event in the same
+wave, it cannot be explained by which earthquakes occurred, when they occurred, or
+by anything common to the wave in which they were enumerated. That it lands in the
+middle of the range, at $-0.0153$, is the strongest single piece of evidence that
+the decline is not an artifact of the staggered design.
+
+\begin{table}[H]
+  \centering
+  \caption{One Effect, Six Estimates: Convergence Across Identification
+    Strategies\label{tab:convergence}}
+  \small
+  \input{tables/tab_convergence_nb2005.tex}
+\end{table}
 
 % fig:estimator_comparison moved to Appendix (Additional Data Figures)
 
@@ -1834,13 +1821,30 @@ estimated, not a universal or mechanism-decomposed law.
 
 Three kinds of limitation bound how far these results travel. The first is
 internal validity, set out in full above (Section~\ref{sec:robustness}):
-identification rests on parallel trends conditional on lagged covariates rather
-than on experimental assignment, the sign of the primary staggered estimate does
-not survive moderate relative-magnitudes violations of that assumption on the
-composite outcome, and only the first post-exposure horizon is estimated
-precisely. We report these sensitivities plainly rather than resolve them away,
-and we lean on the definition-stable \emph{warga} contrast rather than the pooled
-level as the sharper piece of evidence.
+identification rests on parallel trends conditional on baseline covariates rather
+than on experimental assignment, and the sign of the primary staggered estimate
+does not survive moderate relative-magnitudes violations of that assumption on the
+composite outcome.
+
+Three weaknesses are shared across the designs in
+Table~\ref{tab:convergence} and we state them together rather than let each
+surface separately. First, the conditional parallel-trends test is passed only
+once province-by-wave effects are absorbed (joint $p = 0.46$); with wave effects
+alone it is rejected ($p = 0.01$), as it is in the stacked within-earthquake
+design ($p = 0.03$). The convergence of the point estimates is therefore not
+matched by a convergence of pre-trend diagnostics, and readers who require the
+latter should weight the province-by-wave rows. Second, treatment is assigned by
+earthquakes rather than by villages, and there are only 19 to 24 of them; village
+clustering accordingly overstates precision, and the equal-event mean is not
+significant at conventional levels ($p = 0.34$). Third, the
+definition-consistent \emph{warga} outcome moves in the same direction throughout
+but never attains conventional significance on the specification that passes the
+pre-trend test ($-0.0029$ at the wave of exposure, $p = 0.48$). Its
+pre-exposure mean is 3.7 percent against 6.1 for the composite, so it carries
+roughly half the power; we read it as corroborating in sign rather than as
+independent confirmation, and we rest the sharper claim on the compositional
+evidence of Section~\ref{sec:mechanism}, which is the one result that survives
+earthquake-level inference.
 
 The second limitation is external validity. Our estimand is a local,
 intent-to-treat effect. The sample is restricted to villages inside Indonesia's
@@ -3128,26 +3132,7 @@ result.
     \textit{Baseline: nb2005, window-aligned first exposure, CS(2021)}}
   \label{tab:slopebalance}
   \setlength{\tabcolsep}{3pt}\footnotesize
-  \begin{tabular}{lcccc}
-  \toprule
-   & \multicolumn{2}{c}{Composite (\emph{conflict\_any})} & \emph{Warga} & \\
-  \cmidrule(lr){2-3}\cmidrule(lr){4-4}
-  Control set & CS(2021) ATT & Pre\_avg ($p$) & CS(2021) ATT & $N$ \\
-  \midrule
-  Primary (lagged levels)          & $-0.0108^{**}$ & $-0.006$ (0.40) & $-0.0028$ & 217,506 \\
-  $+$ pre-treatment growth slopes  & $-0.0110^{**}$ & $-0.006$ (0.41) & $-0.0031$ & 217,500 \\
-  \bottomrule
-  \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
-    The second row adds each
-    village's pre-treatment growth in $\ln$(population) and $\ln$(households),
-    measured 2005--2008 and held time-invariant, to the primary lagged-level
-    control set. Conditioning on these slopes directly is a regression adjustment
-    for differential pre-treatment trajectories; it addresses the same concern as
-    reweighting or matching on trends, though it is not equivalent to entropy
-    balancing or coarsened exact matching. The estimate is essentially unchanged.
-    Pre\_avg is the aggregate pre-treatment event-study
-    coefficient. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
-  \end{tabular}
+  \input{tables/tab_slopebalance_nb2005.tex}
 \end{table}
 
 \subsection{Cohort and Event Dependence: Leave-One-Out}
