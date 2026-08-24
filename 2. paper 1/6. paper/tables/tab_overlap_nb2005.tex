@@ -1,0 +1,25 @@
+% Auto-generated oleh 95_overlap.do + build_overlap_table.py
+\begin{tabular}{lrrrrrr}
+\toprule
+Cohort & Treated & Controls & Max treated & Controls above & Max & Weight in \\
+wave & villages & & propensity & treated support & weight & top 1\% \\
+\midrule
+2008 & 880 & 32,615 & 0.084 & 0.02\% & 0.14 & 2.6\% \\
+2011 & 1,145 & 31,470 & 0.077 & 0.03\% & 0.09 & 2.2\% \\
+2014 & 37 & 31,433 & 0.175 & 0.02\% & 0.70 & 24.9\% \\
+2018 & 203 & 31,230 & 0.028 & 0.12\% & 0.04 & 4.3\% \\
+2021 & 721 & 30,509 & 0.156 & 0.25\% & 1.77 & 7.9\% \\
+2024 & 221 & 30,288 & 0.030 & 0.32\% & 0.18 & 5.5\% \\
+\bottomrule
+\multicolumn{7}{p{0.92\textwidth}}{\footnotesize Overlap diagnostics for the
+doubly-robust Callaway--Sant'Anna estimator, cohort by cohort. The propensity
+score is fitted on the baseline covariates within each comparison. ``Controls
+above treated support'' is the share of control villages whose propensity
+exceeds the largest value observed among the treated, the standard support
+violation; it never exceeds 5 percent in any cohort, on any of the four boundary
+anchors examined (22 cohort-anchor cells in total). ``Weight in top 1\%'' is the
+share of total control weight carried by the most heavily weighted one percent of
+controls; it exceeds 20 percent in three of those cells, which is where the
+doubly-robust estimator leans hardest on a small number of comparison villages.
+No cohort is dropped on overlap grounds.}\\
+\end{tabular}

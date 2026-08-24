@@ -1,0 +1,62 @@
+********************************************************************************
+* 09_gotong_mechanism_nb2005.do   (baru, 2026-08-24)
+* Uji langsung saluran KAPASITAS: apakah gempa menurunkan gotong royong?
+* Item hanya tersedia dan sebanding di Podes 2018, 2021, 2024 (skala 1-3 identik).
+* Kohort yang bisa diidentifikasi dalam jendela: g_wave 7 (2021) dan 8 (2024).
+* Kohort terpapar <=2018 diperlakukan always-treated dan dibuang.
+* Luaran konflik dijalankan pada sampel yang sama sebagai kalibrasi daya uji.
+********************************************************************************
+version 19
+clear all
+set more off
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/09_gotong_mechanism_nb2005.log", replace text
+
+import delimited "3. temp/gotong_panel.csv", clear stringcols(1)
+tempfile g
+save `g'
+
+use "4. cleandata/analysis_panel_nb2005.dta", clear
+keep if in_sample == 1
+keep if inlist(year_podes, 2018, 2021, 2024)
+gen wave_num = .
+replace wave_num = 6 if year_podes == 2018
+replace wave_num = 7 if year_podes == 2021
+replace wave_num = 8 if year_podes == 2024
+merge 1:1 id_parent_2003 year_podes using `g', keep(master match) nogenerate
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+gen str2 prov2 = substr(id_parent_2003,1,2)
+egen prov = group(prov2)
+
+* dlm jendela ini, terpapar <=2018 = always-treated
+drop if inlist(g_wave, 2, 3, 4, 5, 6)
+gen byte D = (wave_num >= g_wave & g_wave > 0)
+
+di as text "==== komposisi sampel ===="
+tab g_wave
+qui su D
+di as text "  share terlakukan: " %5.3f r(mean)
+foreach v in gotong_pub_high gotong_pub_any gotong_mus_high gotong_mus_any {
+    qui su `v'
+    di as text "  `v': mean=" %5.3f r(mean) "  N=" %9.0f r(N)
+}
+
+tempname pf
+postfile `pf' str20 outcome str8 fe double b se p n using "3. temp/gotong_did.dta", replace
+foreach y in gotong_pub_high gotong_pub_any gotong_mus_high gotong_mus_any conflict_any {
+    foreach fe in wave provwave {
+        local abs = cond("`fe'"=="wave","village_code wave_num","village_code prov#wave_num")
+        qui reghdfe `y' D, absorb(`abs') vce(cluster village_code)
+        di as text "  `y' | `fe': b=" %8.5f _b[D] " se=" %7.5f _se[D] ///
+            " p=" %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) " N=" e(N)
+        post `pf' ("`y'") ("`fe'") (_b[D]) (_se[D]) ///
+            (2*ttail(e(df_r),abs(_b[D]/_se[D]))) (e(N))
+    }
+}
+postclose `pf'
+use "3. temp/gotong_did.dta", clear
+list, noobs sepby(outcome)
+export delimited using "3. temp/gotong_did.csv", replace
+log close

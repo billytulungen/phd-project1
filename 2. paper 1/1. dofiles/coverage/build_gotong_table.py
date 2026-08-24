@@ -1,0 +1,40 @@
+import pandas as pd
+R='/Users/billytulungen/PhD Project/2. paper 1'
+d=pd.read_stata(f'{R}/3. temp/gotong_did.dta')
+B={(r.outcome.strip(),r.fe.strip()):r for _,r in d.iterrows()}
+MEAN={'gotong_pub_high':0.863,'gotong_pub_any':0.994,
+      'gotong_mus_high':0.911,'gotong_mus_any':0.996,'conflict_any':0.0}
+st=lambda p:'^{***}' if p<.01 else '^{**}' if p<.05 else '^{*}' if p<.1 else ''
+ROWS=[('gotong_pub_high','Public-purpose \\emph{gotong royong}, high involvement'),
+      ('gotong_pub_any', '\\quad any involvement'),
+      ('gotong_mus_high','Misfortune-response \\emph{gotong royong}, high involvement'),
+      ('gotong_mus_any', '\\quad any involvement')]
+L=[r'% Auto-generated oleh 09_gotong_mechanism_nb2005.do + build_gotong_table.py',
+   r'\begin{tabular}{lccc}',r'\toprule',
+   r' & Wave FE & Province $\times$ & Pre-exposure \\',
+   r'Outcome & & wave FE & mean \\',r'\midrule']
+for k,lab in ROWS:
+    w=B[(k,'wave')]; p=B[(k,'provwave')]
+    L.append(f'{lab} & ${w.b:.4f}{st(w.p)}$ & ${p.b:.4f}{st(p.p)}$ & {MEAN[k]:.3f} \\\\')
+    L.append(f' & $({w.se:.4f})$ & $({p.se:.4f})$ & \\\\')
+    L.append(r'\addlinespace')
+cw=B[('conflict_any','wave')]; cp=B[('conflict_any','provwave')]
+L+=[r'\midrule',
+ r'\multicolumn{4}{l}{\textit{Power calibration on the same restricted sample}} \\',
+ f'Any communal conflict & ${cw.b:.4f}{st(cw.p)}$ & ${cp.b:.4f}{st(cp.p)}$ & 0.026 \\\\',
+ f' & $({cw.se:.4f})$ & $({cp.se:.4f})$ & \\\\',
+ r'\bottomrule',
+ r'\multicolumn{4}{p{0.9\textwidth}}{\footnotesize \emph{Gotong royong} is measured on',
+ r'an identical three-point scale in PODES 2018, 2021 and 2024 (1 = present, most',
+ r'residents involved; 2 = present, few involved; 3 = no such custom); the item is',
+ r'absent or differently coded in earlier waves, so the window is three waves. Only',
+ r'cohorts first exposed in 2021 and 2024 are identified within it (942 villages,',
+ r'1.8 percent of village-waves treated); villages exposed at or before 2018 are',
+ r'always-treated here and dropped. The calibration row shows that the conflict',
+ r'effect itself loses significance on this restricted sample under the preferred',
+ r'fixed effects, so these estimates are low-powered by construction. No',
+ r'pre-trend test is available: the design leaves at most two pre-periods.',
+ r'$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
+ r'\end{tabular}']
+open(f'{R}/6. paper/tables/tab_gotong_nb2005.tex','w').write('\n'.join(L)+'\n')
+print('\n'.join(L[5:14]))
