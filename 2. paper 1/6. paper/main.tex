@@ -83,8 +83,9 @@
     waves of Indonesia's Village Potential Survey (PODES, 2005--2024) with
     village-level USGS ShakeMap intensities. Using a staggered
     difference-in-differences design, we estimate that first observed exposure to
-    damage-level shaking (MMI $\geq$ VI) reduces reported communal conflict by
-    approximately 1.5 percentage points against a 6.1 percent pre-exposure mean.
+    damage-level shaking (MMI $\geq$ VI) lowers reported communal conflict by
+    approximately 1.5 percentage points against a 6.1 percent pre-exposure mean, a
+    decline concentrated in the minority of villages with a prior conflict history.
     We select the specification by a rule fixed in advance, the simplest one that
     satisfies the conditional parallel-trends test, which absorbs
     province-by-wave effects and yields the smaller of the available estimates.
@@ -99,10 +100,14 @@
     evidence is compositional. On identical villages and waves, theft rises by 5.8
     percentage points while assault does not move and communal violence does not
     rise, and this divergence is the one result that survives shock-level inference.
-    The pattern rejects a general improvement in local security. Although we do not
-    identify the income or mobilization channels directly, it is consistent with a
-    large physical shock raising the economic incentive for individual predation
-    while degrading the capacity to organize collective violence.
+    The pattern rejects a general improvement in local security. It fits a single
+    channel: the shock degrades the village's capacity for organised collective
+    action, which had supplied both the mobilisation behind communal violence and
+    the routine guardianship of the night watch. Consistent with this,
+    public-purpose collective action, which the survey illustrates with night-watch
+    rotations, falls by 3.1 percentage points, confrontational crime does not rise,
+    and stealth theft is the one act that climbs. Whether income losses also raise
+    the motive for predation is a question our data cannot answer.
   \end{abstract}
 
   \vspace{1cm}
@@ -124,9 +129,9 @@ They change the kind of disorder villages report. After a village's first
 damage-level earthquake, reported communal conflict falls while theft rises sharply
 across the same survey system. Assault does not move, and a definition-stable
 measure of civilian communal violence does not increase. The central result is therefore not that
-disasters restore order. It is that a shock can raise the motive for predation
-while weakening the mobilization capacity needed to turn grievance into organized
-group violence.
+disasters restore order. It is that a shock which degrades the village's capacity
+for organised collective action changes the form disorder takes: collective
+violence and confrontational crime recede while stealth property crime climbs.
 
 This paper asks a question whose sign economic theory does not settle:
 does a strong earthquake raise or suppress communal conflict in the
@@ -151,12 +156,16 @@ economy and a country with a long record of localized communal violence
 of ground shaking. Strong exposure is defined as Modified Mercalli Intensity
 (MMI) VI or above, the level at which ordinary masonry buildings begin to crack.
 Within Indonesia's medium/high seismic-hazard zones, our preferred
-specification implies that first strong exposure reduces reported
-communal conflict by 1.5 percentage points. The treated villages' own
-pre-exposure conflict rate is 6.1 percent, so the point estimate is economically
-large: about 25 percent of the treated counterfactual. The effect is local to
-villages that are actually struck and is concentrated in major earthquakes rather
-than evenly present across all shocks.
+specification implies that first strong exposure lowers reported
+communal conflict by 1.5 percentage points against the treated villages' 6.1
+percent pre-exposure rate. We state the estimate's limits alongside it. The
+decline is concentrated in major earthquakes, is marginal once inference treats
+the earthquake rather than the village as the unit of assignment, and loads on the
+minority of villages with a prior conflict history. Among the roughly nine in ten
+treated villages with no prior conflict, a matched within-earthquake comparison
+shows a small, precisely estimated rise in onset of 0.7 percentage points. The
+finding that carries the paper is compositional: theft rises sharply where
+communal conflict does not.
 
 Treatment timing follows the survey calendar: a village is first treated at the
 first PODES wave enumerated after its first MMI$\geq$VI event. The baseline
@@ -651,8 +660,8 @@ ACLED is used only as an external comparison, not as a primary outcome or a vali
 \subsection{Descriptive Statistics}
 
 Table~\ref{tab:descriptive} presents summary statistics for the primary
-analysis sample. The pooled conflict probability is 2.5 percent; roughly
-0.6 percent of village-waves experience MMI $\geq$ VI in the prior wave.
+analysis sample. The pooled conflict probability is 2.6 percent; roughly
+1.2 percent of village-waves experience MMI $\geq$ VI in the prior wave.
 The low baseline matters for reading magnitudes later: communal conflict
 is a rare event, so a treatment effect of a few percentage points is large
 in relative terms. The pooled mean, however, understates the relevant
@@ -1061,7 +1070,7 @@ ask what kind of disorder the shock moves.
 A village experiencing its first strong earthquake sees its communal
 conflict probability fall by 1.5 percentage points, with a 95 percent interval
 that only just excludes zero ($[-2.15,\, -0.003]$, $p = 0.049$). The appropriate benchmark is not the pooled sample
-mean of 2.5 percent but the treated villages' own counterfactual:
+mean of 2.6 percent but the treated villages' own counterfactual:
 ever-treated villages reported conflict at 6.1 percent across their
 pre-treatment waves, roughly
 twice the pooled rate, because earthquakes strike the more
@@ -1351,13 +1360,14 @@ nearby village enters the post-earthquake state
 (Table~\ref{tab:displacement_nb2005}).
 
 Displacement predicts \emph{positive} ring coefficients; we find the opposite.
-Conflict in never-treated villages near treated areas \emph{falls}, by $-0.008$
-within 25 km ($p<0.01$) and similarly in the 50--100 km band, with no ring ever
-positive. All three ring coefficients are negative ($-0.0076$ within 25 km,
-$-0.0037$ at 25--50 km, and $-0.0082$ at 50--100 km), and the
-result survives conditioning on each village's own sub-VI shaking
-and adding province$\times$wave fixed effects
-(Appendix~\ref{app:displacement_detail}). The local decline is therefore not offset
+Conflict in never-treated villages near treated areas \emph{falls}: all three ring
+coefficients are negative under village and wave fixed effects ($-0.0101$ within
+25 km, $-0.0048$ at 25--50 km, and $-0.0099$ at 50--100 km, the first and third
+significant at 1 percent). The result survives conditioning on each village's own
+sub-VI shaking. Under province$\times$wave fixed effects the rings attenuate to
+insignificance and the 25--50 km ring turns slightly positive ($+0.0016$,
+$p = 0.69$), so what we can say is that no ring is ever significantly positive, not
+that the rings themselves are robust (Appendix~\ref{app:displacement_detail}). The local decline is therefore not offset
 by displacement onto neighbours; if anything it extends outward. The contrast with
 \citet{amarasinghe_et_al2025} is instructive rather than contradictory and lies in
 the conflict technology: they study organized armed conflict between mobile
@@ -1517,8 +1527,9 @@ exact-date audit of all 19 stacked earthquakes shows that 74 percent of them are
 clean-post, the partial share is dominated by the 2004--05 Aceh and
 Nias mega-events we already treat separately, and every major earthquake that
 carries the effect is clean-post. Restricting to clean-post cohorts leaves the
-estimate slightly larger ($-0.0130$ versus $-0.0112$) and turns the
-definition-stable \emph{warga} outcome marginally significant ($p = 0.06$), so the
+estimate slightly larger ($-0.0206$ versus $-0.0186$) and leaves the
+definition-stable \emph{warga} outcome significant at 1 percent
+($-0.0072$, $p = 0.01$), so the
 finding is not an artifact of outcomes measured across, rather than after, the shock
 (Appendix~\ref{app:timing_detail}, Table~\ref{tab:timing_clean}).
 
@@ -1608,8 +1619,8 @@ The villages carrying the effect have a prior conflict history, and communal
 conflict in Indonesia is regionally patterned, so the decline could be a regional phenomenon instead of a village-level one. Village fixed effects absorb region
 \emph{levels}; the sharper test is region-specific \emph{trends}. Adding
 province$\times$wave fixed effects, which let each province follow its own conflict
-trajectory, attenuates the absorbing effect by about 40 percent, from $-0.0112$ to
-$-0.0066$. The within-province effect is significant at 5 percent under village
+trajectory, attenuates the absorbing effect by about 35 percent, from $-0.0186$ to
+$-0.0120$. The within-province effect is significant at 1 percent under village
 clustering but only marginal under clustering at the kabupaten level (Indonesia's
 district, above the village and below the province), and the definition-stable
 \emph{warga} margin does not survive. The
@@ -1642,13 +1653,13 @@ directly.
 
 The estimate is not driven by any single cohort or earthquake. Re-estimating the
 no-controls CS(2021) ATT dropping each cohort in turn, every estimate stays
-negative, $-0.005$ to $-0.014$ around the $-0.010$ full-sample benchmark: dropping
-Padang leaves $-0.008$, dropping the positive Aceh cohort strengthens it to
-$-0.014$. This is a leave-one-cohort-out check, not a clean leave-one-event-out, because a single first-exposure cohort can bundle more than
+negative and significant, $-0.0103$ to $-0.0194$ around the $-0.0150$ full-sample
+benchmark: dropping the Padang cohort strengthens it to $-0.0194$, and dropping the
+positive G6 cohort strengthens it to $-0.0171$. This is a leave-one-cohort-out check, not a clean leave-one-event-out, because a single first-exposure cohort can bundle more than
 one earthquake (the 2018 Lombok and Palu events both fall in G7); the appendix
-draws this distinction explicitly. Two drops (G4, G7)
-fall to marginal precision, which we report, but the equal-weight cohort average
-($-0.013$) confirms the result is not a weighting artifact
+draws this distinction explicitly. The weakest drop is G7, at $-0.0103$, still
+significant at 5 percent, and the equal-weight cohort average
+($-0.0182$) confirms the result is not a weighting artifact
 (Appendix~\ref{app:robust_detail}).
 
 \paragraph{Placebo and randomization inference.}
@@ -1657,19 +1668,19 @@ fall to marginal precision, which we report, but the equal-weight cohort average
 Three exercises probe chance assignment. The sharpest is a \emph{spatial}
 randomization that relocates each earthquake's footprint to a random never-treated
 location, approximately preserving its size, compactness, and onset timing, and
-re-estimates the effect; over $2{,}000$ relocations only two placebo draws are
-at least as negative as the actual estimate ($-0.0112$), a one-sided
-$p = 0.0015$, and recentering the null on its own mean leaves a two-sided
-$p = 0.011$. Because the earthquake is the unit of assignment and the
+re-estimates the effect; over $500$ relocations \emph{no} placebo draw is
+at least as negative as the actual estimate ($-0.0186$), a one-sided
+$p = 0.002$, and recentering the null on its own mean leaves a two-sided
+$p = 0.018$. Because the earthquake is the unit of assignment and the
 super-population of shocks is not well defined, this randomization is the
 appropriate primary inference for the level effect \citep{roth_et_al2023}. This
 is the design-based benchmark a naive cohort
 permutation cannot provide, since scattering treatment village-by-village destroys
 the spatial structure of real earthquakes; that permutation, in the appendix,
 agrees but is not design-based on its own. A conservative province-level wild
-cluster bootstrap returns $p = 0.144$ (composite) and $p = 0.145$ (\emph{warga}),
-so under this demanding 28-cluster inference neither is individually significant,
-which we disclose. A low-intensity comparison using felt-but-non-damaging shaking (mean
+cluster bootstrap returns $p = 0.040$ (composite) and $p = 0.255$
+(\emph{warga}), so under this demanding 28-cluster inference the composite clears
+5 percent while the \emph{warga} arm does not. A low-intensity comparison using felt-but-non-damaging shaking (mean
 MMI in $[3,5)$) cannot be constructed on the current catalogue: once the event
 catalogue is extended back to 1990, almost every village in the hazard zone has at
 some point reached MMI$\geq$V, so the felt-but-undamaged group is too small to
@@ -1756,7 +1767,7 @@ lag window is dominated by a different earthquake in a different wave, and the
 profile appears flat for reasons of composition rather than timing.
 
 Inter-village conflict decays: the effect is strongest within the first year,
-around 45 percent of the pre-exposure mean at 36 to 48 months, and
+still $-0.0064$ at 36 to 48 months, and
 indistinguishable from zero beyond roughly six years, with the decay test
 rejecting equality between the recent and distant bins. Neither the composite
 nor the mass-brawl gate shows a comparable profile. We note two limits on what
@@ -1953,7 +1964,7 @@ significant at conventional levels ($p = 0.34$). Third, the
 definition-consistent \emph{warga} outcome moves in the same direction throughout
 but never attains conventional significance on the specification that passes the
 pre-trend test ($-0.0029$ at the wave of exposure, $p = 0.48$). Its
-pre-exposure mean is 3.7 percent against 6.1 for the composite, so it carries
+pre-exposure mean is 3.6 percent against 6.1 for the composite, so it carries
 roughly half the power; we read it as corroborating in sign rather than as
 independent confirmation, and we rest the sharper claim on the compositional
 evidence of Section~\ref{sec:mechanism}, which is the one result that survives
@@ -1964,7 +1975,7 @@ intent-to-treat effect. The sample is restricted to villages inside Indonesia's
 officially mapped medium and high seismic-hazard zones, and within that sample the
 treated villages are a more conflict-prone and faster-growing subpopulation,
 reporting communal conflict at 6.1 percent before exposure against a pooled rate
-of 2.5 percent. The estimate therefore describes what a first damaging earthquake
+of 2.6 percent. The estimate therefore describes what a first damaging earthquake
 does to a village that is actually struck in a seismically active setting, and it
 should not be read as the effect of a hypothetical shock on an arbitrary
 Indonesian village, nor extrapolated to settings whose conflict institutions
@@ -2101,10 +2112,10 @@ which are the more sharply identified. The compositional shift, in other words, 
 the part of the result that holds up at the level of the shock itself, even where
 the communal decline alone is only marginal. The \emph{warga} arm of this divergence
 is bounded from above, not merely statistically indistinguishable from zero: its
-treated-village-weighted effect is $-0.0081$ with an earthquake block-bootstrap
-95 percent interval of $[-0.0185,\ +0.0017]$. The upper bound rules out, at
+treated-village-weighted effect is $-0.0101$ with an earthquake block-bootstrap
+95 percent interval of $[-0.0242,\ +0.0001]$. The upper bound rules out, at
 conventional confidence, any \emph{increase} in civilian communal violence larger
-than about $0.17$ percentage points, under six percent of the $2.9$ percent
+than about $0.01$ percentage points, well under one percent of the $3.6$ percent
 pre-exposure \emph{warga} rate. The finding that communal violence does not rise is
 therefore an informative equivalence bound, not a mere failure to reject.
 
@@ -2263,8 +2274,7 @@ observe, while degrading the
 \emph{capacity} to organize it collectively. The two outcomes resolve that tension
 differently: individual theft, which needs only motive, rises; communal violence,
 which also needs contact, coordination, and the ability to evade monitoring, falls,
-on this account, because the shock erodes those inputs faster than it raises the motive. This is the
-sense in which the title separates motive from mobilization. The composition
+on this account, because the shock erodes those inputs faster than it raises the motive. The composition
 contrast above already rules out the pure opportunity-cost, reporting-collapse,
 depopulation, and ACLED-contradiction alternatives; what remains is a fall specific
 to organized collective violence, most consistent with a reduction in the contact,
@@ -2541,7 +2551,8 @@ percentage points, about 25 percent of the treated villages' 6.1 percent
 pre-exposure rate. Point estimates are more negative among villages with a prior
 history of conflict, but this heterogeneity is imprecisely estimated and
 particularly vulnerable to mean reversion; among villages that had never reported
-communal conflict, the shock does not suppress conflict onset. What rises instead is
+communal conflict, the shock does not suppress conflict onset and if anything
+raises it slightly ($+0.7$ percentage points, $p = 0.001$). What rises instead is
 theft, which indicates that the decline in reported conflict does not represent a
 general improvement in local security.
 
@@ -2565,21 +2576,25 @@ that strong earthquake exposure is followed by lower reported communal conflict
 among exposed villages, while theft rises, so the decline does not represent a
 general improvement in local security.
 
-The sign is the opposite of what the income-destruction channel predicts.
-Earthquakes that destroy assets should lower the opportunity cost of violence
-and raise conflict; our estimates point in the opposite direction, although
-precision weakens under earthquake-level inference. The evidence is more consistent
-with contact disruption and post-disaster monitoring: when communication
-infrastructure deteriorates, recovery absorbs residents' time, and external
-actors enter affected areas, the conditions for communal fighting
-are suppressed. The decline is largest one survey wave after exposure; longer-run
-estimates are imprecise and do not establish persistence. For development economics,
-the finding recasts the post-disaster period as a moment when the local
-technology of collective action is reshaped: what changes is not the
-grievances communities hold but the physical venues, coordination
-opportunities, and monitoring environment through which grievances become
-organized violence, and each of these is an input that disaster governance
-can observe and act on.
+One channel accounts for every sign we estimate. A strong earthquake degrades the
+village's capacity for organised collective action, and that capacity was doing two
+jobs at once. It supplied the mobilisation that communal violence requires, and it
+supplied routine guardianship, the night-watch rotations and communal patrols that
+deter property crime. Remove it and coordination-intensive violence falls while
+stealth theft rises, and acts that require confrontation gain nothing: robbery
+falls by 1.4 percentage points on the common sample and assault does not move. Our
+most direct mechanism evidence points the same way. High-involvement public-purpose
+\emph{gotong royong}, which the questionnaire illustrates with night-watch
+rotations, falls by 3.1 to 3.3 percentage points while emergency mutual aid does
+not, and police-post presence also declines. We do not observe household income, so
+we cannot say whether the shock also raises the motive for predation; the theft rise
+is consistent with lapsed guardianship, with economic stress, or with both, and
+Susenas microdata would separate them. What we can say is that no change in motive
+is needed to generate the pattern we find. The decline is largest one survey wave
+after exposure, and longer-run estimates are imprecise and do not establish
+persistence. For development economics, the post-disaster period is a moment when
+the local technology of collective action is reshaped, and its inputs, the night
+watch among them, are things disaster governance can observe and restore.
 
 The identified cohorts enter treatment between 2008 and 2024; villages already exposed before the panel begins
 are not directly estimated. Second, the crime-comparison evidence discriminates
@@ -3189,8 +3204,9 @@ span very different terrain; it is a same-shock comparison, not a matched-neighb
 comparison. Second, the control villages also felt the earthquake, so the design
 estimates the incremental effect of crossing the damage threshold relative to felt
 shaking, not the effect of an earthquake relative to none. The composite estimate is
-$-0.0127$ (significant at 5 percent under kabupaten clustering, insignificant
-within-pre-period placebo $p = 0.37$). To probe mean reversion, exact-matching each
+$-0.0153$, significant at 1 percent under kabupaten clustering, with a
+within-pre-period placebo of $p = 0.06$ that does not clear conventional levels
+but is not a clean pass either. To probe mean reversion, exact-matching each
 treated village, within its earthquake, to felt-controls that share its last-pre-wave
 conflict value, its full pre-period conflict path, and coarsened geography
 (population tercile, paved road, police post) retains 99 percent of treated cells, so
@@ -3211,9 +3227,9 @@ percent) but substantial numbers also in populous Java (roughly 10 to 15 percent
 Aceh, whose conflict was separatist rather than communal, is low (5 percent), a sign
 the outcome captures communal rather than armed-separatist violence. Adding
 province$\times$wave fixed effects attenuates the main absorbing effect from
-$-0.0112$ to $-0.0066$ (Table~\ref{tab:region_check}); the within-province effect
-remains significant at 5 percent under village clustering ($p = 0.014$) but only
-marginal under kabupaten clustering ($p = 0.15$), and the \emph{warga} margin does
+$-0.0186$ to $-0.0120$ (Table~\ref{tab:region_check}); the within-province effect
+remains significant at 1 percent under village clustering ($p = 0.002$) but only
+marginal under kabupaten clustering ($p = 0.06$), and the \emph{warga} margin does
 not survive province trends.
 
 \begin{table}[H]
@@ -3234,17 +3250,17 @@ Section~\ref{sec:robustness}. Because PODES conflict at wave $t$ covers the twel
 months before May enumeration, an earthquake that falls \emph{inside} that window
 gives a partial-exposure $t=0$ outcome, mixing pre- and post-shock months, while a
 shock that predates the window gives a clean, fully-post outcome. We audit every
-earthquake by exact date (Table~\ref{tab:timing_clean}, Panel A): among the 26
-stacked earthquakes, 90 percent of first-treated villages are clean-post, and the
+earthquake by exact date (Table~\ref{tab:timing_clean}, Panel A): among the 19
+stacked earthquakes, 73.7 percent are clean-post, and the
 partial-exposure share is dominated by the 2005-wave mega-events (the December 2004
 Aceh tsunami and March 2005 Nias earthquake), the early cohorts we already treat
 separately, while every major earthquake that carries the effect (Padang 2009, Pidie
 Jaya 2016, Lombok and Palu 2018) is clean-post. Restricting the estimate to
-clean-post cohorts, which drops the $23{,}191$ partial-exposure village-waves, does
-not weaken the result: if anything it is slightly larger ($-0.0130$ versus
-$-0.0112$, Panel B, a within-noise move consistent with attenuation of the
-partial-exposure $t=0$ outcome), and it turns the definition-stable \emph{warga}
-outcome marginally significant ($-0.0041$, $p = 0.06$). This restriction excludes the
+clean-post cohorts, which drops $54{,}628$ partial-exposure village-waves, does
+not weaken the result: if anything it is slightly larger ($-0.0206$ versus
+$-0.0186$, Panel B, a within-noise move consistent with attenuation of the
+partial-exposure $t=0$ outcome), and the definition-stable \emph{warga}
+outcome is significant at 1 percent ($-0.0072$, $p = 0.01$). This restriction excludes the
 partial cohorts, chiefly the 2004--05 Aceh and Nias mega-events, rather than
 re-timing them to a later clean wave, so it changes cohort composition; re-timing is
 the stricter alternative we do not implement.
@@ -3408,27 +3424,26 @@ chance assignment or of shaking too weak to cause damage.
 
 First, spatial randomization inference. Because earthquakes strike spatially
 clustered sets of villages rather than villages drawn independently, a design-based
-placebo must relocate the shocks while preserving their geography. For each of $2{,}000$
+placebo must relocate the shocks while preserving their geography. For each of $500$
 placebo draws we move every earthquake footprint to a random location among the
 never-treated villages, assigning placebo treatment to the nearest villages so as
 to approximately preserve each footprint's size and compactness (relocated
 footprints occasionally overlap, truncating a draw by about 16 percent on average),
 with the earthquake's true onset timing, and re-estimate the absorbing coefficient
 on the never-treated sample so that the true suppression cannot leak into the
-placebo control pool. The null's standard deviation ($0.006$) is 2.3 times the village-clustered standard error
-($0.0026$): the spatial null concedes that the uncertainty from a small number of
+placebo control pool. The null's standard deviation ($0.0085$) is 2.7 times the village-clustered standard error
+($0.0032$): the spatial null concedes that the uncertainty from a small number of
 large footprints is far greater than village clustering implies, which is the
 few-shocks concern made quantitative, and the actual estimate clears it anyway. And
-the distribution is mildly right-shifted (mean $+0.004$), which we attribute to the
+the distribution is mildly right-shifted (mean $+0.0029$), which we attribute to the
 placebo pool rather than to any mechanical effect: uniform-in-area placement
 oversamples sparser never-treated regions whose conflict levels and trends differ
-from the denser struck areas. The actual estimate ($-0.0112$) nonetheless lies
-below all but two placebo draws; with $k = 2$ of $B = 2{,}000$ draws at least as
+from the denser struck areas. The actual estimate ($-0.0186$) nonetheless lies
+below \emph{every} placebo draw; with $k = 0$ of $B = 500$ draws at least as
 negative, the randomization-inference convention $p = (k+1)/(B+1)$ gives a
-one-sided $p = 0.0015$, now resolved off the grid floor that a smaller $B$
-imposes. The result does not rest on the shift: recentering the null on its own
-mean, the actual deviation is exceeded by only $21$ of the $2{,}000$ draws
-(recentered two-sided $p = 0.011$). No
+one-sided $p = 0.002$, which is the grid floor at this $B$. The result does not
+rest on the shift: recentering the null on its own mean, the actual deviation is
+exceeded by only $8$ of the $500$ draws (recentered two-sided $p = 0.018$). No
 random spatial placement of the shocks reproduces the observed suppression.
 
 Second, for completeness we also permute the treatment cohort assignment
@@ -3442,10 +3457,10 @@ the spatial version above.
 
 Third, we run a wild cluster bootstrap for the deliberately conservative
 province-level clustering (28 clusters), using Webb weights and 9,999
-replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.144$
-for the composite outcome and $0.145$ for the definition-consistent
+replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.040$
+for the composite outcome and $0.255$ for the definition-consistent
 \emph{warga} outcome, so under this most demanding few-cluster inference the
-estimate does not reach conventional significance, a limitation we report
+composite clears 5 percent while the \emph{warga} arm does not, as reported
 in Table~\ref{tab:robust_cluster_nb2005}. Province-level inference with only
 28 clusters is the single most demanding test the estimate faces, and neither outcome clears conventional significance under it, while every less extreme clustering level (village and kabupaten) keeps the
 effect significant.
@@ -3634,8 +3649,8 @@ coefficient $-0.0269$), give SE $= 0.0080$--$0.0095$ across distance cutoffs of
 50--150~km ($t \approx -2.8$ to $-3.3$; $p<0.01$ at every cutoff, both outcomes).
 Alternative clustering brackets these: kabupaten-level clustering keeps the
 estimate significant, while province-level clustering (few clusters) is the
-conservative bound, at which a wild-cluster bootstrap no longer rejects at
-conventional levels ($p = 0.144$). The ordering
+conservative bound, at which a wild-cluster bootstrap still rejects at 5 percent
+($p = 0.040$). The ordering
 (village-clustered $<$ Conley $<$ kabupaten $<$ province) is
 exactly as spatial correlation predicts, and the effect remains significant
 under the distance-based correction appropriate for a localized physical
@@ -3643,7 +3658,7 @@ shock, though it is sensitive to the most conservative few-cluster inference.
 
 \subsection{Rare-Outcome Functional Form: Conditional Logit}
 
-Communal conflict is a rare binary outcome (2.5 percent pooled), so a
+Communal conflict is a rare binary outcome (2.6 percent pooled), so a
 linear probability model could in principle misbehave near the boundary.
 We re-estimate the absorbing design with a conditional (fixed-effects)
 logit, which conditions out the village effects without the incidental
