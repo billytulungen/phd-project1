@@ -3742,26 +3742,8 @@ pre-trend fails ($p<0.001$), we do not interpret it as a mechanism estimate.
     Pre-Trends\\\textit{Baseline: nb2005, window-aligned absorbing first
     exposure, no controls}}
   \label{tab:mech_mobilization_appendix}
-  \footnotesize
-  \begin{tabular}{lccccc}
-  \toprule
-  Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg \\
-   & pre-mean & ATT & & & ($p$) \\
-  \midrule
-  No mobile signal      & 0.108 & $-0.0038$        & (0.0059) & 0.520 & $+0.023$ (0.000) \\
-  Any street lighting   & 0.616 & $+0.0612^{***}$ & (0.0084) & 0.000 & $+0.031$ (0.000) \\
-  \bottomrule
-  \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
-    No mobile signal is the
-    indicator that a village has no mobile-phone reception; any street
-    lighting is built from PODES items r502a and r502b, whose 2018 redesign
-    from a two-category to a three-category item produces a level break
-    absorbed by the wave fixed effects. CS(2021): doubly-robust weighting, not-yet-treated controls, no covariates, on the nb2005 windowed sample of
-    $N=274{,}288$ village-waves. Both outcomes show significant pre-trends
-    (Pre\_avg $p<0.001$), so the ATT estimates cannot be interpreted causally.
-    Pre\_avg is the aggregate pre-treatment event-study mean with its
-    $p$-value in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
-  \end{tabular}
+  \small
+  \input{tables/tab_mech_mobilization_nb2005.tex}
 \end{table}
 
 \section{Social Capital: Pre-Trend-Failed Outcomes}
@@ -3784,37 +3766,8 @@ caution against causal interpretation.
   \caption{Social-Capital Outcomes with Failed Pre-Trends\\\textit{Baseline:
     nb2005, window-aligned absorbing first exposure, no controls}}
   \label{tab:mech_socialcapital_appendix}
-  \setlength{\tabcolsep}{3pt}\scriptsize
-  \begin{tabular}{lccccc}
-  \toprule
-  Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg \\
-   & pre-mean & ATT & & & ($p$) \\
-  \midrule
-  Sports-activity group (any)            & 0.886 & $-0.0132^{**}$ & (0.0059) & 0.025 & $+0.0062$ (0.139) \\
-  Sports groups (count)                  & 3.08  & $+0.0320$      & (0.0402) & 0.427 & $+0.1141$ (0.000) \\
-  Total village institutions (ihs, 2018--2024) & --- & $-0.0249$ & (0.0235) & 0.289 & $+0.1221$ (0.042) \\
-  \bottomrule
-  \multicolumn{6}{p{0.92\textwidth}}{\footnotesize
-    Sports-activity group (any) is an
-    indicator that the village has at least one active sports group; sports
-    groups (count) is the number of such groups; total village institutions is
-    the inverse-hyperbolic-sine of the count of village community institutions
-    (PKK, Karang Taruna, adat, farmer, water-user, and community groups). The
-    sports-group item count changes across waves, from 8 items in 2005 and 2008
-    to 10 items from 2011 onward, which introduces a level break absorbed by the
-    wave fixed effects; total village institutions is available for the
-    2018--2024 waves only. CS(2021): doubly-robust weighting, not-yet-treated controls,
-    no covariates, on the nb2005 windowed sample of
-    $N=274{,}288$ village-waves. The sports-count and total-institutions
-    outcomes show significant pre-trends (Pre\_avg column) and cannot be
-    interpreted causally. The sports-activity group indicator is the exception:
-    its post-treatment decline ($-1.3$ points) sits against an aggregate
-    pre-trend that does not reject ($p = 0.14$), but we flag it as suggestive
-    rather than dispositive given the 2018 questionnaire item-count redesign and
-    do not build the argument on it.
-    Pre\_avg is the aggregate pre-treatment event-study mean with its $p$-value
-    in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
-  \end{tabular}
+  \small
+  \input{tables/tab_mech_socialcapital_nb2005.tex}
 \end{table}
 
 \section{Heterogeneity: Warga Salvage and Group Structure}
@@ -4054,26 +4007,7 @@ discussion to targets where it could not have bitten.
   \caption{HonestDiD Relative-Magnitudes Identified Sets (Sun--Abraham $t_0$)}
   \label{tab:honestdid_nb2005}
   \small
-  \begin{tabular}{lcccc}
-  \toprule
-   & \multicolumn{2}{c}{Composite ($t_0 = -0.0174$)} & \multicolumn{2}{c}{\emph{Warga} ($t_0 = -0.0072$)} \\
-  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-  $\bar{M}$ & lower & upper & lower & upper \\
-  \midrule
-  0.0 (original) & $-0.025$ & $-0.009$ & $-0.014$ & $-0.001$ \\
-  0.5            & $-0.035$ & $-0.001$ & $-0.020$ & $+0.005$ \\
-  1.0            & $-0.047$ & $+0.011$ & $-0.028$ & $+0.013$ \\
-  1.5            & $-0.059$ & $+0.024$ & $-0.037$ & $+0.022$ \\
-  \bottomrule
-  \multicolumn{5}{p{0.86\textwidth}}{\footnotesize\textit{Notes:} 95 percent
-   robust identified sets under $\Delta^{RM}(\bar{M})$ (C-LF method,
-   $\alpha = 0.05$), computed on the window-aligned Sun--Abraham event study
-   (2 pre-periods, 4 post-periods) for the immediate effect $t_0$. The
-   composite identified set excludes zero through $\bar{M} \approx 0.5$; the
-   \emph{warga} set excludes zero only at $\bar{M} = 0$ and already includes it
-   by $\bar{M} = 0.5$. Source:
-   \citet{rambachan_roth2023}.} \\
-  \end{tabular}
+  \input{tables/tab_honestdid_sa_nb2005.tex}
 \end{table}
 
 %===============================================================================
