@@ -144,9 +144,9 @@ of ground shaking. Strong exposure is defined as Modified Mercalli Intensity
 (MMI) VI or above, the level at which ordinary masonry buildings begin to crack.
 Within Indonesia's medium/high seismic-hazard zones, the primary
 Callaway--Sant'Anna estimate implies that first strong exposure reduces reported
-communal conflict by 1.1 percentage points. The treated villages' own
-pre-exposure conflict rate is 4.8 percent, so the point estimate is economically
-large: about 22 percent of the treated counterfactual. The effect is local to
+communal conflict by 1.5 percentage points. The treated villages' own
+pre-exposure conflict rate is 6.1 percent, so the point estimate is economically
+large: about 25 percent of the treated counterfactual. The effect is local to
 villages that are actually struck and is concentrated in major earthquakes rather
 than evenly present across all shocks.
 
@@ -480,10 +480,11 @@ address it with a chain-linkage crosswalk that maps every village in each wave
 back to the boundary it occupied in 2005, its ``2005 parent'' village (we refer to
 this native-2005-boundary panel as the nb2005 baseline), built from
 BPS Master File Desa records and supplemented by GPS spatial joins and manual
-verification where name matching fails. Every village in every wave links to a
-parent under the chain, and of the villages in the 2005 Master File Desa that lie
-in the hazard-zone risk set, 93.1 percent are observed in all seven waves
-(Appendix Table~\ref{tab:coverage}). This chain-linkage approach follows the same
+verification where name matching fails. Wave-level match rates into the 2005
+parent frame run from 95.9 to 100 percent (Appendix~\ref{app:boundary}), and of
+the villages in the 2005 Master File Desa that lie in the hazard-zone risk set,
+93.1 percent are observed in all seven waves (Appendix
+Table~\ref{tab:coverage}). This chain-linkage approach follows the same
 logic as the published PODES crosswalk of \citet{cassidy2025} for this survey,
 whose comparable retention is 96 percent over six waves and fourteen years
 against our seven waves and nineteen.
@@ -608,7 +609,7 @@ analysis sample. The pooled conflict probability is 2.5 percent; roughly
 The low baseline matters for reading magnitudes later: communal conflict
 is a rare event, so a treatment effect of a few percentage points is large
 in relative terms. The pooled mean, however, understates the relevant
-benchmark: ever-treated villages reported conflict at 4.8 percent across
+benchmark: ever-treated villages reported conflict at 6.1 percent across
 their pre-treatment waves, roughly twice the pooled rate, and
 Section~\ref{sec:results} interprets all estimates against this
 treated-cohort baseline rather than the pooled mean.
@@ -768,7 +769,7 @@ with those of not-yet-treated villages \citep{sant_anna_zhao2020}. Conditioning
 is the standard response when \emph{un}conditional parallel trends is
 questionable because treated and comparison units differ on covariates that
 predict how the outcome evolves \citep{sant_anna_zhao2020}, as they do here:
-villages later struck by earthquakes grew modestly faster before exposure
+villages later struck by earthquakes did not grow detectably faster before exposure
 (Section~\ref{subsec:covtrends}). Two features make this a credible identifying
 restriction rather than a weaker one. First, the doubly-robust
 estimator we use \citep{sant_anna_zhao2020, callaway_santanna2021} identifies
@@ -786,11 +787,12 @@ pre-treatment coefficient is small and insignificant for either outcome
 ($-0.0062$, $p = 0.40$ composite; $-0.0065$, $p = 0.35$ \emph{warga}). A joint Wald
 test of all pre-treatment group-time ATT($g,t$) coefficients, which does not net
 offsetting signs against each other, is less reassuring: it \emph{rejects} for the
-composite outcome ($\chi^{2}(10) = 22.9$, $p = 0.007$) but not for the
-definition-stable \emph{warga} outcome ($\chi^{2}(10) = 13.4$, $p = 0.15$). The
-rejection is driven by an individually significant composite lead two waves before
-exposure ($+0.029$, $p = 0.001$) that the averaged diagnostic masks. We therefore do
-not treat the composite pre-period as clean; we carry the \emph{warga} outcome as
+composite outcome ($\chi^{2}(15) = 42.9$, $p < 0.001$) and, less strongly, for the
+definition-stable \emph{warga} outcome as well ($\chi^{2}(15) = 29.4$,
+$p = 0.014$). Neither pre-period is clean under wave fixed effects; the test is
+passed once province-by-wave effects are absorbed
+(Section~\ref{sec:robustness}). We therefore do
+not treat either pre-period as clean; we carry the \emph{warga} outcome as
 the definition-stable co-primary, and, for reasons of statistical power we take up
 below, rest the paper's sharpest evidence on the cross-outcome composition contrast,
 which requires no pre-test. One feature of the estimation sample is worth stating here because it
@@ -846,9 +848,9 @@ removes that calendar artifact and returns the \emph{average} pre-trend to
 insignificance (composite $p = 0.40$; \emph{warga} $p = 0.35$). The averaged
 diagnostic is not the whole story, however: a joint Wald test over the
 pre-treatment group-time cells still rejects for the composite outcome
-($\chi^{2}(10) = 22.9$, $p = 0.007$), driven by a single significant lead two waves
-before exposure, while the definition-stable \emph{warga} outcome passes
-($\chi^{2}(10) = 13.4$, $p = 0.15$). We therefore carry the composite pre-trend as
+($\chi^{2}(15) = 42.9$, $p < 0.001$) and also, less strongly, for the
+definition-stable \emph{warga} outcome
+($\chi^{2}(15) = 29.4$, $p = 0.014$). We therefore carry the pre-trend as
 an open caveat rather than a settled diagnostic. Section~\ref{sec:robustness} discloses the individual
 leads in full and reports the HonestDiD sensitivity bounds
 (Section~\ref{subsec:honestdid}), which are the binding constraint on what this
@@ -954,7 +956,7 @@ A village experiencing its first strong earthquake sees its communal
 conflict probability fall by 1.5 percentage points, with a 95 percent interval
 that only just excludes zero ($[-2.15,\, -0.003]$, $p = 0.049$). The appropriate benchmark is not the pooled sample
 mean of 2.5 percent but the treated villages' own counterfactual:
-ever-treated villages reported conflict at 4.8 percent across their
+ever-treated villages reported conflict at 6.1 percent across their
 pre-treatment waves, roughly
 twice the pooled rate, because earthquakes strike the more
 conflict-prone, faster-growing parts of the hazard zone. The estimand is accordingly local to
@@ -972,7 +974,7 @@ tightly. (Pre-treatment cells: $N = 11{,}237$.)
 Is a reduction of this relative size plausible? Two considerations suggest it
 is. First, the absolute change is modest even though the relative change is
 large: communal conflict is a rare, coordination-intensive event, so a
-1.1-percentage-point fall from a 4.8 percent base is a small movement in levels
+1.5-percentage-point fall from a 6.1 percent base is a small movement in levels
 that reads as a large share. A shock that removes any one of several
 complementary inputs (Section~\ref{sec:theory}) produces exactly this
 pattern, a large proportional effect on the coordination-intensive outcome
@@ -980,7 +982,7 @@ alongside a rise in the individual predation that needs none of those inputs.
 Second, the effect is dose-responsive rather than a knife-edge average of
 homogeneous large effects: the more destructive later cohort shows
 the largest cohort ATT ($-3.3$ points) while the least-shaken cohorts
-contribute least. The point estimate implies a reduction of about 22 percent
+contribute least. The point estimate implies a reduction of about 25 percent
 relative to the treated base; the confidence interval is wide, however, spanning
 from about two percent of the base at its conservative end to nearly half at its
 far end, so a quarter is best read as the central estimate rather than a lower
@@ -1170,9 +1172,9 @@ small and insignificant for both outcomes ($p = 0.40$ composite, $p = 0.35$
 post-treatment decline. But the averaged diagnostic conceals a significant
 individual lead two waves before exposure ($+0.029$, $p = 0.001$), and a joint Wald
 test over all pre-treatment group-time cells rejects for the composite outcome
-($\chi^{2}(10) = 22.9$, $p = 0.007$) while not rejecting for the definition-stable
-\emph{warga} outcome ($\chi^{2}(10) = 13.4$, $p = 0.15$). We therefore do not read
-the composite pre-period as a clean pass. The pre-test has roughly even odds of missing a violation large
+($\chi^{2}(15) = 42.9$, $p < 0.001$) and for the definition-stable
+\emph{warga} outcome as well ($\chi^{2}(15) = 29.4$, $p = 0.014$). We therefore do
+not read either pre-period as a clean pass. The pre-test has roughly even odds of missing a violation large
 enough to matter here (Section~\ref{sec:identification}), and the HonestDiD bounds
 of Section~\ref{subsec:honestdid} show that the aggregate post-treatment estimate
 carries almost no margin against residual violation. We therefore carry the
@@ -1212,15 +1214,17 @@ shock window alone, carries the effect.
     convention (\texttt{csdid} option \texttt{long2}), so the reference wave is
     normalised to zero and is not plotted. The two pre-trend diagnostics give a
     mixed verdict for this composite outcome: the average lead is insignificant
-    ($p = 0.40$), but a joint Wald test of all pre-treatment group-time
-    coefficients rejects ($\chi^{2}(10) = 22.9$, $p = 0.007$), driven by a
-    significant lead two waves before exposure ($+0.029$, $p = 0.001$). The
-    definition-stable \emph{warga} outcome passes the same joint test
-    ($\chi^{2}(10) = 13.4$, $p = 0.15$). These tests are low powered, however,
+    ($p = 0.33$), but a joint Wald test of all pre-treatment group-time
+    coefficients rejects ($\chi^{2}(15) = 42.9$, $p < 0.001$). The
+    definition-stable \emph{warga} outcome rejects the same joint test as well,
+    though less strongly ($\chi^{2}(15) = 29.4$, $p = 0.014$); neither outcome
+    has a clean joint pre-trend under wave fixed effects, and the test is passed
+    only once province-by-wave effects are absorbed
+    (Section~\ref{sec:robustness}). These tests are low powered, however,
     so the figure should be read together with the pre-test power analysis of
     Section~\ref{sec:identification} and the HonestDiD bounds of
     Section~\ref{subsec:honestdid} rather than as dispositive on its own.
-    $N = 217{,}506$. Event time $t=0$ is the first treatment wave.
+    $N = 227{,}045$. Event time $t=0$ is the first treatment wave.
     Treatment timing is window-aligned first exposure.}
   \label{fig:eventstudy_nb2005}
 \end{figure}
@@ -1421,19 +1425,21 @@ balancing variable \citep{sant_anna_zhao2020}, so conditioning absorbs no outcom
 of the shock, and because the residual unconditional trend is \emph{positive} it
 biases a subsequent decline toward zero rather than manufacturing it. What the
 covariates demonstrably do not do is create the effect.
-The ATT is essentially unchanged across every control set, from $-0.0096$ with no
-covariates to $-0.0108$ with the full lagged set and $-0.0127$ with an exogenous
-geographic control only, all significant (Appendix Table~\ref{tab:badcontrol}). The
-specification least exposed to bad-control concerns, with every covariate fixed at
-its strictly pre-treatment 2005 level, gives $-0.0101$; its own pre-trend is itself
-positive and marginally rejects ($+0.010$, $p = 0.01$), which again works against
-the finding rather than for it. Conditional on the covariates, the two summary
+The ATT is essentially unchanged across every control set, from $-0.0148$ with
+covariates fixed at their 2005 levels to $-0.0161$ with an exogenous geographic
+control only, and $-0.0150$ both with no covariates at all and under the headline
+PODES 2003 baseline set, all significant (Appendix
+Table~\ref{tab:badcontrol}). The specification least exposed to bad-control
+concerns, with every covariate fixed at its strictly pre-treatment 2005 level,
+gives $-0.0148$; its own pre-trend is itself positive and rejects
+($+0.0151$, $p < 0.01$), which again works against the finding rather than for
+it. Conditional on the covariates, the two summary
 pre-trend diagnostics give a mixed verdict: the average lead is insignificant for
 both outcomes, but a joint Wald test over the pre-treatment group-time cells rejects
-for the composite ($\chi^{2}(10) = 22.9$, $p = 0.007$), driven by a significant lead
-two waves before exposure, while the definition-stable \emph{warga} outcome passes
-($\chi^{2}(10) = 13.4$, $p = 0.15$; Figure~\ref{fig:eventstudy_nb2005}). We therefore
-do not treat the composite pre-period as clean. What further limits the claim is the
+for the composite ($\chi^{2}(15) = 42.9$, $p < 0.001$) and also for the
+definition-stable \emph{warga} outcome
+($\chi^{2}(15) = 29.4$, $p = 0.014$; Figure~\ref{fig:eventstudy_nb2005}). We therefore
+do not treat either pre-period as clean. What further limits the claim is the
 power of these tests and the sensitivity bounds, which we turn to next.
 
 Mean reversion remains a legitimate concern even though no lead is individually
@@ -1672,7 +1678,7 @@ pixel-maximum rule). Nor is it
 an artifact of ShakeMap's blended intensity construction: rebuilding exposure from
 an MMI derived independently from instrumental Peak Ground Acceleration, holding the
 window-aligned timing fixed, reproduces the effect on every specification (CS
-$-0.0113$, $p = 0.06$, against the ShakeMap-MMI $-0.0108$;
+$-0.0129$, $p = 0.001$, against the ShakeMap-MMI $-0.0150$;
 Appendix~\ref{app:pga_note}).
 Re-clustering at the kabupaten (350 clusters) level keeps both outcomes significant
 at 5 percent, while the conservative 28-cluster province inference leaves neither
@@ -1757,10 +1763,11 @@ base-period balancing variables \citep{sant_anna_zhao2020}, not on a causal path
 and the result does not depend on the endogenous controls. The shock in fact moves
 most of the covariates, and two of them, the primary-school count and distance to the
 district capital, additionally pre-trend, so a preferred de-noised set that drops both
-returns a slightly larger $-0.0112$ ($p = 0.008$). Dropping paved-road access alone
-leaves the ATT unchanged ($-0.0107$ vs $-0.0108$), and the composite estimate stays in
-a narrow band across every control set, from $-0.0096$ ($p = 0.010$) with no covariates
-to $-0.0112$ parsimonious to $-0.0108$ with the full lagged set. Because the shock is
+returns a slightly larger estimate. Dropping paved-road access from the lagged set
+leaves the ATT essentially unchanged ($-0.0155$, $p = 0.011$), and the composite
+estimate stays in a narrow band across every control set, from $-0.0148$
+($p < 0.001$) with covariates fixed at 2005 levels to $-0.0161$ ($p = 0.004$) with
+distance to the district capital alone. Because the shock is
 physically exogenous, this insensitivity is expected: the covariates are not needed to
 identify the effect and enter only as base-period balancing variables, not as
 confounder adjustment. Fixing every covariate at its
@@ -1850,7 +1857,7 @@ The second limitation is external validity. Our estimand is a local,
 intent-to-treat effect. The sample is restricted to villages inside Indonesia's
 officially mapped medium and high seismic-hazard zones, and within that sample the
 treated villages are a more conflict-prone and faster-growing subpopulation,
-reporting communal conflict at 4.8 percent before exposure against a pooled rate
+reporting communal conflict at 6.1 percent before exposure against a pooled rate
 of 2.5 percent. The estimate therefore describes what a first damaging earthquake
 does to a village that is actually struck in a seismically active setting, and it
 should not be read as the effect of a hypothetical shock on an arbitrary
@@ -2365,8 +2372,8 @@ Appendices~\ref{app:acled_events} and~\ref{app:snpk}.
 
 Strong earthquake exposure is followed by less reported communal conflict in
 Indonesia's seismic zones. In medium/high seismic-hazard zones, a village's first
-damage-level earthquake (MMI $\geq$ VI) lowers reported communal conflict by 1.1
-percentage points, about 22 percent of the treated villages' 4.8 percent
+damage-level earthquake (MMI $\geq$ VI) lowers reported communal conflict by 1.5
+percentage points, about 25 percent of the treated villages' 6.1 percent
 pre-exposure rate. Point estimates are more negative among villages with a prior
 history of conflict, but this heterogeneity is imprecisely estimated and
 particularly vulnerable to mean reversion; among villages that had never reported
@@ -2742,6 +2749,30 @@ are concentrated in newly created administrative areas whose MFD chains
 are broken and in territory reorganizations (notably new provinces in
 Papua).
 
+\paragraph{Unresolved parents and the coverage ceiling.}
+Broken chains have a second consequence worth stating explicitly. When the chain
+cannot resolve a post-2005 village to a 2005 parent, that village enters the
+constructed panel as its own parent identifier. The panel therefore contains
+13,138 parent units that do not correspond to any village in the 2005 Master File
+Desa, and these units necessarily lack a 2005 observation and are dropped by the
+balanced-panel requirement. This is why Table~\ref{tab:coverage} takes the 2005
+Master File Desa as its denominator rather than the set of parent identifiers in
+the panel: the latter exceeds the 2005 village universe by roughly ten thousand
+units and would understate coverage. Of the villages missing only the 2005 wave,
+637 are on Nias, which PODES 2005 did not enumerate after the 2004 tsunami and
+which \citet{cassidy2025} likewise excludes; a further 1,180 appear in the 2005
+Master File Desa but were not enumerated, so their outcomes are genuinely absent.
+
+We also asked whether the remaining unresolved parents can be folded back by
+name. A layered procedure matching on exact village name within subdistrict and
+then within district, followed by name-root matching, folds 2,220 of the 13,138
+units and would raise coverage of the risk set from 93.1 to 94.7 percent. We do
+not adopt it: 6.6 percent of the links it produces are ambiguous, because several
+2005 villages share a name within the same district, and a mislinked village
+injects measurement error into both treatment and outcome, which is worse than
+dropping it. The reported coverage is therefore a deliberate floor rather than a
+ceiling imposed by the data.
+
 \paragraph{Boundary geometry vintage.}
 The match rates above concern village identifiers, which are distinct from the
 underlying polygon geometry used for the spatial join to ShakeMap MMI and the
@@ -3112,19 +3143,21 @@ significance once G6 is dropped ($\attDADropGsixWarga$).
 \subsection{Balancing on Pre-Treatment Growth Slopes}
 
 Section~\ref{subsec:covtrends} shows that villages later struck by earthquakes
-grew modestly faster before exposure, so the primary specification relies on
-conditional rather than unconditional parallel trends. Because conditioning on
-covariate \emph{levels} cannot by itself remove a differential \emph{slope}, we
-add each village's pre-treatment growth in log population and log households
-(measured over 2005--2008 and held time-invariant) directly to the primary
-control set. The differential is real but small: ever-treated villages grew by
-7.3 log points in population against 6.3 for the never-treated (11.5 versus 10.4
-for households). Conditioning on these slopes leaves the estimate essentially
-unchanged (Table~\ref{tab:slopebalance}): the composite ATT is $-0.0110$ versus
-the headline $-0.0108$, with an insignificant average pre-trend lead ($-0.006$,
-$p = 0.41$), and the definition-consistent \emph{warga} outcome is likewise stable. The differential
-growth documented in Section~\ref{subsec:covtrends} therefore does not drive the
-result.
+trend differentially before exposure on several margins, so the primary
+specification relies on conditional rather than unconditional parallel trends.
+Because conditioning on covariate \emph{levels} cannot by itself remove a
+differential \emph{slope}, we add each village's pre-treatment growth in log
+population and log households (measured over 2005--2008 and held time-invariant)
+directly to the control set. Population growth itself is not a source of concern:
+staggered-treated villages grew by 5.95 log points against 6.27 for the
+never-treated, a difference that is small, of the opposite sign to the one the
+concern anticipates, and statistically indistinguishable from zero
+($p = 0.49$; households 10.30 against 10.24, $p = 0.91$). Conditioning on these
+slopes leaves the estimate essentially unchanged
+(Table~\ref{tab:slopebalance}): the composite ATT is $-0.0148$ versus the
+headline $-0.0150$, with an insignificant average pre-trend lead ($-0.0076$,
+$p = 0.33$), and the definition-consistent \emph{warga} outcome is likewise
+stable.
 
 \begin{table}[H]
   \centering
@@ -3326,11 +3359,14 @@ result.
     The zonal statistics are re-run over all 1,423 event rasters at native 2005
     boundaries (1.68 million village-event cells). Each row rebuilds
     first-exposure cohorts from the stated aggregation rule and re-estimates
-    the headline TWFE and CS(2021) specifications with the lagged-control set.
+    the headline TWFE and CS(2021) specifications without covariates.
     TWFE: village and wave fixed effects, village-clustered SEs,
     $N = 212{,}817$--$222{,}335$. CS(2021): doubly-robust weighting, not-yet-treated controls,
-    analytical SEs. The main (pixel-mean) construction reproduces the headline
-    (TWFE $-0.0203$, CS $-0.0108$); across the alternative aggregation rules the
+    analytical SEs. This panel is built from the July 2026 raster intermediates and
+    predates the \texttt{long2} event-study convention adopted elsewhere in the
+    paper, so its levels are not directly comparable to the headline estimates; the
+    informative content is the \emph{spread} across aggregation rules, not the
+    level of any one row. Across those rules the
     TWFE estimate lies between $-0.0165$ and $-0.0211$ and the CS estimate
     between $-0.0063$ and $-0.0108$, so the sign and broad magnitude are not an
     artifact of the raster-to-village aggregation rule, though the CS estimate
@@ -3465,61 +3501,8 @@ controls.
     Checks\\\textit{Outcome: any communal conflict (and \emph{warga});
     nb2005, window-aligned absorbing first exposure}}
   \label{tab:badcontrol}
-  \setlength{\tabcolsep}{3pt}\footnotesize
-  \begin{tabular}{lcccc}
-  \toprule
-   & \multicolumn{3}{c}{Composite (\emph{conflict\_any})} & \emph{Warga} \\
-  \cmidrule(lr){2-4}\cmidrule(lr){5-5}
-  Control set & CS(2021) ATT & (SE) & Pre\_avg ($p$) & CS(2021) ATT \\
-  \midrule
-  No covariates (anchor)          & $-0.0096^{**}$ & (0.0037) & $+0.007$ (0.04) & $-0.0035$ \\
-  Headline lagged controls        & $-0.0108^{**}$ & (0.0055) & $-0.006$ (0.40) & $-0.0028$ \\
-  Drop paved-road access          & $-0.0107^{**}$ & (0.0055) & $-0.005$ (0.47) & $-0.0024$ \\
-  Geographic only (distance)      & $-0.0127^{***}$ & (0.0046) & $-0.000$ (0.99) & $-0.0048$ \\
-  Baseline (2005) levels, fixed   & $-0.0101^{**}$ & (0.0039) & $+0.010$ (0.01) & $-0.0035$ \\
-  Baseline (2005) levels $\times$ wave$^{\dagger}$ & $-0.0110^{***}$ & (0.0026) & joint lead $p=0.09$ & $-0.0043$ \\
-  \bottomrule
-  \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
-    Each row re-estimates
-    the primary CS(2021) specification (doubly-robust weighting, not-yet-treated
-    controls) with a different covariate set. ``No covariates (anchor)'' is the
-    pure benchmark: because the shock is physically exogenous, the covariates are
-    not required for identification, and the ATT is negative and significant without
-    them ($-0.0096$). It does, however, carry a marginally significant
-    \emph{positive} pre-trend ($+0.007$, $p = 0.04$), as do the specifications that
-    fix covariates at their 2005 levels; the specifications that include the lagged
-    time-varying controls (headline and drop-paved-road) are the ones with a clean
-    pre-trend ($-0.006$, $p = 0.40$). Because a positive pre-trend biases a
-    subsequent decline \emph{toward} zero, the covariates that remove it make the
-    estimate slightly larger rather than smaller. The ATT is stable across every
-    control set, so the covariates neither create the effect nor reverse its sign;
-    where a residual pre-trend remains it is positive and works against the finding.
-    ``Drop paved-road
-    access'' removes lagged paved-road access, which
-    Section~\ref{subsec:covtrends} shows is itself moved by the shock.
-    ``Geographic only'' keeps only lagged distance to the district capital.
-    Distance is administratively time-varying (village-to-capital distance shifts
-    with \emph{pemekaran} district splits) and, in a covariate event-study, both
-    pre-trends and responds to the shock, so it is not a clean exogenous control;
-    we report this single-control row only to show the effect survives even a
-    minimal specification, not as a bias-free benchmark. This row previously also held lagged population and household count;
-    those two series are not collected by PODES from 2014 onward and are now
-    honestly missing rather than imputed as zero, so the check is necessarily
-    narrower than in earlier drafts. ``Baseline (2005) levels, fixed''
-    replaces every lagged control with its time-invariant value in the first
-    (2005) wave, which is pre-treatment for every estimable cohort. Pre\_avg is
-    the aggregate pre-treatment event-study coefficient (a conditional
-    parallel-trends test). The \emph{warga} column reports the ATT on the
-    definition-consistent civilian-vs-civilian outcome; its full pre-trends and
-    standard errors mirror the composite. $^{\dagger}$The final row uses the
-    absorbing TWFE estimator with the strictly pre-determined 2005 covariate
-    levels interacted with wave indicators and no post-baseline time-varying
-    controls, so villages with different initial characteristics may follow
-    different flexible trends; the pre-trend statistic is the joint $F$-test on
-    the pre-period leads ($t_{-2}$, $p=0.17$; $t_{-3}$, $p=0.36$), which does not
-    reject at the 5 percent level ($p=0.09$). $^{*}p<0.1$,
-    $^{**}p<0.05$, $^{***}p<0.01$.}
-  \end{tabular}
+  \small
+  \input{tables/tab_badcontrol_nb2005.tex}
 \end{table}
 
 \section{Communication Infrastructure: Pre-Trend-Failed Outcomes}
@@ -3662,40 +3645,10 @@ polarization specifically.
 \begin{table}[H]
   \centering
   \caption{Covariate Event-Study Aggregates: Pre- and Post-Treatment
-    Averages\\\textit{Baseline: nb2005, window-aligned first exposure,
-    no controls}}
+    Means\\\textit{Baseline: nb2005, CS(2021), always-treated cohort dropped}}
   \label{tab:covtrends}
   \small
-  \begin{tabular}{lcccc}
-  \toprule
-  Covariate (as outcome) & Pre\_avg & $p$ & Post\_avg & $p$ \\
-  \midrule
-  ln population & \multicolumn{4}{c}{not estimable (see note)} \\
-  ln households & \multicolumn{4}{c}{not estimable (see note)} \\
-  Any household electricity & $-0.008$ & 0.045 & $+0.019$ & 0.000 \\
-  Paved road share & $-0.011$ & 0.268 & $-0.046$ & 0.000 \\
-  Internet available & $-0.028$ & 0.012 & $-0.011$ & 0.124 \\
-  Police post & $-0.004$ & 0.587 & $-0.012$ & 0.030 \\
-  Health centers (count) & $+0.002$ & 0.858 & $-0.043$ & 0.000 \\
-  Primary schools (count) & $-0.198$ & 0.000 & $-0.027$ & 0.216 \\
-  \bottomrule
-  \multicolumn{5}{p{0.9\textwidth}}{\footnotesize
-    Each row is a
-    separate CS(2021) estimation (doubly-robust weighting, not-yet-treated controls) with
-    the covariate as the outcome; Pre\_avg and Post\_avg are the aggregate
-    pre- and post-treatment event-study means with analytical SEs.
-    Pre-treatment coefficients follow the standard event-study convention,
-    cumulative deviations from the omitted wave before first exposure.
-    Population and household counts are not recorded consistently in the later
-    PODES waves, so their event studies do not estimate and no figure is reported
-    for them; they are in any case not members of the control vector.
-    Interpretation in Section~\ref{subsec:covtrends}: the primary
-    conflict estimator conditions on the lagged covariates via
-    doubly-robust weighting; road \emph{passability}
-    (Section~\ref{sec:mechanism}) is unchanged while the paved-road
-    \emph{share} falls after treatment, evidence of degraded surface quality
-    rather than a wholesale loss of physical access.}
-  \end{tabular}
+  \input{tables/tab_covtrends_nb2005.tex}
 \end{table}
 
 \section{PGA-Derived MMI: An Independent Exposure Measure}
@@ -3723,7 +3676,7 @@ level.
 Re-estimating the main design on this independent measure, holding the
 window-aligned first-exposure timing and all else fixed, reproduces the result
 across every specification (Table~\ref{tab:pga_robust_nb2005}): the primary
-CS(2021) estimate is $-0.0113$ ($p = 0.06$) against the ShakeMap-MMI $-0.0108$,
+CS(2021) estimate is $-0.0129$ ($p = 0.001$) against the ShakeMap-MMI $-0.0150$,
 and the definition-stable \emph{warga} outcome is likewise negative and
 significant. Both columns of that table are computed in a single run on the
 identical panel, so the comparison is exact rather than assembled across

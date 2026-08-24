@@ -212,9 +212,9 @@ file write fh `" \texttt{reghdfe} with lagged controls; SE clustered at village 
 file write fh `" Column (2) dCdH: \texttt{did\_multiplegt\_dyn} (de Chaisemartin \&"' _n
 file write fh `" D'Haultf\oe{}ille, 2024), Effect\$_\ell\$ = ATT for switchers \$\ell\$ waves"' _n
 file write fh `" after first switch; Placebo\$_\ell\$ tests parallel trends \$\ell\$ waves before"' _n
-file write fh `" first switch. \$\dagger\$ Controls omitted in dCdH: lagged controls missing at"' _n
-file write fh `" wave 2005 (first nb2005 wave); all Effect\$_1\$ comparisons require wave 2005"' _n
-file write fh `" as baseline. TWFE with controls (\$-0.013^{***}\$) is the controls-adjusted"' _n
+file write fh `" first switch. \$\dagger\$ Controls omitted in dCdH: the estimator's"' _n
+file write fh `" switching design compares consecutive waves, and all Effect\$_1\$ comparisons"' _n
+file write fh `" require wave 2005 as baseline. TWFE with controls (\$-0.013^{***}\$) is the controls-adjusted"' _n
 file write fh `" benchmark. * \$p<0.1\$ ** \$p<0.05\$ *** \$p<0.01\$} \\"' _n
 file write fh `"\bottomrule"' _n
 file write fh `"\end{tabular}"' _n

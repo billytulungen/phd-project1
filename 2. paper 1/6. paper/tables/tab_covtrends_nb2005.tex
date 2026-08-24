@@ -1,0 +1,27 @@
+% Auto-generated oleh 29_covtrends_nb2005.do + build_covtrends_table.py
+\begin{tabular}{lcccc}
+\toprule
+Covariate & Pre-treatment & $p$ & Post-treatment & $p$ \\
+ & aggregate & & aggregate & \\
+\midrule
+Any household electricity & $-0.0156^{***}$ & 0.001 & $0.0027$ & 0.448 \\
+Paved road access & $0.0283^{***}$ & 0.007 & $-0.0591^{***}$ & 0.000 \\
+Internet available & $-0.0666^{***}$ & 0.000 & $0.0332^{***}$ & 0.000 \\
+Police post present & $-0.0044$ & 0.596 & $-0.0088$ & 0.123 \\
+Number of health centres & $-0.0057$ & 0.697 & $-0.0338^{**}$ & 0.022 \\
+Health centre present & $0.0070$ & 0.528 & $-0.0055$ & 0.382 \\
+Number of primary schools & $-0.2242^{***}$ & 0.000 & $-0.0776^{***}$ & 0.005 \\
+Distance to district capital & $0.3853$ & 0.458 & $1.6306^{***}$ & 0.000 \\
+\bottomrule
+\multicolumn{5}{p{0.9\textwidth}}{\footnotesize Each row runs the primary
+Callaway--Sant'Anna specification with the covariate as the outcome and no
+controls, on the analysis sample with the always-treated cohort dropped.
+A significant pre-treatment aggregate indicates that the covariate itself
+trends differentially before exposure, which is why the design conditions on
+covariates rather than assuming unconditional parallel trends. Population and
+household counts cannot be tested here: BPS stopped disseminating them after
+the 2011 wave, so they are missing for four of the seven waves and the
+event-study aggregate is not estimable. Their pre-treatment growth is examined
+separately over 2005--2008 in Section~\ref{subsec:slopebalance}.
+$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\
+\end{tabular}
