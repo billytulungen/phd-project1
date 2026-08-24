@@ -468,6 +468,7 @@ if `run_mech' {
     _step "B5.7" "1. dofiles/09_mech_mobilization_nb2005.do"                 // mobilization channel
     _step "B5.8" "1. dofiles/09_mech_socialcapital_nb2005.do"               // social capital channel
     _step "B5.9" "1. dofiles/09_mech_polarization_het_nb2005.do"             // polarization heterogeneity
+    _step "B5.10" "1. dofiles/09_mech_direct_nb2005.do"                      // direct capacity inputs: gotong, worship venues, linmas
 }
 
 ********************************************************************************
