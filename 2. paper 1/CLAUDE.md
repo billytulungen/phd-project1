@@ -94,18 +94,63 @@ Primary channel: **Economic Opportunity-Cost** (Becker 1968; Dube & Vargas 2013)
 1. **Parallel Trends:** test with pre-period event study (no pre-trend required)
 2. **Physical Exogeneity:** MMI determined by tectonic parameters — uncorrelated with social factors
 3. **No Anticipation:** villages do not adjust behavior before earthquake
-4. **SUTVA:** validate with volcanic hazard zone placebo (KRB Map)
+4. **SUTVA:** validate with distance-based spillover tests (neighbour spatial lag + 25/50 km donut sample); the volcanic-hazard-zone placebo is retired, see Mandatory Robustness Checks below
 
 ### Mandatory Robustness Checks (Paper 1 specific)
-1. Pre-trend test: event study ± 3 periods
-2. Oster (2019) coefficient stability: report implied δ
-3. Kinky Least Squares (KLS): Kripfganz & Kiviet (2021)
-4. Alternative MMI thresholds: MMI ≥ V and MMI ≥ VII
-5. PGA conversion: re-estimate using PGA converted to MMI (Wald et al. 1999)
-6. SUTVA placebo: re-estimate on volcanic hazard zone sample
-7. Alternative outcome: replace PODES with ACLED (2018–2024 only)
-8. Conley SEs: spatial HAC
-9. Alternative clustering: kabupaten and province level
+
+*Diperbarui 2026-08-25. Daftar lama disusun ketika desain primer masih TWFE
+statis. Sejak paper pindah ke DiD bergilir, sebagian item lama tidak lagi
+relevan dan sejumlah uji yang kini menopang identifikasi tidak ada di daftar
+itu. Yang di bawah ini adalah baterai yang benar-benar dijalankan dan
+dilaporkan `6. paper/main.tex`.*
+
+**A. Identifikasi dan pemilihan spesifikasi**
+1. Aturan seleksi spesifikasi: spesifikasi paling sederhana yang lolos uji
+   tren paralel bersyarat (kini FE desa + provinsi×gelombang)
+2. Pre-trend: rata-rata lead **dan** uji Wald gabungan, dengan opsi `long2`
+3. HonestDiD relative-magnitudes (Rambachan–Roth 2023), **dijangkarkan pada
+   spesifikasi preferensi**, bukan pada panel FE-gelombang
+4. Estimator robust-heterogenitas berdampingan: CS(2021), Sun–Abraham,
+   dCdH episodik non-absorbing, stacked event design
+5. Dekomposisi Goodman-Bacon (perbandingan terlarang)
+
+**B. Inferensi**
+6. Inferensi tingkat guncangan: bootstrap gempa, leave-one-out event
+7. Conley SE (spatial HAC); klaster kabupaten dan provinsi; klaster dua arah
+8. Koreksi pengujian berganda: Westfall–Young FWER dan Benjamini–Hochberg FDR
+
+**C. Perlakuan dan paparan**
+9. Ambang MMI alternatif: MMI ≥ V, ≥ VI, ≥ VII — **laporkan tanpa menyimpulkan
+   dose-response**; tangga ambang mengubah komposisi kohort, jadi kontras
+   intensitas bersandar pada perbandingan pita gempa-yang-sama
+10. Agregasi raster-ke-desa: mean/max/median/titik representatif + buang 5%
+    desa terluas
+11. Paparan turunan PGA (Wald dkk. 1999)
+12. Jendela riwayat katalog (tahun mulai katalog gempa)
+
+**D. Luaran dan sampel**
+13. Luaran definition-stable (`conflict_warga`) sebagai ko-primer
+14. SUTVA: spatial lag tetangga + sampel donat 25/50 km
+15. Plasebo artefak pelaporan (mis. kepala desa perempuan) dan randomization
+    inference
+16. Panel seimbang; buang kohort G6; buang provinsi Aceh
+17. Bentuk fungsional luaran langka: conditional logit
+18. Kontrol: baseline PODES 2003 × gelombang (bukan kovariat ter-lag), plus
+    uji bad-control dan slope-balance
+19. Oster (2019) kestabilan koefisien
+
+**Dipensiunkan**
+- *Kinky Least Squares (Kripfganz–Kiviet 2021).* Dirancang untuk bias
+  variabel-terabaikan pada regresi lintas-seksi; tidak menambah apa pun di
+  atas HonestDiD, yang menjawab pertanyaan yang sama (seberapa besar
+  pelanggaran yang bisa diserap) secara langsung untuk DiD. Tidak ada di
+  `main.tex` dan tidak perlu ditambahkan.
+- *Plasebo zona rawan gunung api.* Digantikan uji SUTVA berbasis jarak
+  (spatial lag + donat), yang menargetkan ancaman yang sama dengan variasi
+  yang benar.
+- *ACLED sebagai luaran pengganti.* Tumpang tindihnya hanya 2015–2024,
+  sehingga tidak bisa menopang desain bergilir; kini dipakai sebagai
+  pembanding kualitatif saja.
 
 ---
 
