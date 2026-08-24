@@ -480,18 +480,23 @@ address it with a chain-linkage crosswalk that maps every village in each wave
 back to the boundary it occupied in 2005, its ``2005 parent'' village (we refer to
 this native-2005-boundary panel as the nb2005 baseline), built from
 BPS Master File Desa records and supplemented by GPS spatial joins and manual
-verification where name matching fails; the balanced panel achieves match rates
-of 96 to 100 percent by wave. This chain-linkage approach follows the same logic
-as the published PODES crosswalk of \citet{cassidy2025} for this survey.
+verification where name matching fails. Every village in every wave links to a
+parent under the chain, and of the villages in the 2005 Master File Desa that lie
+in the hazard-zone risk set, 93.1 percent are observed in all seven waves
+(Appendix Table~\ref{tab:coverage}). This chain-linkage approach follows the same
+logic as the published PODES crosswalk of \citet{cassidy2025} for this survey,
+whose comparable retention is 96 percent over six waves and fourteen years
+against our seven waves and nineteen.
 Because villages
 created by later pemekaran are mapped back to their 2005 parent polygon,
 administrative splits cannot mechanically enter or exit the sample.
 Appendix~\ref{app:boundary} documents the procedure, match rates by wave, and
-two crosswalk-robustness re-estimations. Because each control enters lagged by one
-wave (for example, lagged village population), the controls are unavailable for the
-first analysis wave; after dropping observations with missing controls or
-outcomes, the analysis sample is $N = 222{,}335$ village-waves for the absorbing
-two-way fixed-effects specification and $N = 217{,}506$ for our primary
+two crosswalk-robustness re-estimations. Controls are baseline (PODES 2003,
+enumerated August 2002) village characteristics, entered in levels for the
+Callaway--Sant'Anna nuisance model and interacted with wave dummies in the
+two-way fixed-effects specifications; after dropping observations with missing
+controls or outcomes, the analysis sample is $N = 292{,}712$ village-waves for the
+absorbing two-way fixed-effects specification and $N = 227{,}045$ for our primary
 Callaway--Sant'Anna estimator, which identifies villages first shaken in waves
 3--8 (2008--2024). This effective restriction to
 2008--2024 is a by-design feature of the nb2005 baseline, not a data error.
@@ -2699,6 +2704,13 @@ decades through administrative subdivision (\textit{pemekaran}). A panel
 that ignores this either loses villages that change codes or treats
 offspring villages as new units, both of which would correlate
 mechanically with population growth and state expansion.
+
+\begin{table}[H]
+  \centering
+  \caption{From the 2005 Village Universe to the Analysis Sample\label{tab:coverage}}
+  \small
+  \input{tables/tab_coverage_nb2005.tex}
+\end{table}
 
 \paragraph{Procedure.}
 \sloppy
