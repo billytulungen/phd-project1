@@ -31,7 +31,7 @@ L=[r'% Auto-generated 24 Agu 2026 — jangan diedit tangan.',
    r'coefficient reverses sign to $+0.42$ years, about five months, which is not the',
    r'direction a reporting-artifact story predicts. The panel-B column for communal',
    r'conflict is the preferred specification of Section~\ref{subsec:preferred}.',
-   r'$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
+   r'Standard errors are clustered at the village level. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
    r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_placebo_admin_nb2005.tex','w').write('\n'.join(L)+'\n')
 print('tabel dua panel dibangun')

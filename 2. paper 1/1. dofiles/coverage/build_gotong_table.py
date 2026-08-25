@@ -39,7 +39,7 @@ L+=[r'\midrule',
  r'(09\_mech\_direct\_nb2005, master step B5.10). The 2021 wave was enumerated',
  r'during the COVID-19 period, which depresses collective activity in level;',
  r'wave fixed effects absorb that shock where it is common across villages.',
- r'$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
+ r'Standard errors are clustered at the village level. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
  r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_gotong_nb2005.tex','w').write('\n'.join(L)+'\n')
 print('\n'.join(L[5:14]))

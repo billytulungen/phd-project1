@@ -116,9 +116,10 @@
   \end{abstract}
 
   \vspace{1cm}
-  \noindent\textbf{Keywords:} earthquakes, communal conflict, Indonesia,
-  difference-in-differences, seismic zones, PODES, staggered treatment\\[0.5em]
-  \noindent\textbf{JEL Codes:} D74, Q54, O18, R12
+  \noindent\textbf{Keywords:} earthquakes, communal conflict, property crime,
+  composition of disorder, collective action, Indonesia,
+  difference-in-differences, staggered treatment\\[0.5em]
+  \noindent\textbf{JEL Codes:} D74, K42, Q54, O12, O18, R12
 \end{titlepage}
 
 \newpage
@@ -385,17 +386,6 @@ channel implies a \textit{positive} reduced-form effect, in which damage lowers
 income, lower income lowers the opportunity cost of fighting, and a lower
 opportunity cost raises conflict.
 
-% Fable audit note (2026-07-21): dejuan2020 (De Juan, Pierskalla & Schwarz 2020,
-% World Development) was previously co-cited here, and was the sole citation for
-% the parallel "post-disaster monitoring" passage in the mechanisms section
-% below, for an external-monitoring/deterrence claim. On inspection, De Juan
-% et al.'s actual mechanism is social cohesion from a common threat, moderated
-% by aid-distribution equity, not external-actor deterrence; it is a better fit
-% for the aid/institutional-persistence claim two paragraphs below (kept there)
-% and for the social-cohesion question in Section~\ref{subsec:mech_socialcapital}
-% (kept there too). Left only \citet{berman_et_al2011} here, which is
-% specifically about troop presence and the cost of violence; the parallel
-% passage below is updated the same way.
 \paragraph{Contact disruption and emergency coordination.}
 The competing channel runs the other way. Communal conflict requires
 inter-group contact: shared spaces, mobility, and the capacity to coordinate.
@@ -552,8 +542,8 @@ Indonesia underwent extensive administrative subdivision (\textit{pemekaran
 daerah}) in recent decades, the number of villages growing from roughly
 68,000 to 84,000, which poses a fundamental panel-construction challenge. We
 address it with a chain-linkage crosswalk that maps every village in each wave
-back to the boundary it occupied in 2005, its ``2005 parent'' village (we refer to
-this native-2005-boundary panel as the nb2005 baseline), built from
+back to the boundary it occupied in 2005, its ``2005 parent'' village. We call the
+resulting panel the \emph{2005-boundary panel} throughout. It is built from
 BPS Master File Desa records and supplemented by GPS spatial joins and manual
 verification where name matching fails. Wave-level match rates into the 2005
 parent frame run from 95.9 to 100 percent (Appendix~\ref{app:boundary}), and of
@@ -575,7 +565,7 @@ controls or outcomes, the analysis sample is $N = 292{,}712$ village-waves for t
 absorbing two-way fixed-effects specification and $N = 227{,}045$ for our primary
 Callaway--Sant'Anna estimator, which identifies villages first shaken in waves
 3--8 (2008--2024). This effective restriction to
-2008--2024 is a by-design feature of the nb2005 baseline, not a data error.
+2008--2024 is a by-design feature of the 2005-boundary panel, not a data error.
 
 \subsection{Raw Outcome Paths by Cohort}
 \label{subsec:cohortpaths}
@@ -668,10 +658,6 @@ similar tectonic settings, making the comparison group more coherent.
 The restricted sample covers Sumatra, Java, Bali, Nusa Tenggara, Sulawesi,
 Maluku, and Papua.
 
-% TODO(author): the "2010" vintage below is taken from the source PVMBG raster and
-% vector file set as we received them; we have not been able to independently
-% confirm this date against a citable published PVMBG document, so it should be
-% verified (or an explicit PVMBG source added) before submission.
 A natural concern is whether the hazard classification is itself endogenous to the
 earthquakes we study. The KRB zones we use are dated to 2010 in the source files;
 on that vintage they postdate the
@@ -733,9 +719,9 @@ treated-cohort baseline rather than the pooled mean.
 
 \begin{table}[htbp]
 \centering
-\caption{Descriptive Statistics: KRB Medium/High Hazard Zones, nb2005 Baseline}
+\caption{Descriptive Statistics: Medium and High Seismic-Hazard Zones}
 \label{tab:descriptive}
-\small
+\footnotesize
 \input{tables/tab_descriptive_nb2005.tex}
 \end{table}
 
@@ -822,7 +808,7 @@ by calendar year would produce fractional time labels and drop most treatment
 cohorts.
 
 \paragraph{Cohort composition.}
-Villages first exposed before or during 2005 are always-treated in the nb2005
+Villages first exposed before or during 2005 are always-treated in the 2005-boundary
 panel and are excluded from CS(2021) by the not-yet-treated control requirement.
 Cohorts G3--G8 (first treated 2008--2024) identify the estimator, with
 group-level ATTs estimable for G4 through G8 under the control
@@ -1013,8 +999,8 @@ closely comparable before the shocks arrived.
   \caption{Pre-Treatment Balance at the 2005 Wave: Eventually-Treated vs.\
     Never-Treated Villages, KRB Medium/High}
   \label{tab:balance_nb2005}
-  \small
-  \input{tables/tab_balance_nb2005.tex}
+  \footnotesize
+  \resizebox{\textwidth}{!}{\input{tables/tab_balance_nb2005.tex}}
 \end{table}
 
 Nine of the ten normalized differences \citep{imbens_wooldridge2009} fall below
@@ -1121,9 +1107,10 @@ ask what kind of disorder the shock moves.
 \begin{table}[!t]
   \centering
   \caption{Primary DiD Estimates: Effect of First MMI$\geq$VI Exposure on
-    Communal Conflict\\\textit{Baseline: nb2005 (2005--2024),
+    Communal Conflict\\\textit{2005-boundary panel, 2005--2024,
     KRB Medium/High}}
   \label{tab:staggered_nb2005}
+  \small
   \input{tables/tab_staggered_windowed_nb2005.tex}
 \end{table}
 
@@ -1295,7 +1282,7 @@ the decline is not an artifact of the staggered design.
   \caption{One Effect, Six Estimates: Convergence Across Identification
     Strategies\label{tab:convergence}}
   \small
-  \input{tables/tab_convergence_nb2005.tex}
+  \resizebox{\textwidth}{!}{\input{tables/tab_convergence_nb2005.tex}}
 \end{table}
 
 % fig:estimator_comparison moved to Appendix (Additional Data Figures)
@@ -1346,7 +1333,7 @@ them.
 \subsection{Event Study}
 
 Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
-the nb2005 primary baseline. Pre-treatment coefficients are cumulative deviations
+the 2005-boundary panel. Pre-treatment coefficients are cumulative deviations
 from the omitted wave immediately before first exposure. The average lead is
 small and insignificant for both outcomes ($p = 0.33$ composite, $p = 0.56$
 \emph{warga}), and the leads show no monotone trend building toward the
@@ -1390,7 +1377,7 @@ shock window alone, carries the effect.
     \footnotesize\textit{Note:} Dynamic ATT coefficients in event time
     (waves relative to first exposure), pre-treatment periods in blue and
     post-treatment in red, with pointwise 95\% confidence intervals.
-    Outcome: any communal conflict (composite). Baseline: nb2005 (primary).
+    Outcome: any communal conflict (composite). Sample: the 2005-boundary panel.
     Estimator: Callaway--Sant'Anna (2021) with doubly-robust weighting,
     not-yet-treated controls, and analytical influence-function standard
     errors. Pre-treatment coefficients are cumulative deviations from the
@@ -1759,10 +1746,6 @@ some point reached MMI$\geq$V, so the felt-but-undamaged group is too small to
 estimate on (791 village-waves). We therefore report no low-intensity contrast.
 \citet{bai2023} uses that band to identify a legitimacy-driven \emph{increase} in
 historical China; we cannot say whether the same band moves conflict here.
-% TODO(author): numbers reverified 2026-07-21 (diag_lowint_nocontrols_nb2005.log).
-% The low-intensity effect is now a marginal -0.0047 (p=0.07), not the pre-rebuild
-% -0.0115 (p<0.001); please confirm the softened "faint gradient" framing reads as
-% intended.
 
 \paragraph{HonestDiD sensitivity.}
 \label{subsec:honestdid}
@@ -1945,9 +1928,9 @@ What both agree on is the sign, and a positive differential pre-trend continuing
 into the post period would push a negative estimate toward zero rather than away
 from it, so the direction is conservative for the finding. Two post-treatment movements
 are informative: road \emph{passability} is unchanged but the paved-road
-\emph{share} falls ($-5.9$ pp, $p<0.001$), so contact disruption operates through
+\emph{share} falls ($-5.9$ percentage points, $p<0.001$), so contact disruption operates through
 connection quality and not basic access. Police-post presence moves in the same
-direction but does not reach significance ($-0.9$ pp, $p = 0.12$), so we cannot
+direction but does not reach significance ($-0.9$ percentage points, $p = 0.12$), so we cannot
 claim that formal village policing declines; what we can say is that it does not
 rise, which is what a surge in lasting local state presence would require.
 
@@ -2118,7 +2101,7 @@ interpersonal violence.
 
 \begin{table}[htbp]
   \centering
-  \caption{Mechanism Discrimination: CS(2021) by Outcome\\\textit{Baseline: nb2005, window-aligned first exposure}}
+  \caption{Mechanism Discrimination: CS(2021) by Outcome\\\textit{Window-aligned first exposure, 2005-boundary panel}}
   \label{tab:mechanism_crime_nb2005}
   \footnotesize
   \input{tables/tab_mechanism_crime_nb2005.tex}
@@ -2204,7 +2187,7 @@ therefore an informative equivalence bound, not a mere failure to reject.
     clears earthquake-level inference where the communal decline alone does not.}}
   \label{tab:composition_shocklevel}
   \footnotesize
-  \input{tables/tab_composition_shocklevel_nb2005.tex}
+  \resizebox{\textwidth}{!}{\input{tables/tab_composition_shocklevel_nb2005.tex}}
 \end{table}
 
 \begin{table}[htbp]
@@ -2537,7 +2520,7 @@ result as corroborating the capacity interpretation, not as establishing it.
   \centering
   \caption{Collective Capacity After Strong Shaking\label{tab:gotong}}
   \small
-  \input{tables/tab_gotong_nb2005.tex}
+  \resizebox{\textwidth}{!}{\input{tables/tab_gotong_nb2005.tex}}
 \end{table}
 
 \subsection{Suggestive Heterogeneity}
@@ -2554,7 +2537,7 @@ lagged-control set, and standard errors clustered at the village level).
 
 \begin{table}[htbp]
   \centering
-  \caption{Mechanism Heterogeneity: Interaction Regressions, nb2005 Baseline}
+  \caption{Mechanism Heterogeneity: Interaction Regressions}
   \label{tab:mechanism_het_nb2005}
   \footnotesize
   \input{tables/tab_mechanism_het_nb2005.tex}
@@ -2571,14 +2554,6 @@ village-level clustering, so we do not build the monitoring channel on it. We re
 the road null as a null on this moderator, not as evidence against the contact
 channel. The relevant margin for that channel is the communication infrastructure the shock disrupts, not road access, which typically stays passable after
 moderate shaking.
-% Fable audit note (2026-07-21): civelli_et_al2023 (Civelli, Gaduh, Rothenberg &
-% Wang 2023, Economic Journal) was previously cited here. That paper is about
-% urban sprawl and social capital in Indonesian cities and does not discuss
-% earthquakes or road damage; it was a mis-citation and is removed rather than
-% replaced. % TODO(author): if this road-passability claim needs a citation,
-% a source on road/infrastructure damage thresholds from moderate MMI shaking
-% (e.g. an engineering seismology or post-disaster infrastructure survey) would
-% fit better than any source currently in references.bib.
 
 The fourth prediction of Section~\ref{sec:theory} concerns group structure.
 Because communal violence is fought \emph{between} groups, the contact and
@@ -2646,7 +2621,7 @@ rather than a generic restoration of order, would predict.
 ACLED offers a useful but imperfect external check on a village-head-reported
 outcome. It covers Indonesia only from 2015, so it overlaps PODES in the
 2018--2024 waves and cannot validate the main 2009 Padang cohort. In the overlap,
-PODES communal conflict falls sharply ($-3.7^{***}$ pp) while ACLED events rise
+PODES communal conflict falls sharply ($-3.7^{***}$ percentage points) while ACLED events rise
 slightly (Appendix Table~\ref{tab:robust_acled_nb2005}); but reading the 24
 treated-village mob-violence events individually shows that two-thirds (16 of 24)
 are not inter-group communal fighting but vigilante, moral-policing, or
@@ -2809,7 +2784,7 @@ require ethics-board approval.
 
 \begin{table}[H]
   \centering
-  \caption{CS(2021) Group-Level ATT(g), nb2005 Primary Baseline\\
+  \caption{Callaway--Sant'Anna Group-Level ATT($g$)\\
     \textit{Takeaway: five of the six cohorts have negative ATTs; the only
     positive cohort is G6, the Aceh Pidie Jaya cohort, whose pre-treatment
     conflict rate sits at a post-conflict floor and can only revert upward.}}
@@ -2823,7 +2798,7 @@ require ethics-board approval.
 
 \begin{table}[H]
   \centering
-  \caption{Robustness: Kabupaten-Level Clustering, nb2005 Baseline\\
+  \caption{Robustness: Kabupaten-Level Clustering\\
     \textit{Takeaway: both outcomes remain significant at the 5 percent level
     under kabupaten clustering, though not under the more conservative
     province-level inference.}}
@@ -2865,7 +2840,7 @@ reported estimates.
 
 \begin{table}[H]
   \centering
-  \caption{Robustness: Outcome Variable Comparability, nb2005 Baseline\\
+  \caption{Robustness: Outcome Variable Comparability\\
     \textit{Takeaway: all three outcomes decline, including the enumerator's gate
     question in column 3, whose wording is identical in every wave from 2005 to
     2024. The sign of the result is therefore not an artifact of how conflict is
@@ -2934,7 +2909,7 @@ reported estimates.
     \footnotesize\textit{Note:} Point estimates and 95\% confidence
     intervals for the eight specifications in
     Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict.
-    Baseline: nb2005, window-aligned exposure timing. The takeaway is not the
+    Sample: the 2005-boundary panel, window-aligned exposure timing. The takeaway is not the
     exact equality of coefficients across estimators but the stability of the
     sign and magnitude: all eight estimates are negative and significant (the
     pooled CS ATT at 5 percent, the rest at 1 percent) and lie in a narrow band
@@ -3147,7 +3122,7 @@ notes for every event ship with the replication package.
 \begin{table}[H]
   \centering
   \caption{Placebo Outcomes from the Same PODES Form: Village-Head Age and
-    Sex\\\textit{Baseline: nb2005, window-aligned first exposure; waves
+    Sex\\\textit{2005-boundary panel, window-aligned first exposure; waves
     2005--2024 excluding 2011}}
   \label{tab:placebo_admin}
   \small
@@ -3195,7 +3170,7 @@ the shorter windows rather than resolve the question by assertion.
 \begin{table}[H]
   \centering
   \caption{Sensitivity to the Earthquake Catalogue Start Year\label{tab:lookback}}
-  \small
+  \footnotesize
   \input{tables/tab_lookback_nb2005.tex}
 \end{table}
 
@@ -3405,7 +3380,7 @@ the stricter alternative we do not implement.
   \centering
   \caption{Benchmark TWFE: Survey-Window-Aligned MMI Exposure and
     Communal Conflict\\
-    \textit{Baseline: nb2005, KRB Medium/High}}
+    \textit{2005-boundary panel, medium and high hazard zones}}
   \label{tab:main_nb2005}
   \small
   \input{tables/tab_main_windowed_nb2005.tex}
@@ -3423,7 +3398,7 @@ the stricter alternative we do not implement.
     never-treated vs.\ timing comparisons, 3.1\% from timing vs.\ timing, and
     23.8\% from the forbidden already-treated comparisons, which return
     $-0.0205$ against $-0.0173$ for the clean comparisons.
-    Baseline: nb2005, $D_{treat}$ (absorbing, window-aligned first exposure),
+    Sample: the 2005-boundary panel. $D_{treat}$ is absorbing, window-aligned first exposure,
     balanced panel $N = 303{,}457$.
     Source: \citet{goodman_bacon2021}.}
   \label{fig:bacon_nb2005}
@@ -3440,7 +3415,7 @@ and significant, so we report it rather than rely on the joint test alone.
 \begin{table}[H]
   \centering
   \caption{dCdH Non-Absorbing Treatment Estimate\\
-    \textit{Baseline: nb2005, KRB Medium/High}}
+    \textit{2005-boundary panel, medium and high hazard zones}}
   \label{tab:dcdh_nb2005}
   \input{tables/tab_dcdh_nb2005.tex}
 \end{table}
@@ -3484,10 +3459,10 @@ stable.
 \begin{table}[H]
   \centering
   \caption{Robustness: Conditioning on Pre-Treatment Growth Slopes\\
-    \textit{Baseline: nb2005, window-aligned first exposure, CS(2021)}}
+    \textit{2005-boundary panel, window-aligned first exposure, Callaway--Sant'Anna}}
   \label{tab:slopebalance}
   \setlength{\tabcolsep}{3pt}\footnotesize
-  \input{tables/tab_slopebalance_nb2005.tex}
+  \resizebox{\textwidth}{!}{\input{tables/tab_slopebalance_nb2005.tex}}
 \end{table}
 
 \subsection{Cohort and Event Dependence: Leave-One-Out}
@@ -3524,7 +3499,7 @@ sign.
 \begin{table}[H]
   \centering
   \caption{Leave-One-Cohort-Out\\
-    \textit{Baseline: nb2005, no controls (all six cohorts estimable).
+    \textit{2005-boundary panel, no controls so that all six cohorts are estimable.
     Takeaway: every re-estimate stays negative, so no single cohort
     drives the result.}}
   \label{tab:loco_nb2005}
@@ -3611,7 +3586,7 @@ event and does not depend on the catalogue start year.
 
 \begin{table}[H]
   \centering
-  \caption{Robustness: Alternative MMI Thresholds, nb2005 Baseline\\
+  \caption{Robustness: Alternative Shaking Thresholds\\
     \textit{Takeaway: the effect is negative and significant under the absorbing
     design at all three thresholds, but the ladder is not monotone. The TWFE
     estimate is largest at MMI$\geq$VI, and the CS estimate at MMI$\geq$VII is
@@ -3656,10 +3631,10 @@ not driving the result.
 \begin{table}[H]
   \centering
   \caption{Robustness: Alternative Raster-to-Village Exposure
-    Constructions\\\textit{Outcome: any communal conflict; nb2005,
+    Constructions\\\textit{Outcome: any communal conflict; 2005-boundary panel,
     window-aligned absorbing first exposure, no covariates}}
   \label{tab:altmmi_nb2005}
-  \small
+  \footnotesize
   \input{tables/tab_altmmi_nb2005.tex}
 \end{table}
 
@@ -3783,10 +3758,10 @@ controls.
   \centering
   \caption{Robustness to the Control Set: Bad-Control and Baseline-Covariate
     Checks\\\textit{Outcome: any communal conflict (and \emph{warga});
-    nb2005, window-aligned absorbing first exposure}}
+    2005-boundary panel, window-aligned absorbing first exposure}}
   \label{tab:badcontrol}
   \small
-  \input{tables/tab_badcontrol_nb2005.tex}
+  \resizebox{\textwidth}{!}{\input{tables/tab_badcontrol_nb2005.tex}}
 \end{table}
 
 \section{Communication Infrastructure: Pre-Trend-Failed Outcomes}
@@ -3809,8 +3784,7 @@ pre-trend fails ($p<0.001$), we do not interpret it as a mechanism estimate.
 \begin{table}[H]
   \centering
   \caption{Communication-Infrastructure Outcomes with Failed
-    Pre-Trends\\\textit{Baseline: nb2005, window-aligned absorbing first
-    exposure, no controls}}
+    Pre-Trends\\\textit{2005-boundary panel, window-aligned absorbing first exposure, no controls}}
   \label{tab:mech_mobilization_appendix}
   \small
   \input{tables/tab_mech_mobilization_nb2005.tex}
@@ -3834,9 +3808,9 @@ caution against causal interpretation.
 \begin{table}[H]
   \centering
   \caption{Social-Capital Outcomes with Failed Pre-Trends\\\textit{Baseline:
-    nb2005, window-aligned absorbing first exposure, no controls}}
+    2005-boundary panel, window-aligned absorbing first exposure, no controls}}
   \label{tab:mech_socialcapital_appendix}
-  \small
+  \footnotesize
   \input{tables/tab_mech_socialcapital_nb2005.tex}
 \end{table}
 
@@ -3860,7 +3834,7 @@ polarization specifically.
 \begin{table}[H]
   \centering
   \caption{Warga Salvage: Composite versus Definition-Stable Outcome by Moderator
-    (nb2005 Baseline)}
+    (2005-Boundary Panel)}
   \label{tab:het_warga}
   \footnotesize
   \input{tables/tab_het_warga_nb2005.tex}
@@ -3869,11 +3843,11 @@ polarization specifically.
 \begin{table}[H]
   \centering
   \caption{Polarization versus Fractionalization, Ethnic and Religious
-    (nb2005 Baseline)}
+    (2005-Boundary Panel)}
   \label{tab:het_pvsf}
   \footnotesize
   \setlength{\tabcolsep}{3pt}
-  \input{tables/tab_het_pvsf_nb2005.tex}
+  \resizebox{\textwidth}{!}{\input{tables/tab_het_pvsf_nb2005.tex}}
 \end{table}
 
 \section{Covariate Trajectories: CS(2021) on Observables}
@@ -3882,7 +3856,7 @@ polarization specifically.
 \begin{table}[H]
   \centering
   \caption{Covariate Event-Study Aggregates: Pre- and Post-Treatment
-    Means\\\textit{Baseline: nb2005, CS(2021), always-treated cohort dropped}}
+    Means\\\textit{Baseline: 2005-boundary panel, CS(2021), always-treated cohort dropped}}
   \label{tab:covtrends}
   \small
   \input{tables/tab_covtrends_nb2005.tex}
@@ -4002,12 +3976,26 @@ supports.
 
 \begin{figure}[H]
   \centering
-  \subfloat[CS(2021), nb2005]{%
+  \subfloat[CS(2021), 2005-boundary panel]{%
     \includegraphics[width=0.48\textwidth]{fig_eventstudy_csdid_nb2005.pdf}}
   \hfill
-  \subfloat[dCdH, nb2005]{%
+  \subfloat[dCdH, 2005-boundary panel]{%
     \includegraphics[width=0.48\textwidth]{fig_eventstudy_dcdh_nb2005.pdf}}
-  \caption{Event Study: nb2005 Primary Baseline (Average Lead Insignificant; Joint Test Rejects for the Composite)}
+  \caption{Event Study, 2005-boundary panel: Callaway--Sant'Anna and
+    de Chaisemartin--D'Haultfoeuille\\
+    \footnotesize\textit{Note:} Dynamic effects in event time, waves relative to
+    first MMI$\geq$VI exposure, with pointwise 95 percent confidence intervals.
+    Outcome: any communal conflict. Panel (a) is Callaway--Sant'Anna (2021),
+    doubly-robust, not-yet-treated controls, \texttt{long2} convention,
+    $N = 227{,}045$; it is the same estimator plotted in
+    Figure~\ref{fig:eventstudy_nb2005} and is reproduced here beside the
+    episodic estimator for comparison. Panel (b) is the
+    de Chaisemartin--D'Haultfoeuille non-absorbing interval estimator on the
+    same panel. Under wave fixed effects the average pre-treatment lead is
+    insignificant for both outcomes while the joint Wald test rejects; the
+    preferred province-by-wave specification passes both
+    (Section~\ref{sec:robustness}).}
+  \label{fig:eventstudy_appendix}
 \end{figure}
 
 \section{HonestDiD Sensitivity Bounds}
