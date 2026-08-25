@@ -228,6 +228,10 @@ if `run_prep' {
     * i.e. bad controls. Every downstream step now loads this panel.
     * See quality_reports/2026-07-28_primary_spec_RESOLUTION.md.
     _step "B0.0b" "1. dofiles/00b_build_analysis_panel_nb2005.do"             // -> analysis_panel_nb2005.dta (b0_*, bxw_*)
+    * B0.0c (2026-08-25): panel nasional penuh untuk B5.11. Tanpa langkah ini
+    * B5.11 mati r(601) di mesin bersih, karena berkasnya hanya lahir bila 00b
+    * dijalankan dengan $FULLSAMPLE=1 dan tidak ada langkah yang melakukannya.
+    _step "B0.0c" "1. dofiles/00c_build_fullnational_panel_nb2005.do"          // -> analysis_panel_fullnational_nb2005.dta
     * B0.1 DISABLED 2026-07-17. It rebuilt firstexp_windowed_nb2005.dta from
     * "4. cleandata/mmi_event_raw.csv" (5 May, 2003-anchored, 1,676,710 rows) and so
     * OVERWROTE B0.0's native-2005 cohort (built from mmi_event_native_b2005.csv,
@@ -340,6 +344,16 @@ if `run_robust' {
     _pystep "B3.5c" "`GIS_PYTHON'" "1. dofiles/gis/08_build_firstexp_loeo_lowint.py" // -> firstexp_loeo (feeds B3.6)
     _step "B3.6" "1. dofiles/08_loco_loeo_nb2005.do"                         // LOCO/LOEO -> tab_loco
     _step "B3.7" "1. dofiles/diag_g6_nocontrols_nb2005.do"                   // G6 panel for tab_loco Panel B
+    * B3.7b (2026-08-25): produser pga_event_raw.csv. Sampai hari ini
+    * gis/04a_pga_spatial_join.py tidak terdaftar di master mana pun, sehingga
+    * keluarannya lahir dari run manual lalu hilang, dan B3.8 mati r(601) pada
+    * run 25 Agustus. Dijaga: hanya jalan bila berkasnya belum ada, karena
+    * zonal join PGA mahal dan rasternya butuh drive arsip.
+    capture confirm file "4. cleandata/pga_event_raw.csv"
+    if _rc {
+        _pystep "B3.7b" "`GIS_PYTHON'" "1. dofiles/gis/04a_pga_spatial_join.py"
+    }
+    else di as text "[B3.7b] SKIP: pga_event_raw.csv sudah ada"
     _step "B3.8" "1. dofiles/33_pga_windowed_robust_nb2005.do"              // PGA-derived MMI -> tab_pga_robust
     _step "B3.9" "1. dofiles/08_snpk_analysis.do"                            // SNPK companion -> tab_snpk
 }
@@ -502,7 +516,17 @@ if `run_fig' {
     // dari run manual dan bisa jadi stale tanpa ada yang tahu. Yang ini tidak
     // mengulangi pola itu. Ia menguji outcome GATE (perkelahian massal apa pun
     // jenisnya) terhadap conflict_any dan conflict_ws pada panel yang sama.
-    _step "B6.4" "1. dofiles/diagnostics/zz_gate_outcome_battery.do"          // gate/non-komunal vs komposit (log only)
+    * B6.4 DIKELUARKAN 2026-08-25. zz_gate_outcome_battery.do adalah skrip
+    * DIAGNOSTIK (awalan zz_), bukan tahap analisis, dan tidak memproduksi tabel
+    * atau figur yang dipakai main.tex. Pada run 25 Agustus ia memulai, selesai
+    * normal menurut lognya sendiri (ditutup 21:30:53), tetapi _step tidak pernah
+    * melaporkan OK dan master berhenti di situ: [B7] dan blok ringkasan tidak
+    * pernah dieksekusi, sehingga run 3 jam berakhir tanpa vonis $FAILED.
+    * Sebabnya tidak berhasil dipastikan di tingkat semantik Stata; hipotesis
+    * `clear all` gugur karena skrip yang berhasil pun memakainya. Karena ia
+    * diagnostik murni, biayanya nol dan risikonya terbukti fatal, ia dijalankan
+    * manual bila diperlukan:  do "1. dofiles/diagnostics/zz_gate_outcome_battery.do"
+    * _step "B6.4" "1. dofiles/diagnostics/zz_gate_outcome_battery.do"          // gate/non-komunal vs komposit (log only)
     * NOTE: 08_honestdid_dcdh_nb2005.do is intentionally NOT called — it errors
     *   (r199, malformed /// continuation) and feeds no displayed exhibit; the
     *   paper's HonestDiD table uses the Sun-Abraham run above.
@@ -550,19 +574,23 @@ if `run_paper' {
     _step "B7.10" "1. dofiles/mechanism/09_gotong_mechanism_nb2005.do"
     _step "B7.11" "1. dofiles/12_cohort_paths_nb2005.do"              // -> fig_cohort_paths
 
-    * --- sinkronkan keluaran eksportir Stata ke folder yang dibaca paper ----
-    * 83 eksportir menulis ke 5. output/tables/, main.tex membaca dari
-    * 6. paper/tables/. Tanpa langkah ini menjalankan ulang pipeline tidak
-    * memperbarui paper. Skripnya menurunkan sendiri daftar tabel milik
-    * coverage/ dan tidak menyentuhnya.
-    _pystep "B7.19" "`GIS_PYTHON'" "1. dofiles/coverage/sync_paper_tables.py"
-
-    * --- pembangun tabel: satu runner, gagal keras kalau ada yang error -----
-    _pystep "B7.20" "`GIS_PYTHON'" "1. dofiles/coverage/run_all_builders.py"
 }
 
 
 _step "Z.1" "1. dofiles/_deescape_math_tables.do"
+
+* Z.1b: sinkronkan tabel ke folder yang dibaca paper.
+* HARUS sesudah Z.1: Z.1 memperbaiki escape matematika di 5. output/tables/,
+* dan menyalin sebelum itu akan membawa versi mentah ke paper (terbukti
+* 2026-08-25). 83 eksportir menulis ke 5. output/, main.tex membaca 6. paper/.
+_pystep "Z.1b" "`GIS_PYTHON'" "1. dofiles/coverage/sync_paper_tables.py"
+
+* Z.1c: pembangun tabel coverage/ dan numbers_auto.tex.
+* HARUS paling akhir dari rantai tabel: build_numbers_auto.py MEMBACA
+* 6. paper/tables/, jadi ia hanya benar setelah Z.1 (de-escape) dan Z.1b (sync).
+* Runner gagal keras bila satu pembangun error, supaya tabel yang diam-diam
+* tidak diperbarui tidak bisa lolos tanpa suara.
+_pystep "Z.1c" "`GIS_PYTHON'" "1. dofiles/coverage/run_all_builders.py"
 
 * ── Z.2: bersihkan scratch di 3. temp ────────────────────────────────────────
 * `3. temp/` bukan folder scratch meski namanya begitu: di dalamnya bercampur
