@@ -425,7 +425,8 @@ be observably degraded: direct measures of contact and mobilization capacity
 should deteriorate after exposure. Monitoring is the
 least directly measured, since its post-disaster surge works through temporary
 external actors PODES does not record; the one durable village-level state-presence
-proxy, police-post presence, if anything falls (Section~\ref{subsec:mech_mobilization}).
+proxy, police-post presence, does not rise and if anything declines, though not
+significantly (Section~\ref{subsec:mech_mobilization}).
 Fourth, because communal violence is fought \emph{between} groups, the contact and
 mobilization inputs are more available where the population is more polarized, so the
 conflict-reducing effect should be larger where pre-treatment group
@@ -1187,10 +1188,14 @@ conventional levels ($p = 0.056$), but we report the individual placebos rather
 than the joint test alone: the nearest one is $+0.010$ (SE $=0.005$), which is
 significant at 5 percent and carries the opposite sign to the effect. The
 episodic effect is comparable in magnitude to the absorbing estimates (TWFE
-$-0.019$, pooled CS ATT $-0.011$), as expected since it captures only fresh switching, not cumulative exposure. The comparison also bounds the dilution. Because the absorbing estimate averages
-over post-exposure waves in which villages have largely recovered, it should sit
-closer to zero than the fresh-exposure effect, and the pooled CS ATT does
-($-0.011$ against $-0.015$). The benchmark TWFE is larger in magnitude
+$-0.019$, pooled CS ATT $\attHeadline$), as expected since it captures only fresh
+switching, not cumulative exposure. The two are equal at $-0.015$, so this comparison does not
+discriminate between a persistent effect and one concentrated early: an absorbing
+average over horizons that are strongly negative at first and near zero later can
+match a fresh-exposure estimate without either implying persistence. The direct
+evidence on duration is the event study, which places the effect in the wave of
+exposure and the wave after and finds the later horizons individually imprecise
+(Section~\ref{sec:results}). The benchmark TWFE is larger in magnitude
 ($-0.019$), but it weights cohorts differently and is the estimator the
 heterogeneity-robust methods are designed to correct, so we do not read that
 contrast as evidence on duration. The episodic dynamics speak to duration
@@ -1438,11 +1443,15 @@ Second, once we treat the earthquake, rather than the village, as the unit of
 assignment, the effect is negative but only marginally significant. A stacked
 event-by-event design over these 19 events,
 with inference bootstrapped at the
-shock level, gives a short-run effect of $-0.017$ to $-0.018$ across weightings, in
-line with the Sun--Abraham and dCdH estimates. But its standard error, about
-$0.009$, is roughly three times the naive independent-events value, because the
-assignment unit is the earthquake and there are few of them; the effect is then
-significant only at the ten percent level ($p = 0.05$ under the event bootstrap).
+shock level, gives $-0.0242$ under treated-village weighting with an earthquake
+bootstrap interval of $[-0.047,\,-0.007]$ ($p = 0.01$), $-0.0237$ pooled and
+variance-weighted ($p<0.001$), and $-0.0222$ with disjoint controls ($p = 0.02$).
+Its standard error under the bootstrap, about $0.010$, is roughly three times the
+naive independent-events value, because the assignment unit is the earthquake and
+there are few of them. The exception is the equal-event mean, $-0.0148$, which is
+not distinguishable from zero ($p = 0.34$): the effect survives shock-level
+inference when earthquakes are weighted by how many villages they treat, and does
+not when each of the 19 counts equally.
 We report every event-level estimand, weighting, and inference procedure side by
 side in Table~\ref{tab:event_inference}, and detail the stacked construction in
 Appendix~\ref{app:event_inference_detail}, so that the main results table does not
@@ -1553,13 +1562,13 @@ balancing variable \citep{sant_anna_zhao2020}, so conditioning absorbs no outcom
 of the shock, and because the residual unconditional trend is \emph{positive} it
 biases a subsequent decline toward zero instead of manufacturing it. What the
 covariates demonstrably do not do is create the effect.
-The ATT is essentially unchanged across every control set, from $\prefCov$ with
+The ATT is essentially unchanged across every control set, from $-0.0148$ with
 covariates fixed at their 2005 levels to $-0.0161$ with an exogenous geographic
-control only, and $\attHeadline$ both with no covariates at all and under the headline
+control only, and $-0.0150$ both with no covariates at all and under the headline
 PODES 2003 baseline set, all significant (Appendix
 Table~\ref{tab:badcontrol}). The specification least exposed to bad-control
 concerns, with every covariate fixed at its strictly pre-treatment 2005 level,
-gives $\prefCov$; its own pre-trend is itself positive and rejects
+gives $-0.0148$; its own pre-trend is itself positive and rejects
 ($+0.0151$, $p < 0.01$), which again works against the finding, not for it. Conditional on the covariates, the two summary
 pre-trend diagnostics give a mixed verdict: the average lead is insignificant for
 both outcomes, but a joint Wald test over the pre-treatment group-time cells rejects
@@ -1836,9 +1845,8 @@ $p = 0.236$), with an average pre-trend that does not reject
 ($+0.0034$, $p = 0.559$); province$\times$wave
 fixed effects, the preferred specification, move the coefficient from
 $\waveFeMain^{***}$ to $\provWaveMain^{***}$ and leave it significant; and a forward-lag
-placebo is negative and significant at the 5 percent level ($-0.0123$,
-$t = -2.26$) instead of a clean null, which we
-disclose (Appendix~\ref{app:robust_detail}).
+placebo is a clean null ($-0.0045$, $t = -0.84$, $p = 0.40$), so the design shows no
+sign of anticipatory adjustment (Appendix~\ref{app:robust_detail}).
 
 Selection on unobservables is an unlikely explanation: under the \citet{oster2019}
 coefficient-stability test, adding the controls moves the estimate \emph{away} from
@@ -1861,9 +1869,10 @@ functional-form artifact of the rare binary outcome (Appendix~\ref{app:robust_de
 Parallel trends in the outcome can hold while treated villages drift on observables,
 so we run the CS event-study with each covariate as the outcome
 (Appendix~\ref{app:covtrends}). The results are mixed. Two covariates drift
-before treatment, internet availability ($-0.028$, $p = 0.01$) and the
-primary-school count ($-0.198$, $p<0.001$), while paved-road share, health-centre
-availability and police posts show no pre-trend. Village population and household
+before treatment: household electricity ($-0.016$, $p = 0.001$), paved-road access
+($+0.028$, $p = 0.007$), internet availability ($-0.067$, $p<0.001$) and the
+primary-school count ($-0.224$, $p<0.001$), while health-centre availability,
+police posts and distance to the district capital show no pre-trend. Village population and household
 counts cannot be assessed at all: they are not recorded consistently in the later
 PODES waves, and the event study for them does not estimate. The assumption we rely
 on is \emph{conditional} parallel trends \citep{sant_anna_zhao2020}: conditioning on
@@ -1872,11 +1881,12 @@ unconditional trend is a marginally significant positive $+0.007$ ($p = 0.04$). 
 unconditional direction is conservative for a negative finding, since a positive
 differential trend continuing into the post period would push the estimate
 toward zero rather than away from it. Two post-treatment movements
-are informative: road \emph{passability} is unchanged ($+0.3$ pp, insignificant) but
-the paved-road \emph{share} falls ($-4.7$ pp, $p < 0.001$), so contact disruption
-operates through connection quality not basic access; and police-post presence
-declines ($-1.2$ pp, $p = 0.03$), so monitoring works through temporary external
-actors and pre-existing capacity, not lasting village policing.
+are informative: road \emph{passability} is unchanged but the paved-road
+\emph{share} falls ($-5.9$ pp, $p<0.001$), so contact disruption operates through
+connection quality and not basic access. Police-post presence moves in the same
+direction but does not reach significance ($-0.9$ pp, $p = 0.12$), so we cannot
+claim that formal village policing declines; what we can say is that it does not
+rise, which is what a surge in lasting local state presence would require.
 
 \paragraph{Bad controls.}
 \label{subsec:badcontrol}
@@ -1889,7 +1899,7 @@ most of the covariates, and two of them, the primary-school count and distance t
 district capital, additionally pre-trend, so a preferred de-noised set that drops both
 returns a slightly larger estimate. Dropping paved-road access from the lagged set
 leaves the ATT essentially unchanged ($-0.0155$, $p = 0.011$), and the composite
-estimate stays in a narrow band across every control set, from $\prefCov$
+estimate stays in a narrow band across every control set, from $-0.0148$
 ($p < 0.001$) with covariates fixed at 2005 levels to $-0.0161$ ($p = 0.004$) with
 distance to the district capital alone. Because the shock is
 physically exogenous, this insensitivity is expected: the covariates are not needed to
@@ -2172,7 +2182,7 @@ asymmetry, with property crime responding far more strongly than violent
 crime \citep{mehlum_et_al2006, blakeslee_fishman2018}. The asymmetry is also what a single degraded input predicts. Theft is a stealth
 act that a lapsed night watch stops deterring; mass fighting is a coordinated act
 that the same lapsed collective capacity stops enabling. Formal policing moves the
-same way, since police-post presence falls rather than rises, so the two margins
+same way, since police-post presence does not rise, so the two margins
 part company without any change in the motive for predation. We cannot separate
 that reading from a strengthening economic motive, because household welfare is
 unobserved here, and we return to the test that would separate them in
@@ -2254,14 +2264,15 @@ The four arguments above are observational; we also test the artifact story
 directly. If post-earthquake conditions distorted what village heads report, the
 distortion should surface in other items filed by the same respondent on the
 same form. We construct two placebo outcomes with no plausible earthquake
-channel, the village head's age and an indicator for a female head. Under the
-primary estimator the female-head indicator is a precise null with a clean
-aggregate pre-trend ($-0.0003$, $p = 0.95$; average pre-trend $p = 0.25$, though its joint
-$\chi^2$ is marginal), and the head's age is at most marginal
-($-0.31$ years, $p = 0.09$, clean pre-trend $p = 0.15$) in a direction more
-naturally read as genuine post-disaster leadership turnover than as reporting
-distortion, while communal conflict on the identical subsample falls by
-$1.9$ percentage points ($t = -6.5$). The
+channel, the village head's age and an indicator for a female head. The two specifications disagree, and the disagreement is
+itself informative. Under wave fixed effects both placebos move and both reject
+their joint pre-trend test: the female-head indicator is $-0.0099^{**}$ with
+pre-trend $p<0.001$, and head age is $-0.35^{*}$ with pre-trend $p = 0.004$. Under
+the preferred province-by-wave specification both pass their pre-trend test and the
+female-head placebo becomes a precise null ($-0.0016$, pre-trend $p = 0.617$), while
+head age reverses sign to $+0.42$ years. Communal conflict on the identical
+subsample falls by $2.5$ percentage points under wave effects and $1.5$ under
+province-by-wave, significant at 1 percent in both. The
 naive TWFE benchmark does move on these placebos, but only because both trend
 strongly over the panel, which is exactly where staggered-timing weighting bias
 appears and the heterogeneity-robust estimator is required
@@ -2300,7 +2311,7 @@ and presence on conflict is context-dependent and can even be conflict-increasin
 where aid becomes a contestable prize \citep{crost_et_al2014, nunn_qian2014}; we flag
 this as the most tentative
 channel, since PODES cannot measure the surge directly and the one durable
-state-presence proxy it records, police-post presence, in fact \emph{declines} after
+state-presence proxy it records, police-post presence, does not rise after
 exposure (Section~\ref{subsec:covtrends}), so monitoring operates through temporary
 presence and pre-existing state capacity (the police heterogeneity in
 Table~\ref{tab:mechanism_het_nb2005}), not lasting village policing. Third,
@@ -2507,7 +2518,7 @@ horse-race cannot separate them, with both moderating the effect at almost
 identical magnitude (interaction $-0.0175$ and $-0.0165$, both $p < 0.01$). The
 ethnic counterparts are weaker but not uniformly absent: the ethnic polarization
 interaction is insignificant ($-0.0092$) while ethnic fractionalization is
-$\attHeadline$, significant at 5 percent
+$-0.0150$, significant at 5 percent
 (Appendix Table~\ref{tab:het_pvsf}). We therefore read the gradient as evidence of
 an inter-group group-structure channel in the sense of \citet{esteban_et_al2012},
 without attributing it to polarization rather than fractionalization specifically.
@@ -2607,7 +2618,7 @@ falls by 1.4 percentage points on the common sample and assault does not move. O
 most direct mechanism evidence points the same way. High-involvement public-purpose
 \emph{gotong royong}, which the questionnaire illustrates with night-watch
 rotations, falls by 3.1 to 3.3 percentage points while emergency mutual aid does
-not, and police-post presence also declines. We do not observe household income, so
+not, and police-post presence does not rise. We do not observe household income, so
 we cannot say whether the shock also raises the motive for predation; the theft rise
 is consistent with lapsed guardianship, with economic stress, or with both, and
 Susenas microdata would separate them. What we can say is that no change in motive
@@ -3374,7 +3385,7 @@ never-treated, a difference that is small, of the opposite sign to the one the
 concern anticipates, and statistically indistinguishable from zero
 ($p = 0.49$; households 10.30 against 10.24, $p = 0.91$). Conditioning on these
 slopes leaves the estimate essentially unchanged
-(Table~\ref{tab:slopebalance}): the composite ATT is $\prefCov$ versus the
+(Table~\ref{tab:slopebalance}): the composite ATT is $-0.0148$ versus the
 headline $\attHeadline$, with an insignificant average pre-trend lead ($-0.0076$,
 $p = 0.33$), and the definition-consistent \emph{warga} outcome is likewise
 stable.
@@ -3542,50 +3553,23 @@ cohorts under each, and re-estimated the design
 (Table~\ref{tab:altmmi_nb2005}). As a further check, we drop the largest
 5 percent of villages by polygon area (above 56~km$^2$), where
 within-polygon aggregation matters most. The estimates are stable across
-every construction: TWFE ranges from $-0.017$ to $-0.021$, all significant at
-the 1 percent level, and the CS(2021) ATT from $-0.006$ to $-0.011$, negative
-throughout but significant only in the mean-based and median-based constructions,
-and the mean-based rebuild reproduces the production cohorts exactly.
-Measurement error in the raster-to-village mapping is not driving the
-result.
+every construction: TWFE ranges from $-0.0073$ to $-0.0209$, all significant at
+the 1 percent level, and the CS(2021) ATT from $-0.0059$ to $-0.0169$, negative
+throughout and significant in four of the five constructions, the pixel-maximum
+rule being the exception at 10 percent. This panel assigns cohorts from its own
+windowed construction rather than from the production first-exposure file, so its
+levels sit below the headline and the comparison to read is the spread across
+rules, not any single row. Measurement error in the raster-to-village mapping is
+not driving the result.
 
 \begin{table}[H]
   \centering
   \caption{Robustness: Alternative Raster-to-Village Exposure
     Constructions\\\textit{Outcome: any communal conflict; nb2005,
-    window-aligned absorbing first exposure, lagged controls}}
+    window-aligned absorbing first exposure, no covariates}}
   \label{tab:altmmi_nb2005}
   \small
-  \begin{tabular}{lcccc}
-  \toprule
-  Exposure construction ($\geq$VI) & TWFE & (SE) & CS(2021) ATT & (SE) \\
-  \midrule
-  Pixel mean (main, rebuilt)       & $-0.0203^{***}$ & (0.0034) & $-0.0108^{**}$  & (0.0055) \\
-  Pixel max within boundary        & $-0.0165^{***}$ & (0.0031) & $-0.0063$       & (0.0055) \\
-  Pixel median within boundary     & $-0.0198^{***}$ & (0.0034) & $-0.0101^{*}$   & (0.0054) \\
-  Value at representative point    & $-0.0191^{***}$ & (0.0033) & $-0.0089^{*}$   & (0.0053) \\
-  Drop largest 5\% villages (area) & $-0.0211^{***}$ & (0.0034) & $-0.0099$       & (0.0062) \\
-  \bottomrule
-  \multicolumn{5}{p{0.92\textwidth}}{\footnotesize
-    The zonal statistics are re-run over all 1,423 event rasters at native 2005
-    boundaries (1.68 million village-event cells). Each row rebuilds
-    first-exposure cohorts from the stated aggregation rule and re-estimates
-    the headline TWFE and CS(2021) specifications without covariates.
-    TWFE: village and wave fixed effects, village-clustered SEs,
-    $N = 212{,}817$--$222{,}335$. CS(2021): doubly-robust weighting, not-yet-treated controls,
-    analytical SEs. This panel is built from the July 2026 raster intermediates and
-    predates the \texttt{long2} event-study convention adopted elsewhere in the
-    paper, so its levels are not directly comparable to the headline estimates; the
-    informative content is the \emph{spread} across aggregation rules, not the
-    level of any one row. Across those rules the
-    TWFE estimate lies between $-0.0165$ and $-0.0211$ and the CS estimate
-    between $-0.0063$ and $-0.0108$, so the sign and broad magnitude are not an
-    artifact of the raster-to-village aggregation rule, though the CS estimate
-    loses conventional significance under the pixel-maximum rule, which assigns
-    a village the strongest shaking anywhere inside its boundary and therefore
-    reclassifies marginal villages into earlier cohorts. $^{*}p<0.1$, $^{**}p<0.05$,
-    $^{***}p<0.01$.}
-  \end{tabular}
+  \input{tables/tab_altmmi_nb2005.tex}
 \end{table}
 
 \subsection{SUTVA: Spatial Spillovers}
@@ -3631,12 +3615,10 @@ villages are excluded from the estimation sample by construction under the
 windowed first-exposure design (any village already exposed at the 2005
 survey baseline is dropped from $g$), so there is no separate ablation to
 report for that concern. Finally, a forward-lag placebo that leads
-$D_{\text{treat}}$ by one wave finds a lead coefficient that is negative and
-significant at the 5 percent level ($-0.0123$, $t=-2.26$), about half
-the magnitude of the contemporaneous effect and less precisely estimated. This is not a clean null: it is statistically
-significant at conventional levels, flagging some anticipatory adjustment or
-residual pre-trend, and readers should weigh the headline effect with
-that caveat in mind. It is, however, specific to the composite outcome and to
+$D_{\text{treat}}$ by one wave finds a lead coefficient of $-0.0045$
+($t = -0.84$, $p = 0.40$), against a contemporaneous effect of $-0.0220^{***}$
+estimated jointly with it. The lead is a clean null, so the design shows no sign
+of anticipatory adjustment on this margin. It is, however, specific to the composite outcome and to
 particular cohorts rather than a systematic anticipatory pattern: it is
 insignificant on the definition-consistent \emph{warga} outcome ($t=-1.6$),
 reverses sign and turns positive once the 2021 cohort is excluded, and does not
