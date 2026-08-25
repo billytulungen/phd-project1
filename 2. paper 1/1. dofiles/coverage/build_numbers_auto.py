@@ -41,6 +41,13 @@ block("Ambang MMI", "tab_robust_mmi_nb2005.tex", [
     ("mmiCsV",    cs[0]), ("mmiCsVI",    cs[1]), ("mmiCsVII",    cs[2]),
 ])
 
+# Headline ATT: sel yang sama dengan kolom MMI>=VI pada tabel ambang, diberi
+# nama eksplisit karena prosa merujuknya sebagai estimasi utama, bukan sebagai
+# salah satu baris tangga ambang.
+block("Headline ATT", "tab_robust_mmi_nb2005.tex", [
+    ("attHeadline", cs[1]), ("attHeadlineTwfe", tw[1]),
+])
+
 # ── spesifikasi preferensi (provinsi x gelombang) ────────────────────────────
 pn = cells("tab_preferred_nb2005.tex", r'no covariates')
 pc = cells("tab_preferred_nb2005.tex", r'baseline covariates')

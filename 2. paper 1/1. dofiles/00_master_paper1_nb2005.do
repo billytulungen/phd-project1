@@ -469,6 +469,7 @@ if `run_mech' {
     _step "B5.8" "1. dofiles/09_mech_socialcapital_nb2005.do"               // social capital channel
     _step "B5.9" "1. dofiles/09_mech_polarization_het_nb2005.do"             // polarization heterogeneity
     _step "B5.10" "1. dofiles/09_mech_direct_nb2005.do"                      // direct capacity inputs: gotong, worship venues, linmas
+    _step "B5.11" "1. dofiles/33_fullsample_twfe_nb2005.do"                  // full national sample vs KRB (perlu panel FULLSAMPLE, lihat header)
 }
 
 ********************************************************************************

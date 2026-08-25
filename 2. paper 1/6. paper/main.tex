@@ -634,9 +634,12 @@ strongly shaken villages already fall inside the hazard zones (the KRB and natio
 samples contain essentially the same treated village-waves), so the map changes the
 comparison pool rather than which villages are treated. Second, dropping the
 hazard-zone restriction entirely and re-estimating on the full national sample
-leaves the effect intact (TWFE $-0.017$ composite and $-0.007$ \emph{warga}, both
-$p<0.01$, versus $-0.019$ and $-0.009$ in-sample), a mild attenuation as the control
-pool becomes more heterogeneous, not a disappearance.
+leaves the effect intact. On all 441,805 village-waves, of which 138,348 lie
+outside the hazard zone, the absorbing TWFE estimate with baseline-by-wave controls
+is $-0.0187$ for the composite ($p<0.001$) and $-0.0063$ for \emph{warga}
+($p = 0.014$), against $-0.0202$ and $-0.0071$ in-sample. Dropping the restriction
+attenuates the estimate mildly as the control pool becomes more heterogeneous, and
+does not remove it.
 
 Figure~\ref{fig:map_treated} makes the design visible: it maps the ever-treated
 villages by first-exposure cohort, with the analysis sample as grey background and
@@ -993,7 +996,7 @@ estimate is 1.4 points without covariates and 1.5 with them, so it does not rest
 on the control set.
 
 The event-study rows show where the effect sits in time. It is present in the wave
-of exposure ($-0.0137$) and the wave after ($-0.0175$), and the three subsequent
+of exposure ($\prefEsTzero$) and the wave after ($\prefEsTone$), and the three subsequent
 lags are jointly indistinguishable from zero ($p = 0.38$). The effect therefore
 lives for about two survey waves, roughly six years, and then dissipates. Because
 the absorbing indicator averages over later waves in which villages have already
@@ -1020,7 +1023,7 @@ read it as corroborating in sign rather than as independent confirmation.
 Table~\ref{tab:staggered_nb2005} presents the primary results for two outcomes:
 the composite ``any communal conflict'' indicator and the definition-consistent
 \emph{warga} (civilian) conflict indicator. Panel~A reports the CS(2021)
-aggregate ATT. For the composite outcome it is $-0.0150^{***}$ (SE = 0.0043,
+aggregate ATT. For the composite outcome it is $\attHeadline^{***}$ (SE = 0.0043,
 $p < 0.001$, $N = 227{,}045$); for the definition-consistent \emph{warga} outcome
 the pooled ATT is a smaller and marginally significant $-0.0060^{*}$
 (SE = 0.0034, $p = 0.075$). The pre-trend average coefficient is small and
@@ -1048,7 +1051,7 @@ both under wave fixed effects, so neither outcome can claim a cleaner pre-period
 that margin; the test is passed only once province-by-wave effects are absorbed
 (Section~\ref{sec:robustness}). We therefore report both and state the claim in two
 parts we weight equally. First, the broad communal-conflict measure falls after
-strong exposure ($-0.0150$), the more precise but less definition-stable reading. Second, the fully
+strong exposure ($\attHeadline$), the more precise but less definition-stable reading. Second, the fully
 comparable, pre-trend-clean \emph{warga} series does not rise, and is negative on
 the absorbing TWFE, Sun--Abraham onset, and CS dynamic margins, the cleaner but
 less precise reading. The two agree in sign and differ mainly in precision. The
@@ -1217,7 +1220,7 @@ set, and adds the design that holds the earthquake itself fixed. Six estimates
 built on different identifying assumptions, from an absorbing staggered
 difference-in-differences with province-by-wave effects to a stacked comparison of
 villages that felt the \emph{same} earthquake at damaging versus sub-damaging
-intensity, fall between $-0.0137$ and $-0.0175$, or between 22 and 29 percent of
+intensity, fall between $\prefEsTzero$ and $\prefEsTone$, or between 22 and 29 percent of
 the 6.1 percent pre-exposure mean. The stacked row is the most demanding of the
 six: because treated and control villages experienced the same event in the same
 wave, it cannot be explained by which earthquakes occurred, when they occurred, or
@@ -1245,11 +1248,11 @@ anchored to mass communal brawl throughout the analysis window.
 
 The conceptual framework predicts a dose-response relationship. We report the
 threshold estimates but do not claim to have identified one. Under the absorbing
-first-exposure design the effect strengthens from $-0.0063^{***}$
-(SE $=0.0021$) at MMI$\geq$V to $-0.0198^{***}$ (SE $=0.0033$) at MMI$\geq$VI,
+first-exposure design the effect strengthens from $\mmiTwfeV^{***}$
+(SE $=0.0021$) at MMI$\geq$V to $\mmiTwfeVI^{***}$ (SE $=0.0033$) at MMI$\geq$VI,
 and then stops strengthening: at MMI$\geq$VII (``Very Strong'') it is
-$-0.0174^{***}$ (SE $=0.0035$), while the CS(2021) counterpart in the same table
-falls from $-0.0150^{***}$ to $-0.0054$ and loses significance. The pattern is
+$\mmiTwfeVII^{***}$ (SE $=0.0035$), while the CS(2021) counterpart in the same table
+falls from $\mmiCsVI^{***}$ to $\mmiCsVII$ and loses significance. The pattern is
 therefore not monotone across the full range.\footnote{A natural question is why we do not exploit the MMI~VI
 threshold directly in a regression-discontinuity design. Two obstacles rule it
 out. First, MMI~VI is a classification boundary chosen by the analyst, not an
@@ -1267,7 +1270,7 @@ Section~\ref{sec:robustness}, which contrasts villages at MMI~$[6,7)$ with those
 $[5,6)$ struck by the same earthquake, is the defensible version of the same
 intuition and is unaffected by heaping within bands.} We withdraw the dose-response reading for two reasons. First, the primary CS(2021) estimator does
 \emph{not} separate the two higher bins: at MMI$\geq$VII its estimate is
-$-0.0054$ and insignificant, against $-0.0150^{***}$ at MMI$\geq$VI, reflecting
+$\mmiCsVII$ and insignificant, against $\mmiCsVI^{***}$ at MMI$\geq$VI, reflecting
 the smaller and less precisely estimated cohort at that threshold (1,436
 ever-treated villages against 3,207). Second, changing the threshold also changes
 which cohorts and which earthquakes enter the treated group, so the comparison is
@@ -1546,13 +1549,13 @@ balancing variable \citep{sant_anna_zhao2020}, so conditioning absorbs no outcom
 of the shock, and because the residual unconditional trend is \emph{positive} it
 biases a subsequent decline toward zero instead of manufacturing it. What the
 covariates demonstrably do not do is create the effect.
-The ATT is essentially unchanged across every control set, from $-0.0148$ with
+The ATT is essentially unchanged across every control set, from $\prefCov$ with
 covariates fixed at their 2005 levels to $-0.0161$ with an exogenous geographic
-control only, and $-0.0150$ both with no covariates at all and under the headline
+control only, and $\attHeadline$ both with no covariates at all and under the headline
 PODES 2003 baseline set, all significant (Appendix
 Table~\ref{tab:badcontrol}). The specification least exposed to bad-control
 concerns, with every covariate fixed at its strictly pre-treatment 2005 level,
-gives $-0.0148$; its own pre-trend is itself positive and rejects
+gives $\prefCov$; its own pre-trend is itself positive and rejects
 ($+0.0151$, $p < 0.01$), which again works against the finding, not for it. Conditional on the covariates, the two summary
 pre-trend diagnostics give a mixed verdict: the average lead is insignificant for
 both outcomes, but a joint Wald test over the pre-treatment group-time cells rejects
@@ -1653,7 +1656,7 @@ directly.
 
 The estimate is not driven by any single cohort or earthquake. Re-estimating the
 no-controls CS(2021) ATT dropping each cohort in turn, every estimate stays
-negative and significant, $-0.0103$ to $-0.0194$ around the $-0.0150$ full-sample
+negative and significant, $-0.0103$ to $-0.0194$ around the $\attHeadline$ full-sample
 benchmark: dropping the Padang cohort strengthens it to $-0.0194$, and dropping the
 positive G6 cohort strengthens it to $-0.0171$. This is a leave-one-cohort-out check, not a clean leave-one-event-out, because a single first-exposure cohort can bundle more than
 one earthquake (the 2018 Lombok and Palu events both fall in G7); the appendix
@@ -1783,8 +1786,8 @@ smoothly monotone.
 
 The estimate survives the exposure, measurement, clustering, and spatial choices,
 all detailed in the appendix. The MMI~VI cutoff is not special: the effect stays negative and significant at
-broader MMI$\geq$V ($-0.0063^{***}$) and at narrower MMI$\geq$VII
-($-0.0174^{***}$), though neither exceeds the MMI$\geq$VI estimate and the ladder
+broader MMI$\geq$V ($\mmiTwfeV^{***}$) and at narrower MMI$\geq$VII
+($\mmiTwfeVII^{***}$), though neither exceeds the MMI$\geq$VI estimate and the ladder
 traces no dose-response (Section~\ref{subsec:intensity}). Measurement error in the
 raster-to-village mapping is not driving it: four aggregation rules across all
 1,423 event ShakeMaps, and dropping the largest 5 percent of villages by area, leave
@@ -1794,7 +1797,7 @@ pixel-maximum rule). Nor is it
 an artifact of ShakeMap's blended intensity construction: rebuilding exposure from
 an MMI derived independently from instrumental Peak Ground Acceleration, holding the
 window-aligned timing fixed, reproduces the effect on every specification (CS
-$-0.0129$, $p = 0.001$, against the ShakeMap-MMI $-0.0150$;
+$-0.0129$, $p = 0.001$, against the ShakeMap-MMI $\attHeadline$;
 Appendix~\ref{app:pga_note}).
 Re-clustering at the kabupaten (350 clusters) level keeps both outcomes significant
 at 5 percent, while the conservative 28-cluster province inference leaves neither
@@ -1828,7 +1831,7 @@ treated neighbours keeps the sign negative but loses precision ($-0.0057$,
 $p = 0.236$), with an average pre-trend that does not reject
 ($+0.0034$, $p = 0.559$); province$\times$wave
 fixed effects, the preferred specification, move the coefficient from
-$-0.0198^{***}$ to $-0.0148^{***}$ and leave it significant; and a forward-lag
+$\waveFeMain^{***}$ to $\provWaveMain^{***}$ and leave it significant; and a forward-lag
 placebo is negative and significant at the 5 percent level ($-0.0123$,
 $t = -2.26$) instead of a clean null, which we
 disclose (Appendix~\ref{app:robust_detail}).
@@ -1882,7 +1885,7 @@ most of the covariates, and two of them, the primary-school count and distance t
 district capital, additionally pre-trend, so a preferred de-noised set that drops both
 returns a slightly larger estimate. Dropping paved-road access from the lagged set
 leaves the ATT essentially unchanged ($-0.0155$, $p = 0.011$), and the composite
-estimate stays in a narrow band across every control set, from $-0.0148$
+estimate stays in a narrow band across every control set, from $\prefCov$
 ($p < 0.001$) with covariates fixed at 2005 levels to $-0.0161$ ($p = 0.004$) with
 distance to the district capital alone. Because the shock is
 physically exogenous, this insensitivity is expected: the covariates are not needed to
@@ -2057,7 +2060,7 @@ the exact item code for each of the five waves listed in the replication package
 change in the module's wording across waves therefore shifts theft and communal
 conflict together on the common sample and differences out of the cross-outcome
 contrast we rely on. On identical data, theft rises
-($+0.0576^{***}$) while communal conflict falls ($-0.0152^{***}$): the two move in
+($+0.0576^{***}$) while communal conflict falls ($\ccCommunal^{***}$): the two move in
 formally opposite directions, and a test of their equality is decisively rejected
 ($p < 0.001$), with a gap of $+0.073$. What we
 lean on is this cross-outcome contrast, not the size of the communal decline on
@@ -2066,7 +2069,7 @@ its own.
 Because the composite communal measure changes definition in 2008, we anchor the
 contrast on the fifth outcome, \emph{warga}, the civilian-versus-civilian communal
 subtype whose survey wording is stable across all waves. The \emph{warga}
-coefficient on its own is $-0.0054$ (standard error $0.0027$, $p = 0.050$),
+coefficient on its own is $\ccWarga$ (standard error $0.0027$, $p = 0.050$),
 so on this sample it falls, marginally, where the pooled staggered estimator
 returned a null; its 95 percent confidence interval rules out any increase at all,
 against theft's $+5.8$. A test of the equality of the two treatment effects is
@@ -2079,12 +2082,12 @@ the contrast and not on that coefficient. Both contrasts survive spatial
 dependence: re-clustering at the kabupaten level, the equality of theft and each
 communal measure is still rejected (Table~\ref{tab:composition_common_nb2005}).
 The composite communal coefficient remains significant under kabupaten clustering
-($-0.0152$, SE $0.0061$) while the \emph{warga} coefficient does not
+($\ccCommunal$, SE $0.0061$) while the \emph{warga} coefficient does not
 (SE $0.0037$). Clustering is not shock-level inference, so we still do not read
 this table as fresh shock-robust evidence that communal conflict falls; that claim
 rests on the staggered estimators of Section~\ref{sec:results}. What the table does establish is the divergence: theft
 rises where communal violence, however measured, does not. Robbery, the
-property-\emph{violent} act, does not rise ($-0.0137^{***}$), and assault is null.
+property-\emph{violent} act, does not rise ($\ccRobbery^{***}$), and assault is null.
 The composition is therefore not an artifact of comparing outcomes measured on
 different samples, waves, or control sets: individual economic predation rises
 exactly where collective and property-violent acts do not. Nor is it an artifact of
@@ -2154,7 +2157,7 @@ read the theft magnitude as a standalone causal estimate; what the comparison
 establishes is the \emph{contrast} with communal conflict, which does not require
 it, and we return to this below. Assault is null in both. Robbery does not rise: it is an insignificant
 $-0.0032$ under CS ($p = 0.46$) and negative on the common sample
-($-0.0137^{***}$); either way it does not move with theft, so what climbs is
+($\ccRobbery^{***}$); either way it does not move with theft, so what climbs is
 specifically the non-violent, economic act.
 Communal conflict \emph{falls}. Three inferences follow. First, the decline in
 communal conflict is not part of a general improvement in local order:
@@ -2218,7 +2221,7 @@ the same security module of the questionnaire, with the same respondent and
 the same yes/no format, yet move in opposite directions; a disruption to
 reporting capacity would depress them together. Second, selective
 under-reporting of socially costly categories would depress the sensitive items
-together, and robbery does fall on the common sample ($-0.0137^{***}$), so that
+together, and robbery does fall on the common sample ($\ccRobbery^{***}$), so that
 pattern alone cannot separate reporting from behaviour. What it cannot produce is
 theft moving the other way: under-reporting depresses items, it does not inflate
 them, and theft rises on the same form, from the same respondent, in the same
@@ -2486,7 +2489,7 @@ horse-race cannot separate them, with both moderating the effect at almost
 identical magnitude (interaction $-0.0175$ and $-0.0165$, both $p < 0.01$). The
 ethnic counterparts are weaker but not uniformly absent: the ethnic polarization
 interaction is insignificant ($-0.0092$) while ethnic fractionalization is
-$-0.0150$, significant at 5 percent
+$\attHeadline$, significant at 5 percent
 (Appendix Table~\ref{tab:het_pvsf}). We therefore read the gradient as evidence of
 an inter-group group-structure channel in the sense of \citet{esteban_et_al2012},
 without attributing it to polarization rather than fractionalization specifically.
@@ -3352,8 +3355,8 @@ never-treated, a difference that is small, of the opposite sign to the one the
 concern anticipates, and statistically indistinguishable from zero
 ($p = 0.49$; households 10.30 against 10.24, $p = 0.91$). Conditioning on these
 slopes leaves the estimate essentially unchanged
-(Table~\ref{tab:slopebalance}): the composite ATT is $-0.0148$ versus the
-headline $-0.0150$, with an insignificant average pre-trend lead ($-0.0076$,
+(Table~\ref{tab:slopebalance}): the composite ATT is $\prefCov$ versus the
+headline $\attHeadline$, with an insignificant average pre-trend lead ($-0.0076$,
 $p = 0.33$), and the definition-consistent \emph{warga} outcome is likewise
 stable.
 
@@ -3500,8 +3503,8 @@ event and does not depend on the catalogue start year.
 Table~\ref{tab:robust_mmi_nb2005} shows results for MMI$\geq$V (broader,
 more frequent treatment) and MMI$\geq$VII (narrower, more destructive).
 Under the absorbing first-exposure design, MMI$\geq$V yields
-$-0.0063^{***}$ and MMI$\geq$VII yields $-0.0174^{***}$, both consistent in sign
-with the main finding but neither larger than the $-0.0198^{***}$ at
+$\mmiTwfeV^{***}$ and MMI$\geq$VII yields $\mmiTwfeVII^{***}$, both consistent in sign
+with the main finding but neither larger than the $\mmiTwfeVI^{***}$ at
 MMI$\geq$VI. Signs
 are negative and significant at all three thresholds, so the result is not
 an artifact of the MMI~VI cutoff.
@@ -3598,7 +3601,7 @@ threat to identification here.
 Table~\ref{tab:robust_extra_nb2005} summarizes three further checks on the
 absorbing specification under wave fixed effects. Province $\times$ Wave fixed
 effects, which the rule of Section~\ref{subsec:specrule} selects as the preferred
-specification, move the coefficient from $-0.0198^{***}$ to $-0.0148^{***}$; it
+specification, move the coefficient from $\waveFeMain^{***}$ to $\provWaveMain^{***}$; it
 remains significant at 1 percent, so the result is not an artifact of
 province-level shocks coinciding with earthquake timing. The
 balanced-panel restriction (villages present in all seven waves) leaves the
@@ -3817,7 +3820,7 @@ level.
 Re-estimating the main design on this independent measure, holding the
 window-aligned first-exposure timing and all else fixed, reproduces the result
 across every specification (Table~\ref{tab:pga_robust_nb2005}): the primary
-CS(2021) estimate is $-0.0129$ ($p = 0.001$) against the ShakeMap-MMI $-0.0150$,
+CS(2021) estimate is $-0.0129$ ($p = 0.001$) against the ShakeMap-MMI $\attHeadline$,
 and the definition-stable \emph{warga} outcome is likewise negative and
 significant. Both columns of that table are computed in a single run on the
 identical panel, so the comparison is exact rather than assembled across

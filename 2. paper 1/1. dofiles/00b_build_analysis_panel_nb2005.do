@@ -75,7 +75,7 @@ qui save `base'
 * CATATAN: di podes_mmi_native_b2005.dta, variabel bernama id_parent_2003
 * SEBENARNYA id_parent_2005 (di-rename oleh M1_dropin:37-46).
 use "4. cleandata/podes_mmi_native_b2005.dta", clear
-keep if in_sample == 1
+if "$FULLSAMPLE" != "1" keep if in_sample == 1
 rename id_parent_2003 id_parent_2005
 gen wave_num = .
 forvalues i = 2/8 {
@@ -180,7 +180,12 @@ assert r(N) == 0
 di _newline "  alias id_parent_2003 dibuat (identik dengan id_parent_2005)"
 
 compress
-save "4. cleandata/analysis_panel_nb2005.dta", replace
+* Output dipisah: mode FULLSAMPLE tidak boleh menimpa panel analisis in-sample.
+if "$FULLSAMPLE" == "1" {
+    save "4. cleandata/analysis_panel_fullnational_nb2005.dta", replace
+    di as text "  [FULLSAMPLE] disimpan ke analysis_panel_fullnational_nb2005.dta"
+}
+else save "4. cleandata/analysis_panel_nb2005.dta", replace
 di _newline "  disimpan: 4. cleandata/analysis_panel_nb2005.dta"
 
 di _newline(2) "==== 00b SELESAI  $S_TIME ===="
