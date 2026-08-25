@@ -61,19 +61,18 @@ events = (ev.drop_duplicates("event_id")[["event_id", "event_date", "event_year"
 events["event_date"] = pd.to_datetime(events["event_date"], errors="coerce")
 log.info(f"[events] unique raster events: {len(events):,}")
 
+# Indeks sekali di muka, bukan menebak jalur per event.
+# CATATAN (2026-08-25): arsip ini menaruh folder tahun 1990-an DI DALAM
+# "2000an", jadi menyusun jalur dari dekade ("1990an/1995/<id>") tidak pernah
+# cocok dan hanya glob fallback yang menyelamatkannya. Indeks menghapus
+# ketergantungan pada tata letak sepenuhnya, dan jauh lebih cepat.
+log.info("[index] memindai folder event ber-mmi_mean.flt ...")
+_EVENT_DIR = {p.parent.name: p.parent for p in SHAKE.glob("*/*/*/mmi_mean.flt")}
+_EVENT_DIR.update({p.parent.name: p.parent for p in SHAKE.glob("*/*/mmi_mean.flt")})
+log.info(f"[index] folder event terindeks: {len(_EVENT_DIR):,}")
+
 def find_event_folder(event_id: str, event_year: int):
-    decade = f"{(event_year // 10) * 10 % 100:02d}an" if event_year >= 2000 else None
-    # folders are 2000an / 2010an / 2020an
-    dec = f"{(event_year // 10) * 10}an"
-    for cand in [SHAKE / dec / str(event_year) / event_id,
-                 SHAKE / dec / event_id]:
-        if (cand / "mmi_mean.flt").exists():
-            return cand
-    hits = list(SHAKE.glob(f"*/{event_year}/{event_id}")) + list(SHAKE.glob(f"*/{event_id}"))
-    for h in hits:
-        if (h / "mmi_mean.flt").exists():
-            return h
-    return None
+    return _EVENT_DIR.get(event_id)
 
 # ── Villages: polygons, representative points, areas ─────────────────────────
 t0 = time.time()
@@ -148,6 +147,10 @@ for k, e in events.iterrows():
         log.warning(f"[zonal] {e.event_id}: {ex}")
         n_miss += 1
 
+if n_miss > 0.02 * len(events):
+    log.error(f"[zonal] {n_miss} dari {len(events)} event gagal (>2%); "
+              "kemungkinan drive terlepas. Output TIDAK ditulis.")
+    sys.exit(1)
 log.info(f"[zonal] done: {n_done} events, {n_miss} missing/failed, rows={len(rows):,}")
 df = pd.DataFrame(rows, columns=["id_parent_2003", "event_id", "event_date",
                                  "mmi_mean_e", "mmi_max_e", "mmi_med_e", "mmi_cent_e"])
