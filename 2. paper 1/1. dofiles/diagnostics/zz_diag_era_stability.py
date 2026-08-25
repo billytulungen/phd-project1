@@ -24,6 +24,7 @@ Read-only on all pipeline data. Writes only its own outputs.
 Out: 5. output/tables/shakemap_product_manifest.csv
      5. output/tables/era_stability_test.csv
 """
+import os
 import json
 import logging
 import sys
@@ -35,8 +36,8 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import curve_fit
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
-GIS = Path("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
+GIS = Path(os.environ.get("SHAKEMAP_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure"))
 LOG = ROOT / "2. log/zz_diag_era_stability.log"
 RATE = 0.45
 R_EARTH = 6371.0088

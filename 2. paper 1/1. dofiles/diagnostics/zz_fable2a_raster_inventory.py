@@ -3,11 +3,12 @@ zz_fable2a_raster_inventory.py  (READ-ONLY diagnostic, fable2a audit)
 Inspect a stratified sample of mmi_mean.flt and pga_mean.flt rasters:
 nodata declared vs used, CRS, pixel size, value range, units plausibility.
 """
+import os
 import glob
 import numpy as np
 import rasterio
 
-BASE = "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure"
+BASE = os.environ.get("SHAKEMAP_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure")
 
 hdrs = sorted(glob.glob(BASE + "/*/*/*/mmi_mean.flt"))
 print(f"total mmi_mean.flt rasters: {len(hdrs)}")

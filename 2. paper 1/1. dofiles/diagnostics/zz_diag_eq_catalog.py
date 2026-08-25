@@ -20,13 +20,14 @@ Input : 00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv
 Output: log only
 """
 
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 CSV = ROOT / "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv"
 
 df = pd.read_csv(CSV, dtype={"id": str}, low_memory=False)

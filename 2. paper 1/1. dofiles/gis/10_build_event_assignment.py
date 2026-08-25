@@ -15,6 +15,7 @@ Input:  3. temp/mmi_event_native_b2005.csv (id_parent_2005, event_id, event_date
 Output: 3. temp/event_assignment_nb2005.csv  (id_parent_2005, first_event_id, first_event_date, first_mmi, onset_wave)
         3. temp/event_summary_nb2005.csv      (event_id, event_date, max_mmi, n_first_treated, onset_wave)
 """
+import os
 import logging
 from pathlib import Path
 import numpy as np
@@ -23,7 +24,7 @@ import pandas as pd
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 CUTS = [("2005-05-01", 2), ("2008-05-01", 3), ("2011-05-01", 4), ("2014-05-01", 5),
         ("2018-05-01", 6), ("2021-05-01", 7), ("2024-05-01", 8)]
 CUTS = [(pd.Timestamp(d), w) for d, w in CUTS]

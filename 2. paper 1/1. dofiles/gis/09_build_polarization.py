@@ -29,6 +29,7 @@ Notes:
     pre-treatment for every cohort.
   - District-level moderator; it does not vary within kabupaten.
 """
+import os
 import sys
 import logging
 from pathlib import Path
@@ -40,7 +41,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(
                     datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 RAW = PROJECT_ROOT / "00. rawdata"
 OUT = PROJECT_ROOT / "3. temp" / "polarization_kab.csv"
 

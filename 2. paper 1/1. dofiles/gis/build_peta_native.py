@@ -20,6 +20,7 @@ Notes:
   - 2005/2008 boundaries are obtained by dissolving 2011 polygons by their ancestor code.
 """
 
+import os
 import logging
 import time
 import warnings
@@ -32,7 +33,7 @@ from shapely.validation import make_valid
 warnings.filterwarnings("ignore")
 
 # ── Logging ───────────────────────────────────────────────────────────────────
-ROOT     = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT     = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 LOG_FILE = ROOT / "2. log/build_peta_native.log"
 logging.basicConfig(
     level=logging.INFO,

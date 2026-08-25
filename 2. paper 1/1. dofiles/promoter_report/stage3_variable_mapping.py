@@ -7,6 +7,7 @@ build candidate variable catalogs. It does not clean raw data and it does not
 claim questionnaire wording/question numbers unless they are verified elsewhere.
 """
 
+import os
 from __future__ import annotations
 
 import csv
@@ -21,7 +22,7 @@ except Exception as exc:  # pragma: no cover
     raise SystemExit(f"pandas is required for Stage 3 catalog generation: {exc}")
 
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 OUT_TABLES = ROOT / "5. output" / "tables"
 OUT_DRAFTS = ROOT / "5. output" / "drafts"
 LOG_DIR = ROOT / "2. log"

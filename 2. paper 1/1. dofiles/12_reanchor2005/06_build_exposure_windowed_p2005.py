@@ -17,6 +17,7 @@ dummies >=V/VI/VII on that max.
 Input:  3. temp/mmi_event_native_b2005.csv  (id_parent_2005, event_id, event_date, mmi_mean_event)
 Output: 3. temp/exposure_windowed_p2005.csv
 """
+import os
 import logging
 from pathlib import Path
 
@@ -26,7 +27,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(
                     datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 WAVES = [2005, 2008, 2011, 2014, 2018, 2021, 2024]
 LAGS = [0, 1, 2, 3]
 KEY = "id_parent_2005"

@@ -27,6 +27,7 @@ Output: 3. temp/mmi_event_altconstructions.csv  (village x event, 4 stats)
         3. temp/village_area_2003.csv           (id_parent_2003, area_km2)
 Log   : 2. log/08_build_altmmi_zonal.log
 """
+import os
 import logging
 import sys
 import time
@@ -41,8 +42,8 @@ from rasterstats import zonal_stats
 
 warnings.filterwarnings("ignore")
 
-BASE = Path("/Users/billytulungen/PhD Project/2. paper 1")
-SHAKE = Path("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure")
+BASE = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
+SHAKE = Path(os.environ.get("SHAKEMAP_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure"))
 
 logging.basicConfig(
     level=logging.INFO,

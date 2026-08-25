@@ -17,6 +17,7 @@ Input:  3. temp/event_summary_nb2005.csv (event_id, event_date, onset_wave, n_fi
         00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv (place names)
 Output: 3. temp/timing_audit.csv, console table
 """
+import os
 import logging
 from pathlib import Path
 import numpy as np
@@ -24,7 +25,7 @@ import pandas as pd
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 
 # PODES wave -> enumeration year (May). Wave 2 = 2005, ..., wave 8 = 2024.
 WAVE_YEAR = {2: 2005, 3: 2008, 4: 2011, 5: 2014, 6: 2018, 7: 2021, 8: 2024}

@@ -27,6 +27,7 @@ window, plus dummies at MMI >= V / VI / VII on that max.
 Input:  3. temp/mmi_event_native_b<ANCHOR>.csv
 Output: 3. temp/exposure_windowed_p<ANCHOR>.csv
 """
+import os
 import logging
 import sys
 from pathlib import Path
@@ -42,7 +43,7 @@ ANCHOR = sys.argv[1] if len(sys.argv) > 1 else ""
 if ANCHOR not in VALID_ANCHORS:
     raise SystemExit(f"Usage: 06_build_exposure_windowed_native.py <{'|'.join(sorted(VALID_ANCHORS))}>")
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 KEY = f"id_parent_{ANCHOR}"
 LAGS = [0, 1, 2, 3]
 

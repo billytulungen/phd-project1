@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""
+rebuild_replication_package.py - bangun ulang replication_package/ dari pohon hidup.
+
+MASALAH. Paket sebelumnya adalah snapshot beku 2026-07-27: 21 tabel tertinggal,
+tiga varian judul yang sudah dipensiunkan, dan code/00_master.do yang merupakan
+pipeline berbeda (tanpa B0.0/B0.0b, masih menjalankan B0.1 yang sudah dimatikan
+di master hidup). Paket yang disinkronkan tangan akan membeku lagi, jadi ini
+skrip, bukan prosedur.
+
+YANG DISALIN
+  paper/    main.tex, main.pdf, references.bib, numbers_auto.tex, tables/, figures/
+  code/     setiap skrip yang benar-benar dipanggil master, plus coverage/ dan
+            master itu sendiri
+  docs      judul dan angka headline diperbarui dari sumber hidup
+
+YANG TIDAK DISALIN
+  Mikrodata BPS rahasia, raster ShakeMap, dan berkas ber-ID desa. Paket hanya
+  memuat kode dan keluaran agregat; lihat DATA_AVAILABILITY.md.
+"""
+import os
+import re, shutil, sys
+from pathlib import Path
+
+R    = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
+PKG  = R / "replication_package"
+MAIN = R / "6. paper/main.tex"
+
+# ── judul hidup, diambil dari halaman judul supaya tidak pernah menyimpang ──
+m = re.search(r"\\Large\\bfseries\s+(.+?)\\\\\[0\.4em\]\s*\n\s*(.+?)\\par", MAIN.read_text(errors="ignore"))
+if not m:
+    sys.exit("GAGAL: judul tidak terbaca dari halaman judul main.tex")
+TITLE = f"{m.group(1).strip()} {m.group(2).strip()}"
+print(f"[judul] {TITLE}")
+
+# ── skrip yang benar-benar dipanggil master ────────────────────────────────
+master = R / "1. dofiles/00_master_paper1_nb2005.do"
+called = sorted(set(re.findall(r'"(1\.\s*dofiles/[^"]+\.(?:do|py|R))"',
+                               master.read_text(errors="ignore"))))
+print(f"[kode] {len(called)} skrip dipanggil master")
+
+# ── salin ──────────────────────────────────────────────────────────────────
+def fresh(d):
+    if d.exists(): shutil.rmtree(d)
+    d.mkdir(parents=True)
+
+fresh(PKG / "paper")
+fresh(PKG / "paper/tables")
+fresh(PKG / "paper/figures")
+fresh(PKG / "code")
+
+for f in ["main.tex", "references.bib", "numbers_auto.tex"]:
+    shutil.copy2(R / "6. paper" / f, PKG / "paper" / f)
+pdf = R / "6. paper/main.pdf"
+if pdf.exists(): shutil.copy2(pdf, PKG / "paper/main.pdf")
+
+n_tab = 0
+for t in (R / "6. paper/tables").glob("*.tex"):
+    shutil.copy2(t, PKG / "paper/tables" / t.name); n_tab += 1
+
+n_fig = 0
+for name in re.findall(r"\\includegraphics\[[^\]]*\]\{([^}]+)\}", MAIN.read_text(errors="ignore")):
+    src = R / "5. output/figures" / name
+    if src.exists():
+        shutil.copy2(src, PKG / "paper/figures" / name); n_fig += 1
+
+n_code = 0
+for rel in called:
+    src = R / rel
+    if not src.exists():
+        print(f"  ! dipanggil master tapi tidak ada: {rel}")
+        continue
+    dst = PKG / "code" / Path(rel).relative_to("1. dofiles")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst); n_code += 1
+shutil.copy2(master, PKG / "code/00_master.do")
+env_doc = R / "1. dofiles/README_ENV.md"
+if env_doc.exists():
+    shutil.copy2(env_doc, PKG / "code/README_ENV.md")
+cov = PKG / "code/coverage"; cov.mkdir(exist_ok=True)
+for b in (R / "1. dofiles/coverage").glob("*.py"):
+    shutil.copy2(b, cov / b.name)
+
+print(f"[salin] tabel {n_tab}, gambar {n_fig}, skrip {n_code} (+ master + coverage/)")
+
+# ── perbarui judul di seluruh dokumen ──────────────────────────────────────
+OLD = re.compile(r"Motive Without Mobilization[^\n\"]*", re.I)
+n_doc = 0
+for doc in list(PKG.glob("*.md")) + [PKG / "code/00_master.do"]:
+    if not doc.exists(): continue
+    txt = doc.read_text(errors="ignore")
+    new = OLD.sub(TITLE, txt)
+    if new != txt:
+        doc.write_text(new); print(f"  judul diperbarui: {doc.name}"); n_doc += 1
+print(f"[judul] {n_doc} dokumen diperbarui")
+print("[DONE] paket dibangun ulang dari pohon hidup")

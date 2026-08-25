@@ -28,6 +28,7 @@ exposure tree.
 Out: 5. output/tables/within_event_atlas_vs_us.csv
 Log: 2. log/zz_diag_within_event_atlas_us.log
 """
+import os
 import io
 import json
 import logging
@@ -44,7 +45,7 @@ import rasterio
 from affine import Affine
 from rasterstats import zonal_stats
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 SCRATCH = Path("/private/tmp/claude-501/-Users-billytulungen-PhD-Project/"
                "16f31ab8-81c8-42d8-be26-5e7136dfd5f9/scratchpad/atlas_us_cmp")
 SCRATCH.mkdir(parents=True, exist_ok=True)

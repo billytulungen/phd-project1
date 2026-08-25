@@ -9,7 +9,13 @@ unicode encoding set "utf-8"    // penting untuk nama desa Indonesia
 clear all
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 log using "2. log/clean_podes_0024.log", replace text
 
 * Folder with logfile
@@ -5798,8 +5804,13 @@ clear all
 set more off
 
 * Atur folder utama proyek
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
-
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 * Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
 local dodir "1. dofiles/auxiliary"
 
@@ -7297,8 +7308,13 @@ clear all
 set more off
 
 * Atur folder utama proyek
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
-
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 * Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
 local dodir "1. dofiles/auxiliary"
 
@@ -9886,7 +9902,13 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
@@ -10334,7 +10356,13 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local census "00. rawdata/census"
 local dodir "1. dofiles/auxiliary"
@@ -10895,7 +10923,13 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
@@ -11006,7 +11040,13 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
@@ -11228,7 +11268,13 @@ save `joron2011' //podes jorong 2011 done
 ********************************************************************************
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
@@ -11546,7 +11592,13 @@ save `nagari2011'  //podes nagari 2011 done
 
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
@@ -11937,7 +11989,13 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
@@ -12320,7 +12378,13 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
@@ -12659,7 +12723,13 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
@@ -13028,7 +13098,13 @@ clear all
 set more off
 
 * Set your main project folder directory
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
@@ -13318,7 +13394,13 @@ list in 1/5
 ********************************************************************************
 
 clear all
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
@@ -17629,7 +17711,13 @@ END OF LEGACY CROSSWALK SECTION (commented out)
 
 clear all
 set more off
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 local PDS   "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 

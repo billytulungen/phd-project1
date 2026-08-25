@@ -13,6 +13,7 @@ candidates, before committing to a full re-run.
 What matters is not the mean MMI but how many villages cross MMI>=VI, because
 that is the treatment. Run read-only; writes nothing the pipeline consumes.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -23,8 +24,8 @@ import rasterio
 from affine import Affine
 from rasterstats import zonal_stats
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
-GIS = Path("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
+GIS = Path(os.environ.get("SHAKEMAP_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure"))
 K = 5
 
 EVENTS = [

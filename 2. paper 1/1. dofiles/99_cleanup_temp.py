@@ -38,7 +38,7 @@ import os
 import sys
 from pathlib import Path
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 TEMP = PROJECT_ROOT / "3. temp"
 LOG_FILE = PROJECT_ROOT / "2. log/99_cleanup_temp.log"
 

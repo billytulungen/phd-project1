@@ -44,7 +44,13 @@ clear all
 unicode encoding set "utf-8"
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 log using "2. log/zz_fix_exposure_interval.log", replace text
 
 di as text _dup(78) "="

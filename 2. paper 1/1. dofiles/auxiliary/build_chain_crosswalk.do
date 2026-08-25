@@ -34,8 +34,13 @@ args baseline_tag
 * Log ditangani oleh batch mode (-b) -- tidak perlu log using internal
 * Output akan masuk ke run_crosswalk.log (atau log yang ditentukan caller)
 
-cd "/Users/billytulungen/PhD Project/2. paper 1/"
-
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 * -- Folder shortcuts ----------------------------------------------------------
 local CW98  "00. rawdata/Crosswalks/village_crosswalk_1998_2013/"
 local CW10  "00. rawdata/Crosswalks/village_crosswalk_2010_2015/"

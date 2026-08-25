@@ -9,6 +9,7 @@ Padang 2009 usp000h237, Pidie Jaya 2016 us10007ghm) and quantifies:
  D. reproduction check: computed means vs live mmi_event_native_b2005.csv
  E. village size vs pixel size (share of polygons smaller than one pixel)
 """
+import os
 import numpy as np
 import pandas as pd
 import geopandas as gpd
@@ -18,7 +19,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 ROOT = "/Users/billytulungen/PhD Project/2. paper 1"
-BASE = "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure"
+BASE = os.environ.get("SHAKEMAP_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure")
 EVENTS = {
     "usp000ej1c": f"{BASE}/2000an/2006/usp000ej1c/mmi_mean.flt",
     "usp000h237": f"{BASE}/2000an/2009/usp000h237/mmi_mean.flt",

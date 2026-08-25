@@ -17,6 +17,7 @@ Sub-events: riots split into Mob violence (communal analogue) vs Violent
 Input : 00. rawdata/ACLED /ACLED {2016..2024}.csv ; 3. temp/peta_desa_2003.gpkg
 Output: 3. temp/acled_event_wave_nb2005.csv
 """
+import os
 import logging
 from pathlib import Path
 
@@ -27,7 +28,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(
                     datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 RAW = PROJECT_ROOT / "00. rawdata" / "ACLED "
 KEEP_TYPES = {"Riots", "Violence against civilians", "Battles"}
 WAVES = [2018, 2021, 2024]

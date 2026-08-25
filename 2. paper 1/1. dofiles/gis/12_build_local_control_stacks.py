@@ -18,6 +18,7 @@ Input:  3. temp/mmi_event_native_b2005.csv (id_parent_2005, event_id, event_date
 Output: 3. temp/local_control_stacks.csv
         (event_id, e_onset, id_parent_2003, treated, own_onset)
 """
+import os
 import logging
 from pathlib import Path
 import numpy as np
@@ -25,7 +26,7 @@ import pandas as pd
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 
 ev = pd.read_csv(ROOT / "3. temp" / "mmi_event_native_b2005.csv", dtype={"id_parent_2005": str})
 assign = pd.read_csv(ROOT / "3. temp" / "event_assignment_nb2005.csv", dtype={"id_parent_2005": str})

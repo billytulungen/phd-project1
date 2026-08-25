@@ -12,14 +12,15 @@ Skrip terpisah, bukan mengubah 04a: skrip itu menghasilkan MMI historis yang
 mendasari seluruh angka Paper 1, dan katalog USGS direvisi seiring waktu.
 Output: 3. temp/mmi_annual_2025_only.csv
 """
+import os
 import warnings
 from pathlib import Path
 import pandas as pd, geopandas as gpd, numpy as np, rasterio
 warnings.filterwarnings("ignore")
 from rasterstats import zonal_stats
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
-GIS  = Path("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
+GIS  = Path(os.environ.get("SHAKEMAP_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure"))
 OUT  = ROOT / "3. temp/mmi_annual_2025_only.csv"
 YEAR = 2025
 

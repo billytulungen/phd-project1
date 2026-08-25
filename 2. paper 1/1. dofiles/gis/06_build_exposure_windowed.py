@@ -5,6 +5,7 @@ WARNING -- RETIRED b2003 PATH. DO NOT RUN AGAINST THE LIVE PIPELINE.
 (flagged 2026-08-15)
 
 This script writes 3. temp/exposure_windowed_nb2005.csv, but it builds that file
+import os
 from 4. cleandata/mmi_event_raw.csv -- the b2003-vintage event file (66,734
 villages, May vintage). The file currently on disk under that name holds 71,755
 native-2005 villages and therefore did NOT come from here: it is written by
@@ -50,7 +51,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(
                     datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 WAVES = [2005, 2008, 2011, 2014, 2018, 2021, 2024]
 LAGS = [0, 1, 2, 3]
 

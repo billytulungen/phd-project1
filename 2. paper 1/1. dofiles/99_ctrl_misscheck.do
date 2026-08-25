@@ -4,8 +4,13 @@
            per baseline.
 ===========================================================================*/
 
-cd "/Users/billytulungen/PhD Project/2. paper 1"
-
+* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
+* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
+* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
+* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 * ═══ DEPRECATED 2026-07-17 — DO NOT RUN ═══════════════════════════════════
 * This file's control set still contains L_pop / L_n_hh / L_n_puskesmas. After the
 * data-layer fix those are honestly MISSING for the waves BPS never collected them

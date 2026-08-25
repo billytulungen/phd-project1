@@ -38,6 +38,7 @@ substitute for real ShakeMaps.
 Output: 5. output/tables/screen_missing_1990s_events.csv + stdout summary
 """
 
+import os
 import sys
 import logging
 from pathlib import Path
@@ -51,7 +52,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(
                     datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 CAT = ROOT / "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv"
 EV = ROOT / "3. temp/mmi_event_native_b2005.csv"
 GPKG = ROOT / "3. temp/peta_desa_2005.gpkg"

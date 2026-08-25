@@ -15,6 +15,7 @@ Input : 3. temp/podes_full_preaggregate.dta
 Output: log only (2. log/zz_fable2b_crosswalk_claims.log)
 """
 
+import os
 import logging
 import re
 import sys
@@ -24,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 LOG = ROOT / "2. log/zz_fable2b_crosswalk_claims.log"
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s",

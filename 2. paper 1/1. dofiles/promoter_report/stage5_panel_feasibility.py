@@ -7,6 +7,7 @@ feasibility classifications. It does not clean data or impose final
 harmonization.
 """
 
+import os
 from __future__ import annotations
 
 import csv
@@ -15,7 +16,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 TABLES = ROOT / "5. output" / "tables"
 DRAFTS = ROOT / "5. output" / "drafts"
 LOGDIR = ROOT / "2. log"

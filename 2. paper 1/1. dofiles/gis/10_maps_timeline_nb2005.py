@@ -21,6 +21,7 @@ Village geometry: constant 2003-parent polygons (3. temp/peta_desa_2003.gpkg,
 Cohorts: 3. temp/firstexp_windowed_nb2005.dta (g_wave 3..8).
 Output: 5. output/figures/  (copies to 6. paper/figures by 11_export or manual)
 """
+import os
 import logging
 from pathlib import Path
 
@@ -36,7 +37,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(
                     datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-B = Path("/Users/billytulungen/PhD Project/2. paper 1")
+B = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 FIG = B / "5. output/figures"
 
 # Okabe-Ito colourblind-safe palette for cohorts

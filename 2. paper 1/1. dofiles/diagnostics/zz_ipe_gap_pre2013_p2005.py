@@ -30,6 +30,7 @@ Outputs: 5. output/tables/ipe_gap_pre2013_summary.csv
 Log:     2. log/zz_ipe_gap_pre2013_p2005.log
 """
 
+import os
 import logging
 import sys
 from pathlib import Path
@@ -39,7 +40,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 LOG_FILE = PROJECT_ROOT / "2. log/zz_ipe_gap_pre2013_p2005.log"
 SEED = 42
 TRAIN_SHARE = 0.70

@@ -36,6 +36,7 @@ THE FOUR STRUCTURAL EDITS (everything else is token renaming):
     at wave 8. A version with 5 or 6 waves has fewer, so the list is rebuilt at
     run time with `unab` from whatever bxw_* the panel actually carries.
 """
+import os
 import argparse
 import difflib
 import re
@@ -43,7 +44,7 @@ import shutil
 import sys
 from pathlib import Path
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 SRC = ROOT / "1. dofiles"
 
 # The DiD core the four-version comparison rests on. --all extends to every

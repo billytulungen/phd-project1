@@ -21,6 +21,7 @@ Attacks:
 Log: 2. log/zz_fable2b_ipe_reverify.log
 """
 
+import os
 import logging
 import sys
 from pathlib import Path
@@ -30,7 +31,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import curve_fit, minimize
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 LOG = ROOT / "2. log/zz_fable2b_ipe_reverify.log"
 SEED = 42
 RE = 6371.0088

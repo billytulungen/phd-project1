@@ -5,6 +5,7 @@ Dropout check on the coarse 0.0333-deg mega-event rasters:
 2005-03-28 Nias M8.6 (official20050328160936530_30).
 Same method as zz_fable2a_zonal_spotcheck.py.
 """
+import os
 import numpy as np
 import pandas as pd
 import geopandas as gpd
@@ -14,7 +15,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 ROOT = "/Users/billytulungen/PhD Project/2. paper 1"
-BASE = "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure"
+BASE = os.environ.get("SHAKEMAP_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure")
 EVENTS = {
     "official20041226005853450_30": f"{BASE}/2000an/2004/official20041226005853450_30/mmi_mean.flt",
     "official20050328160936530_30": f"{BASE}/2000an/2005/official20050328160936530_30/mmi_mean.flt",

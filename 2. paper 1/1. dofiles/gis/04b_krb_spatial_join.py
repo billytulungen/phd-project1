@@ -24,6 +24,7 @@ Usage:
   python3 "1. dofiles/gis/04b_krb_spatial_join.py"
 """
 
+import os
 import logging
 import time
 import warnings
@@ -38,7 +39,7 @@ from shapely.validation import make_valid
 warnings.filterwarnings("ignore")
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-ROOT     = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT     = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 ROOT_KRB = Path("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/kawasan rawan gempa/vector")
 PETA     = ROOT / "3. temp/peta_desa_2003.gpkg"
 KRB_GPKG = ROOT_KRB / "00. INDONESIA_kelas.gpkg"

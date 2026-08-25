@@ -52,6 +52,7 @@ Notes:
     neighbour counts are built once and reused across waves.
 """
 
+import os
 import sys
 import logging
 from pathlib import Path
@@ -69,7 +70,7 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 
 # ── Paths and constants ────────────────────────────────────────────────────
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 INP = PROJECT_ROOT / "3. temp" / "ndis_input_nb2005.csv"
 OUT = PROJECT_ROOT / "3. temp" / "ndis_spatial_nb2005.csv"
 

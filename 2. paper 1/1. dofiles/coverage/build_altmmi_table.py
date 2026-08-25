@@ -9,10 +9,11 @@ Menggantikan tabel yang selama ini diketik tangan di main.tex. Sumber tunggal:
 GAGAL KERAS bila sebuah baris tidak ditemukan: lebih baik berhenti daripada
 menerbitkan tabel yang diam-diam kehilangan satu konstruksi.
 """
+import os
 import re, sys
 from pathlib import Path
 
-R   = Path("/Users/billytulungen/PhD Project/2. paper 1")
+R   = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 LOG = R / "2. log/34_altmmi_nb2005.log"
 OUT = R / "6. paper/tables/tab_altmmi_nb2005.tex"
 

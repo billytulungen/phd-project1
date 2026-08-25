@@ -34,6 +34,7 @@ Notes:
   - Only never-treated villages (g_wave==0/missing) get rows; treated villages
     are excluded from the displacement sample.
 """
+import os
 import sys
 import logging
 from pathlib import Path
@@ -47,7 +48,7 @@ logging.basicConfig(level=logging.INFO,
                     datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 R_KM = 6371.0088
 RINGS = [(0.0, 25.0, "ring0_25"), (25.0, 50.0, "ring25_50"), (50.0, 100.0, "ring50_100")]
 WAVES = [2, 3, 4, 5, 6, 7, 8]

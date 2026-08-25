@@ -29,6 +29,7 @@ Log: 2. log/zz_ipe_validation2_p2005.log
 Out: 5. output/tables/ipe_round2_summary.csv
 """
 
+import os
 import logging
 import sys
 from pathlib import Path
@@ -38,7 +39,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import curve_fit
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 LOG_FILE = PROJECT_ROOT / "2. log/zz_ipe_validation2_p2005.log"
 SEED = 42
 TRAIN_SHARE = 0.70

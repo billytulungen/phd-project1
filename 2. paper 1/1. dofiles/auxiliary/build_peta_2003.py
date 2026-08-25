@@ -32,6 +32,7 @@ Usage:
   python3 "1. dofiles/auxiliary/build_peta_2003.py"
 """
 
+import os
 import time
 import warnings
 from pathlib import Path
@@ -42,7 +43,7 @@ from shapely.validation import make_valid
 
 warnings.filterwarnings("ignore")
 
-ROOT     = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT     = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 SHP_2014 = ROOT / "00. rawdata/Map Indonesia (village)/Batas Desa BPS 2014/Batas_Desa_Terbaru_2014_BPS.shp"
 CHAIN_XW = ROOT / "3. temp/chain_crosswalk_to_2003.csv"
 PODES21  = ROOT / "00. rawdata/PODES/PODES 2021/podes21_desa_1.dta"

@@ -18,6 +18,7 @@ Run: source /Users/billytulungen/gis-env/bin/activate
      python3 "1. dofiles/gis/zz_crosscheck_mmi_sample.py"
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -28,8 +29,8 @@ import rasterio
 from rasterio.features import geometry_mask
 from rasterstats import zonal_stats
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
-SHAKE = Path("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
+SHAKE = Path(os.environ.get("SHAKEMAP_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure"))
 GPKG = ROOT / "3. temp/peta_desa_2005.gpkg"
 LAYER = "peta_desa_2005"
 EV_NEW = ROOT / "3. temp/mmi_event_native_b2005.csv"

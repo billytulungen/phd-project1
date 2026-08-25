@@ -20,6 +20,7 @@ Input:  3. temp/event_assignment_nb2005.csv (id_parent_2005, first_event_id, ons
 Output: 3. temp/spatial_placebo_assignments.csv
         (draw, id_parent_2003, g_wave_placebo)  -- placebo-treated villages only
 """
+import os
 import logging
 from pathlib import Path
 import numpy as np
@@ -29,7 +30,7 @@ from scipy.spatial import cKDTree
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 R_KM = 6371.0088
 B = 500                      # placebo draws
 SEED = 42

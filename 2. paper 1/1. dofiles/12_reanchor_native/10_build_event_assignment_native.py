@@ -27,6 +27,7 @@ Input:  3. temp/mmi_event_native_b<ANCHOR>.csv
 Output: 3. temp/event_assignment_v<ANCHOR>.csv
         3. temp/event_summary_v<ANCHOR>.csv
 """
+import os
 import logging
 import sys
 from pathlib import Path
@@ -42,7 +43,7 @@ ANCHOR = sys.argv[1] if len(sys.argv) > 1 else ""
 if ANCHOR not in VALID:
     raise SystemExit(f"Usage: 10_build_event_assignment_native.py <{'|'.join(sorted(VALID))}>")
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 KEY = f"id_parent_{ANCHOR}"
 
 ALL_WAVES = [2003, 2005, 2008, 2011, 2014, 2018, 2021, 2024]

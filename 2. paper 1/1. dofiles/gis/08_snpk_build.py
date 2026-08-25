@@ -18,6 +18,7 @@ Part B: SNPK outcome — kabupaten x year counts of "Konflik Identitas" (communa
 
 Output: 3. temp/snpk_panel_kab_2005_2014.csv
 """
+import os
 import logging
 from pathlib import Path
 
@@ -27,7 +28,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(
                     datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 
 
 # ── EXTERNAL DATA GUARD (drive BILLY) ─────────────────────────────────────────

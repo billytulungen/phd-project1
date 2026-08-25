@@ -23,7 +23,7 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 # ─── Paths ─────────────────────────────────────────────────────────────────
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 OUTPUT = ROOT / "5. output" / "drafts" / "empirical_report_v4.docx"
 
 # ─── Helpers ───────────────────────────────────────────────────────────────

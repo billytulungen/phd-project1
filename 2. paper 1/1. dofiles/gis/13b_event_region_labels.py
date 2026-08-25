@@ -10,6 +10,7 @@ Input:  3. temp/stacked_event_xwalk.csv           (ev_id, stack_id)
         00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv (id, place, time)
 Output: 3. temp/event_region_labels.csv           (stack_id, region_short, ev_year)
 """
+import os
 import logging
 import re
 from pathlib import Path
@@ -17,7 +18,7 @@ import pandas as pd
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 
 
 def short_place(place: str) -> str:

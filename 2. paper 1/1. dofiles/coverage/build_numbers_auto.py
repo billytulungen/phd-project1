@@ -10,10 +10,11 @@ GAGAL KERAS bila sebuah pola tidak ditemukan: lebih baik berhenti daripada
 diam-diam menulis nilai basi. Itu persis kegagalan yang membuat 48 angka di
 main.tex tertinggal dari pipeline.
 """
+import os
 import re, sys, datetime
 from pathlib import Path
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 T    = ROOT / "6. paper/tables"
 OUT  = ROOT / "6. paper/numbers_auto.tex"
 

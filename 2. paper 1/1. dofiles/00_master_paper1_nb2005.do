@@ -550,6 +550,13 @@ if `run_paper' {
     _step "B7.10" "1. dofiles/mechanism/09_gotong_mechanism_nb2005.do"
     _step "B7.11" "1. dofiles/12_cohort_paths_nb2005.do"              // -> fig_cohort_paths
 
+    * --- sinkronkan keluaran eksportir Stata ke folder yang dibaca paper ----
+    * 83 eksportir menulis ke 5. output/tables/, main.tex membaca dari
+    * 6. paper/tables/. Tanpa langkah ini menjalankan ulang pipeline tidak
+    * memperbarui paper. Skripnya menurunkan sendiri daftar tabel milik
+    * coverage/ dan tidak menyentuhnya.
+    _pystep "B7.19" "`GIS_PYTHON'" "1. dofiles/coverage/sync_paper_tables.py"
+
     * --- pembangun tabel: satu runner, gagal keras kalau ada yang error -----
     _pystep "B7.20" "`GIS_PYTHON'" "1. dofiles/coverage/run_all_builders.py"
 }

@@ -46,6 +46,7 @@ Output:
   - 3. temp/peta_desa_<Y>.gpkg   (key = id_parent_<Y>, plus a `source` column)
 """
 
+import os
 import glob
 import logging
 import sys
@@ -66,7 +67,7 @@ ANCHOR = sys.argv[1] if len(sys.argv) > 1 else ""
 if ANCHOR not in VALID_ANCHORS:
     raise SystemExit(f"Usage: build_peta_native_from2014.py <{'|'.join(sorted(VALID_ANCHORS))}>")
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 LOG_FILE = PROJECT_ROOT / f"2. log/build_peta_native_{ANCHOR}.log"
 logging.basicConfig(
     level=logging.INFO,

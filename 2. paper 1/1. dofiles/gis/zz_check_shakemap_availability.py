@@ -31,6 +31,7 @@ Read-only: queries the public FDSN endpoint, downloads nothing, writes one CSV.
 Output: 5. output/tables/shakemap_availability_audit.csv
 """
 
+import os
 import sys
 import time
 import logging
@@ -43,7 +44,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(
                     datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 EV = ROOT / "3. temp/mmi_event_native_b2005.csv"
 CAT = ROOT / "00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv"
 OUT = ROOT / "5. output/tables/shakemap_availability_audit.csv"

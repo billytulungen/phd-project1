@@ -6,12 +6,13 @@ validated events) at the contour locations. Also scan ALL positive-valued ('line
 PGA rasters for a max > 150 (implausible as %g) to find other suspect rasters.
 Also: scan the 349 nodata=None MMI rasters for out-of-scale values.
 """
+import os
 import glob
 import geopandas as gpd
 import numpy as np
 import rasterio
 
-EV = ("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure"
+EV = (os.environ.get("SHAKEMAP_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure")
       "/2010an/2012/official20120411083836720_20")
 
 shp = gpd.read_file(EV + "/pga.shp")

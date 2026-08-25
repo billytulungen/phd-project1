@@ -8,6 +8,7 @@ inflation rides on the noisy M4-5 calibration cell. Sum-of-p approximation
 READ-ONLY. Log: 2. log/zz_fable2b_gap_bybin.log
 """
 
+import os
 import logging
 import sys
 from pathlib import Path
@@ -17,7 +18,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s",
                     datefmt="%H:%M:%S",
                     handlers=[logging.FileHandler(ROOT / "2. log/zz_fable2b_gap_bybin.log",

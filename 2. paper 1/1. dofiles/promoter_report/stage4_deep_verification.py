@@ -8,6 +8,7 @@ CSV headers, and layout-derived catalogs. It does not alter raw data and does
 not invent questionnaire numbers/text.
 """
 
+import os
 from __future__ import annotations
 
 import csv
@@ -21,7 +22,7 @@ from typing import Iterable
 import pandas as pd
 import pyreadstat
 
-ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 TABLES = ROOT / "5. output" / "tables"
 DRAFTS = ROOT / "5. output" / "drafts"
 LOGDIR = ROOT / "2. log"

@@ -25,6 +25,7 @@ Output: 5. output/tables/audit_crosswalk_flip_consequences.csv
 Log:    2. log/zz_diag_crosswalk_flips.log
 """
 
+import os
 import logging
 import re
 import sys
@@ -34,7 +35,7 @@ from pathlib import Path
 
 import pandas as pd
 
-PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
+PROJECT_ROOT = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 LOG_FILE = PROJECT_ROOT / "2. log/zz_diag_crosswalk_flips.log"
 
 logging.basicConfig(
