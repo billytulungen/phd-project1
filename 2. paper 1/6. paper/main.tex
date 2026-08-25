@@ -92,7 +92,7 @@
     Six designs with different identifying assumptions, including a stacked
     comparison of villages that felt the same earthquake at damaging versus
     sub-damaging intensity, place the effect between 1.4 and 1.8 percentage
-    points, and the effect is confined to the two survey waves following exposure.
+    points, and the effect is concentrated in the two survey waves following exposure.
     The decline also holds under a PGA-derived exposure measure, but it is carried
     by the larger earthquakes, concentrated in villages with a prior conflict
     history, and marginal once inference treats the earthquake rather than the
@@ -1312,8 +1312,9 @@ read ``\emph{warga} passes its pre-trend test'' as evidence in its own right, an
 rest the definition-stability argument on the cross-outcome composition contrast of
 Section~\ref{subsec:crime_discrimination}, which involves no pre-test.
 
-The post-treatment effect is negative at four of the five waves after exposure and
-individually significant one wave after the shock; the longer-run estimates are
+The post-treatment effect is negative at all six estimable horizons after exposure
+and individually significant in the wave of exposure, one wave after, and three
+waves after; the longer-run estimates are
 imprecise but show no sign of reversal, the direct check on the absorbing-treatment
 assumption of Section~\ref{sec:identification}: the post-earthquake state, not the
 shock window alone, carries the effect.
@@ -1918,24 +1919,22 @@ of them: on the preferred specification the sign survives relative-magnitudes
 violations up to a quarter of the largest pre-period movement but not up to a
 half, and on the wave-fixed-effects panel it does not survive at all
 (Section~\ref{subsec:honestdid}). The pooled CS(2021)
-aggregate ATT is significant only at the 5 percent level on the composite
-outcome ($-0.011$) and is insignificant on the definition-consistent
-\emph{warga} outcome ($-0.003$, $p = 0.54$), with the \emph{warga} effect concentrated
-in the absorbing TWFE ($-0.009^{***}$) and Sun--Abraham onset ($-0.007^{**}$)
+aggregate ATT is $\attHeadline^{***}$ on the composite outcome and
+$-0.0060$ on the definition-consistent \emph{warga} outcome ($p = 0.075$), with
+the \emph{warga} effect concentrated in the absorbing TWFE and Sun--Abraham onset
 margins. Under the most conservative province-level wild-cluster bootstrap (few
-clusters) neither outcome reaches conventional significance ($p \approx 0.15$).
+clusters) the composite clears 5 percent ($p = 0.040$) while \emph{warga} does not
+($p = 0.255$).
 The stacked event design is carried by the larger earthquakes: pooled it is
 $-0.017$ (marginal at 10 percent under event clustering), but the equal-weighted
 mean of the 19 event-specific effects is $-0.015$ ($p = 0.34$), with 12 of 19
 events negative.
 The forward-lag placebo is negative and significant at the 5 percent level rather
-than a clean null, concentrated in the composite outcome and specific cohorts. The
-low-intensity (felt-but-non-damaging) check shows a smaller, only marginally
-significant negative effect, well below the no-controls MMI$\geq$VI benchmark,
-where a pure damage story predicts zero. Finally, parallel trends is mixed for the composite outcome: its joint Wald test
-rejects ($p = 0.007$), while the average lead and the more flexible
-baseline-covariate-by-wave test do not ($p = 0.40$ and $p = 0.09$), and the
-definition-stable \emph{warga} outcome passes throughout ($p = 0.15$). The residual
+than a clean null, concentrated in the composite outcome and specific cohorts. Finally, parallel trends is mixed under the conventional wave-fixed-effects
+specification: the joint Wald test rejects for both outcomes, while the average
+lead does not, and the preferred province-by-wave specification passes for both
+($p = 0.46$ composite, $p = 0.71$ \emph{warga}), which is the property that
+selected it. The residual
 composite signal is a positive growth drift whose direction biases against the
 finding (Section~\ref{subsec:covtrends}). None of these overturns the
 negative sign or the mechanism, but together they mark the boundary of the evidence: a decline in
@@ -2167,13 +2166,14 @@ it does not identify the underlying economic channel, since theft can also rise
 from weaker guardianship, abandoned dwellings, aid inflows, or changed reporting;
 we return to this limitation below. Studies of ordinary income shocks find the same
 asymmetry, with property crime responding far more strongly than violent
-crime \citep{mehlum_et_al2006, blakeslee_fishman2018}. This pattern also rules
-out a pure deterrence reading of the theft rise, in which theft climbs only
-because policing weakens: weaker deterrence would raise theft and communal
-fighting together, not push them in opposite directions, and the surge in state
-presence that typically follows a disaster should if anything \emph{lower} theft.
-That theft rises even so is consistent with a strengthening of the economic motive, not merely a fall in the price of crime, though, as above, it does
-not on its own identify the channel. Whatever its source, this margin does
+crime \citep{mehlum_et_al2006, blakeslee_fishman2018}. The asymmetry is also what a single degraded input predicts. Theft is a stealth
+act that a lapsed night watch stops deterring; mass fighting is a coordinated act
+that the same lapsed collective capacity stops enabling. Formal policing moves the
+same way, since police-post presence falls rather than rises, so the two margins
+part company without any change in the motive for predation. We cannot separate
+that reading from a strengthening economic motive, because household welfare is
+unobserved here, and we return to the test that would separate them in
+Section~\ref{sec:conclusion}. Whatever its source, this margin does
 \emph{not} convert into interpersonal violence: assault, the closest
 individual analogue of fighting, does not move. The
 opportunity-cost-of-violence prediction \citep{becker1968, dube_vargas2013}
@@ -2229,7 +2229,7 @@ wave. Third,
 salience runs against the artifact: a mass brawl is among the most memorable
 events in a village's recent history, while diffuse petty theft is the harder
 item to recall; degraded recall would understate theft, biasing against the
-increase we find. Fourth, the conflict decline is negative at four of the five
+increase we find. Fourth, the conflict decline is negative at all six
 post-treatment horizons with no sign of reversal, far beyond any plausible horizon
 of post-disaster administrative disruption, though the longer-run estimates are
 imprecise. The ACLED cross-check
@@ -2352,6 +2352,19 @@ personnel (\emph{linmas}) rises sharply after exposure ($+0.19$ in asinh terms,
 $p<0.001$), which would point the opposite way from the police-post proxy, but its
 pre-trend fails decisively ($-0.12$, $p<0.001$) and the series trends throughout,
 so it cannot settle the question either.
+
+The night watch itself is the guardianship input our reading leans on, and PODES
+records it directly: whether the village maintains a community security post
+(\emph{poskamling}), asked in six of the seven waves. Presence falls after
+exposure by 3.6 percentage points (CS $-0.0355$, $p = 0.001$) against a 68 percent
+pre-exposure mean, which is the sign the capacity reading predicts. We do not read
+it causally, and the reason is the same one that disqualifies the other two: its
+pre-trend fails decisively ($-0.143$, $p<0.001$), and the pre-treatment movement is
+four times the estimated effect. Security infrastructure in these villages is
+trending for reasons the design cannot separate from exposure. We therefore report
+the guardianship channel as the reading most consistent with the composition of
+crime, not as a channel we have identified, and note that every direct proxy for it
+that PODES offers is either trending or measured too coarsely to carry the claim.
 
 \label{subsec:mech_socialcapital}
 A rise in social cohesion \citep{aldrich2012} does not explain the decline either.
@@ -3412,13 +3425,12 @@ sign.
 \end{table}
 
 Every estimate is negative, ranging from $-0.005$ to $-0.014$ around the
-no-controls full-sample benchmark of $-0.010$. Dropping the large Padang cohort
-(G4) attenuates the estimate to $-0.008$ (marginal, $p=0.04$) but does not
-change its sign, and dropping the positive G6 cohort strengthens it to
-$-0.014$; two of the drops (G4 and G7) fall to marginal or insignificant
-precision, which we disclose. The equal-weight cohort average ($-0.013$) shows
-the result is not an artifact of cohort-share weighting. The Padang earthquake
-sharpens precision, but no single cohort overturns the finding.
+no-controls full-sample benchmark of $\attHeadline$. Dropping the large Padang
+cohort (G4) \emph{strengthens} the estimate to $-0.0194$ ($p<0.001$), and dropping
+the positive G6 cohort strengthens it to $-0.0171$; the weakest drop is G7, at
+$-0.0103$, still significant at 5 percent. The equal-weight cohort average
+($-0.0182$) shows the result is not an artifact of cohort-share weighting. No
+single cohort overturns the finding, and none carries it.
 
 \subsection{Placebo Tests and Randomization Inference}
 
@@ -3465,8 +3477,10 @@ for the composite outcome and $0.255$ for the definition-consistent
 \emph{warga} outcome, so under this most demanding few-cluster inference the
 composite clears 5 percent while the \emph{warga} arm does not, as reported
 in Table~\ref{tab:robust_cluster_nb2005}. Province-level inference with only
-28 clusters is the single most demanding test the estimate faces, and neither outcome clears conventional significance under it, while every less extreme clustering level (village and kabupaten) keeps the
-effect significant.
+28 clusters is the single most demanding test the estimate faces; the composite
+still clears 5 percent under it while \emph{warga} does not, and every less
+extreme clustering level (village and kabupaten) keeps the composite effect
+significant.
 
 Fourth, a low-intensity exposure check, which we are no longer able to run. The
 design constructs pseudo first-exposure cohorts from events with mean MMI in the
@@ -3922,10 +3936,12 @@ supports.
 
 Table~\ref{tab:honestdid_nb2005} reports the \citet{rambachan_roth2023}
 HonestDiD sensitivity analysis applied to the Sun--Abraham
-interaction-weighted event study, which has the cleanest lead structure of
-our estimators (only the $t_{-2}$ lead is even marginal, $p = 0.08$). The
-target is the immediate post-treatment effect $t_0$ ($-0.0174^{***}$ for the
-composite outcome, $-0.0072^{**}$ for \emph{warga}). The relative-magnitudes
+interaction-weighted event study. We report it because its leads are tighter
+than the pooled estimators', not because they are clean: the composite
+$t_{-2}$ lead is $+0.0138$ and significant at 5 percent, which is exactly the
+violation the sensitivity analysis is meant to price. The
+target is the immediate post-treatment effect $t_0$ ($-0.0199^{***}$ for the
+composite outcome, $-0.0075^{*}$ for \emph{warga}). The relative-magnitudes
 restriction $\Delta^{RM}(\bar{M})$ allows post-treatment violations of
 parallel trends up to $\bar{M}$ times the largest pre-treatment violation; the
 breakdown value is the largest $\bar{M}$ at which the robust 95 percent

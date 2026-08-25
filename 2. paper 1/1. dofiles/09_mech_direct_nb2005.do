@@ -20,6 +20,9 @@
 *   gotong_high   high-involvement mutual help; sharper capacity margin
 *   ln_worship    log(1 + worship venues): contact venues where inter-group
 *                 contact occurs; DOWN = contact opportunity destroyed
+*   siskam_build  community security post (poskamling) present: DIRECT measure
+*                 of the night-watch guardianship the capacity story rests on;
+*                 6 of 7 waves (absent 2011)
 *   ihs_linmas    asinh(village security personnel): local monitoring capacity
 * Output: 2. log/09_mech_direct_nb2005.log
 ********************************************************************************
@@ -35,7 +38,7 @@ di as text "==== DIRECT capacity-input mechanism battery ===="
 di as text " Date: $S_DATE $S_TIME"
 
 import delimited "3. temp/mech_fresh_nb2005.csv", clear stringcols(1)
-keep id_parent_2003 year_podes gotong_any gotong_high n_worship n_linmas
+keep id_parent_2003 year_podes gotong_any gotong_high siskam_build n_worship n_linmas
 tempfile mech
 save `mech'
 
@@ -59,23 +62,23 @@ merge m:1 id_parent_2003 year_podes using `mech', keep(master match) nogenerate
 di as text "  N analysis: " _N
 gen double ln_worship = ln(1 + n_worship)
 gen double ihs_linmas = asinh(n_linmas)
-summarize gotong_any gotong_high n_worship n_linmas
+summarize gotong_any gotong_high siskam_build n_worship n_linmas
 
 di as text " "
 di as text "==== pre-treatment means, ever-treated villages ===="
-foreach y in gotong_any gotong_high n_worship n_linmas {
+foreach y in gotong_any gotong_high siskam_build n_worship n_linmas {
     quietly summarize `y' if g_wave > 2 & wave_num < g_wave
     di as text "  PREMEAN `y': " %7.4f r(mean) "  (N=" r(N) ")"
 }
 
 di as text " "
 di as text "==== TWFE (village+wave FE, cluster village) ===="
-foreach y in gotong_any gotong_high ln_worship ihs_linmas {
+foreach y in gotong_any gotong_high siskam_build ln_worship ihs_linmas {
     reghdfe `y' D_treat, absorb(village_code wave_num) vce(cluster village_code)
     di as text "  RESULT TWFE `y': b=" %8.4f _b[D_treat] "  SE=" %7.4f _se[D_treat] "  t=" %6.2f _b[D_treat]/_se[D_treat] "  N=" e(N)
 }
 
-foreach y in gotong_any gotong_high ln_worship ihs_linmas {
+foreach y in gotong_any gotong_high siskam_build ln_worship ihs_linmas {
     di as text " "
     di as text "==== csdid `y' (dripw, notyet, no controls) ===="
     set seed 42
