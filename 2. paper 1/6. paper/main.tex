@@ -92,11 +92,14 @@
     therefore does not reduce disorder so much as change its form, and the pattern
     rejects a general improvement in local security.
 
-    The decline in communal conflict is real but bounded. We select the
-    specification by a rule that cannot be steered toward a preferred magnitude,
-    the simplest one that satisfies the conditional parallel-trends test, which
-    absorbs province-by-wave effects and yields the smaller of the available
-    estimates. Six designs with different identifying assumptions, including a
+    The decline in communal conflict is real but bounded. The preferred
+    specification absorbs province-by-wave effects because that is where the
+    economics points: Indonesia's high-hazard districts sit disproportionately in
+    post-conflict provinces on their own declining trajectories, whose slopes
+    village effects cannot absorb. A rule fixed in advance that cannot be steered
+    toward a preferred magnitude, the simplest specification satisfying the
+    conditional parallel-trends test, selects the same design and yields the
+    smaller of the available estimates. Six designs with different identifying assumptions, including a
     stacked comparison of villages that felt the same earthquake at damaging versus
     sub-damaging intensity, place the effect between 1.4 and 1.8 percentage points,
     concentrated in the two survey waves following exposure and holding under a
@@ -201,9 +204,10 @@ identifies the incremental effect of crossing the damage threshold, not the tota
 effect of exposure, but it corroborates the sign of the main estimate and is
 sharper under treated-village-weighted event inference.
 
-The causal effect of strong earthquakes on communal conflict is the paper's main
-result; the mechanism evidence that follows is its second contribution, and it
-discriminates among the channels that could produce that effect. The same PODES
+The decline in communal conflict is the paper's starting reduced-form result;
+its sharper contribution is compositional, using the divergent responses of
+communal violence and individual predation to discriminate among competing
+explanations. The same PODES
 forms that record communal conflict also record theft, robbery, and assault.
 Theft rises by
 8.6 percentage points under the staggered estimator, and by 5.8 points on a sample
@@ -331,7 +335,7 @@ mobilization requires become harder to supply. It may also deepen grievance
 through asset destruction and income loss, though our data cannot show whether it
 does, and the argument below does not need it to.
 
-The organizational capacity a shock degrades is not dedicated to violence. The
+The organizational capacity a shock may degrade is not dedicated to violence. The
 same standing arrangements that let a village assemble a crowd also let it staff a
 night watch, so degrading them withdraws deterrence from property crime at the
 moment they withdraw mobilization from collective violence. In Indonesia these are
@@ -744,15 +748,17 @@ cannot be steered toward a preferred answer; as it happens it selects the
 specification that yields the \emph{smaller} estimate.
 
 Applying it, the preferred specification absorbs village and
-province~$\times$~wave fixed effects and excludes the always-treated cohort. Its
-joint test of the pre-treatment leads does not reject for either outcome
-($p = 0.46$ composite, $p = 0.71$ \emph{warga}), whereas the same test under wave
-fixed effects rejects for both ($p < 0.001$ and $p = 0.014$). The economic reason
-is concrete: Indonesia's seismic zones lie disproportionately outside Java, in
-post-conflict provinces on their own declining conflict trajectories. Village
-fixed effects absorb the level of that trajectory but not its slope;
-province~$\times$~wave effects compare a village to others in the same province
-and the same wave, which is the comparison the design intends.
+province~$\times$~wave fixed effects and excludes the always-treated cohort. The
+reason to expect that specification is economic and does not depend on any test.
+Indonesia's seismic zones lie disproportionately outside Java, in post-conflict
+provinces on their own declining conflict trajectories. Village fixed effects
+absorb the level of that trajectory but not its slope; province~$\times$~wave
+effects compare a village to others in the same province and the same wave, which
+is the comparison the design intends. The diagnostic then confirms what that
+reasoning anticipates: the joint test of the pre-treatment leads does not reject
+for either outcome ($p = 0.46$ composite, $p = 0.71$ \emph{warga}), whereas the
+same test under wave fixed effects rejects for both ($p < 0.001$ and
+$p = 0.014$).
 
 We report the estimators below on the wave-fixed-effects panel as well, both
 because they are the conventional benchmarks and because the contrast between the
@@ -920,9 +926,16 @@ test of all pre-treatment group-time ATT($g,t$) coefficients, which does not net
 offsetting signs against each other, is less reassuring: it \emph{rejects} for the
 composite outcome ($\chi^{2}(15) = 42.9$, $p < 0.001$) and, less strongly, for the
 definition-stable \emph{warga} outcome as well ($\chi^{2}(15) = 29.4$,
-$p = 0.014$). Neither pre-period is clean under wave fixed effects; the test is
-passed once province-by-wave effects are absorbed
-(Section~\ref{sec:robustness}). We therefore do
+$p = 0.014$). Two things bound what that rejection can imply. It is specific to
+wave fixed effects: the same test does not reject once province-by-wave effects
+absorb the province-specific trajectories that Section~\ref{subsec:specrule}
+identifies as its economic source ($p = 0.46$ composite, $p = 0.71$
+\emph{warga}). And the pre-treatment drift the data do exhibit runs
+\emph{against} the finding rather than toward it: the unconditional average
+pre-trend is positive ($+0.007$, $p = 0.04$), as is that of the specification
+least exposed to bad-control concerns ($+0.0151$, $p < 0.01$), and a positive
+pre-existing drift biases a subsequent decline toward zero instead of
+manufacturing it (Section~\ref{sec:robustness}). We nonetheless do
 not treat either pre-period as clean; we carry the \emph{warga} outcome as
 the definition-stable co-primary, and, for reasons of statistical power we take up
 below, rest the paper's sharpest evidence on the cross-outcome composition contrast,
@@ -1051,7 +1064,8 @@ recovered, it understates the effect at its peak; the pooled estimate is best re
 as a lower bound on the immediate response.
 
 Both outcomes pass the joint pre-trend test in this specification ($p = 0.46$
-composite, $p = 0.71$ \emph{warga}), which is the property that selected it. The
+composite, $p = 0.71$ \emph{warga}), as the economic reasoning of
+Section~\ref{subsec:specrule} anticipates. The
 definition-stable \emph{warga} outcome moves in the same direction throughout but
 does not attain conventional significance here. Its pre-exposure mean is 3.6
 percent against 6.1 for the composite, so it carries roughly half the power; we
@@ -2244,13 +2258,13 @@ Section~\ref{sec:conclusion}. Whatever its source, this margin does
 individual analogue of fighting, does not move. The
 opportunity-cost-of-violence prediction \citep{becker1968, dube_vargas2013}
 fails to materialize even at the individual level. Third, given that
-individual violence is flat while grievance-relevant stress rises, the decline
+individual violence is flat while theft rises, the decline
 must be specific to \emph{organized, collective} violence. Mass communal
 fighting, unlike theft, is a coordination-intensive activity: it requires
 assembly, mobilization along group lines, and arenas of inter-group contact
 \citep{ray_esteban2017, horowitz2001, dipasquale_glaeser1998, esteban_et_al2012,
-yanagizawadrott2014}. On this evidence the shock leaves the motive for conflict intact and instead
-disrupts the social technology of mass fighting: the inputs that collective
+yanagizawadrott2014}. On this evidence the pattern does not require a decline in the motive for
+conflict; what the shock disrupts is the social technology of mass fighting: the inputs that collective
 violence requires and individual theft does not.
 
 Crime outcomes are available in five PODES waves and are estimated without
@@ -2409,7 +2423,7 @@ pass ($-0.020$, $p = 0.005$), so we read it as suggestive of the mobilisation ch
 rather than as an identified mechanism estimate.
 Physical road \emph{passability} does not move (four-wheel $-0.5$, 95\% CI
 $[-1.2, +0.3]$; year-round $+0.6$, 95\% CI $[-1.1, +2.2]$), even as the
-paved-road \emph{share} falls ($-4.7$;
+paved-road \emph{share} falls ($-5.9$ percentage points, $p<0.001$;
 Section~\ref{subsec:covtrends}). What deteriorates is coordination capacity and
 surface quality, not basic reachability: villages remain reachable but the
 communication infrastructure that supports assembly degrades. A naive TWFE estimate
