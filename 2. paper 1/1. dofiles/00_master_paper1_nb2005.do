@@ -556,7 +556,9 @@ di as text _dup(78) "="
 * pipeline dijalankan ulang, persis kegagalan yang sudah tercatat tiga kali
 * (09_mech_direct, 33_fullsample, tabel altmmi, 08_sutva_export).
 *
-* Urutan penting: do-file hulu dulu (menulis 3. temp/*.csv atau 2. log/*.log),
+* Urutan penting: do-file hulu dulu (menulis CSV ke "3. temp" atau log ke
+* "2. log"; tanda bintang setelah garis miring SENGAJA dihindari di sini,
+* karena "/" diikuti "*" membuka komentar blok Stata yang menelan sisa file),
 * baru pembangunnya. Pembangun yang masih transkripsi statis ditandai [STATIS];
 * itu utang teknis, bukan produser sesungguhnya.
 if `run_paper' {
