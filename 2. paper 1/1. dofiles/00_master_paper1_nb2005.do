@@ -87,6 +87,7 @@ local run_robust  = 1   // [B3] robustness battery
 local run_ident   = 1   // [B4] identification / falsification
 local run_mech    = 1   // [B5] mechanisms
 local run_fig     = 1   // [B6] figures (Stata part)
+local run_paper   = 1   // [B7] lapisan paper: estimasi hulu + pembangun tabel 6. paper/tables
 
 * -- helpers ------------------------------------------------------------------
 global FAILED   ""
@@ -470,6 +471,7 @@ if `run_mech' {
     _step "B5.9" "1. dofiles/09_mech_polarization_het_nb2005.do"             // polarization heterogeneity
     _step "B5.10" "1. dofiles/09_mech_direct_nb2005.do"                      // direct capacity inputs: gotong, worship venues, linmas
     _step "B5.11" "1. dofiles/33_fullsample_twfe_nb2005.do"                  // full national sample vs KRB (perlu panel FULLSAMPLE, lihat header)
+    _step "B5.12" "1. dofiles/35_guardianship_het_nb2005.do"                 // uji pembeda: theft x pos kamling pra-paparan
 }
 
 ********************************************************************************
@@ -520,6 +522,39 @@ di as text _dup(78) "="
 * "D_{treat}". LaTeX tidak mengeluh -- sintaksnya sah, cetakannya salah. Sapuan
 * 2026-07-29 menemukan 11 kemunculan di 4 tabel. Langkah ini WAJIB berjalan
 * setelah semua pengekspor, kalau tidak perbaikannya hilang setiap run.
+********************************************************************************
+* [B7] LAPISAN PAPER: estimasi hulu + pembangun tabel 6. paper/tables
+********************************************************************************
+* DITAMBAHKAN 2026-08-25. Sampai hari ini SELURUH lapisan ini berjalan di luar
+* master: 18 pembangun Python di 1. dofiles/coverage/ menulis .tex langsung ke
+* 6. paper/tables/, dan belasan do-file hulu yang memberi mereka input juga tak
+* terdaftar. Akibatnya 17 tabel paper plus numbers_auto.tex membeku setiap kali
+* pipeline dijalankan ulang, persis kegagalan yang sudah tercatat tiga kali
+* (09_mech_direct, 33_fullsample, tabel altmmi, 08_sutva_export).
+*
+* Urutan penting: do-file hulu dulu (menulis 3. temp/*.csv atau 2. log/*.log),
+* baru pembangunnya. Pembangun yang masih transkripsi statis ditandai [STATIS];
+* itu utang teknis, bukan produser sesungguhnya.
+if `run_paper' {
+    * --- hulu: estimasi yang belum terdaftar di blok mana pun ----------------
+    _step "B7.0"  "1. dofiles/23_preferred_nb2005.do"                 // -> 3. temp/preferred_nb2005.csv
+    _step "B7.1"  "1. dofiles/11_descriptive_nb2005.do"               // -> 3. temp/descriptive_nb2005.csv
+    _step "B7.2"  "1. dofiles/22_convergence_nb2005.do"
+    _step "B7.3"  "1. dofiles/29_covtrends_nb2005.do"
+    _step "B7.4"  "1. dofiles/08_slopebalance_nb2005.do"
+    _step "B7.5"  "1. dofiles/31_lookback_nb2005.do"
+    _step "B7.6"  "1. dofiles/31b_lookback_cs_nb2005.do"
+    _step "B7.7"  "1. dofiles/33_placebo_reporting_nb2005.do"
+    _step "B7.8"  "1. dofiles/34_altmmi_nb2005.do"
+    _step "B7.9"  "1. dofiles/36_honestdid_preferred_nb2005.do"
+    _step "B7.10" "1. dofiles/mechanism/09_gotong_mechanism_nb2005.do"
+    _step "B7.11" "1. dofiles/12_cohort_paths_nb2005.do"              // -> fig_cohort_paths
+
+    * --- pembangun tabel: satu runner, gagal keras kalau ada yang error -----
+    _pystep "B7.20" "`GIS_PYTHON'" "1. dofiles/coverage/run_all_builders.py"
+}
+
+
 _step "Z.1" "1. dofiles/_deescape_math_tables.do"
 
 * ── Z.2: bersihkan scratch di 3. temp ────────────────────────────────────────

@@ -319,7 +319,7 @@ di as text "==== Pre-trend checks (for footer row) ===="
 use "3. temp/estcomp_absorbing_base.dta", clear
 set seed 42
 capture noisily csdid conflict_any $ctrl_b0, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
-local pretrend_txt "CS Pre\_avg n.s.; SA leads n.s.; dCdH joint placebo n.s."
+local pretrend_txt "CS Pre\_avg n.s.; SA \(t_{-2}\) lead \(+0.0138\)\sym{**}; dCdH joint placebo n.s."
 if !_rc {
     quietly csdid_estat event
     matrix Tev = r(table)

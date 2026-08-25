@@ -220,8 +220,10 @@ file write fh " " %9.0fc (`n_control_pre') " felt-control pre-treatment cells). 
 file write fh " clustering choices. The composite effect is significant at the `sigword_v' level" _n
 file write fh " under village clustering, `sigword_k' under kabupaten clustering, and `sigword_e'" _n
 file write fh " under the most demanding `n_events'-cluster earthquake-level inference, and it survives" _n
-file write fh " the pre-trend diagnostics: no significant pre-lead, an insignificant pre-window" _n
-file write fh " placebo, and a last-pre-wave-only baseline that leaves it at \(" %7.4f (`b_lastpre_conflict_any') "\)" _n
+file write fh " the pre-trend diagnostics only in part: the composite pre-lead is \(+0.015\)" _n
+file write fh " (\(p=0.03\)) and the pre-window placebo \(p=0.06\), neither of which is a clean pass," _n
+file write fh " alongside a last-pre-wave-only baseline" _n
+file write fh " that leaves it at \(" %7.4f (`b_lastpre_conflict_any') "\)" _n
 file write fh " (\(p = " %4.2f (`p_lastpre_conflict_any') "\)). The definition-consistent \emph{warga} estimate is negative and" _n
 file write fh " significant under village clustering, but we do \emph{not} read it as overturning" _n
 file write fh " its pooled CS(2021) null: it is imprecise under event-level inference and falls to" _n

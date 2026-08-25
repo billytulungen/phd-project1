@@ -72,7 +72,7 @@
   {\normalsize \texttt{billy.thandy21@ui.ac.id}\par}
 
   \vspace{0.7cm}
-  {\normalsize This version: 26 July 2026. \textit{Dissertation Draft, Do Not Cite}\par}
+  {\normalsize This version: 25 August 2026. \textit{Dissertation Draft, Do Not Cite}\par}
 
   \vspace{1.1cm}
   \begin{abstract}
@@ -86,7 +86,8 @@
     damage-level shaking (MMI $\geq$ VI) lowers reported communal conflict by
     approximately 1.5 percentage points against a 6.1 percent pre-exposure mean, a
     decline concentrated in the minority of villages with a prior conflict history.
-    We select the specification by a rule fixed in advance, the simplest one that
+    We select the specification by a rule that cannot be steered toward a preferred
+    magnitude, the simplest one that
     satisfies the conditional parallel-trends test, which absorbs
     province-by-wave effects and yields the smaller of the available estimates.
     Six designs with different identifying assumptions, including a stacked
@@ -95,8 +96,10 @@
     points, and the effect is concentrated in the two survey waves following exposure.
     The decline also holds under a PGA-derived exposure measure, but it is carried
     by the larger earthquakes, concentrated in villages with a prior conflict
-    history, and marginal once inference treats the earthquake rather than the
-    village as the unit of assignment. The sharper
+    history. Once inference treats the earthquake rather than the village as the
+    unit of assignment it survives under treated-village weighting ($p = 0.01$) and
+    event clustering ($p = 0.03$), but not when each of the 19 earthquakes counts
+    equally ($p = 0.34$). The sharper
     evidence is compositional. On identical villages and waves, theft rises by 5.8
     percentage points while assault does not move and communal violence does not
     rise, and this divergence is the one result that survives shock-level inference.
@@ -159,8 +162,8 @@ Within Indonesia's medium/high seismic-hazard zones, our preferred
 specification implies that first strong exposure lowers reported
 communal conflict by 1.5 percentage points against the treated villages' 6.1
 percent pre-exposure rate. We state the estimate's limits alongside it. The
-decline is concentrated in major earthquakes, is marginal once inference treats
-the earthquake rather than the village as the unit of assignment, and loads on the
+decline is concentrated in major earthquakes, survives earthquake-level inference
+under treated-village weighting but not under an equal-event mean, and loads on the
 minority of villages with a prior conflict history. Among the roughly nine in ten
 treated villages with no prior conflict, a matched within-earthquake comparison
 shows a small, precisely estimated rise in onset of 0.7 percentage points. The
@@ -1262,7 +1265,7 @@ ranging from $-0.013$ to $-0.020$ (the pooled CS ATT significant at 5 percent,
 the remaining estimators at 1 percent); the modest variation
 across rows reflects sample, controls, and estimand, not the sign or direction of the result, and every confidence interval lies below
 zero. A separate imputation-based estimator \citep{borusyak_et_al2024} gives a
-similar, more precisely estimated effect ($-0.0152$, $p < 0.01$), at the cost of a
+similar, more precisely estimated effect ($-0.0132$, $p < 0.01$), at the cost of a
 stronger identifying assumption. Across estimators the question is not which
 number to believe but whether any of them overturns the others, and none does.
 Our preferred \emph{specification} remains the province-by-wave design of
@@ -1491,7 +1494,7 @@ identifying variation is spread across dozens of independent
 tectonic events, not one or two.
 
 Second, once we treat the earthquake, rather than the village, as the unit of
-assignment, the effect is negative but only marginally significant. A stacked
+assignment, the effect survives under every weighting but one. A stacked
 event-by-event design over these 19 events,
 with inference bootstrapped at the
 shock level, gives $-0.0242$ under treated-village weighting with an earthquake
@@ -1633,7 +1636,7 @@ Mean reversion remains a legitimate concern even though no lead is individually
 significant, because treated villages enter the window from elevated conflict
 levels, so a transitory pre-exposure deviation that reverts could in principle
 contribute to the post-treatment decline. Two facts argue against it and one cuts
-the other way. First, the pattern vanishes where the design is most demanding:
+the other way. First, the pattern does not vanish where the design is most demanding:
 dropping all never-treated villages and identifying purely off timing leaves the
 ATT negative and larger ($-0.0337$, $p = 0.009$). Second, the effect survives two
 reversion controls: adding the lagged conflict indicator leaves it at $-0.019$, and
@@ -1997,7 +2000,7 @@ margins. Under the most conservative province-level wild-cluster bootstrap (few
 clusters) the composite clears 5 percent ($p = 0.040$) while \emph{warga} does not
 ($p = 0.255$).
 The stacked event design is carried by the larger earthquakes: pooled it is
-$-0.017$ (marginal at 10 percent under event clustering), but the equal-weighted
+$-0.0237$ ($p = 0.03$ under event clustering), but the equal-weighted
 mean of the 19 event-specific effects is $-0.015$ ($p = 0.34$), with 12 of 19
 events negative.
 The forward-lag placebo is negative and significant at the 5 percent level rather
@@ -2262,8 +2265,8 @@ Crime outcomes are available in five PODES waves and are estimated without
 lagged controls, so their pre-trend diagnostics are unconditional. Adding the
 standard lagged controls leaves the theft point estimate similar ($+0.059$,
 $p<0.001$) but, by shortening the pre-period, causes it to fail the pre-trend test;
-we therefore prefer the no-controls specification, whose pre-trend is clean
-($-0.043$, $p = 0.04$), so it does not pass. Either way we treat theft as a discriminating comparison, not as an independent causal estimate.
+we therefore prefer the no-controls specification, whose pre-trend also fails
+($-0.043$, $p = 0.04$). Either way we treat theft as a discriminating comparison, not as an independent causal estimate.
 The role it plays does not depend on that test: rejecting a uniform collapse in
 reporting capacity requires only that the same respondent, in the same villages and
 the same recall window, recorded more theft while not recording more communal
@@ -2439,6 +2442,29 @@ trending for reasons the design cannot separate from exposure. We therefore repo
 the guardianship channel as the reading most consistent with the composition of
 crime, not as a channel we have identified, and note that every direct proxy for it
 that PODES offers is either trending or measured too coarsely to carry the claim.
+
+One further test discriminates between our reading and its closest rival, and it
+does not go our way. If the theft rise works through a lapsed night watch, it should
+be concentrated in villages that had one to lose; if it works through a raised
+motive and emptied dwellings, it should be roughly uniform in prior guardianship,
+because an unoccupied house and a hungry household do not care whether a watch
+existed. We interact the absorbing treatment with an indicator for a community
+security post in the village's last pre-exposure wave, a predetermined moderator.
+The interaction is negative and significant: theft rises by $7.2$ percentage points
+where no post was present and by $2.5$ where one was ($-0.046$ on the interaction,
+$p = 0.008$; $N = 14{,}380$ across 2,907 exposed villages), while the communal
+decline does not vary with prior guardianship at all ($p = 0.22$). The theft
+response is therefore \emph{larger} where there was no watch to lose, which is the
+opposite of what the dual-use reading predicts. Two readings of that are available,
+that villages with a standing post are simply more resilient to the shock on every
+margin, or that the theft rise is driven by displacement and motive rather than by
+withdrawn guardianship, and we cannot separate them here. The test carries two
+caveats of its own: it is identified off exposed villages only, since the moderator
+is undefined for villages never exposed, and \emph{poskamling} was a
+state-coordinated programme as much as a village institution \citep{barker1998}, so
+its presence proxies state penetration as well as collective capacity. We report it
+because it is the sharpest test our data permit of the mechanism we favour, and it
+fails.
 
 \label{subsec:mech_socialcapital}
 A rise in social cohesion \citep{aldrich2012} does not explain the decline either.
@@ -2669,7 +2695,7 @@ that strong earthquake exposure is followed by lower reported communal conflict
 among exposed villages, while theft rises, so the decline does not represent a
 general improvement in local security.
 
-Two consequences of one shock account for every sign we estimate. A strong earthquake degrades the
+Every sign we estimate is consistent with two consequences of one shock. A strong earthquake degrades the
 village's capacity for organised collective action, and that capacity was doing two
 jobs at once. It supplied the mobilisation that communal violence requires, and it
 supplied routine guardianship, the night-watch rotations and communal patrols that
