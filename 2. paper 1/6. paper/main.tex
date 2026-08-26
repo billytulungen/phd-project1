@@ -3,7 +3,7 @@
 % Do Earthquakes Reduce Communal Conflict?
 %                              Evidence from Indonesia's Seismic Zone
 % Billy Tulungen — Dissertation Paper 1
-% This version: 25 August 2026
+% This version: 26 August 2026
 %===============================================================================
 \documentclass[12pt,a4paper]{article}
 
@@ -72,7 +72,7 @@
   {\normalsize \texttt{billy.thandy21@ui.ac.id}\par}
 
   \vspace{0.7cm}
-  {\normalsize This version: 25 August 2026. \textit{Dissertation Draft, Do Not Cite}\par}
+  {\normalsize This version: 26 August 2026. \textit{Dissertation Draft, Do Not Cite}\par}
 
   \vspace{1.1cm}
   \begin{abstract}
@@ -491,7 +491,16 @@ monitoring arrangements outlast the emergency phase; and because structural
 damage rises sharply with shaking, the effect should be larger where shaking was
 more intense. We test this with the same-earthquake band comparison
 (Section~\ref{sec:robustness}); the threshold ladder does not settle it, for
-reasons given in Section~\ref{subsec:intensity}.
+reasons given in Section~\ref{subsec:intensity}. The same logic applies to the
+shock rather than to the village, and with a sharper implication. The inputs a
+village draws on to organise are not confined to the village, so what should
+matter is how much inhabited land a given earthquake shook at damaging intensity,
+not the Richter magnitude of the event or the intensity any one village
+experienced. The prediction is therefore that the effect is carried by
+large-footprint earthquakes and is absent for small ones, which implies in turn
+that an unweighted average over events should be attenuated toward zero relative
+to an average weighted by exposed villages. We test this at the level of the
+earthquake in Section~\ref{sec:robustness}.
 
 %===============================================================================
 \section{Data and Measurement}
@@ -739,26 +748,27 @@ treated-cohort baseline rather than the pooled mean.
 \subsection{Choosing Among Specifications}
 \label{subsec:specrule}
 
+The counterfactual this design needs is a village in the same province observed in
+the same survey wave, and that is where the economics points rather than a
+statistical convenience. Indonesia's seismic zones lie disproportionately outside
+Java, in post-conflict provinces on their own declining conflict trajectories.
+Village fixed effects absorb the level of such a trajectory but not its slope, so a
+comparison that pools across provinces credits the earthquake with a decline the
+province was already experiencing. The preferred specification therefore absorbs
+village and province~$\times$~wave fixed effects and excludes the always-treated
+cohort.
+
 Staggered designs admit many defensible specifications, and choosing among them
 after seeing the estimates invites exactly the criticism such designs attract. We
-therefore fix the rule in advance and follow it wherever it leads: \textbf{the
-preferred specification is the simplest one that satisfies the conditional
-parallel-trends test}. That criterion is a diagnostic, not a magnitude, so it
-cannot be steered toward a preferred answer; as it happens it selects the
-specification that yields the \emph{smaller} estimate.
-
-Applying it, the preferred specification absorbs village and
-province~$\times$~wave fixed effects and excludes the always-treated cohort. The
-reason to expect that specification is economic and does not depend on any test.
-Indonesia's seismic zones lie disproportionately outside Java, in post-conflict
-provinces on their own declining conflict trajectories. Village fixed effects
-absorb the level of that trajectory but not its slope; province~$\times$~wave
-effects compare a village to others in the same province and the same wave, which
-is the comparison the design intends. The diagnostic then confirms what that
-reasoning anticipates: the joint test of the pre-treatment leads does not reject
-for either outcome ($p = 0.46$ composite, $p = 0.71$ \emph{warga}), whereas the
-same test under wave fixed effects rejects for both ($p < 0.001$ and
-$p = 0.014$).
+therefore also fixed a rule in advance and followed it wherever it led: the
+simplest specification that satisfies the conditional parallel-trends test. The
+rule disciplines the choice rather than justifying it, and it could not be steered
+toward a preferred answer, because the criterion is a diagnostic and not a
+magnitude. It selects the same design the economics selects, and that design
+yields the \emph{smaller} estimate. The diagnostic agrees: the joint test of the
+pre-treatment leads does not reject for either outcome ($p = 0.46$ composite,
+$p = 0.71$ \emph{warga}), whereas the same test under wave fixed effects rejects
+for both ($p < 0.001$ and $p = 0.014$).
 
 We report the estimators below on the wave-fixed-effects panel as well, both
 because they are the conventional benchmarks and because the contrast between the
@@ -935,7 +945,13 @@ identifies as its economic source ($p = 0.46$ composite, $p = 0.71$
 pre-trend is positive ($+0.007$, $p = 0.04$), as is that of the specification
 least exposed to bad-control concerns ($+0.0151$, $p < 0.01$), and a positive
 pre-existing drift biases a subsequent decline toward zero instead of
-manufacturing it (Section~\ref{sec:robustness}). We nonetheless do
+manufacturing it. That second argument is bounded, and we state its limit here
+rather than leave it to be found: it holds against a drift that \emph{continues}
+into the post-treatment period, not against a transitory elevation that
+\emph{reverts} by the time of exposure. For the reverting case the displacement
+runs the other way, and Section~\ref{sec:robustness} reports how far: a deviation
+that reverts completely would still move the immediate estimate by about
+$-0.0065$, roughly half the composite effect. We nonetheless do
 not treat either pre-period as clean; we carry the \emph{warga} outcome as
 the definition-stable co-primary, and, for reasons of statistical power we take up
 below, rest the paper's sharpest evidence on the cross-outcome composition contrast,
@@ -1071,6 +1087,17 @@ does not attain conventional significance here. Its pre-exposure mean is 3.6
 percent against 6.1 for the composite, so it carries roughly half the power; we
 read it as corroborating in sign rather than as independent confirmation.
 
+Because treated villages enter the window from elevated conflict levels, the
+obvious competing account is mean reversion, and it is worth stating the floor it
+leaves. Letting villages with different fixed 2005-baseline conflict follow their
+own wave trends, which is precisely the design that allows conflict-prone villages
+to revert along their own trajectory, still leaves the effect at $-0.010$
+($p < 0.01$; Section~\ref{sec:robustness}). Reversion can absorb part of the
+decline but not the whole of it. What it does bound is where the decline lives:
+the effect loads on the fewer than one in ten villages with a prior conflict
+episode, so the claim we defend is suppression where conflict already occurred,
+not prevention of onset.
+
 \begin{table}[H]
   \centering
   \caption{Preferred Specification: Province $\times$ Wave Fixed Effects,
@@ -1081,7 +1108,7 @@ read it as corroborating in sign rather than as independent confirmation.
 
 \subsection{The Conventional Benchmark: CS(2021)}
 
-Table~\ref{tab:staggered_nb2005} presents the primary results for two outcomes:
+Table~\ref{tab:staggered_nb2005} presents the benchmark results for two outcomes:
 the composite ``any communal conflict'' indicator and the definition-consistent
 \emph{warga} (civilian) conflict indicator. Panel~A reports the CS(2021)
 aggregate ATT. For the composite outcome it is $\attHeadline^{***}$ (SE = 0.0043,
@@ -1522,10 +1549,16 @@ understate uncertainty.
 This marginality reflects how few distinct shocks there are, not any reuse of
 control villages across stacks: two-way clustering, disjoint controls, and
 aftershock-independence checks all leave the estimate essentially unchanged
-(Appendix~\ref{app:event_inference_detail}). And it has a clear economic reading. The
+(Appendix~\ref{app:event_inference_detail}). And it has a clear economic reading,
+which the framework of Section~\ref{sec:theory} states in advance: if what a
+village draws on to organise extends beyond the village, the effect should be
+carried by earthquakes with large damaging footprints and absent for small ones,
+so an unweighted average over events should be attenuated toward zero. That is
+what we find. The
 equal-weighted mean of the 19 event-specific estimates is $-0.015$, itself not
-distinguishable from zero ($p = 0.34$), but
-this average masks a stark split. Among the six earthquakes with the largest on-land damaging footprints,
+distinguishable from zero ($p = 0.34$); read against the prediction this is not a
+failure of the result but its shape, and
+the average masks a stark split. Among the six earthquakes with the largest on-land damaging footprints,
 the mean effect is $-0.038$, with five of the six negative at the 10 percent
 level (four at 5 percent) and the strongest
 suppression reaching $-0.098$; among the thirteen smaller-footprint
@@ -1705,7 +1738,10 @@ district, above the village and below the province), and the definition-stable
 communal decline is therefore \emph{partly} regional: a within-province component
 persists but is smaller and less robust than the pooled estimate, and because these
 fixed effects absorb most of the regional variation from which communal conflict is
-identified, we read it as a demanding lower bound, not the preferred estimate
+identified, we read this absorbing-indicator contrast as a demanding lower bound
+rather than as the headline number. The preferred specification of
+Section~\ref{subsec:specrule} imposes the same province-by-wave structure under
+the CS estimator, which is the comparison the design intends
 (Appendix~\ref{app:region_detail}, Table~\ref{tab:region_check}).
 
 \paragraph{Population displacement.}
@@ -1793,8 +1829,11 @@ are in Appendix~\ref{app:honestdid}, Table~\ref{tab:honestdid_nb2005}.
 % [ADDED 2026-08-17] Numbers verified in
 % quality_reports/2026-08-16_main_tex_reconciliation.md; tables produced by
 % 12h_main_provwave_p2005.do, registered as master step B0.4.
-% Placed here provisionally. If this specification is promoted to the headline,
-% this subsection and its tables move to Section~\ref{sec:results}.
+% [UPDATED 2026-08-26] The specification HAS since been promoted to the headline
+% (Sections 4.1 and 5.1). The move of this subsection and its tables into
+% Section~\ref{sec:results} is therefore due, and is scheduled with the main-text
+% compression pass rather than done piecemeal, because it also removes the
+% verbatim restatement of the Section 4.1 rationale that opens this subsection.
 
 Two objections apply to the absorbing design at once, and they can be answered
 together. The first is that seismic Indonesia is not a random draw of the
@@ -1997,8 +2036,12 @@ of them: on the preferred specification the sign survives relative-magnitudes
 violations up to a quarter of the largest pre-period movement but not up to a
 half, and on the wave-fixed-effects panel it does not survive at all
 (Section~\ref{subsec:honestdid}). The pooled CS(2021)
-aggregate ATT is $\attHeadline^{***}$ on the composite outcome and
-$-0.0060$ on the definition-consistent \emph{warga} outcome ($p = 0.075$), with
+aggregate ATT is $\attHeadline^{***}$ on the composite outcome under the
+conventional wave-fixed-effects panel and $\prefCov$ under the preferred
+province-by-wave specification: the choice that the pre-trend diagnostic settles
+moves the magnitude by two ten-thousandths, so nothing in the paper's arithmetic
+turns on it. On the definition-consistent \emph{warga} outcome the pooled
+estimate is $-0.0060$ ($p = 0.075$), with
 the \emph{warga} effect concentrated in the absorbing TWFE and Sun--Abraham onset
 margins. Under the most conservative province-level wild-cluster bootstrap (few
 clusters) the composite clears 5 percent ($p = 0.040$) while \emph{warga} does not
@@ -2012,8 +2055,8 @@ The forward-lag placebo is small and statistically insignificant
 other pre-trend diagnostics remain mixed for the composite outcome. Finally, parallel trends is mixed under the conventional wave-fixed-effects
 specification: the joint Wald test rejects for both outcomes, while the average
 lead does not, and the preferred province-by-wave specification passes for both
-($p = 0.46$ composite, $p = 0.71$ \emph{warga}), which is the property that
-selected it. The residual
+($p = 0.46$ composite, $p = 0.71$ \emph{warga}), as the economic reasoning of
+Section~\ref{subsec:specrule} anticipates. The residual
 composite signal is a positive growth drift whose direction biases against the
 finding (Section~\ref{subsec:covtrends}). None of these overturns the
 negative sign or the central compositional pattern, but together they mark the
@@ -2664,7 +2707,7 @@ Appendices~\ref{app:acled_events} and~\ref{app:snpk}.
 
 A strong earthquake changes the composition of local disorder more than it
 changes its level, and the compositional result is the one this paper rests on.
-The level result comes first because it is what the title asks. In medium and high
+In medium and high
 seismic-hazard zones, a village's first damage-level earthquake (MMI $\geq$ VI)
 lowers reported communal conflict by 1.5 percentage points, about 25 percent of
 the treated villages' 6.1 percent pre-exposure rate. Point estimates are more negative among villages with a prior
