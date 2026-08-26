@@ -84,19 +84,20 @@
     village-level USGS ShakeMap intensities. Using a staggered
     difference-in-differences design, we estimate that first observed exposure to
     damage-level shaking (MMI $\geq$ VI) lowers reported communal conflict by
-    approximately 1.5 percentage points against a 6.1 percent pre-exposure mean.
+    approximately 1.5 percentage points on average across exposed villages,
+    against their 6.1 percent pre-exposure mean.
     The sharper evidence, however, is compositional. On identical villages and
     waves, theft rises by 5.8 percentage points while communal violence does not
-    rise and assault does not move, and this divergence is the one result that
-    survives inference at the level of the earthquake itself. A strong shock
+    rise and assault does not move, and this divergence survives inference at
+    the level of the earthquake itself. A strong shock
     therefore does not reduce disorder so much as change its form, and the pattern
     rejects a general improvement in local security.
 
-    The decline in communal conflict is real but bounded. The preferred
+    The estimated decline in communal conflict is robust across designs but bounded. The preferred
     specification absorbs province-by-wave effects because that is where the
     economics points: Indonesia's high-hazard districts sit disproportionately in
     post-conflict provinces on their own declining trajectories, whose slopes
-    village effects cannot absorb. A rule fixed in advance that cannot be steered
+    village effects cannot absorb. A mechanical rule that cannot be steered
     toward a preferred magnitude, the simplest specification satisfying the
     conditional parallel-trends test, selects the same design and yields the
     smaller of the available estimates. Six designs with different identifying assumptions, including a
@@ -135,8 +136,8 @@
 
 Strong earthquakes do not simply make Indonesian villages more or less orderly.
 They change the kind of disorder villages report. After a village's first
-damage-level earthquake, reported communal conflict falls while theft rises sharply
-across the same survey system. Assault does not move, and a definition-stable
+damage-level earthquake, reported communal conflict falls on average across the
+villages struck, while theft rises sharply across the same survey system. Assault does not move, and a definition-stable
 measure of civilian communal violence does not increase. The central result is therefore not that
 disasters restore order. It is that the form disorder takes changes: collective
 violence and confrontational crime recede while stealth property crime climbs, a
@@ -246,7 +247,7 @@ village-level social and political conditions, conditional on the hazard-zone
 restriction, village fixed effects, and pre-treatment trajectories.
 
 This paper contributes to the economics of conflict in two senses. First and
-foremost, we provide causal evidence on how a large physical shock affects communal
+foremost, we provide quasi-experimental evidence on how a large physical shock affects communal
 conflict, and we discipline the competing explanations for that effect by observing
 not only \emph{whether} the shock moves conflict but \emph{which margin of disorder}
 it moves. The cross-national record disagrees even
@@ -266,7 +267,8 @@ conflict also records theft, robbery, and assault. After a strong earthquake, th
 rises sharply while assault is flat and communal conflict does not increase, a
 divergence that holds on identical villages and waves, survives against a communal
 measure whose survey wording is stable across the sample, and is significant at the
-level of the earthquake itself. The pattern is consistent with a shock that raises
+level of the earthquake itself (a treated-village-weighted divergence of
+$+0.095$, earthquake-bootstrap $p = 0.015$). The pattern is consistent with a shock that raises
 the incentive for individual predation while degrading the inter-group contact,
 mobilization, and monitoring-evasion inputs that \emph{collective} violence
 additionally requires. Which force binds first sets the sign of the net effect on
@@ -279,9 +281,9 @@ is rarely available in this literature, and it speaks to the debate between
 opportunity-cost (\citealt{becker1968}; \citealt{dube_vargas2013}) and scarcity
 (\citealt{ray_esteban2017}) accounts of conflict, within the organizing framework
 of \citet{blattman_miguel2010}. We also confront the displacement concern directly:
-exploiting the geography of each shock, we show that the local decline is not offset
-by a rise in conflict among nearby never-treated villages, so the suppression we
-estimate is not merely the spatial relocation that \citet{amarasinghe_et_al2025}
+exploiting the geography of each shock, we find no detectable rise in conflict
+among nearby never-treated villages, which bounds, without eliminating, the concern
+that the suppression we estimate is merely the spatial relocation that \citet{amarasinghe_et_al2025}
 document (Section~\ref{subsec:displacement}).
 
 Second, we document a methodological pitfall that travels well beyond this
@@ -300,10 +302,11 @@ The remainder of the paper is organized as follows.
 Section~\ref{sec:theory} develops the conceptual framework,
 Section~\ref{sec:data} describes the data, and
 Section~\ref{sec:identification} discusses the identification strategy.
-Section~\ref{sec:results} presents the main results, and
+Section~\ref{sec:results} presents the level results, and
 Section~\ref{sec:robustness} examines threats to identification and
-robustness. Section~\ref{sec:mechanism} provides mechanism-consistent
-evidence, Section~\ref{sec:external} compares the result against
+robustness. Section~\ref{sec:mechanism} presents the compositional result
+that carries the paper and the channels it selects,
+Section~\ref{sec:external} compares the result against
 newspaper-based event data, and Section~\ref{sec:conclusion} concludes the
 paper.
 
@@ -366,7 +369,7 @@ Section~\ref{sec:mechanism}. Collective violence needs both coordination and
 confrontation, so it should fall. Theft needs neither: it is a stealth act,
 deterred by guardianship rather than prevented by any coordination constraint, and
 an emptied dwelling is a better target rather than a lost one, so both movements
-push it up. Robbery is the ambiguous cell, and we say so before seeing it. Lapsed
+push it up. Robbery is the ambiguous cell, and we treat it as one. Lapsed
 guardianship pushes robbery up, while scarcer encounters push it down, so theory
 signs only the comparison, that robbery must rise by less than theft, and leaves
 its level to the data. Assault is unsigned for the same reason with an added one:
@@ -759,16 +762,15 @@ village and province~$\times$~wave fixed effects and excludes the always-treated
 cohort.
 
 Staggered designs admit many defensible specifications, and choosing among them
-after seeing the estimates invites exactly the criticism such designs attract. We
-therefore also fixed a rule in advance and followed it wherever it led: the
-simplest specification that satisfies the conditional parallel-trends test. The
-rule disciplines the choice rather than justifying it, and it could not be steered
-toward a preferred answer, because the criterion is a diagnostic and not a
-magnitude. It selects the same design the economics selects, and that design
-yields the \emph{smaller} estimate. The diagnostic agrees: the joint test of the
-pre-treatment leads does not reject for either outcome ($p = 0.46$ composite,
-$p = 0.71$ \emph{warga}), whereas the same test under wave fixed effects rejects
-for both ($p < 0.001$ and $p = 0.014$).
+after seeing the estimates invites exactly the criticism such designs attract.
+Our preferred specification follows from the economically relevant
+counterfactual set out above. A transparent rule, the simplest specification
+that satisfies the conditional parallel-trends test, selects the same design:
+the joint test of the pre-treatment leads does not reject for either outcome
+($p = 0.46$ composite, $p = 0.71$ \emph{warga}), whereas the same test under
+wave fixed effects rejects for both ($p < 0.001$ and $p = 0.014$). The choice
+is also conservative on magnitude: of the two, it yields the \emph{smaller}
+estimate.
 
 We report the estimators below on the wave-fixed-effects panel as well, both
 because they are the conventional benchmarks and because the contrast between the
@@ -1060,6 +1062,11 @@ trends.
 \section{Results and Discussion}
 \label{sec:results}
 
+This section reports the level results: what first damage-level exposure does
+to reported communal conflict. These are the paper's starting reduced-form
+estimates; the compositional result that carries the paper builds on the same
+design and follows in Section~\ref{sec:mechanism}.
+
 \subsection{The Preferred Specification}
 \label{subsec:preferred}
 
@@ -1144,8 +1151,8 @@ comparable, pre-trend-clean \emph{warga} series does not rise, and is negative o
 the absorbing TWFE, Sun--Abraham onset, and CS dynamic margins, the cleaner but
 less precise reading. The two agree in sign and differ mainly in precision. The
 safest joint statement, robust to whichever outcome a reader trusts more, is that
-strong earthquakes do not raise civilian communal violence and reduce the broader
-communal measure. Section~\ref{sec:mechanism} then uses the contrast with theft to
+strong exposure does not raise civilian communal violence and lowers the broader
+communal measure on average across exposed villages. Section~\ref{sec:mechanism} then uses the contrast with theft to
 ask what kind of disorder the shock moves.
 
 \begin{table}[!t]
@@ -1468,8 +1475,8 @@ significant at 1 percent). The result survives conditioning on each village's ow
 sub-VI shaking. Under province$\times$wave fixed effects the rings attenuate to
 insignificance and the 25--50 km ring turns slightly positive ($+0.0016$,
 $p = 0.69$), so what we can say is that no ring is ever significantly positive, not
-that the rings themselves are robust (Appendix~\ref{app:displacement_detail}). The local decline is therefore not offset
-by displacement onto neighbours; if anything it extends outward. The contrast with
+that the rings themselves are robust (Appendix~\ref{app:displacement_detail}). The local decline therefore shows no detectable offset
+from displacement onto neighbours; if anything it extends outward. The contrast with
 \citet{amarasinghe_et_al2025} is instructive rather than contradictory and lies in
 the conflict technology: they study organized armed conflict between mobile
 combatants who reallocate effort toward lootable rents, so a shock that lowers the
@@ -1506,8 +1513,10 @@ defined; alternative clustering, Conley standard errors, and rare-outcome models
 ask whether inference is sensitive to spatial dependence or to the binary
 rare-event nature of the outcome; and bad-control and slope-balancing checks ask
 whether the conditioning set is insufficient or instead too close to the causal
-pathway. The answer is stable across every margin: the estimate remains
-negative, statistically meaningful, and close to the headline. The full results
+pathway. The answer is stable across most margins: the estimate remains
+negative and close to the headline, though not significant under every weighting
+and unit of assignment; the exceptions are collected in the taking-stock
+subsection below. The full results
 are in the online appendix; for each check we state the question it poses, the
 answer, and its bearing on the main claim.
 
@@ -1525,11 +1534,12 @@ with at least 20 in-sample first-treated villages each, from Yogyakarta 2006 and
 Padang 2009 to Pidie Jaya 2016, Lombok and Palu 2018, and Cianjur 2022, which
 together account for 94 percent of the staggered-treated villages
 (3,009 of 3,207; 44 smaller events supply the remaining 198; Appendix Table~\ref{tab:event_audit_nb2005} lists them). The
-identifying variation is spread across dozens of independent
-tectonic events, not one or two.
+identifying variation comes from these 19 principal earthquakes and a tail of
+smaller independent events, not from one or two shocks.
 
 Second, once we treat the earthquake, rather than the village, as the unit of
-assignment, the effect survives under every weighting but one. A stacked
+assignment, the effect holds under treated-village weighting but not under an
+equal-event mean. A stacked
 event-by-event design over these 19 events,
 with inference bootstrapped at the
 shock level, gives $-0.0242$ under treated-village weighting with an earthquake
@@ -1537,7 +1547,7 @@ bootstrap interval of $[-0.047,\,-0.007]$ ($p = 0.01$), $-0.0237$ pooled and
 variance-weighted ($p<0.001$), and $-0.0222$ with disjoint controls ($p = 0.02$).
 Its standard error under the bootstrap, about $0.010$, is roughly three times the
 naive independent-events value, because the assignment unit is the earthquake and
-there are few of them. The exception is the equal-event mean, $-0.0148$, which is
+there are few of them. The equal-event mean, $-0.0148$, is
 not distinguishable from zero ($p = 0.34$): the effect survives shock-level
 inference when earthquakes are weighted by how many villages they treat, and does
 not when each of the 19 counts equally.
@@ -1546,18 +1556,42 @@ side in Table~\ref{tab:event_inference}, and detail the stacked construction in
 Appendix~\ref{app:event_inference_detail}, so that the main results table does not
 understate uncertainty.
 
+The treated-village-weighted average and the equal-event mean are estimates of
+two different estimands, and the distinction deserves one plain statement. Let
+$\tau_e$ be the effect of earthquake $e$ on the villages it treated. The
+treated-village-weighted average ($-0.0242$, $p = 0.01$) weights each $\tau_e$
+by the number of villages the earthquake first exposed: it answers what happened
+to the average exposed village, and it is the event-level counterpart of the
+village-level estimates reported throughout the paper, the preferred ATT
+included, since any village panel weights earthquakes by the number of villages
+they treat. The equal-event mean ($-0.0148$, $p = 0.34$) counts each of the 19
+earthquakes once: it answers what the average earthquake does to its footprint.
+The paper's headline claim is about the first estimand, because the question
+posed in the introduction is what strong shaking does to the villages it
+strikes, and that is a question about the exposed population. The equal-event
+mean is a legitimate estimand in its own right, and on it the paper establishes
+no decline: a reader who asks what the average earthquake does, rather than what
+happened to the average exposed village, should read the paper as not
+demonstrating an effect for that estimand.
+The compositional result does not depend on this choice. The theft-versus-\emph{warga}
+divergence is positive under both estimands: $+0.095$ ($p = 0.015$) weighted by
+treated villages, and $+0.061$ ($p = 0.046$) counting each earthquake once. The
+claim the paper rests on therefore holds for the reader who prefers either
+weighting, which is one reason we rest it on the composition rather than on the
+level.
+
 This marginality reflects how few distinct shocks there are, not any reuse of
 control villages across stacks: two-way clustering, disjoint controls, and
 aftershock-independence checks all leave the estimate essentially unchanged
 (Appendix~\ref{app:event_inference_detail}). And it has a clear economic reading,
-which the framework of Section~\ref{sec:theory} states in advance: if what a
+which the framework of Section~\ref{sec:theory} predicts: if what a
 village draws on to organise extends beyond the village, the effect should be
 carried by earthquakes with large damaging footprints and absent for small ones,
 so an unweighted average over events should be attenuated toward zero. That is
 what we find. The
 equal-weighted mean of the 19 event-specific estimates is $-0.015$, itself not
-distinguishable from zero ($p = 0.34$); read against the prediction this is not a
-failure of the result but its shape, and
+distinguishable from zero ($p = 0.34$); read against the prediction this is the
+shape the framework implies, though the reading is post hoc, and
 the average masks a stark split. Among the six earthquakes with the largest on-land damaging footprints,
 the mean effect is $-0.038$, with five of the six negative at the 10 percent
 level (four at 5 percent) and the strongest
@@ -2093,7 +2127,8 @@ pre-exposure mean is 3.6 percent against 6.1 for the composite, so it carries
 roughly half the power; we read it as corroborating in sign rather than as
 independent confirmation, and we rest the sharper claim on the compositional
 evidence of Section~\ref{sec:mechanism}, which is the one result that survives
-earthquake-level inference.
+earthquake-level inference under either weighting ($+0.095$, $p = 0.015$ weighted
+by treated villages; $+0.061$, $p = 0.046$ counting each earthquake once).
 
 The second limitation is external validity. Our estimand is a local,
 intent-to-treat effect. The sample is restricted to villages inside Indonesia's
@@ -2124,7 +2159,7 @@ introduces some spatial-assignment error near boundaries. We return to these
 limits in the conclusion.
 
 %===============================================================================
-\section{Mechanisms}
+\section{The Composition of Disorder: Evidence and Mechanisms}
 \label{sec:mechanism}
 
 The aggregate ATT of $-1.5$ percentage points is, on its face, puzzling.
@@ -2137,8 +2172,9 @@ The closest micro-causal precedent, \citet{bai2023}, finds that minor earthquake
 \emph{raised} conflict in historical China by signaling a loss of political legitimacy and
 providing a focal point for collective action, a channel specific to that institutional
 setting and opposite in sign to what we find. Why would
-earthquakes reduce communal fighting at the village level? This section
-provides discriminating evidence. The key observation is that PODES records
+earthquake exposure reduce communal fighting on average across affected
+villages? This section presents the evidence that carries the paper: the
+composition of disorder. The key observation is that PODES records
 not only communal violence but also village-level crime, and different
 theories of the earthquake--conflict link make sharply different predictions
 across these outcomes. We first present that evidence, then discuss the
@@ -2152,7 +2188,7 @@ rather than as proof of it, and we flag direct welfare and labor outcomes, for
 example from the National Socio-Economic Survey (Susenas), as the measurement
 that would convert this consistency into identification of the economic channel.
 
-\subsection{Discriminating Evidence: The Composition of Social Disorder}
+\subsection{The Central Result: Theft Rises Where Communal Conflict Does Not}
 \label{subsec:crime_discrimination}
 
 Table~\ref{tab:mechanism_crime_nb2005} estimates the same staggered design on
@@ -2193,7 +2229,7 @@ contrast on the fifth outcome, \emph{warga}, the civilian-versus-civilian commun
 subtype whose survey wording is stable across all waves. The \emph{warga}
 coefficient on its own is $\ccWarga$ (standard error $0.0027$, $p = 0.050$),
 so on this sample it falls, marginally, where the pooled staggered estimator
-returned a null; its 95 percent confidence interval rules out any increase at all,
+returned a null; its 95 percent confidence interval extends no higher than zero,
 against theft's $+5.8$. A test of the equality of the two treatment effects is
 nonetheless rejected ($p < 0.001$). The composition result therefore
 does not depend on the composite outcome or on its 2008 definition change: the
@@ -2248,7 +2284,8 @@ therefore an informative equivalence bound, not a mere failure to reject.
   \centering
   \caption{Composition at the Shock Level: Theft versus \emph{Warga} per Earthquake\\
     \textit{The theft-versus-communal divergence, aggregated to the earthquake,
-    clears earthquake-level inference where the communal decline alone does not.}}
+    clears earthquake-level inference under both weightings, where the communal
+    decline alone does not.}}
   \label{tab:composition_shocklevel}
   \footnotesize
   \resizebox{\textwidth}{!}{\input{tables/tab_composition_shocklevel_nb2005.tex}}
@@ -2307,7 +2344,7 @@ fighting, unlike theft, is a coordination-intensive activity: it requires
 assembly, mobilization along group lines, and arenas of inter-group contact
 \citep{ray_esteban2017, horowitz2001, dipasquale_glaeser1998, esteban_et_al2012,
 yanagizawadrott2014}. On this evidence the pattern does not require a decline in the motive for
-conflict; what the shock disrupts is the social technology of mass fighting: the inputs that collective
+conflict; the reading it selects is disruption of the social technology of mass fighting: the inputs that collective
 violence requires and individual theft does not.
 
 Crime outcomes are available in five PODES waves and are estimated without
@@ -2403,7 +2440,7 @@ differently: individual theft, which needs only motive, rises; communal violence
 which also needs contact, coordination, and the ability to evade monitoring, falls,
 on this account, because the shock erodes those inputs faster than it may raise
 the motive, which our data cannot observe. The composition
-contrast above already rules out the pure opportunity-cost, reporting-collapse,
+contrast above is inconsistent with the pure opportunity-cost, reporting-collapse,
 depopulation, and ACLED-contradiction alternatives; what remains is a fall specific
 to organized collective violence, most consistent with a reduction in the contact,
 coordination, and monitoring-evasion inputs such violence requires and individual
@@ -2467,9 +2504,9 @@ rather than as an identified mechanism estimate.
 Physical road \emph{passability} does not move (four-wheel $-0.5$, 95\% CI
 $[-1.2, +0.3]$; year-round $+0.6$, 95\% CI $[-1.1, +2.2]$), even as the
 paved-road \emph{share} falls ($-5.9$ percentage points, $p<0.001$;
-Section~\ref{subsec:covtrends}). What deteriorates is coordination capacity and
-surface quality, not basic reachability: villages remain reachable but the
-communication infrastructure that supports assembly degrades. A naive TWFE estimate
+Section~\ref{subsec:covtrends}). On these estimates, what deteriorates is coordination capacity and
+surface quality, not basic reachability: villages remain reachable while the
+communication infrastructure that supports assembly declines. A naive TWFE estimate
 for signal has the opposite sign, driven by the secular build-out, illustrating how
 trending infrastructure outcomes are vulnerable to staggered-treatment weighting;
 two further outcomes fail the pre-trend test and are in
@@ -2617,7 +2654,7 @@ appear on the definition-stable \emph{warga} outcome ($-0.0075^{***}$, Appendix
 Table~\ref{tab:het_warga}), but it is specific to that outcome and to
 village-level clustering, so we do not build the monitoring channel on it. We read
 the road null as a null on this moderator, not as evidence against the contact
-channel. The relevant margin for that channel is the communication infrastructure the shock disrupts, not road access, which typically stays passable after
+channel. The relevant margin for that channel is the communication infrastructure whose proxies decline after exposure, not road access, which typically stays passable after
 moderate shaking.
 
 The fourth prediction of Section~\ref{sec:theory} concerns group structure.
@@ -2725,13 +2762,15 @@ parallel trends is nonetheless limited: the HonestDiD identified sets exclude ze
 through $\bar{M} = 0.25$ and admit zero at $\bar{M} = 0.50$, so the sign tolerates
 a violation a quarter as large as the worst movement observed in the pre-period
 and no more. The
-estimate is also concentrated in Indonesia's larger earthquakes and marginal
-under shock-level inference. We carry the composite and a definition-stable
+estimate is also concentrated in Indonesia's larger earthquakes, and under
+shock-level inference it holds when earthquakes are weighted by the villages
+they treat ($p = 0.01$) but not under an equal-event mean ($p = 0.34$). We carry the composite and a definition-stable
 \emph{warga} measure as co-primary outcomes: the \emph{warga} series passes the
 joint pre-trend test cleanly and does not rise, agreeing in sign with the composite
 though estimated less precisely, so the two bracket the effect rather than one
 serving as a check on the other. The theft-versus-\emph{warga} divergence is the
-most robust single piece of the evidence, surviving earthquake-level inference, and
+most robust single piece of the evidence, surviving earthquake-level inference under
+both treated-village weighting ($p = 0.015$) and an equal-event mean ($p = 0.046$), and
 it is what lets us discriminate among explanations for the conflict effect. The paper's
 central finding is therefore not that earthquakes pacify villages in general. It is
 that strong earthquake exposure is followed by lower reported communal conflict
@@ -2746,15 +2785,17 @@ supplied routine guardianship, the night-watch rotations and communal patrols th
 deter property crime. Remove it and coordination-intensive violence falls while
 stealth theft rises, while acts that require an encounter do not: robbery falls by
 1.4 percentage points on the common sample and assault does not move. That
-asymmetry is the part a rising-motive story cannot deliver, since a stronger motive
-for predation would raise theft and robbery together. Our
+asymmetry is the part a rising-motive story alone does not deliver, since with
+encounters and guardianship unchanged a stronger motive for predation would raise
+theft and robbery together. Our
 most direct mechanism evidence points the same way. High-involvement public-purpose
 \emph{gotong royong}, which the questionnaire illustrates with night-watch
 rotations, falls by 3.1 to 3.3 percentage points while emergency mutual aid does
 not, and police-post presence does not rise. We do not observe household income, so
 we cannot say whether the shock also raises the motive for predation; the theft rise
-is consistent with lapsed guardianship, with economic stress, or with both, and
-Susenas microdata would separate them. What we can say is that no change in motive
+is consistent with lapsed guardianship, with economic stress, or with both;
+Susenas microdata would separate them, and the sharpest test our data permit of the
+guardianship reading fails (Section~\ref{subsec:mech_mobilization}). What we can say is that no change in motive
 is needed to generate the pattern we find. The decline is largest one survey wave
 after exposure, and longer-run estimates are imprecise and do not establish
 persistence. For development economics, the post-disaster period is a moment when

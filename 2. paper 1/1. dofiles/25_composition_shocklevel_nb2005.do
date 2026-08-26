@@ -125,6 +125,14 @@ summ d_e
 local eqmean = r(mean)
 di as text "  equal-event mean D_e = " %8.4f `eqmean'
 
+* DITAMBAHKAN 2026-08-26. Uji equal-event untuk divergensi, setara dengan uji
+* yang sudah dijalankan untuk efek level di 27_equal_event. Tanpa ini paper
+* melaporkan p equal-event untuk level tetapi tidak untuk divergensi, sehingga
+* pembaca tidak bisa membandingkan kedua estimand pada dasar yang sama.
+ttest d_e == 0
+di as text "  RESULT divergence equal-event: mean=" %8.4f r(mu_1) ///
+    "  t=" %6.3f r(t) "  p=" %6.4f r(p) "  n=" r(N_1)
+
 * leave-one-earthquake-out range of the treated-weighted mean
 tempfile allev
 save `allev'
