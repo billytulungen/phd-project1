@@ -103,7 +103,7 @@
     both when events are weighted by the villages they struck ($+0.095$,
     $p = 0.015$) and when each earthquake counts once ($+0.061$, $p = 0.046$). Six designs with different identifying assumptions, including a
     stacked comparison of villages that felt the same earthquake at damaging versus
-    sub-damaging intensity, place the effect between 1.4 and 1.8 percentage points,
+    sub-damaging intensity, place the effect between 1.3 and 2.0 percentage points,
     concentrated in the two survey waves following exposure and holding under a
     PGA-derived exposure measure. But it is carried by the larger earthquakes and by
     the minority of villages with a prior conflict history, and once inference
@@ -833,9 +833,9 @@ cohorts.
 Villages first exposed before or during 2005 are always-treated in the 2005-boundary
 panel and are excluded from CS(2021) by the not-yet-treated control requirement.
 Cohorts G3--G8 (first treated 2008--2024) identify the estimator, with
-group-level ATTs estimable for G4 through G8 under the control
-specification and all six cohorts (including the G3 base cohort) reported
-without controls in Appendix Panel~C of Table~\ref{tab:group_att}. Because earthquake location is physically exogenous,
+group-level ATTs for all six cohorts reported in Appendix
+Table~\ref{tab:group_att}, for the composite outcome in Panel~A and the
+definition-consistent \emph{warga} outcome in Panel~B. Because earthquake location is physically exogenous,
 there is no reason the mechanism generating the negative effect should differ
 for the excluded early cohorts.
 
@@ -1198,7 +1198,7 @@ complementary inputs (Section~\ref{sec:theory}) produces exactly this
 pattern, a large proportional effect on the coordination-intensive outcome
 alongside a rise in the individual predation that needs none of those inputs.
 Second, the effect is not a knife-edge average of homogeneous large effects: the
-more destructive later cohort shows the largest cohort ATT ($-3.3$ points) while
+more destructive later cohort shows a large cohort ATT ($-5.3$ points) while
 the least-shaken cohorts contribute least. Cohorts differ in their earthquakes
 and their calendar periods as well as in shaking, so we do not read this as a
 dose-response; the same-earthquake band comparison of
@@ -1223,13 +1223,12 @@ reversal.
 \paragraph{Group-level heterogeneity.}
 The negative effect is not driven by any single cohort. Under the control
 specification no single cohort is individually strong: the point estimates are
-negative for four of the five estimable cohorts, largest for the more recent
-G7 ($-3.3$ points, $p = 0.09$) and the Padang 2009 cohort (G4, $-1.4$ points,
-$p = 0.10$), with the others negative but imprecise; without
-controls, where all six cohorts are estimable, five of six cohort ATTs are
-negative and the cohort-share-weighted group average is $-1.2^{***}$ percentage
-points (Appendix Table~\ref{tab:group_att}). The one positive cohort is G6,
-which is overwhelmingly the Aceh Pidie Jaya cohort (623 of its 712 villages are in
+negative for five of the six cohorts. The largest are G5
+($-12.8$ points, $p = 0.07$), which rests on very few villages and carries a
+correspondingly wide interval, and G7 ($-5.3$ points, $p < 0.01$); the Padang 2009
+cohort is $-1.2$ points ($p = 0.08$) and the remainder are negative but imprecise
+(Appendix Table~\ref{tab:group_att}, Panel~A). The one positive cohort is G6,
+which is predominantly the Aceh Pidie Jaya cohort (126 of its 203 villages are in
 Aceh) and begins
 from a near-zero pre-treatment conflict rate (well under 1 percent,
 against several percent elsewhere): a cohort at an effective floor in a province
@@ -1326,12 +1325,12 @@ set, and adds the design that holds the earthquake itself fixed. Six estimates
 built on different identifying assumptions, from an absorbing staggered
 difference-in-differences with province-by-wave effects to a stacked comparison of
 villages that felt the \emph{same} earthquake at damaging versus sub-damaging
-intensity, fall between $\prefEsTzero$ and $\prefEsTone$, or between 22 and 29 percent of
+intensity, range from $-0.013$ to $-0.020$, or between 21 and 33 percent of
 the 6.1 percent pre-exposure mean. The stacked row is the most demanding of the
 six: because treated and control villages experienced the same event in the same
 wave, it cannot be explained by which earthquakes occurred, when they occurred, or
 by anything common to the wave in which they were enumerated. That it lands in the
-middle of the range, at $-0.0153$, is an important corroborating result: the sign
+middle of that range, at $-0.0153$, is an important corroborating result: the sign
 and magnitude are not unique to the global staggered comparison. We do not call it
 the strongest evidence, because its own pre-lead rejects at 5 percent
 ($+0.015$, $p = 0.03$) and its earthquake-clustered standard error is far larger.
@@ -1643,8 +1642,9 @@ for each shock, treated villages (mean MMI$\geq$VI) are compared to villages in 
 same footprint that felt sub-damaging shaking (mean MMI in $[4,6)$), with
 event$\times$village and event$\times$wave fixed effects
 (Table~\ref{tab:local_stacked_nb2005}). Because the controls \emph{also} felt the
-earthquake, and felt-but-non-damaging shaking may itself weakly lower conflict
-(Section~\ref{subsec:placebo_ri}), this identifies the \emph{incremental} effect of
+earthquake, and we cannot rule out that felt-but-non-damaging shaking itself moves
+conflict (the direct check is withdrawn in Section~\ref{subsec:placebo_ri}), this
+identifies the \emph{incremental} effect of
 crossing the damage threshold, smaller than the total effect by construction. On
 that estimand the composite is $-0.0153$, significant at 1 percent under village
 clustering and at 1 percent under kabupaten clustering, but not under the
@@ -2152,7 +2152,7 @@ clustering accordingly overstates precision, and the equal-event mean is not
 significant at conventional levels ($p = 0.34$). Third, the
 definition-consistent \emph{warga} outcome moves in the same direction throughout
 but never attains conventional significance on the specification that passes the
-pre-trend test ($-0.0029$ at the wave of exposure, $p = 0.48$). Its
+pre-trend test ($-0.0038$ at the wave of exposure, $p = 0.42$). Its
 pre-exposure mean is 3.6 percent against 6.1 for the composite, so it carries
 roughly half the power; we read it as corroborating in sign rather than as
 independent confirmation, and we rest the sharper claim on the compositional
@@ -3451,8 +3451,9 @@ close to zero ($-0.004$), seven of thirteen negative, indistinguishable from noi
 
 This appendix expands the displacement test of Section~\ref{subsec:displacement}.
 Two non-displacement readings fit the negative ring coefficients. These ring
-villages typically felt the same earthquakes at sub-VI intensities, and our
-low-intensity placebo suggests felt shaking itself may somewhat lower conflict
+villages typically felt the same earthquakes at sub-VI intensities, and we cannot
+rule out that felt shaking itself moves conflict, since the direct low-intensity
+contrast could not be constructed on this catalogue
 (Section~\ref{subsec:placebo_ri}); but the ring effect is not merely each village's
 own sub-VI dose, since conditioning on own continuous shaking leaves it essentially
 unchanged (0--25 km $-0.0076$; 50--100 km $-0.0082$, both $p<0.01$). And part

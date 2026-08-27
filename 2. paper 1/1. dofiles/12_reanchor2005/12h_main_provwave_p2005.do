@@ -127,9 +127,9 @@ esttab A1 A2 A3 A4 using "5. output/tables/tab_main_provwave_nb2005.tex", replac
       "Standard errors clustered at village level in parentheses." ///
       "All columns include village and province $\times$ wave fixed effects." ///
       "The always-treated cohort (villages already exposed when the panel opens," ///
-      "9,856 of 43,351) is excluded, so no already-treated village serves as a" ///
-      "control and the forbidden comparisons of de Chaisemartin and" ///
-      "D'Haultfoeuille (2020) are absent by construction." ///
+      "9,856 of 43,351) is excluded, which removes the units that have" ///
+      "no pre-period; earlier-treated staggered cohorts can still serve as" ///
+      "controls for later ones, as Section 6.2 reports." ///
       "Pre-trend joint \$p\$ tests leads at $-4$, $-3$ and $-2$ against zero." ///
       "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")
 

@@ -44,6 +44,17 @@ foreach k in 0 1 2 3 4 {
     gen byte lag`k' = (rel == `k') if !mi(rel)
     replace lag`k' = 0 if mi(lag`k')
 }
+
+* DITAMBAHKAN 2026-08-28. Cacat yang sama seperti 23_preferred dan 36_honestdid:
+* rel membentang -6..+5 tetapi hanya lead2-4 dan lag0-4 diberi dummy, sehingga
+* sel rel=-6,-5 DAN rel=+5 jatuh ke kategori referensi bersama rel=-1. Baseline
+* karenanya memuat observasi PASCA-perlakuan. Tabel konvergensi masih memuat
+* angka pra-perbaikan (-0.0137/-0.0175, p=0.462) sementara tabel preferred sudah
+* diperbarui, sehingga kedua tabel di paper yang sama saling bertentangan.
+gen byte leadfar = (rel <= -5) if !mi(rel)
+replace leadfar = 0 if mi(leadfar)
+gen byte lagfar  = (rel >= 5)  if !mi(rel)
+replace lagfar  = 0 if mi(lagfar)
 qui su conflict_any if rel < 0 & !mi(rel)
 local premean = r(mean)
 di as text "  rata-rata pra-paparan = " %6.4f `premean'
@@ -54,7 +65,7 @@ postfile `pf' str40 desain double b se p pre_p n using "3. temp/convergence_nb20
 * (1) TWFE absorbing, FE prov x wave
 qui reghdfe conflict_any D_abs $ctrl_bxw if always==0, absorb(village_code prov#wave_num) vce(cluster village_code)
 local n=e(N)
-qui reghdfe conflict_any lead4 lead3 lead2 lag0 lag1 lag2 lag3 lag4 $ctrl_bxw if always==0, absorb(village_code prov#wave_num) vce(cluster village_code)
+qui reghdfe conflict_any leadfar lead4 lead3 lead2 lag0 lag1 lag2 lag3 lag4 lagfar $ctrl_bxw if always==0, absorb(village_code prov#wave_num) vce(cluster village_code)
 qui test lead4 lead3 lead2
 local pp=r(p)
 qui reghdfe conflict_any D_abs $ctrl_bxw if always==0, absorb(village_code prov#wave_num) vce(cluster village_code)
@@ -65,7 +76,7 @@ qui reghdfe conflict_any D_dur2 $ctrl_bxw if always==0, absorb(village_code prov
 post `pf' ("Finite-duration (two waves), prov x wave FE") (_b[D_dur2]) (_se[D_dur2]) (2*normal(-abs(_b[D_dur2]/_se[D_dur2]))) (`pp') (e(N))
 
 * (3)-(4) Event study lag0 & lag1
-qui reghdfe conflict_any lead4 lead3 lead2 lag0 lag1 lag2 lag3 lag4 $ctrl_bxw if always==0, absorb(village_code prov#wave_num) vce(cluster village_code)
+qui reghdfe conflict_any leadfar lead4 lead3 lead2 lag0 lag1 lag2 lag3 lag4 lagfar $ctrl_bxw if always==0, absorb(village_code prov#wave_num) vce(cluster village_code)
 post `pf' ("Event study, wave of exposure")     (_b[lag0]) (_se[lag0]) (2*normal(-abs(_b[lag0]/_se[lag0]))) (`pp') (e(N))
 post `pf' ("Event study, one wave after")       (_b[lag1]) (_se[lag1]) (2*normal(-abs(_b[lag1]/_se[lag1]))) (`pp') (e(N))
 
