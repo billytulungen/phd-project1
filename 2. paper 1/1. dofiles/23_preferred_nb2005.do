@@ -42,6 +42,17 @@ foreach k in 0 1 2 3 4 {
     replace lag`k' = 0 if mi(lag`k')
 }
 
+* DITAMBAHKAN 2026-08-27. Relative time membentang -6..+5, tetapi hanya lead2-4
+* dan lag0-4 yang diberi dummy. Akibatnya sel rel=-6, -5 DAN rel=+5 jatuh ke
+* kategori referensi bersama rel=-1, sehingga baseline yang jadi pembanding
+* seluruh lead memuat observasi PASCA-perlakuan. Uji pra-tren p=0.462 yang
+* menjadi dasar pemilihan spesifikasi dihitung terhadap referensi tercemar itu.
+* Bin ujung membuat referensi murni rel=-1.
+gen byte leadfar = (rel <= -5) if !mi(rel)
+replace leadfar = 0 if mi(leadfar)
+gen byte lagfar  = (rel >= 5)  if !mi(rel)
+replace lagfar  = 0 if mi(lagfar)
+
 tempname pf
 postfile `pf' str16 outcome str12 spec double b se p pre_p premean n ///
     using "3. temp/preferred_nb2005.dta", replace
@@ -49,9 +60,11 @@ foreach y in conflict_any conflict_warga {
     qui su `y' if rel < 0 & !mi(rel)
     local pm = r(mean)
     * pre-trend jendela preferensi
-    qui reghdfe `y' lead4 lead3 lead2 lag0 lag1 lag2 lag3 lag4 $ctrl_bxw ///
-        if always==0, absorb(village_code prov#wave_num) vce(cluster village_code)
+    qui reghdfe `y' leadfar lead4 lead3 lead2 lag0 lag1 lag2 lag3 lag4 lagfar ///
+        $ctrl_bxw if always==0, absorb(village_code prov#wave_num) vce(cluster village_code)
     qui test lead4 lead3 lead2
+    di as text "  RESULT `y' joint pretrend (bin ujung): F=" %7.3f r(F) "  p=" %6.4f r(p)
+    di as text "  RESULT `y' lag0=" %8.5f _b[lag0] "  lag1=" %8.5f _b[lag1]
     local pp = r(p)
     local N  = e(N)
     foreach v in lag0 lag1 {

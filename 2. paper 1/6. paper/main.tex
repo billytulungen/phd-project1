@@ -768,7 +768,7 @@ Our preferred specification follows from the economically relevant
 counterfactual set out above. A transparent rule, the simplest specification
 that satisfies the conditional parallel-trends test, selects the same design:
 the joint test of the pre-treatment leads does not reject for either outcome
-($p = 0.46$ composite, $p = 0.71$ \emph{warga}), whereas the same test under
+($p = 0.64$ composite, $p = 0.70$ \emph{warga}), whereas the same test under
 wave fixed effects rejects for both ($p < 0.001$ and $p = 0.014$). The choice
 is also conservative on magnitude: of the two, it yields the \emph{smaller}
 estimate.
@@ -942,7 +942,7 @@ definition-stable \emph{warga} outcome as well ($\chi^{2}(15) = 29.4$,
 $p = 0.014$). Two things bound what that rejection can imply. It is specific to
 wave fixed effects: the same test does not reject once province-by-wave effects
 absorb the province-specific trajectories that Section~\ref{subsec:specrule}
-identifies as its economic source ($p = 0.46$ composite, $p = 0.71$
+identifies as its economic source ($p = 0.64$ composite, $p = 0.70$
 \emph{warga}). And the pre-treatment drift the data do exhibit runs
 \emph{against} the finding rather than toward it: the unconditional average
 pre-trend is positive ($+0.007$, $p = 0.04$), as is that of the specification
@@ -1082,13 +1082,15 @@ on the control set.
 The event-study rows show where the effect sits in time. It is present in the wave
 of exposure ($\prefEsTzero$) and the wave after ($\prefEsTone$), and the three subsequent
 lags are jointly indistinguishable from zero ($p = 0.38$). The effect therefore
-lives for about two survey waves, roughly six years, and then dissipates. Because
+is front-loaded: the point estimates are concentrated in the exposure wave and the
+one after, and the later estimates are jointly imprecise, which is not evidence
+that the effect has ended. Because
 the absorbing indicator averages over later waves in which villages have already
 recovered, it understates the effect at its peak; the pooled estimate is best read
 as a lower bound on the immediate response.
 
-Both outcomes pass the joint pre-trend test in this specification ($p = 0.46$
-composite, $p = 0.71$ \emph{warga}), as the economic reasoning of
+Both outcomes pass the joint pre-trend test in this specification ($p = 0.64$
+composite, $p = 0.70$ \emph{warga}), as the economic reasoning of
 Section~\ref{subsec:specrule} anticipates. The
 definition-stable \emph{warga} outcome moves in the same direction throughout but
 does not attain conventional significance here. Its pre-exposure mean is 3.6
@@ -1270,8 +1272,10 @@ report it rather than the smaller figure an earlier version of this paper
 carried. It is, however, uninformative about the sign: the forbidden
 comparisons return $-0.0205$ against $-0.0173$ for the clean ones, so they pull the estimate in the same direction, not against it. We therefore address the concern by construction instead of by weight, and report a specification
 that drops the always-treated cohort entirely
-(Table~\ref{tab:provwave}). With no already-treated village left in the
-sample, the forbidden comparisons are absent by definition, and the estimate strengthens instead of weakening (Appendix~\ref{app:robust_detail},
+(Table~\ref{tab:provwave}). That restriction removes the units without a
+pre-period rather than every forbidden comparison, which is why we rest the
+argument on the heterogeneity-robust estimators instead; the estimate strengthens
+instead of weakening (Appendix~\ref{app:robust_detail},
 Figure~\ref{fig:bacon_nb2005}).
 
 The de Chaisemartin and D'Haultfoeuille
@@ -1392,7 +1396,8 @@ from the omitted wave immediately before first exposure. The average lead is
 small and insignificant for both outcomes ($p = 0.33$ composite, $p = 0.56$
 \emph{warga}), and the leads show no monotone trend building toward the
 post-treatment decline. But the averaged diagnostic conceals a significant
-individual lead two waves before exposure ($+0.013$, $p = 0.07$), and a joint Wald
+individual lead two waves before exposure that is marginally significant at the 10
+percent level ($+0.013$, $p = 0.07$), and a joint Wald
 test over all pre-treatment group-time cells rejects for the composite outcome
 ($\chi^{2}(15) = 42.9$, $p < 0.001$) and for the definition-stable
 \emph{warga} outcome as well ($\chi^{2}(15) = 29.4$, $p = 0.014$). We therefore do
@@ -1404,7 +1409,7 @@ definition-stable \emph{warga} measure as a co-primary outcome on two grounds: i
 fully comparable across all seven waves, and its pre-trend is the milder of the
 two. Under wave fixed effects both outcomes reject the joint Wald test
 ($p = 0.014$ for \emph{warga} against $p < 0.001$ for the composite), and under the
-preferred province-by-wave specification both pass ($p = 0.71$ and $p = 0.46$).
+preferred province-by-wave specification both pass ($p = 0.70$ and $p = 0.64$).
 
 We also ask whether the test had the power to detect a violation in the first place
 \citep{roth2022}, and two points follow. The calculation refers to the pre-test the
@@ -1897,8 +1902,15 @@ Table~\ref{tab:provwave} addresses both. Replacing wave fixed effects with
 province $\times$ wave fixed effects compares a village only against other
 villages in the same province in the same wave, so any differential regional
 trajectory is absorbed. Dropping the always-treated cohort, the 9,856 villages
-of 43,351 that are already exposed when the panel opens, removes every
-forbidden comparison by construction rather than by argument. The joint
+of 43,351 that are already exposed when the panel opens, removes the units that
+have no pre-period at all. It does not remove every forbidden comparison, and we
+state that plainly: in a staggered design an earlier-treated cohort is already
+treated when a later one switches, and can still serve as its control. The
+decomposition above is computed on a sample from which the always-treated cohort
+has already been dropped, and it still assigns 23.8 percent of the weight to those
+comparisons. What answers that concern is not the sample restriction but the
+estimators of Section~\ref{sec:identification}, none of which uses an
+already-treated unit as a control. The joint
 pre-trend test clears in all four columns, which it does not under wave fixed
 effects, and the estimates do not weaken.
 
@@ -2105,7 +2117,7 @@ The forward-lag placebo is small and statistically insignificant
 other pre-trend diagnostics remain mixed for the composite outcome. Finally, parallel trends is mixed under the conventional wave-fixed-effects
 specification: the joint Wald test rejects for both outcomes, while the average
 lead does not, and the preferred province-by-wave specification passes for both
-($p = 0.46$ composite, $p = 0.71$ \emph{warga}), as the economic reasoning of
+($p = 0.64$ composite, $p = 0.70$ \emph{warga}), as the economic reasoning of
 Section~\ref{subsec:specrule} anticipates. The residual
 composite signal is a positive growth drift whose direction biases against the
 finding (Section~\ref{subsec:covtrends}). None of these overturns the
@@ -2128,7 +2140,7 @@ quarter of the worst movement observed in the pre-period.
 Three weaknesses are shared across the designs in
 Table~\ref{tab:convergence} and we state them together rather than let each
 surface separately. First, the conditional parallel-trends test is passed only
-once province-by-wave effects are absorbed (joint $p = 0.46$); with wave effects
+once province-by-wave effects are absorbed (joint $p = 0.64$); with wave effects
 alone it is rejected ($p = 0.01$), as it is in the stacked within-earthquake
 design ($p = 0.03$). The convergence of the point estimates is therefore not
 matched by a convergence of pre-trend diagnostics, and readers who require the

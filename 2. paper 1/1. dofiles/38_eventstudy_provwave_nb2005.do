@@ -1,0 +1,113 @@
+********************************************************************************
+* 38_eventstudy_provwave_nb2005.do
+* Event study yang memenuhi DUA syarat sekaligus: counterfactual province x wave
+* DAN kekebalan terhadap heterogenitas efek pada desain staggered.
+*
+* MASALAH. Spesifikasi preferensi paper adalah village + province x wave FE, dan
+* di situ uji pra-tren gabungan lolos (p=0,46 komposit; p=0,71 warga). Tetapi
+* figur event study utama memakai CS(2021) pada panel FE-gelombang, di mana uji
+* itu MENOLAK (p<0,001 dan p=0,014). Pembaca menerima dua pesan berlawanan.
+* Menggantinya dengan TWFE dinamis saja tidak cukup: itu menjawab parallel trends
+* tanpa menjawab heterogenitas staggered, yang justru alasan CS dan Sun-Abraham
+* dipakai sejak awal.
+*
+* YANG DIUJI DI SINI. Dua estimator heterogeneity-robust yang bisa menyerap
+* province x wave:
+*   (A) BJS imputation (did_imputation, opsi fe()) dengan pretrends();
+*   (B) Sun-Abraham interaction-weighted (eventstudyinteract, opsi absorb()).
+* Untuk masing-masing dilaporkan jalur event study dan uji pra-tren gabungan,
+* sehingga bisa dibandingkan langsung dengan p=0,46 milik TWFE dinamis.
+*
+* Skrip ini bisa mengembalikan jawaban yang TIDAK menyenangkan: kalau pra-tren
+* tetap menolak setelah province x wave diserap, itu temuan, bukan kegagalan.
+*
+* Output: 2. log/38_eventstudy_provwave_nb2005.log
+********************************************************************************
+version 19
+clear all
+unicode encoding set "utf-8"
+set more off
+capture log close
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
+log using "2. log/38_eventstudy_provwave_nb2005.log", replace text
+
+di as text "==== Event study heterogeneity-robust + province x wave ===="
+di as text " Date: $S_DATE $S_TIME"
+
+use "4. cleandata/analysis_panel_nb2005.dta", clear
+keep if in_sample == 1
+gen wave_num = .
+forvalues i = 1/7 {
+    local yr : word `i' of 2005 2008 2011 2014 2018 2021 2024
+    replace wave_num = `i' + 1 if year_podes == `yr'
+}
+merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
+    keepusing(g_wave) keep(master match) nogenerate
+replace g_wave = 0 if missing(g_wave)
+gen str2 prov2 = substr(id_parent_2003,1,2)
+egen prov = group(prov2)
+drop if g_wave == 2                      // always-treated, tanpa pra-periode
+egen pw = group(prov wave_num)           // province x wave sebagai satu id FE
+gen g_bjs = g_wave
+replace g_bjs = . if g_wave == 0         // BJS: never-treated harus missing
+
+foreach y in conflict_any conflict_warga {
+    di as text _newline(2) _dup(78) "="
+    di as text "OUTCOME: `y'"
+    di as text _dup(78) "="
+
+    * ---------- (A) BJS imputation dengan province x wave ----------
+    di as text _newline "  ---- (A) BJS imputation, fe(village_code pw) ----"
+    capture noisily did_imputation `y' village_code wave_num g_bjs, ///
+        fe(village_code pw) autosample allhorizons pretrends(3) cluster(village_code)
+    if _rc {
+        di as error "  RESULT `y' BJS FAILED rc=" _rc
+    }
+    else {
+        matrix Bb = e(b)
+        matrix Vb = e(V)
+        local nm : colnames Bb
+        di as text "  koefisien: `nm'"
+        * uji gabungan atas lead pra-perlakuan yang tersedia
+        capture test pre1 pre2 pre3
+        if !_rc di as text "  RESULT `y' BJS joint pretrend: F=" %7.3f r(F) "  p=" %6.4f r(p)
+    }
+
+    * ---------- (B) Sun-Abraham dengan province x wave ----------
+    di as text _newline "  ---- (B) Sun-Abraham IW, absorb(village_code pw) ----"
+    capture drop nvt
+    gen byte nvt = (g_wave == 0)
+    capture drop rel
+    gen rel = wave_num - g_wave if g_wave > 0
+    capture drop g_sa
+    gen g_sa = g_wave
+    replace g_sa = . if g_wave == 0
+    capture drop L*event F*event
+    forvalues k = 2/4 {
+        capture drop F`k'event
+        gen byte F`k'event = (rel == -`k') if !mi(rel)
+        replace F`k'event = 0 if mi(F`k'event)
+    }
+    forvalues k = 0/4 {
+        capture drop L`k'event
+        gen byte L`k'event = (rel == `k') if !mi(rel)
+        replace L`k'event = 0 if mi(L`k'event)
+    }
+    capture noisily eventstudyinteract `y' F4event F3event F2event L0event L1event ///
+        L2event L3event L4event, absorb(village_code pw) cohort(g_sa) ///
+        control_cohort(nvt) vce(cluster village_code)
+    if _rc {
+        di as error "  RESULT `y' SA FAILED rc=" _rc
+    }
+    else {
+        matrix Bs = e(b_iw)
+        matrix Vs = e(V_iw)
+        di as text "  -- koefisien SA IW --"
+        matrix list Bs
+    }
+}
+
+di as text _newline "==== DONE ===="
+log close
