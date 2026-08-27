@@ -43,8 +43,18 @@ foreach k in 0 1 2 3 4 {
     replace lag`k' = 0 if mi(lag`k')
 }
 
-reghdfe conflict_any lead4 lead3 lead2 lag0 lag1 lag2 lag3 lag4 $ctrl_bxw ///
-    if always == 0, absorb(village_code prov#wave_num) vce(cluster village_code)
+* DITAMBAHKAN 2026-08-27. Tanpa bin ujung, 221 sel rel=-6, 942 sel rel=-5 dan
+* terutama 880 sel rel=+5 tidak punya dummy sendiri, sehingga ikut terserap ke
+* kategori referensi bersama rel=-1. Baseline jadi memuat observasi PASCA-
+* perlakuan, yang membiaskan seluruh lead/lag dan karenanya juga yardstick RM
+* serta himpunan teridentifikasi. Bin ujung membuat referensi murni rel=-1.
+gen byte leadfar = (rel <= -5) if !mi(rel)
+replace leadfar = 0 if mi(leadfar)
+gen byte lagfar  = (rel >= 5)  if !mi(rel)
+replace lagfar  = 0 if mi(lagfar)
+
+reghdfe conflict_any leadfar lead4 lead3 lead2 lag0 lag1 lag2 lag3 lag4 lagfar ///
+    $ctrl_bxw if always == 0, absorb(village_code prov#wave_num) vce(cluster village_code)
 
 di as text ""
 di as text "==== YARDSTICK relative-magnitudes ===="
@@ -58,14 +68,35 @@ local mx = max(`d1',`d2',`d3')
 di as text "  lead4 = " %8.5f `p4' "  lead3 = " %8.5f `p3' "  lead2 = " %8.5f `p2'
 di as text "  deviasi antar-lead berurutan: " %7.5f `d1' ", " %7.5f `d2' ", " %7.5f `d3'
 di as text "  MAX deviasi (yardstick M=1)  : " %7.5f `mx'
-di as text "  efek yg dipertahankan (lag1) : " %8.5f _b[lag1]
-di as text "  rasio yardstick/efek         : " %6.3f `mx'/abs(_b[lag1])
+* DIKOREKSI 2026-08-27. honestdid tanpa l_vec menargetkan periode pasca PERTAMA
+* (lag0), bukan lag1 dan bukan ATT teragregasi; lihat default l_vec paket. Versi
+* sebelumnya mencetak "lag1" dan membagi yardstick dengan _b[lag1], sehingga
+* rasionya salah (0.641 alih-alih 0.821) dan prosa paper menyebut himpunan itu
+* "aggregated". Kini keduanya dilaporkan, meniru 35_honestdid_csdid part A/B.
+di as text "  efek yg dipertahankan (lag0) : " %8.5f _b[lag0]
+di as text "  rasio yardstick/efek (lag0)  : " %6.3f `mx'/abs(_b[lag0])
 
 capture which honestdid
 if !_rc {
     di as text ""
-    di as text "==== HonestDiD, relative magnitudes, target lag1 ===="
-    capture noisily honestdid, pre(1/3) post(4/8) mvec(0(0.25)2) coefplot
-    if _rc di as error "  honestdid gagal rc=" _rc
+    di as text "==== (A) HonestDiD RM, target = periode pasca pertama (default) ===="
+    capture noisily honestdid, pre(1/4) post(5/9) mvec(0(0.25)2) coefplot
+    if _rc di as error "  honestdid (A) gagal rc=" _rc
+
+    di as text ""
+    di as text "==== (B) HonestDiD RM, target = ATT teragregasi (l_vec seragam) ===="
+    matrix lvec = J(5, 1, 1/5)
+    capture noisily honestdid, pre(1/4) post(5/9) l_vec(lvec) mvec(0(0.25)2)
+    if _rc di as error "  honestdid (B) gagal rc=" _rc
+
+    * (C) Estimand yang benar-benar dipertahankan paper. Bagian 5.1 menyatakan
+    * efeknya hidup di gelombang paparan dan satu sesudahnya, dan tiga lag
+    * berikutnya bersama-sama tak terbedakan dari nol (p=0.38). Rata-rata
+    * seragam atas LIMA lag karena itu mengencerkan efek yang ada.
+    di as text ""
+    di as text "==== (C) HonestDiD RM, target = rata-rata lag0 dan lag1 ===="
+    matrix lvec2 = (0.5 \ 0.5 \ 0 \ 0 \ 0)
+    capture noisily honestdid, pre(1/4) post(5/9) l_vec(lvec2) mvec(0(0.25)2)
+    if _rc di as error "  honestdid (C) gagal rc=" _rc
 }
 log close

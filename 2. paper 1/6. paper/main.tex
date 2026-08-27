@@ -97,10 +97,11 @@
     specification absorbs province-by-wave effects because that is where the
     economics points: Indonesia's high-hazard districts sit disproportionately in
     post-conflict provinces on their own declining trajectories, whose slopes
-    village effects cannot absorb. A mechanical rule that cannot be steered
-    toward a preferred magnitude, the simplest specification satisfying the
-    conditional parallel-trends test, selects the same design and yields the
-    smaller of the available estimates. Six designs with different identifying assumptions, including a
+    village effects cannot absorb; that design also yields the smaller of the
+    available estimates. The compositional contrast does not depend on how
+    earthquakes are weighted: the theft-versus-\emph{warga} divergence is positive
+    both when events are weighted by the villages they struck ($+0.095$,
+    $p = 0.015$) and when each earthquake counts once ($+0.061$, $p = 0.046$). Six designs with different identifying assumptions, including a
     stacked comparison of villages that felt the same earthquake at damaging versus
     sub-damaging intensity, place the effect between 1.4 and 1.8 percentage points,
     concentrated in the two survey waves following exposure and holding under a
@@ -950,10 +951,10 @@ pre-existing drift biases a subsequent decline toward zero instead of
 manufacturing it. That second argument is bounded, and we state its limit here
 rather than leave it to be found: it holds against a drift that \emph{continues}
 into the post-treatment period, not against a transitory elevation that
-\emph{reverts} by the time of exposure. For the reverting case the displacement
-runs the other way, and Section~\ref{sec:robustness} reports how far: a deviation
-that reverts completely would still move the immediate estimate by about
-$-0.0065$, roughly half the composite effect. We nonetheless do
+\emph{reverts} by the time of exposure. What applies to the reverting case is a
+different residue, which Section~\ref{sec:robustness} prices: conditioning on a
+passed pre-test is itself a selection step, and it displaces the immediate estimate
+by about $+0.004$, again toward zero rather than away from it. We nonetheless do
 not treat either pre-period as clean; we carry the \emph{warga} outcome as
 the definition-stable co-primary, and, for reasons of statistical power we take up
 below, rest the paper's sharpest evidence on the cross-outcome composition contrast,
@@ -1406,12 +1407,17 @@ two. Under wave fixed effects both outcomes reject the joint Wald test
 preferred province-by-wave specification both pass ($p = 0.71$ and $p = 0.46$).
 
 We also ask whether the test had the power to detect a violation in the first place
-\citep{roth2022}, and two points follow. First, a pre-trend large enough to survive
+\citep{roth2022}, and two points follow. The calculation refers to the pre-test the
+\texttt{pretrends} package implements, which flags a violation when any individual
+pre-treatment coefficient is significant, and not to the joint Wald test reported
+above. First, a pre-trend large enough to survive
 the test would displace the estimate \emph{toward} zero, not away from it, so it
 would understate rather than manufacture the negative composite effect, the same
 direction as the growth imbalance in Appendix~\ref{app:covtrends}. Second, and less
-comfortably, the \emph{warga} effect is small enough that this displacement, about
-$+0.004$ per wave, exceeds its own point estimate of $-0.0028$; we therefore do not
+comfortably, the \emph{warga} effect is small enough that the violation the test
+would miss half the time, a linear pre-trend of $+0.0038$ per wave on the
+Callaway--Sant'Anna estimates, accumulates within a single wave to more than its
+own point estimate of $-0.0028$; we therefore do not
 read ``\emph{warga} passes its pre-trend test'' as evidence in its own right, and
 rest the definition-stability argument on the cross-outcome composition contrast of
 Section~\ref{subsec:crime_discrimination}, which involves no pre-test.
@@ -1720,12 +1726,14 @@ wave trends leaves it at $-0.010$ (both $p < 0.01$); we favour the latter, since
 realized lagged outcome can itself be moved by the shock while the 2005 baseline is
 pre-fixed.
 
-Cutting the other way, and we report it because it is the sharper point, a
-\citet{roth2022} power analysis shows that a pre-period deviation which reverts
-\emph{completely} by the time of exposure would still displace the immediate
-estimate by about $-0.0065$, roughly half the composite effect, purely because
-conditioning the analysis on a passed pre-test is itself a selection step. The
-reverting-deviation defence is therefore incomplete on its own. We rest the claim on
+A \citet{roth2022} power analysis prices what remains, because conditioning the
+analysis on a passed pre-test is itself a selection step. Under a linear pre-trend
+of the magnitude the test would catch only half the time, $+0.0049$ per wave on the
+composite, restricting attention to samples that pass displaces the immediate
+estimate by $+0.0042$. That is toward zero, so the selection works against the
+finding rather than for it. The sign follows from the sign of the drift these data
+show, not from a general guarantee: a deviation of the opposite sign would move the
+estimate away from zero by the same amount. We rest the claim on
 the convergence of designs that do not share this vulnerability, not on it,
 and we report the HonestDiD bounds of Section~\ref{subsec:honestdid} in full.
 
@@ -1841,12 +1849,18 @@ historical China; we cannot say whether the same band moves conflict here.
 
 HonestDiD \citep{rambachan_roth2023} asks how large a violation of parallel
 trends the result can absorb before its sign is no longer identified. On the
-preferred specification the aggregated composite set excludes zero through
+preferred specification the set for the immediate effect excludes zero through
 $\bar{M} = 0.25$ and admits zero at $\bar{M} = 0.50$, so the sign survives a
 violation a quarter as large as the worst movement observed in the pre-period but
-not one half as large. On the wave-fixed-effects panel, which the rule of
-Section~\ref{subsec:specrule} does not select, the set admits zero at the mildest
-allowed deviation; because the relative-magnitudes yardstick is computed
+not one half as large. The same bracket holds for the average over the two waves
+in which the effect lives ($[-0.035,\ -0.003]$ at $\bar{M} = 0.25$). An
+equal-weighted average over all five post-exposure waves breaks down below
+$\bar{M} = 0.25$, which is what the event study implies rather than a separate
+failure: the three later lags are jointly indistinguishable from zero
+(Section~\ref{subsec:preferred}), so averaging across them dilutes an effect
+concentrated in the first two. On the wave-fixed-effects panel, which the rule of
+Section~\ref{subsec:specrule} does not select, the same target breaks down between
+$\bar{M} = 0$ and $\bar{M} = 0.5$; because the relative-magnitudes yardstick is computed
 \emph{from} the pre-treatment leads, that panel's noisier pre-period mechanically
 breaks down sooner (Section~\ref{subsec:honestpref}). On the Sun--Abraham event study, whose
 leads are tighter, the immediate composite effect stays negative and excludes zero
@@ -2068,7 +2082,9 @@ province-by-wave fixed effects, and conditional-logit and Poisson forms.
 Several results are genuinely sensitive. HonestDiD is one
 of them: on the preferred specification the sign survives relative-magnitudes
 violations up to a quarter of the largest pre-period movement but not up to a
-half, and on the wave-fixed-effects panel it does not survive at all
+half; on the conventional wave-fixed-effects panel the aggregate target is more
+sensitive, breaking down below $\bar{M} = 0.5$, while the immediate-effect target
+there still excludes zero at $\bar{M} = 0.5$
 (Section~\ref{subsec:honestdid}). The pooled CS(2021)
 aggregate ATT is $\attHeadline^{***}$ on the composite outcome under the
 conventional wave-fixed-effects panel and $\prefCov$ under the preferred
@@ -2267,11 +2283,12 @@ $+0.095$, and unlike the communal decline it is significant under earthquake-lev
 inference: an earthquake bootstrap that resamples whole shocks returns a 95 percent
 interval of $[+0.020,\ +0.155]$ ($p = 0.015$), and no single earthquake drives it
 (leave-one-out range $[+0.081,\ +0.114]$). The divergence is positive in 10 of the
-19 events and the equal-event mean is also positive though not itself significant
-($+0.061$); the significance comes from weighting toward the larger earthquakes,
-which are the more sharply identified. The compositional shift, in other words, is
-the part of the result that holds up at the level of the shock itself, even where
-the communal decline alone is only marginal. The \emph{warga} arm of this divergence
+19 events, and the equal-event mean is positive and significant in its own right
+($+0.061$, $p = 0.046$), so the result does not depend on weighting toward the
+larger earthquakes. The compositional shift, in other words, is the part of the
+result that holds up at the level of the shock itself under either weighting, even
+where the communal decline alone is only marginal and, on the equal-event
+estimand, absent. The \emph{warga} arm of this divergence
 is bounded from above, not merely statistically indistinguishable from zero: its
 treated-village-weighted effect is $-0.0101$ with an earthquake block-bootstrap
 95 percent interval of $[-0.0242,\ +0.0001]$. The upper bound rules out, at
@@ -3295,7 +3312,7 @@ analysis on the preferred specification is therefore not a robustness check but 
 correction of the anchor.
 
 Under province-by-wave effects the largest deviation between consecutive
-pre-treatment leads falls to $0.0112$, which is $0.64$ times the effect being
+pre-treatment leads falls to $0.0117$, which is $0.69$ times the effect being
 defended, against $0.037$ and $2.2$ times under wave effects. The identified set
 accordingly excludes zero through $\bar{M} = 0.25$ and admits zero at
 $\bar{M} = 0.50$ (Table~\ref{tab:honestpref}), where the earlier analysis broke
@@ -4122,13 +4139,14 @@ parallel trends up to $\bar{M}$ times the largest pre-treatment violation; the
 breakdown value is the largest $\bar{M}$ at which the robust 95 percent
 identified set still excludes zero.
 
-For the composite outcome the identified set excludes zero up to
-$\bar{M} \approx 0.5$: the sign of the effect survives post-treatment
-violations as large as half the largest observed pre-treatment deviation, and
-loses significance only once the allowed violation approaches the full size of
-that deviation. The definition-consistent \emph{warga} target is more fragile,
-its identified set already including zero by $\bar{M} = 0.5$, consistent with its
-weaker precision. These are moderate bounds, not the near-unbounded
+On a grid fine enough to locate it, the composite breakdown value lies between
+$\bar{M} = 0.40$, where the set is $[-0.040,\ -0.000]$, and $\bar{M} = 0.45$,
+where it is $[-0.042,\ +0.001]$: the sign survives post-treatment violations up
+to about two fifths of the largest observed pre-treatment deviation, not up to
+half. The definition-consistent \emph{warga} target is far more fragile, breaking
+down between $\bar{M} = 0.05$ and $\bar{M} = 0.10$, consistent with its weaker
+precision; reporting only that it admits zero by $\bar{M} = 0.5$ would understate
+how early it fails. These are moderate bounds, not the near-unbounded
 robustness a perfectly clean pre-period would deliver. We report them as the
 quantitative statement of how much residual violation the result can absorb,
 alongside the not-yet-treated-only estimate. The doubly-robust property of the
@@ -4136,15 +4154,19 @@ estimator is a separate safeguard, against misspecification of the nuisance mode
 rather than against failure of conditional parallel trends itself.
 
 The same analysis applied to the Callaway--Sant'Anna estimator on the
-wave-fixed-effects panel is less forgiving. Under exact parallel trends the identified set for the aggregated
-composite ATT is $[-0.020,\ +0.001]$, simply the headline confidence interval;
-once a relative-magnitudes violation of $\bar{M} = 0.5$ is allowed it widens to
-$[-0.142,\ +0.130]$, and the smoothness restriction $\Delta^{SD}$, which bounds how
-far the post-treatment trend may depart from a linear extrapolation of the
-pre-trend, already includes zero at its mildest deviation ($[-0.012,\ +0.014]$).
-The breakdown value on that panel is therefore effectively
-$\bar{M} \approx 0$, and reporting both restriction families follows the current
-difference-in-differences synthesis \citep{roth_et_al2023}. Under the preferred
+wave-fixed-effects panel is less forgiving, though not as unforgiving as we
+previously reported. Under exact parallel trends the identified set for the
+aggregated composite ATT is $[-0.025,\ -0.008]$, simply the headline confidence
+interval, and it excludes zero; once a relative-magnitudes violation of
+$\bar{M} = 0.5$ is allowed it widens to $[-0.057,\ +0.024]$ and admits zero, so
+the breakdown value for that target lies between $\bar{M} = 0$ and
+$\bar{M} = 0.5$ rather than at zero. The target that isolates the immediate
+effect is more durable on the same panel, still excluding zero at
+$\bar{M} = 0.5$ ($[-0.042,\ -0.004]$). What binds on this panel is the smoothness
+restriction $\Delta^{SD}$, which bounds how far the post-treatment trend may
+depart from a linear extrapolation of the pre-trend: it reaches zero at its
+mildest deviation ($[-0.041,\ 0.000]$). Reporting both restriction families
+follows the current difference-in-differences synthesis \citep{roth_et_al2023}. Under the preferred
 specification the same target instead breaks down between $\bar{M} = 0.25$ and
 $\bar{M} = 0.50$, for the anchoring reason set out in
 Section~\ref{subsec:honestpref}. The gap from the

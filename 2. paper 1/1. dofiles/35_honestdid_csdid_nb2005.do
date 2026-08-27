@@ -130,6 +130,18 @@ foreach y in conflict_any conflict_warga {
     di as text "  ---- (B) target = aggregated ATT (the paper's estimand) ----"
     capture noisily honestdid, numpre(`npre') b(bagg) vcov(vagg) ///
         l_vec(lvec) mvec(0 0.5 1 1.5 2) omit matasave(HD_`y')
+
+    * DITAMBAHKAN 2026-08-27. Restriksi smoothness Delta^SD. Paper mengutipnya
+    * dari 2. log/41_honestdid_sd_nb2005.log (22 Jul), yang memanggil csdid TANPA
+    * long2: vektor peristiwanya memuat Tm1, tanda base period bervariasi, yang
+    * dilarang paket HonestDiD (ia mensyaratkan base period universal dengan t-1
+    * dinormalkan nol). Do-file untuk log itu juga sudah tidak ada. Di sini SD
+    * dihitung di atas pipeline long2 yang sama dengan RM di atas.
+    di as text ""
+    di as text "  ---- (D) smoothness Delta^SD, target = ATT teragregasi ----"
+    capture noisily honestdid, numpre(`npre') b(bagg) vcov(vagg) ///
+        l_vec(lvec) delta(sd) mvec(0 0.005 0.01 0.02 0.04) omit
+    if _rc di as error "  honestdid SD failed for `y' rc=" _rc
     if _rc {
         di as error "  honestdid failed for `y' rc=" _rc
         continue

@@ -130,6 +130,7 @@ di as text "  equal-event mean D_e = " %8.4f `eqmean'
 * melaporkan p equal-event untuk level tetapi tidak untuk divergensi, sehingga
 * pembaca tidak bisa membandingkan kedua estimand pada dasar yang sama.
 ttest d_e == 0
+local eqp = r(p)
 di as text "  RESULT divergence equal-event: mean=" %8.4f r(mu_1) ///
     "  t=" %6.3f r(t) "  p=" %6.4f r(p) "  n=" r(N_1)
 
@@ -183,20 +184,25 @@ di as text "  RESULT composition_shocklevel: D_e(theft-warga) treated-wtd=" %8.4
 * divergence event count / total usable events) rather than reproduced as
 * a single bracketed or "X of Y" string cell. See do-file header / report.
 * ================================================================
-matrix shocktab = J(10,3,.)
+matrix shocktab = J(11,3,.)
 matrix shocktab[1,1]  = `bt_wtd'
 matrix shocktab[1,2]  = `bw_wtd'
 matrix shocktab[1,3]  = `theta'
 matrix shocktab[2,3]  = `eqmean'
-matrix shocktab[3,3]  = `seb'
-matrix shocktab[4,3]  = `lo'
-matrix shocktab[5,3]  = `hi'
-matrix shocktab[6,3]  = `pv'
-matrix shocktab[7,3]  = `lomin'
-matrix shocktab[8,3]  = `lomax'
-matrix shocktab[9,3]  = `n_pos'
-matrix shocktab[10,3] = `nev'
+* DITAMBAHKAN 2026-08-27. Uji equal-event dilaporkan di prosa tetapi tidak di
+* tabel, sehingga pembaca melihat +0.061 tanpa inferensinya dan menyimpulkan
+* hasil komposisi hanya bertahan di bawah pembobotan desa. Ia signifikan.
+matrix shocktab[3,3]  = `eqp'
+matrix shocktab[4,3]  = `seb'
+matrix shocktab[5,3]  = `lo'
+matrix shocktab[6,3]  = `hi'
+matrix shocktab[7,3]  = `pv'
+matrix shocktab[8,3]  = `lomin'
+matrix shocktab[9,3]  = `lomax'
+matrix shocktab[10,3] = `n_pos'
+matrix shocktab[11,3] = `nev'
 matrix rownames shocktab = "Treated-village-weighted mean" "Equal-event mean" ///
+    "Equal-event two-sided p-value" ///
     "Bootstrap standard error" "95% CI lower bound" "95% CI upper bound" ///
     "Two-sided bootstrap p-value" "Leave-one-out min" "Leave-one-out max" ///
     "Events with D_e greater than 0" "Usable earthquakes (total)"

@@ -13,8 +13,14 @@ L+=[r'\bottomrule',
  r'sets \citep{rambachan_roth2023} for the preferred specification of',
  r'Section~\ref{subsec:preferred}. $\bar{M}$ is the permitted post-treatment',
  r'violation as a multiple of the largest deviation between consecutive',
- r'pre-treatment leads. In this specification that yardstick is $0.0112$, which is',
- r'$0.64$ times the effect being defended; under the wave-fixed-effects',
+ # DIPERBARUI 2026-08-27. Sumber: 2. log/36_honestdid_preferred_nb2005.log,
+ # baris 'MAX deviasi (yardstick M=1)' = 0.01174 dan 'rasio yardstick/efek
+ # (lag0)' = 0.694, dihitung SETELAH bin ujung (leadfar/lagfar) menghapus
+ # observasi rel<=-5 dan rel>=+5 dari kategori referensi. Nilai lama 0.0112/
+ # 0.64 berasal dari spesifikasi tanpa bin dan dibagi lag1, bukan lag0 yang
+ # sebenarnya dipertahankan honestdid. Jaga agar tetap sinkron dengan log itu.
+ r'pre-treatment leads. In this specification that yardstick is $0.0117$, which is',
+ r'$0.69$ times the effect being defended; under the wave-fixed-effects',
  r'specification it was $0.037$, or $2.2$ times the effect, which is why the',
  r'breakdown point moves. The identified set excludes zero through',
  r'$\bar{M} = 0.25$ and admits zero at $\bar{M} = 0.50$.}\\',

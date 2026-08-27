@@ -90,6 +90,15 @@ foreach y in conflict_warga conflict_any {
     di as text "  ── RM restriction (relative magnitudes), target Tp0 ──"
     capture noisily honestdid, numpre(2) b(`bmat') vcov(`vmat') ///
         l_vec(lvec) mvec(0(0.5)2) delta(rm)
+
+    * DITAMBAHKAN 2026-08-27. Grid 0(0.5)2 terlalu kasar untuk menyatakan nilai
+    * breakdown: pada Mbar=0.5 himpunan sudah memuat nol, sehingga breakdown
+    * berada di suatu tempat di (0, 0.5) dan prosa lama keliru menyebut efeknya
+    * bertahan sampai setengah deviasi pra-perlakuan. Grid halus di bawah ini
+    * memberi angkanya, bukan sekadar batas atas.
+    di as text "  ---- grid halus untuk nilai breakdown ----"
+    capture noisily honestdid, numpre(2) b(`bmat') vcov(`vmat') ///
+        l_vec(lvec) mvec(0(0.05)0.5) delta(rm)
     if _rc {
         di as error "  honestdid RM failed rc=" _rc
     }
