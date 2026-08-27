@@ -187,11 +187,11 @@ reconstruction, and emergency-state presence outlast the shaking itself. An epis
 of $-1.5$ percentage points. Both designs show the same time profile: the effect
 is concentrated in the wave of exposure and the wave after, and fades thereafter.
 The identifying assumption is that exposed and not-yet-exposed villages in the same
-hazard zone would have followed parallel conflict trends. The design passes standard
-pre-trend checks on our preferred, definition-stable outcome; a stricter joint test
-raises a caveat on the broader composite measure, which we address directly in
-Section~\ref{sec:identification} and carry through the paper as a disclosed
-limitation rather than resolve away. The
+hazard zone would have followed parallel conflict trends. Under the preferred specification both outcomes pass the
+joint pre-trend test; under the conventional wave-fixed-effects panel that test
+rejects for both, more strongly for the broader composite measure. We address this
+directly in Section~\ref{sec:identification} and carry it through the paper as a
+disclosed limitation rather than resolve it away. The
 main robustness section tests the result against pre-trends, placebo timing,
 alternative exposure measures, spatial dependence, and earthquake-level
 assignment.
@@ -294,7 +294,7 @@ coefficients, including a sign-flipped distributed lag, that vanish once exposur
 windows are aligned to the survey calendar. This is a general caution for the
 growing body of work that merges the timing of physical shocks onto periodic
 household or village surveys, not a concern specific to our data. In showing it,
-we also provide the first village-level causal estimate of the
+we also provide the first village-level quasi-experimental estimate of the
 earthquake--conflict relationship for Indonesia, a country with both the highest
 tectonic activity among large economies and a documented history of localized
 communal violence \citep{barron_et_al2009}.
@@ -1863,9 +1863,9 @@ Section~\ref{subsec:specrule} does not select, the same target breaks down betwe
 $\bar{M} = 0$ and $\bar{M} = 0.5$; because the relative-magnitudes yardstick is computed
 \emph{from} the pre-treatment leads, that panel's noisier pre-period mechanically
 breaks down sooner (Section~\ref{subsec:honestpref}). On the Sun--Abraham event study, whose
-leads are tighter, the immediate composite effect stays negative and excludes zero
-up to $\bar{M} \approx 0.5$, while the \emph{warga} target admits zero at that
-point. Because $\bar{M}$ is scaled by the largest observed pre-treatment
+leads are tighter, the immediate composite effect stays negative and breaks down
+between $\bar{M} = 0.40$ and $\bar{M} = 0.45$, while the \emph{warga} target breaks
+down between $\bar{M} = 0.05$ and $\bar{M} = 0.10$. Because $\bar{M}$ is scaled by the largest observed pre-treatment
 deviation, it is not a common yardstick across estimators, so the Sun--Abraham
 bounds are a cross-check on a tighter-lead estimator, not a bound on the headline.
 The full identified sets under both restriction families, and this scaling issue,
