@@ -958,7 +958,8 @@ by about $+0.004$, again toward zero rather than away from it. We nonetheless do
 not treat either pre-period as clean; we carry the \emph{warga} outcome as
 the definition-stable co-primary, and, for reasons of statistical power we take up
 below, rest the paper's sharpest evidence on the cross-outcome composition contrast,
-which requires no pre-test. One feature of the estimation sample is worth stating here because it
+whose identifying assumption we state explicitly in
+Section~\ref{subsec:crime_discrimination} rather than treat as absent. One feature of the estimation sample is worth stating here because it
 forecloses a natural objection: because every control enters lagged by one wave, the
 first (2005) wave drops out of the estimation for want of a prior wave to lag, so the
 estimation sample is entirely 2008--2024 and the composite outcome carries the
@@ -1425,7 +1426,8 @@ Callaway--Sant'Anna estimates, accumulates within a single wave to more than its
 own point estimate of $-0.0028$; we therefore do not
 read ``\emph{warga} passes its pre-trend test'' as evidence in its own right, and
 rest the definition-stability argument on the cross-outcome composition contrast of
-Section~\ref{subsec:crime_discrimination}, which involves no pre-test.
+Section~\ref{subsec:crime_discrimination}, which rests on a different assumption
+rather than on none, and which we state there.
 
 The post-treatment effect is negative at all six estimable horizons after exposure
 and individually significant in the wave of exposure, one wave after, and three
@@ -2245,7 +2247,45 @@ the crime outcomes are constructed from wave-specific PODES crime-module items, 
 the exact item code for each of the five waves listed in the replication package; a
 change in the module's wording across waves therefore shifts theft and communal
 conflict together on the common sample and differences out of the cross-outcome
-contrast we rely on. On identical data, theft rises
+contrast we rely on.
+
+The contrast carries its own identifying assumption, and we state it rather than
+present the design as assumption-free. Estimating the outcomes on a common sample
+with outcome-interacted fixed effects is equivalent to estimating the same
+difference-in-differences on a single differenced outcome, theft minus communal
+conflict. What it requires is parallel trends in that difference: absent the
+earthquake, the gap between reported theft and reported communal conflict in
+treated villages would have evolved as it did in villages not yet exposed, and
+exposure changes the reporting of the two items, if at all, only by a common
+amount. This is weaker than the level effect's assumption in one specific respect.
+Any village-wave shock that moves both items equally differences out, which covers
+a uniform disruption of the village head's reporting, post-disaster enumeration
+conditions, and mechanical depopulation. Three threats survive the differencing and
+we name them. A shock correlated with exposure that moves the two items
+differentially does not cancel: an incentive to document property losses for aid
+claims would inflate reported theft without inflating reported communal conflict,
+and the evidence against that account is that robbery, also a property loss on the
+same form, falls rather than rises. Because theft's pre-exposure rate is roughly
+ten times the \emph{warga} rate, a reporting shock proportional to each item's
+level does not cancel in an absolute difference; the earthquake-level equivalence
+bound on \emph{warga} excludes a proportional surge large enough to produce theft's
+rise. And the differenced outcome has a pre-trend of its own. We test it directly,
+and it rejects: a joint test of the pre-exposure leads of the differenced outcome
+rejects under both wave and province-by-wave effects ($p < 0.001$). We therefore do
+not claim that the contrast dispenses with pre-trend concerns. It replaces the
+communal pre-trend with the difference's, which is dominated by theft's, and
+theft's does not pass. Two things bound what that rejection can imply here. The
+crime module is fielded in five waves only, with a ten-year gap between 2008 and
+2018, so event time on this sample is severely unevenly spaced and the leads being
+jointly tested are not comparable in calendar time. And if the pre-exposure
+deviation in theft is a trend that would have continued, the divergence we report
+is understated rather than manufactured; subtracting the full deviation from the
+observed gap still leaves it positive. We report the rejection because it is the
+sharper point, and we rest the compositional claim on the shock-level divergence,
+which is estimated event by event and survives both weightings, rather than on this
+village-level dynamic specification.
+
+On identical data, theft rises
 ($+0.0576^{***}$) while communal conflict falls ($\ccCommunal^{***}$): the two move in
 formally opposite directions, and a test of their equality is decisively rejected
 ($p < 0.001$), with a gap of $+0.073$. What we
