@@ -592,9 +592,12 @@ Treatment is defined two ways: (1) \textbf{continuous}: the
 village-year MMI value; and (2) \textbf{binary}:
 $D_{mmi6} = \mathbf{1}\{\text{MMI} \geq \text{VI}\}$, corresponding to
 ``Strong'' shaking per the EMS-98 scale at which widespread damage to ordinary
-masonry structures begins \citep{wald1999}. Exposure is aligned to the PODES recall window, so a village's onset is assigned to
-the first survey wave whose conflict reference window lies entirely after the event
-rather than to a mechanically lagged wave. Robustness to the intensity cutoff is
+masonry structures begins \citep{wald1999}. Exposure is mapped to the first PODES enumeration following the earthquake, that is
+the first wave whose May enumeration date falls after the event. Because the PODES
+conflict item covers the preceding twelve months, this mapping can leave the first
+treated wave only partially exposed when the earthquake falls inside that recall
+window; Section~\ref{sec:robustness} audits the event dates and reports a
+clean-post restriction that drops those cases. Robustness to the intensity cutoff is
 assessed with alternative MMI thresholds (V and VII) in
 Section~\ref{sec:robustness}; robustness to the intensity \emph{measure}, using an
 MMI derived independently from ShakeMap Peak Ground Acceleration, is reported in
@@ -606,9 +609,12 @@ calendar year in which its shaking reaches MMI VI or above, and map that to the
 corresponding PODES survey wave. Treatment is therefore first \emph{observed}
 strong-shaking exposure during the ShakeMap catalog period, not necessarily a
 village's first strong earthquake in history; a village shaken before the catalog
-window would be misclassified as never-treated, but the seismic-hazard-zone
-restriction and village fixed effects absorb the time-invariant component of such
-exposure. Villages that never experience such shaking over
+window would be misclassified as never-treated. Extending the catalogue back to
+1990 substantially reduces this, but cannot eliminate it. Village fixed effects
+absorb fixed differences associated with historical seismicity, though not any part
+of a past shock's effect that itself evolves over the panel, and the
+catalogue-start sensitivity checks of Section~\ref{sec:robustness} assess how much
+the remaining misclassification matters. Villages that never experience such shaking over
 2005--2024 form the never-treated comparison group.
 
 \subsection{Sample Restriction: Seismic Hazard Zones}
@@ -1140,15 +1146,7 @@ modest precision; the more precisely estimated benchmark and episodic estimators
 below, together with the reduced-form window estimates, bound the effect more
 tightly. (Pre-treatment cells: $N = 9{,}024$.)
 
-Is a reduction of this relative size plausible? Two considerations suggest it
-is. First, the absolute change is modest even though the relative change is
-large: communal conflict is a rare, coordination-intensive event, so a
-1.5-percentage-point fall from a 6.1 percent base is a small movement in levels
-that reads as a large share. A shock that removes any one of several
-complementary inputs (Section~\ref{sec:theory}) produces exactly this
-pattern, a large proportional effect on the coordination-intensive outcome
-alongside a rise in the individual predation that needs none of those inputs.
-Second, the effect is not a knife-edge average of homogeneous large effects: the
+The effect is not a knife-edge average of homogeneous large effects: the
 more destructive later cohort shows a large cohort ATT ($-5.3$ points) while
 the least-shaken cohorts contribute least. Cohorts differ in their earthquakes
 and their calendar periods as well as in shaking, so we do not read this as a
@@ -1681,9 +1679,10 @@ trends. Treated villages select into high-hazard zones and differ on pre-shock
 characteristics that predict conflict, which is why we condition on them. The
 pre-trend evidence is consistent with needing that conditioning: the unconditional
 average pre-trend is a marginally significant $+0.007$ ($p = 0.04$), while
-conditioning on the lagged covariates removes it ($-0.006$, $p = 0.40$).
-Every covariate is a one-wave-lagged, pre-treatment quantity used as a base-period
-balancing variable \citep{sant_anna_zhao2020}, so conditioning absorbs no outcome
+conditioning on the baseline covariates removes it ($-0.006$, $p = 0.40$).
+Every covariate is measured at the PODES 2003 baseline, before any exposure in the
+estimation window, and enters as a base-period balancing variable
+\citep{sant_anna_zhao2020}, so conditioning absorbs no outcome
 of the shock, and because the residual unconditional trend is \emph{positive} it
 biases a subsequent decline toward zero instead of manufacturing it. What the
 covariates demonstrably do not do is create the effect.
@@ -2061,14 +2060,18 @@ direction but does not reach significance ($-0.9$ percentage points, $p = 0.12$)
 claim that formal village policing declines; what we can say is that it does not
 rise, which is what a surge in lasting local state presence would require.
 
-\paragraph{Bad controls.}
+\paragraph{Why baseline rather than time-varying controls.}
 \label{subsec:badcontrol}
-The baseline covariates are fixed before exposure, but the same characteristics are
-themselves moved by the shock later in the panel, and paved-road access is one of
-them, so conditioning could introduce bad-control bias \citep{angrist_pischke2009}.
-The CS doubly-robust estimator uses covariates as
-base-period balancing variables \citep{sant_anna_zhao2020}, not on a causal path;
-and the result does not depend on the endogenous controls. The shock in fact moves
+The shock moves several of the characteristics we condition on, and paved-road
+access is one of them, so a specification conditioning on their contemporaneous or
+one-wave-lagged values could condition on an outcome of treatment. Fixing every
+covariate at its PODES 2003 level, before any exposure in the estimation window,
+removes that channel by construction: a 2003 value cannot respond to a later
+earthquake. Conditioning on the time-varying versions is what would risk bad-control bias
+\citep{angrist_pischke2009}; we nonetheless report those variants below to show the
+choice does not drive the result. The CS doubly-robust estimator in any case uses
+covariates as base-period balancing variables \citep{sant_anna_zhao2020} rather
+than as adjustments on a causal path. The shock in fact moves
 most of the covariates, and two of them, the primary-school count and distance to the
 district capital, additionally pre-trend, so a preferred de-noised set that drops both
 returns a slightly larger estimate. Dropping paved-road access from the covariate set
@@ -2094,12 +2097,6 @@ Table~\ref{tab:badcontrol}).
 
 \subsection{Taking Stock}
 
-The negative effect of first strong exposure on reported communal conflict
-holds across the great majority of tests in this section: leave-one-cohort
-exclusions, randomization inference, alternative MMI thresholds,
-village and kabupaten clustering and Conley spatial-HAC corrections, the
-definition-consistent outcome, spatial-spillover corrections, Oster stability,
-province-by-wave fixed effects, and conditional-logit and Poisson forms.
 
 Several results are genuinely sensitive. HonestDiD is one
 of them: on the preferred specification the sign survives relative-magnitudes
@@ -2124,7 +2121,7 @@ mean of the 19 event-specific effects is $-0.015$ ($p = 0.34$), with 12 of 19
 events negative.
 The forward-lag placebo is small and statistically insignificant
 ($-0.0045$, $p = 0.40$), so the design shows no sign of anticipation, although the
-other pre-trend diagnostics remain mixed for the composite outcome. Finally, parallel trends is mixed under the conventional wave-fixed-effects
+other pre-trend diagnostics remain mixed for the composite outcome. Finally, the parallel-trends evidence is mixed under the conventional wave-fixed-effects
 specification: the joint Wald test rejects for both outcomes, while the average
 lead does not, and the preferred province-by-wave specification passes for both
 ($p = 0.64$ composite, $p = 0.70$ \emph{warga}), as the economic reasoning of
@@ -2200,16 +2197,7 @@ limits in the conclusion.
 \section{The Composition of Disorder: Evidence and Mechanisms}
 \label{sec:mechanism}
 
-The aggregate ATT of $-1.5$ percentage points is, on its face, puzzling.
-A large literature links negative income shocks to \emph{more} conflict
-\citep{miguel_et_al2004, dube_vargas2013, bazzi_blattman2014}, and the
-cross-national evidence on disasters is contested: \citet{brancati2007} and
-\citet{nel_righarts2008} find that earthquakes and disasters raise intrastate
-conflict risk, while \citet{slettebak2012} finds, if anything, less conflict after disasters.
-The closest micro-causal precedent, \citet{bai2023}, finds that minor earthquake shaking
-\emph{raised} conflict in historical China by signaling a loss of political legitimacy and
-providing a focal point for collective action, a channel specific to that institutional
-setting and opposite in sign to what we find. Why would
+Why would
 earthquake exposure reduce communal fighting on average across affected
 villages? This section presents the evidence that carries the paper: the
 composition of disorder. The key observation is that PODES records
@@ -2844,8 +2832,9 @@ and no more. The
 estimate is also concentrated in Indonesia's larger earthquakes, and under
 shock-level inference it holds when earthquakes are weighted by the villages
 they treat ($p = 0.01$) but not under an equal-event mean ($p = 0.34$). We carry the composite and a definition-stable
-\emph{warga} measure as co-primary outcomes: the \emph{warga} series passes the
-joint pre-trend test cleanly and does not rise, agreeing in sign with the composite
+\emph{warga} measure as co-primary outcomes: under the preferred province-by-wave
+specification the \emph{warga} series passes the joint pre-trend test and does not
+rise, agreeing in sign with the composite
 though estimated less precisely, so the two bracket the effect rather than one
 serving as a check on the other. The theft-versus-\emph{warga} divergence is the
 most robust single piece of the evidence, surviving earthquake-level inference under
