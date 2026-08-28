@@ -1,6 +1,11 @@
+% CATATAN DIPINDAH KELUAR TABULAR 2026-08-28. Baris catatan sebagai
+% \multicolumn di dalam tabular membuat LEBAR CATATAN menentukan lebar
+% tabel, sehingga tabel meluber melewati margin kanan (overfull hbox).
+% Kini catatan berdiri sendiri di \textwidth dan membungkus normal.
 \begin{table}[htbp]\centering
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \caption{Inter-Village Conflict Across Fixed-Effect Structures\label{tab:provwaveprog}}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{l*{4}{c}}
 \toprule
                     &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}\\
@@ -11,12 +16,9 @@ Strong shaking (MMI $\geq$ VI)&     -0.0165\sym{***}&     -0.0165\sym{***}&     
 \midrule
 Observations        &     260,106         &     260,106         &     200,970         &     200,940         \\
 \bottomrule
-\multicolumn{5}{l}{\footnotesize Outcome is inter-village communal conflict. Village fixed effects throughout.}\\
-\multicolumn{5}{l}{\footnotesize Column (3) is the primary specification.}\\
-\multicolumn{5}{l}{\footnotesize Column (4) absorbs 62 percent of the remaining treatment variance}\\
-\multicolumn{5}{l}{\footnotesize (6.40 to 2.43 percent); its standard-error inflation of 1.55 tracks the}\\
-\multicolumn{5}{l}{\footnotesize variance loss (predicted 1.62) and its interval contains column (3), so it}\\
-\multicolumn{5}{l}{\footnotesize is uninformative rather than contradictory.}\\
-\multicolumn{5}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
-\end{tabular}
+\end{tabular}}
+
+\par\vspace{0.6ex}
+\noindent\begin{minipage}{\textwidth}\footnotesize Outcome is inter-village communal conflict. Village fixed effects throughout. Column (3) is the primary specification. Column (4) absorbs 62 percent of the remaining treatment variance (6.40 to 2.43 percent); its standard-error inflation of 1.55 tracks the variance loss (predicted 1.62) and its interval contains column (3), so it is uninformative rather than contradictory. * p$<$0.1, ** p$<$0.05, *** p$<$0.01\end{minipage}
 \end{table}
+

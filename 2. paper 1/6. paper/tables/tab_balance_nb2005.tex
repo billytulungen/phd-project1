@@ -1,3 +1,9 @@
+% CATATAN DIPINDAH KELUAR TABULAR 2026-08-28. Baris catatan sebelumnya
+% berupa \multicolumn di dalam tabular, sehingga (i) panjangnya menentukan
+% lebar tabel dan (ii) \resizebox di main.tex ikut menyusutkannya, membuat
+% ukurannya berbeda dari teks badan dan tepinya tidak sejajar margin.
+% Kini tabular saja yang diskalakan; catatan berdiri di \textwidth penuh.
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{l*{3}{c}}
 \toprule
                     &      baltab&            &            \\
@@ -14,13 +20,7 @@ Police post present &       0.168&       0.114&       0.157\\
 Number of health centers&       0.722&       0.455&       0.378\\
 Internet available  &       0.038&       0.035&       0.013\\
 \bottomrule
-\multicolumn{4}{l}{\footnotesize Village characteristics measured in levels at the 2005 PODES wave, which pre-dates first}\\
-\multicolumn{4}{l}{\footnotesize exposure for every identified treatment cohort. Eventually treated: villages with}\\
-\multicolumn{4}{l}{\footnotesize window-aligned first MMI\(\geq\)VI exposure in 2008--2024 (n = 3207); never treated:}\\
-\multicolumn{4}{l}{\footnotesize villages in the same KRB Medium/High hazard zones with no MMI\(\geq\)VI exposure through 2024}\\
-\multicolumn{4}{l}{\footnotesize (n = 30288). Norm.\ diff.\ is the normalized difference of Imbens and Wooldridge (2009),}\\
-\multicolumn{4}{l}{\footnotesize \((m\_T - m\_C)/\sqrt{(s\_T^2 + s\_C^2)/2}\), a scale-free measure; the conventional threshold for}\\
-\multicolumn{4}{l}{\footnotesize concern is 0.25. This is a descriptive balance check, not a hypothesis test, so no standard}\\
-\multicolumn{4}{l}{\footnotesize errors or significance stars apply. Numeric formatting here (3 decimal places, no thousands}\\
-\multicolumn{4}{l}{\footnotesize separator) differs cosmetically from the hand-typeset version of this table.}\\
-\end{tabular}
+\end{tabular}}
+
+\par\vspace{0.6ex}
+\noindent\begin{minipage}{\textwidth}\footnotesize Village characteristics measured in levels at the 2005 PODES wave, which pre-dates first exposure for every identified treatment cohort. Eventually treated: villages with window-aligned first MMI\(\geq\)VI exposure in 2008--2024 (n = 3207); never treated: villages in the same KRB Medium/High hazard zones with no MMI\(\geq\)VI exposure through 2024 (n = 30288). Norm.\ diff.\ is the normalized difference of Imbens and Wooldridge (2009), \((m\_T - m\_C)/\sqrt{(s\_T^2 + s\_C^2)/2}\), a scale-free measure; the conventional threshold for concern is 0.25. This is a descriptive balance check, not a hypothesis test, so no standard errors or significance stars apply. Numeric formatting here (3 decimal places, no thousands separator) differs cosmetically from the hand-typeset version of this table.\end{minipage}

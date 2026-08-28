@@ -494,6 +494,14 @@ if `run_mech' {
 *      HonestDiD (Sun-Abraham). HonestDiD publication figs finalized in R.
 ********************************************************************************
 if `run_fig' {
+    * B6.1b DITAMBAHKAN 2026-08-28. Event study yang menjadi Figure 2. Ia satu-
+    * satunya spesifikasi yang sekaligus menyerap counterfactual province x wave
+    * (dipilih di 4.1 atas dasar ekonomi) DAN kebal terhadap heterogenitas efek
+    * pada desain staggered. csdid tidak punya opsi absorb() sehingga tidak bisa
+    * memenuhi syarat pertama. Menulis 3. temp/es_sa_provwave_nb2005.csv, yang
+    * dibaca coverage/build_es_sa_provwave_fig.py.
+    _step "B6.1b" "1. dofiles/41_eventstudy_robust_provwave_nb2005.do"
+    _pystep "B6.1c" "`GIS_PYTHON'" "1. dofiles/coverage/build_es_sa_provwave_fig.py"
     _step "B6.1" "1. dofiles/10_eventstudy_estcomp_figs_nb2005.do"           // event study + estimator comparison figs
     _step "B6.2" "1. dofiles/08_honestdid_sa_nb2005.do"                      // HonestDiD (Sun-Abraham; the version in the paper)
     // Added 2026-07-20: Roth (2022) pre-test power. HonestDiD asks how large a

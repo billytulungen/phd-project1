@@ -1010,7 +1010,7 @@ closely comparable before the shocks arrived.
     Never-Treated Villages, KRB Medium/High}
   \label{tab:balance_nb2005}
   \footnotesize
-  \resizebox{\textwidth}{!}{\input{tables/tab_balance_nb2005.tex}}
+  \input{tables/tab_balance_nb2005.tex}
 \end{table}
 
 Nine of the ten normalized differences \citep{imbens_wooldridge2009} fall below
@@ -1314,7 +1314,7 @@ the strongest evidence, because its own pre-lead rejects at 5 percent
   \caption{One Effect, Six Estimates: Convergence Across Identification
     Strategies\label{tab:convergence}}
   \small
-  \resizebox{\textwidth}{!}{\input{tables/tab_convergence_nb2005.tex}}
+  \input{tables/tab_convergence_nb2005.tex}
 \end{table}
 
 % fig:estimator_comparison moved to Appendix (Additional Data Figures)
@@ -1364,9 +1364,12 @@ them.
 
 \subsection{Event Study}
 
-Figure~\ref{fig:eventstudy_nb2005} presents the CS(2021) event study for
-the 2005-boundary panel. Pre-treatment coefficients are cumulative deviations
-from the omitted wave immediately before first exposure. The average lead is
+Figure~\ref{fig:eventstudy_nb2005} presents the event study on the preferred
+specification. The diagnostics discussed in the rest of this subsection are those
+of the CS(2021) event study on the conventional wave-fixed-effects panel, plotted
+in Appendix Figure~\ref{fig:eventstudy_appendix}, because that is the panel on
+which the pre-trend question binds. Pre-treatment coefficients there are cumulative
+deviations from the omitted wave immediately before first exposure. The average lead is
 small and insignificant for both outcomes ($p = 0.33$ composite, $p = 0.56$
 \emph{warga}), and the leads show no monotone trend building toward the
 post-treatment decline. But the averaged diagnostic conceals a significant
@@ -1411,33 +1414,62 @@ shock window alone, carries the effect.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.80\textwidth]{fig_eventstudy_csdid_nb2005.pdf}
-  \caption{CS(2021) Event Study: Effect of First MMI$\geq$VI Exposure\\
-    \footnotesize\textit{Note:} Dynamic ATT coefficients in event time
-    (waves relative to first exposure), pre-treatment periods in blue and
-    post-treatment in red, with pointwise 95\% confidence intervals.
-    Outcome: any communal conflict (composite). Sample: the 2005-boundary panel.
-    Estimator: Callaway--Sant'Anna (2021) with doubly-robust weighting,
-    not-yet-treated controls, and analytical influence-function standard
-    errors. Pre-treatment coefficients are cumulative deviations from the
-    omitted wave immediately before first exposure, the standard event-study
-    convention (\texttt{csdid} option \texttt{long2}), so the reference wave is
-    normalised to zero and is not plotted. The two pre-trend diagnostics give a
-    mixed verdict for this composite outcome: the average lead is insignificant
-    ($p = 0.33$), but a joint Wald test of all pre-treatment group-time
-    coefficients rejects ($\chi^{2}(15) = 42.9$, $p < 0.001$). The
-    definition-stable \emph{warga} outcome rejects the same joint test as well,
-    though less strongly ($\chi^{2}(15) = 29.4$, $p = 0.014$); neither outcome
-    has a clean joint pre-trend under wave fixed effects, and the test is passed
-    only once province-by-wave effects are absorbed
-    (Section~\ref{sec:robustness}). These tests are low powered, however,
-    so the figure should be read together with the pre-test power analysis of
-    Section~\ref{sec:identification} and the HonestDiD bounds of
-    Section~\ref{subsec:honestdid} rather than as dispositive on its own.
-    $N = 227{,}045$. Event time $t=0$ is the first treatment wave.
-    Treatment timing is window-aligned first exposure.}
+  \includegraphics[width=0.80\textwidth]{fig_eventstudy_sa_provwave_nb2005.pdf}
+  \caption{Event Study: Effect of First MMI$\geq$VI Exposure\\
+    \footnotesize\textit{Note:} Interaction-weighted event study of
+    \citet{sun_abraham2021}, estimated with village and
+    province~$\times$~wave fixed effects and never-treated villages as the
+    control cohort, with pointwise 95\% confidence intervals. Outcome: any
+    communal conflict (composite); sample: the 2005-boundary panel, always-treated
+    cohort excluded. This is the only specification available to us that both
+    absorbs the province-by-wave counterfactual selected on economic grounds in
+    Section~\ref{subsec:specrule} and is robust to treatment-effect heterogeneity
+    across cohorts and event time. The Callaway--Sant'Anna estimator cannot deliver
+    the first, because \texttt{csdid} admits no interacted fixed effects; a
+    conventional dynamic two-way specification delivers the first but not the
+    second. The event-time indicators are fully saturated, so every relative period
+    except the omitted wave before exposure enters the regression and no
+    post-treatment cell is pooled into the reference category. A joint Wald test of
+    the pre-exposure leads does not reject ($\chi^{2}(5) = 4.69$, $p = 0.46$). The
+    imputation estimator of \citet{borusyak_et_al2024} agrees on the pre-period
+    under the same fixed effects (leads of $+0.009$, $+0.015$ and $-0.002$, none
+    significant) but cannot estimate the effect there with useful precision
+    (standard error $0.028$ against $0.006$ here), because village and
+    province-by-wave effects together absorb nearly all of the variation its
+    imputation step relies on. The Callaway--Sant'Anna event study on the
+    wave-fixed-effects panel, whose joint pre-trend test rejects, is reported in
+    Appendix Figure~\ref{fig:eventstudy_appendix}. Event time $t=0$ is the
+    first treatment wave; treatment timing is window-aligned first exposure.}
   \label{fig:eventstudy_nb2005}
 \end{figure}
+
+The pre-trend verdict turns on the fixed-effect structure rather than on the
+estimator, and we state the pattern in one place because it is the evidence
+behind the specification choice of Section~\ref{subsec:specrule}. Under wave
+fixed effects the joint pre-treatment test rejects in every estimator family we
+run: Callaway--Sant'Anna ($\chi^{2}(15) = 42.9$, $p < 0.001$ composite;
+$\chi^{2}(15) = 29.4$, $p = 0.014$ \emph{warga}), the imputation estimator of
+\citet{borusyak_et_al2024} (leads of $+0.028$, $p = 0.001$ and $+0.042$,
+$p < 0.001$), a Sun--Abraham lead two waves before exposure significant at 5
+percent, and a nearest placebo of $+0.010$ under the episodic estimator of
+\citet{dechaisemartin_dhaultfoeuille2026}. Under province-by-wave effects it
+passes in every family that can absorb them: the dynamic specification
+($p = 0.64$ composite, $p = 0.70$ \emph{warga}), the saturated Sun--Abraham
+event study of Figure~\ref{fig:eventstudy_nb2005} ($\chi^{2}(5) = 4.69$,
+$p = 0.46$), and the imputation estimator, whose three leads are individually
+insignificant there. That the verdict flips with the fixed effects and not with
+the estimator is what the economic argument of Section~\ref{subsec:specrule}
+predicts, and it is a stronger statement than the diagnostic alone could
+support: the specification is not merely the one that passes, it is the one that
+passes across estimators that make different assumptions about treatment-effect
+heterogeneity. What this does not buy is precision. The imputation estimator that
+clears the pre-test under province-by-wave effects cannot estimate the effect
+there ($+0.013$, standard error $0.028$), because village and province-by-wave
+effects together absorb nearly all the variation its imputation step uses. The
+point estimates converge and the diagnostics agree on the specification; the
+cost is that the design has less power the more of the regional counterfactual we
+absorb, and we report the bounds of Section~\ref{subsec:honestdid} rather than
+read any single pre-test as settling the matter.
 
 \subsection{Does the Decline Displace? Conflict in Neighbouring Villages}
 \label{subsec:displacement}
@@ -1690,7 +1722,8 @@ pre-trend diagnostics give a mixed verdict: the average lead is insignificant fo
 both outcomes, but a joint Wald test over the pre-treatment group-time cells rejects
 for the composite ($\chi^{2}(15) = 42.9$, $p < 0.001$) and also for the
 definition-stable \emph{warga} outcome
-($\chi^{2}(15) = 29.4$, $p = 0.014$; Figure~\ref{fig:eventstudy_nb2005}). We therefore
+($\chi^{2}(15) = 29.4$, $p = 0.014$; Appendix
+Figure~\ref{fig:eventstudy_appendix}). We therefore
 do not treat either pre-period as clean. What further limits the claim is the
 power of these tests and the sensitivity bounds, which we turn to next.
 
@@ -2282,12 +2315,14 @@ sharper point, and we rest the compositional claim on the shock-level divergence
 which is estimated event by event and survives both weightings, rather than on this
 village-level dynamic specification.
 
+\begin{sloppypar}
 On identical data, theft rises
 ($+0.0576^{***}$) while communal conflict falls ($\ccCommunal^{***}$): the two move in
-formally opposite directions, and a test of their equality is decisively rejected
+opposite directions, and a test of their equality is decisively rejected
 ($p < 0.001$), with a gap of $+0.073$. What we
 lean on is this cross-outcome contrast, not the size of the communal decline on
 its own.
+\end{sloppypar}
 
 Because the composite communal measure changes definition in 2008, we anchor the
 contrast on the fifth outcome, \emph{warga}, the civilian-versus-civilian communal
@@ -2354,7 +2389,7 @@ therefore an informative equivalence bound, not a mere failure to reject.
     decline alone does not.}}
   \label{tab:composition_shocklevel}
   \footnotesize
-  \resizebox{\textwidth}{!}{\input{tables/tab_composition_shocklevel_nb2005.tex}}
+  \input{tables/tab_composition_shocklevel_nb2005.tex}
 \end{table}
 
 \begin{table}[htbp]
@@ -2365,7 +2400,7 @@ therefore an informative equivalence bound, not a mere failure to reject.
     the definition-stable \emph{warga} outcome.}}
   \label{tab:composition_common_nb2005}
   \footnotesize
-  \resizebox{\textwidth}{!}{\input{tables/tab_composition_common_nb2005.tex}}
+  \input{tables/tab_composition_common_nb2005.tex}
 \end{table}
 
 Table~\ref{tab:mechanism_crime_nb2005} confirms the same pattern under the primary
@@ -2688,7 +2723,7 @@ result as corroborating the capacity interpretation, not as establishing it.
   \centering
   \caption{Collective Capacity After Strong Shaking\label{tab:gotong}}
   \small
-  \resizebox{\textwidth}{!}{\input{tables/tab_gotong_nb2005.tex}}
+  \input{tables/tab_gotong_nb2005.tex}
 \end{table}
 
 \subsection{Suggestive Heterogeneity}
@@ -3654,7 +3689,7 @@ Section~\ref{subsec:stacked}: 19 distinct events, each first exposing at least
     earthquakes, not a handful.}}
   \label{tab:event_audit_nb2005}
   \small
-  \resizebox{\textwidth}{!}{\input{tables/tab_event_audit_nb2005.tex}}
+  \input{tables/tab_event_audit_nb2005.tex}
 \end{table}
 
 Is the result driven by one cohort or one earthquake? Group-level ATTs are
@@ -4162,9 +4197,11 @@ supports.
     first MMI$\geq$VI exposure, with pointwise 95 percent confidence intervals.
     Outcome: any communal conflict. Panel (a) is Callaway--Sant'Anna (2021),
     doubly-robust, not-yet-treated controls, \texttt{long2} convention,
-    $N = 227{,}045$; it is the same estimator plotted in
-    Figure~\ref{fig:eventstudy_nb2005} and is reproduced here beside the
-    episodic estimator for comparison. Panel (b) is the
+    $N = 227{,}045$. It is the conventional benchmark on the wave-fixed-effects
+    panel, where its joint pre-trend test rejects, and it is shown here beside the
+    episodic estimator; the main-text event study of
+    Figure~\ref{fig:eventstudy_nb2005} instead uses Sun--Abraham under
+    province-by-wave effects, for the reasons given in that caption. Panel (b) is the
     de Chaisemartin--D'Haultfoeuille non-absorbing interval estimator on the
     same panel. Under wave fixed effects the average pre-treatment lead is
     insignificant for both outcomes while the joint Wald test rejects; the

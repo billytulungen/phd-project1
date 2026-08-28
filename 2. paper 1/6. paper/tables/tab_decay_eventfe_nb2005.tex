@@ -1,6 +1,11 @@
+% CATATAN DIPINDAH KELUAR TABULAR 2026-08-28. Baris catatan sebagai
+% \multicolumn di dalam tabular membuat LEBAR CATATAN menentukan lebar
+% tabel, sehingga tabel meluber melewati margin kanan (overfull hbox).
+% Kini catatan berdiri sendiri di \textwidth dan membungkus normal.
 \begin{table}[htbp]\centering
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \caption{Decay of the Effect with Time Since Shaking, Earthquake Fixed Effects\label{tab:decayevent}}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{l*{3}{c}}
 \toprule
                     &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
@@ -27,15 +32,9 @@
 Decay test $p$ (recent = distant)&      0.2642         &      0.5557         &      0.0121         \\
 Observations        &     303,456         &     303,456         &     260,105         \\
 \bottomrule
-\multicolumn{4}{l}{\footnotesize Months elapsed between the most recent MMI $\geq$ VI shaking and the survey.}\\
-\multicolumn{4}{l}{\footnotesize Village, province $\times$ wave, and EARTHQUAKE fixed effects throughout.}\\
-\multicolumn{4}{l}{\footnotesize Event fixed effects are essential rather than optional: without them each}\\
-\multicolumn{4}{l}{\footnotesize lag window is dominated by a different earthquake in a different wave, and}\\
-\multicolumn{4}{l}{\footnotesize the profile looks flat for reasons of composition rather than timing.}\\
-\multicolumn{4}{l}{\footnotesize Identification is therefore within-exposed and across elapsed time, not}\\
-\multicolumn{4}{l}{\footnotesize exposed versus unexposed. The 120+ month bin is collinear with the event}\\
-\multicolumn{4}{l}{\footnotesize effects and is absorbed.}\\
-\multicolumn{4}{l}{\footnotesize Decay test compares the two most recent bins against the two most distant.}\\
-\multicolumn{4}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
-\end{tabular}
+\end{tabular}}
+
+\par\vspace{0.6ex}
+\noindent\begin{minipage}{\textwidth}\footnotesize Months elapsed between the most recent MMI $\geq$ VI shaking and the survey. Village, province $\times$ wave, and EARTHQUAKE fixed effects throughout. Event fixed effects are essential rather than optional: without them each lag window is dominated by a different earthquake in a different wave, and the profile looks flat for reasons of composition rather than timing. Identification is therefore within-exposed and across elapsed time, not exposed versus unexposed. The 120+ month bin is collinear with the event effects and is absorbed. Decay test compares the two most recent bins against the two most distant. * p$<$0.1, ** p$<$0.05, *** p$<$0.01\end{minipage}
 \end{table}
+

@@ -1,3 +1,6 @@
+% CATATAN DIPINDAH KELUAR TABULAR 2026-08-28. Tabel landscape: baris
+% catatan rata kiri di dalam tabular menentukan lebar tabel dan tidak
+% pernah sejajar tepi kanannya. Lebar yang tersedia di sini \textheight.
 {
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{l*{5}{c}}
@@ -24,10 +27,8 @@ Observations&     198,779         &     198,779         &     200,375         & 
 Kabupaten clusters&         235         &         235         &         253         &         253         &         253         \\
 Adj. R$^2$  &       0.067         &       0.067         &       0.070         &       0.070         &       0.070         \\
 \bottomrule
-\multicolumn{6}{l}{\footnotesize Kabupaten-clustered standard errors in parentheses. Absorbing windowed}\\
-\multicolumn{6}{l}{\footnotesize first-exposure treatment; village and wave fixed effects and the lagged-control}\\
-\multicolumn{6}{l}{\footnotesize set throughout. Moderators standardized (mean zero, unit standard deviation).}\\
-\multicolumn{6}{l}{\footnotesize Column 5 is a religious horse-race with polarization and fractionalization jointly.}\\
-\multicolumn{6}{l}{\footnotesize * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
 \end{tabular}
 }
+
+\par\vspace{0.6ex}
+\noindent\begin{minipage}{\textheight}\footnotesize Kabupaten-clustered standard errors in parentheses. Absorbing windowed first-exposure treatment; village and wave fixed effects and the lagged-control set throughout. Moderators standardized (mean zero, unit standard deviation). Column 5 is a religious horse-race with polarization and fractionalization jointly. * p$<$0.1, ** p$<$0.05, *** p$<$0.01\end{minipage}
