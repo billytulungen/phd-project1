@@ -27,7 +27,7 @@
 \usepackage{subfig}
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage{natbib}
+\usepackage[natbibapa]{apacite}
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{caption}
@@ -43,6 +43,10 @@
 
 % Path to figures
 \graphicspath{{../5. output/figures/}}
+
+% Kotak pengukur lebar tabel, dipakai catatan tabel landscape agar
+% lebarnya mengikuti tabel, bukan lebar halaman.
+\newsavebox{\tabnotebox}
 
 % Standard significance-star macro
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
@@ -593,14 +597,16 @@ as evidence on parallel trends, which the tests below address directly.
 
 Staggered designs admit many defensible specifications, and choosing among them
 after seeing the estimates invites exactly the criticism such designs attract.
-Our preferred specification follows from the economically relevant
-counterfactual set out above. A transparent rule, the simplest specification
-that satisfies the conditional parallel-trends test, selects the same design:
-the joint test of the pre-treatment leads does not reject for either outcome
-($p = 0.64$ composite, $p = 0.70$ \emph{warga}), whereas the same test under
-wave fixed effects rejects for both ($p < 0.001$ and $p = 0.014$). The choice
-is also conservative on magnitude: of the two, it yields the \emph{smaller}
-estimate.
+Our preferred specification is therefore selected on the
+economically relevant counterfactual set out above, not on how the diagnostics
+come out. The pre-trend test then serves as validation rather than as the
+selection criterion, and it validates: the joint test of the pre-treatment leads
+does not reject for either outcome ($p = 0.64$ composite, $p = 0.70$
+\emph{warga}), whereas the same test under wave fixed effects rejects for both
+($p < 0.001$ and $p = 0.014$). A reader who prefers a mechanical rule reaches the
+same design, since this is also the simplest specification that satisfies the
+test. The choice is conservative on magnitude besides: of the two, it yields the
+\emph{smaller} estimate.
 
 We report the estimators below on the wave-fixed-effects panel as well, both
 because they are the conventional benchmarks and because the contrast between the
@@ -627,7 +633,7 @@ on the Callaway--Sant'Anna influence function; few-cluster checks use a wild clu
 
 \paragraph{Why absorbing treatment?}
 An earthquake is an episodic physical event, so treating a village as exposed
-forever after its first strong shock requires justification: the framework of Section~\ref{sec:theory} predicts hysteresis, the estimated effect fades within two waves, and the episodic design of Section~\ref{subsec:dcdh} lets treatment switch off; Appendix~\ref{app:robust_detail} gives the full justification.
+forever after its first strong shock requires justification: the framework of Section~\ref{sec:theory} predicts hysteresis, the precisely estimated response is concentrated in the first two waves while later estimates are imprecise, and the episodic design of Section~\ref{subsec:dcdh} lets treatment switch off; Appendix~\ref{app:robust_detail} gives the full justification.
 
 \paragraph{Uneven wave spacing.}
 Because PODES waves are unevenly spaced (gaps of 3, 3, 3, 4, 3 and 3 years) while the
@@ -1166,6 +1172,23 @@ mean is a legitimate estimand in its own right, and on it the paper establishes
 no decline: a reader who asks what the average earthquake does, rather than what
 happened to the average exposed village, should read the paper as not
 demonstrating an effect for that estimand.
+The nineteen earthquakes are those with at least twenty in-sample
+first-treated villages, and that cutoff is a choice rather than a feature of the
+data. Lowering it separates the two estimands sharply
+(Appendix Table~\ref{tab:event_threshold}). The treated-village-weighted average
+barely moves: it stays between $-0.0242$ and $-0.0254$ as the cutoff falls from
+twenty villages to two, and its earthquake bootstrap rejects at the 1 percent
+level at every cutoff, so the headline is not an artifact of where the threshold
+is drawn. The equal-event mean is a different matter. It is $-0.031$
+($p = 0.02$) once earthquakes with at least five treated villages enter,
+$-0.025$ ($p = 0.07$) at ten, $-0.015$ ($p = 0.34$) at the twenty-village cutoff
+we use, and $-0.004$ ($p = 0.78$) once earthquakes with as few as two treated
+villages are included; the fourteen smallest of those add thirty-nine treated
+villages between them and a great deal of noise. We read this as evidence that
+the equal-event estimand is poorly determined rather than that the average
+earthquake has no effect, and it is a further reason to rest the claim on the
+treated-village-weighted average, which the cutoff leaves alone.
+
 The compositional result does not depend on this choice. The theft-versus-\emph{warga}
 divergence is positive under both estimands: $+0.095$ ($p = 0.015$) weighted by
 treated villages, and $+0.061$ ($p = 0.046$) counting each earthquake once. The
@@ -1371,7 +1394,7 @@ district, above the village and below the province), and the definition-stable
 communal decline is therefore \emph{partly} regional: a within-province component
 persists but is smaller and less robust than the pooled estimate, and because these
 fixed effects absorb most of the regional variation from which communal conflict is
-identified, we read this absorbing-indicator contrast as a demanding lower bound
+identified, we read this absorbing-indicator contrast as a more demanding within-province estimate
 rather than as the headline number. The preferred specification of
 Section~\ref{subsec:specrule} imposes the same province-by-wave structure, which
 is the comparison the design intends (Appendix~\ref{app:region_detail},
@@ -2934,6 +2957,39 @@ percent on inter-village conflict. The imbalance is visible but it is not doing
     estimator choice, not independent replication.}
   \label{fig:estimator_comparison}
 \end{figure}
+
+\subsection{Event-Size Threshold and the Two Event-Level Estimands}
+\label{app:event_threshold}
+
+The stacked event design of Section~\ref{subsec:stacked} keeps earthquakes with
+at least twenty in-sample first-treated villages, which yields nineteen events.
+The catalogue contains forty-seven earthquakes with at least two such villages.
+Because each stack is built on its own controls, an earthquake's own
+difference-in-differences estimate does not depend on which other earthquakes
+are included, so the table below is computed from a single set of per-event
+estimates re-aggregated at each cutoff.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Event-Level Estimands by Minimum Event Size\\
+    \textit{The treated-village-weighted average is unmoved by the cutoff; the
+    equal-event mean is not.}\\
+    \footnotesize\textit{Note:} Each row re-aggregates the same per-earthquake
+    difference-in-differences estimates over the earthquakes that meet the
+    stated minimum number of in-sample first-treated villages. Outcome is the
+    composite communal-conflict indicator. Each per-event estimate uses village
+    and wave fixed effects on an event-relative window of $[-2,+2]$ against
+    never-treated and not-yet-treated controls. The $p$-value for the
+    treated-village-weighted average comes from an earthquake block bootstrap
+    that resamples whole events (9{,}999 draws, seed 42); the $p$-value for the
+    equal-event mean is a two-sided $t$-test on the event-specific coefficients.
+    The twenty-village row reproduces the estimates reported in
+    Table~\ref{tab:event_inference}.}
+  \label{tab:event_threshold}
+  \small
+  \input{tables/tab_event_threshold_nb2005.tex}
+\end{table}
+
 \section{Village Boundary Harmonization}
 \label{app:boundary}
 
@@ -4113,6 +4169,6 @@ yardstick swamps the estimate.
 %===============================================================================
 \clearpage
 \bibliography{references}
-\bibliographystyle{aer}
+\bibliographystyle{apacite}
 
 \end{document}
