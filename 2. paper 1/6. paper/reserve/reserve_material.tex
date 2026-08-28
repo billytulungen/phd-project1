@@ -1,0 +1,97 @@
+% =============================================================================
+% MATERIAL HELD IN RESERVE — Paper 1
+%
+% Isi berkas ini DIKELUARKAN dari badan utama dan dari appendix untuk memenuhi
+% batas panjang jurnal. Ia BUKAN bagian dari naskah yang dikirim.
+%
+% Tujuannya satu: kalau seorang referee menanyakan sesuatu yang pernah ada di
+% draft, materinya bisa dikembalikan utuh tanpa menulis ulang atau menjalankan
+% ulang apa pun. Setiap blok mencatat asal baris, tanggal, alasan pemotongan,
+% dan pertanyaan referee yang akan dijawabnya.
+%
+% Berkas ini bisa dikompilasi sendiri untuk dibaca:
+%   latexmk -pdf reserve_material.tex
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array,graphicx,amsmath,amssymb,natbib,hyperref}
+\usepackage{parskip}
+\graphicspath{{../../5. output/figures/}}
+\title{Material Held in Reserve\\
+  \large Paper 1: cut from the submitted manuscript, retained for referee response}
+\author{}
+\date{Generated automatically; see \texttt{reserve/}}
+\begin{document}
+\maketitle
+\noindent
+This document is not part of the submission. It collects material removed from the
+main text and the online appendix during the compression pass, so that any of it can
+be restored verbatim if a referee asks. Each entry records where it came from, why it
+was removed, and the question it would answer.
+\tableofcontents
+\clearpage
+
+% === ENTRIES APPENDED BELOW BY 1. dofiles/coverage/cut_and_reserve.py ===
+
+\section{Third retelling of the theft-versus-communal divergence}
+\textbf{Origin:} 1 Introduction, main.tex lines 241--251, removed 2026-08-28.\\
+\textbf{Tier:} DROP.\\
+\textbf{Why removed:} Third full telling of the same result inside the introduction; the shock-level numbers were folded into the earlier statement before this cut.\\
+\textbf{Would answer:} A referee asking for the composition numbers, which remain in Section 7 and in the abstract.
+
+\begin{quote}\small
+or mere relocation. Our identifying move is to trace the same shock across outcomes
+that differ in whether they require coordination: the survey that records communal
+conflict also records theft, robbery, and assault. After a strong earthquake, theft
+rises sharply while assault is flat and communal conflict does not increase, a
+divergence that holds on identical villages and waves, survives against a communal
+measure whose survey wording is stable across the sample, and is significant at the
+level of the earthquake itself (a treated-village-weighted divergence of
+$+0.095$, earthquake-bootstrap $p = 0.015$). The pattern is consistent with a shock that raises
+the incentive for individual predation while degrading the inter-group contact,
+mobilization, and monitoring-evasion inputs that \emph{collective} violence
+additionally requires. Which force binds first sets the sign of the net effect on
+\end{quote}
+
+
+\section{Second identification paragraph in the introduction}
+\textbf{Origin:} 1 Introduction, main.tex lines 209--224, removed 2026-08-28.\\
+\textbf{Tier:} DROP.\\
+\textbf{Why removed:} Duplicates the identifying-assumption sentence and the hazard-zone risk-set statement earlier in the same introduction.\\
+\textbf{Would answer:} A referee asking why a naive cross-section of seismic and non-seismic villages will not do.
+
+\begin{quote}\small
+Identification is hard because earthquake
+exposure is correlated with geography: seismically active zones in Indonesia
+are also distinct in elevation, economic structure, and ethnic composition. A
+naive cross-sectional comparison of high-seismicity and low-seismicity villages
+would conflate tectonic exposure with these structural differences. The paper
+addresses this in two ways. First, the sample is restricted to villages in
+Indonesia's officially mapped seismic-hazard zones (KRB Medium/High), ensuring
+that all included villages have non-trivial earthquake risk, so the
+not-yet-treated comparison is drawn from the same risk set rather than from
+villages that face no seismic hazard at all \citep{callaway_santanna2021}. Second, within this sample,
+identification comes from within-village variation over time: the same village
+in waves where it is exposed to MMI $\geq$ VI versus waves where it is not.
+The physical determinants of earthquake location and intensity, namely fault geometry,
+magnitude, depth, and local geology, are plausibly orthogonal to short-run
+village-level social and political conditions, conditional on the hazard-zone
+restriction, village fixed effects, and pre-treatment trajectories.
+\end{quote}
+
+
+\section{Robustness inventory sentence in the introduction}
+\textbf{Origin:} 1 Introduction, main.tex lines 170--173, removed 2026-08-28.\\
+\textbf{Tier:} DROP.\\
+\textbf{Why removed:} The roadmap later in the introduction already points to Section 6; this lists checks nobody has questioned.\\
+\textbf{Would answer:} A referee asking what robustness the paper runs, answered by Section 6 itself.
+
+\begin{quote}\small
+alternative exposure measures, spatial dependence, and earthquake-level
+assignment.
+
+The sample excludes villages
+\end{quote}
+
+
+\end{document}
