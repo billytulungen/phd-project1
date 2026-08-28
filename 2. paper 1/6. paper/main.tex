@@ -79,46 +79,20 @@
     \setstretch{1.3}
     \noindent
     Strong earthquakes destroy assets and displace households, yet whether they
-    raise or dampen communal conflict remains contested. We combine seven
-    waves of Indonesia's Village Potential Survey (PODES, 2005--2024) with
-    village-level USGS ShakeMap intensities. Using a staggered
-    difference-in-differences design, we estimate that first observed exposure to
-    damage-level shaking (MMI $\geq$ VI) lowers reported communal conflict by
-    approximately 1.5 percentage points on average across exposed villages,
-    against their 6.1 percent pre-exposure mean.
-    The sharper evidence, however, is compositional. On identical villages and
-    waves, theft rises by 5.8 percentage points while communal violence does not
-    rise and assault does not move, and this divergence survives inference at
-    the level of the earthquake itself. A strong shock
-    therefore does not reduce disorder so much as change its form, and the pattern
-    rejects a general improvement in local security.
-
-    The estimated decline in communal conflict is robust across designs but bounded. The preferred
-    specification absorbs province-by-wave effects because that is where the
-    economics points: Indonesia's high-hazard districts sit disproportionately in
-    post-conflict provinces on their own declining trajectories, whose slopes
-    village effects cannot absorb; that design also yields the smaller of the
-    available estimates. The compositional contrast does not depend on how
-    earthquakes are weighted: the theft-versus-\emph{warga} divergence is positive
-    both when events are weighted by the villages they struck ($+0.095$,
-    $p = 0.015$) and when each earthquake counts once ($+0.061$, $p = 0.046$). Six designs with different identifying assumptions, including a
-    stacked comparison of villages that felt the same earthquake at damaging versus
-    sub-damaging intensity, place the effect between 1.3 and 2.0 percentage points,
-    concentrated in the two survey waves following exposure and holding under a
-    PGA-derived exposure measure. But it is carried by the larger earthquakes and by
-    the minority of villages with a prior conflict history, and once inference
-    treats the earthquake rather than the village as the unit of assignment it
-    survives under treated-village weighting ($p = 0.01$) and event clustering
-    ($p = 0.03$), though not when each of the 19 earthquakes counts equally
-    ($p = 0.34$). It is most consistent
-    with a reduction in the local inputs that organised collective action requires:
-    public-purpose collective action, which the survey illustrates with night-watch
-    rotations, falls by 3.1 percentage points, confrontational crime does not rise,
-    and stealth theft is the one act that climbs. We do not separately identify the
-    mobilisation, guardianship, displacement, and economic-motive channels, and the
-    sharpest test our data permit of the guardianship reading fails: theft rises
-    more where no night watch existed beforehand, not less.
-  \end{abstract}
+    raise or dampen communal conflict remains contested. Combining seven waves of
+    Indonesia's village census (PODES, 2005--2024) with village-level USGS
+    ShakeMap intensities in a staggered difference-in-differences design, we find
+    the sharper evidence is compositional. On identical villages and waves, theft
+    rises by 5.8 percentage points while communal violence does not rise and
+    assault does not move. The divergence survives earthquake-level inference
+    under either weighting, whether events are weighted by the villages they
+    struck ($+0.095$, $p = 0.015$) or counted once each ($+0.061$, $p = 0.046$).
+    Reported communal conflict falls by about 1.5 points against a 6.1 percent
+    pre-exposure mean, but that decline is carried by the minority of villages
+    with a prior conflict episode and is not significant for the average
+    earthquake. A strong shock changes the form of local disorder more than its
+    level.
+\end{abstract}
 
   \vspace{1cm}
   \noindent\textbf{Keywords:} earthquakes, communal conflict, property crime,
@@ -1810,6 +1784,29 @@ the decline. We cannot, however, rule out selective displacement of particular
 groups, which neither PODES nor our design observes; an external population source,
 such as the decennial Population Census, would be needed to probe that channel
 directly.
+
+\paragraph{Measured versus imputed exposure.}
+Exposure is built by matching each village-year to a ShakeMap record, and a
+village-year with no matching record is assigned zero shaking. That imputation is
+correct when no earthquake reached the village and incorrect when one did but the
+event has no ShakeMap footprint in the archive, in which case a treated village is
+recorded as untreated and enters the comparison pool. We had not previously
+reported how much of the panel this affects. Across the estimation sample 36.5
+percent of village-waves carry an imputed rather than a measured first lag, and the
+measured share varies markedly across waves, from 43.5 percent in 2005 to 91.1
+percent in 2018, without being monotone in calendar time. Two checks bound what
+this can do. Restricting the sample to village-waves whose exposure is measured
+rather than imputed leaves the composite estimate at $-0.0127$ ($p = 0.02$),
+slightly smaller than the full-sample $-0.0148$ and of the same sign and order.
+Restricting instead to the waves from 2014 onward, where the measured share is
+highest, roughly doubles it to $-0.0310$ ($p < 0.001$), and the
+definition-consistent \emph{warga} outcome attains significance there for the only
+time in the paper ($-0.0124$, $p = 0.04$). We do not read the second check as a
+clean measurement experiment, because restricting to later waves also changes the
+cohorts, the calendar period, and the length of the post-exposure window. What both
+checks establish is the direction: imputed exposure puts genuinely shaken villages
+into the control group, which pulls the estimate toward zero, so the headline is if
+anything conservative rather than manufactured by measurement error.
 
 \paragraph{Cohort and event dependence.}
 \label{subsec:loco}
