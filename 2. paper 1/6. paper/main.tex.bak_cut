@@ -2272,27 +2272,15 @@ raises it slightly ($+0.7$ percentage points, $p = 0.001$). What rises instead i
 theft, which indicates that the decline in reported conflict does not represent a
 general improvement in local security.
 
-The broad communal-conflict measure falls across the primary staggered estimator,
-the Sun--Abraham onset estimate, the episodic estimator, alternative shaking
-thresholds, and a PGA-derived exposure measure. Its robustness to departures from
+The broad communal-conflict measure falls across the estimators, shaking thresholds, and exposure measures we use. Its robustness to departures from
 parallel trends is nonetheless limited: the HonestDiD identified sets exclude zero
-through $\bar{M} = 0.25$ and admit zero at $\bar{M} = 0.50$, so the sign tolerates
-a violation a quarter as large as the worst movement observed in the pre-period
-and no more. The
+through $\bar{M} = 0.25$ and admit zero at $\bar{M} = 0.50$. The
 estimate is also concentrated in Indonesia's larger earthquakes, and under
 shock-level inference it holds when earthquakes are weighted by the villages
-they treat ($p = 0.01$) but not under an equal-event mean ($p = 0.34$). We carry the composite and a definition-stable
-\emph{warga} measure as co-primary outcomes: under the preferred province-by-wave
-specification the \emph{warga} series passes the joint pre-trend test and does not
-rise, agreeing in sign with the composite
-though estimated less precisely, so the two bracket the effect rather than one
-serving as a check on the other. The theft-versus-\emph{warga} divergence is the
+they treat ($p = 0.01$) but not under an equal-event mean ($p = 0.34$). The definition-stable \emph{warga} co-primary passes the joint pre-trend test under the preferred specification and agrees in sign with the composite, though less precisely, so the two outcomes bracket the effect. The theft-versus-\emph{warga} divergence is the
 most robust single piece of the evidence, surviving earthquake-level inference under
 both treated-village weighting ($p = 0.015$) and an equal-event mean ($p = 0.046$), and
-it is what lets us discriminate among explanations for the conflict effect. The paper's
-central finding is therefore not that earthquakes pacify villages in general. It is
-that strong earthquake exposure is followed by lower reported communal conflict
-among exposed villages, while theft rises, so the decline does not represent a
+it is what lets us discriminate among explanations for the conflict effect. What the estimates rule out is a
 general improvement in local security.
 
 Every sign we estimate is consistent with two consequences of one shock. On the
@@ -2314,9 +2302,7 @@ we cannot say whether the shock also raises the motive for predation; the theft 
 is consistent with lapsed guardianship, with economic stress, or with both;
 Susenas microdata would separate them, and the sharpest test our data permit of the
 guardianship reading fails (Section~\ref{subsec:mech_mobilization}). What we can say is that no change in motive
-is needed to generate the pattern we find. The decline is largest one survey wave
-after exposure, and longer-run estimates are imprecise and do not establish
-persistence. For development economics, the post-disaster period is a moment when
+is needed to generate the pattern we find. For development economics, the post-disaster period is a moment when
 the local technology of collective action is reshaped, and its inputs, the night
 watch among them, are things disaster governance can observe and restore.
 
@@ -2335,14 +2321,9 @@ localized communal violence, and a state that mobilizes visibly after
 disasters. The production-function logic itself is portable: any large
 physical shock that destroys venues, absorbs residents' time, and draws
 in external monitors should suppress coordination-intensive violence
-while leaving individual predation to respond to scarcity. The mechanism is
-most likely to matter where collective violence depends on local assembly,
-inter-group contact, and communication infrastructure; it should be less
-relevant where violence is organized by armed groups with centralized command,
-or where communication and transport infrastructure are quickly restored.
+while leaving individual predation to respond to scarcity.
 What should not be extrapolated is the net sign. In settings where disasters displace
-populations into camps that concentrate rival groups, as the localized
-Lombok exception in the external event data illustrates, or where the state's
+populations into camps that concentrate rival groups, or where the state's
 post-disaster presence is weak or itself predatory, the contact and
 monitoring inputs can move the other way, and the same framework predicts
 more violence rather than less, as in the legitimacy-and-coordination channel
@@ -2352,11 +2333,7 @@ one point in that mapping from shock characteristics to
 the inputs of collective violence, not as a general claim that disasters
 pacify.
 
-One policy implication follows, stated modestly given the design's limits. The
-crime-comparison evidence (Section~\ref{sec:mechanism}) shows property crime
-rises even as communal violence falls, a pattern consistent with real
-post-disaster economic stress even though our data do not by themselves identify
-the channel. The practical lesson is that a quiet communal-conflict count after a
+One policy implication follows, stated modestly given the design's limits. A quiet communal-conflict count after a
 disaster should not be read as evidence that no economic harm occurred, and
 disaster response should address livelihood and property security directly. We
 resist a second, tempting reading, that the decline signals eased inter-group
