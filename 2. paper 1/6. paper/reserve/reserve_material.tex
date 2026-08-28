@@ -17,10 +17,14 @@
 \usepackage{booktabs,array,graphicx,amsmath,amssymb,natbib,hyperref}
 \usepackage{parskip}
 \graphicspath{{../../5. output/figures/}}
+% Tabel dirujuk relatif terhadap direktori paper, bukan reserve/.
+\makeatletter\def\input@path{{../}}\makeatother
 \title{Material Held in Reserve\\
   \large Paper 1: cut from the submitted manuscript, retained for referee response}
 \author{}
 \date{Generated automatically; see \texttt{reserve/}}
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\IfFileExists{../numbers_auto.tex}{\input{../numbers_auto.tex}}{}
 \begin{document}
 \maketitle
 \noindent
@@ -33,16 +37,1016 @@ was removed, and the question it would answer.
 
 % === ENTRIES APPENDED BELOW BY 1. dofiles/coverage/cut_and_reserve.py ===
 
+\section{Cohort and event dependence, cohort by cohort}
+\textbf{Origin:} 5.7 Threats and Robustness, main.tex lines 1414--1423, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} A leave-one-cohort-out enumeration whose full detail, including the Lombok and Palu bundling caveat, already sits in the appendix. The range, the two strengthening drops and the equal-weight average are kept.\\
+\textbf{Would answer:} A referee asking whether one cohort or one earthquake drives the estimate.
+
+\begin{quote}\small
+The estimate is not driven by any single cohort or earthquake. Re-estimating the
+no-controls CS(2021) ATT dropping each cohort in turn, every estimate stays
+negative and significant, $-0.0103$ to $-0.0194$ around the $\attHeadline$ full-sample
+benchmark: dropping the Padang cohort strengthens it to $-0.0194$, and dropping the
+positive G6 cohort strengthens it to $-0.0171$. This is a leave-one-cohort-out check, not a clean leave-one-event-out, because a single first-exposure cohort can bundle more than
+one earthquake (the 2018 Lombok and Palu events both fall in G7); the appendix
+draws this distinction explicitly. The weakest drop is G7, at $-0.0103$, still
+significant at 5 percent, and the equal-weight cohort average
+($-0.0182$) confirms the result is not a weighting artifact
+(Appendix~\ref{app:robust_detail}).
+\end{quote}
+
+
+\section{Population displacement, argued at length}
+\textbf{Origin:} 5.7 Threats and Robustness, main.tex lines 1371--1386, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} Seventeen lines for one logical point and one caveat. The argument that mechanical depopulation cannot produce the pattern, and the honest concession that selective displacement is not observed, are both kept; the explanation of why no population first stage is run moves to the appendix.\\
+\textbf{Would answer:} A referee asking whether the decline is mechanical depopulation, and why no first stage on population is reported.
+
+\begin{quote}\small
+A mechanical alternative is depopulation: if shaking drives residents out, the pool
+for collective violence shrinks. We do not test this with a first stage on
+population directly, because PODES does not record village population and household
+counts consistently after 2013 (Section~\ref{subsec:covtrends}), so any population
+regression would silently drop the post-2013 waves that carry most of our treated
+cohorts. The composition of the response nonetheless argues against a pure headcount
+story. Mechanical depopulation predicts that \emph{every} category of reported
+disorder should fall, since fewer residents generate fewer incidents of all kinds.
+Instead, theft \emph{rises} sharply over the same villages and waves while communal
+conflict falls (Section~\ref{sec:mechanism}): a village that had simply emptied out
+could not report \emph{more} property crime even as it reports \emph{less}
+collective violence. Mechanical displacement of this kind therefore cannot generate
+the decline. We cannot, however, rule out selective displacement of particular
+groups, which neither PODES nor our design observes; an external population source,
+such as the decennial Population Census, would be needed to probe that channel
+directly.
+\end{quote}
+
+
+\section{Social-capital proxy battery, reported proxy by proxy}
+\textbf{Origin:} 5.8 Composition of Disorder, main.tex lines 2175--2194, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} Six null proxies reported with full confidence intervals, in a subsection whose own closing sentence already directs the reader to the appendix for the battery. The two findings that bear on the argument are kept: no solidarity surge, and the worship-venue result that removes venue destruction as the operative channel. The conceptual point that denser associational life would raise rather than lower the capacity for violence is also kept, since it is what reconciles this paper with the prosocial-disaster literature.\\
+\textbf{Would answer:} A referee asking whether the PODES social-capital measures show a post-disaster solidarity surge, and how that squares with the prosocial-disaster literature.
+
+\begin{verbatim}
+surge. Participation in mutual-help collective action (\emph{gotong royong}) at
+any level does not move across the six waves in which the item is asked
+($-0.005$, 95\% CI $[-0.013, +0.004]$, against a 97 percent pre-exposure mean,
+and its pre-trend passes, $p = 0.28$). Sports-group presence does not move
+($+0.0003$, 95\% CI $[-0.009, +0.010]$), Karang Taruna presence is unchanged and
+imprecise ($+0.0006$, 95\% CI $[-0.022, +0.023]$), and the count of village
+institutions does not move ($-0.008$, 95\% CI $[-0.056, +0.040]$). Worship-venue
+counts are, if anything, marginally higher ($+0.008$ in logs, $p = 0.10$;
+pre-trend $p = 0.75$), which counts against venue destruction as the operative
+form of contact disruption and leaves that channel resting on mobile signal. The
+count of sports groups rises ($+0.104$, $p = 0.02$), but its pre-trend fails
+decisively ($+0.113$, $p < 0.001$), so we do not read it causally. None reaches
+the magnitude a cohesion mechanism would require. Conceptually, denser associational
+life would if anything \emph{raise} the capacity to organize violence
+\citep{satyanath_et_al2017}, so evidence that these same earthquakes raised
+participation elsewhere (\citealt{bai_li2021}; \citealt{buonanno_et_al2023};
+\citealt{cassar_et_al2017}; \citealt{bellows_miguel2009}) is not
+in tension with a communal decline: it measures recovery-oriented participation,
+not the contact and communication capacity inter-group violence requires. The full
+battery is in Appendix~\ref{app:mech_socialcapital}.
+\end{verbatim}
+
+
+\section{Suggestive heterogeneity: polarization and monitoring moderators}
+\textbf{Origin:} 5.8 Composition of Disorder, main.tex lines 2246--2332, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} The paper's own heading calls this suggestive, and it moderates an effect the paper already reports rather than establishing one. The two results a reader needs, the polarization gradient and the warga confirmation, are kept as a summary; the interaction tables, the public-prize theory, the collinearity discussion and the ethnic counterparts move to the appendix, which now holds the full text.\\
+\textbf{Would answer:} A referee asking whether the effect is larger where the inter-group mechanism has more room to operate, and how polarization separates from fractionalization.
+
+\begin{verbatim}
+Having examined the village-level inputs of the contact and coordination
+channels directly, we ask a complementary question: is the conflict-reducing
+effect larger where those channels have more room to operate?
+Table~\ref{tab:mechanism_het_nb2005} reports interaction regressions that test
+whether the treatment effect varies with village proxies for these channels. Each
+column interacts the absorbing treatment with a standardized pre-treatment village
+characteristic, using the headline design (village and wave fixed effects, the
+baseline covariate set, and standard errors clustered at the village level).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mechanism Heterogeneity: Interaction Regressions}
+  \label{tab:mechanism_het_nb2005}
+  \footnotesize
+  \input{tables/tab_mechanism_het_nb2005.tex}
+\end{table}
+
+The interactions in Table~\ref{tab:mechanism_het_nb2005} do not sharpen the
+channels. On the composite outcome the conflict-reducing effect does not vary
+significantly with pre-existing police presence (interaction $-0.0009$,
+SE $= 0.0029$), with paved-road access ($-0.0029$, SE $= 0.0033$), or with distance
+to the district capital ($+0.0026$, SE $= 0.0023$). A police interaction does
+appear on the definition-stable \emph{warga} outcome ($-0.0075^{***}$, Appendix
+Table~\ref{tab:het_warga}), but it is specific to that outcome and to
+village-level clustering, so we do not build the monitoring channel on it. We read
+the road null as a null on this moderator, not as evidence against the contact
+channel. The relevant margin for that channel is the communication infrastructure whose proxies decline after exposure, not road access, which typically stays passable after
+moderate shaking.
+
+The fourth prediction of Section~\ref{sec:theory} concerns group structure.
+Because communal violence is fought \emph{between} groups, the contact and
+mobilization inputs it requires are more available where the local population
+is more polarized, so the shock's disruption of those inputs should reduce
+communal conflict more where polarization is higher. Interacting the absorbing
+treatment with pre-treatment kabupaten \emph{religious} polarization
+(Esteban--Ray, from 2000 census religious shares;
+\citealt{montalvo_reynalquerol2005}, \citealt{esteban_et_al2012}) bears this
+out: a one-standard-deviation increase deepens the effect by 1.8 percentage
+points ($-0.0175$). Because the moderator varies at the kabupaten level, we cluster
+the standard errors there; the interaction remains significant at the 1 percent
+level ($t = -2.69$, $p = 0.008$, 253 kabupaten clusters). This is the dimension along which Indonesia's major
+communal episodes have historically run (Maluku, Poso), and it is where the
+polarization theory of conflict predicts the moderator should bind: polarization,
+rather than fractionalization, drives conflict intensity when the contested prize is
+\emph{public}, such as religious or cultural dominance and local political control,
+rather than private and divisible \citep{esteban_et_al2012, ray_esteban2017}. Ethnic
+polarization \citep{bazzi_gudgeon2021} points the same way in the continuous
+interaction but is not robust and we do not lean on it, consistent with religion
+proxying this public-prize axis of Indonesian communal contestation more cleanly
+than ethnicity. We do not, however, read this as isolating polarization from
+fractionalization. For religious divisions in Indonesia, where a large majority
+faces smaller minorities, the two indices are nearly collinear and a joint
+horse-race cannot separate them, with both moderating the effect at almost
+identical magnitude (interaction $-0.0175$ and $-0.0165$, both $p < 0.01$). The
+ethnic counterparts are weaker but not uniformly absent: the ethnic polarization
+interaction is insignificant ($-0.0092$) while ethnic fractionalization is
+$-0.0150$, significant at 5 percent
+(Appendix Table~\ref{tab:het_pvsf}). We therefore read the gradient as evidence of
+an inter-group group-structure channel in the sense of \citet{esteban_et_al2012},
+without attributing it to polarization rather than fractionalization specifically.
+To guard against selective emphasis, we
+estimate all five moderator interactions (police, road access, distance to the
+district capital, ethnic and religious polarization) on a common
+kabupaten-clustered specification (samples differ slightly by moderator coverage)
+and correct their $p$-values for multiple testing: only the police-monitoring and
+religious-polarization interactions survive, and these are the two the discussion
+emphasizes; the ethnic-polarization, road, and distance interactions do not. Because these moderators are fixed
+pre-treatment characteristics, the religious gradient also addresses the
+measurement concern of Section~\ref{sec:identification}: a uniform
+post-disaster reporting shock has no reason to vary with pre-existing group
+polarization, whereas a genuine inter-group mechanism does. These patterns are
+suggestive rather than conclusive, since the moderators are measured at the
+kabupaten level and moderate a village-level outcome, but they narrow the
+hypothesis space toward the inter-group contact and mobilization channels.
+
+One further exercise speaks to the definition-stable \emph{warga} outcome, whose
+pooled staggered estimate is negative but imprecise and is therefore weak evidence
+on its own. Because an average effect can mask heterogeneity, we ask whether the
+\emph{warga} response is concentrated where the inter-group mechanism should bite.
+It is. Interacting first exposure with pre-treatment religious polarization, the
+effect on \emph{warga} deepens with polarization (interaction $-0.0103$,
+$p = 0.05$), the same gradient we estimate for the composite outcome, whereas the
+monitoring interaction does not carry over to \emph{warga} ($-0.0020$, $p = 0.307$;
+Appendix Table~\ref{tab:het_warga}). The cleanest, definition-consistent measure of
+inter-group conflict thus responds to the inter-group moderator and not to the
+general monitoring channel, which is what a contact-and-mobilization account,
+rather than a generic restoration of order, would predict.
+\end{verbatim}
+
+
+\section{Amarasinghe contrast condensed}
+\textbf{Origin:} Results and Discussion, main.tex lines 1400--1407, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} The conflict-technology contrast survives in one sentence with its epistemic caveat; the elaboration of their mechanism and the restated place-boundedness clause were saying it twice.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+from displacement onto neighbours; if anything it extends outward. The contrast with
+\citet{amarasinghe_et_al2025} is instructive rather than contradictory and lies in
+the conflict technology: they study organized armed conflict between mobile
+combatants who reallocate effort toward lootable rents, so a shock that lowers the
+local prize pushes fighting outward, whereas communal conflict is more place-bound,
+fought between resident groups over local grievances and less amenable to relocation;
+we can only say our data show no detectable displacement, not that we have identified
+place-boundedness as the reason. We read this as bounding, not eliminating, the
+\end{verbatim}
+
+
+\section{Third statement of the post-treatment path}
+\textbf{Origin:} Results and Discussion, main.tex lines 1311--1316, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} The six-horizon pattern is stated in the identifying-variation paragraph and shown in Figure 2; only the unique clause tying no-reversal to the absorbing-treatment assumption survives.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+The post-treatment effect is negative at all six estimable horizons after exposure
+and individually significant in the wave of exposure, one wave after, and three
+waves after; the longer-run estimates are
+imprecise but show no sign of reversal, the direct check on the absorbing-treatment
+assumption of Section~\ref{sec:identification}: the post-earthquake state, not the
+shock window alone, carries the effect.
+\end{verbatim}
+
+
+\section{Intensity ladder detail and RD footnote}
+\textbf{Origin:} Results and Discussion, main.tex lines 1233--1268, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} The 200-word RD footnote (heaping shares, 1,961,850 village-events, local-polynomial discussion) and the two-reasons withdrawal are referee-consultation material that the subsection itself declares non-decisive; the condensed paragraph keeps the ladder facts once instead of twice and the withdrawal once instead of three times. The replacement restores the \textbackslash{}subsection{Event Study} heading it spans.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+The conceptual framework predicts a dose-response relationship. We report the
+threshold estimates but do not claim to have identified one. Under the absorbing
+first-exposure design the effect strengthens from $\mmiTwfeV^{***}$
+(SE $=0.0021$) at MMI$\geq$V to $\mmiTwfeVI^{***}$ (SE $=0.0033$) at MMI$\geq$VI,
+and then stops strengthening: at MMI$\geq$VII (``Very Strong'') it is
+$\mmiTwfeVII^{***}$ (SE $=0.0035$), while the CS(2021) counterpart in the same table
+falls from $\mmiCsVI^{***}$ to $\mmiCsVII$ and loses significance. The pattern is
+therefore not monotone across the full range.\footnote{A natural question is why we do not exploit the MMI~VI
+threshold directly in a regression-discontinuity design. Two obstacles rule it
+out. First, MMI~VI is a classification boundary chosen by the analyst, not an
+institutional trigger, so nothing in treatment receipt changes discontinuously
+there. Second, the running variable is not smooth in the
+neighbourhood of the cutoff. ShakeMap intensities reach villages through contoured
+raster bands, and the resulting village-event distribution is visibly heaped: 5.4
+percent of the 1,961,850 in-sample village-event observations fall within 0.01 of
+an integer against roughly 2 percent under continuity, and MMI~6.0 is itself a mass
+point. The density is not so degenerate as to make local-polynomial estimation
+mechanically impossible, but combined with the first objection, that the cutoff is
+a classification convention rather than a treatment assignment rule, there is no
+discontinuity for such an estimator to recover. The band comparison reported in
+Section~\ref{sec:robustness}, which contrasts villages at MMI~$[6,7)$ with those at
+$[5,6)$ struck by the same earthquake, is the defensible version of the same
+intuition and is unaffected by heaping within bands.} We withdraw the dose-response reading for two reasons. First, the primary CS(2021) estimator does
+\emph{not} separate the two higher bins: at MMI$\geq$VII its estimate is
+$\mmiCsVII$ and insignificant, against $\mmiCsVI^{***}$ at MMI$\geq$VI, reflecting
+the smaller and less precisely estimated cohort at that threshold (1,436
+ever-treated villages against 3,207). Second, changing the threshold also changes
+which cohorts and which earthquakes enter the treated group, so the comparison is
+not a pure intensity contrast holding composition fixed. A cleaner test would
+compare villages struck by the \emph{same} earthquake at different intensities;
+the stacked design of Section~\ref{sec:robustness} does exactly that, and we rest
+the intensity argument on it rather than on the threshold ladder. We report the
+threshold estimates for completeness and draw no dose-response conclusion from
+them.
+
+\subsection{Event Study}
+\end{verbatim}
+
+
+\section{Sample-period paragraph}
+\textbf{Origin:} Results and Discussion, main.tex lines 1225--1228, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Word-for-word duplicate of the appendix paragraph 'Why the analysis begins in 2005' (app:boundary), and the Data section already anchors the 2005-2024 window and the perkelahian massal item.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+The sample period, by contrast, reflects a measurement choice, not a robustness margin. We begin the analysis in 2005, the first wave in which the
+questionnaire asks specifically about \textit{perkelahian massal} (mass
+communal brawl), the outcome we study, which keeps the outcome definition
+anchored to mass communal brawl throughout the analysis window.
+\end{verbatim}
+
+
+\section{Convergence-table rhetorical gloss}
+\textbf{Origin:} Results and Discussion, main.tex lines 1209--1211, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} 'An important corroborating result: the sign and magnitude are not unique to the global staggered comparison' re-announces what the six-estimate range two sentences earlier already established.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+by anything common to the wave in which they were enumerated. That it lands in the
+middle of that range, at $-0.0153$, is an important corroborating result: the sign
+and magnitude are not unique to the global staggered comparison. We do not call it
+\end{verbatim}
+
+
+\section{Estimator-comparison framing}
+\textbf{Origin:} Results and Discussion, main.tex lines 1181--1192, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} 'Stays negative and significant', 'the modest variation reflects sample, controls, and estimand', and 'the question is not which number to believe' say the range three ways; the range, the table, and the Borusyak row survive in one sentence, and the surviving 'Our preferred specification remains...' sentence still hands off to the robustness battery.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+Table~\ref{tab:estimator_comparison} collects every estimator for the primary
+baseline in one place (Figure~\ref{fig:estimator_comparison} in the appendix plots
+the same estimates). Across
+heterogeneity-robust and conventional estimators, and across both the absorbing
+and episodic treatment definitions, the estimate stays negative and significant,
+ranging from $-0.013$ to $-0.020$ (the pooled CS ATT significant at 5 percent,
+the remaining estimators at 1 percent); the modest variation
+across rows reflects sample, controls, and estimand, not the sign or direction of the result, and every confidence interval lies below
+zero. A separate imputation-based estimator \citep{borusyak_et_al2024} gives a
+similar, more precisely estimated effect ($-0.0132$, $p < 0.01$), at the cost of a
+stronger identifying assumption. Across estimators the question is not which
+number to believe but whether any of them overturns the others, and none does.
+\end{verbatim}
+
+
+\section{dCdH episodic estimator detail}
+\textbf{Origin:} Results and Discussion, main.tex lines 1158--1179, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} The estimand comparison and duration meta-discussion (whether -0.015 equals -0.015 discriminates persistence, how TWFE weights cohorts) is consultation material; the headline number, the decay, and the honest placebo caveat stay in the main text.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+The de Chaisemartin and D'Haultfoeuille
+\citeyearpar{dechaisemartin_dhaultfoeuille2026} episodic estimator identifies
+the effect only when a village switches into fresh exposure in the current interval, not the cumulative ever-treatment effect. It gives
+$-0.015^{***}$ (SE $=0.004$); the full estimates and placebo panel are in
+Appendix Table~\ref{tab:dcdh_nb2005}. Its joint placebo test does not reject at
+conventional levels ($p = 0.056$), but we report the individual placebos rather
+than the joint test alone: the nearest one is $+0.010$ (SE $=0.005$), which is
+significant at 5 percent and carries the opposite sign to the effect. The
+episodic effect is comparable in magnitude to the absorbing estimates (TWFE
+$-0.019$, pooled CS ATT $\attHeadline$), as expected since it captures only fresh
+switching, not cumulative exposure. The two are equal at $-0.015$, so this comparison does not
+discriminate between a persistent effect and one concentrated early: an absorbing
+average over horizons that are strongly negative at first and near zero later can
+match a fresh-exposure estimate without either implying persistence. The direct
+evidence on duration is the event study, which places the effect in the wave of
+exposure and the wave after and finds the later horizons individually imprecise
+(Section~\ref{sec:results}). The benchmark TWFE is larger in magnitude
+($-0.019$), but it weights cohorts differently and is the estimator the
+heterogeneity-robust methods are designed to correct, so we do not read that
+contrast as evidence on duration. The episodic dynamics speak to duration
+directly: the effect falls from $-0.015$ at the first horizon to $-0.008$ and
+then $-0.005$, matching the decay in the absorbing event study.
+\end{verbatim}
+
+
+\section{TWFE benchmark, distributed lag, timing artifact, Goodman-Bacon}
+\textbf{Origin:} Results and Discussion, main.tex lines 1123--1156, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} The distributed-lag path, the calendar-year timing artifact, and the full weight decomposition are exactly what a referee consults but not what the spine needs; the no-causal-claim benchmark keeps one sentence with the decisive same-direction fact.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+The two-way fixed-effects benchmark, reported in full in Appendix
+Table~\ref{tab:main_nb2005}, tells the same story as CS(2021) and is included
+only for comparability with the older literature; no causal claim rests on it
+alone. Its distributed lag traces the CS(2021) dynamic path: the effect is
+already significant one window after exposure ($-0.0056^{**}$, SE $=0.0026$),
+deepens to $-0.0229^{***}$ (SE $=0.0035$) two windows later, and returns to
+$-0.0010$ (SE $=0.0018$) by the third, so mass fighting responds quickly, builds,
+and fades. This
+distributed lag captures fresh exposure in specific May-to-May windows, whereas
+the absorbing CS(2021) design estimates the effect of entering the
+post-earthquake state; the fading of the episodic lag should therefore not be
+read as contradicting the absence of reversal in the absorbing
+post-exposure effect. The response
+is nonlinear in shaking intensity, not proportional to it, and it is not
+a knife-edge at MMI~VI: weaker shaking produces smaller but nonzero reductions.
+The threshold ladder does not establish a monotone dose-response, for reasons we
+set out in Section~\ref{subsec:intensity}. An earlier version using calendar-year exposure lags recovered a
+spurious \emph{positive} lag-two coefficient that disappears once the exposure
+window is aligned to the May survey reference, a timing artifact we document as
+a cautionary point for unequally spaced panels, not a feature of the data. Finally, the absorbing benchmark is not a negative-weighting artifact,
+although the reason is not that the forbidden comparisons are rare. A
+Goodman--Bacon decomposition on the current panel assigns 73.1 percent of the
+weight to treated-versus-never-treated comparisons and 3.1 percent to timing
+comparisons, leaving 23.8 percent to the forbidden comparisons that use
+already-treated villages as controls. That weight is not negligible, and we
+report it rather than the smaller figure an earlier version of this paper
+carried. It is, however, uninformative about the sign: the forbidden
+comparisons return $-0.0205$ against $-0.0173$ for the clean ones, so they pull the estimate in the same direction, not against it. We therefore address the concern by construction instead of by weight, and report a specification
+that drops the always-treated cohort entirely
+(Table~\ref{tab:provwave}). That restriction removes the units without a
+pre-period rather than every forbidden comparison, which is why we rest the
+argument on the heterogeneity-robust estimators instead; the estimate strengthens
+instead of weakening (Appendix~\ref{app:robust_detail},
+Figure~\ref{fig:bacon_nb2005}).
+\end{verbatim}
+
+
+\section{Group-level heterogeneity detail}
+\textbf{Origin:} Results and Discussion, main.tex lines 1101--1119, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} Cohort-by-cohort point estimates (G5, G7, Padang, the 126-of-203 Aceh count, the no-controls cohort-share average) are consultation material; the appendix already holds the group-ATT table these numbers come from.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+The negative effect is not driven by any single cohort. Under the control
+specification no single cohort is individually strong: the point estimates are
+negative for five of the six cohorts. The largest are G5
+($-12.8$ points, $p = 0.07$), which rests on very few villages and carries a
+correspondingly wide interval, and G7 ($-5.3$ points, $p < 0.01$); the Padang 2009
+cohort is $-1.2$ points ($p = 0.08$) and the remainder are negative but imprecise
+(Appendix Table~\ref{tab:group_att}, Panel~A). The one positive cohort is G6,
+which is predominantly the Aceh Pidie Jaya cohort (126 of its 203 villages are in
+Aceh) and begins
+from a near-zero pre-treatment conflict rate (well under 1 percent,
+against several percent elsewhere): a cohort at an effective floor in a province
+less than a decade past the Helsinki peace agreement can only revert upward as
+social life normalizes, independently of any earthquake effect. Dropping G6,
+or Aceh altogether, leaves the headline estimate unchanged or larger
+($\attDADropGsix^{***}$ dropping G6; Appendix
+Table~\ref{tab:dropaceh_g6}), and the no-controls cohort-share average across
+all six estimable cohorts is $-1.2$ points. The
+Padang cohort sharpens precision, but the sign and approximate magnitude of the
+effect come from the treated cohorts collectively.
+\end{verbatim}
+
+
+\section{Dynamic-ATT number recital in identifying-variation paragraph}
+\textbf{Origin:} Results and Discussion, main.tex lines 1091--1096, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} The horizon-by-horizon point estimates are visible in Figure 2 and the tables and were being restated again in the Event Study subsection; one summary sentence keeps the pattern, and the surviving line completes the no-reversal point.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+earthquake (G4) and subsequent regional and more recent events. The
+post-treatment dynamic ATTs for the composite outcome are negative at all six
+estimable horizons, from $-2.3$ points in the wave of exposure and $-1.9$ points
+one wave after to $-0.6$ points at $t_{+4}$. Three are individually significant:
+$t_{+0}$ ($-0.0228$, $p<0.001$), $t_{+1}$ ($-0.0193$, $p<0.001$) and $t_{+3}$
+($-0.0143$, $p = 0.015$). The remaining horizons are negative but imprecise, so
+\end{verbatim}
+
+
+\section{Knife-edge cohort paragraph}
+\textbf{Origin:} Results and Discussion, main.tex lines 1077--1088, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Duplicates the Group-level heterogeneity paragraph (the -5.3-point cohort appears in both), the dose-response caution of the Intensity subsection, and states '25 percent' plus the confidence interval a third time.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+The effect is not a knife-edge average of homogeneous large effects: the
+more destructive later cohort shows a large cohort ATT ($-5.3$ points) while
+the least-shaken cohorts contribute least. Cohorts differ in their earthquakes
+and their calendar periods as well as in shaking, so we do not read this as a
+dose-response; the same-earthquake band comparison of
+Section~\ref{sec:robustness} is the design that holds composition fixed. The point estimate implies a reduction of about 25 percent
+relative to the treated base; the confidence interval is wide, however, spanning
+from about 12 percent of the base at its conservative end to about 37 percent at
+its far end, so a quarter is best read as the central estimate rather than a lower
+bound.
+
+The identifying variation comes from cohorts G3--G8 (first treated
+\end{verbatim}
+
+
+\section{External-validity restatement plus CI gloss in magnitude paragraph}
+\textbf{Origin:} Results and Discussion, main.tex lines 1067--1075, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} 'Should not be read as the effect on an arbitrary village' restates the estimand-locality clause it follows; 'the ATT amounts to about 25 percent' is the second statement of 'roughly a quarter' from the preferred-spec paragraph; the wide-interval gloss re-describes the interval given at the top of the same paragraph.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+subpopulation than the average Indonesian village, and should not be read as the
+effect a hypothetical earthquake would have on an arbitrary village. The ATT
+amounts to a reduction of about 25 percent relative to
+what treated villages would otherwise have experienced. The confidence interval
+is wide, approaching zero at its conservative end, so the pooled staggered
+estimate is best read as evidence of a sizeable average reduction measured with
+modest precision; the more precisely estimated benchmark and episodic estimators
+below, together with the reduced-form window estimates, bound the effect more
+tightly. (Pre-treatment cells: $N = 9{,}024$.)
+\end{verbatim}
+
+
+\section{'Safest joint statement' restatement}
+\textbf{Origin:} Results and Discussion, main.tex lines 1041--1044, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Rhetorical restatement of the First/Second two-part claim stated in the sentences immediately preceding; the two-part claim itself, with its estimator specifics, stays.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+less precise reading. The two agree in sign and differ mainly in precision. The
+safest joint statement, robust to whichever outcome a reader trusts more, is that
+strong exposure does not raise civilian communal violence and lowers the broader
+communal measure on average across exposed villages. Section~\ref{sec:mechanism} then uses the contrast with theft to
+\end{verbatim}
+
+
+\section{Front-loaded restatement of event-study timing}
+\textbf{Origin:} Results and Discussion, main.tex lines 970--973, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Restates the sentence immediately before it (effect in exposure wave and the wave after, later lags jointly imprecise); the surviving 'Because the absorbing indicator averages...' sentence keeps the substantive point.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+lags are jointly indistinguishable from zero ($p = 0.38$). The effect therefore
+is front-loaded: the point estimates are concentrated in the exposure wave and the
+one after, and the later estimates are jointly imprecise, which is not evidence
+that the effect has ended. Because
+\end{verbatim}
+
+
+\section{Section roadmap paragraph}
+\textbf{Origin:} Results and Discussion, main.tex lines 952--955, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} A catalogue of what the section is about to do; the subsection heads and the first result sentence do this work.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+This section reports the level results: what first damage-level exposure does
+to reported communal conflict. These are the paper's starting reduced-form
+estimates; the compositional result that carries the paper builds on the same
+design and follows in Section~\ref{sec:mechanism}.
+\end{verbatim}
+
+
+\section{Pre-treatment balance table and discussion}
+\textbf{Origin:} Empirical Framework, main.tex lines 908--942, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} Balance tables are the canonical consult-if-skeptical material. The subsection collapses to a closing paragraph of Identification Assumptions that keeps the headline (nine of ten below 0.25), the flagged exception, and the load-bearing check; the surviving lines 'the work. Remaining level differences are absorbed by village fixed effects, and the pre-trend tests in Section 6 address differential trends.' complete the join grammatically and close the section.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+\subsection{Pre-Treatment Balance}
+
+How comparable were eventually-treated and never-treated villages before
+any treatment occurred? Table~\ref{tab:balance_nb2005} compares the two
+groups on ten village characteristics measured in levels at the 2005 wave,
+which pre-dates first exposure for every identified cohort. The purpose is
+not to demonstrate perfect random assignment; it is to show that, within
+the KRB Medium/High hazard-zone sample, treated and control villages were
+closely comparable before the shocks arrived.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pre-Treatment Balance at the 2005 Wave: Eventually-Treated vs.\
+    Never-Treated Villages, KRB Medium/High}
+  \label{tab:balance_nb2005}
+  \footnotesize
+  \input{tables/tab_balance_nb2005.tex}
+\end{table}
+
+Nine of the ten normalized differences \citep{imbens_wooldridge2009} fall below
+the conventional 0.25 threshold. The exception is the number of health centers,
+at 0.378, which we flag rather than average away; the next largest are the
+primary-school count (0.197) and distance to the district capital ($-0.169$).
+Eventually treated villages are larger than never-treated ones (4,100 against
+3,653 residents, normalized difference 0.102) and better provisioned on several
+margins, which is what one would expect if seismically active districts differ
+systematically from the rest of the country. Baseline conflict differs by 1.2
+percentage points (0.038 against 0.026, normalized difference 0.072).
+
+Because the health-centre difference sits above the conventional threshold, we
+ask directly whether it is load-bearing. Adding the baseline health-centre count
+interacted with wave moves the estimate by less than one percent on every
+outcome, and trimming villages in the top decile of baseline health-centre
+provision leaves every estimate significant, with a largest movement of 10
+percent on inter-village conflict. The imbalance is visible but it is not doing
+\end{verbatim}
+
+
+\section{Reporting-validity preview compressed}
+\textbf{Origin:} Empirical Framework, main.tex lines 875--886, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Section 7 develops this argument in full, so the framework needs the threat, the composition logic in one sentence, and the pointer, not the full rehearsal; the honest p = 0.09 caveat on the age placebo is kept.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+than reduced conflict. We treat this as a threat to identification, not merely
+to interpretation. The central defense is behavioral: theft, robbery, and
+assault are recorded by the same respondent on the same form, and a general
+collapse of post-disaster reporting would depress all four items together.
+Instead theft \emph{rises} sharply after the shock while assault is flat and
+communal conflict falls, a composition no uniform reporting shock can produce.
+Section~\ref{sec:mechanism} develops this argument in full, adds three further
+observational checks, and reports a direct falsification test using placebo
+items from the same form (village-head age and sex) that an earthquake has no
+reason to move; neither shows a meaningful response under the primary estimator,
+though the age placebo is only marginally distinguishable from a small negative
+value ($p = 0.09$).
+\end{verbatim}
+
+
+\section{Second statement of warga co-primary status}
+\textbf{Origin:} Empirical Framework, main.tex lines 862--864, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Literal repetition within the same paragraph: fifteen lines earlier the text already says 'we carry the warga outcome as the definition-stable co-primary'. The three-item probe list closes cleanly as two items.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+and a different control group rather than a difference in evidence; and we carry
+the definition-stable \emph{warga} series as a co-primary outcome on comparability
+grounds rather than as a mere robustness check.
+\end{verbatim}
+
+
+\section{Numerical no-op passage compressed to its one fact}
+\textbf{Origin:} Empirical Framework, main.tex lines 847--853, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} The 'forecloses a natural objection' framing and the 'numerical no-op' restatement say the same thing twice; the load-bearing fact (estimation sample is 2008-2024, so the composite definition caveat does not bind) survives in one sentence. Sits after the protected bounding passage, which ends earlier and is untouched.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+Section~\ref{subsec:crime_discrimination} rather than treat as absent. One feature of the estimation sample is worth stating here because it
+forecloses a natural objection: because every control enters lagged by one wave, the
+first (2005) wave drops out of the estimation for want of a prior wave to lag, so the
+estimation sample is entirely 2008--2024 and the composite outcome carries the
+consistent post-2008 definition throughout. Restricting the panel to 2008--2024
+explicitly is therefore a numerical no-op, and the composite's comparability caveat
+does not bind within the estimation sample. We therefore do not rest identification
+\end{verbatim}
+
+
+\section{Conditioning rationale, doubly-robust either/or, TWFE Remark 1 repeat}
+\textbf{Origin:} Empirical Framework, main.tex lines 806--818, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Three defenses of no attack in a row: why conditioning is standard (textbook), the either/or nuisance-model property (textbook, and doubly-robust weighting is already flagged in the estimator subsection), and why CS beats TWFE (already argued verbatim in the estimator subsection). The covariate-trajectory fact it cites reappears fifteen lines later in the same paragraph's Section 6 pointer. The protected mixed-verdict passage and everything after it are untouched.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+with those of not-yet-treated villages \citep{sant_anna_zhao2020}. Conditioning
+is the standard response when \emph{un}conditional parallel trends is
+questionable because treated and comparison units differ on covariates that
+predict how the outcome evolves \citep{sant_anna_zhao2020}, as they do here:
+villages later struck by earthquakes did not grow detectably faster before exposure
+(Section~\ref{subsec:covtrends}). The doubly-robust estimator we use \citep{sant_anna_zhao2020, callaway_santanna2021} identifies
+the ATT under conditional parallel trends if \emph{either} the outcome-regression
+working model \emph{or} the propensity-score model is correctly specified, not
+necessarily both, so the estimate is robust to misspecification of one of the
+two nuisance models. Second, the linear two-way fixed-effects estimator, by
+contrast, implicitly rules out covariate-specific trends and imposes
+treatment-effect homogeneity \citep[Remark~1]{sant_anna_zhao2020}, which is one
+reason we take CS(2021) rather than TWFE as the primary estimate. We assess pre-trends in two ways, and they give a mixed verdict.
+\end{verbatim}
+
+
+\section{Standard-exogeneity-argument citation sentence}
+\textbf{Origin:} Empirical Framework, main.tex lines 792--793, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} The sentence exists only to carry two citations, which fold into the preceding sentence; the substantive Borusyak-Hull nonrandom-exposure sentence after it stays in full.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+pre-treatment trajectories. This is the standard exogeneity argument in the
+earthquake-economics literature \citep{kirchberger2017, gignoux_menendez2016}.
+\end{verbatim}
+
+
+\section{Distributed-lag TWFE equation and window construction}
+\textbf{Origin:} Empirical Framework, main.tex lines 748--761, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} Equation, lag-indicator construction, and window arithmetic are exactly what a referee consults but not spine; eq:twfe\_dl is referenced nowhere else (grep-verified) so its label moves safely. The Sun-Abraham sentence stays because Figure 2 is protected; the following paragraph pointing distributed-lag results to Section 5 survives unchanged and stays consistent.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+We also estimate a distributed-lag TWFE:
+\begin{equation}
+  y_{vt} = \sum_{k=1}^{3} \beta_k \, L_k D_{mmi6,vt} +
+           \boldsymbol{\gamma}' \mathbf{X}_{vt} +
+           \mu_v + \lambda_t + \varepsilon_{vt},
+  \label{eq:twfe_dl}
+\end{equation}
+where $L_k D_{mmi6,vt}$ indicates any MMI$\geq$VI event in the $k$-th
+May-to-May 12-month window before the conflict reference window, constructed
+from event dates. Alongside CS(2021) we report the interaction-weighted
+event-study estimator of \citet{sun_abraham2021}; both belong to the class of
+heterogeneity-robust staggered-DiD estimators reviewed by \citet{roth_et_al2023}. Because the PODES conflict question covers the 12 months
+before May enumeration, calendar-year lags straddle the outcome window;
+the May-aligned windows place each lag fully before the outcome.
+\end{verbatim}
+
+
+\section{Bertrand defense of standard clustering}
+\textbf{Origin:} Empirical Framework, main.tex lines 744--746, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Defense of a choice no referee attacks: village-level clustering with the Abadie et al. cite is the field default; the Bertrand et al. serial-correlation homily adds justification for standard practice.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+\citet{abadie_et_al2023}; clustering also guards against the serial correlation
+in repeated binary outcomes that \citet{bertrand_et_al2004} show can badly
+understate difference-in-differences standard errors.
+\end{verbatim}
+
+
+\section{Panel pointer and cohort-heterogeneity elaboration}
+\textbf{Origin:} Empirical Framework, main.tex lines 719--722, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} The Panel A / Panel B inventory duplicates the appendix table's own caption, and the heterogeneity elaboration is compressed to one clause; the surviving line 'applies to cohorts entering treatment between 2008 and 2024, and we do not extrapolate it to the excluded early cohorts' completes the sentence grammatically.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+Table~\ref{tab:group_att}, for the composite outcome in Panel~A and the
+definition-consistent \emph{warga} outcome in Panel~B. Physical exposure is plausibly exogenous, but that does not make treatment effects
+homogeneous across cohorts: state capacity, reconstruction regimes, communication
+technology and conflict history all differ over the period. The estimand therefore
+\end{verbatim}
+
+
+\section{Three-argument defense of absorbing treatment}
+\textbf{Origin:} Empirical Framework, main.tex lines 687--705, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} A referee questioning the absorbing definition will want the full three-part case (hysteresis, decay profile with the dCdH path, two-estimand agreement at -0.019 vs -0.015), so it moves rather than dies; the main text keeps the claim in one sentence, and the two-questions framing survives verbatim in the dCdH subsection. Note this is the absorbing-vs-episodic pair, not the protected treated-village-weighted vs equal-event passage, which lives in the shock-level inference discussion and is untouched.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+forever after its first strong shock requires justification. Three arguments
+support it. First, the conceptual framework (Section~\ref{sec:theory}) predicts
+hysteresis: the shock disrupts physical and institutional inputs to collective
+violence that remain disrupted until reconstruction, so the treated state may
+outlast the shaking. Second, the definition does not require the effect to persist, and the estimates
+indicate that it does not. The dynamic ATTs are concentrated in the wave of
+exposure and the wave after, with the three subsequent lags jointly
+indistinguishable from zero (Section~\ref{sec:results}), and the episodic
+estimator decays along the same path ($-0.015$, then $-0.008$, then $-0.005$;
+Appendix Table~\ref{tab:dcdh_nb2005}). That profile governs how the pooled
+estimate should be read, not whether the absorbing definition is admissible.
+Because the absorbing indicator averages over later waves in which villages have
+largely recovered, it attenuates the effect toward zero, so the pooled estimate
+is smaller than the response at its peak, because it averages across horizons. Third,
+the absorbing and episodic definitions answer different questions and we estimate
+both: the absorbing design identifies the average post-entry effect of being in the
+post-earthquake state, the episodic design (Section~\ref{subsec:dcdh}) the effect
+of fresh exposure regardless of history, and the two agree in sign and are close
+in magnitude ($-0.019$ versus $-0.015$).
+\end{verbatim}
+
+
+\section{Wild-bootstrap procedural detail}
+\textbf{Origin:} Empirical Framework, main.tex lines 681--683, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} The 'we say so and set' scaffolding is a catalogue of procedure; the compressed clause keeps every reproducibility fact (replications, weights, seed).\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+on the Callaway--Sant'Anna influence function; where a few-cluster check instead
+uses a wild cluster bootstrap, we say so and set $9{,}999$ Webb-weight
+replications with seed 42.
+\end{verbatim}
+
+
+\section{Plain-words restatement of the CS estimand}
+\textbf{Origin:} Empirical Framework, main.tex lines 672--674, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Second statement of what ATT(g,t) does: the equation gloss immediately preceding and the comparison-group sentence immediately following already say it. Deleting sharpens; moving would help no one.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+$t$ absent any earthquake. In words, the estimator compares each cohort of
+villages first shaken in wave $g$ to villages not yet shaken, wave by wave, and
+averages the resulting differences. Because it never uses already-treated
+\end{verbatim}
+
+
+\section{Map and timeline figure narration}
+\textbf{Origin:} Data and Measurement, main.tex lines 590--597, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Both figures already live in the appendix; the prose is a third listing of the anchor events (already in 3.1) and a second statement of the enumeration-mapping rule (already in 3.3). One pointer sentence survives.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+Figure~\ref{fig:map_treated} makes the design visible: it maps the ever-treated
+villages by first-exposure cohort, with the analysis sample as grey background and
+the modal earthquake behind each cohort (the sample alone is mapped in Appendix
+Figure~\ref{fig:map_sample}). Figure~\ref{fig:timeline} then places the cohorts on
+the survey calendar: each identified cohort is anchored by a well-known destructive
+event (Yogyakarta 2006, Padang 2009, Aceh Singkil 2011, Pidie Jaya 2016, Lombok and
+Palu 2018, Cianjur 2022), and treatment begins at the first PODES enumeration
+following the event.
+\end{verbatim}
+
+
+\section{KRB endogeneity defence and full-sample estimates}
+\textbf{Origin:} Data and Measurement, main.tex lines 564--588, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} The vintage timeline, treated-overlap facts, and full-sample coefficients are exactly what a referee consults and not what a reader needs mid-spine; the main text keeps the three-part answer in one sentence.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+earthquakes we study. The KRB zones we use are dated to 2010 in the source files;
+on that vintage they postdate the
+2004--2009 events (Aceh, Yogyakarta, Padang) and predate the later ones (Aceh
+Singkil 2011, Pidie Jaya 2016, Lombok and Palu 2018, Cianjur 2022). The KRB classification is a seismic-hazard assessment based on tectonic setting, namely
+fault and subduction-zone geometry, in the same spirit as Indonesia's national
+probabilistic seismic-hazard analysis \citep{irsyam_et_al2020}, rather than the
+realized damage of any particular event, so a village's hazard band reflects its
+tectonic setting rather than whether a specific earthquake happened to strike it. Second, the sample restriction defines a
+fixed set of villages and enters the design only through village fixed effects,
+which absorb any time-invariant hazard level; identification comes from the timing
+of exposure within this fixed set, not from the map's boundaries. We nonetheless
+treat the earliest cohorts, whose events predate the map, with the same caution we
+apply throughout, and the result is robust to dropping them one cohort at a time
+(Section~\ref{sec:robustness}). Two further facts show the map is not selecting the
+result. First, the restriction barely touches the treated group: virtually all
+strongly shaken villages already fall inside the hazard zones (the KRB and national
+samples contain essentially the same treated village-waves), so the map changes the
+comparison pool rather than which villages are treated. Second, dropping the
+hazard-zone restriction entirely and re-estimating on the full national sample
+leaves the effect intact. On all 441,805 village-waves, of which 138,348 lie
+outside the hazard zone, the absorbing TWFE estimate with baseline-by-wave controls
+is $-0.0187$ for the composite ($p<0.001$) and $-0.0063$ for \emph{warga}
+($p = 0.014$), against $-0.0202$ and $-0.0071$ in-sample. Dropping the restriction
+attenuates the estimate mildly as the control pool becomes more heterogeneous, and
+does not remove it.
+\end{verbatim}
+
+
+\section{Hazard-band coherence sentence}
+\textbf{Origin:} Data and Measurement, main.tex lines 558--559, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Restates the same-risk-set point of the sentence before it; the tectonic-setting basis of the map reappears in the compressed endogeneity answer below.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+Within a common hazard band, villages also share
+similar tectonic settings, making the comparison group more coherent.
+\end{verbatim}
+
+
+\section{Third pointer to catalogue-start checks}
+\textbf{Origin:} Data and Measurement, main.tex lines 543--545, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Third reference to the catalogue-start sensitivity check in one subsection; the appendix citation kept above covers it.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+of a past shock's effect that itself evolves over the panel, and the
+catalogue-start sensitivity checks of Section~\ref{sec:robustness} assess how much
+the remaining misclassification matters. Villages that never experience such shaking over
+\end{verbatim}
+
+
+\section{Repeated pre-catalogue misclassification point}
+\textbf{Origin:} Data and Measurement, main.tex lines 539--541, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Second statement of the same problem: the ever-exposed paragraph two paragraphs up already explains that a pre-catalogue shock misassigns cohort or comparison status.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+village's first strong earthquake in history; a village shaken before the catalog
+window would be misclassified as never-treated. Extending the catalogue back to
+1990 substantially reduces this, but cannot eliminate it. Village fixed effects
+\end{verbatim}
+
+
+\section{Catalogue-extension event and village counts}
+\textbf{Origin:} Data and Measurement, main.tex lines 512--516, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} The 168-to-203 event and 14,116-to-15,693 village counts are catalogue-start sensitivity detail belonging with the appendix subsection the surviving sentence already cites; the misclassification rationale itself stays in the main text.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+group while in fact carrying a decade-old treatment. Extending the catalogue from
+2000 to 1990 raises the count of events reaching MMI $\geq$ VI from 168 to 203 and
+the count of ever-exposed villages from 14,116 to 15,693. The windowed exposure
+measures are unaffected either way, since the earliest outcome window opens in May
+2001. Appendix~\ref{app:robust_detail} reports the sensitivity of the headline
+\end{verbatim}
+
+
+\section{Catalogue snapshot provenance}
+\textbf{Origin:} Data and Measurement, main.tex lines 506--507, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} Retrieval-date provenance a referee may want but a reader does not; it joins the Catalogue Start Year subsection of the robustness-detail appendix.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+$M \geq 4.0$; the catalogue snapshot was retrieved on 1 August 2026 and event
+parameters are those current at that date. It deliberately extends fifteen years
+\end{verbatim}
+
+
+\section{MMI scale tour from I to XII}
+\textbf{Origin:} Data and Measurement, main.tex lines 495--497, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Second statement of what MMI VI means; the binary-treatment definition below carries it with the EMS-98 citation.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+earthquake is felt and how much damage it does at a given location, from ``not
+felt'' (I) through ``strong'' (VI, where damage to ordinary buildings begins) to
+``extreme'' (XII). We take MMI from USGS ShakeMap, which interpolates instrument
+\end{verbatim}
+
+
+\section{'Not a data error' defensive aside}
+\textbf{Origin:} Data and Measurement, main.tex lines 462--463, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Defence of an objection no one raised; the preceding clause already states that the CS estimator identifies villages first shaken in waves 3 to 8.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+3--8 (2008--2024). This effective restriction to
+2008--2024 is a by-design feature of the 2005-boundary panel, not a data error.
+\end{verbatim}
+
+
+\section{Match-rate detail and cassidy2025 benchmark}
+\textbf{Origin:} Data and Measurement, main.tex lines 443--450, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} The per-wave match rates already sit verbatim in the appendix's Match rates paragraph; only the cassidy2025 retention benchmark is new content and joins it there. The surviving appendix pointer two sentences later already covers the cross-reference.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+verification where name matching fails. Wave-level match rates into the 2005
+parent frame run from 95.9 to 100 percent (Appendix~\ref{app:boundary}), and of
+the villages in the 2005 Master File Desa that lie in the hazard-zone risk set,
+93.1 percent are observed in all seven waves (Appendix
+Table~\ref{tab:coverage}). This chain-linkage approach follows the same
+logic as the published PODES crosswalk of \citet{cassidy2025} for this survey,
+whose comparable retention is 96 percent over six waves and fourteen years
+against our seven waves and nineteen.
+\end{verbatim}
+
+
+\section{PODES credibility: second and third points}
+\textbf{Origin:} Data and Measurement, main.tex lines 399--403, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} A defence of something no referee attacked; the census-coverage point plus the stated limitations and the reporting-artifact test carry the burden alone.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+data in rural areas. Second, the respondent is the official best placed to
+know: a mass brawl is among the most salient events in a village's recent
+history, and the village head is administratively responsible for
+reporting it. Third, the measure captures exactly the outcome of interest,
+low-level communal violence that rarely reaches newspapers. What it
+\end{verbatim}
+
+
+\section{PODES credibility: rhetorical opener}
+\textbf{Origin:} Data and Measurement, main.tex lines 396--396, removed 2026-08-28.\\
+\textbf{Tier:} DELETE.\\
+\textbf{Why removed:} Throat-clearing question; the census sentence answers it directly without being asked.\\
+\textbf{Would answer:} See section plan.
+
+\begin{verbatim}
+Why is this a credible measure of communal conflict? It is a census, not a sample: every village answers the
+\end{verbatim}
+
+
+\section{Design and spatial robustness battery, recited check by check}
+\textbf{Origin:} 5.7 Threats and Robustness, main.tex lines 1885--1943, removed 2026-08-28.\\
+\textbf{Tier:} MOVE.\\
+\textbf{Why removed:} Every check here agrees with the headline and the text itself says the detail already lives in the appendix. Reciting nine families of confirmatory checks in full, one paragraph each, buries the decisive diagnostics that precede and follow. Compressed to one dense paragraph that keeps every family, its key number, and the honest caveat on repeated exposure.\\
+\textbf{Would answer:} A referee asking whether the result depends on the MMI cutoff, the raster aggregation rule, the exposure measure, the clustering level, repeated exposure, spatial spillovers, selection on unobservables, or spatial error correlation.
+
+\begin{verbatim}
+The estimate survives the exposure, measurement, clustering, and spatial choices,
+all detailed in the appendix. The MMI~VI cutoff is not special: the effect stays negative and significant at
+broader MMI$\geq$V ($\mmiTwfeV^{***}$) and at narrower MMI$\geq$VII
+($\mmiTwfeVII^{***}$), though neither exceeds the MMI$\geq$VI estimate and the ladder
+traces no dose-response (Section~\ref{subsec:intensity}). Measurement error in the
+raster-to-village mapping is not driving it: four aggregation rules across all
+1,423 event ShakeMaps, and dropping the largest 5 percent of villages by area, leave
+the estimate stable in sign and broad magnitude (TWFE $-0.017$ to $-0.021$; CS
+$-0.006$ to $-0.011$, losing conventional significance only under the
+pixel-maximum rule). Nor is it
+an artifact of ShakeMap's blended intensity construction: rebuilding exposure from
+an MMI derived independently from instrumental Peak Ground Acceleration, holding the
+window-aligned timing fixed, reproduces the effect on every specification (CS
+$-0.0129$, $p = 0.001$, against the ShakeMap-MMI $\attHeadline$;
+Appendix~\ref{app:pga_note}).
+Re-clustering at the kabupaten level (320 clusters) keeps the composite significant
+at 1 percent and \emph{warga} at 10 percent, and the conservative 28-cluster
+province inference still leaves the composite significant at 5 percent
+($t = -2.64$), consistent with the wild bootstrap above, while \emph{warga} does
+not clear conventional levels. The single-item \emph{warga} outcome gives
+$-0.0066^{**}$
+(Appendices~\ref{app:robust_detail} and~\ref{app:cluster_comparability}).
+
+The absorbing treatment definition also appears not to be costly on the dimension it
+most plausibly ignores, namely \emph{repeated} exposure. Because it treats the first
+strong shock as a permanent state change, it could in principle miss the effect of a
+second one. Two facts bear on this. First, repeated exposure is rare: among the
+identified treated villages, 96.6 percent are struck above the damage threshold in
+only one survey window and just 3.4 percent in two or more (and a single window can
+itself contain more than one event). Second, where it does occur we detect no
+additional effect. Augmenting the absorbing indicator with a separate re-exposure
+indicator that switches on at a village's second strong shock leaves the re-exposure
+coefficient small and insignificant (composite $+0.004$, $p = 0.75$; \emph{warga}
+$+0.001$, $p = 0.93$), and a cumulative shock-count specification is negative but
+statistically indistinguishable from the single-shock effect (composite $-0.004$ per
+shock, $p = 0.21$). Statistical insignificance is not equivalence, and with so few
+re-exposed villages the re-exposure effect is imprecisely estimated; we therefore
+read these estimates as consistent with, but not establishing, a first-shock
+state-change interpretation, under which the absorbing design loses little.
+
+\label{subsec:sutva}
+On spatial spillovers, which could bias the never-treated counterfactual that
+carries most of the identification weight: adding neighbours' treated share within
+10--50~km as a spatial lag leaves the direct effect stable with small, insignificant
+spillover coefficients; a 25~km ``donut'' dropping never-treated villages with
+treated neighbours keeps the sign negative but loses precision ($-0.0057$,
+$p = 0.236$), with an average pre-trend that does not reject
+($+0.0034$, $p = 0.559$); province$\times$wave
+fixed effects, the preferred specification, move the coefficient from
+$\waveFeMain^{***}$ to $\provWaveMain^{***}$ and leave it significant; and a forward-lag
+placebo is a clean null ($-0.0045$, $t = -0.84$, $p = 0.40$), so the design shows no
+sign of anticipatory adjustment (Appendix~\ref{app:robust_detail}).
+
+Selection on unobservables is an unlikely explanation: under the \citet{oster2019}
+coefficient-stability test, adding the controls moves the estimate \emph{away} from
+zero, so unobserved selection would have to run opposite to the observed selection on
+covariates to overturn the result. Nor is the effect an artifact of spatial
+correlation in the errors: Conley spatial-HAC standard errors \citep{conley1999} keep
+it significant at 1 percent (Appendix~\ref{app:robust_detail}).
+\end{verbatim}
+
+
 \section{Reconstruction-persistence clause in prediction five}
 \textbf{Origin:} 2 Conceptual Framework, main.tex lines 411--412, removed 2026-08-28.\\
 \textbf{Tier:} DROP.\\
 \textbf{Why removed:} Third statement of the persistence logic already carried by the temporary-shock paragraph.\\
 \textbf{Would answer:} Referee reading the framework for this point; it is stated at its own site or in the prediction it supports.
 
-\begin{quote}\small
+\begin{verbatim}
 coordination effects should persist, since reconstruction takes years and
 monitoring arrangements outlast the emergency phase; and because structural
-\end{quote}
+\end{verbatim}
 
 
 \section{First-prediction net-effect gloss}
@@ -51,12 +1055,12 @@ monitoring arrangements outlast the emergency phase; and because structural
 \textbf{Why removed:} Third statement of the motive-agnostic point: the inputs paragraph says the argument does not need grievance to move, and the sorting paragraph says the acts separate without any assumption about motive.\\
 \textbf{Would answer:} Referee reading the framework for this point; it is stated at its own site or in the prediction it supports.
 
-\begin{quote}\small
+\begin{verbatim}
 requires both of the inputs the shock degrades (Section~\ref{sec:results}). If the
 shock also raises the motive for disorder, the estimate is a net effect in which
 capacity dominates that force; if it does not, the estimate is the capacity effect
 alone, and the sign is the same either way.
-\end{quote}
+\end{verbatim}
 
 
 \section{Predictions-preamble flourish}
@@ -65,11 +1069,11 @@ alone, and the sign is the same either way.
 \textbf{Why removed:} A catalogue clause about what the predictions will do; the predictions themselves demonstrate it.\\
 \textbf{Would answer:} Referee reading the framework for this point; it is stated at its own site or in the prediction it supports.
 
-\begin{quote}\small
+\begin{verbatim}
 The framework yields five predictions, each tested below, and it is the
 decomposition into distinct inputs, rather than any functional form, that
 disciplines the empirical work.
-\end{quote}
+\end{verbatim}
 
 
 \section{Persistence citations and fades-clause}
@@ -78,13 +1082,13 @@ disciplines the empirical work.
 \textbf{Why removed:} The deJuan/Aldrich/Belloc citations support a persistence claim the reconstruction sentence already establishes, and the whether-it-fades clause is restated by the paragraph's final words (test directly whether the effect decays).\\
 \textbf{Would answer:} Referee reading the framework for this point; it is stated at its own site or in the prediction it supports.
 
-\begin{quote}\small
+\begin{verbatim}
 which in rural Indonesia takes years, and the monitoring, security, and aid
 relationships established during the emergency can outlast it
 \citep{dejuan2020, aldrich2012}, and earthquakes have been shown to produce
 lasting institutional change \citep{belloc_et_al2016}. Exposure is therefore a state change rather than
 a pulse, and whether that state's effect fades is an empirical question, not an assumption. This motivates the treatment definition in
-\end{quote}
+\end{verbatim}
 
 
 \section{Contact-disruption restatement and monitoring name-list}
@@ -93,7 +1097,7 @@ a pulse, and whether that state's effect fades is an empirical question, not an 
 \textbf{Why removed:} Second statement of the contact channel: the inputs paragraph already established that the shock damages the venues and roads on which inter-group contact depends; the illustrative list of responders adds nothing the Berman citation does not.\\
 \textbf{Would answer:} Referee reading the framework for this point; it is stated at its own site or in the prediction it supports.
 
-\begin{quote}\small
+\begin{verbatim}
 The competing channel runs the other way. Communal conflict requires
 inter-group contact: shared spaces, mobility, and the capacity to coordinate.
 Strong earthquakes destroy roads, markets, places of worship, and assembly
@@ -101,7 +1105,7 @@ points. When affected communities are physically cut off from each other,
 potential violence is suppressed regardless of grievances. At the same time,
 disaster response can bring a temporary surge of external monitoring, namely
 military deployments, emergency teams, and external NGOs, that raises the cost
-\end{quote}
+\end{verbatim}
 
 
 \section{Income-channel caveats, Fetzer, and mechanism-chain restatement}
@@ -110,7 +1114,7 @@ military deployments, emergency teams, and external NGOs, that raises the cost
 \textbf{Why removed:} The Cavallo/Sarsons caveats and the Fetzer confirmation defend a rival channel no referee has attacked, and the closing damage-to-income-to-conflict chain is a third statement of the Becker logic that opens the same 100-word paragraph; Becker and Dube-Vargas stay in full.\\
 \textbf{Would answer:} Referee reading the framework for this point; it is stated at its own site or in the prediction it supports.
 
-\begin{quote}\small
+\begin{verbatim}
 asset destruction and labor-market disruption raise conflict, though whether a
 disaster durably depresses local income is itself contested \citep{cavallo_et_al2013},
 and even where incomes fall the shock need not act on conflict through income alone
@@ -120,7 +1124,7 @@ opportunity-cost margin is active where income support reaches households. The
 channel implies a \textit{positive} reduced-form effect, in which damage lowers
 income, lower income lowers the opportunity cost of fighting, and a lower
 opportunity cost raises conflict.
-\end{quote}
+\end{verbatim}
 
 
 \section{Robbery ambiguous-cell announcement}
@@ -129,9 +1133,9 @@ opportunity cost raises conflict.
 \textbf{Why removed:} A catalogue sentence announcing what the next sentence then does; the substance (theory signs only the comparison and leaves the level to the data) follows immediately.\\
 \textbf{Would answer:} Referee reading the framework for this point; it is stated at its own site or in the prediction it supports.
 
-\begin{quote}\small
+\begin{verbatim}
 push it up. Robbery is the ambiguous cell, and we treat it as one. Lapsed
-\end{quote}
+\end{verbatim}
 
 
 \section{Routine-activity definition and Cantor-Land citation}
@@ -140,14 +1144,14 @@ push it up. Robbery is the ambiguous cell, and we treat it as one. Lapsed
 \textbf{Why removed:} The textbook definition of routine-activity theory (offender, target, guardian) is a defence of nothing under attack, and the Cantor-Land sentence restates the motivation-versus-opportunity decomposition the surrounding text already carries; the operative clause and the Cohen-Felson citation stay.\\
 \textbf{Would answer:} Referee reading the framework for this point; it is stated at its own site or in the prediction it supports.
 
-\begin{quote}\small
+\begin{verbatim}
 activity approach \citep{cohen_felson1979}, in which crime requires a motivated
 offender, a suitable target, and the absence of a capable guardian, and in which
 the dispersion of activity away from households raises property crime with motive
 held fixed. \citet{cantor_land1985} make the corresponding decomposition explicit:
 an economic shock acts on crime through a motivation channel and an opportunity
 channel that can carry opposite signs. Temporary external monitoring may rise as
-\end{quote}
+\end{verbatim}
 
 
 \section{Siskamling history and Tajima elaboration, compressed}
@@ -156,7 +1160,7 @@ channel that can carry opposite signs. Temporary external monitoring may rise as
 \textbf{Why removed:} The New Order institutional history and the two-sentence staging of the Tajima contrast are scaffolding; the compressed version keeps siskamling, poskamling, both citations, and the full comparative-static reversal in half the space.\\
 \textbf{Would answer:} Referee reading the framework for this point; it is stated at its own site or in the prediction it supports.
 
-\begin{quote}\small
+\begin{verbatim}
 moment they withdraw mobilization from collective violence. In Indonesia these are
 the same institutions: village night-watch rotations, \emph{siskamling} and its
 \emph{poskamling} posts, are the informal security arrangements on which local
@@ -167,7 +1171,7 @@ from ours, and the difference is instructive: the shock he studies, the collapse
 authoritarian rule, withdrew external monitoring while leaving village mobilization
 intact, so disorder rose. An earthquake withdraws the mobilization as well, which
 is why the same institutional account predicts a decline here. A strong earthquake also disperses
-\end{quote}
+\end{verbatim}
 
 
 \section{Individual-vs-organized violence restatement}
@@ -176,14 +1180,14 @@ is why the same institutional account predicts a decline here. A strong earthqua
 \textbf{Why removed:} Second statement of the complementarity point made two sentences earlier (removing capacity suppresses violence regardless of grievance), and its deepening-grievance clause is restated at the paragraph's end; the ray\_esteban2017 citation is preserved by folding it into the preceding citep.\\
 \textbf{Would answer:} Referee reading the framework for this point; it is stated at its own site or in the prediction it supports.
 
-\begin{quote}\small
+\begin{verbatim}
 esteban_et_al2012}. This is the classical distinction between individual and
 \emph{organized} violence: organized social conflict, unlike individual
 predation, is rooted in group identity and cross-group antagonism and requires
 both a grievance-bearing base and the organizational and financial capacity to
 mobilize it \citep{ray_esteban2017}, so a shock that damages that organizational
 infrastructure can suppress mobilization even while deepening grievance. A strong
-\end{quote}
+\end{verbatim}
 
 
 \section{General-equilibrium appropriation literature in the framework}
@@ -192,7 +1196,7 @@ infrastructure can suppress mobilization even while deepening grievance. A stron
 \textbf{Why removed:} Literature scaffolding for a prediction the section then states directly. The four sign predictions that follow, and the robbery discrimination the conclusion leans on, are kept in full; only the citation chain is removed.\\
 \textbf{Would answer:} A referee asking how the framework sits against general-equilibrium models of appropriation.
 
-\begin{quote}\small
+\begin{verbatim}
 motive. General-equilibrium models of appropriation treat conflict as an activity
 into which shocks reallocate effort \citep{dalbo_dalbo2011}, and group-specific
 income changes can raise or lower \emph{communal} violence depending on whether
@@ -202,7 +1206,7 @@ opposite directions \citep{mcguirk_burke2020}. This mirrors the identification
 logic of \citet{dube_vargas2013}, who separate the opportunity-cost and rapacity
 forces by the opposite responses of conflict to labor-intensive and
 capital-intensive price shocks. We separate coordination from confrontation by the
-\end{quote}
+\end{verbatim}
 
 
 \section{Section-by-section roadmap compressed to one sentence}
@@ -211,7 +1215,7 @@ capital-intensive price shocks. We separate coordination from confrontation by t
 \textbf{Why removed:} A catalogue of what each section is about to do, the DELETE rule's textbook case, and it names sec:external, which the overall plan moves wholesale to the appendix, so the full roadmap would dangle anyway. The replacement deliberately ends with 'concludes the' because the surviving next line is the single word 'paper.', which completes the sentence; the compact version keeps orientation without the inventory and omits the departing external-comparison section. Roadmap retained in compressed form, as Bellemare's introduction formula requires, and rewritten for the six-section structure.\\
 \textbf{Would answer:} Referee reading the introduction for this point; it is restated at its own site.
 
-\begin{quote}\small
+\begin{verbatim}
 The remainder of the paper is organized as follows.
 Section~\ref{sec:theory} develops the conceptual framework,
 Section~\ref{sec:data} describes the data, and
@@ -222,7 +1226,7 @@ robustness. Section~\ref{sec:mechanism} presents the compositional result
 that carries the paper and the channels it selects,
 Section~\ref{sec:external} compares the result against
 newspaper-based event data, and Section~\ref{sec:conclusion} concludes the
-\end{quote}
+\end{verbatim}
 
 
 \section{Third statement of the Indonesia seismicity-plus-violence descriptor}
@@ -231,11 +1235,11 @@ newspaper-based event data, and Section~\ref{sec:conclusion} concludes the
 \textbf{Why removed:} The setting paragraph already says Indonesia is 'the world's most seismically active large economy and a country with a long record of localized communal violence' with the same barron\_et\_al2009 citation, which is itself cited a third time in the motivation paragraph. The contribution claim, first village-level quasi-experimental estimate for Indonesia, stays; only the repeated descriptor goes.\\
 \textbf{Would answer:} Referee reading the introduction for this point; it is restated at its own site.
 
-\begin{quote}\small
+\begin{verbatim}
 earthquake--conflict relationship for Indonesia, a country with both the highest
 tectonic activity among large economies and a documented history of localized
 communal violence \citep{barron_et_al2009}.
-\end{quote}
+\end{verbatim}
 
 
 \section{Two-channel sign logic previewed inside the contribution paragraph}
@@ -244,13 +1248,13 @@ communal violence \citep{barron_et_al2009}.
 \textbf{Why removed:} This is Section 2's framework stated a second time: the capacity-versus-incentive race is the entire subject of the Conceptual Framework, and the bai2023 imperial-China contrast is developed there (line ~1849) and returned to in the conclusion (~2888). The opening paragraph already plants the capacity-degradation reading. After the cut, 'Evidence of this kind, on which channels are and are not consistent with the data' still reads correctly because it defines itself, and it follows directly from 'What these studies cannot observe is why a shock moves conflict...'.\\
 \textbf{Would answer:} Referee reading the introduction for this point; it is restated at its own site.
 
-\begin{quote}\small
+\begin{verbatim}
 or mere relocation. Which force binds first sets the sign of the net effect on
 communal conflict. A shock lowers collective violence where it degrades the
 capacity to organize it faster than it raises the incentive to fight, and raises collective
 violence where it instead supplies coordination or legitimacy, the channel through
 which earthquakes \emph{increased} conflict in imperial China \citep{bai2023}.
-\end{quote}
+\end{verbatim}
 
 
 \section{Incremental-vs-total caveat on the same-earthquake design}
@@ -259,12 +1263,12 @@ which earthquakes \emph{increased} conflict in imperial China \citep{bai2023}.
 \textbf{Why removed:} The 'incremental effect of crossing the damage threshold, not the total effect' scoping is restated verbatim in the robustness section (line ~2170) and again in the appendix (~3469); the intro needs only the payoff that the design corroborates the sign, which the replacement keeps. Deleting a caveat is safe here precisely because the caveat survives at the point where the design is actually presented.\\
 \textbf{Would answer:} Referee reading the introduction for this point; it is restated at its own site.
 
-\begin{quote}\small
+\begin{verbatim}
 the same shock at sub-damaging intensity (MMI in $[4,6)$). This local design
 identifies the incremental effect of crossing the damage threshold, not the total
 effect of exposure, but it corroborates the sign of the main estimate and is
 sharper under treated-village-weighted event inference.
-\end{quote}
+\end{verbatim}
 
 
 \section{Restated question and stakes at close of motivation paragraph}
@@ -273,13 +1277,13 @@ sharper under treated-village-weighted event inference.
 \textbf{Why removed:} Second statement of the paragraph's own opening: 'a question whose sign economic theory does not settle ... through which channels does it act' already says that theory does not fix the sign and that channels matter, and the policy stake is already carried by the preceding sentence on post-disaster resource allocation. Pure circling; the paragraph now ends cleanly on 'reconstruction and conflict prevention.'\\
 \textbf{Would answer:} Referee reading the introduction for this point; it is restated at its own site.
 
-\begin{quote}\small
+\begin{verbatim}
 and conflict prevention. Whether a disaster raises or suppresses the local
 capacity for collective violence, and through which inputs it does so,
 therefore bears directly on how disaster governance should be designed in
 fragile, hazard-prone regions, and the answer cannot be assumed from
 theory, because the leading channels predict opposite signs.
-\end{quote}
+\end{verbatim}
 
 
 \section{Section 6 roadmap cataloguing what each family of checks asks}
@@ -288,7 +1292,7 @@ theory, because the leading channels predict opposite signs.
 \textbf{Why removed:} Each question is restated at the head of the subsection that answers it, so the catalogue delays the section's own verdict by eight lines. The framing sentence before it and the verdict after it are both kept.\\
 \textbf{Would answer:} A referee wanting an overview of how the robustness section is organised, which its subsection headings already provide.
 
-\begin{quote}\small
+\begin{verbatim}
 around those threats rather than around specifications. Pre-trend and sensitivity
 checks ask whether the estimate reflects differential pre-treatment dynamics;
 leave-one-out and drop-cohort exercises ask whether it is driven by a single
@@ -299,7 +1303,7 @@ ask whether inference is sensitive to spatial dependence or to the binary
 rare-event nature of the outcome; and bad-control and slope-balancing checks ask
 whether the conditioning set is insufficient or instead too close to the causal
 pathway. The answer is stable across most margins: the estimate remains
-\end{quote}
+\end{verbatim}
 
 
 \section{Opportunity-cost versus rapacity taxonomy restated in Section 7}
@@ -308,7 +1312,7 @@ pathway. The answer is stable across most margins: the estimate remains
 \textbf{Why removed:} Section 2 already separates the opportunity-cost and rapacity forces via Dube and Vargas at line 401. The inference the paragraph draws, that these incentives do not convert into collective violence, is kept in full; only the taxonomy restatement is compressed.\\
 \textbf{Would answer:} A referee asking which income-side force drives the theft response, which Section 2 sets out and the paper explicitly declines to identify.
 
-\begin{quote}\small
+\begin{verbatim}
 it does not identify one. Theft can rise because lost income lowers the return to
 honest work (an opportunity-cost force), or because weakened guardianship, abandoned
 dwellings, and aid inflows raise the return to appropriation (a rapacity force)
@@ -316,7 +1320,7 @@ dwellings, and aid inflows raise the return to appropriation (a rapacity force)
 \citet{dube_vargas2013}; both are instances of the standard response of crime to
 economic incentives \citep{draca_machin2015}. None of
 these requires inter-group coordination, and all push individual predation upward.
-\end{quote}
+\end{verbatim}
 
 
 \section{Taking Stock inventory of tests the result passes}
@@ -325,14 +1329,14 @@ these requires inter-group coordination, and all push individual predation upwar
 \textbf{Why removed:} A list of the checks the section just performed, each already reported at the head of its own subsection. Removing it lets the subsection open on what is actually informative, the results that are genuinely sensitive, and flow directly into Limitations.\\
 \textbf{Would answer:} A referee asking for a summary of which robustness checks the result survives.
 
-\begin{quote}\small
+\begin{verbatim}
 The negative effect of first strong exposure on reported communal conflict
 holds across the great majority of tests in this section: leave-one-cohort
 exclusions, randomization inference, alternative MMI thresholds,
 village and kabupaten clustering and Conley spatial-HAC corrections, the
 definition-consistent outcome, spatial-spillover corrections, Oster stability,
 province-by-wave fixed effects, and conditional-logit and Poisson forms.
-\end{quote}
+\end{verbatim}
 
 
 \section{Plausibility defence of the 25 percent relative effect}
@@ -341,7 +1345,7 @@ province-by-wave fixed effects, and conditional-logit and Poisson forms.
 \textbf{Why removed:} Defends a magnitude nobody has questioned, and restates the 1.5-point-against-6.1-percent arithmetic a third time. The substantive cohort-heterogeneity point and the confidence-interval bounds that follow are kept.\\
 \textbf{Would answer:} A referee asking whether a 25 percent relative reduction is plausible for a rare coordination-intensive outcome.
 
-\begin{quote}\small
+\begin{verbatim}
 Is a reduction of this relative size plausible? Two considerations suggest it
 is. First, the absolute change is modest even though the relative change is
 large: communal conflict is a rare, coordination-intensive event, so a
@@ -350,7 +1354,7 @@ that reads as a large share. A shock that removes any one of several
 complementary inputs (Section~\ref{sec:theory}) produces exactly this
 pattern, a large proportional effect on the coordination-intensive outcome
 alongside a rise in the individual predation that needs none of those inputs.
-\end{quote}
+\end{verbatim}
 
 
 \section{Disaster-conflict literature recap opening Section 7}
@@ -359,7 +1363,7 @@ alongside a rise in the individual predation that needs none of those inputs.
 \textbf{Why removed:} Every citation here (miguel, dube-vargas, bazzi-blattman, brancati, nel-righarts, slettebak, bai) already appears in the Introduction at lines 205-226. Opening the section with a literature rehash delays its own question by ten lines.\\
 \textbf{Would answer:} A referee asking how the finding sits against the cross-national disaster-conflict literature, which the Introduction answers.
 
-\begin{quote}\small
+\begin{verbatim}
 The aggregate ATT of $-1.5$ percentage points is, on its face, puzzling.
 A large literature links negative income shocks to \emph{more} conflict
 \citep{miguel_et_al2004, dube_vargas2013, bazzi_blattman2014}, and the
@@ -370,7 +1374,7 @@ The closest micro-causal precedent, \citet{bai2023}, finds that minor earthquake
 \emph{raised} conflict in historical China by signaling a loss of political legitimacy and
 providing a focal point for collective action, a channel specific to that institutional
 setting and opposite in sign to what we find. Why would
-\end{quote}
+\end{verbatim}
 
 
 \section{Third retelling of the theft-versus-communal divergence}
@@ -379,7 +1383,7 @@ setting and opposite in sign to what we find. Why would
 \textbf{Why removed:} Third full telling of the same result inside the introduction; the shock-level numbers were folded into the earlier statement before this cut.\\
 \textbf{Would answer:} A referee asking for the composition numbers, which remain in Section 7 and in the abstract.
 
-\begin{quote}\small
+\begin{verbatim}
 or mere relocation. Our identifying move is to trace the same shock across outcomes
 that differ in whether they require coordination: the survey that records communal
 conflict also records theft, robbery, and assault. After a strong earthquake, theft
@@ -391,7 +1395,7 @@ $+0.095$, earthquake-bootstrap $p = 0.015$). The pattern is consistent with a sh
 the incentive for individual predation while degrading the inter-group contact,
 mobilization, and monitoring-evasion inputs that \emph{collective} violence
 additionally requires. Which force binds first sets the sign of the net effect on
-\end{quote}
+\end{verbatim}
 
 
 \section{Second identification paragraph in the introduction}
@@ -400,7 +1404,7 @@ additionally requires. Which force binds first sets the sign of the net effect o
 \textbf{Why removed:} Duplicates the identifying-assumption sentence and the hazard-zone risk-set statement earlier in the same introduction.\\
 \textbf{Would answer:} A referee asking why a naive cross-section of seismic and non-seismic villages will not do.
 
-\begin{quote}\small
+\begin{verbatim}
 Identification is hard because earthquake
 exposure is correlated with geography: seismically active zones in Indonesia
 are also distinct in elevation, economic structure, and ethnic composition. A
@@ -417,7 +1421,7 @@ The physical determinants of earthquake location and intensity, namely fault geo
 magnitude, depth, and local geology, are plausibly orthogonal to short-run
 village-level social and political conditions, conditional on the hazard-zone
 restriction, village fixed effects, and pre-treatment trajectories.
-\end{quote}
+\end{verbatim}
 
 
 \section{Robustness inventory sentence in the introduction}
@@ -426,12 +1430,12 @@ restriction, village fixed effects, and pre-treatment trajectories.
 \textbf{Why removed:} The roadmap later in the introduction already points to Section 6; this lists checks nobody has questioned.\\
 \textbf{Would answer:} A referee asking what robustness the paper runs, answered by Section 6 itself.
 
-\begin{quote}\small
+\begin{verbatim}
 alternative exposure measures, spatial dependence, and earthquake-level
 assignment.
 
 The sample excludes villages
-\end{quote}
+\end{verbatim}
 
 
 \end{document}
