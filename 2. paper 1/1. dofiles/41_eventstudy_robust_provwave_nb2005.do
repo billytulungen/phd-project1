@@ -22,9 +22,21 @@
 * satu run yang ditetapkan di muka, tanpa kovariat. Rata-rata lead tidak pernah
 * boleh menggantikan uji gabungan.
 *
-* HASIL: cabang (b). BJS menolak pra-tren (pre1 +0.017 p=0.001, pre2 +0.025
-* p<0.001, pre3 +0.016 p=0.050) dan ATT-nya kehilangan signifikansi (-0.0222,
-* p=0.249). Sun-Abraham tersaturasi LOLOS: chi2(5)=4.689, p=0.455.
+* KOREKSI 2026-08-28. Versi pertama memakai fe(pw). Itu SALAH: help paket
+* menyatakan fe() MENGGANTI default (i t), bukan menambah, sehingga fe(pw)
+* membuang seluruh fixed effect desa. Angka yang dihasilkannya (pra-tren
+* menolak, ATT -0.0222 p=0.249) adalah artefak spesifikasi, bukan temuan.
+*
+* HASIL dengan fe(village_code prov#wave_num) yang benar: pra-tren BJS LOLOS
+* (pre1 +0.0089 p=0.32, pre2 +0.0150 p=0.13, pre3 -0.0021 p=0.82), tetapi
+* ATT-nya tidak informatif (+0.0135, SE 0.0281): model imputasi dengan desa
+* DAN provinsi x gelombang menyerap hampir seluruh variasi pengenal.
+* Sebagai pembanding, fe(village_code wave_num) menolak pra-tren (pre1 +0.028
+* p=0.001, pre2 +0.042 p<0.001), jadi penolakan itu MEMANG spesifik pada FE
+* gelombang, persis seperti klaim paper.
+*
+* Sun-Abraham tersaturasi LOLOS dan tetap informatif: chi2(5)=4.689, p=0.455,
+* dengan L0 -0.0155 dan L1 -0.0183. Karena itu SA yang dipakai untuk figur.
 *
 * CATATAN SATURASI. Teorema Sun-Abraham menuntut SELURUH indikator waktu relatif
 * kecuali referensi. Versi pertama skrip ini hanya mengkode F2-F4 dan L0-L4,
@@ -67,15 +79,25 @@ local RHS
 foreach k of local R {
     if `k' < 0 {
         local a = -(`k')
+        gen byte F`a'e = (rel == `k') if !mi(rel)
+        replace F`a'e = 0 if mi(F`a'e)
+        local RHS `RHS' F`a'e
+    }
+    else {
+        gen byte L`k'e = (rel == `k') if !mi(rel)
+        replace L`k'e = 0 if mi(L`k'e)
+        local RHS `RHS' L`k'e
+    }
+}
 di as text "  RHS tersaturasi: `RHS'"
 
 * ---------- (A) BJS imputation, province x wave ----------
-di as text _newline "  ---- (A) BJS imputation, fe(pw) ----"
+di as text _newline "  ---- (A) BJS imputation, fe(village_code prov#wave_num) ----"
 gen ei = g_wave
 replace ei = . if g_wave == 0
 xtset village_code wave_num
 capture noisily did_imputation conflict_any village_code wave_num ei, ///
-    fe(pw) autosample pretrends(3)
+    fe(village_code prov#wave_num) autosample pretrends(3)
 di as text "  RESULT BJS rc=" _rc
 
 * ---------- (B) Sun-Abraham IW tersaturasi, province x wave ----------
