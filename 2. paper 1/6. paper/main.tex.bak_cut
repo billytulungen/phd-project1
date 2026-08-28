@@ -129,11 +129,7 @@ assets, deters investment, and erodes the local cooperation on which
 public goods provision depends \citep{barron_et_al2009}. The post-disaster
 period is also precisely when governments, security forces, and aid
 agencies decide how to allocate scarce resources between reconstruction
-and conflict prevention. Whether a disaster raises or suppresses the local
-capacity for collective violence, and through which inputs it does so,
-therefore bears directly on how disaster governance should be designed in
-fragile, hazard-prone regions, and the answer cannot be assumed from
-theory, because the leading channels predict opposite signs.
+and conflict prevention.
 
 The empirical setting is Indonesia, the world's most seismically active large
 economy and a country with a long record of localized communal violence
@@ -172,10 +168,7 @@ outside the official medium/high seismic-hazard zones, so comparison villages
 come from the same broad risk set rather than from places with no meaningful
 earthquake exposure. Second, we estimate a same-earthquake design that compares
 villages shaken above the damage threshold (MMI$\geq$VI) with villages that felt
-the same shock at sub-damaging intensity (MMI in $[4,6)$). This local design
-identifies the incremental effect of crossing the damage threshold, not the total
-effect of exposure, but it corroborates the sign of the main estimate and is
-sharper under treated-village-weighted event inference.
+the same shock at sub-damaging intensity (MMI in $[4,6)$), a design that corroborates the sign of the main estimate.
 
 The decline in communal conflict is the paper's starting reduced-form result;
 its sharper contribution is compositional, using the divergent responses of
@@ -219,11 +212,7 @@ attributing the disagreement to differences in mechanism and context, and callin
 for precisely the mechanism-focused evidence we provide \citep{koubi2019}.
 What these studies cannot observe is \emph{why} a shock moves conflict in one
 direction rather than another, or whether a local decline is genuine suppression
-or mere relocation. Which force binds first sets the sign of the net effect on
-communal conflict. A shock lowers collective violence where it degrades the
-capacity to organize it faster than it raises the incentive to fight, and raises collective
-violence where it instead supplies coordination or legitimacy, the channel through
-which earthquakes \emph{increased} conflict in imperial China \citep{bai2023}.
+or mere relocation.
 Evidence of this kind, on which channels are and are not consistent with the data,
 is rarely available in this literature, and it speaks to the debate between
 opportunity-cost (\citealt{becker1968}; \citealt{dube_vargas2013}) and scarcity
@@ -242,20 +231,10 @@ windows are aligned to the survey calendar. This is a general caution for the
 growing body of work that merges the timing of physical shocks onto periodic
 household or village surveys, not a concern specific to our data. In showing it,
 we also provide the first village-level quasi-experimental estimate of the
-earthquake--conflict relationship for Indonesia, a country with both the highest
-tectonic activity among large economies and a documented history of localized
-communal violence \citep{barron_et_al2009}.
+earthquake--conflict relationship for Indonesia.
 
-The remainder of the paper is organized as follows.
-Section~\ref{sec:theory} develops the conceptual framework,
-Section~\ref{sec:data} describes the data, and
-Section~\ref{sec:identification} discusses the identification strategy.
-Section~\ref{sec:results} presents the level results, and
-Section~\ref{sec:robustness} examines threats to identification and
-robustness. Section~\ref{sec:mechanism} presents the compositional result
-that carries the paper and the channels it selects,
-Section~\ref{sec:external} compares the result against
-newspaper-based event data, and Section~\ref{sec:conclusion} concludes the
+The paper proceeds from design (Sections~\ref{sec:theory}--\ref{sec:identification}) to results and the limits of the evidence
+(Section~\ref{sec:results}); Section~\ref{sec:conclusion} concludes the
 paper.
 
 %===============================================================================
@@ -392,15 +371,7 @@ capacity dominates that force; if it does not, the estimate is the capacity effe
 alone, and the sign is the same either way.
 
 Second, and most sharply, the four acts should separate by input rather than by
-motive. General-equilibrium models of appropriation treat conflict as an activity
-into which shocks reallocate effort \citep{dalbo_dalbo2011}, and group-specific
-income changes can raise or lower \emph{communal} violence depending on whether
-they act on the opportunity-cost or the appropriation margin
-\citep{mitra_ray2014, berman_et_al2017}, so one shock can move different margins in
-opposite directions \citep{mcguirk_burke2020}. This mirrors the identification
-logic of \citet{dube_vargas2013}, who separate the opportunity-cost and rapacity
-forces by the opposite responses of conflict to labor-intensive and
-capital-intensive price shocks. We separate coordination from confrontation by the
+motive. We separate coordination from confrontation by the
 responses of four acts to the same shock: theft should rise as guardianship lapses,
 communal conflict should fall as mobilization becomes harder to supply, robbery
 should rise by less than theft because the encounter it needs becomes scarcer while
@@ -1492,28 +1463,20 @@ village boundaries.
 \end{sidewaystable}
 
 %===============================================================================
-\section{Threats to Identification and Robustness}
+\subsection{Threats to Identification and Robustness}
 \label{sec:robustness}
 
 This section does not search for a preferred specification; it asks whether the
 headline result survives the main threats to the design, and it is organized
-around those threats rather than around specifications. Pre-trend and sensitivity
-checks ask whether the estimate reflects differential pre-treatment dynamics;
-leave-one-out and drop-cohort exercises ask whether it is driven by a single
-earthquake, cohort, or province; alternative shaking thresholds and
-raster-to-village aggregation rules ask whether it depends on how exposure is
-defined; alternative clustering, Conley standard errors, and rare-outcome models
-ask whether inference is sensitive to spatial dependence or to the binary
-rare-event nature of the outcome; and bad-control and slope-balancing checks ask
-whether the conditioning set is insufficient or instead too close to the causal
-pathway. The answer is stable across most margins: the estimate remains
+around those threats rather than around specifications. The answer is stable
+across most margins: the estimate remains
 negative and close to the headline, though not significant under every weighting
 and unit of assignment; the exceptions are collected in the taking-stock
 subsection below. The full results
 are in the online appendix; for each check we state the question it poses, the
 answer, and its bearing on the main claim.
 
-\subsection{How Many Shocks? Stacked Event Design and Event-Level Inference}
+\subsubsection{How Many Shocks? Stacked Event Design and Event-Level Inference}
 \label{subsec:stacked}
 
 The design has 3,207 ever-treated villages, but they are not 3,207 independent
@@ -1657,7 +1620,7 @@ identification rests on the global designs of the rest of this section.
   \resizebox{\textwidth}{!}{\input{tables/tab_local_stacked_nb2005.tex}}
 \end{table}
 
-\subsection{Identification Threats}
+\subsubsection{Identification Threats}
 
 \paragraph{Treatment-outcome timing.}
 Because PODES conflict at wave $t$ covers the twelve months before May enumeration,
@@ -1884,7 +1847,7 @@ bounds are a cross-check on a tighter-lead estimator, not a bound on the headlin
 The full identified sets under both restriction families, and this scaling issue,
 are in Appendix~\ref{app:honestdid}, Table~\ref{tab:honestdid_nb2005}.
 
-\subsection{Regional Trends and Forbidden Comparisons}
+\subsubsection{Regional Trends and Forbidden Comparisons}
 \label{subsec:provwave}
 
 % [ADDED 2026-08-17] Numbers verified in
@@ -1959,7 +1922,7 @@ smoothly monotone.
 
 \input{tables/tab_decay_eventfe_nb2005.tex}
 
-\subsection{Robustness to Design and Spatial Structure}
+\subsubsection{Robustness to Design and Spatial Structure}
 \label{subsec:altmmi}
 
 The estimate survives the exposure, measurement, clustering, and spatial choices,
@@ -2022,7 +1985,7 @@ covariates to overturn the result. Nor is the effect an artifact of spatial
 correlation in the errors: Conley spatial-HAC standard errors \citep{conley1999} keep
 it significant at 1 percent (Appendix~\ref{app:robust_detail}).
 
-\subsection{Conditional Trends and Functional Form}
+\subsubsection{Conditional Trends and Functional Form}
 
 \paragraph{Rare-outcome functional form.}
 \label{subsec:clogit}
@@ -2095,7 +2058,7 @@ Section~\ref{subsec:honestdid}; the growth imbalance biases toward zero, so the
 effect is if anything understated (Appendix~\ref{app:robust_detail},
 Table~\ref{tab:badcontrol}).
 
-\subsection{Taking Stock}
+\subsubsection{Taking Stock}
 
 
 Several results are genuinely sensitive. HonestDiD is one
@@ -2134,7 +2097,7 @@ reported communal conflict after strong shaking within hazard-zone villages, wit
 no evidence of reversal but with only the first post-exposure horizon precisely
 estimated, not a universal or mechanism-decomposed law.
 
-\subsection{Limitations}
+\subsubsection{Limitations}
 \label{subsec:limitations}
 
 Three kinds of limitation bound how far these results travel. The first is
@@ -2194,7 +2157,7 @@ introduces some spatial-assignment error near boundaries. We return to these
 limits in the conclusion.
 
 %===============================================================================
-\section{The Composition of Disorder: Evidence and Mechanisms}
+\subsection{The Composition of Disorder: Evidence and Mechanisms}
 \label{sec:mechanism}
 
 Why would
@@ -2214,7 +2177,7 @@ rather than as proof of it, and we flag direct welfare and labor outcomes, for
 example from the National Socio-Economic Survey (Susenas), as the measurement
 that would convert this consistency into identification of the economic channel.
 
-\subsection{The Central Result: Theft Rises Where Communal Conflict Does Not}
+\subsubsection{The Central Result: Theft Rises Where Communal Conflict Does Not}
 \label{subsec:crime_discrimination}
 
 Table~\ref{tab:mechanism_crime_nb2005} estimates the same staggered design on
@@ -2495,7 +2458,7 @@ estimator all causal claims here rely on, the same reporter, on the same form,
 shows no treatment-correlated movement in items an earthquake has no reason to
 move.
 
-\subsection{Channels Consistent with the Evidence}
+\subsubsection{Channels Consistent with the Evidence}
 
 What follows is mechanism-consistent evidence, not a formal mediation
 decomposition: we do not claim to identify any channel's share of the effect. The
@@ -2554,7 +2517,7 @@ opportunity-cost force predicts \emph{more} conflict, a finding that welfare fal
 would sharpen rather than weaken this reading: it would show the motive demonstrably
 rising even as collective violence declines.
 
-\subsection{Which Capacity Inputs Move: Communication, Access, and Social Capital}
+\subsubsection{Which Capacity Inputs Move: Communication, Access, and Social Capital}
 \label{subsec:mech_mobilization}
 
 PODES measures two of the framework's capacity inputs directly. Strong
@@ -2641,7 +2604,7 @@ in tension with a communal decline: it measures recovery-oriented participation,
 not the contact and communication capacity inter-group violence requires. The full
 battery is in Appendix~\ref{app:mech_socialcapital}.
 
-\subsection{A Direct Test of the Capacity Channel}
+\subsubsection{A Direct Test of the Capacity Channel}
 \label{subsec:gotong}
 
 The channels above are inferred from what the shock does to inputs. PODES also
@@ -2688,7 +2651,7 @@ result as corroborating the capacity interpretation, not as establishing it.
   \input{tables/tab_gotong_nb2005.tex}
 \end{table}
 
-\subsection{Suggestive Heterogeneity}
+\subsubsection{Suggestive Heterogeneity}
 \label{subsec:mech_het}
 
 Having examined the village-level inputs of the contact and coordination
@@ -2780,28 +2743,7 @@ general monitoring channel, which is what a contact-and-mobilization account,
 rather than a generic restoration of order, would predict.
 
 %===============================================================================
-\section{External Event-Data Comparison}
-\label{sec:external}
 
-ACLED offers a useful but imperfect external check on a village-head-reported
-outcome. It covers Indonesia only from 2015, so it overlaps PODES in the
-2018--2024 waves and cannot validate the main 2009 Padang cohort. In the overlap,
-PODES communal conflict falls sharply ($-3.7^{***}$ percentage points) while ACLED events rise
-slightly (Appendix Table~\ref{tab:robust_acled_nb2005}); but reading the 24
-treated-village mob-violence events individually shows that two-thirds (16 of 24)
-are not inter-group communal fighting but vigilante, moral-policing, or
-crime-accusation actions against individual targets, several of them mob responses
-to alleged theft, the scarcity-channel sequela of the rising-theft result
-\citep{miguel2005}. The divergence is what the two measurement technologies
-predict and weakens the reporting-artifact reading: ACLED's media-driven counts
-rise where post-disaster coverage concentrates, whereas PODES is a census
-independent of media attention. ACLED therefore neither replicates nor overturns
-the village-level result; it captures a different, media-visible tail of disorder.
-The full event coding, and a coarser kabupaten-level comparison with the SNPK/NVMS
-dataset (2005--2014, \citealt{barron_et_al2016}), appear in
-Appendices~\ref{app:acled_events} and~\ref{app:snpk}.
-
-%===============================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 
@@ -3223,6 +3165,30 @@ finding.
 
 \section{ACLED Mob-Violence Events: Full Coding}
 \label{app:acled_events}
+
+\subsection*{External comparison, moved from the main text}
+\label{sec:external}
+
+ACLED offers a useful but imperfect external check on a village-head-reported
+outcome. It covers Indonesia only from 2015, so it overlaps PODES in the
+2018--2024 waves and cannot validate the main 2009 Padang cohort. In the overlap,
+PODES communal conflict falls sharply ($-3.7^{***}$ percentage points) while ACLED events rise
+slightly (Appendix Table~\ref{tab:robust_acled_nb2005}); but reading the 24
+treated-village mob-violence events individually shows that two-thirds (16 of 24)
+are not inter-group communal fighting but vigilante, moral-policing, or
+crime-accusation actions against individual targets, several of them mob responses
+to alleged theft, the scarcity-channel sequela of the rising-theft result
+\citep{miguel2005}. The divergence is what the two measurement technologies
+predict and weakens the reporting-artifact reading: ACLED's media-driven counts
+rise where post-disaster coverage concentrates, whereas PODES is a census
+independent of media attention. ACLED therefore neither replicates nor overturns
+the village-level result; it captures a different, media-visible tail of disorder.
+The full event coding, and a coarser kabupaten-level comparison with the SNPK/NVMS
+dataset (2005--2014, \citealt{barron_et_al2016}), appear in
+Appendices~\ref{app:acled_events} and~\ref{app:snpk}.
+
+%===============================================================================
+
 
 \begin{sidewaystable}[p]
   \centering
