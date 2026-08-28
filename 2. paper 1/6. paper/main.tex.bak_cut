@@ -1367,24 +1367,6 @@ Section~\ref{subsec:specrule} imposes the same province-by-wave structure under
 the CS estimator, which is the comparison the design intends
 (Appendix~\ref{app:region_detail}, Table~\ref{tab:region_check}).
 
-\paragraph{Population displacement.}
-A mechanical alternative is depopulation: if shaking drives residents out, the pool
-for collective violence shrinks. We do not test this with a first stage on
-population directly, because PODES does not record village population and household
-counts consistently after 2013 (Section~\ref{subsec:covtrends}), so any population
-regression would silently drop the post-2013 waves that carry most of our treated
-cohorts. The composition of the response nonetheless argues against a pure headcount
-story. Mechanical depopulation predicts that \emph{every} category of reported
-disorder should fall, since fewer residents generate fewer incidents of all kinds.
-Instead, theft \emph{rises} sharply over the same villages and waves while communal
-conflict falls (Section~\ref{sec:mechanism}): a village that had simply emptied out
-could not report \emph{more} property crime even as it reports \emph{less}
-collective violence. Mechanical displacement of this kind therefore cannot generate
-the decline. We cannot, however, rule out selective displacement of particular
-groups, which neither PODES nor our design observes; an external population source,
-such as the decennial Population Census, would be needed to probe that channel
-directly.
-
 \paragraph{Measured versus imputed exposure.}
 Exposure is built by matching each village-year to a ShakeMap record, and a
 village-year with no matching record is assigned zero shaking. That imputation is
@@ -1411,16 +1393,14 @@ anything conservative rather than manufactured by measurement error.
 \paragraph{Cohort and event dependence.}
 \label{subsec:loco}
 
-The estimate is not driven by any single cohort or earthquake. Re-estimating the
-no-controls CS(2021) ATT dropping each cohort in turn, every estimate stays
-negative and significant, $-0.0103$ to $-0.0194$ around the $\attHeadline$ full-sample
-benchmark: dropping the Padang cohort strengthens it to $-0.0194$, and dropping the
-positive G6 cohort strengthens it to $-0.0171$. This is a leave-one-cohort-out check, not a clean leave-one-event-out, because a single first-exposure cohort can bundle more than
-one earthquake (the 2018 Lombok and Palu events both fall in G7); the appendix
-draws this distinction explicitly. The weakest drop is G7, at $-0.0103$, still
-significant at 5 percent, and the equal-weight cohort average
-($-0.0182$) confirms the result is not a weighting artifact
-(Appendix~\ref{app:robust_detail}).
+The estimate is not driven by any single cohort. Dropping each cohort in turn leaves
+every estimate negative and significant, from $-0.0103$ to $-0.0194$ around the
+$\attHeadline$ benchmark; dropping Padang strengthens it to $-0.0194$ and dropping
+the positive G6 cohort to $-0.0171$, and the equal-weight cohort average
+($-0.0182$) confirms this is not a weighting artifact. Because two of the largest
+events fall in the same cohort, this is a leave-one-cohort-out and not a
+leave-one-earthquake-out check; the appendix draws the distinction and reports the
+full enumeration (Appendix~\ref{app:robust_detail}).
 
 \paragraph{Placebo and randomization inference.}
 \label{subsec:placebo_ri}
@@ -1688,6 +1668,32 @@ estimated, not a universal or mechanism-decomposed law.
 
 \subsubsection{Limitations}
 \label{subsec:limitations}
+
+One threat we cannot close is population displacement.
+If shaking drives residents out, the pool for collective violence shrinks and the
+decline is mechanical rather than behavioural. We report at the outset that we
+cannot test this, and we are specific about why. PODES records village population
+and household counts through 2011 and not at all from 2014 onward, and the waves
+from 2014 carry the cohorts that supply most of our identifying variation, so a
+first stage on headcounts would be estimated on precisely the waves the design
+does not use. The PODES counts are in any case a village-head report rather than
+an enumeration, and are not the instrument this question calls for. What the data
+do bound is the mechanical version of the story. Depopulation predicts that
+\emph{every} category of reported disorder falls, yet theft rises sharply over the
+same villages and waves while communal conflict falls
+(Section~\ref{sec:mechanism}): a village that had simply emptied out could not
+report \emph{more} property crime while reporting \emph{less} collective violence.
+That argument rules out depopulation as the sole account of the decline. It does
+not rule out depopulation occurring alongside something else, and it says nothing
+about selective displacement of particular groups, which neither PODES nor our
+design observes. Probing that channel directly requires the decennial Population Census at village
+level. We hold the 2010 round, but a single cross-section cannot measure change,
+and the 2020 round is not published as a national village-level file: its
+village figures appear in the \emph{Kecamatan Dalam Angka} volumes issued
+separately by each local statistical office, of which our hazard-zone sample
+spans 3,036. Assembling them is a data-collection exercise on the scale of the
+boundary harmonisation described in Appendix~\ref{app:boundary}, and we flag
+this as an open threat rather than one we have closed.
 
 Three kinds of limitation bound how far these results travel. The first is
 internal validity, set out in full above (Section~\ref{sec:robustness}):
