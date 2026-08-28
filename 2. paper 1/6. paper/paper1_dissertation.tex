@@ -178,7 +178,8 @@ design treats first exposure as an absorbing state because earthquake damage,
 reconstruction, and emergency-state presence outlast the shaking itself. An episodic design in which treatment can switch off
 \citep{dechaisemartin_dhaultfoeuille2026} gives a similar fresh-exposure effect
 of $-1.5$ percentage points. Both designs show the same time profile: the effect
-is concentrated in the wave of exposure and the wave after, and fades thereafter.
+is concentrated in the wave of exposure and the wave after, with later lags not
+precisely estimated.
 The identifying assumption is that exposed and not-yet-exposed villages in the same
 hazard zone would have followed parallel conflict trends. Under the preferred specification both outcomes pass the
 joint pre-trend test; under the conventional wave-fixed-effects panel that test
@@ -853,8 +854,13 @@ the May-aligned windows place each lag fully before the outcome.
 
 The distributed-lag results, and the timing artifact that unequally spaced
 survey panels create when exposure windows are misaligned, are documented in
-Section~\ref{sec:results}. CS(2021) remains the primary estimator for its
-explicit treatment of staggered timing.
+Section~\ref{sec:results}. CS(2021) remains the primary heterogeneity-robust staggered estimator for its
+explicit treatment of staggered timing. Two terms recur below and we fix them
+here. The preferred \emph{counterfactual specification} is the province-by-wave
+two-way fixed-effects design of Section~\ref{subsec:specrule}; the primary
+\emph{heterogeneity-robust staggered estimator} is CS(2021), which runs on the
+wave-effects panel because it cannot absorb interacted fixed effects. Every
+estimate below is labelled by the design it uses.
 
 \subsection{Complementary Estimand: Episodic Exposure (dCdH)}
 \label{subsec:dcdh}
@@ -936,10 +942,14 @@ the definition-stable co-primary, and, for reasons of statistical power we take 
 below, rest the paper's sharpest evidence on the cross-outcome composition contrast,
 whose identifying assumption we state explicitly in
 Section~\ref{subsec:crime_discrimination} rather than treat as absent. One feature of the estimation sample is worth stating here because it
-forecloses a natural objection: because every control enters lagged by one wave, the
-first (2005) wave drops out of the estimation for want of a prior wave to lag, so the
-estimation sample is entirely 2008--2024 and the composite outcome carries the
-consistent post-2008 definition throughout. Restricting the panel to 2008--2024
+forecloses a natural objection: The always-treated cohort, first exposed in 2005, is
+excluded, so every identified cohort is first exposed between 2008 and 2024. The
+2005 wave itself remains in the panel as a pre-treatment period for those
+cohorts, and it is the one wave in which the composite outcome uses the broader
+mass-brawl gate rather than the post-2008 communal subtypes. We therefore do not
+rest the result on the composite alone: the definition-stable \emph{warga} series
+and the identical-wording mass-brawl gate move in the same direction
+(Table~\ref{tab:robust_alt_outcome_nb2005}). Restricting the panel to 2008--2024
 explicitly is therefore a numerical no-op, and the composite's comparability caveat
 does not bind within the estimation sample. We therefore do not rest identification
 on an unconditional parallel-trends claim. We treat conditional parallel trends as
@@ -1127,7 +1137,8 @@ that margin; the test is passed only once province-by-wave effects are absorbed
 (Section~\ref{sec:robustness}). We therefore report both and state the claim in two
 parts we weight equally. First, the broad communal-conflict measure falls after
 strong exposure ($\attHeadline$), the more precise but less definition-stable reading. Second, the fully
-comparable, pre-trend-clean \emph{warga} series does not rise, and is negative on
+comparable \emph{warga} series, whose joint pre-trend passes under the preferred
+province-by-wave specification, does not rise, and is negative on
 the absorbing TWFE, Sun--Abraham onset, and CS dynamic margins, the cleaner but
 less precise reading. The two agree in sign and differ mainly in precision. The
 safest joint statement, robust to whichever outcome a reader trusts more, is that
@@ -1554,11 +1565,8 @@ naive independent-events value, because the assignment unit is the earthquake an
 there are few of them. The equal-event mean, $-0.0148$, is
 not distinguishable from zero ($p = 0.34$): the effect survives shock-level
 inference when earthquakes are weighted by how many villages they treat, and does
-not when each of the 19 counts equally.
-We report every event-level estimand, weighting, and inference procedure side by
-side in Table~\ref{tab:event_inference}, and detail the stacked construction in
-Appendix~\ref{app:event_inference_detail}, so that the main results table does not
-understate uncertainty.
+not when each of the 19 counts equally. We detail the stacked construction in
+Appendix~\ref{app:event_inference_detail}.
 
 The treated-village-weighted average and the equal-event mean are estimates of
 two different estimands, and the distinction deserves one plain statement. Let
@@ -1568,7 +1576,10 @@ by the number of villages the earthquake first exposed: it answers what happened
 to the average exposed village, and it is the event-level counterpart of the
 village-level estimates reported throughout the paper, the preferred ATT
 included, since any village panel weights earthquakes by the number of villages
-they treat. The equal-event mean ($-0.0148$, $p = 0.34$) counts each of the 19
+they treat. Its point estimate coincides numerically with the village-level ATT reported
+elsewhere in the paper; the two are distinct estimands that happen to agree to four
+decimals, and only the village-level estimate is precisely estimated.
+The equal-event mean ($-0.0148$, $p = 0.34$) counts each of the 19
 earthquakes once: it answers what the average earthquake does to its footprint.
 The paper's headline claim is about the first estimand, because the question
 posed in the introduction is what strong shaking does to the villages it
@@ -1592,11 +1603,8 @@ which the framework of Section~\ref{sec:theory} predicts: if what a
 village draws on to organise extends beyond the village, the effect should be
 carried by earthquakes with large damaging footprints and absent for small ones,
 so an unweighted average over events should be attenuated toward zero. That is
-what we find. The
-equal-weighted mean of the 19 event-specific estimates is $-0.015$, itself not
-distinguishable from zero ($p = 0.34$); read against the prediction this is the
-shape the framework implies, though the reading is post hoc, and
-the average masks a stark split. Among the six earthquakes with the largest on-land damaging footprints,
+what we find, though the reading is post hoc, and the equal-weighted mean masks a
+stark split. Among the six earthquakes with the largest on-land damaging footprints,
 the mean effect is $-0.038$, with five of the six negative at the 10 percent
 level (four at 5 percent) and the strongest
 suppression reaching $-0.098$; among the thirteen smaller-footprint
@@ -1783,8 +1791,11 @@ persists but is smaller and less robust than the pooled estimate, and because th
 fixed effects absorb most of the regional variation from which communal conflict is
 identified, we read this absorbing-indicator contrast as a demanding lower bound
 rather than as the headline number. The preferred specification of
-Section~\ref{subsec:specrule} imposes the same province-by-wave structure under
-the CS estimator, which is the comparison the design intends
+Section~\ref{subsec:specrule} imposes the same province-by-wave structure, which
+is the comparison the design intends. Because the Callaway--Sant'Anna estimator
+cannot absorb interacted fixed effects, that specification is estimated by two-way
+fixed effects with village and province-by-wave effects; CS(2021) enters the
+robustness battery under wave effects, and we label each estimate accordingly
 (Appendix~\ref{app:region_detail}, Table~\ref{tab:region_check}).
 
 \paragraph{Population displacement.}
@@ -1823,10 +1834,14 @@ highest, roughly doubles it to $-0.0310$ ($p < 0.001$), and the
 definition-consistent \emph{warga} outcome attains significance there for the only
 time in the paper ($-0.0124$, $p = 0.04$). We do not read the second check as a
 clean measurement experiment, because restricting to later waves also changes the
-cohorts, the calendar period, and the length of the post-exposure window. What both
-checks establish is the direction: imputed exposure puts genuinely shaken villages
-into the control group, which pulls the estimate toward zero, so the headline is if
-anything conservative rather than manufactured by measurement error.
+cohorts, the calendar period, and the length of the post-exposure window. Both checks are
+consistent with attenuation from exposure misclassification: imputed exposure puts
+genuinely shaken villages into the control group, which pulls the estimate toward
+zero under classical misclassification. We stop short of asserting the sign of the
+bias, because the measured share varies systematically across waves, and
+missingness correlated with era, geography, or event size need not attenuate. What
+the checks do establish is that the estimate survives when the imputed
+village-waves are removed.
 
 \paragraph{Cohort and event dependence.}
 \label{subsec:loco}
@@ -2155,26 +2170,20 @@ than on experimental assignment, and the sign of the primary staggered estimate 
 not survive relative-magnitudes violations of that assumption larger than a
 quarter of the worst movement observed in the pre-period.
 
-Three weaknesses are shared across the designs in
-Table~\ref{tab:convergence} and we state them together rather than let each
-surface separately. First, the conditional parallel-trends test is passed only
-once province-by-wave effects are absorbed (joint $p = 0.64$); with wave effects
-alone it is rejected ($p = 0.01$), as it is in the stacked within-earthquake
-design ($p = 0.03$). The convergence of the point estimates is therefore not
-matched by a convergence of pre-trend diagnostics, and readers who require the
-latter should weight the province-by-wave rows. Second, treatment is assigned by
-earthquakes rather than by villages, and there are only 19 to 24 of them; village
-clustering accordingly overstates precision, and the equal-event mean is not
-significant at conventional levels ($p = 0.34$). Third, the
-definition-consistent \emph{warga} outcome moves in the same direction throughout
-but never attains conventional significance on the specification that passes the
-pre-trend test ($-0.0038$ at the wave of exposure, $p = 0.42$). Its
-pre-exposure mean is 3.6 percent against 6.1 for the composite, so it carries
-roughly half the power; we read it as corroborating in sign rather than as
-independent confirmation, and we rest the sharper claim on the compositional
-evidence of Section~\ref{sec:mechanism}, which is the one result that survives
-earthquake-level inference under either weighting ($+0.095$, $p = 0.015$ weighted
-by treated villages; $+0.061$, $p = 0.046$ counting each earthquake once).
+The three weaknesses shared across the designs in
+Table~\ref{tab:convergence} are the ones just stated: the conditional
+parallel-trends test is passed only once province-by-wave effects are absorbed,
+treatment is assigned by 19 to 24 earthquakes rather than by villages so that
+village clustering overstates precision, and the definition-consistent
+\emph{warga} outcome moves in the same direction throughout but never attains
+conventional significance on the specification that passes the pre-trend test
+($-0.0038$ at the wave of exposure, $p = 0.42$). Its pre-exposure mean is 3.6
+percent against 6.1 for the composite, so it carries roughly half the power; we
+read it as corroborating in sign rather than as independent confirmation. We rest
+the sharper claim on the compositional evidence of Section~\ref{sec:mechanism},
+the one result that survives earthquake-level inference under either weighting
+($+0.095$, $p = 0.015$ weighted by treated villages; $+0.061$, $p = 0.046$
+counting each earthquake once).
 
 The second limitation is external validity. Our estimand is a local,
 intent-to-treat effect. The sample is restricted to villages inside Indonesia's
@@ -2197,9 +2206,10 @@ outcome, with dedicated reporting-artifact placebo outcomes
 (Section~\ref{sec:mechanism}), and with independent newspaper-based event data
 (Section~\ref{sec:external}), but we cannot rule it out entirely. Seismic exposure,
 in turn, is a modeled ShakeMap intensity rather than a direct reading of local
-ground motion, so classical measurement error in exposure is likely to attenuate
-our estimates toward zero, which means the reduced-form magnitudes are best read
-as conservative. Village boundaries are harmonized from BPS shapefiles that are
+ground motion, so measurement error in exposure is consistent with
+attenuation toward zero. As in Section~\ref{sec:robustness} we do not treat the
+sign of that bias as guaranteed, because the missingness behind it varies
+systematically across waves. Village boundaries are harmonized from BPS shapefiles that are
 not exactly contemporaneous with every wave (Appendix~\ref{app:boundary}), which
 introduces some spatial-assignment error near boundaries. We return to these
 limits in the conclusion.
@@ -2546,9 +2556,8 @@ construction and raise wages rather than collapse them \citep{kirchberger2017},
 lowering the return from conflict, opposite to the income-destruction channel
 \citep{dube_vargas2013}.
 
-The rising theft signals active individual-predation incentives, though on its own
-Whether that reflects a lower return to honest work or a higher return to
-appropriation, the two income-side forces of \citet{dube_vargas2013}, neither
+The rising theft signals active individual-predation incentives. Whether that
+reflects a lower return to honest work or a higher return to appropriation, the two income-side forces of \citet{dube_vargas2013}, neither
 requires inter-group coordination and both push individual predation upward.
 What the composition does establish is that these incentives, however generated, do
 \emph{not} convert into

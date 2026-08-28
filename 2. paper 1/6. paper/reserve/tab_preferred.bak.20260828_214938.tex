@@ -1,0 +1,35 @@
+% Auto-generated oleh 23_preferred_nb2005.do + build_preferred_table.py
+\begin{tabular}{lcc}
+\toprule
+ & Any communal & \emph{Warga} \\
+ & conflict & (definition-stable) \\
+\midrule
+Absorbing exposure, no covariates & $-0.0137^{***}$ & $-0.0024$ \\
+ & $(0.0039)$ & $(0.0031)$ \\
+\addlinespace
+Absorbing exposure, baseline covariates & $-0.0148^{***}$ & $-0.0031$ \\
+ & $(0.0040)$ & $(0.0031)$ \\
+\addlinespace
+\quad Event study: wave of exposure & $-0.0169^{***}$ & $-0.0038$ \\
+ & $(0.0060)$ & $(0.0047)$ \\
+\addlinespace
+\quad Event study: one wave after & $-0.0208^{***}$ & $-0.0051$ \\
+ & $(0.0065)$ & $(0.0051)$ \\
+\addlinespace
+\midrule
+Pre-trend joint $p$ (leads $-4,-3,-2$) & 0.638 & 0.700 \\
+Pre-exposure mean & 0.0613 & 0.0365 \\
+Effect as \% of pre-exposure mean & -24.2 & -8.5 \\
+Observations & 227,045 & 227,045 \\
+\bottomrule
+\multicolumn{3}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\footnotesize All columns include village and
+province $\times$ wave fixed effects, with the always-treated cohort excluded,
+which removes the units that have no pre-period rather than every forbidden
+comparison. Standard errors clustered at the
+village level. Covariates are PODES 2003 baseline characteristics interacted with
+wave dummies. The two event-study rows come from a single regression that also
+includes leads at $-4$, $-3$ and $-2$ and lags at $+2$, $+3$ and $+4$; the latter
+are jointly indistinguishable from zero (composite $p = 0.38$), so the effect is
+confined to the two waves following exposure. $^{*}p<0.1$, $^{**}p<0.05$,
+$^{***}p<0.01$.}\\
+\end{tabular}
