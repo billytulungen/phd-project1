@@ -2097,12 +2097,6 @@ Table~\ref{tab:badcontrol}).
 
 \subsection{Taking Stock}
 
-The negative effect of first strong exposure on reported communal conflict
-holds across the great majority of tests in this section: leave-one-cohort
-exclusions, randomization inference, alternative MMI thresholds,
-village and kabupaten clustering and Conley spatial-HAC corrections, the
-definition-consistent outcome, spatial-spillover corrections, Oster stability,
-province-by-wave fixed effects, and conditional-logit and Poisson forms.
 
 Several results are genuinely sensitive. HonestDiD is one
 of them: on the preferred specification the sign survives relative-magnitudes
@@ -2127,7 +2121,7 @@ mean of the 19 event-specific effects is $-0.015$ ($p = 0.34$), with 12 of 19
 events negative.
 The forward-lag placebo is small and statistically insignificant
 ($-0.0045$, $p = 0.40$), so the design shows no sign of anticipation, although the
-other pre-trend diagnostics remain mixed for the composite outcome. Finally, parallel trends is mixed under the conventional wave-fixed-effects
+other pre-trend diagnostics remain mixed for the composite outcome. Finally, the parallel-trends evidence is mixed under the conventional wave-fixed-effects
 specification: the joint Wald test rejects for both outcomes, while the average
 lead does not, and the preferred province-by-wave specification passes for both
 ($p = 0.64$ composite, $p = 0.70$ \emph{warga}), as the economic reasoning of
@@ -2542,13 +2536,9 @@ lowering the return from conflict, opposite to the income-destruction channel
 \citep{dube_vargas2013}.
 
 The rising theft signals active individual-predation incentives, though on its own
-it does not identify one. Theft can rise because lost income lowers the return to
-honest work (an opportunity-cost force), or because weakened guardianship, abandoned
-dwellings, and aid inflows raise the return to appropriation (a rapacity force)
-\citep{berman_et_al2017}, the two opposing income-side forces of
-\citet{dube_vargas2013}; both are instances of the standard response of crime to
-economic incentives \citep{draca_machin2015}. None of
-these requires inter-group coordination, and all push individual predation upward.
+Whether that reflects a lower return to honest work or a higher return to
+appropriation, the two income-side forces of \citet{dube_vargas2013}, neither
+requires inter-group coordination and both push individual predation upward.
 What the composition does establish is that these incentives, however generated, do
 \emph{not} convert into
 collective violence: whatever raises theft leaves assault and communal fighting
