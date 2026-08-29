@@ -8,6 +8,7 @@ ROWS=[('abs_noctrl','Absorbing exposure, no covariates'),
       ('lag0','\\quad Event study: wave of exposure'),
       ('lag1','\\quad Event study: one wave after')]
 pa=B[('conflict_any','abs_ctrl')]; pw=B[('conflict_warga','abs_ctrl')]
+na=B[('conflict_any','abs_noctrl')]; nw=B[('conflict_warga','abs_noctrl')]
 L=[r'% Auto-generated oleh 23_preferred_nb2005.do + build_preferred_table.py',
    r'\begin{tabular}{lcc}',r'\toprule',
    r' & Any communal & \emph{Warga} \\',
@@ -21,7 +22,10 @@ L+=[r'\midrule',
  f'Pre-trend joint $p$ (leads $-4,-3,-2$) & {pa.pre_p:.3f} & {pw.pre_p:.3f} \\\\',
  f'Pre-exposure mean & {pa.premean:.4f} & {pw.premean:.4f} \\\\',
  f'Effect as \\% of pre-exposure mean & {100*pa.b/pa.premean:.1f} & {100*pw.b/pw.premean:.1f} \\\\',
- f'Observations & {int(pa.n):,} & {int(pw.n):,} \\\\',
+ # N differs by row: the no-covariate spec keeps villages whose PODES 2003
+ # baseline characteristics are missing. Reporting one N understated that.
+ f'Observations, covariate rows & {int(pa.n):,} & {int(pw.n):,} \\\\',
+ f'Observations, no-covariate row & {int(na.n):,} & {int(nw.n):,} \\\\',
  r'\bottomrule',
  r'\multicolumn{3}{p{0.88\textwidth}}{\footnotesize All columns include village and',
  r'province $\times$ wave fixed effects, with the always-treated cohort excluded, so',
