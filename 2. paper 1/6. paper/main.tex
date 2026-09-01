@@ -2,7 +2,7 @@
 % main.tex
 % Do Earthquakes Reduce Communal Conflict?
 %                              Evidence from Indonesia's Seismic Zone
-% This version: 26 August 2026
+% This version: 1 September 2026
 %===============================================================================
 \documentclass[12pt,a4paper]{article}
 
@@ -94,7 +94,7 @@
   \end{minipage}
 
   \vspace{0.7cm}
-  {\normalsize This version: 26 August 2026. \textit{Dissertation Draft, Do Not Cite}\par}
+  {\normalsize This version: 1 September 2026. \textit{Dissertation Draft, Do Not Cite}\par}
 
   \vspace{1.1cm}
   \begin{abstract}
@@ -1638,7 +1638,7 @@ alone, and dropping paved-road access leaves it essentially unchanged ($-0.0155$
 $p = 0.011$). Because the shock is physically exogenous this insensitivity is
 expected: the covariates are not needed to identify the effect. The time-varying
 variants, including one that lets each covariate trace a wave-specific path, and
-their pre-trend diagnostics are in Appendix~\ref{app:relocated}; the residual
+their pre-trend diagnostics are in Appendix~\ref{app:designdetail}; the residual
 imbalance there is a growth \emph{slope} whose direction biases toward zero, so
 the effect is if anything understated (Appendix~\ref{app:robust_detail},
 Table~\ref{tab:badcontrol}).
@@ -1685,16 +1685,34 @@ estimated, not a universal or mechanism-decomposed law.
 \subsubsection{Limitations}
 \label{subsec:limitations}
 
-One threat we cannot close is population displacement.
+A second threat is population displacement.
 If shaking drives residents out, the pool for collective violence shrinks and the
-decline is mechanical rather than behavioural. We report at the outset that we
-cannot test this, and we are specific about why. PODES records village population
-and household counts through 2011 and not at all from 2014 onward, and the waves
-from 2014 carry the cohorts that supply most of our identifying variation, so a
-first stage on headcounts would be estimated on precisely the waves the design
-does not use. The PODES counts are in any case a village-head report rather than
-an enumeration, and are not the instrument this question calls for. What the data
-do bound is the mechanical version of the story. Depopulation predicts that
+decline is mechanical rather than behavioural. We can test this only in part, and
+we are specific about the limits. PODES records village population and household
+counts through 2011 and not at all from 2014 onward, so the cohorts first exposed
+in 2008 and 2011 can be checked while the later cohorts, which supply most of the
+identifying variation, cannot. On the 130,052 village-waves for which counts
+exist, exposure does reduce headcounts: log population falls by $-0.0121$
+(standard error $0.0055$, $p = 0.03$) and log households by $-0.0141$
+($0.0059$, $p = 0.02$), that is by about 1.2 and 1.4 percent. Displacement is
+therefore real rather than absent, but it is far too small to carry the result.
+On the same restricted sample the communal-conflict effect is $-0.0118$ against a
+5.1 percent pre-exposure rate among the ever-treated, a fall of roughly 23
+percent. For a 1.2 percent loss of population to produce that mechanically, the
+elasticity of reported conflict with respect to village population would have to
+be about nineteen. A natural objection is that the PODES counts are a village-head report rather than
+an enumeration, so the first stage could be attenuated by measurement error. We
+check this against the instrument the objection has in mind. Matching the
+2010 Population Census village-level counts to the closest PODES wave, 2011,
+gives 35,628 of our in-sample villages, and the two measures agree closely: the
+correlation is 0.99 in levels and in logs, the median ratio of PODES to census
+population is 1.01, and a log-log regression has a slope of 0.970 (standard error
+0.001). The village-head report is therefore very nearly the census count, and
+correcting the first stage for the implied compression would move it from
+$-1.2$ to about $-1.25$ percent, far too little to change the comparison above.
+What the census cannot supply is the panel itself: it is decennial, so it gives at
+most two points across our window and cannot be aligned with treatment timing at
+the wave level. What the data also bound is the mechanical version of the story. Depopulation predicts that
 \emph{every} category of reported disorder falls, yet theft rises sharply over the
 same villages and waves while communal conflict falls
 (Section~\ref{sec:mechanism}): a village that had simply emptied out could not
@@ -1708,7 +1726,7 @@ cross-section and cannot measure change, and the 2020 round is not published as 
 national village-level file, its village figures appearing only in the
 \emph{Kecamatan Dalam Angka} volumes issued separately by each local statistical
 office, of which our hazard-zone sample spans 3,036
-(Appendix~\ref{app:relocated}). We flag this as an open threat rather than one we
+(Appendix~\ref{app:designdetail}). We flag this as an open threat rather than one we
 have closed.
 
 Three kinds of limitation bound how far these results travel. The first is
@@ -2589,12 +2607,12 @@ inter-group conflict thus responds to the inter-group moderator and not to the
 general monitoring channel, which is what a contact-and-mobilization account,
 rather than a generic restoration of order, would predict.
 
-\section{Material Relocated from the Main Text}
-\label{app:relocated}
+\section{Supporting Detail on Design and Robustness}
+\label{app:designdetail}
 
-This appendix holds material moved out of the main text during revision because
-it is detail a referee may wish to consult rather than argument the main text must
-carry. Nothing here has been altered other than the removal of duplicate labels.
+This appendix holds detail supporting the design and robustness discussion of the
+main text: raw cohort paths, the case for the absorbing treatment definition, the
+hazard-zone restriction, the intensity ladder, and the full robustness battery.
 
 
 \subsection{Raw Outcome Paths by Cohort}
@@ -2623,7 +2641,7 @@ correspondingly noisy; the 2014 cohort is omitted from the figure for that reaso
   \label{fig:cohortpaths}
 \end{figure}
 
-\subsection{Intensity ladder detail and RD footnote}
+\subsection{The Intensity Ladder and the Regression-Discontinuity Alternative}
 The conceptual framework predicts a dose-response relationship. We report the
 threshold estimates but do not claim to have identified one. Under the absorbing
 first-exposure design the effect strengthens from $\mmiTwfeV^{***}$
@@ -2661,7 +2679,7 @@ them.
 
 \subsection{Event Study}
 
-\subsection{Estimator-comparison framing}
+\subsection{Estimator Comparison}
 Table~\ref{tab:estimator_comparison} collects every estimator for the primary
 baseline in one place (Figure~\ref{fig:estimator_comparison} in the appendix plots
 the same estimates). Across
@@ -2735,7 +2753,7 @@ argument on the heterogeneity-robust estimators instead; the estimate strengthen
 instead of weakening (Appendix~\ref{app:robust_detail},
 Figure~\ref{fig:bacon_nb2005}).
 
-\subsection{Three-argument defense of absorbing treatment}
+\subsection{Why the Absorbing Treatment Definition}
 forever after its first strong shock requires justification. Three arguments
 support it. First, the conceptual framework (Section~\ref{sec:theory}) predicts
 hysteresis: the shock disrupts physical and institutional inputs to collective
@@ -2756,7 +2774,7 @@ post-earthquake state, the episodic design (Section~\ref{subsec:dcdh}) the effec
 of fresh exposure regardless of history, and the two agree in sign and are close
 in magnitude ($-0.019$ versus $-0.015$).
 
-\subsection{KRB endogeneity defence and full-sample estimates}
+\subsection{Is the Hazard-Zone Restriction Endogenous?}
 earthquakes we study. The KRB zones we use are dated to 2010 in the source files;
 on that vintage they postdate the
 2004--2009 events (Aceh, Yogyakarta, Padang) and predate the later ones (Aceh
@@ -2783,7 +2801,7 @@ is $-0.0187$ for the composite ($p<0.001$) and $-0.0063$ for \emph{warga}
 attenuates the estimate mildly as the control pool becomes more heterogeneous, and
 does not remove it.
 
-\subsection{Design and spatial robustness battery, recited check by check}
+\subsection{The Robustness Battery}
 The estimate survives the exposure, measurement, clustering, and spatial choices,
 all detailed in the appendix. The MMI~VI cutoff is not special: the effect stays negative and significant at
 broader MMI$\geq$V ($\mmiTwfeV^{***}$) and at narrower MMI$\geq$VII
@@ -3846,8 +3864,7 @@ controls.
 \label{app:mech_mobilization}
 
 Two outcomes from the communication-infrastructure battery in
-Section~\ref{subsec:mech_mobilization} are reported here rather than in the
-main text because their pre-trends fail the CS(2021) diagnostic. The absence
+Section~\ref{subsec:mech_mobilization} are reported here. The absence
 of any mobile signal is essentially unchanged after exposure, while any
 street lighting rises by 6.1 percentage points, but in both cases the
 aggregate pre-treatment event-study mean is itself large and significant, so
@@ -3872,8 +3889,7 @@ pre-trend fails ($p<0.001$), we do not interpret it as a mechanism estimate.
 \label{app:mech_socialcapital}
 
 Three further outcomes from the social-capital battery in
-Section~\ref{subsec:mech_socialcapital} are reported here rather than in the
-main text because their pre-trends fail the CS(2021) diagnostic. The presence
+Section~\ref{subsec:mech_socialcapital} are reported here. The presence
 of any active sports-activity group falls after exposure, its count moves in
 the opposite direction, and the inverse-hyperbolic-sine of total village
 community institutions declines in the 2018--2024 panel, but in each case the
@@ -3892,7 +3908,7 @@ caution against causal interpretation.
   \input{tables/tab_mech_socialcapital_nb2005.tex}
 \end{table}
 
-\section{Heterogeneity: Warga Salvage and Group Structure}
+\section{Heterogeneity on the Definition-Stable Outcome and Group Structure}
 \label{app:het_extra}
 
 This appendix reports two heterogeneity exercises discussed in
@@ -3911,7 +3927,7 @@ polarization specifically.
 
 \begin{table}[H]
   \centering
-  \caption{Warga Salvage: Composite versus Definition-Stable Outcome by Moderator
+  \caption{Composite versus Definition-Stable Outcome by Moderator
     (2005-Boundary Panel)}
   \label{tab:het_warga}
   \footnotesize

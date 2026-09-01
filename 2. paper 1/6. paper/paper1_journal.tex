@@ -2,7 +2,7 @@
 % paper1_journal.tex
 % Do Earthquakes Reduce Communal Conflict?
 %                              Evidence from Indonesia's Seismic Zone
-% This version: 26 August 2026
+% This version: 1 September 2026
 %===============================================================================
 \documentclass[12pt,a4paper]{article}
 
@@ -95,7 +95,7 @@
   \end{minipage}
 
   \vspace{0.7cm}
-  {\normalsize This version: 28 August 2026.\par}
+  {\normalsize This version: 1 September 2026.\par}
 
   \vspace{1.1cm}
   \begin{abstract}
@@ -794,11 +794,9 @@ one wave for about 21 percent of ever-treated villages. Re-timing first exposure
 to the first survey wave enumerated \emph{after} the initial MMI$\geq$VI event
 removes that calendar artifact and returns the \emph{average} pre-trend to
 insignificance (composite $p = 0.33$; \emph{warga} $p = 0.56$). The averaged
-diagnostic is not the whole story, however: a joint Wald test over the
-pre-treatment group-time cells still rejects for the composite outcome
-($\chi^{2}(15) = 42.9$, $p < 0.001$) and also, less strongly, for the
-definition-stable \emph{warga} outcome
-($\chi^{2}(15) = 29.4$, $p = 0.014$). We therefore carry the pre-trend as
+diagnostic is not the whole story, however: the joint Wald test over the
+pre-treatment group-time cells still rejects for both outcomes under wave fixed
+effects (Section~\ref{subsec:eventstudy}). We therefore carry the pre-trend as
 an open caveat rather than a settled diagnostic. Section~\ref{sec:robustness} discloses the individual
 leads in full and reports the HonestDiD sensitivity bounds
 (Section~\ref{subsec:honestdid}), which are the binding constraint on what this
@@ -940,8 +938,9 @@ The two-way fixed-effects benchmark (Appendix Table~\ref{tab:main_nb2005}) tells
 The episodic estimator of de Chaisemartin and D'Haultfoeuille \citeyearpar{dechaisemartin_dhaultfoeuille2026}, which identifies the effect only when a village switches into fresh exposure, gives $-0.015^{***}$ (SE $=0.004$), with dynamics that decay from $-0.015$ to $-0.005$ across horizons, matching the absorbing event study. Its joint placebo test does not reject ($p = 0.056$), though the nearest individual placebo, $+0.010$, is significant at 5 percent with the opposite sign; the full estimates and placebo panel are in Appendix Table~\ref{tab:dcdh_nb2005}.
 
 Table~\ref{tab:estimator_comparison} collects every estimator for the primary baseline (plotted in Appendix Figure~\ref{fig:estimator_comparison}): across heterogeneity-robust and conventional estimators, and across the absorbing and episodic treatment definitions, the estimate ranges from $-0.013$ to $-0.020$ and every confidence interval lies below zero; the imputation estimator of \citet{borusyak_et_al2024} gives a similar, more precisely estimated effect ($-0.0132$, $p < 0.01$) under a stronger identifying assumption.
-Our preferred \emph{specification} remains the province-by-wave design of
-Section~\ref{subsec:specrule}; CS(2021) is the estimator we carry through the
+Across estimators the question is not which number to believe but whether any of
+them overturns the others, and none does. Our preferred \emph{specification}
+remains the province-by-wave design of Section~\ref{subsec:specrule}; CS(2021) is the estimator we carry through the
 robustness battery because it is the one for which the largest set of published
 diagnostics exists.
 
@@ -977,9 +976,10 @@ the strongest evidence, because its own pre-lead rejects at 5 percent
 \subsection{Intensity Gradient}
 \label{subsec:intensity}
 
-The conceptual framework predicts a dose-response relationship. We report the threshold estimates but do not claim to have identified one. Under the absorbing design the effect strengthens from $\mmiTwfeV^{***}$ at MMI$\geq$V to $\mmiTwfeVI^{***}$ at MMI$\geq$VI and then stops strengthening, and the CS(2021) counterpart at MMI$\geq$VII, $\mmiCsVII$, loses significance on a much smaller cohort (1,436 ever-treated villages against 3,207). Because changing the threshold also changes which cohorts and earthquakes enter the treated group, the ladder is not a pure intensity contrast holding composition fixed.\footnote{Nor is a regression discontinuity at MMI~VI available: the cutoff is a classification convention rather than a treatment assignment rule, and ShakeMap intensities reach villages in contoured raster bands heaped near integer values, so there is no smooth running variable at the boundary; Appendix~\ref{app:robust_detail} sets out the detail.} A cleaner test compares villages struck by the same earthquake at damaging versus sub-damaging intensity; the stacked design of Section~\ref{sec:robustness} does exactly that, and we rest the intensity argument on it rather than on the threshold ladder.
+The conceptual framework predicts a dose-response relationship, and the effect does strengthen from MMI$\geq$V to MMI$\geq$VI before flattening. We do not claim to have identified a dose response, because changing the threshold also changes which cohorts and earthquakes enter the treated group, so the ladder is not a pure intensity contrast holding composition fixed; nor is a regression discontinuity at MMI~VI available, since the cutoff is a classification convention rather than a treatment assignment rule. Appendix~\ref{app:designdetail} gives the ladder and the discontinuity argument in full. A cleaner test compares villages struck by the same earthquake at damaging versus sub-damaging intensity; the stacked design of Section~\ref{sec:robustness} does exactly that, and we rest the intensity argument on it rather than on the threshold ladder.
 
 \subsection{Event Study}
+\label{subsec:eventstudy}
 
 Figure~\ref{fig:eventstudy_nb2005} presents the event study on the preferred
 specification. The diagnostics discussed in the rest of this subsection are those
@@ -1001,9 +1001,8 @@ of Section~\ref{subsec:honestdid} show that the aggregate post-treatment estimat
 carries almost no margin against residual violation. We therefore carry the
 definition-stable \emph{warga} measure as a co-primary outcome on two grounds: it is
 fully comparable across all seven waves, and its pre-trend is the milder of the
-two. Under wave fixed effects both outcomes reject the joint Wald test
-($p = 0.014$ for \emph{warga} against $p < 0.001$ for the composite), and under the
-preferred province-by-wave specification both pass ($p = 0.70$ and $p = 0.64$).
+two. Its joint pre-trend rejects less strongly than the composite's under wave fixed
+effects, and both pass under the preferred specification.
 
 We also ask whether the test had the power to detect a violation in the first place
 \citep{roth2022}, and two points follow. The calculation refers to the pre-test the
@@ -1217,9 +1216,9 @@ stark split. Among the six earthquakes with the largest on-land damaging footpri
 the mean effect is $-0.038$, with five of the six negative at the 10 percent
 level (four at 5 percent) and the strongest
 suppression reaching $-0.098$; among the thirteen smaller-footprint
-events the mean is close to zero ($-0.004$). What makes an earthquake ``major'' here is its
-on-land damaging \emph{footprint}, the number of villages it shakes at MMI$\geq$VI,
-not its seismic magnitude: raw magnitude does not predict the per-event effect, and
+events the mean is close to zero ($-0.004$). What makes an earthquake ``major'' here is the size of its on-land damaging
+\emph{footprint}, measured by the number of sample villages for which it is the
+first MMI$\geq$VI exposure, not its seismic magnitude: raw magnitude does not predict the per-event effect, and
 the two largest-magnitude events in the window, both deep offshore ruptures that
 delivered little damaging shaking to inhabited land, have small footprints and
 near-zero effects. This is the intensity-based notion of exposure standard in the
@@ -1328,14 +1327,10 @@ PODES 2003 baseline set, all significant (Appendix
 Table~\ref{tab:badcontrol}). The specification least exposed to bad-control
 concerns, with every covariate fixed at its strictly pre-treatment 2005 level,
 gives $-0.0148$; its own pre-trend is itself positive and rejects
-($+0.0151$, $p < 0.01$), which again works against the finding, not for it. Conditional on the covariates, the two summary
-pre-trend diagnostics give a mixed verdict: the average lead is insignificant for
-both outcomes, but a joint Wald test over the pre-treatment group-time cells rejects
-for the composite ($\chi^{2}(15) = 42.9$, $p < 0.001$) and also for the
-definition-stable \emph{warga} outcome
-($\chi^{2}(15) = 29.4$, $p = 0.014$; Appendix
-Figure~\ref{fig:eventstudy_appendix}). We therefore
-do not treat either pre-period as clean. What further limits the claim is the
+($+0.0151$, $p < 0.01$), which again works against the finding, not for it. Conditional on the covariates the pre-trend verdict is the mixed one reported in
+Section~\ref{subsec:eventstudy}: the average lead is insignificant for both
+outcomes, the joint Wald test rejects for both, and we do not treat either
+pre-period as clean. What further limits the claim is the
 power of these tests and the sensitivity bounds, which we turn to next.
 
 Mean reversion remains a legitimate concern even though no lead is individually
@@ -1367,11 +1362,9 @@ this we are candid. Splitting the treated cohort by pre-exposure conflict histor
 the primary stacked design, the decline is concentrated in the fewer than one in ten
 villages with a prior communal-conflict episode, though that arm is itself imprecisely
 estimated ($-0.018$, $p = 0.32$; too few villages carry a prior episode to pin it
-down). The sharper leg of the split is the majority with no prior episode: matching
-controls on the same pre-conflict history and coarsened geography, earthquakes do not
-suppress the onset of communal conflict there, leaving a small positive estimate
-($+0.0070$, $p = 0.001$; the within-earthquake matched design of
-Section~\ref{subsec:stacked}). The concentration in prior-conflict villages
+down). The sharper leg of the split is the majority with no prior episode, where the
+matched within-earthquake design shows no suppression of onset at all and a small
+positive estimate instead (Section~\ref{subsec:stacked}). The concentration in prior-conflict villages
 therefore rests on elimination, that the aggregate decline cannot be coming from
 the majority whose own matched estimate shows no decline at all, instead of on a
 formal contrast with the imprecise prior-conflict arm. We are deliberately
@@ -1653,7 +1646,7 @@ alone, and dropping paved-road access leaves it essentially unchanged ($-0.0155$
 $p = 0.011$). Because the shock is physically exogenous this insensitivity is
 expected: the covariates are not needed to identify the effect. The time-varying
 variants, including one that lets each covariate trace a wave-specific path, and
-their pre-trend diagnostics are in Appendix~\ref{app:relocated}; the residual
+their pre-trend diagnostics are in Appendix~\ref{app:designdetail}; the residual
 imbalance there is a growth \emph{slope} whose direction biases toward zero, so
 the effect is if anything understated (Appendix~\ref{app:robust_detail},
 Table~\ref{tab:badcontrol}).
@@ -1682,9 +1675,9 @@ The stacked event design is carried by the larger earthquakes: pooled it is
 $-0.0237$ ($p = 0.03$ under event clustering), but the equal-weighted
 mean of the 19 event-specific effects is $-0.015$ ($p = 0.34$), with 12 of 19
 events negative.
-The forward-lag placebo is small and statistically insignificant
-($-0.0045$, $p = 0.40$), so the design shows no sign of anticipation, although the
-other pre-trend diagnostics remain mixed for the composite outcome. Finally, the parallel-trends evidence is mixed under the conventional wave-fixed-effects
+The forward-lag placebo is a clean null, so the design shows no sign of
+anticipation, although the other pre-trend diagnostics remain mixed for the
+composite outcome. Finally, the parallel-trends evidence is mixed under the conventional wave-fixed-effects
 specification: the joint Wald test rejects for both outcomes, while the average
 lead does not, and the preferred province-by-wave specification passes for both
 ($p = 0.64$ composite, $p = 0.70$ \emph{warga}), as the economic reasoning of
@@ -1700,16 +1693,34 @@ estimated, not a universal or mechanism-decomposed law.
 \subsubsection{Limitations}
 \label{subsec:limitations}
 
-One threat we cannot close is population displacement.
+A second threat is population displacement.
 If shaking drives residents out, the pool for collective violence shrinks and the
-decline is mechanical rather than behavioural. We report at the outset that we
-cannot test this, and we are specific about why. PODES records village population
-and household counts through 2011 and not at all from 2014 onward, and the waves
-from 2014 carry the cohorts that supply most of our identifying variation, so a
-first stage on headcounts would be estimated on precisely the waves the design
-does not use. The PODES counts are in any case a village-head report rather than
-an enumeration, and are not the instrument this question calls for. What the data
-do bound is the mechanical version of the story. Depopulation predicts that
+decline is mechanical rather than behavioural. We can test this only in part, and
+we are specific about the limits. PODES records village population and household
+counts through 2011 and not at all from 2014 onward, so the cohorts first exposed
+in 2008 and 2011 can be checked while the later cohorts, which supply most of the
+identifying variation, cannot. On the 130,052 village-waves for which counts
+exist, exposure does reduce headcounts: log population falls by $-0.0121$
+(standard error $0.0055$, $p = 0.03$) and log households by $-0.0141$
+($0.0059$, $p = 0.02$), that is by about 1.2 and 1.4 percent. Displacement is
+therefore real rather than absent, but it is far too small to carry the result.
+On the same restricted sample the communal-conflict effect is $-0.0118$ against a
+5.1 percent pre-exposure rate among the ever-treated, a fall of roughly 23
+percent. For a 1.2 percent loss of population to produce that mechanically, the
+elasticity of reported conflict with respect to village population would have to
+be about nineteen. A natural objection is that the PODES counts are a village-head report rather than
+an enumeration, so the first stage could be attenuated by measurement error. We
+check this against the instrument the objection has in mind. Matching the
+2010 Population Census village-level counts to the closest PODES wave, 2011,
+gives 35,628 of our in-sample villages, and the two measures agree closely: the
+correlation is 0.99 in levels and in logs, the median ratio of PODES to census
+population is 1.01, and a log-log regression has a slope of 0.970 (standard error
+0.001). The village-head report is therefore very nearly the census count, and
+correcting the first stage for the implied compression would move it from
+$-1.2$ to about $-1.25$ percent, far too little to change the comparison above.
+What the census cannot supply is the panel itself: it is decennial, so it gives at
+most two points across our window and cannot be aligned with treatment timing at
+the wave level. What the data also bound is the mechanical version of the story. Depopulation predicts that
 \emph{every} category of reported disorder falls, yet theft rises sharply over the
 same villages and waves while communal conflict falls
 (Section~\ref{sec:mechanism}): a village that had simply emptied out could not
@@ -1723,7 +1734,7 @@ cross-section and cannot measure change, and the 2020 round is not published as 
 national village-level file, its village figures appearing only in the
 \emph{Kecamatan Dalam Angka} volumes issued separately by each local statistical
 office, of which our hazard-zone sample spans 3,036
-(Appendix~\ref{app:relocated}). We flag this as an open threat rather than one we
+(Appendix~\ref{app:designdetail}). We flag this as an open threat rather than one we
 have closed.
 
 Three kinds of limitation bound how far these results travel. The first is
@@ -2646,7 +2657,7 @@ order, would predict. We do not claim the monitoring gradient is absent on
 \emph{warga}, only that it is the weaker of the two.
 
 \section{Supporting Detail on Design and Robustness}
-\label{app:relocated}
+\label{app:designdetail}
 
 This appendix holds detail supporting the design and robustness discussion of the
 main text: raw cohort paths, the case for the absorbing treatment definition, the
@@ -2679,7 +2690,7 @@ correspondingly noisy; the 2014 cohort is omitted from the figure for that reaso
   \label{fig:cohortpaths}
 \end{figure}
 
-\subsection{Intensity ladder detail and RD footnote}
+\subsection{The Intensity Ladder and the Regression-Discontinuity Alternative}
 The conceptual framework predicts a dose-response relationship. We report the
 threshold estimates but do not claim to have identified one. Under the absorbing
 first-exposure design the effect strengthens from $\mmiTwfeV^{***}$
@@ -2714,19 +2725,6 @@ the stacked design of Section~\ref{sec:robustness} does exactly that, and we res
 the intensity argument on it rather than on the threshold ladder. We report the
 threshold estimates for completeness and draw no dose-response conclusion from
 them.
-
-\subsection{Estimator Comparison}
-Table~\ref{tab:estimator_comparison} collects every estimator for the primary
-baseline in one place (Figure~\ref{fig:estimator_comparison} in the appendix plots
-the same estimates). Across
-heterogeneity-robust and conventional estimators, and across both the absorbing
-and episodic treatment definitions, the estimate stays negative and significant,
-ranging from $-0.013$ to $-0.020$, all significant at 1 percent; the modest variation
-across rows reflects sample, controls, and estimand, not the sign or direction of the result, and every confidence interval lies below
-zero. A separate imputation-based estimator \citep{borusyak_et_al2024} gives a
-similar, more precisely estimated effect ($-0.0132$, $p < 0.01$), at the cost of a
-stronger identifying assumption. Across estimators the question is not which
-number to believe but whether any of them overturns the others, and none does.
 
 \subsection{dCdH episodic estimator detail}
 The de Chaisemartin and D'Haultfoeuille
@@ -2837,7 +2835,7 @@ is $-0.0187$ for the composite ($p<0.001$) and $-0.0063$ for \emph{warga}
 attenuates the estimate mildly as the control pool becomes more heterogeneous, and
 does not remove it.
 
-\subsection{The Robustness Battery, Check by Check}
+\subsection{The Robustness Battery}
 The estimate survives the exposure, measurement, clustering, and spatial choices,
 all detailed in the appendix. The MMI~VI cutoff is not special: the effect stays negative and significant at
 broader MMI$\geq$V ($\mmiTwfeV^{***}$) and at narrower MMI$\geq$VII
@@ -3697,12 +3695,10 @@ province-level clustering (28 clusters), using Webb weights and 9,999
 replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.040$
 for the composite outcome and $0.255$ for the definition-consistent
 \emph{warga} outcome, so under this most demanding few-cluster inference the
-composite clears 5 percent while the \emph{warga} arm does not, as reported
-in Table~\ref{tab:robust_cluster_nb2005}. Province-level inference with only
-28 clusters is the single most demanding test the estimate faces; the composite
-still clears 5 percent under it while \emph{warga} does not, and every less
-extreme clustering level (village and kabupaten) keeps the composite effect
-significant.
+composite clears 5 percent while the \emph{warga} arm does not
+(Table~\ref{tab:robust_cluster_nb2005}). This is the single most demanding test
+the estimate faces; every less extreme clustering level, village and kabupaten,
+keeps the composite effect significant.
 
 Fourth, a low-intensity exposure check, which we are no longer able to run. The
 design constructs pseudo first-exposure cohorts from events with mean MMI in the
@@ -3903,12 +3899,11 @@ controls.
   \input{tables/tab_badcontrol_nb2005.tex}
 \end{sidewaystable}
 
-\section{Communication Infrastructure: Outcomes Held Out of the Main Text}
+\section{Communication Infrastructure: Mobile Signal and Street Lighting}
 \label{app:mech_mobilization}
 
 Two outcomes from the communication-infrastructure battery in
-Section~\ref{subsec:mech_mobilization} are reported here rather than in the
-main text because their pre-trends fail the CS(2021) diagnostic. The absence
+Section~\ref{subsec:mech_mobilization} are reported here. The absence
 of any mobile signal is essentially unchanged after exposure, while any
 street lighting rises by 4.6 percentage points. For mobile signal the aggregate
 pre-treatment event-study mean is large and significant ($+0.0268$, $p<0.001$), so
@@ -3932,12 +3927,11 @@ pre-trend fails ($p<0.001$), we do not interpret it as a mechanism estimate.
   \input{tables/tab_mech_mobilization_nb2005.tex}
 \end{table}
 
-\section{Social Capital: Outcomes Held Out of the Main Text}
+\section{Social Capital: Sports Groups, Karang Taruna, and Village Institutions}
 \label{app:mech_socialcapital}
 
 Four outcomes from the social-capital battery in
-Section~\ref{subsec:mech_socialcapital} are reported here rather than in the main
-text. The presence of any active sports-activity group does not move
+Section~\ref{subsec:mech_socialcapital} are reported here. The presence of any active sports-activity group does not move
 ($+0.0003$, $p = 0.95$), nor does \emph{karang taruna} presence ($+0.0006$,
 $p = 0.96$); the sports-group count rises ($+0.1044$, $p = 0.02$) and the
 inverse-hyperbolic-sine of total village community institutions is flat in the
@@ -3976,7 +3970,7 @@ which cohorts carry the contrast.
   \input{tables/tab_cohort_composition_nb2005.tex}
 \end{table}
 
-\section{Heterogeneity: Warga Salvage and Group Structure}
+\section{Heterogeneity on the Definition-Stable Outcome and Group Structure}
 \label{app:het_extra}
 
 This appendix reports two heterogeneity exercises discussed in
@@ -3995,7 +3989,7 @@ polarization specifically.
 
 \begin{table}[H]
   \centering
-  \caption{Warga Salvage: Composite versus Definition-Stable Outcome by Moderator
+  \caption{Composite versus Definition-Stable Outcome by Moderator
     (2005-Boundary Panel)}
   \label{tab:het_warga}
   \footnotesize
