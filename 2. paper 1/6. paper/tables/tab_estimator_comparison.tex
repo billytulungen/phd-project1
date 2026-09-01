@@ -31,6 +31,10 @@ covariates where feasible; no-controls rows use specifications for which the
 estimator's own first-step regression is infeasible with controls at the
 baseline wave), and estimand (overall ATT vs.\ effect at $t_0$ vs.\ switcher
 effect).
+The Sun--Abraham and absorbing dCdH rows round to the same estimate and standard
+error at four decimals by coincidence, not by duplication: the underlying values
+are $-0.019853$ (SE $0.004883$) and $-0.019858$ (SE $0.004905$) respectively, on
+different samples.
 CS(2021): doubly-robust, not-yet-treated control, analytical SEs.
 BJS: Borusyak, Jaravel \& Spiess imputation estimator, efficient under
 homogeneity but requiring parallel trends in all periods (a stronger

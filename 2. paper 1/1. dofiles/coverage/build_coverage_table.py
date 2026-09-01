@@ -20,10 +20,19 @@ pan=set(pd.read_stata(f'{R}/4. cleandata/analysis_panel_nb2005.dta',columns=['id
 gen7=set(nw[(nw==7)&(nw.index.isin(mfd))].index)
 
 univ=len(mfd); surv=len(mfd&survey); risk=len(ks&mfd); full=len(ks&gen7); ana=len(pan)
+# Baris "sampel analisis" sebelumnya tidak dapat direkonsiliasi dengan baris di
+# atasnya: 42,333 + 1,249 = 43,582, bukan 43,351. Selisih 231 adalah desa yang
+# hadir di ketujuh gelombang tetapi punya setidaknya satu gelombang dengan
+# conflict_any hilang (14,2 persen sel mereka), sehingga gugur oleh syarat deret
+# outcome lengkap. Baris itu kini ditampilkan agar tabelnya menutup.
+unlinked=len(pan-mfd); linked=len(pan&mfd); dropped_incomplete=full-linked
 rows=[(r'Villages in the 2005 Master File Desa (universe)',univ,''),
       (r'\quad enumerated in PODES 2005',surv,f'{100*surv/univ:.1f}'),
       (r'\quad in KRB Medium/High hazard zones (risk set)',risk,f'{100*risk/univ:.1f}'),
       (r'\quad\quad observed in all seven waves',full,f'{100*full/risk:.1f}'),
+      (r'\quad\quad\quad less those with an incomplete conflict series',-dropped_incomplete,''),
+      (r'\quad\quad\quad with a complete conflict series',linked,f'{100*linked/risk:.1f}'),
+      (r'Plus post-2005 units not linked to a 2005 parent',unlinked,''),
       (r'Analysis sample',ana,'')]
 L=[r'% Auto-generated oleh 1. dofiles/coverage/build_coverage_table.py — jangan diedit tangan.',
    r'\begin{tabular}{lrr}', r'\toprule',
@@ -33,9 +42,12 @@ for lab,n,p in rows:
 L += [r'\bottomrule',
  r'\multicolumn{3}{p{0.86\textwidth}}{\footnotesize The universe is the 2005 Master File Desa,',
  r'not the set of parent identifiers in the constructed panel: the latter contains'
- f' {len(pan-mfd)+0:,} units in the analysis sample (and 13,138 overall) that correspond to villages created after',
- r'2005 whose chain linkage did not resolve to a 2005 parent. Percentages in the',
- r'last two rows are shares of the universe and of the risk set, respectively.}\\',
+ f' {unlinked:,} units in the analysis sample (and 13,138 overall) that correspond to villages created after',
+ r'2005 whose chain linkage did not resolve to a 2005 parent; these enter the panel under their own',
+ r'identifier and are retained, since the design needs only a consistent unit across waves, not a 2005 ancestor.',
+ f' The {dropped_incomplete:,} villages observed in all seven waves but excluded have at least one wave with a',
+ r'missing conflict outcome, and the estimation sample requires a complete series.',
+ r'Percentages are shares of the universe except the last two, which are shares of the risk set.}\\',
  r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_coverage_nb2005.tex','w').write('\n'.join(L)+'\n')
 for lab,n,p in rows: print(f'{lab.replace(chr(92)+"quad","  "):55s} {n:8,d}  {p}')

@@ -1283,10 +1283,12 @@ structure, the matching, and the full estimates.
 \paragraph{Treatment-outcome timing.}
 Because PODES conflict at wave $t$ covers the twelve months before May enumeration,
 an earthquake inside that window gives a partial-exposure $t=0$ outcome. An
-exact-date audit of all 19 stacked earthquakes shows that 74 percent of them are
-clean-post, the partial share is dominated by the 2004--05 Aceh and
-Nias mega-events we already treat separately, and every major earthquake that
-carries the effect is clean-post. Restricting to clean-post cohorts leaves the
+exact-date audit shows that 74 percent of the 19 stacked earthquakes are
+clean-post, with five partial, and that every major earthquake carrying the
+effect is clean-post. In the broader 44-event universe, which also counts the
+always-treated 2005-wave events, the partial share is 25 percent and is dominated
+by the 2004--05 Aceh and Nias mega-events, cohorts the paper already treats
+separately. Restricting to clean-post cohorts leaves the
 estimate slightly larger ($-0.0206$ versus $-0.0186$) and leaves the
 definition-stable \emph{warga} outcome significant at 1 percent
 ($-0.0072$, $p = 0.01$), so the
@@ -1514,9 +1516,11 @@ of 43,351 that are already exposed when the panel opens, removes the units that
 have no pre-period at all. It does not remove every forbidden comparison, and we
 state that plainly: in a staggered design an earlier-treated cohort is already
 treated when a later one switches, and can still serve as its control. The
-decomposition above is computed on a sample from which the always-treated cohort
-has already been dropped, and it still assigns 23.8 percent of the weight to those
-comparisons. What answers that concern is not the sample restriction but the
+decomposition above is computed on the full in-sample panel, which still contains
+the always-treated cohort, and that is precisely why 23.8 percent of the weight
+falls on forbidden comparisons. Dropping the cohort removes those comparisons
+entirely and barely moves the estimate, from $-0.0186$ to $-0.0181$. What answers
+the residual concern in a staggered design is not the sample restriction but the
 estimators of Section~\ref{sec:identification}, none of which uses an
 already-treated unit as a control. The joint
 pre-trend test clears in all four columns, which it does not under wave fixed
@@ -1868,7 +1872,21 @@ against theft's $+5.8$. A test of the equality of the two treatment effects is
 nonetheless rejected ($p < 0.001$). The composition result therefore
 does not depend on the composite outcome or on its 2008 definition change: the
 definition-stable communal outcome fails to rise with theft, and the equality of
-their effects is formally rejected. The \emph{warga} decline itself is marginal
+their effects is formally rejected.
+
+One objection to a contrast stated in percentage points is that the outcomes have
+very different base rates, so a difference in levels need not be a difference in
+proportional response. We therefore re-estimate the same stacked, outcome-interacted
+specification as a fixed-effects Poisson model, in which the coefficients are
+proportional rather than absolute effects. The divergence survives the change of
+scale: theft rises by 18.1 percent ($0.166$, standard error $0.018$) while the
+composite communal measure falls by 24.1 percent ($-0.276$, standard error
+$0.096$) and \emph{warga} by 10.9 percent ($-0.115$, standard error $0.122$).
+Equality of the theft and communal proportional effects is rejected at
+$p < 0.001$, and equality of theft and \emph{warga} at $p = 0.02$. Read
+proportionally the communal decline is in fact the larger of the two movements,
+which is the opposite of the impression the absolute coefficients give, and the
+composition result does not rest on the scale in which it is expressed. The \emph{warga} decline itself is marginal
 and does not survive kabupaten clustering ($p = 0.14$), so we rest the argument on
 the contrast and not on that coefficient. Both contrasts survive spatial
 dependence: re-clustering at the kabupaten level, the equality of theft and each
@@ -1906,10 +1924,14 @@ interval of $[+0.020,\ +0.155]$ ($p = 0.015$), and no single earthquake drives i
 larger earthquakes. The compositional shift, in other words, is the part of the
 result that holds up at the level of the shock itself under either weighting, even
 where the communal decline alone is only marginal and, on the equal-event
-estimand, absent. The \emph{warga} arm of this divergence
-is bounded from above, not merely statistically indistinguishable from zero: its
-treated-village-weighted effect is $-0.0101$ with an earthquake block-bootstrap
-95 percent interval of $[-0.0242,\ +0.0001]$. The upper bound rules out, at
+estimand, absent. The \emph{warga} response is bounded from
+above, not merely statistically indistinguishable from zero. Estimated at the
+shock level on the full \emph{warga} sample rather than on the narrower
+crime-module common sample that the divergence uses, its treated-village-weighted
+effect is $-0.0101$ with an earthquake block-bootstrap 95 percent interval of
+$[-0.0242,\ +0.0001]$; the corresponding arm inside
+Table~\ref{tab:composition_shocklevel}, computed on the common sample, is
+$-0.005$. The upper bound rules out, at
 conventional confidence, any \emph{increase} in civilian communal violence larger
 than about $0.01$ percentage points, well under one percent of the $3.6$ percent
 pre-exposure \emph{warga} rate. The finding that communal violence does not rise is
@@ -2021,9 +2043,17 @@ crime module was dropped in 2011 and 2014, the immediate ($t_0$) theft effect is
 identified by the more recent cohorts (70 percent of ever-treated villages),
 while the Padang 2009 cohort enters only at longer horizons. The theft ATT is
 therefore weighted toward recent earthquakes and the conflict ATT toward all
-cohorts, yet the two move in opposite directions within every cohort
-configuration we can inspect, so the gradient is hard to attribute to cohort
-composition.
+cohorts, so it is worth asking whether the contrast is a cohort artifact. It is
+not, though the support is narrower than a uniform pattern. Estimating both
+outcomes cohort by cohort on the common sample
+(Appendix Table~\ref{tab:cohort_composition}), communal conflict falls while
+theft rises in the 2008, 2011 and 2021 cohorts, which together hold 85 percent of
+the treated villages in this sample. The three exceptions are the smallest
+cohorts: 2014 (37 villages), 2018 (predominantly Aceh, where communal conflict
+rises from a near-zero floor, as Table~\ref{tab:staggered_nb2005} and its
+discussion already report),
+and 2024 (observed at one post-exposure wave only). The contrast is therefore
+carried by the large cohorts rather than holding uniformly across all of them.
 
 This is outcome discrimination, not mediation: the crime outcomes are
 alternative responses to the same shock, and their signs select among theories instead of decomposing the treatment effect. We read it as a shift in the
@@ -3034,8 +3064,10 @@ Broken chains have a second consequence worth stating explicitly. When the chain
 cannot resolve a post-2005 village to a 2005 parent, that village enters the
 constructed panel as its own parent identifier. The panel therefore contains
 13,138 parent units that do not correspond to any village in the 2005 Master File
-Desa, and these units necessarily lack a 2005 observation and are dropped by the
-balanced-panel requirement. This is why Table~\ref{tab:coverage} takes the 2005
+Desa. Most lack a complete wave series and are dropped by the balanced-panel
+requirement, but 1,249 of them are observed in all seven waves, including 2005,
+and are retained: the design needs a unit that is consistent across waves, not one
+with a 2005 Master File ancestor. This is why Table~\ref{tab:coverage} takes the 2005
 Master File Desa as its denominator rather than the set of parent identifiers in
 the panel: the latter exceeds the 2005 village universe by roughly ten thousand
 units and would understate coverage. Of the villages missing only the 2005 wave,
@@ -3382,7 +3414,9 @@ treated village, within its earthquake, to felt-controls that share its last-pre
 conflict value, its full pre-period conflict path, and coarsened geography
 (population tercile, paved road, police post) retains 99 percent of treated cells, so
 the restriction has little bite, and the matched composite is similar, if slightly
-larger, than the unmatched one ($-0.016$, earthquake-clustered $p < 0.05$); a narrow
+larger, than the unmatched one ($-0.0175$; earthquake-clustered $p = 0.07$, and
+$-0.0196$ with $p = 0.02$ under treated-village weighting with the event
+bootstrap); a narrow
 intensity band, treated at MMI $[6,7)$ against controls at $[5,6)$, gives $-0.009$
 ($p = 0.02$). Because \emph{warga} is rarer still, the local design does not resolve
 the definition-consistent outcome any more cleanly than the pooled estimator does.
@@ -3444,8 +3478,8 @@ not weaken the result: if anything it is slightly larger ($-0.0206$ versus
 $-0.0186$, Panel B, a within-noise move consistent with attenuation of the
 partial-exposure $t=0$ outcome), and the definition-stable \emph{warga}
 outcome is significant at 1 percent ($-0.0072$, $p = 0.01$). This restriction excludes the
-partial cohorts, chiefly the 2004--05 Aceh and Nias mega-events, rather than
-re-timing them to a later clean wave, so it changes cohort composition; re-timing is
+five partial cohorts among the stacked earthquakes rather than re-timing them to a
+later clean wave, so it changes cohort composition; re-timing is
 the stricter alternative we do not implement.
 
 \begin{table}[htbp]
@@ -3478,7 +3512,7 @@ the stricter alternative we do not implement.
   \caption{Goodman-Bacon Decomposition of TWFE Absorbing Estimate\\
     \footnotesize\textit{Note:} $x$-axis = weight on each 2$\times$2 DiD;
     $y$-axis = DiD coefficient. Dot size proportional to weight.
-    Re-measured 2026-08-17 on the current panel: 73.1\% of weight from
+    73.1\% of weight from
     never-treated vs.\ timing comparisons, 3.1\% from timing vs.\ timing, and
     23.8\% from the forbidden already-treated comparisons, which return
     $-0.0205$ against $-0.0173$ for the clean comparisons.
@@ -3902,6 +3936,23 @@ caution against causal interpretation.
   \label{tab:mech_socialcapital_appendix}
   \footnotesize
   \input{tables/tab_mech_socialcapital_nb2005.tex}
+\end{table}
+
+\section{Composition by Cohort}
+\label{app:cohort_composition}
+
+Because the crime module is absent in 2011 and 2014, the theft effect is
+identified by a different mix of cohorts than the conflict effect. This appendix
+reports both outcomes cohort by cohort on the common sample, so the reader can see
+which cohorts carry the contrast.
+
+\begin{table}[H]
+  \centering
+  \caption{Communal Conflict and Theft, Cohort by Cohort\\\textit{Common
+    crime-module sample; never-treated comparison; village and wave fixed effects}}
+  \label{tab:cohort_composition}
+  \footnotesize
+  \input{tables/tab_cohort_composition_nb2005.tex}
 \end{table}
 
 \section{Heterogeneity: Warga Salvage and Group Structure}
