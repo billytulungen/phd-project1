@@ -238,7 +238,7 @@ file write fh " excluding domestic violence, ordinary crime, and law-enforcement
 file write fh " it pools earthquake-irrelevant categories (land disputes, election" _n
 file write fh " disputes, government-tender conflicts) with communal violence, diluting any" _n
 file write fh " signal in a high-base-rate, heterogeneous indicator. Column (2)" _n
-file write fh " isolates ``Konflik Identitas'' (identity/inter-group conflict), SNPK's" _n
+file write fh " isolates \emph{Konflik Identitas} (identity/inter-group conflict), SNPK's" _n
 file write fh " narrower analogue to PODES communal violence and the theoretically relevant" _n
 file write fh " comparison for this paper. Sample: 2005--2014, restricted to the 18 provinces with constant" _n
 file write fh " SNPK coverage over this period (SNPK expanded to national coverage in 2012;" _n

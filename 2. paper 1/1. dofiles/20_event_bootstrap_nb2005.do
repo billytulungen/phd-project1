@@ -175,7 +175,7 @@ else {
         file write ftab2 "\bottomrule" _n
         file write ftab2 "\multicolumn{6}{p{0.96\textwidth}}{\footnotesize \textit{Notes:} Each row is a" _n
         file write ftab2 " distinct way of aggregating and pricing uncertainty in the same effect." _n
-        file write ftab2 " ``Event bootstrap'' resamples whole earthquakes with replacement (9,999 draws," _n
+        file write ftab2 " \emph{Event bootstrap} resamples whole earthquakes with replacement (9,999 draws," _n
         file write ftab2 " seed 42) and recomputes the unique-village cohort weights each draw. The" _n
         file write ftab2 " treated-village-weighted average weights each earthquake by its number of" _n
         file write ftab2 " unique first-treated villages; the equal-event mean weights every earthquake" _n
@@ -187,7 +187,7 @@ else {
         file write ftab2 " to felt-control villages on pre-treatment conflict and coarsened geography." _n
         file write ftab2 " Outcome is the composite communal-conflict indicator throughout. Village- and" _n
         file write ftab2 " wave (or event-relative-wave) fixed effects and village-clustered standard" _n
-        file write ftab2 " errors unless noted; ``same, earthquake clustered'' rows use the identical point" _n
+        file write ftab2 " errors unless noted; \emph{same, earthquake clustered} rows use the identical point" _n
         file write ftab2 " estimate with the standard error re-clustered at the earthquake-event level." _n
         file write ftab2 " Source do-files: 13\_stacked\_event, 20\_event\_bootstrap, 23\_disjoint\_controls," _n
         file write ftab2 " 16\_local\_stacked, 22\_local\_matched (all \_nb2005.do).}\\" _n

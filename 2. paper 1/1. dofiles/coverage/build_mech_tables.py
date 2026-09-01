@@ -23,7 +23,7 @@ build([('No mobile signal',      0.1136, -0.0003, 0.0064, 0.9644, 0.0268, 0.0000
       r'No mobile signal is the indicator that a village has no mobile-phone '
       r'reception. Street lighting is built from PODES items r502a and r502b, whose '
       r'2018 redesign produces a level break; its own pre-treatment aggregate is '
-      r'insignificant. Callaway--Sant\'{}Anna, doubly-robust, not-yet-treated '
+      r"insignificant. Callaway--Sant'Anna, doubly-robust, not-yet-treated "
       r'controls, no covariates. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.')
 
 build([('Sports-activity group (any)',  0.9432,  0.0003, 0.0049, 0.9494, 0.0002, 0.9499),
@@ -34,5 +34,5 @@ build([('Sports-activity group (any)',  0.9432,  0.0003, 0.0049, 0.9494, 0.0002,
       r'Social-capital outcomes from PODES. The sports-group count and the village-'
       r'institution index both fail their own pre-treatment test, so neither is read '
       r'as evidence either way; they are reported because the mechanism discussion '
-      r'refers to them. Callaway--Sant\'{}Anna, doubly-robust, not-yet-treated '
+      r"refers to them. Callaway--Sant'Anna, doubly-robust, not-yet-treated "
       r'controls, no covariates. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.')

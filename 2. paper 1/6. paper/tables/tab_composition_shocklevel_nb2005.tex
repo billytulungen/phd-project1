@@ -6,15 +6,14 @@
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l*{3}{c}}
 \toprule
-            &    shocktab&            &            \\
             &       Theft&       Warga&  Divergence\\
 \midrule
 Treated-village-weighted mean&       0.090&      -0.005&       0.095\\
 Equal-event mean&           .&           .&       0.061\\
 Equal-event two-sided p-value&           .&           .&       0.046\\
 Bootstrap standard error&           .&           .&       0.034\\
-95% CI lower bound&           .&           .&       0.020\\
-95% CI upper bound&           .&           .&       0.155\\
+95\% CI lower bound&           .&           .&       0.020\\
+95\% CI upper bound&           .&           .&       0.155\\
 Two-sided bootstrap p-value&           .&           .&       0.015\\
 Leave-one-out min&           .&           .&       0.081\\
 Leave-one-out max&           .&           .&       0.114\\
@@ -24,4 +23,4 @@ Usable earthquakes (total)&           .&           .&      19.000\\
 \end{tabular}}
 
 \par\vspace{0.6ex}
-\noindent\begin{minipage}{\textwidth}\footnotesize For each of the 19 usable earthquakes (onset PODES wave 2008-2024, at least 20 in-sample first-treated villages) we estimate the absorbing treated-cohort effect on theft and on the definition-stable warga outcome against never-treated controls, with village and wave fixed effects, and form the per-event divergence $D\_e = ATT^{theft}\_e - ATT^{warga}\_e$. The treated- village-weighted mean weights each earthquake by its number of unique first-treated villages; the equal-event mean weights every earthquake alike (blank cells are not defined for that row). The earthquake bootstrap resamples whole earthquakes with replacement (9,999 draws, seed 42) and recomputes cohort weights each draw; the leave-one-out rows give the range of the treated-weighted divergence when each earthquake in turn is dropped. Divergence is positive (theft rises faster than warga) in 10 of 19 events. Missing cells (Theft/Warga columns below row 1) are statistics defined only for the divergence.\end{minipage}
+\noindent\begin{minipage}{\textwidth}\footnotesize For each of the 19 usable earthquakes (onset PODES wave 2008-2024, at least 20 in-sample first-treated villages) we estimate the absorbing treated-cohort effect on theft and on the definition-stable warga outcome against never-treated controls, with village and wave fixed effects, and form the per-event divergence: the theft effect for that earthquake minus its warga effect. The treated- village-weighted mean weights each earthquake by its number of unique first-treated villages; the equal-event mean weights every earthquake alike (blank cells are not defined for that row). The earthquake bootstrap resamples whole earthquakes with replacement (9,999 draws, seed 42) and recomputes cohort weights each draw; the leave-one-out rows give the range of the treated-weighted divergence when each earthquake in turn is dropped. Divergence is positive (theft rises faster than warga) in 10 of 19 events. Missing cells (Theft/Warga columns below row 1) are statistics defined only for the divergence.\end{minipage}

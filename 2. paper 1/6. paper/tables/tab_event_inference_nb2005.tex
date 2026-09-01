@@ -23,7 +23,7 @@ Matched treated-village-weighted (event boot.) & \(-0.0196\) & 0.0105 & \([-0.04
 \bottomrule
 \multicolumn{6}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\footnotesize \textit{Notes:} Each row is a
  distinct way of aggregating and pricing uncertainty in the same effect.
-  resamples whole earthquakes with replacement (9,999 draws,
+ \emph{Event bootstrap} resamples whole earthquakes with replacement (9,999 draws,
  seed 42) and recomputes the unique-village cohort weights each draw. The
  treated-village-weighted average weights each earthquake by its number of
  unique first-treated villages; the equal-event mean weights every earthquake
@@ -35,7 +35,7 @@ Matched treated-village-weighted (event boot.) & \(-0.0196\) & 0.0105 & \([-0.04
  to felt-control villages on pre-treatment conflict and coarsened geography.
  Outcome is the composite communal-conflict indicator throughout. Village- and
  wave (or event-relative-wave) fixed effects and village-clustered standard
- errors unless noted;  rows use the identical point
+ errors unless noted; \emph{same, earthquake clustered} rows use the identical point
  estimate with the standard error re-clustered at the earthquake-event level.
  Source do-files: 13\_stacked\_event, 20\_event\_bootstrap, 23\_disjoint\_controls,
  16\_local\_stacked, 22\_local\_matched (all \_nb2005.do).}\\

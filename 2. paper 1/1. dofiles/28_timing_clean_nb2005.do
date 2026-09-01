@@ -189,7 +189,7 @@ file write fh " & Clean-post & Partial-exposure \\" _n
 file write fh "All events (\(\geq\)20 first-treated, `n_all_events' total)   & \(" %4.1f (`pct_all_clean') "\%\) (`n_all_clean' events) & \(" %4.1f (`pct_all_partial') "\%\) (`n_all_partial' events) \\" _n
 file write fh "`row2'" _n
 file write fh "\midrule" _n
-file write fh "\multicolumn{3}{p{0.90\textwidth}}{\footnotesize The ``all events'' universe is the" _n
+file write fh "\multicolumn{3}{p{0.90\textwidth}}{\footnotesize The \emph{all events} universe is the" _n
 file write fh " `n_all_events' earthquakes that first expose at least 20 sample villages, a broader set than" _n
 file write fh " the stacked-design universe used elsewhere because it also" _n
 file write fh " counts the always-treated 2005-wave events. Partial exposure is dominated by the" _n
@@ -209,9 +209,9 @@ file write fh "                                      & (\(" %6.4f (`clean_se') "
 file write fh "\bottomrule" _n
 file write fh "\multicolumn{3}{p{0.90\textwidth}}{\footnotesize\textit{Notes:} Absorbing" _n
 file write fh " first-exposure treatment, village and wave fixed effects, village-clustered" _n
-file write fh " standard errors. A village's onset wave is ``partial-exposure'' if its earthquake" _n
+file write fh " standard errors. A village's onset wave is \emph{partial-exposure} if its earthquake" _n
 file write fh " falls inside the wave's 12-month conflict-reporting window (May\([t-1]\), May\([t]\)]," _n
-file write fh " so the \(t=0\) outcome mixes pre- and post-shock months; ``clean-post'' if the shock" _n
+file write fh " so the \(t=0\) outcome mixes pre- and post-shock months; \emph{clean-post} if the shock" _n
 file write fh " predates the window. Restricting to clean-post cohorts drops " %9.0fc (`n_partial_dropped') "" _n
 file write fh " partial-exposure village-waves and, if anything, leaves the composite effect" _n
 file write fh " `=cond(abs(`clean_b')>=abs(`full_b'),"slightly larger","slightly smaller")' (\(" %7.4f (`clean_b') "\) vs \(" %7.4f (`full_b') "\)), a within-noise move consistent with" _n

@@ -203,18 +203,27 @@ matrix shocktab[10,3] = `n_pos'
 matrix shocktab[11,3] = `nev'
 matrix rownames shocktab = "Treated-village-weighted mean" "Equal-event mean" ///
     "Equal-event two-sided p-value" ///
-    "Bootstrap standard error" "95% CI lower bound" "95% CI upper bound" ///
+    /// PERBAIKAN: "%" tanpa escape memulai komentar LaTeX, sehingga kedua baris
+    /// selang keyakinan HILANG SELURUHNYA dari tabel terbit (PDF menampilkan
+    /// "9595Two-sided bootstrap p-value"). Harus \% di keluaran LaTeX.
+    "Bootstrap standard error" "95\% CI lower bound" "95\% CI upper bound" ///
     "Two-sided bootstrap p-value" "Leave-one-out min" "Leave-one-out max" ///
     "Events with D_e greater than 0" "Usable earthquakes (total)"
 matrix colnames shocktab = "Theft" "Warga" "Divergence"
 
 esttab matrix(shocktab, fmt(%9.3f %9.3f %9.3f)) using "5. output/tables/tab_composition_shocklevel_nb2005.tex", ///
-    replace booktabs ///
+    /// nomtitles: tanpa ini esttab mencetak nama matriks Stata ("shocktab")
+    /// sebagai baris header di tabel terbit.
+    replace booktabs nomtitles ///
     addnotes( ///
         "For each of the `nev' usable earthquakes (onset PODES wave 2008-2024, at least 20 in-sample" ///
         "first-treated villages) we estimate the absorbing treated-cohort effect on theft and on the" ///
         "definition-stable warga outcome against never-treated controls, with village and wave fixed" ///
-        "effects, and form the per-event divergence \$D_e = ATT^{theft}_e - ATT^{warga}_e\$. The treated-" ///
+        /// PERBAIKAN: esttab meng-escape underscore menjadi \_, sehingga subskrip
+        /// matematis tercetak sebagai garis bawah literal dan "theft" tampil
+        /// terpisah huruf demi huruf. Catatan ditulis ulang tanpa matematika.
+        "effects, and form the per-event divergence: the theft effect for that earthquake minus its" ///
+        "warga effect. The treated-" ///
         "village-weighted mean weights each earthquake by its number of unique first-treated villages; the" ///
         "equal-event mean weights every earthquake alike (blank cells are not defined for that row)." ///
         "The earthquake bootstrap resamples whole earthquakes with replacement (9,999 draws, seed 42) and" ///

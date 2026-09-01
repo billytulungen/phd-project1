@@ -185,7 +185,9 @@ label variable n_puskesmas       "Number of health centers"
 label variable internet          "Internet available"
 
 esttab matrix(baltab, fmt(%9.3f %9.3f %9.3f)) using "5. output/tables/tab_balance_nb2005.tex", ///
-    replace booktabs label ///
+    /// nomtitles: tanpa ini esttab mencetak nama matriks Stata ("baltab")
+    /// sebagai baris header di tabel terbit.
+    replace booktabs label nomtitles ///
     addnotes( ///
         "Village characteristics measured in levels at the 2005 PODES wave, which pre-dates first" ///
         "exposure for every identified treatment cohort. Eventually treated: villages with" ///

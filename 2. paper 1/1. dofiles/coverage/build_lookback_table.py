@@ -9,7 +9,7 @@ ROWS=[('1990 (baseline)', -0.0202, 0.0033, -0.0150, 0.0043, 227045, 9856),
       ('2000',            -0.0172, 0.0032, -0.0122, 0.0041, 236005, 8483)]
 L=[r'% Auto-generated — sumber: 31_lookback_nb2005.do, 31b_lookback_cs_nb2005.do',
    r'\begin{tabular}{lccccc}', r'\toprule',
-   r'Catalogue & Absorbing TWFE & Callaway--Sant\'{}Anna & $N$ (CS) & Always-treated \\',
+   r"Catalogue & Absorbing TWFE & Callaway--Sant'Anna & $N$ (CS) & Always-treated \\",
    r'start year & (SE) & (SE) & & villages dropped \\', r'\midrule']
 for lab,t,ts,c,cs,n,at in ROWS:
     L.append(f'{lab} & ${t:.4f}^{{***}}$ & ${c:.4f}^{{***}}$ & {n:,} & {at:,} \\\\')
@@ -18,7 +18,7 @@ L+=[r'\bottomrule',
  r'\multicolumn{5}{p{0.9\textwidth}}{\footnotesize Each row rebuilds the',
  r'first-exposure cohort using only earthquakes from the stated year onward, then',
  r're-estimates the absorbing TWFE (baseline controls interacted with wave, village',
- r'and wave fixed effects) and the primary Callaway--Sant\'{}Anna specification.',
+ r"and wave fixed effects) and the primary Callaway--Sant'Anna specification.",
  r'Shortening the catalogue moves villages shaken in the 1990s out of the',
  r'always-treated cohort and into the comparison group, which raises the estimation',
  r'sample and attenuates the estimate by 15 percent (TWFE) and 18 percent (CS). All',
