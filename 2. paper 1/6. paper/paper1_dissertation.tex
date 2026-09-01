@@ -1739,7 +1739,7 @@ exact-date audit of all 19 stacked earthquakes shows that 74 percent of them are
 clean-post, the partial share is dominated by the 2004--05 Aceh and
 Nias mega-events we already treat separately, and every major earthquake that
 carries the effect is clean-post. Restricting to clean-post cohorts leaves the
-estimate slightly larger ($-0.0206$ versus $-0.0186$) and leaves the
+no-controls full-panel estimate slightly larger ($-0.0206$ versus $-0.0186$) and leaves the
 definition-stable \emph{warga} outcome significant at 1 percent ($-0.0072$, standard error $0.0027$), so the
 finding is not an artifact of outcomes measured across, rather than after, the shock
 (Appendix~\ref{app:timing_detail}, Table~\ref{tab:timing_clean}).
@@ -1834,8 +1834,8 @@ The villages carrying the effect have a prior conflict history, and communal
 conflict in Indonesia is regionally patterned, so the decline could be a regional phenomenon instead of a village-level one. Village fixed effects absorb region
 \emph{levels}; the sharper test is region-specific \emph{trends}. Adding
 province$\times$wave fixed effects, which let each province follow its own conflict
-trajectory, attenuates the absorbing effect by about 35 percent, from $-0.0186$ to
-$-0.0120$. The within-province effect is significant at 1 percent under village
+trajectory, attenuates the no-controls full-panel absorbing effect by about 35 percent, from
+$-0.0186$ to $-0.0120$. The within-province effect is significant at 1 percent under village
 clustering but only marginal under clustering at the kabupaten level (Indonesia's
 district, above the village and below the province), and the definition-stable
 \emph{warga} margin does not survive. The
@@ -3041,7 +3041,31 @@ it as a hypothesis for future work rather than a conclusion in its own right.
 
 %===============================================================================
 \section*{Data Availability}
-Data will be made available on request.
+This is a restricted-access reproduction package, and we state precisely what can
+and cannot be shared.
+
+\emph{Confidential and not redistributable.} The village-level PODES microdata and
+the BPS village-boundary product (\emph{Peta Desa}) are confidential products of
+BPS-Statistics Indonesia and may not be redistributed by us. Researchers obtain
+them directly from BPS under its data-access terms. Because the derived analysis
+panels carry BPS village identifiers, they are withheld for the same reason and
+must be rebuilt from source.
+
+\emph{Public or licensed, obtained from the provider.} USGS ShakeMap MMI and PGA
+rasters are public domain; the PVMBG/ESDM seismic-hazard zone maps and the
+SNPK/NVMS incident database are public; ACLED and IPUMS International require each
+user to register and build their own extract under the providers' terms. Exact
+sources and download instructions for each are given in the deposit.
+
+\emph{Provided in full.} All analysis code is included: the programs that clean the
+raw sources, build the village panel, and produce every table and figure in the
+paper and appendix. A researcher with BPS access can rebuild the panel from the
+code and reproduce every reported number, and each number is traceable through the
+deposit's verification file to the program and log that produced it.
+
+The replication package contains a complete data-availability and provenance
+statement, following the AEA Data Editor template, that classifies all thirteen
+sources by provider, licence, access route, and the code that consumes it.
 
 
 \section*{CRediT Author Statement}
@@ -3069,7 +3093,13 @@ Rezki, Co-Investigators on the grant, provided supervisory and methodological
 guidance and comments on successive drafts.
 
 \section*{Acknowledgments}
-[To be completed: advisors and seminar participants.]
+% Promotor (Yudhistira) dan Ko-Promotor (Rezki) TIDAK dicantumkan di sini karena
+% keduanya adalah co-author paper ini. Pendanaan dinyatakan terpisah di bawah.
+We thank Rizki Nauli Siregar, Milda Irhamni, Yohanna M. L. Gultom, Chaikal
+Nuryakin, I Dewa Gede Karma W., and Saut Aritua H. A. Sagala for comments that
+improved the paper, and BPS-Statistics Indonesia for access to the Village
+Potential Census microdata and to the village-boundary products on which the
+spatial matching depends. All remaining errors are our own.
 
 \section*{Funding}
 This document is an output from the research initiative ``Reducing Conflict and
@@ -3225,7 +3255,12 @@ reported estimates.
     \footnotesize\textit{Note:} Point estimates and 95\% confidence
     intervals for the eight specifications in
     Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict.
-    Sample: the 2005-boundary panel, window-aligned exposure timing. The takeaway is not the
+    Sample: the 2005-boundary panel, window-aligned exposure timing. The two TWFE
+    rows are estimated with baseline covariates ($N = 227{,}045$) and on the
+    balanced no-controls sample ($N = 234{,}465$); neither is the no-controls
+    full-panel estimate of $-0.0186$ used as the reference point in the
+    robustness discussion, which retains the always-treated cohort
+    ($N = 303{,}457$). The takeaway is not the
     exact equality of coefficients across estimators but the stability of the
     sign and magnitude: all eight estimates are negative and significant (the
     pooled CS ATT at 5 percent, the rest at 1 percent) and lie in a narrow band
