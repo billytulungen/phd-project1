@@ -107,8 +107,7 @@
     the sharper evidence is compositional. On identical villages and waves, theft
     rises by 5.8 percentage points while communal violence does not rise and
     assault does not move. The divergence survives earthquake-level inference
-    under either weighting, whether events are weighted by the villages they
-    struck ($+0.095$, $p = 0.015$) or counted once each ($+0.061$, $p = 0.046$).
+    under either weighting, whether events are weighted by the villages they struck ($+0.095$, bootstrap standard error $0.034$) or counted once each ($+0.061$, $p = 0.046$).
     Reported communal conflict falls by about 1.5 points against a 6.1 percent
     pre-exposure mean, but that decline is carried by the minority of villages
     with a prior conflict episode and is not significant for the average
@@ -207,9 +206,7 @@ gap event by event over $19$ usable earthquakes and bootstrapping whole
 earthquakes, the treated-village-weighted divergence is $0.095$ (bootstrap
 standard error $0.034$; $95$ percent confidence interval $[0.020, 0.155]$) and
 the equal-event mean is $0.061$ ($p = 0.046$). The pooled level decline does not
-clear the same bar: it holds when earthquakes are weighted by the villages they
-treat ($-0.024$, $p = 0.01$) but not under an equal-event mean ($-0.015$,
-$p = 0.34$). This is why we rest the paper on the contrast rather than on the
+clear the same bar: it holds when earthquakes are weighted by the villages they treat ($-0.024$, standard error $0.010$) but not under an equal-event mean ($-0.015$, standard error $0.015$). This is why we rest the paper on the contrast rather than on the
 level.
 
 That contrast is what lets us discriminate among explanations. It is hard to
@@ -1316,7 +1313,7 @@ ranging from $-0.013$ to $-0.020$ (the pooled CS ATT significant at 5 percent,
 the remaining estimators at 1 percent); the modest variation
 across rows reflects sample, controls, and estimand, not the sign or direction of the result, and every confidence interval lies below
 zero. A separate imputation-based estimator \citep{borusyak_et_al2024} gives a
-similar, more precisely estimated effect ($-0.0132$, $p < 0.01$), at the cost of a
+similar, more precisely estimated effect ($-0.0132$, standard error $0.0035$), at the cost of a
 stronger identifying assumption. Across estimators the question is not which
 number to believe but whether any of them overturns the others, and none does.
 Our preferred \emph{specification} remains the province-by-wave design of
@@ -1598,8 +1595,7 @@ Appendix~\ref{app:event_inference_detail}.
 
 The treated-village-weighted average and the equal-event mean are estimates of
 two different estimands, and the distinction deserves one plain statement. Let
-$\tau_e$ be the effect of earthquake $e$ on the villages it treated. The
-treated-village-weighted average ($-0.0242$, $p = 0.01$) weights each $\tau_e$
+$\tau_e$ be the effect of earthquake $e$ on the villages it treated. The treated-village-weighted average ($-0.0242$, standard error $0.0102$) weights each $\tau_e$
 by the number of villages the earthquake first exposed: it answers what happened
 to the average exposed village, and it is the event-level counterpart of the
 village-level estimates reported throughout the paper, the preferred ATT
@@ -1607,7 +1603,7 @@ included, since any village panel weights earthquakes by the number of villages
 they treat. Its point estimate coincides numerically with the village-level ATT reported
 elsewhere in the paper; the two are distinct estimands that happen to agree to four
 decimals, and only the village-level estimate is precisely estimated.
-The equal-event mean ($-0.0148$, $p = 0.34$) counts each of the 19
+The equal-event mean ($-0.0148$, standard error $0.0150$) counts each of the 19
 earthquakes once: it answers what the average earthquake does to its footprint.
 The paper's headline claim is about the first estimand, because the question
 posed in the introduction is what strong shaking does to the villages it
@@ -1731,8 +1727,7 @@ clean-post, the partial share is dominated by the 2004--05 Aceh and
 Nias mega-events we already treat separately, and every major earthquake that
 carries the effect is clean-post. Restricting to clean-post cohorts leaves the
 estimate slightly larger ($-0.0206$ versus $-0.0186$) and leaves the
-definition-stable \emph{warga} outcome significant at 1 percent
-($-0.0072$, $p = 0.01$), so the
+definition-stable \emph{warga} outcome significant at 1 percent ($-0.0072$, standard error $0.0027$), so the
 finding is not an artifact of outcomes measured across, rather than after, the shock
 (Appendix~\ref{app:timing_detail}, Table~\ref{tab:timing_clean}).
 
@@ -2037,8 +2032,7 @@ $-0.006$ to $-0.011$, losing conventional significance only under the
 pixel-maximum rule). Nor is it
 an artifact of ShakeMap's blended intensity construction: rebuilding exposure from
 an MMI derived independently from instrumental Peak Ground Acceleration, holding the
-window-aligned timing fixed, reproduces the effect on every specification (CS
-$-0.0129$, $p = 0.001$, against the ShakeMap-MMI $\attHeadline$;
+window-aligned timing fixed, reproduces the effect on every specification (CS $-0.0129$, standard error $0.0039$, against the ShakeMap-MMI $\attHeadline$;
 Appendix~\ref{app:pga_note}).
 Re-clustering at the kabupaten level (320 clusters) keeps the composite significant
 at 1 percent and \emph{warga} at 10 percent, and the conservative 28-cluster
@@ -2138,9 +2132,9 @@ than as adjustments on a causal path. The shock in fact moves
 most of the covariates, and two of them, the primary-school count and distance to the
 district capital, additionally pre-trend, so a preferred de-noised set that drops both
 returns a slightly larger estimate. Dropping paved-road access from the covariate set
-leaves the ATT essentially unchanged ($-0.0155$, $p = 0.011$), and the composite
+leaves the ATT essentially unchanged ($-0.0155$, standard error $0.0061$), and the composite
 estimate stays in a narrow band across every control set, from $-0.0148$
-($p < 0.001$) with covariates fixed at 2005 levels to $-0.0161$ ($p = 0.004$) with
+($p < 0.001$) with covariates fixed at 2005 levels to $-0.0161$ (standard error $0.0056$) with
 distance to the district capital alone. Because the shock is
 physically exogenous, this insensitivity is expected: the covariates are not needed to
 identify the effect and enter only as base-period balancing variables, not as
@@ -2219,7 +2213,7 @@ percent against 6.1 for the composite, so it carries roughly half the power; we
 read it as corroborating in sign rather than as independent confirmation. We rest
 the sharper claim on the compositional evidence of Section~\ref{sec:mechanism},
 the one result that survives earthquake-level inference under either weighting
-($+0.095$, $p = 0.015$ weighted by treated villages; $+0.061$, $p = 0.046$
+($+0.095$, bootstrap standard error $0.034$ weighted by treated villages; $+0.061$, $p = 0.046$
 counting each earthquake once).
 
 The second limitation is external validity. Our estimand is a local,
@@ -3690,7 +3684,7 @@ clean-post cohorts, which drops $54{,}628$ partial-exposure village-waves, does
 not weaken the result: if anything it is slightly larger ($-0.0206$ versus
 $-0.0186$, Panel B, a within-noise move consistent with attenuation of the
 partial-exposure $t=0$ outcome), and the definition-stable \emph{warga}
-outcome is significant at 1 percent ($-0.0072$, $p = 0.01$). This restriction excludes the
+outcome is significant at 1 percent ($-0.0072$, standard error $0.0027$). This restriction excludes the
 partial cohorts, chiefly the 2004--05 Aceh and Nias mega-events, rather than
 re-timing them to a later clean wave, so it changes cohort composition; re-timing is
 the stricter alternative we do not implement.
