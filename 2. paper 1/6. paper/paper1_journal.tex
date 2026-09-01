@@ -105,9 +105,11 @@
     raise or dampen communal conflict remains contested. Combining seven waves of
     Indonesia's village census (PODES, 2005--2024) with village-level USGS
     ShakeMap intensities in a staggered difference-in-differences design, we find
-    the sharper evidence is compositional. On identical villages and waves, theft
-    rises by 5.8 percentage points while communal violence does not rise and
-    assault does not move. The divergence survives earthquake-level inference
+    the sharper evidence is compositional. On identical villages and waves, reported
+    theft rises by 5.8 percentage points against a 45 percent base while communal
+    violence does not rise and assault does not move. We rest on this contrast
+    rather than on the theft level alone, which we do not read as a standalone
+    causal estimate. The divergence survives earthquake-level inference
     under either weighting, whether events are weighted by the villages they
     struck ($+0.095$, $p = 0.015$) or counted once each ($+0.061$, $p = 0.046$).
     Reported communal conflict falls by about 1.5 points against a 6.1 percent
@@ -200,8 +202,11 @@ forms that record communal conflict also record theft, robbery, and assault.
 Theft rises by
 8.6 percentage points under the staggered estimator, and by 5.8 points on a sample
 common to all the crime outcomes, while assault does not move and the
-definition-stable communal outcome does not increase. This contrast is
-also the more robust of the two findings: estimated on identical villages and
+definition-stable communal outcome does not increase. We do not read the theft
+magnitude as a standalone causal estimate, since its own pre-trend does not pass
+($-0.043$, $p = 0.04$) and theft can also rise from weaker guardianship, aid
+inflows, or changed reporting; what we rest on is the \emph{contrast}. That
+contrast is also the more robust of the two findings: estimated on identical villages and
 waves, the theft-versus-communal divergence survives inference that treats the
 earthquake rather than the village as the unit of assignment under either
 weighting ($+0.095$, $p = 0.015$ weighted by the villages each event struck;
@@ -213,7 +218,11 @@ violence. It is more consistent with a production function for collective
 violence: motive is necessary, but so are inter-group contact, mobilization, and
 the ability to evade monitoring. The evidence is most consistent with
 earthquakes weakening some of those inputs, though the direct proxies we can
-measure are themselves trending and none is clean. Whether earthquakes also raise
+measure are themselves trending and none is clean, and the sharpest direct test
+of the guardianship version of this account fails: theft rises by more, not less,
+where no security post existed to lose (Section~\ref{subsec:mech_mobilization}).
+We therefore hold the capacity account as the leading reading rather than an
+established one. Whether earthquakes also raise
 the motive is something our data cannot show, and the pattern we find does not
 require it. Section~\ref{sec:mechanism} treats this as reduced-form
 discrimination among channels, not as a mediation decomposition.
@@ -521,7 +530,7 @@ of a past shock's effect that itself evolves over the panel. Villages that never
 \subsection{Sample Restriction: Seismic Hazard Zones}
 
 The analysis is restricted to villages in Indonesia's Kawasan Rawan Bencana
-(KRB) Medium or High seismic-hazard zones, mapped by the Center for
+(KRB) Medium or High seismic-hazard zones (Appendix Figure~\ref{fig:map_sample}), mapped by the Center for
 Volcanology and Geological Hazard Mitigation (PVMBG/ESDM) and consistent with
 Indonesia's official national seismic-hazard assessment \citep{irsyam_et_al2020}.
 Limiting to
@@ -947,13 +956,17 @@ intensity, range from $-0.0148$ to $-0.0208$, or between 24 and 34 percent of
 the 6.1 percent pre-exposure mean. The stacked row is the most demanding of the
 six: because treated and control villages experienced the same event in the same
 wave, it cannot be explained by which earthquakes occurred, when they occurred, or
-by anything common to the wave in which they were enumerated. It lands at $-0.0153$, in the middle of that range. We do not call it
+by anything common to the wave in which they were enumerated. It lands at $-0.0153$, in the middle of that range. Its position there should not
+be read as agreement on magnitude: because it compares villages struck by the same
+earthquake at damaging versus sub-damaging intensity, it targets the
+\emph{incremental} effect of crossing the damage threshold, which is smaller than
+the total effect by construction. We do not call it
 the strongest evidence, because its own pre-lead rejects at 5 percent
 ($+0.015$, $p = 0.03$) and its earthquake-clustered standard error is far larger.
 
 \begin{table}[H]
   \centering
-  \caption{One Effect, Six Estimates: Convergence Across Identification
+  \caption{Six Designs, One Sign: Estimates Across Identification
     Strategies\label{tab:convergence}}
   \small
   \input{tables/tab_convergence_nb2005.tex}
@@ -1813,9 +1826,10 @@ account for the correlation of a village's outcomes
 (Table~\ref{tab:composition_common_nb2005}). Like the communal-conflict outcome,
 the crime outcomes are constructed from wave-specific PODES crime-module items, with
 the exact item code for each of the five waves listed in the replication package; a
-change in the module's wording across waves therefore shifts theft and communal
-conflict together on the common sample and differences out of the cross-outcome
-contrast we rely on.
+change in an item's wording is common to every village in that wave, so it is
+absorbed by the outcome-specific wave effects rather than left in the contrast.
+What the design cannot absorb is a treatment-correlated shift specific to one
+item, which we take up next.
 
 The contrast carries its own identifying assumption, and we state it rather than
 present the design as assumption-free. Estimating the outcomes on a common sample
@@ -2017,11 +2031,13 @@ that reading from a strengthening economic motive, because household welfare is
 unobserved here, and we return to the test that would separate them in
 Section~\ref{sec:conclusion}. Whatever its source, this margin does
 \emph{not} convert into interpersonal violence: assault, the closest
-individual analogue of fighting, does not move. The
-opportunity-cost-of-violence prediction \citep{becker1968, dube_vargas2013}
-fails to materialize even at the individual level. Third, given that
-individual violence is flat while theft rises, the decline
-must be specific to \emph{organized, collective} violence. Mass communal
+individual analogue of fighting, does not move. Section~\ref{sec:theory} leaves
+assault unsigned, so we count that null as uninformative rather than as evidence
+against the opportunity-cost account \citep{becker1968, dube_vargas2013}. The
+margin that does discriminate is robbery, which a raised-motive story predicts
+should rise alongside theft and which instead falls. Third, with individual
+violence flat while theft rises, the decline is concentrated in
+\emph{organized, collective} violence. Mass communal
 fighting, unlike theft, is a coordination-intensive activity: it requires
 assembly, mobilization along group lines, and arenas of inter-group contact
 \citep{ray_esteban2017, horowitz2001, dipasquale_glaeser1998, esteban_et_al2012,
@@ -2140,9 +2156,13 @@ predation does not.
 Three forces plausibly degrade the capacity for organized violence. First, contact
 disruption: communal violence emerges from contested spaces (markets, roads, places
 of worship) and the inter-group contact central to relations in Indonesia
-\citep{bazzi_et_al2019, lowe2021, rao2019}, which earthquakes destroy, predicting larger effects at
+\citep{bazzi_et_al2019, lowe2021, rao2019}, which strong shaking can damage or
+render unusable, predicting larger effects at
 higher intensities (supported by the same-earthquake band comparison of
-Section~\ref{sec:robustness}) that fade as infrastructure rebuilds. Second, post-disaster monitoring: a temporary
+Section~\ref{sec:robustness}) that fade as infrastructure rebuilds. We note in
+advance that the one venue type we can count, places of worship, does not decline
+(Section~\ref{subsec:mech_socialcapital}), so within this channel the evidence
+rests on communication rather than on venue destruction. Second, post-disaster monitoring: a temporary
 surge of \emph{external} actors (military, emergency teams, NGOs) raises the cost of
 organizing violence \citep{berman_et_al2011}, although the net effect of external aid
 and presence on conflict is context-dependent and can even be conflict-increasing
@@ -2333,8 +2353,9 @@ lowers reported communal conflict by 1.5 percentage points, about 25 percent of
 the treated villages' 6.1 percent pre-exposure rate. Point estimates are more negative among villages with a prior
 history of conflict, but this heterogeneity is imprecisely estimated and
 particularly vulnerable to mean reversion; among villages that had never reported
-communal conflict, the shock does not suppress conflict onset and if anything
-raises it slightly ($+0.7$ percentage points, $p = 0.001$). What rises instead is
+communal conflict, the shock does not suppress conflict onset and instead raises
+it by 0.7 percentage points ($p = 0.001$), small in absolute terms but precisely
+estimated and opposite in sign to the headline. What rises instead is
 theft, which indicates that the decline in reported conflict does not represent a
 general improvement in local security.
 
@@ -2384,10 +2405,12 @@ The estimates are identified from rural
 and peri-urban villages in Indonesia's medium/high seismic-hazard zones,
 a setting with dense village-level social organization, a history of
 localized communal violence, and a state that mobilizes visibly after
-disasters. The production-function logic itself is portable: any large
-physical shock that destroys venues, absorbs residents' time, and draws
-in external monitors should suppress coordination-intensive violence
-while leaving individual predation to respond to scarcity.
+disasters. The production-function logic is portable as a \emph{prediction}, not as a
+finding: the framework implies that any large physical shock which damages venues,
+absorbs residents' time, and draws in external monitors should suppress
+coordination-intensive violence while leaving individual predation to respond to
+scarcity. We do not identify that mechanism here, and we have evidence only for
+earthquakes.
 What should not be extrapolated is the net sign. In settings where disasters displace
 populations into camps that concentrate rival groups, or where the state's
 post-disaster presence is weak or itself predatory, the contact and
@@ -2807,10 +2830,11 @@ of exposure within this fixed set, not from the map's boundaries. We nonetheless
 treat the earliest cohorts, whose events predate the map, with the same caution we
 apply throughout, and the result is robust to dropping them one cohort at a time
 (Section~\ref{sec:robustness}). Two further facts show the map is not selecting the
-result. First, the restriction barely touches the treated group: virtually all
-strongly shaken villages already fall inside the hazard zones (the KRB and national
-samples contain essentially the same treated village-waves), so the map changes the
-comparison pool rather than which villages are treated. Second, dropping the
+result. First, the restriction barely touches the treated group. Of the 85,306 treated
+village-waves in the national panel, 82,417 lie inside the hazard zones, and of the
+13,549 villages ever exposed nationally, 13,063 do; on both counts the zones hold
+about 96 percent of the treated group. The map therefore changes the comparison
+pool rather than which villages are treated. Second, dropping the
 hazard-zone restriction entirely and re-estimating on the full national sample
 leaves the effect intact. On all 441,805 village-waves, of which 138,348 lie
 outside the hazard zone, the absorbing TWFE estimate with baseline-by-wave controls
