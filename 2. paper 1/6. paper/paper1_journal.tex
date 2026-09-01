@@ -782,10 +782,11 @@ into the post-treatment period, not against a transitory elevation that
 \emph{reverts} by the time of exposure. What applies to the reverting case is a
 different residue, which Section~\ref{sec:robustness} prices: conditioning on a
 passed pre-test is itself a selection step, and it displaces the immediate estimate
-by about $+0.004$, again toward zero rather than away from it. We nonetheless do
+by about $0.004$, again toward zero rather than away from it. We nonetheless do
 not treat either pre-period as clean; we carry the \emph{warga} outcome as
-the definition-stable co-primary, and, for reasons of statistical power we take up
-below, rest the paper's sharpest evidence on the cross-outcome composition contrast,
+the definition-stable series against which the composite is checked, and, for
+reasons of statistical power we take up below, rest the paper's sharpest evidence
+on the cross-outcome composition contrast,
 whose identifying assumption we state explicitly in
 Section~\ref{subsec:crime_discrimination} rather than treat as absent. The always-treated cohort, first exposed in 2005, is
 excluded, so every identified cohort is first exposed between 2008 and 2024. The
@@ -910,16 +911,20 @@ cross-outcome contrast rather than on either level alone. Panel~B reports the
 Sun--Abraham \citeyearpar{sun_abraham2021} interaction-weighted estimator, which
 yields significant immediate effects ($t_0 = -0.0199^{***}$ composite;
 $-0.0075^{*}$ definition-consistent); its composite lead at $t_{-2}$ is positive
-and significant at 5 percent ($+0.0138$), which
+and significant at 5 percent ($0.0138$), which
 Section~\ref{sec:robustness} addresses directly.
 
-We treat the two columns as co-primary outcomes rather than a headline plus a
-robustness check, because each trades one desirable property for another and
-neither dominates. The composite ``any communal conflict'' measure is the more
-powerful, but its component categories expand after 2008
-(Table~\ref{tab:staggered_nb2005}). The
-\emph{warga} civilian-conflict measure is definition-stable across all seven waves,
-but it is rarer and therefore less precise. The joint Wald test rejects for
+We report the two columns together rather than as a headline plus a robustness
+check, because each trades one desirable property for another. The composite
+``any communal conflict'' measure is the more powerful, but its component
+categories expand after 2008 (Table~\ref{tab:staggered_nb2005}). The \emph{warga}
+civilian-conflict measure is definition-stable across all seven waves, but it is
+rarer and therefore less precise, and on the level effect that imprecision binds:
+its point estimate agrees in sign with the composite and is not significant under
+the preferred specification ($-0.0031$, standard error $0.0031$). We therefore do
+not present it as a second level estimate. What it delivers is an outcome whose
+survey definition is fixed, which is what the composition contrast of
+Section~\ref{subsec:crime_discrimination} requires and where it is decisive. The joint Wald test rejects for
 both under wave fixed effects, so neither outcome can claim a cleaner pre-period on
 that margin; the test is passed only once province-by-wave effects are absorbed
 (Section~\ref{sec:robustness}). We therefore report both and state the claim in two
@@ -967,7 +972,7 @@ The negative effect is not driven by any single cohort: five of the six estimabl
 
 The two-way fixed-effects benchmark (Appendix Table~\ref{tab:main_nb2005}) tells the same story as CS(2021) and is not a negative-weighting artifact: a Goodman--Bacon decomposition assigns 23.8 percent of the weight to forbidden comparisons, but they return $-0.0205$ against $-0.0173$ for the clean ones, pulling the estimate in the same direction. The full decomposition, the distributed-lag path, and a timing artifact we document for unequally spaced panels are in Appendix~\ref{app:robust_detail}.
 
-The episodic estimator of de Chaisemartin and D'Haultfoeuille \citeyearpar{dechaisemartin_dhaultfoeuille2026}, which identifies the effect only when a village switches into fresh exposure, gives $-0.015^{***}$ (SE $=0.004$), with dynamics that decay from $-0.015$ to $-0.005$ across horizons, matching the absorbing event study. Its joint placebo test does not reject ($p = 0.056$), though the nearest individual placebo, $+0.010$, is significant at 5 percent with the opposite sign; the full estimates and placebo panel are in Appendix Table~\ref{tab:dcdh_nb2005}.
+The episodic estimator of de Chaisemartin and D'Haultfoeuille \citeyearpar{dechaisemartin_dhaultfoeuille2026}, which identifies the effect only when a village switches into fresh exposure, gives $-0.015^{***}$ (SE $=0.004$), with dynamics that decay from $-0.015$ to $-0.005$ across horizons, matching the absorbing event study. Its joint placebo test does not reject ($p = 0.056$), though the nearest individual placebo, $0.010$, is significant at 5 percent with the opposite sign; the full estimates and placebo panel are in Appendix Table~\ref{tab:dcdh_nb2005}.
 
 Table~\ref{tab:estimator_comparison} collects every estimator for the primary baseline (plotted in Appendix Figure~\ref{fig:estimator_comparison}): across heterogeneity-robust and conventional estimators, and across the absorbing and episodic treatment definitions, the estimate ranges from $-0.013$ to $-0.020$ and every confidence interval lies below zero; the imputation estimator of \citet{borusyak_et_al2024} gives a similar, more precisely estimated effect ($-0.0132$, $p < 0.01$) under a stronger identifying assumption.
 Across estimators the question is not which number to believe but whether any of
@@ -1031,9 +1036,11 @@ not read either pre-period as a clean pass. The pre-test has roughly even odds o
 enough to matter here (Section~\ref{sec:identification}), and the HonestDiD bounds
 of Section~\ref{subsec:honestdid} show that the aggregate post-treatment estimate
 carries almost no margin against residual violation. We therefore carry the
-definition-stable \emph{warga} measure as a co-primary outcome on two grounds: it is
-fully comparable across all seven waves, and its pre-trend is the milder of the
-two. Its joint pre-trend rejects less strongly than the composite's under wave fixed
+definition-stable \emph{warga} measure throughout, on two grounds: it is fully
+comparable across all seven waves, and its pre-trend is the milder of the two. We
+do not read it as a second estimate of the level effect, for which it is
+underpowered and, as Section~\ref{subsec:honestdid} shows, far less robust than
+the composite to departures from parallel trends. Its joint pre-trend rejects less strongly than the composite's under wave fixed
 effects, and both pass under the preferred specification.
 
 We also ask whether the test had the power to detect a violation in the first place
@@ -1094,7 +1101,7 @@ run: Callaway--Sant'Anna ($\chi^{2}(15) = 42.9$, $p < 0.001$ composite;
 $\chi^{2}(15) = 29.4$, $p = 0.014$ \emph{warga}), the imputation estimator of
 \citet{borusyak_et_al2024} (leads of $+0.028$, $p = 0.001$ and $+0.042$,
 $p < 0.001$), a Sun--Abraham lead two waves before exposure significant at 5
-percent, and a nearest placebo of $+0.010$ under the episodic estimator of
+percent, and a nearest placebo of $0.010$ under the episodic estimator of
 \citet{dechaisemartin_dhaultfoeuille2026}. Under province-by-wave effects it
 passes in every family that can absorb them: the dynamic specification
 ($p = 0.64$ composite, $p = 0.70$ \emph{warga}), the saturated Sun--Abraham
@@ -1125,7 +1132,7 @@ proximity ring by distance to the nearest treated village, switching on only onc
 neighbour is treated. Displacement predicts \emph{positive} ring coefficients; we
 find the opposite, with all three rings negative under village and wave fixed
 effects and the nearest at $-0.0101$. Under province-by-wave effects the rings
-attenuate to insignificance and one turns slightly positive ($+0.0016$,
+attenuate to insignificance and one turns slightly positive ($0.0016$,
 $p = 0.69$), so what we can say is that no ring is ever significantly positive, not
 that the rings themselves are robust
 (Table~\ref{tab:displacement_nb2005}; Appendix~\ref{app:displacement_detail}).
@@ -1314,7 +1321,7 @@ the roughly nine in ten treated villages with no prior conflict, the matched eff
 is small but positive and precisely estimated ($+0.0070$, $p = 0.001$): earthquakes
 do not suppress the \emph{onset} of communal conflict in previously peaceful
 villages, and if anything raise it slightly. The aggregate local decline instead
-loads on the minority with a prior conflict history ($-0.0265$, $p = 0.11$),
+loads on the minority with a prior conflict history ($-0.0265$, standard error $0.0166$),
 exactly where reversion cannot be separated from a treatment effect. We therefore
 read the local design as corroborating the \emph{sign} at most, not as an
 independent identification; identification rests on the global designs of the rest
@@ -1617,7 +1624,7 @@ level keeps the composite significant at 1 percent, and the conservative 28-clus
 province bootstrap leaves it at 5 percent while \emph{warga} does not clear
 conventional levels. Repeated exposure is rare (96.6 percent of treated villages are
 struck in only one window) and where it occurs we detect no additional effect
-($+0.004$, $p = 0.75$); statistical insignificance is not equivalence, and with so
+($0.004$, $p = 0.75$); statistical insignificance is not equivalence, and with so
 few re-exposed villages we read this as consistent with, not establishing, a
 first-shock state change. Spatial spillovers, \citet{oster2019} coefficient
 stability, and Conley spatial-HAC errors leave the result intact, and a forward-lag
@@ -1973,7 +1980,7 @@ inference (Figure~\ref{fig:composition}, Panel~B): an earthquake bootstrap that 
 interval of $[+0.020,\ +0.155]$ ($p = 0.015$), and no single earthquake drives it
 (leave-one-out range $[+0.081,\ +0.114]$). The divergence is positive in 10 of the
 19 events, and the equal-event mean is positive and significant in its own right
-($+0.061$, $p = 0.046$), so the result does not depend on weighting toward the
+($0.061$, $p = 0.046$), so the result does not depend on weighting toward the
 larger earthquakes. The compositional shift, in other words, is the part of the
 result that holds up at the level of the shock itself under either weighting, even
 where the communal decline alone is only marginal and, on the equal-event
@@ -2256,7 +2263,7 @@ trending infrastructure outcomes are vulnerable to staggered-treatment weighting
 two further outcomes fail the pre-trend test and are in
 Appendix~\ref{app:mech_mobilization} rather than read causally. Monitoring
 capacity remains the input we measure worst. The count of village security
-personnel (\emph{linmas}) rises sharply after exposure ($+0.19$ in asinh terms,
+personnel (\emph{linmas}) rises sharply after exposure ($0.19$ in asinh terms,
 $p<0.001$), which would point the opposite way from the police-post proxy, but its
 pre-trend fails decisively ($-0.12$, $p<0.001$) and the series trends throughout,
 so it cannot settle the question either.
@@ -2304,7 +2311,7 @@ imbens2021, romer2020}, the PODES social-capital proxies show no solidarity
 surge: mutual-help participation, sports groups, Karang Taruna presence and the
 count of village institutions all have confidence intervals that exclude movement
 of the magnitude a cohesion mechanism would require, and worship-venue counts are
-if anything marginally higher ($+0.008$ in logs, $p = 0.10$), which counts against
+if anything marginally higher ($0.008$ in logs, $p = 0.10$), which counts against
 venue destruction as the operative form of contact disruption and leaves that
 channel resting on mobile signal. Conceptually, denser associational life would if
 anything \emph{raise} the capacity to organise violence
@@ -2340,7 +2347,7 @@ We put weight on this cautiously. The item exists in only three waves, so only
 the 2021 and 2024 cohorts are identified within the window, 942 villages in all.
 A Callaway--Sant'Anna estimate on the same item corroborates the two-way
 specifications, at $-0.0330$ ($p = 0.008$), and the single pre-treatment lead
-that three waves permit does not reject ($+0.030$, $p = 0.38$), although a test
+that three waves permit does not reject ($0.030$, $p = 0.38$), although a test
 built on one lead has little power. The calibration row of the table makes the
 power problem explicit: on this restricted sample the conflict effect itself is no
 longer significant under the preferred fixed effects. Two further limits bound the
@@ -2365,19 +2372,47 @@ result as corroborating the capacity interpretation, not as establishing it.
 \label{subsec:mech_het}
 
 Having examined the village-level inputs directly, we ask whether the effect is
-larger where those channels have more room to operate. It is: interacting first
-exposure with pre-treatment religious polarization deepens the effect by 1.8
-percentage points per standard deviation ($-0.0175$, $p = 0.008$ with kabupaten
-clustering), and the same gradient appears on the definition-consistent
-\emph{warga} outcome ($-0.0076$, $p = 0.04$), while the monitoring interaction
-carries over to it only weakly ($-0.0034$, $p = 0.09$, against $-0.0075$,
-$p = 0.003$ on the composite). That the inter-group measure tracks the
-inter-group moderator more closely than a generic monitoring channel is what a
-contact-and-mobilization account predicts, though the monitoring gradient is not
-absent. We read
-these as suggestive rather than identified, and Appendix~\ref{app:het_detail}
-gives the interaction tables, the polarization-versus-fractionalization
-collinearity, and the weaker ethnic counterparts in full.
+larger where those channels have more room to operate. Interacting first exposure
+with pre-treatment religious polarization deepens the effect by $1.8$ percentage
+points per standard deviation ($-0.0175$, standard error $0.0065$, kabupaten
+clustering), and a gradient of the same sign appears on the definition-consistent
+\emph{warga} outcome ($-0.0076$, standard error $0.0037$), while the monitoring
+interaction carries over to it only weakly ($-0.0034$, standard error $0.0020$,
+against $-0.0075$, standard error $0.0025$ on the composite). That the
+inter-group measure tracks the inter-group moderator more closely than a generic
+monitoring channel is what a contact-and-mobilization account predicts.
+
+We then apply to this gradient the same scale test that governs the rest of the
+paper, and it does not pass. Religious polarization is not orthogonal to how much
+conflict a place has to begin with. Baseline conflict rises from $2.1$ percent in
+the least polarized tercile of kabupaten to $4.8$ percent in the most polarized, a
+ratio of $2.3$, and the kabupaten-level correlation between baseline conflict and
+religious polarization is $0.37$ ($0.39$ within the estimation sample). A response
+that is common in proportional terms therefore delivers a larger \emph{absolute}
+decline where polarization is high, with no separate role for polarization at all.
+Three tests bound how much of the gradient this accounts for. Adding an
+interaction of exposure with the leave-one-out kabupaten baseline conflict rate
+retains $40$ percent of the polarization gradient and removes its significance
+($-0.0070$, standard error $0.0048$), with the baseline-conflict interaction
+itself entering at $-0.0141$ (standard error $0.0053$). Replacing that linear
+control with a flexible set of baseline-conflict tercile interactions, which
+imposes no functional form on the scale channel, leaves the polarization gradient
+at $-0.0141$ (standard error $0.0058$). And estimating the interaction
+proportionally, as Poisson, gives $-0.0675$ with a $95$ percent confidence
+interval of $[-0.269, 0.134]$, which does not reject a common proportional
+response.
+
+The gradient is therefore not separately identified from the amount of conflict a
+place starts with: whether it survives depends on how baseline conflict is
+controlled for, and the proportional specification cannot distinguish it from
+nothing. We report it because it is the natural test of the mechanism, and we
+report its failure because the same standard governs the external-validation
+exercise we discard in Appendix~\ref{app:snpk}. We do not read it as evidence for
+the contact-and-mobilization account. That account rests on the composition
+contrast, which does survive the proportional test, and on the direct
+\emph{gotong royong} measurement. Appendix~\ref{app:het_detail} gives the
+interaction tables, the polarization-versus-fractionalization collinearity, and
+the weaker ethnic counterparts in full.
 
 %===============================================================================
 
@@ -2405,7 +2440,7 @@ $\bar{M} = 0.40$ and $\bar{M} = 0.45$, and the definition-stable \emph{warga}
 target breaks down far earlier, between $\bar{M} = 0.05$ and $\bar{M} = 0.10$. The
 estimate is also concentrated in Indonesia's larger earthquakes, and under
 shock-level inference it holds when earthquakes are weighted by the villages
-they treat ($p = 0.01$) but not under an equal-event mean ($p = 0.34$). The definition-stable \emph{warga} co-primary passes the joint pre-trend test under the preferred specification and agrees in sign with the composite, though less precisely, so the two outcomes bracket the effect. The theft-versus-\emph{warga} divergence is the
+they treat ($p = 0.01$) but not under an equal-event mean ($p = 0.34$). The definition-stable \emph{warga} series passes the joint pre-trend test under the preferred specification and agrees in sign with the composite, but it does not deliver a level estimate of its own: its coefficient is not significant under the preferred specification, and its HonestDiD breakdown value is an order of magnitude below the composite's. Its role is to hold the survey definition fixed, and it is in that role, anchoring the composition contrast, that it carries weight. The theft-versus-\emph{warga} divergence is the
 most robust single piece of the evidence, surviving earthquake-level inference under
 both treated-village weighting ($p = 0.015$) and an equal-event mean ($p = 0.046$), and
 it is what lets us discriminate among explanations for the conflict effect.
