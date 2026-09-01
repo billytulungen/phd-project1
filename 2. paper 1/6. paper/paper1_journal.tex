@@ -106,7 +106,7 @@
     Indonesia's village census (PODES, 2005--2024) with village-level USGS
     ShakeMap intensities in a staggered difference-in-differences design, we find
     the sharper evidence is compositional. On identical villages and waves, reported
-    theft rises by 5.8 percentage points against a 45 percent base while communal
+    theft rises by 5.8 percentage points against a 41 percent base while communal
     violence does not rise and assault does not move. We rest on this contrast
     rather than on the theft level alone, which we do not read as a standalone
     causal estimate. The divergence survives earthquake-level inference
@@ -187,7 +187,7 @@ rejects for both, more strongly for the broader composite measure. We address th
 directly in Section~\ref{sec:identification} and carry it through the paper as a
 disclosed limitation rather than resolve it away.
 
-The sample excludes villages
+First, the sample excludes villages
 outside the official medium/high seismic-hazard zones, so comparison villages
 come from the same broad risk set rather than from places with no meaningful
 earthquake exposure. Second, we estimate a same-earthquake design that compares
@@ -831,8 +831,8 @@ The event-study rows show where the effect sits in time. It is present in the wa
 of exposure ($\prefEsTzero$) and the wave after ($\prefEsTone$), and the three subsequent
 lags are jointly indistinguishable from zero ($p = 0.38$). Because
 the absorbing indicator averages over later waves in which villages have already
-recovered, it understates the effect at its peak; the pooled estimate is best read
-as smaller than the immediate response, because it averages across horizons.
+recovered, the pooled estimate is best read as smaller than the immediate
+response.
 
 Both outcomes pass the joint pre-trend test in this specification ($p = 0.64$
 composite, $p = 0.70$ \emph{warga}), as the economic reasoning of
@@ -1198,12 +1198,11 @@ the equal-event estimand is poorly determined rather than that the average
 earthquake has no effect, and it is a further reason to rest the claim on the
 treated-village-weighted average, which the cutoff leaves alone.
 
-The compositional result does not depend on this choice. The theft-versus-\emph{warga}
-divergence is positive under both estimands: $+0.095$ ($p = 0.015$) weighted by
-treated villages, and $+0.061$ ($p = 0.046$) counting each earthquake once. The
-claim the paper rests on therefore holds for the reader who prefers either
-weighting, which is one reason we rest it on the composition rather than on the
-level.
+The compositional result does not depend on this choice: the
+theft-versus-\emph{warga} divergence is positive and significant under both
+estimands (Section~\ref{sec:mechanism}). The claim the paper rests on therefore
+holds for the reader who prefers either weighting, which is one reason we rest it
+on the composition rather than on the level.
 
 This marginality reflects how few distinct shocks there are, not any reuse of
 control villages across stacks: two-way clustering, disjoint controls, and
@@ -1741,13 +1740,10 @@ treatment is assigned by 19 to 24 earthquakes rather than by villages so that
 village clustering overstates precision, and the definition-consistent
 \emph{warga} outcome moves in the same direction throughout but never attains
 conventional significance on the specification that passes the pre-trend test
-($-0.0038$ at the wave of exposure, $p = 0.42$). Its pre-exposure mean is 3.6
-percent against 6.1 for the composite, so it carries roughly half the power; we
-read it as corroborating in sign rather than as independent confirmation. We rest
+($-0.0038$ at the wave of exposure, $p = 0.42$), a power limitation discussed in
+Section~\ref{sec:results}. We rest
 the sharper claim on the compositional evidence of Section~\ref{sec:mechanism},
-the one result that survives earthquake-level inference under either weighting
-($+0.095$, $p = 0.015$ weighted by treated villages; $+0.061$, $p = 0.046$
-counting each earthquake once).
+the one result that survives earthquake-level inference under either weighting.
 
 The second limitation is external validity. Our estimand is a local,
 intent-to-treat effect. The sample is restricted to villages inside Indonesia's
@@ -2308,9 +2304,9 @@ longer significant under the preferred fixed effects. Two further limits bound t
 reading. The estimand is not the headline estimand: it averages the 2021 and 2024
 cohorts only, so it covers different earthquakes over a different period and
 corroborates the direction of the effect without being a component of its
-magnitude. And the 2021 wave was enumerated in May 2021, during the pandemic,
-which depresses collective activity in level and falls in the first
-post-exposure wave for the 2021 cohort; wave fixed effects absorb that shock
+magnitude. And the 2021 wave was enumerated in May 2021, during the pandemic, which
+depresses collective activity in level; that wave is also the first post-exposure
+wave for the 2021 cohort. Wave fixed effects absorb that shock
 where it is common across villages, and it would bias the estimate only if
 restriction intensity covaried with earthquake exposure. We therefore read the
 result as corroborating the capacity interpretation, not as establishing it.
@@ -2360,15 +2356,15 @@ theft, which indicates that the decline in reported conflict does not represent 
 general improvement in local security.
 
 The broad communal-conflict measure falls across the estimators, shaking thresholds, and exposure measures we use. Its robustness to departures from
-parallel trends is nonetheless limited: the HonestDiD identified sets exclude zero
-through $\bar{M} = 0.25$ and admit zero at $\bar{M} = 0.50$. The
+parallel trends is nonetheless limited: the composite HonestDiD breakdown value lies between
+$\bar{M} = 0.40$ and $\bar{M} = 0.45$, and the definition-stable \emph{warga}
+target breaks down far earlier, between $\bar{M} = 0.05$ and $\bar{M} = 0.10$. The
 estimate is also concentrated in Indonesia's larger earthquakes, and under
 shock-level inference it holds when earthquakes are weighted by the villages
 they treat ($p = 0.01$) but not under an equal-event mean ($p = 0.34$). The definition-stable \emph{warga} co-primary passes the joint pre-trend test under the preferred specification and agrees in sign with the composite, though less precisely, so the two outcomes bracket the effect. The theft-versus-\emph{warga} divergence is the
 most robust single piece of the evidence, surviving earthquake-level inference under
 both treated-village weighting ($p = 0.015$) and an equal-event mean ($p = 0.046$), and
-it is what lets us discriminate among explanations for the conflict effect. What the estimates rule out is a
-general improvement in local security.
+it is what lets us discriminate among explanations for the conflict effect.
 
 Every sign we estimate is consistent with two consequences of one shock. On the
 reading we favour, a strong earthquake degrades the village's capacity for
@@ -2383,7 +2379,7 @@ encounters and guardianship unchanged a stronger motive for predation would rais
 theft and robbery together. Our
 most direct mechanism evidence points the same way. High-involvement public-purpose
 \emph{gotong royong}, which the questionnaire illustrates with night-watch
-rotations, falls by 3.1 to 3.3 percentage points while emergency mutual aid does
+rotations, falls by 3.1 to 3.2 percentage points while emergency mutual aid does
 not, and police-post presence does not rise. We do not observe household income, so
 we cannot say whether the shock also raises the motive for predation; the theft rise
 is consistent with lapsed guardianship, with economic stress, or with both;
@@ -2393,8 +2389,9 @@ is needed to generate the pattern we find. For development economics, the post-d
 the local technology of collective action is reshaped, and its inputs, the night
 watch among them, are things disaster governance can observe and restore.
 
-The identified cohorts enter treatment between 2008 and 2024; villages already exposed before the panel begins
-are not directly estimated. Second, the crime-comparison evidence discriminates
+Two limits of scope remain. First, the identified cohorts enter treatment between
+2008 and 2024, so villages already exposed before the panel begins are not directly
+estimated. Second, the crime-comparison evidence discriminates
 among mechanisms but does not decompose the treatment effect into income,
 guardianship, aid, and mobilization shares. Direct household evidence on welfare
 and labor-market margins, for example from Susenas, would turn the motive side of
@@ -2648,12 +2645,12 @@ what a contact-and-mobilization account, rather than a generic restoration of
 order, would predict. We do not claim the monitoring gradient is absent on
 \emph{warga}, only that it is the weaker of the two.
 
-\section{Material Relocated from the Main Text}
+\section{Supporting Detail on Design and Robustness}
 \label{app:relocated}
 
-This appendix holds material moved out of the main text during revision because
-it is detail a referee may wish to consult rather than argument the main text must
-carry. Nothing here has been altered other than the removal of duplicate labels.
+This appendix holds detail supporting the design and robustness discussion of the
+main text: raw cohort paths, the case for the absorbing treatment definition, the
+hazard-zone restriction, the intensity ladder, and the full robustness battery.
 
 
 \subsection{Raw Outcome Paths by Cohort}
@@ -2718,16 +2715,13 @@ the intensity argument on it rather than on the threshold ladder. We report the
 threshold estimates for completeness and draw no dose-response conclusion from
 them.
 
-\subsection{Event Study}
-
-\subsection{Estimator-comparison framing}
+\subsection{Estimator Comparison}
 Table~\ref{tab:estimator_comparison} collects every estimator for the primary
 baseline in one place (Figure~\ref{fig:estimator_comparison} in the appendix plots
 the same estimates). Across
 heterogeneity-robust and conventional estimators, and across both the absorbing
 and episodic treatment definitions, the estimate stays negative and significant,
-ranging from $-0.013$ to $-0.020$ (all six significant at 1 percent,
-the remaining estimators at 1 percent); the modest variation
+ranging from $-0.013$ to $-0.020$, all significant at 1 percent; the modest variation
 across rows reflects sample, controls, and estimand, not the sign or direction of the result, and every confidence interval lies below
 zero. A separate imputation-based estimator \citep{borusyak_et_al2024} gives a
 similar, more precisely estimated effect ($-0.0132$, $p < 0.01$), at the cost of a
@@ -2783,9 +2777,7 @@ although the reason is not that the forbidden comparisons are rare. A
 Goodman--Bacon decomposition on the current panel assigns 73.1 percent of the
 weight to treated-versus-never-treated comparisons and 3.1 percent to timing
 comparisons, leaving 23.8 percent to the forbidden comparisons that use
-already-treated villages as controls. That weight is not negligible, and we
-report it rather than the smaller figure an earlier version of this paper
-carried. It is, however, uninformative about the sign: the forbidden
+already-treated villages as controls. That weight is not negligible. It is, however, uninformative about the sign: the forbidden
 comparisons return $-0.0205$ against $-0.0173$ for the clean ones, so they pull the estimate in the same direction, not against it. We therefore address the concern by construction instead of by weight, and report a specification
 that drops the always-treated cohort entirely
 (Table~\ref{tab:provwave}). That restriction removes the units without a
@@ -2794,7 +2786,8 @@ argument on the heterogeneity-robust estimators instead; the estimate strengthen
 instead of weakening (Appendix~\ref{app:robust_detail},
 Figure~\ref{fig:bacon_nb2005}).
 
-\subsection{Three-argument defense of absorbing treatment}
+\subsection{Why the Absorbing Treatment Definition}
+An earthquake is an episodic physical event, so treating a village as exposed
 forever after its first strong shock requires justification. Three arguments
 support it. First, the conceptual framework (Section~\ref{sec:theory}) predicts
 hysteresis: the shock disrupts physical and institutional inputs to collective
@@ -2807,15 +2800,16 @@ estimator decays along the same path ($-0.015$, then $-0.008$, then $-0.005$;
 Appendix Table~\ref{tab:dcdh_nb2005}). That profile governs how the pooled
 estimate should be read, not whether the absorbing definition is admissible.
 Because the absorbing indicator averages over later waves in which villages have
-largely recovered, it attenuates the effect toward zero, so the pooled estimate
-is smaller than the response at its peak, because it averages across horizons. Third,
+largely recovered, it attenuates the effect toward zero, so the pooled estimate is
+smaller than the response at its peak. Third,
 the absorbing and episodic definitions answer different questions and we estimate
 both: the absorbing design identifies the average post-entry effect of being in the
 post-earthquake state, the episodic design (Section~\ref{subsec:dcdh}) the effect
 of fresh exposure regardless of history, and the two agree in sign and are close
 in magnitude ($-0.019$ versus $-0.015$).
 
-\subsection{KRB endogeneity defence and full-sample estimates}
+\subsection{Is the Hazard-Zone Restriction Endogenous?}
+A natural concern is whether the hazard classification is itself endogenous to the
 earthquakes we study. The KRB zones we use are dated to 2010 in the source files;
 on that vintage they postdate the
 2004--2009 events (Aceh, Yogyakarta, Padang) and predate the later ones (Aceh
@@ -2843,7 +2837,7 @@ is $-0.0187$ for the composite ($p<0.001$) and $-0.0063$ for \emph{warga}
 attenuates the estimate mildly as the control pool becomes more heterogeneous, and
 does not remove it.
 
-\subsection{Design and spatial robustness battery, recited check by check}
+\subsection{The Robustness Battery, Check by Check}
 The estimate survives the exposure, measurement, clustering, and spatial choices,
 all detailed in the appendix. The MMI~VI cutoff is not special: the effect stays negative and significant at
 broader MMI$\geq$V ($\mmiTwfeV^{***}$) and at narrower MMI$\geq$VII
@@ -2939,6 +2933,8 @@ interacted with wave moves the estimate by less than one percent on every
 outcome, and trimming villages in the top decile of baseline health-centre
 provision leaves every estimate significant, with a largest movement of 10
 percent on inter-village conflict. The imbalance is visible but it is not doing
+the work: remaining level differences are absorbed by village fixed effects, and
+the pre-trend tests of Section~\ref{sec:robustness} address differential trends.
 
 \section{Additional Data Figures}
 \label{app:data_figures}
@@ -2998,8 +2994,8 @@ percent on inter-village conflict. The imbalance is visible but it is not doing
     Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict.
     Sample: the 2005-boundary panel, window-aligned exposure timing. The takeaway is not the
     exact equality of coefficients across estimators but the stability of the
-    sign and magnitude: all eight estimates are negative and significant (the
-    all significant at 1 percent) and lie in a narrow band
+    sign and magnitude: all eight estimates are negative and significant at the 1 percent
+    level, and lie in a narrow band
     of roughly $-1.3$ to $-2.0$
     percentage points, so the result is not an artifact of a single estimator or
     treatment definition. These are not eight independent tests, since they draw
@@ -3492,11 +3488,12 @@ months before May enumeration, an earthquake that falls \emph{inside} that windo
 gives a partial-exposure $t=0$ outcome, mixing pre- and post-shock months, while a
 shock that predates the window gives a clean, fully-post outcome. We audit every
 earthquake by exact date (Table~\ref{tab:timing_clean}, Panel A): among the 19
-stacked earthquakes, 73.7 percent are clean-post, and the
-partial-exposure share is dominated by the 2005-wave mega-events (the December 2004
-Aceh tsunami and March 2005 Nias earthquake), the early cohorts we already treat
-separately, while every major earthquake that carries the effect (Padang 2009, Pidie
-Jaya 2016, Lombok and Palu 2018) is clean-post. Restricting the estimate to
+stacked earthquakes, 73.7 percent are clean-post and five are partial, and every
+major earthquake that carries the effect (Padang 2009, Pidie Jaya 2016, Lombok and
+Palu 2018) is clean-post. In the broader 44-event universe, which also counts the
+always-treated 2005-wave events, the partial-exposure share is dominated by the
+mega-events of that era (the December 2004 Aceh tsunami and March 2005 Nias
+earthquake), cohorts we already treat separately. Restricting the estimate to
 clean-post cohorts, which drops $54{,}628$ partial-exposure village-waves, does
 not weaken the result: if anything it is slightly larger ($-0.0206$ versus
 $-0.0186$, Panel B, a within-noise move consistent with attenuation of the
@@ -4196,8 +4193,7 @@ estimator is a separate safeguard, against misspecification of the nuisance mode
 rather than against failure of conditional parallel trends itself.
 
 The same analysis applied to the Callaway--Sant'Anna estimator on the
-wave-fixed-effects panel is less forgiving, though not as unforgiving as we
-previously reported. Under exact parallel trends the identified set for the
+wave-fixed-effects panel is less forgiving. Under exact parallel trends the identified set for the
 aggregated composite ATT is $[-0.025,\ -0.008]$, simply the headline confidence
 interval, and it excludes zero; once a relative-magnitudes violation of
 $\bar{M} = 0.5$ is allowed it widens to $[-0.057,\ +0.024]$ and admits zero, so
