@@ -3159,9 +3159,10 @@ both conflict\_any and conflict\_warga. The point estimate is identical across
 columns by construction; only the level of inference changes. Village- and
 kabupaten-level clustering leave the composite estimate significant. Province-level
 clustering is a deliberately conservative check with few clusters and a
-correspondingly large loss of precision: the composite still clears 5 percent
-analytically ($t = -2.64$) and under a wild-cluster bootstrap ($p = 0.040$), while
-\emph{warga} does not ($p = 0.255$). This
+correspondingly large loss of precision: the two-way fixed-effects composite still
+clears 5 percent analytically ($t = -2.64$) and under a wild-cluster bootstrap
+($p = 0.040$), while \emph{warga} does not ($p = 0.255$) and the pooled CS(2021)
+ATT does not reject either ($p = 0.16$). This
 pattern, in which standard errors rise monotonically from village to
 kabupaten to province, is exactly what within-region spatial correlation in
 earthquake exposure and conflict predicts, and it does not overturn the
@@ -3949,8 +3950,8 @@ the spatial version above.
 Third, we run a wild cluster bootstrap for the deliberately conservative
 province-level clustering (28 clusters), using Webb weights and 9,999
 replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.040$
-for the composite outcome and $0.255$ for the definition-consistent
-\emph{warga} outcome, so under this most demanding few-cluster inference the
+for the two-way fixed-effects composite estimate, $0.16$ for the pooled CS(2021)
+ATT, and $0.255$ for the definition-consistent \emph{warga} outcome, so under this most demanding few-cluster inference the
 composite clears 5 percent while the \emph{warga} arm does not, as reported
 in Table~\ref{tab:robust_cluster_nb2005}. Province-level inference with only
 28 clusters is the single most demanding test the estimate faces; the composite
@@ -4114,7 +4115,8 @@ coefficient $-0.0269$), give SE $= 0.0080$--$0.0095$ across distance cutoffs of
 Alternative clustering brackets these: kabupaten-level clustering keeps the
 estimate significant, while province-level clustering (few clusters) is the
 conservative bound, at which a wild-cluster bootstrap still rejects at 5 percent
-($p = 0.040$). The ordering
+for the two-way fixed-effects estimate ($p = 0.040$) but not for the pooled
+CS(2021) ATT ($p = 0.16$). The ordering
 (village-clustered $<$ Conley $<$ kabupaten $<$ province) is
 exactly as spatial correlation predicts, and the effect remains significant
 under the distance-based correction appropriate for a localized physical
