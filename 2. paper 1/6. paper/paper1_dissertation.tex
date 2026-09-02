@@ -100,25 +100,21 @@
   \begin{abstract}
     \setstretch{1.3}
     \noindent
-    Strong earthquakes destroy assets and displace households, yet whether they
-    raise or dampen communal conflict remains contested. Combining seven waves of
-    Indonesia's village census (PODES, 2005--2024) with village-level USGS
-    ShakeMap intensities in a staggered difference-in-differences design, we find
-    the sharper evidence is compositional. On identical villages and waves, theft
-    rises by 5.8 percentage points while communal violence does not rise and
-    assault does not move. The divergence survives earthquake-level inference
-    under either weighting, whether events are weighted by the villages they struck ($+0.095$, bootstrap standard error $0.034$) or counted once each ($+0.061$, $p = 0.046$).
-    Reported communal conflict falls by about 1.5 points against a 6.1 percent
-    pre-exposure mean, but that decline is carried by the minority of villages
-    with a prior conflict episode and is not significant for the average
-    earthquake. A strong shock changes the form of local disorder more than its
-    level.
+    Do strong earthquakes raise or suppress communal conflict? Combining seven
+    waves of Indonesia's village census (PODES, 2005--2024) with USGS ShakeMap
+    intensities in a staggered difference-in-differences design, we find the
+    evidence is compositional. Reported communal conflict falls while theft rises,
+    and the two differ significantly under both fixed-effect structures
+    ($p = 0.035$ under the stricter). Estimated event by event over 19
+    earthquakes, theft's divergence from the definition-stable communal outcome is
+    $0.095$ (bootstrap standard error $0.034$), or $0.061$ counting each
+    earthquake once. Among the nine in ten treated villages without prior
+    conflict, exposure raises onset by $0.70$ points against a $2.1$ percent rate.
 \end{abstract}
 
   \vspace{1cm}
   \noindent\textbf{Keywords:} earthquakes, communal conflict, property crime,
-  composition of disorder, collective action, Indonesia,
-  difference-in-differences, staggered treatment\\[0.5em]
+  collective action, Indonesia, difference-in-differences\\[0.5em]
   \noindent\textbf{JEL Codes:} D74, K42, Q54, O12, O18, R12
 \end{titlepage}
 
@@ -532,7 +528,7 @@ estimate toward zero, making our estimates conservative;
 treatment-correlated reporting is the serious threat, and we test it
 directly with a four-part reporting-artifact analysis in
 Section~\ref{sec:mechanism} and an external event-data comparison in
-Section~\ref{sec:external}.
+Appendix~\ref{sec:external}.
 
 The analysis uses seven PODES waves enumerated between 2005 and 2024, each
 fielded in May of its label year (2005, 2008, 2011, 2014, 2018, 2021, and
@@ -958,8 +954,7 @@ wave fixed effects: the same test does not reject once province-by-wave effects
 absorb the province-specific trajectories that Section~\ref{subsec:specrule}
 identifies as its economic source ($p = 0.64$ composite, $p = 0.70$
 \emph{warga}). And the pre-treatment drift the data do exhibit runs
-\emph{against} the finding rather than toward it: the unconditional average
-pre-trend is positive ($+0.007$, $p = 0.04$), as is that of the specification
+\emph{against} the finding rather than toward it: the unconditional group-time average pre-trend is positive ($+0.0107$, $p = 0.01$), as is that of the specification
 least exposed to bad-control concerns ($+0.0151$, $p < 0.01$), and a positive
 pre-existing drift biases a subsequent decline toward zero instead of
 manufacturing it. That second argument is bounded, and we state its limit here
@@ -1121,8 +1116,8 @@ Because treated villages enter the window from elevated conflict levels, the
 obvious competing account is mean reversion, and it is worth stating the floor it
 leaves. Letting villages with different fixed 2005-baseline conflict follow their
 own wave trends, which is precisely the design that allows conflict-prone villages
-to revert along their own trajectory, still leaves the effect at $-0.010$
-($p < 0.01$; Section~\ref{sec:robustness}). Reversion can absorb part of the
+to revert along their own trajectory, still leaves the effect at $-0.0104$
+(standard error $0.0026$). Reversion can absorb part of the
 decline but not the whole of it. What it does bound is where the decline lives:
 the effect loads on the fewer than one in ten villages with a prior conflict
 episode, so the claim we defend is suppression where conflict already occurred,
@@ -1439,10 +1434,10 @@ above. First, a pre-trend large enough to survive
 the test would displace the estimate \emph{toward} zero, not away from it, so it
 would understate rather than manufacture the negative composite effect, the same
 direction as the growth imbalance in Appendix~\ref{app:covtrends}. Second, and less
-comfortably, the \emph{warga} effect is small enough that the violation the test
-would miss half the time, a linear pre-trend of $+0.0038$ per wave on the
-Callaway--Sant'Anna estimates, accumulates within a single wave to more than its
-own point estimate of $-0.0028$; we therefore do not
+comfortably, the \emph{warga} effect is small relative to the violation the test
+would miss half the time: a linear pre-trend of $+0.0038$ per wave on the
+Callaway--Sant'Anna estimates accumulates over two waves to more than the pooled
+\emph{warga} ATT of $-0.0060$. We therefore do not
 read ``\emph{warga} passes its pre-trend test'' as evidence in its own right, and
 rest the definition-stability argument on the cross-outcome composition contrast of
 Section~\ref{subsec:crime_discrimination}, which rests on a different assumption
@@ -1893,9 +1888,9 @@ this can do. Restricting the sample to village-waves whose exposure is measured
 rather than imputed leaves the composite estimate at $-0.0127$ ($p = 0.02$),
 slightly smaller than the full-sample $-0.0148$ and of the same sign and order.
 Restricting instead to the waves from 2014 onward, where the measured share is
-highest, roughly doubles it to $-0.0310$ ($p < 0.001$), and the
-definition-consistent \emph{warga} outcome attains significance there for the only
-time in the paper ($-0.0124$, $p = 0.04$). We do not read the second check as a
+highest, roughly doubles it to $-0.0310$ ($p < 0.001$), and the definition-consistent \emph{warga} outcome is
+significant there as well ($-0.0124$, $p = 0.04$), one of the few specifications
+in which it clears conventional levels. We do not read the second check as a
 clean measurement experiment, because restricting to later waves also changes the
 cohorts, the calendar period, and the length of the post-exposure window. Both checks are
 consistent with attenuation from exposure misclassification: imputed exposure puts
@@ -2050,7 +2045,7 @@ broader MMI$\geq$V ($\mmiTwfeV^{***}$) and at narrower MMI$\geq$VII
 traces no dose-response (Section~\ref{subsec:intensity}). Measurement error in the
 raster-to-village mapping is not driving it: four aggregation rules across all
 1,423 event ShakeMaps, and dropping the largest 5 percent of villages by area, leave
-the estimate stable in sign and broad magnitude (TWFE $-0.017$ to $-0.021$; CS
+the estimate stable in sign and broad magnitude (TWFE $-0.0073$ to $-0.0209$; CS
 $-0.006$ to $-0.011$, losing conventional significance only under the
 pixel-maximum rule). Nor is it
 an artifact of ShakeMap's blended intensity construction: rebuilding exposure from
@@ -2308,7 +2303,7 @@ interpersonal violence.
 \end{table}
 
 To make the composition a formally tested result instead of a comparison of separate regressions, we estimate five outcomes on a single
-\emph{common sample}: the same 42,840 villages, the same five waves in which the
+\emph{common sample}: 42,840 villages observed over the five waves in which the
 crime module is fielded, the same absorbing treatment, and no controls, stacking
 the outcomes with outcome-interacted fixed effects so that the standard errors
 account for the correlation of a village's outcomes
@@ -2395,6 +2390,39 @@ theft's rise and the communal and robbery declines significant at the 5 percent
 level; only assault and \emph{warga}, the two outcomes we do
 not read as moving, adjust to clear nulls
 (Table~\ref{tab:composition_common_nb2005}).
+
+\paragraph{The contrast under the preferred specification.}
+\label{subsec:comp_provwave}
+Section~\ref{subsec:specrule} prefers province-by-wave fixed effects for the level
+outcome, and consistency requires applying that standard to the contrast rather
+than only to the level. We do so, and report the result even though it narrows
+what we can claim. Re-estimating the stacked outcome-interacted model with
+outcome$\times$province$\times$wave effects in place of outcome$\times$wave, theft
+falls from $+0.0576$ (standard error $0.0086$) to $+0.0147$ (standard error
+$0.0101$) and communal conflict from $-0.0152$ (standard error $0.0036$) to
+$-0.0079$ (standard error $0.0043$). The equality test between theft and communal
+conflict still rejects ($F = 4.43$, $p = 0.035$); the equality test between theft
+and the definition-stable \emph{warga} outcome does not ($F = 2.20$, $p = 0.138$),
+and under the proportional Poisson version neither clears 5 percent ($p = 0.090$
+and $p = 0.865$).
+
+We do not attribute this to over-absorption, because the arithmetic does not
+support that reading. Province-by-wave effects absorb $33.5$ percent of the
+treatment variance that survives village and wave effects, which predicts a
+standard-error inflation of $1.23$; the observed inflation for theft is $1.17$. The
+loss of precision is therefore fully accounted for, and the movement in the point
+estimate is not. Comparing each coefficient against its own wave-effects
+confidence interval, theft and communal conflict both move outside theirs, while
+robbery, assault and \emph{warga} remain inside. A substantial part of both
+effects is accordingly between-province rather than within, which is what one
+would expect of a shock whose footprint is regional, but which we cannot separate
+here from province-specific trends in reporting or in disorder.
+
+What survives the paper's own specification rule is therefore the narrower claim:
+theft and communal conflict move in opposite directions and differ significantly
+under both fixed-effect structures, while the sharper contrast with the
+definition-stable \emph{warga} series holds under wave effects and not under
+province-by-wave. We state the claim at that width for the rest of the paper.
 
 Because treatment is assigned by earthquakes, we also take the divergence to the
 shock level, the honest unit given the concentration of the communal effect in a
@@ -2557,7 +2585,7 @@ increase we find. Fourth, the conflict decline is negative at all six
 post-treatment horizons with no sign of reversal, far beyond any plausible horizon
 of post-disaster administrative disruption, though the longer-run estimates are
 imprecise. The ACLED cross-check
-(Section~\ref{sec:external}) adds an independent, media-based lens with a
+(Appendix~\ref{sec:external}) adds an independent, media-based lens with a
 nuance we report in full: ACLED mob-violence events tick up slightly in
 treated villages, but reading the 24 underlying event descriptions shows
 roughly two-thirds are vigilante or election-related actions against
@@ -2892,7 +2920,8 @@ One further exercise speaks to the definition-stable \emph{warga} outcome, whose
 pooled staggered estimate is negative but imprecise and is therefore weak evidence
 on its own. Because an average effect can mask heterogeneity, we ask whether the
 \emph{warga} response is concentrated where the inter-group mechanism should bite.
-It is. Interacting first exposure with pre-treatment religious polarization, the
+The pattern is there, subject to the identification caveat just stated.
+Interacting first exposure with pre-treatment religious polarization, the
 effect on \emph{warga} deepens with polarization (interaction $-0.0076$,
 standard error $0.0037$), the same gradient we estimate for the composite outcome,
 whereas the monitoring interaction weakens markedly on \emph{warga}: $-0.0034$
@@ -2960,10 +2989,14 @@ they treat ($p = 0.01$) but not under an equal-event mean ($p = 0.34$). Under th
 composite, but it does not deliver a level estimate of its own: its coefficient is
 not significant there, and its HonestDiD breakdown value is an order of magnitude
 below the composite's. Its role is to hold the survey definition fixed, and it is
-in that role, anchoring the composition contrast, that it carries weight. The theft-versus-\emph{warga} divergence is the
-most robust single piece of the evidence, surviving earthquake-level inference under
-both treated-village weighting ($p = 0.015$) and an equal-event mean ($p = 0.046$), and
-it is what lets us discriminate among explanations for the conflict effect. The paper's
+in that role, anchoring the composition contrast, that it carries weight. The theft-versus-\emph{warga} divergence is what
+survives earthquake-level inference under both treated-village weighting
+($p = 0.015$) and an equal-event mean ($p = 0.046$), the bar the pooled level
+estimate does not clear, and it is what lets us discriminate among explanations for
+the conflict effect. It is not robust on every margin, and we say where it is not:
+under province-by-wave effects the theft-versus-communal contrast still rejects
+($p = 0.035$) while the theft-versus-\emph{warga} contrast does not
+(Section~\ref{subsec:comp_provwave}). The paper's
 central finding is therefore not that earthquakes pacify villages in general. It is
 that strong earthquake exposure is followed by lower reported communal conflict
 among exposed villages, while theft rises, so the decline does not represent a
@@ -4171,14 +4204,15 @@ treated and comparison villages were already diverging before first exposure.
 These outcomes move in directions consistent with greater remoteness or
 reconstruction, but their pre-trends caution against causal interpretation.
 The positive street-lighting coefficient is most plausibly attributed to
-post-disaster reconstruction and expanded state presence in exposed villages,
-rather than to any earthquake effect on communication capacity; because its
-pre-trend fails ($p<0.001$), we do not interpret it as a mechanism estimate.
+post-disaster reconstruction and expanded state presence in exposed villages
+rather than to any earthquake effect on communication capacity. Its pre-trend
+does pass, unlike the mobile-signal series, but a reconstruction response is not
+a capacity mechanism, so we do not read it as one.
 
 \begin{table}[H]
   \centering
-  \caption{Communication-Infrastructure Outcomes with Failed
-    Pre-Trends\\\textit{2005-boundary panel, window-aligned absorbing first exposure, no controls}}
+  \caption{Communication-Infrastructure Outcomes\\\textit{2005-boundary panel,
+    window-aligned absorbing first exposure, no controls}}
   \label{tab:mech_mobilization_appendix}
   \small
   \input{tables/tab_mech_mobilization_nb2005.tex}
@@ -4471,8 +4505,7 @@ $\bar{M}$ is thus not a common yardstick across estimators, and we do not treat 
 Sun--Abraham figure as evidence that its identifying assumption is stronger.
 
 A further bound is worth reporting because it is the one place the sensitivity
-analysis does real work rather than restating an insignificant target. The effect
-one wave after exposure, $-0.0193$ ($p<0.001$), is the event-study coefficient
+analysis does real work rather than restating an insignificant target. The effect one wave after exposure, $-0.0173$ ($p<0.001$), is the event-study coefficient
 that survives a simultaneous band across the whole path. Applying the same analysis to it gives a
 breakdown between $\bar{M} = 0$ and $\bar{M} = 0.25$ under relative magnitudes, and
 no margin at all under smoothness. The reason is arithmetic rather than estimator
