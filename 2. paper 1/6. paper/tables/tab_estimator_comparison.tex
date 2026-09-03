@@ -22,6 +22,7 @@ dCdH, Effect$_1$ (switching)             & $-0.0150^{***}$ & $(0.0040)$ & No  & 
 Ever-treated villages (absorbing, estimable) & \multicolumn{4}{c}{    3,207} \\
 Switcher villages (episodic, Effect$_1$)     & \multicolumn{4}{c}{    3,868} \\
 Pre-trend checks & \multicolumn{4}{c}{CS Pre\_avg n.s.; SA \(t_{-2}\) lead \(+0.0138\)\sym{**}; dCdH joint placebo n.s.} \\
+Observations & 227,045 & 234,465 & 227,045 & 227,045 \\
 \midrule
 \multicolumn{5}{p{0.95\linewidth}}{\textit{Notes:} Outcome: any communal
 conflict. All rows use the survey-window-aligned exposure timing (first
@@ -31,16 +32,12 @@ covariates where feasible; no-controls rows use specifications for which the
 estimator's own first-step regression is infeasible with controls at the
 baseline wave), and estimand (overall ATT vs.\ effect at $t_0$ vs.\ switcher
 effect).
-The Sun--Abraham and absorbing dCdH rows round to the same estimate and standard
-error at four decimals by coincidence, not by duplication: the underlying values
-are $-0.019853$ (SE $0.004883$) and $-0.019858$ (SE $0.004905$) respectively, on
-different samples.
 CS(2021): doubly-robust, not-yet-treated control, analytical SEs.
 BJS: Borusyak, Jaravel \& Spiess imputation estimator, efficient under
 homogeneity but requiring parallel trends in all periods (a stronger
 assumption than CS, which requires it only post-treatment).
 Sun--Abraham: interaction-weighted, never-treated control cohort.
-dCdH: de Chaisemartin \& D'Haultf\oe{}uille. SE clustered at village level.
+dCdH: de Chaisemartin \& D'Haultf\oe{}ille. SE clustered at village level.
 * $p<0.1$ ** $p<0.05$ *** $p<0.01$} \\
 \bottomrule
 \end{tabular}

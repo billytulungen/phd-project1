@@ -111,6 +111,7 @@ foreach thr in 5 6 7 {
     local twfe_b_`thr' = _b[D_treat]
     local twfe_se_`thr' = _se[D_treat]
     local twfe_df_`thr' = e(df_r)
+    local twfe_n_`thr' = e(N)
     di as text "  [any]   TWFE D_treat=" %8.4f `twfe_b_`thr'' "  SE=" %7.4f `twfe_se_`thr'' "  t=" %6.2f `twfe_b_`thr''/`twfe_se_`thr''
 
     reghdfe conflict_warga D_treat $ctrl_bxw, absorb(village_code wave_num) vce(cluster village_code)
@@ -179,6 +180,11 @@ file write fh `"\addlinespace"' _n
 file write fh `"CS(2021) overall ATT & \$`fmt_cs_b_5'\sym{`star_cs_5'}\$ & \$`fmt_cs_b_6'\sym{`star_cs_6'}\$ & \$`fmt_cs_b_7'\sym{`star_cs_7'}\$ \\"' _n
 file write fh `" & \$(`fmt_cs_se_5')\$ & \$(`fmt_cs_se_6')\$ & \$(`fmt_cs_se_7')\$ \\"' _n
 file write fh `"\midrule"' _n
+foreach thr in 5 6 7 {
+    local fmt_n_`thr' : di %9.0fc `twfe_n_`thr''
+    local fmt_n_`thr' = trim("`fmt_n_`thr''")
+}
+file write fh `"Observations & `fmt_n_5' & `fmt_n_6' & `fmt_n_7' \\"' _n
 file write fh `"Ever-treated villages & `fmt_nev_5' & `fmt_nev_6' & `fmt_nev_7' \\"' _n
 file write fh `"Village + wave FE & Yes & Yes & Yes \\"' _n
 file write fh `"Controls & Yes & Yes & Yes \\"' _n

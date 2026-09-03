@@ -126,6 +126,7 @@ local full_b = _b[D_treat]
 local full_se = _se[D_treat]
 local full_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT full: D=" %8.5f _b[D_treat] " (SE " %7.5f _se[D_treat] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
+local n_full = e(N)
 
 di as text ""
 di as text "==== (1) DROP 2005-wave Aceh/Nias mega-events (the bulk of partial exposure) ===="
@@ -135,6 +136,7 @@ local dropmega_b = _b[D_treat]
 local dropmega_se = _se[D_treat]
 local dropmega_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT drop_mega2005: D=" %8.5f _b[D_treat] " (SE " %7.5f _se[D_treat] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
+local n_dropmega = e(N)
 
 di as text ""
 di as text "==== (2) CLEAN-POST cohorts only (drop ALL partial-exposure first-treated villages) ===="
@@ -146,6 +148,7 @@ local clean_b = _b[D_treat]
 local clean_se = _se[D_treat]
 local clean_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT clean_post: D=" %8.5f _b[D_treat] " (SE " %7.5f _se[D_treat] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
+local n_clean = e(N)
 
 di as text ""
 di as text "==== (3) definition-stable warga, clean-post only ===="
@@ -154,6 +157,7 @@ local cleanw_b = _b[D_treat]
 local cleanw_se = _se[D_treat]
 local cleanw_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT clean_post_warga: D=" %8.5f _b[D_treat] " (SE " %7.5f _se[D_treat] ") p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
+local n_cleanw = e(N)
 
 * ── LaTeX table export ────────────────────────────────────────────────────────
 * Panel A (event-universe classification, text percentages) + Panel B (numeric
@@ -206,6 +210,8 @@ file write fh "Drop 2005-wave Aceh/Nias mega-events  & \(" %7.4f (`dropmega_b') 
 file write fh "                                      & (\(" %6.4f (`dropmega_se') "\)) & \\" _n
 file write fh "Clean-post cohorts only               & \(" %7.4f (`clean_b') "\)\sym{`star_clean'} & \(" %7.4f (`cleanw_b') "\)\sym{`star_cleanw'} \\" _n
 file write fh "                                      & (\(" %6.4f (`clean_se') "\)) & (\(" %6.4f (`cleanw_se') "\)) \\" _n
+file write fh "\midrule" _n
+file write fh "Observations (full / clean-post)      & " %9.0fc (`n_full') " / " %9.0fc (`n_clean') " & " %9.0fc (`n_cleanw') " \\" _n
 file write fh "\bottomrule" _n
 file write fh "\multicolumn{3}{p{0.90\textwidth}}{\footnotesize\textit{Notes:} Absorbing" _n
 file write fh " first-exposure treatment, village and wave fixed effects, village-clustered" _n

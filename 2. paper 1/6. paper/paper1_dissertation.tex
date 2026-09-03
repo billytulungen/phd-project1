@@ -4019,26 +4019,28 @@ chance assignment or of shaking too weak to cause damage.
 
 First, spatial randomization inference. Because earthquakes strike spatially
 clustered sets of villages rather than villages drawn independently, a design-based
-placebo must relocate the shocks while preserving their geography. For each of $500$
-placebo draws we move every earthquake footprint to a random location among the
-never-treated villages, assigning placebo treatment to the nearest villages so as
-to approximately preserve each footprint's size and compactness (relocated
-footprints occasionally overlap, truncating a draw by about 16 percent on average),
-with the earthquake's true onset timing, and re-estimate the absorbing coefficient
-on the never-treated sample so that the true suppression cannot leak into the
-placebo control pool. The null's standard deviation ($0.0085$) is 2.7 times the village-clustered standard error
-($0.0032$): the spatial null concedes that the uncertainty from a small number of
-large footprints is far greater than village clustering implies, which is the
-few-shocks concern made quantitative, and the actual estimate clears it anyway. And
-the distribution is mildly right-shifted (mean $+0.0029$), which we attribute to the
-placebo pool rather than to any mechanical effect: uniform-in-area placement
-oversamples sparser never-treated regions whose conflict levels and trends differ
-from the denser struck areas. The actual estimate ($-0.0186$) nonetheless lies
+placebo must relocate the shocks while preserving their geography. For each of $500$ placebo draws we move every earthquake footprint to a randomly
+drawn never-treated village and assign placebo treatment to the nearest
+never-treated villages, preserving each footprint's village count and
+compactness (relocated footprints occasionally overlap, truncating a draw by
+about $15$ percent on average), with the earthquake's true onset timing, and
+re-estimate the absorbing coefficient on the never-treated sample so that the
+true suppression cannot leak into the placebo control pool. Drawing the placebo
+centre from the villages themselves rather than uniformly over the map is what
+makes the placebo footprints resemble real ones: real footprints have a median
+mean-radius of $13.7$ kilometres and placebo footprints drawn this way a median
+of $3.0$ kilometres, against $170$ kilometres under uniform-in-area placement,
+which spreads a placebo shock over an area no earthquake in the sample covers.
+The null's standard deviation ($0.0063$) is $2.0$ times the village-clustered
+standard error ($0.0032$): the spatial null concedes that the uncertainty from a
+small number of large footprints is greater than village clustering implies,
+which is the few-shocks concern made quantitative, and the actual estimate
+clears it anyway. The null is centred essentially at zero (mean $+0.0005$). The actual estimate ($-0.0186$) nonetheless lies
 below \emph{every} placebo draw; with $k = 0$ of $B = 500$ draws at least as
 negative, the randomization-inference convention $p = (k+1)/(B+1)$ gives a
 one-sided $p = 0.002$, which is the grid floor at this $B$. The result does not
-rest on the shift: recentering the null on its own mean, the actual deviation is
-exceeded by only $8$ of the $500$ draws (recentred two-sided $p = 0.018$). No
+rest on the shift: recentering the null on its own mean, the actual deviation is exceeded by only
+$5$ of the $500$ draws (recentred two-sided $p = 0.012$). No
 random spatial placement of the shocks reproduces the observed suppression.
 
 Second, for completeness we also permute the treatment cohort assignment

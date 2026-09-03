@@ -99,6 +99,7 @@ local pga_nc_b = _b[D_treat]
 local pga_nc_se = _se[D_treat]
 local pga_nc_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT any_nc: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
+local n_pga_nc = e(N)
 
 di as text ""
 di as text "==== (B) absorbing TWFE with controls ===="
@@ -107,11 +108,13 @@ local pga_ctrl_b = _b[D_treat]
 local pga_ctrl_se = _se[D_treat]
 local pga_ctrl_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT any_ctrl: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
+local n_pga_ac = e(N)
 reghdfe conflict_warga D_treat $ctrl_bxw, absorb(village_code wave_num) vce(cluster village_code)
 local pga_wctrl_b = _b[D_treat]
 local pga_wctrl_se = _se[D_treat]
 local pga_wctrl_p  = 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat]))
 di as text "  RESULT warga_ctrl: D=" %8.4f _b[D_treat] " SE=" %7.4f _se[D_treat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[D_treat]/_se[D_treat])) " N=" e(N)
+local n_pga_wc = e(N)
 
 di as text ""
 di as text "==== (C) CS(2021) csdid conflict_any ===="
@@ -232,6 +235,8 @@ file write fh "                                   & (\(" %6.4f (`sm_wctrl_se') "
 file write fh "\midrule" _n
 file write fh "Ever-treated villages              & " %9.0fc (`n_evertreated_sm') "           & " %9.0fc (`n_evertreated_pga') " \\" _n
 file write fh "\bottomrule" _n
+file write fh "\midrule" _n
+file write fh "Observations & " %9.0fc (`n_pga_ac') " & " %9.0fc (`n_pga_wc') " \\" _n
 file write fh "\multicolumn{3}{p{0.88\textwidth}}{\footnotesize\textit{Notes:} The right column" _n
 file write fh " replaces ShakeMap Modified Mercalli Intensity with an MMI derived independently" _n
 file write fh " from ShakeMap Peak Ground Acceleration through the \citet{wald1999} relationship," _n

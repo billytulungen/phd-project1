@@ -1,3 +1,13 @@
+import re as _re
+_R = '/Users/billytulungen/PhD Project/2. paper 1'
+_s = _re.sub(r'[ \t]+', ' ', open(f'{_R}/2. log/33_placebo_reporting_nb2005.log', errors='ignore').read())
+_s = _re.sub(r'\n> ', '', _s)
+_N = {m.group(1).strip(): int(m.group(2))
+      for m in _re.finditer(r'RESULT ([\w ()]+): b=\s*-?[\d.]+ SE=\s*[\d.]+ t=\s*-?[\d.]+ N=(\d+)', _s)}
+_nage = f"{_N['kades_age']:,}" if 'kades_age' in _N else '---'
+_nfem = f"{_N['kades_female']:,}" if 'kades_female' in _N else '---'
+_ncon = f"{_N['conflict_any (same subsample)']:,}" if 'conflict_any (same subsample)' in _N else _nage
+
 """Tabel plasebo artefak-pelaporan, dua skema fixed effects.
 Sumber: 33_placebo_reporting_nb2005.log (FE gelombang) dan
 plac_pw.do (FE provinsi x gelombang), keduanya 24 Agu 2026.
@@ -21,6 +31,7 @@ L=[r'% Auto-generated 24 Agu 2026 — jangan diedit tangan.',
    r'TWFE & $+0.4247^{**}$ & $-0.0016$ & $-0.0148^{***}$ \\',
    r' & $(0.2092)$ & $(0.0047)$ & $(0.0040)$ \\',
    r'\quad pre-trend joint $p$ & 0.479 & 0.617 & 0.462 \\',
+   f'Observations & {_nage} & {_nfem} & {_ncon} \\\\',
    r'\bottomrule',
    r'\multicolumn{4}{p{0.92\textwidth}}{\footnotesize Placebos are village-head age',
    r'and a female-head indicator from the raw PODES apparatus module (six waves;',

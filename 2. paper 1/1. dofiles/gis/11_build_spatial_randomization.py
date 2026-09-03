@@ -67,9 +67,19 @@ for ev, grp in assign.groupby("first_event_id"):
     events.append((ev, int(grp["onset_wave"].iloc[0]), len(grp)))
 log.info(f"[events] footprints={len(events):,}  total treated={sum(n for _,_,n in events):,}")
 
-# archipelago bounds for random placebo centroids
+# ---- placebo-centroid sampler -------------------------------------------------
+# "village" (default, CORRECTED): draw the centroid uniformly over never-treated
+#   VILLAGES, so placebo footprints land where villages actually are and keep a
+#   compactness comparable to the real footprints.
+# "box" (legacy): draw the centroid uniformly over the lat/lon bounding box. This
+#   places centroids proportional to AREA, so draws fall in empty regions and the
+#   "n nearest villages" are spread over a far larger area than any real
+#   earthquake footprint. Retained only to reproduce the earlier vintage.
+SAMPLER = os.environ.get("RI_SAMPLER", "village")
+log.info(f"[sampler] placebo-centroid sampler = {SAMPLER}")
 lat_lo, lat_hi = uni["lat"].quantile([0.01, 0.99])
 lon_lo, lon_hi = uni["lon"].quantile([0.01, 0.99])
+foot_radius = []   # diagnostic: mean distance from centroid to footprint members
 
 rows = []
 for b in range(1, B + 1):
@@ -77,9 +87,12 @@ for b in range(1, B + 1):
     for ev, ow, n_e in events:
         # random placebo centroid in the archipelago; placebo footprint = the
         # n_e nearest real villages to it (preserves count + spatial compactness)
-        tlat = rng.uniform(lat_lo, lat_hi)
-        tlon = rng.uniform(lon_lo, lon_hi)
-        tgt = to_xy(np.array([tlat]), np.array([tlon]))[0]
+        if SAMPLER == "village":
+            tgt = uni_xy[rng.integers(len(uni_xy))]
+        else:
+            tlat = rng.uniform(lat_lo, lat_hi)
+            tlon = rng.uniform(lon_lo, lon_hi)
+            tgt = to_xy(np.array([tlat]), np.array([tlon]))[0]
         k = min(n_e + 200, len(uni))          # over-query to allow for collisions
         d, idx = tree.query(tgt, k=k)
         got = 0
@@ -92,10 +105,18 @@ for b in range(1, B + 1):
             got += 1
             if got >= n_e:
                 break
+        if got:
+            sel = np.atleast_1d(idx)[:k]
+            foot_radius.append(float(np.mean(d[:got])))
     if b % 100 == 0:
         log.info(f"[draw] {b}/{B}  placebo-treated so far (cum rows)={len(rows):,}")
 
+fr = np.array(foot_radius)
+log.info(f"[compactness] placebo footprint mean radius (km): "
+         f"p10={np.percentile(fr,10):.1f}  p50={np.percentile(fr,50):.1f}  "
+         f"p90={np.percentile(fr,90):.1f}  ratio p90/p10={np.percentile(fr,90)/np.percentile(fr,10):.2f}")
 out = pd.DataFrame(rows, columns=["draw", "id_parent_2003", "g_wave_placebo"])
-out.to_csv(ROOT / "3. temp" / "spatial_placebo_assignments.csv", index=False)
+_suffix = "" if SAMPLER == "village" else "_box"
+out.to_csv(ROOT / "3. temp" / f"spatial_placebo_assignments{_suffix}.csv", index=False)
 log.info(f"[save] spatial_placebo_assignments.csv rows={len(out):,}  "
          f"mean placebo-treated/draw={len(out)/B:.0f}")

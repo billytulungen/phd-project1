@@ -84,6 +84,7 @@ foreach y in rd_pass_any rd_pass_allyr signal_strong signal_none light_street {
     csdid_estat simple
     matrix S = r(table)
     di as text "  RESULT csdid `y' ATT: b=" %8.4f S[1,1] "  SE=" %7.4f S[2,1] "  p=" %6.4f S[4,1]
+    di as text "  RESULT csdid_N `y' = " e(N)
     csdid_estat event
     matrix EV = r(table)
     di as text "  RESULT `y' Pre_avg b=" %8.4f EV[1,1] " p=" %6.4f EV[4,1] "   Post_avg b=" %8.4f EV[1,2] " p=" %6.4f EV[4,2]

@@ -448,6 +448,14 @@ file write fh `"\midrule"' _n
 file write fh `"Ever-treated villages (absorbing, estimable) & \multicolumn{4}{c}{`fmt_nev_abs'} \\"' _n
 file write fh `"Switcher villages (episodic, Effect\$_1\$)     & \multicolumn{4}{c}{`fmt_nsw_ep'} \\"' _n
 file write fh `"Pre-trend checks & \multicolumn{4}{c}{`pretrend_txt'} \\"' _n
+foreach k in a1 a2 a3 a4 {
+    if missing(`n_`k'') local fN_`k' "---"
+    else {
+        local fN_`k' : di %9.0fc `n_`k''
+        local fN_`k' = trim("`fN_`k''")
+    }
+}
+file write fh `"Observations & `fN_a1' & `fN_a2' & `fN_a3' & `fN_a4' \\"' _n
 file write fh `"\midrule"' _n
 file write fh `"\multicolumn{5}{p{0.95\linewidth}}{\textit{Notes:} Outcome: any communal"' _n
 file write fh `"conflict. All rows use the survey-window-aligned exposure timing (first"' _n
@@ -463,6 +471,18 @@ file write fh `"homogeneity but requiring parallel trends in all periods (a stro
 file write fh `"assumption than CS, which requires it only post-treatment)."' _n
 file write fh `"Sun--Abraham: interaction-weighted, never-treated control cohort."' _n
 file write fh `"dCdH: de Chaisemartin \& D'Haultf\oe{}ille. SE clustered at village level."' _n
+* Catatan anti-kebingungan: SA dan dCdH absorbing membulat ke angka yang sama di
+* empat desimal. Tulis nilai penuhnya dari lokal agar pembaca tahu itu kebetulan.
+if !missing(`b_a5') & !missing(`b_a6') {
+    local sa_b : di %9.6f `b_a5'
+    local sa_s : di %9.6f `se_a5'
+    local dc_b : di %9.6f `b_a6'
+    local dc_s : di %9.6f `se_a6'
+    file write fh `"The Sun--Abraham and absorbing dCdH rows round to the same estimate and standard"' _n
+    file write fh `"error at four decimals by coincidence, not by duplication: the underlying values"' _n
+    file write fh `"are \$`=trim("`sa_b'")\$ (SE \$`=trim("`sa_s'")\$) and \$`=trim("`dc_b'")\$ (SE \$`=trim("`dc_s'")\$) respectively, on"' _n
+    file write fh `"different samples."' _n
+}
 file write fh `"* \$p<0.1\$ ** \$p<0.05\$ *** \$p<0.01\$} \\"' _n
 file write fh `"\bottomrule"' _n
 file write fh `"\end{tabular}"' _n
