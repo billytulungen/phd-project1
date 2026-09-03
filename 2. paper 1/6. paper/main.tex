@@ -100,7 +100,7 @@
   \begin{abstract}
     \setstretch{1.3}
     \noindent
-    Do strong earthquakes raise or suppress communal conflict? Combining seven
+    Do earthquakes raise or suppress communal conflict? Combining seven
     waves of Indonesia's village census (PODES, 2005--2024) with USGS ShakeMap
     intensities in a staggered difference-in-differences design, we find the
     evidence is compositional. Reported communal conflict falls while theft rises,
@@ -680,6 +680,17 @@ estimator requires a regular time grid, we index waves by their ordinal position
 rather than by calendar year. Indexing
 by calendar year would produce fractional time labels and drop most treatment
 cohorts.
+
+\paragraph{Unbalanced panel and software.}
+PODES does not observe every village in every wave, so the estimation panel is
+unbalanced. We use the default pairwise-balancing rule of the \texttt{csdid}
+implementation \citep{callaway_santanna2021}, under which each $ATT(g,t)$ is
+computed on the villages observed in both of the two periods it compares, rather
+than restricting the whole analysis to villages observed in all seven waves. This
+retains cohorts that a fully balanced restriction would drop and is the panel
+analogue of the estimator in \citet{callaway_santanna2021}. All CS(2021) estimates
+in the paper use \texttt{csdid} version 1.72; the replication package records the
+version of every user-written command.
 
 \paragraph{Cohort composition.}
 Villages first exposed before or during 2005 are always-treated in the 2005-boundary
