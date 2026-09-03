@@ -478,9 +478,13 @@ if !missing(`b_a5') & !missing(`b_a6') {
     local sa_s : di %9.6f `se_a5'
     local dc_b : di %9.6f `b_a6'
     local dc_s : di %9.6f `se_a6'
+    local sa_b = trim("`sa_b'")
+    local sa_s = trim("`sa_s'")
+    local dc_b = trim("`dc_b'")
+    local dc_s = trim("`dc_s'")
     file write fh `"The Sun--Abraham and absorbing dCdH rows round to the same estimate and standard"' _n
     file write fh `"error at four decimals by coincidence, not by duplication: the underlying values"' _n
-    file write fh `"are \$`=trim("`sa_b'")\$ (SE \$`=trim("`sa_s'")\$) and \$`=trim("`dc_b'")\$ (SE \$`=trim("`dc_s'")\$) respectively, on"' _n
+    file write fh `"are \$`sa_b'\$ (SE \$`sa_s'\$) and \$`dc_b'\$ (SE \$`dc_s'\$) respectively, on"' _n
     file write fh `"different samples."' _n
 }
 file write fh `"* \$p<0.1\$ ** \$p<0.05\$ *** \$p<0.01\$} \\"' _n
