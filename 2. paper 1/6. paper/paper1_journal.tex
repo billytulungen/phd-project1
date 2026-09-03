@@ -640,8 +640,10 @@ economically relevant counterfactual set out above, not on how the diagnostics
 come out. The pre-trend test then serves as validation rather than as the
 selection criterion, and it validates: the joint test of the pre-treatment leads
 does not reject for either outcome ($p = 0.64$ composite, $p = 0.70$
-\emph{warga}), whereas the same test under wave fixed effects rejects for both
-($p < 0.001$ and $p = 0.014$). A reader who prefers a mechanical rule reaches the
+\emph{warga}), whereas under wave fixed effects the Callaway--Sant'Anna joint Wald test over
+pre-treatment group-time cells rejects for both ($p < 0.001$ and $p = 0.014$).
+These are different statistics, for a reason given in
+Section~\ref{sec:identification}. A reader who prefers a mechanical rule reaches the
 same design, since this is also the simplest specification that satisfies the
 test. The choice is conservative on magnitude besides: of the two, it yields the
 \emph{smaller} estimate.
@@ -778,11 +780,14 @@ test of all pre-treatment group-time ATT($g,t$) coefficients, which does not net
 offsetting signs against each other, is less reassuring: it \emph{rejects} for the
 composite outcome ($\chi^{2}(15) = 42.9$, $p < 0.001$) and, less strongly, for the
 definition-stable \emph{warga} outcome as well ($\chi^{2}(15) = 29.4$,
-$p = 0.014$). Two things bound what that rejection can imply. It is specific to
-wave fixed effects: the same test does not reject once province-by-wave effects
-absorb the province-specific trajectories that Section~\ref{subsec:specrule}
-identifies as its economic source ($p = 0.64$ composite, $p = 0.70$
-\emph{warga}). And the pre-treatment drift the data do exhibit runs
+$p = 0.014$). Two things bound what that rejection can imply. It is specific to wave fixed effects, though the comparison cannot be made with the
+identical statistic: \texttt{csdid} cannot absorb interacted fixed effects, so the
+province-by-wave evidence comes from the joint test of the event-study leads rather
+than from the group-time Wald statistic. That test does not reject once
+province-by-wave effects absorb the province-specific trajectories that
+Section~\ref{subsec:specrule} identifies as its economic source ($p = 0.64$
+composite, $p = 0.70$ \emph{warga}), and the saturated Sun--Abraham event study,
+which can absorb them, agrees ($\chi^{2}(5) = 4.69$, $p = 0.46$). And the pre-treatment drift the data do exhibit runs
 \emph{against} the finding rather than toward it: the unconditional group-time average pre-trend is positive ($+0.0107$, $p = 0.01$), as is that of the specification
 least exposed to bad-control concerns ($+0.0151$, $p < 0.01$), and a positive
 pre-existing drift biases a subsequent decline toward zero instead of
@@ -1311,10 +1316,9 @@ Table~\ref{tab:mechanism_crime_nb2005}). We do not resolve this in the paper's
 favour: the second convention is the less forgiving one and it rejects. A joint
 Wald test over all pre-treatment group-time cells likewise rejects under wave
 fixed effects ($\chi^{2}(15) = 42.9$,
-$p < 0.001$ composite; $\chi^{2}(15) = 29.4$, $p = 0.014$ \emph{warga}) and does
-not reject once province-by-wave effects absorb the province-specific
-trajectories that Section~\ref{subsec:specrule} identifies as its economic source
-($p = 0.64$ and $p = 0.70$). The drift the data do exhibit is
+$p < 0.001$ composite; $\chi^{2}(15) = 29.4$, $p = 0.014$ \emph{warga}) and cannot be computed under province-by-wave effects, because \texttt{csdid} cannot
+absorb interacted fixed effects; the joint test of the event-study leads, which can,
+does not reject there ($p = 0.64$ composite, $p = 0.70$ \emph{warga}). The drift the data do exhibit is
 \emph{positive}, which biases a subsequent decline toward zero rather than
 manufacturing it, and conditioning on a passed pre-test displaces the immediate
 estimate by about $0.004$, again toward zero. Appendix~\ref{app:robust_detail}
@@ -1975,27 +1979,63 @@ a finding that welfare fell would sharpen this reading rather than weaken it.
 \subsubsection{Which Capacity Inputs Move: Communication, Access, and Social Capital}
 \label{subsec:mech_mobilization}
 
-PODES measures two capacity inputs directly, and neither carries a clean
-pre-trend. Strong mobile-phone signal, a proxy for the contact and mobilisation
-capacity on which collective violence depends \citep{yudhistira_et_al2021}, and
-one whose role in collective action is established more broadly by
-\citet{manacorda_tesei2020} for mobile coverage and protest in Africa and by
-\citet{enikolopov_et_al2020} for social media and protest in Russia, where it
-works by lowering the cost of coordination rather than by spreading information,
-falls by 3.1 percentage points after first exposure (CS $-0.0312$, $p < 0.001$,
-against a 71 percent pre-exposure mean, and despite secular coverage expansion).
-Its pre-trend does not pass ($-0.020$, $p = 0.005$), so we read it as suggestive
-of the mobilisation channel rather than as an identified estimate. Road
+This subsection asks which of the framework's inputs the shock moves, and we
+state the evidentiary standard once rather than at each item. Where an input can
+be used as a \emph{pre-determined moderator}, the treatment is interacted with
+its pre-exposure value and the estimate carries the same identifying assumption
+as the main effect. Where an input is instead treated as an outcome in its own
+right, that is a second causal claim requiring its own parallel trends, and none
+of the input series PODES offers passes that test. We therefore lead with the
+moderator evidence and report the outcome regressions as descriptive.
+
+\paragraph{Mobilisation capacity: the moderator test.}
+Strong mobile-phone signal proxies the contact and mobilisation capacity on which
+collective violence depends \citep{yudhistira_et_al2021}; its role in collective
+action is established more broadly by \citet{manacorda_tesei2020} for mobile
+coverage and protest in Africa and by \citet{enikolopov_et_al2020} for social
+media and protest in Russia, where it works by lowering the cost of coordination
+rather than by spreading information. If that is the operative channel, the
+decline should be concentrated in villages that had signal to lose. It is.
+Interacting first exposure with signal presence at the 2005 baseline, a value
+fixed before any identified cohort is treated and held by $76$ percent of
+villages, the interaction is $-0.0201$ (standard error $0.0071$) on the composite
+outcome and $-0.0129$ (standard error $0.0056$) on the definition-stable
+\emph{warga} outcome, both under the preferred province-by-wave specification.
+The implied split is stark: among villages with no baseline signal the effect is
+$+0.0002$ on the composite, an unambiguous null, against $-0.0199$ among villages
+that had it.
+
+Two features make this the strongest mechanism evidence in the paper. The
+moderator is pre-determined, so the test does not require parallel trends in the
+input itself, which is the standard route in this literature
+(\citealt{bai2023}; \citealt{amarasinghe_et_al2025}). And it survives the
+province-by-wave specification, which most of the paper's other margins do not.
+
+It is not a decomposition, and one competing reading has to be priced. Baseline
+signal correlates with remoteness and development, so the interaction could be
+capturing either. Adding pre-exposure paved-road access, police-post presence and
+distance to the district capital as further interactions leaves the signal
+interaction at $-0.0181$ (standard error $0.0092$) on the composite and
+$-0.0129$ (standard error $0.0075$) on \emph{warga}, the latter unchanged to four
+decimals; the distance interaction is null in both ($+0.0013$ and $-0.0027$). The
+road interaction is itself significant ($-0.0111$ and $-0.0153$), so more than one
+infrastructure input is doing work and we do not claim signal is the only one.
+
+\paragraph{The same inputs as outcomes.}
+Estimated as outcomes rather than moderators, the same series point the same way
+but none supports a causal reading. Mobile signal falls by $3.1$ percentage points
+after first exposure (CS $-0.0312$, $p < 0.001$, against a $71$ percent
+pre-exposure mean and despite secular coverage expansion), the count of village
+security personnel (\emph{linmas}) rises ($0.19$ in asinh terms), and road
 \emph{passability} does not move (four-wheel $-0.5$, 95\% CI $[-1.2, 0.3]$;
-year-round $0.6$, $[-1.1, 2.2]$) even as the paved-road \emph{share} falls by 5.9
-points: villages remain reachable while the communication infrastructure
-supporting assembly declines. Monitoring capacity is the input we measure worst.
-The count of village security personnel (\emph{linmas}) rises after exposure
-($0.19$ in asinh terms, $p < 0.001$), which points the opposite way, but its
-pre-trend fails decisively ($-0.12$, $p < 0.001$). Two further communication outcomes are reported in
-Appendix~\ref{app:mech_mobilization} rather than read causally: street lighting
-\emph{rises} after exposure, which reconstruction explains more naturally than any
-capacity channel, and the second fails its pre-test.
+year-round $0.6$, $[-1.1, 2.2]$) even as the paved-road \emph{share} falls by
+$5.9$ points. Every one of these series fails its own pre-trend test, the
+\emph{linmas} series decisively ($-0.12$, $p < 0.001$), so we report them as
+descriptive corroboration of direction and nothing more. Two further
+communication outcomes sit in Appendix~\ref{app:mech_mobilization} on the same
+footing: street lighting \emph{rises} after exposure, which reconstruction
+explains more naturally than any capacity channel, and the second fails its
+pre-test.
 
 The night watch is the guardianship input our reading leans on, and PODES records
 it: whether the village maintains a community security post (\emph{poskamling}),
