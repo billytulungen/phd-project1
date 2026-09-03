@@ -251,10 +251,12 @@ that \citet{amarasinghe_et_al2025} document
 (Section~\ref{subsec:displacement}).
 
 Second, we document a methodological pitfall that travels well beyond this
-setting. In survey panels with unequally spaced waves, calendar-year exposure
-lags misaligned with the survey enumeration month manufacture spurious
-coefficients, including a sign-flipped distributed lag, that vanish once exposure
-windows are aligned to the survey calendar. This is a general caution for the
+setting. In survey panels with unequally spaced waves, calendar-year exposure lags misaligned
+with the survey enumeration month both conceal the true response and manufacture a
+spurious one. Estimated on an identical sample, dating exposure by calendar year
+attenuates the two-wave effect from $-0.022$ to $-0.003$ and renders it
+insignificant, while producing a significant coefficient one lag later that the
+aligned specification shows to be zero (Table~\ref{tab:timing_artifact}). This is a general caution for the
 growing body of work that merges the timing of physical shocks onto periodic
 household or village surveys, not a concern specific to our data. In showing it,
 we also provide the first village-level quasi-experimental estimate of the
@@ -1286,10 +1288,21 @@ post-exposure effect. The response
 is nonlinear in shaking intensity, not proportional to it, and it is not
 a knife-edge at MMI~VI: weaker shaking produces smaller but nonzero reductions.
 The threshold ladder does not establish a monotone dose-response, for reasons we
-set out in Section~\ref{subsec:intensity}. An earlier version using calendar-year exposure lags recovered a
-spurious \emph{positive} lag-two coefficient that disappears once the exposure
-window is aligned to the May survey reference, a timing artifact we document as
-a cautionary point for unequally spaced panels, not a feature of the data. Finally, the absorbing benchmark is not a negative-weighting artifact,
+set out in Section~\ref{subsec:intensity}. Dating exposure by calendar year rather than by the May-to-May survey window displaces
+the distributed-lag response by one wave. The two-wave effect of $-0.0218$ falls to
+$-0.0028$ and loses significance, while a coefficient of $-0.0063$ appears at three
+waves where the aligned specification gives zero. Both timings use the identical
+sample, so the difference is entirely one of dating
+(Table~\ref{tab:timing_artifact}). We document this as a cautionary point for
+unequally spaced panels, not a feature of the data.
+
+\begin{table}[H]
+  \centering
+  \caption{Exposure Timing and the Distributed Lag: Calendar Year versus Survey Window\label{tab:timing_artifact}}
+  \small
+  \input{tables/tab_timing_artifact_nb2005.tex}
+\end{table}
+ Finally, the absorbing benchmark is not a negative-weighting artifact,
 although the reason is not that the forbidden comparisons are rare. A
 Goodman--Bacon decomposition on the current panel assigns 73.1 percent of the
 weight to treated-versus-never-treated comparisons and 3.1 percent to timing
@@ -1729,6 +1742,16 @@ conflict history ($-0.0265$, standard error $0.0166$), exactly where reversion c
 separated from a treatment effect. We therefore read the local design as
 corroborating the \emph{sign} at most, not as an independent identification;
 identification rests on the global designs of the rest of this section.
+Table~\ref{tab:onset} reports the split, the pooled matched estimates under both
+clustering choices, and the raw onset rates behind them.
+
+\begin{table}[H]
+  \centering
+  \caption{Onset and Reversion in the Matched Within-Earthquake Design\label{tab:onset}}
+  \small
+  \input{tables/tab_onset_nb2005.tex}
+\end{table}
+
 
 \begin{table}[htbp]
   \centering

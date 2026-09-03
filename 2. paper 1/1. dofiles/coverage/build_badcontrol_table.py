@@ -9,16 +9,16 @@ ROWS=[('none','No covariates (anchor)'),
       ('noroad','Lagged set, paved road dropped'),
       ('demo','Geographic only (distance)')]
 L=[r'% Auto-generated oleh 08_badcontrol_baseline_nb2005.do + build_badcontrol_table.py',
-   r'\begin{tabular}{lcccc}',r'\toprule',
-   r' & \multicolumn{3}{c}{Composite (\emph{conflict\_any})} & \emph{Warga} \\',
+   r'\begin{tabular}{lccccc}',r'\toprule',
+   r' & \multicolumn{3}{c}{Composite (\emph{conflict\_any})} & \emph{Warga} & \\',
    r'\cmidrule(lr){2-4}\cmidrule(lr){5-5}',
-   r"Control set & CS(2021) ATT & (SE) & Pre\_avg ($p$) & CS(2021) ATT \\",r'\midrule']
+   r"Control set & CS(2021) ATT & (SE) & Pre\_avg ($p$) & CS(2021) ATT & Observations \\",r'\midrule']
 for k,lab in ROWS:
     a=B[('conflict_any',k)]; w=B[('conflict_warga',k)]
     L.append(f'{lab} & ${a.att:.4f}{st(a.p)}$ & ({a.se:.4f}) & ${a.pre:+.4f}$ ({a.pre_p:.2f}) '
-             f'& ${w.att:.4f}{st(w.p)}$ \\\\')
+             f'& ${w.att:.4f}{st(w.p)}$ & {int(a.n):,} \\\\')
 L+=[r'\bottomrule',
- r'\multicolumn{5}{p{0.92\textwidth}}{\footnotesize Each row re-estimates the',
+ r'\multicolumn{6}{p{0.92\textwidth}}{\footnotesize Each row re-estimates the',
  r"primary Callaway--Sant'Anna specification with a different covariate set on the",
  r'same panel. The headline row uses PODES 2003 baseline levels, enumerated August',
  r'2002 and therefore predetermined with respect to every exposure in the sample.',

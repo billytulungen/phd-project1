@@ -1,0 +1,67 @@
+"""Tabel onset: DiD tercocokkan dalam-gempa, dipecah menurut riwayat konflik.
+Sumber angka: log Stata terverifikasi, di-parse (bukan diketik tangan).
+  22_local_matched_nb2005.log   -> estimasi DiD tercocokkan
+  22b_onset_base_nb2005.log     -> basis onset (rata-rata mentah)
+"""
+import re
+R = '/Users/billytulungen/PhD Project/2. paper 1'
+def rd(f):
+    return re.sub(r'\n> ', '', open(f'{R}/2. log/{f}', errors='ignore').read())
+
+M, B = rd('22_local_matched_nb2005.log'), rd('22b_onset_base_nb2005.log')
+
+def grab(pat, src):
+    m = re.search(pat, src)
+    if not m: raise SystemExit(f'pola tidak ditemukan: {pat}')
+    return m.groups()
+
+D = r'D=\s*(-?[\d.]+)\s*\(SE\s*([\d.]+)\)\s*p=([\d.]+)'
+a_v = grab(r'conflict_any \[matched, vclust\]:\s*'+D+r'\s*N=(\d+)', M)
+a_e = grab(r'conflict_any \[matched, eclust\]:\s*'+D+r'\s*nclust=(\d+)', M)
+w_v = grab(r'conflict_warga \[matched, vclust\]:\s*'+D+r'\s*N=(\d+)', M)
+g0  = grab(r'ever_pre==0\]:\s*'+D+r'\s*treated-pre-cells=(\d+)\s*N=(\d+)', M)
+g1  = grab(r'ever_pre==1\]:\s*'+D+r'\s*treated-pre-cells=(\d+)\s*N=(\d+)', M)
+nev = grab(r'earthquakes with matched support = (\d+)', M)[0]
+
+def mean(lab):
+    return grab(lab + r'\s*:\s*([\d.]+)\s*N=(\d+)', B)
+c_post, t_pre, t_post = mean(r'kontrol, pasca'), mean(r'terpapar, pra'), mean(r'terpapar, pasca')
+hist = mean(r'riwayat konflik, kontrol pasca')
+
+st = lambda p: '^{***}' if float(p) < .01 else '^{**}' if float(p) < .05 else '^{*}' if float(p) < .1 else ''
+f4 = lambda x: f'{float(x):+.4f}'
+N  = lambda x: f'{int(x):,}'
+
+L = [r'% Auto-generated oleh build_onset_table.py dari 22_local_matched_nb2005.log',
+     r'% dan 22b_onset_base_nb2005.log. Jangan diedit tangan.',
+     r'\begin{tabular}{lcccc}', r'\toprule',
+     r'& Estimate & (SE) & $p$ & Observations \\', r'\midrule',
+     r'\multicolumn{5}{l}{\textit{Panel A. Matched within-earthquake difference-in-differences}} \\']
+L += [f'\\quad No prior conflict episode & ${f4(g0[0])}{st(g0[2])}$ & ({float(g0[1]):.4f}) & {float(g0[2]):.4f} & {N(g0[4])} \\\\',
+      f'\\quad Prior conflict episode & ${f4(g1[0])}{st(g1[2])}$ & ({float(g1[1]):.4f}) & {float(g1[2]):.4f} & {N(g1[4])} \\\\',
+      r'\addlinespace',
+      f'\\quad Pooled, village-clustered & ${f4(a_v[0])}{st(a_v[2])}$ & ({float(a_v[1]):.4f}) & {float(a_v[2]):.4f} & {N(a_v[3])} \\\\',
+      f'\\quad Pooled, earthquake-clustered & ${f4(a_e[0])}{st(a_e[2])}$ & ({float(a_e[1]):.4f}) & {float(a_e[2]):.4f} & {a_e[3]} events \\\\',
+      f'\\quad Pooled, \\emph{{warga}} & ${f4(w_v[0])}{st(w_v[2])}$ & ({float(w_v[1]):.4f}) & {float(w_v[2]):.4f} & {N(w_v[3])} \\\\',
+      r'\addlinespace', r'\midrule',
+      r'\multicolumn{5}{l}{\textit{Panel B. Onset rates, villages with no pre-exposure conflict}} \\',
+      f'\\quad Comparison villages, post & {float(c_post[0]):.4f} & & & {N(c_post[1])} \\\\',
+      f'\\quad Treated villages, pre & {float(t_pre[0]):.4f} & & & {N(t_pre[1])} \\\\',
+      f'\\quad Treated villages, post & {float(t_post[0]):.4f} & & & {N(t_post[1])} \\\\',
+      r'\addlinespace',
+      f'\\quad Memo: villages with prior conflict, comparison post & {float(hist[0]):.4f} & & & {N(hist[1])} \\\\',
+      r'\bottomrule',
+      r'\multicolumn{5}{p{0.94\textwidth}}{\footnotesize Panel A compares villages shaken at '
+      r'MMI$\geq$VI with unshaken villages within the same earthquake, restricting to cells that '
+      f'contain at least one treated and one comparison village; {nev} earthquakes have matched '
+      r'support. All specifications absorb stack-by-village and stack-by-wave fixed effects. '
+      r'Standard errors are clustered at the village level except in the earthquake-clustered '
+      r'row, which clusters on the earthquake and reports the number of clusters in place of '
+      r'observations. The split in the first two rows is by whether the village had ever '
+      r'reported a communal-conflict episode before exposure, so the first row is the onset '
+      r'margin and the second is the margin on which mean reversion can operate. Panel B '
+      r'reports raw rates on the same matched sample and is descriptive. '
+      r'$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
+      r'\end{tabular}']
+open(f'{R}/6. paper/tables/tab_onset_nb2005.tex', 'w').write('\n'.join(L) + '\n')
+print('\n'.join(L[6:20]))

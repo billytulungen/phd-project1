@@ -10,21 +10,21 @@ ROWS=[('gotong_pub_high','Public-purpose \\emph{gotong royong}, high involvement
       ('gotong_mus_high','Misfortune-response \\emph{gotong royong}, high involvement'),
       ('gotong_mus_any', '\\quad any involvement')]
 L=[r'% Auto-generated oleh 09_gotong_mechanism_nb2005.do + build_gotong_table.py',
-   r'\begin{tabular}{lccc}',r'\toprule',
-   r' & Wave FE & Province $\times$ & Pre-exposure \\',
-   r'Outcome & & wave FE & mean \\',r'\midrule']
+   r'\begin{tabular}{lcccc}',r'\toprule',
+   r' & Wave FE & Province $\times$ & Pre-exposure & \\',
+   r'Outcome & & wave FE & mean & $N$ \\',r'\midrule']
 for k,lab in ROWS:
     w=B[(k,'wave')]; p=B[(k,'provwave')]
-    L.append(f'{lab} & ${w.b:.4f}{st(w.p)}$ & ${p.b:.4f}{st(p.p)}$ & {MEAN[k]:.3f} \\\\')
-    L.append(f' & $({w.se:.4f})$ & $({p.se:.4f})$ & \\\\')
+    L.append(f'{lab} & ${w.b:.4f}{st(w.p)}$ & ${p.b:.4f}{st(p.p)}$ & {MEAN[k]:.3f} & {int(w.n):,} \\\\')
+    L.append(f' & $({w.se:.4f})$ & $({p.se:.4f})$ & & \\\\')
     L.append(r'\addlinespace')
 cw=B[('conflict_any','wave')]; cp=B[('conflict_any','provwave')]
 L+=[r'\midrule',
- r'\multicolumn{4}{l}{\textit{Power calibration on the same restricted sample}} \\',
- f'Any communal conflict & ${cw.b:.4f}{st(cw.p)}$ & ${cp.b:.4f}{st(cp.p)}$ & 0.026 \\\\',
- f' & $({cw.se:.4f})$ & $({cp.se:.4f})$ & \\\\',
+ r'\multicolumn{5}{l}{\textit{Power calibration on the same restricted sample}} \\',
+ f'Any communal conflict & ${cw.b:.4f}{st(cw.p)}$ & ${cp.b:.4f}{st(cp.p)}$ & 0.026 & {int(cw.n):,} \\\\',
+ f' & $({cw.se:.4f})$ & $({cp.se:.4f})$ & & \\\\',
  r'\bottomrule',
- r'\multicolumn{4}{p{0.9\textwidth}}{\footnotesize \emph{Gotong royong} is measured on',
+ r'\multicolumn{5}{p{0.9\textwidth}}{\footnotesize \emph{Gotong royong} is measured on',
  r'an identical three-point scale in PODES 2018, 2021 and 2024 (1 = present, most',
  r'residents involved; 2 = present, few involved; 3 = no such custom); the item is',
  r'absent or differently coded in earlier waves, so the window is three waves. Only',
