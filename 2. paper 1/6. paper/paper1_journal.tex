@@ -212,11 +212,12 @@ violence: motive is necessary, but so are inter-group contact, mobilization, and
 the ability to evade monitoring. The asymmetry within property crime is the part
 a rising-motive account alone does not deliver, since with encounters and
 guardianship unchanged a stronger motive for predation would raise theft and
-robbery together, and robbery falls. Direct measurement points the same way:
-high-involvement public-purpose \emph{gotong royong}, the mutual-help collective
-action the questionnaire illustrates with night-watch rotations, falls by $3.1$
-to $3.2$ percentage points after exposure, while emergency mutual aid, which
-needs no standing coordination, does not.
+robbery together, and robbery falls. Direct measurement points the same way, on the narrower footing the data allow:
+in the three waves that measure it, and so for the two cohorts it can be
+estimated for, high-involvement public-purpose \emph{gotong royong}, the
+mutual-help collective action the questionnaire illustrates with night-watch
+rotations, falls by $3.1$ to $3.2$ percentage points after exposure, while
+emergency mutual aid, which needs no standing coordination, does not.
 
 This paper contributes to the economics of conflict in two senses. First and
 foremost, we provide quasi-experimental evidence on how a large physical shock
@@ -579,7 +580,6 @@ earthquakes we study. It is not: the KRB classification is a hazard assessment b
 
 Appendix Figures~\ref{fig:map_treated} and~\ref{fig:timeline} map the ever-treated villages by first-exposure cohort and place the cohorts on the survey calendar, each anchored by a well-known destructive event.
 
-
 \subsection{Alternative Conflict Measure: ACLED}
 
 For robustness, we use ACLED (Armed Conflict Location and Event Data Project)
@@ -868,7 +868,6 @@ trends.
 \section{Results and Discussion}
 \label{sec:results}
 
-
 \subsection{The Preferred Specification}
 \label{subsec:preferred}
 
@@ -1072,8 +1071,6 @@ is a classification convention rather than an assignment rule
 (Appendix~\ref{app:designdetail}). We rest the intensity argument on the
 same-earthquake stacked design instead.
 
-\input{tables/tab_estimator_comparison.tex}
-
 \begin{table}[H]
   \centering
   \caption{Six Designs, One Sign: Estimates Across Identification
@@ -1089,8 +1086,7 @@ Figure~\ref{fig:eventstudy_nb2005} presents the event study on the preferred
 specification. The diagnostics discussed in the rest of this subsection are those
 of the CS(2021) event study on the conventional wave-fixed-effects panel, plotted
 in Appendix Figure~\ref{fig:eventstudy_appendix}, because that is the panel on
-which the pre-trend question binds. Pre-treatment coefficients there are cumulative
-deviations from the omitted wave immediately before first exposure. The average lead is
+which the pre-trend question binds.  The average lead is
 small and insignificant for both outcomes ($p = 0.33$ composite, $p = 0.56$
 \emph{warga}), and the leads show no monotone trend building toward the
 post-treatment decline. But the averaged diagnostic conceals a significant
@@ -1988,7 +1984,6 @@ Appendix~\ref{app:local_detail} reports the fixed-effect structure and the match
   \input{tables/tab_onset_nb2005.tex}
 \end{table}
 
-
 \subsubsection{Identification Threats}
 
 \paragraph{Treatment-outcome timing.}
@@ -2097,12 +2092,10 @@ across estimators, so it is not a bound on the headline
 \subsubsection{Regional Trends and Forbidden Comparisons}
 \label{subsec:provwave}
 
-Two objections apply to the absorbing design at once. Seismic Indonesia is not a
-random draw of the country: the hazard zones sit largely in the outer islands,
-including post-conflict provinces on their own downward path, and village fixed
-effects absorb the level of that path but not its slope. And the already-treated
-comparison problem of \citet{dechaisemartin2020} carries 23.8 percent of the
-weight rather than a negligible share.
+Two objections apply to the absorbing design at once: the regional-trajectory
+problem set out in Section~\ref{subsec:specrule}, and the already-treated
+comparison problem of \citet{dechaisemartin2020}, which carries 23.8 percent of
+the weight rather than a negligible share.
 
 Table~\ref{tab:provwave} addresses both. Province$\times$wave fixed effects
 compare a village only against others in the same province and wave, absorbing any
@@ -2125,10 +2118,6 @@ standard error inflates by a factor of $1.42$ against the baseline column, less
 than the $1.62$ that loss alone predicts, and its interval still contains the
 province$\times$wave estimate.
 
-\input{tables/tab_main_provwave_nb2005.tex}
-
-\input{tables/tab_main_provwave_prog_nb2005.tex}
-
 \paragraph{Does the effect fade?}
 \label{para:decay}
 An effect persisting undiminished for a decade is hard to reconcile with
@@ -2142,8 +2131,6 @@ recent and distant bins. Neither the composite nor the mass-brawl gate shows a
 comparable profile, so the decay is specific to the inter-village margin. Identification here is within-exposed and across elapsed
 time rather than exposed against unexposed, and the profile is not smoothly
 monotone.
-
-\input{tables/tab_decay_eventfe_nb2005.tex}
 
 \subsubsection{Design, Clustering and Spatial Structure}
 \label{subsec:altmmi}\label{subsec:sutva}\label{subsec:badcontrol}
@@ -2368,7 +2355,6 @@ deposit's verification file to the program and log that produced it.
 The replication package contains a complete data-availability and provenance
 statement, following the AEA Data Editor template, that classifies all thirteen
 sources by provider, licence, access route, and the code that consumes it.
-
 
 \section*{CRediT Author Statement}
 \begin{samepage}
@@ -2601,7 +2587,6 @@ This appendix holds detail supporting the design and robustness discussion of th
 main text: raw cohort paths, the case for the absorbing treatment definition, the
 hazard-zone restriction, the intensity ladder, and the full robustness battery.
 
-
 \subsection{Raw Outcome Paths by Cohort}
 \label{subsec:cohortpaths}
 
@@ -2823,7 +2808,6 @@ shock, $p = 0.21$). Statistical insignificance is not equivalence, and with so f
 re-exposed villages the re-exposure effect is imprecisely estimated; we therefore
 read these estimates as consistent with, but not establishing, a first-shock
 state-change interpretation, under which the absorbing design loses little.
-
 
 On spatial spillovers, which could bias the never-treated counterfactual that
 carries most of the identification weight: adding neighbours' treated share within
@@ -3129,7 +3113,6 @@ than level form.
 
 %===============================================================================
 
-
 \begin{sidewaystable}[p]
   \centering
   \caption{External Comparison: ACLED vs.\ PODES Conflict Outcome, PODES Waves
@@ -3403,7 +3386,6 @@ bootstrap); a narrow
 intensity band, treated at MMI $[6,7)$ against controls at $[5,6)$, gives $-0.009$
 ($p = 0.02$). Because \emph{warga} is rarer still, the local design does not resolve
 the definition-consistent outcome any more cleanly than the pooled estimator does.
-
 
 \begin{table}[htbp]
   \centering
@@ -4220,5 +4202,14 @@ yardstick swamps the estimate.
 \clearpage
 \bibliography{references}
 \bibliographystyle{apacite}
+
+% ---- tabel dipindah dari teks utama ke apendiks ----
+\input{tables/tab_estimator_comparison.tex}
+
+\input{tables/tab_main_provwave_nb2005.tex}
+
+\input{tables/tab_main_provwave_prog_nb2005.tex}
+
+\input{tables/tab_decay_eventfe_nb2005.tex}
 
 \end{document}

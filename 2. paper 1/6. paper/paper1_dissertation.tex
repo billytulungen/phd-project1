@@ -213,11 +213,12 @@ violence: motive is necessary, but so are inter-group contact, mobilization, and
 the ability to evade monitoring. The asymmetry within property crime is the part
 a rising-motive account alone does not deliver, since with encounters and
 guardianship unchanged a stronger motive for predation would raise theft and
-robbery together, and robbery falls. Direct measurement points the same way:
-high-involvement public-purpose \emph{gotong royong}, the mutual-help collective
-action the questionnaire illustrates with night-watch rotations, falls by $3.1$
-to $3.2$ percentage points after exposure, while emergency mutual aid, which
-needs no standing coordination, does not.
+robbery together, and robbery falls. Direct measurement points the same way, on the narrower footing the data allow:
+in the three waves that measure it, and so for the two cohorts it can be
+estimated for, high-involvement public-purpose \emph{gotong royong}, the
+mutual-help collective action the questionnaire illustrates with night-watch
+rotations, falls by $3.1$ to $3.2$ percentage points after exposure, while
+emergency mutual aid, which needs no standing coordination, does not.
 
 This paper contributes to the economics of conflict in two senses. First and
 foremost, we provide quasi-experimental evidence on how a large physical shock
@@ -716,7 +717,6 @@ the survey calendar: each identified cohort is anchored by a well-known destruct
 event (Yogyakarta 2006, Padang 2009, Aceh Singkil 2011, Pidie Jaya 2016, Lombok and
 Palu 2018, Cianjur 2022), and treatment begins at the first PODES enumeration
 following the event.
-
 
 \subsection{Alternative Conflict Measure: ACLED}
 
@@ -1415,8 +1415,6 @@ Section~\ref{subsec:specrule}; CS(2021) is the estimator we carry through the
 robustness battery because it is the one for which the largest set of published
 diagnostics exists.
 
-\input{tables/tab_estimator_comparison.tex}
-
 Table~\ref{tab:convergence} makes the same point on a common sample and control
 set, and adds the design that holds the earthquake itself fixed. Six estimates
 built on different identifying assumptions, from an absorbing staggered
@@ -1439,7 +1437,6 @@ the strongest evidence, because its own pre-lead rejects at 5 percent
   \small
   \input{tables/tab_convergence_nb2005.tex}
 \end{table}
-
 
 The sample period, by contrast, reflects a measurement choice, not a robustness margin. We begin the analysis in 2005, the first wave in which the
 questionnaire asks specifically about \textit{perkelahian massal} (mass
@@ -1490,8 +1487,7 @@ Figure~\ref{fig:eventstudy_nb2005} presents the event study on the preferred
 specification. The diagnostics discussed in the rest of this subsection are those
 of the CS(2021) event study on the conventional wave-fixed-effects panel, plotted
 in Appendix Figure~\ref{fig:eventstudy_appendix}, because that is the panel on
-which the pre-trend question binds. Pre-treatment coefficients there are cumulative
-deviations from the omitted wave immediately before first exposure. The average lead is
+which the pre-trend question binds.  The average lead is
 small and insignificant for both outcomes ($p = 0.33$ composite, $p = 0.56$
 \emph{warga}), and the leads show no monotone trend building toward the
 post-treatment decline. But the averaged diagnostic conceals a significant
@@ -2470,7 +2466,6 @@ differing only in weighting and in the counterfactual they use.
   \input{tables/tab_event_inference_nb2005.tex}
 \end{sidewaystable}
 
-
 Third, we tighten the counterfactual with the same-earthquake \emph{local} design:
 for each shock, treated villages (mean MMI$\geq$VI) are compared to villages in the
 same footprint that felt sub-damaging shaking (mean MMI in $[4,6)$), with
@@ -2508,7 +2503,6 @@ clustering choices, and the raw onset rates behind them.
   \small
   \input{tables/tab_onset_nb2005.tex}
 \end{table}
-
 
 \begin{table}[htbp]
   \centering
@@ -2767,7 +2761,6 @@ are in Appendix~\ref{app:honestdid}, Table~\ref{tab:honestdid_nb2005}.
 \subsection{Regional Trends and Forbidden Comparisons}
 \label{subsec:provwave}
 
-
 Two objections apply to the absorbing design at once, and they can be answered
 together. The first is that seismic Indonesia is not a random draw of the
 country: the medium and high hazard zones sit largely in the outer islands,
@@ -2803,10 +2796,6 @@ percent of the remaining treatment variance, its standard-error inflation of
 1.55 tracks that loss almost exactly (1.62 predicted), and its interval still
 contains the province $\times$ wave estimate.
 
-\input{tables/tab_main_provwave_nb2005.tex}
-
-\input{tables/tab_main_provwave_prog_nb2005.tex}
-
 \paragraph{Does the effect fade?}
 \label{para:decay}
 
@@ -2828,8 +2817,6 @@ this estimand can say. Identification is within-exposed and across elapsed time
 rather than exposed against unexposed, since the never-exposed villages and the
 most distant bin are absorbed by the event effects, and the profile is not
 smoothly monotone.
-
-\input{tables/tab_decay_eventfe_nb2005.tex}
 
 \subsection{Robustness to Design and Spatial Structure}
 \label{subsec:altmmi}
@@ -2966,7 +2953,6 @@ effect is if anything understated (Appendix~\ref{app:robust_detail},
 Table~\ref{tab:badcontrol}).
 
 \subsection{Taking Stock}
-
 
 Several results are genuinely sensitive. HonestDiD is one
 of them: on the preferred specification the sign survives relative-magnitudes
@@ -3227,7 +3213,6 @@ The replication package contains a complete data-availability and provenance
 statement, following the AEA Data Editor template, that classifies all thirteen
 sources by provider, licence, access route, and the code that consumes it.
 
-
 \section*{CRediT Author Statement}
 \begin{samepage}
 \noindent\textbf{Billy Thandy Tulungen:} Writing -- original draft, Writing -- review
@@ -3450,7 +3435,6 @@ reported estimates.
     effect is concentrated in, though not exclusive to, the major earthquakes.}
   \label{fig:event_forest}
 \end{figure}
-
 
 \subsection{Event-Size Threshold and the Two Event-Level Estimands}
 \label{app:event_threshold}
@@ -4652,5 +4636,14 @@ yardstick swamps the estimate.
 \clearpage
 \bibliography{references}
 \bibliographystyle{apacite}
+
+% ---- tabel dipindah dari teks utama ke apendiks ----
+\input{tables/tab_estimator_comparison.tex}
+
+\input{tables/tab_main_provwave_nb2005.tex}
+
+\input{tables/tab_main_provwave_prog_nb2005.tex}
+
+\input{tables/tab_decay_eventfe_nb2005.tex}
 
 \end{document}
