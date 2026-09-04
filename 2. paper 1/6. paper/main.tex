@@ -32,6 +32,7 @@
 \usepackage{caption}
 \usepackage{rotating}
 \usepackage{pdflscape}
+\usepackage[section]{placeins}
 
 \geometry{
   top=1in, bottom=1in,
@@ -325,11 +326,22 @@ does, and the argument below does not need it to.
 The organisational capacity a shock may degrade is not dedicated to violence. The
 same standing arrangements that let a village assemble a crowd also let it staff a
 night watch, so degrading them withdraws deterrence from property crime at the
-moment they withdraw mobilization from collective violence. In Indonesia these are the same institutions: the village night watch, \emph{siskamling} and its \emph{poskamling} posts \citep{barker1998}. That observable guardianship deters property crime, and does so locally, is established by \citet{ditella_schargrodsky2004}, who find a large deterrent effect of police presence confined to the blocks where officers were posted. \citet{tajima2014} argues that communal violence in Indonesia erupted where the withdrawal of authoritarian security exposed communities that had come to depend on the state rather than build arrangements of their own; his shock, the collapse of authoritarian rule, withdrew external monitoring while leaving village mobilization intact, so disorder rose, whereas an earthquake withdraws the mobilization as well, so the same account predicts a decline. A strong earthquake also disperses
-households and damages dwellings, which lowers the chance that an offender
-encounters a resident. Both movements are the classical inputs of the routine
-activity approach \citep{cohen_felson1979}, in which the dispersion of activity away from households raises property crime with motive held fixed. Temporary external presence may rise as responders and security forces arrive, which the counterinsurgency evidence suggests can suppress organised violence \citep{berman_et_al2011}, but it is directed at visible disorder, at crowds and fighting, and not at stealth taking from emptied houses,
-so it reinforces the first movement without offsetting the second.
+moment they withdraw mobilization from collective violence. In Indonesia these are the same institutions: the village night watch,
+\emph{siskamling} and its \emph{poskamling} posts \citep{barker1998}. That
+observable guardianship deters property crime, and does so locally, is
+established by \citet{ditella_schargrodsky2004}. \citet{tajima2014} supplies the
+instructive contrast: his shock, the collapse of authoritarian rule, withdrew
+external monitoring while leaving village mobilization intact, so disorder rose,
+whereas an earthquake withdraws the mobilization as well and the same account
+predicts a decline. A strong earthquake also disperses households and damages
+dwellings, lowering the chance that an offender encounters a resident; both
+movements are the classical inputs of the routine activity approach
+\citep{cohen_felson1979}, in which dispersion of activity away from households
+raises property crime with motive held fixed. Temporary external presence may
+rise as responders arrive, which can suppress organised violence
+\citep{berman_et_al2011}, but it is directed at crowds and fighting rather than
+at stealth taking from emptied houses, so it reinforces the first movement
+without offsetting the second.
 
 These consequences sort acts by the inputs each requires, and the sorting is the
 identification idea behind the mechanism analysis in
@@ -349,33 +361,29 @@ is what makes their composition a test of capacity and not of grievance.
 
 \paragraph{Income-destruction channel.}
 The canonical opportunity-cost model \citep{becker1968} predicts that any shock
-reducing expected income lowers the cost of violence. The canonical development
-evidence for that channel is \citet{miguel_et_al2004}, who instrument economic
-growth with rainfall across $41$ African countries and find that a negative growth
-shock of five percentage points raises the likelihood of civil conflict by about
-one half in the following year. Our shock is physical rather than a growth shock,
-and on the collective margin we recover the opposite sign, which is what the
-composition evidence below is meant to explain. Applied to earthquakes,
-\citet{dube_vargas2013} show for Colombia that income shocks shift the calculus of
-predation through two opposing forces: a fall in wages lowers the opportunity cost
-of appropriation, while a rise in contestable rents raises its return, and the net
-sign depends on which force dominates. The analogous earthquake prediction is that
-asset destruction and labor-market disruption raise conflict; the channel implies a \textit{positive} reduced-form effect.
+reducing expected income lowers the cost of violence, and the canonical
+development evidence is \citet{miguel_et_al2004}, who find that a negative growth
+shock of five percentage points raises civil-conflict risk by about one half.
+\citet{dube_vargas2013} show that income shocks shift the calculus of predation
+through two opposing forces, a fall in wages lowering the opportunity cost of
+appropriation and a rise in contestable rents raising its return, so the net sign
+depends on which dominates. Applied to earthquakes the channel implies a
+\textit{positive} reduced-form effect from asset destruction and labor-market
+disruption. Our shock is physical rather than a growth shock, and on the
+collective margin we recover the opposite sign, which is what the composition
+evidence below is meant to explain.
 
 \paragraph{Contact disruption and emergency coordination.}
 The competing channel runs the other way: contact disruption suppresses potential violence regardless of grievance, and disaster response can bring a temporary surge of external monitoring that raises the cost
 of organising violence \citep{berman_et_al2011}; whether this
 external presence, rather than durable village policing, is what changes is an
-empirical question we return to below. Prior work shows that
-disasters can redirect social participation and preferences toward recovery-oriented
-coordination: \citet{bai_li2021} find, for the same 2004--2007 Indonesian earthquakes,
-that seismic exposure raised community social participation, and \citet{cassar_et_al2017}
-find that the 2004 tsunami raised prosocial behaviour in rural Thailand, alongside
-greater risk aversion and greater impatience. In our
-setting, however, the observed PODES proxies do not support a durable generalized
-social-capital surge; as Section~\ref{subsec:mech_mobilization} shows, the stronger
-evidence points to disrupted communication, contact, and mobilization capacity rather
-than to rising solidarity. And households in recovery mode
+empirical question we return to below. Prior work shows that disasters can redirect social participation toward
+recovery-oriented coordination: \citet{bai_li2021} find that seismic exposure
+raised community social participation for the same 2004--2007 Indonesian
+earthquakes, and \citet{cassar_et_al2017} find that the 2004 tsunami raised
+prosocial behaviour in rural Thailand. In our setting the observed PODES proxies
+do not support a durable generalized social-capital surge
+(Section~\ref{subsec:mech_mobilization}). And households in recovery mode
 concentrate resources on reconstruction rather than conflict, which itself
 changes the opportunity-cost calculus in the opposite direction from the
 income-destruction prediction \citep{dube_vargas2013}.
@@ -391,64 +399,41 @@ state, estimate the episodic design alongside it, and test directly whether the
 effect decays.
 
 \paragraph{Testable implications.}
-The framework yields five predictions, each tested below.
-First, communal conflict should fall, because it is the only act in our data that
-requires both of the inputs the shock degrades (Section~\ref{sec:results}).
-
-Second, and most sharply, the four acts should separate by input rather than by
-motive. We separate coordination from confrontation by the
-responses of four acts to the same shock: theft should rise as guardianship lapses,
-communal conflict should fall as mobilization becomes harder to supply, robbery
-should rise by less than theft because the encounter it needs becomes scarcer while
-the guardianship it evades also lapses, and assault is unsigned
-(Section~\ref{subsec:crime_discrimination}). A story in which the shock simply
-raises the motive for predation predicts theft and robbery moving together, so the
-robbery margin distinguishes that account from ours. It does not, however, separate
-ours from an account combining a raised motive with physical displacement, which
-delivers the same four signs with no role for the night watch. We take that
-account seriously and test against it below.
-
-The framework's comparative static has already been observed with the opposite
-sign on the input. \citet{garciahombrados2020} studies the 2010 Chilean
-earthquake and finds property crime \emph{falls} durably in exposed
-municipalities, attributing it to a strengthening of community life and the
-adoption of community-based crime prevention. That is the same dual-use input
-moving the other way, and it is consistent with evidence that disasters can raise
-collective participation \citep{bai_li2021, cassar_et_al2017}. Our contribution is
-not that earthquakes raise theft, which is not general, but that the sign of the
-theft response tracks the sign of the community-capacity response, which PODES
-lets us observe. \citet{cromwell_et_al1995} make the same point for Hurricane
-Andrew, where informal guardianship rose after the storm and crime fell.
+The framework yields five predictions, each tested below. First, communal
+conflict should fall, because it is the only act in our data that requires both
+of the inputs the shock degrades (Section~\ref{sec:results}). Second, and most sharply, the four acts should separate by input rather than by
+motive, in the pattern just set out (Section~\ref{subsec:crime_discrimination}). A story in
+which the shock simply raises the motive for predation predicts theft and robbery
+moving together, so the robbery margin distinguishes that account from ours; it
+does not separate ours from an account combining a raised motive with physical
+displacement, which delivers the same four signs with no role for the night
+watch, and we test against that account below. The comparative static has been
+observed with the opposite sign on the input: \citet{garciahombrados2020} finds
+property crime \emph{falls} durably after the 2010 Chilean earthquake,
+attributing it to a strengthening of community life, and
+\citet{cromwell_et_al1995} report the same for Hurricane Andrew. Our contribution
+is not that earthquakes raise theft, which is not general, but that the sign of
+the theft response tracks the sign of the community-capacity response, which
+PODES lets us observe.
 
 Third, the capacity inputs should be observably degraded. This is the prediction
-our data test least well. Collective participation is measured directly only from
-2018, formal policing does not move significantly, and the community security post
-trends throughout the panel, so each direct proxy is either short, flat, or
+our data test least well: collective participation is measured directly only from
+2018, formal policing does not move significantly, and the community security
+post trends throughout the panel, so each direct proxy is either short, flat or
 confounded (Section~\ref{subsec:mech_mobilization}). We therefore treat the
 composition of crime, not the input measures, as the evidence that carries this
-channel.
-Fourth, because communal violence is fought \emph{between} groups, the contact and
-mobilization inputs are more available where the population is more polarized, so the
-conflict-reducing effect should be larger where pre-treatment group
-polarization is higher (Section~\ref{subsec:mech_het}). Fifth, the two channels
-differ in timing and intensity: income destruction should produce its largest
-effect at short lags, fading as incomes recover, whereas contact disruption and
-coordination effects should persist; and because structural
-damage rises sharply with shaking, the effect should be larger where shaking was
-more intense. We test this with the same-earthquake band comparison
-(Section~\ref{sec:robustness}); the threshold ladder does not settle it, for
-reasons given in Section~\ref{subsec:intensity}. The same logic applies to the
-shock rather than to the village, and with a sharper implication. The inputs a
-village draws on to organise are not confined to the village, so what should
-matter is how much inhabited land a given earthquake shook at damaging intensity,
-not the Richter magnitude of the event or the intensity any one village
-experienced. The prediction is therefore that the effect is carried by
-large-footprint earthquakes and is absent for small ones, which implies in turn
-that an unweighted average over events should be attenuated toward zero relative
-to an average weighted by exposed villages. We test this at the level of the
-earthquake in Section~\ref{sec:robustness}.
+channel. Fourth, because communal violence is fought \emph{between} groups, the
+contact and mobilization inputs are more available where the population is more
+polarized, so the conflict-reducing effect should be larger where pre-treatment
+polarization is higher (Section~\ref{subsec:mech_het}). Fifth, income destruction should produce its largest effect at short lags while
+contact disruption persists, and the effect should be larger where shaking was
+more intense, which we test with the same-earthquake band comparison rather than
+the threshold ladder (Section~\ref{subsec:intensity}). Applied to the shock
+rather than the village the implication is sharper: what matters is how much
+inhabited land an earthquake shook at damaging intensity, so an unweighted
+average over events should be attenuated toward zero relative to one weighted by
+exposed villages (Section~\ref{sec:robustness}).
 
-%===============================================================================
 \section{Data and Measurement}
 \label{sec:data}
 
@@ -654,10 +639,10 @@ We report the estimators below on the wave-fixed-effects panel as well, both
 because they are the conventional benchmarks and because the contrast between the
 two is itself informative.
 
-\subsection{Estimator: Callaway and Sant'Anna (2021)}
+\subsection{Conventional Staggered-DiD Benchmark: Callaway and Sant'Anna (2021)}
 
-A central causal estimator is the group-time average treatment effect from
-\citet{callaway_santanna2021}, hereafter CS(2021):
+Our conventional staggered-DiD benchmark is the group-time average treatment
+effect estimator of \citet{callaway_santanna2021}, hereafter CS(2021):
 \begin{equation}
   ATT(g,t) = \mathbb{E}\bigl[Y_t(g) - Y_t(0) \,\big|\, G = g\bigr],
   \label{eq:att}
@@ -780,52 +765,47 @@ Under the CS(2021) estimator with covariates, the relevant assumption is
 \emph{conditional} parallel trends: after accounting for observable
 pre-treatment differences in growth and infrastructure trajectories, the
 potential untreated outcomes of eventually-treated cohorts evolve in parallel
-with those of not-yet-treated villages \citep{sant_anna_zhao2020}. We assess pre-trends in two ways, and they give a mixed verdict.
-Pre-treatment coefficients are cumulative deviations from the omitted wave
-immediately before first exposure, the standard event-study convention. The average
-pre-treatment coefficient is small and insignificant for either outcome
-($-0.0077$, $p = 0.33$ composite; $-0.0038$, $p = 0.56$ \emph{warga}). A joint Wald
-test of all pre-treatment group-time ATT($g,t$) coefficients, which does not net
-offsetting signs against each other, is less reassuring: it \emph{rejects} for the
-composite outcome ($\chi^{2}(15) = 42.9$, $p < 0.001$) and, less strongly, for the
-definition-stable \emph{warga} outcome as well ($\chi^{2}(15) = 29.4$,
-$p = 0.014$). Two things bound what that rejection can imply. It is specific to wave fixed effects, though the comparison cannot be made with the
-identical statistic: \texttt{csdid} cannot absorb interacted fixed effects, so the
-province-by-wave evidence comes from the joint test of the event-study leads rather
-than from the group-time Wald statistic. That test does not reject once
-province-by-wave effects absorb the province-specific trajectories that
-Section~\ref{subsec:specrule} identifies as its economic source ($p = 0.64$
-composite, $p = 0.70$ \emph{warga}), and the saturated Sun--Abraham event study,
-which can absorb them, agrees ($\chi^{2}(5) = 4.69$, $p = 0.46$). And the pre-treatment drift the data do exhibit runs
-\emph{against} the finding rather than toward it: the unconditional group-time average pre-trend is positive ($+0.0107$, $p = 0.01$), as is that of the specification
-least exposed to bad-control concerns ($+0.0151$, $p < 0.01$), and a positive
-pre-existing drift biases a subsequent decline toward zero instead of
-manufacturing it. That second argument is bounded: it holds against a drift that \emph{continues}
-into the post-treatment period, not against a transitory elevation that
-\emph{reverts} by the time of exposure. What applies to the reverting case is a
-different residue, which Section~\ref{sec:robustness} prices: conditioning on a
-passed pre-test is itself a selection step, and it displaces the wave-of-exposure estimate by about $0.004$, again toward zero rather than away from it. We nonetheless do
-not treat either pre-period as clean; we carry the \emph{warga} outcome as
-the definition-stable series against which the composite is checked, and, for
-reasons of statistical power we take up below, rest the paper's sharpest evidence
-on the cross-outcome composition contrast,
-whose identifying assumption we state explicitly in
-Section~\ref{subsec:crime_discrimination} rather than treat as absent. The always-treated cohort, first exposed in 2005, is
-excluded, so every identified cohort is first exposed between 2008 and 2024. The
-2005 wave itself remains in the panel as a pre-treatment period for those
-cohorts, and it is the one wave in which the composite outcome uses the broader
-mass-brawl gate rather than the post-2008 communal subtypes. We therefore do not
-rest the result on the composite alone: the definition-stable \emph{warga} series
-and the identical-wording mass-brawl gate move in the same direction
-(Table~\ref{tab:robust_alt_outcome_nb2005}). We therefore do not rest identification
-on an unconditional parallel-trends claim. We treat conditional parallel trends as
-an assumption to probe rather than assert:
+with those of not-yet-treated villages \citep{sant_anna_zhao2020}. We assess pre-trends in two ways and they give a mixed verdict. Pre-treatment
+coefficients are cumulative deviations from the omitted wave immediately before
+first exposure. The average is small and insignificant for either outcome
+($-0.0077$, $p = 0.33$ composite; $-0.0038$, $p = 0.56$ \emph{warga}). A joint
+Wald test of all pre-treatment group-time coefficients, which does not net
+offsetting signs against each other, is less reassuring: it \emph{rejects} for
+the composite ($\chi^{2}(15) = 42.9$, $p < 0.001$) and, less strongly, for
+\emph{warga} ($\chi^{2}(15) = 29.4$, $p = 0.014$).
+
+Two things bound what that rejection can imply. It is specific to wave fixed
+effects, though the comparison cannot use the identical statistic:
+\texttt{csdid} cannot absorb interacted fixed effects, so the province-by-wave
+evidence comes from the joint test of the event-study leads, which does not
+reject ($p = 0.64$ composite, $p = 0.70$ \emph{warga}), and the saturated
+Sun--Abraham event study, which can absorb them, agrees ($\chi^{2}(5) = 4.69$,
+$p = 0.46$). And the drift the data do exhibit runs \emph{against} the finding
+rather than toward it: the unconditional group-time average pre-trend is positive
+($+0.0107$, $p = 0.01$), as is that of the specification least exposed to
+bad-control concerns ($+0.0151$, $p < 0.01$), and a positive pre-existing drift
+biases a subsequent decline toward zero instead of manufacturing it. That
+argument holds against a drift that \emph{continues} into the post-treatment
+period, not against a transitory elevation that \emph{reverts} by the time of
+exposure; conditioning on a passed pre-test is itself a selection step, and it
+displaces the wave-of-exposure estimate by about $0.004$, again toward zero.
+
+We therefore treat conditional parallel trends as an assumption to probe rather
+than assert, and do not read either pre-period as clean.
 Section~\ref{subsec:covtrends} documents the covariate trajectories being
-conditioned on and shows that the direction of the residual growth imbalance is
-conservative for our finding; we report HonestDiD sensitivity bounds
-\citep{rambachan_roth2023}, under which the composite sign is robust on the Sun--Abraham event study but not on the CS(2021) benchmark
-(Section~\ref{subsec:honestdid}), a gap that reflects a different target parameter
-and a different control group rather than a difference in evidence.
+conditioned on and shows that the residual growth imbalance is conservative for
+our finding, and we report HonestDiD sensitivity bounds
+\citep{rambachan_roth2023}, under which the composite sign is robust on the
+Sun--Abraham event study but not on the CS(2021) benchmark
+(Section~\ref{subsec:honestdid}). The always-treated 2005 cohort is excluded, so
+every identified cohort is first exposed between 2008 and 2024, and because 2005
+is the one wave in which the composite uses the broader mass-brawl gate we check
+it against both the definition-stable \emph{warga} series and the
+identical-wording gate, which move in the same direction
+(Table~\ref{tab:robust_alt_outcome_nb2005}). Because the pre-period is not clean,
+we rest the paper's sharpest evidence on the cross-outcome composition contrast,
+whose own identifying assumption we state in
+Section~\ref{subsec:crime_discrimination} rather than treat as absent.
 
 \paragraph{No anticipation.}
 Seismic events at the frequency of PODES surveys (every 3 years) are
@@ -1434,7 +1414,7 @@ therefore an informative equivalence bound, not a mere failure to reject.
 \begin{table}[htbp]
   \centering
   \caption{Composition at the Shock Level: Theft versus \emph{Warga} per Earthquake\\
-    \textit{The theft-versus-communal divergence, aggregated to the earthquake,
+    \textit{The theft-versus-\emph{warga} divergence, aggregated to the earthquake,
     clears earthquake-level inference under both weightings, where the communal
     decline alone does not.}}
   \label{tab:composition_shocklevel}
@@ -1453,10 +1433,12 @@ therefore an informative equivalence bound, not a mere failure to reject.
   \input{tables/tab_composition_common_nb2005.tex}
 \end{table}
 
-Table~\ref{tab:mechanism_crime_nb2005} confirms the same pattern under the CS(2021) benchmark, applied to each outcome over the waves in which it is
-observed.
+\FloatBarrier
 
-The pattern is a gradient and is consistent across the two specifications. Theft
+Table~\ref{tab:mechanism_crime_nb2005} confirms the same pattern under the
+CS(2021) benchmark, with each outcome estimated over the waves in which it is
+observed. The pattern is a gradient and is consistent across the two
+specifications. Theft
 \emph{rises} sharply, by 8.6 percentage points under CS(2021) ($p<0.001$, about
 19 percent of its 45 percent base) and by 5.8 points on the common sample. Its own
 pre-trend does not pass, however ($-0.043$, $p = 0.04$;
@@ -1500,10 +1482,9 @@ covariates, so their pre-trend diagnostics are unconditional. Adding the
 standard baseline covariates leaves the theft point estimate similar ($+0.059$,
 $p<0.001$) but, by shortening the pre-period, causes it to fail the pre-trend test;
 we therefore prefer the no-controls specification, whose pre-trend also fails
-($-0.043$, $p = 0.04$). Either way we treat theft as a discriminating comparison, not as an independent causal estimate.
-The role it plays does not depend on that test: rejecting a uniform collapse in
-reporting capacity requires only that the same respondent, in the same villages and
-the same recall window, recorded more theft while not recording more communal
+($-0.043$, $p = 0.04$). The role theft plays does not depend on that test: rejecting a uniform collapse in
+reporting capacity requires only that the same respondent, in the same villages
+and the same recall window, recorded more theft while not recording more communal
 conflict. Because the
 crime module was dropped in 2011 and 2014, the wave-of-exposure ($t_0$) theft effect is
 identified by the more recent cohorts (70 percent of ever-treated villages),

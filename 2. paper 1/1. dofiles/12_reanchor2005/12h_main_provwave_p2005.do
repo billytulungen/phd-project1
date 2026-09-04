@@ -159,7 +159,7 @@ esttab B1 B2 B3 B4 using "5. output/tables/tab_main_provwave_prog_nb2005.tex", r
     stats(N, fmt(%9.0fc) labels("Observations")) ///
     nonotes addnotes( ///
       "Outcome is inter-village communal conflict. Village fixed effects throughout." ///
-      "Column (3) is the primary specification." ///
+      "Column (3) is the preferred specification." ///
       "Column (4) absorbs 62 percent of the remaining treatment variance" ///
       "(6.40 to 2.43 percent); its standard-error inflation of 1.55 tracks the" ///
       "variance loss (predicted 1.62) and its interval contains column (3), so it" ///

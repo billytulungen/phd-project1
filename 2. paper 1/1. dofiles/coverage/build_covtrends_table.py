@@ -14,7 +14,7 @@ for _,r in d.iterrows():
     nm=LAB.get(r['var'].strip(),r['var'].strip())
     L.append(f"{nm} & ${r.pre:.4f}{st(r.pre_p)}$ & {r.pre_p:.3f} & ${r.post:.4f}{st(r.post_p)}$ & {r.post_p:.3f} \\\\")
 L+=[r'\bottomrule',
- r'\multicolumn{5}{p{0.9\textwidth}}{\footnotesize Each row runs the primary',
+ r'\multicolumn{5}{p{0.9\textwidth}}{\footnotesize Each row runs the benchmark',
  r"Callaway--Sant'Anna specification with the covariate as the outcome and no",
  r'controls, on the analysis sample with the always-treated cohort dropped.',
  r'A significant pre-treatment aggregate indicates that the covariate itself',
