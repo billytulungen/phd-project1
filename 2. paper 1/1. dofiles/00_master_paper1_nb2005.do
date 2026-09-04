@@ -587,6 +587,30 @@ if `run_paper' {
 }
 
 
+* ── Tier V: verifikasi rantai data (ditambahkan 2026-09-05) ─────────────────
+* Menghitung ulang angka struktural langsung dari berkas datanya, bukan dari
+* tabel yang sudah jadi, supaya setiap klaim jumlah di paper punya log sendiri.
+* V.3 dan V.5 memasok Tabel cakupan ShakeMap; menjalankan Z.1c tanpa keduanya
+* akan membuat build_shakemap_coverage_table.py gagal keras, dan itu memang
+* disengaja: lebih baik berhenti daripada memakai tabel yang basi.
+_step   "V.1"  "1. dofiles/audit/AUDIT_01_chain_nb2005.do"          // jumlah per tahap rantai data
+_step   "V.2"  "1. dofiles/audit/AUDIT_04_export_insample.do"       // -> 3. temp/insample_ids_p2005.csv
+_step   "V.2b" "1. dofiles/audit/AUDIT_04b_export_evertreated.do"   // -> 3. temp/evertreated_p2005.csv
+_pystep "V.3"  "`GIS_PYTHON'" "1. dofiles/audit/AUDIT_03_missing_shakemap.py"  // gempa tanpa ShakeMap
+_step   "V.4"  "1. dofiles/audit/AUDIT_08_outcome_break.do"         // patahan definisi hasil 2008
+_step   "V.4b" "1. dofiles/audit/AUDIT_08b_p08_subtypes.do"         // subtipe PODES 2008 dari mentah
+_step   "V.5"  "1. dofiles/audit/AUDIT_05_reestimate_nb2005.do"     // estimasi ulang + ketahanan cakupan
+_step   "V.6"  "1. dofiles/audit/AUDIT_06_onset_share_nb2005.do"    // pangsa desa terpapar tanpa riwayat
+_step   "V.7"  "1. dofiles/audit/AUDIT_09_crosswalk.do"             // kolaps pemekaran per gelombang
+_step   "V.8"  "1. dofiles/audit/AUDIT_10_rawcounts.do"             // jumlah desa PODES mentah
+_step   "V.9"  "1. dofiles/audit/AUDIT_11_cohort_counts.do"         // ukuran kohort
+_step   "V.10" "1. dofiles/audit/AUDIT_12_descriptive_vars.do"    // rata-rata varian paparan
+_step   "V.11" "1. dofiles/audit/AUDIT_13_krb_coverage.do"        // cakupan zona KRB
+_step   "V.12" "1. dofiles/audit/AUDIT_14_controls.do"            // kontrol: baseline, cakupan, kontaminasi
+_step   "V.13" "1. dofiles/audit/AUDIT_15_contam_overlap.do"       // irisan baseline tercemar x always-treated
+_step   "V.14" "1. dofiles/audit/AUDIT_16_verify_critique.do"     // uji balik terhadap keberatan wasit
+_step   "V.15" "1. dofiles/audit/AUDIT_17_warga_stability.do"      // seberapa stabil definisi warga
+
 _step "Z.1" "1. dofiles/_deescape_math_tables.do"
 
 * Z.1b: sinkronkan tabel ke folder yang dibaca paper.

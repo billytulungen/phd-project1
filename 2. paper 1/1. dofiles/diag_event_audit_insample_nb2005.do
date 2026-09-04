@@ -98,7 +98,11 @@ preserve
     di as text "  events with >=20 IN-SAMPLE first-treated villages = " r(N)
     export delimited using "5. output/tables/tab_event_audit_insample_nb2005.csv", replace
     di as text "  Saved: 5. output/tables/tab_event_audit_insample_nb2005.csv"
+    keep first_event_id n_insample
+    save "3. temp/_event_insample_counts.dta", replace
 restore
+* jalur tempfile tidak bertahan melewati restore, jadi dipakai berkas bernama
+local insample_counts "3. temp/_event_insample_counts.dta"
 
 * ---- reconcile against the cohort the REGRESSIONS actually use ----------------
 * The CSV is a GIS-side product (gis/10_build_event_assignment.py). The estimation
@@ -141,10 +145,16 @@ list id_parent_2003 first_event_id onset_wave g_wave ///
 * derives a region label from the USGS "place" field (nearest named town,
 * e.g. "Pariaman" for the Sept 2009 Padang earthquake) -- the same
 * transformation gis/13b_event_region_labels.py already applies to Figure 6's
-* 26 stacked events, generalized here to all 87 staggered events. Every
-* numeric column (date, max MMI, first-treated count, onset wave, and the
-* 29-event/4,129-village and 58-event/345-village aggregate totals) IS
-* exactly, mechanically verified against event_summary_nb2005.csv.
+* 26 stacked events, generalized here to all staggered events.
+*
+* DIPERBAIKI 2026-09-05. Blok ini dulu mengambil n_first_treated langsung dari
+* event_summary_nb2005.csv, yaitu cacah SELURUH BATAS (nasional). Padahal paper
+* dan seluruh estimasinya memakai desa IN-SAMPLE (zona KRB Sedang/Tinggi), dan
+* teksnya menyebut "19 distinct events, each first exposing at least 20
+* in-sample villages" serta total 3.207. Akibatnya tabel yang ditulis do-file
+* ini bertentangan dengan teks paper DAN dengan diagnostiknya sendiri di atas,
+* yang sudah benar melaporkan 3.207 in-sample dan 19 gempa. Sekarang kolom
+* cacah diambil dari n_insample, sehingga tabel, teks, dan log sepakat.
 * ================================================================
 preserve
     import delimited "3. temp/event_summary_nb2005.csv", clear stringcols(1)
@@ -163,7 +173,15 @@ preserve
     replace onset_year = 2024 if onset_wave == 8
 
     capture destring max_mmi n_first_treated, replace force
-    rename event_id id
+    * Ganti cacah nasional dengan cacah in-sample yang dihitung di blok atas.
+    rename event_id first_event_id
+    * jalur memuat spasi, jadi WAJIB dikutip di dalam merge
+    merge 1:1 first_event_id using "`insample_counts'", keep(master match) nogenerate
+    replace n_insample = 0 if missing(n_insample)
+    rename n_first_treated n_first_treated_allbounds
+    rename n_insample n_first_treated
+    drop if n_first_treated == 0
+    rename first_event_id id
     tempfile evsum
     save `evsum'
 

@@ -102,8 +102,20 @@ restore
 *-------------------------------------------------------------------------------
 * BAGIAN C. Ketahanan terhadap gempa tanpa ShakeMap
 *-------------------------------------------------------------------------------
+* DIPERBAIKI 2026-09-05. Versi pertama menyaring desa "sudah terpapar" memakai
+* max(L_D_mmi6), bendera lag KALENDER, padahal perlakuan desain adalah paparan
+* pertama BERJENDELA. Akibatnya daftar bertanda memuat ratusan desa yang menurut
+* desain memang sudah terpapar, dan baris "buang" ikut membuang desa terpapar
+* sungguhan. Daftar sekarang disaring dengan g_wave.
+*
+* Versi pertama juga menyebut "kodekan terpapar di semua gelombang" sebagai
+* pengkodean paling merugikan. Itu keliru: dummy yang bernilai satu di setiap
+* gelombang tidak punya variasi dalam-desa, jadi diserap FE desa dan hasilnya
+* identik dengan membuang. Pengkodean yang benar-benar merugikan adalah memberi
+* desa itu KOHORT paparan pertama pada gelombang yang tersirat oleh gempa yang
+* hilang, sehingga mereka masuk sebagai unit terpapar bersama kohort asli.
 di as text _newline _dup(80) "="
-di as text "BAGIAN C. Gempa tanpa ShakeMap (364 desa yang mungkin salah kode)"
+di as text "BAGIAN C. Gempa tanpa ShakeMap"
 di as text _dup(80) "="
 preserve
     tempfile MIS
@@ -114,27 +126,36 @@ preserve
 restore
 merge m:1 id_parent_2005 using `MIS', keep(master match) gen(_mis)
 gen byte possibly_missed = (_mis == 3)
-qui su possibly_missed
-di as text "  AUDIT C_flagged_obs = " r(sum)
 preserve
     qui keep if possibly_missed == 1
     qui by village_code, sort: gen byte _f = _n == 1
     qui count if _f
     di as text "  AUDIT C_flagged_villages = " r(N)
+    qui count if _f & g_wave == 0
+    di as text "  AUDIT C_flagged_never_exposed = " r(N)
 restore
 
-* C1: buang desa yang mungkin salah kode
+* C1: buang desa bertanda
 foreach y in conflict_any conflict_warga {
     qui reghdfe `y' D_abs $ctrl_bxw if always == 0 & possibly_missed == 0, absorb(village_code prov#wave_num) vce(cluster village_code)
     di as text "  AUDIT C1_drop_`y' = " %9.5f _b[D_abs] "  (" %8.5f _se[D_abs] ")  N = " e(N)
 }
-* C2: perlakukan mereka sebagai terpapar sejak gelombang pertama pasca-gempa yang hilang
-*     Pendekatan konservatif: anggap terpapar di SELURUH gelombang, sehingga mereka
-*     keluar dari kelompok pembanding tak-pernah-terpapar sepenuhnya.
-gen byte D_abs_alt = D_abs
-replace D_abs_alt = 1 if possibly_missed == 1
+
+* C2: beri kohort paparan pertama pada gelombang yang tersirat (pengkodean merugikan)
+gen byte g_wave_alt = g_wave
+replace g_wave_alt = implied_gwave if possibly_missed == 1 & inrange(implied_gwave, 3, 8)
+gen byte D_abs_alt = (wave_num >= g_wave_alt & g_wave_alt > 0)
+gen byte always_alt = (g_wave_alt == 2)
+qui count if possibly_missed == 1 & D_abs_alt != D_abs
+di as text "  AUDIT C2_obs_changed = " r(N)
+preserve
+    qui keep if possibly_missed == 1 & always_alt == 0
+    qui by village_code, sort: egen double _sd = sd(D_abs_alt)
+    qui su _sd
+    di as text "  AUDIT C2_within_sd_max = " %9.7f r(max) "   (>0 berarti benar-benar diuji)"
+restore
 foreach y in conflict_any conflict_warga {
-    qui reghdfe `y' D_abs_alt $ctrl_bxw if always == 0, absorb(village_code prov#wave_num) vce(cluster village_code)
+    qui reghdfe `y' D_abs_alt $ctrl_bxw if always_alt == 0, absorb(village_code prov#wave_num) vce(cluster village_code)
     di as text "  AUDIT C2_recode_`y' = " %9.5f _b[D_abs_alt] "  (" %8.5f _se[D_abs_alt] ")  N = " e(N)
 }
 

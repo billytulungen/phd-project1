@@ -104,6 +104,28 @@ say("\n  Persamaan prediksi intensitas empiris (MMI desa TERTINGGI per gempa):")
 say(f"    MMI_max = {beta[0]:+.4f} {beta[1]:+.4f}*M {beta[2]:+.4f}*ln(Rhyp)")
 say(f"    n = {len(M):,}   sisaan s.d. = {sd:.3f}   R2 = {1 - resid.var()/Y.var():.3f}")
 
+# ── 4b. seleksi ke dalam sampel penaksiran ───────────────────────────────────
+# Gempa yang PUNYA ShakeMap rata-rata lebih besar daripada yang tidak. Kalau USGS
+# memproduksi ShakeMap sebagian berdasarkan laporan dirasakan/kerusakan, prediksi
+# untuk gempa yang hilang cenderung terlalu tinggi, yang konservatif untuk paper.
+# Diperiksa dengan menaksir ulang hanya pada era 2013+ ketika cakupan hampir penuh.
+say("\n  SELEKSI KE DALAM SAMPEL PENAKSIRAN")
+fit_mag = np.array([cat[e][2] for e in emax if e in cat])
+say(f"    AUDIT fit_mean_mag = {fit_mag.mean():.3f}")
+say(f"    AUDIT fit_below_M5 = {(fit_mag < 5.0).sum()}")
+
+fit_year = np.array([int(cat[e][4][:4]) for e in emax if e in cat])
+late = fit_year >= 2013
+Xl, Yl = X[late], Y[late]
+beta_l, *_ = np.linalg.lstsq(Xl, Yl, rcond=None)
+resid_l = Yl - Xl @ beta_l
+sd_l = float(resid_l.std(ddof=3))
+say(f"    AUDIT refit2013_n = {int(late.sum())}")
+say(f"    AUDIT refit2013_b0 = {beta_l[0]:+.4f}   (penuh: {beta[0]:+.4f})")
+say(f"    AUDIT refit2013_b1 = {beta_l[1]:+.4f}   (penuh: {beta[1]:+.4f})")
+say(f"    AUDIT refit2013_b2 = {beta_l[2]:+.4f}   (penuh: {beta[2]:+.4f})")
+say(f"    AUDIT refit2013_sd = {sd_l:.4f}   (penuh: {sd:.4f})")
+
 # ── 5. terapkan pada gempa tanpa ShakeMap ─────────────────────────────────────
 miss = []
 with open(ROOT / "00. rawdata/Earthquake/missing_shakemap_mag5plus.csv") as f:
@@ -146,97 +168,119 @@ say(f"    {'tanggal':<12}{'M':>5}{'dalam':>7}{'jarak':>8}{'duga':>7}{'p95':>7}  
 for r in out[:10]:
     say(f"    {r['date']:<12}{r['mag']:>5.1f}{r['depth_km']:>7.0f}{r['dist_km']:>8.1f}"
         f"{r['mmi_pred']:>7.2f}{r['mmi_p95']:>7.2f}  {r['place'][:44]}")
-# ── 6. batas atas salah klasifikasi ───────────────────────────────────────────
-# Untuk setiap gempa hilang, cari radius tempat batas atas 95% MMI masih >= VI,
-# lalu hitung berapa desa in-sample yang jatuh di dalam radius itu. Jumlahnya
-# adalah batas atas desa-gelombang yang mungkin salah dikode "tidak terpapar".
-say("\n  BATAS ATAS SALAH KLASIFIKASI")
+# ── 6. peluang terlampaui, bukan sekadar prediksi titik ──────────────────────
+# Prediksi titik di bawah VI TIDAK berarti tidak ada gempa yang benar-benar
+# melampaui VI: sisaannya punya sebaran. Kita hitung harapan jumlah gempa yang
+# MMI desa tertingginya benar-benar mencapai VI, memakai sebaran sisaan empiris
+# (bukan normal, karena sisaannya menceng dan berekor tebal).
+say("\n  PELUANG TERLAMPAUI (sisaan empiris, bukan prediksi titik)")
+res = np.sort(resid)
+def p_exceed(pred, thr=6.0):
+    """P(pred + e >= thr) dengan e dari sebaran sisaan empiris"""
+    return float((res >= (thr - pred)).mean())
+
+for r in out:
+    r["p_exceed"] = round(p_exceed(r["mmi_pred"]), 5)
+
+exp_events = sum(r["p_exceed"] for r in out)
+say(f"    AUDIT skew_resid            = {float(((resid/sd)**3).mean()):.3f}")
+say(f"    AUDIT kurtosis_resid        = {float(((resid/sd)**4).mean()):.3f}")
+say(f"    AUDIT q95_resid_empirical   = {float(np.quantile(res,0.95)):.4f}   (normal: {1.645*sd:.4f})")
+say(f"    AUDIT q99_resid_empirical   = {float(np.quantile(res,0.99)):.4f}   (normal: {2.326*sd:.4f})")
+say(f"    AUDIT expected_events_ge6   = {exp_events:.2f}   dari {len(out)} gempa hilang")
+say(f"    AUDIT events_with_p_over_01 = {sum(1 for r in out if r['p_exceed'] > 0.01)}")
+
+# ── 7. desa yang bisa terpengaruh, ditimbang peluang ─────────────────────────
+say("\n  DESA YANG BISA TERPENGARUH")
 if insample:
     keep = np.array([v in insample for v in vid])
     slat, slon = vlat[keep], vlon[keep]
-    say(f"    memakai {keep.sum():,} desa in-sample")
+    sid_arr = [v for v, k in zip(vid, keep) if k]
+    say(f"    memakai {len(sid_arr):,} desa in-sample")
 else:
     slat, slon = vlat, vlon
-    say(f"    daftar in-sample tidak ada, memakai {len(slat):,} desa (batas lebih longgar)")
-
-def count_within(lat, lon, rad):
-    dlat = np.radians(slat - lat); dlon = np.radians(slon - lon)
-    a = np.sin(dlat/2)**2 + math.cos(math.radians(lat)) * np.cos(np.radians(slat)) * np.sin(dlon/2)**2
-    return int((R * 2 * np.arcsin(np.sqrt(a)) <= rad).sum())
-
-risky = [r for r in out if r["mmi_p95"] >= 6.0]
-tot_vill = 0
-for r in risky:
-    dep = cat[r["event_id"]][3] if r["event_id"] in cat else 10.0
-    # batas atas 95%: MMI = b0 + b1*M + b2*ln(Rhyp) + 1.645*sd = 6  ->  Rhyp
-    lnr_at6 = (6.0 - beta[0] - beta[1]*r["mag"] - 1.645*sd) / beta[2]
-    rhyp = math.exp(lnr_at6)
-    repi = math.sqrt(max(rhyp**2 - max(dep, 5.0)**2, 0.0))
-    lat, lon = cat[r["event_id"]][0], cat[r["event_id"]][1]
-    n = count_within(lat, lon, repi) if repi > 0 else 0
-    r["radius_ge6_km"] = round(repi, 1); r["n_villages_in_radius"] = n
-    tot_vill += n
-
-say(f"    AUDIT risky_events          = {len(risky)}")
-say(f"    AUDIT risky_village_events  = {tot_vill}   (jumlah desa x gempa, batas atas)")
-say(f"    AUDIT risky_share_of_treated= {tot_vill/3892*100:.2f} persen dari 3.892 desa terpapar")
-say(f"    AUDIT risky_share_of_sample = {tot_vill/43351*100:.3f} persen dari 43.351 desa in-sample")
-nz = [r for r in risky if r["n_villages_in_radius"] > 0]
-say(f"    AUDIT risky_events_hitting  = {len(nz)}   (gempa yang radiusnya memuat desa in-sample)")
-if nz:
-    nz.sort(key=lambda r: -r["n_villages_in_radius"])
-    say("\n    Gempa hilang dengan paparan potensial terbesar:")
-    say(f"      {'tanggal':<12}{'M':>5}{'radius':>8}{'desa':>7}  tempat")
-    for r in nz[:10]:
-        say(f"      {r['date']:<12}{r['mag']:>5.1f}{r['radius_ge6_km']:>8.1f}"
-            f"{r['n_villages_in_radius']:>7d}  {r['place'][:44]}")
-
-with open(dst, "w", newline="") as f:
-    fn = list(out[0].keys())
-    for k in ("radius_ge6_km", "n_villages_in_radius"):
-        if k not in fn: fn.append(k)
-    w = csv.DictWriter(f, fieldnames=fn, restval=""); w.writeheader(); w.writerows(out)
-
-# ── 7. berapa dari desa berisiko itu SUDAH terpapar gempa lain ───────────────
-# Kalau desa yang mungkin salah kode ternyata sudah dikodekan terpapar oleh gempa
-# lain yang punya ShakeMap (lazim: gempa yang hilang umumnya susulan dari rangkaian
-# yang gempa utamanya terekam), salah ukurnya nol untuk desa itu.
-ever = {}
-pe = ROOT / "3. temp/evertreated_p2005.csv"
-if pe.exists():
-    with open(pe) as f:
-        for r in csv.DictReader(f):
-            ever[r["id_parent_2005"]] = r["ever6"] == "1"
-say(f"\n  desa dengan bendera pernah-terpapar: {len(ever):,}")
-
-sidx = [i for i, v in enumerate(vid) if (not insample) or v in insample]
-sid_arr = [vid[i] for i in sidx]
+    sid_arr = list(vid)
 
 def ids_within(lat, lon, rad):
     dlat = np.radians(slat - lat); dlon = np.radians(slon - lon)
     a = np.sin(dlat/2)**2 + math.cos(math.radians(lat)) * np.cos(np.radians(slat)) * np.sin(dlon/2)**2
     d = R * 2 * np.arcsin(np.sqrt(a))
-    return {sid_arr[i] for i in np.nonzero(d <= rad)[0]}
+    return [sid_arr[i] for i in np.nonzero(d <= rad)[0]]
 
-newly = set()
+# radius tempat batas atas 95% menyentuh VI
+risky = [r for r in out if r["mmi_p95"] >= 6.0]
+q95 = float(np.quantile(res, 0.95))
+village_hits = {}          # desa -> tanggal gempa paling awal yang bisa memaparkannya
+tot_pairs = 0
+exp_pairs = 0.0
 for r in risky:
-    if r["n_villages_in_radius"] == 0: continue
+    dep = cat[r["event_id"]][3] if r["event_id"] in cat else 10.0
+    lnr_at6 = (6.0 - beta[0] - beta[1]*r["mag"] - q95) / beta[2]
+    rhyp = math.exp(lnr_at6)
+    repi = math.sqrt(max(rhyp**2 - max(dep, 5.0)**2, 0.0))
+    r["radius_ge6_km"] = round(repi, 1)
+    if repi <= 0:
+        r["n_villages_in_radius"] = 0; continue
     lat, lon = cat[r["event_id"]][0], cat[r["event_id"]][1]
-    for v in ids_within(lat, lon, r["radius_ge6_km"]):
-        if not ever.get(v, False):
-            newly.add(v)
+    hits = ids_within(lat, lon, repi)
+    r["n_villages_in_radius"] = len(hits)
+    tot_pairs += len(hits)
+    exp_pairs += len(hits) * r["p_exceed"]
+    for v in hits:
+        if v not in village_hits or r["date"] < village_hits[v]:
+            village_hits[v] = r["date"]
 
-say("  HASIL INKREMENTAL")
-say(f"    AUDIT newly_misclassified_villages = {len(newly)}")
-say(f"    AUDIT newly_share_of_sample        = {len(newly)/43351*100:.3f} persen dari 43.351 desa in-sample")
-say(f"    AUDIT newly_share_of_treated       = {len(newly)/3892*100:.2f} persen dari 3.892 desa terpapar")
+say(f"    AUDIT risky_events          = {len(risky)}")
+say(f"    AUDIT risky_village_events  = {tot_pairs}")
+say(f"    AUDIT expected_village_events = {exp_pairs:.1f}   (ditimbang peluang terlampaui)")
 
-# daftar desa yang mungkin salah kode, untuk uji ketahanan di Stata
+# ── 8. saring dengan paparan BERJENDELA, bukan lag kalender ──────────────────
+# Ini koreksi terhadap versi pertama audit ini, yang keliru memakai
+# max(L_D_mmi6). Perlakuan desain adalah g_wave dari firstexp_windowed.
+gw = {}
+pe = ROOT / "3. temp/evertreated_p2005.csv"
+if pe.exists():
+    with open(pe) as f:
+        for r in csv.DictReader(f):
+            gw[r["id_parent_2005"]] = int(r["gw"])
+say(f"\n    desa dengan g_wave terbaca : {len(gw):,}")
+
+never   = {v: d for v, d in village_hits.items() if gw.get(v, 0) == 0}
+always  = {v for v in village_hits if gw.get(v, 0) == 2}
+ident   = {v for v in village_hits if gw.get(v, 0) >= 3}
+say("    AUDIT flag_total            = %d" % len(village_hits))
+say("    AUDIT flag_never_exposed    = %d" % len(never))
+say("    AUDIT flag_always_treated   = %d" % len(always))
+say("    AUDIT flag_identified_cohort= %d" % len(ident))
+say("    AUDIT flag_share_of_sample  = %.4f persen" % (len(never)/43351*100))
+
+# gelombang yang tersirat: pencacahan PODES pertama setelah gempa yang hilang
+ENUM = [(2, "2005-05-01"), (3, "2008-05-01"), (4, "2011-05-01"), (5, "2014-05-01"),
+        (6, "2018-05-01"), (7, "2021-05-01"), (8, "2024-05-01")]
+def implied_wave(datestr):
+    for w, e in ENUM:
+        if datestr < e:
+            return w
+    return 99
+
 mis = ROOT / "3. temp/audit_possible_missed_villages.csv"
-with open(mis, "w") as f:
-    f.write("id_parent_2005\n")
-    for v in sorted(newly): f.write(v + "\n")
-say(f"  ditulis: {mis}  ({len(newly)} desa)")
+with open(mis, "w", newline="") as f:
+    w = csv.writer(f); w.writerow(["id_parent_2005", "missed_date", "implied_gwave"])
+    for v, d in sorted(never.items()):
+        w.writerow([v, d, implied_wave(d)])
+say(f"    ditulis: {mis}  ({len(never)} desa belum pernah terpapar)")
+import collections
+cw = collections.Counter(implied_wave(d) for d in never.values())
+say("    Sebaran gelombang tersirat: " + ", ".join(f"g{k}={v}" for k, v in sorted(cw.items())))
+
+for r in out:
+    r.setdefault("radius_ge6_km", "")
+    r.setdefault("n_villages_in_radius", "")
+with open(dst, "w", newline="") as f:
+    fn = ["event_id", "date", "mag", "depth_km", "dist_km", "mmi_pred", "mmi_p95",
+          "mmi_p99", "p_exceed", "radius_ge6_km", "n_villages_in_radius", "place"]
+    w = csv.DictWriter(f, fieldnames=fn, extrasaction="ignore", restval="")
+    w.writeheader(); w.writerows(out)
 
 say(f"\n  ditulis: {dst}")
 say("=" * 78)

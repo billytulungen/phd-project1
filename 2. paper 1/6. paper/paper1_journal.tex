@@ -530,8 +530,9 @@ villages, or 11.3 percent, to zero. The 2005 measure is therefore narrower in
 question wording but broader in what it counts. Wave fixed effects absorb the
 level shift this produces, but not any part of it that moves with treatment, so we
 address the problem directly in two ways: with a narrower subtype whose wording is
-stable across all seven waves, namely a civilian-versus-civilian brawl, which we
-call the \emph{warga} outcome throughout, and with a dedicated robustness check in
+near-stable across all seven waves, namely a civilian-versus-civilian brawl, which
+we call the \emph{warga} outcome throughout and whose own residual incomparability
+we quantify in Section~\ref{sec:identification}, and with a dedicated robustness check in
 Section~\ref{sec:robustness}.
 
 \paragraph{Village boundary harmonization and analysis sample.}
@@ -612,7 +613,10 @@ KRB zones ensures that all included villages have non-trivial earthquake
 exposure, so the not-yet-treated comparison villages are drawn from the same
 seismic risk set rather than from areas that face no earthquake hazard at all.
 The restricted sample covers Sumatra, Java, Bali, Nusa Tenggara, Sulawesi,
-Maluku, and Papua.
+Maluku, and Papua. Of the 63,115 villages in the 2005-boundary panel, 43,351 fall
+in a Medium or High zone and 19,362 do not; a further 402, six tenths of one
+percent, have no KRB record at all, because the polygon does not intersect the
+published map, and we drop them rather than assign them to either side.
 
 A natural concern is whether the hazard classification is itself endogenous to the
 earthquakes we study. It is not: the KRB classification is a hazard assessment based on fault and subduction-zone geometry rather than the realized damage of any particular event \citep{irsyam_et_al2020}; the restriction enters the design only through village fixed effects, so identification comes from the timing of exposure within a fixed set of villages, not from the map's boundaries; and dropping the restriction entirely and re-estimating on the full national sample leaves the effect intact. Appendix~\ref{app:robust_detail} reports the map's vintage, the cohorts it predates, and the full-sample estimates.
@@ -739,7 +743,11 @@ Villages first exposed before or during 2005 are always-treated in the 2005-boun
 panel and are excluded from CS(2021) by the not-yet-treated control requirement.
 Cohorts G3--G8 (first treated 2008--2024) identify the estimator, with
 group-level ATTs for all six cohorts reported in Appendix
-Table~\ref{tab:group_att}. Because state capacity, reconstruction regimes, and conflict history differ across the period, treatment effects need not be homogeneous across cohorts; the estimand
+Table~\ref{tab:group_att}. The exclusion is not a technicality at the margin: of
+the 13,063 in-sample villages ever exposed to damage-level shaking, 9,856, or
+three quarters, are always-treated, so the identified sample is the quarter first
+shaken after the panel opens and it contains neither the 2004 Sumatra--Andaman
+nor the 2005 Nias rupture. Because state capacity, reconstruction regimes, and conflict history differ across the period, treatment effects need not be homogeneous across cohorts; the estimand
 applies to cohorts entering treatment between 2008 and 2024, and we do not
 extrapolate it to the excluded early cohorts.
 
@@ -1135,8 +1143,14 @@ not read either pre-period as a clean pass. The pre-test has roughly even odds o
 enough to matter here (Section~\ref{sec:identification}), and the HonestDiD bounds
 of Section~\ref{subsec:honestdid} show that the aggregate post-treatment estimate
 carries almost no margin against residual violation. We therefore carry the
-definition-stable \emph{warga} measure throughout, on two grounds: it is fully
-comparable across all seven waves, and its pre-trend is the milder of the two. We
+definition-stable \emph{warga} measure throughout, on two grounds: it is far
+closer to comparable across the seven waves than the composite is, and its
+pre-trend is the milder of the two. Closer, not identical: the 2005 item records
+only the most frequent conflict type, so a village reporting a \emph{warga} brawl
+alongside a more frequent other type is coded zero, where from 2008 any positive
+\emph{warga} count suffices. Applying the 2005 rule to the 2008 microdata, where
+subtype counts are observed, would drop 46 of 1,225 \emph{warga} villages, 3.8
+percent, against the 22.9 percent the same exercise costs the composite. We
 do not read it as a second estimate of the level effect, for which it is
 underpowered and, as Section~\ref{subsec:honestdid} shows, far less robust than
 the composite to departures from parallel trends. Its joint pre-trend rejects less strongly than the composite's under wave fixed
@@ -2013,24 +2027,34 @@ imputed village-waves are removed.
 The previous check treats missingness at the village-year level. A separate
 question is whether the archive itself omits earthquakes. It does: 1,951
 catalogue events at $M \geq 5$ have no ShakeMap product, so they cannot enter the
-exposure measure at all, and a village they shook at MMI VI would be recorded as
-unexposed. To bound what that can cost, we fit an intensity-prediction equation on
-the events that do have coverage, regressing each event's highest village MMI on
-magnitude and log hypocentral distance to the nearest village, and apply it to the
-missing events. The fit is close ($R^{2} = 0.83$ on 1,786 events, residual standard
-deviation $0.48$ MMI units), and no missing event has a predicted maximum village
-intensity at or above MMI VI; the highest point prediction is $5.95$. The events
-with the largest predictions are not the offshore magnitude-six ruptures but
-shallow magnitude-five events a few kilometres from a settlement, which is what the
-distance term implies. Taking the 122 events whose 95 percent upper bound does
-cross VI, counting in-sample villages inside the radius at which that bound
-crosses, and keeping only villages not already exposed by an event the catalogue
-does contain, leaves 364 villages, $0.84$ percent of the sample, as the most
-generous count of possible misclassification. Dropping them moves the composite
-from $-0.0148$ to $-0.0159$ (standard error $0.0040$); coding them as exposed in
-every wave, the most adverse recoding available, gives $-0.0158$
-(Table~\ref{tab:shakemap_coverage}). Both move the estimate away from zero, so
-incomplete archive coverage is not what produces the decline.
+exposure measure at all, and a village one of them shook at MMI VI would be
+recorded as unexposed. To bound what that can cost, we fit an intensity-prediction
+equation on the events that do have coverage, regressing each event's highest
+village MMI on magnitude and log hypocentral distance to the nearest village, and
+apply it to the missing events. The fit is close ($R^{2} = 0.825$ on 1,786 events,
+residual standard deviation $0.476$ MMI units) and the highest point prediction
+among the missing events is $5.95$, below the threshold. We do not read that as
+zero, because a point prediction below VI leaves the residual free to carry an
+event above it: applying the empirical residual distribution to every missing
+event, about $19$ of the 1,951 are expected to have truly reached MMI VI
+somewhere. What matters is whether those events could have exposed a village the
+design treats as unexposed. Taking the 122 events whose 95 percent bound crosses
+VI and the radius at which it crosses, 469 in-sample villages fall inside, but 374
+of them are already exposed by events the archive does contain, 243 in the
+excluded always-treated cohort and 131 in identified cohorts, mostly aftershocks
+of recorded mainshocks in Palu and Lombok. Only 95 villages, $0.22$ percent of the
+sample, are never exposed under the design's own definition and so could be
+misclassified. Dropping them leaves the composite at $-0.0150$ (standard error
+$0.0040$); assigning each a first exposure at the PODES wave the missed event
+implies, which moves them into the treated cohorts and is the adverse direction,
+attenuates it to $-0.0142$, four percent, still significant at one percent
+(Table~\ref{tab:shakemap_coverage}). Two limits are worth stating. The exercise
+bounds catalogue events without a ShakeMap, not events missing from the catalogue
+itself; and the equation is fitted on events that are on average larger than the
+missing ones, which biases its predictions for them upward if the U.S. Geological
+Survey produces ShakeMaps partly on felt reports, so the bound is conservative in
+the direction that matters. Refitting on the post-2013 era alone, when coverage is
+near-complete, moves the coefficients negligibly.
 
 \begin{table}[H]
   \centering

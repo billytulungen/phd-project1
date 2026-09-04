@@ -96,4 +96,33 @@ di as text "  AUDIT onset_share_obs = " %6.4f `a'/(`a' + r(N))
 * (d) jumlah gempa dengan dukungan terpadan
 qui levelsof stack_id if matched == 1, local(ms)
 di as text "  AUDIT onset_matched_events = " wordcount("`ms'")
+
+*-------------------------------------------------------------------------------
+* (e) ATT onset itu sendiri. Audit pertama hanya memverifikasi PANGSA-nya,
+*     bukan estimasinya, padahal +0,0070 adalah separuh cerita utama paper.
+*-------------------------------------------------------------------------------
+di as text _newline "==== ATT ONSET, DIESTIMASI ULANG ===="
+gen byte D = treated * post
+egen sw = group(stack_id wave_num)
+di as text "  Panel A, pembelahan menurut riwayat konflik pra-paparan:"
+forvalues g = 0/1 {
+    qui reghdfe conflict_any D if matched == 1 & ever_pre == `g', absorb(sv sw) vce(cluster village_code)
+    local lab = cond(`g' == 0, "tanpa riwayat (onset)", "ada riwayat (kontinuasi)")
+    di as text "    AUDIT onsetatt_everpre`g' = " %9.5f _b[D] "  (" %8.5f _se[D] ")  p = " ///
+        %6.4f 2*ttail(e(df_r), abs(_b[D]/_se[D])) "  N = " e(N) "   `lab'"
+}
+di as text "  Gabungan:"
+foreach y in conflict_any conflict_warga {
+    qui reghdfe `y' D if matched == 1, absorb(sv sw) vce(cluster village_code)
+    di as text "    AUDIT onsetatt_pooled_`y' = " %9.5f _b[D] "  (" %8.5f _se[D] ")  p = " ///
+        %6.4f 2*ttail(e(df_r), abs(_b[D]/_se[D])) "  N = " e(N)
+}
+qui reghdfe conflict_any D if matched == 1, absorb(sv sw) vce(cluster stack_id)
+di as text "    AUDIT onsetatt_pooled_eqcluster = " %9.5f _b[D] "  (" %8.5f _se[D] ")  p = " ///
+    %6.4f 2*ttail(e(df_r), abs(_b[D]/_se[D])) "  klaster = " e(N_clust)
+di as text "  Laju onset (Panel B):"
+qui su conflict_any if matched == 1 & ever_pre == 0 & treated == 0 & post == 1
+di as text "    AUDIT onsetrate_control_post = " %7.4f r(mean) "   N = " r(N)
+qui su conflict_any if matched == 1 & ever_pre == 0 & treated == 1 & post == 1
+di as text "    AUDIT onsetrate_treated_post = " %7.4f r(mean) "   N = " r(N)
 log close
