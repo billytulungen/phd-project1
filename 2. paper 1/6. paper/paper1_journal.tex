@@ -815,7 +815,7 @@ in anticipation of a future earthquake.
 The outcome is reported by the village head on the PODES form, and the same
 official leads the local disaster response, so one might worry that a decline
 in \emph{reported} communal conflict reflects reduced reporting capacity rather
-than reduced conflict. We treat this as a threat to identification, not merely to interpretation. The central defense is behavioural: theft is recorded by the same respondent on the same form, and it \emph{rises} sharply while communal conflict falls, a composition no uniform reporting shock can produce. Section~\ref{sec:mechanism} develops this argument in full, adds three further observational checks, and reports placebo items from the same form (village-head age and sex); neither responds meaningfully, though the age placebo is marginal ($p = 0.09$).
+than reduced conflict. We treat this as a threat to identification, not merely to interpretation. The central defense is behavioural: theft is recorded by the same respondent on the same form, and it \emph{rises} sharply while communal conflict falls, a composition no uniform reporting shock can produce. Section~\ref{sec:mechanism} develops this argument in full, adds three further observational checks, and reports placebo items from the same form (village-head age and sex); neither responds meaningfully, though the age placebo is marginal ($p = 0.07$).
 
 \paragraph{Resolving a pre-period signal.}
 An earlier calendar-year coding of first exposure produced a marginally
@@ -880,8 +880,7 @@ Because treated villages enter the window from elevated conflict levels, the
 obvious competing account is mean reversion, and it is worth stating the floor it
 leaves. Letting villages with different fixed 2005-baseline conflict follow their
 own wave trends, which is precisely the design that allows conflict-prone villages
-to revert along their own trajectory, still leaves the effect at $-0.0104$
-(standard error $0.0026$). Reversion can absorb part of the
+to revert along their own trajectory, still leaves the effect at $-0.0125$ (standard error $0.0027$). Reversion can absorb part of the
 decline but not the whole of it. What it does bound is where the decline lives:
 the effect loads on the fewer than one in ten villages with a prior conflict
 episode, so the claim we defend is suppression where conflict already occurred,
@@ -1142,9 +1141,8 @@ estimator, and we state the pattern in one place because it is the evidence
 behind the specification choice of Section~\ref{subsec:specrule}. Under wave
 fixed effects the joint pre-treatment test rejects in every estimator family we
 run: Callaway--Sant'Anna ($\chi^{2}(15) = 42.9$, $p < 0.001$ composite;
-$\chi^{2}(15) = 29.4$, $p = 0.014$ \emph{warga}), the imputation estimator of
-\citet{borusyak_et_al2024} (leads of $+0.028$, $p = 0.001$ and $+0.042$,
-$p < 0.001$), a Sun--Abraham lead two waves before exposure significant at 5
+$\chi^{2}(15) = 29.4$, $p = 0.014$ \emph{warga}), the imputation estimator of \citet{borusyak_et_al2024} (a lead two waves before
+exposure of $+0.023$, $p = 0.04$), a Sun--Abraham lead two waves before exposure significant at 5
 percent, and a nearest placebo of $0.010$ under the episodic estimator of
 \citet{dechaisemartin_dhaultfoeuille2026}. Under province-by-wave effects it
 passes in every family that can absorb them: the dynamic specification
@@ -1494,9 +1492,8 @@ motive for conflict; the reading it selects is disruption of the social
 technology of mass fighting.
 
 Crime outcomes are available in five PODES waves and are estimated without
-covariates, so their pre-trend diagnostics are unconditional. Adding the
-standard baseline covariates leaves the theft point estimate similar ($+0.059$,
-$p<0.001$) but, by shortening the pre-period, causes it to fail the pre-trend test;
+covariates, so their pre-trend diagnostics are unconditional. Adding the standard baseline covariates leaves the theft point estimate similar
+($+0.062$, $p<0.001$) but, by shortening the pre-period, causes it to fail the pre-trend test;
 we therefore prefer the no-controls specification, whose pre-trend also fails
 ($-0.043$, $p = 0.04$). The role theft plays does not depend on that test: rejecting a uniform collapse in
 reporting capacity requires only that the same respondent, in the same villages
@@ -1570,9 +1567,9 @@ their joint pre-trend test: the female-head indicator is $-0.0099^{**}$ with
 pre-trend $p<0.001$, and head age is $-0.35^{*}$ with pre-trend $p = 0.004$. Under
 the preferred province-by-wave specification both pass their pre-trend test and the
 female-head placebo becomes a precise null ($-0.0016$, pre-trend $p = 0.617$), while
-head age reverses sign to $+0.42$ years. Communal conflict on the identical
-subsample falls by $2.5$ percentage points under wave effects and $1.5$ under
-province-by-wave, significant at 1 percent in both. The
+head age reverses sign to $+0.42$ years. Communal conflict on the identical subsample falls by $2.5$ percentage points
+under wave effects and $1.9$ under province-by-wave, significant at 1 percent in
+both. The
 naive TWFE benchmark does move on these placebos, but only because both trend
 strongly over the panel, which is exactly where staggered-timing weighting bias
 appears and the heterogeneity-robust estimator is required
@@ -1951,10 +1948,11 @@ one-sided $p = 0.002$.
 
 \paragraph{HonestDiD sensitivity.}
 \label{subsec:honestdid}
-This is the binding constraint, not the pre-trend tests. On the preferred
-specification the composite sign survives relative-magnitudes violations up to
-roughly $40$ percent of the largest pre-period movement but not deviations
-approaching one half. The definition-stable \emph{warga} target breaks down far
+This is the binding constraint, not the pre-trend tests. On the preferred specification the composite identified set excludes zero at
+$\bar{M} = 0.25$ ($[-0.031,\,-0.003]$) and admits it at $\bar{M} = 0.50$
+($[-0.036,\,+0.002]$), so the breakdown lies between those values; the finer
+grid that places it between $0.40$ and $0.45$ is computed on the Sun--Abraham
+event study under wave fixed effects, not on the preferred specification. The definition-stable \emph{warga} target breaks down far
 earlier, at $\bar{M}$ between $0.05$ and $0.10$, but that figure is computed on
 the Sun--Abraham event study rather than on the preferred specification, and
 $\bar{M}$ is not a common yardstick across estimators, so it is not a bound on
@@ -2081,9 +2079,9 @@ than one we have closed (Appendix~\ref{app:displacement_detail}).
 
 \paragraph{Internal and external validity.}
 Identification rests on parallel trends conditional on baseline covariates rather
-than on experimental assignment, and the sign of the primary staggered estimate survives relative-magnitudes violations
-up to roughly $40$ percent of the largest observed pre-period deviation but not
-deviations approaching one half. Three weaknesses are shared across the designs of
+than on experimental assignment, and the sign of the primary staggered estimate survives relative-magnitudes
+violations of a quarter of the largest observed pre-period deviation but not of
+a half. Three weaknesses are shared across the designs of
 Table~\ref{tab:convergence}: the conditional pre-trend test is passed only once
 province-by-wave effects are absorbed; treatment is assigned by nineteen to
 twenty-four earthquakes rather than by villages, so village clustering overstates
@@ -2118,8 +2116,9 @@ same forms.
 
 The level estimate holds in sign across estimators, shaking thresholds and
 exposure measures, but it is not robust on every margin and the limits are
-specific. Its HonestDiD breakdown value lies between $\bar{M} = 0.40$ and
-$\bar{M} = 0.45$, and the definition-stable \emph{warga} target breaks down an
+specific. On the preferred specification its identified set excludes zero at
+$\bar{M} = 0.25$ and admits it at $\bar{M} = 0.50$, and the definition-stable
+\emph{warga} target, computed on the Sun--Abraham event study, breaks down an
 order of magnitude earlier, between $\bar{M} = 0.05$ and $\bar{M} = 0.10$. Under
 shock-level inference it holds when earthquakes are weighted by the villages they
 treat ($p = 0.01$) but not under an equal-event mean ($p = 0.34$). What clears

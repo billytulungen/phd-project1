@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[top=2.4cm,bottom=2.4cm,left=2.8cm,right=2.8cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\titleformat{\section}{\normalfont\bfseries}{\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{17pt}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.06}\selectfont
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+\tikzset{
+  bx/.style={draw,rounded corners=2pt,align=center,inner sep=6pt,font=\small},
+  hd/.style={bx,fill=black!5},
+  ar/.style={-{Stealth[length=2mm]},draw,thin}
+}
+
+\begin{document}
+
+\begin{center}
+  {\footnotesize Appendix to the doctoral dissertation\\
+   Doctoral Programme in Economics, Universitas Indonesia}\\[16pt]
+  {\Large Theory of Change}\\[5pt]
+  {\large Earthquakes and Communal Conflict:\\ Village-Level Evidence from Indonesia}\\[12pt]
+  {Billy Thandy Tulungen}\\[3pt]
+  {\small Supervisor: M. Halley Yudhistira, Ph.D. \quad Co-supervisor: Jahen F. Rezki, Ph.D.}\\[3pt]
+  {\small 5 September 2026}
+\end{center}
+
+\vspace{6pt}
+
+{\small This appendix states the causal chain the paper tests, the predictions that
+make it falsifiable, and the point at which the evidence stops supporting it. It
+supersedes sections 4 to 7 of the Stage 7 report of 13 July 2026, which mapped nine
+candidate pathways before estimation and described them as a data plan rather than
+empirical results. Figures are drawn from \texttt{main.tex} (1 September 2026) and
+\texttt{numbers\_auto.tex}.}
+
+\section{The argument in one sentence}
+
+An earthquake degrades a single input that serves two opposing purposes. The same
+community capacity that \emph{deters stealth crime} also \emph{enables collective
+violence}. Damaging it therefore moves the two margins in opposite directions, and one
+shock shifts the \emph{composition} of disorder rather than its level.
+
+The dual-use premise is not new, though it is rarely applied to disasters.
+\citet{satyanath_et_al2017} show that dense associational life accelerated Nazi party
+entry, and \citet{bellows_miguel2009} that war exposure \emph{raises} local collective
+action in Sierra Leone. Social capital is an input to collective action of any kind,
+benign or otherwise. The disaster literature has taken the benign side:
+\citet{aldrich2012} treats social capital as the engine of post-disaster recovery, and
+\citet{cassar_et_al2017} and \citet{bai_li2021} find that shocks raise trust and
+participation. What follows takes the same input seriously on both sides.
+
+\section{The causal chain}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.94,every node/.style={transform shape}]
+  \node[hd] (shock) at (0,0) {Earthquake, MMI $\geq$ VI\\{\scriptsize exogenous: tectonic parameters}};
+  \node[bx] (dam) at (0,-1.7) {Physical damage\\{\scriptsize housing, roads, signal, meeting places}};
+  \node[bx] (mot) at (-4.1,-3.6) {\textbf{Motive rises}\\{\scriptsize asset loss, economic stress}};
+  \node[bx] (cap) at (3.5,-3.6) {\textbf{Capacity falls}\\{\scriptsize night watch, \emph{gotong royong},}\\{\scriptsize venues, habits of coordination}};
+  \node[bx] (gua) at (0.3,-5.8) {Guardianship weakens\\{\scriptsize first use of the input}};
+  \node[bx] (mob) at (5.9,-5.8) {Mobilization weakens\\{\scriptsize second use of the same input}};
+  \node[bx] (thf) at (-2.1,-7.8) {\textbf{Theft rises}\\{\scriptsize stealth act, needs no coordination}};
+  \node[bx] (con) at (5.9,-7.8) {\textbf{Communal conflict falls}\\{\scriptsize mass fighting, needs coordination}};
+  \node[hd] (out) at (1.8,-9.7) {\textbf{The composition of disorder shifts}\\{\scriptsize not its level}};
+
+  \draw[ar] (shock) -- (dam);
+  \draw[ar] (dam) -- (mot);
+  \draw[ar] (dam) -- (cap);
+  \draw[ar] (cap) -- (gua);
+  \draw[ar] (cap) -- (mob);
+  \draw[ar] (mot) -- (thf);
+  \draw[ar] (gua) -- (thf);
+  \draw[ar] (mob) -- (con);
+  \draw[ar] (thf) -- (out);
+  \draw[ar] (con) -- (out);
+\end{tikzpicture}
+\end{center}
+
+The decisive theoretical step is the node on the right of the third row. Community
+capacity is not one channel but one \emph{dual-use input}. Without that step no
+framework can generate two opposite signs from a single shock, and the paper reduces to
+a reported correlation.
+
+Each arm has its own literature. The motive arm is the opportunity-cost tradition
+running from \citet{becker1968} through \citet{miguel_et_al2004} and
+\citet{dube_vargas2013}, with \citet{bazzi_blattman2014} as the standing sceptic and
+\citet{draca_machin2015} as the review. The guardianship arm is routine-activity
+theory, applied to disasters directly by \citet{cromwell_et_al1995}, who find informal
+guardianship \emph{rose} after Hurricane Andrew and crime fell. That the physical shock
+itself damages livelihoods is documented for Indonesia by
+\citet{gignoux_menendez2016} and \citet{kirchberger2017}, and across countries by
+\citet{cavallo_et_al2013}.
+
+\section{Sign predictions, and why they are falsifiable}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccll@{}}
+\toprule
+Outcome & Needs coordination & Deterred by watch & Predicted & Estimated \\
+\midrule
+Communal conflict & yes & --- & down & $-0.0152$ \\
+Theft & no, stealth & yes & up & $+0.0576$ \\
+Robbery & no, confrontational & yes & no rise & $-0.0137$ \\
+Assault & no & partly & $\approx 0$ & $-0.0035$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All four signs match. The evidence is carried by the pattern, not by any single
+coefficient. Theft's divergence from the definition-stable \emph{warga} outcome is
+$0.095$ with an earthquake block-bootstrap standard error of $0.034$, or $0.061$
+counting each earthquake once.
+
+The asymmetry between property and violent crime under income shocks is itself a
+regularity: \citet{mehlum_et_al2006} in nineteenth-century Germany,
+\citet{bignon_et_al2017} in phylloxera-era France, \citet{blakeslee_fishman2018} in
+India, and \citet{hardiman2025} for Indonesian rainfall shocks all recover property
+crime moving where violent crime does not.
+
+\section{How the pattern rules out the rivals}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Rival account & What it predicts & Why it fails \\
+\midrule
+Raised motive alone & theft and robbery rise together & robbery does not rise ($-0.0032$, $p = 0.46$) \\
+General gain in order & all disorder falls & theft rises sharply \\
+Depopulation & every category falls & theft rises; log population only $-0.0121$ (s.e.\ $0.0055$) \\
+Reporting shock & moves proportionally to each item's level & the equivalence bound on \emph{warga} excludes a surge that large \\
+Outside policing & police presence rises & police-post presence does not rise \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What the disaster-conflict literature expects}
+
+The direct literature does not settle the sign. \citet{nel_righarts2008} find that
+disasters raise the risk of violent civil conflict, and \citet{brancati2007} that
+earthquakes raise intrastate conflict. \citet{slettebak2012} rejects the association
+outright. \citet{koubi2019} reviews the field and reports no consensus.
+\citet{dejuan2020} locate the mechanism in aid distribution rather than in the damage
+itself, which connects to a wider finding that transfers can move conflict in either
+direction \citep{nunn_qian2014, crost_et_al2014, berman_et_al2011, fetzer2020}.
+
+A competing family attributes communal violence to grievance and group structure rather
+than to capacity \citep{ray_esteban2017, esteban_et_al2012, mitra_ray2014, horowitz2001}.
+That account predicts the conflict response should track polarisation, not the capacity
+to convene. For Indonesia specifically, \citet{barron_et_al2009} document how sharply
+local conflict varies across villages, \citet{bazzi_et_al2019} show that intergroup
+contact can build cohesion, and \citet{yudhistira_et_al2021} find that connectivity
+itself moves local conflict. \citet{besley_persson2011} supply the state-capacity
+alternative, and \citet{blattman_miguel2010} and \citet{mcguirk_burke2020} the surveys.
+
+\section{Where the chain breaks}
+
+The sharpest test the data permit runs against the dual-use reading.
+
+If the theft rise works through a lapsed night watch, it should concentrate in villages
+that had one to lose. Interacting the absorbing treatment with the presence of a
+\emph{poskamling} in the last pre-exposure wave, a predetermined moderator, gives the
+opposite: theft rises by $7.2$ percentage points where no post was present and by $2.5$
+where one was ($-0.046$ on the interaction, $p = 0.008$; $N = 14{,}380$ across $2{,}907$
+exposed villages). The communal decline does not vary with prior guardianship at all
+($p = 0.22$).
+
+Two readings survive and the data do not separate them. Villages with a standing post
+may simply be more resilient on every margin, or the theft rise may be driven by
+displacement and motive rather than withdrawn guardianship.
+
+Two caveats attach. The test is identified off exposed villages only, since the
+moderator is undefined elsewhere. And the \emph{poskamling} was a state-coordinated
+programme as much as a village institution \citep{barker1998}, so its presence proxies
+state penetration as well as collective capacity.
+
+The closest comparison runs the other way. \citet{garciahombrados2020} finds property
+crime fell durably after Chile's 2010 earthquake and attributes it to a strengthening of
+community life. That is the same dual-use input moving in the opposite direction, which
+is why no general claim about disasters and crime has survived. The contribution here is
+not the sign but the pairing: whether the sign of the disorder response tracks the sign
+of the capacity response within one setting.
+
+The direct capacity proxies are weak in their own right: \emph{gotong royong}
+participation is recorded only from 2018, police presence does not move, and the
+security post trends throughout the panel. Each is short, flat, or confounded.
+
+\section{Status of each claim}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}Xl@{}}
+\toprule
+Claim & Status \\
+\midrule
+The shock causes physical damage and economic stress & assumed, not measured here \\
+Communal conflict falls after exposure & identified; passes conditional parallel trends \\
+Theft rises in the same villages and waves & identified; survives earthquake-level inference \\
+The composition shifts rather than the level & identified; this is what carries the paper \\
+Degraded collective capacity is the cause & \textbf{not identified}; the reading most consistent with the composition \\
+Economic motive rises & \textbf{not tested}; PODES does not observe household economics \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The manuscript states this directly: guardianship is reported as the reading most
+consistent with the composition of crime, not as a channel that has been identified.
+
+\section{Heterogeneity already visible}
+
+The decline loads on the minority of villages that had already reported a communal
+episode. Among the roughly nine in ten exposed villages with no prior conflict, exposure
+\emph{raises} onset by $0.70$ percentage points against a counterfactual rate of $2.1$
+per cent.
+
+Villages with high \emph{gotong royong} participation show a steeper conflict decline
+($-0.0324$ under province-by-wave fixed effects, against a mean of $0.863$). This runs
+with the capacity reading and is among the few pieces of evidence that does.
+
+\section{What would close the gap}
+
+Two things, neither yet done.
+
+\textbf{The motive side} needs household data: consumption, labour force status, food
+share. PODES does not observe them, so the rise in motive remains an assumption.
+
+\textbf{The capacity side} needs a test that does not rest on proxies that are short,
+flat, or trending, and a pre-shock moderator cleaner than the \emph{poskamling}, which
+also proxies state penetration.
+
+Until both exist, the defensible claim is that the composition of disorder shifts, and
+that the shift is consistent with a damaged dual-use input. No more than that.
+
+\section{Alternatives named but not tested}
+
+Three pathways are consistent with the framework and are not tested here, and the
+appendix says so rather than leaving them implicit. Aid allocation could drive the
+conflict response independently of capacity
+\citep{dejuan2020, nunn_qian2014, crost_et_al2014}. Intergroup contact could shift
+after displacement \citep{bazzi_et_al2019, lowe2021, rao2019}. And the composition of
+grievance could move with the shock rather than the capacity to act on it
+\citep{ray_esteban2017, mitra_ray2014}. Each would require data the village census does
+not carry.
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}
