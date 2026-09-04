@@ -1,0 +1,30 @@
+% Auto-generated oleh build_estimator_bridge_table.py dari log Stata 63/64/65/41.
+% Jangan diedit tangan.
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Composite} & \multicolumn{2}{c}{\emph{Warga}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Handling of province-specific trends & ATT & Pre-trend & ATT & Pre-trend \\
+ & (SE) & $\chi^{2}$ ($p$) & (SE) & $\chi^{2}$ ($p$) \\
+\midrule
+CS(2021), wave effects, baseline covariates & $-0.0150^{***}$ & 42.9 (0.000) & $-0.0060^{*}$ & 29.4 (0.014) \\
+  & $(0.0043)$ & df~15 & $(0.0034)$ & df~15 \\
+\addlinespace
+\quad $+$ island-region indicators (doubly robust) & $-0.0157^{*}$ & 37.5 (0.001) & $-0.0088^{**}$ & 28.8 (0.017) \\
+  & $(0.0080)$ & df~15 & $(0.0042)$ & df~15 \\
+\addlinespace
+\quad $+$ province indicators (doubly robust) & $-0.0417$ & 50.0 (0.000) & $+0.0001$ & 49.9 (0.000) \\
+  & $(0.0310)$ & df~10 & $(0.0235)$ & df~10 \\
+\addlinespace
+\quad $+$ province indicators (regression adj.) & $-0.0064$ & 24.7 (0.054) & $+0.0002$ & 25.5 (0.044) \\
+  & $(0.0047)$ & df~15 & $(0.0037)$ & df~15 \\
+\addlinespace
+Sun--Abraham, village $+$ province $\times$ wave FE & $-0.0155^{***}$ & 4.7 (0.46) & --- & --- \\
+  \quad wave of exposure & $(0.0058)$ & df~5 & & \\
+  \quad one wave after & $-0.0183^{***}$ $(0.0066)$ & & & \\
+\midrule
+Observations & 227,045 & & 227,045 & \\
+\quad doubly-robust rows with province indicators & 221,693 & & 221,693 & \\
+\bottomrule
+\multicolumn{5}{p{0.95\textwidth}}{\footnotesize All rows use the same panel, window-aligned first exposure, not-yet-treated controls and the always-treated cohort excluded. The first four rows differ only in how province-specific trajectories enter the Callaway--Sant\'Anna nuisance models: not at all, as island-region indicators, or as province indicators, and under either the doubly-robust or the regression-adjustment implementation. The doubly-robust rows with province indicators lose group-time cells to overlap failure, which is why their degrees of freedom fall and their standard errors inflate. The final row absorbs the same trends as saturated fixed effects instead of conditioning on them as covariates. Pre-trend is the joint Wald test that all pre-treatment coefficients are zero. Standard errors are clustered at the village level. $N$ is the number of village-waves entering the estimator. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\
+\end{tabular}

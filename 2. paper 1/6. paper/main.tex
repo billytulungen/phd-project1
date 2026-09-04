@@ -731,20 +731,18 @@ The distributed-lag results, and the timing artifact that unequally spaced
 survey panels create when exposure windows are misaligned, are documented in
 Section~\ref{sec:results}. Two terms recur below and we fix them here. The preferred \emph{counterfactual
 specification} is the province-by-wave two-way fixed-effects design of
-Section~\ref{subsec:specrule}. Our primary \emph{heterogeneity-robust staggered
-estimator} is the interaction-weighted event study of \citet{sun_abraham2021},
-chosen because it is the heterogeneity-robust estimator that can absorb
-interacted fixed effects and therefore runs the preferred counterfactual rather
-than a substitute for it. Under village and province-by-wave effects its
-pre-exposure leads are jointly insignificant ($\chi^{2}(5) = 4.69$, $p = 0.46$)
-and the response is concentrated in the wave of exposure ($-0.0155$, standard
-error $0.0058$) and the wave after ($-0.0183$, standard error $0.0066$). We
+Section~\ref{subsec:specrule}. Our primary \emph{heterogeneity-robust staggered estimator} is the
+interaction-weighted event study of \citet{sun_abraham2021}. The reason is the
+design, not the diagnostics: it is the heterogeneity-robust estimator that can
+absorb interacted fixed effects, so it implements the preferred counterfactual
+directly rather than approximating it. CS(2021) can hold province trends fixed
+only by carrying province indicators inside the nuisance models it fits cell by
+cell, which is a different operation and, as
+Section~\ref{subsec:bridge} shows, one this panel does not support well. We
 report CS(2021) throughout as the conventional benchmark and for its explicit
-treatment of staggered timing, but it cannot absorb interacted fixed effects, so
-it necessarily runs on the wave-effects panel, where the joint pre-trend test
-rejects. Where the two families disagree, the disagreement is about the
-fixed-effect structure rather than about the estimator, and we label every
-estimate below by the design it uses.
+treatment of staggered timing, and we report what the two routes give side by
+side rather than selecting between them on the basis of which pre-trend test
+passes. Every estimate below is labelled by the design it uses.
 
 \subsection{Complementary Estimand: Episodic Exposure (dCdH)}
 \label{subsec:dcdh}
@@ -975,6 +973,54 @@ and~\ref{tab:dropaceh_g6}).
   \label{tab:staggered_nb2005}
   \small
   \input{tables/tab_staggered_windowed_nb2005.tex}
+\end{table}
+
+\subsection{Province Trends: Absorbed or Conditioned On}
+\label{subsec:bridge}
+
+Section~\ref{subsec:specrule} argues on economic grounds that the counterfactual
+should hold province-specific trajectories fixed. That argument does not by
+itself say \emph{how} to hold them fixed, and the answer turns out to matter more
+than the choice of estimator family. Table~\ref{tab:bridge} reports every way of
+doing it on the same panel.
+
+Province trends can enter as saturated fixed effects, which a regression-based
+event study absorbs directly, or as covariates inside the nuisance models that
+the Callaway--Sant'Anna estimator fits cell by cell. The first route leaves the
+result intact: under village and province-by-wave effects the Sun--Abraham
+pre-exposure leads are jointly insignificant ($\chi^{2}(5) = 4.69$, $p = 0.46$)
+and the response is $-0.0155$ (standard error $0.0058$) in the wave of exposure
+and $-0.0183$ ($0.0066$) in the wave after. The second route does not. With
+province indicators in the doubly-robust nuisance models the estimator loses
+group-time cells to overlap failure, its degrees of freedom fall from $15$ to
+$10$, and the standard error on \emph{warga} inflates sevenfold, from $0.0034$ to
+$0.0235$. Under regression adjustment, which does not fit a propensity model, the
+cells survive and the composite pre-trend test stops rejecting ($p = 0.054$), but
+the effect attenuates to $-0.0064$ ($0.0047$) and \emph{warga} goes to zero
+($+0.0002$, $p = 0.96$), with its own pre-trend still rejecting ($p = 0.044$).
+
+We report this rather than choose the specification whose pre-trend passes. Two
+readings are consistent with it and our data do not separate them: either much of
+the level decline is carried by differences in provincial trajectories, or
+conditioning on thirty-two indicators inside each group-time cell absorbs
+treatment variation along with confounding variation. The degrees-of-freedom loss
+and the sevenfold standard-error inflation are the signature of the second, but
+they do not rule out the first.
+
+What follows is a limit on the level estimate rather than on the paper. The
+level effect is sensitive to how province trends are handled; the compositional
+contrast, which compares outcomes recorded on the same form by the same
+respondent, differences that sensitivity away, and the shock-level divergence
+that carries the paper is estimated event by event rather than from this panel at
+all. This is the second reason, alongside the pre-trend record, why we rest the
+central claim on composition rather than on the level.
+
+\begin{table}[H]
+  \centering
+  \caption{Province-Specific Trends: Absorbed as Fixed Effects versus Conditioned
+    On as Covariates\label{tab:bridge}}
+  \small
+  \input{tables/tab_estimator_bridge_nb2005.tex}
 \end{table}
 
 \subsection{Benchmark TWFE, the Episodic Estimand, and Estimator Comparison}
