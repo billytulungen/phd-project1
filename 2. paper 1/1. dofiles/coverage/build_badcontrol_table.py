@@ -19,7 +19,7 @@ for k,lab in ROWS:
              f'& ${w.att:.4f}{st(w.p)}$ & {int(a.n):,} \\\\')
 L+=[r'\bottomrule',
  r'\multicolumn{6}{p{0.92\textwidth}}{\footnotesize Each row re-estimates the',
- r"primary Callaway--Sant'Anna specification with a different covariate set on the",
+ r"benchmark Callaway--Sant'Anna specification with a different covariate set on the",
  r'same panel. The headline row uses PODES 2003 baseline levels, enumerated August',
  r'2002 and therefore predetermined with respect to every exposure in the sample.',
  r'The composite estimate is stable across all five sets, from $-0.0148$ to',

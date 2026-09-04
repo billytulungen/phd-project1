@@ -33,7 +33,7 @@ for key, lab in ROWS:
              f'& ${float(w[0]):.4f}{st(w[2])}$ & {int(a[5]):,} \\\\')
 L += [r'  \bottomrule',
  r'  \multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\footnotesize',
- r'    Each row re-estimates the primary CS(2021) specification (doubly-robust',
+ r'    Each row re-estimates the benchmark CS(2021) specification (doubly-robust',
  r'    weighting, not-yet-treated controls, \texttt{long2}, baseline covariates)',
  r'    on a restricted sample. G6 is the Aceh Pidie Jaya cohort, the only cohort',
  r'    with a positive ATT; Aceh province is identified by the first two digits of',
