@@ -32,6 +32,31 @@ st = lambda p: '^{***}' if float(p) < .01 else '^{**}' if float(p) < .05 else '^
 f4 = lambda x: f'{float(x):+.4f}'
 N  = lambda x: f'{int(x):,}'
 
+
+def _panelC():
+    """Panel C: inferensi tingkat gempa, di-parse dari log 70."""
+    S = rd('70_onset_shocklevel_nb2005.log')
+    def g(p):
+        m = re.search(p, S)
+        return m.groups() if m else None
+    w  = g(r'RESULT onset treated-wtd mean =\s*([\d.]+)')
+    se = g(r'RESULT onset bootstrap SE =\s*([\d.]+)')
+    ci = g(r'RESULT onset bootstrap 95% CI = \[\s*([\d.]+),\s*([\d.]+)\]')
+    pb = g(r'RESULT onset bootstrap two-sided p =\s*([\d.]+)')
+    eq = g(r'RESULT onset equal-event mean =\s*([\d.]+)')
+    ep = g(r'RESULT onset equal-event p =\s*([\d.]+)')
+    lo = g(r'RESULT onset leave-one-out range = \[\s*([\d.]+),\s*([\d.]+)\]')
+    ne = g(r'gempa dengan estimasi = (\d+)')
+    npos = g(r'gempa dengan efek onset positif =\s*(\d+)/')
+    if not (w and se and ci and pb and eq and ep and lo and ne and npos):
+        return []
+    return [r'\addlinespace', r'\midrule',
+      r'\multicolumn{5}{l}{\textit{Panel C. Onset margin at the earthquake level}} \\',
+      f'\\quad Treated-village-weighted mean & ${float(w[0]):+.4f}$ & ({float(se[0]):.4f}) & {float(pb[0]):.3f} & {ne[0]} events \\\\',
+      f'\\quad\\quad bootstrap 95\\% CI & \\multicolumn{{4}}{{l}}{{$[{float(ci[0]):+.4f},\\ {float(ci[1]):+.4f}]$}} \\\\',
+      f'\\quad Equal-event mean & ${float(eq[0]):+.4f}$ & & {float(ep[0]):.3f} & {npos[0]} of {ne[0]} positive \\\\',
+      f'\\quad Leave-one-earthquake-out range & \\multicolumn{{4}}{{l}}{{$[{float(lo[0]):+.4f},\\ {float(lo[1]):+.4f}]$}} \\\\']
+
 L = [r'% Auto-generated oleh build_onset_table.py dari 22_local_matched_nb2005.log',
      r'% dan 22b_onset_base_nb2005.log. Jangan diedit tangan.',
      r'\begin{tabular}{lcccc}', r'\toprule',
@@ -50,6 +75,7 @@ L += [f'\\quad No prior conflict episode & ${f4(g0[0])}{st(g0[2])}$ & ({float(g0
       f'\\quad Treated villages, post & {float(t_post[0]):.4f} & & & {N(t_post[1])} \\\\',
       r'\addlinespace',
       f'\\quad Memo: villages with prior conflict, comparison post & {float(hist[0]):.4f} & & & {N(hist[1])} \\\\',
+      *_panelC(),
       r'\bottomrule',
       r'\multicolumn{5}{p{0.94\textwidth}}{\footnotesize Panel A compares villages shaken at '
       r'MMI$\geq$VI with unshaken villages within the same earthquake, restricting to cells that '
@@ -61,6 +87,9 @@ L += [f'\\quad No prior conflict episode & ${f4(g0[0])}{st(g0[2])}$ & ({float(g0
       r'reported a communal-conflict episode before exposure, so the first row is the onset '
       r'margin and the second is the margin on which mean reversion can operate. Panel B '
       r'reports raw rates on the same matched sample and is descriptive. '
+      r'Panel C estimates the onset effect separately for each earthquake in the matched '
+      r'design and aggregates across them, so the unit of inference is the earthquake '
+      r'rather than the village; the bootstrap resamples whole earthquakes. '
       r'$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
       r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_onset_nb2005.tex', 'w').write('\n'.join(L) + '\n')
