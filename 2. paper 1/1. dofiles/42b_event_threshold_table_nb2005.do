@@ -18,6 +18,7 @@ use "3. temp/_thrres.dta", clear
 gsort -thr
 
 file open T using "5. output/tables/tab_event_threshold_nb2005.tex", write replace
+file write T "\setlength{\tabcolsep}{3pt}\footnotesize" _n
 file write T "\begin{tabular}{lcccccc}" _n
 file write T "\toprule" _n
 file write T " & \multicolumn{2}{c}{Sample} & \multicolumn{2}{c}{Treated-village-weighted} & \multicolumn{2}{c}{Equal-event mean} \\" _n

@@ -59,7 +59,7 @@ def _panelC():
 
 L = [r'% Auto-generated oleh build_onset_table.py dari 22_local_matched_nb2005.log',
      r'% dan 22b_onset_base_nb2005.log. Jangan diedit tangan.',
-     r'\begin{tabular}{lcccc}', r'\toprule',
+     r'\setlength{\tabcolsep}{3pt}\footnotesize', r'\begin{tabular}{@{}p{0.33\textwidth}cccc@{}}', r'\toprule',
      r'& Estimate & (SE) & $p$ & Observations \\', r'\midrule',
      r'\multicolumn{5}{l}{\textit{Panel A. Matched within-earthquake difference-in-differences}} \\']
 L += [f'\\quad No prior conflict episode & ${f4(g0[0])}{st(g0[2])}$ & ({float(g0[1]):.4f}) & {float(g0[2]):.4f} & {N(g0[4])} \\\\',
@@ -89,7 +89,9 @@ L += [f'\\quad No prior conflict episode & ${f4(g0[0])}{st(g0[2])}$ & ({float(g0
       r'reports raw rates on the same matched sample and is descriptive. '
       r'Panel C estimates the onset effect separately for each earthquake in the matched '
       r'design and aggregates across them, so the unit of inference is the earthquake '
-      r'rather than the village; the bootstrap resamples whole earthquakes. '
+      r'rather than the village; the bootstrap resamples whole earthquakes. One of the '
+      r'24 matched earthquakes retains no treated village without prior conflict once the '
+      r'sample is restricted to the onset margin, leaving 23 events in Panel C. '
       r'$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
       r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_onset_nb2005.tex', 'w').write('\n'.join(L) + '\n')

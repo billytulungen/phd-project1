@@ -21,7 +21,7 @@ CLUST = (r"Standard errors are analytical, based on the Callaway--Sant'Anna infl
 def build(rows, fn, note, nmap):
     L = [r'% Auto-generated oleh build_mech_tables.py. ATT dari log 8 Agu 2026;',
          r'% N di-parse dari RESULT csdid_N pada log Stata. Jangan diedit tangan.',
-         r'\begin{tabular}{lcccccc}', r'\toprule',
+         r'\setlength{\tabcolsep}{2pt}\footnotesize', r'\begin{tabular}{@{}p{0.26\textwidth}cccccc@{}}', r'\toprule',
          r'Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg & Observations \\',
          r' & pre-mean & ATT & & & ($p$) & \\', r'\midrule']
     for lab, pm, b, se, p, pa, pap, key in rows:

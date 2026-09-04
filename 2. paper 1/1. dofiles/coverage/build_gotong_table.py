@@ -10,7 +10,7 @@ ROWS=[('gotong_pub_high','Public-purpose \\emph{gotong royong}, high involvement
       ('gotong_mus_high','Misfortune-response \\emph{gotong royong}, high involvement'),
       ('gotong_mus_any', '\\quad any involvement')]
 L=[r'% Auto-generated oleh 09_gotong_mechanism_nb2005.do + build_gotong_table.py',
-   r'\begin{tabular}{lcccc}',r'\toprule',
+   r'\setlength{\tabcolsep}{3pt}\footnotesize', r'\begin{tabular}{@{}p{0.33\textwidth}cccc@{}}',r'\toprule',
    r' & Wave FE & Province $\times$ & Pre-exposure & \\',
    r'Outcome & & wave FE & mean & $N$ \\',r'\midrule']
 for k,lab in ROWS:

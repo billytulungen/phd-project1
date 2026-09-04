@@ -59,3 +59,31 @@ for dst in sorted(DST.glob("*.tex")):
 
 print(f"[sync] identik {same}, disalin {copied}, "
       f"milik coverage/ {skipped}, tanpa kembaran {orphan}")
+
+# ── penjaga lebar halaman ─────────────────────────────────────────────────────
+# Tabel esttab di bawah ini melebihi \textwidth pada kompilasi paper. esttab
+# tidak punya opsi lebar, jadi penjaga disisipkan di salinan 6. paper/tables/
+# setelah sinkronisasi; 5. output/tables/ tetap keluaran Stata mentah.
+# Tambahkan nama file ke daftar ini kalau pdflatex melaporkan Overfull \hbox
+# pada tabel esttab yang lain.
+WIDE = ["tab_main_provwave_prog_nb2005.tex"]
+GUARD = r"\setlength{\tabcolsep}{3pt}\footnotesize" + "\n"
+
+guarded = 0
+for name in WIDE:
+    f = DST / name
+    if not f.exists():
+        print(f"  [lebar] LEWAT (tidak ada): {name}")
+        continue
+    txt = f.read_text()
+    if "tabcolsep" in txt:
+        continue
+    i = txt.find(r"\begin{tabular}")
+    if i < 0:
+        print(f"  [lebar] LEWAT (tanpa tabular): {name}")
+        continue
+    f.write_text(txt[:i] + GUARD + txt[i:])
+    print(f"  [lebar] penjaga disisipkan: {name}")
+    guarded += 1
+
+print(f"[sync] penjaga lebar dipasang pada {guarded} tabel")

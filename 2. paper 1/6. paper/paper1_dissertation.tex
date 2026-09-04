@@ -1,6 +1,6 @@
 %===============================================================================
 % paper1_dissertation.tex
-% Earthquakes and Communal Conflict:
+% Earthquakes and the Two Margins of Communal Conflict:
 %                              Village-Level Evidence from Indonesia
 % This version: 1 September 2026
 %===============================================================================
@@ -61,13 +61,16 @@
 %===============================================================================
 \input{numbers_auto.tex}
 
+% Pola pemenggalan untuk nama diri yang tidak dikenal kamus.
+\hyphenation{Shake-Map Shake-Maps PO-DES SUSE-NAS ka-bu-pa-ten}
+
 \begin{document}
 
 %--- Title Page ---
 \begin{titlepage}
   \centering
   \vspace*{1.2cm}
-  {\Large\bfseries Earthquakes and Communal Conflict:\\[0.4em]
+  {\Large\bfseries Earthquakes and the Two Margins of Communal Conflict:\\[0.4em]
   Village-Level Evidence from Indonesia\par}
 
   \vspace{0.9cm}
@@ -552,12 +555,20 @@ systematic crosswalk that harmonizes the definitions; the exact wording and
 variable coding for each wave are documented in the replication package. Our
 primary outcome is the broadest available measure of communal conflict in each
 wave, an indicator equal to one if the village reports any intergroup conflict
-or mass brawl. Because the specific categories that make up this measure expand
-from 2008 onward, comparability across waves is a real concern, and we address it
-directly in two ways: with a narrower subtype whose wording is stable across all
-seven waves, namely a civilian-versus-civilian brawl, which we call the
-\emph{warga} outcome throughout, and with a dedicated
-robustness check in Section~\ref{sec:robustness}.
+or mass brawl. The two definitions do not nest, and the direction of
+the resulting incomparability is not the obvious one. In 2005 the composite is the
+bare mass-brawl gate, so a village that reports a brawl enters regardless of the
+type it names; of the 1,588 gate-positive villages that wave, 363, or 22.9
+percent, name a non-communal type or none at all and would be coded zero under the
+post-2008 rule. From 2008 the composite instead requires a positive count in one
+of three communal subtypes, which sets 258 of that wave's 2,278 gate-positive
+villages, or 11.3 percent, to zero. The 2005 measure is therefore narrower in
+question wording but broader in what it counts. Wave fixed effects absorb the
+level shift this produces, but not any part of it that moves with treatment, so we
+address the problem directly in two ways: with a narrower subtype whose wording is
+stable across all seven waves, namely a civilian-versus-civilian brawl, which we
+call the \emph{warga} outcome throughout, and with a dedicated robustness check in
+Section~\ref{sec:robustness}.
 
 \paragraph{Village boundary harmonization and analysis sample.}
 Indonesia underwent extensive administrative subdivision (\textit{pemekaran
@@ -628,7 +639,7 @@ village's boundary; across events within a calendar year, we keep the maximum, s
 the measure reflects the most severe shaking a village experienced that year.
 
 The event catalogue is drawn from the USGS Comprehensive Catalog (ComCat) for
-Indonesia and covers \textbf{1990--2024}, comprising 72,745 events at
+Indonesia and covers \textbf{1990--2024}, comprising 72,745 events, all but one at
 $M \geq 4.0$; the catalogue snapshot was retrieved on 1 August 2026 and event
 parameters are those current at that date. It deliberately extends fifteen years
 before the first analysis wave. The absorbing cohort assignment is defined by
@@ -1183,8 +1194,9 @@ Section~\ref{sec:robustness} addresses directly.
 
 We report the two columns together rather than as a headline plus a robustness
 check, because each trades one desirable property for another. The composite
-``any communal conflict'' measure is the more powerful, but its component
-categories expand after 2008 (Table~\ref{tab:staggered_nb2005}). The \emph{warga}
+``any communal conflict'' measure is the more powerful, but its coding
+rule changes at 2008, in a direction that makes the 2005 wave broader rather than
+narrower (Table~\ref{tab:staggered_nb2005}). The \emph{warga}
 civilian-conflict measure is definition-stable across all seven waves, but it is
 rarer and therefore less precise, and on the level effect that imprecision binds:
 its point estimate agrees in sign with the composite and is not significant under
@@ -2982,8 +2994,8 @@ intent-to-treat effect. The sample is restricted to villages inside Indonesia's
 officially mapped medium and high seismic-hazard zones, and within that sample the
 treated villages are a more conflict-prone and faster-growing subpopulation,
 reporting communal conflict at 6.1 percent before exposure against a pooled rate
-of 2.6 percent. The estimate therefore describes what a first damaging earthquake
-does to a village that is actually struck in a seismically active setting, and it
+of 2.6 percent. The estimate therefore describes what a first observed damage-level exposure does
+to a village that is actually struck in a seismically active setting, and it
 should not be read as the effect of a hypothetical shock on an arbitrary
 Indonesian village, nor extrapolated to settings whose conflict institutions
 differ from Indonesia's. The same-earthquake design is narrower still, in that it
@@ -3181,7 +3193,7 @@ require ethics-board approval.
 \clearpage
 \begin{center}
   {\Large\textbf{Online Appendix}}\\[0.6em]
-  {\normalsize\textit{Earthquakes and Communal Conflict:
+  {\normalsize\textit{Earthquakes and the Two Margins of Communal Conflict:
   Village-Level Evidence from Indonesia}}\\[0.4em]
   {\footnotesize Not for print; available online and in the replication
   package.}

@@ -1,6 +1,6 @@
 %===============================================================================
 % main.tex
-% Earthquakes and Communal Conflict:
+% Earthquakes and the Two Margins of Communal Conflict:
 %                              Village-Level Evidence from Indonesia
 % This version: 1 September 2026
 %===============================================================================
@@ -61,13 +61,16 @@
 %===============================================================================
 \input{numbers_auto.tex}
 
+% Pola pemenggalan untuk nama diri yang tidak dikenal kamus.
+\hyphenation{Shake-Map Shake-Maps PO-DES SUSE-NAS ka-bu-pa-ten}
+
 \begin{document}
 
 %--- Title Page ---
 \begin{titlepage}
   \centering
   \vspace*{1.2cm}
-  {\Large\bfseries Earthquakes and Communal Conflict:\\[0.4em]
+  {\Large\bfseries Earthquakes and the Two Margins of Communal Conflict:\\[0.4em]
   Village-Level Evidence from Indonesia\par}
 
   \vspace{0.9cm}
@@ -517,12 +520,20 @@ systematic crosswalk that harmonizes the definitions; the exact wording and
 variable coding for each wave are documented in the replication package. Our
 primary outcome is the broadest available measure of communal conflict in each
 wave, an indicator equal to one if the village reports any intergroup conflict
-or mass brawl. Because the specific categories that make up this measure expand
-from 2008 onward, comparability across waves is a real concern, and we address it
-directly in two ways: with a narrower subtype whose wording is stable across all
-seven waves, namely a civilian-versus-civilian brawl, which we call the
-\emph{warga} outcome throughout, and with a dedicated
-robustness check in Section~\ref{sec:robustness}.
+or mass brawl. The two definitions do not nest, and the direction of
+the resulting incomparability is not the obvious one. In 2005 the composite is the
+bare mass-brawl gate, so a village that reports a brawl enters regardless of the
+type it names; of the 1,588 gate-positive villages that wave, 363, or 22.9
+percent, name a non-communal type or none at all and would be coded zero under the
+post-2008 rule. From 2008 the composite instead requires a positive count in one
+of three communal subtypes, which sets 258 of that wave's 2,278 gate-positive
+villages, or 11.3 percent, to zero. The 2005 measure is therefore narrower in
+question wording but broader in what it counts. Wave fixed effects absorb the
+level shift this produces, but not any part of it that moves with treatment, so we
+address the problem directly in two ways: with a narrower subtype whose wording is
+stable across all seven waves, namely a civilian-versus-civilian brawl, which we
+call the \emph{warga} outcome throughout, and with a dedicated robustness check in
+Section~\ref{sec:robustness}.
 
 \paragraph{Village boundary harmonization and analysis sample.}
 Indonesia underwent extensive administrative subdivision (\textit{pemekaran
@@ -557,7 +568,7 @@ village's boundary; across events within a calendar year, we keep the maximum, s
 the measure reflects the most severe shaking a village experienced that year.
 
 The event catalogue is drawn from the USGS Comprehensive Catalog (ComCat) for
-Indonesia and covers \textbf{1990--2024}, comprising 72,745 events at
+Indonesia and covers \textbf{1990--2024}, comprising 72,745 events, all but one at
 $M \geq 4.0$. It deliberately extends fifteen years
 before the first analysis wave. The absorbing cohort assignment is defined by
 whether a village was \emph{ever} exposed, including before the panel opens, so a
@@ -955,7 +966,8 @@ effects, and Section~\ref{sec:robustness} takes that up.
 
 We report the two columns together rather than as a headline plus a robustness
 check, because each trades one property for another. The composite is the more
-powerful but its component categories expand after 2008. \emph{Warga} is
+powerful but its coding rule changes at 2008, in a direction that makes the 2005
+wave broader rather than narrower. \emph{Warga} is
 definition-stable across all seven waves but rarer, and on the level effect that
 imprecision binds: it agrees in sign with the composite and is not significant
 under the preferred specification ($-0.0031$, standard error $0.0031$). We
@@ -1634,8 +1646,9 @@ reflects a lower return to honest work or a higher return to appropriation, the
 two income-side forces of \citet{dube_vargas2013}, neither requires inter-group
 coordination and both push individual predation upward. What the composition
 establishes is that these incentives, however generated, do \emph{not} convert into
-collective violence. The $-1.5$ point communal estimate is therefore best read as
-the effect of degraded collective capacity: if the shock also raises the motive it
+collective violence. The $-1.5$ point communal estimate is therefore best read as consistent with a
+setting in which degraded collective capacity dominates any countervailing rise in
+the motive for disorder: if the shock also raises the motive it
 is a net effect in which capacity dominates, and if it does not it is the capacity
 effect alone. Our data do not separate these, and the composition is the same under
 both. Susenas microdata would turn the motive from consistency evidence into a
@@ -1972,6 +1985,35 @@ because missingness correlated with era, geography or event size need not
 attenuate. What the checks establish is that the estimate survives when the
 imputed village-waves are removed.
 
+\paragraph{Earthquakes absent from the ShakeMap archive.}
+The previous check treats missingness at the village-year level. A separate
+question is whether the archive itself omits earthquakes. It does: 1,951
+catalogue events at $M \geq 5$ have no ShakeMap product, so they cannot enter the
+exposure measure at all, and a village they shook at MMI VI would be recorded as
+unexposed. To bound what that can cost, we fit an intensity-prediction equation on
+the events that do have coverage, regressing each event's highest village MMI on
+magnitude and log hypocentral distance to the nearest village, and apply it to the
+missing events. The fit is close ($R^{2} = 0.83$ on 1,786 events, residual standard
+deviation $0.48$ MMI units), and no missing event has a predicted maximum village
+intensity at or above MMI VI; the highest point prediction is $5.95$. The events
+with the largest predictions are not the offshore magnitude-six ruptures but
+shallow magnitude-five events a few kilometres from a settlement, which is what the
+distance term implies. Taking the 122 events whose 95 percent upper bound does
+cross VI, counting in-sample villages inside the radius at which that bound
+crosses, and keeping only villages not already exposed by an event the catalogue
+does contain, leaves 364 villages, $0.84$ percent of the sample, as the most
+generous count of possible misclassification. Dropping them moves the composite
+from $-0.0148$ to $-0.0159$ (standard error $0.0040$); coding them as exposed in
+every wave, the most adverse recoding available, gives $-0.0158$
+(Table~\ref{tab:shakemap_coverage}). Both move the estimate away from zero, so
+incomplete archive coverage is not what produces the decline.
+
+\begin{table}[H]
+  \centering
+  \caption{Earthquakes Absent from the ShakeMap Archive\label{tab:shakemap_coverage}}
+  \input{tables/tab_shakemap_coverage_nb2005.tex}
+\end{table}
+
 \paragraph{Functional form.}
 \label{subsec:clogit}
 The estimate is unchanged in sign and broad magnitude across four
@@ -2149,7 +2191,7 @@ The estimand is local and intent-to-treat. The sample is restricted to villages
 inside Indonesia's officially mapped medium and high seismic-hazard zones, and
 within it the treated villages are more conflict-prone and faster-growing,
 reporting communal conflict at $6.1$ percent before exposure against a pooled
-$2.6$ percent. The estimate describes what a first damaging earthquake does to a
+$2.6$ percent. The estimate describes what a first observed damage-level exposure does to a
 village actually struck in a seismically active setting, not the effect of a
 hypothetical shock on an arbitrary Indonesian village, and it should not be
 extrapolated to settings whose conflict institutions differ from Indonesia's.
@@ -2297,7 +2339,7 @@ require ethics-board approval.
 \clearpage
 \begin{center}
   {\Large\textbf{Online Appendix}}\\[0.6em]
-  {\normalsize\textit{Earthquakes and Communal Conflict:
+  {\normalsize\textit{Earthquakes and the Two Margins of Communal Conflict:
   Village-Level Evidence from Indonesia}}\\[0.4em]
   {\footnotesize Not for print; available online and in the replication
   package.}

@@ -13,7 +13,7 @@ LAB = {'lag1': 'Exposure, one wave before', 'lag2': 'Exposure, two waves before'
 
 L = [r'% Auto-generated oleh build_timing_artifact_table.py dari',
      r'% 57_timing_artifact_nb2005.do. Jangan diedit tangan.',
-     r'\begin{tabular}{lcccc}', r'\toprule',
+     r'\setlength{\tabcolsep}{3pt}\footnotesize', r'\begin{tabular}{lcccc}', r'\toprule',
      r' & \multicolumn{2}{c}{Composite} & \multicolumn{2}{c}{\emph{Warga}} \\',
      r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
      r'Exposure lag & Calendar-year & Survey-aligned & Calendar-year & Survey-aligned \\',

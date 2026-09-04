@@ -40,7 +40,7 @@ st = lambda p: '^{***}' if p < .01 else '^{**}' if p < .05 else '^{*}' if p < .1
 
 L = [r'% Auto-generated oleh build_estimator_bridge_table.py dari log Stata 63/64/65/41.',
      r'% Jangan diedit tangan.',
-     r'\begin{tabular}{lcccc}', r'\toprule',
+     r'\setlength{\tabcolsep}{3pt}\footnotesize', r'\begin{tabular}{@{}p{0.33\textwidth}cccc@{}}', r'\toprule',
      r' & \multicolumn{2}{c}{Composite} & \multicolumn{2}{c}{\emph{Warga}} \\',
      r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
      r'Handling of province-specific trends & ATT & Pre-trend & ATT & Pre-trend \\',

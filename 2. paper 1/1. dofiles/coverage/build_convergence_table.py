@@ -14,7 +14,7 @@ LAB={'TWFE absorbing, prov x wave FE':'Absorbing TWFE, province $\\times$ wave F
      "Callaway-Sant'Anna (2021), wave FE":"Callaway--Sant'Anna (2021)"}
 L=[r'% Auto-generated — jangan diedit tangan.',
    r'% Sumber: 22_convergence_nb2005.do (baris 1-5), 16_local_stacked_nb2005.do (baris 6).',
-   r'\begin{tabular}{lccccc}', r'\toprule',
+   r'\setlength{\tabcolsep}{3pt}\footnotesize', r'\begin{tabular}{lccccc}', r'\toprule',
    r'Design & Estimate & \% of pre- & Pre-trend & $N$ \\',
    r' & (SE) & exposure mean & joint $p$ & \\', r'\midrule']
 for _,r in d.iterrows():
