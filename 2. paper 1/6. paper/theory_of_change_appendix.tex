@@ -8,8 +8,7 @@
 \usepackage{tabularx}
 \usepackage{microtype}
 \usepackage{titlesec}
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{graphicx}
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
 
@@ -21,11 +20,6 @@
 \setlength{\emergencystretch}{2em}
 \pagestyle{plain}
 
-\tikzset{
-  bx/.style={draw,rounded corners=2pt,align=center,inner sep=6pt,font=\small},
-  hd/.style={bx,fill=black!5},
-  ar/.style={-{Stealth[length=2mm]},draw,thin}
-}
 
 \begin{document}
 
@@ -48,90 +42,258 @@ candidate pathways before estimation and described them as a data plan rather th
 empirical results. Figures are drawn from \texttt{main.tex} (1 September 2026) and
 \texttt{numbers\_auto.tex}.}
 
-\section{The argument in one sentence}
+\section{The question, and what the data say}
 
-An earthquake degrades a single input that serves two opposing purposes. The same
-community capacity that \emph{deters stealth crime} also \emph{enables collective
-violence}. Damaging it therefore moves the two margins in opposite directions, and one
-shock shifts the \emph{composition} of disorder rather than its level.
+Does a damaging earthquake raise or suppress communal conflict in the villages it
+strikes? Economic theory does not settle the sign, and neither does the empirical
+literature. \citet{nel_righarts2008} find that disasters raise the risk of violent civil
+conflict and \citet{brancati2007} that earthquakes raise intrastate conflict, while
+\citet{slettebak2012} rejects the association outright and \citet{koubi2019} reports no
+consensus after reviewing the field.
 
-The dual-use premise is not new, though it is rarely applied to disasters.
-\citet{satyanath_et_al2017} show that dense associational life accelerated Nazi party
-entry, and \citet{bellows_miguel2009} that war exposure \emph{raises} local collective
-action in Sierra Leone. Social capital is an input to collective action of any kind,
-benign or otherwise. The disaster literature has taken the benign side:
-\citet{aldrich2012} treats social capital as the engine of post-disaster recovery, and
-\citet{cassar_et_al2017} and \citet{bai_li2021} find that shocks raise trust and
-participation. What follows takes the same input seriously on both sides.
+Across roughly $43{,}000$ Indonesian villages inside the mapped seismic-hazard zones and
+nineteen damaging earthquakes, first exposure at MMI $\geq$ VI lowers reported communal
+conflict by $1.5$ percentage points against a pre-exposure rate of $6.1$ per cent.
+
+That average conceals a reversal. The decline loads on the minority of villages that had
+already reported a communal episode. Among the roughly \textbf{nine in ten exposed
+villages with no prior conflict, the same shock raises onset} by $0.70$ percentage points
+against a counterfactual rate of $2.1$ per cent. In most villages an earthquake makes
+communal conflict \emph{more} likely, not less.
+
+A single average therefore answers the question badly. This appendix sets out why the
+sign should flip, what determines where it flips, and how far the evidence supports the
+explanation.
+
+\section{Why conflict alone cannot say why}
+
+An estimate on communal conflict, however well identified, cannot distinguish the reasons
+a village grows quieter. Fewer people, more police, better order, or a lost ability to
+organise all predict the same fall.
+
+The village census records theft, robbery and assault on the same form, in the same
+wave, from the same respondent. Those margins are not the finding. They are the
+instrument that identifies which account of the conflict result survives, because the
+competing accounts make different predictions across them.
+
+Everything that follows about theft is evidence about conflict.
 
 \section{The causal chain}
 
 \begin{center}
-\begin{tikzpicture}[scale=0.94,every node/.style={transform shape}]
-  \node[hd] (shock) at (0,0) {Earthquake, MMI $\geq$ VI\\{\scriptsize exogenous: tectonic parameters}};
-  \node[bx] (dam) at (0,-1.7) {Physical damage\\{\scriptsize housing, roads, signal, meeting places}};
-  \node[bx] (mot) at (-4.1,-3.6) {\textbf{Motive rises}\\{\scriptsize asset loss, economic stress}};
-  \node[bx] (cap) at (3.5,-3.6) {\textbf{Capacity falls}\\{\scriptsize night watch, \emph{gotong royong},}\\{\scriptsize venues, habits of coordination}};
-  \node[bx] (gua) at (0.3,-5.8) {Guardianship weakens\\{\scriptsize first use of the input}};
-  \node[bx] (mob) at (5.9,-5.8) {Mobilization weakens\\{\scriptsize second use of the same input}};
-  \node[bx] (thf) at (-2.1,-7.8) {\textbf{Theft rises}\\{\scriptsize stealth act, needs no coordination}};
-  \node[bx] (con) at (5.9,-7.8) {\textbf{Communal conflict falls}\\{\scriptsize mass fighting, needs coordination}};
-  \node[hd] (out) at (1.8,-9.7) {\textbf{The composition of disorder shifts}\\{\scriptsize not its level}};
-
-  \draw[ar] (shock) -- (dam);
-  \draw[ar] (dam) -- (mot);
-  \draw[ar] (dam) -- (cap);
-  \draw[ar] (cap) -- (gua);
-  \draw[ar] (cap) -- (mob);
-  \draw[ar] (mot) -- (thf);
-  \draw[ar] (gua) -- (thf);
-  \draw[ar] (mob) -- (con);
-  \draw[ar] (thf) -- (out);
-  \draw[ar] (con) -- (out);
-\end{tikzpicture}
+\makebox[\textwidth][c]{\includegraphics[width=1.22\textwidth]{fig_theory_of_change.pdf}}
 \end{center}
 
-The decisive theoretical step is the node on the right of the third row. Community
-capacity is not one channel but one \emph{dual-use input}. Without that step no
-framework can generate two opposite signs from a single shock, and the paper reduces to
-a reported correlation.
+The decisive feature is the crossing in the middle. Both forces reach both outcomes,
+but with different signs. On theft they agree, so the prediction is sharp. On communal
+conflict they disagree, so the prediction is conditional.
 
-Each arm has its own literature. The motive arm is the opportunity-cost tradition
-running from \citet{becker1968} through \citet{miguel_et_al2004} and
-\citet{dube_vargas2013}, with \citet{bazzi_blattman2014} as the standing sceptic and
-\citet{draca_machin2015} as the review. The guardianship arm is routine-activity
-theory, applied to disasters directly by \citet{cromwell_et_al1995}, who find informal
-guardianship \emph{rose} after Hurricane Andrew and crime fell. That the physical shock
-itself damages livelihoods is documented for Indonesia by
-\citet{gignoux_menendez2016} and \citet{kirchberger2017}, and across countries by
-\citet{cavallo_et_al2013}.
+This is why the paper cannot claim that earthquakes reduce communal conflict. It can
+claim that they shift the composition of disorder, and that the conflict response should
+vary systematically with what a village had to lose.
+
+\section{Why each arrow carries the sign it does}
+
+\textbf{Motive to theft, positive.} \citet{becker1968} treats crime as a choice under a
+budget constraint. Destroying income lowers the opportunity cost of time spent on
+illegal activity and raises the marginal value of what is stolen. Theft is the cheapest
+illegal act on offer: no confrontation, no accomplices, no capital. It absorbs a raised
+motive before any other margin does.
+
+\textbf{Motive to communal conflict, positive.} The same logic scales to group violence
+\citep{miguel_et_al2004, dube_vargas2013}. Turning out for a brawl costs a day's wage.
+When the wage falls, so does the cost of turning out. \citet{ray_esteban2017} add the
+grievance route: loss raises the perceived injustice that mobilisation feeds on. Both
+point the same way.
+
+\textbf{Capacity to theft, positive.} Routine-activity theory requires three things for a
+crime: a motivated offender, a suitable target, and the \emph{absence} of a capable
+guardian. The night watch is that guardian. \citet{cromwell_et_al1995} show the
+mechanism running in reverse after Hurricane Andrew, where informal guardianship rose and
+crime fell. Damaged and abandoned dwellings raise target suitability at the same time.
+
+\textbf{Capacity to communal conflict, negative.} Group violence is a coordination
+problem before it is a violence problem. Someone must convene, there must be a place to
+meet, and enough people must expect the others to show up. Associational density supplies
+exactly that, which is why \citet{satyanath_et_al2017} find it accelerated Nazi party
+entry rather than restraining it, and why \citet{bellows_miguel2009} find war exposure
+raising local collective action. Individual acts do not need this machinery. Group acts
+cannot proceed without it.
+
+The asymmetry is therefore not an assumption but a consequence of what each offence
+requires. Theft needs no one else. Mass fighting needs everyone else.
+
+\section{Where the framework is tested rather than confirmed}
+
+Robbery is the awkward case, and it is where the framework earns its keep. Robbery is
+uncoordinated, so a lapsed watch should help it, and a raised motive should raise it.
+Both forces predict a rise. It does not rise. What climbs is specifically the
+non-violent, economic act.
+
+That failure is informative in two directions. It rules out the pure opportunity-cost
+account, which cannot explain why theft and robbery part company. It also sits
+uncomfortably with a simple guardianship story, since the same absent watch should have
+deterred both. The most the evidence supports is that the rise is confined to the stealth
+margin, and the framework does not yet explain why the confrontational margin is exempt.
+
+Assault behaves similarly: motive predicts a rise, the capacity effect is ambiguous, and
+the estimate is null.
+
+\citet{bazzi_blattman2014} is the standing sceptic on the motive arm and
+\citet{draca_machin2015} the review. That the physical shock itself damages livelihoods
+is documented for Indonesia by \citet{gignoux_menendez2016} and \citet{kirchberger2017},
+and across countries by \citet{cavallo_et_al2013}.
 
 \section{Sign predictions, and why they are falsifiable}
 
+Separating the two forces makes clear which predictions are sharp and which are
+conditional.
+
 \begin{center}
 \small
-\begin{tabular}{@{}lccll@{}}
+\begin{tabular}{@{}lcccll@{}}
 \toprule
-Outcome & Needs coordination & Deterred by watch & Predicted & Estimated \\
+Outcome & Motive & Capacity & Net predicted & Estimated & \\
 \midrule
-Communal conflict & yes & --- & down & $-0.0152$ \\
-Theft & no, stealth & yes & up & $+0.0576$ \\
-Robbery & no, confrontational & yes & no rise & $-0.0137$ \\
-Assault & no & partly & $\approx 0$ & $-0.0035$ \\
+\textbf{Communal conflict} & $+$ & $-$ & \textbf{ambiguous} & $-0.0152$ & conditional \\
+Theft & $+$ & $+$ & up & $+0.0576$ & sharp \\
+Robbery & $+$ & $+$ & up & $-0.0137$ & \textbf{fails} \\
+Assault & $+$ & $\approx 0$ & up & $-0.0035$ & \textbf{fails} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-All four signs match. The evidence is carried by the pattern, not by any single
-coefficient. Theft's divergence from the definition-stable \emph{warga} outcome is
-$0.095$ with an earthquake block-bootstrap standard error of $0.034$, or $0.061$
-counting each earthquake once.
+Only theft has a sharp prediction, and it holds. The divergence between theft and the
+definition-stable \emph{warga} outcome is $0.095$ with an earthquake block-bootstrap
+standard error of $0.034$, or $0.061$ counting each earthquake once.
 
 The asymmetry between property and violent crime under income shocks is itself a
-regularity: \citet{mehlum_et_al2006} in nineteenth-century Germany,
-\citet{bignon_et_al2017} in phylloxera-era France, \citet{blakeslee_fishman2018} in
-India, and \citet{hardiman2025} for Indonesian rainfall shocks all recover property
-crime moving where violent crime does not.
+regularity: \citet{mehlum_et_al2006} in nineteenth-century Germany, \citet{bignon_et_al2017} in
+phylloxera-era France, \citet{blakeslee_fishman2018} in India, and
+\citet{hardiman2025} for Indonesian rainfall shocks all recover property crime moving
+where violent crime does not.
+
+\section{The sign on conflict flips, and that is the prediction}
+
+Because the two forces oppose on communal conflict, the average effect hides the
+structure. The framework predicts the net sign should turn on how much mobilizing
+capacity a village had to lose. Where there was machinery to destroy, the capacity arm
+dominates and conflict falls. Where there was little, the raised motive is unopposed and
+conflict rises.
+
+The split reported in section 1 is exactly that pattern. Conflict falls where there was
+machinery to destroy and rises where there was not. Villages with high \emph{gotong
+royong} participation, which had more capacity to lose, show a steeper decline
+($-0.0324$ under province-by-wave fixed effects, against a mean of $0.863$), which is the
+same ordering read off a continuous measure rather than a binary one.
+
+The structure can be written down. Let $M$ be the motive effect on communal conflict,
+positive and roughly common across villages, and let $C(K)$ be the capacity effect,
+negative and increasing in magnitude with pre-shock mobilizing capacity $K$. The net
+effect is
+\[
+  \tau(K) \;=\; M \;-\; C(K), \qquad C'(K) > 0, \quad C(0) \approx 0 .
+\]
+Three implications follow, and each is testable. The net effect is decreasing in $K$.
+There is a threshold $K^{*}$ at which it crosses zero. And at $K = 0$, where there is
+nothing to destroy, the shock raises conflict by the full motive effect.
+
+The two ends of that schedule are estimated with very different precision, and the
+appendix should not blur them. At the low end the onset rise of $0.70$ percentage points
+carries a standard error of $0.22$, so the motive effect is read cleanly. At the high end
+the decline among villages with an established conflict history is $-2.65$ points with a
+standard error of $1.66$, and it sits exactly where mean reversion cannot be separated
+from a treatment effect, since those villages enter the window from elevated levels.
+
+The defensible statement is therefore asymmetric. The rise where there was nothing to
+disorganise is identified. The fall where there was something is a concentration of the
+aggregate, not an independently identified effect. Reversion does not account for all of
+it: allowing villages with different 2005 baseline conflict to follow their own wave
+trends still leaves $-0.0125$ (standard error $0.0027$). But it accounts for some, and the
+subgroup estimate alone cannot say how much.
+
+This turns the heterogeneity from a robustness note into the central test. If $\tau$ does
+\emph{not} decline in pre-shock capacity, the framework is wrong.
+
+\section{Why the literature may have no stable sign}
+
+The disagreement recorded in section 1 has usually been read as a measurement or
+identification problem. The heterogeneity here suggests a simpler possibility: there may
+be no single sign to recover.
+
+Write the average effect as a mixture over two populations,
+\[
+  ATE \;=\; s \cdot ATT_{\text{no prior conflict}} \;+\; (1-s)\cdot ATT_{\text{prior conflict}},
+\]
+where $s$ is the share of exposed units with no conflict history. If the first term is
+positive and the second negative, the sign of the average is a function of $s$, not of
+the shock. A study drawn mostly from previously peaceful areas recovers a positive
+effect. A study drawn mostly from conflict-prone areas recovers a negative one. Both are
+correct about their own sample and neither describes a general effect.
+
+In this sample $s$ is roughly nine in ten, and the aggregate is still negative, which
+means the two arms are far apart in magnitude as well as sign.
+
+This is offered as a candidate explanation, not a demonstrated one. Establishing it would
+require showing that the samples behind \citet{brancati2007}, \citet{nel_righarts2008} and
+\citet{slettebak2012} differ in composition in the direction the mixture predicts, and
+that has not been done here. What the estimates support is the weaker and still useful
+claim: a physical shock can move conflict in opposite directions depending on prior
+conflict history, so an aggregate estimate can conceal economically important state
+dependence.
+
+\section{Why this pattern, in this setting}
+
+The framework says the sign should flip with capacity. It does not by itself say why
+Indonesian villages should look this way. Four features of the setting supply that.
+
+\textbf{Communal violence here is organised, and organisation is what a shock breaks.}
+\citet{barron_et_al2009} document that local conflict in Indonesia is mostly small-scale
+and recurrent, running along established disputes over land, water, and administrative
+boundaries rather than erupting spontaneously. \citet{horowitz2001} makes the general
+point that riots depend on rumour networks, mobilisers, and prior rehearsal. A village
+with a history of communal episodes has that apparatus in place. An earthquake damages
+precisely its physical substrate: roads become impassable, mobile signal drops, and the
+mosque or \emph{balai desa} where people would assemble is often among the first
+masonry structures to fail. The decline should therefore be largest where there was most
+apparatus, which is what the estimates show.
+
+\textbf{Where there was no apparatus, the shock creates new grounds for dispute.} Aid
+arrives and must be allocated, and allocation is itself a source of conflict
+\citep{dejuan2020, nunn_qian2014, crost_et_al2014}. Damage erases boundary markers and
+reopens land questions. Displacement puts groups in contact that were not before
+\citep{bazzi_et_al2019}. In villages with nothing to disorganise, these are net additions
+to the conflict hazard, and the estimated onset rise is what they produce.
+
+\textbf{Theft rises because the shock moves all three of its ingredients at once.} Routine
+activity requires a motivated offender, a suitable target, and no capable guardian. The
+income loss supplies the first \citep{gignoux_menendez2016, kirchberger2017}, damaged and
+temporarily abandoned dwellings supply the second, and the lapsed night watch removes the
+third. Few shocks move all three together, which is why the theft response is large
+relative to the conflict response.
+
+\textbf{Why theft and not robbery is the open question.} Robbery shares the offender and
+the absent guardian but not the empty house: it requires a victim present. If the rise
+were driven mainly by target availability rather than by motive or guardianship, robbery
+would not follow theft, and it does not. That reading is consistent with the estimates
+but is not established by them.
+
+\section{A rival reading the framework must face}
+
+Collective capacity may be \emph{redirected} rather than destroyed. Indonesian villages
+respond to disaster by mobilising \emph{gotong royong} for clearing and rebuilding, and a
+literature finds disasters raising rather than lowering social capital
+\citep{aldrich2012, cassar_et_al2017, bai_li2021}. \citet{garciahombrados2020} attributes
+the durable fall in Chilean property crime to exactly this strengthening.
+
+Under that reading conflict still falls, but for a different reason: the capacity exists
+and is absorbed by reconstruction, leaving no attention for disputes. Both readings
+predict the same conflict decline.
+
+They separate on the mediator. If capacity is destroyed, measured participation should
+fall. If it is redirected, measured participation should \emph{rise} while conflict falls.
+The village census records \emph{gotong royong} only from 2018, which is why this test has
+not been run, and it is among the first things three months of protected time would buy.
 
 \section{How the pattern rules out the rivals}
 
@@ -150,12 +312,8 @@ Outside policing & police presence rises & police-post presence does not rise \\
 \end{tabularx}
 \end{center}
 
-\section{What the disaster-conflict literature expects}
+\section{Competing accounts of the conflict result}
 
-The direct literature does not settle the sign. \citet{nel_righarts2008} find that
-disasters raise the risk of violent civil conflict, and \citet{brancati2007} that
-earthquakes raise intrastate conflict. \citet{slettebak2012} rejects the association
-outright. \citet{koubi2019} reviews the field and reports no consensus.
 \citet{dejuan2020} locate the mechanism in aid distribution rather than in the damage
 itself, which connects to a wider finding that transfers can move conflict in either
 direction \citep{nunn_qian2014, crost_et_al2014, berman_et_al2011, fetzer2020}.
@@ -210,7 +368,9 @@ security post trends throughout the panel. Each is short, flat, or confounded.
 Claim & Status \\
 \midrule
 The shock causes physical damage and economic stress & assumed, not measured here \\
-Communal conflict falls after exposure & identified; passes conditional parallel trends \\
+Communal conflict falls on average & identified; passes conditional parallel trends \\
+Onset rises where there was no prior conflict & identified; s.e.\ $0.22$ \\
+The fall concentrates in prior-conflict villages & \textbf{pattern, not identified}; s.e.\ $1.66$, reversion not separable \\
 Theft rises in the same villages and waves & identified; survives earthquake-level inference \\
 The composition shifts rather than the level & identified; this is what carries the paper \\
 Degraded collective capacity is the cause & \textbf{not identified}; the reading most consistent with the composition \\
@@ -221,17 +381,6 @@ Economic motive rises & \textbf{not tested}; PODES does not observe household ec
 
 The manuscript states this directly: guardianship is reported as the reading most
 consistent with the composition of crime, not as a channel that has been identified.
-
-\section{Heterogeneity already visible}
-
-The decline loads on the minority of villages that had already reported a communal
-episode. Among the roughly nine in ten exposed villages with no prior conflict, exposure
-\emph{raises} onset by $0.70$ percentage points against a counterfactual rate of $2.1$
-per cent.
-
-Villages with high \emph{gotong royong} participation show a steeper conflict decline
-($-0.0324$ under province-by-wave fixed effects, against a mean of $0.863$). This runs
-with the capacity reading and is among the few pieces of evidence that does.
 
 \section{What would close the gap}
 

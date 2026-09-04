@@ -102,16 +102,21 @@
   \begin{abstract}
     \setstretch{1.3}
     \noindent
-    Do earthquakes raise or suppress communal conflict? Combining seven
-    waves of Indonesia's village census (PODES, 2005--2024) with USGS ShakeMap
-    intensities in a staggered difference-in-differences design, we find the
-    evidence is compositional. Reported communal conflict falls while theft rises,
-    and the two differ significantly under both fixed-effect structures
-    ($p = 0.035$ under the stricter). Estimated event by event over 19
-    earthquakes, theft's divergence from the definition-stable communal outcome is
-    $0.095$ (bootstrap standard error $0.034$), or $0.061$ counting each
-    earthquake once. Among the nine in ten treated villages without prior
-    conflict, exposure raises onset by $0.70$ points against a $2.1$ percent rate.
+    Does a strong earthquake raise or suppress communal conflict? We show the question has no single answer: what a strong earthquake appears to do
+    depends on whether the village had conflict before. Combining seven waves of Indonesia's
+    village census (PODES, 2005--2024) with USGS ShakeMap intensities in a
+    staggered difference-in-differences design, we find that among the nine in
+    ten treated villages with no prior conflict, exposure raises onset by
+    $0.70$ percentage points (standard error $0.22$) against a $2.1$ percent
+    counterfactual rate, while the average decline of $1.5$ points is
+    concentrated in the minority where conflict was already established.
+    Disorder is also recomposed as much as reduced: reported communal conflict
+    falls while theft rises, and the two differ significantly under both
+    fixed-effect structures ($p = 0.035$ under the stricter), though the
+    contrast with the definition-stable communal series does not survive that
+    structure. Estimated event by event over 19 earthquakes, theft's divergence
+    from that series is $0.095$ (bootstrap standard error $0.034$). Onset and continuation can follow different processes, which offers one reason
+    aggregate estimates of disaster effects on conflict have been unstable.
 \end{abstract}
 
   \vspace{1cm}
@@ -126,25 +131,38 @@
 \section{Introduction}
 \label{sec:intro}
 
-Strong earthquakes do not simply make Indonesian villages more or less orderly.
-They change the kind of disorder villages report. After a village's first
-damage-level earthquake, reported communal conflict falls while theft rises
-sharply, on the same survey form, recorded by the same respondent, in the same
-year. Assault does not move and robbery falls. The central result is not that
-disasters restore order. It is that the form disorder takes changes:
-coordination-intensive violence recedes while stealth property crime climbs, a
-pattern most consistent with a shock that degrades the village's capacity for
-organised collective action.
+A strong earthquake does not have one effect on communal conflict. What it appears
+to do depends on whether the village had conflict to begin with. Among the roughly nine in ten villages a
+damaging earthquake strikes that had never reported communal conflict, exposure
+\emph{raises} the chance of a first episode by about a third against a low base.
+The average decline the same shock produces is concentrated in the minority of
+villages where conflict was already established. Averaged over both, the effect
+is negative and modest, and that average describes almost no village in the
+sample.
 
-This paper asks a question whose sign economic theory does not settle: does a
-strong earthquake raise or suppress communal conflict in the villages it
-strikes, and through which channels does it act? Large physical shocks are a
-recurring feature of life in hazard-prone developing countries, and communal
-violence is a development outcome in its own right: it destroys assets, deters
-investment, and erodes the local cooperation on which public goods provision
-depends \citep{barron_et_al2009}. The post-disaster period is also precisely
-when governments, security forces, and aid agencies decide how to allocate
-scarce resources between reconstruction and conflict prevention.
+This paper asks which margins of communal conflict a strong earthquake moves,
+and for whom, rather than whether it raises or suppresses conflict on average.
+The distinction is not a convenience. \citet{bazzi_blattman2014} make it the
+central methodological point of their study of economic shocks and conflict:
+onset and continuation follow different processes, and pooling them yields
+mistaken conclusions about how shocks and instability are related. Our results suggest one reason the disaster-conflict literature has struggled to
+recover a stable sign. If physical shocks affect the emergence and the
+persistence of conflict differently, an aggregate estimate depends on the mixture
+of previously peaceful and conflict-affected places a study happens to observe,
+and studies drawing on different populations can recover different signs while
+all of them report something true. Our data show the kind of state dependence
+that can generate such instability: first-time conflict rises among previously
+peaceful villages, while the aggregate decline is concentrated among villages
+with prior conflict. We cannot show that this composition accounts for the
+disagreement in the existing cross-national record, and we do not claim it does.
+
+Large physical shocks are a recurring feature of life in hazard-prone developing
+countries, and communal violence is a development outcome in its own right: it
+destroys assets, deters investment, and erodes the local cooperation on which
+public goods provision depends \citep{barron_et_al2009}. The post-disaster
+period is also precisely when governments, security forces, and aid agencies
+decide how to allocate scarce resources between reconstruction and conflict
+prevention.
 
 The empirical setting is Indonesia, the world's most seismically active large
 economy and a country with a long record of localized communal violence
@@ -398,9 +416,35 @@ state, estimate the episodic design alongside it, and test directly whether the
 effect decays.
 
 \paragraph{Testable implications.}
-The framework yields five predictions, each tested below. First, communal
-conflict should fall, because it is the only act in our data that requires both
-of the inputs the shock degrades (Section~\ref{sec:results}). Second, and most sharply, the four acts should separate by input rather than by
+The framework yields five predictions, each tested below. First, the effect on
+communal conflict should be \emph{state-dependent}, and the two margins should
+move in opposite directions. Sustaining or repeating organised inter-group
+violence is coordination-intensive: it draws on the standing arrangements, the
+repeated assembly and the mobilization along group lines that the shock degrades,
+so where conflict is already established its continuation should weaken. A
+\emph{first} episode asks much less of that organisation and much more of a
+trigger. It is typically the escalation of an isolated incident, and the shock
+supplies such incidents: asset loss, contestable relief, and the rise in
+individual predation the same capacity loss permits. So in villages with no conflict to continue, onset should rise even as capacity
+falls. The identifying assumption is stated plainly, because the two ingredients
+alone do not sign the margins: continuation is capacity-elastic and
+trigger-inelastic, since where organisation already exists triggers are not
+scarce, while onset is the reverse, since where no organisation exists the
+binding constraint is the incident that starts things. \citet{bazzi_blattman2014}
+make the separation of these margins an explicit methodological lesson of their
+study of economic shocks and conflict, observing that onset and continuation
+follow different processes and that ignoring that time dependence yields
+mistaken conclusions. Their price shocks leave onset unmoved, which is what our
+framework expects of a shock that transfers income without destroying the
+physical settings of daily life; a damaging earthquake differs precisely in
+supplying the incidents an onset requires. The Indonesian record documents both
+halves: \citet{barron_sharpe2008} describe established local conflict as
+cyclical and retaliatory, grounded in a locality's own conflict history, and
+trace the path into first-time violence through isolated incidents, among them
+vigilante responses to theft and to accusation, that escalate into group
+clashes. We test the two margins separately
+(Sections~\ref{sec:results} and~\ref{subsec:local}) and report the average they
+combine into rather than in place of them. Second, and most sharply, the four acts should separate by input rather than by
 motive, in the pattern just set out (Section~\ref{subsec:crime_discrimination}). A story in
 which the shock simply raises the motive for predation predicts theft and robbery
 moving together, so the robbery margin distinguishes that account from ours; it
@@ -883,8 +927,8 @@ own wave trends, which is precisely the design that allows conflict-prone villag
 to revert along their own trajectory, still leaves the effect at $-0.0125$ (standard error $0.0027$). Reversion can absorb part of the
 decline but not the whole of it. What it does bound is where the decline lives:
 the effect loads on the fewer than one in ten villages with a prior conflict
-episode, so the claim we defend is suppression where conflict already occurred,
-not prevention of onset.
+episode, so the aggregate decline is concentrated where conflict had already occurred; it
+does not describe prevention of first-time conflict.
 
 \begin{table}[H]
   \centering
@@ -1864,7 +1908,27 @@ the shock does not pacify. We read the local design as corroborating the
 carry the onset result forward as a stated limit on what the level estimate
 describes. Table~\ref{tab:onset} reports the split, the pooled matched estimates under both
 clustering choices, and the raw onset rates behind them;
-Appendix~\ref{app:local_detail} reports the fixed-effect structure and the matching.
+Appendix~\ref{app:local_detail} reports the fixed-effect structure and the
+matching.
+
+The split also lets us put the framework's state-dependence assumption at risk
+rather than merely assert it. Section~\ref{sec:theory} holds that continuation is
+capacity-elastic while onset is trigger-elastic, which implies something that
+could have failed: the pre-determined capacity moderator that predicts the
+aggregate decline should not moderate first-time conflict. Interacting first
+exposure with baseline mobile signal inside the matched design, the onset
+interaction is $-0.0040$ (standard error $0.0060$, $p = 0.51$), against
+$-0.0201$ ($0.0071$) for the same moderator on the aggregate outcome under the
+preferred specification. The capacity moderator that strongly predicts the
+aggregate decline does not significantly moderate first-time conflict, which is
+what the framework expects if capacity is not the binding margin for a first
+episode; we state the limit alongside it, since the onset interaction is
+imprecise and its interval does not exclude moderation of a size that would
+matter. On the continuation side the interaction is $-0.0279$ ($0.0360$) and
+points in the predicted direction, turning a positive effect among villages
+without baseline signal into a negative one among villages with it, but with
+$559$ treated pre-exposure cells the relevant support is too small to
+distinguish that pattern from noise, and we do not read it as evidence.
 
 \begin{table}[H]
   \centering
@@ -2030,8 +2094,11 @@ by two ten-thousandths. On the definition-consistent \emph{warga} outcome the
 pooled estimate is $-0.0060$ ($p = 0.075$); under the most conservative
 province-level wild-cluster bootstrap the composite clears 5 percent on the
 \emph{two-way fixed-effects} benchmark ($p = 0.040$) while \emph{warga} does not
-($p = 0.255$). The same test applied to the benchmark is no kinder: the pooled CS(2021) ATT does \emph{not} reject under the same bootstrap
-($p = 0.16$). With 28 clusters this is the least powerful inference in the paper,
+($p = 0.255$). The same concern applied to the benchmark leaves it marginal rather than clear.
+A wild-cluster bootstrap is not available for CS(2021), so the analogous
+conservative choice is to cluster its influence function on the $28$ provinces:
+the pooled ATT is then $-0.0150$ (standard error $0.0081$, $p = 0.064$),
+short of 5 percent. With 28 clusters this is the least powerful inference in the paper,
 but it is also the most conservative, and under it the level result is not established on the CS(2021) benchmark. The stacked event design
 is carried by the larger earthquakes, and the equal-event mean is not
 distinguishable from zero. The parallel-trends evidence is mixed under the
@@ -2288,8 +2355,8 @@ kabupaten-level clustering leave the composite estimate significant. Province-le
 clustering is a deliberately conservative check with few clusters and a
 correspondingly large loss of precision: the two-way fixed-effects composite still
 clears 5 percent analytically ($t = -2.64$) and under a wild-cluster bootstrap
-($p = 0.040$), while \emph{warga} does not ($p = 0.255$) and the pooled CS(2021)
-ATT does not reject either ($p = 0.16$). This
+($p = 0.040$), while \emph{warga} does not ($p = 0.255$), and the pooled CS(2021) ATT under
+province clustering is marginal ($p = 0.064$). This
 pattern, in which standard errors rise monotonically from village to
 kabupaten to province, is exactly what within-region spatial correlation in
 earthquake exposure and conflict predicts, and it does not overturn the
@@ -3651,8 +3718,8 @@ coefficient $-0.0269$), give SE $= 0.0080$--$0.0095$ across distance cutoffs of
 Alternative clustering brackets these: kabupaten-level clustering keeps the
 estimate significant, while province-level clustering (few clusters) is the
 conservative bound, at which a wild-cluster bootstrap still rejects at 5 percent
-for the two-way fixed-effects estimate ($p = 0.040$) but not for the pooled
-CS(2021) ATT ($p = 0.16$). The ordering
+for the two-way fixed-effects estimate ($p = 0.040$) but not, at 5 percent, for the pooled CS(2021) ATT under province clustering
+($p = 0.064$). The ordering
 (village-clustered $<$ Conley $<$ kabupaten $<$ province) is
 exactly as spatial correlation predicts, and the effect remains significant
 under the distance-based correction appropriate for a localized physical

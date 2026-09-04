@@ -6,11 +6,13 @@ Menggantikan bagian 4–7 `stage7_promoter_report_theory_of_change_data_suitabil
 
 ---
 
-## 1. Inti argumennya dalam satu kalimat
+## 1. Inti argumennya
 
-Gempa merusak satu input yang dipakai bersama oleh dua hal berlawanan — input yang **menghalangi kejahatan diam-diam** sekaligus **memungkinkan kekerasan kolektif** — sehingga satu guncangan menggeser *komposisi* kekacauan, bukan tingkatnya.
+Gempa menggerakkan dua gaya yang **mendorong konflik komunal ke arah berlawanan**. Ia menaikkan motif dengan menghancurkan pendapatan, dan ia merusak kapasitas kolektif yang dibutuhkan untuk mengorganisasi kekerasan.
 
-Itulah kenapa konflik komunal turun dan pencurian naik pada desa dan gelombang yang sama.
+**Tanda bersih pada konflik komunal karena itu tidak ditentukan di muka.** Ia bergantung pada seberapa banyak kapasitas mobilisasi yang dimiliki desa untuk hilang.
+
+Pada pencurian, kedua gaya mendorong ke arah yang **sama** — pencurian tidak butuh organisasi, dan kapasitas yang seharusnya menghalanginya justru kapasitas yang sedang rusak. Pencurian tegas di mana konflik komunal tidak, dan asimetri itulah yang dieksploitasi paper.
 
 ---
 
@@ -18,44 +20,51 @@ Itulah kenapa konflik komunal turun dan pencurian naik pada desa dan gelombang y
 
 ```mermaid
 flowchart TD
-    A["Gempa MMI ≥ VI<br/><i>eksogen: parameter tektonik</i>"] --> B["Kerusakan fisik<br/>rumah, jalan, sinyal, tempat berkumpul"]
+    A["Gempa MMI ≥ VI"] --> B["Kerusakan fisik"]
+    B --> C["<b>Motif naik</b><br/>pendapatan hancur"]
+    B --> D["<b>Kapasitas turun</b><br/>ronda, gotong royong, venue"]
 
-    B --> C["<b>MOTIF naik</b><br/>kerugian aset, tekanan ekonomi<br/>→ imbal hasil apropriasi naik"]
-    B --> D["<b>KAPASITAS turun</b><br/>ronda, gotong royong,<br/>venue, kebiasaan koordinasi"]
+    C -->|"+"| E["<b>Pencurian</b><br/>tak butuh organisasi"]
+    C -->|"+ motif naik"| F["<b>Konflik komunal</b><br/>butuh organisasi"]
+    D -->|"+ penjagaan hilang"| E
+    D -->|"− tak bisa mengorganisasi"| F
 
-    D --> E["Penjagaan melemah<br/><i>fungsi 1 dari input yang sama</i>"]
-    D --> F["Mobilisasi melemah<br/><i>fungsi 2 dari input yang sama</i>"]
-
-    C --> G["<b>Pencurian ↑</b><br/>tindakan diam-diam,<br/>tak butuh koordinasi"]
-    E --> G
-    F --> H["<b>Konflik komunal ↓</b><br/>perkelahian massal,<br/>butuh koordinasi"]
-
-    G --> I["<b>Komposisi kekacauan bergeser</b><br/>bukan tingkat kekacauan"]
-    H --> I
+    E --> G["Kedua gaya searah<br/><b>naik, tegas</b>"]
+    F --> H["Gaya berlawanan<br/><b>tanda bergantung</b><br/><b>kapasitas pra-guncangan</b>"]
 
     style C fill:#fff4e6,stroke:#d97706
     style D fill:#e6f0ff,stroke:#2563eb
-    style I fill:#f0f0f0,stroke:#333,stroke-width:2px
+    style H fill:#f0f0f0,stroke:#333,stroke-width:2px
 ```
 
-**Langkah teoretis yang menentukan** ada di kotak biru. Kapasitas komunitas bukan satu saluran, melainkan **input dwiguna**. Merusaknya menekan dua margin ke arah berlawanan. Tanpa langkah ini, tidak ada kerangka yang bisa menghasilkan dua tanda berbeda dari satu guncangan.
+**Yang menentukan adalah persilangan di tengah.** Kedua gaya menjangkau kedua outcome, tapi dengan tanda berbeda. Pada pencurian keduanya sepakat, jadi prediksinya tajam. Pada konflik komunal keduanya berlawanan, jadi prediksinya bersyarat.
+
+Inilah sebabnya paper **tidak bisa** mengklaim gempa menurunkan konflik komunal. Yang bisa diklaim: gempa menggeser komposisi kekacauan, dan respons konflik mestinya bervariasi sistematis menurut apa yang dimiliki desa untuk hilang.
 
 ---
 
-## 3. Prediksi tanda — inilah yang membuatnya bisa diuji
+## 3. Prediksi tanda — hanya satu yang tajam
 
-| Outcome | Butuh koordinasi? | Dihalangi ronda? | Prediksi | Hasil (common sample) |
-|---|---|---|---|---|
-| Konflik komunal | **ya** | — | ↓ | **−0,0152** ✓ |
-| Pencurian | tidak, diam-diam | **ya** | ↑ | **+0,0576** ✓ |
-| Perampokan | tidak, tapi konfrontatif | ya | tidak naik | **−0,0137** ✓ |
-| Penganiayaan | tidak | sebagian | ≈ 0 | **−0,0035** ✓ |
+| Outcome | Motif | Kapasitas | Prediksi bersih | Hasil | |
+|---|---|---|---|---|---|
+| Pencurian | + | + | **naik** | +0,0576 | tajam |
+| Konflik komunal | + | − | **ambigu** | −0,0152 | bersyarat |
+| Perampokan | + | + | naik | −0,0137 | **gagal** |
+| Penganiayaan | + | ≈ 0 | naik | −0,0035 | **gagal** |
 
-Keempat tanda cocok. Yang membawa bukti bukan satu koefisien, melainkan **polanya**.
+Hanya pencurian yang prediksinya tajam, dan itu terpenuhi. Divergensi terhadap *warga*: 0,095, SE bootstrap gempa 0,034.
 
-Divergensi pencurian terhadap *warga* (outcome dengan definisi stabil): **0,095**, SE bootstrap gempa **0,034**; **0,061** bila tiap gempa dihitung sekali.
+Perampokan dan penganiayaan justru tempat kerangkanya **diuji**, bukan dikonfirmasi. Motif murni memprediksi keduanya ikut naik bersama pencurian. Keduanya tidak. Itulah yang menyingkirkan opportunity cost murni dan menyisakan lengan kapasitas bekerja.
 
----
+## 3b. Tanda pada konflik berbalik — dan itu prediksinya
+
+Karena kedua gaya berlawanan pada konflik komunal, **rata-rata menyembunyikan strukturnya**. Kerangka memprediksi tanda bersih bergantung pada seberapa banyak kapasitas yang dimiliki desa untuk hilang.
+
+Datanya menunjukkan persis pembelahan itu. Penurunan menumpuk pada minoritas desa yang sudah pernah melaporkan konflik. Di sekitar **sembilan dari sepuluh desa terpapar tanpa riwayat konflik, keterpaparan justru menaikkan onset** 0,70 poin terhadap laju kontrafaktual 2,1 persen. Desa dengan gotong royong tinggi — yang punya lebih banyak untuk hilang — menunjukkan penurunan lebih tajam (−0,0324).
+
+**Jadi judul yang jujur bukan "gempa menurunkan konflik komunal".** Di mayoritas desa terpapar, gempa menaikkannya. Yang turun adalah konflik di tempat yang memang sudah terorganisasi untuknya, dan rata-rata negatif karena penurunan itu besar.
+
+Ini mengubah heterogenitas dari catatan robustness menjadi **uji utamanya**. Kalau respons konflik ternyata tidak menurun dalam kapasitas pra-guncangan, kerangkanya salah.
 
 ## 4. Bagaimana pola itu menyingkirkan penjelasan saingan
 
