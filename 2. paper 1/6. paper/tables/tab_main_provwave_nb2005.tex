@@ -1,7 +1,7 @@
 \begin{table}[htbp]\centering
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \caption{Strong Shaking and Communal Conflict: Province $\times$ Wave Fixed Effects, Always-Treated Cohort Excluded\label{tab:provwave}}
-\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{3pt}\footnotesize
 \begin{tabular}{l*{4}{c}}
 \toprule
                     &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}\\
@@ -15,9 +15,6 @@ Effect (\% of pre-exposure mean)&       -22.3         &       -22.2         &   
 Pre-trend joint $p$ &       0.607         &       0.540         &       0.197         &       0.299         \\
 Observations        &     234,465         &     234,465         &     200,970         &     234,465         \\
 \bottomrule
-\end{tabular}}
-
-\par\vspace{0.6ex}
-\noindent\begin{minipage}{\textwidth}\footnotesize Standard errors clustered at village level in parentheses. All columns include village and province $\times$ wave fixed effects. The always-treated cohort (villages already exposed when the panel opens, 9,856 of 43,351) is excluded, which removes the units that have no pre-period; earlier-treated staggered cohorts can still serve as controls for later ones, as Section~\ref{sec:robustness} reports. Pre-trend joint $p$ tests leads at $-4$, $-3$ and $-2$ against zero. * p$<$0.1, ** p$<$0.05, *** p$<$0.01\end{minipage}
+\multicolumn{5}{p{0.95\textwidth}}{\footnotesize Standard errors clustered at village level in parentheses. All columns include village and province $\times$ wave fixed effects. The always-treated cohort (villages already exposed when the panel opens, 9,856 of 43,351) is excluded, which removes the units that have no pre-period; earlier-treated staggered cohorts can still serve as controls for later ones, as Section 6.2 reports. Pre-trend joint $p$ tests leads at $-4$, $-3$ and $-2$ against zero. * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
 \end{table}
-

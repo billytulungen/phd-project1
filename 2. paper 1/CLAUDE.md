@@ -1,4 +1,4 @@
-# Paper 1: "Motive Without Mobilization? Earthquakes and Communal Conflict in Indonesia"
+# Paper 1: "Do Earthquakes Suppress Communal Conflict? Composition and Onset Evidence from Indonesian Villages"
 
 > Judul lama "Crack Beneath and Between: Earthquakes and Communal Conflict in
 > Indonesia's Seismic Zone" sudah tidak dipakai (diganti 2026-07-07). Judul di

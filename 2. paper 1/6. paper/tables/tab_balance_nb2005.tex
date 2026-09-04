@@ -1,4 +1,4 @@
-\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{3pt}\footnotesize
 \begin{tabular}{l*{3}{c}}
 \toprule
                     &Eventually treated&Never treated& Norm. diff.\\
@@ -14,7 +14,5 @@ Police post present &       0.168&       0.114&       0.157\\
 Number of health centers&       0.722&       0.455&       0.378\\
 Internet available  &       0.038&       0.035&       0.013\\
 \bottomrule
-\end{tabular}}
-
-\par\vspace{0.6ex}
-\noindent\begin{minipage}{\textwidth}\footnotesize Village characteristics measured in levels at the 2005 PODES wave, which pre-dates first exposure for every identified treatment cohort. Eventually treated: villages with window-aligned first MMI\(\geq\)VI exposure in 2008--2024 (n = 3207); never treated: villages in the same KRB Medium/High hazard zones with no MMI\(\geq\)VI exposure through 2024 (n = 30288). Norm.\ diff.\ is the normalized difference of Imbens and Wooldridge (2009), \((m\_T - m\_C)/\sqrt{(s\_T^2 + s\_C^2)/2}\), a scale-free measure; the conventional threshold for concern is 0.25. This is a descriptive balance check, not a hypothesis test, so no standard errors or significance stars apply. Numeric formatting here (3 decimal places, no thousands separator) differs cosmetically from the hand-typeset version of this table.\end{minipage}
+\multicolumn{4}{p{0.95\textwidth}}{\footnotesize Village characteristics measured in levels at the 2005 PODES wave, which pre-dates first exposure for every identified treatment cohort. Eventually treated: villages with window-aligned first MMI\(\geq\)VI exposure in 2008--2024 (n = 3207); never treated: villages in the same KRB Medium/High hazard zones with no MMI\(\geq\)VI exposure through 2024 (n = 30288). Norm.\ diff.\ is the normalized difference of Imbens and Wooldridge (2009), \((m\_T - m\_C)/\sqrt{(s\_T^2 + s\_C^2)/2}\), a scale-free measure whose conventional threshold for concern is 0.25. This is a descriptive balance check, not a hypothesis test, so no standard errors or significance stars apply.}\\
+\end{tabular}

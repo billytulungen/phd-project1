@@ -223,9 +223,15 @@ file write fh " earthquake and the survey wave fixed, but not region, soil, or t
 file write fh " treated and felt-control villages differ; it identifies the incremental effect of" _n
 file write fh " shaking crossing the damage threshold within a common earthquake. \(N = " %9.0fc (`n_stacked_obs') "\) stacked village-waves (" %9.0fc (`n_treat_pre') " treated and" _n
 file write fh " " %9.0fc (`n_control_pre') " felt-control pre-treatment cells). The same coefficient is shown under three" _n
+* Frasa disusun dari cond() lengkap, bukan menyisipkan satu kata ke dalam kalimat.
+* Versi lama menulis "and `sigword_e' under the most demanding ..." yang menjadi
+* "and no under the most demanding ..." begitu koefisiennya tidak signifikan.
+local phrase_k = cond("`sigword_k'"=="no","is not significant under kabupaten clustering","at the `sigword_k' level under kabupaten clustering")
+local join_k   = cond("`sigword_k'"=="no",", but it","and")
+local phrase_e = cond("`sigword_e'"=="no","but is not significant under the most demanding `n_events'-cluster earthquake-level inference","and at the `sigword_e' level under the most demanding `n_events'-cluster earthquake-level inference")
 file write fh " clustering choices. The composite effect is significant at the `sigword_v' level" _n
-file write fh " under village clustering, `sigword_k' under kabupaten clustering, and `sigword_e'" _n
-file write fh " under the most demanding `n_events'-cluster earthquake-level inference, and it survives" _n
+file write fh " under village clustering `join_k' `phrase_k'," _n
+file write fh " `phrase_e', and it survives" _n
 file write fh " the pre-trend diagnostics only in part: the composite pre-lead is \(+0.015\)" _n
 file write fh " (\(p=0.03\)) and the pre-window placebo \(p=0.06\), neither of which is a clean pass," _n
 file write fh " alongside a last-pre-wave-only baseline" _n

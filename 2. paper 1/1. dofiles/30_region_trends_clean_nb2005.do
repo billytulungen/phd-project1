@@ -124,7 +124,7 @@ file write fh " the effect changes to \(" %7.4f (`pw_b') "\), staying `=cond(`pw
 file write fh " kabupaten clustering, and the definition-stable \emph{warga} margin `=cond(`pww_p'<0.1,"survives at conventional levels","does not survive")'. The decline is therefore partly regional, with a smaller within-province" _n
 file write fh " component surviving. Because these fixed effects absorb most of the regional" _n
 file write fh " variation from which communal conflict is identified, this specification is a" _n
-file write fh " demanding lower bound. \sym{**} \(p<0.05\), \sym{***} \(p<0.01\).}\\" _n
+file write fh " more demanding within-province estimate. \sym{**} \(p<0.05\), \sym{***} \(p<0.01\).}\\" _n
 file write fh "\end{tabular}" _n
 file close fh
 

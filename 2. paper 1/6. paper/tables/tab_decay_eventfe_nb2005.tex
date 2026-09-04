@@ -1,7 +1,7 @@
 \begin{table}[htbp]\centering
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \caption{Decay of the Effect with Time Since Shaking, Earthquake Fixed Effects\label{tab:decayevent}}
-\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{3pt}\footnotesize
 \begin{tabular}{l*{3}{c}}
 \toprule
                     &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
@@ -28,9 +28,6 @@
 Decay test $p$ (recent = distant)&      0.2642         &      0.5557         &      0.0121         \\
 Observations        &     303,456         &     303,456         &     260,105         \\
 \bottomrule
-\end{tabular}}
-
-\par\vspace{0.6ex}
-\noindent\begin{minipage}{\textwidth}\footnotesize Months elapsed between the most recent MMI $\geq$ VI shaking and the survey. Village, province $\times$ wave, and EARTHQUAKE fixed effects throughout. Event fixed effects are essential rather than optional: without them each lag window is dominated by a different earthquake in a different wave, and the profile looks flat for reasons of composition rather than timing. Identification is therefore within-exposed and across elapsed time, not exposed versus unexposed. The 120+ month bin is collinear with the event effects and is absorbed. Decay test compares the two most recent bins against the two most distant. * p$<$0.1, ** p$<$0.05, *** p$<$0.01\end{minipage}
+\multicolumn{4}{p{0.95\textwidth}}{\footnotesize Months elapsed between the most recent MMI $\geq$ VI shaking and the survey. Village, province $\times$ wave, and EARTHQUAKE fixed effects throughout. Event fixed effects are essential rather than optional: without them each lag window is dominated by a different earthquake in a different wave, and the profile looks flat for reasons of composition rather than timing. Identification is therefore within-exposed and across elapsed time, not exposed versus unexposed. The 120+ month bin is collinear with the event effects and is absorbed. Decay test compares the two most recent bins against the two most distant. * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
 \end{table}
-

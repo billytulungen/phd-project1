@@ -61,29 +61,48 @@ print(f"[sync] identik {same}, disalin {copied}, "
       f"milik coverage/ {skipped}, tanpa kembaran {orphan}")
 
 # ── penjaga lebar halaman ─────────────────────────────────────────────────────
-# Tabel esttab di bawah ini melebihi \textwidth pada kompilasi paper. esttab
-# tidak punya opsi lebar, jadi penjaga disisipkan di salinan 6. paper/tables/
-# setelah sinkronisasi; 5. output/tables/ tetap keluaran Stata mentah.
-# Tambahkan nama file ke daftar ini kalau pdflatex melaporkan Overfull \hbox
-# pada tabel esttab yang lain.
-WIDE = ["tab_main_provwave_prog_nb2005.tex"]
+# esttab menulis catatan tabel sebagai deretan baris \multicolumn{N}{l}{...} yang
+# TIDAK membungkus, sehingga catatan panjang menembus margin. Selama ini itu
+# ditambal tangan di salinan 6. paper/ dengan \resizebox atau minipage, dan
+# tambalan itu hilang setiap kali skrip ini berjalan. Sekarang perbaikannya
+# dilakukan di sini: baris-baris catatan yang berurutan digabung jadi SATU sel
+# p{} berlebar tetap, yang membungkus sendiri. Isinya tidak berubah, hanya
+# pembungkusnya, jadi transformasi ini aman untuk semua tabel esttab.
+NOTE_ROWS = re.compile(r"(?:\\multicolumn\{(\d+)\}\{l\}\{\\footnotesize [^\n]*?\}\\\\\n){2,}")
+ONE_NOTE  = re.compile(r"\\multicolumn\{\d+\}\{l\}\{\\footnotesize ([^\n]*?)\}\\\\")
+
+def wrap_notes(txt):
+    """Gabungkan baris catatan esttab yang berurutan jadi satu sel yang membungkus."""
+    m = NOTE_ROWS.search(txt)
+    if not m:
+        return txt, 0
+    ncol = m.group(1)
+    notes = ONE_NOTE.findall(m.group(0))
+    merged = ("\\multicolumn{" + ncol + "}{p{0.95\\textwidth}}{\\footnotesize "
+              + " ".join(notes) + "}\\\\\n")
+    return txt[:m.start()] + merged + txt[m.end():], len(notes)
+
+# Tabel yang selain itu masih perlu pengecilan font/padding.
+WIDE = ["tab_main_provwave_prog_nb2005.tex", "tab_balance_nb2005.tex",
+        "tab_main_provwave_nb2005.tex", "tab_decay_eventfe_nb2005.tex"]
 GUARD = r"\setlength{\tabcolsep}{3pt}\footnotesize" + "\n"
 
-guarded = 0
-for name in WIDE:
-    f = DST / name
-    if not f.exists():
-        print(f"  [lebar] LEWAT (tidak ada): {name}")
+wrapped = guarded = 0
+for f in sorted(DST.glob("*.tex")):
+    if f.name in owned:
         continue
     txt = f.read_text()
-    if "tabcolsep" in txt:
-        continue
-    i = txt.find(r"\begin{tabular}")
-    if i < 0:
-        print(f"  [lebar] LEWAT (tanpa tabular): {name}")
-        continue
-    f.write_text(txt[:i] + GUARD + txt[i:])
-    print(f"  [lebar] penjaga disisipkan: {name}")
-    guarded += 1
+    new_txt, n = wrap_notes(txt)
+    if n:
+        wrapped += 1
+        print(f"  [lebar] {n} baris catatan dibungkus: {f.name}")
+    if f.name in WIDE and "tabcolsep" not in new_txt:
+        i = new_txt.find(r"\begin{tabular}")
+        if i >= 0:
+            new_txt = new_txt[:i] + GUARD + new_txt[i:]
+            guarded += 1
+            print(f"  [lebar] penjaga font dipasang: {f.name}")
+    if new_txt != txt:
+        f.write_text(new_txt)
 
-print(f"[sync] penjaga lebar dipasang pada {guarded} tabel")
+print(f"[sync] catatan dibungkus pada {wrapped} tabel, penjaga font pada {guarded}")

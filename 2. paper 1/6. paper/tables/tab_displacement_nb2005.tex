@@ -1,4 +1,4 @@
-\sbox{\tabnotebox}{%
+{
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{l*{3}{c}}
 \toprule
@@ -20,9 +20,6 @@ Constant            &      0.0314\sym{***}&      0.0314\sym{***}&      0.0279\sy
 Baseline conflict mean&       0.026         &       0.026         &       0.026         \\
 Observations        &     212,016         &     212,016         &     212,016         \\
 \bottomrule
+\multicolumn{4}{p{0.95\textwidth}}{\footnotesize Sample: never-treated villages in the KRB Medium/High zone (villages whose nearest already-treated village is used to build a time-varying proximity ring). Ring dummies indicate the distance band (0-25, 25-50, 50-100 km) to the nearest treated village (any window-aligned first exposure at or before the current wave, including the always-treated 2005 cohort); rings are mutually exclusive and time-varying. Villages more than 100 km from any treated village are the omitted pure-control group. Column (3) adds province x wave fixed effects, absorbing the regional earthquake-year shock that drives ring exposure. Standard errors clustered as indicated in parentheses. * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
 \end{tabular}
 }
-\usebox{\tabnotebox}
-
-\par\vspace{0.6ex}
-\noindent\begin{minipage}{\wd\tabnotebox}\footnotesize Sample: never-treated villages in the KRB Medium/High zone (villages whose nearest already-treated village is used to build a time-varying proximity ring). Ring dummies indicate the distance band (0-25, 25-50, 50-100 km) to the nearest treated village (any window-aligned first exposure at or before the current wave, including the always-treated 2005 cohort); rings are mutually exclusive and time-varying. Villages more than 100 km from any treated village are the omitted pure-control group. Column (3) adds province x wave fixed effects, absorbing the regional earthquake-year shock that drives ring exposure. Standard errors clustered as indicated in parentheses. * p$<$0.1, ** p$<$0.05, *** p$<$0.01\end{minipage}

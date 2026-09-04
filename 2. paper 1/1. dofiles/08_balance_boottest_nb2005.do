@@ -193,11 +193,11 @@ esttab matrix(baltab, fmt(%9.3f %9.3f %9.3f)) using "5. output/tables/tab_balanc
         "exposure for every identified treatment cohort. Eventually treated: villages with" ///
         "window-aligned first MMI\(\geq\)VI exposure in 2008--2024 (n = `n_evtreat'); never treated:" ///
         "villages in the same KRB Medium/High hazard zones with no MMI\(\geq\)VI exposure through 2024" ///
-        "(n = `n_never'). Norm.\ diff.\ is the normalized difference of Imbens and Wooldridge (2009)," ///
-        "\((m_T - m_C)/\sqrt{(s_T^2 + s_C^2)/2}\), a scale-free measure; the conventional threshold for" ///
-        "concern is 0.25. This is a descriptive balance check, not a hypothesis test, so no standard" ///
-        "errors or significance stars apply. Numeric formatting here (3 decimal places, no thousands" ///
-        "separator) differs cosmetically from the hand-typeset version of this table.")
+        "(n = `n_never'). Norm.\ diff.\ is the normalized difference of" ///
+        "Imbens and Wooldridge (2009), \((m_T - m_C)/\sqrt{(s_T^2 + s_C^2)/2}\)," ///
+        "a scale-free measure whose conventional threshold for concern is 0.25." ///
+        "This is a descriptive balance check, not a hypothesis test, so no" ///
+        "standard errors or significance stars apply.")
 
 capture confirm file "5. output/tables/tab_balance_nb2005.tex"
 if _rc {

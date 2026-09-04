@@ -283,7 +283,12 @@ preserve
     * value below is read back out of the verified dataset built above
     * (col1_event .. col5_onset), not typed by hand.
     file open ftab using "5. output/tables/tab_event_audit_nb2005.tex", write text replace
-    file write ftab "\begin{tabular}{llccc}" _n
+    * Penjaga lebar halaman (2026-09-05). Sebelumnya tabel ini muat hanya karena
+    * pembungkus \resizebox yang ditambahkan tangan di salinan 6. paper/tables/,
+    * yang akan terhapus setiap kali sync_paper_tables.py berjalan. Sekarang
+    * penjaganya ikut ditulis do-file, jadi tabelnya muat tanpa suntingan tangan.
+    file write ftab "\setlength{\tabcolsep}{3pt}\footnotesize" _n
+    file write ftab "\begin{tabular}{@{}llccc@{}}" _n
     file write ftab "\toprule" _n
     file write ftab "Earthquake (region) & Date & Max MMI & First-treated & Onset PODES \\" _n
     file write ftab " & & (village) & villages & wave \\" _n

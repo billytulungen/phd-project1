@@ -214,9 +214,9 @@ file write fh `" \$[\text{enum}(t{-}1)+1\text{mo},\,\text{enum}(t){-}1\text{yr}{
 file write fh `" non-absorbing (can switch 0\$\to\$1\$\to\$0). Source: USGS ShakeMap event-level"' _n
 file write fh `" rasters; PODES 2005--2024 (7 waves). Sample: KRB Medium/High seismic hazard,"' _n
 file write fh `" native 2005 village boundaries (nb2005). Column (1) TWFE:"' _n
-file write fh `" \texttt{reghdfe} with lagged controls; SE clustered at village level."' _n
+file write fh `" \texttt{reghdfe} with baseline covariates; SE clustered at village level."' _n
 file write fh `" Column (2) dCdH: \texttt{did\_multiplegt\_dyn} (de Chaisemartin \&"' _n
-file write fh `" D'Haultf\oe{}ille, 2024), Effect\$_\ell\$ = ATT for switchers \$\ell\$ waves"' _n
+file write fh `" D'Haultf\oe{}uille, 2026), Effect\$_\ell\$ = ATT for switchers \$\ell\$ waves"' _n
 file write fh `" after first switch; Placebo\$_\ell\$ tests parallel trends \$\ell\$ waves before"' _n
 file write fh `" first switch. \$\dagger\$ Controls omitted in dCdH: the estimator's"' _n
 file write fh `" switching design compares consecutive waves, and all Effect\$_1\$ comparisons"' _n
