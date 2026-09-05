@@ -24,12 +24,15 @@ from pathlib import Path
 
 R    = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
 PKG  = R / "replication_package"
-MAIN = R / "6. paper/main.tex"
+# DIPERBARUI 2026-09-05: main.tex dipensiunkan; naskah submit adalah versi jurnal.
+MAIN = R / "6. paper/paper1_journal.tex"
+# Tiga naskah yang dijaga; disertasi tidak ikut paket karena bukan objek replikasi.
+MANUSCRIPTS = ["paper1_journal", "paper1_supplement"]
 
 # ── judul hidup, diambil dari halaman judul supaya tidak pernah menyimpang ──
 m = re.search(r"\\Large\\bfseries\s+(.+?)\\\\\[0\.4em\]\s*\n\s*(.+?)\\par", MAIN.read_text(errors="ignore"))
 if not m:
-    sys.exit("GAGAL: judul tidak terbaca dari halaman judul main.tex")
+    sys.exit("GAGAL: judul tidak terbaca dari halaman judul paper1_journal.tex")
 TITLE = f"{m.group(1).strip()} {m.group(2).strip()}"
 print(f"[judul] {TITLE}")
 
@@ -49,10 +52,14 @@ fresh(PKG / "paper/tables")
 fresh(PKG / "paper/figures")
 fresh(PKG / "code")
 
-for f in ["main.tex", "references.bib", "numbers_auto.tex"]:
-    shutil.copy2(R / "6. paper" / f, PKG / "paper" / f)
-pdf = R / "6. paper/main.pdf"
-if pdf.exists(): shutil.copy2(pdf, PKG / "paper/main.pdf")
+for f in ["references.bib", "numbers_auto.tex", "STRUKTUR_NASKAH.md"]:
+    src = R / "6. paper" / f
+    if src.exists(): shutil.copy2(src, PKG / "paper" / f)
+for stem in MANUSCRIPTS:
+    for ext in ("tex", "pdf"):
+        src = R / "6. paper" / f"{stem}.{ext}"
+        if src.exists(): shutil.copy2(src, PKG / "paper" / f"{stem}.{ext}")
+        else: print(f"  PERINGATAN: {stem}.{ext} tidak ada")
 
 n_tab = 0
 for t in (R / "6. paper/tables").glob("*.tex"):

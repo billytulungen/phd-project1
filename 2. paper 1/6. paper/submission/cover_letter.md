@@ -1,0 +1,72 @@
+# Cover Letter (draf)
+
+Yang harus Anda isi sebelum mengirim ditandai `[...]`. Jangan kirim tanpa
+mengganti keempatnya.
+
+---
+
+[Tanggal]
+
+[Nama Editor]
+Editor, Journal of Development Economics
+
+Dear [Nama Editor],
+
+We are pleased to submit "Do Earthquakes Suppress Communal Conflict?
+Composition and Onset Evidence from Indonesian Villages" for consideration at
+the Journal of Development Economics.
+
+The paper asks a question the disaster-conflict literature has answered in both
+directions, and argues that neither answer is right because the shock changes
+the composition of local disorder more than its level. Combining seven waves of
+Indonesia's village census (PODES, 2005-2024) with USGS ShakeMap intensities in
+a staggered difference-in-differences design, we find that reported theft and
+reported communal conflict, recorded by the same village head on the same form,
+move apart after damaging shaking. Estimated event by event over 19
+earthquakes, theft's divergence from the definition-stable communal series is
+0.095 with a bootstrap standard error of 0.034, and a leave-one-earthquake-out
+range that never leaves positive territory. A second finding is that the
+average decline is not pacification: among the nine in ten exposed villages
+with no prior conflict episode, exposure raises the chance of a first episode
+by 0.70 percentage points against a 2.1 percent counterfactual rate.
+
+Three features may interest the editors. First, the identification rests on the
+unit at which treatment is actually assigned. Village-clustered inference
+overstates precision when a single earthquake treats hundreds of villages, so
+we estimate the divergence earthquake by earthquake and report it under two
+weightings, and we say plainly which of our results clear that bar and which do
+not. Second, the paper observes several forms of disorder measured by one
+respondent on one instrument, which lets it discriminate between a fall in
+conflict and a fall in reporting. Third, we report what fails. The sharpest
+direct test of the capacity mechanism does not support it, the level effect
+does not survive an equal-event mean, and the theft magnitude is not read as a
+standalone causal estimate because its own pre-trend does not pass. We would
+rather the referees see those limits from us than find them.
+
+The manuscript is [XX] pages of main text with an online appendix. A separate
+Supplementary Material document, not submitted here, is available on request and
+is included in the replication package; it contains only material on which no
+claim in the paper rests. A complete replication package with all code and
+aggregate outputs accompanies the submission. The confidential BPS microdata
+cannot be redistributed, and the data availability statement documents how it is
+obtained.
+
+The paper has not been published elsewhere and is not under consideration at
+another journal. All authors have approved the submission and declare no
+competing interests.
+
+We suggest [nama, afiliasi] and [nama, afiliasi] as possible referees, and
+respectfully request that [nama, jika ada] be excluded.
+
+Thank you for your consideration.
+
+Sincerely,
+
+Billy Thandy Tulungen (corresponding author)
+Department of Economics, Faculty of Economics and Business
+Universitas Indonesia, Depok 16424, Indonesia
+billy.thandy21@ui.ac.id
+
+on behalf of
+Muhammad Halley Yudhistira, Universitas Indonesia
+Jahen Fachrul Rezki, Universitas Indonesia
