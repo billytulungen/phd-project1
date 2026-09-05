@@ -116,8 +116,9 @@
     divergence from the definition-stable communal series is $0.095$ (bootstrap
     standard error $0.034$), with an equal-event mean of $0.061$ ($p = 0.046$).
     We do not read the theft level as causal, since its own pre-trend fails, and
-    the divergence is a between-region contrast rather than a within-village dose
-    response. Second, the decline is not pacification. Among the nine in ten
+    the divergence is a between-region contrast: it is positive in sign under every
+    weighting and design we try, but it is not demonstrated within earthquake at
+    conventional levels. Second, the decline is not pacification. Among the nine in ten
     exposed villages with no prior conflict episode, exposure raises onset by
     $0.70$ percentage points (standard error $0.22$) against a $2.1$ percent
     counterfactual rate, so an aggregate estimate depends on the mix of
@@ -170,6 +171,22 @@ that can generate such instability: first-time conflict rises among previously
 peaceful villages, while the aggregate decline is concentrated among villages
 with prior conflict. We cannot show that this composition accounts for the
 disagreement in the existing cross-national record, and we do not claim it does.
+
+What the two findings establish jointly is the point the paper is built around.
+The economically relevant effect is not summarised by a single invariant scalar.
+It varies with three things. The
+first is the initial state of the village: exposure raises first-time onset where
+conflict was absent, and the decline concentrates where it was established. The
+second is the margin of disorder: theft moves one way while communal conflict
+moves the other, on the same forms, reported by the same official. The third is
+the footprint of the shock, since which villages an earthquake treats, and which
+it leaves as comparisons, sets the mixture over which any average is taken.
+Our results imply that the sign of an average earthquake effect need not be
+invariant to the initial conflict state, the margin of disorder considered, or the
+composition of exposed places. Each of our estimates
+speaks to one of these dimensions, and none of them is the conflict effect of an
+earthquake.
+
 
 Large physical shocks are a recurring feature of life in hazard-prone developing
 countries, and communal violence is a development outcome in its own right: it
@@ -1367,7 +1384,7 @@ form by the same respondent, and so reduces, without eliminating, exposure to
 province-level shocks of that kind; differential province-specific trends across
 outcomes remain possible. The shock-level divergence that carries the paper is
 estimated event by event rather than from this panel at all. This is the second reason, alongside the pre-trend record, why we rest the
-central claim on composition rather than on the level.
+first pillar on composition rather than on the level.
 
 \begin{table}[H]
   \centering
@@ -1833,6 +1850,45 @@ conflict still rejects ($F = 4.43$, $p = 0.035$); the equality test between thef
 and the definition-stable \emph{warga} outcome does not ($F = 2.20$, $p = 0.138$),
 and under the proportional Poisson version neither clears 5 percent ($p = 0.090$
 and $p = 0.865$).
+
+\paragraph{The divergence at the earthquake level under the preferred counterfactual.}
+The panel evidence above and the shock-level divergence of
+Section~\ref{subsec:crime_discrimination} answer different questions, and a reader
+is entitled to ask them together. The shock-level estimate fixes the unit of
+inference, since it treats the earthquake rather than the village as the
+assignment, but it does not by itself impose the province-specific counterfactual
+this paper prefers elsewhere. Correct inference and a credible counterfactual are
+not the same requirement, and we test them jointly rather than leave the gap open.
+Table~\ref{tab:comp_preferred} reports two ways of doing so. The first re-estimates
+$D_e$ event by event with province-by-wave rather than wave fixed effects. The
+second compares, within the same earthquake, villages shaken at MMI$\geq$VI against
+villages that felt that same shock at MMI in $[4,6)$, taking theft minus
+\emph{warga} as the dependent variable directly, so that province-specific
+trajectories difference out by construction rather than by assumption.
+
+The divergence stays positive under both. It does not stay significant under
+either. The treated-village-weighted mean falls from the $+0.095$ of
+Section~\ref{subsec:crime_discrimination} to $+0.0100$ with province-by-wave
+effects and $+0.0157$ within earthquake, and both bootstrap intervals contain
+zero; the pooled within-earthquake estimate is $+0.0176$ (standard error $0.0127$,
+$p = 0.17$), and $p = 0.49$ once the earthquake is the cluster. Part of this is
+mechanical, since the median earthquake reaches only one or two provinces and the
+fixed effects absorb most of the within-event variation, and the within-earthquake
+design retains fifteen of twenty-four earthquakes once both sides need twenty
+villages. But we do not read the loss of significance as an artifact of power
+alone, and we do not claim the exercise rescues the result. What it establishes is
+narrower and worth stating plainly: the composition contrast is identified from
+comparisons across regions, it is positive in sign wherever we look, and it is not
+demonstrated within earthquake at conventional levels. The evidence for
+recomposition rests on the consistency of that sign across weightings, designs and
+inference units, not on a within-earthquake estimate that clears a threshold.
+
+\begin{table}[H]
+  \centering
+  \caption{Composition Divergence at the Earthquake Level, under the Preferred
+    Counterfactual\label{tab:comp_preferred}}
+  \input{tables/tab_comp_preferred_nb2005.tex}
+\end{table}
 
 We do not attribute this to over-absorption, because the arithmetic does not
 support that reading. Province-by-wave effects absorb $33.5$ percent of the
@@ -2522,6 +2578,32 @@ distinguish that pattern from noise, and we do not read it as evidence.
   \input{tables/tab_onset_nb2005.tex}
 \end{table}
 
+\paragraph{Onset under the same counterfactual.}
+The composition contrast weakens when the province-specific counterfactual is
+imposed at the earthquake level, and consistency requires asking the same of the
+onset margin rather than only of the finding it happens to damage. The onset
+design is already within earthquake, since it compares villages shaken at
+MMI$\geq$VI with villages that felt the same shock at sub-damaging intensity, so
+province-specific trajectories are largely differenced out by construction. We
+remove them explicitly in two ways (Table~\ref{tab:onset_preferred}). Requiring
+treated and comparison villages to share a province leaves the estimate at
+$+0.0068$ (standard error $0.0024$) against a baseline of $+0.0070$, still
+significant at 5 percent when the earthquake rather than the village is the
+cluster, on 106,611 village-waves across all 24 matched earthquakes. Adding
+province-by-wave effects on top of the stack-by-village and stack-by-wave effects
+the design already carries weakens it to $+0.0027$ ($p = 0.27$), but that
+specification absorbs most of what is left to identify the effect after the
+matching has done its work, and we report it rather than choose between them. The
+onset margin therefore survives the restriction that the composition contrast does
+not, which is why we present the two findings as a pair rather than rank them.
+
+\begin{table}[H]
+  \centering
+  \caption{Onset under the Preferred Counterfactual\label{tab:onset_preferred}}
+  \input{tables/tab_onset_preferred_nb2005.tex}
+\end{table}
+
+
 \begin{table}[htbp]
   \centering
   \caption{Local Comparison: Villages Shaken Above vs Below the Damage Threshold
@@ -3152,8 +3234,11 @@ order of magnitude earlier, between $\bar{M} = 0.05$ and $\bar{M} = 0.10$. Under
 shock-level inference it holds when earthquakes are weighted by the villages they
 treat ($p = 0.01$) but not under an equal-event mean ($p = 0.34$). What clears
 that bar is the theft-versus-\emph{warga} divergence, under both treated-village
-weighting ($p = 0.015$) and an equal-event mean ($p = 0.046$), and that is why
-the composition rather than the level carries the paper. It too has a margin it
+weighting ($p = 0.015$) and an equal-event mean ($p = 0.046$). Imposing the
+province-specific counterfactual at that same level leaves the divergence
+positive but no longer significant (Section~\ref{subsec:comp_provwave}), so what
+the paper claims is the consistency of the sign across designs, not a
+within-earthquake estimate that clears a threshold. It has a further margin it
 does not clear: under province-by-wave effects the theft-versus-communal contrast
 still rejects ($p = 0.035$) while the theft-versus-\emph{warga} contrast does not
 (Section~\ref{subsec:comp_provwave}).

@@ -129,7 +129,7 @@ esttab A1 A2 A3 A4 using "5. output/tables/tab_main_provwave_nb2005.tex", replac
       "The always-treated cohort (villages already exposed when the panel opens," ///
       "9,856 of 43,351) is excluded, which removes the units that have" ///
       "no pre-period; earlier-treated staggered cohorts can still serve as" ///
-      "controls for later ones, as Section 6.2 reports." ///
+      "controls for later ones, as the regional-trends discussion in the main text reports." ///
       "Pre-trend joint \$p\$ tests leads at $-4$, $-3$ and $-2$ against zero." ///
       "* p$<$0.1, ** p$<$0.05, *** p$<$0.01")
 

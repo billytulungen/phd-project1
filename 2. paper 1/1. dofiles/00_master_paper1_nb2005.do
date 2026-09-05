@@ -610,6 +610,8 @@ _step   "V.12" "1. dofiles/audit/AUDIT_14_controls.do"            // kontrol: ba
 _step   "V.13" "1. dofiles/audit/AUDIT_15_contam_overlap.do"       // irisan baseline tercemar x always-treated
 _step   "V.14" "1. dofiles/audit/AUDIT_16_verify_critique.do"     // uji balik terhadap keberatan wasit
 _step   "V.15" "1. dofiles/audit/AUDIT_17_warga_stability.do"      // seberapa stabil definisi warga
+_step   "V.16" "1. dofiles/71_composition_preferred_shocklevel_nb2005.do"  // divergensi tingkat-gempa di bawah counterfactual preferensi
+_step   "V.17" "1. dofiles/72_onset_preferred_nb2005.do"            // onset di bawah counterfactual yang sama
 
 _step "Z.1" "1. dofiles/_deescape_math_tables.do"
 

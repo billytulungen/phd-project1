@@ -470,7 +470,7 @@ file write fh `"BJS: Borusyak, Jaravel \& Spiess imputation estimator, efficient
 file write fh `"homogeneity but requiring parallel trends in all periods (a stronger"' _n
 file write fh `"assumption than CS, which requires it only post-treatment)."' _n
 file write fh `"Sun--Abraham: interaction-weighted, never-treated control cohort."' _n
-file write fh `"dCdH: de Chaisemartin \& D'Haultf\oe{}ille. SE clustered at village level."' _n
+file write fh `"dCdH: de Chaisemartin \& D'Haultf\oe{}uille. SE clustered at village level."' _n
 * Catatan anti-kebingungan: SA dan dCdH absorbing membulat ke angka yang sama di
 * empat desimal. Tulis nilai penuhnya dari lokal agar pembaca tahu itu kebetulan.
 if !missing(`b_a5') & !missing(`b_a6') {

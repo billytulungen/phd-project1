@@ -4,8 +4,9 @@ Diperbarui 2026-09-05. Centang sendiri; jangan percaya centang lama.
 
 ## Siap kirim
 
-- [x] Naskah: `6. paper/paper1_journal.pdf`, 158 hal (badan teks 62 + apendiks daring)
+- [x] Naskah: `6. paper/paper1_journal.pdf`, 160 hal (badan teks 65 + apendiks daring)
 - [x] Paket replikasi: `replication_package/`, 5,3 MB, dibangun ulang 2026-09-05
+      **Bangun ulang lagi** sesudah analisis V.16 masuk: `python3 "1. dofiles/coverage/rebuild_replication_package.py"`
 - [x] Highlights: `submission/highlights.md`, 5 poin, semuanya di bawah 85 karakter
 - [x] Declaration of interest: `submission/declaration_of_interest.md`
 

@@ -162,3 +162,147 @@ qui su loo
 di as text "  AUDIT A_loo_min = " %8.4f r(min) "  A_loo_max = " %8.4f r(max)
 
 log close
+
+*===============================================================================
+* PANEL B. Desain dalam-gempa: MMI>=VI versus terasa [4,6) pada gempa yang SAMA,
+* luaran LANGSUNG selisih theft - warga. Trajektori spesifik-provinsi
+* terdiferensiasi keluar oleh konstruksi karena kedua sisi berasal dari
+* peristiwa yang sama, jadi ini memberikan counterfactual preferensi tanpa
+* masalah dukungan yang membatasi Panel A.
+*===============================================================================
+capture log close
+log using "2. log/71b_composition_withinquake_nb2005.log", replace text
+di as text "==== PANEL B: komposisi dalam-gempa, terasa vs merusak ===="
+
+import delimited "3. temp/mech_fresh_p2005.csv", clear stringcols(1)
+replace id_parent_2005 = string(real(id_parent_2005), "%010.0f") if !mi(real(id_parent_2005))
+keep id_parent_2005 year_podes crime_theft
+rename id_parent_2005 id_parent_2003
+tempfile crimeB
+save `crimeB'
+
+import delimited "3. temp/local_control_stacks.csv", clear stringcols(1 3)
+replace id_parent_2003 = string(real(id_parent_2003), "%010.0f") if !mi(real(id_parent_2003))
+keep event_id e_onset id_parent_2003 treated mmi
+tempfile memB
+save `memB'
+
+use "4. cleandata/podes_mmi_p2005_b2005.dta", clear
+keep if in_sample == 1
+gen wave_num = .
+forvalues i = 1/7 {
+    local yr : word `i' of 2005 2008 2011 2014 2018 2021 2024
+    replace wave_num = `i' + 1 if year_podes == `yr'
+}
+rename id_parent_2005 id_parent_2003
+keep id_parent_2003 village_code wave_num year_podes conflict_warga
+merge 1:1 id_parent_2003 year_podes using `crimeB', keep(master match) nogenerate
+keep if inlist(year_podes, 2005, 2008, 2018, 2021, 2024)
+drop if missing(crime_theft) | missing(conflict_warga)
+tempfile panelB
+save `panelB'
+
+use `memB', clear
+joinby id_parent_2003 using `panelB'
+gen rel = wave_num - e_onset
+keep if inrange(rel, -2, 2)
+gen byte post = (wave_num >= e_onset)
+gen byte D = treated * post
+egen stack_id = group(event_id)
+egen sv = group(stack_id village_code)
+egen sw = group(stack_id wave_num)
+* luaran langsung: selisih dua item pada formulir yang sama
+gen double y_diff = crime_theft - conflict_warga
+
+di as text _newline "  Sampel dalam-gempa:"
+qui count
+di as text "    AUDIT B_obs = " r(N)
+qui levelsof stack_id, local(sids)
+di as text "    AUDIT B_events_raw = " wordcount("`sids'")
+
+* gempa layak: minimal 20 desa terpapar DAN ada kontrol terasa
+tempname EBB
+postfile `EBB' str20 evid double d_e double n_treat using "3. temp/comp_event_withinquake.dta", replace
+local ndropB = 0
+foreach s of local sids {
+    preserve
+        keep if stack_id == `s'
+        qui count if treated == 1 & rel == -1
+        local nt = r(N)
+        qui count if treated == 0 & rel == -1
+        local nc = r(N)
+        if `nt' < 20 | `nc' < 20 {
+            local ++ndropB
+            restore
+            continue
+        }
+        qui levelsof event_id, local(eid)
+        local e : word 1 of `eid'
+        capture reghdfe y_diff D, absorb(village_code wave_num) vce(cluster village_code)
+        if _rc | missing(_b[D]) {
+            local ++ndropB
+            restore
+            continue
+        }
+        post `EBB' ("`e'") (_b[D]) (`nt')
+    restore
+}
+postclose `EBB'
+di as text "    AUDIT B_events_dropped = `ndropB'"
+
+use "3. temp/comp_event_withinquake.dta", clear
+count
+local NB = r(N)
+di as text "    AUDIT B_nevents = `NB'"
+qui su d_e [aw=n_treat]
+di as text "    AUDIT B_tvw_mean = " %8.4f r(mean)
+qui su d_e
+di as text "    AUDIT B_eq_mean = " %8.4f r(mean) "  sd = " %8.4f r(sd)
+qui count if d_e > 0
+di as text "    AUDIT B_positive = " r(N) " dari `NB'"
+qui ttest d_e == 0
+di as text "    AUDIT B_eq_p = " %6.4f r(p)
+tempname BS2
+postfile `BS2' double b using "3. temp/_bs_b.dta", replace
+forvalues b = 1/2000 {
+    preserve
+        bsample
+        qui su d_e [aw=n_treat]
+        post `BS2' (r(mean))
+    restore
+}
+postclose `BS2'
+preserve
+    use "3. temp/_bs_b.dta", clear
+    qui su b
+    di as text "    AUDIT B_boot_se = " %8.4f r(sd)
+    _pctile b, p(2.5 97.5)
+    di as text "    AUDIT B_ci_lo = " %8.4f r(r1) "  B_ci_hi = " %8.4f r(r2)
+    qui count if b <= 0
+    di as text "    AUDIT B_boot_p = " %6.4f 2*min(r(N)/2000, 1-r(N)/2000)
+restore
+gen double loo = .
+forvalues i = 1/`NB' {
+    qui su d_e [aw=n_treat] if _n != `i'
+    qui replace loo = r(mean) in `i'
+}
+qui su loo
+di as text "    AUDIT B_loo_min = " %8.4f r(min) "  B_loo_max = " %8.4f r(max)
+
+* pembanding: estimasi gabungan pada seluruh tumpukan sekaligus
+use `memB', clear
+joinby id_parent_2003 using `panelB'
+gen rel = wave_num - e_onset
+keep if inrange(rel, -2, 2)
+gen byte post = (wave_num >= e_onset)
+gen byte D = treated * post
+egen stack_id = group(event_id)
+egen sv = group(stack_id village_code)
+egen sw = group(stack_id wave_num)
+gen double y_diff = crime_theft - conflict_warga
+di as text _newline "  Gabungan seluruh tumpukan:"
+qui reghdfe y_diff D, absorb(sv sw) vce(cluster village_code)
+di as text "    AUDIT B_pooled = " %8.5f _b[D] "  (" %8.5f _se[D] ")  p = " %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  N = " e(N)
+qui reghdfe y_diff D, absorb(sv sw) vce(cluster stack_id)
+di as text "    AUDIT B_pooled_eqcluster = " %8.5f _b[D] "  (" %8.5f _se[D] ")  p = " %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  klaster = " e(N_clust)
+log close
