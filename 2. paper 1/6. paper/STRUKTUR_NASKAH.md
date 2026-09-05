@@ -5,8 +5,8 @@ untuk hal yang sama; lihat kolom "sumber kebenaran".
 
 | Berkas | Peran | Ikut submit? | Halaman |
 |---|---|---|---|
-| `paper1_journal.tex` | **Naskah submit.** Badan teks + apendiks daring. | Ya, keduanya | 62 badan teks + 95 apendiks |
-| `paper1_supplement.tex` | **Tier permintaan wasit.** Tidak dilampirkan saat submit; disiapkan kalau editor atau wasit meminta, dan ikut paket replikasi. | Tidak | 16 |
+| `paper1_journal.tex` | **Naskah submit.** Badan teks + apendiks daring. | Ya, keduanya | 62 badan teks + 96 apendiks |
+| `paper1_supplement.tex` | **Tier permintaan wasit.** Tidak dilampirkan saat submit; disiapkan kalau editor atau wasit meminta, dan ikut paket replikasi. | Tidak | 13 |
 | `paper1_dissertation.tex` | **Versi lengkap** untuk disertasi. Sengaja panjang; jangan dipotong mengikuti versi jurnal. | Tidak | 175 |
 | `main.tex` | Warisan. Fungsinya kini tertutup oleh versi jurnal dan disertasi. | Tidak | 160 |
 
@@ -34,14 +34,26 @@ tidak bisa jadi pembanding.
 
 | Seksi | Isi | Alasan tidak ikut submit |
 |---|---|---|
-| S1 | Heterogeneity in the Conflict Response | tidak dirujuk badan teks |
+| S1 | Heterogeneity in the Conflict Response | eksplorasi heterogenitas |
 | S2 | Communication Infrastructure | proksi mekanisme, tidak konklusif |
-| S3 | Social Capital | tidak dirujuk badan teks |
-| S4 | Heterogeneity on the Definition-Stable Outcome | tidak dirujuk badan teks |
-| S5 | Covariate Trajectories | tidak dirujuk badan teks |
-| S6 | SNPK/NVMS: Why It Cannot Corroborate | hasil negatif tentang sumber data |
-| S7 | Polarization Heterogeneity in Full | eksplorasi heterogenitas |
-| S8 | Capacity Inputs Treated as Outcomes | mekanisme; uji guardianship gagal |
+| S3 | Social Capital | proksi mekanisme, tidak konklusif |
+| S4 | Heterogeneity on the Definition-Stable Outcome | eksplorasi heterogenitas |
+| S5 | SNPK/NVMS: Why It Cannot Corroborate | hasil negatif tentang sumber data |
+| S6 | Polarization Heterogeneity in Full | eksplorasi heterogenitas |
+
+**Dua seksi sempat salah ditaruh di sini dan sudah ditarik kembali** (2026-09-05,
+setelah pembacaan koherensi): *Covariate Trajectories* dan *Capacity Inputs
+Treated as Outcomes*. Keduanya melanggar kriteria: badan teks menjanjikan bukti
+trajektori kovariat, dan pendahuluan serta kesimpulan sama-sama mengutip
+kegagalan uji guardianship sebagai tanda kredibilitas. Kalau buktinya ditahan,
+wasit membaca kesimpulan tanpa bisa memeriksanya. Keduanya kini di apendiks
+daring yang ikut submit.
+
+**Pelajarannya, dan ini aturan tambahan:** kriteria "tidak dirujuk badan teks"
+tidak cukup. Yang benar adalah "tidak ada klaim di badan teks yang buktinya
+hanya ada di sini". Seksi boleh dirujuk sekali dari badan teks dan tetap layak
+masuk suplemen, asalkan yang dirujuk itu detail di balik hasil yang sudah
+dinyatakan dan dibuktikan di teks yang disubmit.
 
 Badan teks merujuknya sebagai "Supplementary Material Section~S2" dan
 seterusnya, enam rujukan seluruhnya. Suplemen memakai paket `xr` dengan

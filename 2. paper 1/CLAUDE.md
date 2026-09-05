@@ -2,7 +2,7 @@
 
 > Judul lama "Crack Beneath and Between: Earthquakes and Communal Conflict in
 > Indonesia's Seismic Zone" sudah tidak dipakai (diganti 2026-07-07). Judul di
-> atas disalin dari `6. paper/main.tex` baris 64-65, sumber kebenaran.
+> atas disalin dari `6. paper/paper1_journal.tex`, sumber kebenaran.
 
 Konteks spesifik Paper 1. Standar umum (econometrics, do-file rules, stack, output) ada di root CLAUDE.md.
 
@@ -20,7 +20,7 @@ Konteks spesifik Paper 1. Standar umum (econometrics, do-file rules, stack, outp
 | Temporary | `3. temp/` |
 | Clean Data | `4. cleandata/` |
 | Stata Output | `5. output/` → `tables/`, `figures/`, `drafts/` |
-| LaTeX Paper | `6. paper/` → `main.tex`, `sections/`, `tables/`, `figures/`, `references.bib` |
+| LaTeX Paper | `6. paper/` → `paper1_journal.tex` (submit), `paper1_supplement.tex` (permintaan wasit), `paper1_dissertation.tex` (lengkap), `tables/`, `figures/`, `references.bib`. Peta lengkap: `6. paper/STRUKTUR_NASKAH.md` |
 | Map Desa BPS | `00. rawdata/Map Indonesia (village)/Admin_Desa_Indonesia_BPS_2011` |
 | Earthquake Exposure | `/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/gempa bumi exposure` |
 | KRB Raster | `/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/kawasan rawan gempa/raster` |
@@ -30,7 +30,7 @@ Konteks spesifik Paper 1. Standar umum (econometrics, do-file rules, stack, outp
 
 **Satu-satunya master:** `1. dofiles/00_master_paper1_nb2005.do`
 
-Baseline primer nb2005/p2005. Vintage **b2003 pensiun** (pre-trend gagal; `main.tex`
+Baseline primer nb2005/p2005. Vintage **b2003 pensiun** (pre-trend gagal; naskah
 tidak menyebutnya). Konsolidasi 2026-07-30 menyisakan **134 script live** dari 422;
 254 do-file pensiun pindah ke `1. dofiles/_archive/` (lihat `_archive/README.md`),
 dan 34 script `stage1`–`stage8` laporan promotor pindah ke `1. dofiles/promoter_report/`.
@@ -102,7 +102,7 @@ Primary channel: **Economic Opportunity-Cost** (Becker 1968; Dube & Vargas 2013)
 statis. Sejak paper pindah ke DiD bergilir, sebagian item lama tidak lagi
 relevan dan sejumlah uji yang kini menopang identifikasi tidak ada di daftar
 itu. Yang di bawah ini adalah baterai yang benar-benar dijalankan dan
-dilaporkan `6. paper/main.tex`.*
+dilaporkan `6. paper/paper1_journal.tex`.*
 
 **A. Identifikasi dan pemilihan spesifikasi**
 1. Aturan seleksi spesifikasi: spesifikasi paling sederhana yang lolos uji
@@ -144,7 +144,7 @@ dilaporkan `6. paper/main.tex`.*
   variabel-terabaikan pada regresi lintas-seksi; tidak menambah apa pun di
   atas HonestDiD, yang menjawab pertanyaan yang sama (seberapa besar
   pelanggaran yang bisa diserap) secara langsung untuk DiD. Tidak ada di
-  `main.tex` dan tidak perlu ditambahkan.
+  naskah dan tidak perlu ditambahkan.
 - *Plasebo zona rawan gunung api.* Digantikan uji SUTVA berbasis jarak
   (spatial lag + donat), yang menargetkan ancaman yang sama dengan variasi
   yang benar.
@@ -163,7 +163,7 @@ dilaporkan `6. paper/main.tex`.*
 | ACLED | ACLED Project | 2015–2024, event-level | **Robustness** conflict outcome |
 | USGS ShakeMap (MMI) | USGS | Per-earthquake, raster | Treatment variable |
 | KRB Map | PVMBG/ESDM | 2010 | Sample restriction |
-| Peta Desa | BPS | 2014 shapefile dissolved onto 2005 parent IDs (primary, 96.1% cumulative coverage); 2011 shapefile dissolved onto 2003 IDs (legacy crosswalk check) | Village spatial boundary. Verified 2026-07-21: neither map is contemporaneous with its label year; see main.tex Appendix `app:boundary`, "Boundary geometry vintage." |
+| Peta Desa | BPS | 2014 shapefile dissolved onto 2005 parent IDs (primary, 96.1% cumulative coverage); 2011 shapefile dissolved onto 2003 IDs (legacy crosswalk check) | Village spatial boundary. Verified 2026-07-21: neither map is contemporaneous with its label year; see naskah jurnal Appendix `app:boundary`, "Boundary geometry vintage." |
 
 ### PODES Wave & Field Month (CRITICAL)
 
@@ -239,7 +239,7 @@ Abadie et al. (2023), Wald et al. (1999), De Juan et al. (2020)
 
 ## 5. Writing Standard for International Top Journals
 
-Use Marc F. Bellemare's *Doing Economics* (2022), especially the chapter on writing papers, as the Paper 1 writing standard. This is a **paper-level rule** for `6. paper/main.tex`, all sections, tables, captions, and presentation narrative.
+Use Marc F. Bellemare's *Doing Economics* (2022), especially the chapter on writing papers, as the Paper 1 writing standard. This is a **paper-level rule** for `6. paper/naskah jurnal`, all sections, tables, captions, and presentation narrative.
 
 Complement it with Booth, Colomb, Williams, Bizup & FitzGerald, *The Craft of Research* (4th ed., 2016), converted in full at `5. output/drafts/markitdown_literature_broad/181_booth_et_al_2016_the_craft_of_research.md`. Apply it to the argument logic of Paper 1: the research-question statement and its "so what" (topic → question → significance), and the claim–reasons–evidence–acknowledgment–warrant structure that the introduction, mechanism, and conclusion sections must satisfy. Bellemare = economics-paper form and conventions; The Craft of Research = argument construction and reader-centered drafting. Both are standing references, not one-off.
 
@@ -470,7 +470,7 @@ bawah bisa ditelusuri ke file:line di log run tersebut.*
 | Event-level inference | ✅ Di-run ulang 2026-08-09 | **19 gempa** (bukan 22, bukan 26). Treated-village-weighted ATT komposit **−0.0242** (0.0102) p=**0.009**; warga −0.0101 (0.0062) p=0.050. Equal-event mean komposit −0.0148 [0.34] |
 | Robustness checks | ✅ Di-run ulang 2026-08-09 | Seluruh blok B3/B4/B5/B6 selesai rc=0 setelah B4.4b didaftarkan |
 | Outcome gate (BARU) | ✅ Dibangun 2026-08-09 | `conflict_gate` (2005-2024), `conflict_noncom` + `conflict_gate_only` (2008-2024). Battery = master **B6.4**. Detail di bawah |
-| Paper draft | Draf lengkap, angka sedang direkonsiliasi | `6. paper/main.tex`, 127 hlm, ±18.031 kata badan utama |
+| Paper draft | Tiga tingkat, lihat `6. paper/STRUKTUR_NASKAH.md` | `paper1_journal.tex` 154 hlm (badan teks 62), `paper1_supplement.tex` 16 hlm, `paper1_dissertation.tex` 175 hlm |
 
 > **Peringatan vintage (ditambahkan 2026-08-06).** Baris "Panel construction" di atas
 > sebelumnya tertulis 435.981 baris / 62.283 desa / `in_sample`=299.201, angka run
@@ -605,7 +605,7 @@ penuh di semua gelombang (N=43.351 tiap wave). `conflict_ws` tidak cacat.
 - **Jumlah gempa dalam desain stacked = 19**, bukan 22 dan bukan 26. Turun justru
   karena perbaikan: lebih banyak desa kini sudah terpapar sebelum panel mulai
   (kohort 2), sehingga bukan lagi *first*-treated, dan beberapa event jatuh di bawah
-  ambang ≥20 desa in-sample. Setiap pernyataan "of 26" di `main.tex` harus dihitung
+  ambang ≥20 desa in-sample. Setiap pernyataan "of 26" di naskah harus dihitung
   ulang, bukan diskalakan.
 
 - **`D_treat` (absorbing) adalah spesifikasi primer, bukan `d6_w1` (episodik).**

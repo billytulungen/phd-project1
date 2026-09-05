@@ -170,7 +170,8 @@ peaceful villages, while the aggregate decline is concentrated among villages
 with prior conflict. We cannot show that this composition accounts for the
 disagreement in the existing cross-national record, and we do not claim it does.
 
-Large physical shocks are a recurring feature of life in hazard-prone developing
+Why this matters beyond Indonesia is straightforward. Large physical shocks are a
+recurring feature of life in hazard-prone developing
 countries, and communal violence is a development outcome in its own right: it
 destroys assets, deters investment, and erodes the local cooperation on which
 public goods provision depends \citep{barron_et_al2009}. The post-disaster
@@ -324,7 +325,7 @@ than a mediation decomposition. Whether earthquakes also raise the motive for
 predation is something our data cannot show, and the pattern we find does not
 require it. Finally, no independent violence series covers the cohorts that
 identify these estimates: ACLED's Indonesia coverage begins in 2015, and
-Supplementary Material Section~S6 reports why the one database whose window reaches them
+Supplementary Material Section~S5 reports why the one database whose window reaches them
 cannot serve as an external check.
 
 The paper proceeds from design
@@ -628,7 +629,7 @@ percent, have no KRB record at all, because the polygon does not intersect the
 published map, and we drop them rather than assign them to either side.
 
 A natural concern is whether the hazard classification is itself endogenous to the
-earthquakes we study. It is not: the KRB classification is a hazard assessment based on fault and subduction-zone geometry rather than the realized damage of any particular event \citep{irsyam_et_al2020}; the restriction enters the design only through village fixed effects, so identification comes from the timing of exposure within a fixed set of villages, not from the map's boundaries; and dropping the restriction entirely and re-estimating on the full national sample leaves the effect intact. Appendix~\ref{app:robust_detail} reports the map's vintage, the cohorts it predates, and the full-sample estimates.
+earthquakes we study. It is not: the KRB classification is a hazard assessment based on fault and subduction-zone geometry rather than the realized damage of any particular event \citep{irsyam_et_al2020}; the restriction enters the design only through village fixed effects, so identification comes from the timing of exposure within a fixed set of villages, not from the map's boundaries; and dropping the restriction entirely and re-estimating on the full national sample leaves the effect intact. Appendix~\ref{app:designdetail} reports the map's vintage, the cohorts it predates, and the full-sample estimates.
 
 Appendix Figures~\ref{fig:map_treated} and~\ref{fig:timeline} map the ever-treated villages by first-exposure cohort and place the cohorts on the survey calendar, each anchored by a well-known destructive event.
 
@@ -727,7 +728,7 @@ on the Callaway--Sant'Anna influence function; few-cluster checks use a wild clu
 
 \paragraph{Why absorbing treatment?}
 An earthquake is an episodic physical event, so treating a village as exposed
-forever after its first strong shock requires justification: the framework of Section~\ref{sec:theory} predicts hysteresis, the precisely estimated response is concentrated in the first two waves while later estimates are imprecise, and the episodic design of Section~\ref{subsec:dcdh} lets treatment switch off; Appendix~\ref{app:robust_detail} gives the full justification.
+forever after its first strong shock requires justification: the framework of Section~\ref{sec:theory} predicts hysteresis, the precisely estimated response is concentrated in the first two waves while later estimates are imprecise, and the episodic design of Section~\ref{subsec:dcdh} lets treatment switch off; Appendix~\ref{app:designdetail} gives the full justification.
 
 \paragraph{Implementation.}
 Waves are indexed ordinally because the survey is unevenly spaced, and estimation
@@ -842,7 +843,7 @@ on its own is not excluded.
 
 We therefore treat conditional parallel trends as an assumption to probe rather
 than assert, and do not read either pre-period as clean.
-Section~\ref{subsec:covtrends} documents the covariate trajectories being
+Appendix~\ref{app:covtrends} documents the covariate trajectories being
 conditioned on and shows that the residual growth imbalance is conservative for
 our finding, and we report HonestDiD sensitivity bounds
 \citep{rambachan_roth2023}, under which the composite sign is robust on the
@@ -1011,8 +1012,7 @@ effects or conditioned on inside the estimator's nuisance models, and the two do
 not agree. Absorbing them leaves the result intact; conditioning on them does not.
 Two readings survive that, a level decline partly carried by provincial
 trajectories, or overlap failure from thirty-two indicators per group-time cell,
-and our data do not separate them (Appendix Table~\ref{tab:bridge} reports every
-variant).
+and our data do not separate them (reported there in full).
 
 What follows is a limit on the level estimate rather than on the paper. The level effect is sensitive to how province trends are handled. The cross-outcome
 contrast differences out disturbances common to the outcomes recorded on the same
@@ -1035,7 +1035,7 @@ $-0.015^{***}$ with dynamics matching the absorbing event study. The
 decompositions, distributed lags, the timing artifact we document for unevenly
 spaced panels, and the placebo panel are in Appendix~\ref{app:robust_detail}.
 
-Table~\ref{tab:estimator_comparison} collects every estimator (plotted in
+Appendix Table~\ref{tab:estimator_comparison} collects every estimator (plotted in
 Appendix Figure~\ref{fig:estimator_comparison}). Across heterogeneity-robust and
 conventional estimators, and across absorbing and episodic treatment definitions,
 the estimate ranges from $-0.013$ to $-0.020$ and every confidence interval lies
@@ -1195,10 +1195,6 @@ that would convert this consistency into identification of the economic channel.
 
 \subsubsection{The Central Result: Theft Rises Where Communal Conflict Does Not}
 \label{subsec:crime_discrimination}
-
-The same design estimated outcome by outcome under the CS(2021) benchmark, on four
-acts that differ in whether they are collective or individual and economic or
-violent, gives the same pattern (Appendix Table~\ref{tab:mechanism_crime_nb2005}).
 
 To make the composition a formally tested result instead of a comparison of separate regressions, we estimate five outcomes on a single
 \emph{common sample}: 42,840 villages observed over the five waves in which the
@@ -1384,6 +1380,9 @@ therefore an informative equivalence bound, not a mere failure to reject.
 
 \FloatBarrier
 
+The same design estimated outcome by outcome under the CS(2021) benchmark, on
+four acts that differ in whether they are collective or individual and economic
+or violent, is reported in Appendix Table~\ref{tab:mechanism_crime_nb2005}.
 The benchmark confirms the same gradient. Theft \emph{rises} sharply, by 8.6
 percentage points under CS(2021) ($p<0.001$, about 19 percent of its 45 percent
 base) and by 5.8 points on the common sample, though its own pre-trend does not
@@ -1548,7 +1547,7 @@ we report those regressions as descriptive rather than as evidence. Read that wa
 they point the same direction as the moderator test: communication and access
 measures move after exposure while the social-capital series do not, and the
 sharpest direct test of the guardianship version of the account fails, with theft
-rising by more where no security post existed to lose. Supplementary Material Section~S8
+rising by more where no security post existed to lose. Appendix~\ref{app:mech_inputs}
 reports the input regressions, their pre-trends, and the guardianship
 falsification in full.
 
@@ -1609,7 +1608,7 @@ the scale test that governs the rest of the paper: religious polarization is
 correlated with how much conflict a place has to begin with ($0.37$ across
 kabupaten), so a response that is common in proportional terms already delivers
 a larger absolute decline where polarization is high. We therefore do not read
-it as evidence for the channel. Supplementary Material Section~S7 reports the
+it as evidence for the channel. Supplementary Material Section~S6 reports the
 gradient, the three tests that bound it, and the proportional specification in
 full.
 
@@ -1620,7 +1619,7 @@ This section asks whether the level result survives the main threats to the
 design, and is organised around those threats rather than around specifications.
 The estimate stays negative and close to the benchmark across most margins, but
 not under every weighting and unit of assignment, and we collect the exceptions
-in the taking-stock subsection below. Appendix~\ref{app:robust_detail} reports
+in the scope-and-limitations subsection below. Appendix~\ref{app:robust_detail} reports
 every check in full; here we state the question, the answer, and the bearing on
 the main claim.
 
@@ -1758,7 +1757,7 @@ versus $-0.0186$) and \emph{warga} significant at 1 percent
 (Appendix~\ref{app:timing_detail}).
 
 \paragraph{Parallel trends.}
-\label{subsec:covtrends}
+\label{subsec:paralleltrends_rob}
 Section~\ref{sec:identification} states the assumption and the evidence in full.
 Two lead conventions give different readings and we report both rather than
 choose. Averaging the cumulative event-study leads, the pre-trend is small and
@@ -1835,7 +1834,7 @@ problem set out in Section~\ref{subsec:specrule}, and the already-treated
 comparison problem of \citet{dechaisemartin2020}, which carries 23.8 percent of
 the weight rather than a negligible share.
 
-Table~\ref{tab:provwave} addresses both. Province$\times$wave fixed effects
+Appendix Table~\ref{tab:provwave} addresses both. Province$\times$wave fixed effects
 compare a village only against others in the same province and wave, absorbing any
 differential regional trajectory. Dropping the always-treated cohort, 9,856 of
 43,351 villages, removes the units with no pre-period. It does not remove every
@@ -1849,7 +1848,7 @@ columns, which it does not under wave fixed effects, and the estimates do not
 weaken. The result is concentrated rather than general: inter-village conflict
 falls by 1.7 percentage points, 45 percent of its pre-exposure mean, while
 inter-group conflict within the village is a precise null.
-Table~\ref{tab:provwaveprog} traces the estimate across fixed-effect structures.
+Appendix Table~\ref{tab:provwaveprog} traces the estimate across fixed-effect structures.
 The kabupaten$\times$wave column is reported for completeness but is not
 informative: it absorbs 62 percent of the remaining treatment variance, its
 standard error inflates by a factor of $1.42$ against the baseline column, less
@@ -1860,7 +1859,7 @@ province$\times$wave estimate.
 \label{para:decay}
 An effect persisting undiminished for a decade is hard to reconcile with
 disruption of an inherently temporary capacity.
-Table~\ref{tab:decayevent} estimates the profile against months since the most
+Appendix Table~\ref{tab:decayevent} estimates the profile against months since the most
 recent damage-level shaking, with earthquake fixed effects so that each lag is
 identified within the same earthquake. Inter-village conflict decays: strongest
 within the first year, still $-0.0064$ at 36 to 48 months, and indistinguishable
@@ -2167,8 +2166,8 @@ level shift this produces, but not any part of it that moves with treatment, so 
 address the problem directly in two ways: with a narrower subtype whose wording is
 near-stable across all seven waves, namely a civilian-versus-civilian brawl, which
 we call the \emph{warga} outcome throughout and whose own residual incomparability
-we quantify in Section~\ref{sec:identification}, and with a dedicated robustness check in
-Section~\ref{sec:robustness}.
+we quantify in Section~\ref{sec:identification}, and with a dedicated robustness check reported in
+Appendix~\ref{app:cluster_comparability}.
 
 \begin{table}[H]
   \centering
@@ -2797,7 +2796,7 @@ rise where post-disaster coverage concentrates, whereas PODES is a census
 independent of media attention. ACLED therefore neither replicates nor overturns
 the village-level result; it captures a different, media-visible tail of disorder.
 The full event coding appears in Appendix~\ref{app:acled_events}.
-Supplementary Material Section~S6 reports why the SNPK/NVMS incident database
+Supplementary Material Section~S5 reports why the SNPK/NVMS incident database
 (2005--2014, \citealt{barron_et_al2016}), the one violence series whose window
 reaches the 2009 Padang cohort, cannot serve as an external check here: its
 reporting expands sharply over the sample period, and the estimates it yields
@@ -2960,8 +2959,13 @@ they do not rule out the first.
   \input{tables/tab_estimator_bridge_nb2005.tex}
 \end{table}
 
-\subsection*{Pre-trend diagnostics across estimators}
+\section{Pre-Trend Diagnostics Across Estimators}
 \label{app:pretrend_families}
+
+This appendix collects the pre-trend evidence that Sections~\ref{sec:identification}
+and~\ref{subsec:eventstudy} summarise: what bounds the rejection under wave fixed
+effects, the power of the pre-test itself, and how the verdict moves across
+estimator families.
 
 \subsection*{What bounds the wave-effects rejection}
 
@@ -2990,7 +2994,7 @@ pre-treatment coefficient is significant, and not to the joint Wald test reporte
 above. First, a pre-trend large enough to survive
 the test would displace the estimate \emph{toward} zero, not away from it, so it
 would understate rather than manufacture the negative composite effect, the same
-direction as the growth imbalance in Supplementary Material Section~S5. Second, and less
+direction as the growth imbalance in Appendix~\ref{app:covtrends}. Second, and less
 comfortably, the \emph{warga} effect is small relative to the violation the test
 would miss half the time: a linear pre-trend of $+0.0038$ per wave on the
 Callaway--Sant'Anna estimates accumulates over two waves to more than the pooled
@@ -3457,7 +3461,7 @@ significance once G6 is dropped ($\attDADropGsixWarga$).
 \subsection{Balancing on Pre-Treatment Growth Slopes}
 \label{subsec:slopebalance}
 
-Section~\ref{subsec:covtrends} shows that villages later struck by earthquakes
+Appendix~\ref{app:covtrends} shows that villages later struck by earthquakes
 trend differentially before exposure on several margins, so the preferred specification relies on conditional rather than unconditional parallel trends.
 Because conditioning on covariate \emph{levels} cannot by itself remove a
 differential \emph{slope}, we add each village's pre-treatment growth in log
@@ -3843,7 +3847,9 @@ interpersonal violence.
 
 \subsection*{Over-absorption arithmetic}
 
-We do not attribute this to over-absorption, because the arithmetic does not
+Section~\ref{subsec:crime_discrimination} reports that the contrast narrows under
+province-by-wave effects. We do not attribute that narrowing to over-absorption,
+because the arithmetic does not
 support that reading. Province-by-wave effects absorb $33.5$ percent of the
 treatment variance that survives village and wave effects, which predicts a
 standard-error inflation of $1.23$; the observed inflation for theft is $1.17$. The
@@ -4040,7 +4046,93 @@ yardstick swamps the estimate.
 
 %===============================================================================
 
-% ---- tabel dipindah dari teks utama ke apendiks ----
+\section{Covariate Trajectories: CS(2021) on Observables}
+\label{app:covtrends}
+
+\begin{table}[H]
+  \centering
+  \caption{Covariate Event-Study Aggregates: Pre- and Post-Treatment
+    Means\\\textit{Baseline: 2005-boundary panel, CS(2021), always-treated cohort dropped}}
+  \label{tab:covtrends}
+  \small
+  \input{tables/tab_covtrends_nb2005.tex}
+\end{table}
+
+\section{Capacity Inputs Treated as Outcomes}
+\label{app:mech_inputs}
+Estimated as outcomes rather than moderators, the same series point the same way
+but none supports a causal reading. Mobile signal falls by $3.1$ percentage points
+after first exposure (CS $-0.0312$, $p < 0.001$, against a $71$ percent
+pre-exposure mean and despite secular coverage expansion), the count of village
+security personnel (\emph{linmas}) rises ($0.19$ in asinh terms), and road
+\emph{passability} does not move (four-wheel $-0.5$, 95\% CI $[-1.2, 0.3]$;
+year-round $0.6$, $[-1.1, 2.2]$) even as the paved-road \emph{share} falls by
+$5.9$ points. Every one of these series fails its own pre-trend test, the
+\emph{linmas} series decisively ($-0.12$, $p < 0.001$), so we report them as
+descriptive corroboration of direction and nothing more. Two further
+communication outcomes sit in Supplementary Material Section~S2 on the same
+footing: street lighting \emph{rises} after exposure, which reconstruction
+explains more naturally than any capacity channel, and the second fails its
+pre-test.
+
+The night watch is the guardianship input our reading leans on, and PODES records
+it: whether the village maintains a community security post (\emph{poskamling}),
+asked in six of seven waves. Presence falls by 3.6 percentage points after
+exposure (CS $-0.0355$, $p = 0.001$) against a 68 percent pre-exposure mean, the
+sign the capacity reading predicts. We do not read it causally: its pre-trend
+fails decisively ($-0.143$, $p < 0.001$) and the pre-treatment movement is four
+times the estimated effect. Security infrastructure in these villages is trending
+for reasons the design cannot separate from exposure. We therefore report
+guardianship as the reading most consistent with the composition of crime, not as
+a channel we have identified, and note that every direct proxy PODES offers is
+either trending or measured too coarsely to carry the claim.
+
+One further test discriminates between our reading and its closest rival, and it
+does not go our way. If the theft rise works through a lapsed night watch it
+should concentrate in villages that had one to lose; if it works through raised
+motive and emptied dwellings it should be roughly uniform in prior guardianship.
+Interacting the absorbing treatment with an indicator for a security post in the
+village's last pre-exposure wave, a predetermined moderator, the interaction is
+negative and significant: theft rises by $7.2$ percentage points where no post was
+present and by $2.5$ where one was ($-0.046$ on the interaction, $p = 0.008$;
+$N = 14{,}380$ across 2,907 exposed villages), while the communal decline does not
+vary with prior guardianship at all ($p = 0.22$). The theft response is therefore
+\emph{larger} where there was no watch to lose, the opposite of what the dual-use
+reading predicts. Either villages with a standing post are simply more resilient
+on every margin, or the theft rise is driven by displacement and motive rather
+than withdrawn guardianship, and we cannot separate them. Two caveats attach: the
+test is identified off exposed villages only, since the moderator is undefined
+otherwise, and \emph{poskamling} was a state-coordinated programme as much as a
+village institution \citep{barker1998}, so its presence proxies state penetration
+as well as collective capacity. We report it because it is the sharpest test our
+data permit of the mechanism we favour, and it fails.
+
+\label{subsec:mech_socialcapital}
+A rise in social cohesion \citep{aldrich2012} does not explain the decline either.
+Reading confidence intervals rather than significance \citep{abadie2020,
+imbens2021, romer2020}, the PODES social-capital proxies show no solidarity
+surge: mutual-help participation, sports groups, Karang Taruna presence and the
+count of village institutions all have intervals that exclude movement of the
+magnitude a cohesion mechanism would require, and worship-venue counts are if
+anything marginally higher ($0.008$ in logs, $p = 0.10$), which counts against
+venue destruction and leaves the contact channel resting on mobile signal.
+Conceptually, denser associational life would if anything \emph{raise} the
+capacity to organise violence \citep{satyanath_et_al2017}, so evidence that these
+same earthquakes raised participation elsewhere (\citealt{bai_li2021};
+\citealt{cassar_et_al2017}) is not in tension with a communal decline: it measures
+recovery-oriented participation, not the contact and communication capacity
+inter-group violence requires (Supplementary Material Section~S3).
+
+
+\section{Fixed-Effect Structures, Estimator Comparison, and Decay}
+\label{app:festructures}
+
+This appendix collects the four tables that Sections~\ref{subsec:specrule}
+and~\ref{subsec:provwave} argue from: the full estimator
+comparison, the inter-village and inter-group results under province-by-wave
+effects, the progression of the estimate across fixed-effect structures, and the
+decay profile against months since the most recent damage-level shaking.
+
 \input{tables/tab_estimator_comparison.tex}
 
 \input{tables/tab_main_provwave_nb2005.tex}

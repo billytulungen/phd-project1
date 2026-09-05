@@ -15,7 +15,7 @@ do "1. dofiles/00_master_paper1_nb2005.do"
 ```
 
 Baseline primer adalah **nb2005 / p2005** (`id_parent_2005`). Vintage **b2003 sudah
-pensiun**: uji pre-trend-nya gagal dan `main.tex` tidak menyebutnya sama sekali. Do-file
+pensiun**: uji pre-trend-nya gagal dan naskah jurnal tidak menyebutnya sama sekali. Do-file
 b2003 ada di `1. dofiles/_archive/b2003_retired/`.
 
 Toggle blok Tier A / Tier B lewat flag `run_*` di bagian atas master. Setiap step
