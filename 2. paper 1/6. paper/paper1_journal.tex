@@ -324,7 +324,7 @@ than a mediation decomposition. Whether earthquakes also raise the motive for
 predation is something our data cannot show, and the pattern we find does not
 require it. Finally, no independent violence series covers the cohorts that
 identify these estimates: ACLED's Indonesia coverage begins in 2015, and
-Appendix~\ref{app:snpk} reports why the one database whose window reaches them
+Supplementary Material Section~S6 reports why the one database whose window reaches them
 cannot serve as an external check.
 
 The paper proceeds from design
@@ -532,21 +532,17 @@ systematic crosswalk that harmonizes the definitions; the exact wording and
 variable coding for each wave are documented in the replication package. Our
 primary outcome is the broadest available measure of communal conflict in each
 wave, an indicator equal to one if the village reports any intergroup conflict
-or mass brawl. The two definitions do not nest, and the direction of
-the resulting incomparability is not the obvious one. In 2005 the composite is the
-bare mass-brawl gate, so a village that reports a brawl enters regardless of the
-type it names; of the 1,588 gate-positive villages that wave, 363, or 22.9
-percent, name a non-communal type or none at all and would be coded zero under the
-post-2008 rule. From 2008 the composite instead requires a positive count in one
-of three communal subtypes, which sets 258 of that wave's 2,278 gate-positive
-villages, or 11.3 percent, to zero. The 2005 measure is therefore narrower in
-question wording but broader in what it counts. Wave fixed effects absorb the
-level shift this produces, but not any part of it that moves with treatment, so we
-address the problem directly in two ways: with a narrower subtype whose wording is
-near-stable across all seven waves, namely a civilian-versus-civilian brawl, which
-we call the \emph{warga} outcome throughout and whose own residual incomparability
-we quantify in Section~\ref{sec:identification}, and with a dedicated robustness check in
-Section~\ref{sec:robustness}.
+or mass brawl. The two definitions do not nest, and the incomparability does not
+run in the obvious direction. In 2005 the composite is the bare mass-brawl gate,
+so 22.9 percent of that wave's gate-positive villages would be coded zero under the
+post-2008 rule, while from 2008 the communal-subtype requirement sets 11.3 percent
+of gate-positives to zero. The 2005 measure is narrower in question wording but
+broader in what it counts (Appendix~\ref{app:cluster_comparability}). Wave fixed
+effects absorb the level shift this produces but not any part of it that moves with
+treatment, so we address it directly in two ways: with a narrower subtype whose
+wording is near-stable across all seven waves, namely a civilian-versus-civilian
+brawl, which we call the \emph{warga} outcome throughout, and with a dedicated
+robustness check in Section~\ref{sec:robustness}.
 
 \paragraph{Village boundary harmonization and analysis sample.}
 Indonesia underwent extensive administrative subdivision (\textit{pemekaran
@@ -987,12 +983,9 @@ $t_{+0}$, $t_{+1}$ and $t_{+3}$; the rest are negative but imprecise, so the
 longer-run path shows no reversal without establishing persistence.
 
 \paragraph{Group-level heterogeneity.}
-No single cohort drives the effect: five of six estimable cohort ATTs are
-negative, and the one positive cohort, G6, is predominantly Aceh villages
-beginning from a near-zero floor less than a decade past the Helsinki peace
-agreement. Dropping G6, or Aceh altogether, leaves the estimate unchanged or
-larger ($\attDADropGsix^{***}$; Appendix Tables~\ref{tab:group_att}
-and~\ref{tab:dropaceh_g6}).
+No single cohort drives the effect. The one positive cohort is post-Helsinki Aceh,
+and dropping it, or Aceh entirely, leaves the estimate unchanged or larger
+(Appendix~\ref{app:group_att}).
 
 \begin{table}[!t]
   \centering
@@ -1010,7 +1003,7 @@ and~\ref{tab:dropaceh_g6}).
 Section~\ref{subsec:specrule} argues on economic grounds that the counterfactual
 should hold province-specific trajectories fixed. That argument does not by
 itself say \emph{how} to hold them fixed, and the answer turns out to matter more
-than the choice of estimator family. Table~\ref{tab:bridge} reports every way of
+than the choice of estimator family. Appendix Table~\ref{tab:bridge} reports every way of
 doing it on the same panel.
 
 Province trends can enter the design in two ways, absorbed as saturated fixed
@@ -1543,15 +1536,10 @@ input itself, which is the standard route in this literature
 (\citealt{bai2023}; \citealt{amarasinghe_et_al2025}). And it survives the
 province-by-wave specification, which most of the paper's other margins do not.
 
-It is not a decomposition, and one competing reading has to be priced. Baseline
-signal correlates with remoteness and development, so the interaction could be
-capturing either. Adding pre-exposure paved-road access, police-post presence and
-distance to the district capital as further interactions leaves the signal
-interaction at $-0.0181$ (standard error $0.0092$) on the composite and
-$-0.0129$ (standard error $0.0075$) on \emph{warga}, the latter unchanged to four
-decimals; the distance interaction is null in both ($+0.0013$ and $-0.0027$). The
-road interaction is itself significant ($-0.0111$ and $-0.0153$), so more than one
-infrastructure input is doing work and we do not claim signal is the only one.
+It is not a decomposition. Adding road, police-post and distance interactions
+leaves the signal interaction at $-0.0181$, and the road interaction is itself
+significant, so more than one infrastructure input is doing work
+(Supplementary Material Section~S2).
 
 \paragraph{The same inputs as outcomes.}
 Treating the same inputs as outcomes in their own right is a second causal claim,
@@ -1560,7 +1548,7 @@ we report those regressions as descriptive rather than as evidence. Read that wa
 they point the same direction as the moderator test: communication and access
 measures move after exposure while the social-capital series do not, and the
 sharpest direct test of the guardianship version of the account fails, with theft
-rising by more where no security post existed to lose. Appendix~\ref{app:mech_inputs}
+rising by more where no security post existed to lose. Supplementary Material Section~S8
 reports the input regressions, their pre-trends, and the guardianship
 falsification in full.
 
@@ -1621,7 +1609,7 @@ the scale test that governs the rest of the paper: religious polarization is
 correlated with how much conflict a place has to begin with ($0.37$ across
 kabupaten), so a response that is common in proportional terms already delivers
 a larger absolute decline where polarization is high. We therefore do not read
-it as evidence for the channel. Appendix~\ref{app:polarization} reports the
+it as evidence for the channel. Supplementary Material Section~S7 reports the
 gradient, the three tests that bound it, and the proportional specification in
 full.
 
@@ -1678,7 +1666,7 @@ The compositional result does not depend on the choice. The
 theft-versus-\emph{warga} divergence is positive and significant under
 \emph{both} estimands (Section~\ref{sec:mechanism}), which is one reason we rest
 the paper on the composition rather than on the level.
-Table~\ref{tab:event_inference} collects every event-level estimand, weighting and
+Appendix Table~\ref{tab:event_inference} collects every event-level estimand, weighting and
 inference procedure; Figure~\ref{fig:event_forest} shows all nineteen
 event-specific estimates. Appendix~\ref{app:event_inference_detail} gives the
 stacked construction, the two-way clustering, disjoint-control and
@@ -1746,24 +1734,10 @@ aggregation, and the raw onset rates behind them;
 Appendix~\ref{app:local_detail} reports the fixed-effect structure and the
 matching.
 
-The split also lets us put the framework's state-dependence assumption at risk
-rather than merely assert it. Section~\ref{sec:theory} holds that continuation is
-capacity-elastic while onset is trigger-elastic, which implies something that
-could have failed: the pre-determined capacity moderator that predicts the
-aggregate decline should not moderate first-time conflict. Interacting first
-exposure with baseline mobile signal inside the matched design, the onset
-interaction is $-0.0040$ (standard error $0.0060$, $p = 0.51$), against
-$-0.0201$ ($0.0071$) for the same moderator on the aggregate outcome under the
-preferred specification. The capacity moderator that strongly predicts the
-aggregate decline does not significantly moderate first-time conflict, which is
-what the framework expects if capacity is not the binding margin for a first
-episode; we state the limit alongside it, since the onset interaction is
-imprecise and its interval does not exclude moderation of a size that would
-matter. On the continuation side the interaction is $-0.0279$ ($0.0360$) and
-points in the predicted direction, turning a positive effect among villages
-without baseline signal into a negative one among villages with it, but with
-$559$ treated pre-exposure cells the relevant support is too small to
-distinguish that pattern from noise, and we do not read it as evidence.
+The capacity moderator that predicts the aggregate decline does not significantly
+moderate first-time onset ($-0.0040$, standard error $0.0060$), as the framework's
+state-dependence assumption requires, though the interval is wide
+(Appendix~\ref{app:local_detail}).
 
 \begin{table}[H]
   \centering
@@ -2154,6 +2128,16 @@ require ethics-board approval.
 \section{Staggered DiD: Group-Level ATTs}
 \label{app:group_att}
 
+\subsection*{Cohort heterogeneity}
+
+\paragraph{Group-level heterogeneity.}
+No single cohort drives the effect: five of six estimable cohort ATTs are
+negative, and the one positive cohort, G6, is predominantly Aceh villages
+beginning from a near-zero floor less than a decade past the Helsinki peace
+agreement. Dropping G6, or Aceh altogether, leaves the estimate unchanged or
+larger ($\attDADropGsix^{***}$; Appendix Tables~\ref{tab:group_att}
+and~\ref{tab:dropaceh_g6}).
+
 \begin{table}[H]
   \centering
   \caption{Callaway--Sant'Anna Group-Level ATT($g$)\\
@@ -2167,6 +2151,24 @@ require ethics-board approval.
 
 \section{Alternative Clustering and Outcome Comparability}
 \label{app:cluster_comparability}
+
+\subsection*{The composite definition break at 2008}
+
+or mass brawl. The two definitions do not nest, and the direction of
+the resulting incomparability is not the obvious one. In 2005 the composite is the
+bare mass-brawl gate, so a village that reports a brawl enters regardless of the
+type it names; of the 1,588 gate-positive villages that wave, 363, or 22.9
+percent, name a non-communal type or none at all and would be coded zero under the
+post-2008 rule. From 2008 the composite instead requires a positive count in one
+of three communal subtypes, which sets 258 of that wave's 2,278 gate-positive
+villages, or 11.3 percent, to zero. The 2005 measure is therefore narrower in
+question wording but broader in what it counts. Wave fixed effects absorb the
+level shift this produces, but not any part of it that moves with treatment, so we
+address the problem directly in two ways: with a narrower subtype whose wording is
+near-stable across all seven waves, namely a civilian-versus-civilian brawl, which
+we call the \emph{warga} outcome throughout and whose own residual incomparability
+we quantify in Section~\ref{sec:identification}, and with a dedicated robustness check in
+Section~\ref{sec:robustness}.
 
 \begin{table}[H]
   \centering
@@ -2225,107 +2227,6 @@ reported estimates.
   \small
   \input{tables/tab_robust_alt_outcome_nb2005.tex}
 \end{table}
-
-\section{Heterogeneity in the Conflict Response}
-\label{app:het_detail}
-
-Having examined the village-level inputs of the contact and coordination
-channels directly, we ask a complementary question: is the conflict-reducing
-effect larger where those channels have more room to operate?
-Table~\ref{tab:mechanism_het_nb2005} reports interaction regressions that test
-whether the treatment effect varies with village proxies for these channels. Each
-column interacts the absorbing treatment with a standardized pre-treatment village
-characteristic, using the headline design (village and wave fixed effects, the
-baseline covariate set, and standard errors clustered at the village level).
-
-\begin{table}[htbp]
-  \centering
-  \caption{Mechanism Heterogeneity: Interaction Regressions}
-  \label{tab:mechanism_het_nb2005}
-  \footnotesize
-  \input{tables/tab_mechanism_het_nb2005.tex}
-\end{table}
-
-The interactions in Table~\ref{tab:mechanism_het_nb2005} do not sharpen the
-channels. On the composite outcome the conflict-reducing effect does not vary
-significantly with pre-existing police presence (interaction $-0.0009$,
-SE $= 0.0029$), with paved-road access ($-0.0029$, SE $= 0.0033$), or with distance
-to the district capital ($+0.0026$, SE $= 0.0023$). A police interaction does
-appear once the sample is restricted to the two surviving moderators, at
-$-0.0075^{***}$ on the composite and $-0.0034^{*}$ on the definition-stable
-\emph{warga} outcome (Appendix Table~\ref{tab:het_warga}), but it is specific to
-that restricted specification and to village-level clustering, so we do not build
-the monitoring channel on it. We read
-the road null as a null on this moderator, not as evidence against the contact
-channel. The relevant margin for that channel is the communication infrastructure whose proxies decline after exposure, not road access, which typically stays passable after
-moderate shaking.
-
-The fourth prediction of Section~\ref{sec:theory} concerns group structure.
-Because communal violence is fought \emph{between} groups, the contact and
-mobilization inputs it requires are more available where the local population
-is more polarized, so the shock's disruption of those inputs should reduce
-communal conflict more where polarization is higher. Interacting the absorbing
-treatment with pre-treatment kabupaten \emph{religious} polarization
-(Esteban--Ray, from 2000 census religious shares;
-\citealt{montalvo_reynalquerol2005}, \citealt{esteban_et_al2012}) bears this
-out: a one-standard-deviation increase deepens the effect by 1.8 percentage
-points ($-0.0175$). Because the moderator varies at the kabupaten level, we cluster
-the standard errors there; the interaction remains significant at the 1 percent
-level ($t = -2.69$, $p = 0.008$, 253 kabupaten clusters). This is the dimension along which Indonesia's major
-communal episodes have historically run (Maluku, Poso), and it is where the
-polarization theory of conflict predicts the moderator should bind: polarization,
-rather than fractionalization, drives conflict intensity when the contested prize is
-\emph{public}, such as religious or cultural dominance and local political control,
-rather than private and divisible, and when group cohesion is high
-\citep{esteban_et_al2012, ray_esteban2017}. Ethnic
-polarization \citep{bazzi_gudgeon2021} points the same way in the continuous
-interaction but is not robust and we do not lean on it, consistent with religion
-proxying this public-prize axis of Indonesian communal contestation more cleanly
-than ethnicity. We do not, however, read this as isolating polarization from
-fractionalization. For religious divisions in Indonesia, where a large majority
-faces smaller minorities, the two indices are nearly collinear and a joint
-horse-race cannot separate them, with both moderating the effect at almost
-identical magnitude (interaction $-0.0175$ and $-0.0165$, both $p < 0.01$). The
-ethnic counterparts are weaker but not uniformly absent: the ethnic polarization
-interaction is insignificant ($-0.0092$) while ethnic fractionalization is
-$-0.0150$, significant at 5 percent
-(Appendix Table~\ref{tab:het_pvsf}). We therefore read the gradient as evidence of
-an inter-group group-structure channel in the sense of \citet{esteban_et_al2012},
-without attributing it to polarization rather than fractionalization specifically.
-To guard against selective emphasis, we
-estimate all five moderator interactions (police, road access, distance to the
-district capital, ethnic and religious polarization) on a common
-kabupaten-clustered specification (samples differ slightly by moderator coverage)
-and correct their $p$-values for multiple testing: only the police-monitoring and
-religious-polarization interactions survive, and these are the two the discussion
-emphasizes; the ethnic-polarization, road, and distance interactions do not. These patterns are suggestive at best. The moderators are measured at the
-kabupaten level and moderate a village-level outcome, and, as
-Section~\ref{subsec:mech_het} sets out, the religious gradient is not separately
-identified from the amount of conflict a place starts with: high-polarization
-kabupaten have $2.3$ times the baseline conflict rate, and once that scale is
-controlled the gradient either loses significance or does not survive a
-proportional specification. We therefore do not read these interactions as
-evidence for the contact-and-mobilization account, and for the same reason we do
-not lean on the religious gradient against the reporting concern: a reporting
-shock proportional to each village's underlying rate would itself vary with
-polarization through that correlation.
-
-One further exercise speaks to the definition-stable \emph{warga} outcome, whose
-pooled staggered estimate is negative but imprecise and is therefore weak evidence
-on its own. Because an average effect can mask heterogeneity, we ask whether the
-\emph{warga} response is concentrated where the inter-group mechanism should bite.
-The pattern is there, subject to the identification caveat just stated.
-Interacting first exposure with pre-treatment religious polarization, the
-effect on \emph{warga} deepens with polarization (interaction $-0.0076$,
-$p = 0.04$), the same gradient we estimate for the composite outcome, whereas the
-monitoring interaction weakens markedly on \emph{warga}: $-0.0034$ ($p = 0.09$)
-against $-0.0075$ ($p = 0.003$) on the composite, less than half the size and
-significant only at the 10 percent level (Appendix Table~\ref{tab:het_warga}). The
-cleanest, definition-consistent measure of inter-group conflict thus tracks the
-inter-group moderator more closely than the general monitoring channel, which is
-what a contact-and-mobilization account, rather than a generic restoration of
-order, would predict. We do not claim the monitoring gradient is absent on
-\emph{warga}, only that it is the weaker of the two.
 
 \section{Supporting Detail on Design and Robustness}
 \label{app:designdetail}
@@ -2896,7 +2797,7 @@ rise where post-disaster coverage concentrates, whereas PODES is a census
 independent of media attention. ACLED therefore neither replicates nor overturns
 the village-level result; it captures a different, media-visible tail of disorder.
 The full event coding appears in Appendix~\ref{app:acled_events}.
-Appendix~\ref{app:snpk} reports why the SNPK/NVMS incident database
+Supplementary Material Section~S6 reports why the SNPK/NVMS incident database
 (2005--2014, \citealt{barron_et_al2016}), the one violence series whose window
 reaches the 2009 Padang cohort, cannot serve as an external check here: its
 reporting expands sharply over the sample period, and the estimates it yields
@@ -3089,7 +2990,7 @@ pre-treatment coefficient is significant, and not to the joint Wald test reporte
 above. First, a pre-trend large enough to survive
 the test would displace the estimate \emph{toward} zero, not away from it, so it
 would understate rather than manufacture the negative composite effect, the same
-direction as the growth imbalance in Appendix~\ref{app:covtrends}. Second, and less
+direction as the growth imbalance in Supplementary Material Section~S5. Second, and less
 comfortably, the \emph{warga} effect is small relative to the violation the test
 would miss half the time: a linear pre-trend of $+0.0038$ per wave on the
 Callaway--Sant'Anna estimates accumulates over two waves to more than the pooled
@@ -3377,6 +3278,27 @@ residents of the same village and does not travel with them.
 
 \subsection{Same-Earthquake Local Design: Matched Detail}
 \label{app:local_detail}
+
+\subsection*{Onset and the capacity moderator}
+
+The split also lets us put the framework's state-dependence assumption at risk
+rather than merely assert it. Section~\ref{sec:theory} holds that continuation is
+capacity-elastic while onset is trigger-elastic, which implies something that
+could have failed: the pre-determined capacity moderator that predicts the
+aggregate decline should not moderate first-time conflict. Interacting first
+exposure with baseline mobile signal inside the matched design, the onset
+interaction is $-0.0040$ (standard error $0.0060$, $p = 0.51$), against
+$-0.0201$ ($0.0071$) for the same moderator on the aggregate outcome under the
+preferred specification. The capacity moderator that strongly predicts the
+aggregate decline does not significantly moderate first-time conflict, which is
+what the framework expects if capacity is not the binding margin for a first
+episode; we state the limit alongside it, since the onset interaction is
+imprecise and its interval does not exclude moderation of a size that would
+matter. On the continuation side the interaction is $-0.0279$ ($0.0360$) and
+points in the predicted direction, turning a positive effect among villages
+without baseline signal into a negative one among villages with it, but with
+$559$ treated pre-exposure cells the relevant support is too small to
+distinguish that pattern from noise, and we do not read it as evidence.
 
 This appendix expands the same-earthquake local design of
 Section~\ref{subsec:stacked}. It holds the \emph{earthquake} and the \emph{survey wave} fixed,
@@ -3860,61 +3782,6 @@ controls.
   \input{tables/tab_badcontrol_nb2005.tex}
 \end{sidewaystable}
 
-\section{Communication Infrastructure: Mobile Signal and Street Lighting}
-\label{app:mech_mobilization}
-
-Two outcomes from the communication-infrastructure battery in
-Section~\ref{subsec:mech_mobilization} are reported here. The absence
-of any mobile signal is essentially unchanged after exposure, while any
-street lighting rises by 4.6 percentage points. For mobile signal the aggregate
-pre-treatment event-study mean is large and significant ($+0.0268$, $p<0.001$), so
-treated and comparison villages were already diverging before first exposure. The
-street-lighting pre-trend, by contrast, is small and insignificant ($+0.0057$,
-$p = 0.49$); we report it here because it belongs to the same battery, not because
-its pre-period fails.
-These outcomes move in directions consistent with greater remoteness or
-reconstruction, but their pre-trends caution against causal interpretation.
-The positive street-lighting coefficient is most plausibly attributed to
-post-disaster reconstruction and expanded state presence in exposed villages
-rather than to any earthquake effect on communication capacity. Its pre-trend
-does pass, unlike the mobile-signal series, but a reconstruction response is not
-a capacity mechanism, so we do not read it as one.
-
-\begin{table}[H]
-  \centering
-  \caption{Communication-Infrastructure Outcomes\\\textit{2005-boundary panel,
-    window-aligned absorbing first exposure, no controls}}
-  \label{tab:mech_mobilization_appendix}
-  \small
-  \input{tables/tab_mech_mobilization_nb2005.tex}
-\end{table}
-
-\section{Social Capital: Sports Groups, Karang Taruna, and Village Institutions}
-\label{app:mech_socialcapital}
-
-Four outcomes from the social-capital battery in
-Section~\ref{subsec:mech_socialcapital} are reported here. The presence of any active sports-activity group does not move
-($+0.0003$, $p = 0.95$), nor does \emph{karang taruna} presence ($+0.0006$,
-$p = 0.96$); the sports-group count rises ($+0.1044$, $p = 0.02$) and the
-inverse-hyperbolic-sine of total village community institutions is flat in the
-2018--2024 panel ($-0.0077$, $p = 0.75$). Two of the four carry significant
-aggregate pre-treatment means, the sports count ($+0.1133$, $p<0.001$) and total
-institutions ($+0.2106$, $p = 0.001$), so for those two treated and comparison
-villages were already diverging before first exposure; the two null outcomes have
-clean pre-periods. These
-outcomes move in directions consistent with either organisational disruption or
-measurement breaks across the 2018 questionnaire redesign, but their pre-trends
-caution against causal interpretation.
-
-\begin{table}[H]
-  \centering
-  \caption{Social-Capital Outcomes with Failed Pre-Trends\\\textit{Baseline:
-    2005-boundary panel, window-aligned absorbing first exposure, no controls}}
-  \label{tab:mech_socialcapital_appendix}
-  \footnotesize
-  \input{tables/tab_mech_socialcapital_nb2005.tex}
-\end{table}
-
 \section{Composition of Disorder: Identifying Assumption and Benchmarks}
 \label{app:comp_assumption}
 
@@ -4029,54 +3896,6 @@ carried by the large cohorts rather than holding uniformly across all of them.
   \input{tables/tab_cohort_composition_nb2005.tex}
 \end{table}
 
-\section{Heterogeneity on the Definition-Stable Outcome and Group Structure}
-\label{app:het_extra}
-
-This appendix reports two heterogeneity exercises discussed in
-Section~\ref{subsec:mech_het}. Table~\ref{tab:het_warga} re-estimates the two
-surviving composite moderators, police monitoring and religious polarization, on
-the definition-stable \emph{warga} outcome alongside the composite outcome: the
-\emph{warga} response concentrates where religious polarization is high but not
-where monitoring is high, so the imprecise pooled \emph{warga} effect reflects
-heterogeneity rather than absence of an effect. Table~\ref{tab:het_pvsf} interacts
-first exposure with ethnic and religious polarization \emph{and} fractionalization,
-separately and in a religious horse-race. Religious group structure moderates the
-effect while ethnic group structure does not, but for religion the polarization and
-fractionalization indices are nearly collinear and the horse-race cannot separate
-them, so the moderation is read as a group-structure channel rather than as
-polarization specifically.
-
-\begin{table}[H]
-  \centering
-  \caption{Composite versus Definition-Stable Outcome by Moderator
-    (2005-Boundary Panel)}
-  \label{tab:het_warga}
-  \footnotesize
-  \input{tables/tab_het_warga_nb2005.tex}
-\end{table}
-
-\begin{sidewaystable}[p]
-  \centering
-  \caption{Polarization versus Fractionalization, Ethnic and Religious
-    (2005-Boundary Panel)}
-  \label{tab:het_pvsf}
-  \footnotesize
-  \setlength{\tabcolsep}{3pt}
-  \input{tables/tab_het_pvsf_nb2005.tex}
-\end{sidewaystable}
-
-\section{Covariate Trajectories: CS(2021) on Observables}
-\label{app:covtrends}
-
-\begin{table}[H]
-  \centering
-  \caption{Covariate Event-Study Aggregates: Pre- and Post-Treatment
-    Means\\\textit{Baseline: 2005-boundary panel, CS(2021), always-treated cohort dropped}}
-  \label{tab:covtrends}
-  \small
-  \input{tables/tab_covtrends_nb2005.tex}
-\end{table}
-
 \section{PGA-Derived MMI: An Independent Exposure Measure}
 \label{app:pga_note}
 
@@ -4117,91 +3936,6 @@ intensity construction.
   \footnotesize
   \input{tables/tab_pga_robust_nb2005.tex}
 \end{table}
-
-\section{SNPK/NVMS: Why It Cannot Corroborate the Village-Level Result}
-\label{app:snpk}
-
-ACLED's Indonesia coverage begins in 2015 and so cannot reach the
-earthquakes that identify most main-specification cohorts, including the
-2009 Padang event behind the largest treated cohort. The SNPK/NVMS incident
-database \citep{barron_et_al2016}, a newspaper-based violence series
-independent of PODES, covers 2005--2014 and is the one source whose window
-includes those cohorts. We attempted the check and report here why it does
-not deliver one.
-
-Kabupaten-level analysis follows \citet{bazzi_gudgeon2021}, who use the same
-database at the same geographic level. Kabupaten codes are harmonized using a
-single fixed (2014-vintage) BPS crosswalk. SNPK's own kabupaten codes are
-recorded in one fixed later vintage across all incident-years rather than the
-code administratively valid at the time of each incident: a post-split code
-already appears in the 2005 incident file, years before that split existed
-administratively. Matching against the 2014-vintage crosswalk achieves a 99.9
-percent match rate versus 97.0 percent under a naive year-specific match. The
-sample runs 2005--2014 and is restricted to the 18 provinces with continuous
-SNPK coverage over the period, since SNPK expanded to national coverage in
-2012. Treatment is kabupaten-level absorbing first exposure to MMI$\geq$VI
-from event dates; 37 always-treated kabupaten (first exposure before 2005)
-are excluded, leaving 77 ever-treated kabupaten. Kecamatan-level
-harmonization, which would match the main design's geography, was not
-feasible: the source MFD kecamatan crosswalk ships only as an archive format
-not extractable in this environment.
-
-Restricting to the 18 coverage-constant provinces does not hold recorded
-incidence fixed. Between 2005--2009 and 2010--2014 the share of never-treated
-kabupaten recording at least one identity conflict rises from $0.269$ to
-$0.440$, a factor of $1.63$; among ever-treated kabupaten it rises from
-$0.086$ to $0.190$, a factor of $2.21$. Both groups rise, and they rise by
-similar proportions. What differs is the base: never-treated kabupaten enter
-the window with roughly three times the recorded incidence of ever-treated
-ones.
-
-That difference alone is enough to generate a negative estimate in the
-absence of any treatment effect. A common proportional increase in reporting
-raises a high-base group by more percentage points than a low-base group, and
-a difference-in-differences estimated in levels reads the resulting gap as a
-decline among the treated. The signature is visible across outcomes. The
-implied level change is $-0.039$ for any social conflict, whose control-to-treated
-base ratio is $1.60$; $-0.054$ for vigilante violence, at a base ratio of
-$1.77$; and $-0.067$ for identity conflict, at a base ratio of $3.14$. The
-estimated effect is ordered by the base gap rather than by any feature of the
-outcome itself.
-
-Estimating the same specification in proportional rather than level form
-settles the question. Replacing the linear probability model with Poisson on
-incident counts, holding the kabupaten and year fixed effects and the
-kabupaten-level clustering unchanged, reverses every sign. Identity conflict
-moves from $-0.0818$ (SE $0.0239$) in levels to $+0.514$ (SE $0.452$) in
-proportional form, any social conflict from $-0.006$ (SE $0.020$) to $+0.293$
-(SE $0.231$), and vigilante violence from $-0.005$ (SE $0.034$) to $+0.189$
-(SE $0.383$). No proportional estimate is distinguishable from zero, and none
-points in the direction the level estimates suggest. An estimate that changes
-sign with the scale on which it is measured is not evidence about behaviour.
-
-The contrast with the main analysis is the point of reporting this at all.
-The village-level composition result is estimated on PODES, a census whose
-enumeration protocol does not expand mid-sample, and it survives the identical
-test: the outcome-interacted specification re-estimated as Poisson preserves
-both the sign of each response and the ranking between communal violence and
-property crime. SNPK does not survive it, because what moves over the SNPK window is how much
-violence gets recorded rather than how much occurs. That the reporting technology
-rather than the underlying behaviour can drive the result is not a concern peculiar
-to us. Studying Indonesian crime over the same period, \citet{hardiman2025} finds
-that newspaper-reported incidents show no relationship with income shocks while
-survey-based victimisation over the same shocks does, which is the same divergence
-between a media-driven series and an enumeration that we encounter here.
-
-West Sumatra, home of the Padang cohort, lies outside the 18
-coverage-constant provinces in any case, and extending the panel to include
-it does not recover the check. The twelve Padang-cohort kabupaten record no
-identity conflict in any year of 2005--2014 and an unchanging value of the
-broader conflict measure throughout, leaving no variation from which to
-identify anything.
-
-We therefore claim no SNPK corroboration of the village-level result. The
-gap this leaves is real and we state it plainly: no independent violence
-series covers the cohorts that identify the main estimates, and the
-village-level result rests on PODES together with the internal-validity
-evidence assembled above.
 
 \section{Event Study Figures}
 
@@ -4315,122 +4049,7 @@ yardstick swamps the estimate.
 
 \input{tables/tab_decay_eventfe_nb2005.tex}
 
-
-\section{Polarization Heterogeneity in Full}
-\label{app:polarization}
-Having examined the village-level inputs directly, we ask whether the effect is
-larger where those channels have more room to operate. Interacting first exposure
-with pre-treatment religious polarization deepens the effect by $1.8$ percentage
-points per standard deviation ($-0.0175$, standard error $0.0065$, kabupaten
-clustering), and a gradient of the same sign appears on the definition-consistent
-\emph{warga} outcome ($-0.0076$, standard error $0.0037$), while the monitoring
-interaction carries over to it only weakly ($-0.0034$, standard error $0.0020$,
-against $-0.0075$, standard error $0.0025$ on the composite). That the
-inter-group measure tracks the inter-group moderator more closely than a generic
-monitoring channel is what a contact-and-mobilization account predicts.
-
-We then apply to this gradient the same scale test that governs the rest of the
-paper, and it does not pass. Religious polarization is not orthogonal to how much
-conflict a place has to begin with. Baseline conflict rises from $2.1$ percent in
-the least polarized tercile of kabupaten to $4.8$ percent in the most polarized, a
-ratio of $2.3$, and the kabupaten-level correlation between baseline conflict and
-religious polarization is $0.37$ ($0.39$ within the estimation sample). A response
-that is common in proportional terms therefore delivers a larger \emph{absolute}
-decline where polarization is high, with no separate role for polarization at all.
-Three tests bound how much of the gradient this accounts for. Adding an
-interaction of exposure with the leave-one-out kabupaten baseline conflict rate
-retains $40$ percent of the polarization gradient and removes its significance
-($-0.0070$, standard error $0.0048$), with the baseline-conflict interaction
-itself entering at $-0.0141$ (standard error $0.0053$). Replacing that linear
-control with a flexible set of baseline-conflict tercile interactions, which
-imposes no functional form on the scale channel, leaves the polarization gradient
-at $-0.0141$ (standard error $0.0058$). And estimating the interaction
-proportionally, as Poisson, gives $-0.0675$ with a $95$ percent confidence
-interval of $[-0.269, 0.134]$, which does not reject a common proportional
-response.
-
-The gradient is therefore not separately identified from the amount of conflict a
-place starts with: whether it survives depends on how baseline conflict is
-controlled for, and the proportional specification cannot distinguish it from
-nothing. We report it because it is the natural test of the mechanism, and we
-report its failure because the same standard governs the external-validation
-exercise we discard in Appendix~\ref{app:snpk}. We do not read it as evidence for
-the contact-and-mobilization account. That account rests on the composition
-contrast, which does survive the proportional test, and on the direct
-\emph{gotong royong} measurement. Appendix~\ref{app:het_detail} gives the
-interaction tables, the polarization-versus-fractionalization collinearity, and
-the weaker ethnic counterparts in full.
-
-%===============================================================================
-
-
-
-
-\section{Capacity Inputs Treated as Outcomes}
-\label{app:mech_inputs}
-Estimated as outcomes rather than moderators, the same series point the same way
-but none supports a causal reading. Mobile signal falls by $3.1$ percentage points
-after first exposure (CS $-0.0312$, $p < 0.001$, against a $71$ percent
-pre-exposure mean and despite secular coverage expansion), the count of village
-security personnel (\emph{linmas}) rises ($0.19$ in asinh terms), and road
-\emph{passability} does not move (four-wheel $-0.5$, 95\% CI $[-1.2, 0.3]$;
-year-round $0.6$, $[-1.1, 2.2]$) even as the paved-road \emph{share} falls by
-$5.9$ points. Every one of these series fails its own pre-trend test, the
-\emph{linmas} series decisively ($-0.12$, $p < 0.001$), so we report them as
-descriptive corroboration of direction and nothing more. Two further
-communication outcomes sit in Appendix~\ref{app:mech_mobilization} on the same
-footing: street lighting \emph{rises} after exposure, which reconstruction
-explains more naturally than any capacity channel, and the second fails its
-pre-test.
-
-The night watch is the guardianship input our reading leans on, and PODES records
-it: whether the village maintains a community security post (\emph{poskamling}),
-asked in six of seven waves. Presence falls by 3.6 percentage points after
-exposure (CS $-0.0355$, $p = 0.001$) against a 68 percent pre-exposure mean, the
-sign the capacity reading predicts. We do not read it causally: its pre-trend
-fails decisively ($-0.143$, $p < 0.001$) and the pre-treatment movement is four
-times the estimated effect. Security infrastructure in these villages is trending
-for reasons the design cannot separate from exposure. We therefore report
-guardianship as the reading most consistent with the composition of crime, not as
-a channel we have identified, and note that every direct proxy PODES offers is
-either trending or measured too coarsely to carry the claim.
-
-One further test discriminates between our reading and its closest rival, and it
-does not go our way. If the theft rise works through a lapsed night watch it
-should concentrate in villages that had one to lose; if it works through raised
-motive and emptied dwellings it should be roughly uniform in prior guardianship.
-Interacting the absorbing treatment with an indicator for a security post in the
-village's last pre-exposure wave, a predetermined moderator, the interaction is
-negative and significant: theft rises by $7.2$ percentage points where no post was
-present and by $2.5$ where one was ($-0.046$ on the interaction, $p = 0.008$;
-$N = 14{,}380$ across 2,907 exposed villages), while the communal decline does not
-vary with prior guardianship at all ($p = 0.22$). The theft response is therefore
-\emph{larger} where there was no watch to lose, the opposite of what the dual-use
-reading predicts. Either villages with a standing post are simply more resilient
-on every margin, or the theft rise is driven by displacement and motive rather
-than withdrawn guardianship, and we cannot separate them. Two caveats attach: the
-test is identified off exposed villages only, since the moderator is undefined
-otherwise, and \emph{poskamling} was a state-coordinated programme as much as a
-village institution \citep{barker1998}, so its presence proxies state penetration
-as well as collective capacity. We report it because it is the sharpest test our
-data permit of the mechanism we favour, and it fails.
-
-\label{subsec:mech_socialcapital}
-A rise in social cohesion \citep{aldrich2012} does not explain the decline either.
-Reading confidence intervals rather than significance \citep{abadie2020,
-imbens2021, romer2020}, the PODES social-capital proxies show no solidarity
-surge: mutual-help participation, sports groups, Karang Taruna presence and the
-count of village institutions all have intervals that exclude movement of the
-magnitude a cohesion mechanism would require, and worship-venue counts are if
-anything marginally higher ($0.008$ in logs, $p = 0.10$), which counts against
-venue destruction and leaves the contact channel resting on mobile signal.
-Conceptually, denser associational life would if anything \emph{raise} the
-capacity to organise violence \citep{satyanath_et_al2017}, so evidence that these
-same earthquakes raised participation elsewhere (\citealt{bai_li2021};
-\citealt{cassar_et_al2017}) is not in tension with a communal decline: it measures
-recovery-oriented participation, not the contact and communication capacity
-inter-group violence requires (Appendix~\ref{app:mech_socialcapital}).
-
-
+\bibliographystyle{aer}
+\bibliography{references}
 
 \end{document}

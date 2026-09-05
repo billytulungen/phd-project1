@@ -4379,6 +4379,54 @@ polarization specifically.
   \input{tables/tab_het_warga_nb2005.tex}
 \end{table}
 
+\subsection*{Polarization heterogeneity in full}
+\label{app:polarization}
+
+Having examined the village-level inputs directly, we ask whether the effect is
+larger where those channels have more room to operate. Interacting first exposure
+with pre-treatment religious polarization deepens the effect by $1.8$ percentage
+points per standard deviation ($-0.0175$, standard error $0.0065$, kabupaten
+clustering), and a gradient of the same sign appears on the definition-consistent
+\emph{warga} outcome ($-0.0076$, standard error $0.0037$), while the monitoring
+interaction carries over to it only weakly ($-0.0034$, standard error $0.0020$,
+against $-0.0075$, standard error $0.0025$ on the composite). That the
+inter-group measure tracks the inter-group moderator more closely than a generic
+monitoring channel is what a contact-and-mobilization account predicts.
+
+We then apply to this gradient the same scale test that governs the rest of the
+paper, and it does not pass. Religious polarization is not orthogonal to how much
+conflict a place has to begin with. Baseline conflict rises from $2.1$ percent in
+the least polarized tercile of kabupaten to $4.8$ percent in the most polarized, a
+ratio of $2.3$, and the kabupaten-level correlation between baseline conflict and
+religious polarization is $0.37$ ($0.39$ within the estimation sample). A response
+that is common in proportional terms therefore delivers a larger \emph{absolute}
+decline where polarization is high, with no separate role for polarization at all.
+Three tests bound how much of the gradient this accounts for. Adding an
+interaction of exposure with the leave-one-out kabupaten baseline conflict rate
+retains $40$ percent of the polarization gradient and removes its significance
+($-0.0070$, standard error $0.0048$), with the baseline-conflict interaction
+itself entering at $-0.0141$ (standard error $0.0053$). Replacing that linear
+control with a flexible set of baseline-conflict tercile interactions, which
+imposes no functional form on the scale channel, leaves the polarization gradient
+at $-0.0141$ (standard error $0.0058$). And estimating the interaction
+proportionally, as Poisson, gives $-0.0675$ with a $95$ percent confidence
+interval of $[-0.269, 0.134]$, which does not reject a common proportional
+response.
+
+The gradient is therefore not separately identified from the amount of conflict a
+place starts with: whether it survives depends on how baseline conflict is
+controlled for, and the proportional specification cannot distinguish it from
+nothing. We report it because it is the natural test of the mechanism, and we
+report its failure because the same standard governs the external-validation
+exercise we discard in Appendix~\ref{app:snpk}. We do not read it as evidence for
+the contact-and-mobilization account. That account rests on the composition
+contrast, which does survive the proportional test, and on the direct
+\emph{gotong royong} measurement. Appendix~\ref{app:het_extra} gives the
+interaction tables, the polarization-versus-fractionalization collinearity, and
+the weaker ethnic counterparts in full.
+
+%===============================================================================
+
 \begin{sidewaystable}[p]
   \centering
   \caption{Polarization versus Fractionalization, Ethnic and Religious
@@ -4643,6 +4691,47 @@ yardstick swamps the estimate.
 
 \input{tables/tab_decay_eventfe_nb2005.tex}
 
+
+\section{Composition by Cohort}
+\label{app:cohort_composition}
+
+Because the crime module is absent in 2011 and 2014, the theft effect is
+identified by a different mix of cohorts than the conflict effect. This appendix
+reports both outcomes cohort by cohort on the common sample, so the reader can see
+which cohorts carry the contrast.
+
+Crime outcomes are available in five PODES waves and are estimated without
+covariates, so their pre-trend diagnostics are unconditional. Adding the standard baseline covariates leaves the theft point estimate similar
+($+0.062$, $p<0.001$) but, by shortening the pre-period, causes it to fail the pre-trend test;
+we therefore prefer the no-controls specification, whose pre-trend also fails
+($-0.043$, $p = 0.04$). The role theft plays does not depend on that test: rejecting a uniform collapse in
+reporting capacity requires only that the same respondent, in the same villages
+and the same recall window, recorded more theft while not recording more communal
+conflict. Because the
+crime module was dropped in 2011 and 2014, the wave-of-exposure ($t_0$) theft effect is
+identified by the more recent cohorts (70 percent of ever-treated villages),
+while the Padang 2009 cohort enters only at longer horizons. The theft ATT is
+therefore weighted toward recent earthquakes and the conflict ATT toward all
+cohorts, so it is worth asking whether the contrast is a cohort artifact. It is
+not, though the support is narrower than a uniform pattern. Estimating both
+outcomes cohort by cohort on the common sample
+(Appendix Table~\ref{tab:cohort_composition}), communal conflict falls while
+theft rises in the 2008, 2011 and 2021 cohorts, which together hold 85 percent of
+the treated villages in this sample. The three exceptions are the smallest
+cohorts: 2014 (37 villages), 2018 (predominantly Aceh, where communal conflict
+rises from a near-zero floor, as Table~\ref{tab:staggered_nb2005} and its
+discussion already report),
+and 2024 (observed at one post-exposure wave only). The contrast is therefore
+carried by the large cohorts rather than holding uniformly across all of them.
+
+\begin{table}[H]
+  \centering
+  \caption{Communal Conflict and Theft, Cohort by Cohort\\\textit{Common
+    crime-module sample; never-treated comparison; village and wave fixed effects}}
+  \label{tab:cohort_composition}
+  \footnotesize
+  \input{tables/tab_cohort_composition_nb2005.tex}
+\end{table}
 
 \section{Capacity Inputs Treated as Outcomes}
 \label{app:mech_inputs}
