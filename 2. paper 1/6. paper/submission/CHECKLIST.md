@@ -19,15 +19,27 @@ Diperbarui 2026-09-05. Centang sendiri; jangan percaya centang lama.
 - [ ] Nama lengkap: "I Dewa Gede Karma W." dan "Saut Aritua H. A. Sagala"
       masih disingkat di Acknowledgments
 
+## Sudah dicek terhadap panduan penulis JDE (2026-09-05)
+
+- [x] **Panjang abstrak.** Batas JDE 250 kata. Abstrak sekarang 241 kata, aman.
+      Tidak perlu dipangkas.
+- [x] **Review buta.** JDE memakai *single anonymized review*, jadi identitas
+      penulis boleh tercantum di naskah. Tidak perlu halaman judul terpisah dan
+      tidak perlu versi anonim.
+- [x] **Declaration of interest.** JDE mewajibkan pengungkapan hubungan finansial
+      dan personal, plus peran pendana terhadap desain studi, pengumpulan dan
+      analisis data, penulisan, dan keputusan submit. Draf di
+      `submission/declaration_of_interest.md` sudah memuat keempatnya.
+- [x] **Data availability.** JDE hanya menerbitkan bila data terdokumentasi jelas
+      dan tersedia untuk replikasi, dan meminta pernyataan ketersediaan data saat
+      submit. Paket replikasi plus `DATA_AVAILABILITY.md` menjawab ini; mikrodata
+      BPS yang rahasia dijelaskan cara memperolehnya, bukan disertakan.
+
 ## Perlu Anda putuskan
 
-- [ ] **Review buta.** Naskah sekarang menempelkan nama dan afiliasi di halaman
-      pertama. Cek panduan penulis JDE yang berlaku: kalau prosesnya buta ganda,
-      perlu halaman judul terpisah dan versi naskah tanpa identitas. Ini tidak
-      bisa saya putuskan dari sini.
 - [ ] **Apendiks terpisah atau menyatu.** Sekarang menyatu dalam satu PDF. Kalau
-      sistemnya minta terpisah, apendiks daring perlu dipecah jadi berkas
-      sendiri.
+      sistem Editorial Manager meminta terpisah, apendiks daring perlu dipecah
+      jadi berkas sendiri.
 
 ## Tidak dikirim
 
