@@ -612,6 +612,12 @@ _step   "V.14" "1. dofiles/audit/AUDIT_16_verify_critique.do"     // uji balik t
 _step   "V.15" "1. dofiles/audit/AUDIT_17_warga_stability.do"      // seberapa stabil definisi warga
 _step   "V.16" "1. dofiles/71_composition_preferred_shocklevel_nb2005.do"  // divergensi tingkat-gempa di bawah counterfactual preferensi
 _step   "V.17" "1. dofiles/72_onset_preferred_nb2005.do"            // onset di bawah counterfactual yang sama
+_step   "V.18" "1. dofiles/audit/AUDIT_18_onset_riskset_nb2005.do"  // himpunan berisiko ala Bazzi-Blattman + uji selisih antar lengan
+_step   "V.19" "1. dofiles/audit/AUDIT_19_contrast_shocklevel_nb2005.do" // selisih antar lengan di bawah klaster gempa
+_step   "V.20" "1. dofiles/audit/AUDIT_20_contrast_wildboot_nb2005.do"  // wild cluster bootstrap pada selisih
+_step   "V.21" "1. dofiles/audit/AUDIT_21_onset_wildboot_control_nb2005.do" // kontrol: wild bootstrap pada sampel paper
+_step   "V.22" "1. dofiles/audit/AUDIT_22_onset_agg_riskset_nb2005.do"  // agregasi per gempa pada kedua definisi sampel
+_step   "V.23" "1. dofiles/73_onset_inference_table_nb2005.do"          // -> tab_onset_inference_nb2005.tex
 
 _step "Z.1" "1. dofiles/_deescape_math_tables.do"
 

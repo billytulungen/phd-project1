@@ -27,7 +27,7 @@
   {\footnotesize Appendix to the doctoral dissertation\\
    Doctoral Programme in Economics, Universitas Indonesia}\\[16pt]
   {\Large Theory of Change}\\[5pt]
-  {\large Earthquakes and Communal Conflict:\\ Village-Level Evidence from Indonesia}\\[12pt]
+  {\large Do Earthquakes Suppress Communal Conflict?}\\[12pt]
   {Billy Thandy Tulungen}\\[3pt]
   {\small Supervisor: M. Halley Yudhistira, Ph.D. \quad Co-supervisor: Jahen F. Rezki, Ph.D.}\\[3pt]
   {\small 5 September 2026}
@@ -39,8 +39,8 @@
 make it falsifiable, and the point at which the evidence stops supporting it. It
 supersedes sections 4 to 7 of the Stage 7 report of 13 July 2026, which mapped nine
 candidate pathways before estimation and described them as a data plan rather than
-empirical results. Figures are drawn from \texttt{main.tex} (1 September 2026) and
-\texttt{numbers\_auto.tex}.}
+empirical results. Figures are drawn from \texttt{paper1\_journal.tex} and
+\texttt{numbers\_auto.tex}, both as of 6 September 2026.}
 
 \section{The question, and what the data say}
 
@@ -53,17 +53,23 @@ consensus after reviewing the field.
 
 Across roughly $43{,}000$ Indonesian villages inside the mapped seismic-hazard zones and
 nineteen damaging earthquakes, first exposure at MMI $\geq$ VI lowers reported communal
-conflict by $1.5$ percentage points against a pre-exposure rate of $6.1$ per cent.
+conflict by $1.5$ percentage points against a pre-exposure mean of $6.1$ per cent. The
+paper does not rest on that level, and neither does this appendix. Two sharper findings
+carry the argument, and they are not equally secure.
 
-That average conceals a reversal. The decline loads on the minority of villages that had
-already reported a communal episode. Among the roughly \textbf{nine in ten exposed
-villages with no prior conflict, the same shock raises onset} by $0.70$ percentage points
-against a counterfactual rate of $2.1$ per cent. In most villages an earthquake makes
-communal conflict \emph{more} likely, not less.
+\textbf{The decline is compositional, not general.} On a common sample of $211{,}082$
+village-waves, theft rises by $5.8$ percentage points against a $41$ per cent base while
+communal conflict falls. Order does not improve; the kind of disorder changes.
 
-A single average therefore answers the question badly. This appendix sets out why the
-sign should flip, what determines where it flips, and how far the evidence supports the
-explanation.
+\textbf{The decline is not pacification.} Among the nine in ten exposed villages with no
+prior conflict episode, the same shock \emph{raises} onset by $0.70$ percentage points
+against a counterfactual rate of $2.1$ per cent. In most exposed villages an earthquake
+makes communal conflict more likely, not less.
+
+The second finding is the more robust of the two. It holds at $0.68$ points when treated
+and comparison villages must share a province, a test the composition contrast does not
+survive. This appendix therefore treats the onset result as the load-bearing evidence and
+the composition as corroborating.
 
 \section{Why conflict alone cannot say why}
 
@@ -73,10 +79,14 @@ organise all predict the same fall.
 
 The village census records theft, robbery and assault on the same form, in the same
 wave, from the same respondent. Those margins are not the finding. They are the
-instrument that identifies which account of the conflict result survives, because the
+instrument that narrows which account of the conflict result survives, because the
 competing accounts make different predictions across them.
 
-Everything that follows about theft is evidence about conflict.
+Everything that follows about theft is evidence about conflict, and it is weaker
+evidence than the heterogeneity. The theft level is not read as causal, since its own
+pre-trend fails, and the divergence between theft and the definition-stable communal
+series is a between-region contrast: positive in sign under every weighting and design
+tried, but not demonstrated within earthquake at conventional levels.
 
 \section{The causal chain}
 
@@ -163,9 +173,12 @@ Assault & $+$ & $\approx 0$ & up & $-0.0035$ & \textbf{fails} \\
 \end{tabular}
 \end{center}
 
-Only theft has a sharp prediction, and it holds. The divergence between theft and the
-definition-stable \emph{warga} outcome is $0.095$ with an earthquake block-bootstrap
-standard error of $0.034$, or $0.061$ counting each earthquake once.
+Only theft has a sharp prediction, and it holds in sign. The rise is $5.8$ percentage
+points against a $41$ per cent base, so it is small in proportion and large in level.
+The divergence from the definition-stable \emph{warga} series is $0.095$ with an
+earthquake block-bootstrap standard error of $0.034$, and $0.061$ counting each
+earthquake once ($p = 0.046$). That divergence is the object the paper defends, not the
+theft level itself.
 
 The asymmetry between property and violent crime under income shocks is itself a
 regularity: \citet{mehlum_et_al2006} in nineteenth-century Germany, \citet{bignon_et_al2017} in
@@ -206,8 +219,10 @@ standard error of $1.66$, and it sits exactly where mean reversion cannot be sep
 from a treatment effect, since those villages enter the window from elevated levels.
 
 The defensible statement is therefore asymmetric. The rise where there was nothing to
-disorganise is identified. The fall where there was something is a concentration of the
-aggregate, not an independently identified effect. Reversion does not account for all of
+disorganise is identified, and it holds at $0.68$ points under the demanding requirement
+that treated and comparison villages share a province, which the composition contrast
+does not survive. The fall where there was something is a concentration of the aggregate,
+not an independently identified effect. Reversion does not account for all of
 it: allowing villages with different 2005 baseline conflict to follow their own wave
 trends still leaves $-0.0125$ (standard error $0.0027$). But it accounts for some, and the
 subgroup estimate alone cannot say how much.
@@ -219,7 +234,9 @@ This turns the heterogeneity from a robustness note into the central test. If $\
 
 The disagreement recorded in section 1 has usually been read as a measurement or
 identification problem. The heterogeneity here suggests a simpler possibility: there may
-be no single sign to recover.
+be no single sign to recover. The paper now states this directly in its abstract, that an
+aggregate estimate depends on the mix of previously peaceful and conflict-affected places
+a study observes.
 
 Write the average effect as a mixture over two populations,
 \[
@@ -368,8 +385,10 @@ security post trends throughout the panel. Each is short, flat, or confounded.
 Claim & Status \\
 \midrule
 The shock causes physical damage and economic stress & assumed, not measured here \\
-Communal conflict falls on average & identified; passes conditional parallel trends \\
-Onset rises where there was no prior conflict & identified; s.e.\ $0.22$ \\
+Onset rises where there was no prior conflict & \textbf{load-bearing}; s.e.\ $0.22$; holds within province at $0.68$ \\
+Communal conflict falls on average & identified; passes conditional parallel trends; not relied on \\
+Disorder is recomposed rather than reduced & corroborating; sign robust, but a between-region contrast \\
+The theft level itself & \textbf{not causal}; its own pre-trend fails \\
 The fall concentrates in prior-conflict villages & \textbf{pattern, not identified}; s.e.\ $1.66$, reversion not separable \\
 Theft rises in the same villages and waves & identified; survives earthquake-level inference \\
 The composition shifts rather than the level & identified; this is what carries the paper \\

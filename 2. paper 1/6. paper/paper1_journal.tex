@@ -1802,8 +1802,12 @@ reversion, and exact-matching on the full pre-period conflict path and coarsened
 geography sharpens rather than removes that caveat.
 
 Splitting the matched sample by pre-period conflict is the informative step, and it
-cuts against the average. Among the roughly nine in ten treated villages with
-\emph{no} prior conflict, exposure \emph{raises} the onset of communal conflict:
+cuts against the average. Throughout, a village counts as having no prior conflict
+when it reports none in the one or two pre-exposure waves inside the matching
+window, which is at most six years of look-back rather than a complete history;
+we use ``first-time'' as shorthand for that definition. Among the roughly nine in
+ten treated villages with \emph{no} prior conflict, exposure \emph{raises} the
+onset of communal conflict:
 the matched effect is $+0.0070$ (standard error $0.0022$) against a counterfactual
 onset rate of $2.1$ percent among matched controls, a relative increase of about a
 third. The aggregate local decline instead loads on the minority with a prior
@@ -1819,7 +1823,7 @@ the treated-village-weighted mean is $+0.0078$ with an earthquake bootstrap
 standard error of $0.0028$ and a $95$ percent interval of
 $[+0.0019,\ +0.0130]$ that excludes zero ($p = 0.011$), and no single
 earthquake carries it: leaving each out in turn moves the mean only within
-$[+0.0059,\ +0.0086]$. The equal-event mean is larger at $+0.0107$ but not
+$[+0.0059,\ +0.0086]$. The equal-event mean is larger at $+0.0108$ but not
 distinguishable from zero ($p = 0.21$, $13$ of $23$ events positive), which is
 the same pattern the level and composition results show and which we report
 rather than set aside. Table~\ref{tab:onset} reports the split, the pooled
@@ -1827,6 +1831,46 @@ matched estimates under both clustering choices, the earthquake-level
 aggregation, and the raw onset rates behind them;
 Appendix~\ref{app:local_detail} reports the fixed-effect structure and the
 matching.
+
+Two further checks belong here rather than in a referee report, because both cut
+against us. First, with $24$ earthquakes the natural request is a wild cluster
+bootstrap, and the pooled matched estimate does not clear $5$ percent under one
+($p = 0.054$, Webb weights, $9{,}999$ replications), against $p = 0.015$ under
+earthquake-clustered standard errors. We prefer the aggregation of
+Panel B of Table~\ref{tab:onset_inference} because it matches the assignment
+mechanism directly, estimating one effect per earthquake and resampling
+earthquakes, rather than relying on the pooled regression's error structure when
+cluster sizes are as unequal as ours; but the two procedures disagree at
+conventional thresholds and we report both. Second, our
+split fixes conflict history at the village level and then keeps every wave in
+the window, so a village whose first episode occurs at exposure contributes its
+later waves as well. The convention of \citet{bazzi_blattman2014} is to define
+the risk set observation by observation, keeping peaceful waves and the first
+episode only. That restriction removes $1{,}712$ of $137{,}453$ village-waves,
+$1.25$ percent. It leaves the estimate slightly larger and less precise
+($+0.0073$ against $+0.0070$), and the earthquake-level aggregation continues to
+exclude zero ($+0.0084$, $p = 0.048$) while the wild bootstrap weakens further
+($p = 0.168$). We keep the fuller sample as the headline because the restriction
+is itself a function of realized outcomes, and report the risk-set version
+alongside it in Table~\ref{tab:onset_inference}. Neither check overturns the
+sign or the magnitude; both widen the interval, and the first-time margin should
+be read as significant under the design's own unit of inference and marginal
+under the most conservative alternative.
+
+Because the two margins are estimated on separate samples, the paper has so far
+juxtaposed them rather than tested them against each other. Stacking the two arms
+while letting the earthquake-by-wave effects remain arm-specific, so the
+coefficients reproduce the separate regressions exactly, the difference between
+the continuation and first-time margins is $-0.0338$. It is significant under
+village clustering ($p = 0.043$), marginal under earthquake clustering
+($p = 0.083$), and not significant under a wild cluster bootstrap ($p = 0.141$).
+We therefore treat the state dependence as the pattern the two estimates
+describe, not as a separately established result. Panel D of
+Table~\ref{tab:onset_inference} also reports the split without matching on the
+pre-period outcome, which is the step that would most plausibly manufacture
+reversion: the first-time margin is unchanged at $+0.0068$ and the continuation
+decline is \emph{larger}, not smaller, at $-0.0289$, so the matching attenuates
+that arm rather than creating it.
 
 The capacity moderator that predicts the average decline does not significantly
 moderate first-time onset ($-0.0040$, standard error $0.0060$), as the framework's
@@ -3463,11 +3507,69 @@ the definition-stable outcome any more cleanly than the pooled estimator does.
   \resizebox{\textwidth}{!}{\input{tables/tab_local_stacked_nb2005.tex}}
 \end{table}
 
+\subsection*{Inference and the risk set for the first-time margin}
+
+Table~\ref{tab:onset_inference} collects every inference choice and every sample
+definition we have run for the first-time margin, including the ones that weaken
+the result. Panel A shows that the pooled matched estimate is stable in magnitude
+across sample definitions and that what changes is the interval: village
+clustering treats each of some 137,000 village-waves as an independent draw and
+is not defensible here, earthquake clustering with $24$ groups is the honest
+analytic choice, and a wild cluster bootstrap is the most conservative. Panel B
+reports the aggregation we prefer, which estimates one effect per earthquake and
+resamples earthquakes, and which excludes zero under both sample definitions. The
+equal-event mean is larger but imprecise under both, the same pattern the level
+and composition results show. Panel C tests the two margins against each other
+rather than merely juxtaposing them. Panel D removes the matching on the
+pre-period outcome, the step most likely to manufacture reversion, and shows that
+it attenuates the continuation arm rather than producing it.
+
+Two caveats belong with the table. The risk-set column conditions on realized
+outcomes by construction, since which waves survive depends on when a village's
+first episode occurs; that is inherent to a hazard risk set and is the convention
+we are following, not a defect we can design away. And the wild cluster bootstrap
+is known to be conservative when cluster sizes are as unequal as ours, with some
+earthquakes contributing a handful of treated villages and others thousands, so
+we do not read its failure to reject as evidence of no effect any more than we
+would read a non-rejection anywhere else in the paper.
+
+\begin{table}[htbp]
+  \centering
+  \caption{First-Time Conflict: Inference Choices and Risk-Set Definition\\
+    \textit{Takeaway: the sign and magnitude are stable; the first-time margin
+    clears conventional thresholds under the design's own unit of inference and
+    is marginal under the most conservative alternative.}}
+  \label{tab:onset_inference}
+  \small
+  \input{tables/tab_onset_inference_nb2005.tex}
+  \begin{minipage}{\textwidth}\vspace{0.4em}\footnotesize
+  \textit{Notes:} Outcome is an indicator for any reported communal conflict.
+  Column 1 keeps every wave in the matching window for village-earthquake pairs
+  with no conflict in the pre-exposure waves; column 2 keeps peaceful waves and
+  the wave of the first episode only, following the risk-set convention of
+  \citet{bazzi_blattman2014}. Panels A, C, and D match exactly within earthquake
+  on last-pre-wave conflict, the full pre-period conflict path, population
+  tercile, paved road, and police post; Panel B uses the coarser earthquake by
+  last-pre-wave conflict cell of the earthquake-level aggregation, so that its
+  first column reproduces the figure reported in the text. Wild cluster
+  bootstrap uses Webb weights and $9{,}999$ replications, clustered on
+  earthquake. Panel B resamples earthquakes, $2{,}000$ replications. Panel C
+  stacks the two arms with arm-specific earthquake by wave effects, so the
+  reported coefficients equal those of the separate regressions.
+  \end{minipage}
+\end{table}
+
 \subsection{Region-Type Check: Descriptive Detail}
 \label{app:region_detail}
 
 This appendix expands the region-type check of Section~\ref{sec:robustness}. Of the
-43,351 in-sample villages, 6,123 (14 percent) ever report communal conflict, with
+43,351 in-sample villages, 6,123 (14 percent) ever report communal conflict in any
+of the seven waves. That figure is not in tension with the statement that nine in
+ten exposed villages had no prior conflict: the 14 percent counts a village as
+conflict-affected if it reports an episode at any point between 2005 and 2024,
+before or after exposure, while the nine in ten is measured only over the one or
+two pre-exposure waves inside the matching window of the local design. Within the
+seven-wave measure we find
 the highest rates in the known communal-conflict provinces (Maluku, 55 percent of
 villages; North and Central Sulawesi, 20 to 32 percent; East Nusa Tenggara, 30
 percent) but substantial numbers also in populous Java (roughly 10 to 15 percent);

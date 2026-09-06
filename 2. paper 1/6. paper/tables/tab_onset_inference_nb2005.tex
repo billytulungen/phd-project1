@@ -1,0 +1,41 @@
+% tab_onset_inference_nb2005.tex
+% DIBANGKITKAN OTOMATIS oleh 1. dofiles/73_onset_inference_table_nb2005.do
+% JANGAN DIEDIT TANGAN.
+\begin{tabular}{lcc}
+\toprule
+ & All pre-quake-peaceful & Risk set: waves \\
+ & village-waves & up to first episode \\
+\midrule
+\multicolumn{3}{l}{\textit{Panel A. Pooled matched estimate, alternative inference}} \\
+Estimate &  0.0070 &  0.0073 \\
+\quad Village clustered & (0.0022) & (0.0027) \\
+\quad\quad \(p\) & 0.001 & 0.007 \\
+\quad Earthquake clustered & (0.0027) & (0.0038) \\
+\quad\quad \(p\) & 0.015 & 0.068 \\
+\quad Wild cluster bootstrap \(p\) & 0.054 & 0.168 \\
+\quad\quad 95\% CI & [-0.0001, 0.0121] & [-0.0029, 0.0145] \\
+Observations &   137,453 &   135,741 \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Panel B. Earthquake-level aggregation, block bootstrap}} \\
+Treated-village-weighted mean &  0.0078 &  0.0084 \\
+\quad Block bootstrap SE & (0.0028) & (0.0037) \\
+\quad\quad \(p\) & 0.011 & 0.048 \\
+\quad 95\% CI & [0.0019, 0.0130] & [0.0003, 0.0141] \\
+\quad Leave-one-earthquake-out & [0.0059, 0.0086] & [0.0051, 0.0096] \\
+Equal-event mean &  0.0108 &  0.0093 \\
+\quad \(p\) & 0.208 & 0.282 \\
+Earthquakes (positive) & 23 (13) & 23 (14) \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Panel C. First-time versus continuation margin, difference}} \\
+First-time margin & \multicolumn{2}{c}{ 0.0073 (0.0027)} \\
+Continuation margin & \multicolumn{2}{c}{-0.0265 (0.0164)} \\
+Difference & \multicolumn{2}{c}{-0.0338} \\
+\quad Village clustered \(p\) & \multicolumn{2}{c}{0.043} \\
+\quad Earthquake clustered \(p\) & \multicolumn{2}{c}{0.083} \\
+\quad Wild cluster bootstrap \(p\) & \multicolumn{2}{c}{0.141} \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Panel D. Without matching on the pre-period outcome}} \\
+First-time margin & \multicolumn{2}{c}{ 0.0068 (0.0022), \(p = \)0.002} \\
+Continuation margin & \multicolumn{2}{c}{-0.0289 (0.0160), \(p = \)0.072} \\
+\bottomrule
+\end{tabular}
