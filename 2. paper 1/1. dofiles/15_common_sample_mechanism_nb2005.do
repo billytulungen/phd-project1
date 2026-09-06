@@ -215,6 +215,14 @@ di as text "  RESULT theft_vs_assault: F=" %8.3f r(F) "  p=" %6.4f r(p)
 scalar F_theft_assault = r(F)
 scalar p_theft_assault = r(p)
 
+di as text "  H0: theft == robbery (satu-satunya perbandingan yang DITANDAI teori:"
+di as text "      teori menyatakan perampokan harus naik LEBIH SEDIKIT daripada pencurian)"
+test 2.outcome#c.D_treat = 3.outcome#c.D_treat
+di as text "  RESULT theft_vs_robbery: F=" %8.3f r(F) "  p=" %6.4f r(p) ///
+    "  diff=" %8.4f (_b[2.outcome#c.D_treat]-_b[3.outcome#c.D_treat])
+scalar F_theft_robbery = r(F)
+scalar p_theft_robbery = r(p)
+
 di as text "  H0: assault == communal"
 test 4.outcome#c.D_treat = 1.outcome#c.D_treat
 di as text "  RESULT assault_vs_communal: F=" %8.3f r(F) "  p=" %6.4f r(p)
@@ -236,6 +244,10 @@ test 2.outcome#c.D_treat = 5.outcome#c.D_treat
 di as text "  RESULT theft_vs_warga_KABU: F=" %8.3f r(F) "  p=" %6.4f r(p)
 scalar F_theft_warga_kabu = r(F)
 scalar p_theft_warga_kabu = r(p)
+test 2.outcome#c.D_treat = 3.outcome#c.D_treat
+di as text "  RESULT theft_vs_robbery_KABU: F=" %8.3f r(F) "  p=" %6.4f r(p)
+scalar F_theft_robbery_kabu = r(F)
+scalar p_theft_robbery_kabu = r(p)
 
 * ================================================================
 * Export tab_composition_common_nb2005.tex (added 2026-07-28).
@@ -254,6 +266,10 @@ local fmt_Ftck   : display %8.2f F_theft_communal_kabu
 local fmt_ptck   : display %6.3f p_theft_communal_kabu
 local fmt_Ftwk   : display %8.2f F_theft_warga_kabu
 local fmt_ptwk   : display %6.3f p_theft_warga_kabu
+local fmt_Ftr    : display %8.2f F_theft_robbery
+local fmt_ptr    : display %6.3f p_theft_robbery
+local fmt_Ftrk   : display %8.2f F_theft_robbery_kabu
+local fmt_ptrk   : display %6.3f p_theft_robbery_kabu
 
 esttab communal theft robbery assault warga using "5. output/tables/tab_composition_common_nb2005.tex", replace ///
     booktabs label mtitles("Communal" "Theft" "Robbery" "Assault" "Warga") ///
@@ -271,9 +287,11 @@ esttab communal theft robbery assault warga using "5. output/tables/tab_composit
         "bootstrap resamples, seed 42); FDR q is the Benjamini--Hochberg false-discovery-rate value computed" ///
         "on the five per-outcome p-values. Formal cross-outcome composition tests (village-clustered, from" ///
         "the outcome-interacted stacked model on this same sample): theft vs.\ communal F=`fmt_Ftc' p=`fmt_ptc';" ///
-        "theft vs.\ warga F=`fmt_Ftw' p=`fmt_ptw'; theft vs.\ assault F=`fmt_Fta' p=`fmt_pta'." ///
+        "theft vs.\ warga F=`fmt_Ftw' p=`fmt_ptw'; theft vs.\ assault F=`fmt_Fta' p=`fmt_pta';" ///
+        "theft vs.\ robbery F=`fmt_Ftr' p=`fmt_ptr', the comparison the framework signs." ///
         "Kabupaten-clustered robustness: theft vs.\ communal F=`fmt_Ftck' p=`fmt_ptck';" ///
-        "theft vs.\ warga F=`fmt_Ftwk' p=`fmt_ptwk'. Standard errors clustered at the village level" ///
+        "theft vs.\ warga F=`fmt_Ftwk' p=`fmt_ptwk'; theft vs.\ robbery F=`fmt_Ftrk' p=`fmt_ptrk'." ///
+        "Standard errors clustered at the village level" ///
         "in parentheses. * p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
 
 capture confirm file "5. output/tables/tab_composition_common_nb2005.tex"

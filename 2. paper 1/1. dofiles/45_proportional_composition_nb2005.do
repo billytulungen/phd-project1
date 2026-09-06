@@ -153,6 +153,21 @@ preserve
         local Fp2 = r(F)
         local pp2 = r(p)
         di as text "      pencurian vs warga  : F = " %8.2f `Fp2' "  p = " %6.4f `pp2'
+        * Perbandingan yang DITANDAI teori, pada skala proporsional. Ini yang
+        * paling menentukan: basis perampokan hanya 0,029 lawan pencurian 0,412,
+        * jadi cerita "motif menaikkan semua kejahatan properti secara
+        * proporsional" hanya bisa disingkirkan pada skala ini, bukan pada
+        * skala absolut.
+        quietly test 2.outcome#c.D_treat = 3.outcome#c.D_treat
+        local Fp3 = r(F)
+        local pp3 = r(p)
+        di as text "      RESULT pois_theft_vs_robbery: F = " %8.2f `Fp3' "  p = " %6.4f `pp3'
+        di as text "      RESULT pois_robbery_b = " %8.4f _b[3.outcome#c.D_treat] ///
+            "  (se " %6.4f _se[3.outcome#c.D_treat] ")  setara " ///
+            %7.1f 100*(exp(_b[3.outcome#c.D_treat])-1) " persen"
+        di as text "      RESULT pois_assault_b = " %8.4f _b[4.outcome#c.D_treat] ///
+            "  (se " %6.4f _se[4.outcome#c.D_treat] ")  setara " ///
+            %7.1f 100*(exp(_b[4.outcome#c.D_treat])-1) " persen"
         di as text ""
         di as text "  Tafsir: kalau p di (b) tetap kecil, divergensi bertahan pada"
         di as text "  skala proporsional dan framing komposisi bebas skala."

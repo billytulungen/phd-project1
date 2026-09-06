@@ -221,7 +221,7 @@ $211{,}082$ village-waves, with the outcomes stacked and outcome-interacted fixe
 effects so that the standard errors account for the correlation of a village's
 outcomes, theft rises by $5.8$ percentage points (standard error $0.9$) against a
 $41$ percent base while communal conflict falls by $1.5$ points (standard error
-$0.4$), robbery falls by $1.4$ points, and assault does not move. A test of the
+$0.4$), robbery does not rise with theft, and assault does not move. A test of the
 equality of the theft and communal effects is rejected ($F = 64.63$,
 $p < 0.001$), as is equality of theft and the definition-stable \emph{warga}
 outcome ($F = 51.14$, $p < 0.001$). The contrast survives a change of scale:
@@ -245,7 +245,8 @@ violence: motive is necessary, but so are inter-group contact, mobilisation, and
 the ability to evade monitoring. The asymmetry within property crime is the part
 a rising-motive account alone does not deliver, since with encounters and
 guardianship unchanged a stronger motive for predation would raise theft and
-robbery together, and robbery falls. Direct measurement points the same way, on the narrower footing the data allow:
+robbery together, and robbery does not follow theft up. The two differ at
+$p < 0.001$ in absolute terms and at $p = 0.005$ proportionally. Direct measurement points the same way, on the narrower footing the data allow:
 in the three waves that measure it, and so for the two cohorts it can be
 estimated for, high-involvement public-purpose \emph{gotong royong}, the
 mutual-help collective action the questionnaire illustrates with night-watch
@@ -1731,6 +1732,47 @@ that would convert this consistency into identification of the economic channel.
 \subsection{The Central Result: Communal Conflict and Theft Move Apart}
 \label{subsec:crime_discrimination}
 
+\subsection*{The theft-versus-robbery margin}
+
+The contrast that carries the argument against a raised-motive account is theft
+against robbery, and it deserves the same treatment we gave theft against
+communal conflict rather than an appeal to the design. Because both items are
+recorded by the same official on the same form for the same village and wave, the
+comparison is a difference-in-differences in the relative outcome, and what it
+requires is parallel trends in that relative outcome, not in each level
+separately; the biases of the two component comparisons need to be equal, not
+zero \citep{olden_moen2022}. That is why we test the difference.
+
+The result is mixed and we report both halves. Over the full event window the
+joint test of the pre-exposure leads of theft minus robbery rejects
+($F = 4.48$, $p < 0.001$). The rejection is not spread across the pre-period: it
+is carried by the most distant lead, whose coefficient is $+0.139$ (standard
+error $0.038$) while the remaining four are small and individually
+insignificant, and dropping it the joint test no longer rejects ($p = 0.20$).
+The reason is structural rather than substantive. The crime module is fielded in
+only five waves, with a ten-year gap between 2008 and 2018, so each event-time
+cell is pinned to a narrow combination of calendar wave and cohort; the most
+distant lead consists entirely of $219$ villages observed in the 2005 wave that
+were first exposed in 2024. Restricting attention to the contiguous
+2018--2021--2024 block, where wave spacing is regular, the single available lead
+gives a difference that does not reject ($p = 0.32$) while both levels do, and
+in the same direction (theft $-0.078$, $p = 0.03$; robbery $-0.039$,
+$p = 0.01$). That the two levels move together before exposure and the
+difference does not is the pattern the differencing logic predicts, and it is
+the affirmative case for resting on the contrast. We nonetheless treat the
+margin as not cleanly pre-tested, since the block test has one lead and little
+power, and the pre-period for the crime outcomes rests on the 2005 and 2008
+waves by construction.
+
+Two further results belong here. Robbery's own level pre-trend rejects under
+every window we examined, which is why we do not read its level causally, exactly
+as with theft. Assault's does not reject ($p = 0.27$ under the preferred fixed
+effects, and in every narrower window), so the assault comparison rests on a
+tested assumption rather than an assumed one. Finally, our specification rule
+selects the simplest specification that passes a conditional parallel-trends
+test, which is itself a pre-test selection rule, and we read the resulting
+intervals in that light rather than as exact \citep{roth2022}.
+
 Table~\ref{tab:mechanism_crime_nb2005} estimates the same staggered design on
 four outcomes that differ in two dimensions: whether the act is
 \emph{collective} or \emph{individual}, and whether it is \emph{economic} or
@@ -1774,8 +1816,11 @@ conditions, and mechanical depopulation. Three threats survive the differencing 
 we name them. A shock correlated with exposure that moves the two items
 differentially does not cancel: an incentive to document property losses for aid
 claims would inflate reported theft without inflating reported communal conflict,
-and the evidence against that account is that robbery, also a property loss on the
-same form, falls rather than rises. Because theft's pre-exposure rate is roughly
+and what weighs against that account is that robbery, also a property loss on the
+same form, does not rise with theft. That comparison assumes the documentation
+incentive loads similarly on the two items, which is not automatic: an unwitnessed
+loss is easier to claim than one requiring an account of a violent encounter, so we
+treat this as weighing against the account rather than closing it. Because theft's pre-exposure rate is roughly
 ten times the \emph{warga} rate, a reporting shock proportional to each item's
 level does not cancel in an absolute difference; the earthquake-level equivalence
 bound on \emph{warga} excludes a proportional surge large enough to produce theft's
@@ -3330,7 +3375,7 @@ organised collective action, and that capacity was doing two jobs at once: it
 supplied the mobilisation communal violence requires, and the routine
 guardianship, the night-watch rotations, that deters property crime. Remove it
 and coordination-intensive violence falls while stealth theft rises, whereas acts
-that require an encounter do not: robbery falls by $1.4$ percentage points on the
+that require an encounter do not: robbery does not rise with theft, at $1.4$ percentage points below it on the
 common sample and assault does not move. That asymmetry is the part a
 rising-motive story alone does not deliver, since with encounters and
 guardianship unchanged a stronger motive would raise theft and robbery together.

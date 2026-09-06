@@ -618,6 +618,9 @@ _step   "V.20" "1. dofiles/audit/AUDIT_20_contrast_wildboot_nb2005.do"  // wild 
 _step   "V.21" "1. dofiles/audit/AUDIT_21_onset_wildboot_control_nb2005.do" // kontrol: wild bootstrap pada sampel paper
 _step   "V.22" "1. dofiles/audit/AUDIT_22_onset_agg_riskset_nb2005.do"  // agregasi per gempa pada kedua definisi sampel
 _step   "V.23" "1. dofiles/73_onset_inference_table_nb2005.do"          // -> tab_onset_inference_nb2005.tex
+_step   "V.24" "1. dofiles/39b_robbery_pretrend_nb2005.do"             // pra-tren perampokan, penganiayaan, dan selisih theft-robbery
+_step   "V.25" "1. dofiles/39c_robbery_pretrend_window_nb2005.do"      // diagnostik: lead mana yang menggerakkan penolakan
+_step   "V.26" "1. dofiles/39d_robbery_pretrend_trace_nb2005.do"       // telusuri: isi sel lead, patahan kalender, blok bersambung
 
 _step "Z.1" "1. dofiles/_deescape_math_tables.do"
 
