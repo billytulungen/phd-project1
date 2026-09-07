@@ -1,6 +1,6 @@
 %===============================================================================
 % paper1_journal.tex
-% Do Earthquakes Suppress Communal Conflict?
+% Earthquakes and the Onset of Communal Conflict
 %                              Village-Level Evidence from Indonesia
 % This version: 1 September 2026
 %===============================================================================
@@ -71,8 +71,9 @@
 \begin{titlepage}
   \centering
   \vspace*{1.2cm}
-  {\Large\bfseries Do Earthquakes Suppress Communal Conflict?\\[0.4em]
-  Composition and Onset Evidence from Indonesian Villages\par}
+  {\large\bfseries Earthquakes and the Onset of Communal Conflict:\par}
+  \vspace{0.35em}
+  {\large\bfseries Evidence from Indonesian Villages\par}
 
   \vspace{0.9cm}
   {\large \mbox{Billy Thandy Tulungen\textsuperscript{a,c,*}}\quad
@@ -105,33 +106,31 @@
   \begin{abstract}
     \setstretch{1.3}
     \noindent
-    Does a strong earthquake raise or suppress communal conflict? We combine
-    seven waves of Indonesia's village census (PODES, 2005--2024) with USGS
-    ShakeMap intensities in a staggered difference-in-differences design, and find that
-    neither simple answer holds. Reported communal conflict falls by $1.5$ percentage
-    points against a $6.1$ percent pre-exposure mean, about a quarter, but we do
-    not rest the paper on that level. Two sharper findings carry it.
-    First, the decline is compositional rather than general: on a common sample
-    of 211,082 village-waves, theft rises by $5.8$ percentage points against a
-    $41$ percent base. Estimated event by event over 19 earthquakes, theft's
-    divergence from the definition-stable communal series is $0.095$ (bootstrap
-    standard error $0.034$), with an equal-event mean of $0.061$ ($p = 0.046$).
-    We do not read the theft level as causal, since its own pre-trend fails, and
-    the divergence is a between-region contrast: it is positive in sign under every
-    weighting and design we try, but it is not demonstrated within earthquake at
-    conventional levels. Second, the decline is not pacification. Among the nine in ten
-    exposed villages with no prior conflict episode, exposure raises onset by
-    $0.70$ percentage points (standard error $0.22$) against a $2.1$ percent
-    counterfactual rate. That pattern survives a test the composition
-    contrast fails: it holds at $0.68$ points when treated and comparison villages
-    must share a province. An aggregate
-    estimate therefore depends on the mix of previously peaceful and
-    conflict-affected places a study observes.
+    Does a strong earthquake raise communal conflict or suppress it? The
+    cross-national record disagrees even on the sign. Indonesian villages show why a
+    single sign should not be expected: the answer depends on where conflict stood
+    when the ground shook. We combine seven waves of Indonesia's village census
+    (PODES, 2005--2024) with USGS ShakeMap intensities for 43,351 villages in
+    seismic-hazard zones, in a difference-in-differences design that compares
+    villages shaken above the damage threshold (MMI VI) with villages that felt the
+    same earthquake at sub-damaging intensity. Among the nine in ten exposed
+    villages with no recorded conflict before exposure, damaging shaking raises the
+    probability of a first conflict episode from a counterfactual $2.1$ percent to
+    $2.8$ percent, an increase of about a third. The estimate holds when treated and
+    comparison villages must share a province, and under inference at the earthquake
+    level. The average effect is nonetheless negative, because the decline
+    concentrates in the minority of villages where conflict was already established.
+    Mechanism evidence recorded by the same village official points to why: theft
+    rises sharply while communal conflict, robbery, and assault do not, and
+    organised community activity falls, a pattern consistent with the shock
+    degrading the capacity for collective action rather than settling grievances.
+    Aggregate disaster-conflict estimates therefore depend on the mix of previously
+    peaceful and conflict-affected places a study observes.
 \end{abstract}
 
   \vspace{1cm}
-  \noindent\textbf{Keywords:} earthquakes, communal conflict, property crime,
-  collective action, Indonesia, difference-in-differences\\[0.5em]
+  \noindent\textbf{Keywords:} earthquakes, communal conflict, conflict onset,
+  property crime, Indonesia, difference-in-differences\\[0.5em]
   \noindent\textbf{JEL Codes:} D74, K42, Q54, O12, O18, R12
 \end{titlepage}
 
@@ -141,53 +140,45 @@
 \section{Introduction}
 \label{sec:intro}
 
-Does a strong earthquake raise communal conflict or suppress it? In Indonesia's
-seismic zones the village-level answer is neither one sign nor the other.
-Reported communal conflict and reported theft, recorded by the same village head
-on the same census form, move apart after damaging shaking. We rest
-that claim on inference at the unit at which treatment is assigned, the earthquake,
-rather than on the estimated effect on either outcome alone: estimated event by event over 19 earthquakes, theft's
-divergence from the definition-stable communal series is $0.095$, with a bootstrap
-standard error of $0.034$ and a leave-one-earthquake-out range that never leaves
-positive territory. No uniform reporting shock and no general rise or collapse of
-local order produces that pattern.
+Does a strong earthquake raise communal conflict or suppress it? The empirical
+record disagrees even on the sign. \citet{brancati2007} and
+\citet{nel_righarts2008} find that disasters raise conflict risk,
+\citet{slettebak2012} finds, if anything, less, and newer localized evidence
+finds that disasters can lower conflict where they strike while raising it
+nearby through spatial displacement \citep{amarasinghe_et_al2025}. The reviews
+divide the same way: \citet{koubi2019} finds no robust and general effect of
+climatic shocks on conflict onset, while the hierarchical meta-analysis of
+\citet{burke_et_al2015}, pooling $55$ studies, finds that climatic deviations
+systematically raise conflict risk. Our own average estimate seems, at first, to
+take a side. In Indonesia's seismic hazard zones, a staggered
+difference-in-differences design finds that a village's first exposure to
+damaging shaking lowers reported communal conflict by $1.5$ percentage points
+against the treated villages' $6.1$ percent pre-exposure mean, a decline of
+about a quarter. This paper argues that the average is the wrong object: it is a
+mixture of opposite responses, and the mixture, not the shock, sets its sign.
 
-This paper therefore asks how a strong earthquake moves communal conflict, and
-for whom, rather than whether it raises or suppresses it on average. Two
-findings organise the answer. The first is compositional: theft rises where
-communal conflict does not, and that contrast is more robust to earthquake-level
-inference than the level of either outcome. The second is state dependence. Among the roughly nine in ten
-treated villages that had never reported communal conflict, exposure raises the
-chance of a first episode, while the average decline is concentrated in the
-minority where conflict was already established. The distinction is not a
-convenience. \citet{bazzi_blattman2014} make it the
-central methodological point of their study of economic shocks and conflict:
-onset and continuation follow different processes, and pooling them yields
-mistaken conclusions about how shocks and instability are related. Our results suggest one reason the disaster-conflict literature has struggled to
-recover a stable sign. If physical shocks affect the emergence and the
-persistence of conflict differently, an aggregate estimate depends on the mixture
-of previously peaceful and conflict-affected places a study happens to observe,
-and studies drawing on different populations can recover different signs while
-all of them report something true. Our data show the kind of state dependence
-that can generate such instability: first-time conflict rises among previously
-peaceful villages, while the average decline is concentrated among villages
-with prior conflict. We cannot show that this composition accounts for the
-disagreement in the existing cross-national record, and we do not claim it does.
-
-What the two findings establish jointly is the point the paper is built around.
-The economically relevant effect is not summarised by a single invariant scalar.
-It varies with three things. The
-first is the initial state of the village: exposure raises first-time onset where
-conflict was absent, and the decline concentrates where it was established. The
-second is the margin of disorder: theft moves one way while communal conflict
-moves the other, on the same forms, reported by the same official. The third is
-the footprint of the shock, since which villages an earthquake treats, and which
-it leaves as comparisons, sets the mixture over which any average is taken.
-Our results imply that the sign of an average earthquake effect need not be
-invariant to the initial conflict state, the margin of disorder considered, or the
-composition of exposed places. Each of our estimates
-speaks to one of these dimensions, and none of them is the conflict effect of an
-earthquake.
+What the average conceals is state dependence, and our central result isolates
+it. We combine seven waves of Indonesia's village census (PODES, 2005--2024) for
+the 43,351 villages in the official medium and high seismic-hazard zones with
+USGS ShakeMap ground-shaking intensities, dating each village's first exposure
+to Modified Mercalli Intensity (MMI) VI or above, the level at which ordinary
+masonry buildings begin to crack. The design that carries the paper holds the
+earthquake itself fixed: across $24$ earthquakes, villages shaken above the
+damage threshold are compared with villages that felt the same shock at
+sub-damaging intensity. Among the roughly nine in ten treated villages with no
+recorded conflict in their pre-exposure waves, exposure raises the onset of a
+first communal-conflict episode by $0.70$ percentage points (standard error
+$0.22$) against a counterfactual rate of $2.1$ percent, a relative increase of
+about a third. The estimate is essentially unchanged, at $0.68$ points, when
+treated and comparison villages must share a province, and it survives inference
+at the unit at which treatment is assigned: estimated earthquake by earthquake
+and aggregated with a bootstrap over earthquakes, the effect is $0.78$ points
+($p = 0.011$), and no single earthquake carries it. Among the minority of
+villages with a prior episode, the same design finds a decline of $2.65$
+percentage points that we cannot separate from mean reversion. For the modal
+treated village, then, the shock does not pacify: it makes first-time conflict
+more likely, from a low base, and the average decline loads on the minority
+where conflict was already established.
 
 
 Why this matters beyond Indonesia is straightforward. Large physical shocks are a
@@ -228,7 +219,12 @@ $+0.0068$ (standard error $0.0024$) when treated and comparison villages are
 required to share a province, and at the 5 percent level when the earthquake
 rather than the village is the cluster. The second finding is therefore the better
 identified of the two, and the first is the broader. Each is vulnerable where the
-other is not, so the paper stands on the pair. We take composition first. The same PODES forms that record communal conflict also
+other is not. We hold the two remaining sets of estimates to a clear hierarchy.
+The composition of disorder is mechanism evidence: it tells us why one shock could
+start conflict in previously peaceful villages while lowering it where conflict was
+established. The average level is the motivating puzzle rather than a defended
+result: it clears village-clustered inference but not an equal-event mean, and we do
+not rest the paper on it (Section~\ref{subsec:takingstock}). The same PODES forms that record communal conflict also
 record theft, robbery, and assault. Estimated on a single common sample of
 $211{,}082$ village-waves, with the outcomes stacked and outcome-interacted fixed
 effects so that the standard errors account for the correlation of a village's
@@ -286,40 +282,63 @@ third. The two arms are close in relative magnitude and opposite in sign. For mo
 treated villages the shock does not pacify; it makes first-time conflict more
 likely, from a low base.
 
-This paper contributes to the economics of conflict in two senses. First and
-foremost, we provide quasi-experimental evidence that the conflict effect of a large
-physical shock is not one number: it varies with the village's initial conflict
-state, with the margin of disorder considered, and with the composition of the
-shock's footprint. We observe not only \emph{whether} the shock moves conflict but
-\emph{which forms of disorder} move, in which directions, and for \emph{whom},
-distinguishing first-time onset from continuation. The cross-national record disagrees
-even on the sign: \citet{brancati2007} and \citet{nel_righarts2008} find that
-disasters raise conflict risk, while \citet{slettebak2012} finds, if anything,
-less, and newer localized evidence finds that disasters can lower conflict where
-they strike but raise it nearby through spatial displacement
-\citep{amarasinghe_et_al2025}. The reviews
-do not settle it either. \citet{koubi2019} finds no robust and general effect of
-climatic shocks on conflict onset and attributes the disagreement to differences in
-mechanism and context, whereas the hierarchical meta-analysis of
-\citet{burke_et_al2015}, pooling $55$ studies, finds that deviations from moderate
-temperature and precipitation systematically raise conflict risk. What both call
-for is the same thing, evidence on the mechanisms that link a physical shock to
-violence, and that is what we provide. What these studies cannot observe is \emph{why} a
-shock moves conflict in one direction rather than another, or whether a local
-decline is genuine suppression or mere relocation. Evidence of this kind, on
-which channels are and are not consistent with the data, is rarely available in
-this literature, and it speaks to the debate between opportunity-cost
-(\citealt{becker1968}; \citealt{dube_vargas2013}) and group-structure accounts in which conflict turns on how a population is
-divided rather than on how poor it is (\citealt{esteban_et_al2012};
-\citealt{ray_esteban2017}), within the organising framework of
-\citet{blattman_miguel2010}. We also confront the displacement concern
+This paper contributes to the economics of conflict in three senses. First and
+foremost, we provide village-level quasi-experimental evidence that the conflict
+effect of a large physical shock is state-dependent: exposure raises first-time
+onset where conflict was absent, while the decline concentrates where it was
+established. \citet{bazzi_blattman2014} make the separation of onset from
+continuation the central methodological point of their study of economic shocks
+and conflict, observing that the two follow different processes and that pooling
+them yields mistaken conclusions; our evidence extends that lesson to physical
+shocks. It also supplies one concrete reason for the disagreement above: if a
+shock moves the emergence and the persistence of conflict in opposite
+directions, an aggregate estimate depends on the mixture of previously peaceful
+and conflict-affected places a study observes, and studies drawing on different
+populations can recover different signs while all of them report something true.
+We cannot show that this composition accounts for the existing cross-national
+record, and we do not claim it does. Second, we provide evidence on mechanisms
+of a kind rarely available in this literature, which both \citet{koubi2019} and
+\citet{burke_et_al2015} call for: we observe not only \emph{whether} the shock
+moves conflict but \emph{which forms of disorder} move, in which directions, and
+for \emph{whom}. Theft rises on the same census forms on which communal conflict
+falls, robbery and assault do not follow theft up, and high-involvement
+collective action weakens; the pattern is consistent with the shock degrading
+the village's capacity for organised collective action, and hard to reconcile
+with a uniform reporting shock or a simple opportunity-cost account in which
+income destruction raises all forms of violence together (\citealt{becker1968};
+\citealt{dube_vargas2013}; within the organising framework of
+\citealt{blattman_miguel2010}). We also confront the displacement concern
 directly: exploiting the geography of each shock, we find no detectable rise in
 conflict among nearby never-treated villages, which bounds, without eliminating,
 the concern that the suppression we estimate is merely the spatial relocation
 that \citet{amarasinghe_et_al2025} document
-(Section~\ref{subsec:displacement}).
+(Section~\ref{subsec:displacement}). Finally, we contribute the measurement
+design that makes such discrimination possible, and it travels.
 
-Second, and as a methodological implication rather than a claim of comparable
+The design deserves a statement of its own, because nothing in it is specific to
+Indonesia. PODES records four acts of disorder, communal conflict, theft,
+robbery, and assault, reported by the same village head, on the same census
+form, over the same twelve-month recall window. The four acts differ in the
+inputs they require: communal violence needs coordination and confrontation
+together; robbery needs an encounter but no coordination; theft, a stealth act,
+needs neither; assault's encounters are largely among co-resident
+acquaintances. Holding the reporter, the instrument, and the recall window fixed
+converts that variation in inputs into an identification device, because rival
+explanations make different predictions across the four acts. A uniform
+reporting shock moves all four together; a general collapse of order raises all
+four; a rise in the motive for predation raises theft and robbery together; a
+loss of organisational capacity raises stealth theft while lowering
+coordination-intensive violence and leaving encounter-based crime behind. The
+last is the pattern we find: theft and robbery differ at $p < 0.001$ on the
+common sample, and theirs is the contrast that survives our preferred
+specification in both linear and proportional form. No single-outcome estimate
+can make these distinctions, and reporting shocks that operate at the level of
+the reporter difference out by construction. Any village census or
+administrative source that records several offence types from a single reporter
+can implement the same test, and we read the instability of the
+disaster-conflict literature's sign as an invitation to do so.
+
+Beyond these, and as a methodological implication rather than a claim of comparable
 weight, we document a pitfall for work that merges the timing of physical shocks
 onto periodic surveys. In panels with unequally spaced waves, calendar-year
 exposure lags misaligned with the enumeration month both conceal the true
@@ -945,7 +964,7 @@ rest the paper on it, for a reason we state as we go and collect in
 Section~\ref{subsec:takingstock}: the level clears village-clustered inference but
 not an equal-event mean, and its pre-trend passes only once province-by-wave
 effects are absorbed. Section~\ref{subsec:crime_discrimination} then reports the
-first of the two findings the paper rests on: reported theft and reported communal
+mechanism evidence behind it: reported theft and reported communal
 conflict move apart. That divergence survives inference at the earthquake, the unit
 at which treatment is assigned, under either weighting. It does not survive when the
 province-specific counterfactual is imposed at the earthquake unit as well. Section~\ref{subsec:local}
@@ -1079,7 +1098,8 @@ what survives the specification rule and what does not, with theft separating fr
 communal conflict ($p = 0.035$) but not from the definition-stable \emph{warga}
 series ($p = 0.138$). The earthquake-level divergence of Section~\ref{subsec:crime_discrimination} is
 estimated event by event rather than from this panel at all. This is the second reason, alongside the pre-trend record, why we rest the
-first pillar on composition rather than on the level.
+level as a motivating average rather than a result the paper rests on, and why the
+composition evidence rests on the divergence rather than on either level.
 
 
 \subsection{Benchmark TWFE, the Episodic Estimand, and Estimator Comparison}
@@ -1234,9 +1254,8 @@ village boundaries.
 
 Why would
 earthquake exposure reduce communal fighting on average across affected
-villages? This section presents the first of the two findings the paper rests on, the
-composition of disorder. Its companion, the state dependence of onset, follows in
-Section~\ref{subsec:local}. The key observation is that PODES records
+villages? This section presents the paper's mechanism evidence, the composition of
+disorder, which is what lets us discriminate among answers to that question. The key observation is that PODES records
 not only communal violence but also village-level crime, and different
 theories of the earthquake--conflict link make sharply different predictions
 across these outcomes. We first present that evidence, then discuss the
@@ -1799,7 +1818,7 @@ weight, not because the effect scales with reach.
 The composition result does not depend on the choice. The
 theft-versus-\emph{warga} divergence is positive and significant under
 \emph{both} estimands (Section~\ref{sec:mechanism}), which is one reason we rest
-the compositional pillar on the divergence rather than on the level.
+the composition evidence on the divergence rather than on the level.
 Appendix Table~\ref{tab:event_inference} collects every earthquake-level estimand, weighting and
 inference procedure; Figure~\ref{fig:event_forest} shows all 19
 event-specific estimates. Appendix~\ref{app:event_inference_detail} gives the
@@ -1881,7 +1900,25 @@ Panel B of Table~\ref{tab:onset_inference} because it matches the assignment
 mechanism directly, estimating one effect per earthquake and resampling
 earthquakes, rather than relying on the pooled regression's error structure when
 cluster sizes are as unequal as ours; but the two procedures disagree at
-conventional thresholds and we report both. Second, our
+conventional thresholds and we report both.
+
+Rather than settle that disagreement by preferring one resampling scheme over
+another, we add a test that does not resample at all. Holding the number of
+villages each earthquake treats exactly as observed, we reassign the
+above-threshold label at random among the village-earthquake units \emph{within}
+each earthquake and re-estimate, $500$ times. The null respects the assignment
+structure, since the reshuffling never moves a village between earthquakes, and it
+is well behaved: the null distribution has a mean of $0.0002$ and a standard
+deviation of $0.0022$, with a $95$ percent range of
+$[-0.0037,\ +0.0045]$. The observed effect of $+0.0070$ exceeds every one of the
+$500$ draws, so the one-sided $p$ is below $0.002$, the resolution the number of
+draws permits, and the estimate is close to twice the null distribution's $95$th
+percentile of $0.0039$. We state the limit of this test with it: which villages
+cross MMI$\geq$VI is determined by geology and distance rather than by a lottery,
+so this is a randomization test conditional on the matched sample rather than a
+full relocation of footprints. It answers whether an effect this large could arise
+by chance given how many villages each earthquake struck, which is the question
+the few-cluster objection actually raises. Second, our
 split fixes conflict history at the village level and then keeps every wave in
 the window, so a village whose first episode occurs at exposure contributes its
 later waves as well. The convention of \citet{bazzi_blattman2014} is to define
@@ -1941,7 +1978,8 @@ the design already carries weakens the estimate to $+0.0027$ ($p = 0.27$). Howev
 that specification absorbs most of the variation left after matching. We report both
 rather than choose. The
 onset margin therefore survives the restriction that the composition contrast does
-not, which is the sense in which Section~\ref{sec:intro} calls it the better identified of the two.
+not, which is the sense in which Section~\ref{sec:intro} leads with the onset margin rather
+than with the composition contrast.
 
 \begin{table}[H]
   \centering
@@ -2125,7 +2163,12 @@ weighted by the villages they treat ($p = 0.01$) but not under an equal-event me
 conventional panel and passes under the preferred one, with the residual
 composite signal a positive drift whose direction biases against the finding.
 
-None of this overturns the negative sign or the composition result, but
+The onset margin's own boundary is the wild cluster bootstrap, $p = 0.054$ on the
+pooled matched regression and $p = 0.168$ on the risk-set sample, against
+$p = 0.011$ under the earthquake-level aggregation that matches the assignment
+mechanism, and a within-earthquake randomization test that places the estimate
+outside all $500$ draws. None of this overturns the sign of the onset margin, the
+negative average, or the composition pattern, but
 together these mark the boundary of the evidence: a decline in reported communal
 conflict after strong shaking within hazard-zone villages, with no evidence of
 reversal but with only the first post-exposure horizon precisely estimated, and
@@ -2172,9 +2215,9 @@ province-by-wave effects are absorbed; treatment is assigned by 19 to
 24 earthquakes rather than by villages, so village clustering overstates
 precision; and the definition-stable \emph{warga} outcome moves in the same
 direction throughout but never attains conventional significance on the
-specification that passes the pre-trend test. We therefore do not rest the paper on the average level effect. The sharper
-conclusions come from the two margins developed above, the composition of
-disorder and the state dependence of onset.
+specification that passes the pre-trend test. We therefore do not rest the paper on the average level effect. The paper's claim
+is the state dependence of onset, with the composition of disorder as the
+mechanism evidence behind it.
 
 The estimand is local and intent-to-treat. The sample is restricted to villages
 inside Indonesia's officially mapped medium and high seismic-hazard zones, and
@@ -2188,25 +2231,28 @@ extrapolated to settings whose conflict institutions differ from Indonesia's.
 \section{Conclusion}
 \label{sec:conclusion}
 
-A strong earthquake changes the composition of communal conflict and crime more
-than it changes the level of either, and that shift, together with the state
-dependence of onset, is what this paper rests on.
-In medium and high seismic-hazard zones, a village's first observed damage-level
-exposure (MMI $\geq$ VI) lowers reported communal conflict by $1.5$ percentage
-points, about a quarter of the treated villages' $6.1$ percent pre-exposure rate,
-while reported theft rises on the same forms.
-The decline is not pacification. Among villages that had never reported communal
-conflict, exposure \emph{raises} onset by $0.70$ percentage points (standard
-error $0.22$) against a counterfactual rate of $2.1$ percent, a relative increase
-of about a third and opposite in sign to the average decline.
+For most villages in Indonesia's medium and high seismic-hazard zones, a first
+damaging earthquake does not pacify: it raises the chance that communal conflict
+starts where none was recorded before, and that onset margin is the paper's
+central result. Among the nine in ten treated villages with no prior episode,
+exposure raises onset by $0.70$ percentage points (standard error $0.22$) against
+a counterfactual rate of $2.1$ percent, a relative increase of about a third. The
+average nonetheless falls: first exposure at MMI $\geq$ VI lowers reported
+communal conflict by $1.5$ percentage points, about a quarter of the treated
+villages' $6.1$ percent pre-exposure rate, because the decline concentrates in the
+minority where conflict was already established, exactly where mean reversion
+cannot be excluded.
 
-The level estimate holds in sign across estimators, shaking thresholds and
-exposure measures, but it is not robust on every margin, and
-Section~\ref{subsec:takingstock} states the specific limits once. What clears
-earthquake-level inference under both weightings is the theft-versus-\emph{warga}
-divergence, under treated-village weighting ($p = 0.015$) and under an
-equal-event mean ($p = 0.046$), and that is why the composition rather than the
-level supplies the paper's first pillar. Imposing the province-specific counterfactual at that
+The onset margin is also the best identified claim the paper makes: it holds when
+treated and comparison villages must share a province, and it clears inference at
+the earthquake, the unit at which treatment is assigned ($p = 0.011$), with a wild
+cluster bootstrap on the pooled regression marginal at $p = 0.054$;
+Section~\ref{subsec:takingstock} states the limits once. The composition of
+disorder stands behind it as mechanism evidence rather than as a second result the
+paper rests on. The theft-versus-\emph{warga} divergence clears earthquake-level
+inference under treated-village weighting ($p = 0.015$) and under an equal-event
+mean ($p = 0.046$), which is why we rest that evidence on the divergence rather
+than on either level. Imposing the province-specific counterfactual at that
 same level leaves the divergence positive but no longer significant
 (Section~\ref{subsec:comp_provwave}), so what the paper claims is the consistency
 of the sign across designs, not a within-earthquake estimate that clears a
@@ -2250,14 +2296,22 @@ itself predatory, the same framework predicts more violence rather than less, as
 in the legitimacy-and-coordination channel through which earthquakes
 \emph{raised} conflict in imperial China \citep{bai2023}.
 
-One policy implication follows, stated modestly given the design's limits. A
-quiet communal-conflict count after a disaster should not be read as evidence
-that no economic harm occurred, and disaster response should address livelihood
-and property security directly. We resist the tempting second reading, that the
-decline signals eased inter-group tensions: if what falls is the \emph{capacity}
-to organise violence rather than the grievances themselves, latent tensions could
-resurface as external monitoring and reconstruction wind down. Our design does
-not test that dynamic, and we flag it as a hypothesis for future work.
+Two implications follow, stated modestly given the design's limits. The first
+concerns the post-disaster window itself, which is when governments, security
+forces, and aid agencies divide scarce resources between reconstruction and
+conflict prevention. A quiet communal-conflict count in that window is not
+reassurance. The decline in the count concentrates where conflict was already
+established, and it is consistent with a loss of the capacity to organise rather
+than an easing of grievances, so latent tensions could resurface as external
+monitoring and reconstruction wind down, a dynamic our design does not test.
+Meanwhile, in the nine in ten exposed villages with no conflict on record, a
+first episode becomes more likely, not less, precisely where no history would
+flag the risk, so prevention effort belongs in previously peaceful villages as
+much as in known flashpoints. The second implication is for research. An
+aggregate disaster-conflict estimate is an average over places with and without a
+conflict history, and its sign can move with that mixture. Separating the onset of
+conflict from its continuation is not, on our evidence, a refinement of the
+question this literature asks: it is the question.
 
 \section*{Data Availability}
 This is a restricted-access reproduction package, and we state precisely what can
@@ -2330,8 +2384,8 @@ require ethics-board approval.
 \clearpage
 \begin{center}
   {\Large\textbf{Online Appendix}}\\[0.6em]
-  {\normalsize\textit{Do Earthquakes Suppress Communal Conflict?
-  Composition and Onset Evidence from Indonesian Villages}}\\[0.4em]
+  {\normalsize\textit{Earthquakes and the Onset of Communal Conflict:
+  Evidence from Indonesian Villages}}\\[0.4em]
   {\footnotesize Not for print; available online and in the replication
   package.}
 \end{center}
