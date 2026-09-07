@@ -106,6 +106,10 @@ test 2.outcome#c.D_treat = 1.outcome#c.D_treat
 di as text "  >> theft vs communal : F=" %8.2f r(F) "  p=" %6.4f r(p)
 test 2.outcome#c.D_treat = 5.outcome#c.D_treat
 di as text "  >> theft vs warga    : F=" %8.2f r(F) "  p=" %6.4f r(p)
+* Perbandingan yang DITANDAI teori: perampokan harus naik lebih sedikit daripada
+* pencurian. Sebelumnya tidak pernah diuji di spesifikasi mana pun di file ini.
+test 2.outcome#c.D_treat = 3.outcome#c.D_treat
+di as text "  >> theft vs robbery  : F=" %8.2f r(F) "  p=" %6.4f r(p)
 
 di _n _dup(78) "-"
 di "B. SPESIFIKASI PREFEREN: outcome x village + outcome x PROVINSI x wave (LPM)"
@@ -116,6 +120,10 @@ test 2.outcome#c.D_treat = 1.outcome#c.D_treat
 di as text "  >> theft vs communal : F=" %8.2f r(F) "  p=" %6.4f r(p)
 test 2.outcome#c.D_treat = 5.outcome#c.D_treat
 di as text "  >> theft vs warga    : F=" %8.2f r(F) "  p=" %6.4f r(p)
+* Perbandingan yang DITANDAI teori: perampokan harus naik lebih sedikit daripada
+* pencurian. Sebelumnya tidak pernah diuji di spesifikasi mana pun di file ini.
+test 2.outcome#c.D_treat = 3.outcome#c.D_treat
+di as text "  >> theft vs robbery  : F=" %8.2f r(F) "  p=" %6.4f r(p)
 
 di _n _dup(78) "-"
 di "C. PREFEREN + PROPORSIONAL (Poisson, outcome x provinsi x wave)"
@@ -126,6 +134,8 @@ if !_rc {
     di as text "  >> theft vs communal : F=" %8.2f r(F) "  p=" %6.4f r(p)
     test 2.outcome#c.D_treat = 5.outcome#c.D_treat
     di as text "  >> theft vs warga    : F=" %8.2f r(F) "  p=" %6.4f r(p)
+    test 2.outcome#c.D_treat = 3.outcome#c.D_treat
+    di as text "  >> theft vs robbery  : F=" %8.2f r(F) "  p=" %6.4f r(p)
 }
 
 di _n _dup(78) "="

@@ -1350,7 +1350,18 @@ $-0.0079$ (standard error $0.0043$). The equality test between theft and communa
 conflict still rejects ($F = 4.43$, $p = 0.035$); the equality test between theft
 and the definition-stable \emph{warga} outcome does not ($F = 2.20$, $p = 0.138$),
 and under the proportional Poisson version neither clears 5 percent ($p = 0.090$
-and $p = 0.865$).
+and $p = 0.865$). Two further results belong with these. The comparison the
+framework actually signs, theft against robbery, is the one that survives the
+preferred specification: it rejects at $F = 4.68$ ($p = 0.031$) in the linear
+model and at $p = 0.024$ in the proportional one, where it is the only pairwise
+contrast that clears $5$ percent. And the attenuation of theft's linear
+coefficient overstates how much is lost, because the proportional response under
+the same preferred effects is $+0.0719$ (standard error $0.0244$, $p = 0.003$).
+What weakens under province-by-wave effects is therefore the contrast against the
+communal series, which is the one exposed to province-specific reporting or
+conflict trends; the within-property-crime comparison, which is the one theory
+signs and which is least exposed to such trends because both items are property
+offences on the same form, does not.
 
 \paragraph{The divergence at the earthquake level under the preferred counterfactual.}
 The panel evidence above and the earthquake-level divergence of
@@ -1368,7 +1379,13 @@ villages that felt that same shock at MMI in $[4,6)$, taking theft minus
 trajectories difference out by construction rather than by assumption.
 
 The divergence stays positive under both. It does not stay significant under
-either. The treated-village-weighted mean falls from the $+0.095$ of
+either. Before reading that as a failed test rather than an imprecise one, note
+what the same within-earthquake design says about its own pre-period: running the
+differenced outcome on pre-exposure waves only, the placebo is $+0.0294$ (standard
+error $0.0203$, $p = 0.147$) and does not reject. The differencing architecture is
+therefore validated inside the very design in which the divergence loses
+significance, which points to power rather than to a pre-existing trend as the
+reason for the null. The treated-village-weighted mean falls from the $+0.095$ of
 Section~\ref{subsec:crime_discrimination} to $+0.0100$ with province-by-wave
 effects and $+0.0157$ within earthquake, and both bootstrap intervals contain
 zero; the pooled within-earthquake estimate is $+0.0176$ (standard error $0.0127$,
@@ -1772,7 +1789,12 @@ should read it as not demonstrating an effect. The twenty-village cutoff does no
 drive the treated-weighted estimate, but the equal-event mean swings with it, and
 the pooled evidence is carried by the six large-footprint earthquakes
 (Appendix~\ref{app:event_threshold}). We regard that as the honest ceiling on what
-the staggered result can claim.
+the staggered result can claim. That split should not be read as a footprint
+gradient, because estimated directly it is not one: regressing the per-event effect
+on log footprint across the events with usable support gives a slope of $-0.0004$
+(standard error $0.0016$, $p = 0.82$), and an event bootstrap puts it at
+$[-0.0067,\ +0.0030]$. Larger events carry the pooled estimate because they carry
+weight, not because the effect scales with reach.
 
 The composition result does not depend on the choice. The
 theft-versus-\emph{warga} divergence is positive and significant under
@@ -1995,7 +2017,11 @@ version (Appendix~\ref{app:robust_detail}). A forward-lag placebo is a clean nul
 ($-0.0045$, $p = 0.40$), and a spatial randomization that relocates each
 earthquake's footprint to a random never-treated village produces no placebo draw
 at least as negative as the actual estimate ($-0.0186$) over 500 relocations, a
-one-sided $p = 0.002$.
+one-sided $p = 0.002$. The same exercise applied to the compositional divergence
+rather than to the level is weaker and we report it here rather than leave the
+asymmetry: relocating footprints against the village-level theft-minus-\emph{warga}
+divergence gives a one-sided $p = 0.058$. The level survives this test; the
+divergence clears only 10 percent.
 
 \paragraph{HonestDiD sensitivity.}
 \label{subsec:honestdid}
@@ -4286,10 +4312,27 @@ down between $\bar{M} = 0.05$ and $\bar{M} = 0.10$, consistent with its weaker
 precision; reporting only that it admits zero by $\bar{M} = 0.5$ would understate
 how early it fails. These are moderate bounds, not the near-unbounded
 robustness a perfectly clean pre-period would deliver. We report them as the
-quantitative statement of how much residual violation the result can absorb,
-alongside the not-yet-treated-only estimate. The doubly-robust property of the
-estimator is a separate safeguard, against misspecification of the nuisance models
-rather than against failure of conditional parallel trends itself.
+quantitative statement of how much residual violation the result can absorb. The
+doubly-robust property of the estimator is a separate safeguard, against
+misspecification of the nuisance models rather than against failure of conditional
+parallel trends itself.
+
+A second safeguard addresses a different worry. Because the never-treated pool is
+large and disproportionately Javanese, one might suspect the level decline reflects
+that pool's own trajectory rather than the effect of exposure. Dropping the
+never-treated villages entirely, so that identification comes only from differences
+in exposure timing among the $3{,}207$ villages that are eventually treated,
+strengthens rather than weakens the estimate: the composite ATT is $-0.0347$
+(standard error $0.0091$) with an average pre-treatment coefficient of $+0.0025$
+($p = 0.61$), and the definition-stable \emph{warga} outcome, which does not attain
+conventional significance on the level anywhere else in the paper, reaches
+$-0.0174$ (standard error $0.0078$, $p = 0.026$) with an average pre-treatment
+coefficient of $-0.0033$ ($p = 0.45$). We do not promote this to the headline,
+because the not-yet-treated estimand answers a narrower question than the one the
+paper asks, and because the composite's individual lead one wave before exposure is
+$-0.0236$ ($p = 0.05$). But the direction of the check matters: the comparison
+group most exposed to the objection is the one whose removal makes the result
+larger.
 
 The same analysis applied to the Callaway--Sant'Anna estimator on the
 wave-fixed-effects panel is less forgiving. Under exact parallel trends the identified set for the

@@ -622,6 +622,53 @@ _step   "V.24" "1. dofiles/39b_robbery_pretrend_nb2005.do"             // pra-tr
 _step   "V.25" "1. dofiles/39c_robbery_pretrend_window_nb2005.do"      // diagnostik: lead mana yang menggerakkan penolakan
 _step   "V.26" "1. dofiles/39d_robbery_pretrend_trace_nb2005.do"       // telusuri: isi sel lead, patahan kalender, blok bersambung
 
+*-------------------------------------------------------------------------------
+* TIER W: analisis pendukung yang hasilnya DIKUTIP di naskah.
+* Sebelumnya tidak terdaftar, sehingga klaim keterlacakan di Data Availability
+* tidak benar untuk kelompok ini. Didaftarkan 2026-09-07.
+* Dikecualikan: 52_reversion_matched (belum pernah dijalankan),
+* 52/52b_spatial_divergence (digantikan 54), 44b/44c (rincian scratch).
+*-------------------------------------------------------------------------------
+_step   "W.1" "1. dofiles/30_pretreat_growth_nb2005.do"
+_step   "W.2" "1. dofiles/32_lowint_nocontrols_nb2005.do"
+_step   "W.3" "1. dofiles/37_pretrend_decomp_nb2005.do"
+_step   "W.4" "1. dofiles/38_eventstudy_provwave_nb2005.do"
+_step   "W.5" "1. dofiles/39_diffoutcome_eventstudy_nb2005.do"
+_step   "W.6" "1. dofiles/40_coverage_robust_nb2005.do"
+_step   "W.7" "1. dofiles/42_event_threshold_nb2005.do"
+_step   "W.8" "1. dofiles/42b_event_threshold_table_nb2005.do"
+_step   "W.9" "1. dofiles/43_polar_mechanical_check_nb2005.do"
+_step   "W.10" "1. dofiles/43b_polar_mechanical_refine_nb2005.do"
+_step   "W.11" "1. dofiles/44_footprint_gradient_nb2005.do"
+_step   "W.12" "1. dofiles/45_proportional_composition_nb2005.do"
+_step   "W.13" "1. dofiles/46_cohort_composition_nb2005.do"
+_step   "W.14" "1. dofiles/48_depopulation_firststage_nb2005.do"
+_step   "W.15" "1. dofiles/48b_depop_magnitude_nb2005.do"
+_step   "W.16" "1. dofiles/49_snpk_padang_validation_nb2005.do"
+_step   "W.17" "1. dofiles/49b_snpk_padang_rawmeans_nb2005.do"
+_step   "W.18" "1. dofiles/49c_snpk_coverage_check_nb2005.do"
+_step   "W.19" "1. dofiles/49d_snpk_scale_test_nb2005.do"
+_step   "W.20" "1. dofiles/50_composition_provwave_nb2005.do"
+_step   "W.21" "1. dofiles/51_provwave_absorption_nb2005.do"
+_step   "W.22" "1. dofiles/53_attrition_current_nb2005.do"
+_step   "W.23" "1. dofiles/54_spatial_divergence_corrected.do"
+_step   "W.24" "1. dofiles/55_composition_notyet_only_nb2005.do"
+_step   "W.25" "1. dofiles/55b_notyet_absorption.do"
+_step   "W.26" "1. dofiles/56_signal_interaction_nb2005.do"
+_step   "W.27" "1. dofiles/56b_signal_horserace_nb2005.do"
+_step   "W.28" "1. dofiles/57_timing_artifact_nb2005.do"
+_step   "W.29" "1. dofiles/59_dose_response_cgbs_nb2005.do"
+_step   "W.30" "1. dofiles/60_dose_robust_nb2005.do"
+_step   "W.31" "1. dofiles/62_dose_bins_nb2005.do"
+_step   "W.32" "1. dofiles/63_csdid_province_nb2005.do"
+_step   "W.33" "1. dofiles/64_csdid_region_nb2005.do"
+_step   "W.34" "1. dofiles/65_csdid_provreg_nb2005.do"
+_step   "W.35" "1. dofiles/66_local_composition_nb2005.do"
+_step   "W.36" "1. dofiles/67_recover_untraced_nb2005.do"
+_step   "W.37" "1. dofiles/68_cs_province_cluster_nb2005.do"
+_step   "W.38" "1. dofiles/69_onset_capacity_test_nb2005.do"
+_step   "W.39" "1. dofiles/70_onset_shocklevel_nb2005.do"
+
 _step "Z.1" "1. dofiles/_deescape_math_tables.do"
 
 * Z.1b: sinkronkan tabel ke folder yang dibaca paper.
