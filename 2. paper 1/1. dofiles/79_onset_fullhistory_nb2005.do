@@ -368,7 +368,7 @@ file write `fh' "\quad earthquake clustered & (" %6.4f (`seq_window') ") & (" %6
 file write `fh' "\quad\quad \(p\) & " %5.3f (`pq_window') " & " %5.3f (`pq_full') " & " %5.3f (`pq_prov') " \\" _n
 file write `fh' "\addlinespace" _n
 file write `fh' "Earthquake-level aggregation & \multicolumn{1}{c}{---} & " %7.4f (`AG_wtd') " & \multicolumn{1}{c}{---} \\" _n
-file write `fh' "\quad block bootstrap over earthquakes & & (" %6.4f (`AG_se') ") & \\" _n
+file write `fh' "\quad block bootstrap over events & & (" %6.4f (`AG_se') ") & \\" _n
 file write `fh' "\quad\quad \(p\) & & " %5.3f (`AG_p') " & \\" _n
 file write `fh' "\quad earthquakes (positive) & & " (`AG_nev') " (" (`AG_pos') ") & \\" _n
 file write `fh' "\addlinespace" _n
@@ -387,7 +387,7 @@ file write `fh' "\quad village clustered \(p\) & & " %5.3f (`difp') " & \\" _n
 file write `fh' "\quad earthquake clustered \(p\) & & " %5.3f (`difpq') " & \\" _n
 if "$WILDP" != "" file write `fh' "\quad wild cluster bootstrap \(p\) & & " %5.3f ($WILDP) " & \\" _n
 file write `fh' "\bottomrule" _n
-file write `fh' "\multicolumn{4}{p{0.9\textwidth}}{\footnotesize Column (1) classifies a village as previously peaceful using only the pre-exposure waves inside the matching window, at most two waves. Columns (2) and (3) use every PODES wave observed before the earthquake, which for the later cohorts extends the look-back from six years to as much as nineteen. Matching cells are rebuilt under each definition so the split and the comparison set use the same history variable. PODES begins in 2005, so this is the full \emph{observed} history rather than a complete one: episodes before 2005 are unobserved in any available source. Column (3) additionally requires treated and comparison villages to share a province. \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.}\\" _n
+file write `fh' "\multicolumn{4}{p{0.84\textwidth}}{\footnotesize Column (1) classifies a village as previously peaceful using only the pre-exposure waves inside the matching window, at most two waves. Columns (2) and (3) use every PODES wave observed before the earthquake, which for the later cohorts extends the look-back from six years to as much as nineteen. Matching cells are rebuilt under each definition so the split and the comparison set use the same history variable. PODES begins in 2005, so this is the full \emph{observed} history rather than a complete one: episodes before 2005 are unobserved in any available source. Column (3) additionally requires treated and comparison villages to share a province. \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.}\\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
 
