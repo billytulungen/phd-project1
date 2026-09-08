@@ -4,6 +4,17 @@ Sumber angka: log Stata terverifikasi, di-parse (bukan diketik tangan).
   22b_onset_base_nb2005.log     -> basis onset (rata-rata mentah)
 """
 import re
+
+from decimal import Decimal, ROUND_HALF_UP
+
+def _r4(x, signed=True):
+    """Round half away from zero, matching Stata's %7.4f, so this table agrees
+    with tables written directly by Stata (the equal-event mean is exactly
+    0.01075 and Python's banker's rounding would print 0.0107 against Stata's
+    0.0108)."""
+    d = Decimal(str(float(x))).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)
+    return f'{d:+.4f}' if signed else f'{d:.4f}'
+
 R = '/Users/billytulungen/PhD Project/2. paper 1'
 def rd(f):
     return re.sub(r'\n> ', '', open(f'{R}/2. log/{f}', errors='ignore').read())
@@ -54,7 +65,7 @@ def _panelC():
       r'\multicolumn{5}{l}{\textit{Panel C. Onset margin at the earthquake level}} \\',
       f'\\quad Treated-village-weighted mean & ${float(w[0]):+.4f}$ & ({float(se[0]):.4f}) & {float(pb[0]):.3f} & {ne[0]} events \\\\',
       f'\\quad\\quad bootstrap 95\\% CI & \\multicolumn{{4}}{{l}}{{$[{float(ci[0]):+.4f},\\ {float(ci[1]):+.4f}]$}} \\\\',
-      f'\\quad Equal-event mean & ${float(eq[0]):+.4f}$ & & {float(ep[0]):.3f} & {npos[0]} of {ne[0]} positive \\\\',
+      f'\\quad Equal-event mean & ${_r4(eq[0])}$ & & {float(ep[0]):.3f} & {npos[0]} of {ne[0]} positive \\\\',
       f'\\quad Leave-one-earthquake-out range & \\multicolumn{{4}}{{l}}{{$[{float(lo[0]):+.4f},\\ {float(lo[1]):+.4f}]$}} \\\\']
 
 L = [r'% Auto-generated oleh build_onset_table.py dari 22_local_matched_nb2005.log',
@@ -78,13 +89,14 @@ L += [f'\\quad No prior conflict episode & ${f4(g0[0])}{st(g0[2])}$ & ({float(g0
       *_panelC(),
       r'\bottomrule',
       r'\multicolumn{5}{p{0.94\textwidth}}{\footnotesize Panel A compares villages shaken at '
-      r'MMI$\geq$VI with unshaken villages within the same earthquake, restricting to cells that '
+      r'MMI$\geq$VI with villages that felt the same earthquake at sub-damaging intensity (MMI in $[4,6)$), restricting to cells that '
       f'contain at least one treated and one comparison village; {nev} earthquakes have matched '
       r'support. All specifications absorb stack-by-village and stack-by-wave fixed effects. '
       r'Standard errors are clustered at the village level except in the earthquake-clustered '
       r'row, which clusters on the earthquake and reports the number of clusters in place of '
-      r'observations. The split in the first two rows is by whether the village had ever '
-      r'reported a communal-conflict episode before exposure, so the first row is the onset '
+      r'observations. The split in the first two rows is by whether the village reported a '
+      r'communal-conflict episode in the pre-exposure waves inside the matching window, at most '
+      r'six years of look-back rather than a complete history, so the first row is the onset '
       r'margin and the second is the margin on which mean reversion can operate. Panel B '
       r'reports raw rates on the same matched sample and is descriptive. '
       r'Panel C estimates the onset effect separately for each earthquake in the matched '
