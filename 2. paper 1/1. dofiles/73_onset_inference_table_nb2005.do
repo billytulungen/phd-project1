@@ -151,6 +151,32 @@ foreach v in 1 2 {
 }
 
 *===============================================================================
+* PANEL A (lanjutan). Uji randomisasi dalam-gempa, dibaca dari berkas draw yang
+* dihasilkan 74_onset_randomization_inference, supaya tabel ini tidak menjalankan
+* ulang 500 regresi.
+*===============================================================================
+local RI_p   = .
+local RI_p95 = .
+capture confirm file "3. temp/onset_ri_draws.dta"
+if _rc {
+    di as error "  onset_ri_draws.dta tidak ada; jalankan 74 lebih dulu."
+}
+else {
+    preserve
+        use "3. temp/onset_ri_draws.dta", clear
+        qui count
+        local RI_nd = r(N)
+        qui count if bdraw >= `A_b1'
+        local RI_ge = r(N)
+        local RI_p  = max(`RI_ge'/`RI_nd', 1/`RI_nd')
+        _pctile bdraw, p(95)
+        local RI_p95 = r(r1)
+        di as text "  RI: draw = `RI_nd'  draw>=aktual = `RI_ge'  p (batas 1/B) = " %6.4f `RI_p' ///
+            "   persentil 95 null = " %8.5f `RI_p95'
+    restore
+}
+
+*===============================================================================
 * PANEL B. Agregasi tingkat gempa, block bootstrap, dua sampel
 *===============================================================================
 di _n _dup(78) "="
@@ -319,6 +345,8 @@ file write `fh' "\quad Earthquake clustered & (" %6.4f (`A_seq1') ") & (" %6.4f 
 file write `fh' "\quad\quad \(p\) & " %5.3f (`A_pq1') " & " %5.3f (`A_pq2') " \\" _n
 file write `fh' "\quad Wild cluster bootstrap \(p\) & " %5.3f (`A_pw1') " & " %5.3f (`A_pw2') " \\" _n
 file write `fh' "\quad\quad 95\% CI & [" %6.4f (`A_wlo1') ", " %6.4f (`A_whi1') "] & [" %6.4f (`A_wlo2') ", " %6.4f (`A_whi2') "] \\" _n
+file write `fh' "\quad Within-earthquake randomization \(p\) & \$<\$" %5.3f (`RI_p') " & \multicolumn{1}{c}{---} \\" _n
+file write `fh' "\quad\quad null 95th percentile & " %7.4f (`RI_p95') " & \multicolumn{1}{c}{---} \\" _n
 file write `fh' "Observations & " %9.0fc (`A_N1') " & " %9.0fc (`A_N2') " \\" _n
 file write `fh' "\addlinespace" _n
 file write `fh' "\multicolumn{3}{l}{\textit{Panel B. Earthquake-level aggregation, block bootstrap}} \\" _n
