@@ -1,5 +1,15 @@
-import pandas as pd
+import pandas as pd, re
 R='/Users/billytulungen/PhD Project/2. paper 1'
+
+# DIPERBAIKI 2026-09-08. Catatan tabel dulu mengetik estimasi CS sebagai teks keras
+# (-0.0330, p=0.008); nilai yang benar-benar dihasilkan pipeline adalah -0.0324,
+# p=0.022, jadi catatan itu menaikkan signifikansinya dari 5 ke 1 persen. Sekarang
+# dibaca dari log. Ditemukan oleh coverage/verify_manuscript.py.
+_lg = open(f'{R}/2. log/09_gotong_mechanism_nb2005.log', errors='ignore').read()
+_m = re.search(r'RESULT csdid gotong_pub_high: b=\s*(-?[\d.]+)\s+SE=\s*([\d.]+)\s+p=\s*([\d.]+)', _lg)
+if not _m:
+    raise SystemExit('GAGAL: estimasi CS gotong_pub_high tidak ada di log; jalankan 09_gotong_mechanism_nb2005.do dulu')
+CS_B, CS_SE, CS_P = float(_m.group(1)), float(_m.group(2)), float(_m.group(3))
 d=pd.read_stata(f'{R}/3. temp/gotong_did.dta')
 B={(r.outcome.strip(),r.fe.strip()):r for _,r in d.iterrows()}
 MEAN={'gotong_pub_high':0.863,'gotong_pub_any':0.994,
@@ -33,7 +43,7 @@ L+=[r'\midrule',
  r'always-treated here and dropped. The calibration row shows that the conflict',
  r'effect itself loses significance on this restricted sample under the preferred',
  r'fixed effects, so these estimates are low-powered by construction. A',
- r"Callaway--Sant'Anna estimate on the same item gives $-0.0330$ ($p=0.008$),",
+ rf"Callaway--Sant'Anna estimate on the same item gives ${CS_B:.4f}$ (standard error ${CS_SE:.4f}$, $p={CS_P:.3f}$),",
  r'and the single pre-treatment lead the three waves permit does not reject',
  r'($+0.030$, $p=0.38$), though a test built on one lead has little power',
  r'The 2021 wave was enumerated',

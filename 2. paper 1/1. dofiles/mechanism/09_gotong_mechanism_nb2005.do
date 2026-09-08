@@ -62,6 +62,27 @@ foreach y in gotong_pub_high gotong_pub_any gotong_mus_high gotong_mus_any confl
     }
 }
 postclose `pf'
+
+*-------------------------------------------------------------------------------
+* DITAMBAHKAN 2026-09-08. Catatan tabel gotong mengutip estimasi Callaway-Sant'Anna
+* pada item keterlibatan tinggi, tetapi rutin ini hanya pernah menghitung TWFE,
+* sehingga angka itu tidak berasal dari pipeline mana pun dan tidak bisa ditelusuri
+* siapa pun. Ditemukan oleh coverage/verify_manuscript.py. Sekarang dihitung dan
+* dicatat di sini supaya catatan tabelnya membacanya, bukan mengetiknya.
+*-------------------------------------------------------------------------------
+di _n as text "==== CS(2021) pada item keterlibatan tinggi ===="
+foreach y in gotong_pub_high gotong_mus_high {
+    capture noisily quietly csdid `y', ivar(village_code) time(wave_num) ///
+        gvar(g_wave) method(dripw) notyet long2
+    if !_rc {
+        quietly csdid_estat simple
+        matrix T = r(table)
+        di as text "  RESULT csdid `y': b=" %8.4f T[1,1] "  SE=" %7.4f T[2,1] ///
+            "  p=" %6.4f T[4,1]
+    }
+    else di as error "  csdid `y' gagal, rc=" _rc
+}
+
 use "3. temp/gotong_did.dta", clear
 list, noobs sepby(outcome)
 export delimited using "3. temp/gotong_did.csv", replace
