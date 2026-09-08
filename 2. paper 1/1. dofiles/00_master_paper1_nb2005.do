@@ -624,6 +624,9 @@ _step   "V.29" "1. dofiles/76_signal_moderator_table_nb2005.do"     // -> tab_si
 _step   "V.30" "1. dofiles/77_placebo_admin_table_nb2005.do"       // -> tab_placebo_admin_nb2005.tex (menggantikan builder Python yang berkoefisien keras)
 _step   "V.31" "1. dofiles/78_composition_provwave_table_nb2005.do"  // -> tab_composition_provwave_nb2005.tex (memperbaiki blok ringkasan 50 yang r(table)-nya kosong)
 _step   "V.32" "1. dofiles/79_onset_fullhistory_nb2005.do"          // -> tab_onset_fullhistory_nb2005.tex (klasifikasi onset dari SELURUH gelombang pra-gempa)
+_pystep "V.33" "`GIS_PYTHON'" "1. dofiles/gis/12_build_local_calipers.py"    // jarak episentrum, caliper tetangga berlawanan, grid 25 km, bearing
+_step   "V.34" "1. dofiles/80_onset_local_geography_nb2005.do"      // onset di bawah pembanding lokal spasial
+_step   "V.35" "1. dofiles/81_onset_support_decomposition_nb2005.do" // dekomposisi A/B/C, silang warga dan pita, desain bin jarak
 _step   "V.24" "1. dofiles/39b_robbery_pretrend_nb2005.do"             // pra-tren perampokan, penganiayaan, dan selisih theft-robbery
 _step   "V.25" "1. dofiles/39c_robbery_pretrend_window_nb2005.do"      // diagnostik: lead mana yang menggerakkan penolakan
 _step   "V.26" "1. dofiles/39d_robbery_pretrend_trace_nb2005.do"       // telusuri: isi sel lead, patahan kalender, blok bersambung

@@ -652,3 +652,25 @@ penuh di semua gelombang (N=43.351 tiap wave). `conflict_ws` tidak cacat.
   ComCat), tapi berarti exposure gelombang 2005/2008/2011 under-measured.
 
 *Update this table as you progress.*
+
+## Offload ke drive BILLY (2026-09-08)
+
+Disk internal terisi 97 persen dan reproduksi penuh Tier A tidak muat. Tiga aset
+besar dipindahkan ke `/Volumes/BILLY/PhD-Archive/paper1-offload/` dan diganti symlink
+di tempat asalnya, mengikuti pola yang sudah dipakai untuk pohon raster ShakeMap:
+
+- `00. rawdata/` (4,0 GB) -> symlink. Dibaca Tier A dan beberapa audit Tier V.
+- `3. temp/peta_desa_{2003,2005,2008,2011}.gpkg` (1,5 GB) -> symlink. Tier A saja.
+- Cadangan usang `*PREFIX20260815*`, `*_OLD_*.bak`, `_vintage2_20260806_prequakefix`
+  (0,8 GB) -> dipindah tanpa symlink; tidak ada skrip yang merujuknya.
+
+Akibatnya drive BILLY wajib ter-mount untuk Tier A. Ruang internal naik dari 7,2 GB
+menjadi 12 GB. Rinciannya di README di folder offload.
+
+## Menjalankan master dalam mode batch
+
+`stata-mp -b do "1. dofiles/00_master_paper1_nb2005.do"` GAGAL dengan `file 1 not found`,
+karena Stata mengurai ulang argumen dan spasi pada `1. dofiles` memecahnya. Salin
+master ke path tanpa spasi lalu jalankan dari sana; master melakukan `cd` ke root
+sendiri sehingga jalur anak tetap benar. Biner: 
+`/Applications/StataNow/StataMP.app/Contents/MacOS/stata-mp`.
