@@ -53,18 +53,25 @@ merge m:1 id_parent_2005 using "3. temp/firstexp_windowed_p2005.dta", ///
     keepusing(g_wave) keep(master match) nogenerate
 replace g_wave = 0 if missing(g_wave)
 gen byte D_treat = (wave_num >= g_wave) & g_wave >= 2
+gen double g_wave_keep = g_wave
 merge 1:1 id_parent_2005 year_podes using `crime', keep(master match) nogenerate
 keep if inlist(year_podes, 2005, 2008, 2018, 2021, 2024)
 rename crime_theft    y2
 rename conflict_warga y5
 rename id_parent_2005 id_parent_2003
-keep id_parent_2003 village_code wave_num D_treat y2 y5
+keep id_parent_2003 village_code wave_num D_treat y2 y5 g_wave_keep
 drop if missing(y2) | missing(y5)
 di as text "  sampel bersama: baris = " _N
 tempfile diagbase
 save `diagbase'
-tempfile diagnv
-save `diagnv'
+* Basis plasebo: HANYA desa yang tidak pernah diperlakukan, supaya efek perlakuan
+* nyata tidak mencemari distribusi null. Inilah arti "nv" pada nama berkas lama.
+preserve
+    keep if g_wave_keep == 0
+    di as text "  basis plasebo, desa tak pernah diperlakukan: baris = " _N
+    tempfile diagnv
+    save `diagnv'
+restore
 
 * divergensi aktual, presisi penuh
 use `diagbase', clear
