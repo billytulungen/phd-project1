@@ -244,14 +244,9 @@ rotations, falls by $3.1$ to $3.2$ percentage points after exposure, while
 emergency mutual aid, which needs no standing coordination, does not.
 
 An episodic design in which treatment can switch off
-\citep{dechaisemartin_dhaultfoeuille2026} gives the same fresh-exposure effect of
+\citep{dechaisemartin_dhaultfoeuille2026} reproduces the average decline at
 $-1.5$ percentage points, and both designs concentrate the response in the wave of
 exposure and the wave after (Section~\ref{sec:results}).
-
-As the opening paragraphs set out, that average loads on the minority of villages
-that had already reported a communal-conflict episode, where the matched design
-finds a decline of $2.65$ percentage points. The two arms are close in relative
-magnitude and opposite in sign.
 
 This paper contributes to the economics of conflict in three senses. First and
 foremost, we provide village-level quasi-experimental evidence that the conflict
@@ -871,21 +866,12 @@ differential trends.
 
 This section builds from the average to the result the paper leads with, and states
 at each step how well the estimate in front of the reader is identified.
-Sections~\ref{subsec:preferred} to~\ref{subsec:displacement} establish the
-level effect and the design it comes from: the average decline, how it behaves
-across estimators and fixed-effect structures, what the event study shows, and
-whether it displaces onto neighbours. That material is groundwork, and we do not
-rest the paper on it, for a reason we state as we go and collect in
-Section~\ref{subsec:takingstock}: the level clears village-clustered inference but
-not an equal-event mean, and its pre-trend passes only once province-by-wave
-effects are absorbed. Section~\ref{subsec:local} then
-reports the paper's central result, that the decline is not pacification, since
-exposure raises first-time onset among the nine in ten treated villages with no
-prior episode, and that this margin survives the same-province restriction and
-inference at the earthquake. Section~\ref{subsec:crime_discrimination} reports the
-mechanism evidence behind it: reported theft and reported communal conflict move
-apart, a divergence that survives inference at the earthquake under either
-weighting but not the province-specific counterfactual imposed at that same unit.
+Sections~\ref{subsec:preferred} to~\ref{subsec:displacement} establish the level
+effect and the design it comes from. That material is groundwork and we do not rest
+the paper on it, for a reason we state as we go and collect in
+Section~\ref{subsec:takingstock}. Section~\ref{subsec:local} then reports the
+paper's central result, the state dependence of onset, and
+Section~\ref{subsec:crime_discrimination} the mechanism evidence behind it.
 Section~\ref{sec:robustness} takes up the threats.
 
 \subsection{The Preferred Specification}
@@ -990,26 +976,6 @@ and dropping it, or Aceh entirely, leaves the estimate unchanged or larger
   \input{tables/tab_staggered_windowed_nb2005.tex}
 \end{table}
 
-\subsection{Province Trends: Absorbed or Conditioned On}
-\label{subsec:bridge}
-
-Section~\ref{subsec:specrule} argues that the counterfactual should hold
-province-specific trajectories fixed; that argument does not say how. Province
-trends can be absorbed as saturated fixed effects or conditioned on inside the
-estimator's nuisance models, and the two routes disagree: absorbing them leaves the
-result intact, conditioning on them does not. Either the level decline is partly
-carried by provincial trajectories, or conditioning on thirty-two indicators per
-group-time cell breaks the estimator's overlap; our data do not separate the two,
-and Appendix~\ref{app:robust_detail} reports both routes in full (Appendix
-Table~\ref{tab:bridge}). What follows limits the level estimate, not the paper: the
-composition contrast differences out disturbances common to the outcomes recorded
-on the same form by the same respondent, and the earthquake-level divergence is
-estimated event by event rather than from this panel at all. This is the second
-reason, alongside the pre-trend record, why the level stands as a motivating
-average and why the composition evidence rests on the divergence rather than on
-either level.
-
-
 \paragraph{The conventional benchmarks.}
 The two-way fixed-effects benchmark gives $-0.0198$ and is not a negative-weighting
 artifact, since the forbidden comparisons return $-0.0205$ against $-0.0173$ for the
@@ -1042,6 +1008,27 @@ comparison instead
   \small
   \input{tables/tab_convergence_nb2005.tex}
 \end{table}
+
+
+\subsection{Province Trends: Absorbed or Conditioned On}
+\label{subsec:bridge}
+
+Section~\ref{subsec:specrule} argues that the counterfactual should hold
+province-specific trajectories fixed; that argument does not say how. Province
+trends can be absorbed as saturated fixed effects or conditioned on inside the
+estimator's nuisance models, and the two routes disagree: absorbing them leaves the
+result intact, conditioning on them does not. Either the level decline is partly
+carried by provincial trajectories, or conditioning on thirty-two indicators per
+group-time cell breaks the estimator's overlap; our data do not separate the two,
+and Appendix~\ref{app:robust_detail} reports both routes in full (Appendix
+Table~\ref{tab:bridge}). What follows limits the level estimate, not the paper: the
+composition contrast differences out disturbances common to the outcomes recorded
+on the same form by the same respondent, and the earthquake-level divergence is
+estimated event by event rather than from this panel at all. This is the second
+reason, alongside the pre-trend record, why the level stands as a motivating
+average and why the composition evidence rests on the divergence rather than on
+either level.
+
 
 \subsection{Event Study}
 \label{subsec:eventstudy}
@@ -1286,22 +1273,18 @@ than with the composition contrast.
 \subsection{The Composition of Disorder: Evidence and Mechanisms}
 \label{sec:mechanism}
 
-Why would
-earthquake exposure reduce communal fighting on average across affected
-villages? This section presents the paper's mechanism evidence, the composition of
-disorder, which is what lets us discriminate among answers to that question. The key observation is that PODES records
-not only communal violence but also village-level crime, and different
-theories of the earthquake--conflict link make sharply different predictions
-across these outcomes. We first present that evidence, then discuss the
-channels it selects. We are explicit throughout about what this evidence can and
-cannot do. It establishes which \emph{margins} of disorder move together, which is
-enough to discriminate among competing theories of the sign, but it does not
-\emph{identify} the underlying economic channel, because PODES does not measure
-household welfare, consumption, or labour-market outcomes. We therefore read the
-mechanism results as reduced-form patterns consistent with a capacity account
-rather than as proof of it, and we flag direct welfare and labour outcomes, for
-example from the National Socio-Economic Survey (Susenas), as the measurement
-that would convert this consistency into identification of the economic channel.
+Why would a shock that raises first-time conflict in previously peaceful villages
+(Section~\ref{subsec:local}) lower communal fighting on average? This section
+presents the paper's mechanism evidence, the composition of disorder: PODES records
+not only communal violence but also village-level crime, and competing theories of
+the earthquake--conflict link make sharply different predictions across these
+outcomes. The evidence establishes which \emph{margins} of disorder move together,
+which is enough to discriminate among theories of the sign, but it does not
+\emph{identify} the underlying economic channel, because PODES measures neither
+welfare nor labour-market outcomes. We therefore read these results as reduced-form
+patterns consistent with a capacity account rather than as proof of it, and we flag
+direct welfare measures, for example from Susenas, as what would convert that
+consistency into identification.
 
 \subsubsection{The Composition Result: Communal Conflict and Theft Move Apart}
 \label{subsec:crime_discrimination}
