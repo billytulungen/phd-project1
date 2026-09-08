@@ -1,0 +1,31 @@
+% tab_composition_provwave_nb2005.tex
+% DIBANGKITKAN OTOMATIS oleh 1. dofiles/78_composition_provwave_table_nb2005.do
+% JANGAN DIEDIT TANGAN.
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{2}{c}{Linear} & Proportional \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}
+ & (1) & (2) & (3) \\
+ & Wave & Province $\times$ wave & Province $\times$ wave \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel A. Effect of first exposure, outcome by outcome}} \\
+Communal conflict &  -0.0152$^{***}$ &  -0.0079$^{*}$ &  -0.1279$^{}$ \\
+  & (0.0036) & (0.0043) & (0.1167) \\
+Theft &   0.0576$^{***}$ &   0.0147$^{}$ &   0.0719$^{***}$ \\
+  & (0.0086) & (0.0101) & (0.0244) \\
+Robbery &  -0.0137$^{***}$ &  -0.0077$^{*}$ &  -0.2651$^{*}$ \\
+  & (0.0036) & (0.0039) & (0.1501) \\
+Assault &  -0.0035$^{}$ &  -0.0071$^{}$ &  -0.0159$^{}$ \\
+  & (0.0047) & (0.0056) & (0.0823) \\
+\emph{Warga} conflict &  -0.0054$^{**}$ &  -0.0007$^{}$ &   0.0461$^{}$ \\
+  & (0.0027) & (0.0034) & (0.1518) \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Panel B. Equality of treatment effects across outcomes}} \\
+\quad Theft $=$ communal, $p$ & 0.000 & 0.035 & 0.090 \\
+\quad Theft $=$ \emph{warga}, $p$ & 0.000 & 0.138 & 0.865 \\
+\quad Theft $=$ robbery, $p$ & 0.000 & 0.031 & 0.024 \\
+\addlinespace
+Observations & 1,055,410 & 1,055,410 &   275,991 \\
+\bottomrule
+\multicolumn{4}{p{0.86\textwidth}}{\footnotesize All five outcomes are stacked and interacted with first exposure so that each column is one regression on one common sample of 42,840 villages across 28 provinces and five waves, with outcome-by-village effects throughout. Column (3) reports fewer observations because the Poisson estimator drops outcome-village groups that are separated by the fixed effects. Columns (1) and (2) differ only in whether the time effects are outcome-by-wave or outcome-by-province-by-wave; column (3) repeats column (2) as a Poisson model, so its coefficients are proportional rather than in percentage points. Panel B tests equality of the treatment effect between theft and each of the other outcomes within the same regression. The theft-versus-robbery comparison is the one the framework signs, since both are property offences recorded on the same form. Standard errors are clustered at the village level. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\
+\end{tabular}

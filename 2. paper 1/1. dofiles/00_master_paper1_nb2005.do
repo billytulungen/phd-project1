@@ -620,6 +620,9 @@ _step   "V.22" "1. dofiles/audit/AUDIT_22_onset_agg_riskset_nb2005.do"  // agreg
 _step   "V.23" "1. dofiles/73_onset_inference_table_nb2005.do"          // -> tab_onset_inference_nb2005.tex
 _step   "V.27" "1. dofiles/74_onset_randomization_inference_nb2005.do"  // uji randomisasi dalam-gempa untuk margin konflik pertama kali
 _step   "V.28" "1. dofiles/75_onset_trigger_mechanism_nb2005.do"      // apakah pencurian naik di lengan onset (jalur pemicu)
+_step   "V.29" "1. dofiles/76_signal_moderator_table_nb2005.do"     // -> tab_signal_moderator_nb2005.tex (menggantikan 56/56b sebagai sumber tabel)
+_step   "V.30" "1. dofiles/77_placebo_admin_table_nb2005.do"       // -> tab_placebo_admin_nb2005.tex (menggantikan builder Python yang berkoefisien keras)
+_step   "V.31" "1. dofiles/78_composition_provwave_table_nb2005.do"  // -> tab_composition_provwave_nb2005.tex (memperbaiki blok ringkasan 50 yang r(table)-nya kosong)
 _step   "V.24" "1. dofiles/39b_robbery_pretrend_nb2005.do"             // pra-tren perampokan, penganiayaan, dan selisih theft-robbery
 _step   "V.25" "1. dofiles/39c_robbery_pretrend_window_nb2005.do"      // diagnostik: lead mana yang menggerakkan penolakan
 _step   "V.26" "1. dofiles/39d_robbery_pretrend_trace_nb2005.do"       // telusuri: isi sel lead, patahan kalender, blok bersambung

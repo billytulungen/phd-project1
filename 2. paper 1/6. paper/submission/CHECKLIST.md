@@ -1,12 +1,13 @@
 # Checklist Submit, Journal of Development Economics
 
-Diperbarui 2026-09-05. Centang sendiri; jangan percaya centang lama.
+Diperbarui 2026-09-08. Centang sendiri; jangan percaya centang lama.
 
 ## Siap kirim
 
-- [x] Naskah: `6. paper/paper1_journal.pdf`, 160 hal (badan teks 65 + apendiks daring)
-- [x] Paket replikasi: `replication_package/`, 5,3 MB, dibangun ulang 2026-09-05
-      **Bangun ulang lagi** sesudah analisis V.16 masuk: `python3 "1. dofiles/coverage/rebuild_replication_package.py"`
+- [x] Naskah: `6. paper/paper1_journal.pdf`, 164 hal (badan teks + apendiks daring)
+- [x] Paket replikasi: `replication_package/`, 5,7 MB, dibangun ulang 2026-09-08
+      sesudah V.31 masuk. Bangun ulang tiap kali ada do-file atau tabel baru:
+      `python3 "1. dofiles/coverage/rebuild_replication_package.py"`
 - [x] Highlights: `submission/highlights.md`, 5 poin, semuanya di bawah 85 karakter
 - [x] Declaration of interest: `submission/declaration_of_interest.md`
 
@@ -45,7 +46,7 @@ Diperbarui 2026-09-05. Centang sendiri; jangan percaya centang lama.
 
 - `6. paper/paper1_supplement.pdf`, 13 hal. Disiapkan untuk permintaan wasit atau
   editor, dan sudah ikut di dalam paket replikasi.
-- `6. paper/paper1_dissertation.pdf`, 175 hal. Versi lengkap untuk disertasi.
+- `6. paper/paper1_dissertation.pdf`, 189 hal. Versi lengkap untuk disertasi.
 
 ## Sebelum mengirim, jalankan lagi
 

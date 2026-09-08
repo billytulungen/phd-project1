@@ -46,3 +46,11 @@ L=[r'% Auto-generated 24 Agu 2026 — jangan diedit tangan.',
    r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_placebo_admin_nb2005.tex','w').write('\n'.join(L)+'\n')
 print('tabel dua panel dibangun')
+
+# DIPENSIUNKAN 2026-09-08. Skrip ini menuliskan koefisiennya sebagai teks keras
+# dan hanya mengambil N dari log, sehingga tabelnya membeku sementara analisisnya
+# bergerak. Tiga akibatnya terdeteksi: kolom konflik Panel B memuat angka sampel
+# penuh alih-alih subsampel yang sama, nilai p pra-tren memakai kategori referensi
+# yang tercemar observasi pasca-perlakuan, dan koefisien Panel B tidak pernah
+# terekam di log mana pun. Digantikan 1. dofiles/77_placebo_admin_table_nb2005.do
+# yang mengestimasi kedua panel dan menulis tabelnya sendiri.

@@ -30,7 +30,18 @@ MAIN = R / "6. paper/paper1_journal.tex"
 MANUSCRIPTS = ["paper1_journal", "paper1_supplement"]
 
 # ── judul hidup, diambil dari halaman judul supaya tidak pernah menyimpang ──
-m = re.search(r"\\Large\\bfseries\s+(.+?)\\\\\[0\.4em\]\s*\n\s*(.+?)\\par", MAIN.read_text(errors="ignore"))
+_src = MAIN.read_text(errors="ignore")
+# Halaman judul pernah memakai dua bentuk. Coba yang sekarang dulu, lalu yang lama,
+# supaya skrip tidak putus tiap kali tipografi judul disentuh.
+_PATTERNS = [
+    r"\\large\\bfseries\s+(.+?)\\par\}.*?\\large\\bfseries\s+(.+?)\\par\}",
+    r"\\Large\\bfseries\s+(.+?)\\\\\[0\.4em\]\s*\n\s*(.+?)\\par",
+]
+m = None
+for _p in _PATTERNS:
+    m = re.search(_p, _src, re.DOTALL)
+    if m:
+        break
 if not m:
     sys.exit("GAGAL: judul tidak terbaca dari halaman judul paper1_journal.tex")
 TITLE = f"{m.group(1).strip()} {m.group(2).strip()}"

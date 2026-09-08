@@ -277,22 +277,24 @@ esttab communal theft robbery assault warga using "5. output/tables/tab_composit
     stats(fwerp fdrq basemean N, fmt(%9.2f %9.3f %9.3f %9.0fc) ///
         labels("FWER p (Westfall-Young)" "FDR q (Benjamini-Hochberg)" "Baseline mean" "Observations")) ///
     nonotes addnotes( ///
-        "Each column is a separate absorbing regression (village and wave fixed effects, no controls) of the" ///
-        "indicated outcome on window-aligned exposure D_treat, on the common sample of five crime-module" ///
-        "waves (2005, 2008, 2018, 2021, 2024) restricted to village-waves where all five outcomes are" ///
-        "non-missing. Communal is the collective violent composite conflict indicator; Theft is individual" ///
-        "economic crime; Robbery is property crime with violence; Assault is individual violent crime; Warga" ///
-        "is the civilian-versus-civilian communal subtype whose survey definition is stable across all waves." ///
-        "FWER p is the Westfall--Young step-down family-wise error-rate correction (500 village-block" ///
-        "bootstrap resamples, seed 42); FDR q is the Benjamini--Hochberg false-discovery-rate value computed" ///
-        "on the five per-outcome p-values. Formal cross-outcome composition tests (village-clustered, from" ///
-        "the outcome-interacted stacked model on this same sample): theft vs.\ communal F=`fmt_Ftc' p=`fmt_ptc';" ///
-        "theft vs.\ warga F=`fmt_Ftw' p=`fmt_ptw'; theft vs.\ assault F=`fmt_Fta' p=`fmt_pta';" ///
-        "theft vs.\ robbery F=`fmt_Ftr' p=`fmt_ptr', the comparison the framework signs." ///
-        "Kabupaten-clustered robustness: theft vs.\ communal F=`fmt_Ftck' p=`fmt_ptck';" ///
-        "theft vs.\ warga F=`fmt_Ftwk' p=`fmt_ptwk'; theft vs.\ robbery F=`fmt_Ftrk' p=`fmt_ptrk'." ///
-        "Standard errors clustered at the village level" ///
-        "in parentheses. * p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
+        "Each column is a separate absorbing regression (village and wave fixed effects, no" ///
+        "controls) of the indicated outcome on window-aligned exposure D_treat, on the common" ///
+        "sample of five crime-module waves (2005, 2008, 2018, 2021, 2024), restricted to" ///
+        "village-waves where all five outcomes are non-missing. Communal is the collective" ///
+        "violent composite; Theft is individual economic crime; Robbery is property crime" ///
+        "with violence; Assault is individual violent crime; Warga is the" ///
+        "civilian-versus-civilian communal subtype whose survey definition is stable across" ///
+        "all waves. FWER p is the Westfall--Young step-down family-wise error-rate correction" ///
+        "(500 village-block bootstrap resamples, seed 42); FDR q is the Benjamini--Hochberg" ///
+        "false-discovery-rate value computed on the five per-outcome p-values. Formal" ///
+        "cross-outcome composition tests, village-clustered, from the outcome-interacted" ///
+        "stacked model on this same sample: theft vs.\ communal F=`fmt_Ftc' p=`fmt_ptc';" ///
+        "theft vs.\ warga F=`fmt_Ftw' p=`fmt_ptw'; theft vs.\ assault F=`fmt_Fta'" ///
+        "p=`fmt_pta'; theft vs.\ robbery F=`fmt_Ftr' p=`fmt_ptr', the comparison the" ///
+        "framework signs. Kabupaten-clustered robustness: theft vs.\ communal F=`fmt_Ftck'" ///
+        "p=`fmt_ptck'; theft vs.\ warga F=`fmt_Ftwk' p=`fmt_ptwk'; theft vs.\ robbery" ///
+        "F=`fmt_Ftrk' p=`fmt_ptrk'. Standard errors clustered at the village level in" ///
+        "parentheses. * p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
 
 capture confirm file "5. output/tables/tab_composition_common_nb2005.tex"
 if _rc {

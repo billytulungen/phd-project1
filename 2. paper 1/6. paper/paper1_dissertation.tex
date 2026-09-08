@@ -823,8 +823,8 @@ selection criterion, and it validates: the joint test of the pre-treatment leads
 does not reject for either outcome ($p = 0.64$ composite, $p = 0.70$
 \emph{warga}), whereas under wave fixed effects the Callaway--Sant'Anna joint Wald test over
 pre-treatment group-time cells rejects for both ($p < 0.001$ and $p = 0.014$).
-These are different statistics, for a reason given in
-Section~\ref{sec:identification}. A reader who prefers a mechanical rule reaches the
+These are different statistics, for the reason given under
+\emph{Parallel trends} below. A reader who prefers a mechanical rule reaches the
 same design, since this is also the simplest specification that satisfies the
 test. The choice is conservative on magnitude besides: of the two, it yields the
 \emph{smaller} estimate.
@@ -1374,7 +1374,7 @@ the effect attenuates to $-0.0064$ ($0.0047$) and \emph{warga} goes to zero
 We report this rather than choose the specification whose pre-trend passes. Two
 readings are consistent with it and our data do not separate them: either much of
 the level decline is carried by differences in provincial trajectories, or
-conditioning on thirty-two indicators inside each group-time cell absorbs
+conditioning on thirty-two province and island indicators inside each group-time cell absorbs
 treatment variation along with confounding variation. The degrees-of-freedom loss
 and the sevenfold standard-error inflation are the signature of the second, but
 they do not rule out the first.
@@ -1890,12 +1890,24 @@ than only to the level. We do so, and report the result even though it narrows
 what we can claim. Re-estimating the stacked outcome-interacted model with
 outcome$\times$province$\times$wave effects in place of outcome$\times$wave, theft
 falls from $+0.0576$ (standard error $0.0086$) to $+0.0147$ (standard error
-$0.0101$) and communal conflict from $-0.0152$ (standard error $0.0036$) to
-$-0.0079$ (standard error $0.0043$). The equality test between theft and communal
+$0.0101$), which is no longer distinguishable from zero on its own, and communal
+conflict from $-0.0152$ (standard error $0.0036$) to $-0.0079$ (standard error
+$0.0043$). Table~\ref{tab:composition_provwave} reports all five outcomes and every
+equality test under both specifications and under the proportional model. The equality test between theft and communal
 conflict still rejects ($F = 4.43$, $p = 0.035$); the equality test between theft
 and the definition-stable \emph{warga} outcome does not ($F = 2.20$, $p = 0.138$),
 and under the proportional Poisson version neither clears 5 percent ($p = 0.090$
 and $p = 0.865$).
+
+\begin{table}[H]
+  \centering
+  \caption{The Composition Contrast Under the Preferred Specification\\
+    \textit{One common sample, all five outcomes stacked; the theft-versus-robbery
+    comparison the framework signs is the one that survives.}%
+    \label{tab:composition_provwave}}
+  \small
+  \input{tables/tab_composition_provwave_nb2005.tex}
+\end{table}
 
 \paragraph{The divergence at the earthquake level under the preferred counterfactual.}
 The panel evidence above and the shock-level divergence of
@@ -2137,17 +2149,18 @@ itself informative. Under wave fixed effects both placebos move and both reject
 their joint pre-trend test: the female-head indicator is $-0.0099^{**}$ with
 pre-trend $p<0.001$, and head age is $-0.35^{*}$ with pre-trend $p = 0.004$. Under
 the preferred province-by-wave specification both pass their pre-trend test and the
-female-head placebo becomes a precise null ($-0.0016$, pre-trend $p = 0.617$), while
-head age reverses sign to $+0.42$ years. Communal conflict on the identical subsample falls by $2.5$ percentage points
+female-head placebo becomes a precise null ($-0.0016$, pre-trend $p = 0.642$). Head
+age does not become a null: it reverses sign to $+0.42$ years and is significant at
+5 percent, which is the direction opposite to the one a reporting-capacity story
+predicts. Communal conflict on the identical subsample falls by $2.5$ percentage points
 under wave effects and $1.9$ under province-by-wave, significant at 1 percent in
 both. The
 naive TWFE benchmark does move on these placebos, but only because both trend
 strongly over the panel, which is exactly where staggered-timing weighting bias
 appears and the heterogeneity-robust estimator is required
 (Appendix~\ref{app:placebo_admin} tabulates the full results). Under the
-estimator all causal claims here rely on, the same reporter, on the same form,
-shows no treatment-correlated movement in items an earthquake has no reason to
-move.
+estimator all causal claims here rely on, no common distortion moves the apparatus
+items and the conflict item together, which is what the artifact story requires.
 
 \subsection{Channels Consistent with the Evidence}
 
@@ -2227,14 +2240,14 @@ coverage and protest in Africa and by \citet{enikolopov_et_al2020} for social
 media and protest in Russia, where it works by lowering the cost of coordination
 rather than by spreading information. If that is the operative channel, the
 decline should be concentrated in villages that had signal to lose. It is.
-Interacting first exposure with signal presence at the 2005 baseline, a value
-fixed before any identified cohort is treated and held by $76$ percent of
-villages, the interaction is $-0.0201$ (standard error $0.0071$) on the composite
-outcome and $-0.0129$ (standard error $0.0056$) on the definition-stable
-\emph{warga} outcome, both under the preferred province-by-wave specification.
-The implied split is stark: among villages with no baseline signal the effect is
-$+0.0002$ on the composite, an unambiguous null, against $-0.0199$ among villages
-that had it.
+Table~\ref{tab:signal_moderator} interacts first exposure with signal presence at
+the 2005 baseline, a value fixed before any identified cohort is treated and held
+by $76.4$ percent of villages. Under the preferred province-by-wave specification
+the interaction is $-0.0201$ (standard error $0.0071$) on the composite outcome
+and $-0.0129$ (standard error $0.0056$) on the definition-stable \emph{warga}
+outcome. The implied split is stark: among villages with no baseline signal the
+effect is $+0.0002$ on the composite, an unambiguous null, against $-0.0199$
+(standard error $0.0044$) among villages that had it.
 
 Two features make this the strongest mechanism evidence in the paper. The
 moderator is pre-determined, so the test does not require parallel trends in the
@@ -2244,13 +2257,27 @@ province-by-wave specification, which most of the paper's other margins do not.
 
 It is not a decomposition, and one competing reading has to be priced. Baseline
 signal correlates with remoteness and development, so the interaction could be
-capturing either. Adding pre-exposure paved-road access, police-post presence and
-distance to the district capital as further interactions leaves the signal
-interaction at $-0.0181$ (standard error $0.0092$) on the composite and
+capturing either. Panel B adds pre-exposure paved-road access, police-post
+presence and distance to the district capital as further interactions. The signal
+interaction survives at $-0.0181$ (standard error $0.0092$) on the composite and
 $-0.0129$ (standard error $0.0075$) on \emph{warga}, the latter unchanged to four
-decimals; the distance interaction is null in both ($+0.0013$ and $-0.0027$). The
-road interaction is itself significant ($-0.0111$ and $-0.0153$), so more than one
-infrastructure input is doing work and we do not claim signal is the only one.
+decimals though it falls to 10 percent significance on the wider standard error.
+Neither the police-post interaction ($-0.0063$ and $-0.0028$) nor the distance
+interaction ($+0.0013$ and $-0.0027$) is distinguishable from zero. The road
+interaction is significant on \emph{warga} ($-0.0153$, standard error $0.0050$)
+but not on the composite ($-0.0111$, standard error $0.0068$), so more than one
+infrastructure input is doing work on at least one outcome and we do not claim
+signal is the only one.
+
+\begin{table}[H]
+  \centering
+  \caption{Mobilisation Capacity: The Pre-Determined Signal Moderator\\
+    \textit{The decline is concentrated in villages that had mobile signal to
+    lose, and the moderator is fixed before any identified cohort is treated.}%
+    \label{tab:signal_moderator}}
+  \small
+  \input{tables/tab_signal_moderator_nb2005.tex}
+\end{table}
 
 \paragraph{The same inputs as outcomes.}
 Treating the same inputs as outcomes in their own right is a second causal claim,
@@ -2643,7 +2670,7 @@ aggregate decline should not moderate first-time conflict. Interacting first
 exposure with baseline mobile signal inside the matched design, the onset
 interaction is $-0.0040$ (standard error $0.0060$, $p = 0.51$), against
 $-0.0201$ ($0.0071$) for the same moderator on the aggregate outcome under the
-preferred specification. The capacity moderator that strongly predicts the
+preferred specification (Table~\ref{tab:signal_moderator}, column 2). The capacity moderator that strongly predicts the
 aggregate decline does not significantly moderate first-time conflict, which is
 what the framework expects if capacity is not the binding margin for a first
 episode; we state the limit alongside it, since the onset interaction is
@@ -2677,9 +2704,12 @@ cluster, on 106,611 village-waves across all 24 matched earthquakes. Adding
 province-by-wave effects on top of the stack-by-village and stack-by-wave effects
 the design already carries weakens it to $+0.0027$ ($p = 0.27$), but that
 specification absorbs most of what is left to identify the effect after the
-matching has done its work, and we report it rather than choose between them. The
-onset margin therefore survives the restriction that the composition contrast does
-not, which is why we present the two findings as a pair rather than rank them.
+matching has done its work, and we report it rather than choose between them. These are different restrictions and they give different answers, so we state the
+comparison narrowly. Requiring a shared province, which addresses the confound
+directly, leaves the onset estimate intact; absorbing province-by-wave effects on
+top of a design that is already within earthquake does not, and under that
+specification the onset estimate is not distinguishable from zero. We present the
+two findings as a pair rather than rank them.
 
 \begin{table}[H]
   \centering
@@ -3095,7 +3125,7 @@ traces no dose-response (Section~\ref{subsec:intensity}). Measurement error in t
 raster-to-village mapping is not driving it: four aggregation rules across all
 1,423 event ShakeMaps, and dropping the largest 5 percent of villages by area, leave
 the estimate stable in sign and broad magnitude (TWFE $-0.0073$ to $-0.0209$; CS
-$-0.006$ to $-0.011$, losing conventional significance only under the
+$-0.0059$ to $-0.0169$, falling to 10 percent significance only under the
 pixel-maximum rule). Nor is it
 an artifact of ShakeMap's blended intensity construction: rebuilding exposure from
 an MMI derived independently from instrumental Peak Ground Acceleration, holding the
@@ -3891,7 +3921,7 @@ difference is itself informative. Under wave fixed effects it fails: both
 village-head age and the female-head indicator move, the latter significantly
 ($-0.0099$, $p = 0.044$), and both reject their joint pre-trend test. Under the
 province-by-wave effects that Section~\ref{subsec:specrule} selects, both pass
-their pre-trend test ($p = 0.48$ and $p = 0.62$), the female-head placebo becomes
+their pre-trend test ($p = 0.70$ and $p = 0.64$), the female-head placebo becomes
 a precise null ($-0.0016$, $p = 0.73$), and the head-age coefficient reverses to
 $+0.42$ years, about five months, which is not the direction a reporting-artifact
 story would predict.
@@ -4474,11 +4504,12 @@ longer identified.
 \subsection{Additional Checks: Coefficient Stability and Spatial Inference}
 
 Coefficient stability under \citet{oster2019}, computed for the absorbing
-window-aligned treatment ($\hat{\beta} = -0.0203$, $R^2 = 0.243$ with full
+window-aligned treatment ($\hat{\beta} = -0.0198$, $R^2 = 0.206$ with full
 controls): adding the full control set moves the coefficient \emph{away} from
-zero, from $-0.001$ to $-0.020$. At Oster's recommended bound
-$R^2_{\max} = 1.3 \times R^2 = 0.316$ the implied $\delta = -3.9$ for the
-composite outcome (and $\delta = -0.37$ at the extreme bound $R^2_{\max} = 1$).
+zero, from $+0.0004$ with an $R^2$ of essentially zero to $-0.0198$. At Oster's
+recommended bound $R^2_{\max} = 1.3 \times R^2 = 0.267$ the implied
+$\delta = -3.09$ for the composite outcome (and $\delta = -0.24$ at the extreme
+bound $R^2_{\max} = 1$).
 A negative $\delta$ means that proportional selection on unobservables would
 have to run opposite in sign to the observed selection on covariates in order
 to explain the effect away: the observables, if anything, pull the coefficient
@@ -4970,9 +5001,11 @@ carried by the large cohorts rather than holding uniformly across all of them.
 \section{Capacity Inputs Treated as Outcomes}
 \label{app:mech_inputs}
 Estimated as outcomes rather than moderators, the same series point the same way
-but none supports a causal reading. Mobile signal falls by $3.1$ percentage points
+but none supports a causal reading. Strong mobile signal falls by $3.1$ percentage points
 after first exposure (CS $-0.0312$, $p < 0.001$, against a $71$ percent
-pre-exposure mean and despite secular coverage expansion), the count of village
+pre-exposure mean and despite secular coverage expansion), while the complementary
+indicator for no reception at all does not move (Supplementary Material
+Section~S2); the count of village
 security personnel (\emph{linmas}) rises ($0.19$ in asinh terms), and road
 \emph{passability} does not move (four-wheel $-0.5$, 95\% CI $[-1.2, 0.3]$;
 year-round $0.6$, $[-1.1, 2.2]$) even as the paved-road \emph{share} falls by

@@ -222,7 +222,7 @@ file write fh " predates the window. Restricting to clean-post cohorts drops " %
 file write fh " partial-exposure village-waves and, if anything, leaves the composite effect" _n
 file write fh " `=cond(abs(`clean_b')>=abs(`full_b'),"slightly larger","slightly smaller")' (\(" %7.4f (`clean_b') "\) vs \(" %7.4f (`full_b') "\)), a within-noise move consistent with" _n
 file write fh " attenuation of the partial-exposure \(t=0\); the definition-stable \emph{warga}" _n
-file write fh " outcome `=cond(`cleanw_p'<0.1,"becomes marginally significant","remains insignificant")' (\(p = " %4.2f (`cleanw_p') "\)) once timing is clean. This" _n
+file write fh " outcome `=cond(`cleanw_p'<0.01,"becomes significant at 1 percent",cond(`cleanw_p'<0.05,"becomes significant at 5 percent",cond(`cleanw_p'<0.1,"becomes marginally significant","remains insignificant")))' (\(p = " %5.3f (`cleanw_p') "\)) once timing is clean. This" _n
 file write fh " restriction excludes the partial cohorts rather than re-timing them to a later clean" _n
 file write fh " wave, so it changes cohort composition. The full per-earthquake timing audit (date," _n
 file write fh " pre-wave, first fully-post wave, months to the outcome window) is in the" _n

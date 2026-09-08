@@ -14,6 +14,9 @@ set more off
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
+capture log close
+log using "2. log/31b_lookback_cs_nb2005.log", replace text
+di as text "==== 31b_lookback_cs_nb2005.do  START  $S_DATE $S_TIME ===="
 global ctrl_base "b0_any_hh_elec b0_rd_asph b0_internet b0_police b0_pusk_avail b0_n_schl_prm b0_dist_district_cap"
 
 use "4. cleandata/analysis_panel_nb2005.dta", clear
@@ -55,3 +58,6 @@ foreach st in 1990 1995 2000 {
         csdid_estat simple
     }
 }
+
+di as text "==== 31b_lookback_cs_nb2005.do  DONE  $S_DATE $S_TIME ===="
+log close
