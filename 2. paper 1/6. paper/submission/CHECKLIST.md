@@ -42,11 +42,31 @@ Diperbarui 2026-09-08. Centang sendiri; jangan percaya centang lama.
       sistem Editorial Manager meminta terpisah, apendiks daring perlu dipecah
       jadi berkas sendiri.
 
-## Tidak dikirim
+## Ikut dikirim
 
-- `6. paper/paper1_supplement.pdf`, 13 hal. Disiapkan untuk permintaan wasit atau
-  editor, dan sudah ikut di dalam paket replikasi.
+- `6. paper/paper1_supplement.pdf`, 13 hal. Judulnya sudah disinkronkan dengan
+  naskah pada 2026-09-08 dan statusnya diubah menjadi ikut dikirim, karena naskah
+  menunjuk ke sana di enam tempat; melampirkannya menghilangkan rujukan yang
+  tidak bisa dibuka pembaca.
+
+## Tidak dikirim
 - `6. paper/paper1_dissertation.pdf`, 189 hal. Versi lengkap untuk disertasi.
+
+## Gerbang verifikasi angka
+
+Ditambahkan 2026-09-08. Tiga cacat angka pernah bertahan berbulan-bulan karena
+tidak ada langkah yang membandingkan naskah dengan log: tabel plasebo yang
+koefisiennya diketik, estimasi Oster yang usang seluruhnya, dan estimasi CS
+gotong yang p-nya 0,022 tetapi dilaporkan 0,008. Jalankan ini sebelum submit dan
+sesudah tiap perubahan angka:
+
+```
+python3 "1. dofiles/coverage/verify_manuscript.py"
+```
+
+Harus berakhir dengan `BLOCK=0`. Gerbang ini juga jalan otomatis sebagai langkah
+Z.1d di master. WARN boleh ada, tetapi bacalah: sebagian menandai angka yang
+hanya hidup sebagai prosa tanpa tabel.
 
 ## Sebelum mengirim, jalankan lagi
 

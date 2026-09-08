@@ -2649,6 +2649,46 @@ the restriction is itself a function of realized outcomes, and report the
 risk-set version alongside it. Neither check overturns the sign or the magnitude;
 both widen the interval.
 
+
+\paragraph{Onset measured over the full observed history.}
+The classification above uses the pre-exposure waves inside the matching window,
+at most two waves or about six years. Since the claim is about \emph{onset}, that
+look-back is the natural thing to question: a village with an episode in 2005 that
+was quiet in the two waves before its earthquake would be counted as previously
+peaceful. We therefore rebuild the history flag from every PODES wave observed
+before the earthquake, which for the later cohorts extends the look-back from six
+years to as much as nineteen, and rebuild the matching cells under that flag so
+the split and the comparison set use the same variable
+(Table~\ref{tab:onset_fullhistory}). The reclassification is real but small:
+$869$ of $33{,}344$ treated village-earthquake units, $2.6$ percent, leave the
+onset arm.
+
+The first-time margin survives. It is $+0.0067$ (standard error $0.0022$,
+$p = 0.002$) against $+0.0070$ under the window definition, and $+0.0064$
+($p = 0.039$ with the earthquake as the cluster) when treated and comparison
+villages must also share a province. The correction does more for the other arm
+than for this one. Because the window definition was placing genuinely
+conflict-experienced villages in the onset arm, it was diluting the continuation
+arm as well: under the full observed history that arm moves from $-0.0265$
+(standard error $0.0166$), which does not clear conventional levels, to $-0.0578$
+($0.0176$, $p = 0.001$).
+
+One limit has to be stated rather than solved. PODES begins in 2005, so this is
+the full \emph{observed} history and not a complete one; episodes before 2005 are
+invisible to every source available for a village panel of this size. What the
+exercise establishes is that the margin is not an artifact of a short look-back,
+not that no village in the onset arm had ever experienced conflict.
+
+\begin{table}[H]
+  \centering
+  \caption{Onset Classified Over the Full Observed Conflict History\\
+    \textit{Rebuilding the history flag from every pre-earthquake PODES wave
+    leaves the first-time margin intact and sharpens the contrast between margins.}%
+    \label{tab:onset_fullhistory}}
+  \small
+  \input{tables/tab_onset_fullhistory_nb2005.tex}
+\end{table}
+
 Because the two margins are estimated on separate samples, we have so far
 juxtaposed them rather than tested them against each other. Stacking the two arms
 while letting the earthquake-by-wave effects remain arm-specific, so the

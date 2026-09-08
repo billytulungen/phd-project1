@@ -359,6 +359,14 @@ file write `fh' "Equal-event mean & " %7.4f (`B_eq1') " & " %7.4f (`B_eq2') " \\
 file write `fh' "\quad \(p\) & " %5.3f (`B_eqp1') " & " %5.3f (`B_eqp2') " \\" _n
 file write `fh' "Earthquakes (positive) & " (`B_nev1') " (" (`B_pos1') ") & " (`B_nev2') " (" (`B_pos2') ") \\" _n
 file write `fh' "\addlinespace" _n
+* DITAMBAHKAN 2026-09-08. Nilai Panel C dan D dulu hanya ditulis ke tabel tanpa
+* dicetak ke log, sehingga replikator tidak bisa memverifikasi tabelnya dari log.
+* Ditemukan oleh coverage/verify_manuscript.py.
+di as text _n "  TEXT panelC_first    = " %7.4f `C_a0' " (" %6.4f `C_s0' ")"
+di as text "  TEXT panelC_cont     = " %7.4f `C_a1' " (" %6.4f `C_s1' ")"
+di as text "  TEXT panelD_first    = " %7.4f `D_o' " (" %6.4f `D_ose' ")  p = " %5.3f `D_op'
+di as text "  TEXT panelD_cont     = " %7.4f `D_c' " (" %6.4f `D_cse' ")  p = " %5.3f `D_cp'
+
 file write `fh' "\multicolumn{3}{l}{\textit{Panel C. First-time versus continuation margin, difference}} \\" _n
 file write `fh' "First-time margin & \multicolumn{2}{c}{" %7.4f (`C_a0') " (" %6.4f (`C_s0') ")} \\" _n
 file write `fh' "Continuation margin & \multicolumn{2}{c}{" %7.4f (`C_a1') " (" %6.4f (`C_s1') ")} \\" _n

@@ -623,6 +623,7 @@ _step   "V.28" "1. dofiles/75_onset_trigger_mechanism_nb2005.do"      // apakah 
 _step   "V.29" "1. dofiles/76_signal_moderator_table_nb2005.do"     // -> tab_signal_moderator_nb2005.tex (menggantikan 56/56b sebagai sumber tabel)
 _step   "V.30" "1. dofiles/77_placebo_admin_table_nb2005.do"       // -> tab_placebo_admin_nb2005.tex (menggantikan builder Python yang berkoefisien keras)
 _step   "V.31" "1. dofiles/78_composition_provwave_table_nb2005.do"  // -> tab_composition_provwave_nb2005.tex (memperbaiki blok ringkasan 50 yang r(table)-nya kosong)
+_step   "V.32" "1. dofiles/79_onset_fullhistory_nb2005.do"          // -> tab_onset_fullhistory_nb2005.tex (klasifikasi onset dari SELURUH gelombang pra-gempa)
 _step   "V.24" "1. dofiles/39b_robbery_pretrend_nb2005.do"             // pra-tren perampokan, penganiayaan, dan selisih theft-robbery
 _step   "V.25" "1. dofiles/39c_robbery_pretrend_window_nb2005.do"      // diagnostik: lead mana yang menggerakkan penolakan
 _step   "V.26" "1. dofiles/39d_robbery_pretrend_trace_nb2005.do"       // telusuri: isi sel lead, patahan kalender, blok bersambung
@@ -688,6 +689,16 @@ _pystep "Z.1b" "`GIS_PYTHON'" "1. dofiles/coverage/sync_paper_tables.py"
 * Runner gagal keras bila satu pembangun error, supaya tabel yang diam-diam
 * tidak diperbarui tidak bisa lolos tanpa suara.
 _pystep "Z.1c" "`GIS_PYTHON'" "1. dofiles/coverage/run_all_builders.py"
+
+* ── Z.1d: GERBANG VERIFIKASI ANGKA ───────────────────────────────────────────
+* Ditambahkan 2026-09-08 sesudah tiga cacat angka ditemukan yang semuanya lolos
+* berbulan-bulan karena tidak ada satu langkah pun yang membandingkan naskah
+* dengan log. Gerbang ini mengadu tiap koefisien di tabel dengan log do-file
+* yang membangkitkannya, menandai angka prosa yang tak bertabel, do-file yang
+* tidak menulis log, dan pembangkit yang mengetik koefisien. HARUS jalan paling
+* akhir, sesudah semua tabel dibangun ulang. Keluar dengan kode 1 kalau ada
+* temuan BLOCK, sehingga runner menghentikan pipeline.
+_pystep "Z.1d" "`GIS_PYTHON'" "1. dofiles/coverage/verify_manuscript.py"
 
 * ── Z.2: bersihkan scratch di 3. temp ────────────────────────────────────────
 * `3. temp/` bukan folder scratch meski namanya begitu: di dalamnya bercampur

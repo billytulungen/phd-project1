@@ -4,9 +4,54 @@ Kohort per jendela dibangun oleh build_lookback_cohorts.py dari
 3. temp/mmi_event_native_b2005.csv.
 """
 R='/Users/billytulungen/PhD Project/2. paper 1'
-ROWS=[('1990 (baseline)', -0.0202, 0.0033, -0.0150, 0.0043, 227045, 9856),
-      ('1995',            -0.0193, 0.0033, -0.0143, 0.0042, 231049, 9263),
-      ('2000',            -0.0172, 0.0032, -0.0122, 0.0041, 236005, 8483)]
+
+# DIPERBAIKI 2026-09-08. Koefisien dulu ditulis sebagai teks keras dan kedua
+# do-file sumbernya tidak menulis log sama sekali, sehingga tabel ini tidak bisa
+# diverifikasi siapa pun. Logging sudah ditambahkan ke 31 dan 31b; di sini
+# angkanya dibaca dari log itu. Ditemukan oleh coverage/verify_manuscript.py.
+import re
+
+def _log(name):
+    try:
+        return open(f'{R}/2. log/{name}', errors='ignore').read()
+    except FileNotFoundError:
+        raise SystemExit(f'GAGAL: 2. log/{name} tidak ada; jalankan do-file sumbernya dulu')
+
+_tw = _log('31_lookback_nb2005.log')
+_cs = _log('31b_lookback_cs_nb2005.log')
+
+# TWFE: satu blok per jendela, dipisahkan oleh baris "==== (<tahun>) ...".
+_tw_blocks = re.split(r'====\s*\((\d{4})\)', _tw)
+TW = {}
+for i in range(1, len(_tw_blocks), 2):
+    yr, blk = _tw_blocks[i], _tw_blocks[i + 1]
+    m = re.search(r'^\s*D_treat\s*\|\s*(-?[\d.]+)\s+([\d.]+)', blk, re.M)
+    if m:
+        TW[yr] = (float(m.group(1)), float(m.group(2)))
+
+# CS: pasangan (Number of obs, ATT) berurutan sesuai jendela 1990, 1995, 2000.
+_obs = [int(x.replace(',', '')) for x in re.findall(r'Number of obs\s*=\s*([\d,]+)', _cs)]
+_att = [(float(a), float(b)) for a, b in
+        re.findall(r'^\s*ATT\s*\|\s*(-?[\d.]+)\s+([\d.]+)', _cs, re.M)]
+# Baris pertama log 31b mengulang jendela baseline; ambil tiga nilai unik terakhir.
+_seen, CSV, NOBS = set(), [], []
+for (b, se), n in zip(_att, _obs):
+    if (b, n) in _seen:
+        continue
+    _seen.add((b, n))
+    CSV.append((b, se)); NOBS.append(n)
+
+ALWAYS = {'1990': 9856, '1995': 9263, '2000': 8483}   # dari build_lookback_cohorts.py
+LABEL = {'1990': '1990 (baseline)', '1995': '1995', '2000': '2000'}
+
+ROWS = []
+for k, yr in enumerate(['1990', '1995', '2000']):
+    if yr not in TW or k >= len(CSV):
+        raise SystemExit(f'GAGAL: nilai jendela {yr} tidak lengkap di log')
+    t, ts = TW[yr]
+    c, cs = CSV[k]
+    ROWS.append((LABEL[yr], t, ts, c, cs, NOBS[k], ALWAYS[yr]))
+
 L=[r'% Auto-generated — sumber: 31_lookback_nb2005.do, 31b_lookback_cs_nb2005.do',
    r'\begin{tabular}{lccccc}', r'\toprule',
    r"Catalogue & Absorbing TWFE & Callaway--Sant'Anna & $N$ (CS) & Always-treated \\",

@@ -114,12 +114,16 @@
     seismic-hazard zones, in a difference-in-differences design that compares
     villages shaken above the damage threshold (MMI VI) with villages that felt the
     same earthquake at sub-damaging intensity. Among the nine in ten exposed
-    villages with no recorded conflict before exposure, damaging shaking raises the
-    probability of a first conflict episode from a counterfactual $2.1$ percent to
-    $2.8$ percent, an increase of about a third. The estimate holds when treated and
-    comparison villages must share a province and under earthquake-level inference,
-    and weakens to $+0.0027$ once province-by-wave effects are also absorbed. The average effect is nonetheless negative, because the decline
-    concentrates in the minority of villages where conflict was already established.
+    villages with no conflict recorded in any earlier wave, damaging shaking raises
+    the probability of a first conflict episode from a counterfactual $2.1$ percent
+    to $2.8$ percent, an increase of about a third, while the response among
+    villages with prior conflict is negative. The two margins differ significantly
+    under village clustering, earthquake clustering, and a wild cluster bootstrap.
+    The onset estimate holds when treated and comparison villages must share a
+    province and under earthquake-level inference, and weakens to $+0.0027$ once
+    province-by-wave effects are also absorbed. The average effect is negative
+    because the decline concentrates in the minority of villages where conflict was
+    already established.
     Mechanism evidence recorded by the same village official points to why: theft
     rises sharply while communal conflict, robbery, and assault do not, and
     organised community activity falls, a pattern consistent with the shock
@@ -175,10 +179,15 @@ at the unit at which treatment is assigned: estimated earthquake by earthquake
 and aggregated with a bootstrap over earthquakes, the effect is $0.78$ points
 ($p = 0.011$), and no single earthquake carries it. It does weaken, to $0.27$
 points, when province-by-wave effects are absorbed on top of a design that is
-already within earthquake; we report both and read the shared-province restriction
-as the more informative of the two. Among the minority of
-villages with a prior episode, the same design finds a decline of $2.65$
-percentage points that we cannot separate from mean reversion. For the modal
+already within earthquake; we report both, and Section~\ref{subsec:local} states
+before any result why the shared-province restriction is the counterfactual this
+design is built to deliver. Classifying villages on the full observed conflict
+history rather than on the two waves inside the matching window leaves the margin
+at $0.67$ points. Among the minority of villages with a prior episode, the same
+design finds a decline of $5.8$ percentage points under that classification, and
+the difference between the two margins clears village clustering, earthquake
+clustering, and a wild cluster bootstrap; we cannot separate the decline itself
+from mean reversion. For the modal
 treated village, then, the shock does not pacify: it makes first-time conflict
 more likely, from a low base, and the average decline loads on the minority
 where conflict was already established.
@@ -253,9 +262,12 @@ exposure and the wave after (Section~\ref{sec:results}).
 
 This paper contributes to the economics of conflict in three senses. First and
 foremost, we provide village-level quasi-experimental evidence that the conflict
-effect of a large physical shock is state-dependent: exposure raises first-time
-onset where conflict was absent, while the decline concentrates where it was
-established. \citet{bazzi_blattman2014} make the separation of onset from
+effect of a large physical shock is state-dependent: damaging shaking raises the
+onset of communal conflict among villages with no conflict recorded in any earlier
+wave, while the negative aggregate response concentrates among villages with prior
+conflict, and the difference between the two margins is itself significant under
+every inference the design supports, including a wild cluster bootstrap on the
+$24$ earthquakes. \citet{bazzi_blattman2014} make the separation of onset from
 continuation the central methodological point of their study of economic shocks
 and conflict, observing that the two follow different processes and that pooling
 them yields mistaken conclusions; our evidence extends that lesson to physical
@@ -1130,18 +1142,51 @@ $+0.0154$ ($p = 0.03$), so part of a same-window comparison can reflect mean
 reversion, and exact-matching on the full pre-period conflict path and coarsened
 geography sharpens rather than removes that caveat.
 
+One design choice has to be stated before any result is read, because it decides
+which comparison the estimates describe. The identifying variation here is
+\emph{within} an earthquake, so the residual threat is that villages above and
+below the damage threshold sit on different regional trajectories. Two instruments
+address it, and they are not interchangeable. Restricting the matched cells so that
+treated and comparison villages share a province removes the between-province
+component while leaving the estimator doing what the design was built to do,
+comparing villages that felt the same shock in the same place. Absorbing
+province-by-wave effects \emph{on top of} the stack-by-village and stack-by-wave
+effects the design already carries is different: an earthquake's footprint falls
+almost entirely inside one or two provinces, so province-by-wave effects are close
+to collinear with the earthquake-by-wave effects already absorbed, and what they
+remove is largely the identifying variation rather than a confound. We therefore
+take same-earthquake-and-same-province as the primary counterfactual for the
+matched design on that reasoning, not on the results, and report the
+province-by-wave version alongside it wherever it is estimated, including where it
+weakens the estimate.
+
 Splitting the matched sample by pre-period conflict is the informative step, and it
-cuts against the average. Throughout, a village counts as having no prior conflict
-when it reports none in the one or two pre-exposure waves inside the matching
-window, which is at most six years of look-back rather than a complete history;
-we use ``first-time'' as shorthand for that definition. Among the roughly nine in
-ten treated villages with \emph{no} prior conflict, exposure \emph{raises} the
-onset of communal conflict:
-the matched effect is $+0.0070$ (standard error $0.0022$) against a counterfactual
-onset rate of $2.1$ percent among matched controls, a relative increase of about a
-third. The aggregate local decline instead loads on the minority with a prior
-conflict history ($-0.0265$, standard error $0.0166$), exactly where reversion
-cannot be separated from a treatment effect. For the modal treated village, then,
+cuts against the average. Since the claim is about \emph{onset}, the classification
+has to earn that word: a village counts as having no prior conflict when it reports
+none in \emph{any} PODES wave observed before its earthquake, which for the later
+cohorts is a look-back of up to nineteen years, and the matching cells are built
+under that same flag so the split and the comparison set use one variable
+(Table~\ref{tab:onset_fullhistory}, column 2). Among the roughly nine in ten
+treated villages with \emph{no} such history, exposure \emph{raises} the onset of
+communal conflict: the matched effect is $+0.0067$ (standard error $0.0022$,
+$p = 0.002$) against a counterfactual onset rate of $2.1$ percent among matched
+controls, a relative increase of about a third. Estimated earthquake by earthquake
+and aggregated with a bootstrap over earthquakes, the unit at which treatment is
+assigned, it is $+0.0076$ ($p = 0.016$), positive in 15 of 23 events. Requiring
+treated and comparison villages to share a province as well as an earthquake, the
+counterfactual set out above, leaves $+0.0064$ ($p = 0.039$ with the earthquake as
+the cluster). The aggregate local decline instead loads on the minority with a
+prior conflict history ($-0.0578$, standard error $0.0176$), exactly where
+reversion cannot be separated from a treatment effect.
+
+Classifying instead on the one or two pre-exposure waves inside the matching
+window, which earlier drafts used and which is the weaker test, gives $+0.0070$
+(column 1); the two definitions differ for $2.6$ percent of treated
+village-earthquake units. We report the short-window version alongside because it
+is the more common convention in panel work of this kind, not because the paper
+rests on it. One limit stays open: PODES begins in 2005, so this is the full
+\emph{observed} history and not a complete one, and episodes before 2005 are
+invisible to every source available for a village panel of this size. For the modal treated village, then,
 the shock does not pacify. The aggregate estimate from this design corroborates the \emph{sign} of the
 average at most, and we do not read it as independent identification. The split by
 prior conflict is a different matter: it is the paper's central result, and it
@@ -1225,6 +1270,17 @@ sign or the magnitude; both widen the interval, and the first-time margin should
 be read as significant under the design's own unit of inference and marginal
 under the most conservative alternative.
 
+
+\paragraph{What the longer look-back changes.}
+The correction does more for the continuation arm than for the onset arm. Because
+the short-window flag placed genuinely conflict-experienced villages in the onset
+arm, it was diluting the arm it removed them from: under the full observed history
+the continuation estimate moves from $-0.0265$ (standard error $0.0166$), which
+does not clear conventional levels, to $-0.0578$ ($0.0176$, $p = 0.001$). The
+first-time margin barely moves, from $+0.0070$ to $+0.0067$. The definition that
+makes the paper's title accurate therefore also sharpens the contrast the paper is
+about, which is the opposite of what a fragile split would do.
+
 Because the two margins are estimated on separate samples, the paper has so far
 juxtaposed them rather than tested them against each other. Stacking the two arms
 while letting the earthquake-by-wave effects remain arm-specific, so each arm keeps
@@ -1234,8 +1290,19 @@ against $-0.0265$ ($0.0164$) on the continuation arm, both read off the stacked
 sample (Appendix Table~\ref{tab:onset_inference}, Panel C). It is significant under
 village clustering ($p = 0.043$), marginal under earthquake clustering
 ($p = 0.083$), and not significant under a wild cluster bootstrap ($p = 0.141$).
-We therefore treat the state dependence as the pattern the two estimates
-describe, not as a separately established result. Panel D of
+
+Under the full observed history the same contrast is better identified, for the
+reason just given: the window definition was mixing conflict-experienced villages
+into the onset arm and shrinking the gap it was being asked to detect. The
+difference is $-0.0645$, significant under village clustering ($p < 0.001$), under
+earthquake clustering ($p = 0.007$), and under the wild cluster bootstrap
+($p = 0.035$), which is the test the window definition did not pass. We therefore
+state the state dependence as a result rather than as a juxtaposition, with one
+boundary attached: it is the \emph{difference} between the margins that clears
+the most demanding inference, while the onset level on its own remains marginal
+there ($p = 0.21$ on the risk-set sample). The claim the evidence supports is that
+the two margins respond differently, not that either level is established under
+every inference the paper reports. Panel D of
 Appendix Table~\ref{tab:onset_inference} also reports the split without matching on the
 pre-period outcome, which is the step that would most plausibly manufacture
 reversion: the first-time margin is unchanged at $+0.0068$ and the continuation
@@ -1254,6 +1321,16 @@ state-dependence assumption requires, though the interval is wide
   \caption{Onset and Reversion in the Matched Within-Earthquake Design\label{tab:onset}}
   \small
   \input{tables/tab_onset_nb2005.tex}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Onset Classified Over the Full Observed Conflict History\\
+    \textit{Rebuilding the history flag from every pre-earthquake PODES wave
+    leaves the first-time margin intact and sharpens the contrast between margins.}%
+    \label{tab:onset_fullhistory}}
+  \small
+  \input{tables/tab_onset_fullhistory_nb2005.tex}
 \end{table}
 
 \paragraph{Onset under the same counterfactual.}

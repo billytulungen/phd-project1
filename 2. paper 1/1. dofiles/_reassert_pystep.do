@@ -1,3 +1,5 @@
+capture log close
+log using "2. log/_reassert_pystep.log", replace text
 ********************************************************************************
 * _reassert_pystep.do
 * Helper for 00_master_paper1_nb2005.do. Every Tier-B child do-file runs
@@ -30,3 +32,4 @@ program define _pystep
         di as text "[`tag'] OK"
     }
 end
+capture log close

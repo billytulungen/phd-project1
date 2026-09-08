@@ -177,10 +177,27 @@ def check_B():
             add("WARN", "B", f"{p.name}: log tidak ada untuk sumber {', '.join(missing_logs)}.do")
         blob = "\n".join(blobs)
         bad = [t for t in sorted(numbers_in(txt, 4)) if not in_text(t, blob)]
-        if bad:
+        if not bad:
+            continue
+        # Bedakan dua hal yang sangat berbeda: angka yang tidak ada di log MANA PUN
+        # (tabelnya salah atau diketik) versus angka yang ada di log lain (header
+        # tabelnya saja yang tidak menyebut sumber yang benar).
+        nowhere, elsewhere = [], {}
+        for t in bad:
+            hits = logs_containing(t)
+            if hits:
+                elsewhere[t] = hits
+            else:
+                nowhere.append(t)
+        if nowhere:
             add("BLOCK", "B",
-                f"{p.name}: {len(bad)} angka tidak ada di log sumbernya ({', '.join(stems)}): "
-                + ", ".join(bad[:8]) + (" ..." if len(bad) > 8 else ""))
+                f"{p.name}: {len(nowhere)} angka tidak ada di log MANA PUN: "
+                + ", ".join(nowhere[:8]) + (" ..." if len(nowhere) > 8 else ""))
+        if elsewhere:
+            srcs = sorted({h for v in elsewhere.values() for h in v[:2]})
+            add("WARN", "B",
+                f"{p.name}: {len(elsewhere)} angka ada di log lain, header tabel tidak menyebutnya",
+                "sumber sebenarnya antara lain: " + ", ".join(srcs[:4]))
 
 # ------------------------------------------------------------------ CHECK C
 def check_C():

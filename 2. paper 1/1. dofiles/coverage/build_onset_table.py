@@ -96,7 +96,7 @@ L += [f'\\quad No prior conflict episode & ${f4(g0[0])}{st(g0[2])}$ & ({float(g0
       r'row, which clusters on the earthquake and reports the number of clusters in place of '
       r'observations. The split in the first two rows is by whether the village reported a '
       r'communal-conflict episode in the pre-exposure waves inside the matching window, at most '
-      r'six years of look-back rather than a complete history, so the first row is the onset '
+      r'six years of look-back rather than a complete history; Table~\ref{tab:onset_fullhistory} rebuilds the split from every observed pre-earthquake wave and the margin survives at $+0.0067$. The first row is the onset '
       r'margin and the second is the margin on which mean reversion can operate. Panel B '
       r'reports raw rates on the same matched sample and is descriptive. '
       r'Panel C estimates the onset effect separately for each earthquake in the matched '

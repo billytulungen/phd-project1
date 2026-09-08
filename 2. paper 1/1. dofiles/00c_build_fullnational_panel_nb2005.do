@@ -19,9 +19,12 @@ set more off
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
+capture log close
+log using "2. log/00c_build_fullnational_panel_nb2005.log", replace text
 
 di as text "==== [00c] membangun panel nasional penuh (FULLSAMPLE=1) ===="
 global FULLSAMPLE = "1"
 do "1. dofiles/00b_build_analysis_panel_nb2005.do"
 global FULLSAMPLE = ""
 di as text "==== [00c] selesai; \$FULLSAMPLE dikosongkan kembali ===="
+capture log close
