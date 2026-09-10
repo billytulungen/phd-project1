@@ -44,6 +44,13 @@ def main():
             continue
         co, cn = cells(po), cells(pn)
         rows = []
+        # Perubahan JUMLAH baris tidak terlihat kalau hanya nilai per label yang
+        # diadu: zip() berhenti di daftar yang lebih pendek. Tabel yang barisnya
+        # tergandakan lalu diperbaiki lolos tanpa terdeteksi. Diperiksa lebih dulu.
+        no = sum(len(v) for v in co.values())
+        nn = sum(len(v) for v in cn.values())
+        if no != nn:
+            rows.append(("(jumlah baris)", f"{no} -> {nn}", "", ""))
         for k, vo in co.items():
             vn = cn.get(k)
             if vn is None:
