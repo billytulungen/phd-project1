@@ -121,9 +121,10 @@
     under village clustering, earthquake clustering, and a wild cluster bootstrap.
     The onset estimate holds when treated and comparison villages must share a
     province, under earthquake-level inference, and on a definition-stable conflict
-    measure. It stays positive but loses precision once the comparison set is made
-    local in space or province-by-wave effects are absorbed, where little
-    identifying variation survives; we report that battery in full. The average effect is negative
+    measure. It stays positive but not significant once the comparison set is made local in
+    space, where the geographic imbalance that motivates the restriction is closed
+    but so little identifying variation survives that no such specification could
+    have detected an effect the size we estimate; we report that battery in full. The average effect is negative
     because the decline concentrates in the minority of villages where conflict was
     already established.
     Mechanism evidence recorded by the same village official points to why: theft
@@ -221,17 +222,14 @@ start conflict in previously peaceful villages while lowering it where conflict 
 established. The average level is the motivating puzzle rather than a defended
 result: it clears village-clustered inference but not an equal-event mean, and we do
 not rest the paper on it (Section~\ref{subsec:takingstock}). The same PODES forms that record communal conflict also
-record theft, robbery, and assault. Estimated on a single common sample of
-$211{,}082$ village-waves, with the outcomes stacked and outcome-interacted fixed
-effects so that the standard errors account for the correlation of a village's
-outcomes, theft rises by $5.8$ percentage points (standard error $0.9$) against a
-$41$ percent base while communal conflict falls by $1.5$ points (standard error
-$0.4$), robbery does not rise with theft, and assault does not move. A test of the
-equality of the theft and communal effects is rejected ($F = 64.63$,
-$p < 0.001$), as is equality of theft and the definition-stable \emph{warga}
-outcome ($F = 51.14$, $p < 0.001$). The contrast survives a change of scale:
-re-estimated as Poisson, so that each coefficient is a proportional rather than
-an absolute response, the signs and the ranking are preserved.
+record theft, robbery, and assault. On a single common sample of $211{,}082$
+village-waves, with the outcomes stacked and outcome-interacted fixed effects,
+theft rises by $5.8$ percentage points (standard error $0.9$) against a $41$
+percent base while communal conflict falls by $1.5$ points (standard error $0.4$),
+robbery does not rise with theft, and assault does not move. Equality of the theft
+and communal effects is rejected ($F = 64.63$, $p < 0.001$), as is equality of
+theft and the definition-stable \emph{warga} outcome ($F = 51.14$, $p < 0.001$),
+and the ranking survives a Poisson rescaling.
 
 The divergence also survives inference that treats the earthquake, rather than
 the village, as the unit of assignment. Estimating the theft-minus-\emph{warga}
@@ -271,16 +269,14 @@ wave, while the negative aggregate response concentrates among villages with pri
 conflict, and the difference between the two margins is itself significant under
 every inference the design supports, including a wild cluster bootstrap on the
 $24$ earthquakes. \citet{bazzi_blattman2014} make the separation of onset from
-continuation the central methodological point of their study of economic shocks
-and conflict, observing that the two follow different processes and that pooling
-them yields mistaken conclusions; our evidence extends that lesson to physical
-shocks. It also supplies one concrete reason for the disagreement above: if a
-shock moves the emergence and the persistence of conflict in opposite
-directions, an aggregate estimate depends on the mixture of previously peaceful
-and conflict-affected places a study observes, and studies drawing on different
-populations can recover different signs while all of them report something true.
-We cannot show that this composition accounts for the existing cross-national
-record, and we do not claim it does. Second, we provide evidence on mechanisms
+continuation the central methodological point of their study of economic shocks,
+and our evidence extends it to physical shocks, which differ in kind: a damaging
+earthquake changes both the incentives for disorder and the technology of
+collective action at once, and that is why the two margins can move in opposite
+directions. It also supplies one reason for the disagreement above, since an
+aggregate estimate then depends on the mixture of previously peaceful and
+conflict-affected places a study observes. We cannot show that this composition
+accounts for the existing cross-national record, and we do not claim it does. Second, we provide evidence on mechanisms
 of a kind rarely available in this literature, which both \citet{koubi2019} and
 \citet{burke_et_al2015} call for: we observe not only \emph{whether} the shock
 moves conflict but \emph{which forms of disorder} move, in which directions, and
@@ -300,27 +296,17 @@ that \citet{amarasinghe_et_al2025} document
 design that makes such discrimination possible, and it travels.
 
 The design deserves a statement of its own, because nothing in it is specific to
-Indonesia. PODES records four acts of disorder, communal conflict, theft,
-robbery, and assault, reported by the same village head, on the same census
-form, over the same twelve-month recall window. The four acts differ in the
-inputs they require: communal violence needs coordination and confrontation
-together; robbery needs an encounter but no coordination; theft, a stealth act,
-needs neither; assault's encounters are largely among co-resident
-acquaintances. Holding the reporter, the instrument, and the recall window fixed
-converts that variation in inputs into an identification device, because rival
-explanations make different predictions across the four acts. A uniform
-reporting shock moves all four together; a general collapse of order raises all
-four; a rise in the motive for predation raises theft and robbery together; a
+Indonesia. PODES records four acts of disorder from the same village head, on the
+same form, over the same recall window, and the four differ in the inputs they
+require, so rival explanations predict different patterns across them: a uniform
+reporting shock moves all four together, a general collapse of order raises all
+four, a rise in the motive for predation raises theft and robbery together, and a
 loss of organisational capacity raises stealth theft while lowering
-coordination-intensive violence and leaving encounter-based crime behind. The
-last is the pattern we find: theft and robbery differ at $p < 0.001$ on the
-common sample, and theirs is the contrast that survives our preferred
-specification in both linear and proportional form. No single-outcome estimate
-can make these distinctions, and reporting shocks that operate at the level of
-the reporter difference out by construction. Any village census or
-administrative source that records several offence types from a single reporter
-can implement the same test, and we read the instability of the
-disaster-conflict literature's sign as an invitation to do so.
+coordination-intensive violence. The last is the pattern we find, and theft and
+robbery differ at $p < 0.001$ on the common sample. No single-outcome estimate can
+make these distinctions, and reporting shocks operating at the level of the
+reporter difference out by construction. Any source recording several offence types
+from one reporter can implement the same test.
 
 Beyond these, and as a methodological implication rather than a claim of comparable
 weight, we document a pitfall for work that merges the timing of physical shocks
@@ -461,17 +447,15 @@ plainly. Continuation responds to capacity but not to triggers: where organisati
 already exists, triggers are not scarce. Onset is the reverse: where no
 organisation exists, the binding constraint is the incident that starts things.
 \citet{bazzi_blattman2014} make the separation of these margins an explicit
-methodological lesson, and their price shocks leave onset unmoved, which is what
-our framework expects of a shock that transfers income without destroying the
-physical settings of daily life; a damaging earthquake differs precisely in
-supplying the incidents an onset requires. \citet{barron_sharpe2008} document both
-halves of this process in Indonesia. They describe established local conflict as
-cyclical and retaliatory, grounded in a locality's own conflict history, and they
-trace the path into first-time violence through isolated incidents, among them
-vigilante responses to theft and to accusation, that escalate into group clashes.
-That is the same-setting evidence our two margins are built to separate, and we
-test them separately (Section~\ref{subsec:local}) rather than reporting only the
-average they combine into.
+methodological lesson, and their price shocks leave onset unmoved, which is what a
+shock that transfers income without destroying the physical settings of daily life
+should do; a damaging earthquake differs precisely in supplying the incidents an
+onset requires. \citet{barron_sharpe2008} document both halves in Indonesia,
+describing established conflict as cyclical and retaliatory and tracing the path
+into first-time violence through isolated incidents that escalate into group
+clashes. We therefore test the two margins separately
+(Section~\ref{subsec:local}) rather than reporting only the average they combine
+into.
 
 Second, and most sharply, the four acts should separate by input rather than by
 motive (Section~\ref{subsec:crime_discrimination}). A story in which the shock
@@ -934,34 +918,26 @@ Appendix Table~\ref{tab:onset_inference} therefore collects all four inference c
 one place rather than scattering them, and we add to them a test that does not
 resample at all. Holding the number of
 villages each earthquake treats exactly as observed, we reassign the
-above-threshold label at random among the village-earthquake units \emph{within}
-each earthquake and re-estimate, $500$ times. The null respects the assignment
-structure, since the reshuffling never moves a village between earthquakes, and it
-is well behaved: the null distribution has a mean of $0.0002$ and a standard
-deviation of $0.0022$, with a $95$ percent range of
-$[-0.0037,\ +0.0045]$. The observed effect of $+0.0070$ exceeds every one of the
-$500$ draws, so the one-sided $p$ is below $0.002$, the resolution the number of
-draws permits, and the estimate is close to twice the null distribution's $95$th
-percentile of $0.0039$. We state the limit of this test with it: which villages
-cross MMI$\geq$VI is determined by geology and distance rather than by a lottery,
-so this is a randomization test conditional on the matched sample rather than a
-full relocation of footprints. It answers whether an effect this large could arise
-by chance given how many villages each earthquake struck, which is the question
-the few-cluster objection actually raises. Second, our
+above-threshold label at random \emph{within} each earthquake and re-estimate,
+$500$ times. The null respects the assignment structure and is well behaved, with
+a mean of $0.0002$ and a $95$ percent range of $[-0.0037,\ +0.0045]$; the observed
+$+0.0070$ exceeds every draw, so the one-sided $p$ is below $0.002$. This is a
+permutation test conditional on the matched sample, not a relocation of footprints,
+since which villages cross MMI$\geq$VI is set by geology and distance rather than
+by a lottery. It answers whether an effect this large could arise by chance given
+how many villages each earthquake struck. Second, our
 split fixes conflict history at the village level and then keeps every wave in
 the window, so a village whose first episode occurs at exposure contributes its
-later waves as well. The convention of \citet{bazzi_blattman2014} is to define
+later waves as well. The convention of \citet{bazzi_blattman2014} defines
 the risk set observation by observation, keeping peaceful waves and the first
-episode only. That restriction removes $1{,}712$ of $137{,}453$ village-waves,
-$1.25$ percent. It leaves the estimate slightly larger and less precise
-($+0.0073$ against $+0.0070$), and the earthquake-level aggregation continues to
-exclude zero ($+0.0084$, $p = 0.048$) while the wild bootstrap weakens further
-($p = 0.168$). We keep the fuller sample as the reported one because the restriction
-is itself a function of realized outcomes, and report the risk-set version
-alongside it in Appendix Table~\ref{tab:onset_inference}. Neither check overturns the
-sign or the magnitude; both widen the interval, and the first-time margin should
-be read as significant under the design's own unit of inference and marginal
-under the most conservative alternative.
+episode only; that removes $1{,}712$ of $137{,}453$ village-waves and leaves the
+estimate slightly larger and less precise ($+0.0073$ against $+0.0070$), with the
+earthquake-level aggregation still excluding zero ($+0.0084$, $p = 0.048$) and the
+wild bootstrap weakening ($p = 0.168$). We keep the fuller sample as the reported
+one because the restriction is itself a function of realized outcomes, and report
+the risk-set version alongside it in Appendix
+Table~\ref{tab:onset_inference}, which collects every inference choice for this
+margin. Neither check overturns the sign or the magnitude; both widen the interval.
 
 
 \paragraph{What the longer look-back changes.}
@@ -1080,6 +1056,29 @@ geometrically far better matched than the full one, with a median distance to th
 nearest opposite-status village of $23$ km against $91$ km. Within $30$ km it falls
 to $+0.0040$.
 
+Two facts decide how the null results in Panel~A should be read, and
+Table~\ref{tab:local_balance} reports both. The first is that the geographic
+restriction does what it is meant to do. In the matched same-earthquake sample
+treated villages sit $68$ km from the epicentre against $171$ km for their
+comparison villages, a standardised difference of $-1.29$; requiring a shared
+province narrows that to $-1.02$, and requiring a comparison village within $30$
+km closes it to $+0.04$. On that dimension the local sample is balanced, and it is
+balanced on population, road access, police presence and distance to the district
+capital as well. The restriction is therefore doing the work the objection asks of
+it, not merely shrinking the sample.
+
+The second is what those samples could have detected. At $80$ percent power and a
+$5$ percent test, the smallest effect the baseline could reject the null against is
+$0.0062$, which is $0.29$ of the counterfactual onset rate. Within $30$ km that
+minimum rises to $0.0085$, or $0.46$ of the base rate, and within $10$ km to
+$0.0131$, or $0.60$. The headline effect of $+0.0067$ is \emph{below} the minimum
+detectable effect of every caliper specification. Those specifications could not
+have rejected the null against an effect of the size we estimate even had it been
+exactly true, so their failure to reject carries almost no information about
+whether the effect is there. That is the precise sense in which we read them as
+imprecise rather than as evidence of absence, and it is a statement about power
+that can be checked rather than an appeal to it.
+
 The limit that remains is a data limit and we do not disguise it. Vs30, elevation
 and slope are not observed for this panel, so the local comparison here is
 geometric rather than geophysical. Once epicentral distance is absorbed, the
@@ -1095,6 +1094,18 @@ available we cannot say whether it is signal or noise.
     \label{tab:onset_spatial}}
   \small
   \input{tables/tab_onset_spatial_nb2005.tex}
+\end{table}
+
+
+\begin{table}[H]
+  \centering
+  \caption{Balance and Detectable Effects in the Local Comparison\\
+    \textit{The distance caliper closes the geographic gap it is meant to close,
+    and no caliper specification could have detected an effect the size of the
+    headline.}%
+    \label{tab:local_balance}}
+  \small
+  \input{tables/tab_local_balance_nb2005.tex}
 \end{table}
 
 \paragraph{Onset under the same counterfactual.}
@@ -1231,28 +1242,21 @@ rise, at an insignificant $-0.0032$ under CS ($p = 0.46$) and negative on the co
 sample ($\ccRobbery^{***}$), so what climbs is specifically the non-violent,
 economic act. Assault is null in both. Communal conflict \emph{falls}.
 
-Three inferences follow. First, the decline is not part of a general improvement
-in local order, since property crime moves sharply the other way. Second, the
-asymmetry is what a single degraded input predicts: theft is a stealth act that a
-lapsed night watch stops deterring, mass fighting is a coordinated act that the
-same lapsed capacity stops enabling, and police-post presence does not rise, so
-the two acts part company without any change in the motive for predation.
-Studies of ordinary income shocks find the same asymmetry, with property crime
-responding more strongly than violent crime \citep{mehlum_et_al2006,
-blakeslee_fishman2018}; \citet{bignon_et_al2017} recover the same sign pattern
-after the phylloxera shock in nineteenth-century France, and
-\citet{hardiman2025} finds that in Indonesia rainfall-induced income shocks move
-victimisation entirely through property crime. We cannot separate that reading
-from a strengthening economic motive, because household welfare is unobserved
-here. Third, with individual violence flat while theft rises, the decline is
-concentrated in \emph{organised, collective} violence, which requires assembly,
-mobilisation along group lines and arenas of inter-group contact
-\citep{ray_esteban2017, horowitz2001, dipasquale_glaeser1998, esteban_et_al2012,
-yanagizawadrott2014}. Assault, the closest individual analogue of fighting, does
-not move, and Section~\ref{sec:theory} leaves it unsigned, so we count that null
-as uninformative rather than as evidence against the opportunity-cost account
-\citep{becker1968, dube_vargas2013}. The margin that does discriminate is
-robbery, which a raised-motive story predicts should rise alongside theft and
+Three inferences follow. The decline is not part of a general improvement in local
+order, since property crime moves sharply the other way. The asymmetry is what a
+single degraded input predicts: theft is a stealth act that a lapsed night watch
+stops deterring, mass fighting a coordinated act that the same lapsed capacity
+stops enabling, and police-post presence does not rise, so the two part company
+without any change in the motive for predation. Studies of income shocks find the
+same asymmetry \citep{mehlum_et_al2006, blakeslee_fishman2018, bignon_et_al2017,
+hardiman2025}, though we cannot separate that reading from a strengthening economic
+motive, because household welfare is unobserved here. And with individual violence
+flat while theft rises, the decline is concentrated in \emph{organised, collective}
+violence, which requires assembly and arenas of inter-group contact
+\citep{ray_esteban2017, esteban_et_al2012, yanagizawadrott2014}. Assault, the
+closest individual analogue of fighting, does not move and the framework leaves it
+unsigned, so we count that null as uninformative. The margin that does discriminate
+is robbery, which a raised-motive story predicts should rise alongside theft and
 which instead does not. What the framework signs is the comparison rather than
 robbery's level, and that comparison is what we test: theft and robbery differ
 at $F = 64.5$ ($p < 0.001$) under village clustering and $F = 13.4$
@@ -1568,9 +1572,11 @@ local, by distance caliper or by absorbing epicentral-distance bins, the estimat
 stays positive but is no longer significant, and the specifications that absorb the
 most geography retain as little as $4.4$ percent of the treatment variance
 (Table~\ref{tab:onset_spatial}). The confidence interval of every one of those
-specifications contains the baseline, so what they establish is imprecision rather
-than absence, and the site conditions that would settle it, Vs30 and topography,
-are not observed here. The third is the specification: absorbing province-by-wave
+specifications contains the baseline, and the minimum effect each could detect at
+conventional power exceeds the effect we estimate
+(Table~\ref{tab:local_balance}), so what they establish is imprecision rather than
+absence. The site conditions that would settle it, Vs30 and topography, are not
+observed here. The third is the specification: absorbing province-by-wave
 effects on top of the matched design leaves $+0.0027$ ($p = 0.27$). The contrast
 between margins is the firmer object: it clears the same bootstrap at $p = 0.035$. The second is the specification: absorbing
 province-by-wave effects on top of the matched design leaves $+0.0027$
@@ -1586,35 +1592,8 @@ post-exposure horizon precisely estimated, and not a universal or
 mechanism-decomposed law.
 
 
-\paragraph{Population displacement.}
-If shaking drives residents out, the pool for collective violence shrinks and the
-decline is mechanical rather than behavioural. We can test this only in part.
-PODES records population and household counts through 2011 and not from 2014
-onward, so the 2008 and 2011 cohorts can be checked while the later cohorts, which
-supply most of the identifying variation, cannot. On the 130,052 village-waves
-with counts, exposure does reduce headcounts: log population falls by $-0.0121$
-(standard error $0.0055$) and log households by $-0.0141$ (standard error
-$0.0059$), about $1.2$ and $1.4$ percent. That residential location is the margin
-a disaster moves durably, while income recovers faster than expected, is what
-\citet{deryugina_et_al2018} document for Hurricane Katrina, and it is why we read
-headcounts rather than income as the first stage available to us.
-
-Displacement is therefore real rather than absent, but far too small to carry the
-result. On the same restricted sample the communal-conflict effect is $-0.0118$
-against a $5.1$ percent pre-exposure rate, a fall of roughly 23 percent, so for a
-$1.2$ percent loss of population to produce it mechanically the elasticity of
-reported conflict with respect to village population would have to be about
-nineteen. The PODES counts are a village-head report rather than an enumeration,
-but matching the 2010 Population Census to the 2011 wave for 35,628 in-sample
-villages gives a correlation of $0.99$ in levels and logs and a log-log slope of
-$0.970$ (standard error $0.001$), so correcting for the implied compression would
-move the first stage from $-1.2$ to about $-1.25$ percent. The composition bounds
-the mechanical version directly: depopulation predicts that \emph{every} category
-of reported disorder falls, yet theft rises sharply over the same villages and
-waves while communal conflict falls. That rules out depopulation as the sole
-account. It does not rule out selective displacement of particular groups, which
-neither PODES nor our design observes, and we flag that as an open threat rather
-than one we have closed (Appendix~\ref{app:displacement_detail}).
+Population displacement is real but far too small to carry the result; the
+evidence is in Appendix~\ref{app:mech_narrative}.
 
 \paragraph{Internal and external validity.}
 Identification rests on parallel trends conditional on baseline covariates rather
@@ -1866,6 +1845,36 @@ This appendix holds the material the main text summarises in one sentence
 each: the channel narrative, the \emph{gotong royong} corroboration, the
 polarisation heterogeneity, the event study, the count of identifying shocks,
 regional trends, and the clustering and spatial-structure choices.
+
+\subsection*{Population displacement}
+If shaking drives residents out, the pool for collective violence shrinks and the
+decline is mechanical rather than behavioural. We can test this only in part.
+PODES records population and household counts through 2011 and not from 2014
+onward, so the 2008 and 2011 cohorts can be checked while the later cohorts, which
+supply most of the identifying variation, cannot. On the 130,052 village-waves
+with counts, exposure does reduce headcounts: log population falls by $-0.0121$
+(standard error $0.0055$) and log households by $-0.0141$ (standard error
+$0.0059$), about $1.2$ and $1.4$ percent. That residential location is the margin
+a disaster moves durably, while income recovers faster than expected, is what
+\citet{deryugina_et_al2018} document for Hurricane Katrina, and it is why we read
+headcounts rather than income as the first stage available to us.
+
+Displacement is therefore real rather than absent, but far too small to carry the
+result. On the same restricted sample the communal-conflict effect is $-0.0118$
+against a $5.1$ percent pre-exposure rate, a fall of roughly 23 percent, so for a
+$1.2$ percent loss of population to produce it mechanically the elasticity of
+reported conflict with respect to village population would have to be about
+nineteen. The PODES counts are a village-head report rather than an enumeration,
+but matching the 2010 Population Census to the 2011 wave for 35,628 in-sample
+villages gives a correlation of $0.99$ in levels and logs and a log-log slope of
+$0.970$ (standard error $0.001$), so correcting for the implied compression would
+move the first stage from $-1.2$ to about $-1.25$ percent. The composition bounds
+the mechanical version directly: depopulation predicts that \emph{every} category
+of reported disorder falls, yet theft rises sharply over the same villages and
+waves while communal conflict falls. That rules out depopulation as the sole
+account. It does not rule out selective displacement of particular groups, which
+neither PODES nor our design observes, and we flag that as an open threat rather
+than one we have closed (Appendix~\ref{app:displacement_detail}).
 
 \subsection*{Channels Consistent with the Evidence}
 

@@ -1,0 +1,42 @@
+% tab_local_balance_nb2005.tex
+% DIBANGKITKAN OTOMATIS oleh 1. dofiles/82_local_balance_mde_nb2005.do
+% JANGAN DIEDIT TANGAN.
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}p{0.34\textwidth}cccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Same earthquake} & \multicolumn{2}{c}{and same province} & \multicolumn{2}{c}{and within 30 km} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & Treated & Std.\ diff. & Treated & Std.\ diff. & Treated & Std.\ diff. \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel A. Pre-exposure balance, treated against comparison}} \\
+Log population &     7.75 &  -0.065 &     7.68 &  -0.297 &     7.72 &   0.049 \\
+Paved road &     0.76 &   0.110 &     0.76 &   0.009 &     0.77 &   0.109 \\
+Police post &     0.17 &   0.144 &     0.17 &   0.125 &     0.16 &   0.094 \\
+Distance to district capital (km) &    32.67 &  -0.076 &    34.25 &   0.014 &    30.60 &  -0.134 \\
+Distance to epicentre (km) &    68.46 &  -1.288 &    66.85 &  -1.019 &    62.91 &   0.043 \\
+Mean MMI &     6.69 &   3.999 &     6.59 &   3.836 &     6.44 &   2.366 \\
+\addlinespace
+Treated villages &  2,651 & &  2,324 & &  1,700 & \\
+Comparison villages & 27,211 & & 20,424 & &  3,677 & \\
+\bottomrule
+\multicolumn{7}{p{0.9\textwidth}}{\footnotesize Standardised difference is the treated-minus-comparison gap divided by the pooled standard deviation, evaluated at the last pre-exposure wave on villages with no conflict recorded in any earlier wave. Values below $0.10$ in absolute value are conventionally read as balanced. Distance to the epicentre and mean MMI are the two variables the matching does not target, so they show what the geographic restrictions actually buy.}\\
+\end{tabular}
+
+\vspace{0.8em}
+
+\setlength{\tabcolsep}{5pt}\footnotesize
+\begin{tabular}{@{}p{0.40\textwidth}cccc@{}}
+\toprule
+\multicolumn{5}{l}{\textit{Panel B. What each specification could detect, 80 percent power}} \\
+ & Estimate & (SE) & MDE & MDE \\
+ & & & & $\div$ base rate \\
+\midrule
+Same earthquake $\times$ wave&  0.0067 & (0.0022) & 0.0062 &  0.29 \\
+\quad and same province&  0.0064 & (0.0024) & 0.0067 &  0.34 \\
+\quad within 30 km&  0.0044 & (0.0031) & 0.0085 &  0.46 \\
+\quad within 20 km&  0.0033 & (0.0034) & 0.0095 &  0.48 \\
+\quad within 10 km&  0.0035 & (0.0047) & 0.0131 &  0.60 \\
+Earthquake $\times$ province $\times$ wave&  0.0039 & (0.0026) & 0.0072 &  0.34 \\
+\bottomrule
+\multicolumn{5}{p{0.9\textwidth}}{\footnotesize The minimum detectable effect is $2.802$ times the standard error, the smallest true effect a two-sided $5$ percent test would reject the null against $80$ percent of the time. The last column expresses it as a multiple of the counterfactual onset rate in the same sample, so a value of $1$ means the specification could only detect an effect that doubles onset. It is the quantity that separates an imprecise estimate from an absent one.}\\
+\end{tabular}
