@@ -1,35 +1,75 @@
-"""Tabel ATT per kohort, dari 08_analysis_csdid_nb2005.log (17 Agu 2026).
-Menggantikan tabel ketik-tangan berlabel "with lagged controls", skema kontrol
-yang sudah tidak dipakai sejak perbaikan bad-control 28 Jul 2026. Kohort G3 juga
-hilang dari versi lama.
+"""Tabel ATT per kohort, DIBACA dari 2. log/08_analysis_csdid_nb2005.log.
+
+Versi sebelumnya meng-hardcode kedua panel dari log 17 Agustus 2026 dan tidak
+pernah ikut berubah ketika panel dibangun ulang. Selisihnya nyata: ATT sederhana
+komposit tertulis -0,0150 padahal log sekarang memberi -0,0177, G3 komposit
+tertulis -0,0086 padahal sekarang -0,0151, dan ATT warga tertulis p = 0,075
+padahal sekarang p = 0,042, yaitu berpindah sisi dari ambang 5 persen. Salinan
+lama disimpan sebagai .bak_hardcoded.
 """
-R='/Users/billytulungen/PhD Project/2. paper 1'
-WAVE={'G3':'Wave 3 (2008)','G4':'Wave 4 (2011)','G5':'Wave 5 (2014)',
-      'G6':'Wave 6 (2018)','G7':'Wave 7 (2021)','G8':'Wave 8 (2024)'}
-COMP=[('G3',-.008594,.0064458,-1.33,.182),('G4',-.0121439,.0070191,-1.73,.084),
-      ('G5',-.1280693,.0703531,-1.82,.069),('G6',.0322243,.0121285,2.66,.008),
-      ('G7',-.0526408,.0117863,-4.47,.000),('G8',-.0244408,.0174069,-1.40,.160)]
-WARG=[('G3',-.0028829,.0052806,-0.55,.585),('G4',-.0056351,.0053543,-1.05,.293),
-      ('G5',-.0845881,.0568564,-1.49,.137),('G6',.0252026,.0096829,2.60,.009),
-      ('G7',-.0202257,.0088013,-2.30,.022),('G8',-.0182292,.0165598,-1.10,.271)]
-L=[r'% Auto-generated dari 08_analysis_csdid_nb2005.log (17 Agu 2026)',
-   r'\begin{tabular}{lccccc}',r'\toprule',
-   r'Cohort & First treated wave & ATT & SE & $z$ & $p$ \\',r'\midrule',
-   r'\multicolumn{6}{l}{\textit{Panel A: Composite (any communal conflict)}} \\']
-for g,b,se,z,p in COMP:
-    L.append(f'{g} & {WAVE[g]} & ${b:+.4f}$ & {se:.4f} & ${z:+.2f}$ & {p:.3f} \\\\')
-L.append(r'Simple ATT & (all cohorts) & $-0.0150$ & 0.0043 & $-3.50$ & 0.000 \\')
-L+=[r'\midrule', r'\multicolumn{6}{l}{\textit{Panel B: \emph{Warga} (definition-consistent)}} \\']
-for g,b,se,z,p in WARG:
-    L.append(f'{g} & {WAVE[g]} & ${b:+.4f}$ & {se:.4f} & ${z:+.2f}$ & {p:.3f} \\\\')
-L.append(r'Simple ATT & (all cohorts) & $-0.0060$ & 0.0034 & $-1.78$ & 0.075 \\')
-L+=[r'\bottomrule',
- r'\multicolumn{6}{p{0.9\textwidth}}{\footnotesize Group-time ATTs from',
- r"Callaway--Sant'Anna with baseline PODES 2003 covariates, doubly-robust",
- r'weighting and not-yet-treated controls. G6, the Aceh Pidie Jaya cohort, is the',
- r'only positive-ATT group; Appendix Table~\ref{tab:dropaceh_g6} shows that dropping',
- r'it leaves the pooled estimate essentially unchanged. G5 contains 37 treated',
- r'villages and its estimate is correspondingly imprecise.}\\',
- r'\end{tabular}']
-open(f'{R}/6. paper/tables/tab_group_att_nb2005.tex','w').write('\n'.join(L)+'\n')
-print('\n'.join(L[5:14]))
+import re, sys, pathlib
+
+R = pathlib.Path("/Users/billytulungen/PhD Project/2. paper 1")
+LOG = R / "2. log" / "08_analysis_csdid_nb2005.log"
+OUT = R / "6. paper" / "tables" / "tab_group_att_nb2005.tex"
+WAVE = {"G3": "Wave 3 (2008)", "G4": "Wave 4 (2011)", "G5": "Wave 5 (2014)",
+        "G6": "Wave 6 (2018)", "G7": "Wave 7 (2021)", "G8": "Wave 8 (2024)"}
+
+def sections(txt):
+    """Potong log per luaran. Penanda dicetak do-file, bukan ditebak."""
+    marks = [(m.start(), m.group(1))
+             for m in re.finditer(r"csdid . outcome = (conflict_\w+)", txt)
+             if not txt[max(0, m.start() - 40):m.start()].rstrip().endswith('`y\'"')]
+    out = {}
+    for i, (pos, name) in enumerate(marks):
+        end = marks[i + 1][0] if i + 1 < len(marks) else len(txt)
+        out[name] = txt[pos:end]
+    return out
+
+ROW = re.compile(r"^\s*(G\d)\s*\|\s*(-?[\d.]+)\s+([\d.]+)\s+(-?[\d.]+)\s+([\d.]+)", re.M)
+SIMPLE = re.compile(r"ATT\s*\|\s*(-?[\d.]+)\s+([\d.]+)\s+(-?[\d.]+)\s+([\d.]+)")
+
+def parse(sec):
+    i = sec.index("ATT by group")
+    groups = ROW.findall(sec[i:])
+    m = SIMPLE.search(sec)
+    if not groups or not m:
+        raise SystemExit("ATT per kohort atau ATT sederhana tidak terbaca dari log")
+    return groups, m.groups()
+
+txt = LOG.read_text(encoding="utf-8", errors="ignore")
+sec = sections(txt)
+for need in ("conflict_any", "conflict_warga"):
+    if need not in sec:
+        raise SystemExit(f"blok {need} tidak ada di {LOG.name}")
+comp, comp_s = parse(sec["conflict_any"])
+warg, warg_s = parse(sec["conflict_warga"])
+
+def panel(rows, simple, title):
+    L = [rf"\multicolumn{{6}}{{l}}{{\textit{{{title}}}}} \\"]
+    for g, b, se, z, p in rows:
+        L.append(f"{g} & {WAVE.get(g, g)} & ${float(b):+.4f}$ & {float(se):.4f} & "
+                 f"${float(z):+.2f}$ & {float(p):.3f} \\\\")
+    b, se, z, p = simple
+    L.append(f"Simple ATT & (all cohorts) & ${float(b):+.4f}$ & {float(se):.4f} & "
+             f"${float(z):+.2f}$ & {float(p):.3f} \\\\")
+    return L
+
+L = [r"% DIBANGKITKAN OTOMATIS oleh 1. dofiles/coverage/build_groupatt_table.py",
+     r"% Sumber: 2. log/08_analysis_csdid_nb2005.log. JANGAN DIEDIT TANGAN.",
+     r"\begin{tabular}{lccccc}", r"\toprule",
+     r"Cohort & First treated wave & ATT & SE & $z$ & $p$ \\", r"\midrule"]
+L += panel(comp, comp_s, "Panel A: Composite (any communal conflict)")
+L += [r"\midrule"]
+L += panel(warg, warg_s, r"Panel B: \emph{Warga} (definition-consistent)")
+L += [r"\bottomrule",
+      r"\multicolumn{6}{p{0.9\textwidth}}{\footnotesize Group-time ATTs from",
+      r"Callaway--Sant'Anna with baseline PODES 2003 covariates, doubly-robust",
+      r"weighting and not-yet-treated controls. G6, the Aceh Pidie Jaya cohort, is the",
+      r"only positive-ATT group; Appendix Table~\ref{tab:dropaceh_g6} shows that dropping",
+      r"it leaves the pooled estimate essentially unchanged. G5 contains 37 treated",
+      r"villages and its estimate is correspondingly imprecise.}\\",
+      r"\end{tabular}"]
+OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
+print(f"ditulis {OUT.name}: komposit ATT {comp_s[0]} (p {comp_s[3]}), "
+      f"warga ATT {warg_s[0]} (p {warg_s[3]})")

@@ -80,8 +80,45 @@ def main():
     for rel, n in csvbad:
         print(f"\n  GANDA (csv): {rel}  ({n} baris, badan terulang persis)")
 
+    # Tabel LaTeX di folder naskah. Dua sesi yang menulis jalur yang sama bisa
+    # menghasilkan tabel yang setiap barisnya tercetak dua kali; itu benar-benar
+    # terjadi pada tab_convergence dan tab_covtrends 10 September dan lolos ke
+    # PDF. Aturannya tidak boleh menuntut SEMUA label berulang: pada kasus nyata
+    # dua label muncul sekali karena tulisan kedua sesi saling menimpa, bukan
+    # menyambung bersih.
+    import collections
+    texbad = []
+    for p in sorted((ROOT / "6. paper" / "tables").glob("*.tex")):
+        rows, panels = [], 0
+        for ln in p.read_text(encoding="utf-8", errors="ignore").split("\n"):
+            if ln.lstrip().startswith("%"):
+                continue
+            # Judul panel dihitung LEBIH DULU: barisnya sering tidak memuat "&"
+            # sama sekali (\multicolumn{6}{l}{\textit{Panel A: ...}} \\), jadi
+            # kalau filter "&" jalan duluan, panelnya tak pernah terlihat dan
+            # tabel dua panel yang sah dilaporkan sebagai penggandaan.
+            if "\\multicolumn" in ln and ("textit" in ln or "textbf" in ln or "Panel" in ln):
+                panels += 1
+                continue
+            if "&" not in ln:
+                continue
+            lab = ln.split("&")[0].strip()
+            if not lab or lab.startswith("\\multicolumn"):
+                continue
+            rows.append(lab)
+        if panels >= 2:
+            continue        # tabel multi-panel yang sah, bukan penggandaan
+        c = collections.Counter(rows)
+        if len(c) < 4:
+            continue
+        twice = [k for k, v in c.items() if v == 2]
+        if len(twice) >= 3 and len(twice) >= 0.5 * len(c):
+            texbad.append((p.name, len(twice), len(c)))
+    for name, t, tot in texbad:
+        print(f"\n  GANDA (tabel): {name}  ({t} dari {tot} label baris muncul dua kali)")
+
     print("\n" + "-" * 74)
-    bad = bad + [(r, n, ["csv"]) for r, n in csvbad]
+    bad = bad + [(r, n, ["csv"]) for r, n in csvbad] + [(n, t, ["tex"]) for n, t, _ in texbad]
     if bad:
         print(f"GERBANG GAGAL: {len(bad)} berkas tergandakan.")
         print("Jalankan ulang produsennya dalam SATU sesi, lalu bangun ulang tabelnya.")
