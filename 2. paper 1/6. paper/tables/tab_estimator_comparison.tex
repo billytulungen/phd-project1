@@ -9,20 +9,20 @@
  & Estimate & SE & Controls & N \\
 \midrule
 \multicolumn{5}{l}{\textit{Panel A: Absorbing first exposure ($D_{\text{treat}}=\mathbf{1}\{t \geq g\}$, window-aligned)}} \\[3pt]
-TWFE ($D_{\text{treat}}$)                & $-0.0198^{***}$ & $(0.0033)$ & Yes &   227,045 \\
-TWFE ($D_{\text{treat}}$, balanced)      & $-0.0181^{***}$ & $(0.0032)$ & No  &   234,465 \\
-CS(2021) overall ATT                     & $-0.0150^{***}$  & $(0.0043)$ & Yes &   227,045 \\
-BJS imputation (Borusyak et al.)         & $-0.0132^{***}$ & $(0.0035)$ & Yes &   227,045 \\
-Sun--Abraham IW, effect at $t_0$         & $-0.0199^{***}$ & $(0.0049)$ & No  &   234,465 \\
-dCdH, Effect$_1$ (absorbing)             & $-0.0199^{***}$ & $(0.0049)$ & No  &   190,752 \\[6pt]
+TWFE ($D_{\text{treat}}$)                & $-0.0213^{***}$ & $(0.0034)$ & Yes &   225,372 \\
+TWFE ($D_{\text{treat}}$, balanced)      & $-0.0193^{***}$ & $(0.0033)$ & No  &   232,778 \\
+CS(2021) overall ATT                     & $-0.0177^{***}$  & $(0.0047)$ & Yes &   225,372 \\
+BJS imputation (Borusyak et al.)         & $-0.0157^{***}$ & $(0.0037)$ & Yes &   225,372 \\
+Sun--Abraham IW, effect at $t_0$         & $-0.0223^{***}$ & $(0.0051)$ & No  &   232,778 \\
+dCdH, Effect$_1$ (absorbing)             & $-0.0224^{***}$ & $(0.0052)$ & No  &   190,366 \\[6pt]
 \multicolumn{5}{l}{\textit{Panel B: Episodic exposure ($D_{\text{interval}}$, non-absorbing, can switch from 0 to 1 and back to 0)}} \\[3pt]
 TWFE ($D_{\text{interval}}$)             & $-0.0140^{***}$ & $(0.0026)$ & Yes &   292,712 \\
 dCdH, Effect$_1$ (switching)             & $-0.0150^{***}$ & $(0.0040)$ & No  &   249,237 \\
 \midrule
-Ever-treated villages (absorbing, estimable) & \multicolumn{4}{c}{    3,207} \\
+Ever-treated villages (absorbing, estimable) & \multicolumn{4}{c}{    2,995} \\
 Switcher villages (episodic, Effect$_1$)     & \multicolumn{4}{c}{    3,868} \\
 Pre-trend checks & \multicolumn{4}{c}{CS Pre\_avg n.s.; SA \(t_{-2}\) lead \(+0.0138\)\sym{**}; dCdH joint placebo n.s.} \\
-Observations & 227,045 & 234,465 & 227,045 & 227,045 \\
+Observations & 225,372 & 232,778 & 225,372 & 225,372 \\
 \midrule
 \multicolumn{5}{p{0.95\linewidth}}{\textit{Notes:} Outcome: any communal
 conflict. All rows use the survey-window-aligned exposure timing (first
@@ -40,7 +40,7 @@ Sun--Abraham: interaction-weighted, never-treated control cohort.
 dCdH: de Chaisemartin \& D'Haultf\oe{}uille. SE clustered at village level.
 The Sun--Abraham and absorbing dCdH rows round to the same estimate and standard
 error at four decimals by coincidence, not by duplication: the underlying values
-are $-0.019853$ (SE $0.004883$) and $-0.019858$ (SE $0.004905$) respectively, on
+are $-0.022349$ (SE $0.005139$) and $-0.022354$ (SE $0.005158$) respectively, on
 different samples.
 * $p<0.1$ ** $p<0.05$ *** $p<0.01$} \\
 \bottomrule

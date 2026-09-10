@@ -7,27 +7,27 @@
  & (paper baseline) & history & same province \\
  & (1) & (2) & (3) \\
 \midrule
-First exposure, no prior conflict &  0.0070$^{***}$ &  0.0067$^{***}$ &  0.0064$^{***}$ \\
-\quad village clustered & (0.0022) & (0.0022) & (0.0024) \\
-\quad\quad \(p\) & 0.001 & 0.002 & 0.007 \\
-\quad earthquake clustered & (0.0027) & (0.0026) & (0.0029) \\
-\quad\quad \(p\) & 0.015 & 0.017 & 0.039 \\
+First exposure, no prior conflict &  0.0072$^{***}$ &  0.0069$^{***}$ &  0.0070$^{***}$ \\
+\quad village clustered & (0.0023) & (0.0023) & (0.0025) \\
+\quad\quad \(p\) & 0.002 & 0.003 & 0.005 \\
+\quad earthquake clustered & (0.0027) & (0.0027) & (0.0028) \\
+\quad\quad \(p\) & 0.014 & 0.017 & 0.020 \\
 \addlinespace
-Earthquake-level aggregation & \multicolumn{1}{c}{---} &  0.0076 & \multicolumn{1}{c}{---} \\
-\quad block bootstrap over events & & (0.0025) & \\
-\quad\quad \(p\) & & 0.016 & \\
+Earthquake-level aggregation & \multicolumn{1}{c}{---} &  0.0079 & \multicolumn{1}{c}{---} \\
+\quad block bootstrap over events & & (0.0026) & \\
+\quad\quad \(p\) & & 0.021 & \\
 \quad earthquakes (positive) & & 23 (15) & \\
 \addlinespace
-Counterfactual rate, post & 0.0213 & 0.0212 & \multicolumn{1}{c}{---} \\
-Observations &   137,453 &   134,007 &   103,165 \\
+Counterfactual rate, post & 0.0214 & 0.0212 & \multicolumn{1}{c}{---} \\
+Observations &   136,209 &   132,763 &   101,838 \\
 \addlinespace
-Memo: continuation arm & -0.0265$^{}$ & -0.0578$^{***}$ & \multicolumn{1}{c}{---} \\
- & (0.0166) & (0.0176) & \\
+Memo: continuation arm & -0.0280$^{*}$ & -0.0592$^{***}$ & \multicolumn{1}{c}{---} \\
+ & (0.0166) & (0.0177) & \\
 \addlinespace
-Difference, continuation $-$ onset & \multicolumn{1}{c}{---} & -0.0645 & \multicolumn{1}{c}{---} \\
+Difference, continuation $-$ onset & \multicolumn{1}{c}{---} & -0.0661 & \multicolumn{1}{c}{---} \\
 \quad village clustered \(p\) & & 0.000 & \\
-\quad earthquake clustered \(p\) & & 0.007 & \\
-\quad wild cluster bootstrap \(p\) & & 0.035 & \\
+\quad earthquake clustered \(p\) & & 0.006 & \\
+\quad wild cluster bootstrap \(p\) & & 0.030 & \\
 \bottomrule
 \multicolumn{4}{p{0.84\textwidth}}{\footnotesize Column (1) classifies a village as previously peaceful using only the pre-exposure waves inside the matching window, at most two waves. Columns (2) and (3) use every PODES wave observed before the earthquake, which for the later cohorts extends the look-back from six years to as much as nineteen. Matching cells are rebuilt under each definition so the split and the comparison set use the same history variable. PODES begins in 2005, so this is the full \emph{observed} history rather than a complete one: episodes before 2005 are unobserved in any available source. Column (3) additionally requires treated and comparison villages to share a province. The two clustered $p$-values on the difference come from the full matched sample; the wild cluster bootstrap is run on the risk-set-restricted stacked sample, because \texttt{boottest} cannot take two absorbed fixed effects, and on that sample the difference is $-0.0648$ with an analytic earthquake-clustered $p$ of $0.015$. The onset level's own bootstrap $p$ of $0.21$ is from that same risk-set sample, where the onset arm is $+0.0070$ (standard error $0.0044$). $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\
 \end{tabular}
