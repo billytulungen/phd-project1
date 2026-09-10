@@ -119,10 +119,13 @@
     the divergence is a between-region contrast: it is positive in sign under every
     weighting and design we try, but it is not demonstrated within earthquake at
     conventional levels. Second, the decline is not pacification. Among the nine in ten
-    exposed villages with no prior conflict episode, exposure raises onset by
-    $0.70$ percentage points (standard error $0.22$) against a $2.1$ percent
-    counterfactual rate, so an aggregate estimate depends on the mix of
-    previously peaceful and conflict-affected places a study observes.
+    exposed villages with no conflict recorded in any earlier observed wave,
+    exposure raises onset by $0.67$ percentage points (standard error $0.22$)
+    against a $2.1$ percent counterfactual rate, and the same margin appears on a
+    definition-stable conflict measure. It stays positive but loses precision once
+    the comparison set is made local in space, a battery we report in full. An
+    aggregate estimate therefore depends on the mix of previously peaceful and
+    conflict-affected places a study observes.
 \end{abstract}
 
   \vspace{1cm}
@@ -2290,7 +2293,7 @@ rising by more where no security post existed to lose. Appendix~\ref{app:mech_in
 reports the input regressions, their pre-trends, and the guardianship
 falsification in full.
 
-\subsection{A Direct Test of the Capacity Channel}
+\subsection{Corroborating Evidence on Collective Capacity}
 \label{subsec:gotong}
 
 The channels above are inferred from what the shock does to inputs. PODES also
@@ -2728,6 +2731,77 @@ distinguish that pattern from noise, and we do not read it as evidence.
   \caption{Onset and Reversion in the Matched Within-Earthquake Design\label{tab:onset}}
   \small
   \input{tables/tab_onset_nb2005.tex}
+\end{table}
+
+
+\paragraph{How local is the comparison?}
+One feature of the onset arm has to be confronted rather than noted. Conditioning
+on villages with no recorded conflict fixes the pre-exposure outcome at zero by
+construction, so the pre-period carries almost none of the identifying content and
+what must be believed is closer to a cross-sectional statement: that villages above
+and below the damage threshold within the same earthquake would have faced
+comparable onset risk. Realised shaking is not assigned by lottery. It falls with
+distance from the rupture and varies with topography and site conditions, and the
+matching set out above equalises population, road access and a police post, none of
+which determines MMI. The geometry is not reassuring on its face: treated villages
+in the matched sample sit a median of $54$ km from the epicentre against $153$ km
+for their comparison villages, and only $64$ percent of treated villages have any
+comparison village within $30$ km.
+
+Table~\ref{tab:onset_spatial} therefore rebuilds the comparison set to be local in
+space, in two ways, and reports everything it finds. Restricting to treated
+villages with a comparison village within $30$, $20$ and $10$ km leaves the
+estimate at $+0.0044$, $+0.0033$ and $+0.0035$; absorbing local geography instead
+of restricting the sample leaves $+0.0039$ under earthquake-by-province-by-wave
+effects, $+0.0061$ under earthquake-by-25\,km-cell-by-wave effects, and between
+$-0.0008$ and $+0.0023$ once epicentral distance bins are absorbed. Every one of
+these is positive except the last, and none is significant at conventional levels.
+We state that plainly: the local comparisons do not establish the effect on their
+own.
+
+They also do not overturn it, and the reason is worth separating from wishful
+reading. The tightest specifications remove almost all of the variation they are
+being asked to use: the share of treatment variance surviving absorption falls from
+$31$ percent under the baseline to $6.6$, $6.2$ and $4.8$ percent once distance
+bins, province and bearing sector are absorbed, and to $4.4$ percent under the
+$25$\,km cell. The confidence interval of every specification in Panel~A contains
+the baseline estimate of $+0.0067$. What the exercise establishes is that the local
+data cannot distinguish the baseline effect from zero, not that they favour zero.
+
+Panel~B separates the two things a distance caliper does at once, since it changes
+both the comparison group and which treated villages enter the estimand. Keeping
+only treated villages with local support but leaving the comparison set unrestricted
+gives $+0.0030$ at $30$ km and $+0.0037$ at $20$ km, so almost the whole attenuation
+is a change in \emph{which villages are compared}, not in \emph{what they are
+compared against}: localising the counterfactual on top of that moves the estimate
+by $-0.0014$ and $+0.0003$. At $10$ km the pattern reverses, with the composition
+step worth nothing and the counterfactual step worth $+0.0033$, but that is the
+smallest and least precise sample and we do not lean on it.
+
+Panel~C applies the same restrictions to two cleaner objects. On the
+definition-stable \emph{warga} outcome the margin is $+0.0063$ without a caliper and
+$+0.0044$ within $30$ km, still significant at $10$ percent on a tighter standard
+error than the composite achieves. The narrow intensity contrast, MMI $[6,7)$
+against $[5,6)$, gives $+0.0080$ without a caliper, and that sample is
+geometrically far better matched than the full one, with a median distance to the
+nearest opposite-status village of $23$ km against $91$ km. Within $30$ km it falls
+to $+0.0040$.
+
+The limit that remains is a data limit and we do not disguise it. Vs30, elevation
+and slope are not observed for this panel, so the local comparison here is
+geometric rather than geophysical. Once epicentral distance is absorbed, the
+variation left is precisely variation in site conditions, and with the measures
+available we cannot say whether it is signal or noise.
+
+\begin{table}[H]
+  \centering
+  \caption{The First-Time Margin Under Local Spatial Comparison\\
+    \textit{Positive throughout, significant nowhere once the comparison is made
+    local, and the confidence interval of every specification contains the
+    baseline.}%
+    \label{tab:onset_spatial}}
+  \small
+  \input{tables/tab_onset_spatial_nb2005.tex}
 \end{table}
 
 \paragraph{Onset under the same counterfactual.}

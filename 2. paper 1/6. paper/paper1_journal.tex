@@ -120,8 +120,10 @@
     villages with prior conflict is negative. The two margins differ significantly
     under village clustering, earthquake clustering, and a wild cluster bootstrap.
     The onset estimate holds when treated and comparison villages must share a
-    province and under earthquake-level inference, and weakens to $+0.0027$ once
-    province-by-wave effects are also absorbed. The average effect is negative
+    province, under earthquake-level inference, and on a definition-stable conflict
+    measure. It stays positive but loses precision once the comparison set is made
+    local in space or province-by-wave effects are absorbed, where little
+    identifying variation survives; we report that battery in full. The average effect is negative
     because the decline concentrates in the minority of villages where conflict was
     already established.
     Mechanism evidence recorded by the same village official points to why: theft
@@ -603,38 +605,9 @@ absorb fixed differences associated with historical seismicity, though not any p
 of a past shock's effect that itself evolves over the panel. Villages that never experience such shaking over
 2005--2024 form the never-treated comparison group.
 
-\subsection{Sample Restriction: Seismic Hazard Zones}
+The estimation sample is restricted to villages in the official medium and high seismic-hazard zones, which fixes the comparison set to places that could have been shaken; Appendix~\ref{app:mech_narrative} gives the construction.
 
-The analysis is restricted to villages in Indonesia's Kawasan Rawan Bencana
-(KRB) Medium or High seismic-hazard zones (Appendix Figure~\ref{fig:map_sample}), mapped by the Center for
-Volcanology and Geological Hazard Mitigation (PVMBG/ESDM) and consistent with
-Indonesia's official national seismic-hazard assessment \citep{irsyam_et_al2020}.
-Limiting to
-KRB zones ensures that all included villages have non-trivial earthquake
-exposure, so the not-yet-treated comparison villages are drawn from the same
-seismic risk set rather than from areas that face no earthquake hazard at all.
-The restricted sample covers Sumatra, Java, Bali, Nusa Tenggara, Sulawesi,
-Maluku, and Papua. Of the 63,115 villages in the 2005-boundary panel, 43,351 fall
-in a Medium or High zone and 19,362 do not; a further 402, six tenths of one
-percent, have no KRB record at all, because the polygon does not intersect the
-published map, and we drop them rather than assign them to either side.
-
-A natural concern is that the hazard classification is endogenous to the
-earthquakes we study. It is not: the KRB map is a hazard assessment based on fault
-and subduction-zone geometry rather than realized damage \citep{irsyam_et_al2020},
-the restriction enters the design only through village fixed effects, which absorb
-any time-invariant hazard level, and dropping
-it entirely and re-estimating on the full national sample leaves the effect intact
-(Appendix~\ref{app:designdetail}). Appendix Figures~\ref{fig:map_treated}
-and~\ref{fig:timeline} map the treated villages by cohort and place the cohorts on
-the survey calendar.
-\subsection{Alternative Conflict Measure: ACLED}
-
-For robustness, we use ACLED (Armed Conflict Location and Event Data Project)
-event data geo-matched to village boundaries, available for 2015--2024. ACLED
-covers riots, violence against civilians, and battles involving civilian groups.
-Because temporal overlap with PODES is limited to three waves (2018, 2021, 2024),
-ACLED is used only as an external comparison, not as a primary outcome or a validation of PODES.
+An ACLED-based cross-check is described in Appendix~\ref{app:mech_narrative}.
 
 \subsection{Descriptive Statistics}
 
@@ -697,56 +670,7 @@ We report the estimators below on the wave-fixed-effects panel as well, both
 because they are the conventional benchmarks and because the contrast between the
 two is itself informative.
 
-\subsection{Conventional Staggered-DiD Benchmark: Callaway and Sant'Anna (2021)}
-
-Our conventional staggered-DiD benchmark is the group-time average treatment
-effect estimator of \citet{callaway_santanna2021}, hereafter CS(2021):
-\begin{equation}
-  ATT(g,t) = \mathbb{E}\bigl[Y_t(g) - Y_t(0) \,\big|\, G = g\bigr],
-  \label{eq:att}
-\end{equation}
-where $G = g$ denotes the cohort of villages whose first treatment wave is $g$,
-and $Y_t(0)$ is the potential outcome the same villages would have had at wave
-$t$ absent any earthquake. Because it never uses already-treated
-villages as a comparison group, it avoids the contamination that biases
-conventional two-way fixed effects when treatment timing is staggered
-\citep{callaway_santanna2021, roth_et_al2023}. We aggregate $ATT(g,t)$ to a
-single average effect across post-treatment periods using doubly-robust
-inverse-probability weighting \citep{sant_anna_zhao2020}, taking villages not yet
-treated at each point in time as controls. Standard errors are analytical, based
-on the Callaway--Sant'Anna influence function. A wild cluster bootstrap is not
-available for this estimator, so its few-cluster check is province-clustered
-inference (Section~\ref{sec:robustness}); the fixed-effects estimates are checked
-with a wild cluster bootstrap ($9{,}999$ Webb-weight replications, seed 42).
-
-\paragraph{Why absorbing treatment?}
-An earthquake is an episodic physical event, so treating a village as exposed
-forever after its first strong shock requires justification: the framework of Section~\ref{sec:theory} predicts hysteresis, the precisely estimated response is concentrated in the first two waves while later estimates are imprecise, a profile that governs how the pooled estimate should be read rather than whether the absorbing definition is admissible, and the episodic design of Section~\ref{subsec:dcdh} lets treatment switch off; Appendix~\ref{app:designdetail} gives the full justification.
-
-\paragraph{Implementation.}
-Waves are indexed ordinally because the survey is unevenly spaced, and estimation
-uses the default pairwise-balancing rule of \texttt{csdid} on the unbalanced panel,
-which retains cohorts a fully balanced restriction would drop. All CS(2021)
-estimates use \texttt{csdid} version 1.72; Appendix~\ref{app:designdetail} records the
-implementation details and the replication package the version of every
-user-written command.
-
-\paragraph{Cohort composition.}
-Villages first exposed before or during 2005 are always-treated in the 2005-boundary
-panel and are excluded from CS(2021) by the not-yet-treated control requirement.
-Cohorts G3--G8 (first treated 2008--2024) identify the estimator, with
-group-level ATTs for all six cohorts reported in Appendix
-Table~\ref{tab:group_att}. The exclusion is not a technicality at the margin: of
-the 13,063 in-sample villages ever exposed to damage-level shaking, 9,856, or
-three quarters, are always-treated, so the identified sample is the quarter first
-shaken after the panel opens and it contains neither the 2004 Sumatra--Andaman
-nor the 2005 Nias rupture. Because state capacity, reconstruction regimes, and conflict history differ across the period, treatment effects need not be homogeneous across cohorts; the estimand
-applies to cohorts entering treatment between 2008 and 2024, and we do not
-extrapolate it to the excluded early cohorts.
-
-The two-way fixed-effects benchmark and its Goodman--Bacon decomposition are set out in Appendix~\ref{app:estimator_detail}; no claim here rests on it.
-
-The episodic estimand of \citet{dechaisemartin_dhaultfoeuille2026}, which lets treatment switch off, is described in Appendix~\ref{app:estimator_detail}.
+The Callaway--Sant'Anna estimator, its weighting, and the implementation choices this panel forces are described in Appendix~\ref{app:mech_narrative}.
 
 \subsection{Identification Assumptions}
 
@@ -894,68 +818,7 @@ The Callaway--Sant'Anna benchmark reproduces the sign and broad magnitude of the
 
 Absorbing province trends as fixed effects and conditioning on them inside the estimator's nuisance models give different answers; Appendix~\ref{app:estimator_detail} reports both routes and what separates them.
 
-\subsection{Event Study}
-\label{subsec:eventstudy}
-
-Figure~\ref{fig:eventstudy_nb2005} presents the event study on the preferred
-specification. The diagnostics that bind are those of the CS(2021) event study on
-the conventional wave-fixed-effects panel (Appendix
-Figure~\ref{fig:eventstudy_appendix}): there the average lead is small and
-insignificant for both outcomes ($p = 0.33$ composite, $p = 0.56$ \emph{warga})
-but a joint Wald test over all pre-treatment group-time cells rejects for both
-($\chi^{2}(15) = 42.9$ and $\chi^{2}(15) = 29.4$), so we do not read either
-pre-period as a clean pass. A violation the pre-test would miss half the time
-exceeds the pooled \emph{warga} ATT \citep{roth2022}, which is one reason we do not
-read a passed pre-test as evidence, and the HonestDiD bounds of
-Section~\ref{subsec:honestdid}, not the pre-trend tests, are the binding
-constraint (Appendix~\ref{app:pretrend_families}). We carry the definition-stable
-\emph{warga} measure throughout because its wording is far closer to comparable
-across the seven waves and its pre-trend is the milder of the two;
-Appendix~\ref{app:cluster_comparability} quantifies its residual 2005
-incomparability at 3.8 percent of \emph{warga} villages against 22.9 percent for
-the composite. We do not read it as a second estimate of the level effect, for
-which it is underpowered. The longer-run estimates show no reversal, but the later
-lags are imprecise nulls rather than evidence of persistence, so we read the
-absorbing average as attenuated by them rather than as showing that the
-post-earthquake state carries the effect on its own.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.80\textwidth]{fig_eventstudy_sa_provwave_nb2005.pdf}
-  \caption{Event Study: Effect of First MMI$\geq$VI Exposure\\
-    \footnotesize\textit{Note:} Interaction-weighted event study of
-    \citet{sun_abraham2021}, estimated with village and
-    province~$\times$~wave fixed effects and never-treated villages as the
-    control cohort, with pointwise 95\% confidence intervals. Outcome: any
-    communal conflict (composite); sample: the 2005-boundary panel, always-treated
-    cohort excluded. This is the only specification available to us that both
-    absorbs the province-by-wave counterfactual selected on economic grounds in
-    Section~\ref{subsec:specrule} and is robust to treatment-effect heterogeneity
-    across cohorts and event time. The Callaway--Sant'Anna estimator cannot deliver
-    the first, because \texttt{csdid} admits no interacted fixed effects; a
-    conventional dynamic two-way specification delivers the first but not the
-    second. The event-time indicators are fully saturated, so every relative period
-    except the omitted wave before exposure enters the regression and no
-    post-treatment cell is pooled into the reference category. A joint Wald test of
-    the pre-exposure leads does not reject ($\chi^{2}(5) = 4.69$, $p = 0.46$). The
-    imputation estimator of \citet{borusyak_et_al2024} agrees on the pre-period
-    under the same fixed effects (leads of $+0.009$, $+0.015$ and $-0.002$, none
-    significant) but cannot estimate the effect there with useful precision
-    (standard error $0.028$ against $0.006$ here), because village and
-    province-by-wave effects together absorb nearly all of the variation its
-    imputation step relies on. The Callaway--Sant'Anna event study on the
-    wave-fixed-effects panel, whose joint pre-trend test rejects, is reported in
-    Appendix Figure~\ref{fig:eventstudy_appendix}. Event time $t=0$ is the
-    first treatment wave; treatment timing is window-aligned first exposure.}
-  \label{fig:eventstudy_nb2005}
-\end{figure}
-
-Under wave fixed effects the joint pre-test rejects in every estimator family we
-run; under province-by-wave effects it passes in every family that can absorb
-them. The verdict turns on the fixed effects, not on the estimator, which is what
-Section~\ref{subsec:specrule} predicts (Appendix~\ref{app:pretrend_families}).
-
-Conflict in neighbouring villages does not rise as exposed villages' conflict falls, so the decline is not displacement (Appendix~\ref{app:estimator_detail}).
+The event study places the response in the wave of exposure and the wave after, with later horizons imprecise, and its pre-treatment coefficients are the object the pre-trend tests interrogate (Appendix~\ref{app:mech_narrative}).
 
 \subsection{First-Time Conflict: The Same-Earthquake Design}
 \label{subsec:local}
@@ -1161,6 +1024,77 @@ state-dependence assumption requires, though the interval is wide
     \label{tab:onset_fullhistory}}
   \small
   \input{tables/tab_onset_fullhistory_nb2005.tex}
+\end{table}
+
+
+\paragraph{How local is the comparison?}
+One feature of the onset arm has to be confronted rather than noted. Conditioning
+on villages with no recorded conflict fixes the pre-exposure outcome at zero by
+construction, so the pre-period carries almost none of the identifying content and
+what must be believed is closer to a cross-sectional statement: that villages above
+and below the damage threshold within the same earthquake would have faced
+comparable onset risk. Realised shaking is not assigned by lottery. It falls with
+distance from the rupture and varies with topography and site conditions, and the
+matching set out above equalises population, road access and a police post, none of
+which determines MMI. The geometry is not reassuring on its face: treated villages
+in the matched sample sit a median of $54$ km from the epicentre against $153$ km
+for their comparison villages, and only $64$ percent of treated villages have any
+comparison village within $30$ km.
+
+Table~\ref{tab:onset_spatial} therefore rebuilds the comparison set to be local in
+space, in two ways, and reports everything it finds. Restricting to treated
+villages with a comparison village within $30$, $20$ and $10$ km leaves the
+estimate at $+0.0044$, $+0.0033$ and $+0.0035$; absorbing local geography instead
+of restricting the sample leaves $+0.0039$ under earthquake-by-province-by-wave
+effects, $+0.0061$ under earthquake-by-25\,km-cell-by-wave effects, and between
+$-0.0008$ and $+0.0023$ once epicentral distance bins are absorbed. Every one of
+these is positive except the last, and none is significant at conventional levels.
+We state that plainly: the local comparisons do not establish the effect on their
+own.
+
+They also do not overturn it, and the reason is worth separating from wishful
+reading. The tightest specifications remove almost all of the variation they are
+being asked to use: the share of treatment variance surviving absorption falls from
+$31$ percent under the baseline to $6.6$, $6.2$ and $4.8$ percent once distance
+bins, province and bearing sector are absorbed, and to $4.4$ percent under the
+$25$\,km cell. The confidence interval of every specification in Panel~A contains
+the baseline estimate of $+0.0067$. What the exercise establishes is that the local
+data cannot distinguish the baseline effect from zero, not that they favour zero.
+
+Panel~B separates the two things a distance caliper does at once, since it changes
+both the comparison group and which treated villages enter the estimand. Keeping
+only treated villages with local support but leaving the comparison set unrestricted
+gives $+0.0030$ at $30$ km and $+0.0037$ at $20$ km, so almost the whole attenuation
+is a change in \emph{which villages are compared}, not in \emph{what they are
+compared against}: localising the counterfactual on top of that moves the estimate
+by $-0.0014$ and $+0.0003$. At $10$ km the pattern reverses, with the composition
+step worth nothing and the counterfactual step worth $+0.0033$, but that is the
+smallest and least precise sample and we do not lean on it.
+
+Panel~C applies the same restrictions to two cleaner objects. On the
+definition-stable \emph{warga} outcome the margin is $+0.0063$ without a caliper and
+$+0.0044$ within $30$ km, still significant at $10$ percent on a tighter standard
+error than the composite achieves. The narrow intensity contrast, MMI $[6,7)$
+against $[5,6)$, gives $+0.0080$ without a caliper, and that sample is
+geometrically far better matched than the full one, with a median distance to the
+nearest opposite-status village of $23$ km against $91$ km. Within $30$ km it falls
+to $+0.0040$.
+
+The limit that remains is a data limit and we do not disguise it. Vs30, elevation
+and slope are not observed for this panel, so the local comparison here is
+geometric rather than geophysical. Once epicentral distance is absorbed, the
+variation left is precisely variation in site conditions, and with the measures
+available we cannot say whether it is signal or noise.
+
+\begin{table}[H]
+  \centering
+  \caption{The First-Time Margin Under Local Spatial Comparison\\
+    \textit{Positive throughout, significant nowhere once the comparison is made
+    local, and the confidence interval of every specification contains the
+    baseline.}%
+    \label{tab:onset_spatial}}
+  \small
+  \input{tables/tab_onset_spatial_nb2005.tex}
 \end{table}
 
 \paragraph{Onset under the same counterfactual.}
@@ -1451,50 +1385,7 @@ causal claims here rely on: the sex indicator is a precise null and head age mov
 significantly but in the direction opposite to the one a reporting story predicts
 (Appendix~\ref{app:placebo_admin}).
 
-\subsubsection{Channels Consistent with the Evidence}
-
-What follows is mechanism-consistent evidence, not a mediation decomposition: we
-do not claim to identify any channel's share. The organising logic is that a
-strong earthquake \emph{may} raise the economic \emph{motive} for disorder,
-through asset and income losses PODES cannot observe, while degrading the
-\emph{capacity} to organise it collectively. The two outcomes resolve that tension
-differently. Individual theft, which needs only motive, rises. Communal violence,
-which also needs contact, coordination and the ability to evade monitoring, falls,
-because on this account the shock erodes those inputs faster than it may raise the
-motive.
-
-\paragraph{The capacity-degrading channels.}
-Three forces plausibly degrade the capacity for organised violence. \emph{Contact
-disruption}: communal violence emerges from contested spaces and the inter-group
-contact central to relations in Indonesia \citep{bazzi_et_al2019, lowe2021,
-rao2019}, which strong shaking can render unusable. We flag in advance that the
-one venue type we can count, places of worship, does not decline, so within this
-channel the evidence rests on communication rather than venue destruction.
-\emph{Post-disaster monitoring}: a temporary surge of external actors raises the
-cost of organising violence, which the counterinsurgency evidence suggests can
-suppress it \citep{berman_et_al2011}, though the net effect of aid and presence is
-context-dependent and can be conflict-increasing where aid becomes a contestable
-prize \citep{crost_et_al2014, nunn_qian2014}. This is the most tentative channel:
-PODES cannot measure the surge, and the one durable state-presence proxy it
-records, police-post presence, does not rise after exposure. \emph{Recovery-period
-opportunity costs}: reconstruction can reallocate labour into construction and
-raise wages rather than collapse them \citep{kirchberger2017}, lowering the return
-from conflict, opposite to the income-destruction channel
-\citep{dube_vargas2013}.
-
-The rising theft signals active individual-predation incentives. Whether that
-reflects a lower return to honest work or a higher return to appropriation, the
-two income-side forces of \citet{dube_vargas2013}, neither requires inter-group
-coordination and both push individual predation upward. What the composition
-establishes is that these incentives, however generated, do \emph{not} convert into
-collective violence. The $-1.5$ point communal estimate is therefore best read as consistent with a
-setting in which degraded collective capacity dominates any countervailing rise in
-the motive for disorder: if the shock also raises the motive it
-is a net effect in which capacity dominates, and if it does not it is the capacity
-effect alone. Our data do not separate these, and the composition is the same under
-both. Susenas microdata would turn the motive from consistency evidence into a
-measured channel; because the opportunity-cost force predicts \emph{more} conflict,
-a finding that welfare fell would sharpen this reading rather than weaken it.
+The channels through which a shock can move each outcome, and why the framework does not sign them without the composition contrast, are set out in Appendix~\ref{app:mech_narrative}.
 
 \subsubsection{Which Capacity Inputs Move: Communication, Access, and Social Capital}
 \label{subsec:mech_mobilisation}
@@ -1559,61 +1450,9 @@ rising by more where no security post existed to lose. Appendix~\ref{app:mech_in
 reports the input regressions, their pre-trends, and the guardianship
 falsification in full.
 
-\subsubsection{A Direct Test of the Capacity Channel}
-\label{subsec:gotong}
+A PODES module on \emph{gotong royong} corroborates the capacity reading on the three waves that carry it, with the power limits that implies (Appendix~\ref{app:mech_narrative}).
 
-The channels above are inferred from what the shock does to inputs. PODES also
-measures collective capacity directly. From 2018 onward the survey asks whether
-villagers customarily engage in \emph{gotong royong}, mutual-help collective
-action, and how widely they participate, on an identical three-point scale in
-2018, 2021 and 2024. Two items are asked separately: collective action for public
-purposes, which the questionnaire illustrates with communal labour, night-watch
-rotations and village festivals, and collective action to help residents struck by
-misfortune such as death, illness or accident. The first is a direct measure of the
-capacity to organise the village; the second is a measure of disaster response.
-
-Table~\ref{tab:gotong} estimates the effect of first strong exposure on both.
-High-involvement public-purpose \emph{gotong royong} falls by 3.1 to 3.2
-percentage points against a mean of 86 percent, significant under both sets of
-fixed effects. The misfortune-response item does not fall; its extensive margin
-rises slightly. The two move in opposite directions, which is what the capacity
-reading predicts and what a general collapse in village functioning would not:
-routine collective organisation weakens while emergency mutual aid, which needs no
-standing coordination, does not.
-
-We put weight on this cautiously. The item exists in only three waves, so only
-the 2021 and 2024 cohorts are identified within the window, 942 villages in all.
-A Callaway--Sant'Anna estimate on the same item corroborates the two-way
-specifications, at $-0.0324$ (standard error $0.0142$, $p = 0.022$), and the
-single pre-treatment lead
-that three waves permit does not reject ($0.030$, $p = 0.38$), although a test
-built on one lead has little power. The calibration row of the table makes the
-power problem explicit: on this restricted sample the conflict effect itself is no
-longer significant under the preferred fixed effects. Two further limits bound the
-reading. The estimand is not the paper's main one: it averages the 2021 and 2024
-cohorts only, so it covers different earthquakes over a different period and
-corroborates the direction of the effect without being a component of its
-magnitude. And the 2021 wave was enumerated in May 2021, during the pandemic, which
-depresses collective activity in level; that wave is also the first post-exposure
-wave for the 2021 cohort. Wave fixed effects absorb that shock
-where it is common across villages, and it would bias the estimate only if
-restriction intensity covaried with earthquake exposure. We therefore read the
-result as corroborating the capacity interpretation, not as establishing it.
-
-\begin{table}[H]
-  \centering
-  \caption{Collective Capacity After Strong Shaking\label{tab:gotong}}
-  \small
-  \input{tables/tab_gotong_nb2005.tex}
-\end{table}
-
-\subsubsection{Suggestive Heterogeneity}
-\label{subsec:mech_het}
-Interacting exposure with pre-treatment religious polarisation deepens the decline
-by $1.8$ percentage points per standard deviation, as a contact-and-mobilisation
-account predicts, but the gradient does not survive the proportional-scale test
-that governs the rest of the paper, so we do not read it as evidence for the
-channel (Supplementary Material Section~S6).
+Heterogeneity by pre-treatment polarisation points the same way and is reported in Appendix~\ref{app:mech_narrative}.
 
 \subsection{Threats to Identification and Robustness}
 \label{sec:robustness}
@@ -1626,62 +1465,7 @@ in the scope-and-limitations subsection below. Appendix~\ref{app:robust_detail} 
 every check in full; here we state the question, the answer, and the bearing on
 the main claim.
 
-\subsubsection{How Many Shocks? Stacked Event Design and Event-Level Inference}
-\label{subsec:stacked}
-
-The design has 3,207 ever-treated villages, but they are not 3,207 independent
-assignments: villages in the same footprint receive the same shock. Assigning each
-village to the earliest earthquake exposing it to MMI$\geq$VI, \textbf{19 distinct
-earthquakes} with at least twenty in-sample first-treated villages each account for
-94 percent of the staggered-treated villages (Appendix~\ref{app:event_threshold}).
-
-Treating the earthquake rather than the village as the unit of assignment separates
-two estimands, and that distinction is the substantive point of this subsection.
-The \emph{treated-village-weighted} average weights each earthquake's effect by the
-villages it first exposed and answers what happened to the average exposed village;
-it is $-0.0242$ (standard error $0.0102$, earthquake bootstrap interval
-$[-0.047,\,-0.007]$). The \emph{equal-event} mean counts each earthquake once and
-answers what the average earthquake does to its footprint; it is $-0.0148$
-(standard error $0.0150$), not distinguishable from zero, and its coincidence with
-the village-level ATT is numerical rather than substantive.
-
-We claim the first, because the question posed in the introduction is what strong
-shaking does to the villages it strikes; on the second the paper establishes no
-decline, and we regard that as the honest ceiling on what the staggered result can
-claim. The pooled evidence is carried by the six large-footprint earthquakes, but
-that should not be read as a footprint gradient: estimated directly the slope of
-the per-event effect on log footprint is $-0.0004$ (standard error $0.0016$,
-$p = 0.82$). Larger events carry the pooled estimate through their weight; the
-six largest-footprint events do average $-0.038$ against $-0.004$ for the rest
-(Appendix~\ref{app:event_inference_detail}), a step the linear slope does not
-detect and which we read as post hoc. The composition result does not depend on the
-choice: the theft-versus-\emph{warga} divergence is positive and significant under
-\emph{both} estimands (Section~\ref{sec:mechanism}). Appendix
-Table~\ref{tab:event_inference} collects every estimand, weighting and inference
-procedure, Figure~\ref{fig:event_forest} shows all 19 event-specific estimates, and
-Appendix~\ref{app:event_inference_detail} gives the stacked construction and the
-clustering, disjoint-control and aftershock-independence checks.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.72\textwidth]{fig_event_forest_nb2005.pdf}
-  \caption{Event-Specific Difference-in-Differences Estimates\\
-    \footnotesize\textit{Note:} Each row is one earthquake's own
-    difference-in-differences estimate of the effect on communal conflict, with a
-    95\% confidence interval. Rows are ordered by treated-cohort size and labelled
-    by the earthquake's nearest place (USGS ShakeMap catalogue) and year; marker
-    area is proportional to the treated cohort, counted as unique first-treated
-    villages. The solid grey line is zero. The dashed navy line is the pooled stacked
-    estimate ($-0.0237$), variance-weighted toward the large, sharply-identified
-    shocks. The solid maroon line is the treated-village-weighted estimate
-    ($-0.0242$), with its earthquake-level bootstrap 95\% confidence interval shown as
-    dashed maroon lines. Twelve of the 19 estimates are negative, and the
-    effect is concentrated in, though not exclusive to, the major earthquakes.}
-  \label{fig:event_forest}
-\end{figure}
-
-
-
+How many distinct shocks identify the effect, and what changes when the earthquake rather than the village is the unit of inference, is set out in Appendix~\ref{app:mech_narrative}.
 
 \subsubsection{Identification Threats}
 
@@ -1755,50 +1539,9 @@ the Sun--Abraham event study rather than on the preferred specification, and
 $\bar{M}$ is not a common yardstick across estimators, so it is not a bound on
 the level estimate (Appendix~\ref{app:honestdid}).
 
-\subsubsection{Regional Trends and Forbidden Comparisons}
-\label{subsec:provwave}\label{para:decay}
+Regional trends and the weight on forbidden comparisons are treated in Appendix~\ref{app:mech_narrative}.
 
-Two objections apply to the absorbing design at once: the regional-trajectory
-problem of Section~\ref{subsec:specrule}, and the already-treated comparison
-problem of \citet{dechaisemartin2020}, on which a Goodman--Bacon decomposition
-puts 23.8 percent of the weight, though those comparisons return $-0.0205$ against
-$-0.0173$ for the clean ones and so pull in the same direction.
-Province$\times$wave effects absorb the first; dropping the always-treated cohort
-removes the units with no pre-period and barely moves the estimate ($-0.0186$ to
-$-0.0181$), and the estimators of Section~\ref{sec:identification}, none of which
-uses an already-treated unit as a control, answer the residual concern. The joint
-pre-trend clears in all four columns (Appendix Table~\ref{tab:provwave}), which it
-does not under wave fixed effects, and the kabupaten$\times$wave column is reported
-for completeness but is uninformative, absorbing 62 percent of the remaining
-treatment variance (Appendix Table~\ref{tab:provwaveprog}).
-
-The effect is concentrated rather than general: inter-village conflict falls by 1.7
-percentage points, 45 percent of its pre-exposure mean, while inter-group conflict
-within the village does not move detectably ($-0.0024$, standard error $0.0031$,
-against a pre-exposure mean of $3.7$ percent). That interval still admits a decline
-of about a quarter of the base, so we read it as an absence of evidence rather than
-as a precise zero. That margin also decays, strongest within the
-first year and indistinguishable from zero beyond roughly six years, with
-earthquake fixed effects identifying each lag within the same event and the decay
-test rejecting equality between recent and distant bins (Appendix
-Table~\ref{tab:decayevent}); neither the composite nor the mass-brawl gate shows a
-comparable profile, and identification here is exposed villages against themselves
-over time rather than exposed against unexposed.
-
-\subsubsection{Design, Clustering and Spatial Structure}
-\label{subsec:altmmi}\label{subsec:sutva}\label{subsec:badcontrol}
-
-The estimate survives the exposure, clustering, and spatial choices: alternative
-MMI thresholds ($\geq$V and $\geq$VII, though the ladder traces no dose-response),
-kabupaten clustering, Conley spatial-HAC errors, \citet{oster2019} coefficient
-stability under which adding controls moves the estimate \emph{away} from zero, and
-spillover checks leave it intact, though a 25~km donut keeps the sign and loses
-precision ($-0.0057$, $p = 0.24$), while the conservative 28-cluster province
-bootstrap leaves the composite at 5 percent and \emph{warga} short of it. Repeated
-exposure is rare and where it occurs we detect no additional effect ($0.004$,
-$p = 0.75$); statistical insignificance is not equivalence, so we read this as
-consistent with, not establishing, a first-shock state change
-(Appendices~\ref{app:robust_detail} and~\ref{app:cluster_comparability}).
+Clustering choices and spatial structure are reported in Appendix~\ref{app:mech_narrative}.
 
 \subsubsection{Scope and Limitations}
 \label{subsec:takingstock}
@@ -1816,12 +1559,20 @@ $p = 0.064$, the least powerful and most conservative inference in the paper. Th
 level also holds when earthquakes are weighted by the villages they treat
 ($p = 0.01$) but not under an equal-event mean ($p = 0.34$).
 
-The onset margin has two boundaries. The first is the wild cluster bootstrap,
+The onset margin has three boundaries. The first is the wild cluster bootstrap,
 $p = 0.21$ on the risk-set sample under the full-history classification, against
 $p = 0.016$ under the earthquake-level aggregation that matches the assignment
 mechanism and a within-earthquake randomization test that places the estimate
-outside all $500$ draws. The contrast between margins is the firmer object: it
-clears the same bootstrap at $p = 0.035$. The second is the specification: absorbing
+outside all $500$ draws. The second is spatial: when the comparison set is made
+local, by distance caliper or by absorbing epicentral-distance bins, the estimate
+stays positive but is no longer significant, and the specifications that absorb the
+most geography retain as little as $4.4$ percent of the treatment variance
+(Table~\ref{tab:onset_spatial}). The confidence interval of every one of those
+specifications contains the baseline, so what they establish is imprecision rather
+than absence, and the site conditions that would settle it, Vs30 and topography,
+are not observed here. The third is the specification: absorbing province-by-wave
+effects on top of the matched design leaves $+0.0027$ ($p = 0.27$). The contrast
+between margins is the firmer object: it clears the same bootstrap at $p = 0.035$. The second is the specification: absorbing
 province-by-wave effects on top of the matched design leaves $+0.0027$
 ($p = 0.27$), so the onset margin is not established under the rule
 Section~\ref{subsec:specrule} applies to the level. We take the shared-province
@@ -2107,6 +1858,362 @@ reported estimates.
   \small
   \input{tables/tab_robust_alt_outcome_nb2005.tex}
 \end{table}
+
+\section{Mechanism Narrative, Event Study, and Design Detail}
+\label{app:mech_narrative}
+
+This appendix holds the material the main text summarises in one sentence
+each: the channel narrative, the \emph{gotong royong} corroboration, the
+polarisation heterogeneity, the event study, the count of identifying shocks,
+regional trends, and the clustering and spatial-structure choices.
+
+\subsection*{Channels Consistent with the Evidence}
+
+What follows is mechanism-consistent evidence, not a mediation decomposition: we
+do not claim to identify any channel's share. The organising logic is that a
+strong earthquake \emph{may} raise the economic \emph{motive} for disorder,
+through asset and income losses PODES cannot observe, while degrading the
+\emph{capacity} to organise it collectively. The two outcomes resolve that tension
+differently. Individual theft, which needs only motive, rises. Communal violence,
+which also needs contact, coordination and the ability to evade monitoring, falls,
+because on this account the shock erodes those inputs faster than it may raise the
+motive.
+
+\paragraph{The capacity-degrading channels.}
+Three forces plausibly degrade the capacity for organised violence. \emph{Contact
+disruption}: communal violence emerges from contested spaces and the inter-group
+contact central to relations in Indonesia \citep{bazzi_et_al2019, lowe2021,
+rao2019}, which strong shaking can render unusable. We flag in advance that the
+one venue type we can count, places of worship, does not decline, so within this
+channel the evidence rests on communication rather than venue destruction.
+\emph{Post-disaster monitoring}: a temporary surge of external actors raises the
+cost of organising violence, which the counterinsurgency evidence suggests can
+suppress it \citep{berman_et_al2011}, though the net effect of aid and presence is
+context-dependent and can be conflict-increasing where aid becomes a contestable
+prize \citep{crost_et_al2014, nunn_qian2014}. This is the most tentative channel:
+PODES cannot measure the surge, and the one durable state-presence proxy it
+records, police-post presence, does not rise after exposure. \emph{Recovery-period
+opportunity costs}: reconstruction can reallocate labour into construction and
+raise wages rather than collapse them \citep{kirchberger2017}, lowering the return
+from conflict, opposite to the income-destruction channel
+\citep{dube_vargas2013}.
+
+The rising theft signals active individual-predation incentives. Whether that
+reflects a lower return to honest work or a higher return to appropriation, the
+two income-side forces of \citet{dube_vargas2013}, neither requires inter-group
+coordination and both push individual predation upward. What the composition
+establishes is that these incentives, however generated, do \emph{not} convert into
+collective violence. The $-1.5$ point communal estimate is therefore best read as consistent with a
+setting in which degraded collective capacity dominates any countervailing rise in
+the motive for disorder: if the shock also raises the motive it
+is a net effect in which capacity dominates, and if it does not it is the capacity
+effect alone. Our data do not separate these, and the composition is the same under
+both. Susenas microdata would turn the motive from consistency evidence into a
+measured channel; because the opportunity-cost force predicts \emph{more} conflict,
+a finding that welfare fell would sharpen this reading rather than weaken it.
+
+\subsection*{Corroborating Evidence on Collective Capacity}
+\label{subsec:gotong}
+
+The channels above are inferred from what the shock does to inputs. PODES also
+measures collective capacity directly. From 2018 onward the survey asks whether
+villagers customarily engage in \emph{gotong royong}, mutual-help collective
+action, and how widely they participate, on an identical three-point scale in
+2018, 2021 and 2024. Two items are asked separately: collective action for public
+purposes, which the questionnaire illustrates with communal labour, night-watch
+rotations and village festivals, and collective action to help residents struck by
+misfortune such as death, illness or accident. The first is a direct measure of the
+capacity to organise the village; the second is a measure of disaster response.
+
+Table~\ref{tab:gotong} estimates the effect of first strong exposure on both.
+High-involvement public-purpose \emph{gotong royong} falls by 3.1 to 3.2
+percentage points against a mean of 86 percent, significant under both sets of
+fixed effects. The misfortune-response item does not fall; its extensive margin
+rises slightly. The two move in opposite directions, which is what the capacity
+reading predicts and what a general collapse in village functioning would not:
+routine collective organisation weakens while emergency mutual aid, which needs no
+standing coordination, does not.
+
+We put weight on this cautiously. The item exists in only three waves, so only
+the 2021 and 2024 cohorts are identified within the window, 942 villages in all.
+A Callaway--Sant'Anna estimate on the same item corroborates the two-way
+specifications, at $-0.0324$ (standard error $0.0142$, $p = 0.022$), and the
+single pre-treatment lead
+that three waves permit does not reject ($0.030$, $p = 0.38$), although a test
+built on one lead has little power. The calibration row of the table makes the
+power problem explicit: on this restricted sample the conflict effect itself is no
+longer significant under the preferred fixed effects. Two further limits bound the
+reading. The estimand is not the paper's main one: it averages the 2021 and 2024
+cohorts only, so it covers different earthquakes over a different period and
+corroborates the direction of the effect without being a component of its
+magnitude. And the 2021 wave was enumerated in May 2021, during the pandemic, which
+depresses collective activity in level; that wave is also the first post-exposure
+wave for the 2021 cohort. Wave fixed effects absorb that shock
+where it is common across villages, and it would bias the estimate only if
+restriction intensity covaried with earthquake exposure. We therefore read the
+result as corroborating the capacity interpretation, not as establishing it.
+
+\begin{table}[H]
+  \centering
+  \caption{Collective Capacity After Strong Shaking\label{tab:gotong}}
+  \small
+  \input{tables/tab_gotong_nb2005.tex}
+\end{table}
+
+\subsection*{Suggestive Heterogeneity}
+\label{subsec:mech_het}
+Interacting exposure with pre-treatment religious polarisation deepens the decline
+by $1.8$ percentage points per standard deviation, as a contact-and-mobilisation
+account predicts, but the gradient does not survive the proportional-scale test
+that governs the rest of the paper, so we do not read it as evidence for the
+channel (Supplementary Material Section~S6).
+
+\subsection*{Event Study}
+\label{subsec:eventstudy}
+
+Figure~\ref{fig:eventstudy_nb2005} presents the event study on the preferred
+specification. The diagnostics that bind are those of the CS(2021) event study on
+the conventional wave-fixed-effects panel (Appendix
+Figure~\ref{fig:eventstudy_appendix}): there the average lead is small and
+insignificant for both outcomes ($p = 0.33$ composite, $p = 0.56$ \emph{warga})
+but a joint Wald test over all pre-treatment group-time cells rejects for both
+($\chi^{2}(15) = 42.9$ and $\chi^{2}(15) = 29.4$), so we do not read either
+pre-period as a clean pass. A violation the pre-test would miss half the time
+exceeds the pooled \emph{warga} ATT \citep{roth2022}, which is one reason we do not
+read a passed pre-test as evidence, and the HonestDiD bounds of
+Section~\ref{subsec:honestdid}, not the pre-trend tests, are the binding
+constraint (Appendix~\ref{app:pretrend_families}). We carry the definition-stable
+\emph{warga} measure throughout because its wording is far closer to comparable
+across the seven waves and its pre-trend is the milder of the two;
+Appendix~\ref{app:cluster_comparability} quantifies its residual 2005
+incomparability at 3.8 percent of \emph{warga} villages against 22.9 percent for
+the composite. We do not read it as a second estimate of the level effect, for
+which it is underpowered. The longer-run estimates show no reversal, but the later
+lags are imprecise nulls rather than evidence of persistence, so we read the
+absorbing average as attenuated by them rather than as showing that the
+post-earthquake state carries the effect on its own.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\textwidth]{fig_eventstudy_sa_provwave_nb2005.pdf}
+  \caption{Event Study: Effect of First MMI$\geq$VI Exposure\\
+    \footnotesize\textit{Note:} Interaction-weighted event study of
+    \citet{sun_abraham2021}, estimated with village and
+    province~$\times$~wave fixed effects and never-treated villages as the
+    control cohort, with pointwise 95\% confidence intervals. Outcome: any
+    communal conflict (composite); sample: the 2005-boundary panel, always-treated
+    cohort excluded. This is the only specification available to us that both
+    absorbs the province-by-wave counterfactual selected on economic grounds in
+    Section~\ref{subsec:specrule} and is robust to treatment-effect heterogeneity
+    across cohorts and event time. The Callaway--Sant'Anna estimator cannot deliver
+    the first, because \texttt{csdid} admits no interacted fixed effects; a
+    conventional dynamic two-way specification delivers the first but not the
+    second. The event-time indicators are fully saturated, so every relative period
+    except the omitted wave before exposure enters the regression and no
+    post-treatment cell is pooled into the reference category. A joint Wald test of
+    the pre-exposure leads does not reject ($\chi^{2}(5) = 4.69$, $p = 0.46$). The
+    imputation estimator of \citet{borusyak_et_al2024} agrees on the pre-period
+    under the same fixed effects (leads of $+0.009$, $+0.015$ and $-0.002$, none
+    significant) but cannot estimate the effect there with useful precision
+    (standard error $0.028$ against $0.006$ here), because village and
+    province-by-wave effects together absorb nearly all of the variation its
+    imputation step relies on. The Callaway--Sant'Anna event study on the
+    wave-fixed-effects panel, whose joint pre-trend test rejects, is reported in
+    Appendix Figure~\ref{fig:eventstudy_appendix}. Event time $t=0$ is the
+    first treatment wave; treatment timing is window-aligned first exposure.}
+  \label{fig:eventstudy_nb2005}
+\end{figure}
+
+Under wave fixed effects the joint pre-test rejects in every estimator family we
+run; under province-by-wave effects it passes in every family that can absorb
+them. The verdict turns on the fixed effects, not on the estimator, which is what
+Section~\ref{subsec:specrule} predicts (Appendix~\ref{app:pretrend_families}).
+
+Conflict in neighbouring villages does not rise as exposed villages' conflict falls, so the decline is not displacement (Appendix~\ref{app:estimator_detail}).
+
+\subsection*{How Many Shocks? Stacked Event Design and Event-Level Inference}
+\label{subsec:stacked}
+
+The design has 3,207 ever-treated villages, but they are not 3,207 independent
+assignments: villages in the same footprint receive the same shock. Assigning each
+village to the earliest earthquake exposing it to MMI$\geq$VI, \textbf{19 distinct
+earthquakes} with at least twenty in-sample first-treated villages each account for
+94 percent of the staggered-treated villages (Appendix~\ref{app:event_threshold}).
+
+Treating the earthquake rather than the village as the unit of assignment separates
+two estimands, and that distinction is the substantive point of this subsection.
+The \emph{treated-village-weighted} average weights each earthquake's effect by the
+villages it first exposed and answers what happened to the average exposed village;
+it is $-0.0242$ (standard error $0.0102$, earthquake bootstrap interval
+$[-0.047,\,-0.007]$). The \emph{equal-event} mean counts each earthquake once and
+answers what the average earthquake does to its footprint; it is $-0.0148$
+(standard error $0.0150$), not distinguishable from zero, and its coincidence with
+the village-level ATT is numerical rather than substantive.
+
+We claim the first, because the question posed in the introduction is what strong
+shaking does to the villages it strikes; on the second the paper establishes no
+decline, and we regard that as the honest ceiling on what the staggered result can
+claim. The pooled evidence is carried by the six large-footprint earthquakes, but
+that should not be read as a footprint gradient: estimated directly the slope of
+the per-event effect on log footprint is $-0.0004$ (standard error $0.0016$,
+$p = 0.82$). Larger events carry the pooled estimate through their weight; the
+six largest-footprint events do average $-0.038$ against $-0.004$ for the rest
+(Appendix~\ref{app:event_inference_detail}), a step the linear slope does not
+detect and which we read as post hoc. The composition result does not depend on the
+choice: the theft-versus-\emph{warga} divergence is positive and significant under
+\emph{both} estimands (Section~\ref{sec:mechanism}). Appendix
+Table~\ref{tab:event_inference} collects every estimand, weighting and inference
+procedure, Figure~\ref{fig:event_forest} shows all 19 event-specific estimates, and
+Appendix~\ref{app:event_inference_detail} gives the stacked construction and the
+clustering, disjoint-control and aftershock-independence checks.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{fig_event_forest_nb2005.pdf}
+  \caption{Event-Specific Difference-in-Differences Estimates\\
+    \footnotesize\textit{Note:} Each row is one earthquake's own
+    difference-in-differences estimate of the effect on communal conflict, with a
+    95\% confidence interval. Rows are ordered by treated-cohort size and labelled
+    by the earthquake's nearest place (USGS ShakeMap catalogue) and year; marker
+    area is proportional to the treated cohort, counted as unique first-treated
+    villages. The solid grey line is zero. The dashed navy line is the pooled stacked
+    estimate ($-0.0237$), variance-weighted toward the large, sharply-identified
+    shocks. The solid maroon line is the treated-village-weighted estimate
+    ($-0.0242$), with its earthquake-level bootstrap 95\% confidence interval shown as
+    dashed maroon lines. Twelve of the 19 estimates are negative, and the
+    effect is concentrated in, though not exclusive to, the major earthquakes.}
+  \label{fig:event_forest}
+\end{figure}
+
+\subsection*{Regional Trends and Forbidden Comparisons}
+\label{subsec:provwave}\label{para:decay}
+
+Two objections apply to the absorbing design at once: the regional-trajectory
+problem of Section~\ref{subsec:specrule}, and the already-treated comparison
+problem of \citet{dechaisemartin2020}, on which a Goodman--Bacon decomposition
+puts 23.8 percent of the weight, though those comparisons return $-0.0205$ against
+$-0.0173$ for the clean ones and so pull in the same direction.
+Province$\times$wave effects absorb the first; dropping the always-treated cohort
+removes the units with no pre-period and barely moves the estimate ($-0.0186$ to
+$-0.0181$), and the estimators of Section~\ref{sec:identification}, none of which
+uses an already-treated unit as a control, answer the residual concern. The joint
+pre-trend clears in all four columns (Appendix Table~\ref{tab:provwave}), which it
+does not under wave fixed effects, and the kabupaten$\times$wave column is reported
+for completeness but is uninformative, absorbing 62 percent of the remaining
+treatment variance (Appendix Table~\ref{tab:provwaveprog}).
+
+The effect is concentrated rather than general: inter-village conflict falls by 1.7
+percentage points, 45 percent of its pre-exposure mean, while inter-group conflict
+within the village does not move detectably ($-0.0024$, standard error $0.0031$,
+against a pre-exposure mean of $3.7$ percent). That interval still admits a decline
+of about a quarter of the base, so we read it as an absence of evidence rather than
+as a precise zero. That margin also decays, strongest within the
+first year and indistinguishable from zero beyond roughly six years, with
+earthquake fixed effects identifying each lag within the same event and the decay
+test rejecting equality between recent and distant bins (Appendix
+Table~\ref{tab:decayevent}); neither the composite nor the mass-brawl gate shows a
+comparable profile, and identification here is exposed villages against themselves
+over time rather than exposed against unexposed.
+
+\subsection*{Design, Clustering and Spatial Structure}
+\label{subsec:altmmi}\label{subsec:sutva}\label{subsec:badcontrol}
+
+The estimate survives the exposure, clustering, and spatial choices: alternative
+MMI thresholds ($\geq$V and $\geq$VII, though the ladder traces no dose-response),
+kabupaten clustering, Conley spatial-HAC errors, \citet{oster2019} coefficient
+stability under which adding controls moves the estimate \emph{away} from zero, and
+spillover checks leave it intact, though a 25~km donut keeps the sign and loses
+precision ($-0.0057$, $p = 0.24$), while the conservative 28-cluster province
+bootstrap leaves the composite at 5 percent and \emph{warga} short of it. Repeated
+exposure is rare and where it occurs we detect no additional effect ($0.004$,
+$p = 0.75$); statistical insignificance is not equivalence, so we read this as
+consistent with, not establishing, a first-shock state change
+(Appendices~\ref{app:robust_detail} and~\ref{app:cluster_comparability}).
+
+\subsection*{Conventional Staggered-DiD Benchmark: Callaway and Sant'Anna (2021)}
+
+Our conventional staggered-DiD benchmark is the group-time average treatment
+effect estimator of \citet{callaway_santanna2021}, hereafter CS(2021):
+\begin{equation}
+  ATT(g,t) = \mathbb{E}\bigl[Y_t(g) - Y_t(0) \,\big|\, G = g\bigr],
+  \label{eq:att}
+\end{equation}
+where $G = g$ denotes the cohort of villages whose first treatment wave is $g$,
+and $Y_t(0)$ is the potential outcome the same villages would have had at wave
+$t$ absent any earthquake. Because it never uses already-treated
+villages as a comparison group, it avoids the contamination that biases
+conventional two-way fixed effects when treatment timing is staggered
+\citep{callaway_santanna2021, roth_et_al2023}. We aggregate $ATT(g,t)$ to a
+single average effect across post-treatment periods using doubly-robust
+inverse-probability weighting \citep{sant_anna_zhao2020}, taking villages not yet
+treated at each point in time as controls. Standard errors are analytical, based
+on the Callaway--Sant'Anna influence function. A wild cluster bootstrap is not
+available for this estimator, so its few-cluster check is province-clustered
+inference (Section~\ref{sec:robustness}); the fixed-effects estimates are checked
+with a wild cluster bootstrap ($9{,}999$ Webb-weight replications, seed 42).
+
+\paragraph{Why absorbing treatment?}
+An earthquake is an episodic physical event, so treating a village as exposed
+forever after its first strong shock requires justification: the framework of Section~\ref{sec:theory} predicts hysteresis, the precisely estimated response is concentrated in the first two waves while later estimates are imprecise, a profile that governs how the pooled estimate should be read rather than whether the absorbing definition is admissible, and the episodic design of Section~\ref{subsec:dcdh} lets treatment switch off; Appendix~\ref{app:designdetail} gives the full justification.
+
+\paragraph{Implementation.}
+Waves are indexed ordinally because the survey is unevenly spaced, and estimation
+uses the default pairwise-balancing rule of \texttt{csdid} on the unbalanced panel,
+which retains cohorts a fully balanced restriction would drop. All CS(2021)
+estimates use \texttt{csdid} version 1.72; Appendix~\ref{app:designdetail} records the
+implementation details and the replication package the version of every
+user-written command.
+
+\paragraph{Cohort composition.}
+Villages first exposed before or during 2005 are always-treated in the 2005-boundary
+panel and are excluded from CS(2021) by the not-yet-treated control requirement.
+Cohorts G3--G8 (first treated 2008--2024) identify the estimator, with
+group-level ATTs for all six cohorts reported in Appendix
+Table~\ref{tab:group_att}. The exclusion is not a technicality at the margin: of
+the 13,063 in-sample villages ever exposed to damage-level shaking, 9,856, or
+three quarters, are always-treated, so the identified sample is the quarter first
+shaken after the panel opens and it contains neither the 2004 Sumatra--Andaman
+nor the 2005 Nias rupture. Because state capacity, reconstruction regimes, and conflict history differ across the period, treatment effects need not be homogeneous across cohorts; the estimand
+applies to cohorts entering treatment between 2008 and 2024, and we do not
+extrapolate it to the excluded early cohorts.
+
+The two-way fixed-effects benchmark and its Goodman--Bacon decomposition are set out in Appendix~\ref{app:estimator_detail}; no claim here rests on it.
+
+The episodic estimand of \citet{dechaisemartin_dhaultfoeuille2026}, which lets treatment switch off, is described in Appendix~\ref{app:estimator_detail}.
+
+\subsection*{Sample Restriction: Seismic Hazard Zones}
+
+The analysis is restricted to villages in Indonesia's Kawasan Rawan Bencana
+(KRB) Medium or High seismic-hazard zones (Appendix Figure~\ref{fig:map_sample}), mapped by the Center for
+Volcanology and Geological Hazard Mitigation (PVMBG/ESDM) and consistent with
+Indonesia's official national seismic-hazard assessment \citep{irsyam_et_al2020}.
+Limiting to
+KRB zones ensures that all included villages have non-trivial earthquake
+exposure, so the not-yet-treated comparison villages are drawn from the same
+seismic risk set rather than from areas that face no earthquake hazard at all.
+The restricted sample covers Sumatra, Java, Bali, Nusa Tenggara, Sulawesi,
+Maluku, and Papua. Of the 63,115 villages in the 2005-boundary panel, 43,351 fall
+in a Medium or High zone and 19,362 do not; a further 402, six tenths of one
+percent, have no KRB record at all, because the polygon does not intersect the
+published map, and we drop them rather than assign them to either side.
+
+A natural concern is that the hazard classification is endogenous to the
+earthquakes we study. It is not: the KRB map is a hazard assessment based on fault
+and subduction-zone geometry rather than realized damage \citep{irsyam_et_al2020},
+the restriction enters the design only through village fixed effects, which absorb
+any time-invariant hazard level, and dropping
+it entirely and re-estimating on the full national sample leaves the effect intact
+(Appendix~\ref{app:designdetail}). Appendix Figures~\ref{fig:map_treated}
+and~\ref{fig:timeline} map the treated villages by cohort and place the cohorts on
+the survey calendar.
+
+\subsection*{Alternative Conflict Measure: ACLED}
+
+For robustness, we use ACLED (Armed Conflict Location and Event Data Project)
+event data geo-matched to village boundaries, available for 2015--2024. ACLED
+covers riots, violence against civilians, and battles involving civilian groups.
+Because temporal overlap with PODES is limited to three waves (2018, 2021, 2024),
+ACLED is used only as an external comparison, not as a primary outcome or a validation of PODES.
 
 \section{Benchmark Estimators, Province Trends, and Displacement}
 \label{app:estimator_detail}

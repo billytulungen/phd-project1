@@ -37,7 +37,7 @@ di _dup(78) "="
 
 import delimited "3. temp/local_calipers_nb2005.csv", clear stringcols(2)
 replace id_parent_2003 = string(real(id_parent_2003), "%010.0f") if !mi(real(id_parent_2003))
-keep event_id id_parent_2003 d_epi_km d_opp_km cal30 cal20 cal10 sector45 dbin10 dbin20
+keep event_id id_parent_2003 d_epi_km d_opp_km cal30 cal20 cal10 sector45 dbin10 dbin20 cell25
 tempfile geo
 save `geo'
 
@@ -120,23 +120,25 @@ foreach k in 30 20 10 {
 
     quietly reghdfe conflict_any D if `base' & (tsup == 1 | treated == 0), ///
         absorb(sv sw) vce(cluster village_code)
-    local bB = _b[D]
-    local sB = _se[D]
-    local pB = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
-    local nB = e(N)
+    local bB`k' = _b[D]
+    local sB`k' = _se[D]
+    local pB`k' = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
+    local nB`k' = e(N)
 
     quietly reghdfe conflict_any D if `base' & ((tsup == 1 & treated == 1) | (treated == 0 & cal`k' == 1)), ///
         absorb(sv sw) vce(cluster village_code)
-    local bC = _b[D]
-    local sC = _se[D]
-    local pC = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
-    local nC = e(N)
+    local bC`k' = _b[D]
+    local sC`k' = _se[D]
+    local pC`k' = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
+    local nC`k' = e(N)
 
     di as text _n "  --- caliper `k' km ---"
-    di as text "  RESULT B`k' terpapar berdukungan, pembanding penuh = " %8.5f `bB' " (" %7.5f `sB' ")  p=" %6.4f `pB' "  N=" `nB'
-    di as text "  RESULT C`k' terpapar berdukungan, pembanding lokal = " %8.5f `bC' " (" %7.5f `sC' ")  p=" %6.4f `pC' "  N=" `nC'
-    di as text "  RESULT `k' A-B komposisi estimand      = " %8.5f `bA'-`bB'
-    di as text "  RESULT `k' B-C lokalisasi counterfactual = " %8.5f `bB'-`bC'
+    di as text "  RESULT B`k' terpapar berdukungan, pembanding penuh = " %8.5f `bB`k'' " (" %7.5f `sB`k'' ")  p=" %6.4f `pB`k'' "  N=" `nB`k''
+    di as text "  RESULT C`k' terpapar berdukungan, pembanding lokal = " %8.5f `bC`k'' " (" %7.5f `sC`k'' ")  p=" %6.4f `pC`k'' "  N=" `nC`k''
+    local dAB`k' = `bA' - `bB`k''
+    local dBC`k' = `bB`k'' - `bC`k''
+    di as text "  RESULT `k' A-B komposisi estimand      = " %8.5f `dAB`k''
+    di as text "  RESULT `k' B-C lokalisasi counterfactual = " %8.5f `dBC`k''
     drop _ts tsup
 }
 
@@ -148,21 +150,35 @@ egen mcellw = group(stack_id pre_conf_m1 everpre_conflict_warga pop_t road_b pol
 bysort mcellw: egen htw = max(treated == 1)
 bysort mcellw: egen hcw = max(treated == 0)
 gen byte matchedw = (htw == 1 & hcw == 1)
+quietly reghdfe conflict_warga D if matchedw == 1 & everpre_conflict_warga == 0, ///
+    absorb(sv sw) vce(cluster village_code)
+local bw_full = _b[D]
+local sw_full = _se[D]
+local pw_full = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
+di as text "  RESULT warga onset, tanpa caliper = " %8.5f `bw_full' " (" %7.5f `sw_full' ")  p=" %6.4f `pw_full'
 foreach k in 30 20 {
     quietly reghdfe conflict_warga D if matchedw == 1 & everpre_conflict_warga == 0 & cal`k' == 1, ///
         absorb(sv sw) vce(cluster village_code)
-    di as text "  RESULT warga onset, caliper `k' km = " %8.5f _b[D] " (" %7.5f _se[D] ")  p=" ///
-        %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  N=" e(N)
+    local bw`k' = _b[D]
+    local sw`k' = _se[D]
+    local pw`k' = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
+    di as text "  RESULT warga onset, caliper `k' km = " %8.5f `bw`k'' " (" %7.5f `sw`k'' ")  p=" %6.4f `pw`k'' "  N=" e(N)
 }
 gen byte band_lo = (treated == 1 & mmi >= 6 & mmi < 7) | (treated == 0 & mmi >= 5 & mmi < 6)
 quietly reghdfe conflict_any D if `base' & band_lo == 1, absorb(sv sw) vce(cluster village_code)
-di as text "  RESULT pita [6,7) vs [5,6), tanpa caliper = " %8.5f _b[D] " (" %7.5f _se[D] ")  p=" ///
-    %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  N=" e(N)
+local bband = _b[D]
+local sband = _se[D]
+local pband = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
+di as text "  RESULT pita [6,7) vs [5,6), tanpa caliper = " %8.5f `bband' " (" %7.5f `sband' ")  p=" %6.4f `pband' "  N=" e(N)
 foreach k in 30 20 {
     capture quietly reghdfe conflict_any D if `base' & band_lo == 1 & cal`k' == 1, ///
         absorb(sv sw) vce(cluster village_code)
-    if !_rc di as text "  RESULT pita sempit, caliper `k' km = " %8.5f _b[D] " (" %7.5f _se[D] ")  p=" ///
-        %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  N=" e(N)
+    if !_rc {
+        local bbd`k' = _b[D]
+        local sbd`k' = _se[D]
+        local pbd`k' = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
+        di as text "  RESULT pita sempit, caliper `k' km = " %8.5f `bbd`k'' " (" %7.5f `sbd`k'' ")  p=" %6.4f `pbd`k'' "  N=" e(N)
+    }
     else di as error "  pita sempit caliper `k' km gagal, rc=" _rc
 }
 
@@ -195,21 +211,149 @@ egen edsw  = group(stack_id dbin20 sector45 wave_num)
 foreach f in edw20 edw10 epdw edsw {
     capture quietly reghdfe conflict_any D if `base', absorb(sv `f') vce(cluster village_code)
     if !_rc {
-        di as text "  RESULT absorb(sv `f') = " %8.5f _b[D] " (" %7.5f _se[D] ")  p=" ///
-            %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  N=" e(N)
+        local b_`f' = _b[D]
+        local s_`f' = _se[D]
+        local p_`f' = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
+        local n_`f' = e(N)
+        di as text "  RESULT absorb(sv `f') = " %8.5f `b_`f'' " (" %7.5f `s_`f'' ")  p=" %6.4f `p_`f'' "  N=" `n_`f''
     }
     else di as error "  absorb(sv `f') gagal, rc=" _rc
 }
+
+*-------------------------------------------------------------------------------
+* SPESIFIKASI TAMBAHAN yang ada di 80 tetapi belum di sini, supaya seluruh batere
+* spasial muat dalam satu tabel sebagaimana diminta.
+*-------------------------------------------------------------------------------
+di _n _dup(78) "="
+di "SPESIFIKASI PELENGKAP"
+di _dup(78) "="
+egen spw = group(stack_id prov_id wave_num)
+capture drop cellid scw
+egen cellid = group(stack_id cell25)
+egen scw = group(cellid wave_num)
+
+* provinsi sama: sel padanan dibangun ulang dengan provinsi
+capture drop mcellp htp hcp matchedp
+egen mcellp = group(stack_id prov_id pre_conf_m1 everpre_conflict_any pop_t road_b pol_b)
+bysort mcellp: egen htp = max(treated == 1)
+bysort mcellp: egen hcp = max(treated == 0)
+gen byte matchedp = (htp == 1 & hcp == 1)
+quietly reghdfe conflict_any D if matchedp == 1 & everpre_conflict_any == 0, ///
+    absorb(sv sw) vce(cluster village_code)
+local b_prov = _b[D]
+local s_prov = _se[D]
+local p_prov = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
+local n_prov = e(N)
+di as text "  RESULT provinsi sama = " %8.5f `b_prov' " (" %7.5f `s_prov' ")  p=" %6.4f `p_prov' "  N=" `n_prov'
+
+foreach f in spw scw {
+    quietly reghdfe conflict_any D if `base', absorb(sv `f') vce(cluster village_code)
+    local b_`f' = _b[D]
+    local s_`f' = _se[D]
+    local p_`f' = 2*ttail(e(df_r), abs(_b[D]/_se[D]))
+    local n_`f' = e(N)
+    di as text "  RESULT absorb(sv `f') = " %8.5f `b_`f'' " (" %7.5f `s_`f'' ")  p=" %6.4f `p_`f'' "  N=" `n_`f''
+}
+
+* sisa varians perlakuan untuk tiap penyerapan
 quietly summarize D if `base'
 local vD = r(Var)
-foreach f in sw edw20 edw10 epdw edsw {
-    capture quietly reghdfe D if `base', absorb(sv `f') residuals(_r)
-    if !_rc {
-        quietly summarize _r if `base'
-        di as text "    sisa varians D di bawah absorb(sv `f') = " %6.4f r(Var)/`vD'
-        drop _r
+foreach f in sw spw scw edw20 edw10 epdw edsw {
+    quietly reghdfe D if `base', absorb(sv `f') residuals(_rr)
+    quietly summarize _rr if `base'
+    local rv_`f' = r(Var)/`vD'
+    drop _rr
+}
+* untuk kolom caliper, sisa varians dihitung pada subsampelnya
+foreach k in 30 20 10 {
+    quietly summarize D if `base' & cal`k' == 1
+    local vk = r(Var)
+    quietly reghdfe D if `base' & cal`k' == 1, absorb(sv sw) residuals(_rr)
+    quietly summarize _rr if `base' & cal`k' == 1
+    local rv_cal`k' = r(Var)/`vk'
+    drop _rr
+}
+
+*-------------------------------------------------------------------------------
+* TABEL
+*-------------------------------------------------------------------------------
+capture program drop _st
+program define _st, rclass
+    args p
+    local s ""
+    if `p' < 0.10 local s "*"
+    if `p' < 0.05 local s "**"
+    if `p' < 0.01 local s "***"
+    return local s "`s'"
+end
+
+tempname fh
+file open `fh' using "5. output/tables/tab_onset_spatial_nb2005.tex", write replace text
+file write `fh' "% tab_onset_spatial_nb2005.tex" _n
+file write `fh' "% DIBANGKITKAN OTOMATIS oleh 1. dofiles/81_onset_support_decomposition_nb2005.do" _n
+file write `fh' "% JANGAN DIEDIT TANGAN." _n
+file write `fh' "\setlength{\tabcolsep}{4pt}\footnotesize" _n
+file write `fh' "\begin{tabular}{@{}p{0.46\textwidth}cccc@{}}" _n
+file write `fh' "\toprule" _n
+file write `fh' " & Estimate & (SE) & \$p\$ & Residual \\" _n
+file write `fh' " & & & & \$D\$ variance \\" _n
+file write `fh' "\midrule" _n
+file write `fh' "\multicolumn{5}{l}{\textit{Panel A. First-time margin under increasingly local comparison sets}} \\" _n
+
+_st `pA'
+file write `fh' "Baseline: same earthquake \$\times\$ wave & " %7.4f (`bA') "\$^{`r(s)'}\$ & (" %6.4f (`sA') ") & " %5.3f (`pA') " & " %5.3f (`rv_sw') " \\" _n
+_st `p_prov'
+file write `fh' "\quad and same province & " %7.4f (`b_prov') "\$^{`r(s)'}\$ & (" %6.4f (`s_prov') ") & " %5.3f (`p_prov') " & \multicolumn{1}{c}{---} \\" _n
+file write `fh' "\addlinespace" _n
+file write `fh' "\multicolumn{5}{l}{\quad\textit{Nearest opposite-status village within}} \\" _n
+foreach k in 30 20 10 {
+    _st `pC`k''
+    file write `fh' "\quad\quad `k' km & " %7.4f (`bC`k'') "\$^{`r(s)'}\$ & (" %6.4f (`sC`k'') ") & " %5.3f (`pC`k'') " & " %5.3f (`rv_cal`k'') " \\" _n
+}
+file write `fh' "\addlinespace" _n
+file write `fh' "\multicolumn{5}{l}{\quad\textit{Absorbing local geography instead of restricting the sample}} \\" _n
+_st `p_spw'
+file write `fh' "\quad\quad Earthquake \$\times\$ province & " %7.4f (`b_spw') "\$^{`r(s)'}\$ & (" %6.4f (`s_spw') ") & " %5.3f (`p_spw') " & " %5.3f (`rv_spw') " \\" _n
+_st `p_scw'
+file write `fh' "\quad\quad Earthquake \$\times\$ 25 km cell & " %7.4f (`b_scw') "\$^{`r(s)'}\$ & (" %6.4f (`s_scw') ") & " %5.3f (`p_scw') " & " %5.3f (`rv_scw') " \\" _n
+_st `p_edw20'
+file write `fh' "\quad\quad Earthquake \$\times\$ 20 km distance bin & " %7.4f (`b_edw20') "\$^{`r(s)'}\$ & (" %6.4f (`s_edw20') ") & " %5.3f (`p_edw20') " & " %5.3f (`rv_edw20') " \\" _n
+_st `p_epdw'
+file write `fh' "\quad\quad \quad and province & " %7.4f (`b_epdw') "\$^{`r(s)'}\$ & (" %6.4f (`s_epdw') ") & " %5.3f (`p_epdw') " & " %5.3f (`rv_epdw') " \\" _n
+_st `p_edsw'
+file write `fh' "\quad\quad \quad and 45\$^\circ\$ bearing sector & " %7.4f (`b_edsw') "\$^{`r(s)'}\$ & (" %6.4f (`s_edsw') ") & " %5.3f (`p_edsw') " & " %5.3f (`rv_edsw') " \\" _n
+file write `fh' "\addlinespace" _n
+
+file write `fh' "\multicolumn{5}{l}{\textit{Panel B. What the caliper changes: estimand composition or counterfactual}} \\" _n
+foreach k in 30 20 10 {
+    file write `fh' "\quad `k' km: (A) full sample & " %7.4f (`bA') " & & & \\" _n
+    file write `fh' "\quad\quad (B) local support, all controls & " %7.4f (`bB`k'') " & (" %6.4f (`sB`k'') ") & " %5.3f (`pB`k'') " & \\" _n
+    file write `fh' "\quad\quad (C) same treated, local controls & " %7.4f (`bC`k'') " & (" %6.4f (`sC`k'') ") & " %5.3f (`pC`k'') " & \\" _n
+    file write `fh' "\quad\quad A \$-\$ B, estimand composition & " %7.4f (`dAB`k'') " & & & \\" _n
+    file write `fh' "\quad\quad B \$-\$ C, localising the counterfactual & " %7.4f (`dBC`k'') " & & & \\" _n
+    file write `fh' "\addlinespace" _n
+}
+
+file write `fh' "\multicolumn{5}{l}{\textit{Panel C. The same restrictions on cleaner objects}} \\" _n
+_st `pw_full'
+file write `fh' "\emph{Warga} onset, no caliper & " %7.4f (`bw_full') "\$^{`r(s)'}\$ & (" %6.4f (`sw_full') ") & " %5.3f (`pw_full') " & \\" _n
+foreach k in 30 20 {
+    _st `pw`k''
+    file write `fh' "\quad within `k' km & " %7.4f (`bw`k'') "\$^{`r(s)'}\$ & (" %6.4f (`sw`k'') ") & " %5.3f (`pw`k'') " & \\" _n
+}
+_st `pband'
+file write `fh' "MMI \$[6,7)\$ against \$[5,6)\$, no caliper & " %7.4f (`bband') "\$^{`r(s)'}\$ & (" %6.4f (`sband') ") & " %5.3f (`pband') " & \\" _n
+foreach k in 30 20 {
+    if "`bbd`k''" != "" {
+        _st `pbd`k''
+        file write `fh' "\quad within `k' km & " %7.4f (`bbd`k'') "\$^{`r(s)'}\$ & (" %6.4f (`sbd`k'') ") & " %5.3f (`pbd`k'') " & \\" _n
     }
 }
+file write `fh' "\bottomrule" _n
+file write `fh' "\multicolumn{5}{p{0.86\textwidth}}{\footnotesize All rows estimate the effect of first exposure on villages with no conflict recorded in any earlier observed wave, absorbing stack-by-village effects and clustering at the village. The last column reports the share of treatment variance surviving the stated absorption, relative to the same sample under village and stack-by-wave effects: it is the power cost of each restriction. Panel B separates the two things a distance caliper does at once. Row (B) keeps only treated villages that have a comparison village within the stated distance but leaves the comparison set unrestricted, so B against A isolates the change in which treated villages enter. Row (C) then restricts the comparison set as well, so C against B isolates the change in counterfactual. Panel C repeats the exercise on the definition-stable \emph{warga} outcome and on the narrow intensity contrast. Geophysical site conditions (Vs30, elevation, slope) are not observed in this project, so the local comparison here is geometric rather than fully geophysical. \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.}\\" _n
+file write `fh' "\end{tabular}" _n
+file close `fh'
+di _n "  tabel ditulis ke 5. output/tables/tab_onset_spatial_nb2005.tex"
 
 di _n _dup(78) "="
 di "81_onset_support_decomposition_nb2005.do  DONE  $S_DATE $S_TIME"
