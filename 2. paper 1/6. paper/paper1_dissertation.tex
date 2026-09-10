@@ -1463,7 +1463,7 @@ average over horizons that are strongly negative at first and near zero later ca
 match a fresh-exposure estimate without either implying persistence. The direct
 evidence on duration is the event study, which places the effect in the wave of
 exposure and the wave after and finds the later horizons individually imprecise
-(Section~\ref{sec:results}). The benchmark TWFE is larger in magnitude
+(see the event study below). The benchmark TWFE is larger in magnitude
 ($-0.019$), but it weights cohorts differently and is the estimator the
 heterogeneity-robust methods are designed to correct, so we do not read that
 contrast as evidence on duration. The episodic dynamics speak to duration
@@ -1872,7 +1872,7 @@ The composite communal coefficient remains significant under kabupaten clusterin
 ($\ccCommunal$, SE $0.0061$) while the \emph{warga} coefficient does not
 (SE $0.0037$). Clustering is not shock-level inference, so we still do not read
 this table as fresh shock-robust evidence that communal conflict falls; that claim
-rests on the staggered estimators of Section~\ref{sec:results}. What the table does establish is the divergence: theft
+rests on the staggered estimators reported earlier in this section. What the table does establish is the divergence: theft
 rises where communal violence, however measured, does not. Robbery, the
 property-\emph{violent} act, does not rise ($\ccRobbery^{***}$), and assault is null.
 The composition is therefore not an artifact of comparing outcomes measured on
@@ -2706,24 +2706,27 @@ reversion, leaves the first-time margin unchanged at $+0.0068$ and makes the
 continuation decline \emph{larger}, not smaller, at $-0.0289$, so the matching
 attenuates that arm rather than creating it.
 
-The split also lets us put the framework's state-dependence assumption at risk
-rather than merely assert it. Section~\ref{sec:theory} holds that continuation is
-capacity-elastic while onset is trigger-elastic, which implies something that
-could have failed: the pre-determined capacity moderator that predicts the
-aggregate decline should not moderate first-time conflict. Interacting first
-exposure with baseline mobile signal inside the matched design, the onset
-interaction is $-0.0040$ (standard error $0.0060$, $p = 0.51$), against
-$-0.0201$ ($0.0071$) for the same moderator on the aggregate outcome under the
-preferred specification (Table~\ref{tab:signal_moderator}, column 2). The capacity moderator that strongly predicts the
-aggregate decline does not significantly moderate first-time conflict, which is
-what the framework expects if capacity is not the binding margin for a first
-episode; we state the limit alongside it, since the onset interaction is
-imprecise and its interval does not exclude moderation of a size that would
-matter. On the continuation side the interaction is $-0.0279$ ($0.0360$) and
-points in the predicted direction, turning a positive effect among villages
-without baseline signal into a negative one among villages with it, but with
-$559$ treated pre-exposure cells the relevant support is too small to
-distinguish that pattern from noise, and we do not read it as evidence.
+The split also lets us report how the capacity moderator behaves across the two
+arms, though it does not put the framework at risk in the way an earlier draft of
+this appendix claimed. Section~\ref{sec:theory} holds that continuation is
+capacity-elastic while onset is trigger-elastic, which would imply that the
+pre-determined moderator predicting the aggregate decline should not moderate
+first-time conflict. Interacting first exposure with baseline mobile signal inside
+the matched design, the onset interaction is $-0.0040$ (standard error $0.0060$,
+$p = 0.51$), against $-0.0201$ ($0.0071$) for the same moderator on the aggregate
+outcome under the preferred specification (Table~\ref{tab:signal_moderator},
+column 2). We do not read the onset null as confirmation. The timing placebo of
+Table~\ref{tab:onset_placebo_timing} shows that this design cannot identify the
+onset level at all, and a null estimated
+on a margin the design cannot identify carries no evidential weight either way; the
+interval is wide enough to contain moderation of a size that would matter. On the
+continuation side the interaction is $-0.0279$ ($0.0360$) and points in the
+predicted direction, turning a positive effect among villages without baseline
+signal into a negative one among villages with it, but with $559$ treated
+pre-exposure cells the relevant support is too small to distinguish that pattern
+from noise, and we do not read it as evidence either. The moderator evidence that
+the paper does rely on is the aggregate one, and it is reported in
+Section~\ref{subsec:mech_mobilization}.
 
 
 \begin{table}[H]
@@ -2836,6 +2839,16 @@ available we cannot say whether it is signal or noise.
     \label{tab:onset_placebo_timing}}
   \small
   \input{tables/tab_onset_placebo_timing_nb2005.tex}
+\end{table}
+
+
+\begin{table}[H]
+  \centering
+  \caption{The Composition Contrast Before and After Exposure\\
+    \textit{No pre-exposure divergence, a sharp jump at exposure.}%
+    \label{tab:comp_placebo_timing}}
+  \small
+  \input{tables/tab_comp_placebo_timing_nb2005.tex}
 \end{table}
 
 \paragraph{Onset under the same counterfactual.}
@@ -3439,7 +3452,7 @@ estimated, not a universal or mechanism-decomposed law.
 \label{subsec:limitations}
 
 Three kinds of limitation bound how far these results travel. The first is
-internal validity, set out in full above (Section~\ref{sec:robustness}):
+internal validity, set out in full in the checks above:
 identification rests on parallel trends conditional on baseline covariates rather
 than on experimental assignment, and the sign of the primary staggered estimate does
 not survive relative-magnitudes violations of that assumption larger than a
@@ -3482,7 +3495,7 @@ outcome, with dedicated reporting-artifact placebo outcomes
 (Section~\ref{sec:external}), but we cannot rule it out entirely. Seismic exposure,
 in turn, is a modeled ShakeMap intensity rather than a direct reading of local
 ground motion, so measurement error in exposure is consistent with
-attenuation toward zero. As in Section~\ref{sec:robustness} we do not treat the
+attenuation toward zero. As above, we do not treat the
 sign of that bias as guaranteed, because the missingness behind it varies
 systematically across waves. Village boundaries are harmonized from BPS shapefiles that are
 not exactly contemporaneous with every wave (Appendix~\ref{app:boundary}), which
@@ -4835,7 +4848,7 @@ report its failure because the same standard governs the external-validation
 exercise we discard in Appendix~\ref{app:snpk}. We do not read it as evidence for
 the contact-and-mobilisation account. That account rests on the composition
 contrast, which does survive the proportional test, and on the direct
-\emph{gotong royong} measurement. Appendix~\ref{app:het_extra} gives the
+\emph{gotong royong} measurement. The remainder of this appendix gives the
 interaction tables, the polarisation-versus-fractionalization collinearity, and
 the weaker ethnic counterparts in full.
 

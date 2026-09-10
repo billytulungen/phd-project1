@@ -237,12 +237,23 @@ def check_E():
         for i, ln in enumerate(lines):
             for m in re.finditer(r"\\label\{([^}]+)\}", ln):
                 labpos.setdefault(m.group(1), i)
-        # batas seksi berikutnya sesudah tiap label
-        secs = [i for i, ln in enumerate(lines) if re.match(r"\s*\\(section|subsection)\b", ln)]
+        # Batas wilayah label. Versi pertama memakai subseksi berikutnya sebagai batas
+        # dan itu keliru: label bernama "subsec:" sering menempel pada \paragraph, jadi
+        # wilayahnya menelan paragraf-paragraf sesudahnya dan setiap rujukan di sana
+        # dilaporkan sebagai rujukan-diri. Diukur 2026-09-10: satu alarm palsu dari satu
+        # alarm. Batas yang benar adalah perintah seksi berikutnya pada level yang sama
+        # atau lebih tinggi daripada perintah yang label itu menempel padanya.
+        LEVEL = {"section": 1, "subsection": 2, "subsubsection": 3, "paragraph": 4}
+        secs = []   # (baris, level)
+        for i, ln in enumerate(lines):
+            m = re.match(r"\s*\\(subsubsection|subsection|section|paragraph)\b", ln)
+            if m:
+                secs.append((i, LEVEL[m.group(1)]))
         for lab, li in labpos.items():
             if not lab.startswith(("sec:", "app:", "subsec:")):
                 continue
-            nxt = next((s for s in secs if s > li), len(lines))
+            own = next((lv for i, lv in reversed(secs) if i <= li), 1)
+            nxt = next((i for i, lv in secs if i > li and lv <= own), len(lines))
             body = "\n".join(lines[li:nxt])
             if re.search(r"\\ref\{" + re.escape(lab) + r"\}", body):
                 add("WARN", "E", f"{stem}: \\ref{{{lab}}} muncul di dalam seksi yang dilabelinya sendiri",
