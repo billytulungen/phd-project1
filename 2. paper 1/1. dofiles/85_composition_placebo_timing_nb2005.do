@@ -81,6 +81,61 @@ gen byte lagfar = (rel >= 4) if !mi(rel)
 replace lagfar = 0 if mi(lagfar)
 egen pw = group(prov_id wave_num)
 
+*-------------------------------------------------------------------------------
+* DIAGNOSTIK DUKUNGAN KOHORT (ditambahkan 2026-09-10).
+*
+* Modul kejahatan hanya ada di lima gelombang: 2005, 2008, 2018, 2021, 2024.
+* Gelombang 2011 dan 2014 hilang, jadi indeks `rel` berlubang dan tiap sel
+* waktu-peristiwa diisi oleh KUMPULAN KOHORT YANG BERBEDA. Akibatnya selisih
+* lag0 dikurangi lead2 bukan lintasan satu kohort, melainkan selisih dua
+* koefisien yang diestimasi pada desa yang sebagian besar tidak beririsan.
+* Blok ini mengukur irisannya supaya klaim di naskah bisa dibatasi dengan angka,
+* bukan dengan kata sifat.
+*-------------------------------------------------------------------------------
+di _n _dup(78) "="
+di "DUKUNGAN KOHORT PER SEL WAKTU-PERISTIWA"
+di _dup(78) "="
+di as text "  peta kohort x waktu-peristiwa (desa-gelombang):"
+tab g_wave rel if !mi(rel)
+
+* Kutip makro bersarang pernah memicu rc=198 di proyek ini, jadi
+* daftar kohort disalin ke satu makro bernama tetap sebelum dicetak.
+foreach r in -4 -3 -2 -1 0 1 {
+    local nm = cond(`r' < 0, "m" + string(abs(`r')), "p" + string(`r'))
+    qui levelsof g_wave if rel == `r', local(KHERE)
+    local K`nm' "`KHERE'"
+    qui count if rel == `r'
+    di as text "  RESULT support_rel`nm' : kohort {`KHERE'}   desa-gelombang = " r(N)
+}
+
+* Irisan yang menopang PELEBARAN lag0 - lead2. Kalau irisannya kosong, selisih
+* itu SEPENUHNYA lintas-kohort dan tidak ada satu desa pun yang menyumbang
+* kedua sel.
+local BOTH ""
+foreach k of local Km2 {
+    local hit : list k in Kp0
+    if `hit' local BOTH "`BOTH' `k'"
+}
+local BOTH = trim("`BOTH'")
+di as text "  RESULT cohorts_rel_m2  = `Km2'"
+di as text "  RESULT cohorts_rel_p0  = `Kp0'"
+di as text "  RESULT cohorts_in_BOTH = `BOTH'"
+if "`BOTH'" == "" {
+    di as text "  RESULT n_villages_both_cells = 0   (selisih sepenuhnya lintas-kohort)"
+}
+else {
+    tempvar inboth
+    gen byte `inboth' = 0
+    foreach k of local BOTH {
+        qui replace `inboth' = 1 if g_wave == `k'
+    }
+    qui count if `inboth' == 1 & rel == 0
+    local nb = r(N)
+    qui count if `inboth' == 1 & rel == -2
+    di as text "  RESULT n_villagewaves_both_cells = " `nb' " di rel=0 dan " r(N) " di rel=-2"
+    drop `inboth'
+}
+
 foreach y in d_tc d_tw {
     local nm = cond("`y'"=="d_tc", "pencurian-komunal", "pencurian-warga")
     di _n _dup(78) "-"

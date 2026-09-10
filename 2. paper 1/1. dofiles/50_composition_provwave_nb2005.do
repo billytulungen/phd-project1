@@ -141,12 +141,22 @@ if !_rc {
 di _n _dup(78) "="
 di "RINGKASAN: koefisien per outcome, A (wave FE) lawan B (prov x wave)"
 di _dup(78) "="
+* `r(table)` TIDAK bertahan melewati `estimates restore`: ia hasil r() dari
+* perintah estimasi terakhir dan dikosongkan oleh restore, sehingga versi
+* sebelumnya mencetak titik untuk kelima luaran (log 9 Sep 2026 01:44). Yang
+* bertahan adalah e(), jadi ambil lewat _b[] dan _se[].
 estimates restore A
-matrix a = r(table)
-estimates restore B
-matrix b = r(table)
 forvalues j = 1/5 {
-    di as text "  outcome `j':  A=" %8.4f a[1,`j'] " (" %6.4f a[2,`j'] ")" ///
-       "   B=" %8.4f b[1,`j'] " (" %6.4f b[2,`j'] ")"
+    local aB`j' = _b[`j'.outcome#c.D_treat]
+    local aS`j' = _se[`j'.outcome#c.D_treat]
+}
+estimates restore B
+forvalues j = 1/5 {
+    local bB`j' = _b[`j'.outcome#c.D_treat]
+    local bS`j' = _se[`j'.outcome#c.D_treat]
+}
+forvalues j = 1/5 {
+    di as text "  outcome `j':  A=" %8.4f `aB`j'' " (" %6.4f `aS`j'' ")" ///
+       "   B=" %8.4f `bB`j'' " (" %6.4f `bS`j'' ")"
 }
 log close

@@ -707,6 +707,18 @@ _pystep "Z.1c" "`GIS_PYTHON'" "1. dofiles/coverage/run_all_builders.py"
 * temuan BLOCK, sehingga runner menghentikan pipeline.
 _pystep "Z.1d" "`GIS_PYTHON'" "1. dofiles/coverage/verify_manuscript.py"
 
+* -- Z.1e: GERBANG PERINTAH STATA -------------------------------------------
+* Didaftarkan 2026-09-10. Z.1d memeriksa apakah ANGKA di naskah punya sumber;
+* ia tidak bisa melihat perintah yang berhasil sambil menghitung hal yang salah.
+* Yang dicari di sini adalah pola diam: _b[] dipakai sesudah `capture` estimasi
+* tanpa cek _rc (nilainya dari estimasi sebelumnya), r(table) sesudah
+* `estimates restore` (matriksnya kosong, terbukti di log 50_composition_provwave
+* 9 Sep 2026 yang mencetak titik untuk kelima luaran), _rc warisan dari perintah
+* tanpa capture, reghdfe tanpa vce() yang SE-nya tetap dilaporkan, operator lag
+* L. pada gelombang PODES yang tidak berjarak sama, dan mmi_mean tanpa lag.
+* Ketiganya pernah benar-benar terjadi di proyek ini.
+_pystep "Z.1e" "`GIS_PYTHON'" "1. dofiles/coverage/scan_stata_commands.py"
+
 * ── Z.2: bersihkan scratch di 3. temp ────────────────────────────────────────
 * `3. temp/` bukan folder scratch meski namanya begitu: di dalamnya bercampur
 * file DURABLE (keluaran Tier A yang mahal, dipakai lintas sesi) dengan file

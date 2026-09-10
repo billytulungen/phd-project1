@@ -241,15 +241,27 @@ forvalues k = 1/`n_bases' {
 
     * Drop KRB variables (will replace)
     drop in_sample
-    capture drop krb_medium_high min_no_krb
+    capture drop krb_medium_high
+    capture drop min_no_krb
 
     * Drop existing MMI lag variables (will reconstruct from native boundaries)
-    capture drop L1_mmi_mean L2_mmi_mean L3_mmi_mean
-    capture drop L1_D_mmi5   L2_D_mmi5   L3_D_mmi5
-    capture drop L1_D_mmi6   L2_D_mmi6   L3_D_mmi6
-    capture drop L1_D_mmi7   L2_D_mmi7   L3_D_mmi7
-    capture drop L1_n_events  L2_n_events  L3_n_events
-    capture drop L_mmi_mean   L_D_mmi6
+    capture drop L1_mmi_mean
+    capture drop L2_mmi_mean
+    capture drop L3_mmi_mean
+    capture drop L1_D_mmi5
+    capture drop L2_D_mmi5
+    capture drop L3_D_mmi5
+    capture drop L1_D_mmi6
+    capture drop L2_D_mmi6
+    capture drop L3_D_mmi6
+    capture drop L1_D_mmi7
+    capture drop L2_D_mmi7
+    capture drop L3_D_mmi7
+    capture drop L1_n_events
+    capture drop L2_n_events
+    capture drop L3_n_events
+    capture drop L_mmi_mean
+    capture drop L_D_mmi6
 
     * ── Merge native in_sample ──────────────────────────────────────────────
     merge m:1 id_parent_2003 using `native_insample_`yr'', ///

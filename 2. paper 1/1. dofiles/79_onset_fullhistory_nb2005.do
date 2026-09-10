@@ -128,7 +128,10 @@ di _dup(78) "="
 
 foreach def in window full {
     di as text _n "  ================ definisi: `def' ================"
-    capture drop mcell has_t has_c matched
+    capture drop mcell
+    capture drop has_t
+    capture drop has_c
+    capture drop matched
     egen mcell = group(stack_id pre_conf_m1 ever_pre_`def' pop_t road_b pol_b)
     bysort mcell: egen has_t = max(treated == 1)
     bysort mcell: egen has_c = max(treated == 0)
@@ -172,7 +175,10 @@ foreach def in window full {
 di _n _dup(78) "="
 di "C. GEMPA SAMA x PROVINSI SAMA, DEFINISI RIWAYAT PENUH"
 di _dup(78) "="
-capture drop mcell has_t has_c matched
+capture drop mcell
+capture drop has_t
+capture drop has_c
+capture drop matched
 egen mcell = group(stack_id prov_id pre_conf_m1 ever_pre_full pop_t road_b pol_b)
 bysort mcell: egen has_t = max(treated == 1)
 bysort mcell: egen has_c = max(treated == 0)
@@ -199,13 +205,17 @@ di as text "    RESULT fullhist same-province, klaster gempa: SE = " %7.5f `seq_
 di _n _dup(78) "="
 di "D. UJI SELISIH ANTARLENGAN, DEFINISI RIWAYAT PENUH"
 di _dup(78) "="
-capture drop mcell has_t has_c matched
+capture drop mcell
+capture drop has_t
+capture drop has_c
+capture drop matched
 egen mcell = group(stack_id pre_conf_m1 ever_pre_full pop_t road_b pol_b)
 bysort mcell: egen has_t = max(treated == 1)
 bysort mcell: egen has_c = max(treated == 0)
 gen byte matched = (has_t == 1 & has_c == 1)
 
-capture drop grp gsw
+capture drop grp
+capture drop gsw
 gen byte grp = ever_pre_full
 egen gsw = group(grp sw)
 quietly reghdfe conflict_any i.grp#c.D if matched == 1, absorb(sv gsw) ///

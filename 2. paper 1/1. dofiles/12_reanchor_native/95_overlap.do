@@ -87,7 +87,10 @@ foreach A of local ANCHORS {
 
         * treated = this cohort; controls = not yet treated when g is treated,
         * which is what `notyet` uses: later cohorts plus the never-exposed.
-        capture drop _T _use _ps _w
+        capture drop _T
+        capture drop _use
+        capture drop _ps
+        capture drop _w
         gen byte _T = (g_wave == `g')
         gen byte _use = (g_wave == `g') | (g_wave == 0) | (g_wave > `g')
         qui count if _T == 1 & _use == 1

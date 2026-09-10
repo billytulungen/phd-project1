@@ -114,7 +114,8 @@ local nA = e(N)
 di as text "  RESULT A baseline penuh = " %8.5f `bA' " (" %7.5f `sA' ")  p=" %6.4f `pA' "  N=" `nA'
 
 foreach k in 30 20 10 {
-    capture drop _ts tsup
+    capture drop _ts
+    capture drop tsup
     gen byte _ts = (treated == 1 & cal`k' == 1)
     bysort sv: egen tsup = max(_ts)
 
@@ -228,12 +229,16 @@ di _n _dup(78) "="
 di "SPESIFIKASI PELENGKAP"
 di _dup(78) "="
 egen spw = group(stack_id prov_id wave_num)
-capture drop cellid scw
+capture drop cellid
+capture drop scw
 egen cellid = group(stack_id cell25)
 egen scw = group(cellid wave_num)
 
 * provinsi sama: sel padanan dibangun ulang dengan provinsi
-capture drop mcellp htp hcp matchedp
+capture drop mcellp
+capture drop htp
+capture drop hcp
+capture drop matchedp
 egen mcellp = group(stack_id prov_id pre_conf_m1 everpre_conflict_any pop_t road_b pol_b)
 bysort mcellp: egen htp = max(treated == 1)
 bysort mcellp: egen hcp = max(treated == 0)

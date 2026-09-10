@@ -255,7 +255,8 @@ restore
 * 2026-08-12 run, and a figure that silently disappears is worse than one that
 * costs a second logit. This is the same model as the "ever" row of the table,
 * so the figure and the table cannot drift apart.
-capture drop ps_ever trt_ever
+capture drop ps_ever
+capture drop trt_ever
 quietly gen byte trt_ever = inrange(g_wave, 3, 8) if inrange(g_wave, 3, 8) | g_wave == 0
 quietly logit trt_ever $ctrl_base
 quietly predict double ps_ever if e(sample), pr

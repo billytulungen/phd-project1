@@ -436,7 +436,8 @@ foreach y of local OUTCOMES {
         * outcome uses a smaller one breaks the FWL identity and the guard below
         * skipped those two outcomes on the 2026-08-12 run. Conditioning both on
         * the outcome's own non-missing sample fixes it.
-        capture drop _yr _xr
+        capture drop _yr
+        capture drop _xr
         quietly reghdfe `y'  if esamp & !missing(`y'), absorb(sv sw) residuals(_yr)
         quietly reghdfe `tv' if esamp & !missing(`y'), absorb(sv sw) residuals(_xr)
         quietly regress _yr _xr, cluster(stack_id)

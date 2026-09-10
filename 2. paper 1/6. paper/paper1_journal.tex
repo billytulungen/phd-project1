@@ -1342,149 +1342,12 @@ Table~\ref{tab:onset_inference}, which collects every inference choice for this
 margin. Neither check overturns the sign or the magnitude; both widen the interval.
 
 
-\paragraph{What the longer look-back changes.}
-The correction does more for the continuation arm than for the onset arm. Because
-the short-window flag placed genuinely conflict-experienced villages in the onset
-arm, it was diluting the arm it removed them from: under the full observed history
-the continuation estimate moves from $-0.0265$ (standard error $0.0166$), which
-does not clear conventional levels, to $-0.0578$ ($0.0176$, $p = 0.001$). The
-first-time margin barely moves, from $+0.0070$ to $+0.0067$. The definition that
-makes the paper's title accurate therefore also sharpens the contrast the paper is
-about, which is the opposite of what a fragile split would do.
-
-Because the two margins are estimated on separate samples, the paper has so far
-juxtaposed them rather than tested them against each other. Stacking the two arms
-while letting the earthquake-by-wave effects remain arm-specific, so each arm keeps
-its own counterfactual, the difference between the continuation and first-time
-margins is $-0.0338$: $+0.0073$ (standard error $0.0027$) on the first-time arm
-against $-0.0265$ ($0.0164$) on the continuation arm, both read off the stacked
-sample (Appendix Table~\ref{tab:onset_inference}, Panel C). It is significant under
-village clustering ($p = 0.043$), marginal under earthquake clustering
-($p = 0.083$), and not significant under a wild cluster bootstrap ($p = 0.141$).
-
-Under the full observed history the same contrast is better identified, for the
-reason just given: the window definition was mixing conflict-experienced villages
-into the onset arm and shrinking the gap it was being asked to detect. The
-difference is $-0.0645$, significant under village clustering ($p < 0.001$), under
-earthquake clustering ($p = 0.007$), and under the wild cluster bootstrap
-($p = 0.035$), which is the test the window definition did not pass. We therefore
-state the state dependence as a result rather than as a juxtaposition, with one
-boundary attached: it is the \emph{difference} between the margins that clears
-the most demanding inference, while the onset level on its own remains marginal
-there ($p = 0.21$ on the risk-set sample). The claim the evidence supports is that
-the two margins respond differently, not that either level is established under
-every inference the paper reports. Panel D of
-Appendix Table~\ref{tab:onset_inference} also reports the split without matching on the
-pre-period outcome, which is the step that would most plausibly manufacture
-reversion: the first-time margin is unchanged at $+0.0068$ and the continuation
-decline is \emph{larger}, not smaller, at $-0.0289$, so the matching attenuates
-that arm rather than creating it.
-
-The pre-determined capacity moderator of Section~\ref{subsec:mech_mobilisation},
-baseline mobile-phone signal, predicts the average decline
-(Table~\ref{tab:signal_moderator}) but does not significantly moderate first-time
-onset ($-0.0040$, standard error $0.0060$). We report that null for completeness
-and draw no support from it. A null on a margin this design cannot identify is not
-evidence for the framework, and the interval is in any case wide enough to contain
-moderation of a size that would matter (Appendix~\ref{app:local_detail}).
-
 \begin{table}[H]
   \centering
   \caption{Onset and Reversion in the Matched Within-Earthquake Design\label{tab:onset}}
   \small
   \input{tables/tab_onset_nb2005.tex}
 \end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Onset Classified Over the Full Observed Conflict History\\
-    \textit{Rebuilding the history flag from every pre-earthquake PODES wave
-    leaves the first-time margin intact and sharpens the contrast between margins.}%
-    \label{tab:onset_fullhistory}}
-  \small
-  \input{tables/tab_onset_fullhistory_nb2005.tex}
-\end{table}
-
-
-\paragraph{How local is the comparison?}
-One feature of the onset arm has to be confronted rather than noted. Conditioning
-on villages with no recorded conflict fixes the pre-exposure outcome at zero by
-construction, so the pre-period carries almost none of the identifying content and
-what must be believed is closer to a cross-sectional statement: that villages above
-and below the damage threshold within the same earthquake would have faced
-comparable onset risk. Realised shaking is not assigned by lottery. It falls with
-distance from the rupture and varies with topography and site conditions, and the
-matching set out above balances population and distance to the district capital and
-comes close on road access and a police post, standardised differences of $0.11$
-and $0.14$, none of which determines MMI. The geometry is not reassuring on its face: treated villages
-in the matched sample sit a median of $54$ km from the epicentre against $153$ km
-for their comparison villages, and only $64$ percent of treated villages have any
-comparison village within $30$ km.
-
-Table~\ref{tab:onset_spatial} therefore rebuilds the comparison set to be local in
-space, in two ways, and reports everything it finds. Restricting to treated
-villages with a comparison village within $30$, $20$ and $10$ km leaves the
-estimate at $+0.0044$, $+0.0033$ and $+0.0035$; absorbing local geography instead
-of restricting the sample leaves $+0.0039$ under earthquake-by-province-by-wave
-effects, $+0.0061$ under earthquake-by-25\,km-cell-by-wave effects, and between
-$-0.0008$ and $+0.0023$ once epicentral distance bins are absorbed. Every one of
-these is positive except the last, and none is significant at conventional levels.
-We state that plainly: the local comparisons do not establish the effect on their
-own.
-
-They also do not overturn it, and the reason is worth separating from wishful
-reading. The tightest specifications remove almost all of the variation they are
-being asked to use: the share of treatment variance surviving absorption falls from
-$31$ percent under the baseline to $6.6$, $6.2$ and $4.8$ percent once distance
-bins, province and bearing sector are absorbed, and to $4.4$ percent under the
-$25$\,km cell. The confidence interval of every specification in Panel~A contains
-the baseline estimate of $+0.0067$. What the exercise establishes is that the local
-data cannot distinguish the baseline effect from zero, not that they favour zero.
-
-Panel~B separates the two things a distance caliper does at once, since it changes
-both the comparison group and which treated villages enter the estimand. Keeping
-only treated villages with local support but leaving the comparison set unrestricted
-gives $+0.0030$ at $30$ km and $+0.0037$ at $20$ km, so almost the whole attenuation
-is a change in \emph{which villages are compared}, not in \emph{what they are
-compared against}: localising the counterfactual on top of that moves the estimate
-by $-0.0014$ and $+0.0003$. At $10$ km the pattern reverses, with the composition
-step worth nothing and the counterfactual step worth $+0.0033$, but that is the
-smallest and least precise sample and we do not lean on it.
-
-Panel~C applies the same restrictions to two cleaner objects. On the
-definition-stable \emph{warga} outcome the margin is $+0.0063$ without a caliper and
-$+0.0044$ within $30$ km, still significant at $10$ percent on a tighter standard
-error than the composite achieves. The narrow intensity contrast, MMI $[6,7)$
-against $[5,6)$, gives $+0.0080$ without a caliper, and that sample is
-geometrically far better matched than the full one, with a median distance to the
-nearest opposite-status village of $23$ km against $91$ km. Within $30$ km it falls
-to $+0.0040$.
-
-Two facts decide how the null results in Panel~A should be read, and
-Table~\ref{tab:local_balance} reports both. The first is that the geographic
-restriction does what it is meant to do. In the matched same-earthquake sample
-treated villages sit on average $68$ km from the epicentre against $171$ km for their
-comparison villages, a standardised difference of $-1.29$; requiring a shared
-province narrows that to $-1.02$, and requiring a comparison village within $30$
-km closes it to $+0.04$. On that dimension the local sample is balanced. The other
-covariates are close: within $30$ km the largest standardised difference is $-0.13$
-on distance to the district capital, against the conventional $0.10$ threshold and
-well inside the $0.25$ the matching targets. The same-province column is the
-exception, with a log-population difference of $-0.30$, which is one reason we do
-not treat it as strictly dominating the others. The restriction is therefore doing the work the objection asks of
-it, not merely shrinking the sample.
-
-The second is what those samples could have detected. At $80$ percent power and a
-$5$ percent test, the smallest effect the baseline could reject the null against is
-$0.0062$, which is $0.29$ of the counterfactual onset rate. Within $30$ km that
-minimum rises to $0.0085$, or $0.46$ of the base rate, and within $10$ km to
-$0.0131$, or $0.60$. The headline effect of $+0.0067$ is \emph{below} the minimum
-detectable effect of every caliper specification. Those specifications could not
-have rejected the null against an effect of the size we estimate even had it been
-exactly true, so their failure to reject carries almost no information about
-whether the effect is there. That is the precise sense in which we read them as
-imprecise rather than as evidence of absence, and it is a statement about power
-that can be checked rather than an appeal to it.
 
 \paragraph{A falsification test the onset design does not pass.}
 Every placebo reported so far tests the level or tests chance. None tests
@@ -1566,41 +1429,6 @@ was pushed up relative to their recorded acceleration.
 
 \begin{table}[H]
   \centering
-  \caption{The First-Time Margin Under Local Spatial Comparison\\
-    \textit{Positive throughout, significant nowhere once the comparison is made
-    local, and the confidence interval of every specification contains the
-    baseline.}%
-    \label{tab:onset_spatial}}
-  \small
-  \input{tables/tab_onset_spatial_nb2005.tex}
-\end{table}
-
-
-\begin{table}[H]
-  \centering
-  \caption{Balance and Detectable Effects in the Local Comparison\\
-    \textit{The distance caliper closes the geographic gap it is meant to close,
-    and no caliper specification could have detected an effect the size of the
-    headline.}%
-    \label{tab:local_balance}}
-  \small
-  \input{tables/tab_local_balance_nb2005.tex}
-\end{table}
-
-
-\begin{table}[H]
-  \centering
-  \caption{Holding Recorded Ground Motion and the Intensity Conversion Fixed\\
-    \textit{The first-time margin survives exposure built from instrumental
-    acceleration and survives absorbing the conversion residual.}%
-    \label{tab:onset_site}}
-  \small
-  \input{tables/tab_onset_site_nb2005.tex}
-\end{table}
-
-
-\begin{table}[H]
-  \centering
   \caption{Falsification: the Onset Design Run Before the Earthquake\\
     \textit{Villages about to be shaken were already more likely to report a first
     episode, by more than the effect estimated at exposure.}%
@@ -1609,38 +1437,9 @@ was pushed up relative to their recorded acceleration.
   \input{tables/tab_onset_placebo_timing_nb2005.tex}
 \end{table}
 
-\paragraph{Onset under the same counterfactual.}
-The composition contrast weakens when the province-specific counterfactual is
-imposed at the earthquake level (Section~\ref{subsec:comp_provwave_eq}), and
-consistency requires asking the same of the onset margin rather than only of the finding it happens to damage. The onset
-design is already within earthquake, since it compares villages shaken at
-MMI$\geq$VI with villages that felt the same shock at sub-damaging intensity, so
-province-specific trajectories are largely differenced out by construction. We
-remove them explicitly in two ways (Table~\ref{tab:onset_preferred}). Requiring
-treated and comparison villages to share a province leaves the estimate at
-$+0.0068$ (standard error $0.0024$) against a baseline of $+0.0070$, still
-significant at 5 percent when the earthquake rather than the village is the
-cluster, on 106,611 village-waves across all 24 matched earthquakes. Adding
-province-by-wave effects on top of the stack-by-village and stack-by-wave effects
-the design already carries weakens the estimate to $+0.0027$ ($p = 0.27$). However,
-that specification absorbs most of the variation left after matching. We report both
-rather than choose. These are different restrictions and they give different answers, so we state
-the comparison narrowly. Requiring a shared province, which addresses the confound
-directly, leaves the onset estimate intact. Absorbing province-by-wave effects on
-top of a design that is already within earthquake does not, and under that
-specification the onset estimate is not distinguishable from zero. Section~\ref{sec:intro}
-leads with the onset margin because of the matched estimate and the inference
-checks that accompany it, not because it clears every restriction the composition
-contrast fails.
 
-\begin{table}[H]
-  \centering
-  \caption{Onset under the Preferred Counterfactual\label{tab:onset_preferred}}
-  \input{tables/tab_onset_preferred_nb2005.tex}
-\end{table}
+The rest of the battery for this margin is in Appendix~\ref{app:onset_full}: the longer look-back that reclassifies the two arms, the local-geography calipers and their power calculation, the checks that hold recorded ground motion and the intensity conversion fixed, and the version under the counterfactual the composition contrast is held to. None of it rescues the margin, and we report it so that the failure above is read against the full attempt rather than a selected part of it.
 
-
-%===============================================================================
 \subsection{Threats to Identification and Robustness}
 \label{sec:robustness}
 
@@ -2911,6 +2710,214 @@ zero, so unobserved selection would have to run opposite to the observed selecti
 covariates to overturn the result. Nor is the effect an artifact of spatial
 correlation in the errors: Conley spatial-HAC standard errors \citep{conley1999} keep
 it significant at 1 percent (Appendix~\ref{app:robust_detail}).
+
+\section{The First-Time Margin: Full Battery}
+\label{app:onset_full}
+
+This appendix collects the estimates for the first-time margin that Section~\ref{subsec:local} sets aside. We report them in full because a margin abandoned on the strength of one falsification deserves to be shown at its strongest first.
+
+\paragraph{What the longer look-back changes.}
+The correction does more for the continuation arm than for the onset arm. Because
+the short-window flag placed genuinely conflict-experienced villages in the onset
+arm, it was diluting the arm it removed them from: under the full observed history
+the continuation estimate moves from $-0.0265$ (standard error $0.0166$), which
+does not clear conventional levels, to $-0.0578$ ($0.0176$, $p = 0.001$). The
+first-time margin barely moves, from $+0.0070$ to $+0.0067$. The definition that
+makes the paper's title accurate therefore also sharpens the contrast the paper is
+about, which is the opposite of what a fragile split would do.
+
+Because the two margins are estimated on separate samples, the paper has so far
+juxtaposed them rather than tested them against each other. Stacking the two arms
+while letting the earthquake-by-wave effects remain arm-specific, so each arm keeps
+its own counterfactual, the difference between the continuation and first-time
+margins is $-0.0338$: $+0.0073$ (standard error $0.0027$) on the first-time arm
+against $-0.0265$ ($0.0164$) on the continuation arm, both read off the stacked
+sample (Appendix Table~\ref{tab:onset_inference}, Panel C). It is significant under
+village clustering ($p = 0.043$), marginal under earthquake clustering
+($p = 0.083$), and not significant under a wild cluster bootstrap ($p = 0.141$).
+
+Under the full observed history the same contrast is better identified, for the
+reason just given: the window definition was mixing conflict-experienced villages
+into the onset arm and shrinking the gap it was being asked to detect. The
+difference is $-0.0645$, significant under village clustering ($p < 0.001$), under
+earthquake clustering ($p = 0.007$), and under the wild cluster bootstrap
+($p = 0.035$), which is the test the window definition did not pass. We therefore
+state the state dependence as a result rather than as a juxtaposition, with one
+boundary attached: it is the \emph{difference} between the margins that clears
+the most demanding inference, while the onset level on its own remains marginal
+there ($p = 0.21$ on the risk-set sample). The claim the evidence supports is that
+the two margins respond differently, not that either level is established under
+every inference the paper reports. Panel D of
+Appendix Table~\ref{tab:onset_inference} also reports the split without matching on the
+pre-period outcome, which is the step that would most plausibly manufacture
+reversion: the first-time margin is unchanged at $+0.0068$ and the continuation
+decline is \emph{larger}, not smaller, at $-0.0289$, so the matching attenuates
+that arm rather than creating it.
+
+The pre-determined capacity moderator of Section~\ref{subsec:mech_mobilisation},
+baseline mobile-phone signal, predicts the average decline
+(Table~\ref{tab:signal_moderator}) but does not significantly moderate first-time
+onset ($-0.0040$, standard error $0.0060$). We report that null for completeness
+and draw no support from it. A null on a margin this design cannot identify is not
+evidence for the framework, and the interval is in any case wide enough to contain
+moderation of a size that would matter (Appendix~\ref{app:local_detail}).
+
+\begin{table}[H]
+  \centering
+  \caption{Onset Classified Over the Full Observed Conflict History\\
+    \textit{Rebuilding the history flag from every pre-earthquake PODES wave
+    leaves the first-time margin intact and sharpens the contrast between margins.}%
+    \label{tab:onset_fullhistory}}
+  \small
+  \input{tables/tab_onset_fullhistory_nb2005.tex}
+\end{table}
+
+\paragraph{How local is the comparison?}
+One feature of the onset arm has to be confronted rather than noted. Conditioning
+on villages with no recorded conflict fixes the pre-exposure outcome at zero by
+construction, so the pre-period carries almost none of the identifying content and
+what must be believed is closer to a cross-sectional statement: that villages above
+and below the damage threshold within the same earthquake would have faced
+comparable onset risk. Realised shaking is not assigned by lottery. It falls with
+distance from the rupture and varies with topography and site conditions, and the
+matching set out above balances population and distance to the district capital and
+comes close on road access and a police post, standardised differences of $0.11$
+and $0.14$, none of which determines MMI. The geometry is not reassuring on its face: treated villages
+in the matched sample sit a median of $54$ km from the epicentre against $153$ km
+for their comparison villages, and only $64$ percent of treated villages have any
+comparison village within $30$ km.
+
+Table~\ref{tab:onset_spatial} therefore rebuilds the comparison set to be local in
+space, in two ways, and reports everything it finds. Restricting to treated
+villages with a comparison village within $30$, $20$ and $10$ km leaves the
+estimate at $+0.0044$, $+0.0033$ and $+0.0035$; absorbing local geography instead
+of restricting the sample leaves $+0.0039$ under earthquake-by-province-by-wave
+effects, $+0.0061$ under earthquake-by-25\,km-cell-by-wave effects, and between
+$-0.0008$ and $+0.0023$ once epicentral distance bins are absorbed. Every one of
+these is positive except the last, and none is significant at conventional levels.
+We state that plainly: the local comparisons do not establish the effect on their
+own.
+
+They also do not overturn it, and the reason is worth separating from wishful
+reading. The tightest specifications remove almost all of the variation they are
+being asked to use: the share of treatment variance surviving absorption falls from
+$31$ percent under the baseline to $6.6$, $6.2$ and $4.8$ percent once distance
+bins, province and bearing sector are absorbed, and to $4.4$ percent under the
+$25$\,km cell. The confidence interval of every specification in Panel~A contains
+the baseline estimate of $+0.0067$. What the exercise establishes is that the local
+data cannot distinguish the baseline effect from zero, not that they favour zero.
+
+Panel~B separates the two things a distance caliper does at once, since it changes
+both the comparison group and which treated villages enter the estimand. Keeping
+only treated villages with local support but leaving the comparison set unrestricted
+gives $+0.0030$ at $30$ km and $+0.0037$ at $20$ km, so almost the whole attenuation
+is a change in \emph{which villages are compared}, not in \emph{what they are
+compared against}: localising the counterfactual on top of that moves the estimate
+by $-0.0014$ and $+0.0003$. At $10$ km the pattern reverses, with the composition
+step worth nothing and the counterfactual step worth $+0.0033$, but that is the
+smallest and least precise sample and we do not lean on it.
+
+Panel~C applies the same restrictions to two cleaner objects. On the
+definition-stable \emph{warga} outcome the margin is $+0.0063$ without a caliper and
+$+0.0044$ within $30$ km, still significant at $10$ percent on a tighter standard
+error than the composite achieves. The narrow intensity contrast, MMI $[6,7)$
+against $[5,6)$, gives $+0.0080$ without a caliper, and that sample is
+geometrically far better matched than the full one, with a median distance to the
+nearest opposite-status village of $23$ km against $91$ km. Within $30$ km it falls
+to $+0.0040$.
+
+Two facts decide how the null results in Panel~A should be read, and
+Table~\ref{tab:local_balance} reports both. The first is that the geographic
+restriction does what it is meant to do. In the matched same-earthquake sample
+treated villages sit on average $68$ km from the epicentre against $171$ km for their
+comparison villages, a standardised difference of $-1.29$; requiring a shared
+province narrows that to $-1.02$, and requiring a comparison village within $30$
+km closes it to $+0.04$. On that dimension the local sample is balanced. The other
+covariates are close: within $30$ km the largest standardised difference is $-0.13$
+on distance to the district capital, against the conventional $0.10$ threshold and
+well inside the $0.25$ the matching targets. The same-province column is the
+exception, with a log-population difference of $-0.30$, which is one reason we do
+not treat it as strictly dominating the others. The restriction is therefore doing the work the objection asks of
+it, not merely shrinking the sample.
+
+The second is what those samples could have detected. At $80$ percent power and a
+$5$ percent test, the smallest effect the baseline could reject the null against is
+$0.0062$, which is $0.29$ of the counterfactual onset rate. Within $30$ km that
+minimum rises to $0.0085$, or $0.46$ of the base rate, and within $10$ km to
+$0.0131$, or $0.60$. The headline effect of $+0.0067$ is \emph{below} the minimum
+detectable effect of every caliper specification. Those specifications could not
+have rejected the null against an effect of the size we estimate even had it been
+exactly true, so their failure to reject carries almost no information about
+whether the effect is there. That is the precise sense in which we read them as
+imprecise rather than as evidence of absence, and it is a statement about power
+that can be checked rather than an appeal to it.
+
+\begin{table}[H]
+  \centering
+  \caption{The First-Time Margin Under Local Spatial Comparison\\
+    \textit{Positive throughout, significant nowhere once the comparison is made
+    local, and the confidence interval of every specification contains the
+    baseline.}%
+    \label{tab:onset_spatial}}
+  \small
+  \input{tables/tab_onset_spatial_nb2005.tex}
+\end{table}
+
+
+\begin{table}[H]
+  \centering
+  \caption{Balance and Detectable Effects in the Local Comparison\\
+    \textit{The distance caliper closes the geographic gap it is meant to close,
+    and no caliper specification could have detected an effect the size of the
+    headline.}%
+    \label{tab:local_balance}}
+  \small
+  \input{tables/tab_local_balance_nb2005.tex}
+\end{table}
+
+
+\begin{table}[H]
+  \centering
+  \caption{Holding Recorded Ground Motion and the Intensity Conversion Fixed\\
+    \textit{The first-time margin survives exposure built from instrumental
+    acceleration and survives absorbing the conversion residual.}%
+    \label{tab:onset_site}}
+  \small
+  \input{tables/tab_onset_site_nb2005.tex}
+\end{table}
+
+\paragraph{Onset under the same counterfactual.}
+The composition contrast weakens when the province-specific counterfactual is
+imposed at the earthquake level (Section~\ref{subsec:comp_provwave_eq}), and
+consistency requires asking the same of the onset margin rather than only of the finding it happens to damage. The onset
+design is already within earthquake, since it compares villages shaken at
+MMI$\geq$VI with villages that felt the same shock at sub-damaging intensity, so
+province-specific trajectories are largely differenced out by construction. We
+remove them explicitly in two ways (Table~\ref{tab:onset_preferred}). Requiring
+treated and comparison villages to share a province leaves the estimate at
+$+0.0068$ (standard error $0.0024$) against a baseline of $+0.0070$, still
+significant at 5 percent when the earthquake rather than the village is the
+cluster, on 106,611 village-waves across all 24 matched earthquakes. Adding
+province-by-wave effects on top of the stack-by-village and stack-by-wave effects
+the design already carries weakens the estimate to $+0.0027$ ($p = 0.27$). However,
+that specification absorbs most of the variation left after matching. We report both
+rather than choose. These are different restrictions and they give different answers, so we state
+the comparison narrowly. Requiring a shared province, which addresses the confound
+directly, leaves the onset estimate intact. Absorbing province-by-wave effects on
+top of a design that is already within earthquake does not, and under that
+specification the onset estimate is not distinguishable from zero. An earlier draft led with this margin on the
+strength of the matched estimate and the inference checks that accompany it. It does
+not clear the restrictions the composition contrast clears, and that is why the
+paper no longer rests on it.
+
+\begin{table}[H]
+  \centering
+  \caption{Onset under the Preferred Counterfactual\label{tab:onset_preferred}}
+  \input{tables/tab_onset_preferred_nb2005.tex}
+\end{table}
+
+
+%===============================================================================
 
 \section{Pre-Treatment Balance}
 

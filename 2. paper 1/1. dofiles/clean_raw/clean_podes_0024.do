@@ -17151,7 +17151,10 @@ drop hhg_*
 *   Nanggroe Aceh Darussalam, Papua Barat, Papua.
 ********************************************************************************
 
-cap drop merge_success_p1 merge_rate_p1 distr_level_p1 excluded_p1
+capture drop merge_success_p1
+capture drop merge_rate_p1
+capture drop distr_level_p1
+capture drop excluded_p1
 
 * merge_success_p1: ada pop non-missing & non-zero di semua 5 wave
 gen merge_success_p1 = ///
