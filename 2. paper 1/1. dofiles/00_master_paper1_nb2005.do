@@ -72,6 +72,38 @@ local ts = subinstr(subinstr("$S_DATE $S_TIME"," ","_",.),":","-",.)
 * stopped recording, and this file could not be used to verify that the run
 * completed. A named log is independent of the children's unnamed ones.
 log using "2. log/00_master_paper1_nb2005_`ts'.log", replace text name(master)
+
+********************************************************************************
+* KUNCI SATU-PELARI. Ditambahkan 2026-09-11.
+*
+* Pada 10 September dua sesi master berjalan bersamaan selama 6,5 jam, instance
+* Stata St71598 dan St71673, keduanya menuntaskan 175 langkah ke jalur keluaran
+* yang sama. Sebagian besar langkah deterministik sehingga penulis terakhir
+* menang tanpa kerusakan, tetapi tujuh berkas `postfile` berakhir GANDA, karena
+* postfile memotong berkas saat DIBUKA dan baru mengomit isinya saat
+* `postclose`: komit sesi kedua mendarat di atas baris yang sudah dikomit sesi
+* pertama. Satu-satunya yang membuatnya terlihat adalah asersi di B4.4.
+*
+* Kunci ini bukan kunci sempurna; ada jendela balapan beberapa milidetik antara
+* pemeriksaan dan penulisan. Jendela itu tidak berarti dibanding run enam jam.
+********************************************************************************
+local LOCK "3. temp/.master_running.lock"
+capture confirm file "`LOCK'"
+if _rc == 0 {
+    di as error _newline _dup(78) "="
+    di as error "MASTER SUDAH BERJALAN (atau run sebelumnya mati tanpa melepas kunci)."
+    di as error "  kunci : `LOCK'"
+    type "`LOCK'"
+    di as error "  Jalankan hanya SATU master pada satu waktu. Kalau yakin tidak ada"
+    di as error "  proses lain, hapus berkas kunci itu lalu jalankan ulang."
+    di as error _dup(78) "="
+    capture log close master
+    exit 601
+}
+file open LK using "`LOCK'", write replace text
+file write LK "master dimulai $S_DATE $S_TIME" _n
+file write LK "log: 2. log/00_master_paper1_nb2005_`ts'.log" _n
+file close LK
 di as text _newline(2) _dup(78) "="
 di as text "00_master_paper1_nb2005.do  START  $S_DATE $S_TIME"
 di as text "Root: `root'"
@@ -719,6 +751,15 @@ _pystep "Z.1d" "`GIS_PYTHON'" "1. dofiles/coverage/verify_manuscript.py"
 * Ketiganya pernah benar-benar terjadi di proyek ini.
 _pystep "Z.1e" "`GIS_PYTHON'" "1. dofiles/coverage/scan_stata_commands.py"
 
+* -- Z.1f: GERBANG KELUARAN POSTFILE ----------------------------------------
+* Didaftarkan 2026-09-11. `postfile , replace` memotong berkas saat DIBUKA dan
+* baru mengomit isinya saat `postclose`, jadi dua sesi yang menulis jalur yang
+* sama menghasilkan berkas dua kali lipat, bukan berkas yang saling menimpa.
+* Terjadi 10 September: tujuh dari 25 target postfile tergandakan dan hanya satu
+* yang ketahuan, itu pun karena kebetulan ada asersi di B4.4. Gerbang ini
+* memeriksa semuanya.
+_pystep "Z.1f" "`GIS_PYTHON'" "1. dofiles/coverage/check_postfile_outputs.py"
+
 * ── Z.2: bersihkan scratch di 3. temp ────────────────────────────────────────
 * `3. temp/` bukan folder scratch meski namanya begitu: di dalamnya bercampur
 * file DURABLE (keluaran Tier A yang mahal, dipakai lintas sesi) dengan file
@@ -744,4 +785,5 @@ else {
     di as error "  -> fix these before trusting any table or figure from this run."
 }
 di as text _dup(78) "="
+capture erase "3. temp/.master_running.lock"
 capture log close master

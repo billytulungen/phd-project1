@@ -77,8 +77,16 @@ local actual_n  = e(N)
 di as text "  ACTUAL absorbing D_treat = " %8.4f `actual' "  clustered SE=" %8.4f `actual_se' "  N=" `actual_n'
 
 * ---- PLACEBO loop ----
+* [2026-09-11] Posting langsung ke jalur bersama TIDAK aman. `postfile , replace`
+* memotong berkas pada saat DIBUKA, tetapi barisnya baru dikomit pada
+* `postclose`. Pada 10 September dua sesi master berjalan bersamaan (instance
+* St71598 dan St71673); postclose sesi kedua mendarat di atas 500 baris yang
+* sudah dikomit sesi pertama, dan berkasnya berakhir 1.000 baris dengan tiap
+* draw muncul dua kali. Sekarang posting masuk ke tempfile per-sesi, divalidasi,
+* baru disimpan ke jalur bersama sebagai satu operasi.
 tempname PC
-postfile `PC' int draw double b_placebo using "3. temp/spatial_placebo_coefs.dta", replace
+tempfile coefs
+postfile `PC' int draw double b_placebo using `coefs'
 forvalues b = 1/`B' {
     local s = DIDX[`b', 2]
     local e = DIDX[`b', 3]
@@ -97,11 +105,18 @@ forvalues b = 1/`B' {
 postclose `PC'
 
 * ---- spatial p-value ----
-use "3. temp/spatial_placebo_coefs.dta", clear
+use `coefs', clear
 count
 local Bdone = r(N)
+* Asersi lama membandingkan r(max) dengan r(N) berkas yang sama, jadi ia lolos
+* untuk 500 baris berisi draw 1-498 plus 500 dua kali. Sekarang jumlah baris
+* diadu ke B yang diukur dari berkas penugasan, dan draw wajib kunci unik.
+assert `Bdone' == `B'
+isid draw
 quietly summ draw
-assert r(min) == 1 & r(max) == `Bdone'      // every draw estimated exactly once
+assert r(min) == 1 & r(max) == `B'
+* Hanya himpunan yang sudah lolos validasi yang menyentuh jalur bersama.
+save "3. temp/spatial_placebo_coefs.dta", replace
 quietly summ b_placebo
 local pmean = r(mean)
 local psd   = r(sd)
