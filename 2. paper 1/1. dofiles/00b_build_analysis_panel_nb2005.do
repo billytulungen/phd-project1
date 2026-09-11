@@ -136,6 +136,40 @@ label var nagari "Unit nagari (Sumatera Barat, kuesioner r1101)"
 global ctrl_b0  ""
 global ctrl_bxw ""
 foreach v of local CTRL {
+*-------------------------------------------------------------------------------
+* PENGUNGKAPAN KEHILANGAN SAMPEL. Ditambahkan 2026-09-11.
+*
+* Nilai baseline diambil dari podes_panel_harmonized.dta, yang hanya memuat desa
+* yang lolos keseimbangan 8 gelombang. Desa yang tidak lolos karena itu tidak
+* punya b0_*, dan setiap reghdfe berkontrol MEMBUANG barisnya tanpa satu pun
+* hitungan tercetak: selisih N antara spesifikasi tanpa kontrol dan berkontrol
+* selama ini tidak pernah dijelaskan asalnya. Blok ini membuatnya terlihat.
+*-------------------------------------------------------------------------------
+di _n _dup(78) "="
+di "KEHILANGAN SAMPEL AKIBAT KOVARIAT BASELINE"
+di _dup(78) "="
+qui count
+local n_all = r(N)
+qui count if missing(b0_rd_asph)
+local n_mis = r(N)
+di as text "  baris tanpa b0_* : " `n_mis' " dari " `n_all' ///
+    " (" %5.2f 100*`n_mis'/`n_all' " persen)"
+preserve
+    qui keep if missing(b0_rd_asph)
+    qui levelsof id_parent_2005, local(LOSTV)
+    di as text "  desa terdampak   : " wordcount(`"`LOSTV'"')
+restore
+capture confirm variable g_wave
+if _rc == 0 {
+    di as text "  sebaran menurut kohort:"
+    tab g_wave if missing(b0_rd_asph)
+}
+* Kovariat biner di-collapse dengan (mean) ke induk 2005, jadi sebagian desa
+* membawa pecahan, bukan 0/1. Itu sah sebagai kontrol berinteraksi-gelombang,
+* tetapi TIDAK boleh disajikan sebagai pangsa desa di tabel deskriptif.
+qui count if !inlist(b0_rd_asph, 0, 1, .)
+di as text "  b0_rd_asph pecahan (bukan 0/1/.) = " r(N)
+
     global ctrl_b0 "$ctrl_b0 b0_`v'"
     forvalues w = 3/8 {
         gen double bxw_`v'_`w' = b0_`v' * (wave_num == `w')

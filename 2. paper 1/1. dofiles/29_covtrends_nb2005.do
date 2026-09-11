@@ -58,6 +58,15 @@ foreach v in ln_pop ln_hh any_hh_elec rd_asph internet police n_puskesmas pusk_a
         continue
     }
     capture noisily csdid_estat event
+    * Tanpa cek ini, kegagalan csdid_estat pada satu luaran membuat r(table)
+    * tetap berisi matriks luaran SEBELUMNYA, dan nilainya ter-post dengan nama
+    * luaran yang baru. Kegagalan nyata memang terjadi di sini: ln_pop dan ln_hh
+    * mati di Mata karena pop dan n_hh berhenti di gelombang 4.
+    if _rc {
+        di as error "  csdid_estat `v' GAGAL rc=" _rc " -- diposting sebagai missing"
+        post `pf' ("`v'") (.) (.) (.) (.)
+        continue
+    }
     matrix EV = r(table)
     di as result "  RESULT `v':  Pre_avg=" %8.4f EV[1,1] " (p=" %6.4f EV[4,1] ")   Post_avg=" %8.4f EV[1,2] " (p=" %6.4f EV[4,2] ")"
     post `pf' ("`v'") (EV[1,1]) (EV[4,1]) (EV[1,2]) (EV[4,2])

@@ -2716,12 +2716,26 @@ read these estimates as consistent with, but not establishing, a first-shock
 state-change interpretation, under which the absorbing design loses little.
 
 On spatial spillovers, which could bias the never-treated counterfactual that
-carries most of the identification weight: adding neighbours' treated share within
-10--50~km as a spatial lag leaves the direct effect stable with small, insignificant
-spillover coefficients; a 25~km ``donut'' dropping never-treated villages with
-treated neighbours keeps the sign negative but loses precision ($-0.0057$,
-$p = 0.236$), with an average pre-trend that does not reject
-($+0.0034$, $p = 0.559$); province$\times$wave
+carries most of the identification weight, we report what the tests actually
+return rather than the reassuring version. Adding neighbours' treated share
+within 10--50~km as a spatial lag does \emph{not} leave the direct effect
+standing beside a small spillover: the own-exposure coefficient collapses from
+$-0.0213$ to $-0.0024$ at 25~km, $-0.0066$ at 50~km and $-0.0001$ at 10~km, while
+the neighbour share takes a large negative coefficient at every radius
+($-0.0242$, $p = 0.006$; $-0.0227$, $p = 0.002$; $-0.0241$, $p = 0.026$). We do
+not read this as evidence that the effect is a spillover. A treated village's
+neighbours inside the same footprint are treated too, so own and neighbourhood
+shaking are close to collinear and the split between them is not identified; what
+the regression identifies is a footprint-level effect, and the two coefficients
+should be read together rather than against each other. The binary
+neighbour-exposure version, where the collinearity is weaker, keeps both terms
+negative and significant and is the form we rely on. A 25~km ``donut'' dropping
+never-treated villages with treated neighbours leaves the estimate essentially
+unchanged ($-0.0218$ under two-way fixed effects, $-0.0183$ under CS(2021),
+$p < 0.001$), but its average pre-trend now rejects ($+0.0157$, $p < 0.001$), so
+we do not present the donut as a clean pass either. One further limit belongs
+here: the donut is built on a neighbour universe that excludes the always-treated
+2005 cohort, so some contaminated controls survive it. Province$\times$wave
 fixed effects, the preferred specification, move the coefficient from
 $\waveFeMain^{***}$ to $\provWaveMain^{***}$ and leave it significant; and a forward-lag
 placebo is a clean null ($-0.0045$, $t = -0.84$, $p = 0.40$), so the design shows no

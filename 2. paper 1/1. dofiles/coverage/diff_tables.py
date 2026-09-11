@@ -11,7 +11,9 @@ Pemakaian:
 import re, sys, pathlib
 
 NEW_DEFAULT = pathlib.Path("/Users/billytulungen/PhD Project/2. paper 1/6. paper/tables")
-NUM = re.compile(r"-?\d+\.\d+")
+# Bilangan bulat harus ikut: baris Observations dan N tidak punya desimal,
+# sehingga perubahan ukuran sampel tak pernah terlihat oleh versi pertama.
+NUM = re.compile(r"-?\d[\d,]*\.?\d*")
 
 def cells(path):
     """Ambil angka per baris tabel, dikunci pada label baris supaya bisa dipadankan."""
@@ -25,8 +27,13 @@ def cells(path):
         key = re.sub(r"[^A-Za-z0-9 ]", " ", head)
         key = " ".join(key.split())[:46]
         nums = NUM.findall(raw)
-        if not key or not nums:
+        if not nums:
             continue
+        # Baris standard error di keluaran esttab punya sel pertama KOSONG
+        # (& (0.0040) & ...). Versi pertama membuangnya, sehingga perubahan SE,
+        # dan karenanya perubahan bintang signifikansi, tidak pernah terdeteksi.
+        if not key:
+            key = "(baris lanjutan)"
         out.setdefault(key, []).append(nums)
     return out
 

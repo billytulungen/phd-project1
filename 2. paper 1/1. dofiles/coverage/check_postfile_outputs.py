@@ -25,6 +25,10 @@ def postfile_targets():
         if p.suffix != ".do" or not p.exists():
             continue
         txt = re.sub(r"(?m)^\s*\*.*$", "", p.read_text(encoding="utf-8", errors="ignore"))
+        # Perintah Stata sering dipecah dengan `///`. Tanpa disambung dulu,
+        # pola `postfile ... using "..."` hanya cocok kalau keduanya di satu
+        # baris fisik, dan mayoritas target tidak terlihat sama sekali.
+        txt = re.sub(r"///[^\n]*\n\s*", " ", txt)
         for m in re.findall(r'postfile\s+`\w+\'[^\n]*?using\s+"([^"]+)"', txt):
             if "`" in m:                 # jalur bermakro, tidak bisa dipastikan statis
                 continue
@@ -37,7 +41,7 @@ def main():
     except ImportError:
         print("pandas tidak tersedia; gerbang dilewati."); return 0
     tg = postfile_targets()
-    bad, checked, missing = [], 0, 0
+    bad, checked, missing, unreadable = [], 0, 0, []
     for rel, owners in sorted(tg.items()):
         p = ROOT / rel
         if not p.exists():
@@ -45,7 +49,12 @@ def main():
             continue
         try:
             d = pd.read_stata(p)
-        except Exception:
+        except Exception as e:
+            # Berkas tak terbaca TIDAK boleh dianggap bersih: kerusakan adalah
+            # keluaran lain yang mungkin dari dua penulis bersamaan, jadi
+            # melewatinya membuat gerbang lolos justru pada kasus yang ia
+            # diciptakan untuk menangkap.
+            unreadable.append((rel, str(e)[:60]))
             continue
         checked += 1
         n = len(d)
@@ -59,6 +68,8 @@ def main():
     print("GERBANG KELUARAN POSTFILE")
     print("=" * 74)
     print(f"target terdaftar {len(tg)}, diperiksa {checked}, tidak ada di disk {missing}")
+    for rel, err in unreadable:
+        print(f"\n  TIDAK TERBACA: {rel}  ({err})")
     for rel, n, owners in bad:
         print(f"\n  GANDA: {rel}  ({n} baris, paruh pertama == paruh kedua)")
         print(f"     produsen: {', '.join(o.split('/')[-1] for o in owners)}")
@@ -118,7 +129,9 @@ def main():
         print(f"\n  GANDA (tabel): {name}  ({t} dari {tot} label baris muncul dua kali)")
 
     print("\n" + "-" * 74)
-    bad = bad + [(r, n, ["csv"]) for r, n in csvbad] + [(n, t, ["tex"]) for n, t, _ in texbad]
+    bad = (bad + [(r, n, ["csv"]) for r, n in csvbad]
+           + [(n, t, ["tex"]) for n, t, _ in texbad]
+           + [(r, 0, ["tak terbaca"]) for r, _ in unreadable])
     if bad:
         print(f"GERBANG GAGAL: {len(bad)} berkas tergandakan.")
         print("Jalankan ulang produsennya dalam SATU sesi, lalu bangun ulang tabelnya.")

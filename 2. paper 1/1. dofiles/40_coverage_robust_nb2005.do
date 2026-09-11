@@ -29,7 +29,13 @@ set more off
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
-log using "2. log/23_preferred_nb2005.log", replace text
+* [2026-09-11] Berkas ini dulu membuka "2. log/23_preferred_nb2005.log" dengan
+* `replace`, menulis persiapan datanya ke sana, lalu menutupnya dan membuka log
+* miliknya sendiri dua puluh baris kemudian. Akibatnya jejak audit spesifikasi
+* PREFERENSI musnah pada setiap run master: log 23 di disk berisi 57 baris milik
+* berkas ini, bertanggal saat 40 berjalan. Tidak ada angka yang berubah, tetapi
+* provenans hilang, dan provenans adalah alasan log itu ada.
+log using "2. log/40_coverage_robust_nb2005.log", replace text
 global ctrl_bxw "bxw_any_hh_elec_3 bxw_any_hh_elec_4 bxw_any_hh_elec_5 bxw_any_hh_elec_6 bxw_any_hh_elec_7 bxw_any_hh_elec_8 bxw_rd_asph_3 bxw_rd_asph_4 bxw_rd_asph_5 bxw_rd_asph_6 bxw_rd_asph_7 bxw_rd_asph_8 bxw_internet_3 bxw_internet_4 bxw_internet_5 bxw_internet_6 bxw_internet_7 bxw_internet_8 bxw_police_3 bxw_police_4 bxw_police_5 bxw_police_6 bxw_police_7 bxw_police_8 bxw_pusk_avail_3 bxw_pusk_avail_4 bxw_pusk_avail_5 bxw_pusk_avail_6 bxw_pusk_avail_7 bxw_pusk_avail_8 bxw_n_schl_prm_3 bxw_n_schl_prm_4 bxw_n_schl_prm_5 bxw_n_schl_prm_6 bxw_n_schl_prm_7 bxw_n_schl_prm_8 bxw_dist_district_cap_3 bxw_dist_district_cap_4 bxw_dist_district_cap_5 bxw_dist_district_cap_6 bxw_dist_district_cap_7 bxw_dist_district_cap_8"
 
 use "4. cleandata/analysis_panel_nb2005.dta", clear
@@ -47,8 +53,8 @@ egen prov = group(prov2)
 gen byte always = (g_wave == 2)
 gen byte D_abs = (wave_num >= g_wave & g_wave > 0)
 
-capture log close
-log using "2. log/40_coverage_robust_nb2005.log", replace text
+* (log sudah dibuka di atas)
+
 di as text "==== Ketahanan cakupan ShakeMap — $S_DATE $S_TIME ===="
 
 di as text _newline "==== (0) berapa besar zero-fill, per gelombang ===="

@@ -69,6 +69,22 @@ egen sv_all = group(event_id village_code)
 gen _pp = conflict_any if rel <= -2
 bysort sv_all: egen everpre_placebo = max(_pp)
 replace everpre_placebo = 0 if missing(everpre_placebo)
+* [2026-09-11] Populasi dasar 2005, DIHITUNG SEBELUM JENDELA DIPOTONG.
+*
+* BPS berhenti menyebarkan populasi desa sesudah PODES 2011, jadi `pop` kosong
+* secara struktural dari 2014. Untuk gempa dengan e_onset >= 6, rel = -1 jatuh di
+* 2014 atau sesudahnya, sehingga base_pop kosong, pop_t kosong, `egen group()`
+* mengembalikan mcell KOSONG, dan `bysort mcell` memperlakukan SELURUH baris
+* ber-mcell-kosong sebagai SATU kelompok. Tiap desa di kohort 2018, 2021, dan
+* 2024 lalu otomatis "lolos common support" tanpa pernah dipadankan.
+*
+* Nilai ini WAJIB dihitung sebelum `keep if inrange(rel, ...)`: sesudah jendela
+* dipotong, gelombang 2005 sudah tidak ada lagi untuk kohort akhir dan cacatnya
+* terulang. Dikunci ke village_code karena populasi atribut desa, bukan gempa.
+gen double _p05 = pop if wave_num == 2
+bysort village_code: egen base_pop05 = max(_p05)
+drop _p05
+
 
 keep if inrange(rel, -3, -1)
 gen byte post_p = (rel >= -1)
@@ -88,8 +104,11 @@ foreach c in pop rd_asph police dist_district_cap {
 }
 drop if missing(pre_conf_m1)
 gen byte isbase = (rel == -2)
-xtile _pt = base_pop if isbase, nq(3)
+xtile _pt = base_pop05 if isbase, nq(3)
 bysort sv: egen pop_t = max(_pt)
+qui count if missing(pop_t)
+di as text "  desa-gempa tanpa tercile populasi = " r(N) "  (harus 0)"
+assert r(N) == 0
 gen byte road_b = (base_rd_asph > 0) if !missing(base_rd_asph)
 gen byte pol_b  = (base_police > 0) if !missing(base_police)
 

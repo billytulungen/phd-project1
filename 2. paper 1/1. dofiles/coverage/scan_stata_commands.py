@@ -13,7 +13,9 @@ def lines_of(p):
     txt = p.read_text(encoding="utf-8", errors="ignore").split("\n")
     return [(i + 1, l) for i, l in enumerate(txt)]
 
-EST = r"(reghdfe|regress|areg|xtreg|csdid|ppmlhdfe|poisson|logit|xtlogit|clogit|ivreghdfe|boottest)"
+EST = (r"(reghdfe|regress|areg|xtreg|csdid|csdid_estat|ppmlhdfe|poisson|logit"
+       r"|xtlogit|clogit|ivreghdfe|boottest|honestdid|eventstudyinteract"
+       r"|estat|margins)")
 findings = []
 
 def add(sev, code, p, ln, msg):
@@ -29,10 +31,22 @@ for p in sorted(ROOT.rglob("*.do")):
             continue
 
         # 1. capture <estimasi> lalu pakai _b[] tanpa memeriksa _rc lebih dulu
-        if re.match(r"^cap(ture)?\s+(qui(etly)?\s+)?" + EST, s):
+        # `capture noisily <est>` adalah ejaan yang PALING SERING dipakai di
+        # proyek ini, 187 kemunculan di do-file hidup, dan versi pertama pola
+        # ini tidak mengenalinya sama sekali. Akibatnya satu cacat nyata lolos:
+        # 29_covtrends_nb2005.do memanggil `capture noisily csdid_estat event`
+        # lalu membaca r(table) tanpa cek _rc, sehingga kegagalan satu luaran
+        # akan mem-post matriks luaran SEBELUMNYA dengan nama yang baru.
+        if re.match(r"^cap(ture)?\s+(noi(sily)?\s+)?(qui(etly)?\s+)?"
+                    r"(noi(sily)?\s+)?" + EST, s):
             checked = False
-            for ln2, r2 in L[k + 1:k + 6]:
+            for ln2, r2 in L[k + 1:k + 9]:
                 t = r2.strip()
+                # Baris komentar harus dilewati. Tanpa ini, komentar yang MENYEBUT
+                # r(table) terdeteksi sebagai pemakaian r(table); persis terjadi
+                # ketika catatan penjelas ditambahkan di 29_covtrends.
+                if t.startswith("*") or t.startswith("//"):
+                    continue
                 if re.search(r"_rc", t):
                     checked = True
                     break

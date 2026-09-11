@@ -649,8 +649,13 @@ _step   "V.19" "1. dofiles/audit/AUDIT_19_contrast_shocklevel_nb2005.do" // seli
 _step   "V.20" "1. dofiles/audit/AUDIT_20_contrast_wildboot_nb2005.do"  // wild cluster bootstrap pada selisih
 _step   "V.21" "1. dofiles/audit/AUDIT_21_onset_wildboot_control_nb2005.do" // kontrol: wild bootstrap pada sampel paper
 _step   "V.22" "1. dofiles/audit/AUDIT_22_onset_agg_riskset_nb2005.do"  // agregasi per gempa pada kedua definisi sampel
-_step   "V.23" "1. dofiles/73_onset_inference_table_nb2005.do"          // -> tab_onset_inference_nb2005.tex
+* URUTAN DIPERBAIKI 2026-09-11. V.23 (73) MEMBACA 3. temp/onset_ri_draws.dta
+* yang diproduksi V.27 (74), tetapi dulu berjalan LEBIH DULU. Barisnya tetap
+* terisi karena berkas sisa run sebelumnya tergeletak di disk, jadi tabel
+* memuat draw dari run LAIN tanpa gejala apa pun. Ini jebakan "produsen ada
+* tapi berjalan sesudah konsumen" yang sudah tercatat di CLAUDE.md.
 _step   "V.27" "1. dofiles/74_onset_randomization_inference_nb2005.do"  // uji randomisasi dalam-gempa untuk margin konflik pertama kali
+_step   "V.23" "1. dofiles/73_onset_inference_table_nb2005.do"          // -> tab_onset_inference_nb2005.tex
 _step   "V.28" "1. dofiles/75_onset_trigger_mechanism_nb2005.do"      // apakah pencurian naik di lengan onset (jalur pemicu)
 _step   "V.29" "1. dofiles/76_signal_moderator_table_nb2005.do"     // -> tab_signal_moderator_nb2005.tex (menggantikan 56/56b sebagai sumber tabel)
 _step   "V.30" "1. dofiles/77_placebo_admin_table_nb2005.do"       // -> tab_placebo_admin_nb2005.tex (menggantikan builder Python yang berkoefisien keras)

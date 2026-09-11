@@ -76,7 +76,27 @@ merge m:1 kab using `pol', keep(master match) nogenerate
 egen kabid = group(kab)                   // moderators vary at kabupaten level
 
 * ── standardize moderators (mean zero, unit SD over non-missing) ───────────────
-foreach x in L_police eth_polar00 eth_frac00 rel_polar00 rel_frac00 {
+* [2026-09-11] MODERATOR DIGANTI KE NILAI BASELINE.
+*
+* Versi sebelumnya memakai L_police, yaitu pos polisi TER-LAG dan TIME-VARYING,
+* sebagai moderator. Itu nilai PASCA-perlakuan, dan berkas saudara
+* 09_mechanism_het_nb2005.do sudah mendokumentasikan serta memperbaiki cacat yang
+* sama pada 2026-07-28: uji tahap-pertamanya membuktikan gempa MENGGERAKKAN
+* variabel itu (police -0,0131, p=0,002). Moderator yang dipengaruhi perlakuan
+* tidak bisa menjawab pertanyaan "apakah efeknya berbeda menurut kondisi AWAL",
+* dan suplemen menyebutnya "pre-treatment village characteristic", yang tidak
+* benar. Perbaikannya dilakukan di satu berkas dan tidak ikut ke berkas ini.
+* Sekarang memakai b0_police, yaitu nilai PODES 2003 yang dicacah Agustus 2002,
+* penamaan z_L_police dipertahankan supaya sisa berkas tidak perlu diubah.
+capture confirm variable b0_police
+if _rc {
+    di as error "ERROR: b0_police tidak ada di panel; jalankan 00b lebih dulu."
+    exit 111
+}
+quietly summarize b0_police
+gen double z_L_police = (b0_police - r(mean))/r(sd)
+di as text "  std b0_police (baseline 2002): mean=" %8.4f r(mean) " sd=" %8.4f r(sd) " N=" r(N)
+foreach x in eth_polar00 eth_frac00 rel_polar00 rel_frac00 {
     quietly summarize `x'
     gen double z_`x' = (`x' - r(mean))/r(sd)
     di as text "  std `x': mean=" %8.4f r(mean) " sd=" %8.4f r(sd) " N=" r(N)

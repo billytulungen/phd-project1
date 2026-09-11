@@ -115,7 +115,16 @@ la var had_pemekaran  "=1 if 2005 parent-wave had 2+ raw villages aggregated"
 gen conflict_any = max(conflict_intergroup, conflict_warga, ///
                        conflict_desa,       conflict_suku)
 replace conflict_any = . if mi(conflict_intergroup)
-la var conflict_any "=1 jika ada konflik/perkelahian massal APAPUN jenisnya (union semua tipe)"
+* LABEL DIPERBAIKI 2026-09-11. Label lama, "union semua tipe", tidak benar dan
+* menyesatkan. Di 2005 warga dan suku dibangun sebagai (r1202a==1 & r1203a==k),
+* jadi keduanya HIMPUNAN BAGIAN dari conflict_intergroup, dan conflict_desa
+* kosong; di 2008 ke atas conflict_intergroup justru MAKSIMUM ketiganya. Jadi
+* max(intergroup, warga, desa, suku) identik dengan conflict_intergroup di tiap
+* gelombang, dan variabel ini bukan union apa pun. Konsekuensinya nyata: di 2005
+* ia gate telanjang yang mencakup perkelahian non-komunal, sejak 2008 ia komunal
+* saja. Naskah mengungkapkan patahan ini di bagian data; labelnya jangan lagi
+* mengaburkannya.
+la var conflict_any "=1 perkelahian massal; 2005 gate telanjang, 2008+ komunal saja (identik conflict_intergroup)"
 gen conflict = conflict_any
 la var conflict "=1 ada konflik komunal/perkelahian massal (alias conflict_any)"
 
