@@ -188,9 +188,9 @@ Under the province-by-wave effects our specification rule prefers they attenuate
 sharply, theft to $+1.1$ points and communal conflict to $-1.0$, so a substantial
 part of each is between-province rather than within. What does not attenuate is the
 contrast the framework actually signs: theft against robbery survives the preferred
-province-by-wave specification in the linear model ($p = 0.031$) and on the
-proportional scale ($p = 0.024$), where it is the only pairwise contrast that clears
-5 percent. Taken to the earthquake, the unit at which
+province-by-wave specification in the linear model ($p = 0.037$) and on the
+proportional scale ($p = 0.016$), where it has the smallest $p$-value of the three
+pairwise contrasts. Taken to the earthquake, the unit at which
 treatment is assigned, the theft-minus-\emph{warga} divergence clears inference
 under treated-village weighting ($p = 0.023$) and under an equal-event mean
 ($p = 0.043$).
@@ -872,7 +872,22 @@ To make the composition a formally tested result instead of a comparison of sepa
 crime module is fielded, the same absorbing treatment, and no controls, stacking
 the outcomes with outcome-interacted fixed effects so that the standard errors
 account for the correlation of a village's outcomes
-(Table~\ref{tab:composition_common_nb2005}). Like the communal-conflict outcome,
+(Table~\ref{tab:composition_common_nb2005}).
+
+One sample choice differs from the level analysis and we state it rather than
+leave it to be discovered. The level specifications exclude the cohort first
+exposed in 2005, which is always treated inside the panel; the composition sample
+retains it. Retaining it cannot bias the contrast directly, since a village whose
+exposure never changes contributes no within-village variation to the treatment
+coefficient, but it does help identify the wave and province-by-wave effects.
+Dropping the cohort moves the estimates in the direction that favours our reading
+rather than against it: theft rises from $+0.052$ to $+0.074$ and the
+theft-versus-communal $F$ rises from $54.0$ to $91.3$ under wave effects, while
+under province-by-wave effects the theft-versus-robbery test is essentially
+unchanged ($p = 0.047$ against $p = 0.037$). We report the fuller sample because
+it is the one the crime module defines.
+
+Like the communal-conflict outcome,
 the crime outcomes are constructed from wave-specific PODES crime-module items, with
 the exact item code for each of the five waves listed in the replication package; a
 change in an item's wording is common to every village in that wave, so it is
@@ -922,9 +937,9 @@ their effects is formally rejected.
 Because the outcomes have very different base rates, we re-estimate the same
 stacked specification as a fixed-effects Poisson model, in which coefficients are
 proportional responses. The divergence survives the change of scale: theft rises by
-18.1 percent while the composite communal measure falls by 24.1 percent, equality
+16.8 percent while the composite communal measure falls by 26.1 percent, equality
 is rejected at $p < 0.001$, and the comparison the framework signs, theft against
-robbery, differs at $p = 0.005$ even though robbery's base rate is an order of
+robbery, differs at $p = 0.006$ even though robbery's base rate is an order of
 magnitude below theft's, which is the demanding version of the test. Read
 proportionally the communal decline is the larger of the two movements, so the
 result does not rest on the scale in which it is expressed. The \emph{warga}
@@ -967,7 +982,7 @@ unsigned, so we count that null as uninformative. The margin that does discrimin
 is robbery, which a raised-motive story predicts should rise alongside theft and
 which instead does not. What the framework signs is the comparison rather than
 robbery's level, and that comparison is what we test: theft and robbery differ
-at $F = 64.5$ ($p < 0.001$) under village clustering and $F = 13.4$
+at $F = 53.5$ ($p < 0.001$) under village clustering and $F = 11.0$
 ($p < 0.001$) under kabupaten clustering, the strongest of the pairwise
 contrasts in Table~\ref{tab:composition_common_nb2005} on the latter, and they still
 differ on the proportional scale ($p = 0.005$), which matters because robbery's
@@ -1035,7 +1050,7 @@ treated-village-weighted mean divergence is
 $+0.090$, and unlike the communal decline it is significant under earthquake-level
 inference (Figure~\ref{fig:composition}, Panel~B): an earthquake bootstrap that resamples whole shocks returns a 95 percent
 interval of $[+0.013,\ +0.155]$ ($p = 0.023$), and no single earthquake drives it
-(leave-one-out range $[+0.081,\ +0.114]$). The divergence is positive in 10 of the
+(leave-one-out range $[+0.073,\ +0.110]$). The divergence is positive in 10 of the
 19 events, and the equal-event mean is positive and significant in its own right
 ($0.064$, $p = 0.043$), so the result does not depend on weighting toward the
 larger earthquakes. The compositional shift, in other words, is the part of the
@@ -1062,8 +1077,8 @@ event by event with province-by-wave rather than wave fixed effects, and separat
 comparing villages shaken above the damage threshold with villages that felt the
 same shock at sub-damaging intensity, leaves the divergence positive under both but
 significant under neither: the treated-village-weighted mean falls from $+0.090$ to
-$+0.0100$ with a bootstrap standard error of $0.0245$, and the within-earthquake
-differenced estimate is $+0.0157$ ($0.0259$). The same within-earthquake design
+$+0.0068$ with a bootstrap standard error of $0.0257$, and the within-earthquake
+differenced estimate is $+0.0179$ ($0.0285$). The same within-earthquake design
 passes its own pre-period placebo ($+0.0294$, standard error $0.0203$,
 $p = 0.147$), which points to power rather than to a pre-existing trend as the
 reason for the null. We report this as a limit on what the composition evidence
@@ -1668,8 +1683,10 @@ same level leaves the divergence positive but no longer significant
 of the sign across designs, not a within-earthquake estimate that clears a
 threshold. It too has a margin it
 does not clear: under province-by-wave effects the theft-versus-communal contrast
-still rejects ($p = 0.035$) while the theft-versus-\emph{warga} contrast does not
-(Section~\ref{subsec:comp_provwave}).
+no longer clears 5 percent on the linear scale ($p = 0.055$), and the
+theft-versus-\emph{warga} contrast is further still from rejecting
+(Section~\ref{subsec:comp_provwave}). What survives on both scales there is the
+theft-versus-robbery comparison.
 
 Every sign we estimate is consistent with two consequences of one shock. On the
 reading we favour, a strong earthquake degrades the village's capacity for
@@ -4326,8 +4343,8 @@ error $0.0203$, $p = 0.147$) and does not reject. The differencing architecture 
 therefore validated inside the very design in which the divergence loses
 significance, which points to power rather than to a pre-existing trend as the
 reason for the null. The treated-village-weighted mean falls from the $+0.090$ of
-Section~\ref{subsec:crime_discrimination} to $+0.0100$ with province-by-wave
-effects and $+0.0157$ within earthquake, and both bootstrap intervals contain
+Section~\ref{subsec:crime_discrimination} to $+0.0068$ with province-by-wave
+effects and $+0.0179$ within earthquake, and both bootstrap intervals contain
 zero; the pooled within-earthquake estimate is $+0.0176$ (standard error $0.0127$,
 $p = 0.17$), and $p = 0.49$ once the earthquake is the cluster. Part of this is
 mechanical, since the median earthquake reaches only one or two provinces and the

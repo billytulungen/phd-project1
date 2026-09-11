@@ -129,8 +129,66 @@ matrix list W_fwer
 * ---- per-outcome p-values for Benjamini--Hochberg FDR ----
 forvalues j = 1/5 {
     quietly reghdfe y`j' D_treat, absorb(village_code wave_num) vce(cluster village_code)
+    scalar bD`j' = _b[D_treat]
     scalar pD`j' = 2*ttail(e(df_r), abs(_b[D_treat]/_se[D_treat]))
 }
+
+*-------------------------------------------------------------------------------
+* PENJAGA KESEGARAN CACHE. Ditambahkan 2026-09-11.
+*
+* Cache di atas dibaca tanpa syarat, dan itu cacat: cache bertanggal 8 Agustus
+* tetap terpakai sesudah panel dibangun ulang 10 September, sehingga tabel
+* mencetak baris FWER dari sampel LAMA di sebelah koefisien dari sampel BARU.
+* Terukur: cache menyimpan -0,015167 / 0,057588 / -0,013662 sementara estimasi
+* berlaku -0,0166 / 0,0522 / -0,0147, dan untuk warga FWER (0,10) dan FDR
+* (0,041) jadi berseberangan terhadap ambang 5 persen di dalam satu tabel.
+*
+* Kolom c1 cache adalah koefisien yang ia hitung, jadi kesegarannya bisa diuji
+* langsung. Kalau tidak cocok, cache dibuang dan wyoung dihitung ulang; itu
+* memang berjam-jam, tetapi hanya terjadi ketika sampelnya memang berubah.
+*-------------------------------------------------------------------------------
+matrix BNOW = J(5, 1, .)
+matrix BNOW[1,1] = bD1
+matrix BNOW[2,1] = bD2
+matrix BNOW[3,1] = bD3
+matrix BNOW[4,1] = bD4
+matrix BNOW[5,1] = bD5
+scalar wy_gap = 0
+forvalues j = 1/5 {
+    scalar wy_gap = max(scalar(wy_gap), abs(W_fwer[`j',1] - BNOW[`j',1]))
+}
+di as text "  selisih maksimum koefisien cache lawan sampel sekarang = " %10.7f scalar(wy_gap)
+if scalar(wy_gap) > 1e-6 {
+    di as error "  CACHE wyoung BASI. Baris FWER TIDAK boleh dipakai bersama koefisien ini."
+    matrix list W_fwer
+    matrix list BNOW
+    * Default: kosongkan kolom FWER supaya tabel menampilkan sel kosong, BUKAN
+    * angka dari sampel lain. Menghitung ulang wyoung memakan berjam-jam, jadi
+    * itu dijalankan terpisah lewat WYOUNG_RECOMPUTE = 1, bukan diam-diam di
+    * tengah run master.
+    if "$WYOUNG_RECOMPUTE" == "1" {
+        di as error "  WYOUNG_RECOMPUTE=1: menghitung ulang. Ini berjam-jam."
+        capture erase "3. temp/wyoung_fwer_cache.dta"
+        wyoung y1 y2 y3 y4 y5, ///
+            cmd("reghdfe OUTCOMEVAR D_treat, absorb(village_code wave_num) vce(cluster village_code)") ///
+            familyp(D_treat) cluster(village_code) reps(500) seed(42)
+        matrix W_fwer = r(table)
+        preserve
+            clear
+            svmat double W_fwer, names(c)
+            save "3. temp/wyoung_fwer_cache.dta", replace
+        restore
+        di as text "  W_fwer dihitung ulang dan disimpan."
+    }
+    else {
+        forvalues j = 1/5 {
+            matrix W_fwer[`j',4] = .
+        }
+        di as error "  Kolom FWER dikosongkan. Jalankan ulang dengan WYOUNG_RECOMPUTE=1."
+    }
+}
+else di as text "  cache wyoung SEGAR (koefisien cocok dengan sampel sekarang)."
+
 di as text ""
 di as text "==== BENJAMINI-HOCHBERG FDR q-values ===="
 preserve

@@ -96,17 +96,23 @@ save `panel'
 use `mem', clear
 joinby id_parent_2003 using `panel'
 gen rel = wave_num - e_onset
+
+* Riwayat konflik penuh HARUS dibangun sebelum jendela dipotong. Versi pertama
+* membangunnya sesudah `keep if inrange(rel, -2, 2)`, sehingga `rel < 0` hanya
+* melihat dua gelombang dan flagnya menjadi definisi JENDELA, bukan riwayat
+* penuh. Itu diam-diam mengubah sampel menjadi kolom (1) do-file 79, bukan
+* kolom (2) yang dipakai seluruh bagian ini. Urutannya kini mengikuti 79.
+egen sv_all = group(event_id village_code)
+gen _fullpre = conflict_any if rel < 0
+bysort sv_all: egen ever_pre_full = max(_fullpre)
+replace ever_pre_full = 0 if missing(ever_pre_full)
+
 keep if inrange(rel, -2, 2)
 gen byte post = (wave_num >= e_onset)
 gen byte D = treated * post
 egen stack_id = group(event_id)
 egen sv = group(stack_id village_code)
 egen sw = group(stack_id wave_num)
-
-* riwayat konflik pra-paparan penuh dan sel pemadanan, persis seperti 79
-gen _fullpre = conflict_any if rel < 0
-bysort sv: egen ever_pre_full = max(_fullpre)
-replace ever_pre_full = 0 if missing(ever_pre_full)
 gen _pc1 = conflict_any if rel == -1
 bysort sv: egen pre_conf_m1 = mean(_pc1)
 foreach c in pop rd_asph police dist_district_cap {
@@ -145,8 +151,10 @@ di as text "  terpapar   : mean " %7.1f `m1' "  sd " %6.1f `s1' "  N " `n1'
 di as text "  pembanding : mean " %7.1f `m0' "  sd " %6.1f `s0' "  N " `n0'
 di as text "  RESULT vs30_std_diff = " %7.3f `sd_diff' "   (negatif = terpapar lebih lunak)"
 quietly reghdfe vs30_mean treated if isbase & `base', absorb(stack_id) vce(cluster village_code)
-di as text "  RESULT vs30_within_quake_gap = " %8.2f _b[treated] " (SE " %7.2f _se[treated] ")  p = " ///
-    %6.4f 2*ttail(e(df_r), abs(_b[treated]/_se[treated]))
+local gap_b = _b[treated]
+local gap_s = _se[treated]
+local gap_p = 2*ttail(e(df_r), abs(_b[treated]/_se[treated]))
+di as text "  RESULT vs30_within_quake_gap = " %8.2f `gap_b' " (SE " %7.2f `gap_s' ")  p = " %6.4f `gap_p'
 
 *-------------------------------------------------------------------------------
 * B. EFEK ONSET DENGAN TANAH DISERAP
@@ -190,7 +198,11 @@ quietly summarize vs30_mean if isbase & `base', detail
 local vmed = r(p50)
 gen byte soft = (vs30_mean < `vmed') if !missing(vs30_mean)
 di as text "  median Vs30 sampel = " %7.1f `vmed' " m/s"
-quietly reghdfe conflict_any c.D##c.soft if `base', absorb(sv sw) vce(cluster village_code)
+* `post'#`soft' wajib ada. Tanpa itu, `D'#`soft' mencampur "efek perlakuan
+* berbeda menurut tanah" dengan "desa tanah lunak bergerak beda sesudah gempa,
+* terpapar maupun tidak", karena tanpa suku itu pembanding tanah lunak dan keras
+* dipaksa berbagi lintasan pasca yang sama.
+quietly reghdfe conflict_any c.D##c.soft c.post#c.soft if `base', absorb(sv sw) vce(cluster village_code)
 local bi = _b[c.D#c.soft]
 local si = _se[c.D#c.soft]
 local pi = 2*ttail(e(df_r), abs(_b[c.D#c.soft]/_se[c.D#c.soft]))
@@ -209,18 +221,18 @@ file write `fh' "% DIBANGKITKAN OTOMATIS oleh 1. dofiles/86_onset_vs30_site_nb20
 file write `fh' "% JANGAN DIEDIT TANGAN." _n
 file write `fh' "\begin{tabular}{lcccc}" _n
 file write `fh' "\toprule" _n
-file write `fh' " & Estimate & (SE) & \$p\$ & \$N\$ \\\\" _n
+file write `fh' " & Estimate & (SE) & \$p\$ & \$N\$ \\" _n
 file write `fh' "\midrule" _n
-file write `fh' "\multicolumn{5}{l}{\textit{Panel A. Is exposure confounded with soil?}} \\\\" _n
-file write `fh' "Standardised difference in Vs30 & " %7.3f (`sd_diff') " & & & \\\\" _n
-file write `fh' "Within-earthquake gap (m/s) & " %8.2f (`m1'-`m0') " & & & \\\\" _n
+file write `fh' "\multicolumn{5}{l}{\textit{Panel A. Is exposure confounded with soil?}} \\" _n
+file write `fh' "Standardised difference in Vs30 & " %7.3f (`sd_diff') " & & & \\" _n
+file write `fh' "Within-earthquake gap (m/s) & " %8.2f (`gap_b') " & (" %7.2f (`gap_s') ") & " %5.3f (`gap_p') " & \\" _n
 file write `fh' "\addlinespace" _n
-file write `fh' "\multicolumn{5}{l}{\textit{Panel B. First-time margin, soil absorbed}} \\\\" _n
-file write `fh' "Baseline (earthquake \$\times\$ wave) & " %9.5f (`b0') " & (" %7.5f (`s0b') ") & " %5.3f (`p0') " & " %9.0fc (`n0b') " \\\\" _n
-file write `fh' "Within Vs30 deciles & " %9.5f (`b1') " & (" %7.5f (`s1b') ") & " %5.3f (`p1') " & " %9.0fc (`n1b') " \\\\" _n
+file write `fh' "\multicolumn{5}{l}{\textit{Panel B. First-time margin, soil absorbed}} \\" _n
+file write `fh' "Baseline (earthquake \$\times\$ wave) & " %9.5f (`b0') " & (" %7.5f (`s0b') ") & " %5.3f (`p0') " & " %9.0fc (`n0b') " \\" _n
+file write `fh' "Within Vs30 deciles & " %9.5f (`b1') " & (" %7.5f (`s1b') ") & " %5.3f (`p1') " & " %9.0fc (`n1b') " \\" _n
 file write `fh' "\addlinespace" _n
-file write `fh' "\multicolumn{5}{l}{\textit{Panel C. Does the effect differ by soil?}} \\\\" _n
-file write `fh' "Exposure \$\times\$ soft soil & " %9.5f (`bi') " & (" %7.5f (`si') ") & " %5.3f (`pi') " & \\\\" _n
+file write `fh' "\multicolumn{5}{l}{\textit{Panel C. Does the effect differ by soil?}} \\" _n
+file write `fh' "Exposure \$\times\$ soft soil & " %9.5f (`bi') " & (" %7.5f (`si') ") & " %5.3f (`pi') " & \\" _n
 file write `fh' "\bottomrule" _n
 file write `fh' "\multicolumn{5}{p{0.88\textwidth}}{\footnotesize Vs30 is taken from the 2022 provincial" _n
 file write `fh' "grids, a source independent of ShakeMap, joined to village polygons by area-weighted" _n
@@ -228,7 +240,7 @@ file write `fh' "zonal statistics; coverage is 99.6 percent of villages in the e
 file write `fh' "Vs30 below the sample median. Panel A compares treated and comparison villages within the" _n
 file write `fh' "same earthquake. Panel B absorbs Vs30 deciles interacted with earthquake and wave, so the" _n
 file write `fh' "estimate uses only variation between villages on comparable ground. Standard errors are" _n
-file write `fh' "clustered at the village level.}\\\\" _n
+file write `fh' "clustered at the village level.}\\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
 di as text _n "  tabel ditulis: 5. output/tables/tab_onset_vs30_nb2005.tex"
