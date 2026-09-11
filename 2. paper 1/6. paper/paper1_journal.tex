@@ -215,8 +215,8 @@ clears village-clustered inference but not an equal-event mean, and its HonestDi
 breakdown lies between $\bar{M} = 0.25$ and $0.50$; we say so and do not rest the
 paper on it. We also report in full a first-time-conflict margin that these data
 suggest and this design cannot identify. Among villages with no conflict recorded in
-any earlier observed wave, exposure is associated with a $0.69$ percentage point
-rise in first recorded conflict against a $2.1$ percent counterfactual, and that
+any earlier observed wave, exposure is associated with a $0.72$ percentage point
+rise in first recorded conflict against a $2.2$ percent counterfactual, and that
 number survives a long battery of inference and specification checks. It does not
 survive the test that matters. Run entirely inside the pre-exposure period, the same
 design returns a treated-comparison gap of $+0.0152$ where it should return zero,
@@ -1267,22 +1267,22 @@ observed pre-exposure waves and the mean $2.8$, and the matching cells are built
 under that same flag so the split and the comparison set use one variable
 (Table~\ref{tab:onset_fullhistory}, column 2). Among the roughly nine in ten
 treated villages with \emph{no} such history, exposure \emph{raises} the onset of
-communal conflict: the matched effect is $+0.0069$ (standard error $0.0023$,
-$p = 0.003$) against a counterfactual onset rate of $2.1$ percent among matched
+communal conflict: the matched effect is $+0.0072$ (standard error $0.0023$,
+$p = 0.002$) against a counterfactual onset rate of $2.2$ percent among matched
 controls, a relative increase of about a third. Estimated earthquake by earthquake
 and aggregated with a bootstrap over earthquakes, the unit at which treatment is
-assigned, it is $+0.0079$ ($p = 0.021$), positive in 15 of 23 events. Requiring
+assigned, it is $+0.0082$ ($p = 0.017$), positive in 16 of 23 events. Requiring
 treated and comparison villages to share a province as well as an earthquake, the
-counterfactual set out above, leaves $+0.0070$ ($p = 0.020$ with the earthquake as
+counterfactual set out above, leaves $+0.0088$ ($p = 0.008$ with the earthquake as
 the cluster). The aggregate local decline instead loads on the minority with a
-prior conflict history ($-0.0592$, standard error $0.0177$). Cells match on the
+prior conflict history ($-0.0620$, standard error $0.0180$). Cells match on the
 full observed pre-period conflict path, so reversion conditional on that path is
 differenced out; what cannot be separated there is \emph{differential} reversion,
 treated villages' pre-period elevation being more transitory than their matched
 controls'.
 
 Classifying instead on the one or two pre-exposure waves inside the matching
-window, which earlier drafts used and which is the weaker test, gives $+0.0070$
+window, which earlier drafts used and which is the weaker test, gives $+0.0076$
 (column 1); the two definitions differ for $869$ of the $33{,}344$
 village-earthquake units observed at the last pre-exposure wave, $2.6$ percent. We report the short-window version alongside because it
 is the more common convention in panel work of this kind, not because the paper
@@ -1343,8 +1343,8 @@ resample at all. Holding the number of
 villages each earthquake treats exactly as observed, we reassign the
 above-threshold label at random \emph{within} each earthquake and re-estimate,
 $500$ times. The null respects the assignment structure and is well behaved, with
-a mean of $0.0002$ and a $95$ percent range of $[-0.0037,\ +0.0045]$; the observed
-$+0.0070$ exceeds every draw, so the one-sided $p$ is below $0.002$. This is a
+a mean of $-0.0000$ and a $95$th percentile of $+0.0039$; the observed
+$+0.0076$ exceeds every one of the $500$ draws, so the one-sided $p$ is below $0.002$. This is a
 permutation test conditional on the matched sample, not a relocation of footprints,
 since which villages cross MMI$\geq$VI is set by geology and distance rather than
 by a lottery. It answers whether an effect this large could arise by chance given
@@ -1354,7 +1354,7 @@ the window, so a village whose first episode occurs at exposure contributes its
 later waves as well. The convention of \citet{bazzi_blattman2014} defines
 the risk set observation by observation, keeping peaceful waves and the first
 episode only; that removes $1{,}712$ of $137{,}453$ village-waves and leaves the
-estimate slightly larger and less precise ($+0.0073$ against $+0.0070$), with the
+estimate slightly larger and less precise ($+0.0079$ against $+0.0076$), with the
 earthquake-level aggregation still excluding zero ($+0.0084$, $p = 0.048$) and the
 wild bootstrap weakening ($p = 0.168$). We keep the fuller sample as the reported
 one because the restriction is itself a function of realized outcomes, and report
@@ -1369,6 +1369,34 @@ margin. Neither check overturns the sign or the magnitude; both widen the interv
   \small
   \input{tables/tab_onset_nb2005.tex}
 \end{table}
+
+\paragraph{Soil conditions, measured independently of ShakeMap.}
+The site-conditions check reported above works inside the ShakeMap product, and
+that is its limit: the distributed peak-ground-acceleration grid is already
+corrected for shear-wave velocity by USGS, so the residual it isolates is a
+conversion-and-felt-report residual rather than soil. Indonesia's 2022 provincial
+Vs30 grids give an independent measure, and we join them to village polygons by
+area-weighted zonal statistics, covering $99.9$ percent of the village-earthquake
+units in this design (Appendix~\ref{app:local_detail}).
+
+Three things follow, and they do not favour the margin. First, exposure is not
+balanced on soil: treated villages sit on \emph{harder} ground than their
+comparison villages inside the same earthquake, by $50$~m/s
+(standard error $2$, $p < 0.001$), a standardised difference of $+0.35$. Crossing
+MMI~VI on firmer ground requires being closer to the rupture, so treatment status
+and proximity are bound together in a way the design does not break. Second,
+absorbing Vs30 deciles interacted with earthquake and wave cuts the estimate from
+$+0.0072$ to $+0.0047$ ($p = 0.049$); this is an informative test rather than a
+vacuous one, since $27$ percent of the treatment variance survives the absorption.
+Third, and most telling, the association is confined to hard ground. Interacting
+exposure with an indicator for below-median Vs30, the main effect is $+0.0151$
+(standard error $0.0032$) and the interaction is $-0.0153$ ($0.0044$,
+$p < 0.001$), so the effect on soft soil is $-0.0003$ ($p = 0.93$), which is zero.
+A mechanism running through ground shaking should if anything be stronger where
+soil amplifies it. Finding the entire association on firm ground, and none of it
+on soft ground, points away from shaking and towards whatever else distinguishes
+villages built on harder terrain. We report this as a third reason to set the
+margin aside, alongside the timing placebo below.
 
 \paragraph{A falsification test the onset design does not pass.}
 Every placebo reported so far tests the level or tests chance. None tests
@@ -1591,7 +1619,7 @@ not supported. The third is the specification: absorbing province-by-wave effect
 on top of the matched design leaves $+0.0027$ ($p = 0.27$), so the onset level is
 not established under the rule Section~\ref{subsec:specrule} applies to the level
 outcome. We take the shared-province matching restriction, which leaves the
-estimate at $+0.0070$ ($p = 0.020$ with the earthquake as the cluster), as the more
+estimate at $+0.0088$ ($p = 0.008$ with the earthquake as the cluster), as the more
 informative test of the same concern inside a design that is already within
 earthquake, and we report both. Across all three boundaries the contrast between
 margins is the firmer object than either level: it clears the wild cluster
@@ -2758,8 +2786,8 @@ The correction does more for the continuation arm than for the onset arm. Becaus
 the short-window flag placed genuinely conflict-experienced villages in the onset
 arm, it was diluting the arm it removed them from: under the full observed history
 the continuation estimate moves from $-0.0265$ (standard error $0.0166$), which
-does not clear conventional levels, to $-0.0592$ ($0.0177$, $p = 0.000$). The
-first-time margin barely moves, from $+0.0072$ to $+0.0069$. The definition that
+does not clear conventional levels, to $-0.0620$ ($0.0180$, $p = 0.000$). The
+first-time margin barely moves, from $+0.0076$ to $+0.0072$. The definition that
 makes the paper's title accurate therefore also sharpens the contrast the paper is
 about, which is the opposite of what a fragile split would do.
 
@@ -2841,7 +2869,7 @@ being asked to use: the share of treatment variance surviving absorption falls f
 $31$ percent under the baseline to $6.6$, $6.2$ and $4.8$ percent once distance
 bins, province and bearing sector are absorbed, and to $4.4$ percent under the
 $25$\,km cell. The confidence interval of every specification in Panel~A contains
-the baseline estimate of $+0.0069$. What the exercise establishes is that the local
+the baseline estimate of $+0.0072$. What the exercise establishes is that the local
 data cannot distinguish the baseline effect from zero, not that they favour zero.
 
 Panel~B separates the two things a distance caliper does at once, since it changes
@@ -2881,7 +2909,7 @@ The second is what those samples could have detected. At $80$ percent power and 
 $5$ percent test, the smallest effect the baseline could reject the null against is
 $0.0062$, which is $0.29$ of the counterfactual onset rate. Within $30$ km that
 minimum rises to $0.0085$, or $0.46$ of the base rate, and within $10$ km to
-$0.0131$, or $0.60$. The headline effect of $+0.0069$ is \emph{below} the minimum
+$0.0131$, or $0.60$. The headline effect of $+0.0072$ is \emph{below} the minimum
 detectable effect of every caliper specification. Those specifications could not
 have rejected the null against an effect of the size we estimate even had it been
 exactly true, so their failure to reject carries almost no information about
@@ -2932,9 +2960,9 @@ MMI$\geq$VI with villages that felt the same shock at sub-damaging intensity, so
 province-specific trajectories are largely differenced out by construction. We
 remove them explicitly in two ways (Table~\ref{tab:onset_preferred}). Requiring
 treated and comparison villages to share a province leaves the estimate at
-$+0.0068$ (standard error $0.0024$) against a baseline of $+0.0070$, still
+$+0.0094$ (standard error $0.0026$) against a baseline of $+0.0076$, still
 significant at 5 percent when the earthquake rather than the village is the
-cluster, on 106,611 village-waves across all 24 matched earthquakes. Adding
+cluster ($p = 0.009$), on 84,684 village-waves across 23 matched earthquakes. Adding
 province-by-wave effects on top of the stack-by-village and stack-by-wave effects
 the design already carries weakens the estimate to $+0.0027$ ($p = 0.27$). However,
 that specification absorbs most of the variation left after matching. We report both

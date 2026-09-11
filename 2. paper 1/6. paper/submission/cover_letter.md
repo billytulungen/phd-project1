@@ -12,7 +12,7 @@ Editor, Journal of Development Economics
 
 Dear [Nama Editor],
 
-We are pleased to submit "Do Earthquakes Suppress Communal Conflict?
+We are pleased to submit "Earthquakes and the Composition of Village Disorder: Theft, Communal Violence, and the Capacity to Organise
 Composition and Onset Evidence from Indonesian Villages" for consideration at
 the Journal of Development Economics.
 
