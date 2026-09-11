@@ -66,7 +66,7 @@ L += [r"\bottomrule",
       r"\multicolumn{6}{p{0.9\textwidth}}{\footnotesize Group-time ATTs from",
       r"Callaway--Sant'Anna with baseline PODES 2003 covariates, doubly-robust",
       r"weighting and not-yet-treated controls. G6, the Aceh Pidie Jaya cohort, is the",
-      r"only positive-ATT group; Appendix Table~\ref{tab:dropaceh_g6} shows that dropping",
+      r"only positive-ATT group; Supplementary Material Section~S7 shows that dropping",
       r"it leaves the pooled estimate essentially unchanged. G5 contains 37 treated",
       r"villages and its estimate is correspondingly imprecise.}\\",
       r"\end{tabular}"]

@@ -67,7 +67,7 @@ L += [r"\bottomrule",
       if adm else r"fixed effects. The corresponding",
       r"analysis on the preferred province-by-wave specification, where the",
       r"pre-treatment leads are smaller and the breakdown point correspondingly",
-      r"higher, is reported in Table~\ref{tab:honestpref}.}\\",
+      r"higher, is reported in Supplementary Material Section~S7.}\\",
       r"\end{tabular}"]
 OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
 print(f"t0 komposit {comp_t0:+.4f}, t0 warga {warg_t0:+.4f}, keduanya memuat nol di M={adm}")

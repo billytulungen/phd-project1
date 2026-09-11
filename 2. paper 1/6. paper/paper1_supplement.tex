@@ -453,4 +453,860 @@ the weaker ethnic counterparts in full.
 \bibliographystyle{aer}
 \bibliography{references}
 
+
+\section{Additional Robustness Detail (moved from the paper's appendix)}
+\label{app:robust_detail}
+
+\subsection*{Province trends: absorbed versus conditioned on}
+
+Province trends can enter as saturated fixed effects, which a regression-based
+event study absorbs directly, or as covariates inside the nuisance models that
+the Callaway--Sant'Anna estimator fits cell by cell. The first route leaves the
+result intact: under village and province-by-wave effects the Sun--Abraham
+pre-exposure leads are jointly insignificant ($\chi^{2}(5) = 4.69$, $p = 0.46$)
+and the response is $-0.0155$ (standard error $0.0058$) in the wave of exposure
+and $-0.0183$ ($0.0066$) in the wave after. The second route does not. With
+province indicators in the doubly-robust nuisance models the estimator loses
+group-time cells to overlap failure, its degrees of freedom fall from $15$ to
+$10$, and the standard error on \emph{warga} inflates sevenfold, from $0.0034$ to
+$0.0235$. Under regression adjustment, which does not fit a propensity model, the
+cells survive and the composite pre-trend test stops rejecting ($p = 0.054$), but
+the effect attenuates to $-0.0064$ ($0.0047$) and \emph{warga} goes to zero
+($+0.0002$, $p = 0.96$), with its own pre-trend still rejecting ($p = 0.044$).
+
+We report this rather than choose the specification whose pre-trend passes. Two
+readings are consistent with it and our data do not separate them: either much of
+the level decline is carried by differences in provincial trajectories, or
+conditioning on thirty-two province and island indicators inside each group-time cell absorbs
+treatment variation along with confounding variation. The degrees-of-freedom loss
+and the sevenfold standard-error inflation are the signature of the second, but
+they do not rule out the first.
+
+\begin{table}[H]
+  \centering
+  \caption{Province-Specific Trends: Absorbed as Fixed Effects versus Conditioned
+    On as Covariates\label{tab:bridge}}
+  \small
+  \input{tables/tab_estimator_bridge_nb2005.tex}
+\end{table}
+
+\subsection*{Exposure measurement: imputed village-waves and archive coverage}
+
+\paragraph{Measured versus imputed exposure.}
+A village-year with no matching ShakeMap record is assigned zero shaking, which
+is correct when no earthquake reached the village and incorrect when one did but
+the event has no footprint. Across the estimation sample $36.5$ percent of
+village-waves carry an imputed rather than a measured first lag, and the measured
+share rises from $43.5$ percent in 2005 to $91.1$ percent in 2018. Restricting to
+measured village-waves leaves the composite at $-0.0127$ ($p = 0.02$) against the
+full-sample $-0.0165$; restricting instead to waves from 2014 onward roughly
+doubles it to $-0.0310$ ($p < 0.001$), with \emph{warga} significant there as well
+($-0.0124$, $p = 0.04$). We do not read the second as a clean measurement
+experiment, since restricting to later waves also changes the cohorts, the period
+and the post-exposure window, and we stop short of asserting the sign of the bias
+because missingness correlated with era, geography or event size need not
+attenuate. What the checks establish is that the estimate survives when the
+imputed village-waves are removed.
+
+\paragraph{Earthquakes absent from the ShakeMap archive.}
+The previous check treats missingness at the village-year level. A separate
+question is whether the archive itself omits earthquakes. It does: 1,951
+catalogue events at $M \geq 5$ have no ShakeMap product, so they cannot enter the
+exposure measure at all, and a village one of them shook at MMI VI would be
+recorded as unexposed. To bound what that can cost, we fit an intensity-prediction
+equation on the events that do have coverage, regressing each event's highest
+village MMI on magnitude and log hypocentral distance to the nearest village, and
+apply it to the missing events. The fit is close ($R^{2} = 0.825$ on 1,786 events,
+residual standard deviation $0.476$ MMI units) and the highest point prediction
+among the missing events is $5.95$, below the threshold. We do not read that as
+zero, because a point prediction below VI leaves the residual free to carry an
+event above it: applying the empirical residual distribution to every missing
+event, about $19$ of the 1,951 are expected to have truly reached MMI VI
+somewhere. What matters is whether those events could have exposed a village the
+design treats as unexposed. Taking the 122 events whose 95 percent bound crosses
+VI and the radius at which it crosses, 469 in-sample villages fall inside, but 374
+of them are already exposed by events the archive does contain, 243 in the
+excluded always-treated cohort and 131 in identified cohorts, mostly aftershocks
+of recorded mainshocks in Palu and Lombok. Only 95 villages, $0.22$ percent of the
+sample, are never exposed under the design's own definition and so could be
+misclassified. Dropping them leaves the composite at $-0.0150$ (standard error
+$0.0040$); assigning each a first exposure at the PODES wave the missed event
+implies, which moves them into the treated cohorts and is the adverse direction,
+attenuates it to $-0.0142$, four percent, still significant at one percent
+(Table~\ref{tab:shakemap_coverage}). Two limits are worth stating. The exercise
+bounds catalogue events without a ShakeMap, not events missing from the catalogue
+itself; and the equation is fitted on events that are on average larger than the
+missing ones, which biases its predictions for them upward if the U.S. Geological
+Survey produces ShakeMaps partly on felt reports, so the bound is conservative in
+the direction that matters. Refitting on the post-2013 era alone, when coverage is
+near-complete, moves the coefficients negligibly.
+
+\begin{table}[H]
+  \centering
+  \caption{Earthquakes Absent from the ShakeMap Archive\label{tab:shakemap_coverage}}
+  \input{tables/tab_shakemap_coverage_nb2005.tex}
+\end{table}
+
+This appendix reports the full results for the robustness exercises
+summarized in Section~\ref{sec:robustness}.
+
+\subsection{Catalogue Start Year}
+
+The absorbing cohort is defined by ever-exposure, so it depends on how far back
+the earthquake catalogue reaches. Table~\ref{tab:lookback} rebuilds the
+first-exposure cohort from three start years and re-estimates both level
+specifications. The result is robust in sign and significance throughout, but the
+magnitude attenuates monotonically as the catalogue shortens: shortening it to
+2000 moves 1,373 villages out of the always-treated cohort and into the comparison
+group, and shrinks the estimate by 15 percent under TWFE and 18 percent under
+Callaway--Sant'Anna. We retain the 1990 start, which is the only one under which
+cohort assignment is not contaminated by unobserved pre-panel exposure, and report
+the shorter windows rather than resolve the question by assertion.
+
+\begin{table}[H]
+  \centering
+  \caption{Sensitivity to the Earthquake Catalogue Start Year\label{tab:lookback}}
+  \footnotesize
+  \input{tables/tab_lookback_nb2005.tex}
+\end{table}
+
+\subsection{Sensitivity Under the Preferred Specification}
+\label{subsec:honestpref}
+
+The sensitivity analysis reported above is anchored to the wave-fixed-effects
+panel, which is the specification the parallel-trends rule of
+Section~\ref{subsec:specrule} does not select. That matters here more than it
+usually would, because the relative-magnitudes yardstick is computed \emph{from}
+the pre-treatment leads: a specification whose pre-period is noisier mechanically
+permits larger hypothetical violations and so breaks down sooner. Re-running the
+analysis on the preferred specification is therefore not a robustness check but a
+correction of the anchor.
+
+Under province-by-wave effects the largest deviation between consecutive
+pre-treatment leads falls to $0.0117$, which is $0.69$ times the effect being
+defended, against $0.037$ and $2.2$ times under wave effects. The identified set
+accordingly excludes zero through $\bar{M} = 0.25$ and admits zero at
+$\bar{M} = 0.50$ (Table~\ref{tab:honestpref}), where the earlier analysis broke
+down between $\bar{M} = 0$ and $\bar{M} = 0.25$. The result is still not robust to
+large violations, and we do not claim otherwise; what changes is that the estimate
+now survives a violation a quarter as large as the worst movement observed in the
+pre-period, rather than failing at any positive violation at all.
+
+\begin{table}[H]
+  \centering
+  \caption{HonestDiD Under the Preferred Specification\label{tab:honestpref}}
+  \small
+  \input{tables/tab_honestdid_preferred.tex}
+\end{table}
+
+\subsection{Covariate Overlap}
+\label{subsec:overlap}
+
+The doubly-robust estimator reweights control villages by their estimated
+propensity to be treated, so it requires that the treated propensity distribution
+be contained in the control one. Table~\ref{tab:overlap} reports the standard
+diagnostics cohort by cohort. Support is not a binding problem: in no cohort, and
+on none of the four boundary anchors examined, does more than half a percent of
+controls sit above the largest treated propensity, against the five percent
+threshold at which support violations are normally flagged.
+
+Weight concentration is the milder concern. In three of the twenty-two
+cohort-anchor cells the most heavily weighted one percent of controls carries more
+than a fifth of the total control weight, the 2014 cohort most visibly, where only
+37 villages are treated. Those are the cells in which the estimator leans hardest
+on a small number of comparison villages. We do not drop them, since the
+leave-one-cohort-out check of Section~\ref{sec:robustness} shows that no single
+cohort carries the result, but we report the concentration rather than let the
+doubly-robust machinery obscure it.
+
+\begin{table}[H]
+  \centering
+  \caption{Covariate Overlap by Cohort\label{tab:overlap}}
+  \small
+  \input{tables/tab_overlap_nb2005.tex}
+\end{table}
+
+\subsection{Event-Level Inference: Robustness Detail}
+\label{app:event_inference_detail}
+
+\subsection*{What bounds the equal-event null}
+
+Two things bound that null. The
+twenty-village cutoff is a choice: lowering it leaves the treated-weighted average
+between $-0.0242$ and $-0.0254$ and rejecting at 1 percent at every cutoff, while
+the equal-event mean swings from $-0.031$ ($p = 0.02$) at five villages through
+$-0.025$ ($p = 0.07$) at ten to $-0.004$ ($p = 0.78$) at two
+(Appendix Table~\ref{tab:event_threshold}), which reads as an estimand that is poorly determined
+rather than as an absent effect. And the equal weighting masks a split the
+framework predicts, though we note the reading is post hoc: among the six earthquakes with the largest on-land damaging
+footprints the mean effect is $-0.038$, with five of six negative at 10 percent,
+while among the thirteen smaller-footprint events it is $-0.004$. What makes an
+event large here is footprint, not magnitude; the two largest-magnitude events in
+the window are deep offshore ruptures with small on-land footprints and near-zero
+effects. The pooled evidence is carried by the large-footprint earthquakes, and we
+regard that as the honest ceiling on what the staggered result can claim.
+
+\begin{sidewaystable}[p]
+  \centering
+  \caption{Event-Level Inference: All Estimands Side by Side\\
+    \textit{The effect is negative under every weighting, inference level, and
+    control group, though its precision varies: strongest in the matched design and
+    weakest under the equal-event mean.}}
+  \label{tab:event_inference}
+  \footnotesize
+  \input{tables/tab_event_inference_nb2005.tex}
+\end{sidewaystable}
+
+This appendix expands the earthquake-level inference summarized in
+Section~\ref{subsec:stacked}. Because control villages are reused across stacks, we
+cluster two-way on earthquake event and original village; this leaves the standard
+error essentially unchanged (SE $=0.0101$, $p = 0.030$), which tells us that the
+binding dimension for inference is the number of distinct earthquakes rather than
+the reuse of controls.\footnote{With only 19 clusters on the event dimension the
+two-way variance matrix is itself imprecisely estimated and required the
+\citet{cameron_gelbach_miller2011} non-positive-definite adjustment, so we read it
+only as corroborating the event-clustered inference rather than as a sharper test.}
+A more direct check settles the reuse question: rebuilding the design so that each
+control village belongs to exactly one earthquake, by drawing controls only from
+never-treated villages and randomly assigning each to a single shock, removes the
+reuse entirely and leaves the estimates essentially unchanged (treated-village-weighted
+$-0.0222$, earthquake-level bootstrap $p = 0.02$). Because
+the stacked design already draws controls from the whole hazard zone rather than
+from the immediate neighbourhood of each shock, this random partition splits the
+same national pool rather than substituting distant controls for local ones. Nor
+does the result depend on a single lucky allocation: repeating the random partition
+300 times, the pooled estimate is tightly distributed around $-0.017$ (standard
+deviation $0.001$, 90 percent of draws between $-0.019$ and $-0.015$, every draw
+negative). Reuse is therefore not what makes the estimate marginal; the small number
+of distinct earthquakes is. Those 19 are genuinely independent shocks rather than
+one rupture counted many times: under a standard aftershock window (epicentres
+within 100 km and origin times within 180 days) they fall in separate seismic
+episodes, so treating them as independent units for inference is appropriate.
+
+On the large-versus-small split of the 19 event-specific estimates: among the six
+events with the largest first-treated cohorts (at least 150 villages each, and up to 824) the
+mean effect is $-0.038$, five of six are negative, four of them at the 5 percent
+level and the fifth at 10 percent ($t = -1.83$), with the
+strongest suppression reaching $-0.098$. We are equally
+candid that the sixth is positive, though far from significant ($+0.004$), and that
+the concentration in large-footprint events means six earthquakes carry most of what
+the pooled estimate reports. Among the thirteen smaller events the mean is
+close to zero ($-0.004$), seven of thirteen negative, indistinguishable from noise.
+
+\subsection{Spatial Displacement: Ring-Design Detail}
+\label{app:displacement_detail}
+
+This appendix expands the displacement test of Section~\ref{subsec:displacement}.
+
+\begin{sidewaystable}[p]
+  \centering
+  \caption{Spatial Displacement: Conflict in Never-Treated Villages by
+    Proximity to Treated Villages\\
+    \textit{Takeaway: no statistically significant rise in conflict near treated
+    villages, so the local decline is not simply relocated.}}
+  \label{tab:displacement_nb2005}
+  \small
+  \input{tables/tab_displacement_nb2005.tex}
+\end{sidewaystable}
+Two non-displacement readings fit the negative ring coefficients. These ring
+villages typically felt the same earthquakes at sub-VI intensities, and we cannot
+rule out that felt shaking itself moves conflict, since the direct low-intensity
+contrast could not be constructed on this catalogue
+(Appendix~\ref{app:placebo_ri}); but the ring effect is not merely each village's
+own sub-VI dose, since conditioning on own continuous shaking leaves it essentially
+unchanged (0--25 km $-0.0076$; 50--100 km $-0.0082$, both $p<0.01$). And part
+reflects regional co-movement: with province$\times$wave fixed effects the ring
+coefficients attenuate, the nearest staying negative and the middle becoming a
+precise zero ($+0.0016$, $p = 0.69$), none significantly positive. The ring
+coefficients could in principle be aggregated into a village-weighted total spatial
+effect, but we do not report or lean on such a magnitude: the
+ring contributions use village and wave, not province$\times$wave, fixed effects,
+and partly reflect the felt-shaking channel, so the total is best read as the spatial
+extent of suppression, not a precise displacement estimate. This complements the
+spatial-lag check of Section~\ref{subsec:sutva}: neither produces the positive sign
+displacement would require. \citeauthor{amarasinghe_et_al2025}'s own estimates by disaster type cut both ways
+and we report both directions. Earthquakes, the hazard closest to ours, show the
+largest immediate local decline among the six hazards they separate, which is
+consistent with the place-boundedness reading, though that coefficient is imprecise
+($-0.023$, standard error $0.021$). The outward spillover in the same column is
+positive and significant ($0.029$, standard error $0.014$), and it is the sharper
+form of the displacement concern: for the hazard most like ours, their design does
+detect the relocation that our rings do not. We do not resolve that disagreement by
+appeal to precision. The difference we would point to is the conflict technology
+rather than the hazard. Their combatants are mobile and can reallocate across
+districts when a shock lowers the local prize; communal conflict is between
+residents of the same village and does not travel with them.
+
+\subsection{Same-Earthquake Local Design: Matched Detail}
+\label{app:local_detail}
+
+\subsection*{Onset and the capacity moderator}
+
+The split also lets us report how the capacity moderator behaves across the two
+arms, though it does not put the framework at risk in the way an earlier draft of
+this appendix claimed. Section~\ref{sec:theory} holds that continuation is
+capacity-elastic while onset is trigger-elastic, which would imply that the
+pre-determined moderator predicting the average decline should not moderate
+first-time conflict. Interacting first exposure with baseline mobile signal inside
+the matched design, the onset interaction is $-0.0040$ (standard error $0.0060$,
+$p = 0.51$), against $-0.0201$ ($0.0071$) for the same moderator on the aggregate
+outcome under the preferred specification (Table~\ref{tab:signal_moderator},
+column 2). We do not read the onset null as confirmation. Section~\ref{subsec:local}
+shows that this design cannot identify the onset level at all, and a null estimated
+on a margin the design cannot identify carries no evidential weight either way; the
+interval is wide enough to contain moderation of a size that would matter. On the
+continuation side the interaction is $-0.0279$ ($0.0360$) and points in the
+predicted direction, turning a positive effect among villages without baseline
+signal into a negative one among villages with it, but with $559$ treated
+pre-exposure cells the relevant support is too small to distinguish that pattern
+from noise, and we do not read it as evidence either. The moderator evidence that
+the paper does rely on is the aggregate one, and it is reported in
+Section~\ref{subsec:mech_mobilisation}.
+
+This appendix expands the same-earthquake local design of
+Section~\ref{subsec:local}. Two features of that design bound what it can show.
+First, it holds the \emph{earthquake} and the \emph{survey wave} fixed, but not
+region, soil, topography, or market access, since a ShakeMap footprint can span
+very different terrain; it is a same-shock comparison, not a matched-neighbour
+comparison. Second, the control villages also felt the earthquake, so the design
+estimates the incremental effect of crossing the damage threshold relative to felt
+shaking, not the effect of an earthquake relative to none. The composite estimate is
+$-0.0153$, significant at 1 percent under kabupaten clustering, with a
+within-pre-period placebo of $p = 0.06$ that does not clear conventional levels
+but is not a clean pass either. To probe mean reversion, exact-matching each
+treated village, within its earthquake, to felt-controls that share its last-pre-wave
+conflict value, its full pre-period conflict path, and coarsened geography
+(population tercile, paved road, police post) retains 99 percent of treated cells, so
+the restriction has little bite, and the matched composite is similar, if slightly
+larger, than the unmatched one ($-0.0175$; earthquake-clustered $p = 0.07$, and
+$-0.0196$ with $p = 0.02$ under treated-village weighting with the event
+bootstrap); a narrow
+intensity band, treated at MMI $[6,7)$ against controls at $[5,6)$, gives $-0.009$
+($p = 0.02$). Because \emph{warga} is rarer still, the local design does not resolve
+the definition-stable outcome any more cleanly than the pooled estimator does.
+Appendix Table~\ref{tab:local_stacked_nb2005} reports the local comparison in full.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Local Comparison: Villages Shaken Above vs Below the Damage Threshold
+    by the Same Earthquake\\
+    \textit{Takeaway: a same-earthquake felt-intensity comparison corroborates the
+    sign of the composite effect; we do not treat it as independent identification.}}
+  \label{tab:local_stacked_nb2005}
+  \small
+  \resizebox{\textwidth}{!}{\input{tables/tab_local_stacked_nb2005.tex}}
+\end{table}
+
+\subsection*{Inference and the risk set for the first-time margin}
+
+Table~\ref{tab:onset_inference} collects every inference choice and every sample
+definition we have run for the first-time margin, including the ones that weaken
+the result. Panel A shows that the pooled matched estimate is stable in magnitude
+across sample definitions and that what changes is the interval: village
+clustering treats each of some 137,000 village-waves as an independent draw and
+is not defensible here, earthquake clustering with $24$ groups is the honest
+analytic choice, a wild cluster bootstrap is the most conservative resampling
+scheme, and the within-earthquake randomization test is the one that conditions on
+the assignment structure rather than resampling from it. Panel B
+reports the aggregation we prefer, which estimates one effect per earthquake and
+resamples earthquakes, and which excludes zero under both sample definitions. The
+equal-event mean is larger but imprecise under both, the same pattern the level
+and composition results show. Panel C tests the two margins against each other
+rather than merely juxtaposing them. Panel D removes the matching on the
+pre-period outcome, the step most likely to manufacture reversion, and shows that
+it attenuates the continuation arm rather than producing it.
+
+Two caveats belong with the table. The risk-set column conditions on realized
+outcomes by construction, since which waves survive depends on when a village's
+first episode occurs; that is inherent to a hazard risk set and is the convention
+we are following, not a defect we can design away. And the wild cluster bootstrap
+is known to be conservative when cluster sizes are as unequal as ours, with some
+earthquakes contributing a handful of treated villages and others thousands, so
+we do not read its failure to reject as evidence of no effect any more than we
+would read a non-rejection anywhere else in the paper.
+
+\begin{table}[htbp]
+  \centering
+  \caption{First-Time Conflict: Inference Choices and Risk-Set Definition\\
+    \textit{Takeaway: the sign and magnitude are stable; the first-time margin
+    clears conventional thresholds under the design's own unit of inference and
+    is marginal under the most conservative alternative.}}
+  \label{tab:onset_inference}
+  \small
+  \input{tables/tab_onset_inference_nb2005.tex}
+  \begin{minipage}{\textwidth}\vspace{0.4em}\footnotesize
+  \textit{Notes:} Outcome is an indicator for any reported communal conflict.
+  Column 1 keeps every wave in the matching window for village-earthquake pairs
+  with no conflict in the pre-exposure waves; column 2 keeps peaceful waves and
+  the wave of the first episode only, following the risk-set convention of
+  \citet{bazzi_blattman2014}. Panels A, C, and D match exactly within earthquake
+  on last-pre-wave conflict, the full pre-period conflict path, population
+  tercile, paved road, and police post; Panel B uses the coarser earthquake by
+  last-pre-wave conflict cell of the earthquake-level aggregation, so that its
+  first column reproduces the figure reported in the text. Wild cluster
+  bootstrap uses Webb weights and $9{,}999$ replications, clustered on
+  earthquake. Panel B resamples earthquakes, $2{,}000$ replications. Panel C
+  stacks the two arms with arm-specific earthquake by wave effects, so the
+  reported coefficients equal those of the separate regressions.
+  \end{minipage}
+\end{table}
+
+\subsection{Region-Type Check: Descriptive Detail}
+\label{app:region_detail}
+
+This appendix expands the region-type check of Section~\ref{sec:robustness}. Of the
+43,351 in-sample villages, 6,123 (14 percent) ever report communal conflict in any
+of the seven waves. That figure is not in tension with the statement that nine in
+ten exposed villages had no prior conflict: the 14 percent counts a village as
+conflict-affected if it reports an episode at any point between 2005 and 2024,
+before or after exposure, while the nine in ten is measured only over the one or
+two pre-exposure waves inside the matching window of the local design. Within the
+seven-wave measure we find
+the highest rates in the known communal-conflict provinces (Maluku, 55 percent of
+villages; North and Central Sulawesi, 20 to 32 percent; East Nusa Tenggara, 30
+percent) but substantial numbers also in populous Java (roughly 10 to 15 percent);
+Aceh, whose conflict was separatist rather than communal, is low (5 percent), a sign
+the outcome captures communal rather than armed-separatist violence. Adding
+province$\times$wave fixed effects attenuates the main absorbing effect from
+$-0.0186$ to $-0.0120$ (Table~\ref{tab:region_check}); the within-province effect
+remains significant at 1 percent under village clustering ($p = 0.002$) but only
+marginal under kabupaten clustering ($p = 0.06$), and the \emph{warga} margin does
+not survive province trends.
+
+\begin{table}[H]
+  \centering
+  \caption{Region-Type Check: Main Effect under Province-Specific Trends\\
+    \textit{Adding province$\times$wave fixed effects attenuates the effect by about
+    35 percent; a within-province component persists but is smaller and less robust.}}
+  \label{tab:region_check}
+  \footnotesize
+  \input{tables/tab_region_check_nb2005.tex}
+\end{table}
+
+\subsection{Treatment-Outcome Timing: Full Audit}
+\label{app:timing_detail}
+
+This appendix expands the treatment-outcome timing check of
+Section~\ref{sec:robustness}. Because PODES conflict at wave $t$ covers the twelve
+months before May enumeration, an earthquake that falls \emph{inside} that window
+gives a partial-exposure $t=0$ outcome, mixing pre- and post-shock months, while a
+shock that predates the window gives a clean, fully-post outcome. We audit every
+earthquake by exact date (Table~\ref{tab:timing_clean}, Panel A): among the 19
+stacked earthquakes, 73.7 percent are clean-post and five are partial, and every
+major earthquake that carries the effect (Padang 2009, Pidie Jaya 2016, Lombok and
+Palu 2018) is clean-post. In the broader 44-event universe, which also counts the
+always-treated 2005-wave events, the partial-exposure share is dominated by the
+mega-events of that era (the December 2004 Aceh tsunami and March 2005 Nias
+earthquake), cohorts we already treat separately. Restricting the estimate to
+clean-post cohorts, which drops $54{,}628$ partial-exposure village-waves, does
+not weaken the result: if anything it is slightly larger ($-0.0206$ versus
+$-0.0186$, Panel B, a within-noise move consistent with attenuation of the
+partial-exposure $t=0$ outcome), and the definition-stable \emph{warga}
+outcome is significant at 1 percent ($-0.0072$, standard error $0.0027$). This restriction excludes the
+five partial cohorts among the stacked earthquakes rather than re-timing them to a
+later clean wave, so it changes cohort composition; re-timing is
+the stricter alternative we do not implement.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Treatment-Outcome Timing: Clean-Post versus Partial Exposure\\
+    \textit{Ninety percent of stacked-design villages are clean-post, and
+    restricting to clean-post cohorts strengthens the effect.}}
+  \label{tab:timing_clean}
+  \footnotesize
+  \input{tables/tab_timing_clean_nb2005.tex}
+\end{table}
+
+\subsection{Benchmark TWFE: Distributed-Lag Estimates}
+
+\begin{sidewaystable}[p]
+  \centering
+  \caption{Benchmark TWFE: Survey-Window-Aligned MMI Exposure and
+    Communal Conflict\\
+    \textit{2005-boundary panel, medium and high hazard zones}}
+  \label{tab:main_nb2005}
+  \small
+  \input{tables/tab_main_windowed_nb2005.tex}
+\end{sidewaystable}
+
+\subsection{Goodman--Bacon Decomposition}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{fig_bacon_nb2005.pdf}
+  \caption{Goodman-Bacon Decomposition of TWFE Absorbing Estimate\\
+    \footnotesize\textit{Note:} $x$-axis = weight on each 2$\times$2 DiD;
+    $y$-axis = DiD coefficient. Dot size proportional to weight.
+    73.1\% of weight from
+    never-treated vs.\ timing comparisons, 3.1\% from timing vs.\ timing, and
+    23.8\% from the forbidden already-treated comparisons, which return
+    $-0.0205$ against $-0.0173$ for the clean comparisons.
+    Sample: the 2005-boundary panel. $D_{treat}$ is absorbing, window-aligned first exposure,
+    balanced panel $N = 303{,}457$.
+    Source: \citet{goodman_bacon2021}.}
+  \label{fig:bacon_nb2005}
+\end{figure}
+
+\subsection{Episodic Estimand: dCdH Non-Absorbing Treatment}
+
+Table~\ref{tab:dcdh_nb2005} reports the de Chaisemartin and D'Haultfoeuille
+\citeyearpar{dechaisemartin_dhaultfoeuille2026} non-absorbing interval-treatment
+estimate ($D_{interval}$) summarized in Section~\ref{sec:results}. Panel B
+reports the placebo (pre-trend) coefficients; the first is individually positive
+and significant, so we report it rather than rely on the joint test alone.
+
+\begin{table}[H]
+  \centering
+  \caption{dCdH Non-Absorbing Treatment Estimate\\
+    \textit{2005-boundary panel, medium and high hazard zones}}
+  \label{tab:dcdh_nb2005}
+  \input{tables/tab_dcdh_nb2005.tex}
+\end{table}
+
+\subsection{Dropping the G6 Cohort and Aceh Province}
+
+The G6 cohort is the only positive-ATT cohort (Section~\ref{sec:results}), an
+artifact of a floor effect in post-conflict Aceh, where the last pre-treatment
+conflict rate was near zero. Table~\ref{tab:dropaceh_g6} confirms that this
+cohort neither drives the level estimate nor holds it back appreciably:
+dropping G6 leaves the composite ATT at $\attDADropGsix$ against
+$\attDAMain$ on the full sample, dropping Aceh province entirely gives
+$\attDADropAceh$, and dropping both gives $\attDADropBoth$, each
+significant at the 1 percent level. The average pre-trend lead remains
+insignificant in every restriction, and the definition-stable
+\emph{warga} outcome moves in the same direction, reaching conventional
+significance once G6 is dropped ($\attDADropGsixWarga$).
+
+\input{tables/tab_dropaceh_g6_nb2005.tex}
+
+\subsection{Balancing on Pre-Treatment Growth Slopes}
+\label{subsec:slopebalance}
+
+Appendix~\ref{app:covtrends} shows that villages later struck by earthquakes
+trend differentially before exposure on several margins, so the preferred specification relies on conditional rather than unconditional parallel trends.
+Because conditioning on covariate \emph{levels} cannot by itself remove a
+differential \emph{slope}, we add each village's pre-treatment growth in log
+population and log households (measured over 2005--2008 and held time-invariant)
+directly to the control set. Population growth itself is not a source of concern:
+staggered-treated villages grew by 5.95 log points against 6.27 for the
+never-treated, a difference that is small, of the opposite sign to the one the
+concern anticipates, and statistically indistinguishable from zero
+($p = 0.49$; households 10.30 against 10.24, $p = 0.91$). Conditioning on these
+slopes leaves the estimate essentially unchanged
+(Table~\ref{tab:slopebalance}): the composite ATT is $-0.0165$ versus the
+level estimate $\attHeadline$, with an insignificant average pre-trend lead ($-0.0076$,
+$p = 0.33$), and the definition-stable \emph{warga} outcome is likewise
+stable.
+
+\begin{sidewaystable}[p]
+  \centering
+  \caption{Robustness: Conditioning on Pre-Treatment Growth Slopes\\
+    \textit{2005-boundary panel, window-aligned first exposure, Callaway--Sant'Anna}}
+  \label{tab:slopebalance}
+  \setlength{\tabcolsep}{3pt}\footnotesize
+  \input{tables/tab_slopebalance_nb2005.tex}
+\end{sidewaystable}
+
+\subsection{Cohort and Event Dependence: Leave-One-Out}
+
+Table~\ref{tab:event_audit_nb2005} documents the earthquakes behind the
+staggered variation, the input to the stacked event design of
+Section~\ref{subsec:stacked}: 19 distinct events, each first exposing at least
+20 in-sample villages, spread across 2006--2023 and from Sumatra to Maluku.
+
+\begin{table}[H]
+  \centering
+  \caption{Earthquakes Behind the Staggered Variation (Event Audit)\\
+    \textit{Takeaway: the identifying variation comes from 19 distinct
+    earthquakes, not a handful.}}
+  \label{tab:event_audit_nb2005}
+  \small
+  \input{tables/tab_event_audit_nb2005.tex}
+\end{table}
+
+Is the result driven by one cohort or one earthquake? Group-level ATTs are
+heterogeneous (Section~\ref{sec:results}): the largest cohort effects are the
+more recent G7 and the Padang 2009 cohort G4, and G6 is positive in the
+no-controls specification. Table~\ref{tab:loco_nb2005} answers the
+dependence question directly, re-estimating the no-controls CS(2021) ATT while
+dropping each treatment cohort one at a time and re-weighting the six cohort
+ATTs equally instead of by cohort share. This is a leave-one-cohort-out check,
+not a clean leave-one-event-out check: because a single first-exposure cohort
+can bundle more than one earthquake (the 2018 Lombok and Palu events both fall
+in G7), dropping a cohort can remove more than one event, and isolating
+individual events would require the earthquake-level design we discuss as an
+extension. What the exercise does establish is that no single cohort drives the
+sign.
+
+\begin{table}[H]
+  \centering
+  \caption{Leave-One-Cohort-Out\\
+    \textit{2005-boundary panel, no controls so that all six cohorts are estimable.
+    Takeaway: every re-estimate stays negative, so no single cohort
+    drives the result.}}
+  \label{tab:loco_nb2005}
+  \footnotesize
+  \input{tables/tab_loco_nb2005.tex}
+\end{table}
+
+Every estimate is negative, ranging from $-0.0103$ to $-0.0194$ around the
+no-controls full-sample benchmark of $\attHeadline$. Dropping the large Padang
+cohort (G4) \emph{strengthens} the estimate to $-0.0194$ ($p<0.001$), and dropping
+the positive G6 cohort strengthens it to $-0.0171$; the weakest drop is G7, at
+$-0.0103$, still significant at 5 percent. The equal-weight cohort average
+($-0.0182$) shows the result is not an artifact of cohort-share weighting. No
+single cohort overturns the finding, and none carries it.
+
+\subsection{Placebo Tests and Randomization Inference}
+\label{app:placebo_ri}
+
+Four further exercises probe whether the estimate could be an artifact of
+chance assignment or of shaking too weak to cause damage.
+
+First, spatial randomization inference. Because earthquakes strike spatially
+clustered sets of villages rather than villages drawn independently, a design-based
+placebo must relocate the shocks while preserving their geography. For each of $500$ placebo draws we move every earthquake footprint to a randomly
+drawn never-treated village and assign placebo treatment to the nearest
+never-treated villages, preserving each footprint's village count and
+compactness (relocated footprints occasionally overlap, truncating a draw by
+about $15$ percent on average), with the earthquake's true onset timing, and
+re-estimate the absorbing coefficient on the never-treated sample so that the
+true suppression cannot leak into the placebo control pool. Drawing the placebo
+centre from the villages themselves rather than uniformly over the map is what
+makes the placebo footprints resemble real ones: real footprints have a median
+mean-radius of $13.7$ kilometres and placebo footprints drawn this way a median
+of $3.0$ kilometres, against $170$ kilometres under uniform-in-area placement,
+which spreads a placebo shock over an area no earthquake in the sample covers.
+The null's standard deviation ($0.0063$) is $2.0$ times the village-clustered
+standard error ($0.0032$): the spatial null concedes that the uncertainty from a
+small number of large footprints is greater than village clustering implies,
+which is the few-shocks concern made quantitative, and the actual estimate
+clears it anyway. The null is centred essentially at zero (mean $+0.0005$). The actual estimate ($-0.0186$) nonetheless lies
+below \emph{every} placebo draw; with $k = 0$ of $B = 500$ draws at least as
+negative, the randomization-inference convention $p = (k+1)/(B+1)$ gives a
+one-sided $p = 0.002$, which is the grid floor at this $B$. The result does not
+rest on the shift: recentering the null on its own mean, the actual deviation is exceeded by only
+$5$ of the $500$ draws (recentred two-sided $p = 0.012$). No
+random spatial placement of the shocks reproduces the observed suppression.
+
+Second, for completeness we also permute the treatment cohort assignment
+(the first-exposure wave) across villages 2,000 times, ignoring geography. The
+placebo distribution is centred at zero (mean $-0.00004$, SD $0.0025$),
+and the actual estimate is more extreme than all 2,000 draws
+($p < 0.0005$). We report this cohort permutation only as a complement:
+because it scatters treatment across space and destroys the spatial structure
+of real earthquakes, it is not design-based evidence on its own, and we lean on
+the spatial version above.
+
+Third, we run a wild cluster bootstrap for the deliberately conservative
+province-level clustering (28 clusters), using Webb weights and 9,999
+replications \citep{roodman_et_al2019}: the bootstrap $p$-value is $0.040$
+for the two-way fixed-effects composite estimate and $0.255$ for the
+definition-stable \emph{warga} outcome, so under this most demanding few-cluster
+inference the composite clears 5 percent while the \emph{warga} arm does not.
+A wild-cluster bootstrap is not available for the CS(2021) estimator, so its
+analogous conservative figure is the province-clustered influence function
+reported in Section~\ref{sec:robustness} ($p = 0.064$), not a bootstrap
+(Table~\ref{tab:robust_cluster_nb2005}). This is the single most demanding test
+the estimate faces; every less extreme clustering level, village and kabupaten,
+keeps the composite effect significant.
+
+Fourth, a low-intensity exposure check, which we are no longer able to run. The
+design constructs pseudo first-exposure cohorts from events with mean MMI in the
+felt-but-non-damaging $[3,5)$ band, restricted to villages that never experience
+any event of MMI~V or above. That restriction was workable when the event
+catalogue began in 2000. With the catalogue extended back to 1990, as
+Section~\ref{sec:data} explains it must be for the absorbing cohort assignment to
+be correct, almost every hazard-zone village has at some point reached MMI~V, and
+the felt-but-undamaged comparison group collapses to 791 village-waves. Estimates
+on that sample are uninformative ($-0.0018$, $p = 0.91$ under two-way fixed
+effects). We therefore withdraw the low-intensity check rather than report it on a
+catalogue vintage inconsistent with the rest of the paper, and we make no claim
+about whether felt-but-non-damaging shaking moves conflict. The question of
+whether the effect is specific to the MMI~VI damage threshold is instead addressed
+by the within-earthquake band comparison of Appendix~\ref{app:local_detail}, which
+contrasts villages at MMI~$[6,7)$ with villages at $[5,6)$ struck by the same
+event and does not depend on the catalogue start year.
+
+\subsection{Alternative MMI Thresholds}
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Alternative Shaking Thresholds\\
+    \textit{Takeaway: the effect is negative and significant under the absorbing
+    design at all three thresholds, but the ladder is not monotone. The TWFE
+    estimate is largest at MMI$\geq$VI, and the CS estimate at MMI$\geq$VII is
+    imprecise because that cohort is small. We draw no dose-response conclusion
+    from this table.}}
+  \label{tab:robust_mmi_nb2005}
+  \small
+  \input{tables/tab_robust_mmi_nb2005.tex}
+\end{table}
+
+Table~\ref{tab:robust_mmi_nb2005} shows results for MMI$\geq$V (broader,
+more frequent treatment) and MMI$\geq$VII (narrower, more destructive).
+Under the absorbing first-exposure design, MMI$\geq$V yields
+$\mmiTwfeV^{***}$ and MMI$\geq$VII yields $\mmiTwfeVII^{***}$, both consistent in sign
+with the level estimate but neither larger than the $\mmiTwfeVI^{***}$ at
+MMI$\geq$VI. Signs
+are negative and significant at all three thresholds, so the result is not
+an artifact of the MMI~VI cutoff.
+
+\subsection{Exposure Construction: Raster-to-Village Aggregation}
+
+The treatment assigns each village the \emph{mean} MMI across raster
+pixels intersecting its polygon, and a referee may reasonably ask whether
+the result depends on that aggregation rule: a mean can dilute localized
+strong shaking in large polygons, and a max can overstate it. We re-ran
+the zonal statistics for all 1,423 event ShakeMaps under four aggregation
+rules (pixel mean, pixel max, pixel median, and the raster value at the
+village's representative point), rebuilt the window-aligned first-exposure
+cohorts under each, and re-estimated the design
+(Table~\ref{tab:altmmi_nb2005}). As a further check, we drop the largest
+5 percent of villages by polygon area (above 56~km$^2$), where
+within-polygon aggregation matters most. The estimates are stable across
+every construction: TWFE ranges from $-0.0073$ to $-0.0209$, all significant at
+the 1 percent level, and the CS(2021) ATT from $-0.0059$ to $-0.0169$, negative
+throughout and significant in four of the five constructions, the pixel-maximum
+rule being the exception at 10 percent. This panel assigns cohorts from its own
+windowed construction rather than from the production first-exposure file, so its
+levels sit below the benchmark and the comparison to read is the spread across
+rules, not any single row. Measurement error in the raster-to-village mapping is
+not driving the result.
+
+\begin{table}[H]
+  \centering
+  \caption{Robustness: Alternative Raster-to-Village Exposure
+    Constructions\\\textit{Outcome: any communal conflict; 2005-boundary panel,
+    window-aligned absorbing first exposure, no covariates}}
+  \label{tab:altmmi_nb2005}
+  \footnotesize
+  \input{tables/tab_altmmi_nb2005.tex}
+\end{table}
+
+\subsection{SUTVA: Spatial Spillovers}
+
+Earthquakes do not stop at village boundaries, so never-treated control
+villages located near treated villages could be contaminated by spillovers,
+biasing the never-treated counterfactual that carries most of the
+identification weight (Section~\ref{sec:results}). We test this two ways
+using village-centroid distances and a KD-tree neighbour search. First, we
+add each village's neighbours' treated share within 10, 25, and 50~km as a
+spatial lag alongside the direct treatment indicator. The direct effect is
+stable, and if anything larger, after controlling for the lag (conflict\_any:
+the absorbing $-0.0203$ moves to between $-0.0237$ and $-0.0243$ across radii;
+conflict\_warga is essentially unchanged, near $-0.009$). The spillover
+coefficient itself is small and positive but imprecisely estimated at every
+radius ($+0.006$ to $+0.014$, all $p>0.10$; the 95\% confidence intervals reach
+up to about $+0.03$), so we do not read it as a precise zero. The
+identification-relevant fact is instead that the direct effect is stable, and if
+anything larger, once the spatial lag is included, the pattern we would not
+observe if positive spillover into the controls were biasing the direct estimate
+toward zero. Second, we drop
+never-treated villages that have any treated neighbour within 25 or 50~km
+(a ``donut'' around treated villages) and re-estimate: the direct TWFE estimate
+is essentially unchanged, and CS(2021) on the 25~km donut sample yields
+ATT $-0.0057$ (negative but imprecise, $p=0.236$) with an average-lead pre-trend
+that does not reject (Pre\_avg $+0.0034$, $p=0.559$). The composite joint Wald test
+and the covariate-free anchors remain the specifications in which a pre-trend signal
+appears.
+Excluding potentially contaminated controls does not overturn the estimate,
+the pattern we would expect if spillover contamination were not a material
+threat to identification here.
+
+Table~\ref{tab:robust_extra_nb2005} summarizes three further checks on the
+absorbing specification under wave fixed effects. Province $\times$ Wave fixed
+effects, which the rule of Section~\ref{subsec:specrule} selects as the preferred
+specification, move the coefficient from $\waveFeMain^{***}$ to $\provWaveMain^{***}$; it
+remains significant at 1 percent, so the result is not an artifact of
+province-level shocks coinciding with earthquake timing. The
+balanced-panel restriction (villages present in all seven waves) leaves the
+estimate unchanged, because the absorbing design's sample is already
+balanced; no observations are dropped by the restriction. Always-treated
+villages are excluded from the estimation sample by construction under the
+window-aligned first-exposure design (any village already exposed at the 2005
+survey baseline is dropped from $g$), so there is no separate ablation to
+report for that concern. Finally, a forward-lag placebo that leads
+$D_{\text{treat}}$ by one wave finds a lead coefficient of $-0.0045$
+($t = -0.84$, $p = 0.40$), against a contemporaneous effect of $-0.0220^{***}$
+estimated jointly with it. The lead is a clean null, so the design shows no sign
+of anticipatory adjustment on this margin. That is not the same as a clean
+pre-period: the joint Wald test rejects for the composite while
+\emph{warga} passes (Section~\ref{subsec:eventstudy}), and we lean on the
+definition-stable outcome and the composition contrast accordingly. The HonestDiD bounds in
+Section~\ref{subsec:honestdid} quantify exactly how much residual
+violation of this kind the estimate can absorb before the sign is no
+longer identified.
+
+\input{tables/tab_robust_extra_summary.tex}
+
+\subsection{Additional Checks: Coefficient Stability and Spatial Inference}
+
+Coefficient stability under \citet{oster2019}, computed for the absorbing
+window-aligned treatment ($\hat{\beta} = -0.0198$, $R^2 = 0.206$ with full
+controls): adding the full control set moves the coefficient \emph{away} from
+zero, from $+0.0004$ with an $R^2$ of essentially zero to $-0.0198$. At Oster's
+recommended bound $R^2_{\max} = 1.3 \times R^2 = 0.267$ the implied
+$\delta = -3.09$ for the composite outcome (and $\delta = -0.24$ at the extreme
+bound $R^2_{\max} = 1$).
+A negative $\delta$ means that proportional selection on unobservables would
+have to run opposite in sign to the observed selection on covariates in order
+to explain the effect away: the observables, if anything, pull the coefficient
+away from zero rather than toward it. Like a large positive $\delta$, this
+sign pattern indicates that the estimate is not an artifact of the kind of
+selection the observables reveal.
+
+Conley \citep{conley1999} spatial-HAC standard errors, computed with a Bartlett
+kernel via a scalable KD-tree implementation on the subset of villages with
+matched centroids ($N = 190{,}279$, about 84 percent of the panel; underlying
+coefficient $-0.0269$), give SE $= 0.0080$--$0.0095$ across distance cutoffs of
+50--150~km ($t \approx -2.8$ to $-3.3$; $p<0.01$ at every cutoff, both outcomes).
+Alternative clustering brackets these: kabupaten-level clustering keeps the
+estimate significant, while province-level clustering (few clusters) is the
+conservative bound, at which a wild-cluster bootstrap still rejects at 5 percent
+for the two-way fixed-effects estimate ($p = 0.040$) but not, at 5 percent, for the pooled CS(2021) ATT under province clustering
+($p = 0.064$). The ordering
+(village-clustered $<$ Conley $<$ kabupaten $<$ province) is
+exactly as spatial correlation predicts, and the effect remains significant
+under the distance-based correction appropriate for a localized physical
+shock, though it is sensitive to the most conservative few-cluster inference.
+
+\subsection{Rare-Outcome Functional Form: Conditional Logit}
+
+Communal conflict is a rare binary outcome (2.6 percent pooled), so a
+linear probability model could in principle misbehave near the boundary.
+We re-estimate the absorbing design with a conditional (fixed-effects)
+logit, which conditions out the village effects without the incidental
+parameters problem and uses only villages whose outcome varies over time.
+The effect holds in the odds metric: first exposure reduces the odds of
+reported communal conflict by about a quarter without controls (odds ratio
+$0.75$, $\hat{\beta} = -0.29$, cluster-robust $z = -3.14$, $N = 38{,}871$
+observations in 5,553 switching villages) and by about a third with the standard
+baseline covariates (odds ratio $0.62$, $z = -4.5$). The definition-stable
+\emph{warga} outcome is a null without controls (odds ratio $0.93$, $z = -0.6$)
+and negative with controls ($0.74$, $z = -2.2$), so the \emph{warga} margin
+again carries its signal only conditionally, which we disclose. A fixed-effects
+Poisson model, an alternative rare-outcome specification, yields an
+incidence-rate ratio of $0.79$ ($z = -2.9$). The LPM point estimates are
+therefore not an artifact of the linear functional form; the nonlinear models
+agree on sign.
+
+\subsection{Robustness to the Control Set: Bad-Control and Baseline-Covariate Checks}
+
+Table~\ref{tab:badcontrol} accompanies Section~\ref{subsec:badcontrol} and
+re-estimates the level ATT under alternative covariate sets, confirming that
+the result does not depend on the potentially endogenous infrastructure
+controls.
+
+\begin{sidewaystable}[p]
+  \centering
+  \caption{Robustness to the Control Set: Bad-Control and Baseline-Covariate
+    Checks\\\textit{Outcome: any communal conflict (and \emph{warga});
+    2005-boundary panel, window-aligned absorbing first exposure}}
+  \label{tab:badcontrol}
+  \small
+  \input{tables/tab_badcontrol_nb2005.tex}
+\end{sidewaystable}
+
+
 \end{document}

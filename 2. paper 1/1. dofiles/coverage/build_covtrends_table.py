@@ -23,7 +23,7 @@ L+=[r'\bottomrule',
  r'household counts cannot be tested here: BPS stopped disseminating them after',
  r'the 2011 wave, so they are missing for four of the seven waves and the',
  r'event-study aggregate is not estimable. Their pre-treatment growth is examined',
- r'separately over 2005--2008 in Section~\ref{subsec:slopebalance}.',
+ r'separately over 2005--2008 in Supplementary Material Section~S7.',
  r'$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
  r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_covtrends_nb2005.tex','w').write('\n'.join(L)+'\n')
