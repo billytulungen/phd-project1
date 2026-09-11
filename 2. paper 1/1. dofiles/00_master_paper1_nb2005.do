@@ -661,6 +661,13 @@ _step   "V.34" "1. dofiles/80_onset_local_geography_nb2005.do"      // onset di 
 _step   "V.35" "1. dofiles/81_onset_support_decomposition_nb2005.do" // dekomposisi A/B/C, silang warga dan pita, desain bin jarak -> tab_onset_spatial_nb2005.tex
 _step   "V.36" "1. dofiles/82_local_balance_mde_nb2005.do"           // -> tab_local_balance_nb2005.tex (keseimbangan sampel lokal + efek terkecil terdeteksi)
 _step   "V.37" "1. dofiles/83_onset_site_conditions_nb2005.do"       // -> tab_onset_site_nb2005.tex (paparan dari PGA instrumental, penyerapan respons situs)
+* V.37b/V.37c ditambahkan 2026-09-11. V.37 menguji kondisi tapak lewat selisih
+* MMI terpadu dikurangi MMI-turunan-PGA DI DALAM produk ShakeMap, dan itu bukan
+* amplifikasi tapak: grid PGA ShakeMap sendiri sudah dikoreksi Vs30 oleh USGS.
+* Vs30 dari grid provinsial 2022 adalah sumber yang independen, jadi kondisi
+* tapak baru benar-benar bisa diuji di sini.
+_pystep "V.37b" "`GIS_PYTHON'" "1. dofiles/gis/13_vs30_village_join.py"       // -> 4. cleandata/vs30_village.csv (butuh drive BILLY)
+_step   "V.37c" "1. dofiles/86_onset_vs30_site_nb2005.do"             // -> tab_onset_vs30_nb2005.tex (keseimbangan tanah, penyerapan desil Vs30, interaksi tanah lunak)
 _step   "V.38" "1. dofiles/84_onset_placebo_timing_nb2005.do"        // -> tab_onset_placebo_timing_nb2005.tex (plasebo timing untuk lengan onset; GAGAL, dilaporkan)
 _step   "V.39" "1. dofiles/85_composition_placebo_timing_nb2005.do"  // -> tab_comp_placebo_timing_nb2005.tex (plasebo timing untuk kontras komposisi; LOLOS)
 _step   "V.24" "1. dofiles/39b_robbery_pretrend_nb2005.do"             // pra-tren perampokan, penganiayaan, dan selisih theft-robbery
