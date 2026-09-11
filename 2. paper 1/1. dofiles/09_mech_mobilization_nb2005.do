@@ -85,6 +85,12 @@ foreach y in rd_pass_any rd_pass_allyr signal_strong signal_none light_street {
     matrix S = r(table)
     di as text "  RESULT csdid `y' ATT: b=" %8.4f S[1,1] "  SE=" %7.4f S[2,1] "  p=" %6.4f S[4,1]
     di as text "  RESULT csdid_N `y' = " e(N)
+    * [2026-09-11] Rata-rata pra-paparan pada desa yang PERNAH terpapar. Kolom
+    * ini dipakai tabel mekanisme apendiks dan sebelumnya diketik tangan di
+    * build_mech_tables.py dari log 8 Agustus, jadi tidak pernah ikut berubah
+    * ketika panel dibangun ulang. Dicetak ke log supaya bisa di-parse.
+    quietly summarize `y' if g_wave >= 2 & wave_num < g_wave
+    di as text "  RESULT premean `y' = " %9.5f r(mean) "   N= " r(N)
     csdid_estat event
     matrix EV = r(table)
     di as text "  RESULT `y' Pre_avg b=" %8.4f EV[1,1] " p=" %6.4f EV[4,1] "   Post_avg b=" %8.4f EV[1,2] " p=" %6.4f EV[4,2]
