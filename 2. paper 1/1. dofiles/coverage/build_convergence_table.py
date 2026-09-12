@@ -2,6 +2,7 @@
 Baris 1-5 dari 22_convergence_nb2005.do; baris 6 (stacked lokal) dari
 16_local_stacked_nb2005.do, yang strukturnya berbeda dan tidak bisa disatukan.
 """
+import re
 import pandas as pd
 R='/Users/billytulungen/PhD Project/2. paper 1'
 d=pd.read_csv(f'{R}/3. temp/convergence_nb2005.csv')
@@ -22,9 +23,20 @@ for _,r in d.iterrows():
     pp = f'{r.pre_p:.3f}' if pd.notna(r.pre_p) and r.pre_p<=1 else '---'
     L.append(f'{lab} & ${r.b:.4f}{st(r.p)}$ & {100*r.b/pre:.1f} & {pp} & {int(r.n):,} \\\\')
     L.append(f' & $({r.se:.4f})$ & & & \\\\')
+# [2026-09-12] Baris ini dulu diketik sebagai konstanta dan sudah tidak cocok
+# dengan lognya: -0,0153 (0,0039) N 149.130 melawan -0,0174 (0,0040) N 147.905.
+# Sekarang di-parse dari 2. log/16_local_stacked_nb2005.log.
+_lg = open(f'{R}/2. log/16_local_stacked_nb2005.log', errors='ignore').read()
+_m = re.search(r'RESULT conflict_any_vclust: D= *(-?[\d.]+) \(SE *([\d.]+)\) '
+               r'p=([\d.]+) N=(\d+)', _lg)
+if not _m:
+    raise SystemExit('baris stacked tidak terbaca dari log 16')
+_b, _se, _p, _n = float(_m.group(1)), float(_m.group(2)), float(_m.group(3)), int(_m.group(4))
+_pm = re.search(r'RESULT conflict_any_placebo[^\n]*p=([\d.]+)', _lg)
+_pp = f'{float(_pm.group(1)):.3f}' if _pm else '---'
 L += [r'\addlinespace',
- r'Stacked within-earthquake & $-0.0153^{***}$ & $-25.0$ & 0.030 & 149,130 \\',
- r' & $(0.0039)$ & & & \\',
+ f'Stacked within-earthquake & ${_b:.4f}{st(_p)}$ & {100*_b/pre:.1f} & {_pp} & {_n:,} \\\\',
+ f' & $({_se:.4f})$ & & & \\\\',
  r'\bottomrule',
  r'\multicolumn{5}{p{0.94\textwidth}}{\footnotesize Rows 1--5 are estimated on the',
  r'same sample (KRB Medium/High, always-treated cohort excluded) with baseline',

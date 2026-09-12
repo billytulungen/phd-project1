@@ -88,17 +88,26 @@ di as text "  Saved: fig_eventstudy_csdid_nb2005.pdf"
 * from diag_roth2023_bjs_nb2005.log 2026-07-21 (controls, N=217,777).
 * NOTE 2026-07-21: rows updated to current table values; the prior hardcode was a
 * stale pre-rebuild set (TWFE -0.0194, CS -0.0117, episodic -0.0178).
-clear
-input order double b double se str44 lbl
-1 -0.0203 0.0034 "TWFE, absorbing (controls)"
-2 -0.0112 0.0026 "TWFE, absorbing (balanced, no controls)"
-3 -0.0108 0.0055 "CS(2021) overall ATT"
-4 -0.0152 0.0042 "BJS imputation (controls)"
-5 -0.0174 0.0042 "Sun-Abraham IW, effect at t0"
-6 -0.0174 0.0042 "dCdH Effect(1), absorbing"
-7 -0.0189 0.0027 "TWFE, episodic D_interval (controls)"
-8 -0.0173 0.0041 "dCdH Effect(1), switching (episodic)"
-end
+*-------------------------------------------------------------------------------
+* [2026-09-12] KEDELAPAN ESTIMASI DIBACA, BUKAN DIKETIK.
+*
+* Versi sebelumnya mengetik kedelapan titik forest sebagai konstanta dari log
+* 21 Juli, dan kedelapannya sudah berbeda dari tab_estimator_comparison yang
+* menurut caption figur ini digambarkannya: TWFE -0,0203 lawan -0,0213, CS
+* -0,0108 lawan -0,0177, Sun-Abraham -0,0174 lawan -0,0223, dan seterusnya.
+* Sumbernya kini 3. temp/estcomp_forest.csv, ditulis oleh langkah B2.6d.
+*-------------------------------------------------------------------------------
+capture confirm file "3. temp/estcomp_forest.csv"
+if _rc {
+    di as error "ERROR: 3. temp/estcomp_forest.csv tidak ada."
+    di as error "  Jalankan dulu B2.6d (11_export_estimator_comparison_nb2005.do)."
+    exit 601
+}
+import delimited "3. temp/estcomp_forest.csv", clear varnames(1) stringcols(4)
+quietly count
+assert r(N) == 8
+quietly count if missing(b) | missing(se)
+di as text "  estimasi forest terbaca = " 8 - r(N) " dari 8"
 gen double lo = b - 1.96*se
 gen double hi = b + 1.96*se
 gen negorder = -order

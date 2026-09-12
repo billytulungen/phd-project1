@@ -424,6 +424,39 @@ local fmt_nsw_ep  : di %9.0fc `n_switchers_ep'
 * LaTeX export
 * =============================================================================
 file open fh using "5. output/tables/tab_estimator_comparison.tex", write replace
+*-------------------------------------------------------------------------------
+* EKSPOR CSV. Ditambahkan 2026-09-12.
+* Figur forest di 10_eventstudy_estcomp_figs_nb2005.do dulu mengetik kedelapan
+* estimasi ini sebagai konstanta dari log 21 Juli, dan kedelapannya sudah berbeda
+* dari tabel yang menurut captionnya digambarkan figur itu. Tabel ini ditulis
+* langsung ke LaTeX sehingga tidak ada sumber yang bisa dibaca mesin; CSV ini
+* menyediakannya, dan figur membacanya.
+*-------------------------------------------------------------------------------
+preserve
+    clear
+    set obs 8
+    gen int order = _n
+    gen double b = .
+    gen double se = .
+    gen str44 lbl = ""
+    local i = 1
+    foreach tag in a1 a2 a3 a4 a5 a6 b7 b8 {
+        quietly replace b  = `b_`tag''  in `i'
+        quietly replace se = `se_`tag'' in `i'
+        local ++i
+    }
+    replace lbl = "TWFE, absorbing (controls)"                  in 1
+    replace lbl = "TWFE, absorbing (balanced, no controls)"     in 2
+    replace lbl = "CS(2021) overall ATT"                        in 3
+    replace lbl = "BJS imputation (controls)"                   in 4
+    replace lbl = "Sun-Abraham IW, effect at t0"                in 5
+    replace lbl = "dCdH Effect(1), absorbing"                   in 6
+    replace lbl = "TWFE, episodic D_interval (controls)"        in 7
+    replace lbl = "dCdH Effect(1), switching (episodic)"        in 8
+    export delimited using "3. temp/estcomp_forest.csv", replace
+    di as text "  ditulis: 3. temp/estcomp_forest.csv"
+restore
+
 file write fh `"\begin{sidewaystable}[p]"' _n
 file write fh `"\centering"' _n
 file write fh `"\caption{Estimator Comparison: Effect of Earthquake Exposure on Communal"' _n
