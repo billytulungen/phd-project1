@@ -752,7 +752,7 @@ capacity-elastic while onset is trigger-elastic, which would imply that the
 pre-determined moderator predicting the average decline should not moderate
 first-time conflict. Interacting first exposure with baseline mobile signal inside
 the matched design, the onset interaction is $-0.0040$ (standard error $0.0060$,
-$p = 0.51$), against $-0.0201$ ($0.0071$) for the same moderator on the aggregate
+$p = 0.51$), against $-0.0205$ ($0.0074$) for the same moderator on the aggregate
 outcome under the preferred specification (Table~\ref{tab:signal_moderator},
 column 2). We do not read the onset null as confirmation. Section~\ref{subsec:local}
 shows that this design cannot identify the onset level at all, and a null estimated
@@ -1200,17 +1200,22 @@ biasing the never-treated counterfactual that carries most of the
 identification weight (Section~\ref{sec:results}). We test this two ways
 using village-centroid distances and a KD-tree neighbour search. First, we
 add each village's neighbours' treated share within 10, 25, and 50~km as a
-spatial lag alongside the direct treatment indicator. The direct effect is
-stable, and if anything larger, after controlling for the lag (conflict\_any:
-the absorbing $-0.0203$ moves to between $-0.0237$ and $-0.0243$ across radii;
-conflict\_warga is essentially unchanged, near $-0.009$). The spillover
-coefficient itself is small and positive but imprecisely estimated at every
-radius ($+0.006$ to $+0.014$, all $p>0.10$; the 95\% confidence intervals reach
-up to about $+0.03$), so we do not read it as a precise zero. The
-identification-relevant fact is instead that the direct effect is stable, and if
-anything larger, once the spatial lag is included, the pattern we would not
-observe if positive spillover into the controls were biasing the direct estimate
-toward zero. Second, we drop
+spatial lag alongside the direct treatment indicator. The direct effect survives
+but attenuates rather than strengthens: the absorbing $-0.0217$ becomes $-0.0139$
+at 10~km, $-0.0173$ at 25~km and $-0.0190$ at 50~km, significant at 1 percent at
+every radius. The spillover coefficient is itself negative and significant at
+conventional levels at all three radii ($-0.0096$, $-0.0066$ and $-0.0054$
+respectively), which says that never-treated villages with more treated
+neighbours report \emph{less} conflict, not more.
+
+That sign matters for how the check should be read, and it does not go the way
+the earlier draft of this section claimed. A negative spillover means the
+never-treated pool nearest the treated villages moves in the same direction as
+the treated villages themselves, so the control group is not clean of the shock
+and the unadjusted contrast understates rather than overstates the level effect.
+We therefore report the lag-adjusted estimates as the conservative version of the
+level result, and we do not claim that spillover contamination has been ruled
+out. Second, we drop
 never-treated villages that have any treated neighbour within 25 or 50~km
 (a ``donut'' around treated villages) and re-estimate: the direct TWFE estimate
 is essentially unchanged, and CS(2021) on the 25~km donut sample yields

@@ -94,5 +94,10 @@ capture noisily csdid_estat event
 
 di as text " "
 di as text "==== DONE $S_DATE $S_TIME ===="
-di as text " Compare to MAIN (with never-treated): any ATT -0.029***, warga -0.012"
+* [2026-09-12] Pembandingnya dulu dipatok keras pada "-0.029***, -0.012", nilai
+* yang sudah tidak dihasilkan panel mana pun. Sebuah baris pembanding yang
+* tidak ikut berubah ketika yang dibandingkan berubah adalah jebakan, bukan
+* bantuan, jadi sekarang hanya menunjuk ke sumbernya.
+di as text " Bandingkan dengan spesifikasi UTAMA (memakai never-treated):"
+di as text "   lihat 3. temp/preferred_nb2005.csv dan tab_staggered_nb2005.tex."
 log close

@@ -986,8 +986,8 @@ same shock at sub-damaging intensity, leaves the divergence positive under both 
 significant under neither: the treated-village-weighted mean falls from $+0.090$ to
 $+0.0068$ with a bootstrap standard error of $0.0257$, and the within-earthquake
 differenced estimate is $+0.0179$ ($0.0285$). The same within-earthquake design
-passes its own pre-period placebo ($+0.0294$, standard error $0.0203$,
-$p = 0.147$), which points to power rather than to a pre-existing trend as the
+passes its own pre-period placebo ($+0.0306$, standard error $0.0203$,
+$p = 0.13$), which points to power rather than to a pre-existing trend as the
 reason for the null. We report this as a limit on what the composition evidence
 establishes, and we decline the power excuse, because the point estimates fall too
 and not only the precision. Appendix~\ref{app:comp_assumption} works the comparison
@@ -1871,10 +1871,10 @@ clustering, disjoint-control and aftershock-independence checks.
     by the earthquake's nearest place (USGS ShakeMap catalogue) and year; marker
     area is proportional to the treated cohort, counted as unique first-treated
     villages. The solid grey line is zero. The dashed navy line is the pooled stacked
-    estimate ($-0.0237$), variance-weighted toward the large, sharply-identified
+    estimate ($-0.0257$), variance-weighted toward the large, sharply-identified
     shocks. The solid maroon line is the treated-village-weighted estimate
-    ($-0.0242$), with its earthquake-level bootstrap 95\% confidence interval shown as
-    dashed maroon lines. Twelve of the 19 estimates are negative, and the
+    ($-0.0268$), with its earthquake-level bootstrap 95\% confidence interval shown as
+    dashed maroon lines. Thirteen of the 19 estimates are negative, and the
     effect is concentrated in, though not exclusive to, the major earthquakes.}
   \label{fig:event_forest}
 \end{figure}
@@ -3424,7 +3424,7 @@ support: the specification is not merely the one that passes, it is the one that
 passes across estimators that make different assumptions about treatment-effect
 heterogeneity. What this does not buy is precision. The imputation estimator that
 clears the pre-test under province-by-wave effects cannot estimate the effect
-there ($+0.013$, standard error $0.028$), because village and province-by-wave
+there ($+0.013$, standard error $0.031$), because village and province-by-wave
 effects together absorb nearly all the variation its imputation step uses. The
 point estimates converge and the diagnostics agree on the specification; the
 cost is that the design has less power the more of the regional counterfactual we
@@ -3505,8 +3505,8 @@ trajectories difference out by construction rather than by assumption.
 The divergence stays positive under both. It does not stay significant under
 either. Before reading that as a failed test rather than an imprecise one, note
 what the same within-earthquake design says about its own pre-period: running the
-differenced outcome on pre-exposure waves only, the placebo is $+0.0294$ (standard
-error $0.0203$, $p = 0.147$) and does not reject. The differencing architecture is
+differenced outcome on pre-exposure waves only, the placebo is $+0.0306$ (standard
+error $0.0203$, $p = 0.13$) and does not reject. The differencing architecture is
 therefore validated inside the very design in which the divergence loses
 significance, which points to power rather than to a pre-existing trend as the
 reason for the null. The treated-village-weighted mean falls from the $+0.090$ of
@@ -3898,12 +3898,12 @@ A second safeguard addresses a different worry. Because the never-treated pool i
 large and disproportionately Javanese, one might suspect the level decline reflects
 that pool's own trajectory rather than the effect of exposure. Dropping the
 never-treated villages entirely, so that identification comes only from differences
-in exposure timing among the $3{,}207$ villages that are eventually treated,
-strengthens rather than weakens the estimate: the composite ATT is $-0.0347$
-(standard error $0.0091$) with an average pre-treatment coefficient of $+0.0025$
+in exposure timing among the $2{,}995$ villages that are eventually treated,
+strengthens rather than weakens the estimate: the composite ATT is $-0.0390$
+(standard error $0.0096$) with an average pre-treatment coefficient of $+0.0025$
 ($p = 0.61$), and the definition-stable \emph{warga} outcome, which does not attain
 conventional significance on the level anywhere else in the paper, reaches
-$-0.0174$ (standard error $0.0078$, $p = 0.026$) with an average pre-treatment
+$-0.0196$ (standard error $0.0082$, $p = 0.017$) with an average pre-treatment
 coefficient of $-0.0033$ ($p = 0.45$). We do not promote this to the lead result,
 because the not-yet-treated estimand answers a narrower question than the one the
 paper asks, and because the composite's individual lead one wave before exposure is
@@ -3990,11 +3990,13 @@ pre-test.
 
 The night watch is the guardianship input our reading leans on, and PODES records
 it: whether the village maintains a community security post (\emph{poskamling}),
-asked in six of seven waves. Presence falls by 3.6 percentage points after
-exposure (CS $-0.0355$, $p = 0.001$) against a 68 percent pre-exposure mean, the
-sign the capacity reading predicts. We do not read it causally: its pre-trend
-fails decisively ($-0.143$, $p < 0.001$) and the pre-treatment movement is four
-times the estimated effect. Security infrastructure in these villages is trending
+asked in six of seven waves. The two estimators disagree. The two-way benchmark
+shows a fall of 6.3 percentage points after exposure ($-0.0628$, $t = -7.37$)
+against a 67 percent pre-exposure mean, the sign the capacity reading predicts,
+but under Callaway--Sant'Anna the estimate is a precise null ($-0.0010$, standard
+error $0.0111$). We read neither causally: the pre-trend fails decisively
+($-0.143$, $p < 0.001$), and the pre-treatment movement is larger than either
+estimated effect. Security infrastructure in these villages is trending
 for reasons the design cannot separate from exposure. We therefore report
 guardianship as the reading most consistent with the composition of crime, not as
 a channel we have identified, and note that every direct proxy PODES offers is

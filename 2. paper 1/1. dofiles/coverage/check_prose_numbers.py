@@ -26,10 +26,24 @@ CUTOFF = 1789107549
 
 COEF = re.compile(r"-?\d+\.\d{3,}")
 TAGGED = re.compile(r"(?:p\s*[=<>]+\s*\$?|t\s*=\s*\$?\s*)(-?\d+\.\d{2,})")
-ANY_NUM = re.compile(r"\d[\d,]*\.\d+")
+# Stata mencetak keluaran mentah tanpa nol di depan (-.0236067), jadi bagian
+# bilangan bulat harus opsional. Tanpa ini, angka prosa yang sebenarnya segar
+# ditandai basi hanya karena hidup di keluaran regresi, bukan di tabel.
+ANY_NUM = re.compile(r"(?:\d[\d,]*)?\.\d+")
 
 def norm(n):
     return n.lstrip("-").replace(",", "")
+
+def variants(tok):
+    """Token korpus plus pembulatannya, supaya .0236067 cocok dengan 0.0236."""
+    out = {norm(tok)}
+    try:
+        v = abs(float(tok.replace(",", "")))
+    except ValueError:
+        return out
+    for d in (2, 3, 4, 5):
+        out.add(f"{v:.{d}f}")
+    return out
 
 def strip_tex(s):
     s = "\n".join(re.sub(r"(?<!\\)%.*$", "", l) for l in s.split("\n"))
@@ -40,7 +54,7 @@ def harvest(paths):
     for f in paths:
         try:
             for m in ANY_NUM.findall(f.read_text(errors="ignore")):
-                got.add(norm(m))
+                got |= variants(m)
         except OSError:
             pass
     return got

@@ -71,7 +71,28 @@ label values row rowlab
 * while the actual bootstrap interval excludes it, so the figure understated the
 * result it was citing (found 2026-08-12). They are now read from the bootstrap's own
 * output file, and the do-file refuses to draw stale reference lines silently.
-local pooled  = -0.0172      // variance-weighted pooled stacked
+* [2026-09-12] Garis navy dulu juga dipatok keras, di -0.0172. Perbaikan
+* 2026-08-12 di atas hanya menyentuh garis maroon, sehingga cacat yang sama
+* tertinggal pada pasangannya: 13_stacked_event menghasilkan -0.0257 dan tabel
+* tab_event_inference memuat angka itu, sementara gambar menggambar -0.0172 dan
+* keterangannya di naskah menulis -0.0237. Tiga nilai untuk satu garis. Kini
+* dibaca dari kontribusi 13, dengan kegagalan keras kalau berkasnya tidak ada.
+capture confirm file "3. temp/tab_evinf_panelA_stacked.dta"
+if _rc {
+    di as error "  3. temp/tab_evinf_panelA_stacked.dta missing:"
+    di as error "  run 13_stacked_event_nb2005.do before this file."
+    log close
+    exit 601
+}
+preserve
+    use "3. temp/tab_evinf_panelA_stacked.dta", clear
+    qui count if roworder == 1
+    assert r(N) == 1
+    qui summarize estimate if roworder == 1, meanonly
+    local pooled = r(mean)
+restore
+di as text "  garis pooled dari 13_stacked_event: " %8.5f `pooled'
+
 capture confirm file "3. temp/tab_evinf_panelA_bootstrap.dta"
 if _rc {
     di as error "  3. temp/tab_evinf_panelA_bootstrap.dta missing:"

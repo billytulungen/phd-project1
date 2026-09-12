@@ -305,4 +305,35 @@ qui reghdfe y_diff D, absorb(sv sw) vce(cluster village_code)
 di as text "    AUDIT B_pooled = " %8.5f _b[D] "  (" %8.5f _se[D] ")  p = " %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  N = " e(N)
 qui reghdfe y_diff D, absorb(sv sw) vce(cluster stack_id)
 di as text "    AUDIT B_pooled_eqcluster = " %8.5f _b[D] "  (" %8.5f _se[D] ")  p = " %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  klaster = " e(N_clust)
+
+*-------------------------------------------------------------------------------
+* PLASEBO PRA-PERIODE. [2026-09-12] DITAMBAHKAN.
+*
+* Naskah mengutip plasebo pra-periode untuk desain dalam-gempa ini sebagai alasan
+* membaca nol di Panel B sebagai soal daya, bukan tren yang sudah ada. Angka yang
+* dikutip tidak punya produsen di pohon proyek mana pun: tidak ada blok plasebo di
+* berkas ini maupun di berkas lain yang menghasilkan pasangan itu. Klaimnya karena
+* itu tidak bisa direplikasi siapa pun, dan di sinilah tempat yang benar untuknya.
+*
+* Konstruksinya mengikuti kalimat naskah: luaran terdiferensiasi yang sama, hanya
+* pada gelombang PRA-paparan, dengan paparan semu digeser satu gelombang lebih
+* awal. Jendela [-2, 2] menyisakan rel = -2 dan rel = -1, jadi rel = -1 berperan
+* sebagai "pasca" semu. Kalau lengan terpapar sudah menyimpang sebelum gempa,
+* koefisien ini menangkapnya.
+*-------------------------------------------------------------------------------
+preserve
+    keep if rel < 0
+    gen byte post_pl = (rel == -1)
+    gen byte D_pl    = treated * post_pl
+    qui count if D_pl == 1
+    di as text _newline "  Plasebo pra-periode (rel < 0, pasca semu di rel = -1):"
+    di as text "    AUDIT B_plac_treatedpost_obs = " r(N)
+    qui reghdfe y_diff D_pl, absorb(sv sw) vce(cluster village_code)
+    di as text "    AUDIT B_placebo = " %8.5f _b[D_pl] "  (" %8.5f _se[D_pl] ")  p = " ///
+        %6.4f 2*ttail(e(df_r),abs(_b[D_pl]/_se[D_pl])) "  N = " e(N)
+    qui reghdfe y_diff D_pl, absorb(sv sw) vce(cluster stack_id)
+    di as text "    AUDIT B_placebo_eqcluster = " %8.5f _b[D_pl] "  (" %8.5f _se[D_pl] ")  p = " ///
+        %6.4f 2*ttail(e(df_r),abs(_b[D_pl]/_se[D_pl])) "  klaster = " e(N_clust)
+restore
+
 log close

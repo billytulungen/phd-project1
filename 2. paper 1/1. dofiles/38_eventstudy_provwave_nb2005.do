@@ -79,7 +79,13 @@ foreach y in conflict_any conflict_warga {
         di as text "  koefisien: `nm'"
         * uji gabungan atas lead pra-perlakuan yang tersedia
         capture test pre1 pre2 pre3
-        if !_rc di as text "  RESULT `y' BJS joint pretrend: F=" %7.3f r(F) "  p=" %6.4f r(p)
+        if !_rc {
+            * did_imputation memberi uji berbasis chi2, jadi r(F) kosong.
+            if !missing(r(F)) local stat = "F=" + string(r(F), "%7.3f")
+            else              local stat = "chi2(" + string(r(df),"%2.0f") + ")=" ///
+                                           + string(r(chi2), "%8.3f")
+            di as text "  RESULT `y' BJS joint pretrend: `stat'  p=" %6.4f r(p)
+        }
     }
 
     * ---------- (B) Sun-Abraham dengan province x wave ----------
