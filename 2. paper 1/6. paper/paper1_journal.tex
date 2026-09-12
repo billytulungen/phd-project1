@@ -1287,12 +1287,14 @@ nonlinear transformation cannot in general both hold \citep{roth_sant_anna2023} 
 \paragraph{Cohort dependence, placebos and randomization inference.}
 \label{subsec:loco}\label{subsec:placebo_ri}
 No single cohort drives the result: dropping each in turn leaves every estimate
-negative and significant, from $-0.0103$ to $-0.0194$, and the equal-weight
-cohort average ($-0.0182$) confirms this is not a weighting artifact. Because two
+negative and significant, from $-0.0127$ to $-0.0250$, and giving every cohort
+equal weight rather than its share of treated units leaves the effect larger, not
+smaller ($-0.0318$, standard error $0.0122$), so the pooled estimate is not an
+artifact of cohort-share weighting. Because two
 of the largest events fall in the same cohort, this is a leave-one-cohort-out and
 \emph{not} a leave-one-earthquake-out check, and we do not claim the stronger
 version (Appendix~\ref{app:robust_detail}). A forward-lag placebo is a clean null
-($-0.0045$, $p = 0.40$), and a spatial randomization that relocates each
+($-0.0029$, $p = 0.60$), and a spatial randomization that relocates each
 earthquake's footprint to a random never-treated village produces no placebo draw
 at least as negative as the actual estimate ($-0.0186$) over 500 relocations, a
 one-sided $p = 0.002$. The same exercise applied to the compositional divergence
@@ -1326,8 +1328,8 @@ lies between $\bar{M} = 0.25$ and $0.50$ on the preferred specification, and the
 definition-stable \emph{warga} target breaks down an order of magnitude earlier.
 The specification choice itself moves the magnitude only from $-0.0150$ to
 $-0.0165$. Under the most conservative inference the level is not established: the
-province-level wild-cluster bootstrap leaves the composite at $p = 0.040$ on the
-two-way benchmark while \emph{warga} does not clear ($p = 0.255$), and clustering
+province-level wild-cluster bootstrap leaves the composite at $p = 0.030$ on the
+two-way benchmark while \emph{warga} does not clear ($p = 0.215$), and clustering
 the CS(2021) influence function on the $28$ provinces puts the pooled ATT at
 $p = 0.064$, the least powerful and most conservative inference in the paper. The
 level also holds when earthquakes are weighted by the villages they treat
@@ -1576,8 +1578,8 @@ columns by construction; only the level of inference changes. Village- and
 kabupaten-level clustering leave the composite estimate significant. Province-level
 clustering is a deliberately conservative check with few clusters and a
 correspondingly large loss of precision: the two-way fixed-effects composite still
-clears 5 percent analytically ($t = -2.64$) and under a wild-cluster bootstrap
-($p = 0.040$), while \emph{warga} does not ($p = 0.255$), and the pooled CS(2021) ATT under
+clears 5 percent analytically ($t = -2.79$) and under a wild-cluster bootstrap
+($p = 0.030$), while \emph{warga} does not ($p = 0.215$), and the pooled CS(2021) ATT under
 province clustering is marginal ($p = 0.064$). This
 pattern, in which standard errors rise monotonically from village to
 kabupaten to province, is exactly what within-region spatial correlation in
@@ -1590,11 +1592,11 @@ only from 2008 onward, while the 2005 wave uses the mass-brawl
 (\textit{perkelahian massal}) item directly. Table~\ref{tab:robust_alt_outcome_nb2005}
 addresses this on the absorbing windowed-first-exposure
 design. Column (1) reproduces the \textit{conflict\_any} level estimate
-($-0.0198^{***}$). Column (2) replaces the composite outcome with
+($-0.0213^{***}$). Column (2) replaces the composite outcome with
 \textit{conflict\_warga}, the civilian-vs-civilian conflict indicator, which
 is constructed from a single consistent questionnaire item in every wave; the
 coefficient is smaller in magnitude but remains negative and significant at
-the 5 percent level ($-0.0066^{**}$), indicating the effect is not an
+the 1 percent level ($-0.0073^{***}$), indicating the effect is not an
 artifact of the composite definition and is not driven solely by the
 inter-village or inter-ethnic subtypes that become available only from 2008
 onward. Within the analysis window (2005--2024) the outcome definition is
@@ -1630,23 +1632,25 @@ decline is mechanical rather than behavioural. We can test this only in part.
 PODES records population and household counts through 2011 and not from 2014
 onward, so the 2008 and 2011 cohorts can be checked while the later cohorts, which
 supply most of the identifying variation, cannot. On the 130,052 village-waves
-with counts, exposure does reduce headcounts: log population falls by $-0.0121$
-(standard error $0.0055$) and log households by $-0.0141$ (standard error
-$0.0059$), about $1.2$ and $1.4$ percent. That residential location is the margin
+with counts, the point estimates do point that way, but neither is
+distinguishable from zero: log population falls by $-0.0072$ (standard error
+$0.0060$, $p = 0.23$) and log households by $-0.0089$ ($0.0063$, $p = 0.16$),
+about $0.7$ and $0.9$ percent. That residential location is the margin
 a disaster moves durably, while income recovers faster than expected, is what
 \citet{deryugina_et_al2018} document for Hurricane Katrina, and it is why we read
 headcounts rather than income as the first stage available to us.
 
-Displacement is therefore real rather than absent, but far too small to carry the
-result. On the same restricted sample the communal-conflict effect is $-0.0118$
-against a $5.1$ percent pre-exposure rate, a fall of roughly 23 percent, so for a
-$1.2$ percent loss of population to produce it mechanically the elasticity of
+Displacement is therefore not established on the one sample where we can look for
+it, and even read at its point estimate it is far too small to carry the result.
+On the same restricted sample the communal-conflict effect is $-0.0147$
+against a $5.1$ percent pre-exposure rate, a fall of roughly 29 percent, so for a
+$0.7$ percent loss of population to produce it mechanically the elasticity of
 reported conflict with respect to village population would have to be about
-nineteen. The PODES counts are a village-head report rather than an enumeration,
+forty. The PODES counts are a village-head report rather than an enumeration,
 but matching the 2010 Population Census to the 2011 wave for 35,628 in-sample
 villages gives a correlation of $0.99$ in levels and logs and a log-log slope of
 $0.970$ (standard error $0.001$), so correcting for the implied compression would
-move the first stage from $-1.2$ to about $-1.25$ percent. The composition bounds
+move the first stage from $-0.72$ to about $-0.74$ percent. The composition bounds
 the mechanical version directly: depopulation predicts that \emph{every} category
 of reported disorder falls, yet theft rises sharply over the same villages and
 waves while communal conflict falls. That rules out depopulation as the sole
@@ -1821,7 +1825,7 @@ Conflict in neighbouring villages does not rise as exposed villages' conflict fa
 \subsection*{How Many Shocks? Stacked Event Design and Event-Level Inference}
 \label{subsec:stacked}
 
-The design has 3,207 ever-treated villages, but they are not 3,207 independent
+The design has 2,995 ever-treated villages, but they are not 2,995 independent
 assignments: villages in the same footprint receive the same shock. Assigning each
 village to the earliest earthquake exposing it to MMI$\geq$VI, \textbf{19 distinct
 earthquakes} with at least twenty in-sample first-treated villages each account for
@@ -1843,7 +1847,11 @@ decline, and we regard that as the honest ceiling on what the staggered result c
 claim. The pooled evidence is carried by the six large-footprint earthquakes, but
 that should not be read as a footprint gradient: estimated directly the slope of
 the per-event effect on log footprint is $-0.0004$ (standard error $0.0016$,
-$p = 0.82$). Larger events carry the pooled estimate through their weight; the
+$p = 0.81$), estimated across the 46 events that clear the lower inclusion
+threshold rather than the 19 the figure displays, and weighted by the precision of
+each event's own estimate. Unweighted the slope is $-0.0097$ ($0.0074$,
+$p = 0.20$), still not distinguishable from zero.
+Larger events carry the pooled estimate through their weight; the
 six largest-footprint events do average $-0.038$ against $-0.004$ for the rest
 (Supplementary Material Section~S7), a step the linear slope does not
 detect and which we read as post hoc. The composition result does not depend on the
@@ -1956,7 +1964,7 @@ panel and are excluded from CS(2021) by the not-yet-treated control requirement.
 Cohorts G3--G8 (first treated 2008--2024) identify the estimator, with
 group-level ATTs for all six cohorts reported in Appendix
 Table~\ref{tab:group_att}. The exclusion is not a technicality at the margin: of
-the 13,063 in-sample villages ever exposed to damage-level shaking, 9,856, or
+the 13,092 in-sample villages ever exposed to damage-level shaking, 10,097, or
 three quarters, are always-treated, so the identified sample is the quarter first
 shaken after the panel opens and it contains neither the 2004 Sumatra--Andaman
 nor the 2005 Nias rupture. Because state capacity, reconstruction regimes, and conflict history differ across the period, treatment effects need not be homogeneous across cohorts; the estimand
@@ -2122,7 +2130,7 @@ and dropping it, or Aceh entirely, leaves the estimate unchanged or larger
 \end{table}
 
 \paragraph{The conventional benchmarks.}
-The two-way fixed-effects benchmark gives $-0.0198$ with controls and $-0.0181$
+The two-way fixed-effects benchmark gives $-0.0213$ with controls and $-0.0193$
 without; the latter is not a negative-weighting artifact, since the forbidden
 comparisons return $-0.0205$ against $-0.0173$ for the clean ones, and the episodic estimator of de Chaisemartin and
 D'Haultf\oe{}uille \citeyearpar{dechaisemartin_dhaultfoeuille2026} gives
@@ -2198,8 +2206,8 @@ hazard-zone restriction, the intensity ladder, and the full robustness battery.
 
 The two-way fixed-effects benchmark (Supplementary Material Section~S7) tells
 the same story and is not a negative-weighting artifact: a Goodman--Bacon
-decomposition assigns 23.8 percent of the weight to forbidden comparisons, but
-they return $-0.0205$ against $-0.0173$ for the clean ones, pulling in the same
+decomposition assigns 3.8 percent of the weight to forbidden comparisons, but
+they return $-0.0376$ against $-0.0186$ for the clean ones, pulling in the same
 direction. The episodic estimator of de Chaisemartin and D'Haultf\oe{}uille
 \citeyearpar{dechaisemartin_dhaultfoeuille2026}, which identifies the effect only
 when a village switches into fresh exposure, gives $-0.015^{***}$ (SE $= 0.004$)
@@ -2250,7 +2258,7 @@ level: the 2021 and 2024 cohorts
 sit well above the never-treated line throughout, which is the composition fact
 that motivates village fixed effects. The never-treated path is close to flat and
 drifts down slightly after 2018, which is the trend that province-by-wave effects
-are meant to absorb. And the cohorts are of very unequal size, from 880 villages
+are meant to absorb. And the cohorts are of very unequal size, from 668 villages
 first exposed in 2008 to 37 in 2014, so the raw paths for the smaller cohorts are
 correspondingly noisy; the 2014 cohort is omitted from the figure for that reason.
 
@@ -2259,7 +2267,7 @@ correspondingly noisy; the 2014 cohort is omitted from the figure for that reaso
   \includegraphics[width=\textwidth]{fig_cohort_paths_nb2005.pdf}
   \caption{Raw Conflict Rates by Treatment Cohort\\
     \footnotesize\textit{Note:} Unadjusted means, no covariates and no fixed
-    effects. Cohort sizes: never treated 30,288 villages; always treated 9,856;
+    effects. Cohort sizes: never treated 30,259 villages; always treated 10,097;
     first exposed 2008, 880; 2011, 1,145; 2014, 37 (omitted); 2018, 203; 2021,
     721; 2024, 221. The always-treated cohort is excluded from the preferred
     specification.}
@@ -2270,7 +2278,7 @@ correspondingly noisy; the 2014 cohort is omitted from the figure for that reaso
 The conceptual framework predicts a dose-response relationship. We report the
 threshold estimates but do not claim to have identified one. Under the absorbing
 first-exposure design the effect strengthens from $\mmiTwfeV^{***}$
-(SE $=0.0021$) at MMI$\geq$V to $\mmiTwfeVI^{***}$ (SE $=0.0033$) at MMI$\geq$VI,
+(SE $=0.0021$) at MMI$\geq$V to $\mmiTwfeVI^{***}$ (SE $=0.0034$) at MMI$\geq$VI,
 and then stops strengthening: at MMI$\geq$VII (``Very Strong'') it is
 $\mmiTwfeVII^{***}$ (SE $=0.0035$), while the CS(2021) counterpart in the same table
 falls from $\mmiCsVI^{***}$ to $\mmiCsVII$ and loses significance. The pattern is
@@ -2292,7 +2300,7 @@ $[5,6)$ struck by the same earthquake, is the defensible version of the same
 intuition and is unaffected by heaping within bands.} We withdraw the dose-response reading for two reasons. First, the CS(2021) benchmark does \emph{not} separate the two higher bins: at MMI$\geq$VII its estimate is
 $\mmiCsVII$ and insignificant, against $\mmiCsVI^{***}$ at MMI$\geq$VI, reflecting
 the smaller and less precisely estimated cohort at that threshold (1,436
-ever-treated villages against 3,207). Second, changing the threshold also changes
+ever-treated villages against 2,995). Second, changing the threshold also changes
 which cohorts and which earthquakes enter the treated group, so the comparison is
 not a pure intensity contrast holding composition fixed. A cleaner test would
 compare villages struck by the \emph{same} earthquake at different intensities;
@@ -2355,18 +2363,19 @@ unequally spaced panels, not a feature of the data.
   \input{tables/tab_timing_artifact_nb2005.tex}
 \end{table}
  Finally, the absorbing benchmark is not a negative-weighting artifact,
-although the reason is not that the forbidden comparisons are rare. A
-Goodman--Bacon decomposition on the current panel assigns 73.1 percent of the
-weight to treated-versus-never-treated comparisons and 3.1 percent to timing
-comparisons, leaving 23.8 percent to the forbidden comparisons that use
-already-treated villages as controls. That weight is not negligible. It is, however, uninformative about the sign: the forbidden
-comparisons return $-0.0205$ against $-0.0173$ for the clean ones, so they pull the estimate in the same direction, not against it. We therefore address the concern by construction instead of by weight, and report a specification
-that drops the always-treated cohort entirely
-(Table~\ref{tab:provwave}). That restriction removes the units without a
-pre-period rather than every forbidden comparison, which is why we rest the
-argument on the heterogeneity-robust estimators instead; the estimate strengthens
-instead of weakening (Appendix~\ref{app:robust_detail},
-Supplementary Material Section~S7).
+although the reason is not that the forbidden comparisons are absent. The
+Goodman--Bacon decomposition we report is computed on the sample the preferred
+specification actually uses, which drops the always-treated cohort because those
+villages have no pre-period at all. On that sample 96.2 percent of the weight
+falls on treated-versus-never-treated comparisons and 3.8 percent on the timing
+comparisons that use an earlier-treated village as a control for a later-treated
+one. That residual weight is small, and it is also uninformative about the sign:
+the forbidden comparisons return $-0.0376$ against $-0.0186$ for the clean ones,
+so they pull the estimate in the same direction, not against it. Dropping the
+always-treated cohort removes the units without a pre-period rather than every
+forbidden comparison, which is why we rest the argument on the
+heterogeneity-robust estimators instead (Table~\ref{tab:provwave};
+Appendix~\ref{app:robust_detail}, Supplementary Material Section~S7).
 
 \subsection{Why the Absorbing Treatment Definition}
 An earthquake is an episodic physical event, so treating a village as exposed
@@ -2435,11 +2444,11 @@ an MMI derived independently from instrumental Peak Ground Acceleration, holding
 window-aligned timing fixed, reproduces the effect on every specification (CS $-0.0129$, standard error $0.0039$, against the ShakeMap-MMI $\attHeadline$;
 Appendix~\ref{app:pga_note}).
 Re-clustering at the kabupaten level (320 clusters) keeps the composite significant
-at 1 percent and \emph{warga} at 10 percent, and the conservative 28-cluster
+at 1 percent and \emph{warga} at 5 percent, and the conservative 28-cluster
 province inference still leaves the composite significant at 5 percent
-($t = -2.64$), consistent with the wild bootstrap above, while \emph{warga} does
+($t = -2.79$), consistent with the wild bootstrap above, while \emph{warga} does
 not clear conventional levels. The single-item \emph{warga} outcome gives
-$-0.0066^{**}$
+$-0.0073^{***}$
 (Appendices~\ref{app:robust_detail} and~\ref{app:cluster_comparability}).
 
 The absorbing treatment definition also appears not to be costly on the dimension it
@@ -2528,7 +2537,9 @@ Because treated villages enter the window from elevated conflict levels, the
 obvious competing account is mean reversion, and it is worth stating the floor it
 leaves. Letting villages with different fixed 2005-baseline conflict follow their
 own wave trends, which is precisely the design that allows conflict-prone villages
-to revert along their own trajectory, still leaves the effect at $-0.0125$ (standard error $0.0027$). Reversion can absorb part of the
+to revert along their own trajectory, still leaves the effect at $-0.0131$
+(standard error $0.0028$), and at $-0.0140$ ($0.0035$) when province-by-wave
+effects are added as well. Reversion can absorb part of the
 decline but not the whole of it. What it does bound is where the decline lives:
 the effect loads on the fewer than one in ten villages with a prior conflict
 episode, so the average decline is concentrated where conflict had already occurred; it
@@ -2591,11 +2602,11 @@ result the paper leads with.
 Because treatment is assigned by earthquakes rather than by villages, we take the
 onset margin to that unit as well. The inference battery that follows was built on the short-window classification and we report it on that basis; Table~\ref{tab:onset_fullhistory} gives the full-history analogues, which differ little, and we flag where they differ. Estimating the onset effect separately for
 each of the $23$ earthquakes with matched support and aggregating across them,
-the treated-village-weighted mean is $+0.0078$ with an earthquake bootstrap
-standard error of $0.0028$ and a $95$ percent interval of
-$[+0.0019,\ +0.0130]$ that excludes zero ($p = 0.011$), and no single
+the treated-village-weighted mean is $+0.0080$ with an earthquake bootstrap
+standard error of $0.0029$ and a $95$ percent interval of
+$[+0.0018,\ +0.0133]$ that excludes zero ($p = 0.013$), and no single
 earthquake carries it: leaving each out in turn moves the mean only within
-$[+0.0059,\ +0.0086]$. The equal-event mean is larger at $+0.0108$ but not distinguishable from zero ($p = 0.21$, $13$ of $23$ events positive). The direction is worth noting: for the level and the composition contrast the equal-event mean is \emph{smaller} than the village-weighted one, which is what a footprint-size reading predicts, whereas for onset it is larger, so that reading does not carry over. We report the discrepancy rather than set it aside. Table~\ref{tab:onset} reports the split, the pooled
+$[+0.0061,\ +0.0089]$. The equal-event mean is larger at $+0.0101$ but not distinguishable from zero ($p = 0.24$, $13$ of $23$ events positive). The direction is worth noting: for the level and the composition contrast the equal-event mean is \emph{smaller} than the village-weighted one, which is what a footprint-size reading predicts, whereas for onset it is larger, so that reading does not carry over. We report the discrepancy rather than set it aside. Table~\ref{tab:onset} reports the split, the pooled
 matched estimates under both clustering choices, the earthquake-level
 aggregation, and the raw onset rates behind them;
 Supplementary Material Section~S7 reports the fixed-effect structure and the
@@ -2627,10 +2638,10 @@ split fixes conflict history at the village level and then keeps every wave in
 the window, so a village whose first episode occurs at exposure contributes its
 later waves as well. The convention of \citet{bazzi_blattman2014} defines
 the risk set observation by observation, keeping peaceful waves and the first
-episode only; that removes $1{,}712$ of $137{,}453$ village-waves and leaves the
+episode only; that removes $1{,}659$ of $126{,}617$ village-waves and leaves the
 estimate slightly larger and less precise ($+0.0079$ against $+0.0076$), with the
-earthquake-level aggregation still excluding zero ($+0.0084$, $p = 0.048$) and the
-wild bootstrap weakening ($p = 0.168$). We keep the fuller sample as the reported
+earthquake-level aggregation still excluding zero ($+0.0088$, $p = 0.048$) and the
+wild bootstrap weakening ($p = 0.146$). We keep the fuller sample as the reported
 one because the restriction is itself a function of realized outcomes, and report
 the risk-set version alongside it in Supplementary Material Section~S7, which collects every inference choice for this
 margin. Neither check overturns the sign or the magnitude; both widen the interval.
@@ -2752,18 +2763,18 @@ Because the two margins are estimated on separate samples, the paper has so far
 juxtaposed them rather than tested them against each other. Stacking the two arms
 while letting the earthquake-by-wave effects remain arm-specific, so each arm keeps
 its own counterfactual, the difference between the continuation and first-time
-margins is $-0.0338$: $+0.0073$ (standard error $0.0027$) on the first-time arm
-against $-0.0265$ ($0.0164$) on the continuation arm, both read off the stacked
+margins is $-0.0364$: $+0.0079$ (standard error $0.0028$) on the first-time arm
+against $-0.0284$ ($0.0175$) on the continuation arm, both read off the stacked
 sample (Supplementary Material Section~S7, Panel C). It is significant under
-village clustering ($p = 0.043$), marginal under earthquake clustering
-($p = 0.083$), and not significant under a wild cluster bootstrap ($p = 0.141$).
+village clustering ($p = 0.040$), marginal under earthquake clustering
+($p = 0.088$), and not significant under a wild cluster bootstrap ($p = 0.124$).
 
 Under the full observed history the same contrast is better identified, for the
 reason just given: the window definition was mixing conflict-experienced villages
 into the onset arm and shrinking the gap it was being asked to detect. The
-difference is $-0.0645$, significant under village clustering ($p < 0.001$), under
-earthquake clustering ($p = 0.007$), and under the wild cluster bootstrap
-($p = 0.035$), which is the test the window definition did not pass. We therefore
+difference is $-0.0692$, significant under village clustering ($p < 0.001$), under
+earthquake clustering ($p = 0.005$), and under the wild cluster bootstrap
+($p = 0.026$), which is the test the window definition did not pass. We therefore
 state the state dependence as a result rather than as a juxtaposition, with one
 boundary attached: it is the \emph{difference} between the margins that clears
 the most demanding inference, while the onset level on its own remains marginal
@@ -3303,20 +3314,23 @@ them under both fixed-effect schemes alongside communal conflict on the identica
 subsample. The two specifications disagree, and the disagreement is itself
 informative.
 
-Under wave fixed effects the placebo fails. Both items move, the female-head
-indicator significantly ($-0.0099$, $p = 0.044$ under CS(2021)) and head age
-marginally ($-0.35$, $p = 0.069$), and both reject their joint pre-trend test
-($p<0.001$ and $p = 0.004$). Under the province-by-wave effects that
+Under wave fixed effects the placebo fails. Head age moves under both estimators,
+by $-0.54$ years under CS(2021) and $-0.72$ under two-way fixed effects, each
+significant at 1 percent. The female-head indicator moves under two-way fixed
+effects ($-0.0094$, significant at 5 percent) though not under CS(2021)
+($-0.0060$, $p = 0.26$). Both items reject their joint pre-trend test ($p = 0.004$
+for age, $p<0.001$ for the female indicator), so under wave effects these series
+are not behaving like placebos at all. Under the province-by-wave effects that
 Section~\ref{subsec:specrule} selects, both pass their pre-trend test
-($p = 0.70$ and $p = 0.64$) and the female-head placebo becomes a precise null
-($-0.0016$, $p = 0.73$). Head age does not become a null: it reverses sign to
-$+0.42$ years, about five months, and is significant at 5 percent. We report that
+($p = 0.76$ and $p = 0.59$) and the female-head placebo becomes a precise null
+($-0.0001$, $p = 0.98$). Head age does not become a null: it reverses sign to
+$+0.45$ years, about five months, and is significant at 5 percent. We report that
 rather than describe the placebo as passing outright. A reporting-capacity story
 predicts that exposure degrades what the head records, and the sign reversal runs
 the other way; what the exercise establishes is that no common distortion moves
 the apparatus items and the conflict item together, not that the apparatus items
-are motionless. Communal conflict on the identical subsample falls by $2.5$
-percentage points under wave effects and $1.9$ under province-by-wave, significant
+are motionless. Communal conflict on the identical subsample falls by $2.7$
+percentage points under wave effects and $2.3$ under province-by-wave, significant
 at 1 percent in both.
 
 The naive TWFE benchmark does move on these placebos, but only because both trend
@@ -3380,7 +3394,7 @@ the test would displace the estimate \emph{toward} zero, not away from it, so it
 would understate rather than manufacture the negative composite effect, the same
 direction as the growth imbalance in Appendix~\ref{app:covtrends}. Second, and less
 comfortably, the \emph{warga} effect is small relative to the violation the test
-would miss half the time: a linear pre-trend of $+0.0038$ per wave on the
+would miss half the time: a linear pre-trend of $+0.0046$ per wave on the
 Callaway--Sant'Anna estimates accumulates over two waves to more than the pooled
 \emph{warga} ATT of $-0.0075$. We therefore do not
 read ``\emph{warga} passes its pre-trend test'' as evidence in its own right, and
@@ -3763,7 +3777,7 @@ cohorts, so it is worth asking whether the contrast is a cohort artifact. It is
 not, though the support is narrower than a uniform pattern. Estimating both
 outcomes cohort by cohort on the common sample
 (Appendix Table~\ref{tab:cohort_composition}), communal conflict falls while
-theft rises in the 2008, 2011 and 2021 cohorts, which together hold 85 percent of
+theft rises in the 2008, 2011 and 2021 cohorts, which together hold 84 percent of
 the treated villages in this sample. The three exceptions are the smallest
 cohorts: 2014 (37 villages), 2018 (predominantly Aceh, where communal conflict
 rises from a near-zero floor, as Table~\ref{tab:staggered_nb2005} and its

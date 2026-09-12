@@ -60,8 +60,15 @@ foreach y in conflict_any conflict_warga {
 
     * ---------- (A) BJS imputation dengan province x wave ----------
     di as text _newline "  ---- (A) BJS imputation, fe(village_code pw) ----"
+    * [2026-09-12] delta(1) DITAMBAHKAN. Tanpa itu did_imputation berhenti dengan
+    * rc=198 ("A problem has occured with determining delta") untuk KEDUA luaran,
+    * karena wave_num ordinal tidak memberinya jarak periode yang bisa disimpulkan.
+    * Kegagalannya tertangkap `capture` dan hanya dicetak sebagai `di as error`,
+    * sehingga master mencatat langkah ini rc=0 sementara blok (A) tidak
+    * menghasilkan apa pun sejak lama.
     capture noisily did_imputation `y' village_code wave_num g_bjs, ///
-        fe(village_code pw) autosample allhorizons pretrends(3) cluster(village_code)
+        fe(village_code pw) autosample allhorizons pretrends(3) delta(1) ///
+        cluster(village_code)
     if _rc {
         di as error "  RESULT `y' BJS FAILED rc=" _rc
     }
@@ -95,8 +102,24 @@ foreach y in conflict_any conflict_warga {
         gen byte L`k'event = (rel == `k') if !mi(rel)
         replace L`k'event = 0 if mi(L`k'event)
     }
-    capture noisily eventstudyinteract `y' F4event F3event F2event L0event L1event ///
-        L2event L3event L4event, absorb(village_code pw) cohort(g_sa) ///
+    * [2026-09-12] UJUNG DIBIN. rel berjalan dari -6 sampai +5, sedangkan hanya
+    * F2-F4 dan L0-L4 yang dibangun, sehingga rel <= -5 dan rel = +5 jatuh ke
+    * kategori acuan bersama rel = -1. Acuan campuran seperti itu tidak sah untuk
+    * Sun-Abraham: acuannya harus rel = -1 sendirian. Konvensi bin yang dipakai
+    * sama dengan AUDIT_05 dan 23.
+    capture drop leadfar lagfar
+    gen byte leadfar = (rel <= -5) if !mi(rel)
+    replace leadfar = 0 if mi(leadfar)
+    gen byte lagfar  = (rel >=  5) if !mi(rel)
+    replace lagfar = 0 if mi(lagfar)
+    qui count if leadfar == 1
+    di as text "  baris leadfar = " r(N)
+    qui count if lagfar == 1
+    di as text "  baris lagfar  = " r(N)
+
+    capture noisily eventstudyinteract `y' leadfar F4event F3event F2event ///
+        L0event L1event L2event L3event L4event lagfar, ///
+        absorb(village_code pw) cohort(g_sa) ///
         control_cohort(nvt) vce(cluster village_code)
     if _rc {
         di as error "  RESULT `y' SA FAILED rc=" _rc
@@ -106,6 +129,50 @@ foreach y in conflict_any conflict_warga {
         matrix Vs = e(V_iw)
         di as text "  -- koefisien SA IW --"
         matrix list Bs
+
+        * [2026-09-12] Uji gabungan pra-perlakuan, yang dijanjikan header berkas
+        * ini tetapi tidak pernah dihitung. Wald atas seluruh lead, termasuk bin
+        * leadfar, memakai b dan V yang dikembalikan eventstudyinteract.
+        local cn : colnames Bs
+        local idx ""
+        local j = 0
+        foreach nm of local cn {
+            local ++j
+            if strpos("`nm'", "F") == 1 | "`nm'" == "leadfar" local idx "`idx' `j'"
+        }
+        local df : word count `idx'
+        if `df' > 0 {
+            local firstc = 1
+            foreach a of local idx {
+                if `firstc' {
+                    matrix _bl = Bs[1,`a']
+                    local firstc = 0
+                }
+                else matrix _bl = _bl, Bs[1,`a']
+            }
+            local firstr = 1
+            foreach a of local idx {
+                local firstc = 1
+                foreach b of local idx {
+                    if `firstc' {
+                        matrix _vr = Vs[`a',`b']
+                        local firstc = 0
+                    }
+                    else matrix _vr = _vr, Vs[`a',`b']
+                }
+                if `firstr' {
+                    matrix _Vl = _vr
+                    local firstr = 0
+                }
+                else matrix _Vl = _Vl \ _vr
+            }
+            matrix _W = _bl * invsym(_Vl) * _bl'
+            local wald = _W[1,1]
+            di as text "  RESULT `y' SA joint pretrend: chi2(`df')=" %8.3f `wald' ///
+                "  p=" %6.4f chi2tail(`df', `wald')
+            capture matrix drop _bl _vr _Vl _W
+        }
+        else di as error "  tidak ada lead untuk diuji"
     }
 }
 

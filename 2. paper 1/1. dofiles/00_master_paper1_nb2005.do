@@ -772,6 +772,16 @@ _pystep "Z.1e" "`GIS_PYTHON'" "1. dofiles/coverage/scan_stata_commands.py"
 * memeriksa semuanya.
 _pystep "Z.1f" "`GIS_PYTHON'" "1. dofiles/coverage/check_postfile_outputs.py"
 
+* -- Z.1g: GERBANG KESEGARAN ANGKA PROSA -------------------------------------
+* Didaftarkan 2026-09-12. Panel dibangun ulang 11 September dan tabel ikut
+* disegarkan, tetapi prosa tidak; puluhan angka di naskah lalu menjadi basi
+* tanpa satu pun langkah gagal. Memeriksa "apakah angka ini pernah dihasilkan"
+* tidak menangkapnya, karena log lama masih tersimpan dan angkanya memang pernah
+* benar. Gerbang ini menguji KESEGARAN: tiap angka mirip-koefisien di prosa
+* harus muncul di tabel terkirim atau di log pasca-rebuild, bukan hanya di log
+* lama. Hasilnya batas bawah, jadi bersih di sini bukan berarti bebas masalah.
+_pystep "Z.1g" "`GIS_PYTHON'" "1. dofiles/coverage/check_prose_numbers.py"
+
 * ── Z.2: bersihkan scratch di 3. temp ────────────────────────────────────────
 * `3. temp/` bukan folder scratch meski namanya begitu: di dalamnya bercampur
 * file DURABLE (keluaran Tier A yang mahal, dipakai lintas sesi) dengan file

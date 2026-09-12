@@ -257,13 +257,14 @@ a capacity mechanism, so we do not read it as one.
 \label{app:mech_socialcapital}
 
 Four outcomes from the social-capital battery in
-Section~\ref{subsec:mech_socialcapital} are reported here. The presence of any active sports-activity group does not move
-($+0.0003$, $p = 0.95$), nor does \emph{karang taruna} presence ($+0.0006$,
-$p = 0.96$); the sports-group count rises ($+0.1044$, $p = 0.02$) and the
-inverse-hyperbolic-sine of total village community institutions is flat in the
-2018--2024 panel ($-0.0077$, $p = 0.75$). Two of the four carry significant
-aggregate pre-treatment means, the sports count ($+0.1133$, $p<0.001$) and total
-institutions ($+0.2106$, $p = 0.001$), so for those two treated and comparison
+Section~\ref{subsec:mech_socialcapital} are reported here. None of the four moves.
+The presence of any active sports-activity group is flat
+($-0.0036$, $p = 0.50$), as is \emph{karang taruna} presence ($+0.0006$,
+$p = 0.96$), the sports-group count ($-0.0149$, $p = 0.75$) and the
+inverse-hyperbolic-sine of total village community institutions in the
+2018--2024 panel ($-0.0076$, $p = 0.76$). Two of the four carry significant
+aggregate pre-treatment means, the sports count ($+0.1137$, $p<0.001$) and total
+institutions ($+0.2108$, $p = 0.001$), so for those two treated and comparison
 villages were already diverging before first exposure; the two null outcomes have
 clean pre-periods. These
 outcomes move in directions consistent with either organisational disruption or
@@ -391,10 +392,12 @@ between a media-driven series and an enumeration that we encounter here.
 
 West Sumatra, home of the Padang cohort, lies outside the 18
 coverage-constant provinces in any case, and extending the panel to include
-it does not recover the check. The twelve Padang-cohort kabupaten record no
-identity conflict in any year of 2005--2014 and an unchanging value of the
-broader conflict measure throughout, leaving no variation from which to
-identify anything.
+it does not recover the check. Across 2005--2014 the twelve Padang-cohort
+kabupaten record identity conflict in only two years, one kabupaten in 2006 and
+two in 2012, and the broader conflict measure sits at one kabupaten in every year
+except 2012 and 2014, when it reaches three. That is almost no variation from
+which to identify anything, and what little there is falls in years unrelated to
+the September 2009 earthquake.
 
 We therefore claim no SNPK corroboration of the village-level result. The
 gap this leaves is real and we state it plainly: no independent violence
@@ -937,12 +940,13 @@ the stricter alternative we do not implement.
   \caption{Goodman-Bacon Decomposition of TWFE Absorbing Estimate\\
     \footnotesize\textit{Note:} $x$-axis = weight on each 2$\times$2 DiD;
     $y$-axis = DiD coefficient. Dot size proportional to weight.
-    73.1\% of weight from
-    never-treated vs.\ timing comparisons, 3.1\% from timing vs.\ timing, and
-    23.8\% from the forbidden already-treated comparisons, which return
-    $-0.0205$ against $-0.0173$ for the clean comparisons.
-    Sample: the 2005-boundary panel. $D_{treat}$ is absorbing, window-aligned first exposure,
-    balanced panel $N = 303{,}457$.
+    96.2\% of weight from
+    never-treated vs.\ timing comparisons and 3.8\% from the forbidden
+    timing vs.\ timing comparisons, which return
+    $-0.0376$ against $-0.0186$ for the clean comparisons.
+    Sample: the 2005-boundary panel with the always-treated cohort dropped, as in
+    the preferred specification. $D_{treat}$ is absorbing, window-aligned first
+    exposure, balanced panel $N = 232{,}778$.
     Source: \citet{goodman_bacon2021}.}
   \label{fig:bacon_nb2005}
 \end{figure}
@@ -1049,12 +1053,16 @@ sign.
   \input{tables/tab_loco_nb2005.tex}
 \end{table}
 
-Every estimate is negative, ranging from $-0.0103$ to $-0.0194$ around the
-no-controls full-sample benchmark of $\attHeadline$. Dropping the large Padang
-cohort (G4) \emph{strengthens} the estimate to $-0.0194$ ($p<0.001$), and dropping
-the positive G6 cohort strengthens it to $-0.0171$; the weakest drop is G7, at
-$-0.0103$, still significant at 5 percent. The equal-weight cohort average
-($-0.0182$) shows the result is not an artifact of cohort-share weighting. No
+Every estimate is negative, ranging from $-0.0127$ to $-0.0250$ around the
+no-controls full-sample benchmark of $-0.0175$. Dropping the large Padang
+cohort (G4) \emph{strengthens} the estimate to $-0.0250$ ($p<0.001$), and dropping
+the positive G6 cohort strengthens it to $-0.0201$; the weakest drop is G7, at
+$-0.0127$, still significant at 1 percent. The last two rows separate the two ways
+of averaging the same six cohort effects. Weighting each cohort by its share of
+treated units gives $-0.0202$, while giving every cohort weight 1/6 gives
+$-0.0318$ (standard error $0.0122$, $p = 0.009$). The equal-weight average is the
+one that speaks to cohort-share weighting, and it is larger in magnitude than the
+pooled estimate rather than smaller, so the result is not a weighting artifact. No
 single cohort overturns the finding, and none carries it.
 
 \subsection{Placebo Tests and Randomization Inference}
@@ -1227,8 +1235,8 @@ villages are excluded from the estimation sample by construction under the
 window-aligned first-exposure design (any village already exposed at the 2005
 survey baseline is dropped from $g$), so there is no separate ablation to
 report for that concern. Finally, a forward-lag placebo that leads
-$D_{\text{treat}}$ by one wave finds a lead coefficient of $-0.0045$
-($t = -0.84$, $p = 0.40$), against a contemporaneous effect of $-0.0220^{***}$
+$D_{\text{treat}}$ by one wave finds a lead coefficient of $-0.0029$
+($t = -0.53$, $p = 0.60$), against a contemporaneous effect of $-0.0226^{***}$
 estimated jointly with it. The lead is a clean null, so the design shows no sign
 of anticipatory adjustment on this margin. That is not the same as a clean
 pre-period: the joint Wald test rejects for the composite while

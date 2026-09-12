@@ -214,9 +214,24 @@ foreach y in conflict_any conflict_warga {
     di as text " Roth (2022) pretrends on CS(2021) — outcome = `y'"
     di as text "════════════════════════════════════════════════════════"
 
+    * [2026-09-12] DIPERBAIKI: ditambahkan long2, dan periode acuan dibuang.
+    *
+    * Tanpa long2, csdid memakai basis berjalan: untuk t < g, ATT(g,t) adalah
+    * selisih t terhadap t-1. Agregat peristiwanya lalu berupa selisih ANTAR
+    * PERIODE, bukan simpangan kumulatif dari basis. pretrends (Roth 2022)
+    * memodelkan tren linear pada LINTASAN event study, yaitu -3s, -2s, -s pada
+    * Tm3, Tm2, Tm1 terhadap basis. Memberi selisih pendek ke model itu salah
+    * asup: di bawah tren linear sejati selisih pendek justru konstan sebesar s.
+    * Bukti bahwa basisnya berjalan terlihat di log lama, yang memuat Tm1 sebagai
+    * koefisien terestimasi padahal ia seharusnya periode acuan.
+    *
+    * long2 mengunci basis di g-1, sehingga lintasannya kumulatif dan Tm1 menjadi
+    * acuan yang dinormalkan. Kolom acuan itu bervarians nol dan harus dibuang
+    * sebelum diserahkan ke pretrends, yang mengharapkan acuannya sudah tidak ada
+    * dan akan menemui kovarians singular kalau kolom itu ikut.
     set seed 42
     capture noisily csdid `y' $ctrl_base, ivar(village_code) time(wave_num) ///
-        gvar(g_wave) method(dripw) notyet
+        gvar(g_wave) method(dripw) notyet long2
     if _rc {
         di as error "  csdid failed for `y' rc=" _rc
         continue
@@ -227,11 +242,60 @@ foreach y in conflict_any conflict_warga {
         continue
     }
 
-    matrix bcs = r(bb)
-    matrix vcs = r(vv)
+    matrix bcs_all = r(bb)
+    matrix vcs_all = r(vv)
+    local cnall : colnames bcs_all
+    di as text "  CS event-study vector mentah: `cnall'"
+
+    * buang kolom acuan: varians nol menandai periode yang dinormalkan
+    local Kall = colsof(bcs_all)
+    local kept ""
+    forvalues j = 1/`Kall' {
+        if vcs_all[`j',`j'] > 1e-20 local kept "`kept' `j'"
+    }
+    local first = 1
+    foreach j of local kept {
+        if `first' {
+            matrix bcs = bcs_all[1,`j']
+            local first = 0
+        }
+        else matrix bcs = bcs, bcs_all[1,`j']
+    }
+    local firstr = 1
+    foreach i of local kept {
+        local firstc = 1
+        foreach j of local kept {
+            if `firstc' {
+                matrix _vrow = vcs_all[`i',`j']
+                local firstc = 0
+            }
+            else matrix _vrow = _vrow, vcs_all[`i',`j']
+        }
+        if `firstr' {
+            matrix vcs = _vrow
+            local firstr = 0
+        }
+        else matrix vcs = vcs \ _vrow
+    }
+    capture matrix drop _vrow
+
     local Kcs = colsof(bcs)
-    local cncs : colnames bcs
-    di as text "  CS event-study vector (K = `Kcs'): `cncs'"
+    local cncs ""
+    foreach j of local kept {
+        local nm : word `j' of `cnall'
+        local cncs "`cncs' `nm'"
+    }
+    matrix colnames bcs = `cncs'
+    di as text "  CS event-study vector dipakai (K = `Kcs'): `cncs'"
+    * Di bawah long2, csdid_estat event sudah MENGHILANGKAN periode acuan sendiri,
+    * jadi tidak adanya kolom bervarians nol memang yang diharapkan. Yang harus
+    * diperiksa adalah bahwa Tm1 benar-benar absen: kalau ia muncul, basisnya
+    * berjalan dan lintasannya bukan simpangan kumulatif.
+    if strpos(" `cncs' ", " Tm1 ") {
+        di as error "  Tm1 masih ada: basis berjalan, long2 tidak berlaku. Hentikan."
+        exit 459
+    }
+    di as text "  periode acuan absen seperti seharusnya (long2 aktif)." 
 
     * count pre-periods from the names rather than assuming
     local npre_cs = 0
