@@ -78,6 +78,9 @@ qui count
 local NT = r(N)
 qui count if !missing(vs30_mean)
 di as text _n "  RESULT cakupan_vs30 = " r(N) " dari " `NT' " (" %5.1f 100*r(N)/`NT' " persen)"
+* [2026-09-13] Cakupan ditampung supaya catatan tabel tidak lagi menulis 99,6
+* persen sementara log berkas yang sama melaporkan 99,9 persen.
+local cov_vs30 : display %4.1f 100*r(N)/`NT'
 tempfile mem
 save `mem'
 
@@ -265,7 +268,7 @@ file write `fh' "Exposure \$\times\$ soft soil & " %9.5f (`bi') " & (" %7.5f (`s
 file write `fh' "\bottomrule" _n
 file write `fh' "\multicolumn{5}{p{0.88\textwidth}}{\footnotesize Vs30 is taken from the 2022 provincial" _n
 file write `fh' "grids, a source independent of ShakeMap, joined to village polygons by area-weighted" _n
-file write `fh' "zonal statistics; coverage is 99.6 percent of villages in the exposure file. Soft soil is" _n
+file write `fh' "zonal statistics; coverage is `=trim("`cov_vs30'")' percent of villages in the exposure file. Soft soil is" _n
 file write `fh' "Vs30 below the sample median. Panel A compares treated and comparison villages within the" _n
 file write `fh' "same earthquake. Panel B absorbs Vs30 deciles interacted with earthquake and wave, so the" _n
 file write `fh' "estimate uses only variation between villages on comparable ground. Standard errors are" _n

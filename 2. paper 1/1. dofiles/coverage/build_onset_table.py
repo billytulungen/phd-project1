@@ -68,6 +68,24 @@ def _panelC():
       f'\\quad Equal-event mean & ${_r4(eq[0])}$ & & {float(ep[0]):.3f} & {npos[0]} of {ne[0]} positive \\\\',
       f'\\quad Leave-one-earthquake-out range & \\multicolumn{{4}}{{l}}{{$[{float(lo[0]):+.4f},\\ {float(lo[1]):+.4f}]$}} \\\\']
 
+# [2026-09-13] Dua kalimat di catatan dulu ditulis tangan: "+0.0067" untuk margin
+# di bawah sejarah penuh, dan "One of the 24 matched earthquakes ... leaving 23".
+# Keduanya sudah tidak benar. Tabel sejarah penuh memuat nilai lain, dan log 70
+# melaporkan 23 gempa dalam desain DAN 23 dengan estimasi, jadi tidak ada gempa
+# yang hilang di Panel C. Keduanya kini dibaca dari sumbernya.
+import re as _re2
+_fh = open(f'{R}/6. paper/tables/tab_onset_fullhistory_nb2005.tex', errors='ignore').read()
+_m = _re2.search(r'First exposure, no prior conflict\s*&\s*(-?[\d.]+)\$\^\{[^}]*\}\$\s*&\s*(-?[\d.]+)', _fh)
+if not _m:
+    raise SystemExit('tab_onset_fullhistory: baris First exposure tidak terbaca')
+_fh_full = f"+{float(_m.group(2)):.4f}" if float(_m.group(2)) >= 0 else f"{float(_m.group(2)):.4f}"
+
+_l70 = open(f'{R}/2. log/70_onset_shocklevel_nb2005.log', errors='ignore').read()
+_m2 = _re2.search(r'gempa dengan estimasi = (\d+)', _l70)
+if not _m2:
+    raise SystemExit('log 70: jumlah gempa dengan estimasi tidak terbaca')
+_nev = _m2.group(1)
+
 L = [r'% Auto-generated oleh build_onset_table.py dari 22_local_matched_nb2005.log',
      r'% dan 22b_onset_base_nb2005.log. Jangan diedit tangan.',
      r'\setlength{\tabcolsep}{3pt}\footnotesize', r'\begin{tabular}{@{}p{0.33\textwidth}cccc@{}}', r'\toprule',
@@ -96,14 +114,16 @@ L += [f'\\quad No prior conflict episode & ${f4(g0[0])}{st(g0[2])}$ & ({float(g0
       r'row, which clusters on the earthquake and reports the number of clusters in place of '
       r'observations. The split in the first two rows is by whether the village reported a '
       r'communal-conflict episode in the pre-exposure waves inside the matching window, at most '
-      r'six years of look-back rather than a complete history; Table~\ref{tab:onset_fullhistory} rebuilds the split from every observed pre-earthquake wave and the margin survives at $+0.0067$. The first row is the onset '
+      rf'six years of look-back rather than a complete history; Table~\ref{{tab:onset_fullhistory}} rebuilds the split from every observed pre-earthquake wave and the margin survives at ${_fh_full}$. The first row is the onset '
       r'margin and the second is the margin on which mean reversion can operate. Panel B '
       r'reports raw rates on the same matched sample and is descriptive. '
       r'Panel C estimates the onset effect separately for each earthquake in the matched '
       r'design and aggregates across them, so the unit of inference is the earthquake '
-      r'rather than the village; the bootstrap resamples whole earthquakes. One of the '
-      r'24 matched earthquakes retains no treated village without prior conflict once the '
-      r'sample is restricted to the onset margin, leaving 23 events in Panel C. '
+      rf'rather than the village; the bootstrap resamples whole earthquakes. '
+      rf'Panel C rests on {_nev} matched earthquakes, and its matching cell is '
+      rf'coarser than that of Panel A: it is the earthquake by last-pre-wave conflict '
+      rf'cell only, without the population tercile, road and police strata, so its '
+      rf'sample is larger and the two panels are not estimated on identical rows. '
       r'$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
       r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_onset_nb2005.tex', 'w').write('\n'.join(L) + '\n')

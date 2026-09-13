@@ -541,7 +541,7 @@ enumerated August 2002) village characteristics, entered in levels for the
 Callaway--Sant'Anna nuisance model and interacted with wave dummies in the
 two-way fixed-effects specifications; after dropping observations with missing
 controls or outcomes, the analysis sample is $N = 292{,}712$ village-waves for the
-absorbing two-way fixed-effects specification and $N = 227{,}045$ for our benchmark Callaway--Sant'Anna estimator, which identifies villages first shaken in waves
+absorbing two-way fixed-effects specification and $N = 225{,}372$ for our benchmark Callaway--Sant'Anna estimator, which identifies villages first shaken in waves
 3--8 (2008--2024).
 
 \subsection{Seismic Exposure: USGS ShakeMap MMI}
@@ -1140,11 +1140,11 @@ villages (mean MMI$\geq$VI) are compared with villages in the same footprint tha
 felt sub-damaging shaking (mean MMI in $[4,6)$). Because the controls also felt the
 earthquake, this identifies the \emph{incremental} effect of crossing the damage
 threshold, smaller than the total effect by construction. The composite is
-$-0.0153$, significant at 1 percent under village and kabupaten clustering but not
-under 24-cluster earthquake-level inference ($p = 0.11$); the equal-event mean over
-the same 24 events is $-0.0138$ ($p = 0.13$), with 14 of 24 event estimates
+$-0.0174$, significant at 1 percent under village and kabupaten clustering but not
+under 24-cluster earthquake-level inference ($p = 0.09$); the equal-event mean over
+the same 24 events is $-0.0143$ ($p = 0.11$), with 14 of 24 event estimates
 negative. Its pre-period is not clean either: the lead two waves before exposure is
-$+0.0154$ ($p = 0.03$), so part of a same-window comparison can reflect mean
+$+0.0136$ ($p = 0.06$), so part of a same-window comparison can reflect mean
 reversion, and exact-matching on the full pre-period conflict path and coarsened
 geography sharpens rather than removes that caveat.
 
@@ -1327,8 +1327,8 @@ Several results are genuinely sensitive and we set them out together. HonestDiD 
 the binding constraint (Section~\ref{subsec:honestdid}): the composite's breakdown
 lies between $\bar{M} = 0.25$ and $0.50$ on the preferred specification, and the
 definition-stable \emph{warga} target breaks down an order of magnitude earlier.
-The specification choice itself moves the magnitude only from $-0.0150$ to
-$-0.0165$. Under the most conservative inference the level is not established: the
+The specification choice itself moves the magnitude only from $\waveFeMain$ to
+$\provWaveMain$. Under the most conservative inference the level is not established: the
 province-level wild-cluster bootstrap leaves the composite at $p = 0.030$ on the
 two-way benchmark while \emph{warga} does not clear ($p = 0.215$), and clustering
 the CS(2021) influence function on the $28$ provinces puts the pooled ATT at
@@ -1343,8 +1343,8 @@ zero, and more under the local restrictions
 the headline arm by construction, but exchangeability on onset risk is the
 assumption the design needs and it does not hold where it can be checked.
 The remaining three are narrower. The first is the wild cluster bootstrap,
-$p = 0.21$ on the risk-set sample under the full-history classification, against
-$p = 0.016$ under the earthquake-level aggregation that matches the assignment
+$p = 0.18$ on the risk-set sample under the full-history classification, against
+$p = 0.017$ under the earthquake-level aggregation that matches the assignment
 mechanism and a within-earthquake randomization test that places the estimate
 outside all $500$ draws. The second is spatial: when the comparison set is made
 local, by distance caliper or by absorbing epicentral-distance bins, the estimate
@@ -1354,18 +1354,20 @@ most geography retain as little as $4.4$ percent of the treatment variance
 specifications contains the baseline, and the minimum effect each could detect at
 conventional power exceeds the effect we estimate
 (Table~\ref{tab:local_balance}), so what they establish is imprecision rather than
-absence. Vs30 and topography are still unobserved, but the site-response proxy the data do
-contain leaves the margin intact (Table~\ref{tab:onset_site}), so the specific
+absence. Topography is still unobserved, but shear-wave velocity is not, and both it
+and the site-response proxy leave the margin intact in sign
+(Tables~\ref{tab:onset_site} and~\ref{tab:onset_vs30}), so the specific
 reading in which site conditions rather than damaging shaking drive the estimate is
 not supported. The third is the specification: absorbing province-by-wave effects
-on top of the matched design leaves $+0.0027$ ($p = 0.27$), so the onset level is
+on top of the matched design leaves $+0.0042$ ($p = 0.10$ under village
+clustering, $p = 0.27$ with the earthquake as the cluster), so the onset level is
 not established under the rule Section~\ref{subsec:specrule} applies to the level
 outcome. We take the shared-province matching restriction, which leaves the
 estimate at $+0.0088$ ($p = 0.008$ with the earthquake as the cluster), as the more
 informative test of the same concern inside a design that is already within
 earthquake, and we report both. Across all three boundaries the contrast between
-margins is the firmer object than either level: it clears the wild cluster
-bootstrap at $p = 0.035$. None of this overturns the sign of the onset margin, the
+margins is the firmer object than either level: under the full observed history it
+clears the wild cluster bootstrap at $p = 0.026$. None of this overturns the sign of the onset margin, the
 negative average, or the composition pattern, but together these mark the boundary
 of the evidence: a decline in reported communal conflict after strong shaking
 within hazard-zone villages, with no evidence of reversal but only the first
@@ -1886,11 +1888,11 @@ clustering, disjoint-control and aftershock-independence checks.
 Two objections apply to the absorbing design at once: the regional-trajectory
 problem of Section~\ref{subsec:specrule}, and the already-treated comparison
 problem of \citet{dechaisemartin2020}, on which a Goodman--Bacon decomposition
-puts 23.8 percent of the weight, though those comparisons return $-0.0205$ against
-$-0.0173$ for the clean ones and so pull in the same direction.
+puts 3.8 percent of the weight, though those comparisons return $-0.0376$ against
+$-0.0186$ for the clean ones and so pull in the same direction.
 Province$\times$wave effects absorb the first; dropping the always-treated cohort
-removes the units with no pre-period and barely moves the estimate ($-0.0186$ to
-$-0.0181$), and the estimators of Section~\ref{sec:identification}, none of which
+removes the units with no pre-period and barely moves the estimate ($-0.0199$ to
+$-0.0193$), and the estimators of Section~\ref{sec:identification}, none of which
 uses an already-treated unit as a control, answer the residual concern. The joint
 pre-trend clears in all four columns (Appendix Table~\ref{tab:provwave}), which it
 does not under wave fixed effects, and the kabupaten$\times$wave column is reported
@@ -2080,11 +2082,11 @@ being freshly shaken (episodic)?
 
 Table~\ref{tab:staggered_nb2005} reports the benchmark for two outcomes. Panel~A
 gives the CS(2021) aggregate ATT: $\attHeadline^{***}$ for the composite ``any
-communal conflict'' indicator (SE $= 0.0047$, $N = 227{,}045$) and a
+communal conflict'' indicator (SE $= 0.0047$, $N = 225{,}372$) and a
 smaller $-0.0075^{**}$ (SE $= 0.0037$, $p = 0.042$) for the
 definition-stable \emph{warga} indicator. Panel~B gives the Sun--Abraham
 \citeyearpar{sun_abraham2021} interaction-weighted estimator, with significant
-effects in the wave of exposure ($t_0 = -0.0199^{***}$ composite; $-0.0075^{*}$
+effects in the wave of exposure ($t_0 = -0.0223^{***}$ composite; $-0.0096^{**}$
 \emph{warga}). Neither outcome has a clean joint pre-trend under wave fixed
 effects; Appendix~\ref{app:pretrend_families} sets out the diagnostics across
 estimator families and Section~\ref{subsec:honestdid} bounds what the residual
@@ -2148,7 +2150,7 @@ designs, including the same-earthquake stack that holds the shock itself fixed,
 range from $-0.0165$ to $-0.0227$, between 26 and 36 percent of the pre-exposure
 mean. The stacked row targets the \emph{incremental} effect of crossing the damage
 threshold, smaller than the total effect by construction, and we do not call it the
-strongest evidence: its own pre-lead rejects at 5 percent ($+0.015$, $p = 0.03$)
+strongest evidence: its own pre-lead is marginal ($+0.0136$, $p = 0.06$)
 and its earthquake-clustered standard error is far larger. The intensity ladder is not
 monotone under CS(2021) and changing the threshold also changes which cohorts and
 earthquakes enter, so we rest the dose argument on the same-earthquake band
@@ -2568,8 +2570,8 @@ The event study places the response in the wave of exposure and the wave after, 
 This appendix collects the estimates for the first-time margin that Section~\ref{subsec:local} sets aside. We report them in full because a margin abandoned on the strength of one falsification deserves to be shown at its strongest first.
 
 Classifying instead on the one or two pre-exposure waves inside the matching
-window, which earlier drafts used and which is the weaker test, gives $+0.0076$
-(column 1); the two definitions differ for $869$ of the $33{,}344$
+window, which earlier drafts used and which is the weaker test, gives $+0.0080$
+(column 1); the two definitions differ for $869$ of the $33{,}045$
 village-earthquake units observed at the last pre-exposure wave, $2.6$ percent. We report the short-window version alongside because it
 is the more common convention in panel work of this kind, not because the paper
 rests on it. One limit stays open: PODES begins in 2005, so this is the full
@@ -2629,8 +2631,8 @@ resample at all. Holding the number of
 villages each earthquake treats exactly as observed, we reassign the
 above-threshold label at random \emph{within} each earthquake and re-estimate,
 $500$ times. The null respects the assignment structure and is well behaved, with
-a mean of $-0.0000$ and a $95$th percentile of $+0.0039$; the observed
-$+0.0076$ exceeds every one of the $500$ draws, so the one-sided $p$ is below $0.002$. This is a
+a mean of $-0.0000$ and a $95$th percentile of $+0.0035$; the observed
+$+0.0080$ exceeds every one of the $500$ draws, so the one-sided $p$ is below $0.002$. This is a
 permutation test conditional on the matched sample, not a relocation of footprints,
 since which villages cross MMI$\geq$VI is set by geology and distance rather than
 by a lottery. It answers whether an effect this large could arise by chance given
@@ -2639,10 +2641,10 @@ split fixes conflict history at the village level and then keeps every wave in
 the window, so a village whose first episode occurs at exposure contributes its
 later waves as well. The convention of \citet{bazzi_blattman2014} defines
 the risk set observation by observation, keeping peaceful waves and the first
-episode only; that removes $1{,}659$ of $126{,}617$ village-waves and leaves the
-estimate slightly larger and less precise ($+0.0079$ against $+0.0076$), with the
+episode only; that removes $1{,}634$ of $125{,}290$ village-waves and leaves the
+estimate slightly larger and less precise ($+0.0084$ against $+0.0080$), with the
 earthquake-level aggregation still excluding zero ($+0.0088$, $p = 0.048$) and the
-wild bootstrap weakening ($p = 0.146$). We keep the fuller sample as the reported
+wild bootstrap weakening ($p = 0.132$). We keep the fuller sample as the reported
 one because the restriction is itself a function of realized outcomes, and report
 the risk-set version alongside it in Supplementary Material Section~S7, which collects every inference choice for this
 margin. Neither check overturns the sign or the magnitude; both widen the interval.
@@ -2662,21 +2664,22 @@ corrected for shear-wave velocity by USGS, so the residual it isolates is a
 conversion-and-felt-report residual rather than soil. Indonesia's 2022 provincial
 Vs30 grids give an independent measure, and we join them to village polygons by
 area-weighted zonal statistics, covering $99.9$ percent of the village-earthquake
-units in this design (Supplementary Material Section~S7).
+units in this design (Table~\ref{tab:onset_vs30}; the join is documented in
+Supplementary Material Section~S7).
 
 Three things follow, and they do not favour the margin. First, exposure is not
 balanced on soil: treated villages sit on \emph{harder} ground than their
-comparison villages inside the same earthquake, by $50$~m/s
-(standard error $2$, $p < 0.001$), a standardised difference of $+0.35$. Crossing
+comparison villages inside the same earthquake, by $49$~m/s
+(standard error $2$, $p < 0.001$), a standardised difference of $+0.34$. Crossing
 MMI~VI on firmer ground requires being closer to the rupture, so treatment status
 and proximity are bound together in a way the design does not break. Second,
 absorbing Vs30 deciles interacted with earthquake and wave cuts the estimate from
-$+0.0072$ to $+0.0047$ ($p = 0.049$); this is an informative test rather than a
+$+0.0076$ to $+0.0051$ ($p = 0.033$); this is an informative test rather than a
 vacuous one, since $27$ percent of the treatment variance survives the absorption.
 Third, and most telling, the association is confined to hard ground. Interacting
-exposure with an indicator for below-median Vs30, the main effect is $+0.0151$
-(standard error $0.0032$) and the interaction is $-0.0153$ ($0.0044$,
-$p < 0.001$), so the effect on soft soil is $-0.0003$ ($p = 0.93$), which is zero.
+exposure with an indicator for below-median Vs30, the main effect is $+0.0158$
+(standard error $0.0032$) and the interaction is $-0.0159$ ($0.0044$,
+$p < 0.001$), so the effect on soft soil is $-0.0001$ ($p = 0.98$), which is zero.
 A mechanism running through ground shaking should if anything be stronger where
 soil amplifies it. Finding the entire association on firm ground, and none of it
 on soft ground, points away from shaking and towards whatever else distinguishes
@@ -2716,7 +2719,7 @@ That last point can be pushed further than we first thought, though not as far a
 observing site conditions directly. ShakeMap intensity is converted from recorded
 ground motion and blended with felt reports, so the intensity implied by peak
 acceleration alone departs from the distributed value by a conversion-and-felt-report
-residual, with a median of $0.23$ and a standard deviation of $0.57$ intensity
+residual, with a median of $0.19$ and a standard deviation of $0.51$ intensity
 units, available for $89$ percent of village-earthquake cells. That residual is not
 a clean measure of site amplification, because the distributed acceleration grid is
 already site-corrected. What conditioning on it does deliver is a comparison holding
@@ -2727,20 +2730,21 @@ The margin holds under every version of that test. Rebuilding exposure from the
 PGA-implied intensity rather than from ShakeMap gives $+0.0048$ ($p = 0.031$), so
 the result is not an artifact of the blending. Comparing villages inside deciles of
 instrumental acceleration, so that treated and comparison villages felt the same
-recorded ground motion in the same earthquake, gives $+0.0098$ ($p = 0.051$) on
-$6.2$ percent of the treatment variance. Absorbing deciles of the amplification
-proxy itself gives $+0.0085$ ($p = 0.006$), and conditioning on it directly leaves
-$+0.0063$ ($p = 0.029$) with an amplification interaction of $-0.0017$ (standard
-error $0.0079$), indistinguishable from zero: the effect does not vary with how
+recorded ground motion in the same earthquake, gives $+0.0120$ ($p = 0.013$) on
+$6.9$ percent of the treatment variance. Absorbing deciles of the amplification
+proxy itself gives $+0.0089$ ($p = 0.005$), and conditioning on it directly leaves
+$+0.0072$ ($p = 0.020$) with an amplification interaction of $-0.0011$ (standard
+error $0.0081$), indistinguishable from zero: the effect does not vary with how
 much the site amplified the shaking. Within the intersection of both sets of
-deciles the estimate is $+0.0080$ with $p = 0.13$.
+deciles the estimate is $+0.0097$ with $p = 0.07$.
 
 That pattern is informative about which absorption was doing what. Holding physical
 ground motion and site response fixed leaves the margin intact and, if anything,
 larger. Interacting epicentral distance with post-exposure status also leaves it. What
 removes it is absorbing earthquake-by-distance-bin effects, which is a far stronger
-restriction and leaves $6.6$ percent of the treatment variance. We still do not observe Vs30, elevation or slope, and these
-proxies do not substitute for them. What the exercise rules out is narrower and
+restriction and leaves $6.9$ percent of the treatment variance. Elevation and slope
+remain unobserved and these proxies do not substitute for them; shear-wave velocity
+is observed and is reported separately above. What the exercise rules out is narrower and
 worth stating exactly: the estimate is not an artifact of how intensity was
 converted from ground motion, and it does not depend on villages whose intensity
 was pushed up relative to their recorded acceleration.
@@ -2754,9 +2758,9 @@ What follows is the rest of the battery for this margin: the longer look-back th
 The correction does more for the continuation arm than for the onset arm. Because
 the short-window flag placed genuinely conflict-experienced villages in the onset
 arm, it was diluting the arm it removed them from: under the full observed history
-the continuation estimate moves from $-0.0265$ (standard error $0.0166$), which
-does not clear conventional levels, to $-0.0620$ ($0.0180$, $p = 0.000$). The
-first-time margin barely moves, from $+0.0076$ to $+0.0072$. The definition that
+the continuation estimate moves from $-0.0251$ (standard error $0.0178$), which
+does not clear conventional levels, to $-0.0581$ ($0.0181$, $p = 0.001$). The
+first-time margin barely moves, from $+0.0080$ to $+0.0076$. The definition that
 makes the paper's title accurate therefore also sharpens the contrast the paper is
 about, which is the opposite of what a fragile split would do.
 
@@ -2764,11 +2768,12 @@ Because the two margins are estimated on separate samples, the paper has so far
 juxtaposed them rather than tested them against each other. Stacking the two arms
 while letting the earthquake-by-wave effects remain arm-specific, so each arm keeps
 its own counterfactual, the difference between the continuation and first-time
-margins is $-0.0364$: $+0.0079$ (standard error $0.0028$) on the first-time arm
-against $-0.0284$ ($0.0175$) on the continuation arm, both read off the stacked
-sample (Supplementary Material Section~S7, Panel C). It is significant under
-village clustering ($p = 0.040$), marginal under earthquake clustering
-($p = 0.088$), and not significant under a wild cluster bootstrap ($p = 0.124$).
+margins is $-0.0335$: $+0.0084$ (standard error $0.0028$) on the first-time arm
+against $-0.0251$ ($0.0176$) on the continuation arm, both read off the stacked
+sample (Supplementary Material Section~S7, Panel C). Under the window definition it
+clears only the $10$ percent level, with $p = 0.061$ under village clustering,
+$p = 0.108$ under earthquake clustering and $p = 0.160$ under a wild cluster
+bootstrap. We therefore do not rest the state-dependence claim on this version.
 
 Under the full observed history the same contrast is better identified, for the
 reason just given: the window definition was mixing conflict-experienced villages
@@ -2815,28 +2820,30 @@ and below the damage threshold within the same earthquake would have faced
 comparable onset risk. Realised shaking is not assigned by lottery. It falls with
 distance from the rupture and varies with topography and site conditions, and the
 matching set out above balances population and distance to the district capital and
-comes close on road access and a police post, standardised differences of $0.11$
-and $0.14$, none of which determines MMI. The geometry is not reassuring on its face: treated villages
-in the matched sample sit a median of $54$ km from the epicentre against $153$ km
-for their comparison villages, and only $64$ percent of treated villages have any
+comes close on road access and a police post, standardised differences of $0.15$
+and $0.20$, neither of which determines MMI. The geometry is not reassuring on its face: treated villages
+in the matched sample sit a median of $49$ km from the epicentre against $149$ km
+for their comparison villages, and only $61$ percent of treated villages have any
 comparison village within $30$ km.
 
 Table~\ref{tab:onset_spatial} therefore rebuilds the comparison set to be local in
 space, in two ways, and reports everything it finds. Restricting to treated
 villages with a comparison village within $30$, $20$ and $10$ km leaves the
-estimate at $+0.0044$, $+0.0033$ and $+0.0035$; absorbing local geography instead
-of restricting the sample leaves $+0.0039$ under earthquake-by-province-by-wave
-effects, $+0.0061$ under earthquake-by-25\,km-cell-by-wave effects, and between
-$-0.0008$ and $+0.0023$ once epicentral distance bins are absorbed. Every one of
-these is positive except the last, and none is significant at conventional levels.
-We state that plainly: the local comparisons do not establish the effect on their
-own.
+estimate at $+0.0043$, $+0.0031$ and $+0.0027$; absorbing local geography instead
+of restricting the sample leaves $+0.0058$ under earthquake-by-province-by-wave
+effects, $+0.0046$ under earthquake-by-25\,km-cell-by-wave effects, and between
+$+0.0009$ and $+0.0041$ once epicentral distance bins are absorbed. Every one of
+these is positive. Only one clears conventional levels, the
+earthquake-by-province specification at $p = 0.029$; the three distance calipers do
+not. We state the split plainly: the calipers do not establish the effect on their
+own, and the one specification that keeps the full sample while absorbing province
+does.
 
 They also do not overturn it, and the reason is worth separating from wishful
 reading. The tightest specifications remove almost all of the variation they are
 being asked to use: the share of treatment variance surviving absorption falls from
-$31$ percent under the baseline to $6.6$, $6.2$ and $4.8$ percent once distance
-bins, province and bearing sector are absorbed, and to $4.4$ percent under the
+$31$ percent under the baseline to $6.9$, $6.5$ and $5.0$ percent once distance
+bins, province and bearing sector are absorbed, and to $4.5$ percent under the
 $25$\,km cell. The confidence interval of every specification in Panel~A contains
 the baseline estimate of $+0.0072$. What the exercise establishes is that the local
 data cannot distinguish the baseline effect from zero, not that they favour zero.
@@ -2844,41 +2851,41 @@ data cannot distinguish the baseline effect from zero, not that they favour zero
 Panel~B separates the two things a distance caliper does at once, since it changes
 both the comparison group and which treated villages enter the estimand. Keeping
 only treated villages with local support but leaving the comparison set unrestricted
-gives $+0.0030$ at $30$ km and $+0.0037$ at $20$ km, so almost the whole attenuation
+gives $+0.0034$ at $30$ km and $+0.0042$ at $20$ km, so almost the whole attenuation
 is a change in \emph{which villages are compared}, not in \emph{what they are
 compared against}: localising the counterfactual on top of that moves the estimate
-by $-0.0014$ and $+0.0003$. At $10$ km the pattern reverses, with the composition
-step worth nothing and the counterfactual step worth $+0.0033$, but that is the
+by $-0.0009$ and $+0.0011$. At $10$ km the pattern reverses, with the composition
+step worth $+0.0004$ and the counterfactual step worth $+0.0045$, but that is the
 smallest and least precise sample and we do not lean on it.
 
 Panel~C applies the same restrictions to two cleaner objects. On the
-definition-stable \emph{warga} outcome the margin is $+0.0063$ without a caliper and
-$+0.0044$ within $30$ km, still significant at $10$ percent on a tighter standard
+definition-stable \emph{warga} outcome the margin is $+0.0075$ without a caliper and
+$+0.0051$ within $30$ km, still significant at $5$ percent on a tighter standard
 error than the composite achieves. The narrow intensity contrast, MMI $[6,7)$
-against $[5,6)$, gives $+0.0080$ without a caliper, and that sample is
+against $[5,6)$, gives $+0.0090$ without a caliper, and that sample is
 geometrically far better matched than the full one, with a median distance to the
-nearest opposite-status village of $23$ km against $91$ km. Within $30$ km it falls
-to $+0.0040$.
+nearest opposite-status village of $24$ km against $86$ km. Within $30$ km it falls
+to $+0.0035$.
 
 Two facts decide how the null results in Panel~A should be read, and
 Table~\ref{tab:local_balance} reports both. The first is that the geographic
 restriction does what it is meant to do. In the matched same-earthquake sample
-treated villages sit on average $68$ km from the epicentre against $171$ km for their
-comparison villages, a standardised difference of $-1.29$; requiring a shared
-province narrows that to $-1.02$, and requiring a comparison village within $30$
-km closes it to $+0.04$. On that dimension the local sample is balanced. The other
-covariates are close: within $30$ km the largest standardised difference is $-0.13$
-on distance to the district capital, against the conventional $0.10$ threshold and
-well inside the $0.25$ the matching targets. The same-province column is the
-exception, with a log-population difference of $-0.30$, which is one reason we do
-not treat it as strictly dominating the others. The restriction is therefore doing the work the objection asks of
+treated villages sit on average $66$ km from the epicentre against $171$ km for their
+comparison villages, a standardised difference of $-1.28$; requiring a shared
+province narrows that to $-0.89$, and requiring a comparison village within $30$
+km closes it to $-0.03$. On that dimension the local sample is balanced. The other
+covariates are close: within $30$ km the largest standardised difference is $+0.15$
+on the police-post indicator, just above the conventional $0.10$ threshold and
+well inside the $0.25$ the matching targets. The same-province column is no better
+on that dimension, at $+0.17$, which is one reason we do not treat it as strictly
+dominating the others. The restriction is therefore doing the work the objection asks of
 it, not merely shrinking the sample.
 
 The second is what those samples could have detected. At $80$ percent power and a
 $5$ percent test, the smallest effect the baseline could reject the null against is
-$0.0062$, which is $0.29$ of the counterfactual onset rate. Within $30$ km that
-minimum rises to $0.0085$, or $0.46$ of the base rate, and within $10$ km to
-$0.0131$, or $0.60$. The headline effect of $+0.0072$ is \emph{below} the minimum
+$0.0064$, which is $0.30$ of the counterfactual onset rate. Within $30$ km that
+minimum rises to $0.0088$, or $0.47$ of the base rate, and within $10$ km to
+$0.0138$, or $0.63$. The headline effect of $+0.0076$ is \emph{below} the minimum
 detectable effect of every caliper specification. Those specifications could not
 have rejected the null against an effect of the size we estimate even had it been
 exactly true, so their failure to reject carries almost no information about
@@ -2889,9 +2896,9 @@ that can be checked rather than an appeal to it.
 \begin{table}[H]
   \centering
   \caption{The First-Time Margin Under Local Spatial Comparison\\
-    \textit{Positive throughout, significant nowhere once the comparison is made
-    local, and the confidence interval of every specification contains the
-    baseline.}%
+    \textit{Positive throughout; significant only where the full sample is kept and
+    province is absorbed, not under any distance caliper, and the confidence
+    interval of every specification contains the baseline.}%
     \label{tab:onset_spatial}}
   \small
   \input{tables/tab_onset_spatial_nb2005.tex}
@@ -2920,6 +2927,16 @@ that can be checked rather than an appeal to it.
   \input{tables/tab_onset_site_nb2005.tex}
 \end{table}
 
+\begin{table}[H]
+  \centering
+  \caption{Shear-Wave Velocity: Balance, Absorption and Soil Interaction\\
+    \textit{Treated villages sit on harder ground, the margin survives absorbing
+    Vs30 deciles, and the entire association is confined to firm soil.}%
+    \label{tab:onset_vs30}}
+  \small
+  \input{tables/tab_onset_vs30_nb2005.tex}
+\end{table}
+
 \paragraph{Onset under the same counterfactual.}
 The composition contrast weakens when the province-specific counterfactual is
 imposed at the earthquake level (Section~\ref{subsec:comp_provwave_eq}), and
@@ -2929,11 +2946,13 @@ MMI$\geq$VI with villages that felt the same shock at sub-damaging intensity, so
 province-specific trajectories are largely differenced out by construction. We
 remove them explicitly in two ways (Table~\ref{tab:onset_preferred}). Requiring
 treated and comparison villages to share a province leaves the estimate at
-$+0.0094$ (standard error $0.0026$) against a baseline of $+0.0076$, still
+$+0.0099$ (standard error $0.0026$) against a baseline of $+0.0080$, still
 significant at 5 percent when the earthquake rather than the village is the
-cluster ($p = 0.009$), on 84,684 village-waves across 23 matched earthquakes. Adding
+cluster ($p = 0.010$), on 83,357 village-waves across 23 matched earthquakes. Adding
 province-by-wave effects on top of the stack-by-village and stack-by-wave effects
-the design already carries weakens the estimate to $+0.0027$ ($p = 0.27$). However,
+the design already carries weakens the estimate to $+0.0042$, marginal under
+village clustering ($p = 0.098$) and not distinguishable from zero when the
+earthquake is the cluster ($p = 0.27$). However,
 that specification absorbs most of the variation left after matching. We report both
 rather than choose. These are different restrictions and they give different answers, so we state
 the comparison narrowly. Requiring a shared province, which addresses the confound
@@ -3048,9 +3067,9 @@ the pre-trend tests of Section~\ref{sec:robustness} address differential trends.
     intervals for the eight specifications in
     Table~\ref{tab:estimator_comparison}. Outcome: any communal conflict.
     Sample: the 2005-boundary panel, window-aligned exposure timing. The two TWFE
-    rows are estimated with baseline covariates ($N = 227{,}045$) and on the
-    balanced no-controls sample ($N = 234{,}465$); neither is the no-controls
-    full-panel estimate of $-0.0186$ used as the reference point in the
+    rows are estimated with baseline covariates ($N = 225{,}372$) and on the
+    balanced no-controls sample ($N = 232{,}778$); neither is the no-controls
+    full-panel estimate of $-0.0199$ used as the reference point in the
     robustness discussion, which retains the always-treated cohort
     ($N = 303{,}457$). The takeaway is not the
     exact equality of coefficients across estimators but the stability of the
@@ -3198,9 +3217,9 @@ Two re-estimations verify that the harmonization rules do not drive the
 result. First, a
 never-split sample drops every parent that ever maps
 from more than one raw village, eliminating any influence of the collapse
-rule: the TWFE estimate is $-0.0160$ ($t = -4.61$, $N = 208{,}306$) against
-$-0.0181$ ($t = -5.67$, $N = 234{,}465$) on the corresponding full sample, and the
-CS(2021) ATT is $-0.0138$ ($p = 0.002$). The subsample estimate is marginally
+rule: the TWFE estimate is $-0.0170$ ($t = -4.74$, $N = 207{,}067$) against
+$-0.0193$ ($t = -5.86$, $N = 232{,}778$) on the corresponding full sample, and the
+CS(2021) ATT is $-0.0157$ ($p = 0.001$). The subsample estimate is marginally
 smaller in magnitude and less precisely estimated, as one would expect after
 discarding an eighth of the observations, but it is not attenuated toward zero in
 any way that would indicate the collapse rule is generating the result. Second,
@@ -3853,7 +3872,7 @@ intensity construction.
     first MMI$\geq$VI exposure, with pointwise 95 percent confidence intervals.
     Outcome: any communal conflict. Panel (a) is Callaway--Sant'Anna (2021),
     doubly-robust, not-yet-treated controls, \texttt{long2} convention,
-    $N = 227{,}045$. It is the conventional benchmark on the wave-fixed-effects
+    $N = 225{,}372$. It is the conventional benchmark on the wave-fixed-effects
     panel, where its joint pre-trend test rejects, and it is shown here beside the
     episodic estimator; the main-text event study of
     Figure~\ref{fig:eventstudy_nb2005} instead uses Sun--Abraham under

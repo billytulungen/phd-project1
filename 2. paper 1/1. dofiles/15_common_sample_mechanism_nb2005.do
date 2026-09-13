@@ -99,6 +99,7 @@ di as text "==== WESTFALL-YOUNG FWER adjusted p-values (5-outcome family) ===="
 * tabel: hitung SEKALI, simpan, lalu baca. Untuk memaksa hitung ulang, hapus
 * 3. temp/wyoung_fwer_cache.dta (atau set global FORCE_WYOUNG = 1).
 local need_wy = 1
+local have_wy = 1
 if "$FORCE_WYOUNG" != "1" {
     capture confirm file "3. temp/wyoung_fwer_cache.dta"
     if !_rc {
@@ -108,6 +109,21 @@ if "$FORCE_WYOUNG" != "1" {
         restore
         local need_wy = 0
         di as text "  W_fwer dibaca dari cache (3. temp/wyoung_fwer_cache.dta)"
+    }
+    else {
+        * [2026-09-13] Cabang CACHE HILANG. Sebelumnya cabang ini jatuh diam-diam
+        * ke perhitungan wyoung 500 replikasi di bawah, persis yang dilarang
+        * catatan di atas: satu langkah menyandera seluruh run master berjam-jam,
+        * dan pada mesin ini ia memenuhi disk lalu mati r(603). Cabang CACHE BASI
+        * sudah dijaga gerbang WYOUNG_RECOMPUTE untuk alasan yang sama sejak
+        * 2026-09-11, tetapi cabang HILANG tidak pernah ikut dijaga. Sekarang
+        * kolom FWER dikosongkan dan pekerjaan mahal itu harus diminta eksplisit.
+        local need_wy = 0
+        local have_wy = 0
+        matrix W_fwer = J(5, 5, .)
+        di as error "  cache wyoung TIDAK ADA di 3. temp/wyoung_fwer_cache.dta."
+        di as error "  Kolom FWER dikosongkan. Hitung terpisah dengan FORCE_WYOUNG=1"
+        di as error "  (butuh ruang disk lapang: run 13 Sep mati r(603) karena disk penuh)."
     }
 }
 if `need_wy' {
@@ -147,6 +163,7 @@ forvalues j = 1/5 {
 * langsung. Kalau tidak cocok, cache dibuang dan wyoung dihitung ulang; itu
 * memang berjam-jam, tetapi hanya terjadi ketika sampelnya memang berubah.
 *-------------------------------------------------------------------------------
+if `have_wy' {
 matrix BNOW = J(5, 1, .)
 matrix BNOW[1,1] = bD1
 matrix BNOW[2,1] = bD2
@@ -187,7 +204,13 @@ if scalar(wy_gap) > 1e-6 {
         di as error "  Kolom FWER dikosongkan. Jalankan ulang dengan WYOUNG_RECOMPUTE=1."
     }
 }
-else di as text "  cache wyoung SEGAR (koefisien cocok dengan sampel sekarang)."
+else {
+    di as text "  cache wyoung SEGAR (koefisien cocok dengan sampel sekarang)."
+}
+}
+else {
+    di as text "  uji kesegaran dilewati: tidak ada cache untuk diuji."
+}
 
 di as text ""
 di as text "==== BENJAMINI-HOCHBERG FDR q-values ===="

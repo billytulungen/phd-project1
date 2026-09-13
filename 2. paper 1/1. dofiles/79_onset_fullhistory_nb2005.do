@@ -351,9 +351,16 @@ else {
         gen D0 = D * (grp == 0)
         gen D1 = D * (grp == 1)
         quietly areg conflict_any D0 D1 i.gsw, absorb(sv) cluster(stack_id)
+        * [2026-09-13] Nilai-nilai ini dulu ditulis tangan ke dalam catatan tabel
+        * (-0.0648, p 0.015, bootstrap 0.21, lengan onset +0.0070/0.0044) dan tidak
+        * ikut berubah ketika panel dibangun ulang. Sekarang ditampung dan dipakai.
+        global AR_ARM0   = _b[D0]
+        global AR_ARM0SE = _se[D0]
         di as text "    RESULT areg arm0 = " %9.5f _b[D0] " (" %8.5f _se[D0] ")"
         di as text "    RESULT areg arm1 = " %9.5f _b[D1] " (" %8.5f _se[D1] ")"
         quietly lincom D1 - D0
+        global AR_DIF  = r(estimate)
+        global AR_DIFP = r(p)
         di as text "    RESULT areg selisih = " %9.5f r(estimate) " (" %8.5f r(se) ")  p = " %6.4f r(p) "   klaster = " e(N_clust)
         capture noisily boottest (D1 - D0 = 0), reps(9999) weighttype(webb) nograph seed(20260908)
         if !_rc {
@@ -366,7 +373,11 @@ else {
             di as error "    boottest gagal pada selisih, rc = " _rc
         }
         capture noisily boottest (D0 = 0), reps(9999) weighttype(webb) nograph seed(20260908)
-        if !_rc di as text "    RESULT wild_p_onset_fullhist = " %6.4f r(p)
+        if !_rc {
+            global WP_ONSET = r(p)
+            di as text "    RESULT wild_p_onset_fullhist = " %6.4f r(p)
+        }
+        else global WP_ONSET = .
     restore
 }
 
@@ -426,7 +437,7 @@ file write `fh' "\quad village clustered \(p\) & & " %5.3f (`difp') " & \\" _n
 file write `fh' "\quad earthquake clustered \(p\) & & " %5.3f (`difpq') " & \\" _n
 if "$WILDP" != "" file write `fh' "\quad wild cluster bootstrap \(p\) & & " %5.3f ($WILDP) " & \\" _n
 file write `fh' "\bottomrule" _n
-file write `fh' "\multicolumn{4}{p{0.84\textwidth}}{\footnotesize Column (1) classifies a village as previously peaceful using only the pre-exposure waves inside the matching window, at most two waves. Columns (2) and (3) use every PODES wave observed before the earthquake, which for the later cohorts extends the look-back from six years to as much as nineteen. Matching cells are rebuilt under each definition so the split and the comparison set use the same history variable. PODES begins in 2005, so this is the full \emph{observed} history rather than a complete one: episodes before 2005 are unobserved in any available source. Column (3) additionally requires treated and comparison villages to share a province. The two clustered \$p\$-values on the difference come from the full matched sample; the wild cluster bootstrap is run on the risk-set-restricted stacked sample, because \texttt{boottest} cannot take two absorbed fixed effects, and on that sample the difference is \$-0.0648\$ with an analytic earthquake-clustered \$p\$ of \$0.015\$. The onset level's own bootstrap \$p\$ of \$0.21\$ is from that same risk-set sample, where the onset arm is \$+0.0070\$ (standard error \$0.0044\$). \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.}\\" _n
+file write `fh' "\multicolumn{4}{p{0.84\textwidth}}{\footnotesize Column (1) classifies a village as previously peaceful using only the pre-exposure waves inside the matching window, at most two waves. Columns (2) and (3) use every PODES wave observed before the earthquake, which for the later cohorts extends the look-back from six years to as much as nineteen. Matching cells are rebuilt under each definition so the split and the comparison set use the same history variable. PODES begins in 2005, so this is the full \emph{observed} history rather than a complete one: episodes before 2005 are unobserved in any available source. Column (3) additionally requires treated and comparison villages to share a province. The two clustered \$p\$-values on the difference come from the full matched sample; the wild cluster bootstrap is run on the risk-set-restricted stacked sample, because \texttt{boottest} cannot take two absorbed fixed effects, and on that sample the difference is \$" %7.4f ($AR_DIF) "\$ with an analytic earthquake-clustered \$p\$ of \$" %5.3f ($AR_DIFP) "\$. The onset level's own bootstrap \$p\$ of \$" %5.3f ($WP_ONSET) "\$ is from that same risk-set sample, where the onset arm is \$+" %6.4f ($AR_ARM0) "\$ (standard error \$" %6.4f ($AR_ARM0SE) "\$)." \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.}\\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
 

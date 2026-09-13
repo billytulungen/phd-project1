@@ -256,13 +256,18 @@ else {
         local b_a6  = b_dc[1,1]
         local se_a6 = sqrt(V_dc[1,1])
         local n_a6  = e(N_effect_1)
+        * [2026-09-13] p plasebo gabungan ditangkap di sini supaya catatan pra-tren
+        * tabel bisa dibangun dari hasil, bukan dari kata "n.s." yang ditulis tangan.
+        local dc_pjoint = e(p_jointplacebo)
         di as text "  Effect_1=" %8.4f `b_a6' "  se=" %7.4f `se_a6' "  N=" `n_a6'
+        di as text "  dCdH p plasebo gabungan=" %6.4f `dc_pjoint'
     }
     else {
         di as error "  did_multiplegt_dyn FAILED rc=" _rc
         local b_a6 = .
         local se_a6 = .
         local n_a6 = .
+        local dc_pjoint = .
     }
 }
 
@@ -339,7 +344,12 @@ set seed 42
 * pertama itulah yang tercetak di catatan figur dan di tabel, padahal captionnya
 * menyebut konvensi long2.
 capture noisily csdid conflict_any $ctrl_b0, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
-local pretrend_txt "CS Pre\_avg n.s.; SA \(t_{-2}\) lead \(+0.0138\)\sym{**}; dCdH joint placebo n.s."
+* [2026-09-13] Baris pra-tren ini dulu berupa teks patokan, termasuk angka lead
+* Sun-Abraham +0.0138 dan dua kata "n.s." yang tidak pernah diuji ulang. Tiga
+* besaran yang disebutnya sudah tersedia: cs_pre_p dihitung persis di bawah,
+* lead SA ada di b_sa, dan p plasebo gabungan dCdH ada di e(p_jointplacebo).
+* Sekarang catatan dibangun dari ketiganya, jadi ia berubah kalau hasilnya berubah.
+local cs_pre_p = .
 if !_rc {
     quietly csdid_estat event
     matrix Tev = r(table)
@@ -494,6 +504,31 @@ file write fh `"dCdH, Effect\$_1\$ (switching)             & \$`fmt_b_b8'^{`star
 file write fh `"\midrule"' _n
 file write fh `"Ever-treated villages (absorbing, estimable) & \multicolumn{4}{c}{`fmt_nev_abs'} \\"' _n
 file write fh `"Switcher villages (episodic, Effect\$_1\$)     & \multicolumn{4}{c}{`fmt_nsw_ep'} \\"' _n
+* [2026-09-13] Catatan pra-tren dibangun dari skalar hidup. Kata "n.s." dipakai
+* hanya kalau p yang dihitung memang di atas 0.10; kalau salah satu komponen tidak
+* tersedia, teksnya berkata begitu, bukan diam-diam mengklaim lolos.
+local _cs_txt "CS Pre\_avg tidak tersedia"
+if !missing(`cs_pre_p') {
+    local _cs_txt = "CS Pre\_avg " + cond(`cs_pre_p' > 0.10, "n.s.", ///
+        "\(p=" + string(`cs_pre_p', "%4.2f") + "\)")
+}
+local _sa_txt "SA lead tidak tersedia"
+capture confirm matrix b_sa
+if !_rc {
+    local _sal = b_sa[1,2]
+    local _sas = sqrt(V_sa[2,2])
+    local _sap = 2*normal(-abs(`_sal'/`_sas'))
+    local _sastar = cond(`_sap'<0.01,"***",cond(`_sap'<0.05,"**",cond(`_sap'<0.1,"*","")))
+    local _sa_txt = "SA \(t_{-2}\) lead \(" + cond(`_sal'>=0,"+","") + ///
+        string(`_sal', "%5.4f") + "\)\sym{`_sastar'}"
+}
+local _dc_txt "dCdH joint placebo tidak tersedia"
+if !missing(`dc_pjoint') {
+    local _dc_txt = "dCdH joint placebo " + cond(`dc_pjoint' > 0.10, "n.s.", ///
+        "\(p=" + string(`dc_pjoint', "%4.2f") + "\)")
+}
+local pretrend_txt "`_cs_txt'; `_sa_txt'; `_dc_txt'"
+di as text "  catatan pra-tren: `pretrend_txt'"
 file write fh `"Pre-trend checks & \multicolumn{4}{c}{`pretrend_txt'} \\"' _n
 foreach k in a1 a2 a3 a4 {
     if missing(`n_`k'') local fN_`k' "---"

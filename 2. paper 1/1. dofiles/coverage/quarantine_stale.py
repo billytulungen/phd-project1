@@ -49,6 +49,20 @@ for py in ROOT.rglob("*.py"):
         continue
     REFERENCED |= set(re.findall(r"[A-Za-z0-9_\-.]+\.log", txt))
 
+# [2026-09-13] Run master TERBARU tidak boleh ikut dikarantina. Aturan di bawah
+# mengambil setiap log master bertanggal kecuali dua yang didaftar di KEEP_LOGS,
+# dan penjaga tiga jam hanya menyelamatkan log yang baru ditulis. Akibatnya log
+# run penuh terakhir, yaitu sumber prioritas pertama untuk setiap angka menurut
+# aturan proyek, dikarantina sebagai "tersalip" begitu berumur tiga jam. Itu
+# benar-benar terjadi pada 00_master_paper1_nb2005_11_Sep_2026_14-18-37.log dan
+# harus dipulihkan tangan. Sekarang yang terbaru dikunci secara dinamis.
+_masters = [q for q in LG.glob("*.log")
+            if re.match(r"00_master_paper1_nb2005__?\d", q.name)]
+if _masters:
+    _newest = max(_masters, key=lambda q: q.stat().st_mtime)
+    KEEP_LOGS.add(_newest.name)
+    print(f"[karantina] run master terbaru dikunci: {_newest.name}")
+
 picks, spared = [], []
 for p in sorted(LG.glob("*.log")):
     if p.name in KEEP_LOGS or p.stat().st_mtime > now - 3 * 3600:

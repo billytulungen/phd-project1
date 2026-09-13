@@ -96,6 +96,16 @@ foreach y in conflict_any conflict_warga {
 postclose `pf'
 
 use "3. temp/dropaceh_g6_nb2005.dta", clear
+* [2026-09-13] Penjaga jumlah baris. `postfile` memotong berkasnya saat DIBUKA dan
+* baru commit saat `postclose`, sehingga dua sesi yang tumpang tindih MENYAMBUNG
+* hasilnya, bukan saling menimpa. Terukur hari ini: 16 baris dengan paruh pertama
+* sama persis dengan paruh kedua, dua kali berturut-turut, karena sesi lain
+* menjalankan berkas ini bersamaan. Kerusakan itu tidak terlihat dari tabelnya,
+* sebab build_dropaceh_table.py mengunci baris pada kunci (outcome, spec) dan
+* karena itu mendeduplikasi diam-diam; hanya check_postfile_outputs.py yang
+* menangkapnya, dan itu pun sesudah berkasnya terlanjur dipakai. Asersi ini
+* membuat run yang terkena bentrok gagal di tempat. 8 = 2 luaran x 4 spesifikasi.
+assert _N == 8
 list, sepby(outcome) noobs
 export delimited using "5. output/tables/tab_dropaceh_g6_nb2005.csv", replace
 

@@ -453,8 +453,6 @@ the weaker ethnic counterparts in full.
 
 %===============================================================================
 
-\bibliographystyle{aer}
-\bibliography{references}
 
 
 \section{Additional Robustness Detail (moved from the paper's appendix)}
@@ -854,6 +852,30 @@ would read a non-rejection anywhere else in the paper.
   \end{minipage}
 \end{table}
 
+\subsection{Site Conditions: Shear-Wave Velocity}
+\label{app:vs30_detail}
+
+This appendix documents the construction behind the soil check of
+Section~\ref{subsec:local} and reports its full output. The reading of the results
+is given there and is not repeated here.
+
+Shear-wave velocity in the upper thirty metres, Vs30, comes from Indonesia's 2022
+provincial grids, a source constructed independently of the ShakeMap intensities
+that define exposure. We join the grids to village polygons by area-weighted zonal
+statistics. Sentinel values outside the physically meaningful range of
+$50$ to $3{,}000$ m/s are masked before the join, and the join aborts rather than
+writing a file if any non-finite value survives, so the coverage figure is not
+inflated by placeholder codes. The result covers $99.9$ percent of the
+village-earthquake units in the matched design, which is why the check does not
+turn on which villages are observed. Soft soil throughout is Vs30 below the sample
+median.
+
+The balance test, the estimate with Vs30 deciles interacted with earthquake and
+wave absorbed, and the interaction with soft soil are tabulated in the main text,
+together with the share of treatment variance surviving the decile absorption, which
+is what decides whether the restriction is informative or merely destructive of
+variation.
+
 \subsection{Region-Type Check: Descriptive Detail}
 \label{app:region_detail}
 
@@ -978,8 +1000,9 @@ $\attDAMain$ on the full sample, dropping Aceh province entirely gives
 $\attDADropAceh$, and dropping both gives $\attDADropBoth$, each
 significant at the 1 percent level. The average pre-trend lead remains
 insignificant in every restriction, and the definition-stable
-\emph{warga} outcome moves in the same direction, reaching conventional
-significance once G6 is dropped ($\attDADropGsixWarga$).
+\emph{warga} outcome moves in the same direction, already significant at 5 percent
+on the full sample ($\attDAMainWarga$) and strengthening once G6 is dropped
+($\attDADropGsixWarga$).
 
 \input{tables/tab_dropaceh_g6_nb2005.tex}
 
@@ -1321,5 +1344,14 @@ controls.
   \input{tables/tab_badcontrol_nb2005.tex}
 \end{sidewaystable}
 
+
+%===============================================================================
+% [2026-09-13] Daftar pustaka dipindahkan ke sini. Sebelumnya ia berdiri sesudah
+% Seksi S6, lalu Seksi S7 "Additional Robustness Detail" yang dipindahkan dari
+% lampiran naskah ditempelkan SESUDAHNYA, sehingga daftar rujukan tercetak di
+% halaman 13 dari 52 dan 39 halaman isi menyusul di belakangnya.
+%===============================================================================
+\bibliographystyle{aer}
+\bibliography{references}
 
 \end{document}

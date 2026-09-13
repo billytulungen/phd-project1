@@ -322,7 +322,7 @@ else {
 }
 
 *===============================================================================
-* PANEL D. Tanpa pemadanan pada outcome pra-perlakuan
+* PANEL D. TANPA pemadanan sama sekali, hanya dibelah menurut ever_pre
 *===============================================================================
 di _n _dup(78) "="
 di "PANEL D"
@@ -400,7 +400,12 @@ file write `fh' "\quad Village clustered \(p\) & \multicolumn{2}{c}{" %5.3f (`C_
 file write `fh' "\quad Earthquake clustered \(p\) & \multicolumn{2}{c}{" %5.3f (`C_dpq') "} \\" _n
 file write `fh' "\quad Wild cluster bootstrap \(p\) & \multicolumn{2}{c}{" %5.3f (`C_dpw') "} \\" _n
 file write `fh' "\addlinespace" _n
-file write `fh' "\multicolumn{3}{l}{\textit{Panel D. Without matching on the pre-period outcome}} \\" _n
+* [2026-09-13] Label Panel D diperbaiki. Blok ini tidak membuang pemadanan pada
+* outcome pra-periode saja: ia tidak memakai matchedA sama sekali (baris 331),
+* jadi sampelnya sepenuhnya TIDAK dipadankan, hanya dibelah menurut ever_pre.
+* Menyebutnya "tanpa pemadanan pada outcome pra-perlakuan" menyiratkan sel padanan
+* yang lain masih berlaku, dan itu tidak benar.
+file write `fh' "\multicolumn{3}{l}{\textit{Panel D. No matching at all, split by pre-exposure conflict}} \\" _n
 file write `fh' "First-time margin & \multicolumn{2}{c}{" %7.4f (`D_o') " (" %6.4f (`D_ose') "), \(p = \)" %5.3f (`D_op') "} \\" _n
 file write `fh' "Continuation margin & \multicolumn{2}{c}{" %7.4f (`D_c') " (" %6.4f (`D_cse') "), \(p = \)" %5.3f (`D_cp') "} \\" _n
 file write `fh' "\bottomrule" _n

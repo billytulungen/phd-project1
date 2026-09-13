@@ -26,10 +26,20 @@ capture log close master   // in case a previous master run was interrupted
 *
 * PRIMARY SPEC: absorbing window-aligned first exposure, LPM (reghdfe),
 *   absorb(village_code wave_num) vce(cluster village_code).
-*   Headline: D_treat on conflict_any = -0.0202*** (SE 0.0033), N=292,712.
-*   CS(2021) overall ATT on conflict_any = -0.0150*** (SE 0.0043), N=227,045
-*   (1.5 pp; ~one third of the 4.8% pre-treatment rate among ever-treated
-*   villages). Companion warga ATT = -0.0060* (SE 0.0034), same N.
+*   (Diperbarui 2026-09-13. EMPAT angka di bawah basi lagi sesudah panel
+*   dibangun ulang 2026-09-11 14:19: -0.0202/N=292,712 dan CS -0.0150/N=227,045
+*   dengan warga -0.0060 tidak cocok dengan log mana pun. Ini kali KETIGA blok
+*   komentar yang sama menjadi basi, jadi jangan lagi memperlakukannya sebagai
+*   sumber: angka yang berlaku ada di 6. paper/numbers_auto.tex, yang
+*   dibangkitkan Z.1c, dan di tabel yang dirujuknya. Nilai di bawah hanya
+*   orientasi kasar dan wajib dicocokkan ulang sebelum dikutip.)
+*   Headline TWFE: D_treat on conflict_any = -0.0217 (SE 0.0034), N=292,712,
+*   yaitu konvensi yang MEMPERTAHANKAN kohort always-treated
+*   (06_analysis_main_windowed_nb2005.do kolom m0c). Konvensi yang MEMBUANGnya
+*   memberi -0.0213 (SE 0.0034), N=225,372. Keduanya dipakai di proyek ini dan
+*   keduanya pernah disebut "headline"; sebut konvensinya setiap kali.
+*   CS(2021) overall ATT on conflict_any = -0.0177 (SE 0.0047), N=225,372
+*   (~28% dari laju pra-paparan). Companion warga ATT = -0.0075 (SE 0.0037).
 *   (Fable audit 2026-07-21: the previous version of this comment, -0.0194/
 *   N=225,325 and -0.0117/N=220,575, was stale and did not match any current
 *   log or table; reproduced fresh via 08_robust_extra_absorbing_nb2005.do and

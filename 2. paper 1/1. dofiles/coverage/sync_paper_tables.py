@@ -41,6 +41,31 @@ for b in sorted(BLD.glob("build_*.py")):
                             b.read_text(errors="ignore")))
 print(f"[sync] {len(owned)} tabel milik coverage/, tidak akan disentuh")
 
+# [2026-09-13] Tabel BARU dulu tidak pernah tersalin. Loop di bawah berjalan atas
+# berkas TUJUAN, sehingga tabel yang baru muncul di 5. output/tables tetapi belum
+# ada padanannya di 6. paper/tables tidak pernah terlihat. Itu yang terjadi pada
+# tab_onset_vs30_nb2005.tex: 86_onset_vs30_site menulisnya, naskah merujuk hasilnya,
+# dan berkasnya tidak pernah sampai ke folder paper. Di sini tabel yang benar-benar
+# di-\input naskah disalin lebih dulu, supaya yang baru ikut terangkut; tabel lain
+# di 5. output sengaja TIDAK disalin, karena banyak yang eksploratif.
+import re as _re
+_wanted = set()
+for _doc in sorted(ROOT.glob("6. paper/*.tex")) if 'ROOT' in dir() else sorted(DST.parent.glob("*.tex")):
+    try:
+        _wanted |= set(_re.findall(r"\\input\{tables/([A-Za-z0-9_]+)(?:\.tex)?\}",
+                                   _doc.read_text(errors="ignore")))
+    except OSError:
+        pass
+_new = 0
+for _nm in sorted(_wanted):
+    _s, _d = SRC / f"{_nm}.tex", DST / f"{_nm}.tex"
+    if _s.exists() and not _d.exists():
+        shutil.copy2(_s, _d)
+        print(f"  BARU DISALIN: {_d.name}")
+        _new += 1
+if _new:
+    print(f"[sync] {_new} tabel baru diangkut dari 5. output/tables")
+
 same = copied = skipped = orphan = 0
 for dst in sorted(DST.glob("*.tex")):
     if dst.name in owned:

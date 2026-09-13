@@ -39,7 +39,14 @@ capture log close
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
-log using "2. log/00b_build_analysis_panel_nb2005.log", replace text
+* [2026-09-13] Nama log dipisah. 00c_build_fullnational_panel_nb2005.do menyetel
+* $FULLSAMPLE=1 lalu memanggil berkas ini SESUDAH lintasan in-sample, dengan nama
+* log yang sama, jadi log yang tersisa di disk selalu run NASIONAL (N=441,805).
+* Lintasan in-sample (N=303,457) hanya ada di dalam log master, padahal gerbang
+* Z.1d menyebut berkas ini "sumber sebenarnya" untuk beberapa tabel.
+local _lgsuf = ""
+if "$FULLSAMPLE" == "1" local _lgsuf "_fullnational"
+log using "2. log/00b_build_analysis_panel_nb2005`_lgsuf'.log", replace text
 
 di _dup(78) "="
 di "00b: panel analisis + kontrol baseline   $S_DATE $S_TIME"
@@ -136,6 +143,20 @@ label var nagari "Unit nagari (Sumatera Barat, kuesioner r1101)"
 global ctrl_b0  ""
 global ctrl_bxw ""
 foreach v of local CTRL {
+
+    global ctrl_b0 "$ctrl_b0 b0_`v'"
+    forvalues w = 3/8 {
+        gen double bxw_`v'_`w' = b0_`v' * (wave_num == `w')
+        label var bxw_`v'_`w' "Baseline `v' x gelombang `w'"
+        global ctrl_bxw "$ctrl_bxw bxw_`v'_`w'"
+    }
+}
+
+* [2026-09-13] Blok pengungkapan di bawah DIPINDAH ke luar `foreach v of local
+* CTRL`. Sebelumnya ia berada di antara baris `foreach` dan badan loopnya,
+* sehingga berjalan tujuh kali, satu kali per kovariat, dan mencetak hitungan
+* yang sama berulang. Ia juga merujuk b0_rd_asph, yang belum tentu sudah
+* dibuat pada iterasi pertama.
 *-------------------------------------------------------------------------------
 * PENGUNGKAPAN KEHILANGAN SAMPEL. Ditambahkan 2026-09-11.
 *
@@ -170,13 +191,6 @@ if _rc == 0 {
 qui count if !inlist(b0_rd_asph, 0, 1, .)
 di as text "  b0_rd_asph pecahan (bukan 0/1/.) = " r(N)
 
-    global ctrl_b0 "$ctrl_b0 b0_`v'"
-    forvalues w = 3/8 {
-        gen double bxw_`v'_`w' = b0_`v' * (wave_num == `w')
-        label var bxw_`v'_`w' "Baseline `v' x gelombang `w'"
-        global ctrl_bxw "$ctrl_bxw bxw_`v'_`w'"
-    }
-}
 di _newline "  \$ctrl_b0  (level baseline, untuk csdid): $ctrl_b0"
 di "  \$ctrl_bxw (baseline x gelombang, untuk reghdfe): " wordcount("$ctrl_bxw") " variabel"
 
