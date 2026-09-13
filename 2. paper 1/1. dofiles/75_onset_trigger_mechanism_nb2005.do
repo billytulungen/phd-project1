@@ -186,10 +186,22 @@ preserve
         local nt = r(N)
         if `nt' < 10 continue
         capture qui reghdfe conflict_any D, absorb(sv sw) vce(cluster village_code)
-        if _rc continue
+        if _rc {
+        * [2026-09-13] Kegagalan per gempa dulu dilewati tanpa jejak, sehingga
+        * himpunan gempa bisa menyusut diam-diam dan jumlah yang dilaporkan
+        * tabel tetap terlihat wajar. Sekarang setiap gempa yang hilang dicetak.
+            di as error "  gempa dilewati, rc=" _rc
+            continue
+        }
         local bo = _b[D]
         capture qui reghdfe crime_theft D, absorb(sv sw) vce(cluster village_code)
-        if _rc continue
+        if _rc {
+        * [2026-09-13] Kegagalan per gempa dulu dilewati tanpa jejak, sehingga
+        * himpunan gempa bisa menyusut diam-diam dan jumlah yang dilaporkan
+        * tabel tetap terlihat wajar. Sekarang setiap gempa yang hilang dicetak.
+            di as error "  gempa dilewati, rc=" _rc
+            continue
+        }
         post `EV' (`s') (`bo') (_b[D]) (`nt')
     }
     postclose `EV'

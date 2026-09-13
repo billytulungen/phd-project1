@@ -93,10 +93,22 @@ foreach e of local evlist {
     quietly count if _tv == 1
     local nt = r(N)
     capture reghdfe crime_theft D_treat, absorb(village_code year_podes) vce(cluster village_code)
-    if _rc continue
+    if _rc {
+        * [2026-09-13] Kegagalan per gempa dulu dilewati tanpa jejak, sehingga
+        * himpunan gempa bisa menyusut diam-diam dan jumlah yang dilaporkan
+        * tabel tetap terlihat wajar. Sekarang setiap gempa yang hilang dicetak.
+        di as error "  gempa dilewati, rc=" _rc
+        continue
+    }
     local bt = _b[D_treat]
     capture reghdfe conflict_warga D_treat, absorb(village_code year_podes) vce(cluster village_code)
-    if _rc continue
+    if _rc {
+        * [2026-09-13] Kegagalan per gempa dulu dilewati tanpa jejak, sehingga
+        * himpunan gempa bisa menyusut diam-diam dan jumlah yang dilaporkan
+        * tabel tetap terlihat wajar. Sekarang setiap gempa yang hilang dicetak.
+        di as error "  gempa dilewati, rc=" _rc
+        continue
+    }
     local bw = _b[D_treat]
     post `EB' ("`e'") (`bt'-`bw') (`bt') (`bw') (`nt')
 }

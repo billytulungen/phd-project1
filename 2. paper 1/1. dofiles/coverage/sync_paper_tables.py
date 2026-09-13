@@ -35,10 +35,19 @@ BLD  = ROOT / "1. dofiles/coverage"
 if not (SRC.is_dir() and DST.is_dir()):
     sys.exit(f"GAGAL: folder tabel tidak ditemukan ({SRC} / {DST})")
 
+# [2026-09-13] Kepemilikan kini menuntut konteks MENULIS. Pola lama menandai
+# setiap tabel yang namanya muncul bersama path 6. paper/tables di dalam pembangun,
+# termasuk yang hanya DIBACA. Begitu build_onset_table mulai membaca
+# tab_onset_fullhistory dari folder naskah untuk mengambil satu angka, sync berhenti
+# menyalin tabel itu dan versi naskah membeku pada nilai lama, diam-diam.
 owned = set()
 for b in sorted(BLD.glob("build_*.py")):
-    owned |= set(re.findall(r"6\.\s*paper/tables/([A-Za-z0-9_]+\.tex)",
-                            b.read_text(errors="ignore")))
+    txt = b.read_text(errors="ignore")
+    for m in re.finditer(r"6\.\s*paper/tables/([A-Za-z0-9_]+\.tex)", txt):
+        head = txt[max(0, m.start() - 120):m.start()]
+        tail = txt[m.end():m.end() + 60]
+        if re.search(r"(write_text|\.write\(|'w'|\"w\"|shutil\.copy)", head + tail):
+            owned.add(m.group(1))
 print(f"[sync] {len(owned)} tabel milik coverage/, tidak akan disentuh")
 
 # [2026-09-13] Tabel BARU dulu tidak pernah tersalin. Loop di bawah berjalan atas

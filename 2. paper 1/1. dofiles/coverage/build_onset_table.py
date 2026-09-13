@@ -8,11 +8,16 @@ import re
 from decimal import Decimal, ROUND_HALF_UP
 
 def _r4(x, signed=True):
-    """Round half away from zero, matching Stata's %7.4f, so this table agrees
-    with tables written directly by Stata (the equal-event mean is exactly
-    0.01075 and Python's banker's rounding would print 0.0107 against Stata's
-    0.0108)."""
-    d = Decimal(str(float(x))).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)
+    """Bulatkan menjauhi nol seperti %7.4f Stata, TETAPI atas nilai binernya.
+
+    [2026-09-13] Sebelumnya memakai Decimal(str(float(x))), yaitu string desimalnya,
+    bukan double yang sebenarnya. Untuk 0.01015 string memberi 0.0102 sementara
+    double-nya (0.01014999...) memberi 0.0101, dan itulah sebabnya tab_onset
+    mencetak +0.0102 untuk besaran yang tab_onset_inference cetak 0.0101. Sumbernya
+    juga dinaikkan ke tujuh desimal di 70_onset_shocklevel, karena membulatkan ulang
+    angka yang sudah dibulatkan tidak bisa dibuat konsisten dengan cara apa pun.
+    """
+    d = Decimal(float(x)).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)
     return f'{d:+.4f}' if signed else f'{d:.4f}'
 
 R = '/Users/billytulungen/PhD Project/2. paper 1'
@@ -74,7 +79,11 @@ def _panelC():
 # melaporkan 23 gempa dalam desain DAN 23 dengan estimasi, jadi tidak ada gempa
 # yang hilang di Panel C. Keduanya kini dibaca dari sumbernya.
 import re as _re2
-_fh = open(f'{R}/6. paper/tables/tab_onset_fullhistory_nb2005.tex', errors='ignore').read()
+# [2026-09-13] Dibaca dari 5. output/tables, BUKAN dari 6. paper/tables. Membaca
+# dari folder naskah membuat sync_paper_tables menganggap tabel ini milik
+# pembangun dan berhenti menyalinnya, sehingga versi naskah membeku pada nilai
+# lama tanpa satu pun langkah gagal. Persis itu yang terjadi hari ini.
+_fh = open(f'{R}/5. output/tables/tab_onset_fullhistory_nb2005.tex', errors='ignore').read()
 _m = _re2.search(r'First exposure, no prior conflict\s*&\s*(-?[\d.]+)\$\^\{[^}]*\}\$\s*&\s*(-?[\d.]+)', _fh)
 if not _m:
     raise SystemExit('tab_onset_fullhistory: baris First exposure tidak terbaca')

@@ -133,10 +133,22 @@ forvalues b = 1/`B' {
     quietly count if Dp == 1
     if r(N) < 50 continue
     capture quietly reghdfe y2 Dp, absorb(village_code wave_num) vce(cluster village_code)
-    if _rc continue
+    if _rc {
+        * [2026-09-13] Kegagalan per gempa dulu dilewati tanpa jejak, sehingga
+        * himpunan gempa bisa menyusut diam-diam dan jumlah yang dilaporkan
+        * tabel tetap terlihat wajar. Sekarang setiap gempa yang hilang dicetak.
+        di as error "  gempa dilewati, rc=" _rc
+        continue
+    }
     local t2 = _b[Dp]
     capture quietly reghdfe y5 Dp, absorb(village_code wave_num) vce(cluster village_code)
-    if _rc continue
+    if _rc {
+        * [2026-09-13] Kegagalan per gempa dulu dilewati tanpa jejak, sehingga
+        * himpunan gempa bisa menyusut diam-diam dan jumlah yang dilaporkan
+        * tabel tetap terlihat wajar. Sekarang setiap gempa yang hilang dicetak.
+        di as error "  gempa dilewati, rc=" _rc
+        continue
+    }
     post `PC' (`b') (`t2' - _b[Dp])
     if mod(`b',50)==0 di as text "  undian `b'/`B' selesai"
 }

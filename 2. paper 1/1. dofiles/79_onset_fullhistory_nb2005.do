@@ -292,7 +292,13 @@ quietly save `MD', replace
         local nt = r(N)
         if `nt' < 10 continue
         capture quietly reghdfe conflict_any D, absorb(sv sw) vce(cluster village_code)
-        if _rc continue
+        if _rc {
+        * [2026-09-13] Kegagalan per gempa dulu dilewati tanpa jejak, sehingga
+        * himpunan gempa bisa menyusut diam-diam dan jumlah yang dilaporkan
+        * tabel tetap terlihat wajar. Sekarang setiap gempa yang hilang dicetak.
+            di as error "  gempa dilewati, rc=" _rc
+            continue
+        }
         post `EB' (`st') (_b[D]) (`nt')
     }
     postclose `EB'
@@ -437,7 +443,7 @@ file write `fh' "\quad village clustered \(p\) & & " %5.3f (`difp') " & \\" _n
 file write `fh' "\quad earthquake clustered \(p\) & & " %5.3f (`difpq') " & \\" _n
 if "$WILDP" != "" file write `fh' "\quad wild cluster bootstrap \(p\) & & " %5.3f ($WILDP) " & \\" _n
 file write `fh' "\bottomrule" _n
-file write `fh' "\multicolumn{4}{p{0.84\textwidth}}{\footnotesize Column (1) classifies a village as previously peaceful using only the pre-exposure waves inside the matching window, at most two waves. Columns (2) and (3) use every PODES wave observed before the earthquake, which for the later cohorts extends the look-back from six years to as much as nineteen. Matching cells are rebuilt under each definition so the split and the comparison set use the same history variable. PODES begins in 2005, so this is the full \emph{observed} history rather than a complete one: episodes before 2005 are unobserved in any available source. Column (3) additionally requires treated and comparison villages to share a province. The two clustered \$p\$-values on the difference come from the full matched sample; the wild cluster bootstrap is run on the risk-set-restricted stacked sample, because \texttt{boottest} cannot take two absorbed fixed effects, and on that sample the difference is \$" %7.4f ($AR_DIF) "\$ with an analytic earthquake-clustered \$p\$ of \$" %5.3f ($AR_DIFP) "\$. The onset level's own bootstrap \$p\$ of \$" %5.3f ($WP_ONSET) "\$ is from that same risk-set sample, where the onset arm is \$+" %6.4f ($AR_ARM0) "\$ (standard error \$" %6.4f ($AR_ARM0SE) "\$)." \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.}\\" _n
+file write `fh' "\multicolumn{4}{p{0.84\textwidth}}{\footnotesize Column (1) classifies a village as previously peaceful using only the pre-exposure waves inside the matching window, at most two waves. Columns (2) and (3) use every PODES wave observed before the earthquake, which for the later cohorts extends the look-back from six years to as much as nineteen. Matching cells are rebuilt under each definition so the split and the comparison set use the same history variable. PODES begins in 2005, so this is the full \emph{observed} history rather than a complete one: episodes before 2005 are unobserved in any available source. Column (3) additionally requires treated and comparison villages to share a province. The two clustered \$p\$-values on the difference come from the full matched sample; the wild cluster bootstrap is run on the risk-set-restricted stacked sample, because \texttt{boottest} cannot take two absorbed fixed effects, and on that sample the difference is \$" %7.4f ($AR_DIF) "\$ with an analytic earthquake-clustered \$p\$ of \$" %5.3f ($AR_DIFP) "\$. The onset level's own bootstrap \$p\$ of \$" %5.3f ($WP_ONSET) "\$ is from that same risk-set sample, where the onset arm is \$+" %6.4f ($AR_ARM0) "\$ (standard error \$" %6.4f ($AR_ARM0SE) "\$). \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.}\\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
 

@@ -62,7 +62,13 @@ rename crime_robbery  y3
 rename crime_assault  y4
 rename conflict_warga y5
 gen str2 prov2 = substr(id_parent_2005, 1, 2)
-keep id_parent_2005 village_code wave_num D_treat prov2 y1 y2 y3 y4 y5
+* [2026-09-13] g_wave dipertahankan. Naskah membela keputusan MEMPERTAHANKAN
+* kohort always-treated di sampel kejahatan dengan tiga angka (theft naik dari
+* +0.052 ke +0.074, F theft-lawan-komunal naik dari 54.0 ke 91.3, dan uji
+* theft-lawan-perampokan di bawah FE provinsi-kali-gelombang praktis tak
+* berubah), tetapi tidak ada berkas hidup yang menghitung varian buang-kohort
+* itu. Blok di akhir berkas ini menghitungnya, jadi klaim itu bisa direplikasi.
+keep id_parent_2005 village_code wave_num D_treat prov2 g_wave y1 y2 y3 y4 y5
 drop if missing(y1) | missing(y2) | missing(y3) | missing(y4) | missing(y5)
 egen prov_id = group(prov2)
 quietly levelsof village_code
@@ -207,6 +213,45 @@ file write `fh' "\end{tabular}" _n
 file close `fh'
 
 di _n "  tabel ditulis ke 5. output/tables/tab_composition_provwave_nb2005.tex"
+*-------------------------------------------------------------------------------
+* VARIAN BUANG-KOHORT. [2026-09-13] DITAMBAHKAN.
+*
+* Desa always-treated (g_wave == 2) tidak menyumbang variasi dalam-desa pada
+* koefisien perlakuan, jadi mempertahankannya tidak bisa membiaskan kontras secara
+* langsung; ia hanya ikut mengidentifikasi efek gelombang dan provinsi-kali-
+* gelombang. Naskah menyatakan bahwa membuangnya menggeser hasil ke arah yang
+* MENDUKUNG bacaannya, dan angka itu perlu bisa direproduksi.
+*-------------------------------------------------------------------------------
+di _n _dup(78) "="
+di "VARIAN: KOHORT ALWAYS-TREATED DIBUANG"
+di _dup(78) "="
+qui count if g_wave == 2
+di as text "  baris always-treated dibuang = " r(N)
+
+preserve
+    drop if g_wave == 2
+    qui levelsof village_code, local(_vv)
+    di as text "  desa tersisa = " wordcount(`"`_vv'"')
+
+    quietly reghdfe y ibn.outcome#c.D_treat, absorb(ovill owave) ///
+        vce(cluster village_code) noconstant
+    di as text "    RESULT noalways waveFE theft = " %9.5f _b[2.outcome#c.D_treat] ///
+        " (" %8.5f _se[2.outcome#c.D_treat] ")"
+    di as text "    RESULT noalways waveFE communal = " %9.5f _b[1.outcome#c.D_treat] ///
+        " (" %8.5f _se[1.outcome#c.D_treat] ")"
+    quietly test 2.outcome#c.D_treat = 1.outcome#c.D_treat
+    di as text "    RESULT noalways waveFE theft_vs_communal F = " %8.2f r(F) "  p = " %6.4f r(p)
+    quietly test 2.outcome#c.D_treat = 3.outcome#c.D_treat
+    di as text "    RESULT noalways waveFE theft_vs_robbery  F = " %8.2f r(F) "  p = " %6.4f r(p)
+
+    quietly reghdfe y ibn.outcome#c.D_treat, absorb(ovill oprovwave) ///
+        vce(cluster village_code) noconstant
+    di as text "    RESULT noalways provwave theft = " %9.5f _b[2.outcome#c.D_treat] ///
+        " (" %8.5f _se[2.outcome#c.D_treat] ")"
+    quietly test 2.outcome#c.D_treat = 3.outcome#c.D_treat
+    di as text "    RESULT noalways provwave theft_vs_robbery F = " %8.2f r(F) "  p = " %6.4f r(p)
+restore
+
 di _n _dup(78) "="
 di "78_composition_provwave_table_nb2005.do  DONE  $S_DATE $S_TIME"
 di _dup(78) "="

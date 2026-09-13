@@ -13,7 +13,11 @@
 version 19
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+* [2026-09-13] cd dilepas dari patokan keras, mengikuti konvensi berkas lain:
+* PROJECT_ROOT dari environment kalau ada, jatuh ke path absolut kalau tidak.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 log using "2. log/69_onset_capacity_test_nb2005.log", replace text
 di _dup(70) "="
 di "69_onset_capacity_test_nb2005.do  START  $S_DATE $S_TIME"

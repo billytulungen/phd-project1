@@ -763,7 +763,14 @@ _step "Z.1" "1. dofiles/_deescape_math_tables.do"
 * 23 Agustus, tiga minggu sebelum panel dibangun ulang, dan master tidak pernah
 * menjalankannya. Sama seperti 22b: outputnya menjangkau naskah lewat pembangun
 * Python yang memparsing log, sehingga gerbang konsolidasi tidak melihatnya.
-_step   "W.40" "1. dofiles/08_dropaceh_g6_nb2005.do"                          // drop G6 / Aceh -> tab_dropaceh_g6
+* Dipecah per luaran: delapan csdid dengan long2 memakan sekitar enam menit
+* masing-masing, jadi satu invokasi menembus batas satu jam sesi server Stata
+* dan dibunuh di tengah jalan. Terjadi tiga kali 13 September, berhenti di 5, 3,
+* dan 7 hasil dari 8, sekali meninggalkan CSV tergandakan. Tiap luaran juga
+* menulis ke jalur postfile sendiri, jadi tidak ada dua penulis berbagi berkas.
+_step   "W.40a" "1. dofiles/_run_dropaceh_any.do"                             // conflict_any saja
+_step   "W.40b" "1. dofiles/_run_dropaceh_warga.do"                           // conflict_warga saja
+_step   "W.40c" "1. dofiles/_combine_dropaceh.do"                             // gabung -> tab_dropaceh_g6
 
 _pystep "Z.1b" "`GIS_PYTHON'" "1. dofiles/coverage/sync_paper_tables.py"
 
@@ -814,6 +821,27 @@ _pystep "Z.1f" "`GIS_PYTHON'" "1. dofiles/coverage/check_postfile_outputs.py"
 * harus muncul di tabel terkirim atau di log pasca-rebuild, bukan hanya di log
 * lama. Hasilnya batas bawah, jadi bersih di sini bukan berarti bebas masalah.
 _pystep "Z.1g" "`GIS_PYTHON'" "1. dofiles/coverage/check_prose_numbers.py"
+
+* -- Z.1h: GERBANG PROVENANS TABEL -------------------------------------------
+* Didaftarkan 2026-09-13. Tiap tabel yang di-\input naskah harus punya produsen
+* yang hidup, terdaftar di master ini, dan log yang menyuplainya harus
+* pasca-rebuild panel. Dua cacat terburuk yang ditemukan hari ini keduanya kelas
+* ini dan lolos setiap gerbang lain: tab_dropaceh_g6 bersandar pada do-file yang
+* sudah diarsipkan dengan log 23 Agustus, dan 22b menyuplai Panel B tab_onset
+* tanpa pernah terdaftar. Gerbang konsolidasi 2026-07-30 mencari do-file yang
+* MENULIS exhibit, jadi berkas yang menyalurkan hasilnya lewat log yang diparsing
+* pembangun Python tak terlihat olehnya; rantai itu ikut ditelusuri di sini.
+_pystep "Z.1h" "`GIS_PYTHON'" "1. dofiles/coverage/check_table_provenance.py"
+
+* -- Z.1i: PARAGRAF LAWAN TABEL (peringatan) ---------------------------------
+* Didaftarkan 2026-09-13. Kalau sebuah paragraf merujuk satu tabel, angka
+* mirip-koefisien di dalamnya harus ada di tabel itu. Gerbang kesegaran Z.1g
+* hanya bertanya apakah angka masih diproduksi di suatu tempat, dan hampir semua
+* kesalahan yang ditemukan hari ini lolos uji itu: prosa mengutip -0.0198 untuk
+* tabel yang memuat -0.0213, dan -0.0198 memang masih ada di log lain. Gerbang ini
+* berjalan sebagai PERINGATAN, bukan kegagalan, karena angka yang dihitung dari
+* tabel (selisih, persentase) atau berasal dari berkas lain akan ikut tertandai.
+_pystep "Z.1i" "`GIS_PYTHON'" "1. dofiles/coverage/check_prose_vs_table.py"
 
 * ── Z.2: bersihkan scratch di 3. temp ────────────────────────────────────────
 * `3. temp/` bukan folder scratch meski namanya begitu: di dalamnya bercampur

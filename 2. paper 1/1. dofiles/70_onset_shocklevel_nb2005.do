@@ -9,7 +9,11 @@
 version 19
 set more off
 capture log close
-cd "/Users/billytulungen/PhD Project/2. paper 1"
+* [2026-09-13] cd dilepas dari patokan keras, mengikuti konvensi berkas lain:
+* PROJECT_ROOT dari environment kalau ada, jatuh ke path absolut kalau tidak.
+local _root : environment PROJECT_ROOT
+if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
+cd "`_root'"
 log using "2. log/70_onset_shocklevel_nb2005.log", replace text
 di _dup(70) "="
 di "70_onset_shocklevel_nb2005.do  START  $S_DATE $S_TIME"
@@ -86,7 +90,13 @@ foreach s of local SL {
     local nt = r(N)
     if `nt' < 10 continue
     capture reghdfe conflict_any D, absorb(sv sw) vce(cluster village_code)
-    if _rc continue
+    if _rc {
+        * [2026-09-13] Kegagalan per gempa dulu dilewati tanpa jejak, sehingga
+        * himpunan gempa bisa menyusut diam-diam dan jumlah yang dilaporkan
+        * tabel tetap terlihat wajar. Sekarang setiap gempa yang hilang dicetak.
+        di as error "  gempa dilewati, rc=" _rc
+        continue
+    }
     post `EB' (`s') (_b[D]) (`nt')
 }
 postclose `EB'
@@ -102,7 +112,12 @@ di as text "  RESULT onset treated-wtd mean = " %8.5f `wtd'
 qui summ b_e
 local eq = r(mean)
 local eqsd = r(sd)
-di as text "  RESULT onset equal-event mean = " %8.5f `eq'
+* [2026-09-13] Presisi dinaikkan ke tujuh desimal. build_onset_table.py memparsing
+* baris ini lalu membulatkannya lagi ke empat desimal, jadi lima desimal di sini
+* membuat pembulatan kedua itu bisa berbeda dari pembulatan Stata atas nilai
+* presisi penuh. Akibatnya tab_onset mencetak +0.0102 untuk besaran yang
+* tab_onset_inference, yang ditulis Stata langsung, cetak sebagai 0.0101.
+di as text "  RESULT onset equal-event mean = " %10.7f `eq'
 qui ttest b_e == 0
 di as text "  RESULT onset equal-event p = " %6.4f r(p) "   (sd " %7.5f `eqsd' ")"
 qui count if b_e > 0

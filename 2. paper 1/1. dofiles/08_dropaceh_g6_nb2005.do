@@ -17,7 +17,11 @@ unicode encoding set "utf-8"
 set more off
 capture log close
 cd "/Users/billytulungen/PhD Project/2. paper 1"
-log using "2. log/08_dropaceh_g6_nb2005.log", replace text
+* [2026-09-13] Nama log ikut $DA_ONLY, kalau tidak invokasi kedua menimpa log
+* invokasi pertama dan separuh hasilnya hilang dari jejak.
+local _lgsuf = ""
+if "$DA_ONLY" != "" local _lgsuf "_$DA_ONLY"
+log using "2. log/08_dropaceh_g6_nb2005`_lgsuf'.log", replace text
 
 di as text "==== Drop-Aceh / Drop-G6 robustness ===="
 di as text " Date: $S_DATE $S_TIME"
@@ -53,11 +57,26 @@ count if g_wave == 6
 di as text "  Aceh share of G6: "
 count if g_wave == 6 & aceh == 1
 
+* [2026-09-13] DIPECAH PER LUARAN. Delapan panggilan csdid dengan long2 memakan
+* sekitar enam menit masing-masing, jadi satu invokasi menembus batas satu jam
+* sesi server Stata dan dibunuh di tengah jalan. Itu terjadi tiga kali hari ini,
+* berhenti di 5, 3, dan 7 hasil dari 8, tiap kali meninggalkan log terpotong dan
+* sekali meninggalkan CSV tergandakan. Sekarang tiap luaran dijalankan terpisah
+* lewat global $DA_ONLY dan menulis ke berkasnya sendiri, sehingga tidak ada dua
+* penulis yang berbagi satu jalur postfile dan tiap invokasi selesai jauh di
+* dalam batas waktu. Tanpa $DA_ONLY, berkas ini berjalan seperti semula.
+local OUTC "conflict_any conflict_warga"
+if "$DA_ONLY" != "" local OUTC "$DA_ONLY"
+local dtapath "3. temp/dropaceh_g6_nb2005.dta"
+if "$DA_ONLY" != "" local dtapath "3. temp/dropaceh_g6_$DA_ONLY.dta"
+di as text "  luaran dijalankan : `OUTC'"
+di as text "  postfile menulis ke: `dtapath'"
+
 tempname pf
 postfile `pf' str14 outcome str12 spec double att se p pre pre_p n ///
-    using "3. temp/dropaceh_g6_nb2005.dta", replace
+    using "`dtapath'", replace
 
-foreach y in conflict_any conflict_warga {
+foreach y of local OUTC {
     * ---- (1) main ----
     * ---- (2) drop G6 / (3) drop Aceh / (4) drop both ----
     foreach s in main dropG6 dropAceh dropboth {
@@ -95,7 +114,7 @@ foreach y in conflict_any conflict_warga {
 }
 postclose `pf'
 
-use "3. temp/dropaceh_g6_nb2005.dta", clear
+use "`dtapath'", clear
 * [2026-09-13] Penjaga jumlah baris. `postfile` memotong berkasnya saat DIBUKA dan
 * baru commit saat `postclose`, sehingga dua sesi yang tumpang tindih MENYAMBUNG
 * hasilnya, bukan saling menimpa. Terukur hari ini: 16 baris dengan paruh pertama
@@ -105,9 +124,14 @@ use "3. temp/dropaceh_g6_nb2005.dta", clear
 * karena itu mendeduplikasi diam-diam; hanya check_postfile_outputs.py yang
 * menangkapnya, dan itu pun sesudah berkasnya terlanjur dipakai. Asersi ini
 * membuat run yang terkena bentrok gagal di tempat. 8 = 2 luaran x 4 spesifikasi.
-assert _N == 8
+* 4 baris kalau dijalankan per luaran, 8 kalau sekaligus.
+local nexp = cond("$DA_ONLY" == "", 8, 4)
+assert _N == `nexp'
 list, sepby(outcome) noobs
-export delimited using "5. output/tables/tab_dropaceh_g6_nb2005.csv", replace
+if "$DA_ONLY" == "" {
+    export delimited using "5. output/tables/tab_dropaceh_g6_nb2005.csv", replace
+}
+else di as text "  (per luaran: CSV ditulis oleh _combine_dropaceh.do)"
 
 di as text " "
 di as text "==== DONE ===="
