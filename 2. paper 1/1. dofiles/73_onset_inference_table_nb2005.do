@@ -107,6 +107,9 @@ egen cellB = group(stack_id pre_conf_m1)
 bysort cellB: egen hasB_t = max(treated)
 bysort cellB: egen hasB_c = max(1 - treated)
 gen byte matchedB = (hasB_t == 1 & hasB_c == 1)
+qui count if missing(cellB)
+di as text "  baris sel kosong (cellB) = " r(N)
+replace matchedB = 0 if missing(cellB)
 
 * sel halus (Panel A/C/D, seperti 72)
 gen byte isbase = (rel == -1)
@@ -122,6 +125,9 @@ egen cellA = group(stack_id pre_conf_m1 ever_pre pop_t road_b pol_b)
 bysort cellA: egen hasA_t = max(treated == 1)
 bysort cellA: egen hasA_c = max(treated == 0)
 gen byte matchedA = (hasA_t == 1 & hasA_c == 1) & hasfine == 1
+qui count if missing(cellA)
+di as text "  baris sel kosong (cellA) = " r(N)
+replace matchedA = 0 if missing(cellA)
 gen byte grp = ever_pre
 egen gsw = group(grp sw)
 

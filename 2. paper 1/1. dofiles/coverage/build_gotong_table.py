@@ -12,8 +12,28 @@ if not _m:
 CS_B, CS_SE, CS_P = float(_m.group(1)), float(_m.group(2)), float(_m.group(3))
 d=pd.read_stata(f'{R}/3. temp/gotong_did.dta')
 B={(r.outcome.strip(),r.fe.strip()):r for _,r in d.iterrows()}
-MEAN={'gotong_pub_high':0.863,'gotong_pub_any':0.994,
-      'gotong_mus_high':0.911,'gotong_mus_any':0.996,'conflict_any':0.0}
+# [2026-09-13] MEAN dulu diketik keras. Nilainya kebetulan benar untuk empat item
+# gotong, tetapi tidak bisa ditelusuri ke log mana pun, dan rerata konflik di baris
+# kalibrasi (diketik 0.026) tidak pernah dihitung sama sekali; nilai pipeline-nya
+# 0.0240. Kolomnya berjudul "Pre-exposure mean", jadi yang dipakai sekarang adalah
+# rerata pada baris belum terpapar (D==0) yang dicetak do-file, bukan rerata seluruh
+# sampel terbatas yang dulu dicetak log dan berbeda di digit ketiga.
+MEAN = {m.group(1): float(m.group(2)) for m in
+        re.finditer(r'RESULT premean (\w+): mean=\s*(-?[\d.]+)', _lg)}
+_NEED = ['gotong_pub_high','gotong_pub_any','gotong_mus_high','gotong_mus_any','conflict_any']
+_miss = [k for k in _NEED if k not in MEAN]
+if _miss:
+    raise SystemExit(f'GAGAL: rerata pra-paparan {_miss} tidak ada di log; '
+                     'jalankan ulang 09_gotong_mechanism_nb2005.do')
+
+# Uji lead tunggal. Catatan tabel dulu mengetik "+0.030, p=0.38"; angka itu adalah
+# Pre_avg Callaway-Sant'Anna untuk gotong_high di 09_mech_direct, luaran dan sampel
+# yang berbeda, bukan uji lead pada tabel ini. Uji leadnya kini benar-benar dijalankan.
+_ml = re.search(r'RESULT lead1 gotong_pub_high: b=\s*(-?[\d.]+) se=\s*([\d.]+) p=\s*([\d.]+)', _lg)
+if not _ml:
+    raise SystemExit('GAGAL: uji lead tunggal tidak ada di log; '
+                     'jalankan ulang 09_gotong_mechanism_nb2005.do')
+LEAD_B, LEAD_SE, LEAD_P = float(_ml.group(1)), float(_ml.group(2)), float(_ml.group(3))
 st=lambda p:'^{***}' if p<.01 else '^{**}' if p<.05 else '^{*}' if p<.1 else ''
 ROWS=[('gotong_pub_high','Public-purpose \\emph{gotong royong}, high involvement'),
       ('gotong_pub_any', '\\quad any involvement'),
@@ -31,7 +51,8 @@ for k,lab in ROWS:
 cw=B[('conflict_any','wave')]; cp=B[('conflict_any','provwave')]
 L+=[r'\midrule',
  r'\multicolumn{5}{l}{\textit{Power calibration on the same restricted sample}} \\',
- f'Any communal conflict & ${cw.b:.4f}{st(cw.p)}$ & ${cp.b:.4f}{st(cp.p)}$ & 0.026 & {int(cw.n):,} \\\\',
+ f'Any communal conflict & ${cw.b:.4f}{st(cw.p)}$ & ${cp.b:.4f}{st(cp.p)}$ '
+ f'& {MEAN["conflict_any"]:.3f} & {int(cw.n):,} \\\\',
  f' & $({cw.se:.4f})$ & $({cp.se:.4f})$ & & \\\\',
  r'\bottomrule',
  r'\multicolumn{5}{p{0.9\textwidth}}{\footnotesize \emph{Gotong royong} is measured on',
@@ -45,8 +66,8 @@ L+=[r'\midrule',
  r'fixed effects, so these estimates are low-powered by construction. A',
  rf"Callaway--Sant'Anna estimate on the same item gives ${CS_B:.4f}$ (standard error ${CS_SE:.4f}$, $p={CS_P:.3f}$),",
  r'and the single pre-treatment lead the three waves permit does not reject',
- r'($+0.030$, $p=0.38$), though a test built on one lead has little power',
- r'The 2021 wave was enumerated',
+ rf'(${LEAD_B:+.4f}$, standard error ${LEAD_SE:.4f}$, $p={LEAD_P:.2f}$), though a test built on',
+ r'one lead has little power. The 2021 wave was enumerated',
  r'during the COVID-19 period, which depresses collective activity in level;',
  r'wave fixed effects absorb that shock where it is common across villages.',
  r'Standard errors are clustered at the village level. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',

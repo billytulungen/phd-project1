@@ -44,7 +44,6 @@ foreach st in 1990 1995 2000 {
     use `base', clear
     merge m:1 id_parent_2003 using "3. temp/firstexp_`st'.dta", ///
         keepusing(g_wave) keep(master match) nogenerate
-    replace g_wave = 0 if missing(g_wave)
     gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
     qui su D_treat
     local sh = r(mean)

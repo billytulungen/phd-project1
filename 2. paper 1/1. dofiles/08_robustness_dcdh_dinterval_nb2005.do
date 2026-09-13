@@ -137,7 +137,6 @@ drop if _merge == 2
 drop _merge
 
 * Villages not in event file → D_interval = 0 (never had any MMI>=VI event)
-replace D_interval = 0 if missing(D_interval)
 label var D_interval "=1 if any event MMI>=VI in inter-PODES interval (non-absorbing)"
 
 di as text "D_interval distribution (in-sample panel):"

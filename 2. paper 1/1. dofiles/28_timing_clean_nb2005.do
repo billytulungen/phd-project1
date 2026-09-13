@@ -73,7 +73,6 @@ else {
     import delimited "3. temp/stacked_event_xwalk.csv", clear stringcols(1)
     rename ev_id event_id
     merge m:1 event_id using `partial', keep(master match) nogenerate
-    replace partial_ev = 0 if missing(partial_ev)
     quietly count
     local n_stack_events = r(N)
     quietly count if partial_ev == 0
@@ -92,7 +91,6 @@ rename id_parent_2005 id_parent_2003
 keep id_parent_2003 first_event_id
 rename first_event_id event_id
 merge m:1 event_id using `partial', keep(master match) nogenerate
-replace partial_ev = 0 if missing(partial_ev)
 * 2005-wave Aceh/Nias mega-events (the two biggest partial events), matched by id prefix
 gen byte mega2005 = (strpos(event_id, "official200503281609") > 0) | (strpos(event_id, "official200412260058") > 0)
 quietly count if mega2005 == 1
@@ -116,7 +114,6 @@ merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", keepusing
 replace g_wave = 0 if missing(g_wave)
 gen byte D_treat = (wave_num >= g_wave) & g_wave >= 2
 merge m:1 id_parent_2003 using `vev', keep(master match) nogenerate
-replace partial_ev = 0 if missing(partial_ev)
 replace mega2005 = 0 if missing(mega2005)
 
 di as text ""

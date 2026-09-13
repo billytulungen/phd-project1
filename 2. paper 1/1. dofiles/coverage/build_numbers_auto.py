@@ -81,6 +81,22 @@ block("Gotong royong", "tab_gotong_nb2005.tex", [
     ("gotongHighMean",   gh[-1]),
 ])
 
+# ── drop G6 / Aceh ──────────────────────────────────────
+# [2026-09-13] Delapan makro ini dulu ditulis sebagai "blok warisan": nilai yang
+# diketik keras dari sebuah run lama, di luar jalur cells() dan karena itu tidak
+# pernah ikut mutakhir ketika tabelnya dibangkitkan ulang. Prosa di naskah dan
+# supplement mengutipnya, jadi keduanya bisa menyimpang dari tabel yang dibaca
+# pembaca tanpa satu pun gerbang berbunyi. Sekarang diambil dari tabelnya sendiri,
+# sama seperti blok lain, dan akan GAGAL KERAS kalau barisnya hilang.
+_DA_ROWS = [("Main",     r'Main \(full sample\)'),
+            ("DropGsix", r'Drop G6 cohort'),
+            ("DropAceh", r'Drop Aceh province'),
+            ("DropBoth", r'Drop Aceh \$\+\$ G6')]
+_da = {k: cells("tab_dropaceh_g6_nb2005.tex", pat, n=4) for k, pat in _DA_ROWS}
+block("Drop G6 / Aceh", "tab_dropaceh_g6_nb2005.tex",
+      [(f"attDA{k}", _da[k][0]) for k, _ in _DA_ROWS]
+      + [(f"attDA{k}Warga", _da[k][3]) for k, _ in _DA_ROWS])
+
 # ── tulis ────────────────────────────────────────────────────────────────────
 L = ["% " + "="*70,
      "% numbers_auto.tex - DIBANGKITKAN OTOMATIS. JANGAN DIEDIT TANGAN.",
@@ -88,16 +104,6 @@ L = ["% " + "="*70,
      f"% Dibangkitkan: {datetime.date.today().isoformat()}",
      "% Jalankan ulang skrip ini setiap kali pipeline dijalankan ulang.",
      "% " + "="*70, ""]
-# blok warisan yang belum punya tabel sumber, dipertahankan apa adanya
-L += ["% Blok warisan: drop G6 / Aceh (tab_dropaceh_g6_nb2005.tex; belum diparsing)",
-      r"\newcommand{\attDAMain}{-0.0150}",
-      r"\newcommand{\attDAMainWarga}{-0.0060}",
-      r"\newcommand{\attDADropGsix}{-0.0172}",
-      r"\newcommand{\attDADropGsixWarga}{-0.0074}",
-      r"\newcommand{\attDADropAceh}{-0.0157}",
-      r"\newcommand{\attDADropAcehWarga}{-0.0059}",
-      r"\newcommand{\attDADropBoth}{-0.0170}",
-      r"\newcommand{\attDADropBothWarga}{-0.0070}", ""]
 for title, src, pairs in blocks:
     L.append(f"% Blok: {title}  ({src})")
     for k, v in pairs:
@@ -106,6 +112,6 @@ for title, src, pairs in blocks:
         L.append(r"\newcommand{\%s}{%s}" % (k, v))
     L.append("")
 OUT.write_text("\n".join(L) + "\n")
-print(f"ditulis: {OUT.name}  ({sum(len(p) for _,_,p in blocks)} makro baru + 8 warisan)")
+print(f"ditulis: {OUT.name}  ({sum(len(p) for _,_,p in blocks)} makro)")
 for title, src, pairs in blocks:
     print(f"  {title:28s} {', '.join(f'{k}={v}' for k,v in pairs)}")

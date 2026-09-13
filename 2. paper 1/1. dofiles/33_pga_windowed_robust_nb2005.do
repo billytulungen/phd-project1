@@ -142,7 +142,6 @@ use "4. cleandata/analysis_panel_nb2005.dta", clear
 keep if in_sample == 1
 merge m:1 id_parent_2003 using "3. temp/firstexp_windowed_nb2005.dta", ///
     keepusing(g_wave) keep(master match) nogenerate
-replace g_wave = 0 if missing(g_wave)
 * also bring in the PGA-derived g_wave (window-aligned) to compute the exposure
 * correlation cited in the table note; previously asserted (0.70) without any
 * code producing it.

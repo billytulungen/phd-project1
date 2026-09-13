@@ -116,10 +116,23 @@ egen mcell = group(stack_id pre_conf_m1 everpre_placebo pop_t road_b pol_b)
 bysort mcell: egen has_t = max(treated == 1)
 bysort mcell: egen has_c = max(treated == 0)
 gen byte matched = (has_t == 1 & has_c == 1)
+qui count if missing(mcell)
+di as text "  baris sel kosong (mcell) = " r(N)
+replace matched = 0 if missing(mcell)
+
+* [2026-09-13] PENJAGA SEL KOSONG. `egen group()` mengembalikan MISSING kalau
+* salah satu komponen kosong, dan `bysort` lalu memperlakukan SELURUH baris
+* ber-sel-kosong sebagai SATU kelompok lintas gempa, yang otomatis memuat
+* treated dan kontrol sehingga lolos common support tanpa pernah dipadankan.
+* Asersi pop_t hanya menutup populasi; road_b dan pol_b didefinisikan
+* `if !missing(...)` sehingga tetap bisa kosong. Ini menutup sisanya.
 egen mcellp = group(stack_id prov_id pre_conf_m1 everpre_placebo pop_t road_b pol_b)
 bysort mcellp: egen htp = max(treated == 1)
 bysort mcellp: egen hcp = max(treated == 0)
 gen byte matchedp = (htp == 1 & hcp == 1)
+qui count if missing(mcellp)
+di as text "  baris sel kosong (mcellp) = " r(N)
+replace matchedp = 0 if missing(mcellp)
 
 quietly count if isbase & matched == 1 & everpre_placebo == 0 & treated == 1
 di as text _n "  RESULT desa terpapar di lengan onset plasebo = " r(N)
@@ -171,6 +184,19 @@ preserve
     gen _q = conflict_any if rel <= -2
     bysort sv_all2: egen everpre2 = max(_q)
     replace everpre2 = 0 if missing(everpre2)
+    * [2026-09-13] Populasi dasar 2005, DIHITUNG SEBELUM JENDELA DIPOTONG.
+    *
+    * Panel B ini membangun selnya pada rel = -2, jadi ia mengulang cacat yang
+    * sudah ditutup di blok utama: BPS berhenti menyebarkan populasi desa sesudah
+    * PODES 2011, sehingga untuk kohort 2021 dan 2024 rel = -2 jatuh di 2014 atau
+    * 2018 dan `pop` kosong secara struktural. Akibatnya popt2 kosong, mc2 kosong,
+    * dan `bysort mc2` memperlakukan seluruh baris ber-sel-kosong sebagai SATU
+    * kelompok lintas gempa. Nilai ini wajib dihitung sebelum `keep if inrange`,
+    * karena sesudah jendela dipotong gelombang 2005 sudah tidak ada lagi untuk
+    * kohort akhir. Dikunci ke village_code karena populasi atribut desa.
+    gen double _p05b = pop if wave_num == 2
+    bysort village_code: egen base_pop05 = max(_p05b)
+    drop _p05b
     keep if inrange(rel, -3, 2)
     keep if everpre2 == 0
     egen stack_id2 = group(event_id)
@@ -188,14 +214,20 @@ preserve
     }
     drop if missing(pcm)
     gen byte isb = (rel == -2)
-    xtile _q3 = bz_pop if isb, nq(3)
+    xtile _q3 = base_pop05 if isb, nq(3)
     bysort sv2: egen popt2 = max(_q3)
+    qui count if missing(popt2)
+    di as text "  Panel B: desa-gempa tanpa tercile populasi = " r(N) "  (harus 0)"
+    assert r(N) == 0
     gen byte rd2 = (bz_rd_asph > 0) if !missing(bz_rd_asph)
     gen byte pl2 = (bz_police > 0) if !missing(bz_police)
     egen mc2 = group(stack_id2 pcm popt2 rd2 pl2)
     bysort mc2: egen ht2 = max(treated == 1)
     bysort mc2: egen hc2 = max(treated == 0)
     gen byte mt2 = (ht2 == 1 & hc2 == 1)
+    qui count if missing(mc2)
+    di as text "  Panel B: baris sel kosong (mc2) = " r(N)
+    replace mt2 = 0 if missing(mc2)
 
     * dua indikator periode: pra-plasebo (rel=-1) dan pasca sebenarnya (rel>=0)
     gen byte per_pre  = (rel == -1)

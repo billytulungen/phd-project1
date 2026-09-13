@@ -112,6 +112,16 @@ egen mcell = group(stack_id pre_conf_m1 everpre_conflict_any pop_t road_b pol_b)
 bysort mcell: egen has_t = max(treated == 1)
 bysort mcell: egen has_c = max(treated == 0)
 gen byte matched = (has_t == 1 & has_c == 1)
+qui count if missing(mcell)
+di as text "  baris sel kosong (mcell) = " r(N)
+replace matched = 0 if missing(mcell)
+
+* [2026-09-13] PENJAGA SEL KOSONG. `egen group()` mengembalikan MISSING kalau
+* salah satu komponen kosong, dan `bysort` lalu memperlakukan SELURUH baris
+* ber-sel-kosong sebagai SATU kelompok lintas gempa, yang otomatis memuat
+* treated dan kontrol sehingga lolos common support tanpa pernah dipadankan.
+* Asersi pop_t hanya menutup populasi; road_b dan pol_b didefinisikan
+* `if !missing(...)` sehingga tetap bisa kosong. Ini menutup sisanya.
 local base "matched == 1 & everpre_conflict_any == 0"
 
 
@@ -170,6 +180,9 @@ egen mcellw = group(stack_id pre_conf_m1 everpre_conflict_warga pop_t road_b pol
 bysort mcellw: egen htw = max(treated == 1)
 bysort mcellw: egen hcw = max(treated == 0)
 gen byte matchedw = (htw == 1 & hcw == 1)
+qui count if missing(mcellw)
+di as text "  baris sel kosong (mcellw) = " r(N)
+replace matchedw = 0 if missing(mcellw)
 quietly reghdfe conflict_warga D if matchedw == 1 & everpre_conflict_warga == 0, ///
     absorb(sv sw) vce(cluster village_code)
 local bw_full = _b[D]
@@ -262,6 +275,9 @@ egen mcellp = group(stack_id prov_id pre_conf_m1 everpre_conflict_any pop_t road
 bysort mcellp: egen htp = max(treated == 1)
 bysort mcellp: egen hcp = max(treated == 0)
 gen byte matchedp = (htp == 1 & hcp == 1)
+qui count if missing(mcellp)
+di as text "  baris sel kosong (mcellp) = " r(N)
+replace matchedp = 0 if missing(mcellp)
 quietly reghdfe conflict_any D if matchedp == 1 & everpre_conflict_any == 0, ///
     absorb(sv sw) vce(cluster village_code)
 local b_prov = _b[D]

@@ -155,6 +155,16 @@ foreach def in window full {
     bysort mcell: egen has_t = max(treated == 1)
     bysort mcell: egen has_c = max(treated == 0)
     gen byte matched = (has_t == 1 & has_c == 1)
+qui count if missing(mcell)
+di as text "  baris sel kosong (mcell) = " r(N)
+replace matched = 0 if missing(mcell)
+
+* [2026-09-13] PENJAGA SEL KOSONG. `egen group()` mengembalikan MISSING kalau
+* salah satu komponen kosong, dan `bysort` lalu memperlakukan SELURUH baris
+* ber-sel-kosong sebagai SATU kelompok lintas gempa, yang otomatis memuat
+* treated dan kontrol sehingga lolos common support tanpa pernah dipadankan.
+* Asersi pop_t hanya menutup populasi; road_b dan pol_b didefinisikan
+* `if !missing(...)` sehingga tetap bisa kosong. Ini menutup sisanya.
 
     * lengan pertama kali
     quietly reghdfe conflict_any D if matched == 1 & ever_pre_`def' == 0, ///

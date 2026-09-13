@@ -27,6 +27,16 @@ for _,r in d.iterrows():
 # dengan lognya: -0,0153 (0,0039) N 149.130 melawan -0,0174 (0,0040) N 147.905.
 # Sekarang di-parse dari 2. log/16_local_stacked_nb2005.log.
 _lg = open(f'{R}/2. log/16_local_stacked_nb2005.log', errors='ignore').read()
+# [2026-09-13] SE berklaster gempa dan jumlah gempa dulu dipatok keras di catatan
+# ("24 earthquakes", "$0.0093$"). Log 16 sekarang memberi SE 0.0098, jadi catatan
+# tabel bertentangan dengan tabelnya sendiri. Keduanya kini diparsing.
+_me = re.search(r'RESULT conflict_any_eclust: D= *(-?[\d.]+) \(SE *([\d.]+)\)'
+                r'[^\n]*nclust=(\d+)', _lg)
+if not _me:
+    raise SystemExit('tidak ada baris RESULT conflict_any_eclust di log 16')
+_se_e = f'{float(_me.group(2)):.4f}'
+_ne   = _me.group(3)
+
 _m = re.search(r'RESULT conflict_any_vclust: D= *(-?[\d.]+) \(SE *([\d.]+)\) '
                r'p=([\d.]+) N=(\d+)', _lg)
 if not _m:
@@ -47,8 +57,8 @@ L += [r'\addlinespace',
  r'separately via \texttt{estat pretrend}. The stacked design compares villages',
  r'exposed at MMI $\geq$ VI to villages that felt the \emph{same} earthquake at',
  r'MMI $\in [4,6)$, with event $\times$ village and event $\times$ wave fixed',
- r'effects over 24 earthquakes; clustering by earthquake widens its standard error',
- r'to $0.0093$. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
+ rf'effects over {_ne} earthquakes; clustering by earthquake widens its standard error',
+ rf'to ${_se_e}$. $^{{*}}p<0.1$, $^{{**}}p<0.05$, $^{{***}}p<0.01$.}}\\',
  r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_convergence_nb2005.tex','w').write('\n'.join(L)+'\n')
 print('\n'.join(L[6:20]))

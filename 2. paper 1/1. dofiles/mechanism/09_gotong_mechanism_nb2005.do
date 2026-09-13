@@ -64,6 +64,33 @@ foreach y in gotong_pub_high gotong_pub_any gotong_mus_high gotong_mus_any confl
 postclose `pf'
 
 *-------------------------------------------------------------------------------
+* DITAMBAHKAN 2026-09-13. Catatan tabel gotong memuat dua angka yang tidak pernah
+* dihitung di mana pun: rata-rata pra-paparan konflik (diketik 0.026) dan uji lead
+* tunggal (diketik +0.030, p=0.38). Keduanya tidak ada di log mana pun, jadi tidak
+* bisa ditelusuri. Sekarang dihitung dan dicatat supaya pembangun tabel membacanya.
+* Catatan kedua: kolom tabel berjudul "Pre-exposure mean" tetapi nilai yang dipakai
+* selama ini adalah rerata SELURUH sampel terbatas, bukan rerata pada baris yang
+* belum terpapar. Di sini rerata pra-paparan yang sebenarnya (D==0) yang dicetak.
+*-------------------------------------------------------------------------------
+di _n as text "==== rerata pra-paparan (D==0) pada sampel terbatas yang sama ===="
+foreach v in gotong_pub_high gotong_pub_any gotong_mus_high gotong_mus_any conflict_any {
+    qui su `v' if D == 0
+    di as text "  RESULT premean `v': mean=" %7.4f r(mean) "  N=" %9.0f r(N)
+}
+
+* Lead tunggal yang diizinkan oleh tiga gelombang: rel == -1, yaitu gelombang 6
+* untuk kohort g_wave 7 dan gelombang 7 untuk kohort g_wave 8.
+gen byte lead1 = (wave_num == g_wave - 1 & g_wave > 0)
+qui count if lead1
+di as text "  baris lead1: " r(N)
+di _n as text "==== uji lead tunggal (pra-tren) ===="
+foreach y in gotong_pub_high gotong_pub_any gotong_mus_high gotong_mus_any conflict_any {
+    qui reghdfe `y' D lead1, absorb(village_code wave_num) vce(cluster village_code)
+    di as text "  RESULT lead1 `y': b=" %8.4f _b[lead1] " se=" %7.4f _se[lead1] ///
+        " p=" %6.4f 2*ttail(e(df_r),abs(_b[lead1]/_se[lead1])) " N=" %9.0f e(N)
+}
+
+*-------------------------------------------------------------------------------
 * DITAMBAHKAN 2026-09-08. Catatan tabel gotong mengutip estimasi Callaway-Sant'Anna
 * pada item keterlibatan tinggi, tetapi rutin ini hanya pernah menghitung TWFE,
 * sehingga angka itu tidak berasal dari pipeline mana pun dan tidak bisa ditelusuri

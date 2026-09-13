@@ -29,6 +29,7 @@ Pemakaian:
     python3 "1. dofiles/coverage/verify_manuscript.py" --checks AB
 """
 import os, re, sys, glob
+import io, tokenize
 from pathlib import Path
 
 R = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
@@ -213,9 +214,59 @@ def check_C():
             add("BLOCK", "C", f"tidak menulis log, angkanya tak terlacak: {rel}")
 
 # ------------------------------------------------------------------ CHECK D
+# ------------------------------------------------------------------ CHECK D
+# [2026-09-13] check_D dulu memindai seluruh berkas sumber, komentar termasuk.
+# Komentar penjelas di pembangkit justru sering memuat angka lama yang sedang
+# didokumentasikan sebagai kesalahan ("dulu diketik 0.026; nilai pipeline 0.0240"),
+# sehingga memperbaiki sebuah hardcode malah MENAMBAH temuan. Bug yang sama pernah
+# diperbaiki di scan_stata_commands.py. String sengaja TIDAK dibuang: koefisien yang
+# diketik di dalam f-string tabel persis kasus yang pemeriksaan ini ada untuk menangkap.
+def _strip_py_comments(src):
+    try:
+        toks = list(tokenize.generate_tokens(io.StringIO(src).readline))
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        return src
+    lines = src.split("\n")
+    SKIP = {tokenize.NL, tokenize.NEWLINE, tokenize.INDENT,
+            tokenize.DEDENT, tokenize.COMMENT, tokenize.ENCODING}
+
+    def blank(tok):
+        (r1, c1), (r2, c2) = tok.start, tok.end
+        if r2 > len(lines):
+            return
+        if r1 == r2:
+            lines[r1 - 1] = lines[r1 - 1][:c1] + " " * (c2 - c1) + lines[r1 - 1][c2:]
+            return
+        lines[r1 - 1] = lines[r1 - 1][:c1]
+        for r in range(r1, r2 - 1):
+            lines[r] = ""
+        lines[r2 - 1] = lines[r2 - 1][c2:]
+
+    prev = None
+    for i, t in enumerate(toks):
+        if t.type == tokenize.COMMENT:
+            blank(t)
+            continue
+        # Docstring: sebuah string yang berdiri sendiri sebagai pernyataan, yaitu
+        # didahului pembuka blok dan disusul NEWLINE. Docstring pembangun lazim
+        # memuat angka lama yang sedang didokumentasikan sebagai kesalahan, persis
+        # seperti komentar. String di dalam ekspresi tetap dipindai.
+        if t.type == tokenize.STRING and prev in (None, tokenize.NEWLINE,
+                                                  tokenize.INDENT, tokenize.DEDENT):
+            nxt = next((u.type for u in toks[i + 1:] if u.type not in
+                        (tokenize.COMMENT, tokenize.NL)), None)
+            if nxt == tokenize.NEWLINE:
+                blank(t)
+        if t.type not in SKIP:
+            prev = t.type
+        elif t.type in (tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT):
+            prev = t.type
+    return "\n".join(lines)
+
+
 def check_D():
     for p in sorted((DOFILES / "coverage").glob("build_*.py")):
-        src = read(p)
+        src = _strip_py_comments(read(p))
         if ".tex" not in src:
             continue
         reads = bool(re.search(r"2\.\s*log/|\.log['\"]|read_csv|\.csv['\"]", src))

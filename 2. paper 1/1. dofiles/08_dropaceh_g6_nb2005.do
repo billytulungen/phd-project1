@@ -68,8 +68,15 @@ foreach y in conflict_any conflict_warga {
         di as text " "
         di as text "==== `y' | `s' ===="
         set seed 42
+        * [2026-09-13] long2 DITAMBAHKAN. Header berkas ini mengaku mereplikasi
+        * spesifikasi CS(2021) primer, tetapi 08_analysis_csdid_nb2005.do memakai
+        * long2 dan berkas ini tidak. Tanpa long2 basisnya berjalan, sehingga
+        * Pre_avg yang dilaporkan bukan besaran yang sama: run tanpa long2 memberi
+        * Pre_avg +0.0149 untuk komposit sementara spesifikasi primer memberi
+        * -0.0077. Kolom pra-tren tabel ini karena itu tidak sebanding dengan
+        * yang dikutip di mana pun lagi sampai opsi ini dipasang.
         capture noisily csdid `y' $ctrl_base, ///
-            ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+            ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
         if _rc {
             di as error "  csdid `y' `s' FAILED rc=" _rc
             restore

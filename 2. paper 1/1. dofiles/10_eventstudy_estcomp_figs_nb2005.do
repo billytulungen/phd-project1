@@ -54,7 +54,14 @@ drop if g_wave == 2
 di as text " "
 di as text "==== csdid conflict_any (with controls) ===="
 set seed 42
-csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+* [2026-09-13] long2 DITAMBAHKAN. Spesifikasi CS(2021) primer di
+* 08_analysis_csdid_nb2005.do memakai long2, yaitu basis tetap di g-1. Tanpa
+* opsi itu csdid memakai basis berjalan, sehingga pra-periode yang dihasilkan
+* bukan besaran yang sama: run tanpa long2 memberi Pre_avg +0.0159 (p=0.0001)
+* untuk komposit sementara spesifikasi primer memberi -0.0077 (p=0.33). Nilai
+* pertama itulah yang tercetak di catatan figur dan di tabel, padahal captionnya
+* menyebut konvensi long2.
+csdid conflict_any $ctrl_base, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 di as text "  csdid N = " e(N)
 
 di as text "==== estat event (dynamic ATTs, pre + post) ===="

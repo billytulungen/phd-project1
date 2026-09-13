@@ -346,6 +346,13 @@ if `run_event' {
     _pystep "B2b.1c" "`GIS_PYTHON'" "1. dofiles/gis/12_build_local_control_stacks.py" // -> local_control_stacks (feeds B2b.2/B2b.3)
     _step "B2b.2" "1. dofiles/16_local_stacked_nb2005.do"                     // same-earthquake local -> tab_local_stacked
     _step "B2b.3" "1. dofiles/22_local_matched_nb2005.do"                     // matched same-quake (never-prior null)
+    * [2026-09-13] B2b.3b DIDAFTARKAN. coverage/build_onset_table.py membaca
+    * 2. log/22b_onset_base_nb2005.log untuk Panel B tab_onset_nb2005.tex, tetapi
+    * berkasnya tidak pernah terdaftar di master mana pun, jadi tabel itu
+    * bergantung pada run manual. Kriteria konsolidasi 2026-07-30 mencari do-file
+    * yang MENULIS exhibit; berkas yang menyalurkan hasilnya lewat log yang
+    * diparsing pembangun Python tidak terlihat oleh uji itu.
+    _step "B2b.3b" "1. dofiles/22b_onset_base_nb2005.do"                      // basis onset -> tab_onset Panel B
     _step "B2b.4" "1. dofiles/23_disjoint_controls_nb2005.do"                 // disjoint-control repartition
     _step "B2b.5" "1. dofiles/20_event_bootstrap_nb2005.do"                   // event-block bootstrap -> tab_event_inference
     _pystep "B2b.5c" "`GIS_PYTHON'" "1. dofiles/gis/13b_event_region_labels.py" // -> event_region_labels (feeds B2b.6)
@@ -388,6 +395,14 @@ if `run_robust' {
     else di as text "[B3.7b] SKIP: pga_event_raw.csv sudah ada"
     _step "B3.8" "1. dofiles/33_pga_windowed_robust_nb2005.do"              // PGA-derived MMI -> tab_pga_robust
     _step "B3.9" "1. dofiles/08_snpk_analysis.do"                            // SNPK companion -> tab_snpk
+    * B3.10 (2026-09-13): produser tab_dropaceh_g6. Berkas ini sempat diarsipkan
+    * sebagai usang oleh gerbang konsolidasi 30 Juli, padahal tabelnya masih
+    * di-\input supplement dan disertasi. Gerbang itu mencari do-file yang menulis
+    * exhibit LANGSUNG, sedangkan berkas ini menyalurkan hasilnya lewat postfile
+    * yang dibaca coverage/build_dropaceh_table.py, jadi ia tak terlihat. Sudah
+    * dipulihkan; didaftarkan di sini supaya tidak hilang lagi dan supaya
+    * postfile-nya ikut segar setiap master dijalankan.
+    _step "B3.10" "1. dofiles/08_dropaceh_g6_nb2005.do"                      // drop G6 / Aceh -> tab_dropaceh_g6
 }
 
 ********************************************************************************
@@ -732,6 +747,14 @@ _step "Z.1" "1. dofiles/_deescape_math_tables.do"
 * HARUS sesudah Z.1: Z.1 memperbaiki escape matematika di 5. output/tables/,
 * dan menyalin sebelum itu akan membawa versi mentah ke paper (terbukti
 * 2026-08-25). 83 eksportir menulis ke 5. output/, main.tex membaca 6. paper/.
+* [2026-09-13] W.30 DIDAFTARKAN. 08_dropaceh_g6_nb2005.do dipulihkan dari
+* _archive/superseded_specs hari ini. Tabel tab_dropaceh_g6_nb2005.tex dan delapan
+* makro \attDA* di numbers_auto.tex dikutip naskah, tetapi lognya bertanggal
+* 23 Agustus, tiga minggu sebelum panel dibangun ulang, dan master tidak pernah
+* menjalankannya. Sama seperti 22b: outputnya menjangkau naskah lewat pembangun
+* Python yang memparsing log, sehingga gerbang konsolidasi tidak melihatnya.
+_step   "W.40" "1. dofiles/08_dropaceh_g6_nb2005.do"                          // drop G6 / Aceh -> tab_dropaceh_g6
+
 _pystep "Z.1b" "`GIS_PYTHON'" "1. dofiles/coverage/sync_paper_tables.py"
 
 * Z.1c: pembangun tabel coverage/ dan numbers_auto.tex.

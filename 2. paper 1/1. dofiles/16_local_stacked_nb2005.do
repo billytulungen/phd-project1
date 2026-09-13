@@ -232,8 +232,13 @@ local phrase_e = cond("`sigword_e'"=="no","but is not significant under the most
 file write fh " clustering choices. The composite effect is significant at the `sigword_v' level" _n
 file write fh " under village clustering `join_k' `phrase_k'," _n
 file write fh " `phrase_e', and it survives" _n
-file write fh " the pre-trend diagnostics only in part: the composite pre-lead is \(+0.015\)" _n
-file write fh " (\(p=0.03\)) and the pre-window placebo \(p=0.06\), neither of which is a clean pass," _n
+* [2026-09-13] Dua angka di baris ini dulu dipatok keras pada "+0.015 (p=0.03)"
+* dan "p=0.06", padahal keduanya sudah dihitung di atas sebagai `lead_a',
+* `p_lead_conflict_any' dan `p_placebo_conflict_any'. Baris diagnostik di BADAN
+* tabel memakai nilai hidup, sehingga tabel yang sama mencetak "+0.014 (p=0.06)"
+* di badan dan "+0.015 (p=0.03)" di catatan. Sekarang keduanya dari sumber yang sama.
+file write fh " the pre-trend diagnostics only in part: the composite pre-lead is \(`lead_a'\)" _n
+file write fh " (\(p=" %4.2f (`p_lead_conflict_any') "\)) and the pre-window placebo \(p=" %4.2f (`p_placebo_conflict_any') "\), neither of which is a clean pass," _n
 file write fh " alongside a last-pre-wave-only baseline" _n
 file write fh " that leaves it at \(" %7.4f (`b_lastpre_conflict_any') "\)" _n
 file write fh " (\(p = " %4.2f (`p_lastpre_conflict_any') "\)). The definition-consistent \emph{warga} estimate is negative and" _n

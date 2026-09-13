@@ -60,6 +60,9 @@ egen cell = group(stack_id pre_conf_m1)
 bysort cell: egen has_t = max(treated)
 bysort cell: egen has_c = max(1 - treated)
 gen byte matched = (has_t == 1 & has_c == 1)
+qui count if missing(cell)
+di as text "  baris sel kosong (cell) = " r(N)
+replace matched = 0 if missing(cell)
 keep if matched == 1
 
 * margin ONSET: desa tanpa riwayat konflik pra-paparan

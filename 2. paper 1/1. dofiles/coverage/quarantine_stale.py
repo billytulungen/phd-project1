@@ -9,6 +9,18 @@ Yang TIDAK ikut dikarantina, dan alasannya:
   - dua log master 10 September 2026, bukti insiden dua sesi berjalan bersamaan
   - apa pun yang ditulis kurang dari tiga jam lalu, bisa jadi run yang berjalan
   - berkas .bak_hardcoded, salinan sengaja dari pembangun yang ditulis ulang
+  - [2026-09-13] log yang masih disebut namanya oleh skrip Python hidup mana pun
+
+Kriteria lama hanya menanyakan apakah do-file Stata bernama sama masih ada. Itu
+buta terhadap dua hal. Pertama, sebagian log ditulis oleh skrip Python, bukan
+do-file, sehingga selalu tampak "tanpa do-file" (mmi_spatial_join.log dan kawan-
+kawannya). Kedua, sebuah log bisa menjadi SATU-SATUNYA masukan bagi pembangun
+tabel yang hidup: build_comp_preferred_table.py membaca
+71b_composition_withinquake_nb2005.log, yang do-file-nya memang sudah tiada.
+Mengarantinanya akan mematikan pembangun itu. Ini kegagalan yang sama bentuknya
+dengan gerbang konsolidasi yang mengarsipkan 08_dropaceh_g6_nb2005.do karena
+ia menyalurkan hasilnya lewat log yang diparsing Python, bukan menulis exhibit
+langsung. Karena itu sekarang seluruh repo dipindai lebih dulu.
 
 Pemakaian:  python3 quarantine_stale.py [--apply]
 Tanpa --apply hanya melaporkan.
@@ -26,15 +38,37 @@ DO, LG = ROOT / "1. dofiles", ROOT / "2. log"
 stems = {p.stem for p in DO.rglob("*") if p.suffix in (".do", ".py") and "_archive" not in str(p)}
 arch = {p.stem for p in DO.rglob("*") if p.suffix in (".do", ".py") and "_archive" in str(p)}
 
-picks = []
+# Nama log yang disebut skrip Python hidup mana pun. Dipindai sekali di muka.
+REFERENCED = set()
+for py in ROOT.rglob("*.py"):
+    if py.name == pathlib.Path(__file__).name or "_archive" in str(py):
+        continue
+    try:
+        txt = py.read_text(errors="ignore")
+    except OSError:
+        continue
+    REFERENCED |= set(re.findall(r"[A-Za-z0-9_\-.]+\.log", txt))
+
+picks, spared = [], []
 for p in sorted(LG.glob("*.log")):
     if p.name in KEEP_LOGS or p.stat().st_mtime > now - 3 * 3600:
         continue
+    if p.name in REFERENCED:
+        spared.append(p.name)
+        continue
     if re.match(r"00_master_paper1_nb2005__?\d", p.name):
         picks.append(("master tersalip", p))
+    elif p.stem in stems:
+        # [2026-09-13] Uji ini dulu ditempatkan SESUDAH `p.stem in arch`, sehingga
+        # log yang do-file-nya ada di direktori hidup DAN punya salinan di _archive
+        # ikut dikarantina sebagai "do-file diarsipkan". Lima log kena, termasuk
+        # 09_mech_direct_nb2005.log yang memasok angka mekanisme ke naskah dan
+        # 11_descriptive_nb2005.log serta 08_slopebalance_nb2005.log yang menjadi
+        # sumber dua tabel. Do-file hidup selalu menang atas salinan arsipnya.
+        continue
     elif p.stem in arch:
         picks.append(("do-file diarsipkan", p))
-    elif p.stem not in stems:
+    else:
         picks.append(("tanpa do-file", p))
 
 for p in sorted(DO.rglob("*")):
@@ -48,6 +82,10 @@ by = {}
 for k, p in picks:
     by.setdefault(k, []).append(p)
 print(f"kandidat karantina: {len(picks)} berkas, {tot/1e6:.1f} MB")
+if spared:
+    print(f"   dikecualikan karena masih dirujuk skrip: {len(spared)} log")
+    for nm in sorted(spared):
+        print(f"      {nm}")
 for k, v in by.items():
     print(f"   {k:<22} {len(v):>4} berkas  {sum(x.stat().st_size for x in v)/1e6:6.1f} MB")
 if not APPLY:

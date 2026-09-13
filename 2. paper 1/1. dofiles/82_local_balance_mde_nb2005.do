@@ -105,12 +105,35 @@ egen mcell = group(stack_id pre_conf_m1 ever_pre_full pop_t road_b pol_b)
 bysort mcell: egen has_t = max(treated == 1)
 bysort mcell: egen has_c = max(treated == 0)
 gen byte matched = (has_t == 1 & has_c == 1)
+qui count if missing(mcell)
+di as text "  baris sel kosong (mcell) = " r(N)
+replace matched = 0 if missing(mcell)
+
+* [2026-09-13] PENJAGA SEL KOSONG. `egen group()` mengembalikan MISSING kalau
+* salah satu komponen kosong, dan `bysort` lalu memperlakukan SELURUH baris
+* ber-sel-kosong sebagai SATU kelompok lintas gempa, yang otomatis memuat
+* treated dan kontrol sehingga lolos common support tanpa pernah dipadankan.
+* Asersi pop_t hanya menutup populasi; road_b dan pol_b didefinisikan
+* `if !missing(...)` sehingga tetap bisa kosong. Ini menutup sisanya.
 egen mcellp = group(stack_id prov_id pre_conf_m1 ever_pre_full pop_t road_b pol_b)
 bysort mcellp: egen htp = max(treated == 1)
 bysort mcellp: egen hcp = max(treated == 0)
 gen byte matchedp = (htp == 1 & hcp == 1)
+qui count if missing(mcellp)
+di as text "  baris sel kosong (mcellp) = " r(N)
+replace matchedp = 0 if missing(mcellp)
 
-gen double lpop = ln(base_pop + 1)
+* [2026-09-13] base_pop05, bukan base_pop. `base_pop` diambil dari rel = -1
+* (baris 91-94), dan BPS berhenti menyebarkan populasi desa sesudah PODES 2011,
+* jadi untuk kohort akhir nilainya kosong: log run sebelumnya mencetak 57,474
+* nilai kosong di baris ini. Akibatnya baris "Log population" pada tabel
+* keseimbangan hanya dievaluasi pada kohort 2008 dan 2011, sementara jumlah desa
+* terpapar yang dicetak di bawahnya berlaku untuk SEMUA kohort. base_pop05 sudah
+* dihitung di baris 78 dari gelombang 2005 dan terdefinisi untuk semua kohort.
+gen double lpop = ln(base_pop05 + 1)
+qui count if missing(lpop)
+di as text "  baris tanpa log populasi dasar = " r(N) "  (harus 0)"
+assert r(N) == 0
 
 *-------------------------------------------------------------------------------
 * (1) KESEIMBANGAN. Selisih baku (standardised difference) terpapar lawan

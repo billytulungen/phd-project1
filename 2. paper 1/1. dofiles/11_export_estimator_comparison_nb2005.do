@@ -122,7 +122,14 @@ restore
 di as text " "
 di as text "==== A3: CS(2021) overall ATT, controls ===="
 set seed 42
-capture noisily csdid conflict_any $ctrl_b0, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+* [2026-09-13] long2 DITAMBAHKAN. Spesifikasi CS(2021) primer di
+* 08_analysis_csdid_nb2005.do memakai long2, yaitu basis tetap di g-1. Tanpa
+* opsi itu csdid memakai basis berjalan, sehingga pra-periode yang dihasilkan
+* bukan besaran yang sama: run tanpa long2 memberi Pre_avg +0.0159 (p=0.0001)
+* untuk komposit sementara spesifikasi primer memberi -0.0077 (p=0.33). Nilai
+* pertama itulah yang tercetak di catatan figur dan di tabel, padahal captionnya
+* menyebut konvensi long2.
+capture noisily csdid conflict_any $ctrl_b0, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 if !_rc {
     local n_a3 = e(N)
     quietly csdid_estat simple
@@ -324,7 +331,14 @@ di as text " "
 di as text "==== Pre-trend checks (for footer row) ===="
 use "3. temp/estcomp_absorbing_base.dta", clear
 set seed 42
-capture noisily csdid conflict_any $ctrl_b0, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet
+* [2026-09-13] long2 DITAMBAHKAN. Spesifikasi CS(2021) primer di
+* 08_analysis_csdid_nb2005.do memakai long2, yaitu basis tetap di g-1. Tanpa
+* opsi itu csdid memakai basis berjalan, sehingga pra-periode yang dihasilkan
+* bukan besaran yang sama: run tanpa long2 memberi Pre_avg +0.0159 (p=0.0001)
+* untuk komposit sementara spesifikasi primer memberi -0.0077 (p=0.33). Nilai
+* pertama itulah yang tercetak di catatan figur dan di tabel, padahal captionnya
+* menyebut konvensi long2.
+capture noisily csdid conflict_any $ctrl_b0, ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2
 local pretrend_txt "CS Pre\_avg n.s.; SA \(t_{-2}\) lead \(+0.0138\)\sym{**}; dCdH joint placebo n.s."
 if !_rc {
     quietly csdid_estat event
