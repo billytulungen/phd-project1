@@ -1237,7 +1237,30 @@ the treated villages themselves, so the control group is not clean of the shock
 and the unadjusted contrast understates rather than overstates the level effect.
 We therefore report the lag-adjusted estimates as the conservative version of the
 level result, and we do not claim that spillover contamination has been ruled
-out. Second, we drop
+out. Table~\ref{tab:ndis_spillover} reports all five columns.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Direct Effect and Neighbour Exposure at Four Radii\\
+    \textit{The direct effect survives at every radius but attenuates, and the
+    neighbour term is negative and significant throughout.}}
+  \label{tab:ndis_spillover}
+  \footnotesize
+  \begin{tabular}{l*{5}{c}}
+  \toprule
+  \input{tables/tab_ndis_spillover_nb2005.tex}
+  \end{tabular}
+  \begin{minipage}{0.94\textwidth}\vspace{0.4em}\footnotesize
+  \textit{Notes:} Column (1) is the absorbing specification without a neighbour
+  term. Columns (2) to (5) add the share of a village's neighbours within the stated
+  radius that are already exposed, using village-centroid distances and a KD-tree
+  neighbour search. All columns include village and wave fixed effects and the
+  baseline covariates interacted with wave dummies, and cluster standard errors at
+  the village. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.
+  \end{minipage}
+\end{table}
+
+Second, we drop
 never-treated villages that have any treated neighbour within 25 or 50~km
 (a ``donut'' around treated villages) and re-estimate: the direct TWFE estimate
 is essentially unchanged, and CS(2021) on the 25~km donut sample yields

@@ -700,10 +700,40 @@ every identified cohort is first exposed between 2008 and 2024, and because 2005
 is the one wave in which the composite uses the broader mass-brawl gate we check
 it against both the definition-stable \emph{warga} series and the
 identical-wording gate, which move in the same direction
-(Table~\ref{tab:robust_alt_outcome_nb2005}). Because the pre-period is not clean,
+(Table~\ref{tab:robust_alt_outcome_nb2005}). Figure~\ref{fig:eventstudy_nb2005} shows the event study on that preferred
+specification, and it is the exhibit on which a reader should form their own view
+of the pre-period. The five leads are individually indistinguishable from zero,
+the largest reaching $t = 1.4$, and they do not reject jointly
+($\chi^{2}(5) = 4.67$, $p = 0.46$). The decline appears in the wave of exposure at
+$-0.0176$ and holds at about two points for three waves before fading to zero by
+the fifth. We none the less do not rest the argument on this figure, for the
+reason just given: the same series does not pass under wave fixed effects, and a
+pre-test that one specification passes and another fails is weak evidence either
+way. Because the pre-period is not clean,
 we rest the composition result on the composition contrast,
 whose own identifying assumption we state in
 Section~\ref{subsec:crime_discrimination} rather than treat as absent.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\textwidth]{fig_eventstudy_sa_provwave_nb2005.pdf}
+  \caption{Event Study on the Preferred Specification\\
+    \footnotesize\textit{Note:} Sun--Abraham \citeyearpar{sun_abraham2021}
+    interaction-weighted event study of first exposure at MMI$\geq$VI on the
+    composite communal-conflict indicator, with village and
+    province-by-wave fixed effects and 95 percent confidence intervals clustered at
+    the village. Event time is in PODES waves relative to first exposure; the
+    endpoint cells are binned so the omitted category is the wave before exposure
+    alone rather than a mixture that includes post-treatment cells. The
+    always-treated 2005 cohort is excluded, so every identified cohort is first
+    exposed between 2008 and 2024. Appendix~\ref{app:level_detail} reports the
+    Callaway--Sant'Anna counterpart on the wave-fixed-effects panel, where the
+    joint pre-trend test behaves differently, and
+    Section~\ref{subsec:honestdid} reports the sensitivity bounds that we, rather
+    than this figure, treat as the binding constraint.}
+  \label{fig:eventstudy_nb2005}
+\end{figure}
+
 
 \paragraph{No anticipation.}
 Seismic events at the frequency of PODES surveys (every 3 years) are
@@ -825,11 +855,36 @@ the differencing, and what bounds each of them.
 \begin{sloppypar}
 On identical data, theft rises
 ($+0.0522^{***}$) while communal conflict falls ($\ccCommunal^{***}$): the two move in
-opposite directions (Appendix Figure~\ref{fig:composition}, Panel~A), and a test of their equality is decisively rejected
+opposite directions (Figure~\ref{fig:composition}, Panel~A), and a test of their equality is decisively rejected
 ($p < 0.001$), with a gap of $+0.069$. What we
 lean on is this composition contrast, not the size of the communal decline on
 its own.
 \end{sloppypar}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_composition_nb2005.pdf}
+  \caption{The Composition of Disorder\\
+    \textit{Theft rises where collective and property-violent acts do not, and the
+    divergence holds when the earthquake, rather than the village, is the unit of
+    inference.}\\
+    \footnotesize\textit{Note:} Panel~A plots the absorbing treatment effect on each
+    of five outcomes estimated on the single common sample described in this
+    section, with village and wave fixed effects, no covariates, and 95 percent
+    village-clustered confidence intervals; a coefficient of $0.058$ is a rise of
+    $5.2$ percentage points. Theft is drawn in maroon. Panel~B plots the
+    per-earthquake divergence $D_e = ATT^{theft}_e - ATT^{warga}_e$ for each of the
+    19 usable earthquakes, sorted by magnitude, with marker area proportional to
+    the earthquake's number of unique first-treated villages. The solid maroon line
+    is the treated-village-weighted mean, the dashed navy line the equal-event
+    mean, and the shaded band the 95 percent earthquake block-bootstrap interval
+    for the treated-village-weighted estimate (9{,}999 draws, seed 42). Individual
+    earthquakes are not labelled here because the common-sample restriction changes
+    the treated counts; the named per-event estimates for communal conflict appear
+    in Figure~\ref{fig:event_forest} and the full event list in Supplementary Material Section~S7.}
+  \label{fig:composition}
+\end{figure}
+
 
 Because the composite communal measure changes definition in 2008, we anchor the
 contrast on the fifth outcome, \emph{warga}, the civilian-versus-civilian communal
@@ -1788,36 +1843,6 @@ lags are imprecise nulls rather than evidence of persistence, so we read the
 absorbing average as attenuated by them rather than as showing that the
 post-earthquake state carries the effect on its own.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.80\textwidth]{fig_eventstudy_sa_provwave_nb2005.pdf}
-  \caption{Event Study: Effect of First MMI$\geq$VI Exposure\\
-    \footnotesize\textit{Note:} Interaction-weighted event study of
-    \citet{sun_abraham2021}, estimated with village and
-    province~$\times$~wave fixed effects and never-treated villages as the
-    control cohort, with pointwise 95\% confidence intervals. Outcome: any
-    communal conflict (composite); sample: the 2005-boundary panel, always-treated
-    cohort excluded. This is the only specification available to us that both
-    absorbs the province-by-wave counterfactual selected on economic grounds in
-    Section~\ref{subsec:specrule} and is robust to treatment-effect heterogeneity
-    across cohorts and event time. The Callaway--Sant'Anna estimator cannot deliver
-    the first, because \texttt{csdid} admits no interacted fixed effects; a
-    conventional dynamic two-way specification delivers the first but not the
-    second. The event-time indicators are fully saturated, so every relative period
-    except the omitted wave before exposure enters the regression and no
-    post-treatment cell is pooled into the reference category. A joint Wald test of
-    the pre-exposure leads does not reject ($\chi^{2}(5) = 4.69$, $p = 0.46$). The
-    imputation estimator of \citet{borusyak_et_al2024} agrees on the pre-period
-    under the same fixed effects (leads of $+0.009$, $+0.015$ and $-0.002$, none
-    significant) but cannot estimate the effect there with useful precision
-    (standard error $0.028$ against $0.006$ here), because village and
-    province-by-wave effects together absorb nearly all of the variation its
-    imputation step relies on. The Callaway--Sant'Anna event study on the
-    wave-fixed-effects panel, whose joint pre-trend test rejects, is reported in
-    Appendix Figure~\ref{fig:eventstudy_appendix}. Event time $t=0$ is the
-    first treatment wave; treatment timing is window-aligned first exposure.}
-  \label{fig:eventstudy_nb2005}
-\end{figure}
 
 Under wave fixed effects the joint pre-test rejects in every estimator family we
 run; under province-by-wave effects it passes in every family that can absorb
@@ -3562,29 +3587,6 @@ under both fixed-effect structures, while the sharper contrast with the
 definition-stable \emph{warga} series holds under wave effects and not under
 province-by-wave. The main text states the claim at that width.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{fig_composition_nb2005.pdf}
-  \caption{The Composition of Disorder\\
-    \textit{Theft rises where collective and property-violent acts do not, and the
-    divergence holds when the earthquake, rather than the village, is the unit of
-    inference.}\\
-    \footnotesize\textit{Note:} Panel~A plots the absorbing treatment effect on each
-    of five outcomes estimated on the single common sample described in this
-    section, with village and wave fixed effects, no covariates, and 95 percent
-    village-clustered confidence intervals; a coefficient of $0.058$ is a rise of
-    $5.2$ percentage points. Theft is drawn in maroon. Panel~B plots the
-    per-earthquake divergence $D_e = ATT^{theft}_e - ATT^{warga}_e$ for each of the
-    19 usable earthquakes, sorted by magnitude, with marker area proportional to
-    the earthquake's number of unique first-treated villages. The solid maroon line
-    is the treated-village-weighted mean, the dashed navy line the equal-event
-    mean, and the shaded band the 95 percent earthquake block-bootstrap interval
-    for the treated-village-weighted estimate (9{,}999 draws, seed 42). Individual
-    earthquakes are not labelled here because the common-sample restriction changes
-    the treated counts; the named per-event estimates for communal conflict appear
-    in Figure~\ref{fig:event_forest} and the full event list in Supplementary Material Section~S7.}
-  \label{fig:composition}
-\end{figure}
 
 \begin{table}[htbp]
   \centering
