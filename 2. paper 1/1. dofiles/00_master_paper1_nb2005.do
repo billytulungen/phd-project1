@@ -697,7 +697,20 @@ _step   "V.37" "1. dofiles/83_onset_site_conditions_nb2005.do"       // -> tab_o
 * Vs30 dari grid provinsial 2022 adalah sumber yang independen, jadi kondisi
 * tapak baru benar-benar bisa diuji di sini.
 _pystep "V.37b" "`GIS_PYTHON'" "1. dofiles/gis/13_vs30_village_join.py"       // -> 4. cleandata/vs30_village.csv (butuh drive BILLY)
-_step   "V.37c" "1. dofiles/86_onset_vs30_site_nb2005.do"             // -> tab_onset_vs30_nb2005.tex (keseimbangan tanah, penyerapan desil Vs30, interaksi tanah lunak)
+_step   "V.37c" "1. dofiles/86_onset_vs30_site_nb2005.do"
+* [2026-09-14] V.37d. Baker, Callaway, Cunningham, Goodman-Bacon dan Sant'Anna
+* (2025) Bagian 5.1.3: interval titik-demi-titik tidak sah untuk menyimpulkan
+* sesuatu tentang SELURUH lintasan event study, dan paper ini memang membuat
+* pernyataan tentang sekumpulan lead sekaligus. Langkah ini menghitung pita
+* serentak sup-t lewat multiplier bootstrap dan melaporkannya berdampingan.
+_step   "V.37d" "1. dofiles/87_eventstudy_uniform_bands_nb2005.do"                // pita serentak event study
+* [2026-09-14] V.37e. Tabel 7 panduan Baker et al. (2025) melaporkan regression
+* adjustment, IPW, dan doubly robust BERDAMPINGAN, karena ketiganya bersandar pada
+* model kerja yang berbeda: reg bias kalau model tren luaran salah, IPW bias kalau
+* propensity score yang salah, dan DR konsisten kalau salah satunya benar.
+* Melaporkan dripw sendirian membuat pembaca tidak bisa menilai apakah penyesuaian
+* kovariat yang menghasilkan hasilnya.
+_step   "V.37e" "1. dofiles/88_covariate_estimators_nb2005.do"                    // reg/ipw/dripw berdampingan             // -> tab_onset_vs30_nb2005.tex (keseimbangan tanah, penyerapan desil Vs30, interaksi tanah lunak)
 _step   "V.38" "1. dofiles/84_onset_placebo_timing_nb2005.do"        // -> tab_onset_placebo_timing_nb2005.tex (plasebo timing untuk lengan onset; GAGAL, dilaporkan)
 _step   "V.39" "1. dofiles/85_composition_placebo_timing_nb2005.do"  // -> tab_comp_placebo_timing_nb2005.tex (plasebo timing untuk kontras komposisi; LOLOS)
 _step   "V.24" "1. dofiles/39b_robbery_pretrend_nb2005.do"             // pra-tren perampokan, penganiayaan, dan selisih theft-robbery
