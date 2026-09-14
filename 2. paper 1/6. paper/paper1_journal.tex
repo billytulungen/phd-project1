@@ -730,7 +730,27 @@ $-0.0176$ and holds at about two points for three waves before fading to zero by
 the fifth. We none the less do not rest the argument on this figure, for the
 reason just given: the same series does not pass under wave fixed effects, and a
 pre-test that one specification passes and another fails is weak evidence either
-way. Because the pre-period is not clean,
+way.
+
+One inference point belongs with any event study and we report it rather than
+leave it implicit \citep{baker_et_al2025}. The intervals plotted in
+Figure~\ref{fig:eventstudy_nb2005}, and those in every event study we show, are
+pointwise. A statement about the whole path of coefficients, which is what a
+pre-trend reading is, compares several estimates at once and therefore needs a
+critical value that accounts for the multiplicity. On the Callaway--Sant'Anna
+counterpart we compute that value by simulating from the estimated covariance
+matrix of the event-study vector: the $95$ percent sup-$t$ multiplier is $2.65$
+against the pointwise $1.96$, so bands valid for the entire path are about
+$35$ percent wider. The pre-period conclusion survives the stricter standard, since
+all three pre-exposure coefficients remain indistinguishable from zero under it,
+which is the direction that matters for reading pre-trends. One post-exposure
+coefficient does not: the estimate three waves after exposure is $-0.0167$ with a
+pointwise interval of $[-0.029,\ -0.004]$ but a simultaneous interval of
+$[-0.034,\ +0.000]$, so it is significant read alone and marginal read as part of
+the path. The effect in the wave of exposure and one wave later remain significant
+under both.
+
+Because the pre-period is not clean,
 we rest the composition result on the composition contrast,
 whose own identifying assumption we state in
 Section~\ref{subsec:crime_discrimination} rather than treat as absent.
@@ -742,8 +762,9 @@ Section~\ref{subsec:crime_discrimination} rather than treat as absent.
     \footnotesize\textit{Note:} Sun--Abraham \citeyearpar{sun_abraham2021}
     interaction-weighted event study of first exposure at MMI$\geq$VI on the
     composite communal-conflict indicator, with village and
-    province-by-wave fixed effects and 95 percent confidence intervals clustered at
-    the village. Event time is in PODES waves relative to first exposure; the
+    province-by-wave fixed effects and 95 percent \emph{pointwise} confidence
+    intervals clustered at the village. Bands valid for the entire path
+    simultaneously are wider by the sup-$t$ factor reported in the text. Event time is in PODES waves relative to first exposure; the
     endpoint cells are binned so the omitted category is the wave before exposure
     alone rather than a mixture that includes post-treatment cells. The
     always-treated 2005 cohort is excluded, so every identified cohort is first
@@ -2171,6 +2192,28 @@ probability that a village reports communal conflict by 1.5 percentage points
 against a pre-exposure mean of 6.1 percent, a reduction of roughly a quarter. The
 estimate is 1.4 points without covariates and 1.5 with them, so it does not rest
 on the control set.
+
+It does not rest on \emph{how} the covariates enter either, which is a separate
+question and one the design can answer directly. Covariates can be brought into a
+DiD estimate in three ways, and each is biased under a different failure: an
+outcome-regression adjustment fails if the model for untreated outcome trends is
+misspecified, inverse probability weighting fails if the propensity-score model is,
+and the doubly robust combination is consistent when either one is right
+\citep{baker_et_al2025}. Table~\ref{tab:covariate_estimators} reports all three on
+the same specification. They agree to the fourth decimal, at $-0.0176$, $-0.0177$
+and $-0.0177$ for the composite and $-0.0074$, $-0.0075$ and $-0.0075$ for
+\emph{warga}, so no working model is carrying the result.
+
+\begin{table}[H]
+  \centering
+  \caption{Covariates Entered Three Ways\\
+    \textit{Takeaway: regression adjustment, inverse probability weighting and the
+    doubly robust combination give the same estimate, so it does not depend on
+    which working model is assumed correct.}}
+  \label{tab:covariate_estimators}
+  \small
+  \input{tables/tab_covariate_estimators_nb2005.tex}
+\end{table}
 
 The event-study rows show where the effect sits in time. It is present in the wave
 of exposure ($\prefEsTzero$) and the wave after ($\prefEsTone$), and the three

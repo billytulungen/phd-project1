@@ -117,8 +117,12 @@ foreach y in conflict_any conflict_warga {
         qui su p  if outcome == "`y'" & method == "`m'", meanonly
         local pp = r(mean)
         local st = cond(`pp'<0.01,"***",cond(`pp'<0.05,"**",cond(`pp'<0.1,"*","")))
-        local row "`row' & \(" + string(`b', "%7.4f") + "\)\sym{`st'}"
-        local serow "`serow' & (\(" + string(`s', "%6.4f") + "\))"
+        * [2026-09-14] Penggabungan string di Stata menuntut `local x = ...`.
+        * Tanpa tanda sama dengan, `local row "..." + string(...)` adalah sintaks
+        * tidak sah dan seluruh blok penulisan tabel mati rc=198, meninggalkan
+        * berkas .tex berukuran nol sementara estimasinya sendiri sudah benar.
+        local row = "`row' & \(" + string(`b', "%7.4f") + "\)\sym{`st'}"
+        local serow = "`serow' & (\(" + string(`s', "%6.4f") + "\))"
     }
     file write fh "`row' \\" _n
     file write fh "`serow' \\" _n

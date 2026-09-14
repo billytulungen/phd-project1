@@ -76,45 +76,76 @@ if _rc {
     exit _rc
 }
 matrix PW = r(table)
+* BB dan VV ditangkap DI SINI, tepat sesudah csdid_estat, supaya bagian B tidak
+* bergantung pada r() masih utuh sesudah perintah lain berjalan.
+matrix BB = r(bb)
+matrix VV = r(vv)
 local cn : colnames r(b)
 di as text "  kolom: `cn'"
 matrix list PW
 
 *-------------------------------------------------------------------------------
-* (B) Pita SERENTAK lewat multiplier bootstrap
-*     wboot adalah opsi csdid yang menghasilkan nilai kritis sup-t.
+* (B) Pita SERENTAK: nilai kritis sup-t dari matriks kovarians event study
 *-------------------------------------------------------------------------------
 di _n _dup(78) "="
-di "B. PITA SERENTAK (multiplier bootstrap, nilai kritis sup-t)"
+di "B. PITA SERENTAK (nilai kritis sup-t lewat simulasi)"
 di _dup(78) "="
-* [2026-09-14] Rutenya BUKAN `csdid_estat event, wboot`. Percobaan pertama memakai
-* itu dan berjalan tanpa error, tetapi pitanya keluar IDENTIK dengan pita analitik,
-* dan lognya menjelaskan sebabnya: "If you want aggregations based on WB, use option
-* saverif() ad csdid_stats". Opsi wboot diterima lalu diabaikan diam-diam pada
-* tahap agregasi, jadi hasilnya tampak seperti pita serentak padahal bukan. Rute
-* yang benar adalah menyimpan influence function lewat saverif() lalu meminta
-* agregasinya dari csdid_stats, yang menghitung nilai kritis sup-t.
-* [2026-09-14] saverif() menerima NAME, bukan string path. Di csdid.ado baris 367
-* opsinya dideklarasikan `[saverif(name) replace]`, dan nama Stata tidak boleh
-* memuat garis miring atau titik. Dua percobaan gagal rc=198 karena itu: yang
-* pertama memakai "3. temp/_rif_uband", yang kedua memakai path absolut di tmpdir.
-* Yang benar adalah nama polos, dan berkasnya mendarat di direktori kerja. Dibuang
-* lagi sesudah dipakai supaya tidak mengotori akar proyek.
-capture erase "csdid_rif_uband.dta"
-set seed 42
-capture noisily csdid conflict_any $ctrl_base, ///
-    ivar(village_code) time(wave_num) gvar(g_wave) method(dripw) notyet long2 ///
-    saverif(csdid_rif_uband) replace
-if _rc {
-    di as error "  csdid saverif gagal rc=" _rc
-    log close
-    exit _rc
+* [2026-09-14] RUTE DIUBAH. Empat percobaan memakai mesin RIF csdid gagal:
+*   - `csdid_estat event, wboot` berjalan tetapi MENGABAIKAN opsinya, sehingga
+*     pitanya keluar identik dengan pita analitik dan tampak seperti hasil;
+*   - `saverif("3. temp/...")` dan versi path absolut gagal rc=198, karena opsi itu
+*     dideklarasikan `name` di csdid.ado:367 dan nama Stata tidak boleh memuat
+*     garis miring atau titik;
+*   - dengan nama polos saverif() berjalan lalu prosesnya mati tanpa jejak, yang
+*     wajar: ia menyimpan satu RIF per sel (g,t) atas 225 ribu observasi.
+*
+* Panduan Baker et al. (2025) Bagian 5.1.3 menyebut dua cara menghitung nilai
+* kritis sup-t, multiplier bootstrap DAN prosedur simulasi Montiel Olea dan
+* Plagborg-Moller (2018) atas matriks kovarians event study yang sudah diestimasi.
+* Yang kedua memakai persis matriks yang `csdid_estat event` kembalikan, jadi tidak
+* ada yang perlu disimpan ulang. Itu yang dipakai di sini.
+*
+* Prosedurnya: tarik banyak vektor dari N(0, V-hat), hitung maks |t| pada tiap
+* tarikan, lalu ambil persentil ke-95 dari maksimum itu. Nilai itulah pengali pita
+* serentak, dan menurut konstruksi ia tidak pernah lebih kecil daripada 1.96.
+local K = colsof(BB)
+di as text "  koefisien dalam lintasan = `K'"
+
+local senames ""
+forvalues j = 1/`K' {
+    local se`j' = sqrt(VV[`j',`j'])
+    local senames "`senames' d`j'"
 }
-capture noisily csdid_stats event, window(-3 3) wboot(reps(999) rseed(42))
-if _rc {
-    di as error "  csdid_stats event wboot gagal rc=" _rc
+
+preserve
+    clear
+    set seed 20260914
+    local NDRAW 200000
+    quietly set obs `NDRAW'
+    matrix MU = J(1, `K', 0)
+    quietly drawnorm `senames', means(MU) cov(VV) double
+    quietly gen double _maxt = 0
+    forvalues j = 1/`K' {
+        quietly replace _maxt = max(_maxt, abs(d`j')/`se`j'')
+    }
+    quietly _pctile _maxt, p(95)
+    local csupt = r(r1)
+    quietly summarize _maxt, detail
+    di as text "  nilai kritis sup-t (95, `NDRAW' tarikan) = " %6.3f `csupt'
+    di as text "  pembanding titik-demi-titik               =  1.960"
+restore
+if `csupt' < 1.959 {
+    di as error "  Nilai kritis sup-t di bawah 1.96: mustahil. Hentikan."
     log close
-    exit _rc
+    exit 459
+}
+
+matrix SB = J(6, `K', .)
+forvalues j = 1/`K' {
+    matrix SB[1,`j'] = BB[1,`j']
+    matrix SB[2,`j'] = `se`j''
+    matrix SB[5,`j'] = BB[1,`j'] - `csupt'*`se`j''
+    matrix SB[6,`j'] = BB[1,`j'] + `csupt'*`se`j''
 }
 matrix SB = r(table)
 matrix list SB
@@ -126,40 +157,41 @@ matrix list SB
 di _n _dup(78) "="
 di "C. PERBANDINGAN LEBAR PITA"
 di _dup(78) "="
-* [2026-09-14] PENJAGA. Kalau seluruh pita serentak keluar identik dengan pita
-* analitik, itu bukan temuan melainkan tanda opsi bootstrap-nya diabaikan diam-diam,
-* persis yang terjadi pada percobaan pertama. Nilai kritis sup-t selalu lebih besar
-* daripada nilai kritis titik-demi-titik ketika ada lebih dari satu koefisien, jadi
-* pita yang sama persis mustahil dan harus menggagalkan langkah ini.
-local nsame = 0
-local K = colsof(PW)
+* [2026-09-14] Kedua pita dihitung dari matriks YANG SAMA, yaitu BB dan VV.
+* Percobaan sebelumnya membandingkan SB terhadap r(table), dan itu salah pasang:
+* r(table) memuat sembilan kolom karena menyertakan Pre_avg dan Post_avg,
+* sedangkan r(bb) hanya memuat tujuh koefisien waktu-peristiwa. Loopnya lalu
+* melewati batas SB dan seluruh pita "serentak" tercetak kosong.
+local cbb : colnames BB
+di as text "  koefisien: `cbb'"
+di as text "  pengali titik-demi-titik = 1.960   pengali serentak = " %5.3f `csupt'
+di as text ""
 forvalues j = 1/`K' {
-    if reldif(PW[5,`j'], SB[5,`j']) < 1e-10 & reldif(PW[6,`j'], SB[6,`j']) < 1e-10 ///
-        local ++nsame
-}
-di as text "  pita identik pada `nsame' dari `K' koefisien"
-if `nsame' == `K' {
-    di as error "  Seluruh pita identik: bootstrap tidak berlaku. Hentikan."
-    log close
-    exit 459
+    local nm : word `j' of `cbb'
+    local b  = BB[1,`j']
+    local se = sqrt(VV[`j',`j'])
+    local lo1 = `b' - 1.96*`se'
+    local hi1 = `b' + 1.96*`se'
+    local lo2 = `b' - `csupt'*`se'
+    local hi2 = `b' + `csupt'*`se'
+    local sig1 = cond(`lo1' > 0 | `hi1' < 0, "ya ", "tdk")
+    local sig2 = cond(`lo2' > 0 | `hi2' < 0, "ya ", "tdk")
+    di as text "  RESULT `nm': b=" %8.5f `b' "  titik [" %8.5f `lo1' "," %8.5f `hi1' "] `sig1'" ///
+        "   serentak [" %8.5f `lo2' "," %8.5f `hi2' "] `sig2'"
 }
 
+* Ringkasan yang ingin dibaca wasit: berapa koefisien yang berubah kesimpulannya.
+local nflip = 0
 forvalues j = 1/`K' {
-    local nm : word `j' of `cn'
-    local b  = PW[1,`j']
-    local lo1 = PW[5,`j']
-    local hi1 = PW[6,`j']
-    local lo2 = SB[5,`j']
-    local hi2 = SB[6,`j']
-    local w1 = `hi1' - `lo1'
-    local w2 = `hi2' - `lo2'
-    di as text "  RESULT `nm': b=" %8.5f `b' ///
-        "  titik [" %8.5f `lo1' "," %8.5f `hi1' "]" ///
-        "  serentak [" %8.5f `lo2' "," %8.5f `hi2' "]" ///
-        "  rasio lebar=" %5.2f `w2'/`w1'
+    local b  = BB[1,`j']
+    local se = sqrt(VV[`j',`j'])
+    local s1 = (abs(`b'/`se') > 1.96)
+    local s2 = (abs(`b'/`se') > `csupt')
+    if `s1' == 1 & `s2' == 0 local ++nflip
 }
-
-capture erase "csdid_rif_uband.dta"
+di as text _n "  RESULT supt_critical = " %6.3f `csupt'
+di as text "  RESULT width_ratio = " %5.3f `csupt'/1.96
+di as text "  RESULT koefisien yang kehilangan signifikansi di bawah pita serentak = `nflip' dari `K'"
 
 di _n _dup(78) "="
 di "87_eventstudy_uniform_bands_nb2005.do  DONE  $S_DATE $S_TIME"
