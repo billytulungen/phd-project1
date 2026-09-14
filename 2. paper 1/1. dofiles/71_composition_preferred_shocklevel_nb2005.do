@@ -122,6 +122,7 @@ di as text "  AUDIT A_nevents = " r(N)
 qui su nprov
 di as text "  AUDIT A_provinces_per_event_mean = " %5.2f r(mean) "  maks = " r(max)
 qui su d_e [aw=n_treat]
+local A_tvw = r(mean)
 di as text "  AUDIT A_tvw_mean = " %8.4f r(mean)
 qui su d_e
 di as text "  AUDIT A_eq_mean = " %8.4f r(mean) "  sd = " %8.4f r(sd) "  N = " r(N)
@@ -148,6 +149,7 @@ postclose `BS'
 preserve
     use "3. temp/_bs_a.dta", clear
     qui su b
+    local A_se = r(sd)
     di as text "  AUDIT A_boot_se = " %8.4f r(sd)
     _pctile b, p(2.5 97.5)
     di as text "  AUDIT A_ci_lo = " %8.4f r(r1) "  A_ci_hi = " %8.4f r(r2)
@@ -255,6 +257,7 @@ count
 local NB = r(N)
 di as text "    AUDIT B_nevents = `NB'"
 qui su d_e [aw=n_treat]
+local B_tvw = r(mean)
 di as text "    AUDIT B_tvw_mean = " %8.4f r(mean)
 qui su d_e
 di as text "    AUDIT B_eq_mean = " %8.4f r(mean) "  sd = " %8.4f r(sd)
@@ -275,6 +278,7 @@ postclose `BS2'
 preserve
     use "3. temp/_bs_b.dta", clear
     qui su b
+    local B_se = r(sd)
     di as text "    AUDIT B_boot_se = " %8.4f r(sd)
     _pctile b, p(2.5 97.5)
     di as text "    AUDIT B_ci_lo = " %8.4f r(r1) "  B_ci_hi = " %8.4f r(r2)
@@ -302,9 +306,76 @@ egen sw = group(stack_id wave_num)
 gen double y_diff = crime_theft - conflict_warga
 di as text _newline "  Gabungan seluruh tumpukan:"
 qui reghdfe y_diff D, absorb(sv sw) vce(cluster village_code)
+local Bp_b = _b[D]
+local Bp_se = _se[D]
 di as text "    AUDIT B_pooled = " %8.5f _b[D] "  (" %8.5f _se[D] ")  p = " %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  N = " e(N)
 qui reghdfe y_diff D, absorb(sv sw) vce(cluster stack_id)
+local Bq_se = _se[D]
 di as text "    AUDIT B_pooled_eqcluster = " %8.5f _b[D] "  (" %8.5f _se[D] ")  p = " %6.4f 2*ttail(e(df_r),abs(_b[D]/_se[D])) "  klaster = " e(N_clust)
+
+*-------------------------------------------------------------------------------
+* EFEK TERKECIL YANG BISA DIDETEKSI. [2026-09-14] DITAMBAHKAN.
+*
+* Ini mata rantai terlemah paper dan sampai sekarang dibela dengan pernyataan,
+* bukan dengan angka. Desain dalam-gempa adalah perbandingan paling bersih untuk
+* kontras komposisi, karena terpapar dan pembanding merasakan GEMPA YANG SAMA,
+* dan justru di situ divergensinya tidak signifikan. Naskah menolak memakai alasan
+* "kurang daya", yang jujur, tetapi menolak alasan itu tanpa menghitungnya berarti
+* membiarkan wasit menyimpulkan bahwa desain terbersih membantah hasilnya.
+*
+* MDE menyelesaikan itu. Kalau efek terkecil yang bisa ditolak spesifikasi ini
+* LEBIH BESAR daripada divergensi yang diestimasi di tempat lain, maka
+* ketidaksignifikanannya tidak memuat informasi tentang ada atau tidaknya efek,
+* dan itu fakta yang bisa diperiksa, bukan pembelaan. Konstruksinya sama persis
+* dengan MDE margin onset di 82_local_balance_mde: 2,802 kali galat baku, yaitu
+* 1,96 + 0,842, efek sebenarnya terkecil yang ditolak uji dua sisi 5 persen
+* sebanyak 80 persen dari waktu.
+*
+* Pembandingnya adalah divergensi tingkat-gempa berbobot desa terpapar dari
+* 25_composition_shocklevel, 0,0901, yang merupakan besaran yang paper sandari.
+*-------------------------------------------------------------------------------
+di _n _dup(78) "="
+di "EFEK TERKECIL YANG BISA DIDETEKSI (daya 80 persen, uji dua sisi 5 persen)"
+di _dup(78) "="
+local BENCH = 0.0901
+di as text "  pembanding: divergensi tingkat-gempa berbobot desa terpapar = " %6.4f `BENCH'
+di as text ""
+foreach z in A_tvw B_tvw Bp Bq {
+    if "`z'" == "A_tvw" {
+        local lab "Panel A: tingkat gempa, FE provinsi x gelombang"
+        local est = `A_tvw'
+        local sez = `A_se'
+    }
+    else if "`z'" == "B_tvw" {
+        local lab "Panel B: dalam-gempa, tingkat gempa, bootstrap blok"
+        local est = `B_tvw'
+        local sez = `B_se'
+    }
+    else if "`z'" == "Bp" {
+        local lab "Panel B: dalam-gempa, gabungan, klaster desa"
+        local est = `Bp_b'
+        local sez = `Bp_se'
+    }
+    else {
+        local lab "Panel B: dalam-gempa, gabungan, klaster gempa"
+        local est = `Bp_b'
+        local sez = `Bq_se'
+    }
+    local mde = 2.802 * `sez'
+    local ratio = `mde' / `BENCH'
+    * [2026-09-14] Rasio terhadap ESTIMASI SENDIRI adalah perbandingan yang tepat,
+    * bukan rasio terhadap divergensi tingkat-gempa. Desain dalam-gempa mengukur
+    * efek TAMBAHAN dari melewati ambang kerusakan, relatif terhadap desa yang
+    * merasakan gempa yang sama di bawah ambang, dan menurut konstruksi besaran itu
+    * lebih kecil daripada efek total. Membandingkannya terhadap 0,0901 menguji
+    * hipotesis yang salah. Yang ingin diketahui pembaca adalah apakah spesifikasi
+    * ini bisa menolak nol terhadap efek SEBESAR YANG IA SENDIRI ESTIMASI.
+    local rel = `mde' / abs(`est')
+    local verdict = cond(`mde' > abs(`est'), "TIDAK BISA", "bisa      ")
+    di as text "  RESULT mde_`z': est=" %8.4f `est' "  SE=" %7.4f `sez' ///
+        "  MDE=" %7.4f `mde' "  MDE/estimasi=" %6.1f `rel' ///
+        "  MDE/divergensi=" %5.2f `ratio' "  `verdict' mendeteksi efek sebesar estimasinya sendiri"
+}
 
 *-------------------------------------------------------------------------------
 * PLASEBO PRA-PERIODE. [2026-09-12] DITAMBAHKAN.

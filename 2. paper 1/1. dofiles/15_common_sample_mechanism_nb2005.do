@@ -352,11 +352,33 @@ local fmt_ptr    : display %6.3f p_theft_robbery
 local fmt_Ftrk   : display %8.2f F_theft_robbery_kabu
 local fmt_ptrk   : display %6.3f p_theft_robbery_kabu
 
+* [2026-09-14] Baris FWER hanya dicetak kalau BENAR-BENAR terisi. Tanpa cache
+* wyoung, W_fwer adalah matriks titik dan esttab tetap mencetak barisnya sebagai
+* lima titik, sementara catatan tabel terus menggambarkannya seolah terhitung
+* dengan 500 resampling. Itu bukan kolom kosong yang jujur, melainkan kolom yang
+* tampak sudah dihitung. Sekarang barisnya hilang kalau kosong, dan catatannya
+* ikut menyesuaikan.
+local _statlist "fwerp fdrq basemean N"
+local _statfmt  "%9.2f %9.3f %9.3f %9.0fc"
+local _statlab  `""FWER p (Westfall-Young)" "FDR q (Benjamini-Hochberg)" "Baseline mean" "Observations""'
+if missing(W_fwer[1,4]) {
+    di as text "  FWER kosong: barisnya TIDAK dicetak ke tabel."
+    local _statlist "fdrq basemean N"
+    local _statfmt  "%9.3f %9.3f %9.0fc"
+    local _statlab  `""FDR q (Benjamini-Hochberg)" "Baseline mean" "Observations""'
+}
+local _fwernote  "all waves. FWER p is the Westfall--Young step-down family-wise error-rate correction"
+local _fwernote2 "(500 village-block bootstrap resamples, seed 42); FDR q is the Benjamini--Hochberg"
+if missing(W_fwer[1,4]) {
+    local _fwernote  "all waves. The Westfall--Young family-wise correction is not reported: it requires a"
+    local _fwernote2 "separate bootstrap run and is available on request. FDR q is the Benjamini--Hochberg"
+}
+
 esttab communal theft robbery assault warga using "5. output/tables/tab_composition_common_nb2005.tex", replace ///
     booktabs label mtitles("Communal" "Theft" "Robbery" "Assault" "Warga") ///
     keep(D_treat) b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
-    stats(fwerp fdrq basemean N, fmt(%9.2f %9.3f %9.3f %9.0fc) ///
-        labels("FWER p (Westfall-Young)" "FDR q (Benjamini-Hochberg)" "Baseline mean" "Observations")) ///
+    stats(`_statlist', fmt(`_statfmt') ///
+        labels(`_statlab')) ///
     nonotes addnotes( ///
         "Each column is a separate absorbing regression (village and wave fixed effects, no" ///
         "controls) of the indicated outcome on window-aligned exposure D_treat, on the common" ///
@@ -365,8 +387,8 @@ esttab communal theft robbery assault warga using "5. output/tables/tab_composit
         "violent composite; Theft is individual economic crime; Robbery is property crime" ///
         "with violence; Assault is individual violent crime; Warga is the" ///
         "civilian-versus-civilian communal subtype whose survey definition is stable across" ///
-        "all waves. FWER p is the Westfall--Young step-down family-wise error-rate correction" ///
-        "(500 village-block bootstrap resamples, seed 42); FDR q is the Benjamini--Hochberg" ///
+        "`_fwernote'" ///
+        "`_fwernote2'" ///
         "false-discovery-rate value computed on the five per-outcome p-values. Formal" ///
         "cross-outcome composition tests, village-clustered, from the outcome-interacted" ///
         "stacked model on this same sample: theft vs.\ communal F=`fmt_Ftc' p=`fmt_ptc';" ///

@@ -147,10 +147,10 @@ communal conflict more where polarisation is higher. Interacting the absorbing
 treatment with pre-treatment kabupaten \emph{religious} polarisation
 (Esteban--Ray, from 2000 census religious shares;
 \citealt{montalvo_reynalquerol2005}, \citealt{esteban_et_al2012}) bears this
-out: a one-standard-deviation increase deepens the effect by 1.8 percentage
-points ($-0.0175$). Because the moderator varies at the kabupaten level, we cluster
-the standard errors there; the interaction remains significant at the 1 percent
-level ($t = -2.69$, $p = 0.008$, 253 kabupaten clusters). This is the dimension along which Indonesia's major
+out: a one-standard-deviation increase deepens the effect by 1.6 percentage
+points ($-0.0164$). Because the moderator varies at the kabupaten level, we cluster
+the standard errors there; the interaction remains significant at the 5 percent
+level ($t = -2.48$, $p = 0.013$, 253 kabupaten clusters). This is the dimension along which Indonesia's major
 communal episodes have historically run (Maluku, Poso), and it is where the
 polarisation theory of conflict predicts the moderator should bind: polarisation,
 rather than fractionalization, drives conflict intensity when the contested prize is
@@ -164,9 +164,10 @@ than ethnicity. We do not, however, read this as isolating polarisation from
 fractionalization. For religious divisions in Indonesia, where a large majority
 faces smaller minorities, the two indices are nearly collinear and a joint
 horse-race cannot separate them, with both moderating the effect at almost
-identical magnitude (interaction $-0.0175$ and $-0.0165$, both $p < 0.01$). The
+identical magnitude (interaction $-0.0164$ and $-0.0154$, both significant at 5
+percent). The
 ethnic counterparts are weaker but not uniformly absent: the ethnic polarisation
-interaction is insignificant ($-0.0092$) while ethnic fractionalization is
+interaction is insignificant ($-0.0123$) while ethnic fractionalization is
 $-0.0150$, significant at 5 percent
 (Appendix Table~\ref{tab:het_pvsf}). We therefore read the gradient as evidence of
 an inter-group group-structure channel in the sense of \citet{esteban_et_al2012},
@@ -216,13 +217,13 @@ It is not a decomposition, and one competing reading has to be priced. Baseline
 signal correlates with remoteness and development, so the interaction could be
 capturing either. Adding pre-exposure paved-road access, police-post presence and
 distance to the district capital as further interactions leaves the signal
-interaction at $-0.0181$ (standard error $0.0092$) on the composite and
-$-0.0129$ (standard error $0.0075$) on \emph{warga}, the latter unchanged to four
-decimals though its wider standard error puts it at 10 percent significance.
-Neither the police-post interaction ($-0.0063$ and $-0.0028$) nor the distance
-interaction ($+0.0013$ and $-0.0027$) is distinguishable from zero. The road
-interaction is significant on \emph{warga} ($-0.0153$, standard error $0.0050$)
-but not on the composite ($-0.0111$, standard error $0.0068$), so more than one
+interaction at $-0.0165$ (standard error $0.0096$) on the composite, which puts it
+at 10 percent significance, and at $-0.0126$ ($0.0079$) on \emph{warga}, which no
+longer clears conventional levels.
+Neither the police-post interaction ($-0.0044$ and $-0.0028$) nor the distance
+interaction ($+0.0027$ and $-0.0023$) is distinguishable from zero. The road
+interaction is significant on \emph{warga} ($-0.0157$, standard error $0.0052$)
+but not on the composite ($-0.0112$, standard error $0.0071$), so more than one
 infrastructure input is doing work on at least one outcome and we do not claim
 signal is the only one. The full horse race is reported in the manuscript.
 
@@ -411,10 +412,10 @@ evidence assembled above.
 \label{app:polarization}
 Having examined the village-level inputs directly, we ask whether the effect is
 larger where those channels have more room to operate. Interacting first exposure
-with pre-treatment religious polarisation deepens the effect by $1.8$ percentage
-points per standard deviation ($-0.0175$, standard error $0.0065$, kabupaten
+with pre-treatment religious polarisation deepens the effect by $1.6$ percentage
+points per standard deviation ($-0.0164$, standard error $0.0066$, kabupaten
 clustering), and a gradient of the same sign appears on the definition-consistent
-\emph{warga} outcome ($-0.0076$, standard error $0.0037$), while the monitoring
+\emph{warga} outcome ($-0.0069$, standard error $0.0037$), while the monitoring
 interaction carries over to it only weakly ($-0.0034$, standard error $0.0020$,
 against $-0.0075$, standard error $0.0025$ on the composite). That the
 inter-group measure tracks the inter-group moderator more closely than a generic
@@ -880,6 +881,31 @@ together with the share of treatment variance surviving the decile absorption, w
 is what decides whether the restriction is informative or merely destructive of
 variation.
 
+\subsection{Spatial Randomization: Full Output}
+\label{app:spatial_placebo}
+
+Table~\ref{tab:spatial_placebo} reports the spatial randomization test in full.
+Each of the 500 draws relocates every earthquake's footprint to a randomly chosen
+never-treated village and re-estimates the level effect, so the null respects the
+geographic structure of exposure rather than permuting treatment at random. Two
+features deserve attention beyond the $p$-value. One placebo draw is at least as
+negative as the actual estimate, which is why the one-sided $p$ is $0.004$ rather
+than the $1/501$ a clean sweep would give. And the dispersion of the placebo
+distribution is $2.1$ times the village-clustered standard error, which says
+directly that clustering on the village understates uncertainty when treatment is
+assigned by a few dozen earthquakes. That ratio is the reason the paper reports
+earthquake-level inference alongside village clustering throughout.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Spatial Randomization Inference\\
+    \textit{500 relocations of every earthquake footprint to a random
+    never-treated village.}}
+  \label{tab:spatial_placebo}
+  \small
+  \input{tables/tab_spatial_placebo_nb2005.tex}
+\end{table}
+
 \subsection{Region-Type Check: Descriptive Detail}
 \label{app:region_detail}
 
@@ -1316,11 +1342,11 @@ longer identified.
 \subsection{Additional Checks: Coefficient Stability and Spatial Inference}
 
 Coefficient stability under \citet{oster2019}, computed for the absorbing
-window-aligned treatment ($\hat{\beta} = -0.0198$, $R^2 = 0.206$ with full
+window-aligned treatment ($\hat{\beta} = -0.0213$, $R^2 = 0.206$ with full
 controls): adding the full control set moves the coefficient \emph{away} from
-zero, from $+0.0004$ with an $R^2$ of essentially zero to $-0.0198$. At Oster's
+zero, from $+0.0008$ with an $R^2$ of essentially zero to $-0.0213$. At Oster's
 recommended bound $R^2_{\max} = 1.3 \times R^2 = 0.267$ the implied
-$\delta = -3.09$ for the composite outcome (and $\delta = -0.24$ at the extreme
+$\delta = -2.98$ for the composite outcome (and $\delta = -0.23$ at the extreme
 bound $R^2_{\max} = 1$).
 A negative $\delta$ means that proportional selection on unobservables would
 have to run opposite in sign to the observed selection on covariates in order
@@ -2687,6 +2713,34 @@ intensity construction.
 
 \section{Capacity Inputs Treated as Outcomes}
 \label{app:mech_inputs}
+
+Table~\ref{tab:mech_summary} lists every capacity proxy the village census makes
+available, all fourteen, on the same specification as the level result. We report
+the whole battery rather than the rows that move, because the share surviving both
+filters is what decides how much weight the mechanism discussion can carry. Two
+filters matter and a row has to clear both: the effect must be distinguishable from
+zero, and the series must pass its own aggregate pre-treatment test. Two of the
+fourteen do. Public-purpose \emph{gotong royong} with high involvement falls by
+$3.3$ percentage points on a clean pre-period, which is the one result that points
+where the capacity reading expects. Worship venues rise on a clean pre-period, which
+does not. Everything else is either a null or fails its own pre-test, including both
+security proxies: the count of village security personnel rises sharply but its
+pre-trend fails decisively, and the community security post is a precise null whose
+pre-trend also fails.
+
+That count is the honest summary of the mechanism evidence, and it is why we do not
+claim to have identified a channel. A reader who wants to know whether we tested
+only the proxies that worked can see from this table that we did not.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Every Capacity Proxy, and Which Ones Can Be Read\\
+    \textit{Fourteen proxies; two clear both the effect and the pre-trend filter.}}
+  \label{tab:mech_summary}
+  \footnotesize
+  \input{tables/tab_mech_summary_nb2005.tex}
+\end{table}
+
 Estimated as outcomes rather than moderators, the same series point the same way
 but none supports a causal reading. Strong mobile signal falls by $4.6$ percentage points
 after first exposure (CS $-0.0459$, $p < 0.001$, against a $72$ percent
@@ -2696,8 +2750,11 @@ Section~S2); the count of village
 security personnel (\emph{linmas}) rises ($0.16$ in asinh terms), and road
 \emph{passability} does not move (four-wheel $-0.2$, 95\% CI $[-1.0, 0.6]$;
 year-round $0.6$, $[-1.1, 2.2]$) even as the paved-road \emph{share} falls by
-$6.0$ points. Every one of these series that moves fails its own pre-trend test,
-the \emph{linmas} series decisively ($-0.12$, $p < 0.001$), while the two
+$6.0$ points in the covariate event study reported in the paper's appendix
+($-0.0599$, $p<0.001$). Every one of these series that
+moves fails its own pre-trend test,
+the \emph{linmas} series decisively ($-0.12$, $p < 0.001$) and the paved-road share
+as well ($+0.028$, $p = 0.007$), while the two
 passability series, which do not move, pass theirs ($p = 0.67$ and $p = 0.75$), so
 we report them as descriptive corroboration of direction and nothing more. Two further
 communication outcomes sit in Supplementary Material Section~S2 on the same

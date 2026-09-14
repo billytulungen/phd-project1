@@ -2,7 +2,7 @@
 % paper1_journal.tex
 % Earthquakes and the Onset of Communal Conflict
 %                              Village-Level Evidence from Indonesia
-% This version: 10 September 2026
+% This version: 14 September 2026
 %===============================================================================
 \documentclass[12pt,a4paper]{article}
 
@@ -107,7 +107,7 @@
   \end{minipage}
 
   \vspace{0.7cm}
-  {\normalsize This version: 10 September 2026.\par}
+  {\normalsize This version: 14 September 2026.\par}
 
   \vspace{1.1cm}
   \begin{abstract}
@@ -123,8 +123,8 @@
 \end{abstract}
 
   \vspace{1cm}
-  \noindent\textbf{Keywords:} earthquakes, communal conflict, conflict onset,
-  property crime, Indonesia, difference-in-differences\\[0.5em]
+  \noindent\textbf{Keywords:} earthquakes, communal conflict, property crime,
+  composition of disorder, Indonesia, difference-in-differences\\[0.5em]
   \noindent\textbf{JEL Codes:} D74, K42, Q54, O12, O18, R12
 \end{titlepage}
 
@@ -931,7 +931,7 @@ its own.
 Because the composite communal measure changes definition in 2008, we anchor the
 contrast on the fifth outcome, \emph{warga}, the civilian-versus-civilian communal
 subtype whose survey wording is stable across all waves. The \emph{warga}
-coefficient on its own is $\ccWarga$ (standard error $0.0027$, $p = 0.050$),
+coefficient on its own is $\ccWarga$ (standard error $0.0029$, $p = 0.033$),
 so on this sample it falls, marginally, where the pooled staggered estimator
 returned a null; its 95 percent confidence interval extends no higher than zero,
 against theft's $+5.2$. A test of the equality of the two treatment effects is
@@ -952,22 +952,23 @@ result does not rest on the scale in which it is expressed. The \emph{warga}
 decline is marginal and does not survive kabupaten clustering, so we rest the
 argument on the contrast and not on that coefficient; both equality contrasts do
 survive kabupaten clustering, and correcting the five per-outcome $p$-values for
-multiple testing leaves theft's rise and the communal and robbery declines
-significant at 5 percent (Table~\ref{tab:composition_common_nb2005}).
+multiple testing leaves theft's rise and the communal, robbery and \emph{warga}
+declines significant at 5 percent
+(Table~\ref{tab:composition_common_nb2005}).
 Appendix~\ref{app:comp_assumption} reports the full proportional estimates, the
 robbery and assault coefficients, and the clustered and corrected variants.
 
 The same design estimated outcome by outcome under the CS(2021) benchmark, on
 four acts that differ in whether they are collective or individual and economic
 or violent, is reported in Appendix Table~\ref{tab:mechanism_crime_nb2005}.
-The benchmark confirms the same gradient. Theft \emph{rises} sharply, by 8.6
-percentage points under CS(2021) ($p<0.001$, about 19 percent of its 45 percent
+The benchmark confirms the same gradient. Theft \emph{rises} sharply, by 7.6
+percentage points under CS(2021) ($p<0.001$, about 17 percent of its 45 percent
 base) and by 5.2 points on the common sample, though its own pre-trend does not
-pass ($-0.043$, $p = 0.04$). Because theft can also rise from weaker guardianship,
+pass ($-0.042$, $p = 0.04$). Because theft can also rise from weaker guardianship,
 abandoned dwellings, aid inflows or changed reporting, we do not read its magnitude
 as a standalone causal estimate; what we read from the comparison is the
 \emph{contrast} with communal conflict, which does not require it. Robbery does not
-rise, at an insignificant $-0.0032$ under CS ($p = 0.46$) and negative on the common
+rise, at an insignificant $-0.0042$ under CS ($p = 0.38$) and negative on the common
 sample ($\ccRobbery^{***}$), so what climbs is specifically the non-violent,
 economic act. Assault is null in both. Communal conflict \emph{falls}.
 
@@ -1149,8 +1150,8 @@ the 2005 baseline, a value fixed before any identified cohort is treated and hel
 by $76.4$ percent of villages. The interaction is negative and significant on both
 outcomes and under both fixed-effects regimes. In the preferred composite column
 the implied split is stark: among villages with no baseline signal the effect is
-$+0.0002$, an unambiguous null, against $-0.0199$ (standard error $0.0044$) among
-villages that had it.
+$-0.0014$ (standard error $0.0065$), indistinguishable from zero, against
+$-0.0219$ ($0.0046$) among villages that had it.
 
 Two features make this the strongest mechanism evidence in the paper. The
 moderator is pre-determined, so the test does not require parallel trends in the
@@ -1159,10 +1160,13 @@ input itself, which is the standard route in this literature
 province-by-wave specification, which most of the paper's other margins do not.
 
 It is not a decomposition. Panel B races signal against the other 2005
-infrastructure inputs the design can measure. The signal interaction survives on
-both outcomes, though it weakens on the composite and falls to 10 percent
-significance on \emph{warga}, and the paved-road interaction carries independent
-weight on \emph{warga}, so more than one input is doing work. Neither a police
+infrastructure inputs the design can measure. The signal interaction weakens once
+the other inputs compete with it, and it does not survive equally on the two
+outcomes: on the composite it falls to 10 percent significance ($-0.0165$,
+$p = 0.088$) and on \emph{warga} it no longer clears conventional levels
+($-0.0126$, $p = 0.11$), while the paved-road interaction carries independent
+weight on \emph{warga} ($-0.0157$, $p = 0.003$). More than one input is doing work,
+and signal is not cleanly separable from road access. Neither a police
 post nor distance to the district capital moderates the effect. Supplementary
 Material Section~S2 reports the moderators the design cannot cleanly separate.
 
@@ -1393,13 +1397,20 @@ of the largest events fall in the same cohort, this is a leave-one-cohort-out an
 \emph{not} a leave-one-earthquake-out check, and we do not claim the stronger
 version (Supplementary Material Section~\ref{app:robust_detail}). A forward-lag placebo is a clean null
 ($-0.0029$, $p = 0.60$), and a spatial randomization that relocates each
-earthquake's footprint to a random never-treated village produces no placebo draw
-at least as negative as the actual estimate ($-0.0186$) over 500 relocations, a
-one-sided $p = 0.002$. The same exercise applied to the compositional divergence
+earthquake's footprint to a random never-treated village produces exactly one
+placebo draw at least as negative as the actual estimate of $-0.0199$ over 500
+relocations, a one-sided $p = 0.004$
+(Supplementary Material Table~\ref{tab:spatial_placebo}). The placebo
+distribution is centred near zero at $+0.0007$ but its dispersion is
+$2.1$ times the clustered standard error, which is itself a warning that
+village-clustered inference understates uncertainty for a treatment assigned by
+earthquakes; recentring the draws on that mean gives a two-sided $p = 0.020$. The same exercise applied to the compositional divergence
 rather than to the level is weaker and we report it here rather than leave the
 asymmetry: relocating footprints against the village-level theft-minus-\emph{warga}
-divergence gives a one-sided $p = 0.058$. The level survives this test; the
-divergence clears only 10 percent.
+divergence puts the actual divergence of $+0.058$ at $1.7$ standard deviations of
+the placebo distribution, with $21$ of $500$ draws at least as large, a one-sided
+$p = 0.044$. Both the level and the divergence clear 5 percent on this test, the
+divergence by a narrower margin.
 
 \paragraph{HonestDiD sensitivity.}
 \label{subsec:honestdid}
@@ -1743,10 +1754,10 @@ standing coordination, does not.
 We put weight on this cautiously. The item exists in only three waves, so only
 the 2021 and 2024 cohorts are identified within the window, 942 villages in all.
 A Callaway--Sant'Anna estimate on the same item corroborates the two-way
-specifications, at $-0.0324$ (standard error $0.0142$, $p = 0.022$), and the
+specifications, at $-0.0326$ (standard error $0.0142$, $p = 0.021$), and the
 single pre-treatment lead
-that three waves permit does not reject ($0.030$, $p = 0.38$), although a test
-built on one lead has little power. The calibration row of the table makes the
+that three waves permit does not reject ($+0.022$, standard error $0.040$,
+$p = 0.58$), although a test built on one lead has little power. The calibration row of the table makes the
 power problem explicit: on this restricted sample the conflict effect itself is no
 longer significant under the preferred fixed effects. Two further limits bound the
 reading. The estimand is not the paper's main one: it averages the 2021 and 2024
@@ -1769,7 +1780,7 @@ result as corroborating the capacity interpretation, not as establishing it.
 \subsection*{Suggestive Heterogeneity}
 \label{subsec:mech_het}
 Interacting exposure with pre-treatment religious polarisation deepens the decline
-by $1.8$ percentage points per standard deviation, as a contact-and-mobilisation
+by $1.6$ percentage points per standard deviation, as a contact-and-mobilisation
 account predicts, but the gradient does not survive the proportional-scale test
 that governs the rest of the paper, so we do not read it as evidence for the
 channel (Supplementary Material Section~S6).
@@ -2511,8 +2522,8 @@ significance, which points to power rather than to a pre-existing trend as the
 reason for the null. The treated-village-weighted mean falls from the $+0.090$ of
 Section~\ref{subsec:crime_discrimination} to $+0.0068$ with province-by-wave
 effects and $+0.0179$ within earthquake, and both bootstrap intervals contain
-zero; the pooled within-earthquake estimate is $+0.0176$ (standard error $0.0127$,
-$p = 0.17$), and $p = 0.49$ once the earthquake is the cluster. Part of this is
+zero; the pooled within-earthquake estimate is $+0.0199$ (standard error $0.0132$,
+$p = 0.13$), and $p = 0.47$ once the earthquake is the cluster. Part of this is
 mechanical, since the median earthquake reaches only one or two provinces and the
 fixed effects absorb most of the within-event variation, and the within-earthquake
 design retains fifteen of 24 earthquakes once both sides need twenty
@@ -2598,11 +2609,14 @@ The composition is therefore not an artifact of comparing outcomes measured on
 different samples, waves, or control sets: individual economic predation rises
 exactly where collective and property-violent acts do not. Nor is it an artifact of
 testing several outcomes at once. Correcting the five per-outcome $p$-values for
-multiple testing \citep{jones_molitor_reif2019, benjamini_hochberg1995} leaves
-theft's rise and the communal and robbery declines significant at the 5 percent
-level; only assault and \emph{warga}, the two outcomes we do
-not read as moving, adjust to clear nulls
-(Table~\ref{tab:composition_common_nb2005}).
+multiple testing \citep{benjamini_hochberg1995} leaves four of them significant at
+the 5 percent level: theft's rise and the communal, robbery and \emph{warga}
+declines, with $q$-values of $0.000$, $0.000$, $0.000$ and $0.041$. Only assault,
+at $q = 0.440$, adjusts to a clear null
+(Table~\ref{tab:composition_common_nb2005}). We none the less continue to rest
+the argument on the composition contrast rather than on the \emph{warga}
+coefficient, for the reasons given in Section~\ref{subsec:crime_discrimination}:
+surviving a multiple-testing correction is not the constraint that binds it.
 
 \subsection*{The theft-versus-robbery margin}
 
