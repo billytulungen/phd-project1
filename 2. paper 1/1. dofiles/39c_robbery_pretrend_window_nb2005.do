@@ -55,6 +55,13 @@ egen prov = group(prov2)
 drop if g_wave == 2
 gen rel = wave_num - g_wave if g_wave > 0
 gen d_tr = crime_theft - crime_robbery
+* [2026-09-14] d_tc dan d_tw ditambahkan. Naskah mengaitkan diagnostik
+* "penolakan runtuh begitu lead terjauh dibuang" pada kontras theft-minus-communal,
+* padahal sampai sekarang diagnostik itu hanya pernah dijalankan untuk d_tr. Dua
+* seri ini ditambahkan supaya klaim di naskah punya angka miliknya sendiri, bukan
+* angka seri lain yang dipinjam.
+gen d_tc = crime_theft - conflict_any
+gen d_tw = crime_theft - conflict_warga
 
 di as text _newline "  (a) ketebalan tiap sel lead, desa terpapar saja:"
 tab rel if inrange(rel,-6,-2), missing
@@ -80,7 +87,7 @@ foreach k of local POST {
 }
 
 di as text _newline "  (b) uji gabungan pada jendela penuh dan yang dipersempit:"
-foreach y in d_tr crime_robbery crime_assault {
+foreach y in d_tr d_tc d_tw crime_robbery crime_assault {
     di as text _newline "  --- `y' (FE desa + provinsi x gelombang) ---"
     qui reghdfe `y' `rhs', absorb(village_code prov#wave_num) vce(cluster village_code)
     qui test lead6 lead5 lead4 lead3 lead2

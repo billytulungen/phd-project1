@@ -65,6 +65,11 @@ local CTRL "any_hh_elec rd_asph internet police pusk_avail n_schl_prm dist_distr
 summarize conflict_any
 scalar baseline_mean = r(mean)
 di "Baseline conflict mean: " baseline_mean "   N: " _N
+* [2026-09-14] Catatan tabel dulu mengetik "2.6\%" secara tetap sementara nilai
+* yang benar-benar dihitung di baris atas adalah 0.0279, yaitu 2.8 persen. Angka
+* itu sekarang diambil dari scalar, jadi tidak bisa lagi menyimpang dari data.
+local bmean_pct : di %3.1f 100*baseline_mean
+di "Baseline conflict incidence untuk catatan tabel: `bmean_pct' persen"
 
 * ── Standardize moderators, dari nilai BASELINE (pra-perlakuan) ───────────────
 foreach v in police rd_asph dist_district_cap {
@@ -145,8 +150,11 @@ esttab het1 het2 het3 ///
     nonotes addnotes( ///
         "Standard errors clustered at village level in parentheses." ///
         "Absorbing windowed first-exposure treatment; village and wave fixed effects" ///
-        "and the lagged-control set in all specifications. Moderators standardized" ///
-        "(mean zero, unit standard deviation). Baseline conflict incidence: 2.6\%." ///
+        "throughout. Controls are the 2002 baseline covariates interacted with wave," ///
+        "not lagged covariates, and each column omits the baseline level of its own" ///
+        "moderator so that the same variable never enters twice. Moderators are the" ///
+        "2002 baseline values, standardized to mean zero and unit standard deviation." ///
+        "Baseline conflict incidence: `bmean_pct'\%." ///
         "* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
 
 di "Table saved to: 5. output/tables/tab_mechanism_het_nb2005.tex"

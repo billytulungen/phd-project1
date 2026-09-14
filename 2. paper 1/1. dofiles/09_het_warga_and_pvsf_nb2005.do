@@ -152,8 +152,9 @@ esttab wA_any_pol wA_wrg_pol wA_any_rpol wA_wrg_rpol ///
     nonotes addnotes( ///
         "Standard errors in parentheses, clustered at village level (police) or" ///
         "kabupaten level (religious polarization). Absorbing windowed first-exposure" ///
-        "treatment; village and wave fixed effects and the lagged-control set throughout." ///
-        "Moderators standardized (mean zero, unit standard deviation)." ///
+        "treatment; village and wave fixed effects throughout. Controls are the 2002" ///
+        "baseline covariates interacted with wave, not lagged covariates. Moderators" ///
+        "are pre-determined and standardized to mean zero and unit standard deviation." ///
         "* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
 di as text "Saved: tab_het_warga_nb2005.tex"
 
@@ -207,8 +208,10 @@ esttab pf_ethP pf_ethF pf_relP pf_relF pf_race ///
     mtitles("Eth.\ P" "Eth.\ F" "Relig.\ P" "Relig.\ F" "Relig.\ race") ///
     nonotes addnotes( ///
         "Kabupaten-clustered standard errors in parentheses. Absorbing windowed" ///
-        "first-exposure treatment; village and wave fixed effects and the lagged-control" ///
-        "set throughout. Moderators standardized (mean zero, unit standard deviation)." ///
+        "first-exposure treatment; village and wave fixed effects throughout. Controls" ///
+        "are the 2002 baseline covariates interacted with wave, not lagged covariates." ///
+        "Moderators are pre-determined and standardized to mean zero and unit standard" ///
+        "deviation." ///
         "Column 5 is a religious horse-race with polarization and fractionalization jointly." ///
         "* p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
 di as text "Saved: tab_het_pvsf_nb2005.tex"
