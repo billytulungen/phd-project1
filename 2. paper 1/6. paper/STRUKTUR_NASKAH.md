@@ -89,3 +89,24 @@ Keluaran kosong berarti disertasi masih superset.
 Tanyakan satu hal: apakah ada klaim di badan teks yang bergantung padanya?
 Kalau ya, apendiks daring. Kalau tidak, suplemen. Kalau ia menopang argumen
 itu sendiri, badan teks.
+
+## Catatan 2026-09-21: penyegaran disertasi + suplemen
+
+Naskah jurnal direvisi besar hari ini (outcome utama = gate `conflict_gate`; modul
+kejahatan 7 gelombang, N komposisi 300.018; judul baru "Earthquakes and Communal
+Conflict: Collective Violence Falls, Ordinary Crime Does Not"). Disertasi dan
+suplemen disejajarkan ke sana. Cek superset dijalankan ulang dan **kosong**: delapan
+tabel yang sempat kurang (`tab_gate_primary`, `tab_gate_shocklevel`,
+`tab_crime_bywave`, `tab_covariate_estimators`, `tab_mech_summary`,
+`tab_ndis_spillover`, `tab_onset_vs30`, `tab_spatial_placebo`) kini ada di disertasi.
+
+Halaman terkompilasi hari ini: jurnal 115 (badan + apendiks daring), suplemen 110,
+disertasi 225. Gate angka prosa (`1. dofiles/coverage/check_prose_numbers.py`)
+sekarang memeriksa ketiga berkas secara default.
+
+Label yang hanya ada di jurnal dan dipetakan ke padanan disertasi: `subsec:preferred`
+di jurnal = seksi gate, di disertasi seksi gate berlabel `subsec:gate` dan
+`subsec:preferred` tetap menunjuk estimasi komposit; `app:level_detail`,
+`app:estimator_detail`, `app:mech_narrative`, `app:comp_assumption`,
+`app:pretrend_families`, `app:onset_full`, `app:het_detail` semuanya berlabel inline
+di badan disertasi.

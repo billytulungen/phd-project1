@@ -14,13 +14,16 @@ Tiap angka mirip-koefisien di prosa diklasifikasi:
   YATIM  tidak ada di mana pun
 
 Pakai:  python3 check_prose_numbers.py [--cutoff EPOCH] [file.tex ...]
+Default memeriksa jurnal, suplemen, DAN disertasi.
 Keluar 1 kalau ada BASI atau YATIM di badan teks (sebelum \\appendix).
 """
 import re, sys, pathlib, collections
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PAPER = ROOT / "6. paper"
-DEFAULT = ["paper1_journal.tex", "paper1_supplement.tex"]
+# [2026-09-21] Disertasi ikut diperiksa: ia wajib superset jurnal + suplemen,
+# jadi angka basi di sana sama fatalnya.
+DEFAULT = ["paper1_journal.tex", "paper1_supplement.tex", "paper1_dissertation.tex"]
 # mtime 4. cleandata/analysis_panel_nb2005.dta saat panel dibangun ulang
 CUTOFF = 1789107549
 

@@ -1,9 +1,42 @@
 \begin{table}[htbp]
 \centering
+\caption{Incidence of the Four Acts of Disorder, by Wave\\
+  \textit{All four are recorded by the same official, on the same form, over the
+  same recall window; theft is an order of magnitude more common than the rest.}}
+\label{tab:crime_bywave}
+\footnotesize
+\input{tables/tab_crime_bywave_nb2005.tex}
+\end{table}
+\efloatseparator
+ 
+\begin{table}[htbp]
+\centering
 \caption{Descriptive Statistics: Medium and High Seismic-Hazard Zones}
 \label{tab:descriptive}
 \footnotesize
 \input{tables/tab_descriptive_nb2005.tex}
+\end{table}
+\efloatseparator
+ 
+\begin{table}[htbp]
+  \centering
+  \caption{The Level Effect on Three Measures of Communal Conflict\\
+    \textit{The definition-stable gate is the measure least dependent on
+    comparisons made across provinces, and the only one with a clean pre-trend.}}
+  \label{tab:gate_primary}
+  \footnotesize
+  \input{tables/tab_gate_primary_nb2005.tex}
+\end{table}
+\efloatseparator
+ 
+\begin{table}[htbp]
+  \centering
+  \caption{Earthquake-Level Inference on the Mass-Brawl Gate\\
+    \textit{The effect holds when earthquakes are weighted by the villages they
+    treat, and is not detectable as an unweighted average across shocks.}}
+  \label{tab:gate_shocklevel}
+  \footnotesize
+  \input{tables/tab_gate_shocklevel_nb2005.tex}
 \end{table}
 \efloatseparator
  
@@ -44,8 +77,8 @@
 \begin{table}[htbp]
   \centering
   \caption{The Composition Contrast Before and After Exposure\\
-    \textit{No pre-exposure divergence, a sharp jump at exposure: the test the
-    first-time margin fails.}%
+    \textit{The near pre-exposure period is flat under the preferred
+    specification; the distant binned endpoint is not.}%
     \label{tab:comp_placebo_timing}}
   \small
   \input{tables/tab_comp_placebo_timing_nb2005.tex}

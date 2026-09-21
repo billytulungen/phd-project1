@@ -1,0 +1,39 @@
+% tab_gate_primary_nb2005.tex
+% DIBANGKITKAN OTOMATIS oleh 1. dofiles/17_gate_primary_nb2005.do
+% JANGAN DIEDIT TANGAN.
+\begin{tabular}{lccc}
+\toprule
+ & Mass-brawl gate & Subtype composite & \emph{Warga} subtype \\
+ & (definition-stable) & (\texttt{conflict\_any}) & \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel A. Effect of first exposure at MMI \(\geq\) VI}} \\
+Village \(+\) wave FE &  -0.0165 &  -0.0199 &  -0.0075 \\
+  & (0.0035) & (0.0033) & (0.0026) \\
+Village \(+\) province \(\times\) wave FE &  -0.0155 &  -0.0136 &  -0.0025 \\
+  & (0.0042) & (0.0040) & (0.0032) \\
+\quad \(p\) & 0.0002 & 0.0008 & 0.4418 \\
+\addlinespace
+Pre-exposure mean & 0.0670 & 0.0624 & 0.0372 \\
+Effect as \% of that mean &  -23.2 &  -21.7 &   -6.7 \\
+\% of wave-FE estimate retained &   94.3 &   68.1 &   33.4 \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Panel B. Gate in event time, endpoints binned, reference \(t_{-1}\)}} \\
+\quad \(t_{\leq -5}\) (binned) &  -0.0238 &  -0.0070 & \\
+  & (0.0087) & (0.0098) & \\
+\quad \(t_{-4}\) &  -0.0118 &  -0.0033 & \\
+  & (0.0088) & (0.0095) & \\
+\quad \(t_{-3}\) &  -0.0037 &  -0.0086 & \\
+  & (0.0088) & (0.0099) & \\
+\quad \(t_{-2}\) &   0.0120 &   0.0048 & \\
+  & (0.0066) & (0.0079) & \\
+\quad \(t_{0}\) &  -0.0215 &  -0.0183 & \\
+  & (0.0054) & (0.0063) & \\
+\quad \(t_{+1}\) &  -0.0195 &  -0.0242 & \\
+  & (0.0057) & (0.0069) & \\
+\quad joint \(p\), interior leads &  0.067 &  0.594 & \\
+\quad joint \(p\), incl.\ binned &  0.005 &  0.682 & \\
+\midrule
+Observations &      303,457 &      303,457 &      303,457 \\
+\bottomrule
+\multicolumn{4}{p{0.92\textwidth}}{\footnotesize The mass-brawl gate is the survey's own yes/no item on whether any mass brawl occurred in the village in the past twelve months, asked in identical terms in every wave from 2005 to 2024. The subtype composite is the union of the named communal subtypes, which coincides with the gate in 2005 and is progressively narrower thereafter, so it carries a definitional trend that wave effects absorb in level but not in interaction with treatment. Panel A reports the absorbing first-exposure effect under the two fixed-effect structures the paper compares; the row labelled \% of wave-FE estimate retained is the ratio of the province-by-wave coefficient to the wave-FE coefficient, and is the quantity of interest for how much of each estimate is between-province rather than within. Panel B reports the gate in event time on the same sample with the always-treated cohort dropped, endpoints binned rather than discarded so that the reference period is \(t_{-1}\) alone. Standard errors clustered at the village.}\\
+\end{tabular}

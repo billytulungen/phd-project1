@@ -5,8 +5,10 @@ jadi ekstraksi mengikuti layout, bukan pola penomoran. Skala identik di ketigany
 Podes 2014 memakai konstruk biner yang berbeda dan TIDAK disertakan.
 Output: 3. temp/gotong_panel.csv  (id_parent_2003 x year_podes)
 """
+import os
 import pandas as pd
-R='/Users/billytulungen/PhD Project/2. paper 1'
+# Akar proyek: hormati PROJECT_ROOT bila diset (replikasi), jika tidak jalur penulis.
+R=os.environ.get('PROJECT_ROOT','/Users/billytulungen/PhD Project/2. paper 1')
 SPEC={2018:('00. rawdata/PODES/PODES 2018/podes18.dta','r809a','r809b'),
       2021:('00. rawdata/PODES/PODES 2021/podes21_desa_3.dta','r808a','r808b'),
       2024:('00. rawdata/PODES/PODES 2024/podes2024_desa_02.dta','r808a','r808b')}

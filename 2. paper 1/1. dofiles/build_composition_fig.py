@@ -5,25 +5,60 @@
 # stacked_event_specific tidak dapat diverifikasi 1:1 (sampel common lebih ketat),
 # dan salah label akan menjadi kesalahan faktual. Nama ada di Figure 2 dan
 # tabel audit gempa di appendix.
+# [2026-09-21] Panel A and the bootstrap CI were TYPED constants (theft 0.0576,
+# CI [0.020, 0.155]) that no longer matched the tables they claimed as source
+# (theft 0.0429; CI [0.010, 0.142] after the 7-wave crime module). Both are now
+# parsed from the exporter tables, so the figure cannot drift from Table 2 again.
+# Registered as master step B5.6b (after B5.5 writes tab_composition_common and
+# B5.6 writes tab_composition_shocklevel + comp_event.dta).
+import os, re, sys
 import pandas as pd, numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+
+ROOT = os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1")
+os.chdir(ROOT)
 
 NAVY, MAROON, GREY = "#1F3864", "#8B1A1A", "#7F7F7F"
 plt.rcParams.update({"font.family":"serif","font.size":9,
     "axes.edgecolor":"#333333","axes.linewidth":0.8})
 
 # --- Panel A: common sample, village+wave FE, no controls ---
-outc = [("Theft",0.0576,0.0086),("Assault",-0.0035,0.0047),
-        ("Warga",-0.0054,0.0027),("Robbery",-0.0137,0.0036),
-        ("Communal",-0.0152,0.0036)]
+# Source: 5. output/tables/tab_composition_common_nb2005.tex (B5.5). Column order
+# is read from the header row, coefficients from the "Absorbing $D_{treat}$" row
+# and SEs from the parenthesised row that follows it.
+def _cells(line):
+    return [c.strip() for c in line.rstrip("\\\n ").split("&")]
+_num = re.compile(r"-?\d+\.\d+")
+TAB_A = "5. output/tables/tab_composition_common_nb2005.tex"
+lines = open(TAB_A, encoding="utf-8").read().splitlines()
+hdr = next(l for l in lines if "Communal" in l and "Theft" in l)
+names = [re.sub(r"\\multicolumn\{1\}\{c\}\{(.*?)\}", r"\1", c) for c in _cells(hdr)[1:]]
+i_b = next(i for i, l in enumerate(lines) if l.startswith("Absorbing $D_{treat}$"))
+betas = [float(_num.search(c).group()) for c in _cells(lines[i_b])[1:]]
+ses   = [float(_num.search(c).group()) for c in _cells(lines[i_b + 1])[1:]]
+if not (len(names) == len(betas) == len(ses) == 5):
+    sys.exit(f"GAGAL membaca Panel A dari {TAB_A}: {names} {betas} {ses}")
+# plotting order: Theft on top, then the rest as in the original figure
+order = ["Theft", "Assault", "Warga", "Robbery", "Communal"]
+_d = dict(zip(names, zip(betas, ses)))
+outc = [(nm, _d[nm][0], _d[nm][1]) for nm in order]
+print("Panel A (from table):", outc)
 
 # --- Panel B ---
 d = pd.read_stata("3. temp/comp_event.dta").sort_values("d_e").reset_index(drop=True)
 tvw = (d.d_e*d.n_treat).sum()/d.n_treat.sum()
 eqm = d.d_e.mean()
-CI_LO, CI_HI = 0.020, 0.155          # bootstrap gempa, 9.999 draw, seed 42
+# Earthquake bootstrap CI (9,999 draws, seed 42), read from B5.6's table rather
+# than typed: rows "95\% CI lower bound" / "95\% CI upper bound", Divergence column.
+TAB_B = "5. output/tables/tab_composition_shocklevel_nb2005.tex"
+_tb = open(TAB_B, encoding="utf-8").read().splitlines()
+def _row(label):
+    l = next(x for x in _tb if x.startswith(label))
+    return float(_num.search(_cells(l)[-1]).group())
+CI_LO, CI_HI = _row("95\\% CI lower bound"), _row("95\\% CI upper bound")
+print(f"bootstrap CI (from table): [{CI_LO:.3f}, {CI_HI:.3f}]")
 
 fig, (axA, axB) = plt.subplots(1, 2, figsize=(11, 4.4),
                                gridspec_kw={"width_ratios":[1, 1.15]})

@@ -8,7 +8,8 @@ capture log close master   // in case a previous master run was interrupted
 ********************************************************************************
 * 00_master_paper1_nb2005.do
 * CANONICAL replication master for Paper 1:
-*   "Motive Without Mobilization: Earthquakes and Communal Conflict in Indonesia"
+*   "Earthquakes and Communal Conflict: Collective Violence Falls, Ordinary Crime Does Not"
+*   (title updated 2026-09-21; the live title is the 6. paper/paper1_journal.tex title page)
 *
 * FULL FLOW: Tier A (raw BPS/GIS -> clean village panel) + Tier B (analysis ->
 *   robustness -> mechanisms -> tables -> figures). Every do-file is self-contained
@@ -218,16 +219,33 @@ if `run_tierA' {
     }
     di as text "[guard] sumber data eksternal terkonfirmasi (drive BILLY ter-mount)."
 
+    * A.0 (registered 2026-09-21): the 2003-parent chain crosswalk. A.1 READS
+    * 3. temp/chain_crosswalk_to_2003.csv (clean_podes_0024.do L17815, to build
+    * crosswalk_all_waves_to_2003.dta) and A.2 only filters it, yet the builder
+    * ran in no master: A.2 invoked it conditionally, only when the CSV was absent.
+    * Needs the raw BPS MFD crosswalk DBFs and the PODES 2003 id file (00. rawdata).
+    _step   "A.0"  "1. dofiles/auxiliary/build_chain_crosswalk.do"            // -> 3. temp/chain_crosswalk_to_2003.csv
     _step   "A.1"  "1. dofiles/clean_raw/clean_podes_0024.do"                 // raw PODES 2005-2024 -> harmonized panel
     _step   "A.2"  "1. dofiles/02_build_crosswalk_nb2005.do"                  // chain crosswalk -> chain_crosswalk_to_2005.csv
     _step   "A.3"  "1. dofiles/03_clean_podes_nb2005.do"                      // clean outcome/covariate panel
     _step   "A.4"  "1. dofiles/04b_build_peta_nb2005.do"                      // village boundary polygons (baseline map)
+    * A.4b (registered 2026-09-21): one representative point per id_parent_2005
+    * village. The CSV had NO producer in the live tree although Conley SEs (B4.2),
+    * the SUTVA donut (B4.4b), displacement rings (B4.3c), NDIS spillover (B4.6b),
+    * the spatial placebo (B4.4a) and the local calipers (V.33) all read it.
+    * Reconstructed from the file itself: representative_point() of A.4's polygons
+    * matches all 72,744 rows to the millimetre (verified 2026-09-21).
+    _pystep "A.4b" "`GIS_PYTHON'" "1. dofiles/gis/07_build_village_centroids.py"  // -> 3. temp/village_centroids_p2005.csv
     _pystep "A.5a" "`GIS_PYTHON'" "1. dofiles/gis/04a_mmi_spatial_join_native.py"  // ShakeMap MMI raster -> village
     _step   "A.5b" "1. dofiles/05c_mmi_join_nb2005.do"                        // mean-then-max -> annual village MMI
     _pystep "A.6a" "`GIS_PYTHON'" "1. dofiles/gis/04b_krb_spatial_join_native.py"  // KRB seismic zone -> village
     _step   "A.6b" "1. dofiles/06c_krb_join_nb2005.do"                        // in_sample (KRB Med/High) flag
     _step   "A.7"  "1. dofiles/07b_merge_nb2005.do"                           // -> 4. cleandata/podes_mmi_native_b2005.dta
     _pystep "A.8"  "`GIS_PYTHON'" "1. dofiles/gis/10_build_event_assignment.py"    // event-village assignment -> tab_event_audit
+    * A.8b (registered 2026-09-21): re-anchor the chain crosswalk to id_parent_2005.
+    * A.9, B0.0pre, B0.0b and B4.13b all read chain_crosswalk_to_2005.csv; its
+    * builder ran in no master. Needs A.0's output and the raw MFD DBFs.
+    _step   "A.8b" "1. dofiles/auxiliary/build_chain_crosswalk_2005.do"       // -> 3. temp/chain_crosswalk_to_2005.csv
     * id_parent_2005 canonical panel (2005 parent boundaries; unit-equivalent):
     _step   "A.9"  "1. dofiles/12_reanchor2005/12a_collapse_podes_p2005.do"   // collapse to id_parent_2005
     * A.9b REGISTERED 2026-08-15. This producer existed but ran in no master --
@@ -239,6 +257,17 @@ if `run_tierA' {
     _pystep "A.9b" "`GIS_PYTHON'" "1. dofiles/12_reanchor2005/06_build_exposure_windowed_p2005.py"  // -> 3. temp/exposure_windowed_p2005.csv
     _step   "A.10" "1. dofiles/12_reanchor2005/12b_merge_mmi_p2005.do"        // merge MMI -> podes_mmi_p2005_b2005.dta
     _step   "A.11" "1. dofiles/12_reanchor2005/12d_build_firstexp_p2005.do"   // windowed first exposure (p2005)
+
+    * -- [A.INT] Tier-A intermediate builders (registered 2026-09-21) -----------
+    * Each reads raw or licensed microdata and writes a 3. temp/ input that a
+    * Tier-B step consumes. None ran in any master before today, so the files on
+    * disk could not be rebuilt by shipped code (AEA replication audit, item 2).
+    * Consumers in brackets. Each script guards its own external-drive inputs.
+    _pystep "A.12" "`GIS_PYTHON'" "1. dofiles/gis/09_build_polarization.py"       // Bazzi + IPUMS -> polarization_kab.csv [B5.0b, B5.9, W.9, W.10]
+    _pystep "A.13" "`GIS_PYTHON'" "1. dofiles/gis/08_snpk_build.py"              // SNPK/NVMS -> snpk_panel_kab_2005_2014.csv [B3.9, W.16-W.19]
+    _pystep "A.14" "`GIS_PYTHON'" "1. dofiles/mechanism/build_gotong.py"         // raw PODES 2018/21/24 -> gotong_panel.csv [B7.10]
+    _pystep "A.15" "`GIS_PYTHON'" "1. dofiles/gis2025/08_build_placebo_admin.py"  // raw PODES -> placebo_admin_nb2005.csv [B7.7, V.30, W.36]
+    _pystep "A.16" "`GIS_PYTHON'" "1. dofiles/gis2025/08_build_altmmi_zonal.py"   // ShakeMap zonal stats -> firstexp_altmmi_nb2005.csv, village_area_2003.csv [B7.8]
 }
 
 * -- Guard: required inputs for Tier B ----------------------------------------
@@ -311,6 +340,16 @@ if `run_prep' {
 * [B1] MAIN RESULTS  ->  tab_main_windowed, tab_descriptive
 ********************************************************************************
 if `run_main' {
+    * B1.0 (2026-09-21): the outcome the design actually intends. The paper
+    * describes its outcome as "whether any mass brawl occurred", which is the
+    * survey gate, identical in wording 2005-2024. Estimation had run on
+    * conflict_any = the communal SUBTYPE UNION, which equals the gate in 2005
+    * and is 33.7 percent narrower by 2024. This step estimates the core level
+    * result on all three measures so they can be read together.
+    _step "B1.0" "1. dofiles/17_gate_primary_nb2005.do"                        // -> tab_gate_primary_nb2005.tex
+    * B1.0b: earthquake-level inference on the gate. Treatment is assigned by
+    * shocks, not villages, so village clustering overstates precision.
+    _step "B1.0b" "1. dofiles/18_gate_shocklevel_nb2005.do"                     // -> tab_gate_shocklevel_nb2005.tex
     _step "B1.1" "1. dofiles/06_analysis_main_windowed_nb2005.do"
 }
 
@@ -479,6 +518,10 @@ if `run_ident' {
     // Registered 2026-07-20: unregistered orphan (log was 12 Jul, pre-data-layer-fix)
     // feeding the Village Boundary Harmonization appendix (main.tex L2490-2499:
     // -0.0161, N 207,116, CS -0.0148, fallback-drop -0.0191). Uses no controls.
+    * B4.13b (registered 2026-09-21): rebuild the pemekaran/fallback flags that
+    * B4.14 merges on. The builder has existed since 2026-08-04 but ran in no
+    * master, so the appendix rested on a leftover CSV. Reads 4. cleandata + 3. temp only.
+    _step   "B4.13b" "1. dofiles/auxiliary/build_crosswalk_flags_nb2005.do"   // -> 3. temp/crosswalk_flags_nb2005.csv (feeds B4.14)
     _step   "B4.14" "1. dofiles/08_crosswalk_robust_nb2005.do"              // -> crosswalk/harmonization appendix
     // Registered 2026-07-20: unregistered orphan (log 13 Jul, pre-fix) and the sole
     // source of the 300-random-partition claim in the event-inference appendix
@@ -546,6 +589,11 @@ if `run_mech' {
     _step "B5.4" "1. dofiles/09_mechanism_het_nb2005.do"                     // -> tab_mechanism_het
     _step "B5.5" "1. dofiles/15_common_sample_mechanism_nb2005.do"           // -> tab_composition_common
     _step "B5.6" "1. dofiles/25_composition_shocklevel_nb2005.do"            // -> tab_composition_shocklevel
+    * B5.6b (registered 2026-09-21): fig_composition_nb2005.pdf, the two-panel
+    * composition figure the manuscript includes. Its builder ran in no master and
+    * carried Panel A and the bootstrap CI as typed constants; it now reads them
+    * from B5.5's and B5.6's tables and Panel B from B5.6's comp_event.dta.
+    _pystep "B5.6b" "`GIS_PYTHON'" "1. dofiles/build_composition_fig.py"       // -> 5. output/figures/fig_composition_nb2005.pdf
     _step "B5.7" "1. dofiles/09_mech_mobilization_nb2005.do"                 // mobilization channel
     _step "B5.8" "1. dofiles/09_mech_socialcapital_nb2005.do"               // social capital channel
     _step "B5.9" "1. dofiles/09_mech_polarization_het_nb2005.do"             // polarization heterogeneity
@@ -693,6 +741,9 @@ _step   "V.23" "1. dofiles/73_onset_inference_table_nb2005.do"          // -> ta
 _step   "V.28" "1. dofiles/75_onset_trigger_mechanism_nb2005.do"      // apakah pencurian naik di lengan onset (jalur pemicu)
 _step   "V.29" "1. dofiles/76_signal_moderator_table_nb2005.do"     // -> tab_signal_moderator_nb2005.tex (menggantikan 56/56b sebagai sumber tabel)
 _step   "V.30" "1. dofiles/77_placebo_admin_table_nb2005.do"       // -> tab_placebo_admin_nb2005.tex (menggantikan builder Python yang berkoefisien keras)
+* V.31b (2026-09-21): descriptive incidence of the four acts by wave. The
+* manuscript's title outcomes previously appeared in no descriptive table.
+_step   "V.31b" "1. dofiles/mechanism/16_crime_bywave_table_nb2005.do"  // -> tab_crime_bywave_nb2005.tex
 _step   "V.31" "1. dofiles/78_composition_provwave_table_nb2005.do"  // -> tab_composition_provwave_nb2005.tex (memperbaiki blok ringkasan 50 yang r(table)-nya kosong)
 _step   "V.32" "1. dofiles/79_onset_fullhistory_nb2005.do"          // -> tab_onset_fullhistory_nb2005.tex (klasifikasi onset dari SELURUH gelombang pra-gempa)
 _pystep "V.33" "`GIS_PYTHON'" "1. dofiles/gis/12_build_local_calipers.py"    // jarak episentrum, caliper tetangga berlawanan, grid 25 km, bearing
@@ -721,7 +772,7 @@ _step   "V.37d" "1. dofiles/87_eventstudy_uniform_bands_nb2005.do"              
 * kovariat yang menghasilkan hasilnya.
 _step   "V.37e" "1. dofiles/88_covariate_estimators_nb2005.do"                    // reg/ipw/dripw berdampingan             // -> tab_onset_vs30_nb2005.tex (keseimbangan tanah, penyerapan desil Vs30, interaksi tanah lunak)
 _step   "V.38" "1. dofiles/84_onset_placebo_timing_nb2005.do"        // -> tab_onset_placebo_timing_nb2005.tex (plasebo timing untuk lengan onset; GAGAL, dilaporkan)
-_step   "V.39" "1. dofiles/85_composition_placebo_timing_nb2005.do"  // -> tab_comp_placebo_timing_nb2005.tex (plasebo timing untuk kontras komposisi; LOLOS)
+_step   "V.39" "1. dofiles/85_composition_placebo_timing_nb2005.do"  // -> tab_comp_placebo_timing_nb2005.tex (plasebo timing kontras komposisi; lolos di lead interior, bin jauh tetap menolak)
 _step   "V.24" "1. dofiles/39b_robbery_pretrend_nb2005.do"             // pra-tren perampokan, penganiayaan, dan selisih theft-robbery
 _step   "V.25" "1. dofiles/39c_robbery_pretrend_window_nb2005.do"      // diagnostik: lead mana yang menggerakkan penolakan
 _step   "V.26" "1. dofiles/39d_robbery_pretrend_trace_nb2005.do"       // telusuri: isi sel lead, patahan kalender, blok bersambung
@@ -803,6 +854,7 @@ _pystep "Z.1b" "`GIS_PYTHON'" "1. dofiles/coverage/sync_paper_tables.py"
 * tidak diperbarui tidak bisa lolos tanpa suara.
 _pystep "Z.1c" "`GIS_PYTHON'" "1. dofiles/coverage/run_all_builders.py"
 
+
 * ── Z.1d: GERBANG VERIFIKASI ANGKA ───────────────────────────────────────────
 * Ditambahkan 2026-09-08 sesudah tiga cacat angka ditemukan yang semuanya lolos
 * berbulan-bulan karena tidak ada satu langkah pun yang membandingkan naskah
@@ -864,6 +916,21 @@ _pystep "Z.1h" "`GIS_PYTHON'" "1. dofiles/coverage/check_table_provenance.py"
 * berjalan sebagai PERINGATAN, bukan kegagalan, karena angka yang dihitung dari
 * tabel (selisih, persentase) atau berasal dari berkas lain akan ikut tertandai.
 _pystep "Z.1i" "`GIS_PYTHON'" "1. dofiles/coverage/check_prose_vs_table.py"
+
+* [2026-09-21] Z.1c-pkg dipindah KE BAWAH seluruh gerbang verifikasi.
+* Paket replikasi harus dibangun dari keluaran yang SUDAH lolos Z.1d-Z.1i,
+* bukan dari keluaran yang belum diperiksa; kalau dibangun lebih dulu, deposit
+* bisa berisi tabel yang kemudian ditolak gerbang.
+* -- Z.1c-pkg: REBUILD THE REPLICATION DEPOSIT --------------------------------
+* Registered 2026-09-21. replication_package/ is derived from the live tree and
+* froze every time it was synced by hand: the deposit master called "1. dofiles/"
+* 204 times while shipping its scripts in code/ (every child failed silently
+* with r(601) under `capture noisily`), 16 registered steps were missing, and the
+* docs named a config.do and setup.do that did not exist. Must run AFTER Z.1c
+* because it copies numbers_auto.tex and 6. paper/tables/ and pulls the headline
+* numbers from numbers_auto.tex. It rewrites deposit paths (1. dofiles/ -> code/),
+* fixes the manuscript graphicspath, and generates config.do, setup.do and run.sh.
+_pystep "Z.1c-pkg" "`GIS_PYTHON'" "1. dofiles/coverage/rebuild_replication_package.py"
 
 * ── Z.2: bersihkan scratch di 3. temp ────────────────────────────────────────
 * `3. temp/` bukan folder scratch meski namanya begitu: di dalamnya bercampur

@@ -32,8 +32,11 @@ import glob
 import numpy as np
 import pandas as pd
 
-B = "/Users/billytulungen/PhD Project/2. paper 1/00. rawdata/PODES"
-T = "/Users/billytulungen/PhD Project/2. paper 1/3. temp"
+import os
+# Akar proyek: hormati PROJECT_ROOT bila diset (replikasi), jika tidak jalur penulis.
+_ROOT = os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1")
+B = f"{_ROOT}/00. rawdata/PODES"
+T = f"{_ROOT}/3. temp"
 
 def age(s):
     x = pd.to_numeric(s, errors="coerce")
