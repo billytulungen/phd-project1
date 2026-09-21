@@ -39,7 +39,7 @@ di as text "==== 19_mechanism_inputs_7wave  $S_DATE $S_TIME ===="
 
 import delimited "3. temp/mech_fresh_p2005.csv", clear stringcols(1)
 replace id_parent_2005 = string(real(id_parent_2005), "%010.0f") if !mi(real(id_parent_2005))
-keep id_parent_2005 year_podes gotong_any siskam_build n_linmas n_masjid n_worship n_tki agri_income
+keep id_parent_2005 year_podes gotong_any siskam_build n_linmas n_masjid n_worship n_tki agri_income ew_disaster
 tempfile mech
 save `mech'
 
@@ -76,7 +76,7 @@ gen byte lag2    = (rel ==  2)
 gen byte lag3    = (rel ==  3)
 gen byte lagfar  = (rel >=  4 & rel != -99)
 
-local VARS n_linmas siskam_build n_worship n_masjid n_tki agri_income gotong_any
+local VARS n_linmas siskam_build n_worship n_masjid n_tki agri_income gotong_any ew_disaster
 local k = 0
 foreach v of local VARS {
     local ++k
@@ -110,14 +110,31 @@ foreach v of local VARS {
     * endpoint-binned pre-trend, always-treated dropped
     preserve
         drop if g_wave == 2
-        quietly reghdfe `v' leadfar lead4 lead3 lead2 lag0 lag1 lag2 lag3 lagfar, ///
+        * a short series may not identify every lead; build the list from what
+        * actually has support rather than assuming all four exist.
+        local LEADS ""
+        foreach L in leadfar lead4 lead3 lead2 {
+            quietly count if `L' == 1 & !missing(`v')
+            if r(N) > 50 local LEADS "`LEADS' `L'"
+        }
+        capture quietly reghdfe `v' `LEADS' lag0 lag1 lag2 lag3 lagfar, ///
             absorb(village_code provwave) vce(cluster village_code)
-        quietly test lead4 lead3 lead2
-        global PTI`k' = r(p)
-        di as result "  RESULT `v' pretrend interior leads p=" %6.4f r(p)
-        quietly test leadfar lead4 lead3 lead2
-        global PTA`k' = r(p)
-        di as result "  RESULT `v' pretrend incl binned  p=" %6.4f r(p)
+        if _rc {
+            global PTI`k' = .
+            global PTA`k' = .
+            di as error "  RESULT `v' pretrend NOT ESTIMABLE (rc=" _rc ")"
+        }
+        else {
+            capture quietly test `LEADS'
+            if _rc {
+                global PTA`k' = .
+                di as error "  RESULT `v' pretrend joint test failed"
+            }
+            else {
+                global PTA`k' = r(p)
+                di as result "  RESULT `v' pretrend joint (`LEADS') p=" %6.4f r(p)
+            }
+        }
     restore
 }
 
@@ -138,7 +155,8 @@ local lbl4 "Mosques"
 local lbl5 "Migrant workers"
 local lbl6 "Agriculture main income"
 local lbl7 "Any \emph{gotong royong}"
-forvalues j = 1/7 {
+local lbl8 "Disaster early-warning system"
+forvalues j = 1/8 {
     file write `fh' "`lbl`j''"
     file write `fh' " & " %2.0f (${NW`j'})
     file write `fh' " & " %8.3f (${MEAN`j'})

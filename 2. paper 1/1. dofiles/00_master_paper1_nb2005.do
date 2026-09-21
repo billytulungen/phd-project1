@@ -354,6 +354,21 @@ if `run_main' {
     * section previously judged these on the five-wave panel; with 2011 and
     * 2014 restored each has two more periods and a longer pre-window.
     _step "B1.0c" "1. dofiles/19_mechanism_inputs_7wave_nb2005.do"               // -> tab_mech_inputs7_nb2005.tex
+    * B1.0d: does the ShakeMap treatment predict the village's OWN report that an
+    * earthquake occurred? PODES asks this in every wave from 2008 and the
+    * project had never used it. It is the only independent check available on
+    * the pre-2013 reconstructed ShakeMap products.
+    _step "B1.0d" "1. dofiles/20_quake_selfreport_validation_nb2005.do"         // -> tab_quake_selfreport_nb2005.tex
+    * B1.0e: the dCdH weight decomposition. The paper answers the negative-
+    * weighting critique with Goodman-Bacon alone, which decomposes by comparison
+    * TYPE. This reports the weights on the individual ATTs, which is the object
+    * the critique is actually stated in terms of.
+    _step "B1.0e" "1. dofiles/21_twfe_weights_nb2005.do"                        // -> tab_twfe_weights_nb2005.tex
+    * B1.0f: HonestDiD on the gate. The paper names the HonestDiD bounds, not the
+    * pre-trend tests, as its binding constraint, and the gate had never been put
+    * through them. Mirrors 36_honestdid_preferred so the two are comparable.
+    _step "B1.0f" "1. dofiles/22_honestdid_gate_nb2005.do"                      // -> log only
+
     _step "B1.1" "1. dofiles/06_analysis_main_windowed_nb2005.do"
 }
 

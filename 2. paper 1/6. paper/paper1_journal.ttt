@@ -10,6 +10,17 @@
 \efloatseparator
  
 \begin{table}[htbp]
+  \centering
+  \caption{Does the ShakeMap Treatment Predict the Village's Own Report?\\
+    \textit{An independent check on the pre-2013 reconstructed products, from the
+    village census disaster block.}}
+  \label{tab:quake_selfreport}
+  \footnotesize
+  \input{tables/tab_quake_selfreport_nb2005.tex}
+\end{table}
+\efloatseparator
+ 
+\begin{table}[htbp]
 \centering
 \caption{Descriptive Statistics: Medium and High Seismic-Hazard Zones}
 \label{tab:descriptive}
@@ -76,6 +87,17 @@
  
 \begin{table}[htbp]
   \centering
+  \caption{Capacity Inputs Treated as Outcomes\\
+    \textit{Only one input passes its own pre-exposure test, and the inputs that
+    move most move against the account we favour.}}
+  \label{tab:mech_inputs7}
+  \footnotesize
+  \input{tables/tab_mech_inputs7_nb2005.tex}
+\end{table}
+\efloatseparator
+ 
+\begin{table}[htbp]
+  \centering
   \caption{The Composition Contrast Before and After Exposure\\
     \textit{The near pre-exposure period is flat under the preferred
     specification; the distant binned endpoint is not.}%
@@ -113,6 +135,17 @@
   \caption{Collective Capacity After Strong Shaking\label{tab:gotong}}
   \small
   \input{tables/tab_gotong_nb2005.tex}
+\end{table}
+\efloatseparator
+ 
+\begin{table}[htbp]
+  \centering
+  \caption{Weights the Two-Way Estimator Places on the Underlying Effects\\
+    \textit{Negative weights are a small share of the gross mass, so the estimate
+    is not an artifact of sign reversal.}}
+  \label{tab:twfe_weights}
+  \footnotesize
+  \input{tables/tab_twfe_weights_nb2005.tex}
 \end{table}
 \efloatseparator
  

@@ -83,6 +83,9 @@ WAVES = {
          "n_worship": (["r703a","r703c","r703d","r703e"], "sum"),
          "n_tki": (["r404b"], cnt), "crime_theft": (["r1203a01"], eq1),
          "crime_robbery": (["r1203a02"], eq1), "crime_assault": (["r1203a06"], eq1),
+         "quake_self": (["r513d_2"], eq1),
+         "quake_deaths": (["r513d_5"], cnt),
+         "quake_loss": (["r513d_6"], cnt),
          "agri_income": (["r402"], eq1)}),
  2011: dict(files=[f"{B}/PODES 2011/podes11.dta"], key="iddesa",
    vars={"gotong_any": (["r808"], eq1), "n_linmas": (["r1310"], cnt),
@@ -91,7 +94,9 @@ WAVES = {
          "n_tki": (["r402a","r402b"], "sum"),
          "crime_theft": (["r130301k"], eq1),
          "crime_robbery": (["r130302k"], eq1),
-         "crime_assault": (["r130304k"], eq1)}),
+         "crime_assault": (["r130304k"], eq1),
+         "quake_self": (["r60104k2"], eq1),
+         "quake_deaths": (["r60104k4"], "sum")}),
  2014: dict(files=[f"{B}/PODES 2014/podes14.dta"], key="r101+r102+r103+r104",
    vars={"gotong_any": (["r807a"], eq1), "siskam_build": (["r1304a"], eq1),
          "n_linmas": (["r1305"], cnt), "n_masjid": (["r803a"], cnt),
@@ -99,7 +104,10 @@ WAVES = {
          "n_tki": (["r403b1","r403b2"], "sum"), "agri_income": (["r404a"], eq1),
          "crime_theft": (["r1303a01"], eq1),
          "crime_robbery": (["r1303a02"], eq1),
-         "crime_assault": (["r1303a06"], eq1)}),
+         "crime_assault": (["r1303a06"], eq1),
+         "quake_self": (["r601d_k2"], eq1),
+         "quake_deaths": (["r601d_k4","r601d_k6","r601d_k8"], "sum"),
+         "ew_disaster": (["r602a"], eq1)}),
  2018: dict(files=[f"{B}/PODES 2018/podes18.dta"], key="r101+r102+r103+r104",
    vars={"gotong_any": (["r809a"], lt3), "gotong_high": (["r809a"], eq1),
          "siskam_build": (["r1304a"], eq1), "n_linmas": (["r1305"], cnt),
@@ -107,7 +115,10 @@ WAVES = {
          "n_worship": (["r803a","r803c","r803d","r803f"], "sum"),
          "n_tki": (["r402b1","r402b2"], "sum"),
          "crime_theft": (["r1303a01k3"], eq1),
-         "crime_robbery": (["r1303a02k3"], eq1), "crime_assault": (["r1303a04k3"], eq1), "agri_income": (["r403a"], eq1)}),
+         "crime_robbery": (["r1303a02k3"], eq1), "crime_assault": (["r1303a04k3"], eq1), "agri_income": (["r403a"], eq1),
+         "quake_self": (["r601dk2"], eq1),
+         "quake_deaths": (["r601dk4","r601dk6","r601dk8"], "sum"),
+         "ew_disaster": (["r602a"], eq1)}),
  2021: dict(files=sorted(glob.glob(f"{B}/PODES 2021/podes21_desa_*.dta")), key="r101+r102+r103+r104",
    vars={"gotong_any": (["r808a"], lt3), "gotong_high": (["r808a"], eq1),
          "siskam_build": (["r1304a"], eq1), "n_linmas": (["r1305"], cnt),
@@ -115,7 +126,10 @@ WAVES = {
          "n_worship": (["r803a","r803c","r803d","r803f"], "sum"),
          "n_tki": (["r402b1","r402b2"], "sum"),
          "crime_theft": (["r1303a01k3"], eq1),
-         "crime_robbery": (["r1303a02k3"], eq1), "crime_assault": (["r1303a04k3"], eq1), "agri_income": (["r403a"], eq1)}),
+         "crime_robbery": (["r1303a02k3"], eq1), "crime_assault": (["r1303a04k3"], eq1), "agri_income": (["r403a"], eq1),
+         "quake_self": (["r601dk2"], eq1),
+         "quake_deaths": (["r601dk4","r601dk6"], "sum"),
+         "ew_disaster": (["r604a"], eq1)}),
  2024: dict(files=sorted(glob.glob(f"{B}/PODES 2024/podes2024_desa_*.dta")), key="r101+r102+r103+r104",
    vars={"gotong_any": (["r808a"], lt3), "gotong_high": (["r808a"], eq1),
          "siskam_build": (["r1304a"], eq1), "n_linmas": (["r1305"], cnt),
@@ -123,7 +137,10 @@ WAVES = {
          "n_worship": (["r803a","r803c","r803d","r803f"], "sum"),
          "n_tki": (["r402b1","r402b2"], "sum"),
          "crime_theft": (["r1303a1k3"], eq1),
-         "crime_robbery": (["r1303a2k3"], eq1), "crime_assault": (["r1303a4k3"], eq1), "agri_income": (["r403a"], eq1)}),
+         "crime_robbery": (["r1303a2k3"], eq1), "crime_assault": (["r1303a4k3"], eq1), "agri_income": (["r403a"], eq1),
+         "quake_self": (["r601dk2"], eq1),
+         "quake_deaths": (["r601dk4","r601dk7"], "sum"),
+         "ew_disaster": (["r604a"], eq1)}),
 }
 
 def get_cols(path):
@@ -182,8 +199,8 @@ for year, w in WAVES.items():
     frames.append(out.drop(columns=["wave_id"]))
 
 allw = pd.concat(frames, ignore_index=True)
-bins = ["gotong_any", "gotong_high", "siskam_build", "crime_theft", "crime_robbery", "crime_assault", "agri_income"]
-cnts = ["n_linmas", "n_masjid", "n_worship", "n_tki"]
+bins = ["gotong_any", "gotong_high", "siskam_build", "crime_theft", "crime_robbery", "crime_assault", "agri_income", "quake_self", "ew_disaster"]
+cnts = ["n_linmas", "n_masjid", "n_worship", "n_tki", "quake_deaths", "quake_loss"]
 agg = {**{b: "max" for b in bins if b in allw}, **{c: "sum" for c in cnts if c in allw}}
 pan = allw.groupby(["id_parent_2005", "year_podes"], as_index=False).agg(agg)
 pan.to_csv(f"{T}/mech_fresh_p2005.csv", index=False)

@@ -712,6 +712,79 @@ of a past shock's effect that itself evolves over the panel. Villages that never
 
 The estimation sample is restricted to villages in the official medium and high seismic-hazard zones, which fixes the comparison set to places that could have been shaken; Appendix~\ref{app:mech_narrative} gives the construction.
 
+\paragraph{Why a threshold and not a dose.}
+Modified Mercalli Intensity is an ordinal scale, and that governs what can be done
+with it. Its categories are defined by what people feel and what buildings do, not
+by a measured quantity, and the instrumental relations that map ground motion onto
+it are logarithmic: \citet{wald1999} estimate
+$\mathrm{MMI} = 3.66\log_{10}(\mathrm{PGA}) - 1.66$ over $\mathrm{V} \leq
+\mathrm{MMI} \leq \mathrm{VIII}$, so one step on the scale corresponds to a factor
+of about $1.9$ in peak ground acceleration rather than to a fixed increment. The
+scale does not even rest on one physical quantity throughout its range: below
+about MMI VII it tracks acceleration and felt reports, above it velocity and
+damage, which is why \citet{wald1999} recommend different relations on either side.
+
+A coefficient on MMI entered linearly would therefore assert that a move from IV
+to V means the same thing as a move from VIII to IX, which is false in ground
+motion and unsupported in damage. We do not make that assertion. Treatment is a
+threshold, $\mathbf{1}\{\mathrm{MMI} \geq \mathrm{VI}\}$, which is an operation an
+ordinal scale admits, and the intensity contrasts we report compare bands within
+the same earthquake rather than fitting a slope in MMI.
+
+One step in our construction is nonetheless cardinal, and we flag it rather than
+let it pass. Averaging intensity across the raster cells inside a village treats
+MMI as though differences were comparable, which by the logarithmic relation above
+they are not: the average of MMI V and MMI VII understates the intensity implied
+by the average acceleration. Three things bound the consequence. The bias grows
+with within-village dispersion, which is small for the village polygons here; the
+estimate keeps its sign under the pixel maximum, the median and a representative
+point as well as the mean; and an exposure rebuilt from Peak Ground Acceleration,
+which is cardinal, reproduces the result at $-0.0129$ (standard error $0.0039$).
+
+\paragraph{Where the ShakeMap products come from, and whether the early ones inform.}
+One feature of this catalogue has to be stated plainly because it bears on every
+early cohort. USGS ShakeMap coverage for Indonesian events breaks at 2013.
+Products for events before that date were not produced at the time: they are
+reconstructions, generated in a single later batch from the ShakeMap Atlas, built
+from no station data and from modelled ground-motion relations rather than
+recorded intensities. From 2013 onward the products are instrumental. Our 2008 and
+2011 cohorts, and most of the 2014 cohort, therefore rest on modelled shaking,
+while the 2018, 2021 and 2024 cohorts rest on measured shaking.
+
+The usual response is to concede the point and restrict the sample. We can do
+better, because the village census contains an independent check that we had not
+previously used. From 2008 onward PODES asks each village, in its disaster block,
+whether an earthquake occurred there over the recall window. That is the village
+head's own report, collected by a different agency for a different purpose, and it
+is available for the same village-waves as the outcome.
+
+Table~\ref{tab:quake_selfreport} asks whether the ShakeMap treatment predicts it.
+It does, strongly and in both eras. Villages whose ShakeMap intensity reaches
+MMI $\geq$ VI within the window are $34$ percentage points more likely to report an
+earthquake themselves (standard error $0.7$), against a base of $7$ to $13$ percent.
+Splitting at the provenance break, the relationship is $+0.302$ (standard error
+$0.011$) in the reconstructed era and $+0.398$ ($0.011$) in the instrumental era.
+The difference is statistically clear, and its size and direction are what
+classical measurement error predicts: the reconstructed products are noisier, so
+the early treatment is attenuated, by roughly a quarter.
+
+Two things follow. The reconstructed ShakeMaps carry real information about which
+villages were shaken, rather than being an artifact of the modelling, which is the
+substantive question the provenance objection raises. And because attenuation
+biases toward zero, our early-cohort estimates are conservative rather than
+inflated. What the check cannot do is rule out that the measurement error is
+correlated with something else; it bounds the concern rather than closing it.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Does the ShakeMap Treatment Predict the Village's Own Report?\\
+    \textit{An independent check on the pre-2013 reconstructed products, from the
+    village census disaster block.}}
+  \label{tab:quake_selfreport}
+  \footnotesize
+  \input{tables/tab_quake_selfreport_nb2005.tex}
+\end{table}
+
 An ACLED-based cross-check is described in Appendix~\ref{app:mech_narrative}.
 
 \subsection{Descriptive Statistics}
@@ -971,18 +1044,31 @@ motivated the province-by-wave specification, that seismic zones sit
 disproportionately in provinces already on declining conflict trajectories, turns
 out to bite hard on the narrower measures and barely at all on the gate.
 
-The second is the pre-exposure record, which is the constraint that has bound this
-literature and bound earlier drafts of this paper. On the gate it does not bind.
-Panel B traces the outcome in event time with the endpoints binned rather than
-discarded, so the reference period is the wave before exposure alone. Under the
-preferred specification all four pre-exposure coefficients are individually
-insignificant, the joint test over the interior leads does not reject
-($p = 0.59$), and the joint test including the binned far endpoint does not reject
-either ($p = 0.68$). The outcome then falls by $1.8$ points in the wave of exposure
-and $2.4$ points in the wave after. Under wave effects alone the same leads are
-jointly marginal ($p = 0.07$) and reject once the binned endpoint is included
-($p = 0.005$), which is a further reason to prefer the province-by-wave
-counterfactual rather than a reason to doubt it.
+The second is the pre-exposure record. Panel B traces the outcome in event time
+with the endpoints binned rather than discarded, so the reference period is the
+wave before exposure alone. Under the preferred specification all four
+pre-exposure coefficients are individually insignificant, the joint test over the
+interior leads does not reject ($p = 0.59$), and the joint test including the
+binned far endpoint does not reject either ($p = 0.68$). The outcome then falls by
+$1.8$ points in the wave of exposure and $2.4$ points in the wave after. Under
+wave effects alone the same leads are jointly marginal ($p = 0.07$) and reject
+once the binned endpoint is included ($p = 0.005$), which is a further reason to
+prefer the province-by-wave counterfactual rather than a reason to doubt it.
+
+We decline to read that as the pre-exposure record being clean, for two reasons,
+and both cut against us. A test that does not reject is not a test that has power:
+at the conventional $2.802$ times its standard error, the largest of these leads
+could only detect a pre-trend of $0.028$, against an effect of $0.018$, so the
+test would need a violation half again as large as the effect before it would
+speak \citep{roth2022}. And the constraint this paper names as binding is not the
+pre-trend test but the relative-magnitudes bound. Applied to the gate, that bound
+is not better than for the subtype composite: the identified set for the first
+post-exposure effect excludes zero at $\bar{M} = 0.25$ ($[-0.034, -0.003]$) and
+admits it at $\bar{M} = 0.50$ ($[-0.039, +0.001]$), which is where the composite
+breaks down too, and the aggregated target admits zero already at
+$\bar{M} = 0.25$. The gate buys definitional stability and near-immunity to
+province trends. It does not buy a weaker parallel-trends requirement, and we do
+not claim it does.
 
 The third is the unit of inference, and here the result is partial. Treatment is
 assigned by earthquakes, not by villages, so village clustering overstates
@@ -1386,17 +1472,55 @@ Material Section~S2 reports the moderators the design cannot cleanly separate.
   \input{tables/tab_signal_moderator_nb2005.tex}
 \end{table}
 
-\paragraph{The same inputs as outcomes.}
+\paragraph{The same inputs as outcomes, and why they do not corroborate.}
 Treating the same inputs as outcomes in their own right is a second causal claim,
-and the series that respond most sharply, strong mobile signal and the
-\emph{linmas} count, are also the ones that fail their own parallel-trends test, so
-we report those regressions as descriptive rather than as evidence. Read that way
-they point the same direction as the moderator test: communication and access
-measures move after exposure while the social-capital series do not, and the
-sharpest direct test of the guardianship version of the account fails, with theft
-rising by more where no security post existed to lose. Supplementary Material Section~\ref{app:mech_inputs}
-reports the input regressions, their pre-trends, and the guardianship
-falsification in full.
+requiring its own parallel trends, and we report the result rather than only the
+verdict. Table~\ref{tab:mech_inputs7} estimates each input on all seven waves
+under the preferred specification, alongside the endpoint-binned test of its own
+pre-exposure leads. One input passes that test, \emph{gotong royong} participation,
+and it is a ceiling variable held by $97$ percent of villages that returns a
+precise null. Every input with a detectable effect fails it.
+
+We could stop there, as earlier drafts did, and call these regressions
+descriptive. That would understate the problem. The inputs that move most move in
+the direction opposite to the account we favour. Places of worship and mosques
+\emph{rise} after exposure, by $3.7$ and $3.1$ percent, so the venues on which
+inter-group contact depends are not being destroyed. The \emph{linmas} count
+\emph{rises}. Migrant workers \emph{fall} by a tenth, so more residents are present
+rather than fewer, which cuts against the routine-activity reading in which emptied
+dwellings raise theft. And the sharpest direct test of the guardianship version of
+the account fails outright, with theft rising by more where no security post
+existed to lose.
+
+One further input is worth its own sentence, because its null is clean rather than
+uninformative. A referee may reasonably ask whether the decline reflects a surge of
+state capacity after the shock rather than a loss of the village's own. The census
+records whether a village has a disaster early-warning system, in four waves from
+2014, and first exposure does not produce one: $+0.009$ (standard error $0.011$)
+against a base of $11.6$ percent, with a pre-trend that passes ($p = 0.45$). Formal
+disaster preparedness does not arrive in the wake of the earthquake, so that
+version of the state-capacity story is not what is driving the result.
+
+None of the remaining inputs can be read causally, because each fails its own
+pre-trend, and some plainly reflect post-disaster reconstruction rather than a
+response of social organisation. But we do not claim the direct input measures corroborate the
+capacity reading, because they do not. The composition evidence rests on the
+pattern across the four acts and on the pre-determined moderator, and the input
+series are uninformative or adverse. A reader who requires direct measurement of
+the channel should treat this paper as not providing it.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Capacity Inputs Treated as Outcomes\\
+    \textit{Only one input passes its own pre-exposure test, and the inputs that
+    move most move against the account we favour.}}
+  \label{tab:mech_inputs7}
+  \footnotesize
+  \input{tables/tab_mech_inputs7_nb2005.tex}
+\end{table}
+
+Supplementary Material Section~\ref{app:mech_inputs} reports the moderator
+horse-race and the guardianship falsification in full.
 
 A PODES module on \emph{gotong royong} corroborates the capacity reading on the three waves that carry it, with the power limits that implies (Appendix~\ref{app:mech_narrative}).
 
@@ -2112,6 +2236,31 @@ problem of Section~\ref{subsec:specrule}, and the already-treated comparison
 problem of \citet{dechaisemartin2020}, on which a Goodman--Bacon decomposition
 puts 3.8 percent of the weight, though those comparisons return $-0.0376$ against
 $-0.0186$ for the clean ones and so pull in the same direction.
+\medskip
+
+The same critique can be put in terms of the weights the estimator places on the
+individual group-period effects rather than on comparison types, and that is the
+form in which \citet{dechaisemartin2020} state it, so we report it too
+(Table~\ref{tab:twfe_weights}). Of the $82{,}832$ underlying effects, $32{,}347$
+receive positive weight summing to $1.1775$ and $50{,}485$ receive negative weight
+summing to $-0.1775$, so negative weights are $13.1$ percent of the gross weight
+mass. More effects carry a negative weight than a positive one, but the positive
+weights carry almost all of the magnitude. This bounds the concern rather than
+dismissing it: an estimate whose negative weights are this small cannot be
+produced by sign reversal alone, though the decomposition does not by itself
+establish convexity, which is why the heterogeneity-robust estimators and not this
+benchmark carry the paper.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Weights the Two-Way Estimator Places on the Underlying Effects\\
+    \textit{Negative weights are a small share of the gross mass, so the estimate
+    is not an artifact of sign reversal.}}
+  \label{tab:twfe_weights}
+  \footnotesize
+  \input{tables/tab_twfe_weights_nb2005.tex}
+\end{table}
+
 Province$\times$wave effects absorb the first; dropping the always-treated cohort
 removes the units with no pre-period and barely moves the estimate ($-0.0199$ to
 $-0.0193$), and the estimators of Section~\ref{sec:identification}, none of which
