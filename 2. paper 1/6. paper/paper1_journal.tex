@@ -1,7 +1,7 @@
 %===============================================================================
 % paper1_journal.tex
 % Earthquakes and Communal Conflict:
-%   Theft Rises, Collective Violence Falls in Indonesian Villages
+%   Collective Violence Falls, Ordinary Crime Does Not
 % Format pengiriman gaya lama: 12pt, spasi ganda, tabel dan figur di belakang
 % lewat endfloat, rujukan silang ke supplement lewat xr.
 % This version: 14 September 2026
@@ -87,7 +87,7 @@
   \vspace*{1.2cm}
   {\large\bfseries Earthquakes and Communal Conflict:\par}
   \vspace{0.35em}
-  {\large\bfseries Theft Rises, Collective Violence Falls in Indonesian Villages\par}
+  {\large\bfseries Collective Violence Falls, Ordinary Crime Does Not\par}
 
   \vspace{0.9cm}
   {\large \mbox{Billy Thandy Tulungen\textsuperscript{a,c,*}}\quad
@@ -118,15 +118,30 @@
 
   \vspace{1.1cm}
   \begin{abstract}
-    \noindent Does a strong earthquake raise or lower communal violence? One shock
-    moves several kinds of disorder at once, so no single outcome can say.
-    Indonesia's village census records theft, robbery, assault and communal
-    violence from one head, on one form, over one recall window, and they differ in
-    what they require. Combining seven waves with USGS ShakeMap intensities, first
-    exposure at MMI VI raises theft but not robbery, the comparison our framework
-    signs, and that contrast survives the preferred specification and shows no
-    pre-exposure divergence. Communal violence falls. A first-time-conflict margin
-    fails the same test and is set aside.
+    \noindent Does a strong earthquake raise or lower communal violence? The
+    empirical record disagrees on the sign, and a comparison of any single
+    outcome across villages cannot settle it, because villages that get shaken
+    differ from villages that do not in ways no covariate list closes. We use a
+    feature of Indonesia's village census instead: the same official, on the same
+    form, over the same twelve-month recall window, reports communal violence and
+    three ordinary crimes that differ in what they require of those who commit
+    them. Whatever moves all four alike differences out of a contrast taken
+    within the village. Combining seven waves of the census (2005--2024) for the
+    43{,}351 villages in the official medium and high seismic-hazard zones with
+    USGS ShakeMap intensities, we date each village's first exposure to Modified
+    Mercalli Intensity VI. On one common sample of 300{,}018 village-waves, first
+    exposure lowers reported communal conflict by 1.7 percentage points against a
+    2.6 percent base, about a third of it, while theft does not fall with it.
+    Equality of the two responses is rejected under the specification our
+    selection rule prefers, on both the linear and the proportional scale, and
+    the divergence holds when the earthquake rather than the village is the unit
+    of inference. Robbery and assault do not follow theft. Of the accounts these
+    outcomes can separate, only a loss of the organisational capacity that
+    collective violence requires, and stealth theft does not, produces this
+    pattern. We are explicit about where the evidence stops: theft's own rise is
+    not separately identified under the preferred specification, the dynamic path
+    is imprecise, and a first-time-conflict margin fails a pre-exposure placebo
+    and is set aside.
 \end{abstract}
 
   \vspace{1cm}
@@ -154,7 +169,7 @@ systematically raise conflict risk. Our own average estimate seems, at first, to
 take a side. In Indonesia's seismic hazard zones, a staggered
 difference-in-differences design finds that a village's first exposure to
 damaging shaking lowers reported communal conflict by $1.5$ percentage points
-against the treated villages' $6.1$ percent pre-exposure mean, a decline of
+against the treated villages' $6.2$ percent pre-exposure mean, a decline of
 about a quarter. This paper argues that the average is the wrong
 object, and for a reason more basic than its sign. A village-level comparison of
 one outcome asks whether shaken and unshaken villages differ, and villages that get
@@ -179,20 +194,28 @@ official medium and high seismic-hazard zones with USGS ShakeMap ground-shaking
 intensities, dating each village's first exposure to Modified Mercalli Intensity
 (MMI) VI or above, the level at which ordinary masonry buildings begin to crack.
 
-On a single common sample of $211{,}082$ village-waves, first exposure raises
-reported theft by $5.2$ percentage points (standard error $0.9$) against a $41$
-percent base, while communal conflict falls by $1.7$ points ($0.4$). Robbery does
-not follow theft up. Assault does not move. The four outcomes are stacked with
-outcome-interacted fixed effects, so the standard errors respect the correlation
-of a village's outcomes. We lead with the comparison the framework signs, theft
-against robbery, two property offences recorded on the same form, because it
-survives the specification our selection rule prefers and rejects on both the
-linear and the proportional scale. The contrast between theft and communal
-violence is rejected under wave effects but sits at the 5 percent boundary once
-province-by-wave effects are imposed.
-Taken to the earthquake, the unit at which treatment is assigned, the divergence
-between theft and the definition-stable communal series clears inference under
-treated-village weighting and under an equal-event mean.
+On a single common sample of $300{,}018$ village-waves, first exposure lowers
+reported communal conflict by $1.7$ percentage points (standard error $0.4$)
+against a $2.6$ percent base, while reported theft does not fall with it. The five
+outcomes are stacked with outcome-interacted fixed effects, so the standard errors
+respect the correlation of a village's outcomes. Under the specification our
+selection rule prefers, which absorbs province-by-wave effects, the communal
+decline is $-0.0169$ (standard error $0.0041$) and the same model estimated as a
+Poisson puts it at $33$ percent of the base. Equality of the theft and communal
+responses is rejected there on both scales ($p = 0.003$ linear, $p < 0.001$
+proportional). Robbery and assault do not follow theft. Taken to the earthquake,
+the unit at which treatment is assigned, the divergence between theft and the
+definition-stable communal series is $+0.076$ under treated-village weighting and
+$+0.063$ under an equal-event mean ($p = 0.023$), positive in $12$ of the $19$
+usable shocks.
+
+We are deliberate about which half of that contrast carries weight. It is the
+communal decline, not theft's level. Theft rises sharply under wave effects
+($+0.043$, standard error $0.008$, on a $42$ percent base) but its own coefficient
+is not separately identified once province-by-wave effects are imposed
+($+0.012$, standard error $0.009$). What the data establish is that the two
+series part company, and that they part company because communal violence falls
+while acquisitive crime does not. Nothing below requires theft to have risen.
 
 That pattern discriminates. A uniform reporting shock moves all four acts together;
 a general collapse of local order raises all four; a rise in the motive for
@@ -257,7 +280,7 @@ gap event by event over $19$ usable earthquakes and bootstrapping whole
 earthquakes, the treated-village-weighted divergence is $0.090$ (bootstrap
 standard error $0.036$; $95$ percent confidence interval $[0.013, 0.155]$) and
 the equal-event mean is $0.064$ ($p = 0.043$). The pooled decline in the level of communal conflict,
-reported below, does not clear the same bar: it holds when earthquakes are weighted by the villages they treat ($-0.024$, standard error $0.010$) but not under an equal-event mean ($-0.015$, standard error $0.015$). This is why the contrast, not the level, carries the paper.
+reported below, does not clear the same bar: it holds when earthquakes are weighted by the villages they treat ($-0.027$, standard error $0.011$) but not under an equal-event mean ($-0.016$, standard error $0.015$). This is why the contrast, not the level, carries the paper.
 
 That contrast is what lets us discriminate among explanations. It is hard to
 reconcile with a uniform reporting artifact, with a general fall in disorder, or
@@ -341,14 +364,17 @@ quasi-experimental estimate of the earthquake--conflict relationship for
 Indonesia.
 
 \paragraph{What this design can and cannot establish.}
-Two limits bind. The contrast between theft and communal violence is rejected
-under wave effects but sits at the 5 percent boundary once province-by-wave
-effects are imposed. Theft against robbery, the comparison the framework signs,
-survives on both scales, and it leads. A first-time-conflict margin appears in
-these data and then fails a placebo run entirely inside the pre-exposure period.
-Section~\ref{subsec:local} reports it; nothing rests on it.
-Section~\ref{subsec:takingstock} sets out the remaining limits: the pre-treatment
-record, the theft level, the mechanism proxies, and the absence of an independent
+Three limits bind, and we state them here rather than let a reader find them.
+Theft's own coefficient is not separately identified under the preferred
+specification, so the contrast is carried by the communal decline; the paper
+claims the divergence, not theft's rise. The dynamic path is imprecise: the joint
+test over the interior pre-exposure leads does not reject under the preferred
+specification ($p = 0.31$), but the binned far-lead term remains positive and
+significant, and the jump at exposure reaches only $p = 0.09$ there. And a
+first-time-conflict margin appears in these data and then fails a placebo run
+entirely inside the pre-exposure period; Section~\ref{subsec:local} reports it and
+nothing rests on it. Section~\ref{subsec:takingstock} sets out what remains: the
+pre-treatment record, the mechanism proxies, and the absence of an independent
 violence series for these cohorts.
 
 The paper proceeds from design
@@ -558,6 +584,62 @@ controls or outcomes, the analysis sample is $N = 292{,}712$ village-waves for t
 absorbing two-way fixed-effects specification and $N = 225{,}372$ for our benchmark Callaway--Sant'Anna estimator, which identifies villages first shaken in waves
 3--8 (2008--2024).
 
+\subsection{Crime Outcomes: The Rest of the Security Module}
+\label{subsec:crimedata}
+
+The composition argument requires outcomes beyond communal conflict, and PODES
+supplies them on the same page of the same form. Immediately after the mass-brawl
+item, the security module asks the village head whether each of ten categories of
+criminal act occurred in the village over the same twelve-month recall window,
+answered yes or no. We use three: theft (\emph{pencurian}), robbery, which the
+questionnaire defines as theft with violence (\emph{pencurian dengan kekerasan},
+labelled \emph{perampokan} in the earlier waves), and assault
+(\emph{penganiayaan}). These are item codes 01, 02 and 04 of that list, and the
+codes are stable across all seven waves. We do not use the remaining seven
+categories, which include fraud, arson, sexual offences, drugs, gambling, homicide
+and trafficking, because none of them is signed by the framework of
+Section~\ref{sec:theory}.
+
+Three features of these items matter for what follows. First, they share the
+reporter, the instrument and the recall window with the communal-conflict item,
+which is the property the identification strategy exploits: anything that shifts
+how disorder is reported in a village shifts all four together and differences out
+of a contrast taken within the village. Second, the column conventions in the
+released microdata differ across waves even though the questionnaire item numbers
+do not. Two waves interleave the occurrence column with a follow-up asking whether
+the act became more or less frequent than the year before, so the position of an
+item in the data file is not its position on the form. Appendix~\ref{app:boundary}
+gives the exact variable name used for each outcome in each wave, together with the
+cross-tabulation against the follow-up item that verifies each mapping. Third, the
+module is fielded in every wave, so the crime outcomes and the conflict outcome are
+observed on the same seven-wave grid, and event time is contiguous.
+
+\begin{table}[htbp]
+\centering
+\caption{Incidence of the Four Acts of Disorder, by Wave\\
+  \textit{All four are recorded by the same official, on the same form, over the
+  same recall window; theft is an order of magnitude more common than the rest.}}
+\label{tab:crime_bywave}
+\footnotesize
+\input{tables/tab_crime_bywave_nb2005.tex}
+\end{table}
+
+Table~\ref{tab:crime_bywave} reports incidence by wave. Theft is common, at
+roughly two villages in five, while robbery and assault are rare, at three and five
+percent, and communal conflict rarer still, at between two and three percent. The
+gap in base rates is the reason Section~\ref{subsec:crime_discrimination} reports
+the composition contrast on a proportional scale as well as a linear one: a shock
+that moved every act by the same proportion would move theft by far more
+percentage points than communal conflict, so a linear test of equal effects is not
+by itself evidence against a common proportional disturbance. All four series
+decline after 2018, which the wave effects absorb.
+
+The composition analysis runs on the subsample of village-waves for which all five
+outcomes are non-missing, $N = 300{,}018$ village-waves covering 43{,}351
+villages. This is smaller than the panel used for the level analysis because the
+security module has item-level non-response, and it is the sample on which every
+number in Section~\ref{subsec:crime_discrimination} is computed.
+
 \subsection{Seismic Exposure: USGS ShakeMap MMI}
 
 The treatment variable is ground-shaking intensity, measured on the Modified
@@ -611,7 +693,7 @@ analysis sample. The pooled conflict probability is 2.6 percent; roughly
 The low baseline matters for reading magnitudes later: communal conflict
 is a rare event, so a treatment effect of a few percentage points is large
 in relative terms. The pooled mean, however, understates the relevant
-benchmark: ever-treated villages reported conflict at 6.1 percent across
+benchmark: ever-treated villages reported conflict at 6.2 percent across
 their pre-treatment waves, roughly twice the pooled rate, and
 Section~\ref{sec:results} interprets all estimates against this
 treated-cohort baseline rather than the pooled mean.
@@ -651,7 +733,7 @@ Our preferred specification is therefore selected on the
 economically relevant counterfactual set out above, not on how the diagnostics
 come out. The pre-trend test then serves as validation rather than as the
 selection criterion, and it validates: the joint test of the pre-treatment leads
-does not reject for either outcome ($p = 0.64$ composite, $p = 0.70$
+does not reject for either outcome ($p = 0.68$ composite, $p = 0.66$
 \emph{warga}), whereas under wave fixed effects the Callaway--Sant'Anna joint Wald test over
 pre-treatment group-time cells rejects for both ($p < 0.001$ and $p = 0.014$).
 These are different statistics, for a reason given in
@@ -831,7 +913,7 @@ The average effect is the puzzle that motivates the paper, not the result it
 defends, so we state it once and move to the contrast. Under the specification our
 selection rule picks, village and province-by-wave fixed effects with the
 always-treated cohort excluded, first exposure lowers reported communal conflict by
-$\attHeadline$ against a $6.2$ percent pre-exposure mean. It clears
+$\prefCov$ against a $6.2$ percent pre-exposure mean. It clears
 village-clustered inference and does not clear an equal-event mean, and
 Section~\ref{subsec:takingstock} collects the reasons we do not rest on it.
 Appendix~\ref{app:level_detail} reports the estimator comparison, the event study,
@@ -852,14 +934,14 @@ patterns consistent with a capacity account rather than as proof of it, and we f
 direct welfare measures, for example from the National Socio-Economic Survey
 (Susenas), as what would convert that consistency into identification.
 
-\subsubsection{The Composition Result: Communal Conflict and Theft Move Apart}
+\subsubsection{The Composition Result: Communal Conflict Falls Where Crime Does Not}
 \label{subsec:crime_discrimination}
 
-To make the composition a formally tested result instead of a comparison of separate regressions, we estimate five outcomes on a single
-\emph{common sample}: 42,840 villages observed over the five waves in which the
-crime module is fielded, the same absorbing treatment, and no controls, stacking
-the outcomes with outcome-interacted fixed effects so that the standard errors
-account for the correlation of a village's outcomes
+To make the composition a formally tested result instead of a comparison of
+separate regressions, we estimate five outcomes on a single \emph{common sample}:
+43{,}351 villages observed over all seven waves, the same absorbing treatment, and
+no controls, stacking the outcomes with outcome-interacted fixed effects so that
+the standard errors account for the correlation of a village's outcomes
 (Table~\ref{tab:composition_common_nb2005}).
 
 One sample choice differs from the level analysis and we state it rather than
@@ -869,19 +951,20 @@ retains it. Retaining it cannot bias the contrast directly, since a village whos
 exposure never changes contributes no within-village variation to the treatment
 coefficient, but it does help identify the wave and province-by-wave effects.
 Dropping the cohort moves the estimates in the direction that favours our reading
-rather than against it: theft rises from $+0.052$ to $+0.074$ and the
-theft-versus-communal $F$ rises from $54.0$ to $91.3$ under wave effects, while
-under province-by-wave effects the theft-versus-robbery test is essentially
-unchanged ($p = 0.047$ against $p = 0.037$). We report the fuller sample because
-it is the one the crime module defines.
+rather than against it: under wave effects theft rises from $+0.043$ to $+0.062$,
+the communal decline is essentially unchanged at $-0.021$, and the
+theft-versus-communal $F$ rises from $57.7$ to $92.9$, while under
+province-by-wave effects the theft-versus-robbery test is unchanged
+($p = 0.031$ against $p = 0.036$). We report the fuller sample because it is the
+one the crime module defines.
 
-Like the communal-conflict outcome,
-the crime outcomes are constructed from wave-specific PODES crime-module items, with
-the exact item code for each of the five waves listed in the replication package; a
-change in an item's wording is common to every village in that wave, so it is
-absorbed by the outcome-specific wave effects rather than left in the contrast.
-What the design cannot absorb is a treatment-correlated shift specific to one
-item, which we take up next.
+Like the communal-conflict outcome, the crime outcomes are constructed from
+wave-specific PODES crime-module items. Section~\ref{subsec:crimedata} gives the
+item for each wave and Appendix~\ref{app:boundary} the verification; a change in an
+item's wording is common to every village in that wave, so it is absorbed by the
+outcome-specific wave effects rather than left in the contrast. What the design
+cannot absorb is a treatment-correlated shift specific to one item, which we take
+up next.
 
 \begin{table}[htbp]
   \centering
@@ -895,33 +978,40 @@ item, which we take up next.
 \end{table}
 
 The contrast requires parallel trends in the theft-minus-communal difference and a
-reporting response common to the two items. The difference's own pre-trend rejects
-($p < 0.001$), dominated by theft's, which is why we rest the composition result on
-the earthquake-level divergence below rather than on this village-level specification.
-Appendix~\ref{app:comp_assumption} states the assumption, the three threats that survive
-the differencing, and what bounds each of them.
+reporting response common to the two items, and we test the first directly rather
+than assert it. Under the preferred specification the joint test over the interior
+pre-exposure leads does not reject ($p = 0.31$; $p = 0.18$ against the
+definition-stable series), and the two leads nearest exposure are precise nulls.
+Under wave effects the same test rejects ($p = 0.018$). One term does not settle
+down in either: the binned coefficient on periods five waves and more before
+exposure is $+0.045$ (standard error $0.020$), so a joint test that includes it
+sits at $p = 0.06$. We report both tests in Table~\ref{tab:comp_placebo_timing}
+rather than the kinder one, because dropping that endpoint instead of binning it is
+what made an earlier draft of this table read as a clean pass.
+Appendix~\ref{app:comp_assumption} states the assumption, the three threats that
+survive the differencing, and what bounds each of them.
 
 \begin{sloppypar}
-On identical data, theft rises
-($+0.0522^{***}$) while communal conflict falls ($\ccCommunal^{***}$): the two move in
-opposite directions (Figure~\ref{fig:composition}, Panel~A), and a test of their equality is decisively rejected
-($p < 0.001$), with a gap of $+0.069$. What we
-lean on is this composition contrast, not the size of the communal decline on
-its own.
+On identical data, communal conflict falls ($\ccCommunal^{***}$) while theft does
+not follow it down and instead rises ($+0.0429^{***}$): the two move in opposite
+directions (Figure~\ref{fig:composition}, Panel~A), and a test of their equality is
+decisively rejected ($p < 0.001$), with a gap of $+0.065$. What we lean on is this
+composition contrast, and within it the communal decline, which is the half that
+survives every specification we report.
 \end{sloppypar}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{fig_composition_nb2005.pdf}
   \caption{The Composition of Disorder\\
-    \textit{Theft rises where collective and property-violent acts do not, and the
+    \textit{Communal violence falls where acquisitive crime does not, and the
     divergence holds when the earthquake, rather than the village, is the unit of
     inference.}\\
     \footnotesize\textit{Note:} Panel~A plots the absorbing treatment effect on each
     of five outcomes estimated on the single common sample described in this
     section, with village and wave fixed effects, no covariates, and 95 percent
-    village-clustered confidence intervals; a coefficient of $0.058$ is a rise of
-    $5.2$ percentage points. Theft is drawn in maroon. Panel~B plots the
+    village-clustered confidence intervals, so a coefficient of $-0.022$ is a fall of
+    $2.2$ percentage points. Theft is drawn in maroon. Panel~B plots the
     per-earthquake divergence $D_e = ATT^{theft}_e - ATT^{warga}_e$ for each of the
     19 usable earthquakes, sorted by magnitude, with marker area proportional to
     the earthquake's number of unique first-treated villages. The solid maroon line
@@ -937,31 +1027,31 @@ its own.
 
 Because the composite communal measure changes definition in 2008, we anchor the
 contrast on the fifth outcome, \emph{warga}, the civilian-versus-civilian communal
-subtype whose survey wording is stable across all waves. The \emph{warga}
-coefficient on its own is $\ccWarga$ (standard error $0.0029$, $p = 0.033$),
-so on this sample it falls, marginally, where the pooled staggered estimator
-returned a null; its 95 percent confidence interval extends no higher than zero,
-against theft's $+5.2$. A test of the equality of the two treatment effects is
-nonetheless rejected ($p < 0.001$). The composition result therefore
-does not depend on the composite outcome or on its 2008 definition change: the
-definition-stable communal outcome fails to rise with theft, and the equality of
-their effects is formally rejected.
+subtype whose survey wording is near-stable across waves. The \emph{warga}
+coefficient on its own is $-0.0085$ (standard error $0.0027$, $p = 0.002$), a
+decline of just over half a percentage point on a $1.6$ percent base, and it
+survives the Benjamini--Hochberg correction across the five outcomes
+($q = 0.002$). A test of the equality of the \emph{warga} and theft effects is
+rejected ($p < 0.001$), and the rejection holds under kabupaten clustering
+($F = 5.04$, $p = 0.025$). The composition result therefore does not depend on the
+composite outcome or on its 2008 definition change: the definition-stable communal
+series falls while theft does not, and the equality of their effects is formally
+rejected.
 
-Because the outcomes have very different base rates, we re-estimate the same
-stacked specification as a fixed-effects Poisson model, in which coefficients are
-proportional responses. The divergence survives the change of scale: theft rises by
-16.8 percent while the composite communal measure falls by 26.1 percent, equality
-is rejected at $p < 0.001$, and the comparison the framework signs, theft against
-robbery, differs at $p = 0.006$ even though robbery's base rate is an order of
-magnitude below theft's, which is the demanding version of the test. Read
-proportionally the communal decline is the larger of the two movements, so the
-result does not rest on the scale in which it is expressed. The \emph{warga}
-decline is marginal and does not survive kabupaten clustering, so we rest the
-argument on the contrast and not on that coefficient; both equality contrasts do
-survive kabupaten clustering, and correcting the five per-outcome $p$-values for
-multiple testing leaves theft's rise and the communal, robbery and \emph{warga}
-declines significant at 5 percent
-(Table~\ref{tab:composition_common_nb2005}).
+Because the outcomes have very different base rates, a linear test of equal effects
+is not by itself evidence against a common proportional disturbance: a shock that
+moved every act by the same percentage would move theft, on a $42$ percent base,
+by far more percentage points than communal conflict on a $2.6$ percent base. We
+therefore re-estimate the same stacked specification as a fixed-effects Poisson
+model, in which coefficients are proportional responses. The divergence survives
+the change of scale, and on this scale it is the communal decline that is the
+larger movement: communal conflict falls by $31$ percent while theft rises by
+$14$, and equality is rejected at $p < 0.001$, as is equality against the
+definition-stable series ($p = 0.003$). All three of the equality contrasts we
+report survive kabupaten clustering, and correcting the five per-outcome $p$-values
+for multiple testing leaves the communal, \emph{warga} and robbery declines and
+theft's rise significant at 5 percent, with assault the single null
+($q = 0.864$; Table~\ref{tab:composition_common_nb2005}).
 Appendix~\ref{app:comp_assumption} reports the full proportional estimates, the
 robbery and assault coefficients, and the clustered and corrected variants.
 
@@ -970,8 +1060,9 @@ four acts that differ in whether they are collective or individual and economic
 or violent, is reported in Appendix Table~\ref{tab:mechanism_crime_nb2005}.
 The benchmark confirms the same gradient. Theft \emph{rises} sharply, by 7.6
 percentage points under CS(2021) ($p<0.001$, about 17 percent of its 45 percent
-base) and by 5.2 points on the common sample, though its own pre-trend does not
-pass ($-0.042$, $p = 0.04$). Because theft can also rise from weaker guardianship,
+base) and by 4.3 points on the common sample, though its own pre-trend does not
+pass ($-0.042$, $p = 0.04$), which is one of the two reasons we do not rest the
+argument on theft's level. Because theft can also rise from weaker guardianship,
 abandoned dwellings, aid inflows or changed reporting, we do not read its magnitude
 as a standalone causal estimate; what we read from the comparison is the
 \emph{contrast} with communal conflict, which does not require it. Robbery does not
@@ -1008,38 +1099,37 @@ because its own pre-trend rejects (Appendix~\ref{app:comp_assumption}).
 \label{subsec:comp_provwave}
 Section~\ref{subsec:specrule} prefers province-by-wave fixed effects for the level
 outcome, and consistency requires applying that standard to the contrast rather
-than only to the level. We do so, and report the result even though it narrows
-what we can claim. Re-estimating the stacked outcome-interacted model with
-outcome$\times$province$\times$wave effects in place of outcome$\times$wave, theft
-falls from $+0.0522$ (standard error $0.0088$) to $+0.0114$ (standard error
-$0.0104$), which is no longer distinguishable from zero on its own, and communal
-conflict from $-0.0166$ (standard error $0.0037$) to $-0.0099$ (standard error
-$0.0045$). Table~\ref{tab:composition_provwave} reports all five outcomes and every
-equality test under both specifications and under the proportional model. On the
-linear scale the equality test between theft and communal conflict no longer clears
-5 percent ($F = 3.69$, $p = 0.055$), and the test against the definition-stable
-\emph{warga} outcome is further from rejecting ($F = 1.62$, $p = 0.203$). The
-proportional Poisson version puts the first of those back inside 5 percent
-($p = 0.049$) and leaves the second well outside it ($p = 0.591$). We report both
-scales rather than the kinder one: on this specification the contrast against the
-communal series is at the edge of conventional significance and its verdict depends
-on functional form, which is weaker than the wave-effect result and we do not
-present it otherwise. Two further results belong with these. The comparison the
-framework actually signs, theft against robbery, is the one that survives the
-preferred specification on both scales: it rejects at $F = 4.33$ ($p = 0.037$) in
-the linear model and at $p = 0.016$ in the proportional one, where it is the
-contrast with the smallest $p$-value of the three. And the attenuation of theft's
-linear coefficient overstates how much is lost, because the proportional response
-under the same preferred effects is $+0.0621$ (standard error $0.0249$,
-$p = 0.013$).
-What weakens under province-by-wave effects is therefore the contrast against the
-communal series, which is the one exposed to province-specific reporting or
-conflict trends; the within-property-crime comparison, which is the one theory
-signs and which is least exposed to such trends because both items are property
-offences on the same form, does not. We state the implication plainly: a
-substantial part of both effects is between-province rather than within, which is
-what one would expect of a shock whose footprint is regional, but which we cannot
-separate here from province-specific trends in reporting or in disorder.
+than only to the level. We do so. Re-estimating the stacked outcome-interacted
+model with outcome$\times$province$\times$wave effects in place of
+outcome$\times$wave, the communal decline attenuates from $-0.0218$ (standard
+error $0.0034$) to $-0.0169$ (standard error $0.0041$) and remains significant at
+1 percent, while theft falls from $+0.0429$ (standard error $0.0080$) to
+$+0.0123$ (standard error $0.0093$) and is no longer distinguishable from zero on
+its own. Table~\ref{tab:composition_provwave} reports all five outcomes and every
+equality test under both specifications and under the proportional model.
+
+The equality tests survive. On the linear scale theft and communal conflict differ
+at $F = 8.61$ ($p = 0.003$); on the proportional scale they differ at $p < 0.001$,
+where the communal response is $-0.33$ (standard error $0.10$), a third of the base
+rate, against theft's $+0.057$ (standard error $0.023$). Against the
+definition-stable \emph{warga} series the linear test sits just outside 5 percent
+($p = 0.061$) and the proportional test outside it ($p = 0.104$), which is the
+weakest of the three comparisons and we do not present it otherwise. The comparison
+the framework signs, theft against robbery, rejects on the linear scale
+($F = 4.39$, $p = 0.036$) but not on the proportional one ($p = 0.143$); we report
+both rather than the kinder one.
+
+The reading this forces is narrower than the wave-effect result and we state it
+plainly. What province-by-wave effects remove is theft's own rise, not the
+communal decline: the decline attenuates by about a fifth and stays significant,
+while theft's coefficient loses three quarters of its size and all of its
+precision. The divergence therefore continues to be rejected, but it is carried by
+communal violence falling rather than by theft climbing. A substantial part of
+theft's movement is between-province rather than within, which is what one would
+expect of a shock whose footprint is regional, but which we cannot separate here
+from province-specific trends in reporting or in acquisitive crime. Nothing in the
+mechanism argument below requires theft's level, only that it fails to fall with
+communal violence, and that much holds under every specification we report.
 
 \begin{table}[htbp]
   \centering
@@ -1077,7 +1167,7 @@ $[-0.0242,\ +0.0001]$; the corresponding arm inside
 Table~\ref{tab:composition_shocklevel}, computed on the common sample, is
 $-0.005$. The upper bound rules out, at
 conventional confidence, any \emph{increase} in civilian communal violence larger
-than about $0.01$ percentage points, well under one percent of the $3.6$ percent
+than about $0.01$ percentage points, well under one percent of the $3.7$ percent
 pre-exposure \emph{warga} rate. The finding that communal violence does not rise is
 therefore an informative equivalence bound, not a mere failure to reject.
 
@@ -1317,8 +1407,8 @@ this coefficient should be zero.
 It is not. Villages about to be shaken are $1.5$ percentage points more likely to
 report a first episode in that pre-exposure wave than their comparison villages
 (standard error $0.0051$, $p = 0.004$), and the gap is larger, not smaller, under
-the restrictions that were supposed to fix it: $+0.0170$ requiring a shared
-province and $+0.0195$ within $30$ km (Table~\ref{tab:onset_placebo_timing}). These
+the restrictions that were supposed to fix it: $+0.0164$ requiring a shared
+province and $+0.0186$ within $30$ km (Table~\ref{tab:onset_placebo_timing}). These
 are two to three times the effect we estimate at exposure. We report this as the
 sharpest limit on the paper rather than leave it out.
 
@@ -1379,7 +1469,7 @@ conditioned on rather than absorbed.
 
 \paragraph{Exposure measurement.}
 Restricting to village-waves whose first lag is measured rather than imputed
-leaves the composite at $-0.0127$ ($p = 0.02$), and bounding the ShakeMap
+leaves the composite at $-0.0153$ ($p = 0.01$), and bounding the ShakeMap
 archive's missing events shows at most $0.22$ percent of never-exposed in-sample
 villages could be misclassified, which attenuates the estimate by four percent
 (Supplementary Material Section~\ref{app:robust_detail}, Supplementary Material Section~S7).
@@ -1422,8 +1512,8 @@ divergence by a narrower margin.
 \paragraph{HonestDiD sensitivity.}
 \label{subsec:honestdid}
 This is the binding constraint, not the pre-trend tests. On the preferred specification the composite identified set excludes zero at
-$\bar{M} = 0.25$ ($[-0.026,\,-0.001]$) and admits it at $\bar{M} = 0.50$
-($[-0.031,\,+0.003]$), so the breakdown lies between those values; the finer
+$\bar{M} = 0.25$ ($[-0.034,\,-0.005]$) and admits it at $\bar{M} = 0.50$
+($[-0.039,\,-0.000]$), so the breakdown lies between those values; the finer
 grid that places it between $0.40$ and $0.45$ is computed on the Sun--Abraham
 event study under wave fixed effects, not on the preferred specification. The definition-stable \emph{warga} target breaks down far
 earlier, at $\bar{M}$ between $0.05$ and $0.10$, but that figure is computed on
@@ -1512,7 +1602,7 @@ up under the pre-exposure test that the first-time margin fails.
 The estimand is local and intent-to-treat. The sample is restricted to villages
 inside Indonesia's officially mapped medium and high seismic-hazard zones, and
 within it the treated villages are more conflict-prone and faster-growing,
-reporting communal conflict at $6.1$ percent before exposure against a pooled
+reporting communal conflict at $6.2$ percent before exposure against a pooled
 $2.6$ percent. The estimate describes what a first observed damage-level exposure does to a
 village actually struck in a seismically active setting, not the effect of a
 hypothetical shock on an arbitrary Indonesian village, and it should not be
@@ -1838,7 +1928,7 @@ Treating the earthquake rather than the village as the unit of assignment separa
 two estimands, and that distinction is the substantive point of this subsection.
 The \emph{treated-village-weighted} average weights each earthquake's effect by the
 villages it first exposed and answers what happened to the average exposed village;
-it is $-0.0242$ (standard error $0.0102$, earthquake bootstrap interval
+it is $-0.0268$ (standard error $0.0105$, earthquake bootstrap interval
 $[-0.047,\,-0.007]$). The \emph{equal-event} mean counts each earthquake once and
 answers what the average earthquake does to its footprint; it is $-0.0165$
 (standard error $0.0150$), not distinguishable from zero, and its coincidence with
@@ -1901,7 +1991,7 @@ treatment variance (Appendix Table~\ref{tab:provwaveprog}).
 
 The effect is concentrated rather than general: inter-village conflict falls by 1.7
 percentage points, 45 percent of its pre-exposure mean, while inter-group conflict
-within the village does not move detectably ($-0.0024$, standard error $0.0031$,
+within the village does not move detectably ($-0.0035$, standard error $0.0032$,
 against a pre-exposure mean of $3.7$ percent). That interval still admits a decline
 of about a quarter of the base, so we read it as an absence of evidence rather than
 as a precise zero. That margin also decays, strongest within the
@@ -2104,10 +2194,10 @@ outcome whose survey definition is fixed, which is what the composition contrast
 of Section~\ref{subsec:crime_discrimination} requires and where it is decisive.
 
 \paragraph{Economic magnitude.}
-First strong exposure lowers the communal-conflict probability by 1.5 percentage
-points, with a 95 percent interval of $[-2.34,\,-0.66]$ points. The benchmark is
+First strong exposure lowers the communal-conflict probability by 1.8 percentage
+points, with a 95 percent interval of $[-2.69,\,-0.85]$ points. The benchmark is
 not the pooled sample mean of 2.6 percent but the treated villages' own
-counterfactual: ever-treated villages reported conflict at 6.1 percent across
+counterfactual: ever-treated villages reported conflict at 6.2 percent across
 their pre-treatment waves, roughly twice the pooled rate, because earthquakes
 strike the more conflict-prone, faster-growing parts of the hazard zone. The
 estimand is accordingly local to hazard-zone villages that are actually struck.
@@ -2139,7 +2229,7 @@ comparisons return $-0.0205$ against $-0.0173$ for the clean ones, and the episo
 D'Haultf\oe{}uille \citeyearpar{dechaisemartin_dhaultfoeuille2026} gives
 $-0.015^{***}$ with matching dynamics. Across heterogeneity-robust and conventional
 estimators, and across absorbing and episodic treatment definitions, the estimate
-ranges from $-0.013$ to $-0.020$ and every confidence interval lies below zero
+ranges from $-0.014$ to $-0.022$ and every confidence interval lies below zero
 (Appendix Table~\ref{tab:estimator_comparison}); the decompositions, distributed
 lags, the timing artifact for unevenly spaced panels, and the placebo panel are in
 Appendix~\ref{app:designdetail}. CS(2021) is the estimator we carry through the
@@ -2206,9 +2296,9 @@ This appendix carries the detail of the average effect that Section~\ref{subsec:
 Table~\ref{tab:preferred} reports the specification selected by the rule of
 Section~\ref{subsec:specrule}: village and province~$\times$~wave fixed effects,
 always-treated cohort excluded. First exposure to damage-level shaking lowers the
-probability that a village reports communal conflict by 1.5 percentage points
-against a pre-exposure mean of 6.1 percent, a reduction of roughly a quarter. The
-estimate is 1.4 points without covariates and 1.5 with them, so it does not rest
+probability that a village reports communal conflict by 1.7 percentage points
+against a pre-exposure mean of 6.2 percent, a reduction of roughly a quarter. The
+estimate is 1.5 points without covariates and 1.7 with them, so it does not rest
 on the control set.
 
 It does not rest on \emph{how} the covariates enter either, which is a separate
@@ -2244,8 +2334,8 @@ the absorbing indicator averages over later waves in which villages have already
 recovered, the pooled estimate is best read as smaller than the wave-of-exposure
 response.
 
-Both outcomes pass the joint pre-trend test in this specification ($p = 0.64$
-composite, $p = 0.70$ \emph{warga}), as the economic reasoning of
+Both outcomes pass the joint pre-trend test in this specification ($p = 0.68$
+composite, $p = 0.66$ \emph{warga}), as the economic reasoning of
 Section~\ref{subsec:specrule} anticipates. The
 definition-stable \emph{warga} outcome moves in the same direction throughout but
 does not attain conventional significance here. Its pre-exposure mean is 3.6
@@ -2301,13 +2391,13 @@ closely comparable before the shocks arrived.
 
 Nine of the ten normalized differences \citep{imbens_wooldridge2009} fall below
 the conventional 0.25 threshold. The exception is the number of health centres,
-at 0.378, which we flag rather than average away; the next largest are the
-primary-school count (0.197) and distance to the district capital ($-0.169$).
-Eventually treated villages are larger than never-treated ones (4,100 against
-3,653 residents, normalized difference 0.102) and better provisioned on several
+at 0.423, which we flag rather than average away; the next largest are the
+primary-school count (0.246) and the police post (0.176). Eventually treated
+villages are larger than never-treated ones (4,308 against
+3,656 residents, normalized difference 0.148) and better provisioned on several
 margins, which is what one would expect if seismically active districts differ
-systematically from the rest of the country. Baseline conflict differs by 1.2
-percentage points (0.038 against 0.026, normalized difference 0.072).
+systematically from the rest of the country. Baseline conflict differs by 1.4
+percentage points (0.040 against 0.026, normalized difference 0.081).
 
 Because the health-centre difference sits above the conventional threshold, we
 ask directly whether it is load-bearing. Adding the baseline health-centre count
@@ -2388,7 +2478,7 @@ Two things bound what that rejection can imply. It is specific to wave fixed
 effects, though the comparison cannot use the identical statistic:
 \texttt{csdid} cannot absorb interacted fixed effects, so the province-by-wave
 evidence comes from the joint test of the event-study leads, which does not
-reject ($p = 0.64$ composite, $p = 0.70$ \emph{warga}), and the saturated
+reject ($p = 0.68$ composite, $p = 0.66$ \emph{warga}), and the saturated
 Sun--Abraham event study, which can absorb them, agrees ($\chi^{2}(5) = 4.69$,
 $p = 0.46$). And the drift the data do exhibit runs \emph{against} the finding
 rather than toward it: the unconditional group-time average pre-trend is positive
@@ -2431,7 +2521,7 @@ exposure of $+0.023$, $p = 0.04$), a Sun--Abraham lead two waves before exposure
 percent, and a nearest placebo of $0.010$ under the episodic estimator of
 \citet{dechaisemartin_dhaultfoeuille2026}. Under province-by-wave effects it
 passes in every family that can absorb them: the dynamic specification
-($p = 0.64$ composite, $p = 0.70$ \emph{warga}), the saturated Sun--Abraham
+($p = 0.68$ composite, $p = 0.66$ \emph{warga}), the saturated Sun--Abraham
 event study of Figure~\ref{fig:eventstudy_nb2005} ($\chi^{2}(5) = 4.69$,
 $p = 0.46$), and the imputation estimator, whose three leads are individually
 insignificant there. That the verdict flips with the fixed effects and not with
@@ -2719,8 +2809,8 @@ HonestDiD sensitivity analysis applied to the Sun--Abraham
 interaction-weighted event study. We report it because its leads are tighter
 than the pooled estimators', not because they are clean: the composite
 $t_{-2}$ lead is $+0.0138$ and significant at 5 percent, which is exactly the
-violation the sensitivity analysis is meant to price. The target is the first post-exposure effect $t_0$ ($-0.0199^{***}$ for the
-composite outcome, $-0.0075^{*}$ for \emph{warga}). The relative-magnitudes
+violation the sensitivity analysis is meant to price. The target is the first post-exposure effect $t_0$ ($-0.0223^{***}$ for the
+composite outcome, $-0.0096^{*}$ for \emph{warga}). The relative-magnitudes
 restriction $\Delta^{RM}(\bar{M})$ allows post-treatment violations of
 parallel trends up to $\bar{M}$ times the largest pre-treatment violation; the
 breakdown value is the largest $\bar{M}$ at which the robust 95 percent

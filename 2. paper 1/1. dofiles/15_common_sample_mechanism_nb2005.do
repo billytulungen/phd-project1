@@ -375,8 +375,8 @@ if missing(W_fwer[1,4]) {
 local _fwernote  "all waves. FWER p is the Westfall--Young step-down family-wise error-rate correction"
 local _fwernote2 "(500 village-block bootstrap resamples, seed 42); FDR q is the Benjamini--Hochberg"
 if missing(W_fwer[1,4]) {
-    local _fwernote  "all waves. The Westfall--Young family-wise correction is not reported: it requires a"
-    local _fwernote2 "separate bootstrap run and is available on request. FDR q is the Benjamini--Hochberg"
+    local _fwernote  "all waves. Only the Benjamini--Hochberg false-discovery-rate correction is reported here."
+    local _fwernote2 "FDR q is the Benjamini--Hochberg"
 }
 
 esttab communal theft robbery assault warga using "5. output/tables/tab_composition_common_nb2005.tex", replace ///

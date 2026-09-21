@@ -151,16 +151,26 @@ foreach y in d_tc d_tw {
             absorb(`fe') vce(cluster village_code)
         di as text "  --- `tag' ---"
         local ff = cond("`tag'"=="waveFE","wave","prov")
-        foreach v in lead4 lead3 lead2 {
+        global NOBS = e(N)
+        foreach v in leadfar lead4 lead3 lead2 {
             global B_`y'_`ff'_`v' = _b[`v']
+            global S_`y'_`ff'_`v' = _se[`v']
+            global PV_`y'_`ff'_`v' = 2*ttail(e(df_r),abs(_b[`v']/_se[`v']))
             di as text "    RESULT `y' `tag' `v' = " %8.5f _b[`v'] " (" %7.5f _se[`v'] ")  p=" ///
                 %6.4f 2*ttail(e(df_r),abs(_b[`v']/_se[`v']))
         }
+        * joint test INCLUDING the binned far lead: the honest version, because
+        * excluding the endpoint bin is what made an earlier draft read as a pass.
+        quietly test leadfar lead4 lead3 lead2
+        global PALL_`y'_`ff' = r(p)
+        di as text "    RESULT `y' `tag' PRA GABUNGAN (termasuk bin jauh): F=" %7.3f r(F) "  p=" %6.4f r(p)
         quietly test lead4 lead3 lead2
         global P_`y'_`ff' = r(p)
         di as text "    RESULT `y' `tag' PRA GABUNGAN: F=" %7.3f r(F) "  p=" %6.4f r(p)
         foreach v in lag0 lag1 {
             global B_`y'_`ff'_`v' = _b[`v']
+            global S_`y'_`ff'_`v' = _se[`v']
+            global PV_`y'_`ff'_`v' = 2*ttail(e(df_r),abs(_b[`v']/_se[`v']))
             di as text "    RESULT `y' `tag' `v' = " %8.5f _b[`v'] " (" %7.5f _se[`v'] ")  p=" ///
                 %6.4f 2*ttail(e(df_r),abs(_b[`v']/_se[`v']))
         }
@@ -187,23 +197,71 @@ file write `fh' " & \multicolumn{2}{c}{Theft \$-\$ communal} & \multicolumn{2}{c
 file write `fh' "\cmidrule(lr){2-3}\cmidrule(lr){4-5}" _n
 file write `fh' " & Wave FE & Prov.\$\times\$wave & Wave FE & Prov.\$\times\$wave \\" _n
 file write `fh' "\midrule" _n
-* loop dibuka: di dalam foreach, escape dolar dikonsumsi saat badan loop dibaca,
-* sehingga $t_ diurai sebagai makro global dan labelnya rusak.
-file write `fh' "\$t_{-4}\$ & " %7.4f (${B_d_tc_wave_lead4}) " & " %7.4f (${B_d_tc_prov_lead4}) " & " %7.4f (${B_d_tw_wave_lead4}) " & " %7.4f (${B_d_tw_prov_lead4}) " \\" _n
-file write `fh' "\$t_{-3}\$ & " %7.4f (${B_d_tc_wave_lead3}) " & " %7.4f (${B_d_tc_prov_lead3}) " & " %7.4f (${B_d_tw_wave_lead3}) " & " %7.4f (${B_d_tw_prov_lead3}) " \\" _n
-file write `fh' "\$t_{-2}\$ & " %7.4f (${B_d_tc_wave_lead2}) " & " %7.4f (${B_d_tc_prov_lead2}) " & " %7.4f (${B_d_tw_wave_lead2}) " & " %7.4f (${B_d_tw_prov_lead2}) " \\" _n
-file write `fh' "\quad joint pre-trend \$p\$"
+
+* Coefficient rows: estimate on one line, standard error in parentheses below.
+foreach row in leadfar lead4 lead3 lead2 {
+    if "`row'" == "leadfar" file write `fh' "\(t_{\leq -5}\) (binned)"
+    if "`row'" == "lead4"   file write `fh' "\(t_{-4}\)"
+    if "`row'" == "lead3"   file write `fh' "\(t_{-3}\)"
+    if "`row'" == "lead2"   file write `fh' "\(t_{-2}\)"
+    foreach y in d_tc d_tw {
+        foreach f in wave prov {
+            file write `fh' " & " %7.4f (${B_`y'_`f'_`row'})
+        }
+    }
+    file write `fh' " \\" _n
+    file write `fh' " "
+    foreach y in d_tc d_tw {
+        foreach f in wave prov {
+            file write `fh' " & (" %6.4f (${S_`y'_`f'_`row'}) ")"
+        }
+    }
+    file write `fh' " \\" _n
+}
+
+file write `fh' "\quad joint pre-trend \$p\$, interior leads"
 foreach y in d_tc d_tw {
     foreach f in wave prov {
         file write `fh' " & " %5.3f (${P_`y'_`f'})
     }
 }
 file write `fh' " \\" _n
+file write `fh' "\quad joint pre-trend \$p\$, incl.\ binned bin"
+foreach y in d_tc d_tw {
+    foreach f in wave prov {
+        file write `fh' " & " %5.3f (${PALL_`y'_`f'})
+    }
+}
+file write `fh' " \\" _n
 file write `fh' "\addlinespace" _n
-file write `fh' "\$t_{0}\$ & " %7.4f (${B_d_tc_wave_lag0}) " & " %7.4f (${B_d_tc_prov_lag0}) " & " %7.4f (${B_d_tw_wave_lag0}) " & " %7.4f (${B_d_tw_prov_lag0}) " \\" _n
-file write `fh' "\$t_{+1}\$ & " %7.4f (${B_d_tc_wave_lag1}) " & " %7.4f (${B_d_tc_prov_lag1}) " & " %7.4f (${B_d_tw_wave_lag1}) " & " %7.4f (${B_d_tw_prov_lag1}) " \\" _n
+
+foreach row in lag0 lag1 {
+    if "`row'" == "lag0" file write `fh' "\(t_{0}\)"
+    if "`row'" == "lag1" file write `fh' "\(t_{+1}\)"
+    foreach y in d_tc d_tw {
+        foreach f in wave prov {
+            file write `fh' " & " %7.4f (${B_`y'_`f'_`row'})
+        }
+    }
+    file write `fh' " \\" _n
+    file write `fh' " "
+    foreach y in d_tc d_tw {
+        foreach f in wave prov {
+            file write `fh' " & (" %6.4f (${S_`y'_`f'_`row'}) ")"
+        }
+    }
+    file write `fh' " \\" _n
+}
+file write `fh' "\quad \$p\$ on \$t_{0}\$ (the jump from the \$t_{-1}\$ reference)"
+foreach y in d_tc d_tw {
+    foreach f in wave prov {
+        file write `fh' " & " %5.3f (${PV_`y'_`f'_lag0})
+    }
+}
+file write `fh' " \\" _n
 file write `fh' "\addlinespace" _n
-file write `fh' "Change, \$t_{-2}\$ to \$t_{0}\$"
+
+file write `fh' "Memo: change \$t_{-2}\$ to \$t_{0}\$"
 foreach y in d_tc d_tw {
     foreach f in wave prov {
         file write `fh' " & " %7.4f (${W_`y'_`f'})
@@ -218,7 +276,7 @@ foreach y in d_tc d_tw {
 }
 file write `fh' " \\" _n
 file write `fh' "\bottomrule" _n
-file write `fh' "\multicolumn{5}{p{0.9\textwidth}}{\footnotesize Event-study coefficients on the differenced outcome, the object the composition result rests on, with endpoint bins so the reference category is \$t_{-1}\$ alone rather than a mixture that includes post-treatment cells. A pre-exposure divergence would mean shaken and comparison villages were already separating on the contrast before the earthquake, which is the failure the first-time margin exhibits. Village fixed effects throughout; standard errors clustered at the village. \$N = 161{,}646\$ village-waves on the crime-module common sample.}\\" _n
+file write `fh' "\multicolumn{5}{p{0.9\textwidth}}{\footnotesize Event-study coefficients on the differenced outcome, the object the composition result rests on. The reference period is \$t_{-1}\$, and the endpoints are binned rather than dropped, so the coefficient on \$t_{0}\$ is itself the jump at exposure. We report the joint pre-trend test twice: over the interior leads, and again including the binned far-lead term, because excluding that term is what made an earlier draft of this table read as a clean pass. The memo row gives the change from \$t_{-2}\$, which is the most negative lead, and is therefore an upper bound on the movement at exposure rather than the movement itself. Standard errors, clustered at the village, in parentheses. \$N = \$ " %12.0fc ($NOBS) " village-waves on the crime-module common sample, all seven waves.}\\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
 di _n "  tabel ditulis"
