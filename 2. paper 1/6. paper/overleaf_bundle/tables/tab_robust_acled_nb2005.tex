@@ -1,0 +1,29 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lcccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & PODES & ACLED & ACLED mob & ACLED violent & ACLED & ACLED \\
+ & communal & any & violence & demonstration & VAC & battles \\
+\midrule
+$D_{\text{treat}}$ & -0.0397\sym{***} & 0.0047\sym{**} & 0.0027\sym{*} & 0.0024\sym{} & 0.0017\sym{} & -0.0002\sym{***} \\
+ & (0.0097) & (0.0022) & (0.0016) & (0.0015) & (0.0013) & (0.0001) \\
+\midrule
+Baseline mean & 0.024 & 0.002 & 0.001 & --- & --- & --- \\
+Observations & \multicolumn{6}{c}{   99,762 (identical subsample)} \\
+Village + wave FE & \multicolumn{6}{c}{Yes} \\
+\bottomrule
+\multicolumn{7}{p{0.95\linewidth}}{\footnotesize\textit{Notes:} TWFE on the
+ three PODES waves overlapping ACLED coverage (2018, 2021, 2024); within this
+ subsample identification comes from cohorts first exposed in 2021 and 2024.
+ ACLED outcomes are built by a scripted event-level pipeline: events filtered
+ to Riots, Violence against civilians, and Battles with exact geolocation
+ (highest geo-precision only), point-in-polygon matched to village-parent
+ boundaries, and assigned to the exact 12-month May-to-May PODES conflict
+ reference window. \textit{Mob violence} is ACLED's closest analogue
+ to communal violence but also includes vigilante mob justice, moral-policing
+ raids, and looting mobs. SE clustered at village level.
+ \sym{*} $p<0.1$, \sym{**} $p<0.05$,
+ \sym{***} $p<0.01$.} \\
+\end{tabular}
+}

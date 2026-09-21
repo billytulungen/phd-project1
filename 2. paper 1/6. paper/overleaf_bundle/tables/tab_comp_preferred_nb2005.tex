@@ -1,0 +1,25 @@
+% Auto-generated oleh build_comp_preferred_table.py dari log 71 dan 71b.
+% Jangan diedit tangan.
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}p{0.44\textwidth}cc@{}}
+\toprule
+ & Panel A & Panel B \\
+ & \small Province$\times$wave & \small Within-earthquake \\
+\midrule
+Earthquakes with support & 17 & 18 \\
+Earthquakes dropped for lack of support & 2 & 6 \\
+\addlinespace
+Treated-village-weighted mean $D_e$ & $+0.0155$ & $+0.0221$ \\
+\quad bootstrap standard error & (0.0258) & (0.0332) \\
+\quad bootstrap 95\% CI & $[-0.0267,\,+0.0755]$ & $[-0.0290,\,+0.1014]$ \\
+\quad leave-one-earthquake-out range & $[-0.0009,\,+0.0322]$ & $[+0.0000,\,+0.0445]$ \\
+\addlinespace
+Equal-event mean $D_e$ & $+0.0202$ & $+0.0476$ \\
+\quad two-sided $p$ & 0.38 & 0.05 \\
+\quad events with $D_e>0$ & 8 of 17 & 13 of 18 \\
+\addlinespace
+Pooled over all stacks, village-clustered & --- & $+0.0217$ (0.0100), $p=0.03$ \\
+\quad earthquake-clustered & --- & $+0.0217$ (0.0297), $p=0.47$ \\
+\bottomrule
+\multicolumn{3}{p{0.95\textwidth}}{\footnotesize The paper's headline composition result estimates the divergence $D_e = ATT^{\text{theft}}_e - ATT^{\text{warga}}_e$ earthquake by earthquake under village and wave fixed effects, and obtains $+0.076$ with a bootstrap standard error of $0.033$. This table imposes the counterfactual the paper prefers elsewhere. Panel A repeats the event-by-event estimation with province-by-wave rather than wave fixed effects; because the median earthquake reaches only one or two provinces, the fixed effects absorb most of the within-event variation and two earthquakes lose support entirely. Panel B avoids that problem by comparing, within the same earthquake, villages shaken at MMI$\geq$VI against villages that felt the same shock at MMI in $[4,6)$, with the differenced outcome (theft minus \emph{warga}) as the dependent variable, so province-specific trajectories difference out by construction; earthquakes with fewer than twenty treated or twenty felt-control villages are dropped. The divergence stays positive in sign in every column and under both weightings. The treated-village-weighted intervals contain zero in both panels. Within earthquake the equal-event mean and the village-clustered pooled estimate do reach conventional significance, but the earthquake is the unit of assignment, and clustering there returns $p=0.47$. We therefore report this as a limit on the composition result, not as support for it.}\\
+\end{tabular}

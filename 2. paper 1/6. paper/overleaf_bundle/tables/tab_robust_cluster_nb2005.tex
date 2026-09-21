@@ -1,0 +1,29 @@
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lccc}
+\toprule
+ & Village cluster & Kabupaten cluster & Province cluster \\
+ & (   32,196 clusters) & (      320 clusters) & (       28 clusters) \\
+\midrule
+\multicolumn{4}{l}{\textit{Outcome: composite}} \\
+$D_{\text{treat}}$ & $-0.0213$\sym{***} & $-0.0213$\sym{***} & $-0.0213$\sym{***} \\
+ & $( 0.0034)$ & $( 0.0066)$ & $( 0.0076)$ \\
+ $t$-statistic & $-6.18$ & $-3.24$ & $-2.79$ \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Outcome: \emph{warga}}} \\
+$D_{\text{treat}}$ & $-0.0073$\sym{***} & $-0.0073$\sym{**} & $-0.0073$\sym{} \\
+ & $( 0.0027)$ & $( 0.0037)$ & $( 0.0051)$ \\
+ $t$-statistic & $-2.71$ & $-1.99$ & $-1.45$ \\
+\midrule
+Observations & \multicolumn{3}{c}{  225,372} \\
+Village + wave FE & \multicolumn{3}{c}{Yes} \\
+\bottomrule
+\multicolumn{4}{p{0.85\textwidth}}{\footnotesize Point estimate is identical
+across columns by construction (same coefficient, only the clustering level
+of inference changes). All
+specifications include village and wave fixed effects and the baseline
+covariates interacted with wave dummies (see Supplementary Material Section~S7).
+Because the province level has few clusters, we also report wild cluster bootstrap
+$p$-values (Webb weights, 9,999 replications): $p = 0.030$
+(conflict\_any) and $p = 0.215$ (conflict\_warga), consistent with the analytic
+inference. * $p<0.1$, ** $p<0.05$, *** $p<0.01$.} \\
+\end{tabular}

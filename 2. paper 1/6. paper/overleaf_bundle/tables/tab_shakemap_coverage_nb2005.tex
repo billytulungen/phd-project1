@@ -1,0 +1,27 @@
+% Auto-generated oleh build_shakemap_coverage_table.py dari log AUDIT_03 dan AUDIT_05.
+% Jangan diedit tangan.
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{@{}p{0.46\textwidth}cccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Any communal} & \multicolumn{2}{c}{\emph{Warga}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Estimate & (SE) & Estimate & (SE) \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A. How much exposure the archive can be missing}} \\
+\quad Events at $M \geq 5$ with no ShakeMap & \multicolumn{4}{l}{1,951} \\
+\quad Events fitting the intensity equation & \multicolumn{4}{l}{1,789 ($R^{2} = 0.825$, residual s.d. 0.477)} \\
+\quad Highest point prediction among them & \multicolumn{4}{l}{MMI 5.94} \\
+\quad Expected number truly reaching MMI VI & \multicolumn{4}{l}{19.3} \\
+\quad Events whose 95\% bound reaches VI & \multicolumn{4}{l}{122} \\
+\quad \quad villages in radius, never exposed & \multicolumn{4}{l}{95 (0.22 percent of the sample)} \\
+\quad \quad villages in radius, already exposed & \multicolumn{4}{l}{373 (243 always-treated, 130 identified cohorts)} \\
+\addlinespace
+\midrule
+\multicolumn{5}{l}{\textit{Panel B. The estimate under the worst case}} \\
+\quad Baseline, preferred specification & $-0.0165^{***}$ & $(0.0041)$ & $-0.0042$ & $(0.0033)$ \\
+\quad Dropping the flagged villages & $-0.0167^{***}$ & $(0.0041)$ & $-0.0044$ & $(0.0033)$ \\
+\quad Assigning them the implied cohort & $-0.0158^{***}$ & $(0.0042)$ & $-0.0037$ & $(0.0033)$ \\
+\quad Observations & \multicolumn{4}{l}{225,372 (baseline and recode), 224,742 (dropped)} \\
+\bottomrule
+\multicolumn{5}{p{0.95\textwidth}}{\footnotesize Panel A asks whether earthquakes absent from ShakeMap could have produced strong shaking the exposure measure never records. The intensity equation is fitted on the events that do have coverage, regressing each event's highest village MMI on magnitude and log hypocentral distance to the nearest village: $\mathrm{MMI}_{\max} = +2.106 +1.119\,M -1.028\ln R$. A point prediction below VI does not mean no event crosses VI, so the expected count applies the empirical residual distribution to every missing event rather than reading the point predictions alone. For the events whose 95 percent bound does cross VI we take the radius at which it crosses and split the villages inside by whether the design already treats them, using windowed first exposure. Only the never-exposed villages can be misclassified; the rest are already exposed by events the archive does contain. Panel B re-estimates the preferred specification with the never-exposed flagged villages dropped and, separately, with each assigned a first exposure at the PODES wave the missed event implies, which puts them into the treated cohorts and is the adverse direction. Standard errors are clustered at the village level. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\
+\end{tabular}

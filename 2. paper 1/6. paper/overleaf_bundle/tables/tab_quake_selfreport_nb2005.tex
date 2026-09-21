@@ -1,0 +1,22 @@
+% tab_quake_selfreport_nb2005.tex
+% DIBANGKITKAN OTOMATIS oleh 1. dofiles/20_quake_selfreport_validation_nb2005.do
+% JANGAN DIEDIT TANGAN.
+\begin{tabular}{lccc}
+\toprule
+ & Reconstructed & Instrumental & All \\
+ & 2008--2014 & 2018--2024 & waves \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel A. Raw agreement}} \\
+P(village reports a quake \(\mid\) ShakeMap MMI\(\geq\)VI) &  0.422 &  0.517 & \\
+P(village reports a quake \(\mid\) no ShakeMap MMI\(\geq\)VI) &  0.069 &  0.126 & \\
+\quad difference &  0.352 &  0.391 & \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Panel B. Village and wave fixed effects}} \\
+ShakeMap MMI\(\geq\)VI in the window &  0.3019 &  0.3979 &  0.3411 \\
+ & (0.0107) & (0.0114) & (0.0072) \\
+Observations &    128,658 &    130,046 &    258,904 \\
+\addlinespace
+\(p\), equality of the two eras & \multicolumn{3}{c}{ 0.000} \\
+\bottomrule
+\multicolumn{4}{p{0.9\textwidth}}{\footnotesize The outcome is the village's own report, in the PODES disaster block, that an earthquake occurred over the recall window; it is collected independently of USGS. The regressor is episodic ShakeMap exposure at MMI\(\geq\)VI within the same window rather than the absorbing indicator, because the survey item asks about the window and not about history. USGS ShakeMap products for events before 2013 in this catalogue are model reconstructions built years afterwards from no station data; from 2013 they are instrumental. Columns one and two split the panel at that break. A relationship of similar size on both sides is evidence that the reconstructed products carry real information about which villages were shaken; a much weaker one on the left would quantify how much the early treatment is attenuated. Standard errors clustered at the village.}\\
+\end{tabular}

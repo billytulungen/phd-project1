@@ -1,0 +1,42 @@
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{lccccc}
+\toprule
+ & Estimate & \multicolumn{2}{c}{Inference} & \(p\) & Events \\
+\cmidrule(lr){3-4}
+ & & SE & 95\% CI & & \\
+\midrule
+\multicolumn{6}{l}{\emph{Panel A. Global staggered design (treated vs never/not-yet-treated controls)}} \\
+\midrule
+Pooled, variance-weighted (village clustered) & \(-0.0257\) & 0.0040 & --- & $<$0.001 & 19 \\
+same, earthquake clustered & \(-0.0257\) & 0.0105 & --- & 0.03 & 19 \\
+Treated-village-weighted (event bootstrap) & \(-0.0268\) & 0.0105 & \([-0.050,\,-0.009]\) & 0.01 & 19 \\
+Equal-event mean & \(-0.0155\) & 0.0150 & --- & 0.32 & 19 \\
+Disjoint controls, treated-wtd (event boot.) & \(-0.0279\) & 0.0108 & \([-0.051,\,-0.009]\) & 0.01 & 19 \\
+\midrule
+\multicolumn{6}{l}{\emph{Panel B. Same-earthquake local design (treated vs felt-controls, MMI \(\in[4,6)\))}} \\
+\midrule
+Unmatched pooled (village clustered) & \(-0.0174\) & 0.0040 & --- & $<$0.001 & 24 \\
+same, earthquake clustered & \(-0.0174\) & 0.0098 & --- & 0.09 & 24 \\
+Unmatched equal-event mean & \(-0.0143\) & 0.0087 & --- & 0.11 & 24 \\
+Matched pooled (earthquake clustered) & \(-0.0189\) & 0.0098 & --- & 0.07 & 24 \\
+Matched treated-village-weighted (event boot.) & \(-0.0205\) & 0.0110 & \([-0.044,\,-0.003]\) & 0.02 & 23 \\
+\bottomrule
+\multicolumn{6}{p{0.96\textwidth}}{\footnotesize \textit{Notes:} Each row is a
+ distinct way of aggregating and pricing uncertainty in the same effect.
+ \emph{Event bootstrap} resamples whole earthquakes with replacement (9,999 draws,
+ seed 42) and recomputes the unique-village cohort weights each draw. The
+ treated-village-weighted average weights each earthquake by its number of
+ unique first-treated villages; the equal-event mean weights every earthquake
+ alike; the pooled row up-weights the large, sharply-identified shocks. Panel A
+ compares treated villages to never- and not-yet-treated controls (the total
+ effect of exposure); Panel B compares them to villages that felt the \emph{same}
+ earthquake at sub-damaging intensity (the incremental effect of crossing the
+ damage threshold), and its \emph{Matched} rows additionally exact-match treated
+ to felt-control villages on pre-treatment conflict and coarsened geography.
+ Outcome is the composite communal-conflict indicator throughout. Village- and
+ wave (or event-relative-wave) fixed effects and village-clustered standard
+ errors unless noted; \emph{same, earthquake clustered} rows use the identical point
+ estimate with the standard error re-clustered at the earthquake-event level.
+ Source do-files: 13\_stacked\_event, 20\_event\_bootstrap, 23\_disjoint\_controls,
+ 16\_local\_stacked, 22\_local\_matched (all \_nb2005.do).}\\
+\end{tabular}

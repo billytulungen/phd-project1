@@ -1,0 +1,22 @@
+% tab_gate_shocklevel_nb2005.tex
+% DIBANGKITKAN OTOMATIS oleh 1. dofiles/18_gate_shocklevel_nb2005.do
+% JANGAN DIEDIT TANGAN.
+\begin{tabular}{lc}
+\toprule
+ & Mass-brawl gate \\
+\midrule
+Treated-village-weighted mean &  -0.0165 \\
+\quad earthquake block-bootstrap SE & (0.0091) \\
+\quad 95\% CI & [-0.0359, -0.0002] \\
+\quad two-sided \(p\) &  0.046 \\
+\addlinespace
+Equal-event mean &  -0.0036 \\
+\quad SE & (0.0125) \\
+\quad two-sided \(p\) &  0.777 \\
+\addlinespace
+Leave-one-earthquake-out range & [-0.0227, -0.0114] \\
+Earthquakes with a negative effect &   12 of   19 \\
+Usable earthquakes &   19 \\
+\bottomrule
+\multicolumn{2}{p{0.82\textwidth}}{\footnotesize For each usable earthquake, defined as one whose first-treated cohort contains at least twenty in-sample villages and whose onset wave falls in 2008--2024, we estimate the absorbing treated-cohort effect on the definition-stable mass-brawl gate against never-treated controls, with village and wave fixed effects. The treated-village-weighted mean weights each earthquake by the number of villages it first treats; the equal-event mean weights every earthquake alike. The block bootstrap resamples whole earthquakes with replacement (9{,}999 draws, seed 42) and recomputes the weights in each draw, which is the correct unit of assignment and gives a materially larger standard error than village clustering.}\\
+\end{tabular}

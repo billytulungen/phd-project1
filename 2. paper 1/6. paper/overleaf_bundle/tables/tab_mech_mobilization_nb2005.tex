@@ -1,0 +1,13 @@
+% DIBANGKITKAN OTOMATIS oleh build_mech_tables.py; seluruh kolom di-parse
+% dari 2. log/09_mech_mobilization_nb2005.log. Jangan diedit tangan.
+\setlength{\tabcolsep}{2pt}\footnotesize
+\begin{tabular}{@{}p{0.26\textwidth}cccccc@{}}
+\toprule
+Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg & Observations \\
+ & pre-mean & ATT & & & ($p$) & \\
+\midrule
+No mobile signal & 0.111 & $+0.0013$ & (0.0062) & 0.833 & $+0.0267$ (0.000) & 192,085 \\
+Any street lighting & 0.729 & $+0.0003$ & (0.0082) & 0.974 & $+0.0058$ (0.483) & 192,085 \\
+\bottomrule
+\multicolumn{7}{p{0.92\textwidth}}{\footnotesize No mobile signal is the indicator that a village has no mobile-phone reception. Street lighting is built from PODES items r502a and r502b, whose 2018 redesign produces a level break; its own pre-treatment aggregate is insignificant. Callaway--Sant'Anna, doubly-robust, not-yet-treated controls, no covariates. Standard errors are analytical, based on the Callaway--Sant'Anna influence function and clustered at the village level; $N$ is the number of village-waves entering the estimator. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\
+\end{tabular}
