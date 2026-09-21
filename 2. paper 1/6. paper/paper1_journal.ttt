@@ -1,27 +1,5 @@
 \begin{table}[htbp]
 \centering
-\caption{Incidence of the Four Acts of Disorder, by Wave\\
-  \textit{All four are recorded by the same official, on the same form, over the
-  same recall window; theft is an order of magnitude more common than the rest.}}
-\label{tab:crime_bywave}
-\footnotesize
-\input{tables/tab_crime_bywave_nb2005.tex}
-\end{table}
-\efloatseparator
- 
-\begin{table}[htbp]
-  \centering
-  \caption{Does the ShakeMap Treatment Predict the Village's Own Report?\\
-    \textit{An independent check on the pre-2013 reconstructed products, from the
-    village census disaster block.}}
-  \label{tab:quake_selfreport}
-  \footnotesize
-  \input{tables/tab_quake_selfreport_nb2005.tex}
-\end{table}
-\efloatseparator
- 
-\begin{table}[htbp]
-\centering
 \caption{Descriptive Statistics: Medium and High Seismic-Hazard Zones}
 \label{tab:descriptive}
 \footnotesize
@@ -99,17 +77,6 @@
  
 \begin{table}[htbp]
   \centering
-  \caption{The Composition Contrast Before and After Exposure\\
-    \textit{The near pre-exposure period is flat under the preferred
-    specification; the distant binned endpoint is not.}%
-    \label{tab:comp_placebo_timing}}
-  \small
-  \input{tables/tab_comp_placebo_timing_nb2005.tex}
-\end{table}
-\efloatseparator
- 
-\begin{table}[htbp]
-  \centering
   \caption{Falsification: the Onset Design Run Before the Earthquake\\
     \textit{Villages about to be shaken were already more likely to report a first
     episode, by more than the effect estimated at exposure.}%
@@ -128,6 +95,28 @@
   \label{tab:group_att}
   \small
   \input{tables/tab_group_att_nb2005.tex}
+\end{table}
+\efloatseparator
+ 
+\begin{table}[htbp]
+\centering
+\caption{Incidence of the Four Acts of Disorder, by Wave\\
+  \textit{All four are recorded by the same official, on the same form, over the
+  same recall window; theft is an order of magnitude more common than the rest.}}
+\label{tab:crime_bywave}
+\footnotesize
+\input{tables/tab_crime_bywave_nb2005.tex}
+\end{table}
+\efloatseparator
+ 
+\begin{table}[htbp]
+  \centering
+  \caption{Does the ShakeMap Treatment Predict the Village's Own Report?\\
+    \textit{An independent check on the pre-2013 reconstructed products, from the
+    village census disaster block.}}
+  \label{tab:quake_selfreport}
+  \footnotesize
+  \input{tables/tab_quake_selfreport_nb2005.tex}
 \end{table}
 \efloatseparator
  
@@ -209,6 +198,17 @@
   \label{tab:placebo_admin}
   \small
   \input{tables/tab_placebo_admin_nb2005.tex}
+\end{table}
+\efloatseparator
+ 
+\begin{table}[htbp]
+  \centering
+  \caption{The Composition Contrast Before and After Exposure\\
+    \textit{The near pre-exposure period is flat under the preferred
+    specification; the distant binned endpoint is not.}%
+    \label{tab:comp_placebo_timing}}
+  \small
+  \input{tables/tab_comp_placebo_timing_nb2005.tex}
 \end{table}
 \efloatseparator
  

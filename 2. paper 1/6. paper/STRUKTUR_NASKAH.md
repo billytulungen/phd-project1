@@ -5,7 +5,7 @@ untuk hal yang sama; lihat kolom "sumber kebenaran".
 
 | Berkas | Peran | Ikut submit? | Halaman |
 |---|---|---|---|
-| `paper1_journal.tex` | **Naskah submit.** Badan teks + apendiks daring. | Ya, keduanya | 62 badan teks + 96 apendiks |
+| `paper1_journal.tex` | **Naskah submit.** Badan teks + apendiks daring. | Ya, keduanya | 42 badan teks + 86 apendiks (13 seksi A--M) |
 | `paper1_supplement.tex` | **Tier permintaan wasit.** Tidak dilampirkan saat submit; disiapkan kalau editor atau wasit meminta, dan ikut paket replikasi. | Tidak | 13 |
 | `paper1_dissertation.tex` | **Versi lengkap** untuk disertasi. Sengaja panjang; jangan dipotong mengikuti versi jurnal. | Tidak | 175 |
 | `main.tex` | Warisan. Fungsinya kini tertutup oleh versi jurnal dan disertasi. | Tidak | 160 |
@@ -110,3 +110,29 @@ di jurnal = seksi gate, di disertasi seksi gate berlabel `subsec:gate` dan
 `app:estimator_detail`, `app:mech_narrative`, `app:comp_assumption`,
 `app:pretrend_families`, `app:onset_full`, `app:het_detail` semuanya berlabel inline
 di badan disertasi.
+
+---
+
+## Pemangkasan 2026-09-21/22
+
+Badan teks dipangkas **48 -> 42 halaman** dengan MEMINDAHKAN, bukan menghapus.
+Target penulis 32--38 tidak tercapai dan agen berhenti di 42 dengan alasan yang
+benar: sisa blok yang cukup besar untuk menutup selisih adalah Pendahuluan dan
+Kerangka Konseptual, yang merupakan argumen, bukan detail, dan tidak ada di daftar
+pindah.
+
+Dua apendiks baru: `app:data_detail` (Data and Exposure Detail) dan
+`app:onset_detail` (The First-Time Margin: Design Detail). Apendiks daring kini 13
+seksi.
+
+**Aturan yang dipegang saat memangkas, dan harus dipegang lagi kalau dilanjutkan:**
+setiap pemindahan meninggalkan satu kalimat di badan teks yang menyatakan hasilnya
+dan menunjuk ke apendiks, sehingga tidak ada klaim kehilangan jejak buktinya. Dan
+**konsesi paper tetap di badan teks, utuh** -- aritmetika daya uji pre-trend,
+perbandingan HonestDiD yang menunjukkan gate tidak lebih baik, input mekanisme yang
+menunjuk berlawanan, dan caveat misklasifikasi. Diverifikasi ulang setelah
+pemangkasan: keempatnya ada sebelum `\appendix`.
+
+Catatan struktural: preamble memuat `endfloat`, jadi seluruh tabel dan figur sudah
+di belakang. Memindahkan tabel tidak menghemat halaman badan teks sama sekali --
+hanya prosa yang menghemat.

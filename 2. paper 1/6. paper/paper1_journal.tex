@@ -359,16 +359,15 @@ make these distinctions, and reporting shocks operating at the level of the
 reporter difference out by construction. Any source recording several offence types
 from one reporter can implement the same test.
 
-One methodological point follows, smaller than the rest but worth recording. We document a pitfall for work that merges the timing of physical shocks
-onto periodic surveys. In panels with unequally spaced waves, calendar-year
-exposure lags misaligned with the enumeration month both conceal the true
-response and manufacture a spurious one: on an identical sample, dating exposure
-by calendar year attenuates the two-wave effect from $-0.022$ to $-0.003$ and
-renders it insignificant, while producing a significant coefficient one lag later
-that the aligned specification shows to be zero
-(Table~\ref{tab:timing_artifact}). We also provide the first village-level
-quasi-experimental estimate of the earthquake--conflict relationship for
-Indonesia.
+One methodological point follows, smaller than the rest but worth recording. In
+panels with unequally spaced waves, calendar-year exposure lags misaligned with
+the enumeration month both conceal the true response and manufacture a spurious
+one: on an identical sample, dating exposure by calendar year attenuates the
+two-wave effect from $-0.022$ to $-0.003$ while producing a significant
+coefficient one lag later that the aligned specification shows to be zero
+(Appendix~\ref{app:pretrend_families}, Table~\ref{tab:timing_artifact}). We also
+provide the first village-level quasi-experimental estimate of the
+earthquake--conflict relationship for Indonesia.
 
 \paragraph{What this design can and cannot establish.}
 Three limits bind, and we state them here rather than let a reader find them.
@@ -489,14 +488,10 @@ ingredients alone do not sign the margins, so we state the identifying assumptio
 plainly. Continuation responds to capacity but not to triggers: where organisation
 already exists, triggers are not scarce. Onset is the reverse: where no
 organisation exists, the binding constraint is the incident that starts things.
-\citet{bazzi_blattman2014} make the separation of these margins an explicit
-methodological lesson, and their price shocks leave onset unmoved, which is what a
-shock that transfers income without destroying the physical settings of daily life
-should do; a damaging earthquake differs precisely in supplying the incidents an
-onset requires. \citet{barron_sharpe2008} document both halves in Indonesia,
-describing established conflict as cyclical and retaliatory and tracing the path
-into first-time violence through isolated incidents that escalate into group
-clashes. We therefore test the two margins separately
+Prior evidence separates the two margins the same way: price shocks leave onset
+unmoved \citep{bazzi_blattman2014}, and Indonesian case evidence documents both
+halves \citep{barron_sharpe2008}, as Appendix~\ref{app:mech_narrative} sets out.
+We therefore test the two margins separately
 (Section~\ref{subsec:local}) rather than reporting only the average they combine
 into.
 
@@ -582,16 +577,14 @@ panel and a third off at the end carries a definitional trend of its own, and wa
 fixed effects absorb the level of that trend but not any part of it that moves with
 treatment.
 
-The choice is consequential in exactly the way that matters for identification.
-Table~\ref{tab:gate_primary} reports both. Under village and wave fixed effects the
-composite yields the larger coefficient, which is what a narrowing definition
-mechanically produces. Under the province-by-wave effects our selection rule
-prefers, the ordering reverses: the gate retains $94$ percent of its wave-effects
-estimate while the composite retains $68$ percent and the \emph{warga} subtype only
-$33$. The gate is, in other words, the measure least dependent on comparisons made
-across provinces, and it is also the one whose wording does not move. We therefore
-lead with it, report the composite and the \emph{warga} subtype beside it
-throughout, and note where they disagree.
+The choice is consequential in exactly the way that matters for identification,
+and Section~\ref{subsec:preferred} shows it on Table~\ref{tab:gate_primary}: under
+the province-by-wave effects our selection rule prefers, the gate retains $94$
+percent of its wave-effects estimate while the composite retains $68$ percent and
+the \emph{warga} subtype only $33$. The gate is, in other words, the measure least
+dependent on comparisons made across provinces, and it is also the one whose
+wording does not move. We therefore lead with it, report the composite and the
+\emph{warga} subtype beside it throughout, and note where they disagree.
 
 \paragraph{Village boundary harmonization and analysis sample.}
 Indonesia underwent extensive administrative subdivision (\textit{pemekaran
@@ -599,14 +592,11 @@ daerah}) in recent decades, the number of villages growing from roughly
 68,000 to 84,000, which poses a fundamental panel-construction challenge. We
 address it with a chain-linkage crosswalk that maps every village in each wave
 back to the boundary it occupied in 2005, its ``2005 parent'' village. We call the
-resulting panel the \emph{2005-boundary panel} throughout. It is built from
-BPS Master File Desa records and supplemented by GPS spatial joins and manual
-verification where name matching fails.
-Because villages
-created by later pemekaran are mapped back to their 2005 parent polygon,
-administrative splits cannot mechanically enter or exit the sample.
-Appendix~\ref{app:boundary} documents the procedure, match rates by wave, and
-two crosswalk-robustness re-estimations. Controls are baseline (PODES 2003,
+resulting panel the \emph{2005-boundary panel} throughout. Because villages created by later pemekaran are mapped back to their 2005 parent
+polygon, administrative splits cannot mechanically enter or exit the sample;
+Appendix~\ref{app:data_detail} summarises the construction and
+Appendix~\ref{app:boundary} documents the procedure, match rates by wave, and two
+crosswalk-robustness re-estimations. Controls are baseline (PODES 2003,
 enumerated August 2002) village characteristics, entered in levels for the
 Callaway--Sant'Anna nuisance model and interacted with wave dummies in the
 two-way fixed-effects specifications; after dropping observations with missing
@@ -636,33 +626,17 @@ which is the property the identification strategy exploits: anything that shifts
 how disorder is reported in a village shifts all four together and differences out
 of a contrast taken within the village. Second, the column conventions in the
 released microdata differ across waves even though the questionnaire item numbers
-do not. Two waves interleave the occurrence column with a follow-up asking whether
-the act became more or less frequent than the year before, so the position of an
-item in the data file is not its position on the form. Appendix~\ref{app:boundary}
-gives the exact variable name used for each outcome in each wave, together with the
-cross-tabulation against the follow-up item that verifies each mapping. Third, the
+do not; Appendix~\ref{app:data_detail} describes the mapping and
+Appendix~\ref{app:boundary} verifies it item by item. Third, the
 module is fielded in every wave, so the crime outcomes and the conflict outcome are
 observed on the same seven-wave grid, and event time is contiguous.
 
-\begin{table}[htbp]
-\centering
-\caption{Incidence of the Four Acts of Disorder, by Wave\\
-  \textit{All four are recorded by the same official, on the same form, over the
-  same recall window; theft is an order of magnitude more common than the rest.}}
-\label{tab:crime_bywave}
-\footnotesize
-\input{tables/tab_crime_bywave_nb2005.tex}
-\end{table}
-
-Table~\ref{tab:crime_bywave} reports incidence by wave. Theft is common, at
-roughly two villages in five, while robbery and assault are rare, at three and five
-percent, and communal conflict rarer still, at between two and three percent. The
-gap in base rates is the reason Section~\ref{subsec:crime_discrimination} reports
-the composition contrast on a proportional scale as well as a linear one: a shock
-that moved every act by the same proportion would move theft by far more
-percentage points than communal conflict, so a linear test of equal effects is not
-by itself evidence against a common proportional disturbance. All four series
-decline after 2018, which the wave effects absorb.
+Theft is common, at roughly two villages in five, while robbery and assault are
+rare, at three and five percent, and communal conflict rarer still, at between two
+and three percent (Appendix Table~\ref{tab:crime_bywave}). The gap in base rates
+is the reason Section~\ref{subsec:crime_discrimination} reports the composition
+contrast on a proportional scale as well as a linear one; Appendix~\ref{app:data_detail}
+reports incidence by wave.
 
 The composition analysis runs on the subsample of village-waves for which all five
 outcomes are non-missing, $N = 300{,}018$ village-waves covering 43{,}351
@@ -714,33 +688,15 @@ of a past shock's effect that itself evolves over the panel. Villages that never
 The estimation sample is restricted to villages in the official medium and high seismic-hazard zones, which fixes the comparison set to places that could have been shaken; Appendix~\ref{app:mech_narrative} gives the construction.
 
 \paragraph{Why a threshold and not a dose.}
-Modified Mercalli Intensity is an ordinal scale, and that governs what can be done
-with it. Its categories are defined by what people feel and what buildings do, not
-by a measured quantity, and the instrumental relations that map ground motion onto
-it are logarithmic: \citet{wald1999} estimate
-$\mathrm{MMI} = 3.66\log_{10}(\mathrm{PGA}) - 1.66$ over $\mathrm{V} \leq
-\mathrm{MMI} \leq \mathrm{VIII}$, so one step on the scale corresponds to a factor
-of about $1.9$ in peak ground acceleration rather than to a fixed increment. The
-scale does not even rest on one physical quantity throughout its range: below
-about MMI VII it tracks acceleration and felt reports, above it velocity and
-damage, which is why \citet{wald1999} recommend different relations on either side.
-
-A coefficient on MMI entered linearly would therefore assert that a move from IV
-to V means the same thing as a move from VIII to IX, which is false in ground
-motion and unsupported in damage. We do not make that assertion. Treatment is a
-threshold, $\mathbf{1}\{\mathrm{MMI} \geq \mathrm{VI}\}$, which is an operation an
-ordinal scale admits, and the intensity contrasts we report compare bands within
-the same earthquake rather than fitting a slope in MMI.
-
-One step in our construction is nonetheless cardinal, and we flag it rather than
-let it pass. Averaging intensity across the raster cells inside a village treats
-MMI as though differences were comparable, which by the logarithmic relation above
-they are not: the average of MMI V and MMI VII understates the intensity implied
-by the average acceleration. Three things bound the consequence. The bias grows
-with within-village dispersion, which is small for the village polygons here; the
-estimate keeps its sign under the pixel maximum, the median and a representative
-point as well as the mean; and an exposure rebuilt from Peak Ground Acceleration,
-which is cardinal, reproduces the result at $-0.0129$ (standard error $0.0039$).
+Modified Mercalli Intensity is an ordinal scale, one step of which corresponds to
+a factor of about $1.9$ in peak ground acceleration, so we do not enter it
+linearly: treatment is the threshold $\mathbf{1}\{\mathrm{MMI} \geq \mathrm{VI}\}$
+and intensity contrasts compare bands within the same earthquake. Averaging
+intensity across the raster cells inside a village is nonetheless a cardinal step;
+Appendix~\ref{app:data_detail} sets out why and what bounds the consequence,
+namely that the estimate keeps its sign under the pixel maximum, the median and a
+representative point, and that an exposure rebuilt from cardinal Peak Ground
+Acceleration reproduces it at $-0.0129$ (standard error $0.0039$).
 
 \paragraph{Where the ShakeMap products come from, and whether the early ones inform.}
 One feature of this catalogue has to be stated plainly because it bears on every
@@ -752,22 +708,14 @@ recorded intensities. From 2013 onward the products are instrumental. Our 2008 a
 2011 cohorts, and most of the 2014 cohort, therefore rest on modelled shaking,
 while the 2018, 2021 and 2024 cohorts rest on measured shaking.
 
-The usual response is to concede the point and restrict the sample. We can do
-better, because the village census contains an independent check that we had not
-previously used. From 2008 onward PODES asks each village, in its disaster block,
-whether an earthquake occurred there over the recall window. That is the village
-head's own report, collected by a different agency for a different purpose, and it
-is available for the same village-waves as the outcome.
-
-Table~\ref{tab:quake_selfreport} asks whether the ShakeMap treatment predicts it.
-It does, strongly and in both eras. Villages whose ShakeMap intensity reaches
-MMI $\geq$ VI within the window are $34$ percentage points more likely to report an
-earthquake themselves (standard error $0.7$), against a base of $7$ to $13$ percent.
-Splitting at the provenance break, the relationship is $+0.302$ (standard error
-$0.011$) in the reconstructed era and $+0.398$ ($0.011$) in the instrumental era.
-The difference is statistically clear, and its size and direction are what
-greater measurement error would produce: the correspondence is weaker in the
-reconstructed era by roughly a quarter.
+The village census contains an independent check. From 2008 onward PODES asks each
+village, in its disaster block, whether an earthquake occurred there over the
+recall window, and the ShakeMap treatment predicts that report strongly in both
+eras: by $+0.302$ (standard error $0.011$) in the reconstructed era and $+0.398$
+($0.011$) in the instrumental era, against a base of $7$ to $13$ percent. The
+correspondence is weaker in the reconstructed era by roughly a quarter, which is
+the size and direction greater measurement error would produce
+(Appendix~\ref{app:data_detail}, Appendix Table~\ref{tab:quake_selfreport}).
 
 What follows from this is narrower than it may look, and we state the limit
 rather than the convenient reading. Our treatment is a threshold,
@@ -782,16 +730,6 @@ validation therefore establishes that the reconstructed products contain
 substantial information about which villages were shaken, which is the
 substantive question the provenance objection raises. It does not establish the
 direction of whatever bias remains, and we do not claim that it does.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Does the ShakeMap Treatment Predict the Village's Own Report?\\
-    \textit{An independent check on the pre-2013 reconstructed products, from the
-    village census disaster block.}}
-  \label{tab:quake_selfreport}
-  \footnotesize
-  \input{tables/tab_quake_selfreport_nb2005.tex}
-\end{table}
 
 An ACLED-based cross-check is described in Appendix~\ref{app:mech_narrative}.
 
@@ -858,19 +796,11 @@ two is itself informative.
 
 The Callaway--Sant'Anna estimator, its weighting, and the implementation choices this panel forces are described in Appendix~\ref{app:mech_narrative}.
 
-One weighting choice shapes the estimand and we state it plainly, because it
-decides whose average the paper reports \citep{baker_et_al2025}. Villages enter
-unweighted, so every group-time cell counts each exposed village equally and the
-target is the effect on the average exposed \emph{village}, not on the average
-exposed \emph{person}. Indonesian villages differ greatly in population, so the
-two are not the same quantity, and a population-weighted version would answer a
-different and equally reasonable question. We cannot report it. BPS stopped
-disseminating village population counts after the 2011 round, so population is
-structurally missing from 2014 onward and therefore unavailable for the 2018,
-2021 and 2024 cohorts, which supply most of the identifying variation. Where
-population does enter, in the matched within-earthquake designs, we use the 2005
-value fixed before any identified cohort is treated rather than a contemporaneous
-one, for the same reason the covariates are fixed at baseline.
+Villages enter unweighted, so the target is the effect on the average exposed
+\emph{village}, not on the average exposed \emph{person}; a population-weighted
+version, which would answer a different and equally reasonable question, cannot
+be reported because BPS stopped disseminating village population counts after the
+2011 round (Appendix~\ref{app:mech_narrative}).
 
 \subsection{Identification Assumptions}
 
@@ -931,23 +861,13 @@ reason just given: the same series does not pass under wave fixed effects, and a
 pre-test that one specification passes and another fails is weak evidence either
 way.
 
-One inference point belongs with any event study and we report it rather than
-leave it implicit \citep{baker_et_al2025}. The intervals plotted in
-Figure~\ref{fig:eventstudy_nb2005}, and those in every event study we show, are
-pointwise. A statement about the whole path of coefficients, which is what a
-pre-trend reading is, compares several estimates at once and therefore needs a
-critical value that accounts for the multiplicity. On the Callaway--Sant'Anna
-counterpart we compute that value by simulating from the estimated covariance
-matrix of the event-study vector: the $95$ percent sup-$t$ multiplier is $2.65$
-against the pointwise $1.96$, so bands valid for the entire path are about
-$35$ percent wider. The pre-period conclusion survives the stricter standard, since
-all three pre-exposure coefficients remain indistinguishable from zero under it,
-which is the direction that matters for reading pre-trends. One post-exposure
-coefficient does not: the estimate three waves after exposure is $-0.0167$ with a
-pointwise interval of $[-0.029,\ -0.004]$ but a simultaneous interval of
-$[-0.034,\ +0.000]$, so it is significant read alone and marginal read as part of
-the path. The effect in the wave of exposure and one wave later remain significant
-under both.
+The intervals plotted in Figure~\ref{fig:eventstudy_nb2005}, and in every event
+study we show, are pointwise; bands valid for the entire path simultaneously are
+about $35$ percent wider (a sup-$t$ multiplier of $2.65$ against the pointwise
+$1.96$), and under them all pre-exposure coefficients remain indistinguishable
+from zero while the estimate three waves after exposure becomes marginal, the
+effects in the wave of exposure and one wave later remaining significant under
+both (Appendix~\ref{subsec:eventstudy}).
 
 Because the pre-period is not clean,
 we rest the composition result on the composition contrast,
@@ -963,7 +883,8 @@ Section~\ref{subsec:crime_discrimination} rather than treat as absent.
     composite communal-conflict indicator, with village and
     province-by-wave fixed effects and 95 percent \emph{pointwise} confidence
     intervals clustered at the village. Bands valid for the entire path
-    simultaneously are wider by the sup-$t$ factor reported in the text. Event time is in PODES waves relative to first exposure; the
+    simultaneously are wider by the sup-$t$ factor reported in
+    Appendix~\ref{subsec:eventstudy}. Event time is in PODES waves relative to first exposure; the
     endpoint cells are binned so the omitted category is the wave before exposure
     alone rather than a mixture that includes post-treatment cells. The
     always-treated 2005 cohort is excluded, so every identified cohort is first
@@ -988,10 +909,10 @@ in \emph{reported} communal conflict reflects reduced reporting capacity rather
 than reduced conflict. We treat this as a threat to identification, not merely to interpretation. The central defense is behavioural: theft is recorded by the same respondent on the same form, and it \emph{rises} sharply while communal conflict falls, a composition no uniform reporting shock can produce. Section~\ref{sec:mechanism} develops this argument in full, adds three further observational checks, and reports placebo items from the same form (village-head age and sex). Under the preferred specification the sex placebo is a precise null and head age moves in the direction opposite to the one a reporting story predicts.
 
 \paragraph{Resolving a pre-period signal.}
-An earlier calendar-year coding of first exposure produced a marginally significant
-pre-period coefficient; diagnostics traced it to wave-boundary timing that
-misplaced onset by one wave for about 21 percent of ever-treated villages, and
-re-timing exposure to the first wave enumerated after the event removes it
+An earlier calendar-year coding of first exposure produced a marginally
+significant pre-period coefficient, traced to wave-boundary timing that misplaced
+onset by one wave for about 21 percent of ever-treated villages; re-timing
+exposure to the first wave enumerated after the event removes it
 (Appendix~\ref{app:pretrend_families}). The joint Wald rejection under wave fixed
 effects remains and we carry it as an open caveat; the HonestDiD bounds
 (Section~\ref{subsec:honestdid}), not the pre-trend tests, are the binding
@@ -1135,19 +1056,10 @@ no controls, stacking the outcomes with outcome-interacted fixed effects so that
 the standard errors account for the correlation of a village's outcomes
 (Table~\ref{tab:composition_common_nb2005}).
 
-One sample choice differs from the level analysis and we state it rather than
-leave it to be discovered. The level specifications exclude the cohort first
-exposed in 2005, which is always treated inside the panel; the composition sample
-retains it. Retaining it cannot bias the contrast directly, since a village whose
-exposure never changes contributes no within-village variation to the treatment
-coefficient, but it does help identify the wave and province-by-wave effects.
-Dropping the cohort moves the estimates in the direction that favours our reading
-rather than against it: under wave effects theft rises from $+0.043$ to $+0.062$,
-the communal decline is essentially unchanged at $-0.021$, and the
-theft-versus-communal $F$ rises from $57.7$ to $92.9$, while under
-province-by-wave effects the theft-versus-robbery test is unchanged
-($p = 0.031$ against $p = 0.036$). We report the fuller sample because it is the
-one the crime module defines.
+Unlike the level specifications, which exclude the cohort first exposed in 2005,
+the composition sample retains it, because it is the sample the crime module
+defines; dropping that cohort moves the estimates in the direction that favours
+our reading rather than against it (Appendix~\ref{app:comp_assumption}).
 
 Like the communal-conflict outcome, the crime outcomes are constructed from
 wave-specific PODES crime-module items. Section~\ref{subsec:crimedata} gives the
@@ -1176,7 +1088,7 @@ definition-stable series), and the two leads nearest exposure are precise nulls.
 Under wave effects the same test rejects ($p = 0.018$). One term does not settle
 down in either: the binned coefficient on periods five waves and more before
 exposure is $+0.045$ (standard error $0.020$), so a joint test that includes it
-sits at $p = 0.06$. We report both tests in Table~\ref{tab:comp_placebo_timing}
+sits at $p = 0.06$. We report both tests in Appendix Table~\ref{tab:comp_placebo_timing}
 rather than the kinder one, because dropping that endpoint instead of binning it is
 what made an earlier draft of this table read as a clean pass.
 Appendix~\ref{app:comp_assumption} states the assumption, the three threats that
@@ -1216,18 +1128,13 @@ survives every specification we report.
 \end{figure}
 
 
-Because the composite communal measure changes definition in 2008, we anchor the
-contrast on the fifth outcome, \emph{warga}, the civilian-versus-civilian communal
-subtype whose survey wording is near-stable across waves. The \emph{warga}
-coefficient on its own is $-0.0085$ (standard error $0.0027$, $p = 0.002$), a
-decline of just over half a percentage point on a $1.6$ percent base, and it
-survives the Benjamini--Hochberg correction across the five outcomes
-($q = 0.002$). A test of the equality of the \emph{warga} and theft effects is
-rejected ($p < 0.001$), and the rejection holds under kabupaten clustering
-($F = 5.04$, $p = 0.025$). The composition result therefore does not depend on the
-composite outcome or on its 2008 definition change: the definition-stable communal
-series falls while theft does not, and the equality of their effects is formally
-rejected.
+Because the composite communal measure changes definition in 2008, we also anchor
+the contrast on the fifth outcome, \emph{warga}, the civilian-versus-civilian
+communal subtype whose survey wording is near-stable across waves: it falls by
+$-0.0085$ (standard error $0.0027$, $p = 0.002$), equality of its effect with
+theft's is rejected ($p < 0.001$) and holds under kabupaten clustering, so the
+composition result does not depend on the composite outcome or on its 2008
+definition change (Appendix~\ref{app:comp_assumption}).
 
 The same holds when the communal outcome is the mass-brawl gate that
 Section~\ref{subsec:preferred} makes primary. On the identical common sample the
@@ -1256,20 +1163,14 @@ theft's rise significant at 5 percent, with assault the single null
 Appendix~\ref{app:comp_assumption} reports the full proportional estimates, the
 robbery and assault coefficients, and the clustered and corrected variants.
 
-The same design estimated outcome by outcome under the CS(2021) benchmark, on
-four acts that differ in whether they are collective or individual and economic
-or violent, is reported in Appendix Table~\ref{tab:mechanism_crime_nb2005}.
-The benchmark confirms the same gradient. Theft \emph{rises} sharply, by 7.6
-percentage points under CS(2021) ($p<0.001$, about 17 percent of its 45 percent
-base) and by 4.3 points on the common sample, though its own pre-trend does not
-pass ($-0.042$, $p = 0.04$), which is one of the two reasons we do not rest the
-argument on theft's level. Because theft can also rise from weaker guardianship,
-abandoned dwellings, aid inflows or changed reporting, we do not read its magnitude
-as a standalone causal estimate; what we read from the comparison is the
-\emph{contrast} with communal conflict, which does not require it. Robbery does not
-rise, at an insignificant $-0.0042$ under CS ($p = 0.38$) and negative on the common
-sample ($\ccRobbery^{***}$), so what climbs is specifically the non-violent,
-economic act. Assault is null in both. Communal conflict \emph{falls}.
+Estimated outcome by outcome under the CS(2021) benchmark, the same gradient
+appears (Appendix Table~\ref{tab:mechanism_crime_nb2005}): theft rises by $7.6$
+percentage points, robbery does not rise, assault is null and communal conflict
+falls. Theft's own pre-trend does not pass there ($-0.042$, $p = 0.04$), one of
+the two reasons we do not rest the argument on theft's level, the other being that
+theft can also rise from weaker guardianship, abandoned dwellings, aid inflows or
+changed reporting; what we read from the benchmark is the \emph{contrast} with
+communal conflict, which requires neither (Appendix~\ref{app:comp_assumption}).
 
 Three inferences follow. First, the decline is not part of a general improvement
 in local order, since property crime moves sharply the other way. Second, the
@@ -1359,17 +1260,12 @@ interval of $[+0.010,\ +0.142]$ ($p = 0.025$), and no single earthquake drives i
 larger earthquakes. The compositional shift, in other words, is the part of the
 result that holds up at the level of the shock itself under either weighting, even
 where the communal decline alone is only marginal and, on the equal-event
-estimand, absent. The \emph{warga} response is not merely indistinguishable from
-zero: it is negative and separated from zero at the shock level. Estimated on the
-full \emph{warga} sample rather than on the narrower crime-module common sample
-that the divergence uses, its treated-village-weighted effect is $-0.0114$ with an
-earthquake block-bootstrap 95 percent interval of $[-0.0260,\ -0.0007]$, which
-excludes zero; the corresponding arm inside
-Table~\ref{tab:composition_shocklevel}, computed on the common sample, is
-$-0.008$. Civilian communal violence therefore falls by about a third of its
-$3.7$ percent pre-exposure rate under earthquake-level inference. The finding that
-it does not rise is
-therefore an informative equivalence bound, not a mere failure to reject.
+estimand, absent. The \emph{warga} response itself is negative and separated from zero at the shock
+level: on the full \emph{warga} sample its treated-village-weighted effect is
+$-0.0114$ with an earthquake block-bootstrap 95 percent interval of
+$[-0.0260,\ -0.0007]$, so the finding that it does not rise is an informative
+equivalence bound rather than a mere failure to reject
+(Appendix~\ref{app:comp_assumption}).
 
 \paragraph{The same divergence under the preferred counterfactual.}
 \label{subsec:comp_provwave_eq}
@@ -1530,120 +1426,53 @@ the channel should treat this paper as not providing it.
 \end{table}
 
 Supplementary Material Section~\ref{app:mech_inputs} reports the moderator
-horse-race and the guardianship falsification in full.
-
-A PODES module on \emph{gotong royong} corroborates the capacity reading on the three waves that carry it, with the power limits that implies (Appendix~\ref{app:mech_narrative}).
-
-Heterogeneity by pre-treatment polarisation points the same way and is reported in Appendix~\ref{app:mech_narrative}.
+horse-race and the guardianship falsification in full. A PODES module on
+\emph{gotong royong} corroborates the capacity reading on the three waves that
+carry it, with the power limits that implies, and heterogeneity by pre-treatment
+polarisation points the same way (Appendix~\ref{app:mech_narrative}).
 
 
 \paragraph{The contrast in event time.}
-The first-time margin fails a falsification run inside the pre-exposure period, and
-the same test has to be put to the contrast this paper rests on. It does better,
-but not cleanly, and we report both halves.
-Table~\ref{tab:comp_placebo_timing} traces the theft-minus-communal difference in
-event time with the endpoint cells binned rather than dropped, so the reference
-category is the wave before exposure alone and the coefficient at $t_{0}$ is itself
-the jump at exposure. Under the province-by-wave effects our selection rule
-prefers, the three interior pre-exposure coefficients are $+0.027$, $-0.009$ and
-$-0.001$ and their joint test does not reject ($p = 0.31$); the difference then
-rises to $+0.025$ in the wave of exposure and $+0.040$ in the wave after. The
-definition-stable version behaves the same way in the pre-period ($p = 0.18$).
-Under wave effects the same interior test rejects ($p = 0.018$) while the jump at
-exposure is larger and sharper ($+0.034$, $p = 0.007$).
-
-What does not settle down in either specification is the binned term collecting
-periods five waves and more before exposure, which is $+0.045$ (standard error
-$0.020$) under the preferred effects. A joint test that includes it sits at
-$p = 0.06$. That term is a single cohort observed in a single calendar wave
-nineteen years before its own exposure, which is the configuration endpoint
-binning exists to handle, and we regard it as weak evidence of a pre-exposure
-level difference rather than of a trend. But it is evidence, and we report the
-joint test both ways rather than only the version that passes.
-
-We also correct the record on how this table came to read as it does. Earlier
-drafts of this paper reported a rejection at $p < 0.001$ for this object and
-explained it as contamination of the reference category. That explanation was
-wrong: the earlier specification gave every event time its own dummy and pooled
-nothing. Two things actually changed. The endpoints are now binned rather than
-dropped, which is the standard treatment; and the crime module turns out to be
-fielded in all seven waves rather than five, so the ten-year hole between 2008 and
-2018 that made event time non-comparable in calendar time is gone
-(Section~\ref{subsec:crimedata}). Before that hole was closed, the cells being
-differenced drew on largely non-overlapping cohorts. They no longer do.
-
-\begin{table}[htbp]
-  \centering
-  \caption{The Composition Contrast Before and After Exposure\\
-    \textit{The near pre-exposure period is flat under the preferred
-    specification; the distant binned endpoint is not.}%
-    \label{tab:comp_placebo_timing}}
-  \small
-  \input{tables/tab_comp_placebo_timing_nb2005.tex}
-\end{table}
+The falsification the first-time margin fails has to be put to the contrast this
+paper rests on, and it does better, but not cleanly. Under the preferred effects
+the three interior pre-exposure coefficients of the theft-minus-communal
+difference are $+0.027$, $-0.009$ and $-0.001$ and do not reject jointly
+($p = 0.31$), the difference then rises to $+0.025$ in the wave of exposure and
+$+0.040$ in the wave after, and the binned distant endpoint remains $+0.045$
+(standard error $0.020$), as Section~\ref{subsec:crime_discrimination} reports;
+we regard that term as weak evidence of a pre-exposure level difference rather
+than of a trend, but it is evidence. Appendix~\ref{app:comp_assumption} reports
+the full event-time path under both specifications (Appendix
+Table~\ref{tab:comp_placebo_timing}) and records how this table came to differ
+from earlier drafts.
 
 \subsection{A First-Time Margin This Design Cannot Identify}
 \label{subsec:local}
-A matched counterfactual holds the shock itself fixed: for each earthquake, treated
-villages (mean MMI$\geq$VI) are compared with villages in the same footprint that
-felt sub-damaging shaking (mean MMI in $[4,6)$). Because the controls also felt the
-earthquake, this identifies the \emph{incremental} effect of crossing the damage
-threshold, smaller than the total effect by construction. The composite is
-$-0.0174$, significant at 1 percent under village and kabupaten clustering but not
-under 24-cluster earthquake-level inference ($p = 0.09$); the equal-event mean over
-the same 24 events is $-0.0143$ ($p = 0.11$), with 14 of 24 event estimates
-negative. Its pre-period is not clean either: the lead two waves before exposure is
-$+0.0136$ ($p = 0.06$), so part of a same-window comparison can reflect mean
-reversion, and exact-matching on the full pre-period conflict path and coarsened
-geography sharpens rather than removes that caveat.
-
-One design choice has to be stated before any result is read, because it decides
-which comparison the estimates describe. The identifying variation here is
-\emph{within} an earthquake, so the residual threat is that villages above and
-below the damage threshold sit on different regional trajectories. Two instruments
-address it, and they are not interchangeable. Restricting the matched cells so that
-treated and comparison villages share a province removes the between-province
-component while leaving the estimator doing what the design was built to do,
-comparing villages that felt the same shock in the same place. Absorbing
-province-by-wave effects \emph{on top of} the stack-by-village and stack-by-wave
-effects the design already carries is different: an earthquake's footprint falls
-almost entirely inside one or two provinces, so province-by-wave effects are close
-to collinear with the earthquake-by-wave effects already absorbed, and what they
-remove is largely the identifying variation rather than a confound. We therefore
-take same-earthquake-and-same-province as the primary counterfactual for the
-matched design on that reasoning, not on the results, and report the
-province-by-wave version alongside it wherever it is estimated, including where it
-weakens the estimate.
-
-Splitting the matched sample by pre-period conflict is the informative step, and it
-cuts against the average. Since the claim is about \emph{onset}, the classification
-has to earn that word: a village counts as having no prior conflict when it reports
-none in \emph{any} PODES wave observed before its earthquake, which for the later
-cohorts is a look-back of up to nineteen years, though the median unit has two
-observed pre-exposure waves and the mean $2.8$, and the matching cells are built
-under that same flag so the split and the comparison set use one variable
-(Table~\ref{tab:onset_fullhistory}, column 2). Among the roughly nine in ten
-treated villages with \emph{no} such history, exposure \emph{raises} the onset of
-communal conflict: the matched effect is $+0.0076$ (standard error $0.0023$,
+A matched counterfactual holds the shock itself fixed: for each earthquake,
+villages shaken at MMI$\geq$VI are compared with villages in the same footprint
+that felt sub-damaging shaking (mean MMI in $[4,6)$), so the design identifies the
+\emph{incremental} effect of crossing the damage threshold, and we take
+same-earthquake-and-same-province as its primary counterfactual for the reason
+set out in Appendix~\ref{app:onset_detail}. Splitting the matched sample by
+pre-period conflict is the informative step, and it cuts against the average.
+Among the roughly nine in ten treated villages with no conflict recorded in
+\emph{any} PODES wave observed before their earthquake, exposure is associated
+with a rise in first recorded conflict of $+0.0076$ (standard error $0.0023$,
 $p = 0.001$) against a counterfactual onset rate of $2.2$ percent among matched
-controls, a relative increase of about a third. Estimated earthquake by earthquake
-and aggregated with a bootstrap over earthquakes, the unit at which treatment is
-assigned, it is $+0.0082$ ($p = 0.017$), positive in 16 of 23 events. Requiring
-treated and comparison villages to share a province as well as an earthquake, the
-counterfactual set out above, leaves $+0.0088$ ($p = 0.008$ with the earthquake as
-the cluster). The aggregate local decline instead loads on the minority with a
-prior conflict history ($-0.0620$, standard error $0.0180$). Cells match on the
-full observed pre-period conflict path, so reversion conditional on that path is
-differenced out; what cannot be separated there is \emph{differential} reversion,
-treated villages' pre-period elevation being more transitory than their matched
-controls'.
-
-
-The full battery for this margin, the longer look-back, the local-geography
-calipers and their power calculation, the independent soil measurements, and
-the version under the counterfactual the composition contrast is held to, is in
-Supplementary Material Section~\ref{app:onset_full}. None of it rescues the margin, and the reason is
-the test below.
+controls, a relative increase of about a third; aggregated with a bootstrap over
+earthquakes it is $+0.0082$ ($p = 0.017$), positive in 16 of 23 events, and
+$+0.0088$ ($p = 0.008$ with the earthquake as the cluster) when treated and
+comparison villages must share a province. The aggregate local decline instead
+loads on the minority with a prior conflict history ($-0.0620$, standard error
+$0.0180$). Appendix~\ref{app:onset_detail} gives the matched design and the
+composite estimate on the full matched sample with its own pre-period, the
+choice between province restriction and province-by-wave absorption, the
+classification rule behind ``no prior conflict'', and the differential-reversion
+caveat. The full battery for this margin, the longer look-back, the
+local-geography calipers and their power calculation, the independent soil
+measurements, and the version under the counterfactual the composition contrast
+is held to, is in Supplementary Material Section~\ref{app:onset_full}. None of it
+rescues the margin, and the reason is the test below.
 
 \paragraph{A falsification test the onset design does not pass.}
 Every placebo reported so far tests the level or tests chance. None tests
@@ -1687,9 +1516,9 @@ The estimate stays negative and close to the benchmark across most margins, but
 not under every weighting and unit of assignment, and we collect the exceptions
 in the scope-and-limitations subsection below. Supplementary Material Section~\ref{app:robust_detail} reports
 every check in full; here we state the question, the answer, and the bearing on
-the main claim.
-
-How many distinct shocks identify the effect, and what changes when the earthquake rather than the village is the unit of inference, is set out in Appendix~\ref{app:mech_narrative}.
+the main claim. How many distinct shocks identify the effect, and what changes
+when the earthquake rather than the village is the unit of inference, is set out
+in Appendix~\ref{app:mech_narrative}.
 
 \subsubsection{Identification Threats}
 
@@ -1740,28 +1569,19 @@ nonlinear transformation cannot in general both hold \citep{roth_sant_anna2023} 
 \paragraph{Cohort dependence, placebos and randomization inference.}
 \label{subsec:loco}\label{subsec:placebo_ri}
 No single cohort drives the result: dropping each in turn leaves every estimate
-negative and significant, from $-0.0127$ to $-0.0250$, and giving every cohort
-equal weight rather than its share of treated units leaves the effect larger, not
-smaller ($-0.0318$, standard error $0.0122$), so the pooled estimate is not an
-artifact of cohort-share weighting. Because two
-of the largest events fall in the same cohort, this is a leave-one-cohort-out and
-\emph{not} a leave-one-earthquake-out check, and we do not claim the stronger
-version (Supplementary Material Section~\ref{app:robust_detail}). A forward-lag placebo is a clean null
-($-0.0029$, $p = 0.60$), and a spatial randomization that relocates each
-earthquake's footprint to a random never-treated village produces exactly one
-placebo draw at least as negative as the actual estimate of $-0.0199$ over 500
-relocations, a one-sided $p = 0.004$
-(Supplementary Material Table~\ref{tab:spatial_placebo}). The placebo
-distribution is centred near zero at $+0.0007$ but its dispersion is
-$2.1$ times the clustered standard error, which is itself a warning that
-village-clustered inference understates uncertainty for a treatment assigned by
-earthquakes; recentring the draws on that mean gives a two-sided $p = 0.020$. The same exercise applied to the compositional divergence
-rather than to the level is weaker and we report it here rather than leave the
-asymmetry: relocating footprints against the village-level theft-minus-\emph{warga}
-divergence puts the actual divergence of $+0.058$ at $1.7$ standard deviations of
-the placebo distribution, with $21$ of $500$ draws at least as large, a one-sided
-$p = 0.044$. Both the level and the divergence clear 5 percent on this test, the
-divergence by a narrower margin.
+negative and significant, from $-0.0127$ to $-0.0250$, though because two of the
+largest events fall in the same cohort this is a leave-one-cohort-out and not a
+leave-one-earthquake-out check. A forward-lag placebo is a clean null
+($-0.0029$, $p = 0.60$). A spatial randomization that relocates each earthquake's
+footprint to a random never-treated village produces exactly one placebo draw in
+$500$ at least as negative as the actual estimate of $-0.0199$ (one-sided
+$p = 0.004$), but the placebo dispersion is $2.1$ times the clustered standard
+error, which is itself a warning that village-clustered inference understates
+uncertainty for a treatment assigned by earthquakes. Applied to the compositional
+divergence rather than to the level the same exercise is weaker, at a one-sided
+$p = 0.044$, so both clear 5 percent and the divergence by the narrower margin
+(Appendix~\ref{app:robust_detail}; Supplementary Material
+Table~\ref{tab:spatial_placebo}).
 
 \paragraph{HonestDiD sensitivity.}
 \label{subsec:honestdid}
@@ -1775,9 +1595,8 @@ the Sun--Abraham event study rather than on the preferred specification, and
 $\bar{M}$ is not a common yardstick across estimators, so it is not a bound on
 the level estimate (Appendix~\ref{app:honestdid}).
 
-Regional trends and the weight on forbidden comparisons are treated in Appendix~\ref{app:mech_narrative}.
-
-Clustering choices and spatial structure are reported in Appendix~\ref{app:mech_narrative}.
+Regional trends and the weight on forbidden comparisons, and the clustering and
+spatial-structure choices, are treated in Appendix~\ref{app:mech_narrative}.
 
 \subsubsection{Scope and Limitations}
 \label{subsec:takingstock}
@@ -1802,41 +1621,25 @@ zero, and more under the local restrictions
 (Table~\ref{tab:onset_placebo_timing}). The villages driving it are excluded from
 the headline arm by construction, but exchangeability on onset risk is the
 assumption the design needs and it does not hold where it can be checked.
-The remaining three are narrower. The first is the wild cluster bootstrap,
-$p = 0.18$ on the risk-set sample under the full-history classification, against
-$p = 0.017$ under the earthquake-level aggregation that matches the assignment
-mechanism and a within-earthquake randomization test that places the estimate
-outside all $500$ draws. The second is spatial: when the comparison set is made
-local, by distance caliper or by absorbing epicentral-distance bins, the estimate
-stays positive but is no longer significant, and the specifications that absorb the
-most geography retain as little as $4.4$ percent of the treatment variance
-(Table~\ref{tab:onset_spatial}). The confidence interval of every one of those
-specifications contains the baseline, and the minimum effect each could detect at
-conventional power exceeds the effect we estimate
-(Table~\ref{tab:local_balance}), so what they establish is imprecision rather than
-absence. Topography is still unobserved, but shear-wave velocity is not, and both it
-and the site-response proxy leave the margin intact in sign
-(Tables~\ref{tab:onset_site} and~\ref{tab:onset_vs30}), so the specific
-reading in which site conditions rather than damaging shaking drive the estimate is
-not supported. The third is the specification: absorbing province-by-wave effects
-on top of the matched design leaves $+0.0042$ ($p = 0.10$ under village
-clustering, $p = 0.27$ with the earthquake as the cluster), so the onset level is
-not established under the rule Section~\ref{subsec:specrule} applies to the level
-outcome. We take the shared-province matching restriction, which leaves the
-estimate at $+0.0088$ ($p = 0.008$ with the earthquake as the cluster), as the more
-informative test of the same concern inside a design that is already within
-earthquake, and we report both. Across all three boundaries the contrast between
-margins is the firmer object than either level: under the full observed history it
-clears the wild cluster bootstrap at $p = 0.026$. None of this overturns the sign of the onset margin, the
+The remaining three are narrower, and Appendix~\ref{app:onset_detail} sets them
+out: the wild cluster bootstrap on the risk-set sample ($p = 0.18$, against
+$p = 0.017$ under earthquake-level aggregation); local comparison sets, by
+distance caliper or epicentral-distance bins, that leave the estimate positive
+but imprecise, with every such specification unable to detect an effect of the
+size we estimate (Tables~\ref{tab:onset_spatial} and~\ref{tab:local_balance}),
+while shear-wave velocity and the site-response proxy leave the sign intact; and
+province-by-wave absorption on top of the matched design, which leaves $+0.0042$
+($p = 0.10$ under village clustering, $p = 0.27$ with the earthquake as the
+cluster), so the onset level is not established under the rule
+Section~\ref{subsec:specrule} applies to the level outcome. Across all three the
+contrast between margins is the firmer object than either level, clearing the
+wild cluster bootstrap at $p = 0.026$ under the full observed history. None of this overturns the sign of the onset margin, the
 negative average, or the composition pattern, but together these mark the boundary
 of the evidence: a decline in reported communal conflict after strong shaking
 within hazard-zone villages, with no evidence of reversal but only the first
 post-exposure horizon precisely estimated, and not a universal or
-mechanism-decomposed law.
-
-
-Population displacement is real but far too small to carry the result; the
-evidence is in Appendix~\ref{app:mech_narrative}.
+mechanism-decomposed law. Population displacement is real but far too small to
+carry the result; the evidence is in Appendix~\ref{app:mech_narrative}.
 
 \paragraph{Internal and external validity.}
 Identification rests on parallel trends conditional on baseline covariates rather
@@ -2008,6 +1811,119 @@ and~S7).
   \input{tables/tab_group_att_nb2005.tex}
 \end{table}
 
+\section{Data and Exposure Detail}
+\label{app:data_detail}
+
+This appendix carries the measurement detail that Section~\ref{sec:data} states
+in brief: the incidence of the four acts by wave, the column conventions of the
+crime module, why exposure is a threshold rather than a dose, and the validation
+of the pre-2013 ShakeMap reconstructions against the village's own earthquake
+report.
+
+\subsection*{Incidence of the four acts by wave}
+
+\begin{table}[htbp]
+\centering
+\caption{Incidence of the Four Acts of Disorder, by Wave\\
+  \textit{All four are recorded by the same official, on the same form, over the
+  same recall window; theft is an order of magnitude more common than the rest.}}
+\label{tab:crime_bywave}
+\footnotesize
+\input{tables/tab_crime_bywave_nb2005.tex}
+\end{table}
+
+Table~\ref{tab:crime_bywave} reports incidence by wave. Theft is common, at
+roughly two villages in five, while robbery and assault are rare, at three and five
+percent, and communal conflict rarer still, at between two and three percent. The
+gap in base rates is the reason Section~\ref{subsec:crime_discrimination} reports
+the composition contrast on a proportional scale as well as a linear one: a shock
+that moved every act by the same proportion would move theft by far more
+percentage points than communal conflict, so a linear test of equal effects is not
+by itself evidence against a common proportional disturbance. All four series
+decline after 2018, which the wave effects absorb.
+
+\subsection*{Village boundary harmonization}
+
+The 2005-boundary panel maps every village in each wave back to its 2005 parent
+village. It is built from BPS Master File Desa records and supplemented by GPS
+spatial joins and manual verification where name matching fails. Because villages
+created by later pemekaran are mapped back to their 2005 parent polygon,
+administrative splits cannot mechanically enter or exit the sample.
+Appendix~\ref{app:boundary} documents the procedure, match rates by wave, and two
+crosswalk-robustness re-estimations.
+
+\subsection*{Column conventions in the crime module}
+
+The questionnaire item numbers of the crime module are stable across the seven
+waves, but the column conventions in the released microdata are not.
+Two waves interleave the occurrence column with a follow-up asking whether
+the act became more or less frequent than the year before, so the position of an
+item in the data file is not its position on the form. Appendix~\ref{app:boundary}
+gives the exact variable name used for each outcome in each wave, together with the
+cross-tabulation against the follow-up item that verifies each mapping.
+
+\subsection*{Why a threshold and not a dose}
+
+Modified Mercalli Intensity is an ordinal scale, and that governs what can be done
+with it. Its categories are defined by what people feel and what buildings do, not
+by a measured quantity, and the instrumental relations that map ground motion onto
+it are logarithmic: \citet{wald1999} estimate
+$\mathrm{MMI} = 3.66\log_{10}(\mathrm{PGA}) - 1.66$ over $\mathrm{V} \leq
+\mathrm{MMI} \leq \mathrm{VIII}$, so one step on the scale corresponds to a factor
+of about $1.9$ in peak ground acceleration rather than to a fixed increment. The
+scale does not even rest on one physical quantity throughout its range: below
+about MMI VII it tracks acceleration and felt reports, above it velocity and
+damage, which is why \citet{wald1999} recommend different relations on either side.
+
+A coefficient on MMI entered linearly would therefore assert that a move from IV
+to V means the same thing as a move from VIII to IX, which is false in ground
+motion and unsupported in damage. We do not make that assertion. Treatment is a
+threshold, $\mathbf{1}\{\mathrm{MMI} \geq \mathrm{VI}\}$, which is an operation an
+ordinal scale admits, and the intensity contrasts we report compare bands within
+the same earthquake rather than fitting a slope in MMI.
+
+One step in our construction is nonetheless cardinal, and we flag it rather than
+let it pass. Averaging intensity across the raster cells inside a village treats
+MMI as though differences were comparable, which by the logarithmic relation above
+they are not: the average of MMI V and MMI VII understates the intensity implied
+by the average acceleration. Three things bound the consequence. The bias grows
+with within-village dispersion, which is small for the village polygons here; the
+estimate keeps its sign under the pixel maximum, the median and a representative
+point as well as the mean; and an exposure rebuilt from Peak Ground Acceleration,
+which is cardinal, reproduces the result at $-0.0129$ (standard error $0.0039$).
+
+\subsection*{Validating the reconstructed ShakeMap products}
+
+Section~\ref{sec:data} notes that USGS ShakeMap products for Indonesian events
+before 2013 are later reconstructions built from modelled ground-motion relations
+rather than recorded intensities. The usual response is to concede the point and restrict the sample. We can do
+better, because the village census contains an independent check that we had not
+previously used. From 2008 onward PODES asks each village, in its disaster block,
+whether an earthquake occurred there over the recall window. That is the village
+head's own report, collected by a different agency for a different purpose, and it
+is available for the same village-waves as the outcome.
+
+Table~\ref{tab:quake_selfreport} asks whether the ShakeMap treatment predicts it.
+It does, strongly and in both eras. Villages whose ShakeMap intensity reaches
+MMI $\geq$ VI within the window are $34$ percentage points more likely to report an
+earthquake themselves (standard error $0.7$), against a base of $7$ to $13$ percent.
+Splitting at the provenance break, the relationship is $+0.302$ (standard error
+$0.011$) in the reconstructed era and $+0.398$ ($0.011$) in the instrumental era.
+The difference is statistically clear, and its size and direction are what
+greater measurement error would produce: the correspondence is weaker in the
+reconstructed era by roughly a quarter.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Does the ShakeMap Treatment Predict the Village's Own Report?\\
+    \textit{An independent check on the pre-2013 reconstructed products, from the
+    village census disaster block.}}
+  \label{tab:quake_selfreport}
+  \footnotesize
+  \input{tables/tab_quake_selfreport_nb2005.tex}
+\end{table}
+
+
 \section{Mechanism Narrative, Event Study, and Design Detail}
 \label{app:mech_narrative}
 
@@ -2093,6 +2009,18 @@ both. Susenas microdata would turn the motive from consistency evidence into a
 measured channel; because the opportunity-cost force predicts \emph{more} conflict,
 a finding that welfare fell would sharpen this reading rather than weaken it.
 
+\paragraph{Onset and continuation in prior evidence.}
+The first prediction of Section~\ref{sec:theory} separates onset from
+continuation, and the prior evidence separates them the same way.
+\citet{bazzi_blattman2014} make the separation of these margins an explicit
+methodological lesson, and their price shocks leave onset unmoved, which is what a
+shock that transfers income without destroying the physical settings of daily life
+should do; a damaging earthquake differs precisely in supplying the incidents an
+onset requires. \citet{barron_sharpe2008} document both halves in Indonesia,
+describing established conflict as cyclical and retaliatory and tracing the path
+into first-time violence through isolated incidents that escalate into group
+clashes.
+
 \subsection*{Corroborating Evidence on Collective Capacity}
 \label{subsec:gotong}
 
@@ -2174,6 +2102,25 @@ lags are imprecise nulls rather than evidence of persistence, so we read the
 absorbing average as attenuated by them rather than as showing that the
 post-earthquake state carries the effect on its own.
 
+
+\paragraph{Simultaneous inference on the event-study path.}
+One inference point belongs with any event study and we report it rather than
+leave it implicit \citep{baker_et_al2025}. The intervals plotted in
+Figure~\ref{fig:eventstudy_nb2005}, and those in every event study we show, are
+pointwise. A statement about the whole path of coefficients, which is what a
+pre-trend reading is, compares several estimates at once and therefore needs a
+critical value that accounts for the multiplicity. On the Callaway--Sant'Anna
+counterpart we compute that value by simulating from the estimated covariance
+matrix of the event-study vector: the $95$ percent sup-$t$ multiplier is $2.65$
+against the pointwise $1.96$, so bands valid for the entire path are about
+$35$ percent wider. The pre-period conclusion survives the stricter standard, since
+all three pre-exposure coefficients remain indistinguishable from zero under it,
+which is the direction that matters for reading pre-trends. One post-exposure
+coefficient does not: the estimate three waves after exposure is $-0.0167$ with a
+pointwise interval of $[-0.029,\ -0.004]$ but a simultaneous interval of
+$[-0.034,\ +0.000]$, so it is significant read alone and marginal read as part of
+the path. The effect in the wave of exposure and one wave later remain significant
+under both.
 
 Under wave fixed effects the joint pre-test rejects in every estimator family we
 run; under province-by-wave effects it passes in every family that can absorb
@@ -2355,6 +2302,21 @@ shaken after the panel opens and it contains neither the 2004 Sumatra--Andaman
 nor the 2005 Nias rupture. Because state capacity, reconstruction regimes, and conflict history differ across the period, treatment effects need not be homogeneous across cohorts; the estimand
 applies to cohorts entering treatment between 2008 and 2024, and we do not
 extrapolate it to the excluded early cohorts.
+
+\paragraph{Weighting and the estimand.}
+One weighting choice shapes the estimand and we state it plainly, because it
+decides whose average the paper reports \citep{baker_et_al2025}. Villages enter
+unweighted, so every group-time cell counts each exposed village equally and the
+target is the effect on the average exposed \emph{village}, not on the average
+exposed \emph{person}. Indonesian villages differ greatly in population, so the
+two are not the same quantity, and a population-weighted version would answer a
+different and equally reasonable question. We cannot report it. BPS stopped
+disseminating village population counts after the 2011 round, so population is
+structurally missing from 2014 onward and therefore unavailable for the 2018,
+2021 and 2024 cohorts, which supply most of the identifying variation. Where
+population does enter, in the matched within-earthquake designs, we use the 2005
+value fixed before any identified cohort is treated rather than a contemporaneous
+one, for the same reason the covariates are fixed at baseline.
 
 The two-way fixed-effects benchmark and its Goodman--Bacon decomposition are set out in Appendix~\ref{app:estimator_detail}; no claim here rests on it.
 
@@ -2833,6 +2795,33 @@ absorb, and we report the bounds of Section~\ref{subsec:honestdid} rather than
 read any single pre-test as settling the matter.
 
 
+\subsection*{Exposure timing and the wave-boundary artifact}
+
+Two timing points that Sections~\ref{sec:intro} and~\ref{sec:identification}
+state in one sentence each are set out here.
+
+\paragraph{The calendar-year artifact.}
+We document a pitfall for work that merges the timing of physical shocks
+onto periodic surveys. In panels with unequally spaced waves, calendar-year
+exposure lags misaligned with the enumeration month both conceal the true
+response and manufacture a spurious one: on an identical sample, dating exposure
+by calendar year attenuates the two-wave effect from $-0.022$ to $-0.003$ and
+renders it insignificant, while producing a significant coefficient one lag later
+that the aligned specification shows to be zero
+(Table~\ref{tab:timing_artifact}). We also provide the first village-level
+quasi-experimental estimate of the earthquake--conflict relationship for
+Indonesia.
+
+\paragraph{Resolving a pre-period signal.}
+An earlier calendar-year coding of first exposure produced a marginally significant
+pre-period coefficient; diagnostics traced it to wave-boundary timing that
+misplaced onset by one wave for about 21 percent of ever-treated villages, and
+re-timing exposure to the first wave enumerated after the event removes it
+(Appendix~\ref{app:pretrend_families}). The joint Wald rejection under wave fixed
+effects remains and we carry it as an open caveat; the HonestDiD bounds
+(Section~\ref{subsec:honestdid}), not the pre-trend tests, are the binding
+constraint.
+
 \section{Additional Robustness Detail}
 \label{app:robust_detail}
 
@@ -2840,6 +2829,34 @@ The robustness battery that does not bear on the headline contrast is reported
 in Supplementary Material Section~S7, which carries the alternative clustering,
 the catalogue-window and threshold sensitivity, the reporting placebos, the
 displacement rings, and the estimator bridge, with their tables.
+
+\subsection*{Cohort dependence, placebos and randomization inference}
+
+Section~\ref{subsec:loco} summarises these checks; the full statement follows.
+No single cohort drives the result: dropping each in turn leaves every estimate
+negative and significant, from $-0.0127$ to $-0.0250$, and giving every cohort
+equal weight rather than its share of treated units leaves the effect larger, not
+smaller ($-0.0318$, standard error $0.0122$), so the pooled estimate is not an
+artifact of cohort-share weighting. Because two
+of the largest events fall in the same cohort, this is a leave-one-cohort-out and
+\emph{not} a leave-one-earthquake-out check, and we do not claim the stronger
+version (Supplementary Material Section~\ref{app:robust_detail}). A forward-lag placebo is a clean null
+($-0.0029$, $p = 0.60$), and a spatial randomization that relocates each
+earthquake's footprint to a random never-treated village produces exactly one
+placebo draw at least as negative as the actual estimate of $-0.0199$ over 500
+relocations, a one-sided $p = 0.004$
+(Supplementary Material Table~\ref{tab:spatial_placebo}). The placebo
+distribution is centred near zero at $+0.0007$ but its dispersion is
+$2.1$ times the clustered standard error, which is itself a warning that
+village-clustered inference understates uncertainty for a treatment assigned by
+earthquakes; recentring the draws on that mean gives a two-sided $p = 0.020$. The same exercise applied to the compositional divergence
+rather than to the level is weaker and we report it here rather than leave the
+asymmetry: relocating footprints against the village-level theft-minus-\emph{warga}
+divergence puts the actual divergence of $+0.058$ at $1.7$ standard deviations of
+the placebo distribution, with $21$ of $500$ draws at least as large, a one-sided
+$p = 0.044$. Both the level and the divergence clear 5 percent on this test, the
+divergence by a narrower margin.
+
 
 \section{Composition of Disorder: Identifying Assumption and Benchmarks}
 \label{app:comp_assumption}
@@ -2899,6 +2916,67 @@ rejection was in part an artifact of that hole. We report the corrected tests he
 and in Table~\ref{tab:comp_placebo_timing}, and we continue to report the
 earthquake-level divergence alongside them rather than in place of them.
 
+\subsection*{The definition-stable anchor}
+
+Because the composite communal measure changes definition in 2008, we anchor the
+contrast on the fifth outcome, \emph{warga}, the civilian-versus-civilian communal
+subtype whose survey wording is near-stable across waves. The \emph{warga}
+coefficient on its own is $-0.0085$ (standard error $0.0027$, $p = 0.002$), a
+decline of just over half a percentage point on a $1.6$ percent base, and it
+survives the Benjamini--Hochberg correction across the five outcomes
+($q = 0.002$). A test of the equality of the \emph{warga} and theft effects is
+rejected ($p < 0.001$), and the rejection holds under kabupaten clustering
+($F = 5.04$, $p = 0.025$). The composition result therefore does not depend on the
+composite outcome or on its 2008 definition change: the definition-stable communal
+series falls while theft does not, and the equality of their effects is formally
+rejected.
+
+\subsection*{The contrast in event time}
+
+The first-time margin fails a falsification run inside the pre-exposure period, and
+the same test has to be put to the contrast this paper rests on. It does better,
+but not cleanly, and we report both halves.
+Table~\ref{tab:comp_placebo_timing} traces the theft-minus-communal difference in
+event time with the endpoint cells binned rather than dropped, so the reference
+category is the wave before exposure alone and the coefficient at $t_{0}$ is itself
+the jump at exposure. Under the province-by-wave effects our selection rule
+prefers, the three interior pre-exposure coefficients are $+0.027$, $-0.009$ and
+$-0.001$ and their joint test does not reject ($p = 0.31$); the difference then
+rises to $+0.025$ in the wave of exposure and $+0.040$ in the wave after. The
+definition-stable version behaves the same way in the pre-period ($p = 0.18$).
+Under wave effects the same interior test rejects ($p = 0.018$) while the jump at
+exposure is larger and sharper ($+0.034$, $p = 0.007$).
+
+What does not settle down in either specification is the binned term collecting
+periods five waves and more before exposure, which is $+0.045$ (standard error
+$0.020$) under the preferred effects. A joint test that includes it sits at
+$p = 0.06$. That term is a single cohort observed in a single calendar wave
+nineteen years before its own exposure, which is the configuration endpoint
+binning exists to handle, and we regard it as weak evidence of a pre-exposure
+level difference rather than of a trend. But it is evidence, and we report the
+joint test both ways rather than only the version that passes.
+
+We also correct the record on how this table came to read as it does. Earlier
+drafts of this paper reported a rejection at $p < 0.001$ for this object and
+explained it as contamination of the reference category. That explanation was
+wrong: the earlier specification gave every event time its own dummy and pooled
+nothing. Two things actually changed. The endpoints are now binned rather than
+dropped, which is the standard treatment; and the crime module turns out to be
+fielded in all seven waves rather than five, so the ten-year hole between 2008 and
+2018 that made event time non-comparable in calendar time is gone
+(Section~\ref{subsec:crimedata}). Before that hole was closed, the cells being
+differenced drew on largely non-overlapping cohorts. They no longer do.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The Composition Contrast Before and After Exposure\\
+    \textit{The near pre-exposure period is flat under the preferred
+    specification; the distant binned endpoint is not.}%
+    \label{tab:comp_placebo_timing}}
+  \small
+  \input{tables/tab_comp_placebo_timing_nb2005.tex}
+\end{table}
+
 \subsection*{The divergence at the earthquake level, worked through}
 
 The panel evidence above and the earthquake-level divergence of
@@ -2956,6 +3034,18 @@ comparisons across regions, it is positive in sign wherever we look, and it is n
 demonstrated within earthquake at conventional levels. The evidence for
 recomposition rests on the consistency of that sign across weightings, designs and
 inference units, not on a within-earthquake estimate that clears a threshold.
+
+The \emph{warga} arm of the divergence deserves its own statement. The \emph{warga} response is not merely indistinguishable from
+zero: it is negative and separated from zero at the shock level. Estimated on the
+full \emph{warga} sample rather than on the narrower crime-module common sample
+that the divergence uses, its treated-village-weighted effect is $-0.0114$ with an
+earthquake block-bootstrap 95 percent interval of $[-0.0260,\ -0.0007]$, which
+excludes zero; the corresponding arm inside
+Table~\ref{tab:composition_shocklevel}, computed on the common sample, is
+$-0.008$. Civilian communal violence therefore falls by about a third of its
+$3.7$ percent pre-exposure rate under earthquake-level inference. The finding that
+it does not rise is
+therefore an informative equivalence bound, not a mere failure to reject.
 
 \begin{table}[htbp]
   \centering
@@ -3084,6 +3174,23 @@ selects the simplest specification that passes a conditional parallel-trends
 test, which is itself a pre-test selection rule, and we read the resulting
 intervals in that light rather than as exact \citep{roth2022}.
 
+\subsection*{The benchmark estimated outcome by outcome}
+
+The same design estimated outcome by outcome under the CS(2021) benchmark, on
+four acts that differ in whether they are collective or individual and economic
+or violent, is reported in Appendix Table~\ref{tab:mechanism_crime_nb2005}.
+The benchmark confirms the same gradient. Theft \emph{rises} sharply, by 7.6
+percentage points under CS(2021) ($p<0.001$, about 17 percent of its 45 percent
+base) and by 4.3 points on the common sample, though its own pre-trend does not
+pass ($-0.042$, $p = 0.04$), which is one of the two reasons we do not rest the
+argument on theft's level. Because theft can also rise from weaker guardianship,
+abandoned dwellings, aid inflows or changed reporting, we do not read its magnitude
+as a standalone causal estimate; what we read from the comparison is the
+\emph{contrast} with communal conflict, which does not require it. Robbery does not
+rise, at an insignificant $-0.0042$ under CS ($p = 0.38$) and negative on the common
+sample ($\ccRobbery^{***}$), so what climbs is specifically the non-violent,
+economic act. Assault is null in both. Communal conflict \emph{falls}.
+
 Table~\ref{tab:mechanism_crime_nb2005} estimates the same staggered design on
 four outcomes that differ in two dimensions: whether the act is
 \emph{collective} or \emph{individual}, and whether it is \emph{economic} or
@@ -3099,6 +3206,22 @@ interpersonal violence.
   \footnotesize
   \input{tables/tab_mechanism_crime_nb2005.tex}
 \end{table}
+
+\subsection*{Retaining the always-treated cohort}
+
+One sample choice differs from the level analysis and we state it rather than
+leave it to be discovered. The level specifications exclude the cohort first
+exposed in 2005, which is always treated inside the panel; the composition sample
+retains it. Retaining it cannot bias the contrast directly, since a village whose
+exposure never changes contributes no within-village variation to the treatment
+coefficient, but it does help identify the wave and province-by-wave effects.
+Dropping the cohort moves the estimates in the direction that favours our reading
+rather than against it: under wave effects theft rises from $+0.043$ to $+0.062$,
+the communal decline is essentially unchanged at $-0.021$, and the
+theft-versus-communal $F$ rises from $57.7$ to $92.9$, while under
+province-by-wave effects the theft-versus-robbery test is unchanged
+($p = 0.031$ against $p = 0.036$). We report the fuller sample because it is the
+one the crime module defines.
 
 \subsection*{Over-absorption arithmetic}
 
@@ -3139,6 +3262,104 @@ enough variation that the standard-error inflation is fully accounted for by the
 absorption and the point estimates still move. We therefore read the switcher-only
 province-by-wave cell as uninformative rather than as a rejection, and we say so
 here instead of omitting it.
+
+\section{The First-Time Margin: Design Detail}
+\label{app:onset_detail}
+
+This appendix carries the design detail behind the first-time margin that
+Section~\ref{subsec:local} states in brief and sets aside: the matched
+same-earthquake design and its composite estimate, the choice of counterfactual
+within that design, the split by prior conflict history, and the three narrower
+boundaries that Section~\ref{subsec:takingstock} summarises. The full battery,
+the longer look-back, the local-geography calipers and their power calculation,
+and the independent soil measurements are in Supplementary Material
+Section~\ref{app:onset_full}.
+
+\subsection*{The matched design and the split by prior conflict}
+
+A matched counterfactual holds the shock itself fixed: for each earthquake, treated
+villages (mean MMI$\geq$VI) are compared with villages in the same footprint that
+felt sub-damaging shaking (mean MMI in $[4,6)$). Because the controls also felt the
+earthquake, this identifies the \emph{incremental} effect of crossing the damage
+threshold, smaller than the total effect by construction. The composite is
+$-0.0174$, significant at 1 percent under village and kabupaten clustering but not
+under 24-cluster earthquake-level inference ($p = 0.09$); the equal-event mean over
+the same 24 events is $-0.0143$ ($p = 0.11$), with 14 of 24 event estimates
+negative. Its pre-period is not clean either: the lead two waves before exposure is
+$+0.0136$ ($p = 0.06$), so part of a same-window comparison can reflect mean
+reversion, and exact-matching on the full pre-period conflict path and coarsened
+geography sharpens rather than removes that caveat.
+
+One design choice has to be stated before any result is read, because it decides
+which comparison the estimates describe. The identifying variation here is
+\emph{within} an earthquake, so the residual threat is that villages above and
+below the damage threshold sit on different regional trajectories. Two instruments
+address it, and they are not interchangeable. Restricting the matched cells so that
+treated and comparison villages share a province removes the between-province
+component while leaving the estimator doing what the design was built to do,
+comparing villages that felt the same shock in the same place. Absorbing
+province-by-wave effects \emph{on top of} the stack-by-village and stack-by-wave
+effects the design already carries is different: an earthquake's footprint falls
+almost entirely inside one or two provinces, so province-by-wave effects are close
+to collinear with the earthquake-by-wave effects already absorbed, and what they
+remove is largely the identifying variation rather than a confound. We therefore
+take same-earthquake-and-same-province as the primary counterfactual for the
+matched design on that reasoning, not on the results, and report the
+province-by-wave version alongside it wherever it is estimated, including where it
+weakens the estimate.
+
+Splitting the matched sample by pre-period conflict is the informative step, and it
+cuts against the average. Since the claim is about \emph{onset}, the classification
+has to earn that word: a village counts as having no prior conflict when it reports
+none in \emph{any} PODES wave observed before its earthquake, which for the later
+cohorts is a look-back of up to nineteen years, though the median unit has two
+observed pre-exposure waves and the mean $2.8$, and the matching cells are built
+under that same flag so the split and the comparison set use one variable
+(Table~\ref{tab:onset_fullhistory}, column 2). Among the roughly nine in ten
+treated villages with \emph{no} such history, exposure \emph{raises} the onset of
+communal conflict: the matched effect is $+0.0076$ (standard error $0.0023$,
+$p = 0.001$) against a counterfactual onset rate of $2.2$ percent among matched
+controls, a relative increase of about a third. Estimated earthquake by earthquake
+and aggregated with a bootstrap over earthquakes, the unit at which treatment is
+assigned, it is $+0.0082$ ($p = 0.017$), positive in 16 of 23 events. Requiring
+treated and comparison villages to share a province as well as an earthquake, the
+counterfactual set out above, leaves $+0.0088$ ($p = 0.008$ with the earthquake as
+the cluster). The aggregate local decline instead loads on the minority with a
+prior conflict history ($-0.0620$, standard error $0.0180$). Cells match on the
+full observed pre-period conflict path, so reversion conditional on that path is
+differenced out; what cannot be separated there is \emph{differential} reversion,
+treated villages' pre-period elevation being more transitory than their matched
+controls'.
+
+\subsection*{Boundaries of the onset margin}
+
+The first and most serious boundary is the pre-exposure falsification reported in
+Section~\ref{subsec:local}. The remaining three are narrower. The first is the wild cluster bootstrap,
+$p = 0.18$ on the risk-set sample under the full-history classification, against
+$p = 0.017$ under the earthquake-level aggregation that matches the assignment
+mechanism and a within-earthquake randomization test that places the estimate
+outside all $500$ draws. The second is spatial: when the comparison set is made
+local, by distance caliper or by absorbing epicentral-distance bins, the estimate
+stays positive but is no longer significant, and the specifications that absorb the
+most geography retain as little as $4.4$ percent of the treatment variance
+(Table~\ref{tab:onset_spatial}). The confidence interval of every one of those
+specifications contains the baseline, and the minimum effect each could detect at
+conventional power exceeds the effect we estimate
+(Table~\ref{tab:local_balance}), so what they establish is imprecision rather than
+absence. Topography is still unobserved, but shear-wave velocity is not, and both it
+and the site-response proxy leave the margin intact in sign
+(Tables~\ref{tab:onset_site} and~\ref{tab:onset_vs30}), so the specific
+reading in which site conditions rather than damaging shaking drive the estimate is
+not supported. The third is the specification: absorbing province-by-wave effects
+on top of the matched design leaves $+0.0042$ ($p = 0.10$ under village
+clustering, $p = 0.27$ with the earthquake as the cluster), so the onset level is
+not established under the rule Section~\ref{subsec:specrule} applies to the level
+outcome. We take the shared-province matching restriction, which leaves the
+estimate at $+0.0088$ ($p = 0.008$ with the earthquake as the cluster), as the more
+informative test of the same concern inside a design that is already within
+earthquake, and we report both. Across all three boundaries the contrast between
+margins is the firmer object than either level: under the full observed history it
+clears the wild cluster bootstrap at $p = 0.026$.
 
 \section{HonestDiD Sensitivity Bounds}
 \label{app:honestdid}
