@@ -19,6 +19,10 @@
 version 19
 unicode encoding set "utf-8"
 clear all
+* [2026-09-21] crime module is fielded in ALL SEVEN waves; see
+* 1. dofiles/auxiliary/crimewaves.do. Override the global to reproduce the
+* retired five-wave sample.
+if "$CRIMEWAVES" == "" global CRIMEWAVES 2005, 2008, 2011, 2014, 2018, 2021, 2024
 set more off
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
@@ -55,7 +59,7 @@ merge m:1 id_parent_2005 using "3. temp/firstexp_windowed_p2005.dta", ///
 replace g_wave = 0 if missing(g_wave)
 gen byte D_treat = (wave_num >= g_wave) & g_wave >= 2
 merge 1:1 id_parent_2005 year_podes using `crime', keep(master match) nogenerate
-keep if inlist(year_podes, 2005, 2008, 2018, 2021, 2024)
+keep if inlist(year_podes, $CRIMEWAVES)
 rename conflict_any   y1
 rename crime_theft    y2
 rename crime_robbery  y3

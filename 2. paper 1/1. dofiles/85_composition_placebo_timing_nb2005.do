@@ -17,6 +17,10 @@
 version 19
 unicode encoding set "utf-8"
 clear all
+* [2026-09-21] crime module is fielded in ALL SEVEN waves; see
+* 1. dofiles/auxiliary/crimewaves.do. Override the global to reproduce the
+* retired five-wave sample.
+if "$CRIMEWAVES" == "" global CRIMEWAVES 2005, 2008, 2011, 2014, 2018, 2021, 2024
 set more off
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
@@ -45,7 +49,7 @@ merge m:1 id_parent_2005 using "3. temp/firstexp_windowed_p2005.dta", ///
     keepusing(g_wave) keep(master match) nogenerate
 replace g_wave = 0 if missing(g_wave)
 merge 1:1 id_parent_2005 year_podes using `crime', keep(master match) nogenerate
-keep if inlist(year_podes, 2005, 2008, 2018, 2021, 2024)
+keep if inlist(year_podes, $CRIMEWAVES)
 rename conflict_any   y1
 rename crime_theft    y2
 rename conflict_warga y5
@@ -84,7 +88,7 @@ egen pw = group(prov_id wave_num)
 *-------------------------------------------------------------------------------
 * DIAGNOSTIK DUKUNGAN KOHORT (ditambahkan 2026-09-10).
 *
-* Modul kejahatan hanya ada di lima gelombang: 2005, 2008, 2018, 2021, 2024.
+* Modul kejahatan hanya ada di lima gelombang: ALL SEVEN waves 2005-2024 [comment corrected 2026-09-21; the old five-wave claim was an extraction bug, not a survey fact].
 * Gelombang 2011 dan 2014 hilang, jadi indeks `rel` berlubang dan tiap sel
 * waktu-peristiwa diisi oleh KUMPULAN KOHORT YANG BERBEDA. Akibatnya selisih
 * lag0 dikurangi lead2 bukan lintasan satu kohort, melainkan selisih dua

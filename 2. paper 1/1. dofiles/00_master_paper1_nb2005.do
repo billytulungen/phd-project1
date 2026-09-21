@@ -261,6 +261,15 @@ if `run_prep' {
     * id_parent_2005 artifacts to the legacy nb2005 key names so the whole nb2005
     * battery runs unchanged on native-2005 exposure. It was never registered here,
     * so the master silently ran without it.
+    * B0.0pre (added 2026-09-21): REBUILD the crime/mechanism outcomes from raw
+    * PODES before B0.0 consumes them. Until today the only producer of
+    * 3. temp/mech_fresh_p2005.csv lived in _archive/helpers_unused/ and was
+    * registered in NO master, so the file on disk (12 Jul) was older than its own
+    * input crosswalk (11 Aug) and could not be rebuilt by any shipped code.
+    * The rebuilt producer also recovers the PODES 2011 and 2014 crime module,
+    * which the old dictionary dropped silently through a column-naming miss.
+    * Requires the BILLY drive (raw PODES). See auxiliary/crimewaves.do.
+    _pystep "B0.0pre" "`GIS_PYTHON'" "1. dofiles/mechanism/09_build_mech_fresh_p2005.py"  // -> 3. temp/mech_fresh_p2005.csv (7 waves)
     _step "B0.0" "1. dofiles/12_reanchor2005/M1_dropin_2005_inputs.do"        // -> native panel + firstexp/exposure/mech drop-ins
     * B0.0b (added 2026-07-28): builds analysis_panel_nb2005.dta = native panel
     * PLUS baseline covariates from PODES 2003 (enumerated August 2002). The old

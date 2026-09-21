@@ -20,7 +20,7 @@
 * Lead individual dilaporkan, bukan hanya uji gabungan, supaya kelihatan lead
 * mana yang menggerakkan penolakan kalau ada.
 *
-* CATATAN DESAIN. Gelombang kejahatan hanya 2005, 2008, 2018, 2021, 2024, jadi
+* CATATAN DESAIN. Gelombang kejahatan hanya ALL SEVEN waves 2005-2024 [comment corrected 2026-09-21; the old five-wave claim was an extraction bug, not a survey fact], jadi
 * waktu peristiwa tidak berurutan. Batas itu berlaku sama untuk semua luaran di
 * sini dan dilaporkan apa adanya.
 *
@@ -28,6 +28,10 @@
 ********************************************************************************
 version 19
 clear all
+* [2026-09-21] crime module is fielded in ALL SEVEN waves; see
+* 1. dofiles/auxiliary/crimewaves.do. Override the global to reproduce the
+* retired five-wave sample.
+if "$CRIMEWAVES" == "" global CRIMEWAVES 2005, 2008, 2011, 2014, 2018, 2021, 2024
 unicode encoding set "utf-8"
 set more off
 capture log close
@@ -60,7 +64,7 @@ merge m:1 id_parent_2005 using "3. temp/firstexp_windowed_p2005.dta", ///
 replace g_wave = 0 if missing(g_wave)
 
 merge 1:1 id_parent_2005 year_podes using `crime', keep(master match) nogenerate
-keep if inlist(year_podes, 2005, 2008, 2018, 2021, 2024)
+keep if inlist(year_podes, $CRIMEWAVES)
 
 * sampel bersama IDENTIK dengan 39: butuh komposit, theft, dan warga tidak hilang,
 * ditambah robbery dan assault karena keduanya dipakai di sini.

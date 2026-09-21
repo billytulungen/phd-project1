@@ -3,7 +3,7 @@
 *
 * 39b menemukan pra-tren d_tr (theft - robbery) dan level perampokan MENOLAK.
 * Tetapi pola leadnya mencurigakan: penolakan tampak digerakkan hampir seluruhnya
-* oleh lead terjauh. Gelombang kejahatan adalah 2005, 2008, 2018, 2021, 2024,
+* oleh lead terjauh. Gelombang kejahatan adalah ALL SEVEN waves 2005-2024 [comment corrected 2026-09-21; the old five-wave claim was an extraction bug, not a survey fact],
 * jadi ada lubang sepuluh tahun dan waktu peristiwa sangat tidak beraturan; sel
 * lead terjauh tipis dan tidak sebanding dengan lead dekat.
 *
@@ -18,6 +18,10 @@
 ********************************************************************************
 version 19
 clear all
+* [2026-09-21] crime module is fielded in ALL SEVEN waves; see
+* 1. dofiles/auxiliary/crimewaves.do. Override the global to reproduce the
+* retired five-wave sample.
+if "$CRIMEWAVES" == "" global CRIMEWAVES 2005, 2008, 2011, 2014, 2018, 2021, 2024
 unicode encoding set "utf-8"
 set more off
 capture log close
@@ -47,7 +51,7 @@ merge m:1 id_parent_2005 using "3. temp/firstexp_windowed_p2005.dta", ///
     keepusing(g_wave) keep(master match) nogenerate
 replace g_wave = 0 if missing(g_wave)
 merge 1:1 id_parent_2005 year_podes using `crime', keep(master match) nogenerate
-keep if inlist(year_podes, 2005, 2008, 2018, 2021, 2024)
+keep if inlist(year_podes, $CRIMEWAVES)
 drop if missing(conflict_any) | missing(crime_theft) | missing(conflict_warga)
 drop if missing(crime_robbery) | missing(crime_assault)
 gen str2 prov2 = substr(id_parent_2005,1,2)

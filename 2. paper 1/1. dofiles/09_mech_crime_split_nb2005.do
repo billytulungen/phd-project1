@@ -5,7 +5,7 @@
 * violence outcomes. If these RISE (like theft) while communal MASS fighting
 * falls, the operative channel is disruption of COLLECTIVE-violence capacity,
 * not reduced grievance or improved order.
-* Waves: 2005, 2008, 2018, 2021, 2024. Windowed absorbing first exposure.
+* Waves: all seven (2005--2024); see auxiliary/crimewaves.do. Windowed absorbing first exposure.
 * (Brace-free.) Output: 2. log/09_mech_crime_split_nb2005.log
 ********************************************************************************
 version 19

@@ -160,7 +160,7 @@ file write fh `"\multicolumn{5}{p{0.92\textwidth}}{\footnotesize\textit{Notes:} 
 file write fh `" (doubly-robust, not-yet-treated control), window-aligned first exposure to MMI\$\geq\$VI,"' _n
 file write fh `" nb2005 KRB Medium/High sample. Column (1) is the main specification (baseline-by-wave"' _n
 file write fh `" controls; conditional parallel trends). Crime outcomes (PODES: any incident in"' _n
-file write fh `" the past year) are available in waves 2005, 2008, 2018, 2021, 2024 and are"' _n
+file write fh `" the past year) are available in all seven waves (2005--2024) and are"' _n
 file write fh `" estimated without controls because lagged/baseline controls shorten the pre-period"' _n
 file write fh `" available for the pre-trend test in this narrower 5-wave subsample. SE clustered at village level."' _n
 file write fh `" \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.} \\"' _n

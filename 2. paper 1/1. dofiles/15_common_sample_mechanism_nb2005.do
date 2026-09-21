@@ -4,7 +4,8 @@
 * robbery, and assault on the IDENTICAL villages, waves, controls (none), and
 * absorbing D_treat, then FORMALLY test whether the treatment effect differs
 * across outcomes (H0: beta_theft = beta_communal). Crime outcomes exist in
-* waves 2005, 2008, 2018, 2021, 2024, so all four outcomes are restricted to
+* all seven waves (the module is fielded throughout; see auxiliary/crimewaves.do),
+* so all four outcomes are restricted to
 * those five waves and the same villages.
 * Method: stack the four outcomes long; a single reghdfe with outcome-interacted
 * village and wave fixed effects reproduces four separate no-controls absorbing
@@ -17,6 +18,10 @@
 version 19
 unicode encoding set "utf-8"
 clear all
+* [2026-09-21] crime module is fielded in ALL SEVEN waves; see
+* 1. dofiles/auxiliary/crimewaves.do. Override the global to reproduce the
+* retired five-wave sample.
+if "$CRIMEWAVES" == "" global CRIMEWAVES 2005, 2008, 2011, 2014, 2018, 2021, 2024
 set more off
 capture log close
 * Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
@@ -57,7 +62,7 @@ gen byte D_treat = (wave_num >= g_wave) & g_wave >= 2
 merge 1:1 id_parent_2005 year_podes using `crime', keep(master match) nogenerate
 
 * common sample: waves where crime is observed AND all four outcomes present
-gen byte crimewave = inlist(year_podes, 2005, 2008, 2018, 2021, 2024)
+gen byte crimewave = inlist(year_podes, $CRIMEWAVES)
 keep if crimewave == 1
 rename conflict_any   y1        // communal composite (collective, violent)
 rename crime_theft    y2        // theft (individual, economic)
@@ -382,7 +387,7 @@ esttab communal theft robbery assault warga using "5. output/tables/tab_composit
     nonotes addnotes( ///
         "Each column is a separate absorbing regression (village and wave fixed effects, no" ///
         "controls) of the indicated outcome on window-aligned exposure D_treat, on the common" ///
-        "sample of five crime-module waves (2005, 2008, 2018, 2021, 2024), restricted to" ///
+        "sample of all seven crime-module waves (2005--2024), restricted to" ///
         "village-waves where all five outcomes are non-missing. Communal is the collective" ///
         "violent composite; Theft is individual economic crime; Robbery is property crime" ///
         "with violence; Assault is individual violent crime; Warga is the" ///
