@@ -350,6 +350,10 @@ if `run_main' {
     * B1.0b: earthquake-level inference on the gate. Treatment is assigned by
     * shocks, not villages, so village clustering overstates precision.
     _step "B1.0b" "1. dofiles/18_gate_shocklevel_nb2005.do"                     // -> tab_gate_shocklevel_nb2005.tex
+    * B1.0c: capacity inputs as outcomes, on all seven waves. The mechanism
+    * section previously judged these on the five-wave panel; with 2011 and
+    * 2014 restored each has two more periods and a longer pre-window.
+    _step "B1.0c" "1. dofiles/19_mechanism_inputs_7wave_nb2005.do"               // -> tab_mech_inputs7_nb2005.tex
     _step "B1.1" "1. dofiles/06_analysis_main_windowed_nb2005.do"
 }
 
