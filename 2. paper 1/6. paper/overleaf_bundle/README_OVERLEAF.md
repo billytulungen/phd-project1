@@ -18,7 +18,12 @@ Rujukan silang naskah ke suplemen memakai paket `xr`, yang membaca
 `paper1_supplement.aux`. Jadi urutannya:
 
 1. Ganti Main document ke `paper1_supplement.tex`, Recompile.
-2. Kembalikan Main document ke `paper1_journal.tex`, Recompile dua kali.
+2. Kembalikan Main document ke `paper1_journal.tex`, Recompile.
+3. Ulangi langkah 1 dan 2 sekali lagi.
+
+Tautan `xr` berlaku **dua arah**: naskah membaca `paper1_supplement.aux` dan
+suplemen membaca `paper1_journal.aux`. Karena itu satu putaran tidak cukup;
+ulangi sampai tidak ada peringatan "Rerun to get cross-references right".
 
 Kalau ini dilewati, rujukan ke Supplementary Material akan tercetak `??`.
 
@@ -31,8 +36,8 @@ Overleaf menjalankan BibTeX sendiri. Cukup Recompile dua kali. Berkas
 
 | Berkas | Keterangan |
 |---|---|
-| `paper1_journal.tex` | naskah, 114 halaman, tabel dan figur di dalam teks |
-| `paper1_supplement.tex` | Supplementary Material, 111 halaman |
+| `paper1_journal.tex` | naskah, 69 halaman, tabel dan figur di dalam teks |
+| `paper1_supplement.tex` | Supplementary Material, 158 halaman |
 | `paper1_indonesia.tex` | versi bahasa Indonesia, 120 halaman; badan teks diterjemahkan, lampiran tetap bahasa Inggris |
 | `numbers_auto.tex` | makro angka, dibangkitkan Stata |
 | `references.bib` | 98 entri |

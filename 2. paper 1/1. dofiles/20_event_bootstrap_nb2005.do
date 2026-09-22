@@ -189,8 +189,7 @@ else {
         file write ftab2 " wave (or event-relative-wave) fixed effects and village-clustered standard" _n
         file write ftab2 " errors unless noted; \emph{same, earthquake clustered} rows use the identical point" _n
         file write ftab2 " estimate with the standard error re-clustered at the earthquake-event level." _n
-        file write ftab2 " Source do-files: 13\_stacked\_event, 20\_event\_bootstrap, 23\_disjoint\_controls," _n
-        file write ftab2 " 16\_local\_stacked, 22\_local\_matched (all \_nb2005.do).}\\" _n
+        file write ftab2 " Programs producing each row are listed in the replication package.}\\" _n
         file write ftab2 "\end{tabular}" _n
         file close ftab2
 

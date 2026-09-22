@@ -8,8 +8,8 @@ highlights sudah dicocokkan dengan naskah pada tanggal itu.
 | Slot di Editorial Manager | Berkas |
 |---|---|
 | Cover Letter | `cover_letter.md` (salin isinya ke kotak teks, atau ekspor ke PDF) |
-| Manuscript | `pdf/paper1_journal.pdf` — 68 hal, badan teks + Appendix A |
-| Supplementary Material | `pdf/paper1_supplement.pdf` — 154 hal |
+| Manuscript | `pdf/paper1_journal.pdf` — 69 hal, badan teks + Appendix A--E |
+| Supplementary Material | `pdf/paper1_supplement.pdf` — 158 hal |
 | Highlights | `highlights.md` — 5 poin, masing-masing <= 85 karakter |
 | Declaration of Interest | `declaration_of_interest.md` |
 
@@ -29,15 +29,19 @@ Naskah merujuk ke suplemen lewat paket `xr`, yang membaca
 `paper1_supplement.aux`. Urutannya **wajib**:
 
 ```
-pdflatex paper1_supplement.tex   (2x)
-pdflatex paper1_journal.tex      (2x)
+pdflatex paper1_supplement.tex ; bibtex paper1_supplement ; pdflatex paper1_supplement.tex
+pdflatex paper1_journal.tex    ; bibtex paper1_journal    ; pdflatex paper1_journal.tex
+pdflatex paper1_supplement.tex ; pdflatex paper1_journal.tex
 ```
+Tautan `xr` berlaku **dua arah**: naskah membaca `paper1_supplement.aux` dan
+suplemen membaca `paper1_journal.aux`. Kedua berkas `.aux` disertakan, tetapi
+satu putaran saja tidak cukup — ulangi sampai tidak ada peringatan "Rerun".
 
 Kalau dibalik, rujukan ke Supplementary Material tercetak `??`. Ini bukan
 teoretis: saat paket ini dibangun, urutan yang salah menghasilkan **47 rujukan
 tak terselesaikan**.
 
-`.bbl` sudah disertakan dan mutakhir (journal 47 entri, supplement 50), jadi
+`.bbl` sudah disertakan dan mutakhir (journal 48 entri, supplement 50), jadi
 bibtex tidak perlu dijalankan kecuali Anda menambah sitasi.
 
 ## Yang sengaja TIDAK disertakan

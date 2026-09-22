@@ -321,8 +321,7 @@ preserve
     file write ftab " least 20 first-treated villages, and `n_small' smaller events; the `n_large' events" _n
     file write ftab " with at least 20 villages account for `sum_large' of the `sum_all' staggered-treated" _n
     file write ftab " villages (2008--2024 onset). Region labels are auto-derived from the nearest named" _n
-    file write ftab " place in the USGS ShakeMap catalog (see gis/13b\_event\_region\_labels.py for the" _n
-    file write ftab " same transformation applied to Figure 6) and are approximate; all counts, dates," _n
+    file write ftab " place in the USGS ShakeMap catalog and are approximate; all counts, dates," _n
     file write ftab " MMI values, and onset waves are exact. Source: USGS ShakeMap event rasters, native" _n
     file write ftab " 2005 boundaries.}\\" _n
     file write ftab "\end{tabular}" _n

@@ -72,7 +72,7 @@
 
 % xr: supaya rujukan ke seksi naskah utama tetap terselesaikan.
 \usepackage{xr}
-\externaldocument{paper1_journal}
+\externaldocument[][nocite]{paper1_journal}
 
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
@@ -88,23 +88,30 @@
   Evidence from Indonesia's Seismic Zones}}\\[0.4em]
   {\footnotesize Prepared for referee request, and included in the replication
   package. The manuscript cites it for detail behind results already stated there;
-  no claim in the manuscript rests on material available only here.}
+  the manuscript cites it for detail behind results already stated there.}
 \end{center}
 
 \vspace{0.8em}
 \noindent
-This document collects supporting material that the manuscript and its online
-appendix do not require. Each section either explores heterogeneity the paper does
-not claim to identify, documents a mechanism proxy the paper reports as
-inconclusive, or records why an alternative data source cannot serve as a check.
-No claim in the paper rests on anything here: where the manuscript cites a
-section below, it cites it for detail behind a result already stated and
-evidenced in the submitted text. The evidence the paper does rest on is in the
-manuscript and in the online appendix submitted with it.
+This document has two parts, and the Contents page below separates them. The
+first fifteen sections carry material the manuscript relies on and cites for
+detail: the benchmark estimators, the mechanism narrative, the identifying
+assumption behind the composition contrast, and the design of the first-time
+margin. The remaining sections either explore heterogeneity the paper does not
+claim to identify, document a mechanism proxy the paper reports as inconclusive,
+or record why an alternative data source cannot serve as a check; no claim in the
+paper rests on those. Where the manuscript cites a section here, it cites it for
+detail behind a result already stated and evidenced in the submitted text.
 
 \vspace{0.6em}
 \hrule
 \vspace{1.2em}
+
+\clearpage
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\clearpage
 
 \section{Benchmark Estimators, Province Trends, and Displacement}
 \label{app:estimator_detail}
@@ -287,7 +294,7 @@ nearby \citep{amarasinghe_et_al2025}. Assigning each never-treated village to a
 mutually exclusive proximity ring by distance to the nearest treated village,
 displacement predicts positive ring coefficients; we find the opposite, with all
 three rings negative under village and wave fixed effects and no ring ever
-significantly positive under either fixed-effect structure (Supplementary Material Section~S7, Supplementary Material Section~S7). The
+significantly positive under either fixed-effect structure (Supplementary Material Section~\ref{app:robust_detail}, Supplementary Material Section~\ref{app:robust_detail}). The
 local decline shows no detectable offset onto neighbours; we read this as bounding,
 not eliminating, the displacement concern, since PODES cannot track individuals who
 relocate across village boundaries.
@@ -304,7 +311,7 @@ hazard-zone restriction, the intensity ladder, and the full robustness battery.
 
 \subsection*{Benchmark estimators in full}
 
-The two-way fixed-effects benchmark (Supplementary Material Section~S7) tells
+The two-way fixed-effects benchmark (Supplementary Material Section~\ref{app:robust_detail}) tells
 the same story and is not a negative-weighting artifact: a Goodman--Bacon
 decomposition assigns 3.8 percent of the weight to forbidden comparisons, but
 they return $-0.0376$ against $-0.0186$ for the clean ones, pulling in the same
@@ -395,7 +402,7 @@ point. The density is not so degenerate as to make local-polynomial estimation
 mechanically impossible, but combined with the first objection, that the cutoff is
 a classification convention rather than a treatment assignment rule, there is no
 discontinuity for such an estimator to recover. The band comparison reported in
-Supplementary Material Section~S7, which contrasts villages at MMI~$[6,7)$ with those at
+Supplementary Material Section~\ref{app:robust_detail}, which contrasts villages at MMI~$[6,7)$ with those at
 $[5,6)$ struck by the same earthquake, is the defensible version of the same
 intuition and is unaffected by heaping within bands.} We withdraw the dose-response reading for two reasons. First, the CS(2021) benchmark does \emph{not} separate the two higher bins: at MMI$\geq$VII its estimate is
 $\mmiCsVII$ and insignificant, against $\mmiCsVI^{***}$ at MMI$\geq$VI, reflecting
@@ -414,7 +421,7 @@ The de Chaisemartin and D'Haultfoeuille
 \citeyearpar{dechaisemartin_dhaultfoeuille2026} episodic estimator identifies
 the effect only when a village switches into fresh exposure in the current interval, not the cumulative ever-treatment effect. It gives
 $-0.015^{***}$ (SE $=0.004$); the full estimates and placebo panel are in
-Supplementary Material Section~S7. Its joint placebo test does not reject at
+Supplementary Material Section~\ref{app:robust_detail}. Its joint placebo test does not reject at
 conventional levels ($p = 0.056$), but we report the individual placebos rather
 than the joint test alone: the nearest one is $+0.010$ (SE $=0.005$), which is
 significant at 5 percent and carries the opposite sign to the effect. The
@@ -433,7 +440,7 @@ directly: the effect falls from $-0.015$ at the first horizon to $-0.008$ and
 then $-0.005$, matching the decay in the absorbing event study.
 
 \subsection{TWFE benchmark, distributed lag, timing artifact, Goodman-Bacon}
-The two-way fixed-effects benchmark, reported in full in Supplementary Material Section~S7, tells the same story as CS(2021) and is included
+The two-way fixed-effects benchmark, reported in full in Supplementary Material Section~\ref{app:robust_detail}, tells the same story as CS(2021) and is included
 only for comparability with the older literature; no causal claim rests on it
 alone. Its distributed lag traces the CS(2021) dynamic path: the effect is
 already significant one window after exposure ($-0.0056^{**}$, SE $=0.0026$),
@@ -475,7 +482,7 @@ so they pull the estimate in the same direction, not against it. Dropping the
 always-treated cohort removes the units without a pre-period rather than every
 forbidden comparison, which is why we rest the argument on the
 heterogeneity-robust estimators instead (Table~\ref{tab:provwave};
-Appendix~\ref{app:robust_detail}, Supplementary Material Section~S7).
+Appendix~\ref{app:robust_detail}, Supplementary Material Section~\ref{app:robust_detail}).
 
 \subsection{Why the Absorbing Treatment Definition}
 An earthquake is an episodic physical event, so treating a village as exposed
@@ -488,7 +495,7 @@ indicate that it does not. The dynamic ATTs are concentrated in the wave of
 exposure and the wave after, with the three subsequent lags jointly
 indistinguishable from zero (Section~\ref{sec:results}), and the episodic
 estimator decays along the same path ($-0.015$, then $-0.008$, then $-0.005$;
-Supplementary Material Section~S7). That profile governs how the pooled
+Supplementary Material Section~\ref{app:robust_detail}). That profile governs how the pooled
 estimate should be read, not whether the absorbing definition is admissible.
 Because the absorbing indicator averages over later waves in which villages have
 largely recovered, it attenuates the effect toward zero, so the pooled estimate is
@@ -713,7 +720,7 @@ of reported disorder falls, yet theft rises sharply over the same villages and
 waves while communal conflict falls. That rules out depopulation as the sole
 account. It does not rule out selective displacement of particular groups, which
 neither PODES nor our design observes, and we flag that as an open threat rather
-than one we have closed (Supplementary Material Section~S7).
+than one we have closed (Supplementary Material Section~\ref{app:robust_detail}).
 
 \subsection*{Channels Consistent with the Evidence}
 
@@ -826,7 +833,7 @@ Interacting exposure with pre-treatment religious polarisation deepens the decli
 by $1.6$ percentage points per standard deviation, as a contact-and-mobilisation
 account predicts, but the gradient does not survive the proportional-scale test
 that governs the rest of the paper, so we do not read it as evidence for the
-channel (Supplementary Material Section~S6).
+channel (Supplementary Material Section~\ref{app:polarization}).
 
 \subsection*{Event Study}
 \label{subsec:eventstudy}
@@ -911,12 +918,12 @@ each event's own estimate. Unweighted the slope is $-0.0097$ ($0.0074$,
 $p = 0.20$), still not distinguishable from zero.
 Larger events carry the pooled estimate through their weight; the
 six largest-footprint events do average $-0.038$ against $-0.004$ for the rest
-(Supplementary Material Section~S7), a step the linear slope does not
+(Supplementary Material Section~\ref{app:robust_detail}), a step the linear slope does not
 detect and which we read as post hoc. The composition result does not depend on the
 choice: the theft-versus-\emph{warga} divergence is positive and significant under
-\emph{both} estimands (Section~\ref{sec:mechanism}). Supplementary Material Section~S7 collects every estimand, weighting and inference
+\emph{both} estimands (Section~\ref{sec:mechanism}). Supplementary Material Section~\ref{app:robust_detail} collects every estimand, weighting and inference
 procedure, Figure~\ref{fig:event_forest} shows all 19 event-specific estimates, and
-Supplementary Material Section~S7 gives the stacked construction and the
+Supplementary Material Section~\ref{app:robust_detail} gives the stacked construction and the
 clustering, disjoint-control and aftershock-independence checks.
 
 \begin{figure}[htbp]
@@ -1130,7 +1137,7 @@ rise where post-disaster coverage concentrates, whereas PODES is a census
 independent of media attention. ACLED therefore neither replicates nor overturns
 the village-level result; it captures a different, media-visible tail of disorder.
 The full event coding appears in Table~\ref{tab:acled_events} below.
-Supplementary Material Section~S5 reports why the SNPK/NVMS incident database
+Supplementary Material Section~\ref{app:snpk} reports why the SNPK/NVMS incident database
 (2005--2014, \citealt{barron_et_al2016}), the one violence series whose window
 reaches the 2009 Padang cohort, cannot serve as an external check here: its
 reporting expands sharply over the sample period, and the estimates it yields
@@ -1971,7 +1978,7 @@ but none supports a causal reading. Strong mobile signal falls by $4.6$ percenta
 after first exposure (CS $-0.0459$, $p < 0.001$, against a $72$ percent
 pre-exposure mean and despite secular coverage expansion), while the complementary
 indicator for no reception at all does not move (Supplementary Material
-Section~S2); the count of village
+Section~\ref{app:mech_mobilization}); the count of village
 security personnel (\emph{linmas}) rises ($0.16$ in asinh terms), and road
 \emph{passability} does not move (four-wheel $-0.2$, 95\% CI $[-1.0, 0.6]$;
 year-round $0.6$, $[-1.1, 2.2]$) even as the paved-road \emph{share} falls by
@@ -1982,7 +1989,7 @@ the \emph{linmas} series decisively ($-0.12$, $p < 0.001$) and the paved-road sh
 as well ($+0.028$, $p = 0.007$), while the two
 passability series, which do not move, pass theirs ($p = 0.67$ and $p = 0.75$), so
 we report them as descriptive corroboration of direction and nothing more. Two further
-communication outcomes sit in Supplementary Material Section~S2 on the same
+communication outcomes sit in Supplementary Material Section~\ref{app:mech_mobilization} on the same
 footing: street lighting does not move at all ($+0.0003$, $p = 0.97$) and passes
 its own pre-trend test, while the absence of mobile signal is likewise flat but
 fails its pre-test decisively, so neither adds anything either way.
@@ -2035,7 +2042,7 @@ capacity to organise violence \citep{satyanath_et_al2017}, so evidence that thes
 same earthquakes raised participation elsewhere (\citealt{bai_li2021};
 \citealt{cassar_et_al2017}) is not in tension with a communal decline: it measures
 recovery-oriented participation, not the contact and communication capacity
-inter-group violence requires (Supplementary Material Section~S3).
+inter-group violence requires (Supplementary Material Section~\ref{app:mech_socialcapital}).
 
 \section{The First-Time Margin: Design Detail}
 \label{app:onset_detail}
@@ -2194,20 +2201,20 @@ earthquake carries it: leaving each out in turn moves the mean only within
 $[+0.0061,\ +0.0089]$. The equal-event mean is larger at $+0.0101$ but not distinguishable from zero ($p = 0.24$, $13$ of $23$ events positive). The direction is worth noting: for the level and the composition contrast the equal-event mean is \emph{smaller} than the village-weighted one, which is what a footprint-size reading predicts, whereas for onset it is larger, so that reading does not carry over. We report the discrepancy rather than set it aside. Table~\ref{tab:onset} reports the split, the pooled
 matched estimates under both clustering choices, the earthquake-level
 aggregation, and the raw onset rates behind them;
-Supplementary Material Section~S7 reports the fixed-effect structure and the
+Supplementary Material Section~\ref{app:robust_detail} reports the fixed-effect structure and the
 matching.
 
 Two further checks cut against us, and we report them here. First, with $24$ earthquakes the natural request is a wild cluster
 bootstrap, and the pooled matched estimate does not clear $5$ percent under one
 ($p = 0.054$, Webb weights, $9{,}999$ replications), against $p = 0.023$ under
 earthquake-clustered standard errors. We prefer the aggregation of
-Panel B of Supplementary Material Section~S7 because it matches the assignment
+Panel B of Supplementary Material Section~\ref{app:robust_detail} because it matches the assignment
 mechanism directly, estimating one effect per earthquake and resampling
 earthquakes, rather than relying on the pooled regression's error structure when
 cluster sizes are as unequal as ours; but the two procedures disagree at
 conventional thresholds and we report both.
 
-Supplementary Material Section~S7 therefore collects all four inference choices in
+Supplementary Material Section~\ref{app:robust_detail} therefore collects all four inference choices in
 one place rather than scattering them, and we add to them a test that does not
 resample at all. Holding the number of
 villages each earthquake treats exactly as observed, we reassign the
@@ -2228,7 +2235,7 @@ estimate slightly larger and less precise ($+0.0084$ against $+0.0080$), with th
 earthquake-level aggregation still excluding zero ($+0.0088$, $p = 0.048$) and the
 wild bootstrap weakening ($p = 0.132$). We keep the fuller sample as the reported
 one because the restriction is itself a function of realized outcomes, and report
-the risk-set version alongside it in Supplementary Material Section~S7, which collects every inference choice for this
+the risk-set version alongside it in Supplementary Material Section~\ref{app:robust_detail}, which collects every inference choice for this
 margin. Neither check overturns the sign or the magnitude; both widen the interval.
 
 
@@ -2247,7 +2254,7 @@ conversion-and-felt-report residual rather than soil. Indonesia's 2022 provincia
 Vs30 grids give an independent measure, and we join them to village polygons by
 area-weighted zonal statistics, covering $99.9$ percent of the village-earthquake
 units in this design (Table~\ref{tab:onset_vs30}; the join is documented in
-Supplementary Material Section~S7).
+Supplementary Material Section~\ref{app:robust_detail}).
 
 Three things follow, and they do not favour the margin. First, exposure is not
 balanced on soil: treated villages sit on \emph{harder} ground than their
@@ -2352,7 +2359,7 @@ while letting the earthquake-by-wave effects remain arm-specific, so each arm ke
 its own counterfactual, the difference between the continuation and first-time
 margins is $-0.0335$: $+0.0084$ (standard error $0.0028$) on the first-time arm
 against $-0.0251$ ($0.0176$) on the continuation arm, both read off the stacked
-sample (Supplementary Material Section~S7, Panel C). Under the window definition it
+sample (Supplementary Material Section~\ref{app:robust_detail}, Panel C). Under the window definition it
 clears only the $10$ percent level, with $p = 0.061$ under village clustering,
 $p = 0.108$ under earthquake clustering and $p = 0.160$ under a wild cluster
 bootstrap. We therefore do not rest the state-dependence claim on this version.
@@ -2369,7 +2376,7 @@ the most demanding inference, while the onset level on its own remains marginal
 there ($p = 0.21$ on the risk-set sample). The claim the evidence supports is that
 the two margins respond differently, not that either level is established under
 every inference the paper reports. Panel D of
-Supplementary Material Section~S7 also reports the split without matching on the
+Supplementary Material Section~\ref{app:robust_detail} also reports the split without matching on the
 pre-period outcome, which is the step that would most plausibly manufacture
 reversion: the first-time margin is essentially unchanged at $+0.0070$ and the
 continuation decline is \emph{larger}, not smaller, at $-0.0311$, so the matching
@@ -2381,7 +2388,7 @@ baseline mobile-phone signal, predicts the average decline
 onset ($-0.0040$, standard error $0.0060$). We report that null for completeness
 and draw no support from it. A null on a margin this design cannot identify is not
 evidence for the framework, and the interval is in any case wide enough to contain
-moderation of a size that would matter (Supplementary Material Section~S7).
+moderation of a size that would matter (Supplementary Material Section~\ref{app:robust_detail}).
 
 \begin{table}[H]
   \centering
@@ -2554,7 +2561,7 @@ paper no longer rests on it.
 
 %===============================================================================
 
-\section{Additional Robustness Detail (moved from the paper's appendix)}
+\section{Additional Robustness Detail}
 \label{app:robust_detail}
 
 \subsection*{Province trends: absorbed versus conditioned on}
@@ -3515,9 +3522,10 @@ controls.
 % Seksi S6, lalu Seksi S7 "Additional Robustness Detail" yang dipindahkan dari
 % lampiran naskah ditempelkan SESUDAHNYA, sehingga daftar rujukan tercetak di
 % halaman 13 dari 52 dan 39 halaman isi menyusul di belakangnya.
+% [2026-09-22] TERULANG: relokasi lampiran menempelkan 8 seksi sesudah daftar
+% pustaka lagi. Daftar pustaka kini dipindah ke tepat sebelum \end{document},
+% sehingga penambahan seksi baru di akhir tidak bisa mengulanginya.
 %===============================================================================
-\bibliographystyle{jpe}
-\bibliography{references}
 
 
 \clearpage
@@ -3988,7 +3996,7 @@ estimates re-aggregated at each cutoff.
     that resamples whole events (9{,}999 draws, seed 42); the $p$-value for the
     equal-event mean is a two-sided $t$-test on the event-specific coefficients.
     The twenty-village row reproduces the estimates reported in
-    Supplementary Material Section~S7.}
+    Supplementary Material Section~\ref{app:robust_detail}.}
   \label{tab:event_threshold}
   \small
   \input{tables/tab_event_threshold_nb2005.tex}
@@ -4140,7 +4148,7 @@ negative, and the one positive cohort, G6, is predominantly Aceh villages
 beginning from a near-zero floor less than a decade past the Helsinki peace
 agreement. Dropping G6, or Aceh altogether, leaves the estimate unchanged or
 larger ($\attDADropGsix^{***}$; Appendix Tables~\ref{tab:group_att}
-and~S7).
+and~\ref{app:robust_detail}).
 
 \begin{table}[htbp]
   \centering
@@ -4154,17 +4162,14 @@ and~S7).
 \end{table}
 
 
-\section{Additional Robustness Detail}
+\section{Cohort Dependence, Placebos, and Randomisation Inference}
 \label{app:robust_detail_main}
 
-The robustness battery that does not bear on the headline contrast is reported
-in Supplementary Material Section~S7, which carries the alternative clustering,
-the catalogue-window and threshold sensitivity, the reporting placebos, the
-displacement rings, and the estimator bridge, with their tables.
-
-\subsection*{Cohort dependence, placebos and randomisation inference}
-
-Section~\ref{subsec:loco} summarises these checks; the full statement follows.
+Section~\ref{subsec:loco} summarises these checks and the full statement
+follows. The remainder of the robustness battery, which does not bear on the
+headline contrast, is in Section~\ref{app:robust_detail}: alternative
+clustering, catalogue-window and threshold sensitivity, the reporting placebos,
+the displacement rings, and the estimator bridge, with their tables.
 No single cohort drives the result: dropping each in turn leaves every estimate
 negative and significant, from $-0.0127$ to $-0.0250$, and giving every cohort
 equal weight rather than its share of treated units leaves the effect larger, not
@@ -4190,5 +4195,10 @@ $p = 0.044$. Both the level and the divergence clear 5 percent on this test, the
 divergence by a narrower margin.
 
 
+
+\clearpage
+
+\bibliographystyle{jpe}
+\bibliography{references}
 
 \end{document}
