@@ -1,56 +1,50 @@
-# Paper 1 — Overleaf bundle
+# Paper 1 di Overleaf
 
-Self-contained. Nothing here points outside this folder.
+Dibangun ulang 22 September 2026 dari sumber terkini.
 
-## Upload
+## Cara memakai
 
-Zip this whole folder and use Overleaf's **New Project → Upload Project**.
-Keep the folder structure: `tables/` and `figures/` must stay as subfolders.
+1. Di Overleaf: **New Project → Upload Project**, pilih `paper1_overleaf.zip`.
+2. **Menu → Compiler: pdfLaTeX**. Jangan XeLaTeX atau LuaLaTeX.
+3. **Menu → Main document: `paper1_journal.tex`**.
+4. Recompile.
 
-## Two documents, and why the order matters
+Naskah akan langsung jadi tanpa langkah tambahan, karena
+`paper1_supplement.aux` dan kedua berkas `.bbl` sudah disertakan.
 
-The project contains two compilable documents:
+## Kalau Anda mengubah isi Supplementary Material
 
-- `paper1_journal.tex` — the submission manuscript (127 pp)
-- `paper1_supplement.tex` — the Supplementary Material (110 pp)
+Rujukan silang naskah ke suplemen memakai paket `xr`, yang membaca
+`paper1_supplement.aux`. Jadi urutannya:
 
-They cross-reference each other through the `xr` package, so each one needs the
-other's `.aux` file to resolve its `\ref{}`s. Both `.aux` files are already
-included and current, so **the first compile of either document will work**.
+1. Ganti Main document ke `paper1_supplement.tex`, Recompile.
+2. Kembalikan Main document ke `paper1_journal.tex`, Recompile dua kali.
 
-If you edit one and its numbering shifts, recompile the *other* one afterwards so
-its cross-references catch up. In Overleaf: Menu → Main document → pick the other
-file → Recompile → switch back. Doing this once after any structural edit is
-enough.
+Kalau ini dilewati, rujukan ke Supplementary Material akan tercetak `??`.
 
-## Settings
+## Kalau Anda menambah atau mengubah sitasi
 
-- Compiler: **pdfLaTeX** (Menu → Compiler). Not XeLaTeX or LuaLaTeX.
-- TeX Live: any recent version.
-- Main document: `paper1_journal.tex`.
+Overleaf menjalankan BibTeX sendiri. Cukup Recompile dua kali. Berkas
+`.bbl` yang disertakan hanya supaya kompilasi pertama langsung benar.
 
-## Bibliography
+## Isi
 
-`references.bib` with `apacite`. The pre-built `.bbl` files are included, so the
-bibliography renders even if Overleaf's bibtex pass is skipped. If you add a
-citation, Overleaf will rerun bibtex on its own.
+| Berkas | Keterangan |
+|---|---|
+| `paper1_journal.tex` | naskah, 127 halaman |
+| `paper1_supplement.tex` | Supplementary Material, 111 halaman |
+| `numbers_auto.tex` | makro angka, dibangkitkan Stata |
+| `references.bib` | 98 entri |
+| `jpe.bst` | gaya pustaka ekonomi, disertakan agar tidak bergantung versi TeX Live Overleaf |
+| `tables/` | 73 tabel, seluruhnya dibangkitkan Stata lewat esttab |
+| `figures/` | 11 figur |
 
-## What was changed from the local copy
+## Satu-satunya perbedaan dari versi lokal
 
-One line in each `.tex`:
+`\graphicspath` diubah dari `{{../5. output/figures/}}` menjadi `{{figures/}}`,
+karena Overleaf tidak menyukai spasi dalam path. Tidak ada perubahan lain.
 
-    \graphicspath{{../5. output/figures/}}   ->   \graphicspath{{figures/}}
+## Jangan edit di sini
 
-Nothing else. No text, no numbers, no table content.
-
-## Files
-
-- `paper1_journal.tex`, `paper1_supplement.tex` — the two documents
-- `numbers_auto.tex` — auto-generated macros, do not edit by hand
-- `references.bib`, `references_shakemap.bib`
-- `tables/` — 73 auto-generated LaTeX tables, do not edit by hand
-- `figures/` — 11 PDF figures
-- `*.aux`, `*.bbl` — pre-built, needed for cross-references on first compile
-
-The tables and `numbers_auto.tex` are produced by the Stata pipeline. Editing them
-in Overleaf will be overwritten the next time the pipeline runs locally.
+`tables/` dibangkitkan Stata dan akan tertimpa. Perbaikan tabel dilakukan di
+do-file, bukan di berkas `.tex` tabelnya.

@@ -1,0 +1,522 @@
+%===============================================================================
+% paparan_paper1_notes.tex (turunan otomatis, jangan diedit langsung)
+% Paparan Paper 1 untuk promotor. Beamer, tema Metropolis.
+% Istilah teknis sengaja dipertahankan dalam bahasa Inggris.
+% Semua angka berasal dari tabel esttab di 5. output/tables/.
+% Kompilasi: pdflatex paparan_paper1.tex  (dua kali)
+%===============================================================================
+\documentclass[11pt,aspectratio=169]{beamer}
+\usetheme{metropolis}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[bahasa]{babel}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+
+\definecolor{tulang}{HTML}{FAF8F4}
+\definecolor{malam}{HTML}{1C2432}
+\definecolor{bata}{HTML}{A33B22}
+\definecolor{lumut}{HTML}{2A5F52}
+\definecolor{abu}{HTML}{3E4A5C}
+
+\setbeamercolor{normal text}{fg=malam, bg=tulang}
+\setbeamercolor{alerted text}{fg=bata}
+\setbeamercolor{example text}{fg=lumut}
+\setbeamercolor{frametitle}{fg=tulang, bg=malam}
+\setbeamercolor{progress bar}{fg=bata}
+\setbeamercolor{title separator}{fg=bata}
+\metroset{block=fill, numbering=fraction, progressbar=frametitle}
+
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+\newcommand{\ns}{\textsuperscript{n.s.}}
+\newcommand{\takeaway}[1]{\begin{block}{}\small #1\end{block}}
+
+\title{Earthquakes and Communal Conflict}
+\subtitle{Evidence from Indonesia's Seismic Zones}
+\author{Billy Thandy Tulungen \\ \footnotesize Muhammad Halley Yudhistira \quad Jahen Fachrul Rezki}
+\institute{Universitas Indonesia}
+\date{Paparan untuk promotor, 22 September 2026}
+
+% Versi dengan catatan pembicara di halaman terpisah.
+\setbeameroption{show notes}
+
+\begin{document}
+
+\maketitle
+\note{Buka dengan satu kalimat: paper ini bertanya apakah gempa menaikkan atau
+menurunkan communal conflict, dan jawabannya ternyata bukan naik atau turun,
+melainkan berpindah bentuk. Jangan bacakan judul.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Selama 30 tahun, literatur belum sepakat tandanya}
+\footnotesize
+Apakah gempa besar menaikkan \alert{communal conflict}, atau justru meredamnya?
+Sampai hari ini bahkan \emph{sign}-nya pun masih diperdebatkan.
+\vspace{0.6em}
+
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Bencana menaikkan konflik}
+\footnotesize Brancati (2007); Nel dan Righarts (2008). Meta-analysis Burke dkk.\
+(2015) atas 55 studi: climatic deviations secara sistematis menaikkan conflict risk.
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Menurunkan, atau null}
+\footnotesize Slettebak (2012) menemukan lebih sedikit. Koubi (2019) tidak menemukan
+efek umum yang robust. Amarasinghe dkk.\ (2026): turun di lokasi, naik di sekitarnya
+lewat spatial displacement.
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.4em}
+
+\takeaway{\textbf{Dugaan kami soal penyebabnya.} Literatur selama ini bertanya
+dengan \textbf{satu outcome} saja. Satu outcome tidak bisa memisahkan orang yang
+berhenti berkelahi dari orang yang berhenti melapor.}
+\end{frame}
+\note{Kebuntuan literatur itu nyata, bukan basa-basi pembuka. Kalau promotor
+bertanya kenapa belum selesai juga, jawabannya di kotak bawah: semua paper memakai
+satu outcome konflik. Itulah gap yang kita isi.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Data yang kami bangun}
+\small
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\begin{alertblock}{43.351}
+\footnotesize desa di zona rawan gempa sedang dan tinggi menurut peta KRB resmi
+\end{alertblock}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{alertblock}{7 waves}
+\footnotesize PODES, sensus desa, 2005 sampai 2024
+\end{alertblock}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{alertblock}{300.018}
+\footnotesize village-wave observations pada satu common sample
+\end{alertblock}
+\end{column}
+\end{columns}
+\vspace{0.5em}
+
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Treatment}
+\footnotesize USGS ShakeMap. Desa dicatat \emph{first exposure} saat pertama kali
+diguncang pada \textbf{MMI VI} atau lebih, ambang di mana bangunan bata mulai
+retak. Ada 19 gempa yang terpakai.
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Outcomes}
+\footnotesize Empat bentuk kekacauan dari modul keamanan PODES yang sama:
+perkelahian massal, pencurian, perampokan, penganiayaan. Keempatnya pulih di
+seluruh tujuh waves.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+\note{Crime module semula dikira hanya ada di 5 waves. Ternyata 7. Wave 2011 dan
+2014 hilang karena konvensi nama kolom berbeda. Memulihkannya menaikkan N dari
+211.214 ke 300.018, naik 42 persen. MMI VI adalah ambang fisik, bukan threshold
+statistik yang kita pilih agar hasilnya bagus.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Level effect: tiga definisi outcome, satu tabel}
+\centering\scriptsize
+\begin{tabular}{lccc}
+\toprule
+Spesifikasi & Gate (pilihan kami) & Subtype composite & \emph{Warga} subtype \\
+\midrule
+Village $+$ wave FE            & $-0{,}0165$ (0,0035) & $-0{,}0199$ (0,0033) & $-0{,}0075$ (0,0026) \\
+\textbf{Village $+$ prov $\times$ wave FE} & \textbf{$-0{,}0155$ (0,0042)} & $-0{,}0136$ (0,0040) & $-0{,}0025$ (0,0032) \\
+\quad $p$-value                & \textbf{0,0002} & 0,0008 & \alert{0,4418 n.s.} \\
+\addlinespace
+Pre-exposure mean              & 0,0670 & 0,0624 & 0,0372 \\
+Efek sebagai \% dari mean      & $-23{,}2$ & $-21{,}7$ & $-6{,}7$ \\
+\% estimate wave-FE bertahan   & \textbf{94,3} & 68,1 & 33,4 \\
+\addlinespace
+Pre-trend, interior leads      & $p = 0{,}067$ & $p = 0{,}594$ & --- \\
+\textbf{Pre-trend, incl.\ binned} & \alert{$p = 0{,}005$ menolak} & $p = 0{,}682$ lolos & --- \\
+\bottomrule
+\end{tabular}
+\vspace{0.5em}
+
+\takeaway{$N = 303.457$, SE cluster desa. \textbf{Dua hal yang kami sebut sendiri.}
+\emph{Warga} subtype tidak signifikan di spesifikasi pilihan kami ($p = 0{,}44$).
+Dan pre-trend gate \textbf{menolak} begitu binned endpoint dimasukkan
+($p = 0{,}005$); yang bersih adalah pre-trend \emph{composite}, bukan gate.}
+\end{frame}
+\note{PENTING: p = 0,59 dan 0,68 itu milik SUBTYPE COMPOSITE, bukan gate.
+Pre-trend gate sendiri interior p = 0,067 dan MENOLAK di p = 0,005. Jangan salah
+sebut. Warga subtype p = 0,44, tidak signifikan, sebut sendiri. Kalau ditanya
+kenapa gate masih dipakai meski pre-trend menolak: itulah sebabnya paper
+bersandar pada composition contrast, bukan pada level.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Masalahnya: angka itu punya tiga tafsir}
+\small
+\begin{columns}[T]
+\begin{column}{0.31\textwidth}
+\begin{block}{Less fighting}
+\footnotesize Gempa benar-benar meredam collective violence.
+\end{block}
+\end{column}
+\begin{column}{0.31\textwidth}
+\begin{block}{Less reporting}
+\footnotesize Kepala desa terlalu sibuk mengurus rekonstruksi untuk mengisi
+kuesioner dengan teliti.
+\end{block}
+\end{column}
+\begin{column}{0.31\textwidth}
+\begin{block}{Better order}
+\footnotesize Aparat dan responder berdatangan, pengawasan desa jadi lebih ketat
+secara umum.
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.9em}
+
+\begin{center}
+\large\textbf{Tidak ada satu outcome pun yang bisa memisahkan ketiganya.}\\
+\large\textbf{Maka kami pakai beberapa.}
+\end{center}
+\end{frame}
+\note{Engsel presentasi. Berhenti sejenak. Ketiga tafsir sama-sama konsisten
+dengan penurunan di slide sebelumnya. Itulah sebabnya literatur buntu 30 tahun.
+Kalau promotor bertanya kenapa tidak pakai data kepolisian: data polisi punya
+reporting problem yang sama dan tidak tersedia di tingkat desa untuk seluruh
+Indonesia 2005 sampai 2024.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Identification device kami}
+\small
+Kepala desa yang sama, di formulir yang sama, untuk \emph{recall window} dua belas
+bulan yang sama, juga melaporkan pencurian, perampokan, dan penganiayaan.
+\vspace{0.5em}
+
+\centering\footnotesize
+\begin{tabular}{lccl}
+\toprule
+Outcome & Coordination & Confrontation & Siapa pelakunya \\
+\midrule
+\textbf{Perkelahian massal} & Perlu & Perlu & Kelompok, di ruang terbuka \\
+\textbf{Perampokan}         & Tidak perlu & Perlu & Umumnya orang luar \\
+\textbf{Pencurian}          & Tidak perlu & Tidak perlu & Satu orang, diam-diam \\
+\textbf{Penganiayaan}       & Tidak perlu & Perlu & Sesama warga yang saling kenal \\
+\bottomrule
+\end{tabular}
+\vspace{0.6em}
+
+\takeaway{\textbf{Apa yang ini beli.} Apa pun yang menggerakkan keempat outcome
+serempak, yaitu village fixed characteristics dan \emph{common reporting
+disturbance}, otomatis \emph{differences out} saat kontras diambil
+\textbf{within village}.}
+\end{frame}
+\note{Inti metode paper. Kalau promotor hanya mengingat satu slide, semoga yang
+ini. Tekankan: satu reporter, satu form, satu recall window. Yang TIDAK hilang
+adalah differential trend pencurian relatif terhadap konflik, dan itu assumption
+yang kita uji, bukan yang kita klaim benar begitu saja.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Hasil utama: composition of disorder}
+\centering\tiny
+\begin{tabular}{lccc}
+\toprule
+Outcome & (1) Wave FE & (2) Prov $\times$ wave & (3) Poisson \\
+\midrule
+\textbf{Communal conflict} & $-0{,}0218^{***}$ (0,0034) & $\mathbf{-0{,}0169^{***}}$ (0,0041) & $-0{,}3345^{***}$ (0,1047) \\
+\textbf{Theft}             & $+0{,}0429^{***}$ (0,0080) & \alert{$+0{,}0123$ n.s.\ (0,0093)} & $+0{,}0568^{**}$ (0,0231) \\
+Robbery                    & $-0{,}0141^{***}$ (0,0035) & $-0{,}0075^{**}$ (0,0037) & $-0{,}1363$ n.s.\ (0,1330) \\
+Assault                    & $-0{,}0008$ n.s.\ (0,0045) & $-0{,}0044$ n.s.\ (0,0053) & $-0{,}0148$ n.s.\ (0,0764) \\
+\emph{Warga} conflict      & $-0{,}0085^{***}$ (0,0027) & $-0{,}0057^{*}$ (0,0033) & $-0{,}1629$ n.s.\ (0,1348) \\
+\midrule
+\textbf{Theft $=$ communal, $p$} & 0,000 & \textbf{0,003} & 0,000 \\
+Theft $=$ robbery, $p$           & 0,000 & 0,036 & 0,143 n.s. \\
+Theft $=$ \emph{warga}, $p$      & 0,000 & 0,061 & 0,104 n.s. \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+
+\takeaway{$N = 1.500.090$ stacked, SE cluster desa.
+$^{*}p<0{,}1$ $^{**}p<0{,}05$ $^{***}p<0{,}01$.
+\textbf{Yang kami klaim adalah divergensinya, bukan kenaikan theft.} Di kolom (2)
+koefisien theft sendiri \textbf{tidak signifikan}, jadi kontrasnya dibawa oleh
+penurunan communal. Argumen mekanisme hanya butuh theft \emph{tidak ikut turun}.}
+\end{frame}
+\note{Tabel regresi sesungguhnya, langsung dari esttab. Tiga baris kunci: communal
+turun 0,0169 signifikan 1 persen; theft +0,0123 TIDAK signifikan; uji kesamaan
+ditolak p = 0,003. Sebut sendiri bahwa theft tidak signifikan di kolom (2).
+Robbery turun 0,0075 signifikan 5 persen, penting untuk slide berikutnya.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Empat mekanisme, empat prediksi berbeda}
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Kalau mekanismenya & Communal & Theft & Robbery & Assault \\
+\midrule
+Uniform reporting shock            & Turun & Turun & Turun & Turun \\
+Collapse of local order            & Naik  & Naik  & Naik  & Naik \\
+Rise in predation motive           & Flat  & Naik  & Naik  & Flat \\
+\textbf{Loss of organisational capacity} & \textbf{Turun} & \textbf{Naik} & \textbf{Turun} & \textbf{Flat} \\
+\midrule
+\alert{\textbf{Yang kami amati}} & \alert{\textbf{Turun}} & \alert{\textbf{Naik}} & \alert{\textbf{Turun}} & \alert{\textbf{Flat}} \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+
+\takeaway{\textbf{Kunci logikanya pada robbery.} Kalau yang berubah hanya
+\emph{predation motive}, theft dan robbery harus naik bersama, karena keduanya
+acquisitive. Nyatanya robbery tidak ikut naik. Bedanya cuma satu: robbery butuh
+confrontation, theft tidak. Jadi yang hilang adalah \textbf{guardianship},
+bukan motifnya yang bertambah.}
+\end{frame}
+\note{Slide terpenting. Lambatkan. Tiga baris pertama adalah rival explanations,
+masing-masing memprediksi pola berbeda. Cocokkan baris keempat dengan baris
+terakhir di depan promotor. Kalau ditanya bagaimana kalau dua mekanisme jalan
+bersamaan: jawab jujur, bisa, dan kita tidak bisa mendekomposisi share-nya. Yang
+bisa kita katakan adalah tidak ada perubahan motif yang DIPERLUKAN.}
+
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Tidak semua gempa berperilaku sama}
+\footnotesize
+Kami estimasi \textbf{event by event untuk 19 gempa}, bukan hanya pooled
+average-nya. Hasilnya tidak seragam, dan itu penting.
+\vspace{0.5em}
+
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{Communal conflict: 13 dari 19 negatif}
+\footnotesize \textbf{Enam gempa justru positif.} Efek negatifnya terkonsentrasi
+pada gempa besar. Pada \textbf{equal-event mean} penurunannya hilang
+(0,4 pp, $p = 0{,}78$); pada \textbf{treated-village weighting} ia bertahan
+($p = 0{,}046$).
+\end{alertblock}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{Composition divergence: 12 dari 19 positif}
+\footnotesize Pada equal-event mean pun ia \textbf{tetap signifikan}, 6,3 pp,
+$p = 0{,}023$. Block bootstrap: CI $[+0{,}010,\ +0{,}142]$. Leave-one-out:
+$[+0{,}057,\ +0{,}095]$.
+\end{exampleblock}
+\end{column}
+\end{columns}
+\vspace{0.3em}
+
+\takeaway{\textbf{Inilah alasan kami bersandar pada composition, bukan pada
+level.} Penurunan konflik bergantung pada weighting. Divergensinya tidak.}
+\end{frame}
+\note{Slide ini menjawab pertanyaan yang pasti muncul: apakah semua gempa memberi
+hasil sama? Tidak, dan kita sampaikan sendiri. Enam dari 19 positif. Jangan
+sembunyikan; justru dari sinilah muncul alasan terkuat kenapa kita tidak
+menyandarkan paper pada hasil level. Kalau ditanya kenapa enam positif:
+kandidatnya gempa kecil dengan sedikit desa terpapar, jadi estimate-nya noisy.
+Jangan mengarang lebih dari itu.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Moderator: penurunan terkonsentrasi di mana?}
+\centering\scriptsize
+\begin{tabular}{lcc}
+\toprule
+Province $\times$ wave FE & Any conflict & \emph{Warga} conflict \\
+\midrule
+First exposure, desa \textbf{tanpa} sinyal 2005 & $-0{,}0014$ n.s.\ (0,0065) & $+0{,}0058$ n.s.\ (0,0052) \\
+\textbf{First exposure $\times$ sinyal 2005}    & $\mathbf{-0{,}0205^{***}}$ (0,0074) & $\mathbf{-0{,}0135^{**}}$ (0,0058) \\
+Implied effect, desa \textbf{dengan} sinyal     & $-0{,}0219^{***}$ (0,0046) & $-0{,}0077^{**}$ (0,0037) \\
+\midrule
+Horse race, setelah paved road dan police post  & \alert{$-0{,}0165^{*}$ (0,0096)} & \alert{$-0{,}0126$ n.s.\ (0,0079)} \\
+\quad $\times$ paved road                       & $-0{,}0112$ n.s.\ (0,0071) & $-0{,}0157^{***}$ (0,0052) \\
+\bottomrule
+\end{tabular}
+\vspace{0.6em}
+
+\takeaway{$N = 232.778$. \textbf{Hasil ini kuat tetapi tidak mutlak.} Di desa
+tanpa sinyal 2005 efeknya nol. Interaksinya signifikan 1 persen. \textbf{Namun di
+horse race ia turun ke 10 persen pada \emph{any conflict} dan menjadi tidak
+signifikan pada \emph{warga}, sementara paved road justru signifikan 1 persen di
+sana.} Moderator ini pre-determined, jadi tidak butuh parallel trend sendiri.}
+\end{frame}
+\note{Bukti pendukung terkuat kita, dan saya tampilkan juga sisi yang
+melemahkannya. Yang kuat: di desa tanpa sinyal efeknya nol; di desa dengan sinyal
+minus 0,0219 signifikan 1 persen; moderatornya pre-determined di 2005. Yang
+melemahkan dan harus Anda sebut: di horse race, sinyal turun ke 10 persen pada any
+conflict dan tidak signifikan lagi pada warga, sedangkan paved road justru
+signifikan 1 persen. Artinya kita tidak bisa mengklaim sinyal adalah satu-satunya
+jalur. Kedua variabel berkorelasi dan kita tidak punya daya uji memisahkannya.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Yang gagal: capacity tidak bisa kami ukur langsung}
+\centering\tiny
+\begin{tabular}{lcccc}
+\toprule
+Capacity input & Pre-exp.\ mean & Prov $\times$ wave (SE) & \% mean & Pre-trend $p$ \\
+\midrule
+Anggota hansip              & 16,70 & $+0{,}4133$ n.s.\ (0,2200) & $+2{,}5$ & \alert{0,000 gagal} \\
+Ada pos keamanan            & 0,672 & $-0{,}0099$ n.s.\ (0,0099) & $-1{,}5$ & \alert{0,000 gagal} \\
+Jumlah tempat ibadah        & 7,15  & $+0{,}2639^{***}$ (0,0618) & $+3{,}7$ & \alert{0,000 gagal} \\
+Jumlah masjid               & 6,17  & $+0{,}1919^{***}$ (0,0493) & $+3{,}1$ & \alert{0,001 gagal} \\
+Pekerja migran              & 74,16 & $-7{,}6899^{***}$ (1,3776) & $-10{,}4$ & \alert{0,006 gagal} \\
+Pertanian sumber utama      & 0,847 & $-0{,}0157^{***}$ (0,0048) & $-1{,}9$ & \alert{0,000 gagal} \\
+\textbf{Ada gotong royong}  & 0,969 & $-0{,}0022$ n.s.\ (0,0036) & $-0{,}2$ & \textbf{0,399 lolos} \\
+\textbf{Early-warning system} & 0,116 & $+0{,}0086$ n.s.\ (0,0112) & $+7{,}4$ & \textbf{0,448 lolos} \\
+\bottomrule
+\end{tabular}
+\vspace{0.6em}
+
+\takeaway{\textbf{Enam dari delapan gagal pre-trend}, jadi koefisiennya tidak
+boleh dibaca kausal. Empat yang signifikan justru \textbf{bergerak melawan cerita
+kami}: tempat ibadah dan masjid naik, bukan turun. Dua yang lolos pre-trend
+keduanya \textbf{tidak signifikan} dan mentok di batas, jadi hanya memberi precise
+null. \textbf{Inilah alasan paper bersandar pada composition contrast, bukan pada
+pengukuran capacity langsung.}}
+\end{frame}
+\note{Slide kejujuran, dan justru menaikkan kredibilitas Anda. Kita mencoba
+mengukur organisational capacity secara langsung, dan kita GAGAL. Enam dari
+delapan sudah diverging sebelum treatment. Yang signifikan bergerak MELAWAN cerita
+kita: tempat ibadah dan masjid naik. Hansip dan pos keamanan, dua yang paling
+relevan untuk guardianship, justru tidak signifikan. Kesimpulan yang harus Anda
+ucapkan: karena pengukuran langsung gagal, paper tidak mengklaimnya.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Absorbing dan non-absorbing, delapan estimator}
+\centering\tiny
+\begin{tabular}{lccc}
+\toprule
+Estimator & Estimate & SE & $N$ \\
+\midrule
+\multicolumn{4}{l}{\emph{Panel A. Absorbing: sekali terguncang tetap treated}} \\
+TWFE                                        & $-0{,}0213^{***}$ & (0,0034) & 225.372 \\
+TWFE, balanced panel                        & $-0{,}0193^{***}$ & (0,0033) & 232.778 \\
+Callaway--Sant'Anna (2021), overall ATT     & $-0{,}0177^{***}$ & (0,0047) & 225.372 \\
+Borusyak--Jaravel--Spiess imputation        & $-0{,}0157^{***}$ & (0,0037) & 225.372 \\
+Sun--Abraham IW, effect at $t_0$            & $-0{,}0223^{***}$ & (0,0051) & 232.778 \\
+de Chaisemartin--D'Haultf{\oe}uille, absorbing & $-0{,}0224^{***}$ & (0,0052) & 190.366 \\
+\addlinespace
+\multicolumn{4}{l}{\emph{Panel B. Non-absorbing: treatment bisa menyala dan padam}} \\
+TWFE, $D_{\text{interval}}$                 & $\mathbf{-0{,}0140^{***}}$ & (0,0026) & 292.712 \\
+dCdH Effect$_1$, switching                  & $\mathbf{-0{,}0150^{***}}$ & (0,0040) & 249.237 \\
+\bottomrule
+\end{tabular}
+\vspace{0.5em}
+
+\takeaway{\textbf{Kedelapannya signifikan di 1 persen, berkisar 1,4 sampai 2,2
+pp.} Desa ever-treated 2.995; desa switcher 3.868. \textbf{Tapi pre-trend-nya
+tidak seragam:} CS Pre\_avg dan dCdH joint placebo tidak signifikan, namun
+\alert{Sun--Abraham lead $t_{-2}$ positif dan signifikan ($+0{,}0138^{**}$)}.
+Itu kami laporkan, bukan kami sembunyikan.}
+\end{frame}
+\note{Menjawab keberatan bahwa gempa itu peristiwa sesaat, kenapa diperlakukan
+permanen. Jawabannya: kami tidak. Panel A absorbing, Panel B non-absorbing.
+Absorbing menjawab apa efek sudah masuk post-earthquake state; non-absorbing
+menjawab apa efek baru saja diguncang di interval ini. Yang WAJIB Anda sebut:
+Sun-Abraham lead t minus 2 positif dan signifikan 5 persen. CS dan dCdH lolos, SA
+tidak. Jangan diam soal ini. Soal bobot negatif TWFE: already-treated comparisons
+hanya membawa 3,8 persen bobot Goodman-Bacon dan menarik ke arah yang sama.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Delapan ancaman, delapan uji}
+\centering\scriptsize
+\begin{tabular}{p{0.30\textwidth}p{0.27\textwidth}p{0.34\textwidth}}
+\toprule
+Kalau ada yang bilang & Kami uji dengan & Hasilnya \\
+\midrule
+Trennya sudah beda sejak awal & Koefisien sebelum gempa & Composite lolos ($p=0{,}59$); gate menolak di binned endpoint \\
+Ini cuma beda antar-provinsi & Province $\times$ wave FE & Gate bertahan 94,3 persen \\
+Data guncangan lama tidak akurat & Laporan bencana desa itu sendiri & Cocok di kedua era, $p<0{,}01$ \\
+Ukuran gempanya salah & Peak Ground Acceleration & Hasil serupa, 1,3 pp \\
+Satu kohort yang menyetir & Leave-one-cohort-out & Semua tetap negatif, 1,3 sampai 2,5 pp \\
+Ini cuma kebetulan lokasi & 500 footprint dipindah acak & Hanya 1 undian senegatif kami, $p=0{,}004$ \\
+Bentuk fungsinya dipaksakan & Conditional logit dan Poisson & Sign dan signifikansi sama \\
+Bobot negatif TWFE & Goodman--Bacon, twowayfeweights & Dibuang justru menguat \\
+\bottomrule
+\end{tabular}
+\end{frame}
+\note{Jangan bacakan seluruh tabel. Katakan: delapan keberatan, delapan uji, ini
+hasilnya. Lalu diam dan biarkan promotor memindai. Perhatikan baris pertama sudah
+saya koreksi: yang lolos adalah composite, gate-nya menolak di binned endpoint.
+Plasebo spasial: 500 kali jejak guncangan dipindah acak, hanya satu undian yang
+senegatif hasil asli. Bobot negatif: bobot terlarang 23,79 persen, dan kalau
+dibuang efeknya justru menguat.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Yang tidak bertahan, kami sebut sendiri}
+\centering\scriptsize
+\begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+\toprule
+Apa yang gugur & Bagaimana kami mengetahuinya \\
+\midrule
+\alert{First-time margin} &
+Dijalankan di dalam pre-exposure period, desain ini memberi gap 1,5 pp padahal
+seharusnya nol, dan gempanya tidak melebarkannya. Margin dan uji yang
+menggugurkannya kami laporkan bersama, lalu margin itu kami singkirkan. \\
+\addlinespace
+\alert{Sensitivitas HonestDiD} &
+Identified set Rambachan--Roth mengecualikan nol di $\bar{M} = 0{,}25$ tetapi
+\textbf{memuat nol} di $\bar{M} = 0{,}50$. Toleransi sedang, bukan tinggi. \\
+\addlinespace
+\alert{Dua batas composition} &
+Kenaikan theft tidak separately identified di spesifikasi pilihan kami. Dan
+divergensinya bertahan \emph{antar} gempa, tidak \emph{di dalam} satu footprint,
+tempat desainnya terlalu kasar. \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+
+\takeaway{\textbf{Scope.} Kohort yang identified masuk treatment 2008--2024, jadi
+desa yang terpapar sebelum panel dibuka tidak diestimasi. PODES tidak mencatat
+household income maupun labour-market outcomes.}
+\end{frame}
+\note{Slide ini aset, bukan beban. Sampaikan tenang dan tanpa minta maaf. Kita
+menemukan sendiri margin yang gagal, menguji dengan uji paling keras, lalu
+membuangnya. Penelaah yang menemukannya sendiri akan jauh lebih merusak. Kalau
+ditanya seberapa yakin: divergensi composition lebih kokoh daripada level, karena
+diukur within village dan membuang apa pun yang menggerakkan keempat outcome
+bersama.}
+
+%-------------------------------------------------------------------------------
+\begin{frame}{Kontribusi, dan langkah berikutnya}
+\footnotesize
+\begin{enumerate}
+\item \textbf{Composition of disorder identified di tempat level tidak.} Karena
+satu pejabat melaporkan empat outcome di satu formulir, efek guncangan terhadap
+gerak \emph{relatif} keempatnya terukur within village.
+\item \textbf{Desain yang bisa dipindah ke konteks lain.} Tidak ada yang khas
+Indonesia di dalamnya. Survei mana pun yang menanyakan satu responden tentang
+beberapa jenis kekacauan dalam satu recall window bisa memakainya.
+\item \textbf{Jawaban atas perdebatan sign.} Gempa besar tidak sekadar menaikkan
+atau menurunkan communal conflict. Ia menggerakkan beberapa jenis kekacauan
+sekaligus, dan pola gerakan itulah yang identified dari data ini.
+\end{enumerate}
+\vspace{0.4em}
+
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{Langkah berikutnya}
+\footnotesize Data rumah tangga soal welfare dan labour-market margins, misalnya
+Susenas, akan mengubah sisi motif dari sesuatu yang kami singkirkan menjadi
+sesuatu yang kami ukur.
+\end{exampleblock}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Sasaran publikasi}
+\footnotesize Journal of Development Economics, dengan Economic Development and
+Cultural Change sebagai cadangan. Naskah, supplement, dan replication package
+sudah tersusun.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+\note{Tutup dengan tiga kontribusi, jangan mengulang hasil. Tiga pertanyaan yang
+sebaiknya Anda ajukan balik ke promotor: (1) apakah breakdown HonestDiD di 0,25
+cukup untuk JDE, atau kita perlu sign restriction? (2) apakah first-time margin
+sebaiknya tetap di naskah sebagai bentuk kejujuran, atau dipindah seluruhnya ke
+supplement? (3) untuk Susenas, apakah beliau bisa membantu surat permintaan data
+ke BPS?}
+
+\end{document}

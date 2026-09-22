@@ -31,7 +31,7 @@
 \usepackage{subfig}
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage[natbibapa]{apacite}
+\usepackage[authoryear,round]{natbib}
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{caption}
@@ -1280,26 +1280,30 @@ We therefore report the lag-adjusted estimates as the conservative version of th
 level result, and we do not claim that spillover contamination has been ruled
 out. Table~\ref{tab:ndis_spillover} reports all five columns.
 
-\begin{table}[htbp]
+\begin{table}[p]
   \centering
   \caption{Direct Effect and Neighbour Exposure at Four Radii\\
-    \textit{The direct effect survives at every radius but attenuates, and the
-    neighbour term is negative and significant throughout.}}
+    \textit{The direct effect survives at every radius but attenuates.}}
   \label{tab:ndis_spillover}
-  \footnotesize
+  % [2026-09-22] 60 baris: dikecilkan dan diberi halaman sendiri, sebelumnya
+  % meluber 314pt.
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{0.80}
   \begin{tabular}{l*{5}{c}}
   \toprule
   \input{tables/tab_ndis_spillover_nb2005.tex}
   \end{tabular}
-  \begin{minipage}{0.94\textwidth}\vspace{0.4em}\footnotesize
-  \textit{Notes:} Column (1) is the absorbing specification without a neighbour
-  term. Columns (2) to (5) add the share of a village's neighbours within the stated
-  radius that are already exposed, using village-centroid distances and a KD-tree
-  neighbour search. All columns include village and wave fixed effects and the
-  baseline covariates interacted with wave dummies, and cluster standard errors at
-  the village. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.
-  \end{minipage}
 \end{table}
+
+\noindent\footnotesize
+\textit{Notes to Table~\ref{tab:ndis_spillover}:} Column (1) is the absorbing
+specification without a neighbour term. Columns (2) to (5) add the share of a
+village's neighbours within the stated radius that are already exposed, using
+village-centroid distances and a KD-tree neighbour search. All columns include
+village and wave fixed effects and the baseline covariates interacted with wave
+dummies, and cluster standard errors at the village. $^{*}p<0.1$,
+$^{**}p<0.05$, $^{***}p<0.01$.\normalsize
 
 Second, we drop
 never-treated villages that have any treated neighbour within 25 or 50~km
@@ -1414,7 +1418,7 @@ controls.
 % lampiran naskah ditempelkan SESUDAHNYA, sehingga daftar rujukan tercetak di
 % halaman 13 dari 52 dan 39 halaman isi menyusul di belakangnya.
 %===============================================================================
-\bibliographystyle{aer}
+\bibliographystyle{jpe}
 \bibliography{references}
 
 
