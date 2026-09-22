@@ -397,6 +397,84 @@ identification assumptions. Section~\ref{sec:results} reports the level effect,
 the composition of disorder, a first-time margin the design cannot identify, and
 the limits of the evidence. Section~\ref{sec:conclusion} concludes.
 
+\section{Institutional Background}
+\label{sec:background}
+
+\subsection{Communal conflict in Indonesia}
+
+Communal conflict in Indonesia is local, recurrent, and mostly small. It is
+fought between residents of the same or neighbouring villages rather than between
+an insurgency and a state, and its typical form is the mass brawl: a fight
+involving groups rather than individuals, lasting hours or days, and resolved or
+suppressed locally. Episodes of this kind are common enough that the national
+village census asks every village about them every three years, which is what
+makes the question in this paper answerable at all. They also carry real economic
+cost, destroying assets, deterring investment, and eroding the local cooperation
+on which public services depend \citep{barron_et_al2009}.
+
+The large episodes that reached international attention, in Maluku and Poso, ran
+along religious lines, and that is the dimension along which the polarisation
+theory of conflict predicts intensity should vary: polarisation rather than
+fractionalisation drives conflict where the contested prize is public, such as
+local political control or cultural dominance, rather than private and divisible
+\citep{esteban_et_al2012, ray_esteban2017}. Those episodes are not our variation.
+Ours is the ordinary, recurrent, sub-national kind that the census records.
+
+\citet{tajima2014} gives the account of where such violence appears. Communal
+violence erupted, on his reading, where the withdrawal of authoritarian security
+after 1998 exposed communities that had come to rely on the state rather than
+build arrangements of their own. What matters for this paper is the implication:
+the capacity to keep order locally, and the capacity to mobilise a crowd, are not
+separate things held by separate people.
+
+\subsection{The village as an administrative and security unit}
+
+The Indonesian village, \textit{desa}, is the lowest administrative tier with its
+own head, budget, and records. The head is an elected official, the
+\textit{kepala desa}, who both answers to the district administration and leads
+the village's response when something happens, including a disaster. This dual
+role matters twice over in what follows. It is why the census can ask one
+official about several kinds of disorder on one form, and it is why a decline in
+what that official reports is not automatically a decline in what occurred.
+
+Order at village level rests substantially on informal arrangements rather than
+on formal policing. The village night watch, \textit{siskamling}, and its posts,
+\textit{poskamling}, are the institution through which residents take rotating
+responsibility for local security, and they have carried that function since the
+New Order \citep{barker1998}. The same standing arrangements that let a village
+staff a night watch are the ones that let it assemble a crowd. That observation
+is the hinge of this paper's argument, and it is an institutional fact about
+Indonesia before it is a hypothesis: the two capacities are not merely
+correlated, they are the same people, meeting in the same way, under the same
+schedule.
+
+\subsection{Seismic exposure and hazard zoning}
+
+Indonesia is the most seismically active of the world's large economies. It sits
+where several plates converge, so damaging shaking is not a rare national event
+but a recurrent local one: in any given year some villages somewhere are shaken
+hard enough to crack masonry, and which villages those are is settled by fault
+geometry and wave propagation rather than by anything about the villages.
+
+The government maps this exposure. The national geological agency publishes
+earthquake hazard zones, \textit{Kawasan Rawan Bencana} (KRB), which classify
+areas by tectonic setting, namely fault and subduction-zone geometry, in the same
+spirit as Indonesia's national probabilistic seismic-hazard analysis
+\citep{irsyam_et_al2020}. The classification describes where damaging shaking is
+\emph{possible}, not where it has occurred, so a village's band reflects its
+tectonic setting rather than whether a particular earthquake happened to strike
+it. We use those maps to fix the comparison set: the paper is estimated on the
+43{,}351 villages in the official medium and high hazard zones, so that treated
+and untreated villages share a common expected exposure band and the comparison
+is between places that could have been shaken, not between places that could and
+places that could not.
+
+Within that set, the treatment is a threshold on realised shaking. Modified
+Mercalli Intensity VI is the level at which ordinary masonry buildings begin to
+crack \citep{wald1999}, which is also the level at which the physical
+disruption the next section builds on begins: buildings unusable, routines
+interrupted, and the places where people ordinarily gather closed.
+
 \section{Conceptual Framework}
 \label{sec:theory}
 
@@ -1478,6 +1556,19 @@ matched controls is $2.2$ percent, so this is an increase of about a third. Mean
 aggregate local decline loads on the minority with a prior conflict history, where
 it reaches $6.2$ points.
 
+\paragraph{Taking it to the earthquake.} Village clustering is not the right unit
+here either, so we re-estimate the margin earthquake by earthquake and resample
+whole earthquakes. The treated-village-weighted mean is $+0.0080$, with an
+earthquake bootstrap standard error of $0.0029$ and a $95$ percent interval of
+$[+0.0018,\ +0.0133]$ that excludes zero ($p = 0.013$). No single earthquake
+carries it: leaving each out in turn moves the mean only within
+$[+0.0061,\ +0.0089]$. The equal-event mean, which gives a shock that treated
+twenty villages the same weight as one that treated two thousand, is larger at
+$+0.0101$ but not distinguishable from zero ($p = 0.24$, positive in 13 of 23
+events). On this margin the weighted estimate therefore survives the unit of
+assignment where the level estimate did not, which is part of what made it
+tempting.
+
 \paragraph{A falsification test this design does not pass.} None of the placebos
 reported so far tests whether the onset comparison itself is confounded, and on
 the onset arm the pre-exposure outcome is zero by construction. So we run the same
@@ -1539,45 +1630,6 @@ observed damage-level exposure among villages actually struck, in a seismically
 active setting. It does not imply the same effect for an arbitrary Indonesian
 village, or for settings with different conflict institutions.
 
-\section{Conclusion}
-\label{sec:conclusion}
-
-A strong earthquake does not simply raise or lower communal conflict in an
-Indonesian village. It moves several kinds of disorder at once, and the pattern
-of that movement is what these data identify.
-
-Consider the estimates. On one common sample of village-waves, first exposure at
-MMI $\geq$ VI lowers reported communal conflict by $1.7$ percentage points
-against a $2.6$ percent base. The same specification estimated as a Poisson,
-which reports proportional rather than absolute responses, puts that at a third
-of the base. Reported theft does not fall with it and instead rises. Robbery and assault do not follow theft. Under
-the preferred specification, theft and communal responses differ on the linear
-($p = 0.003$) and proportional ($p < 0.001$) scales. Against definition-stable
-\emph{warga}, equality rejects under wave effects but sits just outside 5 percent
-under preferred effects.
-
-What makes those numbers mean something is how they were measured. All of it
-comes from inside the village, on one form, from one reporter. Whatever moves all
-four acts alike, the village's fixed characteristics and any common reporting
-disturbance, drops out. What does not drop out is a differential trend in theft
-\emph{relative} to communal conflict. The design assumes its absence and cannot
-guarantee it. Under the preferred specification the near pre-exposure period is
-flat, the two closest leads are precise nulls, and the interior leads do not
-jointly reject. At distant horizons a level difference remains, but one cohort
-supplies most of that cell. The first-time margin in the same data fails a
-sharper version of that test, returning before exposure the gap it should return
-only after.
-
-The contrast also discriminates. Consider each explanation in turn. A uniform
-reporting shock would move all four acts together. A general collapse of order
-would raise all four. A rise in the motive for predation would raise theft and
-robbery together. A loss of the organisational capacity that collective violence
-needs, and stealth theft does not, would produce exactly the pattern we observe.
-A pre-determined moderator agrees: the decline concentrates in villages that had
-mobile-phone signal at the 2005 baseline, an interaction worth $2.1$ percentage
-points that needs no parallel trend in itself and survives the specification most
-other margins do not.
-
 The aggregate decline is a result and we defend it, with its limits stated by us.
 On the definition-stable measure it survives province-by-wave effects almost
 intact, and shows no statistically detectable differential pre-exposure trend. It
@@ -1627,6 +1679,45 @@ Displacement into camps can concentrate rival groups. Weak or predatory state
 presence can favour violence. Under either condition the framework predicts more
 violence, as in the legitimacy-and-coordination channel through which earthquakes
 \emph{raised} conflict in imperial China \citep{bai2023}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A strong earthquake does not simply raise or lower communal conflict in an
+Indonesian village. It moves several kinds of disorder at once, and the pattern
+of that movement is what these data identify.
+
+Consider the estimates. On one common sample of village-waves, first exposure at
+MMI $\geq$ VI lowers reported communal conflict by $1.7$ percentage points
+against a $2.6$ percent base. The same specification estimated as a Poisson,
+which reports proportional rather than absolute responses, puts that at a third
+of the base. Reported theft does not fall with it and instead rises. Robbery and assault do not follow theft. Under
+the preferred specification, theft and communal responses differ on the linear
+($p = 0.003$) and proportional ($p < 0.001$) scales. Against definition-stable
+\emph{warga}, equality rejects under wave effects but sits just outside 5 percent
+under preferred effects.
+
+What makes those numbers mean something is how they were measured. All of it
+comes from inside the village, on one form, from one reporter. Whatever moves all
+four acts alike, the village's fixed characteristics and any common reporting
+disturbance, drops out. What does not drop out is a differential trend in theft
+\emph{relative} to communal conflict. The design assumes its absence and cannot
+guarantee it. Under the preferred specification the near pre-exposure period is
+flat, the two closest leads are precise nulls, and the interior leads do not
+jointly reject. At distant horizons a level difference remains, but one cohort
+supplies most of that cell. The first-time margin in the same data fails a
+sharper version of that test, returning before exposure the gap it should return
+only after.
+
+The contrast also discriminates. Consider each explanation in turn. A uniform
+reporting shock would move all four acts together. A general collapse of order
+would raise all four. A rise in the motive for predation would raise theft and
+robbery together. A loss of the organisational capacity that collective violence
+needs, and stealth theft does not, would produce exactly the pattern we observe.
+A pre-determined moderator agrees: the decline concentrates in villages that had
+mobile-phone signal at the 2005 baseline, an interaction worth $2.1$ percentage
+points that needs no parallel trend in itself and survives the specification most
+other margins do not.
 
 Two implications follow, and the design's limits keep both modest.
 

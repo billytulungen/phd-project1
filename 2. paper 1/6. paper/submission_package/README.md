@@ -8,7 +8,7 @@ highlights sudah dicocokkan dengan naskah pada tanggal itu.
 | Slot di Editorial Manager | Berkas |
 |---|---|
 | Cover Letter | `cover_letter.md` (salin isinya ke kotak teks, atau ekspor ke PDF) |
-| Manuscript | `pdf/paper1_journal.pdf` — 69 hal, badan teks + Appendix A--E |
+| Manuscript | `pdf/paper1_journal.pdf` — 72 hal, badan teks + Appendix A--E |
 | Supplementary Material | `pdf/paper1_supplement.pdf` — 158 hal |
 | Highlights | `highlights.md` — 5 poin, masing-masing <= 85 karakter |
 | Declaration of Interest | `declaration_of_interest.md` |
