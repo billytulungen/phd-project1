@@ -94,7 +94,7 @@ itu sendiri, badan teks.
 
 Naskah jurnal direvisi besar hari ini (outcome utama = gate `conflict_gate`; modul
 kejahatan 7 gelombang, N komposisi 300.018; judul baru "Earthquakes and Communal
-Conflict: Collective Violence Falls, Ordinary Crime Does Not"). Disertasi dan
+Conflict: Evidence from Indonesia's Seismic Zones"). Disertasi dan
 suplemen disejajarkan ke sana. Cek superset dijalankan ulang dan **kosong**: delapan
 tabel yang sempat kurang (`tab_gate_primary`, `tab_gate_shocklevel`,
 `tab_crime_bywave`, `tab_covariate_estimators`, `tab_mech_summary`,

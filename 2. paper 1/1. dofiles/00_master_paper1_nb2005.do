@@ -8,7 +8,7 @@ capture log close master   // in case a previous master run was interrupted
 ********************************************************************************
 * 00_master_paper1_nb2005.do
 * CANONICAL replication master for Paper 1:
-*   "Earthquakes and Communal Conflict: Collective Violence Falls, Ordinary Crime Does Not"
+*   "Earthquakes and Communal Conflict: Evidence from Indonesia's Seismic Zones"
 *   (title updated 2026-09-21; the live title is the 6. paper/paper1_journal.tex title page)
 *
 * FULL FLOW: Tier A (raw BPS/GIS -> clean village panel) + Tier B (analysis ->

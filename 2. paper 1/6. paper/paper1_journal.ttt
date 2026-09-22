@@ -71,6 +71,8 @@
     move most move against the account we favour.}}
   \label{tab:mech_inputs7}
   \footnotesize
+  % [2026-09-22] Kolom dirapatkan: tabel ini 20.7pt/12.0pt melewati blok teks.
+  \setlength{\tabcolsep}{4pt}
   \input{tables/tab_mech_inputs7_nb2005.tex}
 \end{table}
 \efloatseparator
@@ -116,6 +118,8 @@
     village census disaster block.}}
   \label{tab:quake_selfreport}
   \footnotesize
+  % [2026-09-22] Kolom dirapatkan: tabel ini 20.7pt/12.0pt melewati blok teks.
+  \setlength{\tabcolsep}{4pt}
   \input{tables/tab_quake_selfreport_nb2005.tex}
 \end{table}
 \efloatseparator
