@@ -24,11 +24,10 @@
 \usepackage{threeparttable}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{rotating}
 \usepackage{subfig}
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage[natbibapa]{apacite}
+\usepackage[authoryear,round]{natbib}
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{caption}
@@ -140,7 +139,7 @@
 Does a strong earthquake raise communal conflict or suppress it? The empirical
 record disagrees even on the sign. \citet{brancati2007} and
 \citet{nel_righarts2008} find that disasters raise conflict risk,
-\citet{slettebak2012} finds, if anything, less, and newer localized evidence
+\citet{slettebak2012} finds, if anything, less, and newer localised evidence
 finds that disasters can lower conflict where they strike while raising it
 nearby through spatial displacement \citep{amarasinghe_et_al2025}. The reviews
 divide the same way: \citet{koubi2019} finds no robust and general effect of
@@ -249,7 +248,7 @@ decide how to allocate scarce resources between reconstruction and conflict
 prevention.
 
 The empirical setting is Indonesia, the world's most seismically active large
-economy and a country with a long record of localized communal violence
+economy and a country with a long record of localised communal violence
 \citep{barron_et_al2009}. Treatment timing follows the survey calendar: a village
 is first treated at the first PODES wave enumerated after its first
 MMI$\geq$VI event, and the baseline design treats first exposure as absorbing
@@ -616,7 +615,7 @@ and several subsequent events in Lombok (2018), Sulawesi (2018), and West Java
 (2022).
 
 Because the conflict question's wording changes across waves, we construct a
-crosswalk that harmonizes the definitions; exact wording and coding for each wave
+crosswalk that harmonises the definitions; exact wording and coding for each wave
 are documented in the replication package.
 
 \paragraph{Which measure is primary, and why it matters.}
@@ -663,7 +662,7 @@ one named type whose wording is near-stable across all seven waves; we carry it
 throughout as the definition-stable subtype and quantify its own residual
 incomparability in Section~\ref{sec:identification}.
 
-\paragraph{Village boundary harmonization and analysis sample.}
+\paragraph{Village boundary harmonisation and analysis sample.}
 Indonesia underwent extensive administrative subdivision (\textit{pemekaran
 daerah}) in recent decades, the number of villages growing from roughly
 68,000 to 84,000, which poses a fundamental panel-construction challenge. We
@@ -1013,6 +1012,51 @@ province was already experiencing. The preferred specification therefore absorbs
 village and province~$\times$~wave fixed effects and excludes the always-treated
 cohort.
 
+Concretely, for village $v$ observed in PODES wave $t$ we estimate
+\begin{equation}
+  y_{vt} = \beta \, D_{vt}
+         + \boldsymbol{\gamma}' \mathbf{X}_{vt}
+         + \mu_{v}
+         + \lambda_{p(v)t}
+         + \varepsilon_{vt},
+  \qquad g_{v} \neq 2005,
+  \label{eq:preferred}
+\end{equation}
+where $y_{vt}$ is the binary communal-conflict indicator and
+$D_{vt} = \mathbf{1}\{t \geq g_{v}\}$ is an absorbing indicator equal to one from
+the wave of first exposure at MMI$\,\geq\,$VI, $g_{v}$, onward. The term $\mu_{v}$
+denotes village fixed effects and $\lambda_{p(v)t}$ province~$\times$~wave fixed
+effects, where $p(v)$ is the province containing village $v$; it is this second
+term, rather than a common wave effect $\lambda_{t}$, that lets each province
+follow its own conflict trajectory. $\mathbf{X}_{vt}$ collects the seven PODES 2003
+baseline characteristics listed under Equation~\eqref{eq:twfe} below, each
+interacted with the six post-baseline wave dummies, so villages differing in
+initial infrastructure are permitted to diverge over time. Standard errors are
+clustered at the village \citep{abadie_et_al2023}. The restriction
+$g_{v} \neq 2005$ drops the always-treated cohort, which contributes no
+pre-exposure wave, so every identified cohort is first exposed between 2008 and
+2024. Replacing $\lambda_{p(v)t}$ with the common wave effect $\lambda_{t}$
+recovers the conventional two-way benchmark of Equation~\eqref{eq:twfe}; the
+difference between the two is precisely the specification choice at issue here.
+
+To test the pre-period and trace the path of the effect, we replace the single
+absorbing indicator with a set of lead and lag dummies in event time,
+\begin{equation}
+  y_{vt} = \sum_{k \in \mathcal{K}} \beta_{k} \,
+             \mathbf{1}\{t - g_{v} = k\}
+         + \boldsymbol{\gamma}' \mathbf{X}_{vt}
+         + \mu_{v}
+         + \lambda_{p(v)t}
+         + \varepsilon_{vt},
+  \label{eq:eventstudy}
+\end{equation}
+with $\mathcal{K} = \{{\leq}{-5},\, -4,\, -3,\, -2,\, 0,\, 1,\, 2,\, 3,\, 4,\, {\geq}5\}$.
+The wave immediately before first exposure, $k = -1$, is the omitted category, and
+the endpoint cells are binned so that this reference contains only pre-exposure
+observations rather than a mixture that includes post-treatment waves. The joint
+test of the pre-exposure coefficients $\beta_{-4}, \beta_{-3}, \beta_{-2}$ in
+Equation~\eqref{eq:eventstudy} is the pre-trend test reported next.
+
 Staggered designs admit many defensible specifications, and choosing among them
 after seeing the estimates invites exactly the criticism such designs attract.
 Our preferred specification is therefore selected on the
@@ -1331,15 +1375,15 @@ closely comparable before the shocks arrived.
   \input{tables/tab_balance_nb2005.tex}
 \end{table}
 
-Nine of the ten normalized differences \citep{imbens_wooldridge2009} fall below
+Nine of the ten normalised differences \citep{imbens_wooldridge2009} fall below
 the conventional 0.25 threshold. The exception is the number of health centres,
 at 0.423, which we flag rather than average away; the next largest are the
 primary-school count (0.246) and the police post (0.176).
 Eventually treated villages are larger than never-treated ones (4,308 against
-3,656 residents, normalized difference 0.148) and better provisioned on several
+3,656 residents, normalised difference 0.148) and better provisioned on several
 margins, which is what one would expect if seismically active districts differ
 systematically from the rest of the country. Baseline conflict differs by 1.4
-percentage points (0.040 against 0.026, normalized difference 0.081).
+percentage points (0.040 against 0.026, normalised difference 0.081).
 
 Because the health-centre difference sits above the conventional threshold, we
 ask directly whether it is load-bearing. Adding the baseline health-centre count
@@ -3710,7 +3754,7 @@ across sample definitions and that what changes is the interval: village
 clustering treats each of some 125,000 village-waves as an independent draw and
 is not defensible here, earthquake clustering with $24$ groups is the honest
 analytic choice, a wild cluster bootstrap is the most conservative resampling
-scheme, and the within-earthquake randomization test is the one that conditions on
+scheme, and the within-earthquake randomisation test is the one that conditions on
 the assignment structure rather than resampling from it. Panel B
 reports the aggregation we prefer, which estimates one effect per earthquake and
 resamples earthquakes, and which excludes zero under both sample definitions. The
@@ -4015,11 +4059,11 @@ cohort equal weight rather than its share of treated units leaves the effect
 larger, not smaller ($-0.0318$, standard error $0.0122$), so the pooled estimate
 is not an artifact of cohort-share weighting (Appendix~\ref{app:robust_detail}).
 
-\paragraph{Placebo and randomization inference.}
+\paragraph{Placebo and randomisation inference.}
 \label{subsec:placebo_ri}
 
 Three exercises probe chance assignment. The sharpest is a \emph{spatial}
-randomization that relocates each earthquake's footprint to a random never-treated
+randomisation that relocates each earthquake's footprint to a random never-treated
 location, approximately preserving its size, compactness, and onset timing, and
 re-estimates the effect; over $500$ relocations exactly one placebo draw is
 at least as negative as the actual estimate ($-0.0199$), a one-sided
@@ -4028,7 +4072,7 @@ $p = 0.020$. The placebo distribution's dispersion is $2.1$ times the
 village-clustered standard error, which is itself a warning that village
 clustering understates uncertainty for a treatment assigned by earthquakes
 (Appendix Table~\ref{tab:spatial_placebo}). Because the earthquake is the unit of assignment and the
-super-population of shocks is not well defined, this randomization is the
+super-population of shocks is not well defined, this randomisation is the
 appropriate primary inference for the level effect \citep{roth_et_al2023}. This
 is the design-based benchmark a naive cohort
 permutation cannot provide, since scattering treatment village-by-village destroys
@@ -4330,7 +4374,7 @@ assumption the design needs and it does not hold where it can be checked.
 The remaining three are narrower. The first is the wild cluster bootstrap,
 $p = 0.18$ on the risk-set sample under the full-history classification, against
 $p = 0.017$ under the earthquake-level aggregation that matches the assignment
-mechanism and a within-earthquake randomization test that places the estimate
+mechanism and a within-earthquake randomisation test that places the estimate
 outside all $500$ draws. The second is spatial: when the comparison set is made
 local, by distance caliper or by absorbing epicentral-distance bins, the estimate
 stays positive but is no longer significant, and the specifications that absorb the
@@ -4952,7 +4996,7 @@ outcome we study, so that this outcome is defined consistently throughout the
 analysis window.
 
 \paragraph{Crosswalk robustness.}
-Two re-estimations verify that the harmonization rules do not drive the
+Two re-estimations verify that the harmonisation rules do not drive the
 result. First, a
 never-split sample drops every parent that ever maps
 from more than one raw village, eliminating any influence of the collapse
@@ -4963,7 +5007,7 @@ smaller in magnitude and less precisely estimated, as one would expect after
 discarding an eighth of the observations, but it is not attenuated toward zero in
 any way that would indicate the collapse rule is generating the result. Second,
 dropping the parents whose chain ever used the fallback method leaves the estimate
-essentially unchanged ($-0.0182$, $t = -5.69$). The harmonization machinery is not what produces the
+essentially unchanged ($-0.0182$, $t = -5.69$). The harmonisation machinery is not what produces the
 finding.
 
 \section{ACLED Mob-Violence Events: Full Coding}
@@ -5460,7 +5504,7 @@ single cohort overturns the finding, and none carries it.
 Four further exercises probe whether the estimate could be an artifact of
 chance assignment or of shaking too weak to cause damage.
 
-First, spatial randomization inference. Because earthquakes strike spatially
+First, spatial randomisation inference. Because earthquakes strike spatially
 clustered sets of villages rather than villages drawn independently, a design-based
 placebo must relocate the shocks while preserving their geography. For each of $500$ placebo draws we move every earthquake footprint to a randomly
 drawn never-treated village and assign placebo treatment to the nearest
@@ -5480,7 +5524,7 @@ small number of large footprints is greater than village clustering implies,
 which is the few-shocks concern made quantitative, and the actual estimate
 clears it anyway. The null is centred essentially at zero (mean $+0.0007$). The
 actual estimate ($-0.0199$) lies below all but one placebo draw; with $k = 1$ of
-$B = 500$ draws at least as negative, the randomization-inference convention
+$B = 500$ draws at least as negative, the randomisation-inference convention
 $p = (k+1)/(B+1)$ gives a one-sided $p = 0.004$. The result does not rest on the
 shift: recentering the null on its own mean, the actual deviation is exceeded by
 only $9$ of the $500$ draws (recentred two-sided $p = 0.020$;
@@ -5529,7 +5573,7 @@ event and does not depend on the catalogue start year.
 \subsection{Spatial Randomization: Full Output}
 \label{app:spatial_placebo}
 
-Table~\ref{tab:spatial_placebo} reports the spatial randomization test in full.
+Table~\ref{tab:spatial_placebo} reports the spatial randomisation test in full.
 Each of the 500 draws relocates every earthquake's footprint to a randomly chosen
 never-treated village and re-estimates the level effect, so the null respects the
 geographic structure of exposure rather than permuting treatment at random. Two
@@ -5579,7 +5623,7 @@ an artifact of the MMI~VI cutoff.
 
 The treatment assigns each village the \emph{mean} MMI across raster
 pixels intersecting its polygon, and a referee may reasonably ask whether
-the result depends on that aggregation rule: a mean can dilute localized
+the result depends on that aggregation rule: a mean can dilute localised
 strong shaking in large polygons, and a max can overstate it. We re-ran
 the zonal statistics for all 1,423 event ShakeMaps under four aggregation
 rules (pixel mean, pixel max, pixel median, and the raster value at the
@@ -5632,26 +5676,30 @@ We therefore report the lag-adjusted estimates as the conservative version of th
 level result, and we do not claim that spillover contamination has been ruled
 out. Table~\ref{tab:ndis_spillover} reports all five columns.
 
-\begin{table}[htbp]
+\begin{table}[p]
   \centering
   \caption{Direct Effect and Neighbour Exposure at Four Radii\\
-    \textit{The direct effect survives at every radius but attenuates, and the
-    neighbour term is negative and significant throughout.}}
+    \textit{The direct effect survives at every radius but attenuates.}}
   \label{tab:ndis_spillover}
-  \footnotesize
+  % [2026-09-22] 84 baris: dikecilkan, dirapatkan, diberi halaman sendiri, dan
+  % catatannya dipindah keluar float. Sebelumnya meluber 314pt.
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{0.80}
   \begin{tabular}{l*{5}{c}}
   \toprule
   \input{tables/tab_ndis_spillover_nb2005.tex}
   \end{tabular}
-  \begin{minipage}{0.94\textwidth}\vspace{0.4em}\footnotesize
-  \textit{Notes:} Column (1) is the absorbing specification without a neighbour
-  term. Columns (2) to (5) add the share of a village's neighbours within the stated
-  radius that are already exposed, using village-centroid distances and a KD-tree
-  neighbour search. All columns include village and wave fixed effects and the
-  baseline covariates interacted with wave dummies, and cluster standard errors at
-  the village. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.
-  \end{minipage}
 \end{table}
+
+\noindent\footnotesize
+\textit{Notes to Table~\ref{tab:ndis_spillover}:} Column (1) is the absorbing
+specification without a neighbour term. Columns (2) to (5) add the share of a
+village's neighbours within the stated radius that are already exposed, using
+village-centroid distances and a KD-tree neighbour search. All columns include
+village and wave fixed effects and the baseline covariates interacted with wave
+dummies, and cluster standard errors at the village. $^{*}p<0.1$,
+$^{**}p<0.05$, $^{***}p<0.01$.\normalsize
 
 Second, we drop
 never-treated villages that have any treated neighbour within 25 or 50~km
@@ -5719,7 +5767,7 @@ for the two-way fixed-effects estimate ($p = 0.030$), as does the pooled CS(2021
 ATT under province clustering ($p = 0.043$). The ordering
 (village-clustered $<$ Conley $<$ kabupaten $<$ province) is
 exactly as spatial correlation predicts, and the effect remains significant
-under the distance-based correction appropriate for a localized physical
+under the distance-based correction appropriate for a localised physical
 shock, though it is sensitive to the most conservative few-cluster inference.
 
 \subsection{Rare-Outcome Functional Form: Conditional Logit}
@@ -5993,7 +6041,7 @@ SNPK coverage over the period, since SNPK expanded to national coverage in
 2012. Treatment is kabupaten-level absorbing first exposure to MMI$\geq$VI
 from event dates; 37 always-treated kabupaten (first exposure before 2005)
 are excluded, leaving 77 ever-treated kabupaten. Kecamatan-level
-harmonization, which would match the main design's geography, was not
+harmonisation, which would match the main design's geography, was not
 feasible: the source MFD kecamatan crosswalk ships only as an archive format
 not extractable in this environment.
 
@@ -6177,7 +6225,7 @@ yardstick swamps the estimate.
 %===============================================================================
 \clearpage
 \bibliography{references}
-\bibliographystyle{apacite}
+\bibliographystyle{jpe}
 
 \section{Fixed-Effect Structures, Estimator Comparison, and Decay}
 \label{app:festructures}

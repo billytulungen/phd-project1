@@ -23,7 +23,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 PAPER = ROOT / "6. paper"
 # [2026-09-21] Disertasi ikut diperiksa: ia wajib superset jurnal + suplemen,
 # jadi angka basi di sana sama fatalnya.
-DEFAULT = ["paper1_journal.tex", "paper1_supplement.tex", "paper1_dissertation.tex"]
+DEFAULT = ["paper1_journal.tex", "paper1_supplement.tex", "paper1_dissertation.tex",
+    "paper1_indonesia.tex",
+]
 # mtime 4. cleandata/analysis_panel_nb2005.dta saat panel dibangun ulang
 CUTOFF = 1789107549
 

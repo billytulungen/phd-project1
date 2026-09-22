@@ -7,7 +7,7 @@
 % Supplementary Material to paper1_journal.tex
 % Earthquakes and Communal Conflict:
 %   Evidence from Indonesia's Seismic Zones
-% This version: 21 September 2026 (numbers aligned to the revised manuscript)
+% This version: 22 September 2026 (numbers aligned to the revised manuscript)
 %===============================================================================
 \documentclass[12pt,a4paper]{article}
 
@@ -342,7 +342,7 @@ SNPK coverage over the period, since SNPK expanded to national coverage in
 2012. Treatment is kabupaten-level absorbing first exposure to MMI$\geq$VI
 from event dates; 37 always-treated kabupaten (first exposure before 2005)
 are excluded, leaving 77 ever-treated kabupaten. Kecamatan-level
-harmonization, which would match the main design's geography, was not
+harmonisation, which would match the main design's geography, was not
 feasible: the source MFD kecamatan crosswalk ships only as an archive format
 not extractable in this environment.
 
@@ -811,7 +811,7 @@ across sample definitions and that what changes is the interval: village
 clustering treats each of some 125,000 village-waves as an independent draw and
 is not defensible here, earthquake clustering with $24$ groups is the honest
 analytic choice, a wild cluster bootstrap is the most conservative resampling
-scheme, and the within-earthquake randomization test is the one that conditions on
+scheme, and the within-earthquake randomisation test is the one that conditions on
 the assignment structure rather than resampling from it. Panel B
 reports the aggregation we prefer, which estimates one effect per earthquake and
 resamples earthquakes, and which excludes zero under both sample definitions. The
@@ -883,7 +883,7 @@ variation.
 \subsection{Spatial Randomization: Full Output}
 \label{app:spatial_placebo}
 
-Table~\ref{tab:spatial_placebo} reports the spatial randomization test in full.
+Table~\ref{tab:spatial_placebo} reports the spatial randomisation test in full.
 Each of the 500 draws relocates every earthquake's footprint to a randomly chosen
 never-treated village and re-estimates the level effect, so the null respects the
 geographic structure of exposure rather than permuting treatment at random. Two
@@ -1133,7 +1133,7 @@ single cohort overturns the finding, and none carries it.
 Four further exercises probe whether the estimate could be an artifact of
 chance assignment or of shaking too weak to cause damage.
 
-First, spatial randomization inference. Because earthquakes strike spatially
+First, spatial randomisation inference. Because earthquakes strike spatially
 clustered sets of villages rather than villages drawn independently, a design-based
 placebo must relocate the shocks while preserving their geography. For each of $500$ placebo draws we move every earthquake footprint to a randomly
 drawn never-treated village and assign placebo treatment to the nearest
@@ -1153,7 +1153,7 @@ small number of large footprints is greater than village clustering implies,
 which is the few-shocks concern made quantitative, and the actual estimate
 clears it anyway. The null is centred essentially at zero (mean $+0.0007$). The
 actual estimate ($-0.0199$) lies below all but one placebo draw; with $k = 1$ of
-$B = 500$ draws at least as negative, the randomization-inference convention
+$B = 500$ draws at least as negative, the randomisation-inference convention
 $p = (k+1)/(B+1)$ gives a one-sided $p = 0.004$. The result does not rest on the
 shift: recentering the null on its own mean, the actual deviation is exceeded by
 only $9$ of the $500$ draws (recentred two-sided $p = 0.020$;
@@ -1227,7 +1227,7 @@ an artifact of the MMI~VI cutoff.
 
 The treatment assigns each village the \emph{mean} MMI across raster
 pixels intersecting its polygon, and a referee may reasonably ask whether
-the result depends on that aggregation rule: a mean can dilute localized
+the result depends on that aggregation rule: a mean can dilute localised
 strong shaking in large polygons, and a max can overstate it. We re-ran
 the zonal statistics for all 1,423 event ShakeMaps under four aggregation
 rules (pixel mean, pixel max, pixel median, and the raster value at the
@@ -1371,7 +1371,7 @@ for the two-way fixed-effects estimate ($p = 0.030$), as does the pooled CS(2021
 ATT under province clustering ($p = 0.043$). The ordering
 (village-clustered $<$ Conley $<$ kabupaten $<$ province) is
 exactly as spatial correlation predicts, and the effect remains significant
-under the distance-based correction appropriate for a localized physical
+under the distance-based correction appropriate for a localised physical
 shock, though it is sensitive to the most conservative few-cluster inference.
 
 \subsection{Rare-Outcome Functional Form: Conditional Logit}
@@ -2449,7 +2449,7 @@ outcome we study, so that this outcome is defined consistently throughout the
 analysis window.
 
 \paragraph{Crosswalk robustness.}
-Two re-estimations verify that the harmonization rules do not drive the
+Two re-estimations verify that the harmonisation rules do not drive the
 result. First, a
 never-split sample drops every parent that ever maps
 from more than one raw village, eliminating any influence of the collapse
@@ -2460,7 +2460,7 @@ smaller in magnitude and less precisely estimated, as one would expect after
 discarding an eighth of the observations, but it is not attenuated toward zero in
 any way that would indicate the collapse rule is generating the result. Second,
 dropping the parents whose chain ever used the fallback method leaves the estimate
-essentially unchanged ($-0.0182$, $t = -5.69$). The harmonization machinery is not what produces the
+essentially unchanged ($-0.0182$, $t = -5.69$). The harmonisation machinery is not what produces the
 finding.
 
 \section{ACLED Mob-Violence Events: Full Coding}

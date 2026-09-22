@@ -2,8 +2,8 @@
 % paper1_journal.tex
 % Earthquakes and Communal Conflict:
 %   Evidence from Indonesia's Seismic Zones
-% Format pengiriman gaya lama: 12pt, spasi ganda, tabel dan figur di belakang
-% lewat endfloat, rujukan silang ke supplement lewat xr.
+% 12pt, spasi ganda, nomor baris untuk penelaahan, tabel dan figur di tempatnya
+% di dalam teks, rujukan silang ke supplement lewat xr.
 % This version: 22 September 2026
 %===============================================================================
 \documentclass[12pt,a4paper]{article}
@@ -19,7 +19,9 @@
 % .aux-nya ada.
 \usepackage{xr}
 \externaldocument{paper1_supplement}
-\usepackage[tablesfirst,nolists]{endfloat}
+% [2026-09-22] endfloat DICABUT atas permintaan penulis: tabel dan figur kini
+% tampil di tempatnya di dalam teks, bukan dikumpulkan di belakang.
+% Parameter float di bawah dilonggarkan supaya 28 float tidak menumpuk.
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{geometry}
@@ -42,10 +44,17 @@
 \usepackage{caption}
 \usepackage{pdflscape}
 \usepackage[section]{placeins}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{3}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
 % [2026-09-22] Nomor baris untuk penelaahan. Elsevier dan sebagian besar
 % penelaah mengharapkan ini supaya catatan bisa diberikan baris demi baris.
 % Penomoran per halaman, berpasangan dengan nomor halaman yang sudah ada.
-% Tabel dan figur di belakang (endfloat) sengaja tidak diberi nomor baris.
+% Tabel dan figur tidak diberi nomor baris.
 \usepackage[pagewise,mathlines]{lineno}
 % amsmath mematikan lineno di dalam lingkungan persamaan; tambalan baku berikut
 % menghidupkannya kembali.
@@ -71,11 +80,9 @@
   top=1in, bottom=1in,
   left=1.25in, right=1.25in
 }
-% [2026-09-14] Format pengiriman jurnal gaya lama: spasi GANDA di seluruh badan
-% teks, dan seluruh tabel serta figur dikumpulkan di belakang lewat endfloat,
-% masing-masing di halaman sendiri, dengan penanda "[Table 1 about here]" di tempat
-% asalnya. Ini konvensi yang diharapkan pengelola naskah dan memudahkan penelaah
-% memberi catatan baris demi baris.
+% Spasi GANDA di seluruh badan teks. Sejak 2026-09-22 tabel dan figur tampil di
+% tempatnya, sehingga penelaah membacanya berdampingan dengan kalimat yang
+% merujuknya.
 \doublespacing
 \captionsetup{font=small, labelfont=bf}
 
@@ -680,6 +687,51 @@ comparison that pools across provinces credits the earthquake with a decline the
 province was already experiencing. The preferred specification therefore absorbs
 village and province~$\times$~wave fixed effects and excludes the always-treated
 cohort.
+
+Concretely, for village $v$ observed in PODES wave $t$ we estimate
+\begin{equation}
+  y_{vt} = \beta \, D_{vt}
+         + \boldsymbol{\gamma}' \mathbf{X}_{vt}
+         + \mu_{v}
+         + \lambda_{p(v)t}
+         + \varepsilon_{vt},
+  \qquad g_{v} \neq 2005,
+  \label{eq:preferred}
+\end{equation}
+where $y_{vt}$ is the binary communal-conflict indicator and
+$D_{vt} = \mathbf{1}\{t \geq g_{v}\}$ is an absorbing indicator equal to one from
+the wave of first exposure at MMI$\,\geq\,$VI, $g_{v}$, onward. The term $\mu_{v}$
+denotes village fixed effects and $\lambda_{p(v)t}$ province~$\times$~wave fixed
+effects, where $p(v)$ is the province containing village $v$; it is this second
+term, rather than a common wave effect, that lets each province follow its own
+conflict trajectory. $\mathbf{X}_{vt}$ collects the seven PODES 2003 baseline
+characteristics listed in Appendix~\ref{app:estimator_detail}, each interacted with the
+six post-baseline wave dummies, so villages differing in initial infrastructure
+are permitted to diverge over time. Standard errors are clustered at the village
+\citep{abadie_et_al2023}. The restriction $g_{v} \neq 2005$ drops the
+always-treated cohort, which contributes no pre-exposure wave, so every identified
+cohort is first exposed between 2008 and 2024. Replacing $\lambda_{p(v)t}$ with a
+common wave effect $\lambda_{t}$ recovers the conventional two-way benchmark of
+Equation~\eqref{eq:twfe}; the difference between the two is precisely the
+specification choice at issue here.
+
+To test the pre-period and trace the path of the effect, we replace the single
+absorbing indicator with a set of lead and lag dummies in event time,
+\begin{equation}
+  y_{vt} = \sum_{k \in \mathcal{K}} \beta_{k} \,
+             \mathbf{1}\{t - g_{v} = k\}
+         + \boldsymbol{\gamma}' \mathbf{X}_{vt}
+         + \mu_{v}
+         + \lambda_{p(v)t}
+         + \varepsilon_{vt},
+  \label{eq:eventstudy}
+\end{equation}
+with $\mathcal{K} = \{{\leq}{-5},\, -4,\, -3,\, -2,\, 0,\, 1,\, 2,\, 3,\, 4,\, {\geq}5\}$.
+The wave immediately before first exposure, $k = -1$, is the omitted category, and
+the endpoint cells are binned so that this reference contains only pre-exposure
+observations rather than a mixture that includes post-treatment waves. The joint
+test of the pre-exposure coefficients $\beta_{-4}, \beta_{-3}, \beta_{-2}$ in
+Equation~\eqref{eq:eventstudy} is the pre-trend test reported below.
 
 Raw cohort paths are consistent with both features of that structure, and we read
 them as motivation for the fixed-effect design rather than as evidence on parallel
