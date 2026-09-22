@@ -251,7 +251,14 @@ forvalues k = 1/3 {
 }
 file write `fh' " \\" _n
 file write `fh' "\addlinespace" _n
+* [2026-09-22] Panel B mewarisi header kolom Panel A ("Mass-brawl gate |
+* Subtype composite | Warga"), padahal kolomnya BUKAN itu: keduanya gate, yang
+* berbeda struktur fixed effects-nya (ES_wave_* vs ES_provwave_*). Pembaca tabel
+* membaca enam koefisien di bawah label yang salah. Ditambahkan baris sub-header
+* yang menimpa warisan itu untuk Panel B saja.
 file write `fh' "\multicolumn{4}{l}{\textit{Panel B. Gate in event time, endpoints binned, reference \(t_{-1}\)}} \\" _n
+file write `fh' " & \textit{Village} \(+\) \textit{wave FE} & \textit{Village} \(+\) \textit{prov.} \(\times\) \textit{wave FE} & \\" _n
+file write `fh' "\cmidrule(lr){2-2}\cmidrule(lr){3-3}" _n
 foreach v in leadfar lead4 lead3 lead2 lag0 lag1 {
     if "`v'" == "leadfar" file write `fh' "\quad \(t_{\leq -5}\) (binned)"
     if "`v'" == "lead4"   file write `fh' "\quad \(t_{-4}\)"
@@ -270,6 +277,12 @@ file write `fh' "\bottomrule" _n
 file write `fh' "\multicolumn{4}{p{0.92\textwidth}}{\footnotesize The mass-brawl gate is the survey's own yes/no item on whether any mass brawl occurred in the village in the past twelve months, asked in identical terms in every wave from 2005 to 2024. The subtype composite is the union of the named communal subtypes, which coincides with the gate in 2005 and is progressively narrower thereafter, so it carries a definitional trend that wave effects absorb in level but not in interaction with treatment. Panel A reports the absorbing first-exposure effect under the two fixed-effect structures the paper compares; the row labelled \% of wave-FE estimate retained is the ratio of the province-by-wave coefficient to the wave-FE coefficient, and is the quantity of interest for how much of each estimate is between-province rather than within. Panel B reports the gate in event time on the same sample with the always-treated cohort dropped, endpoints binned rather than discarded so that the reference period is \(t_{-1}\) alone. Standard errors clustered at the village.}\\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
+
+* [2026-09-22] Sinkronkan ke 6. paper/tables/ di sini, supaya tabel naskah tak
+* bisa lagi tertinggal di belakang produsernya.
+copy "5. output/tables/tab_gate_primary_nb2005.tex" ///
+     "6. paper/tables/tab_gate_primary_nb2005.tex", replace
+di as result "  disalin ke 6. paper/tables/tab_gate_primary_nb2005.tex"
 di as text _n "  tabel ditulis: 5. output/tables/tab_gate_primary_nb2005.tex"
 di as text "17_gate_primary_nb2005.do DONE $S_DATE $S_TIME"
 log close

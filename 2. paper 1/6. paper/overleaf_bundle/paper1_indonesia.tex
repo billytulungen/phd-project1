@@ -303,7 +303,7 @@ maupun gempa, asalkan gempa ditimbang menurut jumlah desa yang diguncangnya
 
 Ada satu temuan lagi yang menggoda, dan sengaja kami gugurkan sendiri. Di antara
 desa yang belum pernah tercatat berkonflik, paparan berasosiasi dengan kenaikan
-$0.72$ poin persen pada konflik yang pertama kali tercatat, dari kontrafaktual
+$0.76$ poin persen pada konflik yang pertama kali tercatat, dari kontrafaktual
 $2.2$ persen. Angka itu bertahan melewati rangkaian panjang uji. Lalu kami
 menjalankan desain yang sama seluruhnya di dalam periode \emph{sebelum} gempa,
 di mana hasilnya seharusnya nol. Hasilnya $1.5$ poin persen, dan selisih itu
@@ -1770,8 +1770,10 @@ Indonesia. Ia menggerakkan beberapa jenis kekacauan sekaligus, dan pola gerakan
 itulah yang bisa diidentifikasi data ini.
 
 Angkanya begini. Pada satu sampel bersama, paparan pertama pada MMI $\geq$ VI
-menurunkan laporan konflik komunal $1.7$ poin persen dari basis $2.6$ persen,
-sekitar sepertiganya, sementara laporan pencurian tak ikut turun dan justru naik.
+menurunkan laporan konflik komunal $1.7$ poin persen dari basis $2.6$ persen.
+Spesifikasi yang sama diestimasi sebagai Poisson, yang melaporkan respons
+proporsional alih-alih absolut, menaruhnya di sepertiga basis itu. Laporan
+pencurian tak ikut turun dan justru naik.
 Perampokan dan penganiayaan tak mengikuti pencurian. Di spesifikasi pilihan kami,
 respons pencurian dan konflik komunal berbeda pada skala linear ($p = 0.003$)
 maupun proporsional ($p < 0.001$). Terhadap \emph{warga}, kesamaannya ditolak di
@@ -2272,7 +2274,7 @@ The \emph{treated-village-weighted} average weights each earthquake's effect by 
 villages it first exposed and answers what happened to the average exposed village;
 it is $-0.0268$ (standard error $0.0105$, earthquake bootstrap interval
 $[-0.047,\,-0.007]$). The \emph{equal-event} mean counts each earthquake once and
-answers what the average earthquake does to its footprint; it is $-0.0165$
+answers what the average earthquake does to its footprint; it is $-0.0155$
 (standard error $0.0150$), not distinguishable from zero, and its coincidence with
 the village-level ATT is numerical rather than substantive.
 
@@ -2864,7 +2866,7 @@ effects, though the comparison cannot use the identical statistic:
 \texttt{csdid} cannot absorb interacted fixed effects, so the province-by-wave
 evidence comes from the joint test of the event-study leads, which does not
 reject ($p = 0.68$ composite, $p = 0.66$ \emph{warga}), and the saturated
-Sun--Abraham event study, which can absorb them, agrees ($\chi^{2}(5) = 4.69$,
+Sun--Abraham event study, which can absorb them, agrees ($\chi^{2}(5) = 4.67$,
 $p = 0.46$). And the drift the data do exhibit runs \emph{against} the finding
 rather than toward it: the unconditional group-time average pre-trend is positive
 ($+0.0107$, $p = 0.01$), as is that of the specification least exposed to
@@ -2907,7 +2909,7 @@ percent, and a nearest placebo of $0.010$ under the episodic estimator of
 \citet{dechaisemartin_dhaultfoeuille2026}. Under province-by-wave effects it
 passes in every family that can absorb them: the dynamic specification
 ($p = 0.68$ composite, $p = 0.66$ \emph{warga}), the saturated Sun--Abraham
-event study of Figure~\ref{fig:eventstudy_nb2005} ($\chi^{2}(5) = 4.69$,
+event study of Figure~\ref{fig:eventstudy_nb2005} ($\chi^{2}(5) = 4.67$,
 $p = 0.46$), and the imputation estimator, whose three leads are individually
 insignificant there. That the verdict flips with the fixed effects and not with
 the estimator is what the economic argument of Section~\ref{subsec:specrule}
@@ -3308,15 +3310,15 @@ intervals in that light rather than as exact \citep{roth2022}.
 The same design estimated outcome by outcome under the CS(2021) benchmark, on
 four acts that differ in whether they are collective or individual and economic
 or violent, is reported in Appendix Table~\ref{tab:mechanism_crime_nb2005}.
-The benchmark confirms the same gradient. Theft \emph{rises} sharply, by 7.6
-percentage points under CS(2021) ($p<0.001$, about 17 percent of its 45 percent
+The benchmark confirms the same gradient. Theft \emph{rises} sharply, by 6.4
+percentage points under CS(2021) ($p<0.001$, about 14 percent of its 46 percent
 base) and by 4.3 points on the common sample, though its own pre-trend does not
-pass ($-0.042$, $p = 0.04$), which is one of the two reasons we do not rest the
+pass ($-0.030$, $p<0.01$), which is one of the two reasons we do not rest the
 argument on theft's level. Because theft can also rise from weaker guardianship,
 abandoned dwellings, aid inflows or changed reporting, we do not read its magnitude
 as a standalone causal estimate; what we read from the comparison is the
 \emph{contrast} with communal conflict, which does not require it. Robbery does not
-rise, at an insignificant $-0.0042$ under CS ($p = 0.38$) and negative on the common
+rise, at an insignificant $-0.0008$ under CS ($p = 0.86$) and negative on the common
 sample ($\ccRobbery^{***}$), so what climbs is specifically the non-violent,
 economic act. Assault is null in both. Communal conflict \emph{falls}.
 

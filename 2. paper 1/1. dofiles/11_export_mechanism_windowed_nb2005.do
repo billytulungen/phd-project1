@@ -6,8 +6,10 @@
 * Publication LaTeX table for the mechanism-discrimination result (nb2005,
 * windowed absorbing first exposure): communal conflict vs theft vs robbery vs
 * assault side by side. CS(2021) ATT + Pre_avg (Panel A) and Sun-Abraham Tp0
-* (Panel B). Crime outcomes from 3. temp/mech_fresh_nb2005.csv (5 waves:
-* 2005/2008/2018/2021/2024); conflict from main panel (7 waves). No controls
+* (Panel B). Crime outcomes from 3. temp/mech_fresh_nb2005.csv. [2026-09-22]
+* CSV itu kini memuat KETUJUH gelombang (2005-2024); catatan lama "5 waves:
+* 2005/2008/2018/2021/2024" sudah tidak berlaku dan tabelnya dibangun ulang.
+* Conflict from main panel (7 waves). No controls
 * for crime (raw-PODES outcomes); conflict WITH standard controls to match the
 * headline spec is reported in the main table — here conflict is run no-controls
 * for apples-to-apples with crime outcomes.
@@ -152,7 +154,9 @@ file write fh `"                     & \$(`fmt_cs_se_conflict_any')\$      & \$(
 file write fh `"Pre-trend Pre\_avg (\$p\$) & \$`fmt_pre_b_conflict_any'\$ (`fmt_pre_p_conflict_any') & \$`fmt_pre_b_crime_theft'\$ (`fmt_pre_p_crime_theft') & \$`fmt_pre_b_crime_robbery'\$ (`fmt_pre_p_crime_robbery') & \$`fmt_pre_b_crime_assault'\$ (`fmt_pre_p_crime_assault') \\"' _n
 file write fh `"\midrule"' _n
 file write fh `"Baseline mean        & `fmt_base_conflict_any' & `fmt_base_crime_theft' & `fmt_base_crime_robbery' & `fmt_base_crime_assault' \\"' _n
-file write fh `"Waves                & 7     & 5     & 5     & 5     \\"' _n
+* [2026-09-22] Baris ini hardcode 5 untuk outcome kejahatan. Modulnya ternyata
+* ada di KETUJUH gelombang; yang hilang dari ekstraksi kami, bukan dari survei.
+file write fh `"Waves                & 7     & 7     & 7     & 7     \\"' _n
 file write fh `"Observations         & `fmt_N_conflict_any' & `fmt_N_crime_theft' & `fmt_N_crime_robbery' & `fmt_N_crime_assault' \\"' _n
 file write fh `"Controls             & `ctrl_conflict_any'   & `ctrl_crime_theft'    & `ctrl_crime_robbery'    & `ctrl_crime_assault'    \\"' _n
 file write fh `"\bottomrule"' _n
@@ -162,10 +166,18 @@ file write fh `" nb2005 KRB Medium/High sample. Column (1) is the main specifica
 file write fh `" controls; conditional parallel trends). Crime outcomes (PODES: any incident in"' _n
 file write fh `" the past year) are available in all seven waves (2005--2024) and are"' _n
 file write fh `" estimated without controls because lagged/baseline controls shorten the pre-period"' _n
-file write fh `" available for the pre-trend test in this narrower 5-wave subsample. SE clustered at village level."' _n
+file write fh `" available for the pre-trend test. SE clustered at village level."' _n
 file write fh `" \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.} \\"' _n
 file write fh `"\end{tabular}"' _n
 file close fh
+
+* [2026-09-22] Salinan ke 6. paper/tables/ SEBELUMNYA TIDAK PERNAH DILAKUKAN,
+* meski header berkas ini menjanjikannya sejak awal. Akibatnya tabel ini
+* tertinggal di ekstraksi 5 gelombang (10 Sep) sementara naskah terus
+* meng-input-nya. Sekarang otomatis.
+copy "5. output/tables/tab_mechanism_crime_nb2005.tex" ///
+     "6. paper/tables/tab_mechanism_crime_nb2005.tex", replace
+di as result "  disalin ke 6. paper/tables/tab_mechanism_crime_nb2005.tex"
 
 capture confirm file "5. output/tables/tab_mechanism_crime_nb2005.tex"
 if _rc {
