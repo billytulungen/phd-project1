@@ -1,0 +1,26 @@
+% tab_onset_vs30_nb2005.tex
+% DIBANGKITKAN OTOMATIS oleh 1. dofiles/86_onset_vs30_site_nb2005.do
+% JANGAN DIEDIT TANGAN.
+\begin{tabular}{lcccc}
+\toprule
+ & Estimate & (SE) & $p$ & $N$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A. Is exposure confounded with soil?}} \\
+Standardised difference in Vs30 &   0.343 & & & \\
+Within-earthquake gap (m/s) &    49.28 & (   2.19) & 0.000 & \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel B. First-time margin, soil absorbed}} \\
+Baseline (earthquake $\times$ wave) &   0.00763 & (0.00230) & 0.001 &   122,517 \\
+Within Vs30 deciles &   0.00510 & (0.00240) & 0.033 &   122,492 \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Panel C. Does the effect differ by soil?}} \\
+Exposure $\times$ soft soil &  -0.01593 & (0.00439) & 0.000 & \\
+\bottomrule
+\multicolumn{5}{p{0.88\textwidth}}{\footnotesize Vs30 is taken from the 2022 provincial
+grids, a source independent of ShakeMap, joined to village polygons by area-weighted
+zonal statistics; coverage is 99.9 percent of villages in the exposure file. Soft soil is
+Vs30 below the sample median. Panel A compares treated and comparison villages within the
+same earthquake. Panel B absorbs Vs30 deciles interacted with earthquake and wave, so the
+estimate uses only variation between villages on comparable ground. Standard errors are
+clustered at the village level.}\\
+\end{tabular}

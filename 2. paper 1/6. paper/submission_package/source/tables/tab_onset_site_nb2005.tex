@@ -1,0 +1,16 @@
+% tab_onset_site_nb2005.tex
+% DIBANGKITKAN OTOMATIS oleh 1. dofiles/83_onset_site_conditions_nb2005.do
+% JANGAN DIEDIT TANGAN.
+\setlength{\tabcolsep}{5pt}\footnotesize
+\begin{tabular}{@{}p{0.48\textwidth}ccc@{}}
+\toprule
+ & Estimate & (SE) & $p$ \\
+\midrule
+Exposure built from instrumental PGA, not ShakeMap MMI &  0.0054$^{**}$ & (0.0023) & 0.020 \\
+MMI threshold within deciles of instrumental PGA &  0.0120$^{**}$ & (0.0048) & 0.013 \\
+Conditioning on the conversion residual &  0.0072$^{**}$ & (0.0031) & 0.020 \\
+\quad within deciles of the conversion residual &  0.0089$^{***}$ & (0.0032) & 0.005 \\
+\quad within PGA $\times$ residual deciles &  0.0097$^{*}$ & (0.0054) & 0.071 \\
+\bottomrule
+\multicolumn{4}{p{0.9\textwidth}}{\footnotesize All rows are the first-time margin on villages with no conflict recorded in any earlier wave, with stack-by-village and stack-by-wave effects and village-clustered standard errors. ShakeMap intensity is not a direct measurement: it is converted from recorded ground motion through a ground-motion-to-intensity equation and blended with felt reports. The intensity implied by peak acceleration alone therefore differs from the distributed value by a conversion-and-felt-report residual. That residual is not a clean measure of site amplification, since the distributed acceleration grid is already site-corrected, but conditioning on it does hold recorded ground motion and the intensity conversion fixed, which is the part of the site-conditions objection these data can address. Rows two to five interact that proxy, log PGA and epicentral distance with post-exposure status, so the MMI threshold has to work on top of the physical ground motion actually recorded. Vs30 and terrain are still unobserved; this is the closest the available data come to holding site conditions fixed.}\\
+\end{tabular}

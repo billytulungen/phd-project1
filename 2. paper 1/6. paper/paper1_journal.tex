@@ -139,7 +139,7 @@
   \vspace{0.35em}
   {\small \textsuperscript{*}Corresponding author: Billy Thandy Tulungen,
   Department of Economics, Faculty of Economics and Business, Universitas
-  Indonesia, Depok 16424, Indonesia. Email: billythandy@gmail.com\par}
+  Indonesia, Depok 16424, Indonesia. Email: billy.thandy21@ui.ac.id\par}
   \end{minipage}
 
   \vspace{0.7cm}
@@ -752,7 +752,53 @@ trajectory but not its slope. Pool across provinces and the earthquake gets
 credited with a decline the province was already experiencing without it.
 
 So the preferred specification absorbs village and province~$\times$~wave fixed
-effects and excludes the always-treated cohort. Raw cohort paths are consistent
+effects and excludes the always-treated cohort.
+
+Concretely, for village $v$ observed in PODES wave $t$ we estimate
+\begin{equation}
+  y_{vt} = \beta \, D_{vt}
+         + \boldsymbol{\gamma}' \mathbf{X}_{vt}
+         + \mu_{v}
+         + \lambda_{p(v)t}
+         + \varepsilon_{vt},
+  \qquad g_{v} \neq 2005,
+  \label{eq:preferred}
+\end{equation}
+where $y_{vt}$ is the binary communal-conflict indicator and
+$D_{vt} = \mathbf{1}\{t \geq g_{v}\}$ is an absorbing indicator equal to one from
+the wave of first exposure at MMI$\,\geq\,$VI, $g_{v}$, onward. The term $\mu_{v}$
+denotes village fixed effects and $\lambda_{p(v)t}$ province~$\times$~wave fixed
+effects, where $p(v)$ is the province containing village $v$. It is this second
+term, rather than a common wave effect, that lets each province follow its own
+conflict trajectory. $\mathbf{X}_{vt}$ collects the seven PODES 2003 baseline
+characteristics, each interacted with the six post-baseline wave dummies, so
+villages differing in initial infrastructure are permitted to diverge over time.
+Standard errors are clustered at the village \citep{abadie_et_al2023}. The
+restriction $g_{v} \neq 2005$ drops the always-treated cohort, which contributes
+no pre-exposure wave, so every identified cohort is first exposed between 2008
+and 2024. Replacing $\lambda_{p(v)t}$ with a common wave effect $\lambda_{t}$
+recovers the conventional two-way benchmark of Supplementary Material
+Equation~\eqref{eq:twfe}; the difference between the two is precisely the
+specification choice at issue here.
+
+To test the pre-period and trace the path of the effect, we replace the single
+absorbing indicator with a set of lead and lag dummies in event time,
+\begin{equation}
+  y_{vt} = \sum_{k \in \mathcal{K}} \beta_{k} \,
+             \mathbf{1}\{t - g_{v} = k\}
+         + \boldsymbol{\gamma}' \mathbf{X}_{vt}
+         + \mu_{v}
+         + \lambda_{p(v)t}
+         + \varepsilon_{vt},
+  \label{eq:eventstudy}
+\end{equation}
+with $\mathcal{K} = \{{\leq}{-5},\, -4,\, -3,\, -2,\, 0,\, 1,\, 2,\, 3,\, 4,\, {\geq}5\}$.
+The wave immediately before first exposure, $k = -1$, is the omitted category, and
+the endpoint cells are binned so that this reference contains only pre-exposure
+observations rather than a mixture that includes post-treatment waves. The joint
+test of the pre-exposure coefficients $\beta_{-4}, \beta_{-3}, \beta_{-2}$ in
+Equation~\eqref{eq:eventstudy} is the pre-trend test reported below.
+ Raw cohort paths are consistent
 with both features, and we read them as motivation for the fixed-effect design
 rather than as evidence on parallel trends (Appendix
 Figure~\ref{fig:cohortpaths}).
@@ -1605,16 +1651,37 @@ contrast survives, run on the same villages and the same waves.
 \clearpage
 
 %===============================================================================
-\section*{Declaration of competing interest}
-\addcontentsline{toc}{section}{Declaration of competing interest}
-The authors declare that they have no known competing financial interests or
-personal relationships that could have appeared to influence the work reported in
-this paper.
+\section*{CRediT author statement}
+\addcontentsline{toc}{section}{CRediT author statement}
+\noindent\textbf{Billy Thandy Tulungen:} Writing -- original draft, Writing --
+review \& editing, Software, Formal analysis, Conceptualization, Validation,
+Project administration, Methodology, Data curation, Funding acquisition.
+\textbf{Muhammad Halley Yudhistira:} Writing -- review \& editing, Writing --
+original draft, Supervision, Investigation, Conceptualization.
+\textbf{Jahen Fachrul Rezki:} Writing -- review \& editing, Writing -- original
+draft, Supervision, Investigation, Conceptualization.
 
 \section*{Funding}
 \addcontentsline{toc}{section}{Funding}
-This research did not receive any specific grant from funding agencies in the
-public, commercial, or not-for-profit sectors.
+This document is an output from the research initiative ``Reducing Conflict and
+Improving Performance in the Economy'' (ReCIPE), a programme funded by the
+Foreign, Commonwealth \& Development Office (FCDO), contract reference
+ReCIPE\_LOA\_303020\_Tulungen. The views expressed are not necessarily those of
+FCDO. FCDO had no role in study design, in the collection, analysis and
+interpretation of data, in the writing of the report, or in the decision to
+submit the article for publication.
+
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported in
+this paper. Billy Thandy Tulungen is an employee of the Government of North
+Sulawesi Province, one of the administrative units covered by the village census
+data used here. The research question, the specification rule and the results were
+not reviewed or approved by that employer, and the employer had no role in study
+design, data analysis, or the decision to submit. This study uses secondary and
+publicly available data and de-identified restricted survey aggregates; it did not
+require ethics-board approval.
 
 \section*{Data availability}
 \addcontentsline{toc}{section}{Data availability}
@@ -1624,16 +1691,18 @@ data (USGS ShakeMap and PVMBG seismic-hazard maps) and licensed conflict data
 containing the BPS village identifier is deposited. The replication package is
 therefore a partial, restricted reproduction: it provides in full the code that
 builds the analysis panel from source, so that a researcher with BPS access can
-rebuild the panel and reproduce every number in the paper. Public and licensed
-sources are documented with their access routes and licence terms. Every number
-reported here is traceable to the program that produced it and to its
-verification log.
+rebuild the panel and reproduce every number in the paper. The package contains a
+complete data-availability and provenance statement, following the AEA Data
+Editor template, that classifies all thirteen sources by provider, licence,
+access route, and the code that consumes it.
 
 \section*{Acknowledgements}
 \addcontentsline{toc}{section}{Acknowledgements}
-We thank seminar participants and colleagues at LPEM, Faculty of Economics and
-Business, Universitas Indonesia for comments on earlier drafts. All remaining
-errors are our own.
+We thank Rizki Nauli Siregar, Milda Irhamni, Yohanna M. L. Gultom, Chaikal
+Nuryakin, I Dewa Gede Karma W., and Saut Aritua H. A. Sagala for comments that
+improved the paper, and BPS-Statistics Indonesia for access to the Village
+Potential Census microdata and to the village-boundary products on which the
+spatial matching depends. All remaining errors are our own.
 
 \clearpage
 
@@ -1651,6 +1720,114 @@ errors are our own.
 \end{center}
 \clearpage
 \appendix
+% [2026-09-22] Tabel, figur dan persamaan appendix diberi penomoran sendiri
+% (A.1, B.1, ...) alih-alih melanjutkan deret naskah utama. \numberwithin juga
+% me-reset penghitungnya di setiap \section appendix.
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\numberwithin{equation}{section}
+
+\section{Pre-Trend Diagnostics Across Estimators}
+\label{app:pretrend_families}
+
+This appendix collects the pre-trend evidence that Sections~\ref{sec:identification}
+and~\ref{subsec:eventstudy} summarise: what bounds the rejection under wave fixed
+effects, the power of the pre-test itself, and how the verdict moves across
+estimator families.
+
+\subsection*{What bounds the wave-effects rejection}
+
+Two things bound what that rejection can imply. It is specific to wave fixed
+effects, though the comparison cannot use the identical statistic:
+\texttt{csdid} cannot absorb interacted fixed effects, so the province-by-wave
+evidence comes from the joint test of the event-study leads, which does not
+reject ($p = 0.68$ composite, $p = 0.66$ \emph{warga}), and the saturated
+Sun--Abraham event study, which can absorb them, agrees ($\chi^{2}(5) = 4.67$,
+$p = 0.46$). And the drift the data do exhibit runs \emph{against} the finding
+rather than toward it: the unconditional group-time average pre-trend is positive
+($+0.0107$, $p = 0.01$), as is that of the specification least exposed to
+bad-control concerns ($+0.0151$, $p < 0.01$), and a positive pre-existing drift
+biases a subsequent decline toward zero instead of manufacturing it. That
+argument holds against a drift that \emph{continues} into the post-treatment
+period, not against a transitory elevation that \emph{reverts} by the time of
+exposure; conditioning on a passed pre-test is itself a selection step, and it
+displaces the wave-of-exposure estimate by about $0.004$, again toward zero.
+
+\subsection*{Pre-test power}
+
+We also ask whether the test had the power to detect a violation in the first place
+\citep{roth2022}, and two points follow. The calculation refers to the pre-test the
+\texttt{pretrends} package implements, which flags a violation when any individual
+pre-treatment coefficient is significant, and not to the joint Wald test reported
+above. First, a pre-trend large enough to survive
+the test would displace the estimate \emph{toward} zero, not away from it, so it
+would understate rather than manufacture the negative composite effect, the same
+direction as the growth imbalance in Supplementary Material Section~\ref{app:covtrends}. Second, and less
+comfortably, the \emph{warga} effect is small relative to the violation the test
+would miss half the time: a linear pre-trend of $+0.0046$ per wave on the
+Callaway--Sant'Anna estimates accumulates over two waves to more than the pooled
+\emph{warga} ATT of $-0.0075$. We therefore do not
+read ``\emph{warga} passes its pre-trend test'' as evidence in its own right, and
+rest the definition-stability argument on the composition contrast of
+Section~\ref{subsec:crime_discrimination}, which rests on a different assumption
+rather than on none, and which we state there.
+
+\subsection*{The pre-trend verdict across estimator families}
+
+The pre-trend verdict turns on the fixed-effect structure rather than on the
+estimator, and we state the pattern in one place because it is the evidence
+behind the specification choice of Section~\ref{subsec:specrule}. Under wave
+fixed effects the joint pre-treatment test rejects in every estimator family we
+run: Callaway--Sant'Anna ($\chi^{2}(15) = 42.9$, $p < 0.001$ composite;
+$\chi^{2}(15) = 29.4$, $p = 0.014$ \emph{warga}), the imputation estimator of \citet{borusyak_et_al2024} (a lead two waves before
+exposure of $+0.023$, $p = 0.04$), a Sun--Abraham lead two waves before exposure significant at 5
+percent, and a nearest placebo of $0.010$ under the episodic estimator of
+\citet{dechaisemartin_dhaultfoeuille2026}. Under province-by-wave effects it
+passes in every family that can absorb them: the dynamic specification
+($p = 0.68$ composite, $p = 0.66$ \emph{warga}), the saturated Sun--Abraham
+event study of Figure~\ref{fig:eventstudy_nb2005} ($\chi^{2}(5) = 4.67$,
+$p = 0.46$), and the imputation estimator, whose three leads are individually
+insignificant there. That the verdict flips with the fixed effects and not with
+the estimator is what the economic argument of Section~\ref{subsec:specrule}
+predicts, and it is a stronger statement than the diagnostic alone could
+support: the specification is not merely the one that passes, it is the one that
+passes across estimators that make different assumptions about treatment-effect
+heterogeneity. What this does not buy is precision. The imputation estimator that
+clears the pre-test under province-by-wave effects cannot estimate the effect
+there ($+0.013$, standard error $0.031$), because village and province-by-wave
+effects together absorb nearly all the variation its imputation step uses. The
+point estimates converge and the diagnostics agree on the specification; the
+cost is that the design has less power the more of the regional counterfactual we
+absorb, and we report the bounds of Section~\ref{subsec:honestdid} rather than
+read any single pre-test as settling the matter.
+
+
+\subsection*{Exposure timing and the wave-boundary artifact}
+
+Two timing points that Sections~\ref{sec:intro} and~\ref{sec:identification}
+state in one sentence each are set out here.
+
+\paragraph{The calendar-year artifact.}
+We document a pitfall for work that merges the timing of physical shocks
+onto periodic surveys. In panels with unequally spaced waves, calendar-year
+exposure lags misaligned with the enumeration month both conceal the true
+response and manufacture a spurious one: on an identical sample, dating exposure
+by calendar year attenuates the two-wave effect from $-0.022$ to $-0.003$ and
+renders it insignificant, while producing a significant coefficient one lag later
+that the aligned specification shows to be zero
+(Table~\ref{tab:timing_artifact}). We also provide the first village-level
+quasi-experimental estimate of the earthquake--conflict relationship for
+Indonesia.
+
+\paragraph{Resolving a pre-period signal.}
+An earlier calendar-year coding of first exposure produced a marginally significant
+pre-period coefficient; diagnostics traced it to wave-boundary timing that
+misplaced onset by one wave for about 21 percent of ever-treated villages, and
+re-timing exposure to the first wave enumerated after the event removes it
+(Appendix~\ref{app:pretrend_families}). The joint Wald rejection under wave fixed
+effects remains and we carry it as an open caveat; the HonestDiD bounds
+(Section~\ref{subsec:honestdid}), not the pre-trend tests, are the binding
+constraint.
 
 \section{Data and Exposure Detail}
 \label{app:data_detail}
@@ -1886,108 +2063,6 @@ provision leaves every estimate significant, with a largest movement of 10
 percent on inter-village conflict. The imbalance is visible but it is not doing
 the work: remaining level differences are absorbed by village fixed effects, and
 the pre-trend tests of Section~\ref{sec:robustness} address differential trends.
-
-\section{Pre-Trend Diagnostics Across Estimators}
-\label{app:pretrend_families}
-
-This appendix collects the pre-trend evidence that Sections~\ref{sec:identification}
-and~\ref{subsec:eventstudy} summarise: what bounds the rejection under wave fixed
-effects, the power of the pre-test itself, and how the verdict moves across
-estimator families.
-
-\subsection*{What bounds the wave-effects rejection}
-
-Two things bound what that rejection can imply. It is specific to wave fixed
-effects, though the comparison cannot use the identical statistic:
-\texttt{csdid} cannot absorb interacted fixed effects, so the province-by-wave
-evidence comes from the joint test of the event-study leads, which does not
-reject ($p = 0.68$ composite, $p = 0.66$ \emph{warga}), and the saturated
-Sun--Abraham event study, which can absorb them, agrees ($\chi^{2}(5) = 4.67$,
-$p = 0.46$). And the drift the data do exhibit runs \emph{against} the finding
-rather than toward it: the unconditional group-time average pre-trend is positive
-($+0.0107$, $p = 0.01$), as is that of the specification least exposed to
-bad-control concerns ($+0.0151$, $p < 0.01$), and a positive pre-existing drift
-biases a subsequent decline toward zero instead of manufacturing it. That
-argument holds against a drift that \emph{continues} into the post-treatment
-period, not against a transitory elevation that \emph{reverts} by the time of
-exposure; conditioning on a passed pre-test is itself a selection step, and it
-displaces the wave-of-exposure estimate by about $0.004$, again toward zero.
-
-\subsection*{Pre-test power}
-
-We also ask whether the test had the power to detect a violation in the first place
-\citep{roth2022}, and two points follow. The calculation refers to the pre-test the
-\texttt{pretrends} package implements, which flags a violation when any individual
-pre-treatment coefficient is significant, and not to the joint Wald test reported
-above. First, a pre-trend large enough to survive
-the test would displace the estimate \emph{toward} zero, not away from it, so it
-would understate rather than manufacture the negative composite effect, the same
-direction as the growth imbalance in Supplementary Material Section~\ref{app:covtrends}. Second, and less
-comfortably, the \emph{warga} effect is small relative to the violation the test
-would miss half the time: a linear pre-trend of $+0.0046$ per wave on the
-Callaway--Sant'Anna estimates accumulates over two waves to more than the pooled
-\emph{warga} ATT of $-0.0075$. We therefore do not
-read ``\emph{warga} passes its pre-trend test'' as evidence in its own right, and
-rest the definition-stability argument on the composition contrast of
-Section~\ref{subsec:crime_discrimination}, which rests on a different assumption
-rather than on none, and which we state there.
-
-\subsection*{The pre-trend verdict across estimator families}
-
-The pre-trend verdict turns on the fixed-effect structure rather than on the
-estimator, and we state the pattern in one place because it is the evidence
-behind the specification choice of Section~\ref{subsec:specrule}. Under wave
-fixed effects the joint pre-treatment test rejects in every estimator family we
-run: Callaway--Sant'Anna ($\chi^{2}(15) = 42.9$, $p < 0.001$ composite;
-$\chi^{2}(15) = 29.4$, $p = 0.014$ \emph{warga}), the imputation estimator of \citet{borusyak_et_al2024} (a lead two waves before
-exposure of $+0.023$, $p = 0.04$), a Sun--Abraham lead two waves before exposure significant at 5
-percent, and a nearest placebo of $0.010$ under the episodic estimator of
-\citet{dechaisemartin_dhaultfoeuille2026}. Under province-by-wave effects it
-passes in every family that can absorb them: the dynamic specification
-($p = 0.68$ composite, $p = 0.66$ \emph{warga}), the saturated Sun--Abraham
-event study of Figure~\ref{fig:eventstudy_nb2005} ($\chi^{2}(5) = 4.67$,
-$p = 0.46$), and the imputation estimator, whose three leads are individually
-insignificant there. That the verdict flips with the fixed effects and not with
-the estimator is what the economic argument of Section~\ref{subsec:specrule}
-predicts, and it is a stronger statement than the diagnostic alone could
-support: the specification is not merely the one that passes, it is the one that
-passes across estimators that make different assumptions about treatment-effect
-heterogeneity. What this does not buy is precision. The imputation estimator that
-clears the pre-test under province-by-wave effects cannot estimate the effect
-there ($+0.013$, standard error $0.031$), because village and province-by-wave
-effects together absorb nearly all the variation its imputation step uses. The
-point estimates converge and the diagnostics agree on the specification; the
-cost is that the design has less power the more of the regional counterfactual we
-absorb, and we report the bounds of Section~\ref{subsec:honestdid} rather than
-read any single pre-test as settling the matter.
-
-
-\subsection*{Exposure timing and the wave-boundary artifact}
-
-Two timing points that Sections~\ref{sec:intro} and~\ref{sec:identification}
-state in one sentence each are set out here.
-
-\paragraph{The calendar-year artifact.}
-We document a pitfall for work that merges the timing of physical shocks
-onto periodic surveys. In panels with unequally spaced waves, calendar-year
-exposure lags misaligned with the enumeration month both conceal the true
-response and manufacture a spurious one: on an identical sample, dating exposure
-by calendar year attenuates the two-wave effect from $-0.022$ to $-0.003$ and
-renders it insignificant, while producing a significant coefficient one lag later
-that the aligned specification shows to be zero
-(Table~\ref{tab:timing_artifact}). We also provide the first village-level
-quasi-experimental estimate of the earthquake--conflict relationship for
-Indonesia.
-
-\paragraph{Resolving a pre-period signal.}
-An earlier calendar-year coding of first exposure produced a marginally significant
-pre-period coefficient; diagnostics traced it to wave-boundary timing that
-misplaced onset by one wave for about 21 percent of ever-treated villages, and
-re-timing exposure to the first wave enumerated after the event removes it
-(Appendix~\ref{app:pretrend_families}). The joint Wald rejection under wave fixed
-effects remains and we carry it as an open caveat; the HonestDiD bounds
-(Section~\ref{subsec:honestdid}), not the pre-trend tests, are the binding
-constraint.
 
 \section{HonestDiD Sensitivity Bounds}
 \label{app:honestdid}

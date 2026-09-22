@@ -1,0 +1,17 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{5}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}&\multicolumn{1}{c}{(5)}\\
+                    &\multicolumn{1}{c}{Communal}&\multicolumn{1}{c}{Theft}&\multicolumn{1}{c}{Robbery}&\multicolumn{1}{c}{Assault}&\multicolumn{1}{c}{Warga}\\
+\midrule
+Absorbing $D_{treat}$&     -0.0218\sym{***}&      0.0429\sym{***}&     -0.0141\sym{***}&     -0.0008         &     -0.0085\sym{***}\\
+                    &    (0.0034)         &    (0.0080)         &    (0.0035)         &    (0.0045)         &    (0.0027)         \\
+\midrule
+FDR q (Benjamini-Hochberg)&       0.000         &       0.000         &       0.000         &       0.864         &       0.002         \\
+Baseline mean       &       0.026         &       0.418         &       0.031         &       0.055         &       0.016         \\
+Observations        &     300,018         &     300,018         &     300,018         &     300,018         &     300,018         \\
+\bottomrule
+\multicolumn{6}{p{0.95\textwidth}}{\footnotesize Each column is a separate absorbing regression (village and wave fixed effects, no controls) of the indicated outcome on window-aligned exposure D\_treat, on the common sample of all seven crime-module waves (2005--2024), restricted to village-waves where all five outcomes are non-missing. Communal is the collective violent composite; Theft is individual economic crime; Robbery is property crime with violence; Assault is individual violent crime; Warga is the civilian-versus-civilian communal subtype whose survey definition is stable across all waves. The Westfall--Young family-wise correction is not reported: it requires a separate bootstrap run and is available on request. FDR q is the Benjamini--Hochberg false-discovery-rate value computed on the five per-outcome p-values. Formal cross-outcome composition tests, village-clustered, from the outcome-interacted stacked model on this same sample: theft vs.\ communal F=   57.70 p= 0.000; theft vs.\ warga F=   38.78 p= 0.000; theft vs.\ assault F=   26.47 p= 0.000; theft vs.\ robbery F=   48.83 p= 0.000, the comparison the framework signs. Kabupaten-clustered robustness: theft vs.\ communal F=    7.07 p= 0.008; theft vs.\ warga F=    5.04 p= 0.025; theft vs.\ robbery F=   10.89 p= 0.001. Standard errors clustered at the village level in parentheses. * p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}

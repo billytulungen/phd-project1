@@ -1,0 +1,13 @@
+% Auto-generated oleh 1. dofiles/coverage/build_altmmi_table.py - jangan edit tangan.
+\begin{tabular}{lcccc}
+\toprule
+Exposure construction ($\geq$VI) & TWFE & (SE) & CS(2021) ATT & (SE) \\
+\midrule
+  Pixel mean within boundary         & $-0.0110^{***}$ & (0.0025) & $-0.0100^{***}$ & (0.0035) \\
+  Pixel max within boundary          & $-0.0073^{***}$ & (0.0023) & $-0.0059^{*}$ & (0.0032) \\
+  Pixel median within boundary       & $-0.0107^{***}$ & (0.0025) & $-0.0096^{***}$ & (0.0035) \\
+  Value at representative point      & $-0.0101^{***}$ & (0.0024) & $-0.0086^{**}$ & (0.0035) \\
+  Drop largest 5\% of villages by area & $-0.0224^{***}$ & (0.0035) & $-0.0200^{***}$ & (0.0046) \\
+\bottomrule
+\multicolumn{5}{p{0.92\textwidth}}{\footnotesize Zonal statistics re-run over all 1,423 event ShakeMaps at native 2005 boundaries (1.78 million village-event cells, zero events missing). Each row rebuilds first-exposure cohorts from the stated aggregation rule and re-estimates the absorbing TWFE and CS(2021) specifications without covariates. TWFE: village and wave fixed effects, village-clustered SEs, $N = 220,248$--$277,200$. CS(2021): doubly-robust weighting, not-yet-treated controls, \texttt{long2}, analytical SEs. This panel assigns cohorts from its own windowed construction rather than from the production first-exposure file, so its levels are not directly comparable to the headline estimates; the informative content is the \emph{spread} across aggregation rules. Across those rules the TWFE estimate lies between $-0.0073$ and $-0.0224$ and the CS estimate between $-0.0059$ and $-0.0200$, so the sign and broad magnitude are not an artifact of the raster-to-village aggregation rule. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\end{tabular}

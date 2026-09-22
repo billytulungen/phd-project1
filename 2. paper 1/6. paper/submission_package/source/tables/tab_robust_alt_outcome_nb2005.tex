@@ -1,0 +1,18 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{3}{c}}
+\toprule
+            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+            &\multicolumn{1}{c}{Composite}&\multicolumn{1}{c}{\emph{Warga}}&\multicolumn{1}{c}{Any mass brawl}\\
+\midrule
+$D_{\text{treat}}$&     -0.0213\sym{***}         &     -0.0073\sym{***}         &     -0.0182\sym{***}         \\
+            &    ( 0.0034)         &    ( 0.0027)         &    ( 0.0036)         \\
+            $t$-statistic&    -6.18         &    -2.71         &    -5.00         \\
+\midrule
+Observations&       225,372         &       225,372         &       225,372         \\
+Village + wave FE&        Yes         &        Yes         &        Yes         \\
+\bottomrule
+\multicolumn{4}{p{0.9\textwidth}}{\footnotesize Notes: Standard errors clustered at village level in parentheses. All specifications use the absorbing $D_{\text{treat}}$ (windowed first exposure) and include village and wave fixed effects plus the baseline-covariate-by-wave control set. Column 1, conflict\_any, is the composite outcome (warga + antar-desa + suku) used in the headline result. Column 2 restricts to civilian-vs-civilian conflict, the subtype defined consistently across all PODES waves (see Section~\ref{sec:data}). Column 3 is the enumerator's gate question itself, recording whether any mass brawl occurred regardless of type, and so also counts brawls against security or government personnel, student brawls, and other types that columns 1 and 2 exclude by construction. It is the only one of the three whose definition is identical in every wave from 2005 to 2024: in 2005 the composite is the bare gate, whereas from 2008 it is restricted to communal subtypes, so the share of gate-positive villages that the composite records as zero rises from 11.3 percent in 2008 to 33.7 percent in 2024. On the same estimation sample its mean is 0.0333 against 0.0273 for the composite, so the estimate in column 3 is 54.8 percent of its own base while column 1 is 77.8 percent of its own. We report it because a decline measured on a narrowing definition would overstate the effect, not because it resolves the pre-trend evidence discussed in Section~\ref{sec:identification}, which it does not.
+* p$<$0.1, ** p$<$0.05, *** p$<$0.01}\\
+\end{tabular}
+}

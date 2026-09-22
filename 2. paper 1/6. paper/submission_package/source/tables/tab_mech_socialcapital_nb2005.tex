@@ -1,0 +1,15 @@
+% DIBANGKITKAN OTOMATIS oleh build_mech_tables.py; seluruh kolom di-parse
+% dari 2. log/09_mech_socialcapital_nb2005.log. Jangan diedit tangan.
+\setlength{\tabcolsep}{2pt}\footnotesize
+\begin{tabular}{@{}p{0.26\textwidth}cccccc@{}}
+\toprule
+Outcome & Treated & CS(2021) & (SE) & $p$ & Pre\_avg & Observations \\
+ & pre-mean & ATT & & & ($p$) & \\
+\midrule
+Sports-activity group (any) & 0.942 & $-0.0036$ & (0.0053) & 0.500 & $+0.0002$ (0.949) & 192,085 \\
+Sports groups (count) & 3.742 & $-0.0149$ & (0.0477) & 0.754 & $+0.1137$ (0.000) & 192,085 \\
+Karang taruna (any) & 0.857 & $+0.0006$ & (0.0114) & 0.957 & $-0.0101$ (0.114) & 78,119 \\
+Village institutions (ihs) & 3.298 & $-0.0076$ & (0.0244) & 0.755 & $+0.2108$ (0.001) & 78,119 \\
+\bottomrule
+\multicolumn{7}{p{0.92\textwidth}}{\footnotesize Social-capital outcomes from PODES. The sports-group count and the village-institution index both fail their own pre-treatment test, so neither is read as evidence either way; they are reported because the mechanism discussion refers to them. Callaway--Sant'Anna, doubly-robust, not-yet-treated controls, no covariates. Standard errors are analytical, based on the Callaway--Sant'Anna influence function and clustered at the village level; $N$ is the number of village-waves entering the estimator. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\
+\end{tabular}
