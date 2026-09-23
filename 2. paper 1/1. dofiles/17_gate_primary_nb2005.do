@@ -88,7 +88,18 @@ foreach y in conflict_gate conflict_any conflict_warga {
     global PRE`k' = r(mean)
     di as text "  RESULT `y' pre-exposure mean (ever-treated, untreated rows) = " %7.4f r(mean)
 
-    quietly reghdfe `y' D_treat, absorb(village_code wave_num) vce(cluster village_code)
+    * [2026-09-23] `if g_wave != 2` DITAMBAHKAN. Panel A sebelumnya diestimasi
+    * pada 303.457 desa-gelombang, yaitu SELURUH panel termasuk kohort 2005 yang
+    * selalu-terpapar, padahal Persamaan (1) naskah menyatakan `g_v != 2005`,
+    * Panel B di berkas ini sudah membuangnya (`drop if g_wave == 2`), batas
+    * HonestDiD juga membuangnya (N=232.778), dan catatan 2026-08-16 menetapkan
+    * buang-kohort-2005 sebagai spesifikasi utama final. Dugaan bahwa kohort itu
+    * tidak berpengaruh karena D_treat-nya tanpa variasi dalam-desa TERNYATA
+    * SALAH: mereka tetap masuk estimasi FE provinsi x gelombang, dan
+    * membuangnya menggeser gate -0,01553 -> -0,01726 (diverifikasi di
+    * 2. log/zz_chk_always_sample.log). g_wave == 0 = tak pernah terpapar dan
+    * TETAP DIPAKAI sebagai kontrol; yang dibuang hanya g_wave == 2.
+    quietly reghdfe `y' D_treat if g_wave != 2, absorb(village_code wave_num) vce(cluster village_code)
     global BW`k' = _b[D_treat]
     global SW`k' = _se[D_treat]
     global PW`k' = 2*ttail(e(df_r), abs(_b[D_treat]/_se[D_treat]))
@@ -96,7 +107,7 @@ foreach y in conflict_gate conflict_any conflict_warga {
     di as text "  RESULT `y' waveFE  b=" %9.5f _b[D_treat] "  se=" %8.5f _se[D_treat] ///
         "  p=" %6.4f ${PW`k'} "  N=" %9.0f e(N)
 
-    quietly reghdfe `y' D_treat, absorb(village_code provwave) vce(cluster village_code)
+    quietly reghdfe `y' D_treat if g_wave != 2, absorb(village_code provwave) vce(cluster village_code)
     global BP`k' = _b[D_treat]
     global SP`k' = _se[D_treat]
     global PP`k' = 2*ttail(e(df_r), abs(_b[D_treat]/_se[D_treat]))

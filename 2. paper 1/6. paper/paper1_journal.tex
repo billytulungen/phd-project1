@@ -155,7 +155,7 @@
     ShakeMap ground-shaking intensities for the 43{,}351 villages in the
     country's official seismic-hazard zones. A village's first exposure to
     damaging shaking lowers the probability that it reports a mass brawl by
-    $1.6$ percentage points, against a pre-exposure mean of $6.7$ percent. Such a
+    $1.7$ percentage points, against a pre-exposure mean of $6.7$ percent. Such a
     decline is equally consistent with less fighting, less reporting or better
     local order, and no single outcome separates these readings. We
     therefore use several. The same village head, on the same form and recall
@@ -179,7 +179,7 @@
   \begin{minipage}{0.86\textwidth}
     \noindent\textbf{Highlights}
     \begin{itemize}\setlength{\itemsep}{0.15em}
-      \item First damaging shaking cuts reported mass brawls by 1.6 points on a 6.7\% base
+      \item First damaging shaking cuts reported mass brawls by 1.7 points on a 6.7\% base
       \item Theft does not fall with it, and robbery and assault do not follow theft
       \item One reporter and one form: common reporting shifts drop out of the contrast
       \item The pattern fits a loss of organisational capacity, not a change in motive
@@ -220,7 +220,7 @@ climatic deviations systematically raise conflict risk.
 
 Our own estimate takes a side. In Indonesia's seismic hazard zones, the first
 time a village is shaken hard enough to crack its masonry, the probability it
-reports a mass brawl falls by $1.6$ percentage points against a $6.7$ percent
+reports a mass brawl falls by $1.7$ percentage points against a $6.7$ percent
 pre-exposure mean. A decline of about a quarter. We defend that number. It is
 measured on the one census item whose wording is identical in all seven waves,
 it survives province-by-wave fixed effects almost intact, and its pre-exposure
@@ -1096,9 +1096,9 @@ entirely still has the paper's argument.
 
 Start with the number. Estimating Equation~\eqref{eq:preferred}, with its village
 and province-by-wave effects, first exposure at MMI $\geq$ VI lowers reported mass
-brawls by $1.55$ percentage points ($p = 0.0002$). The pre-exposure mean among eventually exposed villages is
-$6.7$ percent. So the decline is $23$ percent of what these villages reported
-before they were shaken.
+brawls by $1.73$ percentage points ($p < 0.001$). The pre-exposure mean among
+eventually exposed villages is $6.7$ percent. So the decline is $26$ percent of
+what these villages reported before they were shaken.
 
 \begin{table}[htbp]
   \centering
@@ -1115,13 +1115,13 @@ Three features of Table~\ref{tab:gate_primary} carry the argument, and each is
 worth taking in turn.
 
 \emph{The first is the comparison across measures.} Under village and wave fixed
-effects the subtype composite gives the larger decline, $2.0$ percentage points
-against the gate's $1.7$. That is what a definition narrowing over the panel
+effects the subtype composite gives the larger decline, $1.9$ percentage points
+against the gate's $1.6$. That is what a definition narrowing over the panel
 mechanically delivers. Now impose province-by-wave effects, and the ranking
-reverses. The gate moves only to $1.6$ points, retaining $94$ percent of its
-estimate. The composite falls to $1.4$ points and retains $68$ percent. The
-\emph{warga} subtype falls to $0.3$ points, retains $33$ percent, and loses
-significance entirely. The concern that motivated the province-by-wave
+reverses. The gate does not attenuate at all; it strengthens slightly, to $1.7$
+points, $106$ percent of its wave-effects estimate. The composite falls to $1.5$
+points and retains $80$ percent. The \emph{warga} subtype falls to $0.3$ points,
+retains $49$ percent, and loses significance entirely. The concern that motivated the province-by-wave
 specification, that seismic zones sit disproportionately in provinces already on
 declining trajectories, turns out to bite hard on the narrower measures and
 barely at all on the gate.
@@ -1213,11 +1213,11 @@ The residual drift under wave fixed effects is positive, so it biases a
 subsequent decline toward zero rather than manufacturing one. Region effects need
 a sharper test. Village fixed effects already absorb region levels, so what
 matters is region-specific trends. Province$\times$wave effects attenuate the
-no-controls absorbing effect on the subtype composite by about a third, from
-$2.0$ to $1.4$ percentage points. It stays significant at 1 percent under village
-clustering and at 5 percent under kabupaten clustering ($p = 0.035$). The
-\emph{warga} margin does not survive ($p = 0.44$). On the definition-stable gate
-the same comparison attenuates by only six percent
+no-controls absorbing effect on the subtype composite by about a fifth, from
+$1.9$ to $1.5$ percentage points. It stays significant at 1 percent under
+village clustering and at 5 percent under kabupaten clustering ($p = 0.026$).
+The \emph{warga} margin does not survive ($p = 0.28$). On the
+definition-stable gate the same comparison does not attenuate the estimate at all
 (Table~\ref{tab:gate_primary}), which is why Section~\ref{subsec:preferred} rests
 on it.
 
@@ -1236,8 +1236,8 @@ village clustering understates uncertainty when earthquakes assign treatment.
 \label{subsec:honestdid}
 This is the constraint that actually binds, not the pre-trend tests. On the
 preferred specification, the composite identified set excludes zero at
-$\bar{M} = 0.25$ ($[-0.034,\,-0.005]$) and admits it at $\bar{M} = 0.50$
-($[-0.039,\,-0.000]$). The definition-stable \emph{warga} target breaks down an
+$\bar{M} = 0.25$ ($[-0.032,\,-0.004]$) and admits it at $\bar{M} = 0.50$
+($[-0.037,\,0.000]$). The definition-stable \emph{warga} target breaks down an
 order of magnitude earlier, at $\bar{M}$ between $0.05$ and $0.10$. That bound
 comes from Sun--Abraham, however, and $\bar{M}$ is not comparable across
 estimators (Appendix~\ref{app:honestdid}).
@@ -2316,7 +2316,7 @@ the Sun--Abraham event study alongside it.
 Table~\ref{tab:honestpref} gives the identified set under
 $\Delta^{RM}(\bar{M})$ for the composite outcome on the preferred village and
 province-by-wave specification. It excludes zero at $\bar{M} = 0.25$
-($[-0.034,\,-0.005]$) and admits it at $\bar{M} = 0.50$ ($[-0.039,\,-0.000]$).
+($[-0.032,\,-0.004]$) and admits it at $\bar{M} = 0.50$ ($[-0.037,\,0.000]$).
 That is the number quoted in Section~\ref{sec:robustness}, and it is the binding
 constraint on the level result: a post-treatment violation of parallel trends
 half as large as the largest pre-treatment deviation is enough to admit a zero
