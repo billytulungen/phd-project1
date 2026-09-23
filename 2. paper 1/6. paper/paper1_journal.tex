@@ -160,8 +160,9 @@
     local order, and no single outcome separates these readings. We
     therefore use several. The same village head, on the same form and recall
     window, also reports theft, robbery and assault, and these acts differ in what they
-    demand of offenders. Communal violence falls while
-    theft does not follow it down, and robbery and assault do not follow theft.
+    demand of offenders. Communal violence falls while the
+    individually executed acts do not follow it down: on a proportional scale
+    theft and assault both rise, and robbery is flat.
     We defend this divergence between the four acts rather than the size of
     theft's own rise. The evidence is consistent with a loss of the
     organisational capacity that collective violence requires and stealth theft
@@ -180,7 +181,7 @@
     \noindent\textbf{Highlights}
     \begin{itemize}\setlength{\itemsep}{0.15em}
       \item First damaging shaking cuts reported mass brawls by 1.7 points on a 6.7\% base
-      \item Theft does not fall with it, and robbery and assault do not follow theft
+      \item Individually executed acts do not fall with it; theft and assault rise
       \item One reporter and one form: common reporting shifts drop out of the contrast
       \item The pattern fits a loss of organisational capacity, not a change in motive
       \item A first-time-conflict margin fails its own pre-exposure falsification test
@@ -268,8 +269,9 @@ errors respect the correlation of a village's own outcomes. Under the
 specification our selection rule prefers, communal conflict falls by $1.7$
 points, and the same model estimated as a Poisson puts that at $28$ percent of
 the base. Equality of the theft and communal responses is rejected on both
-scales ($p = 0.003$ linear, $p < 0.001$ proportional). Robbery and assault do
-not follow theft. Taken to the earthquake, the unit at which treatment is
+scales ($p = 0.003$ linear, $p < 0.001$ proportional). Robbery does not follow
+theft. Assault does, but only on the proportional scale, and we return to that
+below because it matters for how the contrast should be read. Taken to the earthquake, the unit at which treatment is
 actually assigned, the gap between theft and the definition-stable communal
 series reaches $7.6$ points under treated-village weighting and $6.3$ points
 under an equal-event mean ($p = 0.023$). It is positive in $12$ of the $19$
@@ -290,8 +292,14 @@ local order genuinely collapsed, all four would rise. If the motive for predatio
 strengthened, theft and robbery would rise together, since both are acquisitive.
 What we observe is none of these. What we observe is
 coordination-intensive violence down, theft not following it down, robbery down
-by less, and assault unmoved. Whether theft also \emph{rises} depends on the
-specification, and nothing below turns on it. The
+by less, and assault either flat or rising depending on the scale. Assault is the
+one act whose reading changes with the scale: it is indistinguishable from zero
+in levels and rises by $15$ percent under the Poisson. We report the rise rather
+than the null because the Poisson is the scale we argue is the right one, and
+because an individually executed assault is on the far side of the same divide
+that the argument rests on. It does weaken any claim that theft is the sole act
+moving up. Whether theft \emph{rises} depends on the specification, and nothing
+below turns on it. The
 pattern is most consistent with a loss of the organisational capacity that
 collective violence requires and stealth theft does not.
 
@@ -352,7 +360,8 @@ and one that both \citet{koubi2019} and \citet{burke_et_al2015} call for. We
 observe not only \emph{whether} the shock moves conflict, but \emph{which forms
 of disorder} move, in which directions, and for \emph{whom}. Theft does not fall on the
 same census forms on which communal conflict falls, robbery falls by less,
-assault does not move, and high-involvement collective action weakens. The pattern fits
+assault does not fall either and rises proportionally, and high-involvement
+collective action weakens. The pattern fits
 degraded capacity for organised collective action. It is hard to reconcile with a
 uniform reporting shock, or with an opportunity-cost account in which income
 destruction raises all forms of violence (\citealt{becker1968};
@@ -645,7 +654,13 @@ Every three years, enumerators from BPS visit every village in Indonesia. Among
 the hundreds of questions they put to the village head is the one at the centre of
 this paper: in the past twelve months, has any intergroup conflict or mass brawl
 occurred here? The answer is yes or no. That is our main outcome, and it comes
-from the Village Potential Survey, PODES. What makes it valuable is that it is a
+from the Village Potential Survey, PODES. The panel opens in 2005 rather than
+earlier because 2005 is the first round whose questionnaire asks specifically
+about \textit{perkelahian massal}, a mass brawl. PODES itself runs back further,
+and the 2003 round does carry a conflict item, but it asks about
+\textit{konflik} in general, a broader and differently bounded concept. Splicing
+it on would introduce exactly the kind of definitional break we document below
+for the subtype composite, so we use 2003 only for baseline covariates. What makes it valuable is that it is a
 census, not a sample. Every village is asked in every wave. Coverage therefore
 does not depend on whether a journalist happened to visit, or on whether the road
 was passable. That dependence is the central weakness of event-based conflict data
@@ -962,8 +977,13 @@ cohorts evolve in parallel with those of not-yet-treated villages
 
 The first looks at the average. Pre-treatment coefficients are cumulative
 deviations from the omitted wave immediately before first exposure, and their
-average is small and insignificant for either outcome ($0.8$ percentage points,
-$p = 0.33$, on the composite; $0.4$ points, $p = 0.56$, on \emph{warga}). The
+average is small and insignificant for either outcome. We give the signs, because
+they matter for what the drift would do: the average is $-0.8$ percentage points
+($p = 0.33$) on the composite and $-0.4$ points ($p = 0.56$) on \emph{warga}.
+Conditional on the covariates, that is, the pre-period drifts in the \emph{same}
+direction as the estimated effect rather than against it, which is the less
+comfortable of the two possibilities and not the one the unconditional series
+suggests. The
 second is less reassuring. A joint Wald test of all pre-treatment group-time
 coefficients, which does not net offsetting signs against each other,
 \emph{rejects} for the composite ($\chi^{2}(15) = 37.5$, $p = 0.001$) and, less
@@ -1104,9 +1124,14 @@ entirely still has the paper's argument.
 \subsection{The Effect on Reported Mass Brawls}
 \label{subsec:preferred}
 
-Start with the number. Estimating Equation~\eqref{eq:preferred}, with its village
-and province-by-wave effects, first exposure at MMI $\geq$ VI lowers reported mass
-brawls by $1.73$ percentage points ($p < 0.001$). The pre-exposure mean among
+Start with the number. Under the village and province-by-wave effects of
+Equation~\eqref{eq:preferred}, estimated without its covariate block so that the
+gate is measured on the widest sample the design allows, first exposure at
+MMI $\geq$ VI lowers reported mass brawls by $1.73$ percentage points
+($p < 0.001$). Adding the baseline-by-wave controls is what
+Table~\ref{tab:preferred} reports for the subtype composite, and it moves that
+estimate from $1.5$ to $1.6$ points; we note the difference rather than let
+Equation~\eqref{eq:preferred} stand for a specification it did not produce. The pre-exposure mean among
 eventually exposed villages is $6.7$ percent. So the decline is $26$ percent of
 what these villages reported before they were shaken.
 
@@ -1411,7 +1436,14 @@ percent base. We re-estimate the same stacked specification as a fixed-effects
 Poisson model, in which coefficients are proportional responses. The divergence
 survives. Communal conflict falls by $31$ percent while theft rises by $14$
 percent, and equality is rejected ($p < 0.001$), including against the
-definition-stable series ($p = 0.003$). The Poisson figure is the proportional
+definition-stable series ($p = 0.003$). We give all five so that the scale is not
+reported selectively: robbery is flat at $-5.7$ percent ($p = 0.46$), \emph{warga}
+falls by $17$ percent ($p = 0.08$), and assault \emph{rises} by $15$ percent
+($p = 0.02$), marginally more than theft. Assault is null in levels, so this is
+the one outcome whose verdict turns on the scale. Since we have just argued the
+proportional scale is the one to read, the consistent thing is to take the rise:
+two individually executed acts move up, the coordination-intensive one moves
+sharply down, and the act in between does not move. The Poisson figure is the proportional
 effect to read, not the ratio of the linear coefficient to the pooled base.
 Villages that are eventually exposed report communal conflict at $6.2$ percent
 before exposure rather than at the pooled $2.6$ percent, and $2.2$ points against
@@ -1420,15 +1452,16 @@ that base is a decline of about a third, which is what the Poisson returns.
 All three equality contrasts survive kabupaten clustering. And correcting the
 five per-outcome $p$-values for multiple testing leaves the communal,
 \emph{warga} and robbery declines and theft's rise significant at 5 percent, with
-assault the single null ($q = 0.864$;
-Table~\ref{tab:composition_common_nb2005}). Supplementary Material Section~\ref{app:comp_assumption}
+assault the single null \emph{in levels} ($q = 0.864$;
+Table~\ref{tab:composition_common_nb2005}); on the proportional scale it is not
+null but positive. Supplementary Material Section~\ref{app:comp_assumption}
 reports the full proportional estimates, the robbery and assault coefficients,
 and the clustered and corrected variants.
 
 Estimated outcome by outcome under the CS(2021) benchmark, the same gradient
 appears (Supplementary Material Table~\ref{tab:mechanism_crime_nb2005}): theft rises by $6.4$
-percentage points, robbery does not rise, assault is null and communal conflict
-falls. But theft's own pre-trend fails there ($3.0$ percentage points,
+percentage points, robbery does not rise, assault is null on that linear scale
+and communal conflict falls. But theft's own pre-trend fails there ($3.0$ percentage points,
 $p < 0.01$). Theft can also rise from weaker guardianship, abandoned dwellings,
 aid inflows, or changed reporting. So the benchmark supports the \emph{contrast}
 with communal conflict rather than a claim about theft's level
@@ -1847,8 +1880,9 @@ Consider the estimates. On one common sample of village-waves, first exposure at
 MMI $\geq$ VI lowers reported communal conflict by $2.2$ percentage points
 against a $2.6$ percent base, and by $1.7$ points once province-by-wave effects
 are imposed. The same specification estimated as a Poisson, which reports
-proportional rather than absolute responses, puts that at rather more than a quarter of the base. Reported theft does not fall with it. Robbery falls by less than communal
-violence does, and assault does not move. Under
+proportional rather than absolute responses, puts that at rather more than a quarter of the base. Reported theft does not fall with it, and assault rises by $15$ percent on that
+same proportional scale. Robbery falls by less than communal
+violence does, and is the one act that moves in neither direction. Under
 the preferred specification, theft and communal responses differ on the linear
 ($p = 0.003$) and proportional ($p < 0.001$) scales. Against definition-stable
 \emph{warga}, equality rejects under wave effects but sits just outside 5 percent
