@@ -964,8 +964,16 @@ average is small and insignificant for either outcome ($0.8$ percentage points,
 $p = 0.33$, on the composite; $0.4$ points, $p = 0.56$, on \emph{warga}). The
 second is less reassuring. A joint Wald test of all pre-treatment group-time
 coefficients, which does not net offsetting signs against each other,
-\emph{rejects} for the composite ($\chi^{2}(15) = 42.9$, $p < 0.001$) and, less
-strongly, for \emph{warga} ($\chi^{2}(15) = 29.4$, $p = 0.014$).
+\emph{rejects} for the composite ($\chi^{2}(15) = 37.5$, $p = 0.001$) and, less
+strongly, for \emph{warga} ($\chi^{2}(15) = 28.8$, $p = 0.017$). That verdict is
+not invariant to the covariates, and we report the whole surface rather than one
+cell of it (Appendix~\ref{app:pretrend_families},
+Table~\ref{tab:pretrend_verdict}): without regional controls the rejection is
+decisive on both outcomes, and once province and region effects enter it is
+marginal, with the composite at $p = 0.053$. The direction of that movement is
+what the specification argument of Section~\ref{subsec:specrule} predicts, and we
+draw no comfort from the marginal cell: on any of these covariate sets the
+wave-effects panel fails a test the preferred specification passes.
 
 Two features bound that rejection. It is specific to wave fixed effects. And the
 residual drift runs against the finding rather than toward it, so it biases a
@@ -1137,10 +1145,13 @@ effects alone the same leads are jointly marginal ($p = 0.07$) and reject once
 the binned endpoint is included ($p = 0.005$). That is a further reason to prefer
 the province-by-wave counterfactual, not a reason to doubt it.
 
-But we will not call that record clean, for two reasons. First, non-rejection
-buys little here. At $2.802$ times its standard error, the largest lead could
-detect only a pre-trend of $0.028$ against an effect of $0.018$. A violation
-would have to be half again as large as the effect to be detected
+But we will not call that record clean, for two reasons. First, non-rejection buys
+only what the test's power is worth. A linear differential trend of half a
+percentage point per wave escapes this pre-test half the time, and on the gate a
+trend that size would have to run the length of the observed pre-period to
+accumulate to the estimated effect
+(Appendix~\ref{app:pretrend_families}, Table~\ref{tab:pretrends_power}). That
+makes passing informative here, and close to uninformative on \emph{warga}
 \citep{roth2022}. Second, the constraint that actually binds is not the pre-trend
 test but the relative-magnitudes bound. And there the gate is no more robust than
 the subtype composite. The identified set for its first post-exposure effect
@@ -1257,8 +1268,8 @@ level. It does not. Imposing a non-negative differential trend pushes the
 breakdown value past $\bar{M} = 64$ on the composite, but that number is an
 artefact rather than a finding: with a negative estimate and a non-negative bias
 imposed, the restriction bounds the effect above by the estimate itself, so the
-identified set stops widening upward as $\bar{M}$ grows, settles near $-0.004$
-and never reaches zero. The sign then follows from the restriction rather than
+identified set stops widening upward as $\bar{M}$ grows: its upper end holds
+about $0.4$ of a percentage point below zero and never reaches it. The sign then follows from the restriction rather than
 from the data, and the breakdown statistic stops measuring anything. The opposite
 restriction lowers the bound slightly, to $0.44$. On the definition-stable series
 every restricted class breaks down at $\bar{M} = 0$, because that coefficient is
@@ -1582,8 +1593,8 @@ Table~\ref{tab:signal_moderator} interacts first exposure with signal presence a
 the 2005 baseline, a value fixed before any identified cohort is treated and held
 by $76.4$ percent of villages. The interaction is negative and significant on
 both outcomes and under both fixed-effects regimes. The split is stark: among
-villages with no baseline signal the effect is $-0.0014$ (standard error
-$0.0065$), indistinguishable from zero, against a decline of $2.2$ percentage
+villages with no baseline signal the effect is $0.1$ percentage points with a
+standard error of $0.7$, indistinguishable from zero, against a decline of $2.2$
 points among villages that had it. Two features make this the strongest mechanism
 evidence in the paper. The moderator is pre-determined, so it cannot have
 responded to the shock, which is the standard route in this literature
@@ -1630,8 +1641,9 @@ established by it, and a roster that grows while theft rises is not evidence for
 us. The security-post result we cannot place at all: if lapsed guardianship drove
 theft, the rise should concentrate where there was a post to lose, and it does
 not. One null is precise rather than uninformative. First exposure does not produce a
-disaster early-warning system: $+0.009$ (standard error $0.011$) against a base of
-$11.6$ percent, with a pre-trend that passes ($p = 0.45$). The competing
+disaster early-warning system: $0.9$ percentage points with a standard error of
+$1.1$, against a base of $11.6$ percent, and a pre-trend that passes
+($p = 0.45$). The competing
 state-capacity reading is therefore not driving the result. The conclusion has to be
 stated plainly. The direct input measures do not corroborate the capacity
 reading; what carries our evidence is the pattern across the four acts and the
@@ -1647,8 +1659,8 @@ polarisation points the same way (Supplementary Material Section~\ref{app:mech_n
 \paragraph{The contrast in event time.} The falsification the first-time margin
 fails has to be put to the contrast this paper rests on. It does better, but not
 cleanly. Under the preferred effects, the three interior pre-exposure
-coefficients of the theft-minus-communal difference are $2.7$, $-0.9$ and $-0.1$
-percentage points, and their joint test does not reject ($p = 0.31$). The
+coefficients of the theft-minus-communal difference are $2.7$ percentage points,
+then $0.9$ and $0.1$ points in the opposite direction, and their joint test does not reject ($p = 0.31$). The
 difference then rises to $2.5$ percentage points in the exposure wave and $4.0$
 points afterward. The binned distant endpoint remains $4.5$ points
 (Section~\ref{subsec:crime_discrimination}), and that term suggests a
@@ -1973,22 +1985,65 @@ displaces the wave-of-exposure estimate by about $0.004$, again toward zero.
 
 \subsection*{Pre-test power}
 
-We also ask whether the test had the power to detect a violation in the first place
-\citep{roth2022}, and two points follow. The calculation refers to the pre-test the
+A test that passes is worth only as much as its power, and a weak test always
+passes \citep{roth2022}. We therefore ask directly how large a differential trend
+this pre-test would miss, on the specification we actually use rather than on the
+wave-effects panel it rejects. The calculation refers to the pre-test the
 \texttt{pretrends} package implements, which flags a violation when any individual
 pre-treatment coefficient is significant, and not to the joint Wald test reported
-above. First, a pre-trend large enough to survive
-the test would displace the estimate \emph{toward} zero, not away from it, so it
-would understate rather than manufacture the negative composite effect, the same
-direction as the growth imbalance in Supplementary Material Section~\ref{app:covtrends}. Second, and less
-comfortably, the \emph{warga} effect is small relative to the violation the test
-would miss half the time: a linear pre-trend of $+0.0046$ per wave on the
-Callaway--Sant'Anna estimates accumulates over two waves to more than the pooled
-\emph{warga} ATT of $-0.0075$. We therefore do not
-read ``\emph{warga} passes its pre-trend test'' as evidence in its own right, and
-rest the definition-stability argument on the composition contrast of
+above. Table~\ref{tab:pretrends_power} reports it for the three communal
+outcomes, and Figure~\ref{fig:pretrends_power} shows what that means for the two
+that matter.
+
+The answer differs sharply by outcome, and it lines up with the choice
+Section~\ref{subsec:preferred} makes. On the gate, a linear trend of half a
+percentage point per wave escapes the test half the time, and a trend of that size
+needs about three and a half waves, which is the whole observed pre-period, to
+accumulate to the estimated effect. The composite behaves the same way. Passing
+there is therefore informative, though not decisive. On \emph{warga} it is close
+to uninformative: the trend the test misses half the time accumulates to the whole
+estimated effect in under a wave and a half. We therefore do not read
+``\emph{warga} passes its pre-trend test'' as evidence in its own right, and rest
+the definition-stability argument on the composition contrast of
 Section~\ref{subsec:crime_discrimination}, which rests on a different assumption
 rather than on none, and which we state there.
+
+One direction is worth recording alongside this. A pre-trend large enough to
+survive the test would displace the estimate \emph{toward} zero rather than away
+from it, so it would understate rather than manufacture the communal decline, the
+same direction as the growth imbalance in Supplementary Material
+Section~\ref{app:covtrends}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{What the Pre-Trend Test Would Miss\\
+    \textit{Takeaway: on the gate and the composite a trend big enough to explain
+    the effect would have to run the length of the pre-period to escape the test;
+    on \emph{warga} it would not, which is why passing there carries little
+    weight.}}
+  \label{tab:pretrends_power}
+  \small
+  \input{tables/tab_pretrends_power_nb2005.tex}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_pretrends_power_nb2005.pdf}
+  \caption{What a Passing Pre-Test Still Permits\\
+    \textit{On the gate the effect falls well clear of the largest trend the test
+    would miss; on \emph{warga} it does not, which is the same contrast
+    Table~\ref{tab:pretrends_power} makes in numbers.}\\
+    \footnotesize\textit{Note:} Points are the event-study coefficients on the
+    preferred specification with $95$ percent village-clustered intervals; the
+    wave before first exposure is the omitted category. The dashed line is the
+    linear differential trend that the pre-test of \citet{roth2022} would reject
+    only half the time, computed separately for each outcome. Where the points
+    after exposure lie far below that line, a trend the test could plausibly have
+    missed cannot account for the estimate; where they lie along it, it can. The
+    binned endpoint is excluded because it occupies no single position in event
+    time.}
+  \label{fig:pretrends_power}
+\end{figure}
 
 \subsection*{The pre-trend verdict across estimator families}
 
@@ -1996,11 +2051,25 @@ The pre-trend verdict turns on the fixed-effect structure rather than on the
 estimator, and we state the pattern in one place because it is the evidence
 behind the specification choice of Section~\ref{subsec:specrule}. Under wave
 fixed effects the joint pre-treatment test rejects in every estimator family we
-run: Callaway--Sant'Anna ($\chi^{2}(15) = 42.9$, $p < 0.001$ composite;
-$\chi^{2}(15) = 29.4$, $p = 0.014$ \emph{warga}), the imputation estimator of \citet{borusyak_et_al2024} (a lead two waves before
-exposure of $+0.023$, $p = 0.04$), a Sun--Abraham lead two waves before exposure significant at 5
-percent, and a nearest placebo of $0.010$ under the episodic estimator of
-\citet{dechaisemartin_dhaultfoeuille2026}. Under province-by-wave effects it
+run: Callaway--Sant'Anna ($\chi^{2}(15) = 37.5$, $p = 0.001$ composite;
+$\chi^{2}(15) = 28.8$, $p = 0.017$ \emph{warga}; Table~\ref{tab:pretrend_verdict}
+reports every covariate set, and the rejection weakens to marginal only once
+province and region effects enter), the imputation estimator of
+\citet{borusyak_et_al2024} (a lead two waves before exposure of $2.3$ percentage
+points, $p = 0.04$), a Sun--Abraham lead two waves before exposure significant at
+5 percent, and a nearest placebo of $1.0$ point under the episodic estimator of
+\citet{dechaisemartin_dhaultfoeuille2026}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The Pre-Trend Verdict Under Callaway--Sant'Anna, by Covariate Set\\
+    \textit{Takeaway: on the wave-effects panel the pre-trend test rejects for
+    both outcomes under every covariate set, decisively without regional controls
+    and marginally once province and region effects enter.}}
+  \label{tab:pretrend_verdict}
+  \small
+  \input{tables/tab_pretrend_verdict_nb2005.tex}
+\end{table} Under province-by-wave effects it
 passes in every family that can absorb them: the dynamic specification
 ($p = 0.68$ composite, $p = 0.66$ \emph{warga}), the saturated Sun--Abraham
 event study of Figure~\ref{fig:eventstudy_nb2005} ($\chi^{2}(5) = 4.67$,

@@ -1,0 +1,16 @@
+% tab_pretrends_power_nb2005.tex
+% DIBANGKITKAN OTOMATIS oleh 1. dofiles/38_pretrends_power_nb2005.R
+% JANGAN DIEDIT TANGAN.
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Trend the pre-test detects} & & \\
+\cmidrule(lr){2-3}
+Outcome & half the time & 80\% of the time & Effect & Waves to match \\
+ & (points per wave) & (points per wave) & (points) & the effect \\
+\midrule
+Subtype composite & 0.51 & 0.78 & 1.77 & 3.5 \\
+Mass-brawl gate & 0.54 & 0.82 & 1.83 & 3.4 \\
+\emph{Warga} subtype & 0.41 & 0.62 & 0.56 & 1.4 \\
+\bottomrule
+\multicolumn{5}{p{0.95\textwidth}}{\footnotesize \textit{Notes:} Power of the pre-trend test under the preferred specification, computed with the \texttt{pretrends} package of \citet{roth2022} on the three interior pre-exposure leads. Columns two and three give the linear differential trend, in percentage points per wave, that the test would reject with probability $0.5$ and $0.8$. The last column divides the exposure-wave effect by the trend detected half the time: it is the number of waves such a trend would need in order to accumulate to the estimated effect, so a small number means passing the pre-test carries little information. The binned endpoint is excluded because it occupies no single position in event time.}\\
+\end{tabular}

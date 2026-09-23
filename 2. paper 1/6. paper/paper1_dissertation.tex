@@ -1259,9 +1259,9 @@ immediately before first exposure, the standard event-study convention. The aver
 pre-treatment coefficient is small and insignificant for either outcome
 ($-0.0077$, $p = 0.33$ composite; $-0.0038$, $p = 0.56$ \emph{warga}). A joint Wald test of all pre-treatment group-time ATT($g,t$) coefficients does not
 net offsetting signs against each other, and it is less reassuring. It
-\emph{rejects} for the composite outcome ($\chi^{2}(15) = 42.9$, $p < 0.001$), and
+\emph{rejects} for the composite outcome ($\chi^{2}(15) = 37.5$, $p = 0.001$), and
 less strongly for the definition-stable \emph{warga} outcome as well
-($\chi^{2}(15) = 29.4$, $p = 0.014$). Two things bound what that rejection can imply. It is specific to wave fixed effects, though the comparison cannot be made with
+($\chi^{2}(15) = 28.8$, $p = 0.017$). Two things bound what that rejection can imply. It is specific to wave fixed effects, though the comparison cannot be made with
 the identical statistic. \texttt{csdid} cannot absorb interacted fixed effects, so
 the province-by-wave evidence comes from the joint test of the event-study leads
 rather than from the group-time Wald statistic. That test does not reject once province-by-wave effects absorb the
@@ -1338,8 +1338,8 @@ to the first survey wave enumerated \emph{after} the initial MMI$\geq$VI event
 removes that calendar artifact and returns the \emph{average} pre-trend to
 insignificance (composite $p = 0.33$; \emph{warga} $p = 0.56$). The averaged diagnostic is not the whole story, however. A joint Wald test over
 the pre-treatment group-time cells still rejects for the composite outcome
-($\chi^{2}(15) = 42.9$, $p < 0.001$). It also rejects, less strongly, for the
-definition-stable \emph{warga} outcome ($\chi^{2}(15) = 29.4$, $p = 0.014$). We therefore carry the pre-trend as
+($\chi^{2}(15) = 37.5$, $p = 0.001$). It also rejects, less strongly, for the
+definition-stable \emph{warga} outcome ($\chi^{2}(15) = 28.8$, $p = 0.017$). We therefore carry the pre-trend as
 an open caveat rather than a settled diagnostic. Section~\ref{sec:robustness} discloses the individual
 leads in full and reports the HonestDiD sensitivity bounds
 (Section~\ref{subsec:honestdid}), which are the binding constraint on what this
@@ -1891,9 +1891,9 @@ small and insignificant for both outcomes ($p = 0.33$ composite, $p = 0.56$
 post-treatment decline. The averaged diagnostic conceals two things, however. An individual lead two waves
 before exposure is marginally significant at the 10 percent level ($+0.013$,
 $p = 0.07$). And a joint Wald test over all pre-treatment group-time cells rejects
-for the composite outcome ($\chi^{2}(15) = 42.9$, $p < 0.001$) and for the
+for the composite outcome ($\chi^{2}(15) = 37.5$, $p = 0.001$) and for the
 definition-stable
-\emph{warga} outcome as well ($\chi^{2}(15) = 29.4$, $p = 0.014$). We therefore do
+\emph{warga} outcome as well ($\chi^{2}(15) = 28.8$, $p = 0.017$). We therefore do
 not read either pre-period as a clean pass. The pre-test has roughly even odds of missing a violation large
 enough to matter here (Section~\ref{sec:identification}), and the HonestDiD bounds
 of Section~\ref{subsec:honestdid} show that the aggregate post-treatment estimate
@@ -1971,8 +1971,8 @@ The pre-trend verdict turns on the fixed-effect structure rather than on the
 estimator. We state the pattern in one place, because it is the evidence behind
 the specification choice of Section~\ref{subsec:specrule}. Under wave fixed effects, the joint pre-treatment test rejects in every estimator
 family we run. Callaway--Sant'Anna rejects for both outcomes
-($\chi^{2}(15) = 42.9$, $p < 0.001$ composite; $\chi^{2}(15) = 29.4$,
-$p = 0.014$ \emph{warga}). The imputation estimator of
+($\chi^{2}(15) = 37.5$, $p = 0.001$ composite; $\chi^{2}(15) = 28.8$,
+$p = 0.017$ \emph{warga}). The imputation estimator of
 \citet{borusyak_et_al2024} returns a lead two waves before exposure of $+0.023$
 ($p = 0.04$). A Sun--Abraham lead at the same horizon is significant at 5 percent.
 And the episodic estimator of \citet{dechaisemartin_dhaultfoeuille2026} gives a
@@ -3832,8 +3832,8 @@ gives $-0.0177$; its own pre-trend is itself positive and rejects
 ($+0.0151$, $p < 0.01$), which again works against the finding, not for it. Conditional on the covariates, the two summary pre-trend diagnostics give a mixed
 verdict. The average lead is insignificant for both outcomes. But a joint Wald
 test over the pre-treatment group-time cells rejects for the composite
-($\chi^{2}(15) = 42.9$, $p < 0.001$), and also for the definition-stable
-\emph{warga} outcome ($\chi^{2}(15) = 29.4$, $p = 0.014$; Appendix
+($\chi^{2}(15) = 37.5$, $p = 0.001$), and also for the definition-stable
+\emph{warga} outcome ($\chi^{2}(15) = 28.8$, $p = 0.017$; Appendix
 Figure~\ref{fig:eventstudy_appendix}). We therefore
 do not treat either pre-period as clean. What further limits the claim is the
 power of these tests and the sensitivity bounds, which we turn to next.
