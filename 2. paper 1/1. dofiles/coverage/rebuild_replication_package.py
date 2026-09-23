@@ -98,8 +98,18 @@ reg_paths = [p for _, p in REG]
 print(f"[master] {len(REG)} langkah terdaftar, {len(set(reg_paths))} skrip unik")
 
 # ── penutupan transitif: helper yang dipanggil anak ────────────────────────
+# [2026-09-23] Lima skrip R ditambahkan. Master menjalankan R secara MANUAL
+# (lihat komentar B2.6c dan B7.9b), sehingga skrip R tidak pernah muncul sebagai
+# langkah terdaftar dan karenanya tidak ikut terkirim. Deposit lalu MENYEBUT
+# skrip yang tidak ada di dalamnya, yang persis kegagalan yang membuat deposit
+# memanggil "1. dofiles/" 204 kali. Sekarang dikirim eksplisit.
 EXTRA = ["1. dofiles/_reassert_pystep.do", "1. dofiles/99_cleanup_temp.py",
-         "1. dofiles/08_honestdid_r_dcdh_nb2005.R"]
+         "1. dofiles/08_honestdid_r_dcdh_nb2005.R",
+         "1. dofiles/37b_honestdid_signrestrict.R",
+         "1. dofiles/37c_honestdid_refine_ceiling.R",
+         "1. dofiles/37e_honestdid_signrestrict_noctrl.R",
+         "1. dofiles/37f_honestdid_refine_noctrl.R",
+         "1. dofiles/38_pretrends_power_nb2005.R"]
 ship, queue = [], list(dict.fromkeys(reg_paths + EXTRA))
 seen = set()
 while queue:
@@ -585,6 +595,13 @@ replication_package/                 (rebuilt {TODAY})
 │   ├── coverage/          table builders, numbers_auto builder, verification gates (Z.1b-Z.1i)
 │   └── *.do               analysis, robustness, mechanisms, figures (Tier B)
 └── paper/                 manuscript as submitted; \\graphicspath rewritten to figures/
+
+**Compiling the manuscripts.** `paper1_journal.tex` and `paper1_supplement.tex`
+reference each other through `xr`, so the order matters: compile the supplement
+first, then the journal, then repeat once. Compiling the journal on its own
+leaves roughly sixty cross-references undefined, because the supplement's `.aux`
+does not yet exist. Both files compile with zero undefined references in that
+order.
     ├── paper1_journal.{{tex,pdf,bbl}}     main text + appendix
     ├── paper1_supplement.{{tex,pdf,bbl}}  supplementary material
     ├── references.bib, numbers_auto.tex, STRUKTUR_NASKAH.md

@@ -1165,7 +1165,7 @@ the parallel-trends requirement.
 Treatment is assigned by earthquakes, not by villages, so village clustering
 overstates precision. We estimate effects across the $19$ usable shocks and
 resample whole earthquakes. The treated-village-weighted mean is a decline of
-$1.7$ percentage points, with a block-bootstrap $95$ percent interval of
+$1.6$ percentage points, with a block-bootstrap $95$ percent interval of
 $[-0.036, -0.000]$ and $p = 0.046$. It is negative in $12$ of $19$ events, with a
 leave-one-out range of $[-0.023, -0.011]$. But give every earthquake equal
 weight, so that a shock treating twenty villages counts the same as one treating
@@ -1376,7 +1376,7 @@ specification we report.
 There is an objection to answer first. The composite changes definition in 2008,
 so could the result be an artefact of that? We anchor the contrast on
 \emph{warga}, the civilian-versus-civilian subtype with near-stable wording. It
-falls by $0.9$ percentage points ($p = 0.002$). Equality with theft is rejected
+falls by $0.8$ percentage points ($p = 0.002$). Equality with theft is rejected
 ($p < 0.001$), including under kabupaten clustering
 (Supplementary Material Section~\ref{app:comp_assumption}).
 
@@ -2008,6 +2008,33 @@ the definition-stability argument on the composition contrast of
 Section~\ref{subsec:crime_discrimination}, which rests on a different assumption
 rather than on none, and which we state there.
 
+The likelihood ratios in the same table sharpen that comparison and then qualify
+it. Under the linear trend the coefficients we observe are three times more
+likely under parallel trends than under the violation on the composite, and twice
+as likely on the gate; on \emph{warga} they are two and a half times more likely
+under the \emph{violation}. That is a stronger statement against reading
+\emph{warga}'s passing pre-test as evidence than the ratio of magnitudes alone
+delivers. The qualification is that this vulnerability belongs to a straight
+line. The competing account this appendix names is mean reversion, which is not
+linear, so we repeat the exercise for a convex violation calibrated to the same
+power. That reverses the ranking: the observed coefficients are then far more
+likely under parallel trends on all three outcomes, and on \emph{warga} most of
+all. What the \emph{warga} pre-test cannot rule out is a trend that runs straight
+through the pre-period, not one that accelerates.
+
+Figure~\ref{fig:pretrends_power} puts the same calculation in event time, and it
+shows one thing the ratios cannot. The path the coefficients would be expected to
+trace under that hypothesised trend, \emph{conditional on the pre-test passing},
+lies almost on top of the trend itself, never separating from it by more than a
+quarter of a percentage point on either outcome. Conditioning on a passed
+pre-test therefore removes very little of the violation the test was meant to
+catch, and that is the precise sense in which a passing test is weak evidence
+rather than none. What separates the two outcomes is how far the coefficients we
+actually observe fall below that expected path once exposure arrives: on the gate
+the gap is more than twice the one on \emph{warga}, in the wave of exposure and
+in the wave after alike. That is the same contrast the ratios state, read off the
+event-time path rather than off a single summary.
+
 One direction is worth recording alongside this. A pre-trend large enough to
 survive the test would displace the estimate \emph{toward} zero rather than away
 from it, so it would understate rather than manufacture the communal decline, the
@@ -2030,18 +2057,23 @@ Section~\ref{app:covtrends}.
   \centering
   \includegraphics[width=\textwidth]{fig_pretrends_power_nb2005.pdf}
   \caption{What a Passing Pre-Test Still Permits\\
-    \textit{On the gate the effect falls well clear of the largest trend the test
-    would miss; on \emph{warga} it does not, which is the same contrast
-    Table~\ref{tab:pretrends_power} makes in numbers.}\\
-    \footnotesize\textit{Note:} Points are the event-study coefficients on the
-    preferred specification with $95$ percent village-clustered intervals; the
-    wave before first exposure is the omitted category. The dashed line is the
-    linear differential trend that the pre-test of \citet{roth2022} would reject
-    only half the time, computed separately for each outcome. Where the points
-    after exposure lie far below that line, a trend the test could plausibly have
-    missed cannot account for the estimate; where they lie along it, it can. The
-    binned endpoint is excluded because it occupies no single position in event
-    time.}
+    \textit{Both outcomes fall below the trend the test would miss, but the gate
+    falls more than twice as far, which is the contrast
+    Table~\ref{tab:pretrends_power} states in numbers.}\\
+    \footnotesize\textit{Note:} Three series, following \citet{roth2022}. Filled
+    circles are the event-study coefficients on the preferred specification, with
+    $95$ percent village-clustered intervals; the wave before first exposure is the
+    omitted category. The dashed line is the linear differential trend that the
+    pre-test would reject only half the time, computed separately for each
+    outcome. The dot-dashed line is what the coefficients would be expected to
+    look like under that trend \emph{conditional on the pre-test passing}; it sits
+    almost on top of the trend itself, which is the point of the exercise, because
+    conditioning on a passed pre-test removes very little of the trend it was
+    supposed to detect. The reading is the vertical distance between the observed
+    points after exposure and those two lines: $2.6$ percentage points on the gate
+    in the wave of exposure and $3.7$ in the wave after, against $1.1$ and $1.7$
+    on \emph{warga}. The binned endpoint is excluded because it
+    occupies no single position in event time.}
   \label{fig:pretrends_power}
 \end{figure}
 
@@ -2249,9 +2281,9 @@ This appendix carries the detail of the average effect that Section~\ref{subsec:
 Table~\ref{tab:preferred} reports the specification selected by the rule of
 Section~\ref{subsec:specrule}: village and province~$\times$~wave fixed effects,
 always-treated cohort excluded. First exposure to damage-level shaking lowers the
-probability that a village reports communal conflict by 1.7 percentage points
+probability that a village reports communal conflict by 1.6 percentage points
 against a pre-exposure mean of 6.2 percent, a reduction of roughly a quarter. The
-estimate is 1.5 points without covariates and 1.7 with them, so it does not rest
+estimate is 1.5 points without covariates and 1.6 with them, so it does not rest
 on the control set.
 
 It does not rest on \emph{how} the covariates enter either, which is a separate

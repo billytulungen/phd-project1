@@ -46,10 +46,21 @@ for (y in c("conflict_any","conflict_gate","conflict_warga")) {
   cat(sprintf("\n=== %s ===\n", y)); print(df)
   cat(sprintf("  RESULT %s slope50 = %.5f per wave | lag0 = %.5f | waves-to-match = %.2f\n",
               y, slope50, att, abs(att)/slope50))
+  powq <- function(c) pretrends(betahat = bb, sigma = VV, deltatrue = c*(TVEC-REF)^2,
+                                tVec = TVEC, referencePeriod = REF)$df_power$Power[1]
+  lo <- 0; hi <- 1
+  while (powq(hi) < 0.5 && hi < 1e4) hi <- hi*2
+  for (k in 1:40) { mid <- (lo+hi)/2; if (powq(mid) < 0.5) lo <- mid else hi <- mid }
+  cq <- (lo+hi)/2
+  prq <- pretrends(betahat = bb, sigma = VV, deltatrue = cq*(TVEC-REF)^2,
+                   tVec = TVEC, referencePeriod = REF)
+  dq <- prq$df_power
+  cat(sprintf("  RESULT %s kuadratik c=%.6f power=%.3f LR=%.3f\n", y, cq, dq$Power[1], dq$`Likelihood.Ratio`[1]))
   rows[[length(rows)+1]] <- data.frame(
     outcome = y, slope50 = slope50, slope80 = slope80, lag0 = att,
     waves_to_match = abs(att)/slope50,
-    power_at_slope50 = df$Power[1], BF = df$`Bayes.Factor`[1], LR = df$`Likelihood.Ratio`[1])
+    power_at_slope50 = df$Power[1], BF = df$`Bayes.Factor`[1], LR = df$`Likelihood.Ratio`[1],
+    quad_c = cq, quad_power = dq$Power[1], quad_LR = dq$`Likelihood.Ratio`[1])
   flush.console()
 }
 res <- do.call(rbind, rows)
@@ -61,19 +72,19 @@ f <- function(x, d = 2) formatC(100*x, format = "f", digits = d)
 L <- c("% tab_pretrends_power_nb2005.tex",
        "% DIBANGKITKAN OTOMATIS oleh 1. dofiles/38_pretrends_power_nb2005.R",
        "% JANGAN DIEDIT TANGAN.",
-       "\\begin{tabular}{lcccc}", "\\toprule",
-       " & \\multicolumn{2}{c}{Trend the pre-test detects} & & \\\\",
-       "\\cmidrule(lr){2-3}",
-       "Outcome & half the time & 80\\% of the time & Effect & Waves to match \\\\",
-       " & (points per wave) & (points per wave) & (points) & the effect \\\\",
+       "\\begin{tabular}{lcccccc}", "\\toprule",
+       " & \\multicolumn{2}{c}{Trend detected} & & & \\multicolumn{2}{c}{Likelihood ratio} \\\\",
+       "\\cmidrule(lr){2-3}\\cmidrule(lr){6-7}",
+       "Outcome & half & 80\\% & Effect & Waves to & linear & quadratic \\\\",
+       " & \\multicolumn{2}{c}{(points per wave)} & (points) & match it & & \\\\",
        "\\midrule")
 for (i in seq_len(nrow(res))) {
-  L <- c(L, sprintf("%s & %s & %s & %s & %.1f \\\\", LBL[[res$outcome[i]]],
+  L <- c(L, sprintf("%s & %s & %s & %s & %.1f & %.2f & %.2f \\\\", LBL[[res$outcome[i]]],
                     f(res$slope50[i]), f(res$slope80[i]), f(abs(res$lag0[i])),
-                    res$waves_to_match[i]))
+                    res$waves_to_match[i], res$LR[i], res$quad_LR[i]))
 }
 L <- c(L, "\\bottomrule",
-  paste0("\\multicolumn{5}{p{0.95\\textwidth}}{\\footnotesize \\textit{Notes:} Power of the ",
+  paste0("\\multicolumn{7}{p{0.95\\textwidth}}{\\footnotesize \\textit{Notes:} Power of the ",
     "pre-trend test under the preferred specification, computed with the \\texttt{pretrends} ",
     "package of \\citet{roth2022} on the three interior pre-exposure leads. Columns two and three ",
     "give the linear differential trend, in percentage points per wave, that the test would ",
@@ -81,7 +92,12 @@ L <- c(L, "\\bottomrule",
     "the trend detected half the time: it is the number of waves such a trend would need in order ",
     "to accumulate to the estimated effect, so a small number means passing the pre-test carries ",
     "little information. The binned endpoint is excluded because it occupies no single position in ",
-    "event time.}\\\\"),
+    "event time. The likelihood ratio is the likelihood of the observed coefficients under the ",
+    "hypothesised trend relative to under parallel trends, so a value below one favours parallel ",
+    "trends and a value above one favours the trend. The quadratic column repeats the exercise for a ",
+    "convex violation calibrated to the same power, because mean reversion, the competing account the ",
+    "appendix names, is not linear. The Bayes factor the package also returns is omitted: at a fixed ",
+    "target power it is constant across outcomes by construction and carries no information here.}\\\\"),
   "\\end{tabular}")
 writeLines(L, "5. output/tables/tab_pretrends_power_nb2005.tex")
 file.copy("5. output/tables/tab_pretrends_power_nb2005.tex",
@@ -116,31 +132,50 @@ D$panel <- factor(D$panel, levels = unname(PANEL))
 D$lo <- D$betahat - 1.96*D$se
 D$hi <- D$betahat + 1.96*D$se
 
-LEG <- c(est = "Estimated effect, 95% CI",
-         tr  = "Differential trend the pre-test misses half the time")
-p <- ggplot(D, aes(x = t)) +
+# Tiga seri, mengikuti pretrends::pretrends() yang mengembalikan
+# event_plot (dua seri) dan event_plot_pretest (tiga). Yang ketiga,
+# meanAfterPretesting, justru inti argumen Roth: itulah bentuk event study yang
+# DIHARAPKAN muncul kalau tren hipotetis itu benar DAN pre-test-nya lolos. Kalau
+# ia mirip koefisien yang benar-benar diamati, lolos pre-test tidak memberi tahu
+# apa pun. Versi pertama figur ini hanya menggambar dua seri dan menghilangkannya.
+LV <- c("est","trend","postpre")
+LEG <- c(est     = "Estimated coefficients, 95% CI",
+         trend   = "Hypothesized trend",
+         postpre = "Expectation after pre-testing")
+E <- rbind(
+  data.frame(t = D$t, y = D$betahat,             panel = D$panel, series = "est"),
+  data.frame(t = D$t, y = D$deltatrue,           panel = D$panel, series = "trend"),
+  data.frame(t = D$t, y = D$meanAfterPretesting, panel = D$panel, series = "postpre"))
+E$series <- factor(E$series, levels = LV)
+CI <- subset(E, series == "est")
+CI$lo <- D$lo[match(paste(CI$t, CI$panel), paste(D$t, D$panel))]
+CI$hi <- D$hi[match(paste(CI$t, CI$panel), paste(D$t, D$panel))]
+
+p <- ggplot(E, aes(x = t, y = y, colour = series, shape = series, linetype = series)) +
   geom_hline(yintercept = 0, colour = "grey55", linewidth = 0.3) +
   geom_vline(xintercept = -1, colour = "grey80", linetype = "dotted", linewidth = 0.3) +
-  geom_line(aes(y = deltatrue, colour = "tr"), linetype = "dashed", linewidth = 0.6) +
-  geom_point(aes(y = deltatrue, colour = "tr"), size = 1.1, shape = 17) +
-  geom_errorbar(aes(ymin = lo, ymax = hi, colour = "est"), width = 0.12, linewidth = 0.4) +
-  geom_point(aes(y = betahat, colour = "est"), size = 1.6) +
+  geom_line(data = subset(E, series != "est"), linewidth = 0.55) +
+  geom_errorbar(data = CI, aes(ymin = lo, ymax = hi),
+                width = 0.12, linewidth = 0.4, linetype = "solid", show.legend = FALSE) +
+  geom_point(size = 1.7) +
   facet_wrap(~ panel, nrow = 1) +
   scale_x_continuous(breaks = TVEC) +
-  scale_colour_manual(values = c(est = "grey10", tr = "#8c1515"),
-                      labels = LEG, breaks = c("est","tr"), name = NULL) +
-  guides(colour = guide_legend(override.aes = list(
-      linetype = c("blank","dashed"), shape = c(16,17)))) +
+  scale_colour_manual(values = c(est = "grey10", trend = "#8c1515", postpre = "#1f5c99"),
+                      breaks = LV, labels = LEG, name = NULL) +
+  scale_shape_manual(values = c(est = 16, trend = 17, postpre = 1),
+                     breaks = LV, labels = LEG, name = NULL) +
+  scale_linetype_manual(values = c(est = "blank", trend = "dashed", postpre = "dotdash"),
+                        breaks = LV, labels = LEG, name = NULL) +
   labs(x = "Waves relative to first exposure", y = "Effect on reported conflict") +
   theme_bw(base_size = 10) +
   theme(panel.grid.minor = element_blank(),
         strip.background = element_rect(fill = "grey93", colour = NA),
         strip.text = element_text(face = "bold"),
-        legend.position = "bottom",
-        legend.margin = margin(t = -4))
+        legend.position = "bottom", legend.margin = margin(t = -4),
+        legend.key.width = unit(22, "pt"))
 
 dir.create("6. paper/figures", showWarnings = FALSE, recursive = TRUE)
-ggsave("5. output/figures/fig_pretrends_power_nb2005.pdf", p, width = 7.2, height = 3.4)
+ggsave("5. output/figures/fig_pretrends_power_nb2005.pdf", p, width = 7.2, height = 3.6)
 file.copy("5. output/figures/fig_pretrends_power_nb2005.pdf",
           "6. paper/figures/fig_pretrends_power_nb2005.pdf", overwrite = TRUE)
 cat("Figur ditulis: 5. output/figures/fig_pretrends_power_nb2005.pdf\n")

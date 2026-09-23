@@ -714,6 +714,25 @@ if `run_paper' {
     _step "B7.7"  "1. dofiles/33_placebo_reporting_nb2005.do"
     _step "B7.8"  "1. dofiles/34_altmmi_nb2005.do"
     _step "B7.9"  "1. dofiles/36_honestdid_preferred_nb2005.do"
+
+    * B7.9b-c: ekspor b dan V event-study untuk latihan restriksi tanda HonestDiD
+    * dan analisis daya pre-test. DIDAFTARKAN 2026-09-23. Keduanya hanya menulis
+    * 3. temp/hd37*.csv; yang mengonsumsinya adalah skrip R, karena paket Stata
+    * `honestdid` hanya punya delta(rm) dan delta(sd) (honestdid.ado:53) dan
+    * `pretrends` tidak ada versi Stata-nya.
+    *
+    * LANGKAH R MANUAL, sama polanya dengan 08_honestdid_r_dcdh (lihat B2.6c):
+    *   Rscript "1. dofiles/37b_honestdid_signrestrict.R"        (~40 mnt)
+    *   Rscript "1. dofiles/37c_honestdid_refine_ceiling.R"
+    *   Rscript "1. dofiles/37e_honestdid_signrestrict_noctrl.R" (~40 mnt)
+    *   Rscript "1. dofiles/37f_honestdid_refine_noctrl.R"
+    *   Rscript "1. dofiles/38_pretrends_power_nb2005.R"
+    * Tabelnya TIDAK bergantung pada langkah manual itu saat build: Z.1c
+    * membangunnya dari CSV lewat coverage/build_honest_signrestrict_table.py dan
+    * coverage/build_pretrends_power_table.py. Yang masih bergantung pada R hanya
+    * fig_pretrends_power_nb2005.pdf, dan deposit menandainya apa adanya.
+    _step "B7.9b" "1. dofiles/37_honestdid_signrestrict_nb2005.do"              // -> 3. temp/hd37_{b,V}_*.csv
+    _step "B7.9c" "1. dofiles/37d_honestdid_noctrl_export_nb2005.do"            // -> 3. temp/hd37n_{b,V}_*.csv
     _step "B7.10" "1. dofiles/mechanism/09_gotong_mechanism_nb2005.do"
     _step "B7.11" "1. dofiles/12_cohort_paths_nb2005.do"              // -> fig_cohort_paths
 

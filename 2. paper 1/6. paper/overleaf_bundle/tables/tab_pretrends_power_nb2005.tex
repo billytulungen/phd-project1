@@ -1,16 +1,16 @@
 % tab_pretrends_power_nb2005.tex
 % DIBANGKITKAN OTOMATIS oleh 1. dofiles/38_pretrends_power_nb2005.R
 % JANGAN DIEDIT TANGAN.
-\begin{tabular}{lcccc}
+\begin{tabular}{lcccccc}
 \toprule
- & \multicolumn{2}{c}{Trend the pre-test detects} & & \\
-\cmidrule(lr){2-3}
-Outcome & half the time & 80\% of the time & Effect & Waves to match \\
- & (points per wave) & (points per wave) & (points) & the effect \\
+ & \multicolumn{2}{c}{Trend detected} & & & \multicolumn{2}{c}{Likelihood ratio} \\
+\cmidrule(lr){2-3}\cmidrule(lr){6-7}
+Outcome & half & 80\% & Effect & Waves to & linear & quadratic \\
+ & \multicolumn{2}{c}{(points per wave)} & (points) & match it & & \\
 \midrule
-Subtype composite & 0.51 & 0.78 & 1.77 & 3.5 \\
-Mass-brawl gate & 0.54 & 0.82 & 1.83 & 3.4 \\
-\emph{Warga} subtype & 0.41 & 0.62 & 0.56 & 1.4 \\
+Subtype composite & 0.51 & 0.78 & 1.77 & 3.5 & 0.33 & 0.11 \\
+Mass-brawl gate & 0.54 & 0.82 & 1.83 & 3.4 & 0.50 & 0.07 \\
+\emph{Warga} subtype & 0.41 & 0.62 & 0.56 & 1.4 & 2.41 & 0.01 \\
 \bottomrule
-\multicolumn{5}{p{0.95\textwidth}}{\footnotesize \textit{Notes:} Power of the pre-trend test under the preferred specification, computed with the \texttt{pretrends} package of \citet{roth2022} on the three interior pre-exposure leads. Columns two and three give the linear differential trend, in percentage points per wave, that the test would reject with probability $0.5$ and $0.8$. The last column divides the exposure-wave effect by the trend detected half the time: it is the number of waves such a trend would need in order to accumulate to the estimated effect, so a small number means passing the pre-test carries little information. The binned endpoint is excluded because it occupies no single position in event time.}\\
+\multicolumn{7}{p{0.95\textwidth}}{\footnotesize \textit{Notes:} Power of the pre-trend test under the preferred specification, computed with the \texttt{pretrends} package of \citet{roth2022} on the three interior pre-exposure leads. Columns two and three give the linear differential trend, in percentage points per wave, that the test would reject with probability $0.5$ and $0.8$. The last column divides the exposure-wave effect by the trend detected half the time: it is the number of waves such a trend would need in order to accumulate to the estimated effect, so a small number means passing the pre-test carries little information. The binned endpoint is excluded because it occupies no single position in event time. The likelihood ratio is the likelihood of the observed coefficients under the hypothesised trend relative to under parallel trends, so a value below one favours parallel trends and a value above one favours the trend. The quadratic column repeats the exercise for a convex violation calibrated to the same power, because mean reversion, the competing account the appendix names, is not linear. The Bayes factor the package also returns is omitted: at a fixed target power it is constant across outcomes by construction and carries no information here.}\\
 \end{tabular}
