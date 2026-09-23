@@ -109,7 +109,8 @@ EXTRA = ["1. dofiles/_reassert_pystep.do", "1. dofiles/99_cleanup_temp.py",
          "1. dofiles/37c_honestdid_refine_ceiling.R",
          "1. dofiles/37e_honestdid_signrestrict_noctrl.R",
          "1. dofiles/37f_honestdid_refine_noctrl.R",
-         "1. dofiles/38_pretrends_power_nb2005.R"]
+         "1. dofiles/38_pretrends_power_nb2005.R",
+         "1. dofiles/40_honestdid_figure_nb2005.R"]
 ship, queue = [], list(dict.fromkeys(reg_paths + EXTRA))
 seen = set()
 while queue:

@@ -2503,7 +2503,20 @@ depart from a linear extrapolation of the pre-trend: it reaches zero at its
 mildest deviation ($[-0.041,\ 0.000]$). Reporting both restriction families
 follows the current difference-in-differences synthesis \citep{roth_et_al2023}. Under the preferred
 specification the same target instead breaks down between $\bar{M} = 0.25$ and
-$\bar{M} = 0.50$, for the reason set out immediately below. The gap from the
+$\bar{M} = 0.50$, for the reason set out immediately below.
+
+That advantage, however, belongs to the relative-magnitudes class and does not
+carry over to the other one. Applying the smoothness restriction to the preferred
+specification, rather than to the wave-effects panel, the identified set still
+excludes zero when the counterfactual trend is required to be exactly linear, at
+$[-0.036,\,-0.007]$ on the gate, but admits zero as soon as any curvature is
+permitted: at $M = 0.005$, half a percentage point of departure from a linear
+extrapolation per period, it is $[-0.043,\,0.003]$. The subtype composite behaves
+the same way. So on smoothness the preferred specification is no more durable
+than the Callaway--Sant'Anna benchmark whose fragility we reported above, and we
+report that rather than let the relative-magnitudes comparison stand for both
+families. Figure~\ref{fig:honestdid_preferred} shows the two classes side by
+side for both outcomes. The gap from the
 Sun--Abraham bounds is mechanical, not evidential, and in two distinct senses.
 First, the two bound different target parameters on different comparison groups:
 the Sun--Abraham figure is a wave-of-exposure effect estimated without covariates on
@@ -2515,6 +2528,33 @@ and the Sun--Abraham estimate about $0.009$ to $0.017$, so in outcome units the 
 are close to tied despite reported breakdown values that differ by a factor of two.
 $\bar{M}$ is thus not a common yardstick across estimators, and we do not treat the
 Sun--Abraham figure as evidence that its identifying assumption is stronger.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_honestdid_preferred_nb2005.pdf}
+  \caption{Sensitivity of the Level Effect, by Target and Restriction Class\\
+    \textit{The durability the specification shows under relative magnitudes
+    belongs to the wave-of-exposure effect and to that class alone: it does not
+    survive the move to smoothness, and it does not survive aggregation across
+    post-exposure waves.}\\
+    \footnotesize\textit{Note:} Robust confidence intervals of
+    \citet{rambachan_roth2023} for the first post-exposure effect on the preferred
+    specification, alongside the original interval computed from the same event
+    study. The left column varies $\bar{M}$, which caps the post-treatment
+    violation of parallel trends as a multiple of the largest pre-treatment
+    violation between consecutive periods. The right column varies $M$, which caps
+    how far the counterfactual trend may depart from a linear extrapolation of the
+    pre-trend between consecutive periods, so $M = 0$ imposes exact linearity
+    rather than exact parallel trends. An interval that crosses the horizontal line
+    admits a zero effect. Rows are the mass-brawl gate; the subtype composite
+    gives the same breakdown values in all four cells and is omitted only to keep
+    the figure legible. Two cautions on reading it. The two classes are not on a
+    common horizontal scale, so $\bar{M}$ and $M$ should not be compared across
+    columns. And the two rows are different estimands on different vertical
+    scales, so the visual width of an interval is comparable within a row but not
+    between rows.}
+  \label{fig:honestdid_preferred}
+\end{figure}
 
 A further bound is worth reporting because it is the one place the sensitivity
 analysis does real work rather than restating an insignificant target. The effect one wave after exposure, $-0.0173$ ($p<0.001$), is the event-study coefficient
