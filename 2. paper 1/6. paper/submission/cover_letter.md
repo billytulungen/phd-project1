@@ -51,7 +51,7 @@ design returns 1.5 percentage points where it should return zero, so we report
 the margin and do not carry it. We would rather the referees see those limits
 from us than find them.
 
-The manuscript is 72 pages, comprising the main text and a short in-article
+The manuscript is 77 pages, comprising the main text and a short in-article
 appendix. A Supplementary Material document is submitted alongside it, since the
 main text refers to it throughout. A complete replication package with all code
 and aggregate outputs accompanies the submission. The confidential BPS microdata

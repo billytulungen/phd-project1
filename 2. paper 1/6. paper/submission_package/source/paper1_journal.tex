@@ -1373,6 +1373,16 @@ signs, equality is rejected on the linear scale ($p = 0.036$) but not on the
 proportional one ($p = 0.143$) (Supplementary Material Section~\ref{app:comp_assumption},
 Table~\ref{tab:composition_provwave}).
 
+\begin{table}[htbp]
+  \centering
+  \caption{The Composition Contrast Under the Preferred Specification\\
+    \textit{One common sample, all five outcomes stacked; the theft-versus-robbery
+    comparison the framework signs is the one that survives.}%
+    \label{tab:composition_provwave}}
+  \small
+  \input{tables/tab_composition_provwave_nb2005.tex}
+\end{table}
+
 Note what the preferred specification actually removes: theft's own rise, not
 the communal decline. The decline attenuates by about a fifth and stays
 significant; theft's coefficient loses three quarters of its size and all of its
@@ -1479,7 +1489,7 @@ settings it lowers coordination costs rather than simply spreading information.
 If that is the operative channel here, the decline should concentrate in villages
 that had signal to lose. It does.
 
-Supplementary Material Section~\ref{app:mech_narrative}, Table~\ref{tab:signal_moderator}, interacts first exposure with signal presence at
+Table~\ref{tab:signal_moderator} interacts first exposure with signal presence at
 the 2005 baseline, a value fixed before any identified cohort is treated and held
 by $76.4$ percent of villages. The interaction is negative and significant on
 both outcomes and under both fixed-effects regimes. The split is stark: among
@@ -1491,6 +1501,17 @@ require parallel trends in the input itself, which is the standard route in this
 literature (\citealt{bai2023}; \citealt{amarasinghe_et_al2025}). And it survives
 the province-by-wave specification, which most of the paper's other margins do
 not.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mobilisation Capacity: The Pre-Determined Signal Moderator\\
+    \textit{The decline is concentrated in villages that had mobile signal to
+    lose, and the moderator is fixed before any identified cohort is treated.}%
+    \label{tab:signal_moderator}}
+  \small
+  \input{tables/tab_signal_moderator_nb2005.tex}
+\end{table}
+
 
 But it is not a decomposition, and we will not pretend otherwise. Panel B races
 signal against the other 2005 infrastructure inputs the design can measure. The
@@ -1774,13 +1795,6 @@ design, data analysis, or the decision to submit. This study uses secondary and
 publicly available data and de-identified restricted survey aggregates; it did not
 require ethics-board approval.
 
-\section*{Appendix F. Supplementary data}
-\addcontentsline{toc}{section}{Appendix F. Supplementary data}
-Supplementary material related to this article, comprising the online
-Supplementary Material document cited throughout the text, can be found in the
-online version of this article and in the replication package. The publisher
-inserts the DOI link at typesetting.
-
 \section*{Data availability}
 \addcontentsline{toc}{section}{Data availability}
 This paper combines confidential BPS microdata (PODES) with public geophysical
@@ -1823,12 +1837,20 @@ spatial matching depends. All remaining errors are our own.
 \numberwithin{figure}{section}
 \numberwithin{equation}{section}
 
+\section*{Supplementary data}
+\addcontentsline{toc}{section}{Supplementary data}
+Supplementary material related to this article, comprising the online
+Supplementary Material document cited throughout the text, can be found in the
+online version of this article and in the replication package. The publisher
+inserts the DOI link at typesetting.
+
+
 \section{Pre-Trend Diagnostics Across Estimators}
 \label{app:pretrend_families}
 
-This appendix collects the pre-trend evidence that Sections~\ref{sec:identification}
-and~\ref{subsec:eventstudy} summarise: what bounds the rejection under wave fixed
-effects, the power of the pre-test itself, and how the verdict moves across
+This appendix collects the pre-trend evidence that
+Section~\ref{sec:identification} summarises: what bounds the rejection under wave
+fixed effects, the power of the pre-test itself, and how the verdict moves across
 estimator families.
 
 \subsection*{What bounds the wave-effects rejection}
@@ -1919,11 +1941,21 @@ Indonesia.
 An earlier calendar-year coding of first exposure produced a marginally significant
 pre-period coefficient; diagnostics traced it to wave-boundary timing that
 misplaced onset by one wave for about 21 percent of ever-treated villages, and
-re-timing exposure to the first wave enumerated after the event removes it
-(Appendix~\ref{app:pretrend_families}). The joint Wald rejection under wave fixed
+re-timing exposure to the first wave enumerated after the event removes it,
+as the paragraph below sets out. The joint Wald rejection under wave fixed
 effects remains and we carry it as an open caveat; the HonestDiD bounds
 (Section~\ref{subsec:honestdid}), not the pre-trend tests, are the binding
 constraint.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exposure Timing and the Distributed Lag: Calendar Year versus Survey Window\\
+    \textit{Dating exposure by calendar year rather than by the enumeration window
+    both conceals the true response and manufactures a spurious one.}%
+    \label{tab:timing_artifact}}
+  \small
+  \input{tables/tab_timing_artifact_nb2005.tex}
+\end{table}
 
 \section{Data and Exposure Detail}
 \label{app:data_detail}
@@ -2108,11 +2140,14 @@ does not describe prevention of first-time conflict.
 
 
 
-The Callaway--Sant'Anna benchmark reproduces the sign and broad magnitude of the preferred estimate on both outcomes; Supplementary Material Section~\ref{app:estimator_detail} reports it in full, together with the definition-stable \emph{warga} column and what the two outcome codings trade against each other.
-
-Absorbing province trends as fixed effects and conditioning on them inside the estimator's nuisance models give different answers; Supplementary Material Section~\ref{app:estimator_detail} reports both routes and what separates them.
-
-The event study places the response in the wave of exposure and the wave after, with later horizons imprecise, and its pre-treatment coefficients are the object the pre-trend tests interrogate (Supplementary Material Section~\ref{app:mech_narrative}).
+Three further comparisons bear on this estimate and are reported in the
+Supplementary Material rather than here. The Callaway--Sant'Anna benchmark
+reproduces the sign and broad magnitude on both outcomes. Absorbing province
+trends as fixed effects and conditioning on them inside the estimator's nuisance
+models give different answers, and the two routes are set out side by side. And
+the event study places the response in the wave of exposure and the wave after,
+with later horizons imprecise; its pre-treatment coefficients are the object the
+pre-trend tests interrogate.
 
 \begin{table}[htbp]
   \centering
@@ -2162,6 +2197,54 @@ the pre-trend tests of Section~\ref{sec:robustness} address differential trends.
 
 \section{HonestDiD Sensitivity Bounds}
 \label{app:honestdid}
+
+The paper states in Section~\ref{sec:robustness} that the relative-magnitudes
+bound, not the pre-trend test, is the constraint that actually binds. This
+appendix reports that bound for the specification the paper prefers, and then for
+the Sun--Abraham event study alongside it.
+
+\begin{table}[htbp]
+  \centering
+  \caption{HonestDiD Under the Preferred Specification\\
+    \textit{The composite sign survives post-treatment violations of a quarter of
+    the largest pre-treatment deviation, and not of a half.}%
+    \label{tab:honestpref}}
+  \small
+  \input{tables/tab_honestdid_preferred.tex}
+\end{table}
+
+Table~\ref{tab:honestpref} gives the identified set under
+$\Delta^{RM}(\bar{M})$ for the composite outcome on the preferred village and
+province-by-wave specification. It excludes zero at $\bar{M} = 0.25$
+($[-0.034,\,-0.005]$) and admits it at $\bar{M} = 0.50$ ($[-0.039,\,-0.000]$).
+That is the number quoted in Section~\ref{sec:robustness}, and it is the binding
+constraint on the level result: a post-treatment violation of parallel trends
+half as large as the largest pre-treatment deviation is enough to admit a zero
+effect.
+
+Table~\ref{tab:honestdid_gate} reports the same exercise for the mass-brawl
+gate, the definition-stable outcome the design intends and the one the level
+result is stated on. Its first post-exposure effect excludes zero at
+$\bar{M} = 0.25$ ($[-0.034,\,-0.003]$) and admits it at $\bar{M} = 0.50$
+($[-0.039,\,+0.001]$), so the gate is no more robust to relative-magnitude
+violations than the subtype composite: definitional stability and near-immunity
+to province trends do not buy a weaker parallel-trends requirement. Aggregating
+over the five post-exposure periods with uniform weights is more demanding still,
+admitting zero already at $\bar{M} = 0.25$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{HonestDiD for the Mass-Brawl Gate\\
+    \textit{The headline outcome is no more robust to relative-magnitude
+    violations than the subtype composite.}%
+    \label{tab:honestdid_gate}}
+  \small
+  \input{tables/tab_honestdid_gate_nb2005.tex}
+\end{table}
+
+The remainder of this appendix reports the same exercise on the Sun--Abraham
+interaction-weighted event study, which is a different estimator with a different
+target parameter, so its $\bar{M}$ is not comparable with the one above.
 
 Table~\ref{tab:honestdid_nb2005} reports the \citet{rambachan_roth2023}
 HonestDiD sensitivity analysis applied to the Sun--Abraham
@@ -2219,8 +2302,7 @@ depart from a linear extrapolation of the pre-trend: it reaches zero at its
 mildest deviation ($[-0.041,\ 0.000]$). Reporting both restriction families
 follows the current difference-in-differences synthesis \citep{roth_et_al2023}. Under the preferred
 specification the same target instead breaks down between $\bar{M} = 0.25$ and
-$\bar{M} = 0.50$, for the anchoring reason set out in
-Supplementary Material Section~\ref{app:robust_detail}. The gap from the
+$\bar{M} = 0.50$, for the reason set out immediately below. The gap from the
 Sun--Abraham bounds is mechanical, not evidential, and in two distinct senses.
 First, the two bound different target parameters on different comparison groups:
 the Sun--Abraham figure is a wave-of-exposure effect estimated without covariates on

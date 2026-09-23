@@ -36,8 +36,8 @@ Overleaf menjalankan BibTeX sendiri. Cukup Recompile dua kali. Berkas
 
 | Berkas | Keterangan |
 |---|---|
-| `paper1_journal.tex` | naskah, 72 halaman, tabel dan figur di dalam teks |
-| `paper1_supplement.tex` | Supplementary Material, 158 halaman |
+| `paper1_journal.tex` | naskah, 77 halaman, tabel dan figur di dalam teks |
+| `paper1_supplement.tex` | Supplementary Material, 154 halaman |
 | `paper1_indonesia.tex` | versi bahasa Indonesia, 120 halaman; badan teks diterjemahkan, lampiran tetap bahasa Inggris |
 | `numbers_auto.tex` | makro angka, dibangkitkan Stata |
 | `references.bib` | 98 entri |

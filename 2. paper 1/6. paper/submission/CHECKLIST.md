@@ -4,7 +4,7 @@ Diperbarui 2026-09-08. Centang sendiri; jangan percaya centang lama.
 
 ## Siap kirim
 
-- [x] Naskah: `6. paper/paper1_journal.pdf`, 164 hal (badan teks + apendiks daring)
+- [x] Naskah: `6. paper/paper1_journal.pdf`, 72 hal (badan teks + Appendix A--E)
 - [x] Paket replikasi: `replication_package/`, 5,7 MB, dibangun ulang 2026-09-08
       sesudah V.31 masuk. Bangun ulang tiap kali ada do-file atau tabel baru:
       `python3 "1. dofiles/coverage/rebuild_replication_package.py"`
@@ -44,9 +44,9 @@ Diperbarui 2026-09-08. Centang sendiri; jangan percaya centang lama.
 
 ## Ikut dikirim
 
-- `6. paper/paper1_supplement.pdf`, 13 hal. Judulnya sudah disinkronkan dengan
+- `6. paper/paper1_supplement.pdf`, 158 hal. Judulnya sudah disinkronkan dengan
   naskah pada 2026-09-08 dan statusnya diubah menjadi ikut dikirim, karena naskah
-  menunjuk ke sana di enam tempat; melampirkannya menghilangkan rujukan yang
+  menunjuk ke sana di 66 tempat; melampirkannya menghilangkan rujukan yang
   tidak bisa dibuka pembaca.
 
 ## Tidak dikirim
