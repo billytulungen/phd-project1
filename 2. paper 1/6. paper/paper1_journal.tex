@@ -1249,11 +1249,22 @@ tighter still. We therefore report the level as a bounded magnitude and rest the
 paper on the composition contrast, whose identification does not run through the
 level's parallel-trends assumption at all: it requires only that the theft-minus-communal
 difference would have moved in parallel, which is a weaker requirement
-and one we test directly (Section~\ref{subsec:crime_discrimination}). Restricting
-the relative-magnitudes class by a sign or monotonicity condition would enlarge
-these bounds, and we have not imposed one; a reader willing to assume that
-pre-exposure drift and post-exposure bias share a sign should read our bounds as
-conservative.
+and one we test directly (Section~\ref{subsec:crime_discrimination}). One further defence is available in
+principle, and we ran it rather than appeal to it. \citet{rambachan_roth2023}
+allow the relative-magnitudes class to be restricted by a sign or a monotonicity
+condition on the differential trend, and a reader might expect that to rescue the
+level. It does not. Imposing a non-negative differential trend pushes the
+breakdown value past $\bar{M} = 64$ on the composite, but that number is an
+artefact rather than a finding: with a negative estimate and a non-negative bias
+imposed, the restriction bounds the effect above by the estimate itself, so the
+identified set stops widening upward as $\bar{M}$ grows, settles near $-0.004$
+and never reaches zero. The sign then follows from the restriction rather than
+from the data, and the breakdown statistic stops measuring anything. The opposite
+restriction lowers the bound slightly, to $0.44$. On the definition-stable series
+every restricted class breaks down at $\bar{M} = 0$, because that coefficient is
+not separated from zero even under exact parallel trends. We therefore report the
+unrestricted bound as the honest one (Supplementary Material
+Section~\ref{subsec:honestsign}).
 
 \section{The Composition of Disorder: One Shock Across Four Acts}
 \label{sec:mechanism}

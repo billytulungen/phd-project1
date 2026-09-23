@@ -53,8 +53,16 @@ replace leadfar = 0 if mi(leadfar)
 gen byte lagfar  = (rel >= 5)  if !mi(rel)
 replace lagfar  = 0 if mi(lagfar)
 
+* [2026-09-23] $ctrl_bxw DIBUANG. Sebelumnya berkas ini satu-satunya anggota
+* battery HonestDiD yang mengondisikan pada kontrol baseline x gelombang,
+* sedangkan 22_honestdid_gate dan tabel level utama 17_gate_primary tidak.
+* Akibatnya batas komposit dan batas gate yang dikutip berdampingan di Bagian 6
+* berasal dari spesifikasi BERBEDA, dan angka sensitivitas bukan sensitivitas
+* dari estimasi yang dibelanya. Anchor yang benar adalah spesifikasi tabel level
+* (17_gate_primary), yaitu tanpa kontrol. Varian berkontrol tetap dilaporkan,
+* berdampingan, di tab_honest_signrestrict (produser 37/37b/37d/37e).
 reghdfe conflict_any leadfar lead4 lead3 lead2 lag0 lag1 lag2 lag3 lag4 lagfar ///
-    $ctrl_bxw if always == 0, absorb(village_code prov#wave_num) vce(cluster village_code)
+    if always == 0, absorb(village_code prov#wave_num) vce(cluster village_code)
 
 di as text ""
 di as text "==== YARDSTICK relative-magnitudes ===="

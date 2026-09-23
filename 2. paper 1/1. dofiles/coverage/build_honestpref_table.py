@@ -39,6 +39,15 @@ for a, b in zip(grid, grid[1:]):
         brk_lo, brk_hi = a, b
         break
 
+# [2026-09-23] Yardstick dan rasionya DIBACA dari log. Sebelumnya dua angka ini
+# ter-hardcode di catatan tabel, sehingga setiap perubahan spesifikasi membuat
+# catatan bertentangan dengan angka di atasnya tanpa satu pun langkah gagal.
+my = re.search(r"MAX deviasi \(yardstick M=1\)\s*:\s*([\d.]+)", txt)
+mr = re.search(r"rasio yardstick/efek \(lag0\)\s*:\s*([\d.]+)", txt)
+if not (my and mr):
+    raise SystemExit("yardstick/rasio tidak terbaca dari log")
+YARD = float(my.group(1)); RATIO = float(mr.group(1))
+
 L = [r"% DIBANGKITKAN OTOMATIS oleh 1. dofiles/coverage/build_honestpref_table.py",
      r"% Sumber: 2. log/36_honestdid_preferred_nb2005.log, blok (A). JANGAN DIEDIT TANGAN.",
      r"\begin{tabular}{lccc}", r"\toprule",
@@ -55,8 +64,8 @@ L += [r"\bottomrule",
       r"sets \citep{rambachan_roth2023} for the preferred specification of",
       r"Section~\ref{subsec:preferred}. $\bar{M}$ is the permitted post-treatment",
       r"violation as a multiple of the largest deviation between consecutive",
-      r"pre-treatment leads. In this specification that yardstick is $0.0117$, which is",
-      r"$0.69$ times the effect being defended; under the wave-fixed-effects",
+      rf"pre-treatment leads. In this specification that yardstick is ${YARD:.4f}$, which is",
+      rf"${RATIO:.2f}$ times the effect being defended; under the wave-fixed-effects",
       r"specification it was $0.037$, or $2.2$ times the effect, which is why the",
       rf"breakdown point moves. The identified set excludes zero {note_brk}.}}\\",
       r"\end{tabular}"]

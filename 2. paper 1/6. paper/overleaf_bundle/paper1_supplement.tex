@@ -2684,6 +2684,66 @@ pre-period, rather than failing at any positive violation at all.
 % [2026-09-23] Tabel ini kini DICETAK di Appendix E naskah, karena paper
 % menyebutnya kendala yang mengikat. Rujukan di bawah tetap berlaku lewat xr.
 
+\subsection{Sign and Monotonicity Restrictions, and Why They Do Not Rescue the Level}
+\label{subsec:honestsign}
+
+The relative-magnitudes class treats a differential trend of either sign as
+equally admissible. \citet{rambachan_roth2023} show that a researcher willing to
+sign the trend, or to assume it moves monotonically, faces a smaller feasible set
+and so obtains a larger breakdown value. Because our estimate is negative and the
+pre-period under wave effects drifts upward, a reader may reasonably ask whether
+that restriction is what the level result needs. We ran it rather than speculate.
+It is not available in the Stata implementation, which offers only the
+unrestricted relative-magnitudes and smoothness classes, so the estimates below
+come from the authors' R code on the same event-study vectors.
+
+Table~\ref{tab:honest_signrestrict} reports the breakdown value under each
+restriction, for the three communal outcomes, and in both the controlled and
+uncontrolled variants of the preferred specification. Three readings follow, and
+none of them helps.
+
+The restriction that appears to help is degenerate. Imposing $\delta \geq 0$, or
+requiring $\delta$ to increase, carries the composite past $\bar{M} = 64$, and
+the same holds for the gate once the controls are dropped. That is not robustness.
+With a negative estimate and a non-negative bias imposed, the restriction bounds
+the effect above by the estimate itself, so the identified set stops widening
+upward as $\bar{M}$ rises: in the controlled variant the composite set is
+$[-0.051,\,-0.002]$ at $\bar{M} = 1$, $[-0.125,\,-0.004]$ at $\bar{M} = 8$, and
+unchanged at $[-0.125,\,-0.004]$ at $\bar{M} = 64$, the lower end resting on the
+solver's grid rather than on anything economic. The upper end never
+approaches zero at any violation we can specify, so the sign is delivered by the
+assumption and not by the data, and the breakdown statistic ceases to carry
+information. We decline to quote it.
+
+The restriction in the opposite direction behaves as it should, and costs a
+little: signing the trend negative lowers the composite from $0.47$ to $0.44$ and
+the gate from $0.44$ to $0.39$.
+
+The definition-stable series cannot be helped by any of them. Every restricted
+class breaks down at $\bar{M} = 0$ for \emph{warga}, because its first
+post-exposure coefficient, $-0.0056$ with a standard error of $0.0048$ in the
+uncontrolled variant, is not separated from zero even under exact parallel trends.
+There is no sign for a restriction to protect.
+
+One inconsistency in our own battery surfaced in the course of this exercise and
+is worth recording, because it is visible in the published bounds. The composite
+sensitivity analysis conditions on the baseline-by-wave controls while the gate
+analysis does not. The two columns of
+Table~\ref{tab:honest_signrestrict} report both variants for all three outcomes
+so that the comparison is like for like; the substantive reading is unchanged
+either way.
+
+\begin{table}[H]
+  \centering
+  \caption{Breakdown $\bar{M}$ Under Sign and Monotonicity Restrictions\\
+    \textit{Takeaway: the restriction that appears to rescue the level fixes the
+    sign by assumption, the restriction in the other direction costs a little, and
+    the definition-stable outcome cannot be rescued by either.}}
+  \label{tab:honest_signrestrict}
+  \small
+  \input{tables/tab_honest_signrestrict_nb2005.tex}
+\end{table}
+
 \subsection{Covariate Overlap}
 \label{subsec:overlap}
 
