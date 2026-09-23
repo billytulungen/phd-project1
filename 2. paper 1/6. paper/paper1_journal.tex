@@ -261,7 +261,7 @@ date each village's first exposure to Modified Mercalli Intensity (MMI) VI or
 above, the level at which ordinary masonry buildings begin to crack.
 
 Here is what we find. On a single common sample of $300{,}018$ village-waves,
-first exposure lowers reported communal conflict by $1.7$ percentage points
+first exposure lowers reported communal conflict by $2.2$ percentage points
 against a $2.6$ percent base. Reported theft does not fall with it. The five
 outcomes are stacked with outcome-interacted fixed effects, so the standard
 errors respect the correlation of a village's own outcomes. Under the
@@ -361,8 +361,12 @@ conflict among nearby never-treated villages. That bounds, without eliminating,
 the worry that the suppression we estimate is merely the spatial relocation
 \citet{amarasinghe_et_al2025} document (Supplementary Material Section~\ref{subsec:displacement}).
 
-\emph{Third}, we contribute the measurement design, and it travels. Nothing in it
-is specific to Indonesia. All it requires is a source that records several
+\emph{Third}, we contribute the measurement design, and it travels. Using the
+composition of offences to separate deterrence from motive is long-standing in the
+economics of crime \citep{draca_machin2015}; what is new is applying it to a
+collective outcome, where the offence that requires coordination and the offence
+that requires none respond to one shock in opposite directions. Nothing in the
+design is specific to Indonesia. All it requires is a source that records several
 offence types from one reporter, on one form, over one recall window. The inputs
 each offence demands differ, so the predictions differ, and reporting shocks
 operating at the level of the reporter drop out by construction. No
@@ -565,6 +569,24 @@ reconstruction. Disasters can even redirect participation toward
 recovery-oriented coordination \citep{bai_li2021, cassar_et_al2017}. In our
 setting, though, the observed PODES proxies do not support a durable
 social-capital surge (Section~\ref{subsec:mech_mobilisation}).
+
+A direct objection belongs here rather than in a footnote, because it runs
+against our account at its centre. \citet{bellows_miguel2009} find that Sierra
+Leonean communities more exposed to wartime violence went on to \emph{higher}
+local collective action, and work since reports the same direction after violent
+and natural shocks. If exposure raises the propensity to act collectively, a fall
+in collective violence is the last thing one should expect.
+
+The two claims are about different objects, and that distinction is what our
+design turns on. That literature measures the \emph{willingness} to participate,
+elicited or reported at the individual level, often years after the shock. What an
+earthquake destroys in the months we observe is the \emph{infrastructure} of
+assembly: the hall, the road, the routine gathering, the night-watch rota, and the
+hours that clearing rubble takes from all of them. Willingness can rise while the
+standing arrangements that turn willingness into a crowd are unavailable, and mass
+violence needs the arrangements. Note also what the rival predicts for the other
+three acts. A village more willing to act together guards itself better, so theft
+should fall. It does not.
 
 The shaking lasts seconds; structural damage at MMI VI lasts years. Exposure
 changes a village's \emph{state} rather than delivering a pulse, which is where
@@ -883,17 +905,28 @@ rather than as evidence on parallel trends (Supplementary Material Figure~\ref{f
 
 There is a temptation here we have to avoid. Staggered designs admit many
 defensible specifications, and choosing among them after seeing the estimates
-invites exactly the criticism such designs attract. So ours is fixed in advance,
-on the economically relevant counterfactual, not on how the diagnostics come out.
-The pre-trend test then serves as validation, and it does not reject under the
-preferred specification: the joint test of
-the pre-treatment leads does not reject for either outcome ($p = 0.68$ composite,
-$p = 0.66$ \emph{warga}). Under wave fixed effects the Callaway--Sant'Anna joint
-Wald test rejects for both ($p < 0.001$ and $p = 0.014$). These are different
-statistics, for a reason given in Appendix~\ref{app:pretrend_families}. A reader
-who prefers a mechanical rule reaches the same design, since this is also the
-simplest specification that satisfies the test. And the choice is conservative on
-magnitude: of the two, it yields the \emph{smaller} estimate.
+invites exactly the criticism such designs attract. We have no pre-analysis plan
+to appeal to, so we do not ask the reader to take the ordering on trust. The
+argument for province-by-wave effects is the economic one made just above, and it
+can be weighed without reference to any estimate: seismic zones sit
+disproportionately in provinces already on their own conflict trajectories, and a
+common wave effect credits the earthquake with a decline the province was
+experiencing anyway. Two things make the choice auditable. It is conservative on
+magnitude, since of the two it yields the \emph{smaller} estimate. And we report
+the alternative throughout rather than setting it aside, so a reader who rejects
+our reasoning can read the wave-effects column in every table and form their own
+view.
+
+The diagnostics then follow rather than lead, and they do not agree. Under the
+preferred specification the joint test of the pre-treatment leads does not reject
+for either outcome ($p = 0.68$ composite, $p = 0.66$ \emph{warga}). Under wave
+fixed effects the Callaway--Sant'Anna joint Wald test rejects for both
+($p < 0.001$ and $p = 0.014$). These are different statistics, for a reason given
+in Appendix~\ref{app:pretrend_families}. That the specification we prefer on
+economic grounds is also the one that passes is convenient for us, and a reader is
+entitled to discount it accordingly. The sensitivity bounds of
+Section~\ref{subsec:honestdid}, which do not turn on which pre-test one credits,
+are the more informative constraint.
 
 We still report the estimators below on the wave-fixed-effects panel, both
 because they are the conventional benchmarks and because the contrast between the
@@ -1006,9 +1039,12 @@ conflict behaviour in anticipation of an earthquake that has not happened.
 village head, who also leads the local disaster response, so it is reasonable to
 suspect that what fell is not conflict but the capacity to report it. We treat
 this as a threat to identification, not merely to interpretation. The central
-defence is behavioural: theft is recorded by the same respondent on the same form
-and \emph{rises} sharply while communal conflict falls, and no uniform reporting
-shock can produce that composition. Section~\ref{sec:mechanism} develops the
+defence is behavioural: theft is recorded by the same respondent, on the same
+form, over the same recall window, and it does not fall when communal conflict
+does. No uniform reporting shock produces that composition. The defence needs
+only the divergence, which holds under every specification we report. It does not
+need theft's own rise, which is not separately identified once province-by-wave
+effects are imposed (Section~\ref{subsec:comp_provwave}). Section~\ref{sec:mechanism} develops the
 argument, adds three further observational checks, and reports placebo items from
 the same form, where the sex placebo is a precise null and head age moves opposite
 to the direction a reporting story predicts.
@@ -1045,12 +1081,22 @@ number means, since the level alone cannot say.
 Section~\ref{subsec:local} sets out a margin these data will not identify, and
 reports it in full precisely because its failure is instructive.
 
+One thing is better said now than at the end. The level effect is a magnitude we
+report and defend within stated bounds, not the claim the paper rests on. Its
+sensitivity bound is the constraint that binds, and it is not generous: the
+identified set admits zero once pre-trend violations half the size of the largest
+observed pre-period deviation are allowed (Section~\ref{subsec:honestdid}). What
+the paper claims is the \emph{composition} of disorder in
+Section~\ref{sec:mechanism}, which is identified by a contrast taken within the
+village and does not inherit that bound. A reader who discounts this section
+entirely still has the paper's argument.
+
 \subsection{The Effect on Reported Mass Brawls}
 \label{subsec:preferred}
 
-Start with the number. Under the selected village and province-by-wave effects,
-first exposure at MMI $\geq$ VI lowers reported mass brawls by $1.55$ percentage
-points ($p = 0.0002$). The pre-exposure mean among eventually exposed villages is
+Start with the number. Estimating Equation~\eqref{eq:preferred}, with its village
+and province-by-wave effects, first exposure at MMI $\geq$ VI lowers reported mass
+brawls by $1.55$ percentage points ($p = 0.0002$). The pre-exposure mean among eventually exposed villages is
 $6.7$ percent. So the decline is $23$ percent of what these villages reported
 before they were shaken.
 
@@ -1196,6 +1242,19 @@ order of magnitude earlier, at $\bar{M}$ between $0.05$ and $0.10$. That bound
 comes from Sun--Abraham, however, and $\bar{M}$ is not comparable across
 estimators (Appendix~\ref{app:honestdid}).
 
+We draw the consequence rather than leave it implicit. A design whose sign
+requires $\bar{M}$ below one half is not one on which to rest a causal claim
+about the level, and on the definition-stable outcome the requirement is far
+tighter still. We therefore report the level as a bounded magnitude and rest the
+paper on the composition contrast, whose identification does not run through the
+level's parallel-trends assumption at all: it requires only that the theft-minus-communal
+difference would have moved in parallel, which is a weaker requirement
+and one we test directly (Section~\ref{subsec:crime_discrimination}). Restricting
+the relative-magnitudes class by a sign or monotonicity condition would enlarge
+these bounds, and we have not imposed one; a reader willing to assume that
+pre-exposure drift and post-exposure bias share a sign should read our bounds as
+conservative.
+
 \section{The Composition of Disorder: One Shock Across Four Acts}
 \label{sec:mechanism}
 
@@ -1248,8 +1307,15 @@ directly rather than assert it. Under the preferred specification the joint test
 over the interior pre-exposure leads does not reject ($p = 0.31$; $p = 0.18$
 against the definition-stable series), and the two leads nearest exposure are
 precise nulls. Under wave effects the same test rejects ($p = 0.018$). One term is unstable in both: the binned coefficient on periods five waves
-and more before exposure is $4.5$ percentage points and individually significant,
-so a joint test including it sits at $p = 0.06$. Supplementary Material Table~\ref{tab:comp_placebo_timing} reports both tests.
+and more before exposure is $4.5$ percentage points and individually significant
+($p = 0.025$), so a joint test including it sits at $p = 0.06$. That cell is
+narrow and late. Only the $2021$ and $2024$ cohorts are observed five or more
+waves before their own exposure at all, and between them the $2021$ cohort
+supplies $694$ of its $1{,}096$ village-waves. No earlier cohort contributes a
+single observation. So the term compares those two cohorts with the rest of the
+panel fifteen years or more before they were shaken, which is a level difference
+between late-treated and early-treated villages rather than a trend running into
+exposure. Supplementary Material Table~\ref{tab:comp_placebo_timing} reports both tests.
 Supplementary Material Section~\ref{app:comp_assumption} states the assumption, the three threats that
 survive the differencing, and what bounds each.
 
@@ -1308,7 +1374,11 @@ percent base. We re-estimate the same stacked specification as a fixed-effects
 Poisson model, in which coefficients are proportional responses. The divergence
 survives. Communal conflict falls by $31$ percent while theft rises by $14$
 percent, and equality is rejected ($p < 0.001$), including against the
-definition-stable series ($p = 0.003$).
+definition-stable series ($p = 0.003$). The Poisson figure is the proportional
+effect to read, not the ratio of the linear coefficient to the pooled base.
+Villages that are eventually exposed report communal conflict at $6.2$ percent
+before exposure rather than at the pooled $2.6$ percent, and $2.2$ points against
+that base is a decline of about a third, which is what the Poisson returns.
 
 All three equality contrasts survive kabupaten clustering. And correcting the
 five per-outcome $p$-values for multiple testing leaves the communal,
@@ -1411,6 +1481,11 @@ right ($0.063$, $p = 0.023$). So the result does not depend on weighting toward
 the larger earthquakes. The compositional shift is the part of our result that
 holds up at the level of the shock itself under either weighting, even where the
 communal decline alone is only marginal and, on the equal-event estimand, absent.
+Randomisation inference points the same way with less margin: relocating
+earthquake footprints at random leaves the divergence significant at a one-sided
+$p = 0.044$, against $p = 0.004$ for the level result, so the composition contrast
+clears the design-based test by the narrower of the two margins
+(Supplementary Material Section~\ref{app:placebo_ri}).
 
 The \emph{warga} response is negative and separated from zero at the shock level.
 On the full \emph{warga} sample its treated-village-weighted effect is a decline
@@ -1475,8 +1550,11 @@ contrast, are set out in Supplementary Material Section~\ref{app:mech_narrative}
 The next question: of the four inputs the framework names, which does the shock
 actually move? We state the evidentiary standard once here. Where an input can be
 used as a \emph{pre-determined moderator}, the treatment is interacted with its
-pre-exposure value and the estimate carries the same identifying assumption as
-the main effect. Where an input is instead treated as an outcome in its own
+pre-exposure value. Because the moderator is fixed before any identified cohort is
+treated, it cannot itself respond to the shock, so no parallel trend in the input
+is required. What is required instead is parallel trends \emph{within} each
+stratum of the moderator, which is stronger than the pooled assumption rather than
+the same one. Where an input is instead treated as an outcome in its own
 right, that is a second causal claim requiring its own parallel trends, and none
 of the input series PODES offers passes that test. So we lead with the moderator
 evidence and report the outcome regressions as descriptive.
@@ -1496,11 +1574,12 @@ both outcomes and under both fixed-effects regimes. The split is stark: among
 villages with no baseline signal the effect is $-0.0014$ (standard error
 $0.0065$), indistinguishable from zero, against a decline of $2.2$ percentage
 points among villages that had it. Two features make this the strongest mechanism
-evidence in the paper. The moderator is pre-determined, so the test does not
-require parallel trends in the input itself, which is the standard route in this
-literature (\citealt{bai2023}; \citealt{amarasinghe_et_al2025}). And it survives
-the province-by-wave specification, which most of the paper's other margins do
-not.
+evidence in the paper. The moderator is pre-determined, so it cannot have
+responded to the shock, which is the standard route in this literature
+(\citealt{bai2023}; \citealt{amarasinghe_et_al2025}). And it survives the
+province-by-wave specification, which most of the paper's other margins do not.
+It is not free of the parallel-trends requirement, only of the input's own version
+of it, and the horse race below shows how far that buys us.
 
 \begin{table}[htbp]
   \centering
@@ -1532,7 +1611,14 @@ variable held by $97$ percent of villages returning a precise null. Every input
 with a detectable effect fails that test, and the inputs that move most move
 \emph{against} the account we favour: places of worship and the \emph{linmas}
 count rise, migrant workers fall, and theft rises by more where no security post
-existed to lose. One null is precise rather than uninformative. First exposure does not produce a
+existed to lose. The \emph{linmas} rise is the one we can partly place. That count
+is a registered civil-protection roster, mobilised administratively after a
+disaster, so it tracks the state's response rather than the nightly rotation our
+account is about. The reading is consistent with the coefficient but not
+established by it, and a roster that grows while theft rises is not evidence for
+us. The security-post result we cannot place at all: if lapsed guardianship drove
+theft, the rise should concentrate where there was a post to lose, and it does
+not. One null is precise rather than uninformative. First exposure does not produce a
 disaster early-warning system: $+0.009$ (standard error $0.011$) against a base of
 $11.6$ percent, with a pre-trend that passes ($p = 0.45$). The competing
 state-capacity reading is therefore not driving the result. The conclusion has to be
@@ -1618,9 +1704,11 @@ Two questions remain: what the evidence supports, and where it stops. We take
 them in that order, beginning with the results that are genuinely sensitive,
 which are better set out together than scattered. HonestDiD binds hardest. Inference then depends on the outcome
 and the estimator. A province-level wild-cluster bootstrap gives the composite
-$p = 0.030$, but \emph{warga} reaches only $p = 0.215$. The level holds when
-earthquakes are weighted by the villages they treat ($p = 0.01$), though not
-under an equal-event mean ($p = 0.34$). The onset margin fails the test that
+$p = 0.030$, but \emph{warga} reaches only $p = 0.215$. On the composite, the
+level holds when earthquakes are weighted by the villages they treat
+($p = 0.01$) though not under an equal-event mean ($p = 0.32$); on the
+definition-stable gate the same pair is $p = 0.046$ and $p = 0.78$
+(Section~\ref{subsec:preferred}). The onset margin fails the test that
 matters most: run inside the pre-exposure period, the design returns $1.5$
 percentage points where it should return zero.
 Supplementary Material Section~\ref{app:onset_detail} documents three further limits, and none of them
@@ -1725,8 +1813,9 @@ disturbance, drops out. What does not drop out is a differential trend in theft
 \emph{relative} to communal conflict. The design assumes its absence and cannot
 guarantee it. Under the preferred specification the near pre-exposure period is
 flat, the two closest leads are precise nulls, and the interior leads do not
-jointly reject. At distant horizons a level difference remains, but one cohort
-supplies most of that cell. The first-time margin in the same data fails a
+jointly reject. At distant horizons a level difference remains, but only the two
+latest cohorts are observed that far back, and one of them supplies most of that
+cell. The first-time margin in the same data fails a
 sharper version of that test, returning before exposure the gap it should return
 only after.
 
