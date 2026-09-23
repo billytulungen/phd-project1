@@ -4,7 +4,7 @@
 %   Evidence from Indonesia's Seismic Zones
 % 12pt, spasi ganda, nomor baris untuk penelaahan, tabel dan figur di tempatnya
 % di dalam teks, rujukan silang ke supplement lewat xr.
-% This version: 22 September 2026
+% This version: 23 September 2026
 %===============================================================================
 \documentclass[12pt,a4paper]{article}
 
@@ -143,7 +143,7 @@
   \end{minipage}
 
   \vspace{0.7cm}
-  {\normalsize This version: 22 September 2026.\par}
+  {\normalsize This version: 23 September 2026.\par}
 
   \vspace{1.1cm}
   \begin{abstract}
@@ -645,7 +645,13 @@ Every three years, enumerators from BPS visit every village in Indonesia. Among
 the hundreds of questions they put to the village head is the one at the centre of
 this paper: in the past twelve months, has any intergroup conflict or mass brawl
 occurred here? The answer is yes or no. That is our main outcome, and it comes
-from the Village Potential Survey, PODES. What makes it valuable is that it is a
+from the Village Potential Survey, PODES. The panel opens in 2005 rather than
+earlier because 2005 is the first round whose questionnaire asks specifically
+about \textit{perkelahian massal}, a mass brawl. PODES itself runs back further,
+and the 2003 round does carry a conflict item, but it asks about
+\textit{konflik} in general, a broader and differently bounded concept. Splicing
+it on would introduce exactly the kind of definitional break we document below
+for the subtype composite, so we use 2003 only for baseline covariates. What makes it valuable is that it is a
 census, not a sample. Every village is asked in every wave. Coverage therefore
 does not depend on whether a journalist happened to visit, or on whether the road
 was passable. That dependence is the central weakness of event-based conflict data
@@ -962,8 +968,13 @@ cohorts evolve in parallel with those of not-yet-treated villages
 
 The first looks at the average. Pre-treatment coefficients are cumulative
 deviations from the omitted wave immediately before first exposure, and their
-average is small and insignificant for either outcome ($0.8$ percentage points,
-$p = 0.33$, on the composite; $0.4$ points, $p = 0.56$, on \emph{warga}). The
+average is small and insignificant for either outcome. We give the signs, because
+they matter for what the drift would do: the average is $-0.8$ percentage points
+($p = 0.33$) on the composite and $-0.4$ points ($p = 0.56$) on \emph{warga}.
+Conditional on the covariates, that is, the pre-period drifts in the \emph{same}
+direction as the estimated effect rather than against it, which is the less
+comfortable of the two possibilities and not the one the unconditional series
+suggests. The
 second is less reassuring. A joint Wald test of all pre-treatment group-time
 coefficients, which does not net offsetting signs against each other,
 \emph{rejects} for the composite ($\chi^{2}(15) = 37.5$, $p = 0.001$) and, less
@@ -1052,7 +1063,12 @@ this as a threat to identification, not merely to interpretation. The central
 defence is behavioural: theft is recorded by the same respondent, on the same
 form, over the same recall window, and it does not fall when communal conflict
 does. No uniform reporting shock produces that composition. The defence needs
-only the divergence, which holds under every specification we report. It does not
+only the divergence, which holds under every specification in the main text and in
+all but one of the appendix. The exception is the switcher-only sample under
+province-by-wave effects, where village and wave effects and then province-by-wave
+effects together leave $8.1$ percent of the treatment variance and the contrast is
+no longer estimable rather than rejected
+(Supplementary Material Section~\ref{subsec:switchers_only}). It does not
 need theft's own rise, which is not separately identified once province-by-wave
 effects are imposed (Section~\ref{subsec:comp_provwave}). Section~\ref{sec:mechanism} develops the
 argument, adds three further observational checks, and reports placebo items from
@@ -1104,9 +1120,14 @@ entirely still has the paper's argument.
 \subsection{The Effect on Reported Mass Brawls}
 \label{subsec:preferred}
 
-Start with the number. Estimating Equation~\eqref{eq:preferred}, with its village
-and province-by-wave effects, first exposure at MMI $\geq$ VI lowers reported mass
-brawls by $1.73$ percentage points ($p < 0.001$). The pre-exposure mean among
+Start with the number. Under the village and province-by-wave effects of
+Equation~\eqref{eq:preferred}, estimated without its covariate block so that the
+gate is measured on the widest sample the design allows, first exposure at
+MMI $\geq$ VI lowers reported mass brawls by $1.73$ percentage points
+($p < 0.001$). Adding the baseline-by-wave controls is what
+Table~\ref{tab:preferred} reports for the subtype composite, and it moves that
+estimate from $1.5$ to $1.6$ points; we note the difference rather than let
+Equation~\eqref{eq:preferred} stand for a specification it did not produce. The pre-exposure mean among
 eventually exposed villages is $6.7$ percent. So the decline is $26$ percent of
 what these villages reported before they were shaken.
 
@@ -1175,6 +1196,22 @@ two thousand, and the decline is only $0.4$ points and does not approach
 significance ($p = 0.78$). The effect concerns the average exposed \emph{village}.
 It is not detectable as an average across \emph{earthquakes}
 (Table~\ref{tab:gate_shocklevel}).
+
+Leave-one-out understates how concentrated the weighted mean is, so we give the
+decomposition rather than let a reader infer it from the forest plot. Three shocks
+carry it: Lombok 2018 ($-5.2$ points on $353$ treated villages), Palu 2018
+($-6.3$ on $252$) and Ambon 2019 ($-12.2$ on $56$). Together they supply $88.7$
+percent of the weighted sum. Dropping all three leaves $-0.24$ points on the
+remaining $2{,}136$ treated villages, and the equal-event mean of the other
+sixteen shocks is $+1.05$ points. Two further facts about those three belong with
+the number. They share a first post-exposure wave, $2021$, whose twelve-month
+recall window runs from May $2020$ to April $2021$ and therefore sits inside
+Indonesia's PSBB and PPKM mobility restrictions; the $2018$-onset cohort, measured
+before the pandemic, is positive. And the $2018$ round was enumerated in May
+$2018$, which is before the August Lombok and September Palu earthquakes, so for
+those two the wave we treat as the last pre-exposure observation is the last one
+genuinely prior to the shock. We return to what this concentration does and does
+not license in Section~\ref{subsec:takingstock}.
 
 \begin{table}[htbp]
   \centering
@@ -1409,9 +1446,19 @@ disturbance. If every act moved by the same percentage, theft on a $42$ percent
 base would move by far more percentage points than communal conflict on a $2.6$
 percent base. We re-estimate the same stacked specification as a fixed-effects
 Poisson model, in which coefficients are proportional responses. The divergence
-survives. Communal conflict falls by $31$ percent while theft rises by $14$
-percent, and equality is rejected ($p < 0.001$), including against the
-definition-stable series ($p = 0.003$). The Poisson figure is the proportional
+survives. Under wave effects, communal conflict falls by $31$ percent while theft
+rises by $14$ percent; under the province-by-wave effects our selection rule
+prefers, the same contrast is $-28$ percent against $+6$ percent. Equality is
+rejected on both ($p < 0.001$), as is equality against the definition-stable
+series ($p = 0.003$). Two cautions belong here rather than in an appendix. First,
+the proportional gap is about half as wide under the preferred effects as under
+wave effects, so the headline proportional figures should be read from the
+former. Second, robbery, assault and \emph{warga} are each individually
+indistinguishable from zero under the preferred effects ($p = 0.31$, $0.85$ and
+$0.23$), and assault in particular \emph{rises} by $15$ percent under wave
+effects while sitting at $-1$ percent under province-by-wave ones. What the
+proportional scale establishes is therefore the theft-communal divergence, not a
+ranking of the other three. The Poisson figure is the proportional
 effect to read, not the ratio of the linear coefficient to the pooled base.
 Villages that are eventually exposed report communal conflict at $6.2$ percent
 before exposure rather than at the pooled $2.6$ percent, and $2.2$ points against
@@ -1499,8 +1546,10 @@ precision. A substantial part of theft's movement is between-province rather tha
 within, which is what one would expect of a shock whose footprint is regional,
 and here we cannot separate that from province-specific trends in reporting or in
 acquisitive crime. Nothing in the mechanism argument requires theft's level. It
-requires only that theft fails to fall, and that holds under every specification
-we report.
+requires only that theft fails to fall, and that holds under every specification we
+report except the switcher-only province-by-wave cell, where too little treatment
+variance survives to estimate it either way
+(Supplementary Material Section~\ref{subsec:switchers_only}).
 
 \paragraph{The divergence at the earthquake level.} Because treatment is assigned
 by earthquakes, we also take the divergence to the shock level. That is the
@@ -1764,6 +1813,23 @@ definition-stable \emph{warga} outcome moves in the same direction but reaches
 only 10 percent on the specification that passes the pre-trend test. Population
 displacement is real, but far too small to carry the result
 (Supplementary Material Section~\ref{app:mech_narrative}).
+
+A fourth belongs with them, and it is the one we would put first if forced to
+rank. The treated-village-weighted level result is concentrated in three shocks,
+which supply $88.7$ percent of it; without them the weighted mean is $-0.24$
+percentage points and the equal-event mean of the remaining sixteen is positive
+(Section~\ref{subsec:preferred}). We state plainly what that does and does not
+license. It does not license reading the number as the effect of a typical
+earthquake: it is not that, and the equal-event mean already said so. Neither, in
+our view, does it license the opposite conclusion that the result is an artifact
+of three places. Palu and Lombok were the most destructive events in the panel,
+and destruction, not shaking intensity, is what the capacity mechanism actually
+predicts, so these are the shocks where it should bite hardest. The honest
+position is that with three events we cannot separate a genuine effect
+concentrated in catastrophic shocks from reversion in three high-conflict
+footprints that happen to be the catastrophic ones, and that a design with more
+large shocks, or an outcome observed continuously rather than in three-year
+waves, is what would separate them.
 
 So we do not rest the paper on the average level effect. The paper's claim is the
 composition of disorder: the relative movement of four acts, recorded by one

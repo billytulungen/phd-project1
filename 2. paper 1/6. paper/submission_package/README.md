@@ -1,15 +1,16 @@
 # Paket Submisi — Journal of Development Economics
 
-Dibangun 2026-09-22 dari sumber terkini. Semua angka di cover letter dan
-highlights sudah dicocokkan dengan naskah pada tanggal itu.
+Dibangun 2026-09-22, sumber dan PDF disegarkan 2026-09-23 dari naskah
+terkoreksi. Angka di cover letter dan highlights dicocokkan pada 22-09; kalau
+cover letter mengutip angka naskah, cocokkan ulang sebelum kirim.
 
 ## Apa yang diunggah ke Editorial Manager
 
 | Slot di Editorial Manager | Berkas |
 |---|---|
 | Cover Letter | `cover_letter.md` (salin isinya ke kotak teks, atau ekspor ke PDF) |
-| Manuscript | `pdf/paper1_journal.pdf` — 77 hal, badan teks + Appendix A--E |
-| Supplementary Material | `pdf/paper1_supplement.pdf` — 154 hal |
+| Manuscript | `pdf/paper1_journal.pdf` — 86 hal, badan teks + Appendix A--E |
+| Supplementary Material | `pdf/paper1_supplement.pdf` — 157 hal |
 | Highlights | `highlights.md` — 5 poin, masing-masing <= 85 karakter |
 | Declaration of Interest | `declaration_of_interest.md` |
 
