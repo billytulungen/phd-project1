@@ -1254,12 +1254,14 @@ It is not detectable as an average across \emph{earthquakes}
 (Table~\ref{tab:gate_shocklevel}).
 
 Leave-one-out understates how concentrated the weighted mean is, so we give the
-decomposition rather than let a reader infer it from the forest plot. Three shocks
+decomposition rather than let a reader infer it from the forest plot, which shows
+the composite series rather than the gate. Three shocks
 carry it: Lombok 2018 ($-5.2$ points on $353$ treated villages), Palu 2018
 ($-6.3$ on $252$) and Ambon 2019 ($-12.2$ on $56$). Together they supply $88.7$
 percent of the weighted sum. Dropping all three leaves $-0.24$ points on the
 remaining $2{,}136$ treated villages, and the equal-event mean of the other
-sixteen shocks is $+1.05$ points. Two further facts about those three belong with
+sixteen shocks is $+1.05$ points.
+% [2026-09-24] Sumber: 2. log/94_gate_event_print_nb2005.log (dari 3. temp/gate_event.dta). Two further facts about those three belong with
 the number. They share a first post-exposure wave, $2021$, whose twelve-month
 recall window runs from May $2020$ to April $2021$ and therefore sits inside
 Indonesia's PSBB and PPKM mobility restrictions. The obvious test is foreclosed
@@ -1308,10 +1310,11 @@ covers the twelve months before May enumeration. An earthquake inside that windo
 therefore gives a partially exposed $t=0$ outcome. An exact-date audit shows that
 74 percent of the 19 stacked earthquakes are clean-post, and every major
 earthquake carrying the effect is clean-post. Restricting to clean-post cohorts
-leaves the estimate essentially unchanged, $2.1$ against $2.0$ percentage points.
+leaves the estimate essentially unchanged, $2.1$ against $2.0$ percentage points
+(subtype composite, village and wave effects, always-treated cohort retained).
 Measurement is the next question. Restricting to village-waves with a measured
 rather than imputed first lag leaves the composite at $1.5$ percentage points
-($p = 0.01$). Functional form is the third. The estimate keeps its sign across four raster-to-village aggregation rules and a
+($p = 0.01$) under the preferred specification. Functional form is the third. The estimate keeps its sign across four raster-to-village aggregation rules and a
 five-percent area trim, and keeps its significance except under the
 pixel-maximum rule. Instrumental Peak Ground Acceleration reproduces it, as does
 a fixed-effects Poisson model on the gate under the preferred effects ($-29$
@@ -1342,7 +1345,10 @@ on it.
 No single cohort drives the result. Dropping each in turn leaves every estimate
 negative and significant, ranging from $1.3$ to $2.5$ percentage points. A
 forward-lag placebo is a null ($0.3$ points, $p = 0.60$). We then relocate each
-earthquake footprint to a random never-treated village, five hundred times. Only
+earthquake footprint to a random never-treated village, five hundred times. This
+exercise uses the subtype composite under village and wave effects with the
+always-treated cohort retained, the specification the design-based test was built
+on, rather than the gate under province-by-wave effects. Only
 one draw is at least as negative as the actual estimate of $2.0$ points
 (one-sided $p = 0.004$). One caution follows from the same exercise. Placebo
 dispersion is $2.1$ times the clustered standard error, which indicates that
@@ -1643,8 +1649,9 @@ the larger earthquakes. The compositional shift is the part of our result that
 holds up at the level of the shock itself under either weighting, even where the
 communal decline alone is only marginal and, on the equal-event estimand, absent.
 Randomisation inference points the same way with less margin: relocating
-earthquake footprints at random leaves the divergence significant at a one-sided
-$p = 0.044$, against $p = 0.004$ for the level result, so the composition contrast
+earthquake footprints at random leaves the pooled village-level divergence,
+$5.8$ points under wave effects rather than the $7.6$-point shock-level mean,
+significant at a one-sided $p = 0.044$, against $p = 0.004$ for the level result, so the composition contrast
 clears the design-based test by the narrower of the two margins
 (Supplementary Material Section~\ref{app:placebo_ri}).
 
@@ -1701,9 +1708,12 @@ requires (Supplementary Material Section~\ref{sec:external}). A reporting story 
 four facts would have to be as specific as the behavioural one it replaces.
 
 There are also two placebo items on the same form from the same respondent: the
-village head's age and a female-head indicator. Under the causal estimator the
-latter is a precise null. Head age does move significantly, but opposite to the
-direction a reporting explanation predicts
+village head's age and a female-head indicator. Under the province-by-wave effects
+the paper prefers, where both series pass their own pre-trend test, the latter is a
+precise null ($-0.0001$, standard error $0.0049$). Head age does move, by $+0.45$
+years ($p = 0.04$), which is opposite to the direction a reporting explanation
+predicts. Under wave effects both series fail their pre-trend test and we do not
+read them
 (Supplementary Material Section~\ref{app:placebo_admin}). The channels through which a shock can move
 each outcome, and why the framework does not sign them without the composition
 contrast, are set out in Supplementary Material Section~\ref{app:mech_narrative}.
@@ -1846,9 +1856,15 @@ carries it: leaving each out in turn moves the mean only within
 $[+0.0061,\ +0.0089]$. The equal-event mean, which gives a shock that treated
 twenty villages the same weight as one that treated two thousand, is larger at
 $+0.0101$ but not distinguishable from zero ($p = 0.24$, positive in 13 of 23
-events). On this margin the weighted estimate therefore survives the unit of
-assignment where the level estimate did not, which is part of what made it
-tempting.
+events). Two differences from the estimate above belong here. The within-footprint
+design stacks its own 23 earthquakes rather than the 19 of the first-exposure
+design, and it defines ``no prior conflict'' over the waves observed in each stack
+rather than over the full history, which pools to $0.80$ points on $125{,}290$
+village-waves against $0.76$ on $122{,}521$. On this margin the weighted estimate
+therefore survives the unit of assignment where the level estimate did not, which
+is part of what made it tempting.
+% [2026-09-24] Sumber: 2. log/79_onset_fullhistory_nb2005.log (window 0.00796,
+% N=125290; full 0.00764, N=122521); 73_onset_inference_table (23 events).
 
 \paragraph{A falsification test this design does not pass.} None of the placebos
 reported so far tests whether the onset comparison itself is confounded, and on
@@ -2316,7 +2332,10 @@ response and manufacture a spurious one: on an identical sample, dating exposure
 by calendar year attenuates the two-wave effect from $-0.022$ to $-0.003$ and
 renders it insignificant, while producing a significant coefficient one lag later
 that the aligned specification shows to be zero
-(Table~\ref{tab:timing_artifact}).
+(Table~\ref{tab:timing_artifact}). Both timings are estimated on the
+$285{,}263$ village-waves on which both are defined; the remaining village-waves
+lack a survey-window exposure record.
+% [2026-09-24] Sumber: 2. log/57_timing_artifact_nb2005.log (18.193 tak cocok, 1 singleton).
 
 \paragraph{Resolving a pre-period signal.}
 An earlier calendar-year coding of first exposure produced a marginally significant
@@ -2704,8 +2723,9 @@ specification the same target breaks down earlier, between $\bar{M} = 0.45$ and
 $\bar{M} = 0.50$ on a fine grid (Table~\ref{tab:honestpref}). The yardstick is not
 the reason. On the same event-study design with wave rather than province-by-wave
 effects it is $0.0150$, against $0.0118$ here, about two thirds of the effect in
-both, and that version still excludes zero at $\bar{M} = 0.50$
-($[-0.041,\,-0.004]$). What differs is the estimate itself: province-by-wave
+both, and that version, the two-way event study rather than the Sun--Abraham
+estimator of Table~\ref{tab:honestdid_nb2005}, still excludes zero at
+$\bar{M} = 0.50$ ($[-0.041,\,-0.004]$). What differs is the estimate itself: province-by-wave
 effects shrink it and widen its interval. The counterfactual the pre-trend tests
 favour is therefore paid for in relative-magnitude robustness, and we choose it
 for the counterfactual rather than for the bound.

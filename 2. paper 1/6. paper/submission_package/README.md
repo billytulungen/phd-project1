@@ -29,6 +29,11 @@ kompilasi dengan urutan di bawah.
   reversi), 93 (conditional logit); diagnostik puskesmas, onset, dan BJS
   dijalankan ulang. Paragraf kohort di Bagian 6.1 kini melaporkan keenam kohort
   dan batas HonestDiD kohort 2021 (tanpa margin).
+- Tahap kedua audit: label spesifikasi RI, onset, event studies, dan plasebo
+  dikoreksi; catatan Tabel 2, 4, 6, dan C.1 diperbaiki di do-file pembuatnya
+  (17, 15, 76, 88) lalu dijalankan ulang, angka tabel tidak berubah. Dekomposisi
+  per gempa kini tercetak di `2. log/94_gate_event_print_nb2005.log`. Naskah
+  utama sekarang 90 halaman.
 - Catatan Tabel E.1 dibangun ulang oleh
   `1. dofiles/coverage/build_honestpref_table.py` tanpa klausa FE-gelombang.
 - Perbaikan konsistensi naskah: peta jalan Pendahuluan, prediksi pencurian
@@ -40,7 +45,7 @@ kompilasi dengan urutan di bawah.
 | Slot di Editorial Manager | Berkas |
 |---|---|
 | Cover Letter | `cover_letter.md` (salin isinya ke kotak teks, atau ekspor ke PDF) |
-| Manuscript | `pdf/paper1_journal.pdf` — 89 hal, badan teks + Appendix A--E |
+| Manuscript | `pdf/paper1_journal.pdf` — 90 hal, badan teks + Appendix A--E |
 | Supplementary Material | `pdf/paper1_supplement.pdf` — 157 hal |
 | Highlights | `highlights.md` — 5 poin, masing-masing <= 85 karakter |
 | Declaration of Interest | `declaration_of_interest.md` |
