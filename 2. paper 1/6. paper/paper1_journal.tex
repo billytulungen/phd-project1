@@ -1315,7 +1315,10 @@ rather than imputed first lag leaves the composite at $1.5$ percentage points
 five-percent area trim, and keeps its significance except under the
 pixel-maximum rule. Instrumental Peak Ground Acceleration reproduces it, as does
 a fixed-effects Poisson model on the gate under the preferred effects ($-29$
-percent of the base, $p < 0.001$). That last check matters, because
+percent of the base, $p < 0.001$), and so does a conditional logit with village
+and wave effects (odds ratio $0.72$, $p < 0.001$). Those last checks matter, because
+% [2026-09-24] Poisson: 2. log/zz_cohort_pretrends.log; conditional logit:
+% 2. log/93_clogit_nb2005.log (clogit dengan 196 dummy prov x gelombang tidak selesai).
 parallel trends in levels and after a nonlinear transformation cannot generally
 both hold \citep{roth_sant_anna2023}.
 
@@ -1383,8 +1386,10 @@ level. It does not. Imposing a non-negative differential trend pushes the
 breakdown value past $\bar{M} = 64$ on the composite, but that number is an
 artefact rather than a finding: with a negative estimate and a non-negative bias
 imposed, the restriction bounds the effect above by the estimate itself, so the
-identified set stops widening upward as $\bar{M}$ grows: its upper end holds
-about $0.4$ of a percentage point below zero and never reaches it. The sign then follows from the restriction rather than
+identified set stops widening upward as $\bar{M}$ grows: its upper end stays
+below zero, at about $-0.002$ by $\bar{M} = 1$, and never reaches it.
+% [2026-09-24] Sumber: 3. temp/hd37_results.csv (RM + bias >= 0, M=1). Angka
+% lama "0,4 poin" tidak ada di log mana pun. The sign then follows from the restriction rather than
 from the data, and the breakdown statistic stops measuring anything. The opposite
 restriction lowers the bound slightly, to $0.44$. On the definition-stable series
 every restricted class breaks down at $\bar{M} = 0$, because that coefficient is
@@ -2155,7 +2160,8 @@ biases a subsequent decline toward zero instead of manufacturing it. That
 argument holds against a drift that \emph{continues} into the post-treatment
 period, not against a transitory elevation that \emph{reverts} by the time of
 exposure; conditioning on a passed pre-test is itself a selection step, and it
-displaces the wave-of-exposure estimate by about $0.004$, again toward zero.
+displaces the wave-of-exposure estimate toward zero again.
+% [2026-09-24] Angka "about 0.004" dihapus: tidak ada di log mana pun.
 
 \subsection*{Pre-test power}
 
@@ -2261,8 +2267,10 @@ run: Callaway--Sant'Anna ($\chi^{2}(15) = 37.5$, $p = 0.001$ composite;
 $\chi^{2}(15) = 28.8$, $p = 0.017$ \emph{warga}; Table~\ref{tab:pretrend_verdict}
 reports every covariate set, and the rejection weakens to marginal only once
 province and region effects enter), the imputation estimator of
-\citet{borusyak_et_al2024} (a lead two waves before exposure of $2.3$ percentage
-points, $p = 0.04$), a Sun--Abraham lead two waves before exposure significant at
+\citet{borusyak_et_al2024} (a lead two waves before exposure of $3.6$ percentage
+points, $p = 0.005$),
+% [2026-09-24] Dijalankan ulang pada panel sekarang: 2. log/diag_roth2023_bjs_nb2005.log
+% (komposit, kontrol baseline, pre2). Angka lama 2,3 poin p=0,04 dari log 22 Jul. a Sun--Abraham lead two waves before exposure significant at
 5 percent, and a nearest placebo of $1.0$ point under the episodic estimator of
 \citet{dechaisemartin_dhaultfoeuille2026}.
 

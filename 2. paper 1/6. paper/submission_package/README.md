@@ -23,6 +23,12 @@ kompilasi dengan urutan di bawah.
   dicocokkan dengan `2. log/35_honestdid_csdid_nb2005.log` dan
   `2. log/08_honestdid_sa_nb2005.log` (keduanya 11 Sep). Titik patah SA kini
   0,45--0,50 (bukan 0,40--0,45), *warga* 0,15--0,20 (bukan 0,05--0,10).
+- Tindak lanjut audit Fable (29 temuan): estimasi baru 89 (event study per
+  kohort + HonestDiD kohort 2021; uji lag 2--4), 90 (komposisi tanpa kohort
+  always-treated), 91 (moderator sinyal + tren sinyal x gelombang), 92 (lantai
+  reversi), 93 (conditional logit); diagnostik puskesmas, onset, dan BJS
+  dijalankan ulang. Paragraf kohort di Bagian 6.1 kini melaporkan keenam kohort
+  dan batas HonestDiD kohort 2021 (tanpa margin).
 - Catatan Tabel E.1 dibangun ulang oleh
   `1. dofiles/coverage/build_honestpref_table.py` tanpa klausa FE-gelombang.
 - Perbaikan konsistensi naskah: peta jalan Pendahuluan, prediksi pencurian

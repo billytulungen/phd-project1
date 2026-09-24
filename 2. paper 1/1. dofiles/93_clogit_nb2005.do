@@ -2,9 +2,10 @@
 * 93_clogit_nb2005.do   (baru, 2026-09-24)
 * Tindak lanjut audit (temuan 5). Bagian 6.2 mengklaim conditional logit
 * mereproduksi efek level, tetapi tidak ada do-file clogit yang hidup. Berkas
-* ini mengestimasi fixed-effects logit (xtlogit, fe) untuk gate dan komposit,
-* kohort always-treated dibuang, dengan (i) dummy gelombang dan (ii) dummy
-* provinsi x gelombang, cluster desa.
+* ini mengestimasi conditional (FE) logit untuk gate dan komposit, kohort
+* always-treated dibuang, dengan dummy gelombang, cluster desa. Versi dengan 196
+* dummy provinsi x gelombang dicoba 2026-09-24 dan tidak selesai dalam 45 menit;
+* padanan nonlinear untuk FE provinsi x gelombang adalah Poisson FE (ppmlhdfe).
 * Output: 2. log/93_clogit_nb2005.log
 ********************************************************************************
 version 19
@@ -40,7 +41,5 @@ foreach y in conflict_gate conflict_any {
     di as text "  RESULT `y' LPM_provwave = " %9.5f _b[D_treat] " (" %7.5f _se[D_treat] ")  N=" e(N)
     quietly clogit `y' D_treat i.wave_num, group(village_code) vce(cluster village_code)
     di as text "  RESULT `y' FElogit_wave     = " %9.5f _b[D_treat] " (" %7.5f _se[D_treat] ")  p=" %6.4f 2*normal(-abs(_b[D_treat]/_se[D_treat])) "  OR=" %6.3f exp(_b[D_treat]) "  N=" e(N) "  groups=" e(N_clust)
-    quietly clogit `y' D_treat i.provwave, group(village_code) vce(cluster village_code)
-    di as text "  RESULT `y' FElogit_provwave = " %9.5f _b[D_treat] " (" %7.5f _se[D_treat] ")  p=" %6.4f 2*normal(-abs(_b[D_treat]/_se[D_treat])) "  OR=" %6.3f exp(_b[D_treat]) "  N=" e(N) "  groups=" e(N_clust)
 }
 log close

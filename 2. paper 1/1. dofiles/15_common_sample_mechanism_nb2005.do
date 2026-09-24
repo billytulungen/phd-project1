@@ -386,7 +386,8 @@ esttab communal theft robbery assault warga using "5. output/tables/tab_composit
         labels(`_statlab')) ///
     nonotes addnotes( ///
         "Each column is a separate absorbing regression (village and wave fixed effects, no" ///
-        "controls) of the indicated outcome on window-aligned exposure D_treat, on the common" ///
+        "controls); with outcome-interacted effects and village clusters these coefficients" ///
+        "equal those of the stacked model used for the cross-outcome tests. Each regresses the outcome on window-aligned exposure D_treat, on the common" ///
         "sample of all seven crime-module waves (2005--2024), restricted to" ///
         "village-waves where all five outcomes are non-missing. Communal is the collective" ///
         "violent composite; Theft is individual economic crime; Robbery is property crime" ///

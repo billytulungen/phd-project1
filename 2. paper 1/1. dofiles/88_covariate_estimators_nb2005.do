@@ -133,7 +133,8 @@ file write fh "\addlinespace" _n
 file write fh "Observations & \multicolumn{3}{c}{" %9.0fc (`NN') "} \\" _n
 file write fh "\bottomrule" _n
 file write fh "\multicolumn{4}{p{0.90\textwidth}}{\footnotesize \textit{Notes:} Callaway--Sant'Anna" _n
-file write fh " aggregate ATT on the preferred panel, not-yet-treated controls, \texttt{long2}" _n
+file write fh " aggregate ATT on the preferred sample (always-treated cohort excluded; the estimator" _n
+file write fh " cannot absorb province-by-wave effects), not-yet-treated controls, \texttt{long2}" _n
 file write fh " base period, baseline covariates fixed at the 2005 wave. The three columns differ" _n
 file write fh " only in how those covariates enter. Regression adjustment models the untreated" _n
 file write fh " outcome trend given covariates and is biased if that working model is wrong;" _n
