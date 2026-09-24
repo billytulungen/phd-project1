@@ -4,7 +4,10 @@ d=pd.read_csv(f'{R}/3. temp/descriptive_nb2005.csv')
 LAB={'b0_any_hh_elec':'Any household electricity','b0_rd_asph':'Paved road access',
  'b0_internet':'Internet available','b0_police':'Police post present',
  'b0_pusk_avail':'Health centre present','b0_n_schl_prm':'Number of primary schools',
- 'b0_dist_district_cap':'Distance to district capital (km)'}
+ 'b0_dist_district_cap':'Distance to district capital (km)',
+ # [2026-09-24] 0.273 adalah rata-rata dummy pasca-perlakuan, bukan pangsa desa
+ # yang pernah terpapar (0.302); label lama "Ever exposed" menyesatkan (audit #18).
+ 'Ever exposed MMI>=VI (absorbing)':'Post first exposure, MMI>=VI (absorbing)'}
 PAN={'A':'Panel A: Outcomes','B':'Panel B: Treatment',
      'C':'Panel C: Baseline Control Variables (PODES 2003, enumerated August 2002)'}
 L=[r'% Auto-generated oleh 1. dofiles/11_descriptive_nb2005.do + build_descriptive_table.py',

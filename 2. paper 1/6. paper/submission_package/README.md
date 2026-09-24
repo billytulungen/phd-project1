@@ -1,15 +1,40 @@
 # Paket Submisi — Journal of Development Economics
 
-Dibangun 2026-09-22, sumber dan PDF disegarkan 2026-09-23 dari naskah
-terkoreksi. Angka di cover letter dan highlights dicocokkan pada 22-09; kalau
-cover letter mengutip angka naskah, cocokkan ulang sebelum kirim.
+Dibangun 2026-09-22. Sumber dan PDF disegarkan lagi 2026-09-24 dari master
+`6. paper/paper1_journal.tex` dan `paper1_supplement.tex`, yang sudah memuat
+tambahan setelah 23-09 (de Juan 2020, dekomposisi per kohort, catatan PODES
+Updating) dan perbaikan konsistensi 24-09. Angka di cover letter dan highlights
+dicocokkan pada 22-09; pada 24-09 hanya angka utama yang dikoreksi (1,6 menjadi
+1,7 poin). Angka lain di cover letter belum dicocokkan ulang terhadap naskah
+sekarang, jadi periksa sebelum kirim.
+
+Paket ini salinan, bukan sumber kerja. Sunting master di `6. paper/`, lalu
+salin ulang ke `source/` dengan `graphicspath` diganti ke `{figures/}`, dan
+kompilasi dengan urutan di bawah.
+
+## Perubahan 2026-09-24
+
+- Angka HonestDiD Lampiran E dan suplemen kini bersumber dari
+  `2. log/36b_honestdid_targets_nb2005.log` (do-file
+  `1. dofiles/36b_honestdid_targets_nb2005.do`). Yardstick FE-gelombang 0,037
+  (2,2 x efek) dan efek lag1 -0,0173 yang dikutip sebelumnya tidak dapat
+  direproduksi dan sudah dibuang.
+- Angka HonestDiD CS(2021) dan Sun--Abraham di Lampiran E dan Bagian 5.2/6.2
+  dicocokkan dengan `2. log/35_honestdid_csdid_nb2005.log` dan
+  `2. log/08_honestdid_sa_nb2005.log` (keduanya 11 Sep). Titik patah SA kini
+  0,45--0,50 (bukan 0,40--0,45), *warga* 0,15--0,20 (bukan 0,05--0,10).
+- Catatan Tabel E.1 dibangun ulang oleh
+  `1. dofiles/coverage/build_honestpref_table.py` tanpa klausa FE-gelombang.
+- Perbaikan konsistensi naskah: peta jalan Pendahuluan, prediksi pencurian
+  sebagai urutan di Bagian 3, klaim *warga* di Diskusi, rujukan Lampiran D,
+  kalimat duplikat di Lampiran A, dan pembedaan estimand di Bagian 7.1.
 
 ## Apa yang diunggah ke Editorial Manager
 
 | Slot di Editorial Manager | Berkas |
 |---|---|
 | Cover Letter | `cover_letter.md` (salin isinya ke kotak teks, atau ekspor ke PDF) |
-| Manuscript | `pdf/paper1_journal.pdf` — 86 hal, badan teks + Appendix A--E |
+| Manuscript | `pdf/paper1_journal.pdf` — 89 hal, badan teks + Appendix A--E |
 | Supplementary Material | `pdf/paper1_supplement.pdf` — 157 hal |
 | Highlights | `highlights.md` — 5 poin, masing-masing <= 85 karakter |
 | Declaration of Interest | `declaration_of_interest.md` |

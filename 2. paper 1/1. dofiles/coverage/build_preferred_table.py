@@ -33,7 +33,7 @@ L+=[r'\midrule',
  r'village level. Covariates are PODES 2003 baseline characteristics interacted with',
  r'wave dummies. The two event-study rows come from a single regression that also',
  r'includes leads at $-4$, $-3$ and $-2$ and lags at $+2$, $+3$ and $+4$; the latter',
- r'are jointly indistinguishable from zero (composite $p = 0.38$), so the effect is',
+ r'are jointly indistinguishable from zero (composite $p = 0.37$), so the effect is',
  r'confined to the two waves following exposure. $^{*}p<0.1$, $^{**}p<0.05$,',
  r'$^{***}p<0.01$.}\\',
  r'\end{tabular}']

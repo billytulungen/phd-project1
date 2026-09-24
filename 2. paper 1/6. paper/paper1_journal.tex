@@ -945,7 +945,8 @@ The diagnostics then follow rather than lead, and they do not agree. Under the
 preferred specification the joint test of the pre-treatment leads does not reject
 for either outcome ($p = 0.68$ composite, $p = 0.66$ \emph{warga}). Under wave
 fixed effects the Callaway--Sant'Anna joint Wald test rejects for both
-($p < 0.001$ and $p = 0.014$). These are different statistics, for a reason given
+without regional controls ($p < 0.001$ and $p = 0.003$;
+Table~\ref{tab:pretrend_verdict}). These are different statistics, for a reason given
 in Appendix~\ref{app:pretrend_families}. That the specification we prefer on
 economic grounds is also the one that passes is convenient for us, and a reader is
 entitled to discount it accordingly. The sensitivity bounds of
@@ -992,7 +993,9 @@ direction as the estimated effect rather than against it, which is the less
 comfortable of the two possibilities and not the one the unconditional series
 suggests. The
 second is less reassuring. A joint Wald test of all pre-treatment group-time
-coefficients, which does not net offsetting signs against each other,
+coefficients, which does not net offsetting signs against each other, and which
+we estimate with island-region effects added to the baseline covariates (the
+fourth row of Table~\ref{tab:pretrend_verdict}),
 \emph{rejects} for the composite ($\chi^{2}(15) = 37.5$, $p = 0.001$) and, less
 strongly, for \emph{warga} ($\chi^{2}(15) = 28.8$, $p = 0.017$). That verdict is
 not invariant to the covariates, and we report the whole surface rather than one
@@ -1014,8 +1017,8 @@ and do not read either pre-period as clean. Supplementary Material Section~\ref{
 documents the covariate trajectories being conditioned on (Supplementary Material Table~\ref{tab:covtrends}) and shows the residual growth imbalance is
 conservative for our finding. We also report HonestDiD sensitivity bounds
 \citep{rambachan_roth2023}: the sign survives only moderate relative-magnitude
-bounds, and on both the Sun--Abraham event study and the CS(2021) benchmark the
-identified set admits zero by $\bar{M} = 0.5$
+bounds, and on the Sun--Abraham event study and on the aggregated CS(2021)
+target the identified set admits zero by $\bar{M} = 0.5$
 (Section~\ref{subsec:honestdid}).
 
 The always-treated 2005 cohort is excluded; identified cohorts enter between 2008
@@ -1057,8 +1060,9 @@ Section~\ref{subsec:crime_discrimination} rather than treat as absent.
     intervals clustered at the village. Bands valid for the entire path
     simultaneously are wider by the sup-$t$ factor reported in
     Supplementary Material Section~\ref{subsec:eventstudy}. Event time is in PODES waves relative to first exposure; the
-    endpoint cells are binned so the omitted category is the wave before exposure
-    alone rather than a mixture that includes post-treatment cells. The
+    event study is fully saturated, with a separate coefficient for every
+    relative wave, so the omitted category is the wave before exposure alone
+    rather than a mixture that includes post-treatment cells. The
     always-treated 2005 cohort is excluded, so every identified cohort is first
     exposed between 2008 and 2024. Appendix~\ref{app:level_detail} reports the
     Callaway--Sant'Anna counterpart on the wave-fixed-effects panel, where the
@@ -1093,7 +1097,7 @@ to the direction a reporting story predicts.
 
 \paragraph{One pre-period signal we traced.} An earlier calendar-year coding of
 first exposure produced a marginally significant pre-period coefficient, traced to
-wave-boundary timing that misplaced onset by one wave for about 21 percent of
+wave-boundary timing that placed onset one wave late for part of the
 ever-treated villages; re-timing exposure to the first wave enumerated after the
 event removes it (Appendix~\ref{app:pretrend_families}). The joint Wald rejection
 under wave fixed effects remains, and we carry it as an open caveat, but the
@@ -1187,19 +1191,32 @@ the province-by-wave counterfactual, not a reason to doubt it.
 That pooled test, however, conceals a decomposition we are obliged to report.
 Estimated cohort by cohort against never-treated villages under the same
 specification, the pre-exposure record is not uniform, and the cohorts differ in
-a way that runs against us. Two cohorts reject: the $1{,}145$ villages first
-exposed in $2011$ (joint leads $p = 0.006$ on the gate, $p = 0.003$ on the
-composite) and the $721$ first exposed in $2021$ ($p = 0.0003$ and $p = 0.001$).
-Three do not: the $668$ exposed in $2008$, the $203$ in $2018$ and the $221$ in
-$2022$ all have flat leads. The difficulty is that the two cohorts whose leads
-reject are the two with significant post-exposure coefficients, and the three
-with clean leads show nothing. For the $2021$ cohort the largest lead,
-$+6.7$ percentage points two waves before exposure, exceeds both post-exposure
-coefficients ($-2.6$ and $-3.3$). Dropping that cohort moves the headline from
+a way that runs against us. Cohorts are labelled by the wave of first exposure.
+Two reject: the $1{,}145$ villages first exposed in the $2011$ wave (joint leads
+$p = 0.006$ on the gate, $p = 0.003$ on the composite) and the $721$ first exposed
+in the $2021$ wave ($p = 0.0003$ and $p = 0.001$). Four do not: the $668$ exposed
+in the $2008$ wave, the $37$ in the $2014$ wave, the $203$ in the $2018$ wave and
+the $221$ in the $2024$ wave. Three of those four have flat leads and no
+post-exposure effect. The fourth, the $2014$ cohort, fails to reject only because
+it is small: its two leads ($-14$ and $-15$ points) are as negative as its
+post-exposure coefficients ($-14$ to $-17$), so against its own pre-period it
+shows no decline. The $2011$ cohort has the same shape, a lead of $-3.5$ points
+against post-exposure coefficients of $-2.1$ to $-4.5$. In both, the apparent
+effect comes from a reference wave that sits above the rest of the cohort's path,
+not from a fall after the earthquake. The $2021$ cohort has a different shape, a
+decline already under way before exposure: its lead two waves before is $+6.7$
+points, above both post-exposure coefficients ($-2.6$, $p = 0.12$, and $-3.3$,
+$p = 0.046$). Because the headline rests on that cohort, its own sensitivity bound
+is the one that matters, and it gives no margin. For the wave of exposure the
+relative-magnitudes identified set contains zero even under exact parallel trends
+($[-0.057,\,+0.006]$ on the gate); for the average of the two post-exposure waves
+it reaches zero at $\bar{M} = 0$ ($[-0.058,\,-0.000]$) and contains it at
+$\bar{M} = 0.05$. Dropping that cohort moves the headline from
 $-1.73$ to $-0.19$ percentage points ($p = 0.69$), and its proportional
 counterpart from $-29$ to $-10$ percent ($p = 0.39$). The pooled test passes
 because the cohorts with flat leads and no effect dilute it, which is the
 low-power problem of \citet{roth2022} in its most concrete form.
+% [2026-09-24] Angka kohort dan HonestDiD G7: 2. log/89_cohort_eventstudy_nb2005.log.
 
 Dropping the $2021$ \emph{wave} rather than the $2021$ \emph{cohort} is a
 different exercise and gives a different answer: the estimate is $-1.35$ points
@@ -1297,7 +1314,8 @@ rather than imputed first lag leaves the composite at $1.5$ percentage points
 ($p = 0.01$). Functional form is the third. The estimate keeps its sign across four raster-to-village aggregation rules and a
 five-percent area trim, and keeps its significance except under the
 pixel-maximum rule. Instrumental Peak Ground Acceleration reproduces it, as does
-a conditional logit. That last check matters, because
+a fixed-effects Poisson model on the gate under the preferred effects ($-29$
+percent of the base, $p < 0.001$). That last check matters, because
 parallel trends in levels and after a nonlinear transformation cannot generally
 both hold \citep{roth_sant_anna2023}.
 
@@ -1332,8 +1350,8 @@ village clustering understates uncertainty when earthquakes assign treatment.
 This is the constraint that actually binds, not the pre-trend tests. On the
 preferred specification, the composite identified set excludes zero at
 $\bar{M} = 0.25$ ($[-0.032,\,-0.004]$) and admits it at $\bar{M} = 0.50$
-($[-0.037,\,0.000]$). The definition-stable \emph{warga} target breaks down an
-order of magnitude earlier, at $\bar{M}$ between $0.05$ and $0.10$. That bound
+($[-0.037,\,0.000]$). The definition-stable \emph{warga} target breaks down
+earlier, at $\bar{M}$ between $0.15$ and $0.20$. That bound
 comes from Sun--Abraham, however, and $\bar{M}$ is not comparable across
 estimators (Appendix~\ref{app:honestdid}).
 
@@ -1399,9 +1417,12 @@ five are stacked with outcome-interacted fixed effects, so the standard errors
 account for the correlation of a village's own outcomes
 (Table~\ref{tab:composition_common_nb2005}). One difference from the level
 specifications: there we exclude the cohort first exposed in 2005, here we keep
-it, because it is the sample the crime module defines. Dropping it moves the
-estimates in the direction that favours our reading rather than against it
-(Supplementary Material Section~\ref{app:comp_assumption}).
+it, because it is the sample the crime module defines. Dropping it, which puts
+the contrast on the same sample as its pre-trend test below, leaves communal
+conflict at $-1.76$ and theft at $+1.28$ percentage points under province-by-wave
+effects, and equality is still rejected ($p = 0.003$; theft against robbery
+$p = 0.031$) (Supplementary Material Section~\ref{app:comp_assumption}).
+% [2026-09-24] Sumber: 2. log/90_composition_noalways_nb2005.log.
 
 Like the conflict outcome, the crime outcomes are constructed from wave-specific
 PODES crime-module items. Section~\ref{subsec:crimedata} gives the item for each
@@ -1494,8 +1515,9 @@ Poisson model, in which coefficients are proportional responses. The divergence
 survives. Under wave effects, communal conflict falls by $31$ percent while theft
 rises by $14$ percent; under the province-by-wave effects our selection rule
 prefers, the same contrast is $-28$ percent against $+6$ percent. Equality is
-rejected on both ($p < 0.001$), as is equality against the definition-stable
-series ($p = 0.003$). Two cautions belong here rather than in an appendix. First,
+rejected on both ($p < 0.001$). Equality against the definition-stable series is
+rejected under wave effects ($p = 0.003$) but not under the preferred effects
+($p = 0.104$). Two cautions belong here rather than in an appendix. First,
 the proportional gap is about half as wide under the preferred effects as under
 wave effects, so the headline proportional figures should be read from the
 former. Second, robbery, assault and \emph{warga} are each individually
@@ -1737,7 +1759,16 @@ clear conventional levels on \emph{warga} ($1.3$ points, $p = 0.11$). Meanwhile
 the paved-road interaction independently predicts \emph{warga} ($1.6$ points,
 $p = 0.003$). More than one input is doing work, and signal is not cleanly
 separable from road access. Neither a police post nor distance to the district
-capital moderates anything. Supplementary Material Section~\ref{app:mech_mobilization} reports the
+capital moderates anything. Nor is the interaction a differential trend of signal villages.
+Letting villages with and without baseline signal follow their own wave effects
+strengthens it slightly, to $-2.3$ percentage points on the composite
+($p = 0.003$), $-2.1$ on the gate ($p = 0.008$) and $-1.6$ on \emph{warga}
+($p = 0.009$). The most demanding version, which gives the two groups separate
+province-by-wave effects, attenuates it to $-1.3$ points and it is no longer
+significant ($p = 0.15$). The moderator therefore survives a common
+signal-specific trend, but not a separate counterfactual for signal villages in
+every province.
+% [2026-09-24] Sumber: 2. log/91_signal_moderator_trend_nb2005.log. Supplementary Material Section~\ref{app:mech_mobilization} reports the
 moderators the design cannot cleanly separate.
 \paragraph{The same inputs as outcomes, and why they do not corroborate.}
 Treating the same inputs as outcomes in their own right is a second causal claim,
@@ -2282,7 +2313,11 @@ that the aligned specification shows to be zero
 \paragraph{Resolving a pre-period signal.}
 An earlier calendar-year coding of first exposure produced a marginally significant
 pre-period coefficient; diagnostics traced it to wave-boundary timing that
-misplaced onset by one wave for about 21 percent of ever-treated villages, and
+placed onset one wave late for part of the ever-treated villages, and
+% [2026-09-24] Angka "21 persen" berasal dari log 3 Jul pra-rebuild. Dijalankan
+% ulang (2. log/diag_windowed_firstexp_nb2005.log) konstruksi diagnostik itu
+% memberi ~13 persen, tetapi kohort jendelanya tidak sama dengan
+% firstexp_windowed_p2005 produksi, jadi angkanya tidak dikutip.
 re-timing exposure to the first wave enumerated after the event removes it,
 as the paragraph below sets out. The joint Wald rejection under wave fixed
 effects remains and we carry it as an open caveat; the HonestDiD bounds
@@ -2451,7 +2486,7 @@ and $-0.0177$ for the composite and $-0.0074$, $-0.0075$ and $-0.0075$ for
 
 The event-study rows show where the effect sits in time. It is present in the wave
 of exposure ($\prefEsTzero$) and the wave after ($\prefEsTone$), and the three
-subsequent lags are jointly indistinguishable from zero ($p = 0.38$). The wave of
+subsequent lags are jointly indistinguishable from zero ($p = 0.37$). The wave of
 exposure is the first PODES enumeration after the shock, which the survey calendar
 can place anywhere from a few months to three years later, so $t_0$ is a first
 observed post-exposure effect and not a short-run one; we use that language
@@ -2464,17 +2499,19 @@ Both outcomes pass the joint pre-trend test in this specification ($p = 0.68$
 composite, $p = 0.66$ \emph{warga}), as the economic reasoning of
 Section~\ref{subsec:specrule} anticipates. The
 definition-stable \emph{warga} outcome moves in the same direction throughout but
-does not attain conventional significance here. Its pre-exposure mean is 3.6
-percent against 6.1 for the composite, so it carries roughly half the power; we
+does not attain conventional significance here. Its pre-exposure mean is 3.7
+percent against 6.2 for the composite, so it carries roughly half the power; we
 read it as corroborating in sign rather than as independent confirmation.
 
 Because treated villages enter the window from elevated conflict levels, the
 obvious competing account is mean reversion, and it is worth stating the floor it
 leaves. Letting villages with different fixed 2005-baseline conflict follow their
 own wave trends, which is precisely the design that allows conflict-prone villages
-to revert along their own trajectory, still leaves the effect at $-0.0131$
-(standard error $0.0028$), and at $-0.0140$ ($0.0035$) when province-by-wave
-effects are added as well. Reversion can absorb part of the
+to revert along their own trajectory, still leaves the effect at $-0.0139$
+(standard error $0.0028$), and at $-0.0143$ ($0.0036$) when province-by-wave
+effects are added as well.
+% [2026-09-24] Sumber: 2. log/92_reversion_floor_nb2005.log (komposit; gate
+% -0.0109 (0.0030) dan -0.0162 (0.0038)). Reversion can absorb part of the
 decline but not the whole of it. What it does bound is where the decline lives:
 the effect loads on the fewer than one in ten villages with a prior conflict
 episode, so the average decline is concentrated where conflict had already occurred; it
@@ -2532,8 +2569,11 @@ Because the health-centre difference sits above the conventional threshold, we
 ask directly whether it is load-bearing. Adding the baseline health-centre count
 interacted with wave moves the estimate by less than one percent on every
 outcome, and trimming villages in the top decile of baseline health-centre
-provision leaves every estimate significant, with a largest movement of 10
-percent on inter-village conflict. The imbalance is visible but it is not doing
+provision leaves every estimate that was significant still significant, with a
+largest movement of 10 percent on inter-village conflict; the \emph{warga}
+estimate is insignificant with and without the trim.
+% [2026-09-24] Dijalankan ulang pada panel sekarang:
+% 2. log/zz_balance_healthcentre_robust.log (pergeseran HC x gelombang <= 0,98%). The imbalance is visible but it is not doing
 the work: remaining level differences are absorbed by village fixed effects, and
 the pre-trend diagnostics of Appendix~\ref{app:pretrend_families} address
 differential trends.
@@ -2602,12 +2642,15 @@ breakdown value is the largest $\bar{M}$ at which the robust 95 percent
 identified set still excludes zero.
 
 On a grid fine enough to locate it, the composite breakdown value lies between
-$\bar{M} = 0.40$, where the set is $[-0.040,\ -0.000]$, and $\bar{M} = 0.45$,
-where it is $[-0.042,\ +0.001]$: the sign survives post-treatment violations up
-to about two fifths of the largest observed pre-treatment deviation, not up to
-half. The definition-stable \emph{warga} target is far more fragile, breaking
-down between $\bar{M} = 0.05$ and $\bar{M} = 0.10$, consistent with its weaker
-precision; reporting only that it admits zero by $\bar{M} = 0.5$ would understate
+$\bar{M} = 0.45$, where the set is $[-0.045,\ -0.001]$, and $\bar{M} = 0.50$,
+where it is $[-0.047,\ +0.001]$: the sign survives post-treatment violations up
+to just under half of the largest observed pre-treatment deviation, not up to
+half. The definition-stable \emph{warga} target is more fragile, breaking
+down between $\bar{M} = 0.15$ and $\bar{M} = 0.20$, consistent with its weaker
+precision;
+% [2026-09-24] Grid halus dicocokkan dengan 2. log/08_honestdid_sa_nb2005.log
+% (11 Sep). Versi sebelumnya (0,40-0,45; warga 0,05-0,10) dari run lama.
+ reporting only that it admits zero by $\bar{M} = 0.5$ would understate
 how early it fails. These are moderate bounds, not the near-unbounded
 robustness a perfectly clean pre-period would deliver. We report them as the
 quantitative statement of how much residual violation the result can absorb. The
@@ -2634,26 +2677,39 @@ larger.
 
 The same analysis applied to the Callaway--Sant'Anna estimator on the
 wave-fixed-effects panel is less forgiving. Under exact parallel trends the identified set for the
-aggregated composite ATT is $[-0.025,\ -0.008]$, essentially the level confidence
+aggregated composite ATT is $[-0.028,\ -0.010]$, essentially the level confidence
 interval, and it excludes zero; once a relative-magnitudes violation of
-$\bar{M} = 0.5$ is allowed it widens to $[-0.057,\ +0.024]$ and admits zero, so
+$\bar{M} = 0.5$ is allowed it widens to $[-0.059,\ +0.022]$ and admits zero, so
 the breakdown value for that target lies between $\bar{M} = 0$ and
 $\bar{M} = 0.5$ rather than at zero. The target that isolates the wave-of-exposure effect is more durable on the same panel, still excluding zero at
-$\bar{M} = 0.5$ ($[-0.042,\ -0.004]$). What binds on this panel is the smoothness
+$\bar{M} = 0.5$ ($[-0.046,\ -0.006]$) and admitting zero only by $\bar{M} = 1$
+($[-0.059,\ +0.007]$). What binds on this panel is the smoothness
 restriction $\Delta^{SD}$, which bounds how far the post-treatment trend may
-depart from a linear extrapolation of the pre-trend: it reaches zero at its
-mildest deviation ($[-0.041,\ 0.000]$). Reporting both restriction families
+depart from a linear extrapolation of the pre-trend: for the aggregated ATT the
+set excludes zero only under exact linearity ($[-0.044,\ -0.002]$) and admits it
+at the first positive deviation on the grid, $M = 0.005$ ($[-0.067,\ +0.039]$).
+% [2026-09-24] Angka CS(2021) di paragraf ini dan di bawah dicocokkan dengan
+% 2. log/35_honestdid_csdid_nb2005.log (11 Sep; dripw, notyet, long2, kovariat
+% baseline). Versi sebelumnya berasal dari run lama yang tidak ada lagi. Reporting both restriction families
 follows the current difference-in-differences synthesis \citep{roth_et_al2023}. Under the preferred
-specification the same target instead breaks down between $\bar{M} = 0.25$ and
-$\bar{M} = 0.50$, for the reason set out immediately below.
+specification the same target breaks down earlier, between $\bar{M} = 0.45$ and
+$\bar{M} = 0.50$ on a fine grid (Table~\ref{tab:honestpref}). The yardstick is not
+the reason. On the same event-study design with wave rather than province-by-wave
+effects it is $0.0150$, against $0.0118$ here, about two thirds of the effect in
+both, and that version still excludes zero at $\bar{M} = 0.50$
+($[-0.041,\,-0.004]$). What differs is the estimate itself: province-by-wave
+effects shrink it and widen its interval. The counterfactual the pre-trend tests
+favour is therefore paid for in relative-magnitude robustness, and we choose it
+for the counterfactual rather than for the bound.
 
 That advantage, however, belongs to the relative-magnitudes class and does not
 carry over to the other one. Applying the smoothness restriction to the preferred
 specification, rather than to the wave-effects panel, the identified set still
 excludes zero when the counterfactual trend is required to be exactly linear, at
-$[-0.036,\,-0.007]$ on the gate, but admits zero as soon as any curvature is
-permitted: at $M = 0.005$, half a percentage point of departure from a linear
-extrapolation per period, it is $[-0.043,\,0.003]$. The subtype composite behaves
+$[-0.036,\,-0.007]$ on the gate, survives the smallest curvature we allow
+($[-0.039,\,-0.002]$ at $M = 0.0025$), and admits zero by $M = 0.005$, half a
+percentage point of departure from a linear extrapolation per period, where it is
+$[-0.043,\,0.003]$. The subtype composite behaves
 the same way. So on smoothness the preferred specification is no more durable
 than the Callaway--Sant'Anna benchmark whose fragility we reported above, and we
 report that rather than let the relative-magnitudes comparison stand for both
@@ -2665,9 +2721,13 @@ the Sun--Abraham figure is a wave-of-exposure effect estimated without covariate
 never-treated controls, while the CS(2021) benchmark conditions on covariates and uses not-yet-treated controls. Second, $\bar{M}$ is scaled by each estimator's own
 largest pre-treatment deviation, so an estimator with smoother leads mechanically
 reports a larger $\bar{M}$ on identical data. Converting both to absolute permitted
-deviation removes the illusion: the CS(2021) benchmark tolerates up to about $0.009$
-and the Sun--Abraham estimate about $0.009$ to $0.017$, so in outcome units the two
-are close to tied despite reported breakdown values that differ by a factor of two.
+deviation removes the illusion. The CS(2021) wave-of-exposure target has a
+yardstick of $0.0150$ and breaks down between $\bar{M} = 0.5$ and $\bar{M} = 1$ on
+the grid we ran, so it tolerates between $0.0075$ and $0.015$; the Sun--Abraham
+estimate has a yardstick of $0.0258$ and breaks down between $0.45$ and $0.50$, so
+it tolerates between $0.012$ and $0.013$. In outcome units the two overlap, although
+their reported breakdown values do not: the estimator with the noisier leads reports
+the smaller $\bar{M}$.
 $\bar{M}$ is thus not a common yardstick across estimators, and we do not treat the
 Sun--Abraham figure as evidence that its identifying assumption is stronger.
 
@@ -2699,17 +2759,29 @@ Sun--Abraham figure as evidence that its identifying assumption is stronger.
 \end{figure}
 
 A further bound is worth reporting because it is the one place the sensitivity
-analysis does real work rather than restating an insignificant target. On the
-wave-fixed-effects panel, the effect one wave after exposure, $-0.0173$
-($p<0.001$), is the event-study coefficient that survives a simultaneous band
-across the whole path. Applying the same analysis to it gives a breakdown between
-$\bar{M} = 0$ and $\bar{M} = 0.25$ under relative magnitudes, and no margin at
-all under smoothness. The reason is arithmetic rather than estimator choice: on
-that panel the largest deviation between consecutive pre-treatment leads is
-$0.037$, about $2.2$ times the effect being defended, so even a small multiple of
-that yardstick swamps the estimate. Under the preferred specification the same
-yardstick is $0.0118$ (Table~\ref{tab:honestpref}), which is why the
-breakdown there lies between $\bar{M} = 0.25$ and $\bar{M} = 0.50$ instead.
+analysis does real work rather than restating an insignificant target. The effect
+one wave after exposure is the event-study coefficient that survives a
+simultaneous band across the whole path: under the preferred specification it is
+$-0.0201$ ($p = 0.002$) on the subtype composite and $-0.0242$ ($p < 0.001$) on
+the gate. It is also the less durable of the two post-exposure targets. Under
+relative magnitudes its breakdown lies between $\bar{M} = 0.25$ and
+$\bar{M} = 0.30$ on the composite, where the identified set moves from
+$[-0.040,\,-0.001]$ to $[-0.042,\,+0.001]$, and between $\bar{M} = 0.30$ and
+$\bar{M} = 0.35$ on the gate, against $0.45$ to $0.50$ and $0.40$ to $0.45$ for
+the wave of exposure on the same grid. Under smoothness it has no margin: the set
+excludes zero when the counterfactual trend is required to be exactly linear
+($[-0.043,\,-0.008]$ on the composite, $[-0.047,\,-0.011]$ on the gate) and
+admits zero at the first curvature permitted, $M = 0.0025$, where the
+wave-of-exposure target still excludes it. The yardstick is the one
+Table~\ref{tab:honestpref} uses, $0.0118$ on the composite and $0.0137$ on the
+gate, about $0.6$ times the effect defended here, so the fragility does not come
+from a noisy pre-period. It comes from distance: the relative-magnitudes
+restriction lets the permitted violation accumulate over each post-exposure
+period, so a target one wave further from the reference period is bounded more
+loosely.
+% [2026-09-24] Sumber semua angka paragraf ini: 2. log/36b_honestdid_targets_nb2005.log.
+% Versi sebelumnya mengutip lag1 -0,0173 dan yardstick FE-gelombang 0,037 (2,2 x efek),
+% yang tidak dapat direproduksi dari log mana pun.
 
 \begin{table}[htbp]
   \centering

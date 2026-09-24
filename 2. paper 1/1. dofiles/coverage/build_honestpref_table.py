@@ -65,9 +65,12 @@ L += [r"\bottomrule",
       r"Section~\ref{subsec:preferred}. $\bar{M}$ is the permitted post-treatment",
       r"violation as a multiple of the largest deviation between consecutive",
       rf"pre-treatment leads. In this specification that yardstick is ${YARD:.4f}$, which is",
-      rf"${RATIO:.2f}$ times the effect being defended; under the wave-fixed-effects",
-      r"specification it was $0.037$, or $2.2$ times the effect, which is why the",
-      rf"breakdown point moves. The identified set excludes zero {note_brk}.}}\\",
+      rf"${RATIO:.2f}$ times the effect being defended.",
+      # [2026-09-24] Klausa "under the wave-fixed-effects specification it was
+      # $0.037$, or $2.2$ times the effect" DIBUANG. Angka itu ter-hardcode dan
+      # tidak dapat direproduksi: 36b_honestdid_targets memberi yardstick
+      # FE-gelombang 0,0150 (0,67 x efek), hampir sama dengan spesifikasi ini.
+      rf"The identified set excludes zero {note_brk}.}}\\",
       r"\end{tabular}"]
 OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
 print(f"breakdown: lolos sampai {brk_lo}, memuat nol di {brk_hi}")

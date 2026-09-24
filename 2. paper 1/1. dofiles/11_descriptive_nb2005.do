@@ -39,7 +39,7 @@ gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
 
 label var conflict_any   "Any communal conflict (composite)"
 label var conflict_warga "Communal conflict, definition-stable (warga)"
-label var D_treat        "Ever exposed MMI>=VI (absorbing)"
+label var D_treat        "Post first exposure, MMI>=VI (absorbing)"
 label var mmi_w1         "MMI intensity (mean-then-max, window t-1)"
 label var d6_w1          "Strong shaking, MMI>=VI (window t-1)"
 

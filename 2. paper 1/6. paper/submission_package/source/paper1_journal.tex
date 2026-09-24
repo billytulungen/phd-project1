@@ -1014,8 +1014,8 @@ and do not read either pre-period as clean. Supplementary Material Section~\ref{
 documents the covariate trajectories being conditioned on (Supplementary Material Table~\ref{tab:covtrends}) and shows the residual growth imbalance is
 conservative for our finding. We also report HonestDiD sensitivity bounds
 \citep{rambachan_roth2023}: the sign survives only moderate relative-magnitude
-bounds, and on both the Sun--Abraham event study and the CS(2021) benchmark the
-identified set admits zero by $\bar{M} = 0.5$
+bounds, and on the Sun--Abraham event study and on the aggregated CS(2021)
+target the identified set admits zero by $\bar{M} = 0.5$
 (Section~\ref{subsec:honestdid}).
 
 The always-treated 2005 cohort is excluded; identified cohorts enter between 2008
@@ -1332,8 +1332,8 @@ village clustering understates uncertainty when earthquakes assign treatment.
 This is the constraint that actually binds, not the pre-trend tests. On the
 preferred specification, the composite identified set excludes zero at
 $\bar{M} = 0.25$ ($[-0.032,\,-0.004]$) and admits it at $\bar{M} = 0.50$
-($[-0.037,\,0.000]$). The definition-stable \emph{warga} target breaks down an
-order of magnitude earlier, at $\bar{M}$ between $0.05$ and $0.10$. That bound
+($[-0.037,\,0.000]$). The definition-stable \emph{warga} target breaks down
+earlier, at $\bar{M}$ between $0.15$ and $0.20$. That bound
 comes from Sun--Abraham, however, and $\bar{M}$ is not comparable across
 estimators (Appendix~\ref{app:honestdid}).
 
@@ -2602,12 +2602,15 @@ breakdown value is the largest $\bar{M}$ at which the robust 95 percent
 identified set still excludes zero.
 
 On a grid fine enough to locate it, the composite breakdown value lies between
-$\bar{M} = 0.40$, where the set is $[-0.040,\ -0.000]$, and $\bar{M} = 0.45$,
-where it is $[-0.042,\ +0.001]$: the sign survives post-treatment violations up
-to about two fifths of the largest observed pre-treatment deviation, not up to
-half. The definition-stable \emph{warga} target is far more fragile, breaking
-down between $\bar{M} = 0.05$ and $\bar{M} = 0.10$, consistent with its weaker
-precision; reporting only that it admits zero by $\bar{M} = 0.5$ would understate
+$\bar{M} = 0.45$, where the set is $[-0.045,\ -0.001]$, and $\bar{M} = 0.50$,
+where it is $[-0.047,\ +0.001]$: the sign survives post-treatment violations up
+to just under half of the largest observed pre-treatment deviation, not up to
+half. The definition-stable \emph{warga} target is more fragile, breaking
+down between $\bar{M} = 0.15$ and $\bar{M} = 0.20$, consistent with its weaker
+precision;
+% [2026-09-24] Grid halus dicocokkan dengan 2. log/08_honestdid_sa_nb2005.log
+% (11 Sep). Versi sebelumnya (0,40-0,45; warga 0,05-0,10) dari run lama.
+ reporting only that it admits zero by $\bar{M} = 0.5$ would understate
 how early it fails. These are moderate bounds, not the near-unbounded
 robustness a perfectly clean pre-period would deliver. We report them as the
 quantitative statement of how much residual violation the result can absorb. The
@@ -2634,26 +2637,39 @@ larger.
 
 The same analysis applied to the Callaway--Sant'Anna estimator on the
 wave-fixed-effects panel is less forgiving. Under exact parallel trends the identified set for the
-aggregated composite ATT is $[-0.025,\ -0.008]$, essentially the level confidence
+aggregated composite ATT is $[-0.028,\ -0.010]$, essentially the level confidence
 interval, and it excludes zero; once a relative-magnitudes violation of
-$\bar{M} = 0.5$ is allowed it widens to $[-0.057,\ +0.024]$ and admits zero, so
+$\bar{M} = 0.5$ is allowed it widens to $[-0.059,\ +0.022]$ and admits zero, so
 the breakdown value for that target lies between $\bar{M} = 0$ and
 $\bar{M} = 0.5$ rather than at zero. The target that isolates the wave-of-exposure effect is more durable on the same panel, still excluding zero at
-$\bar{M} = 0.5$ ($[-0.042,\ -0.004]$). What binds on this panel is the smoothness
+$\bar{M} = 0.5$ ($[-0.046,\ -0.006]$) and admitting zero only by $\bar{M} = 1$
+($[-0.059,\ +0.007]$). What binds on this panel is the smoothness
 restriction $\Delta^{SD}$, which bounds how far the post-treatment trend may
-depart from a linear extrapolation of the pre-trend: it reaches zero at its
-mildest deviation ($[-0.041,\ 0.000]$). Reporting both restriction families
+depart from a linear extrapolation of the pre-trend: for the aggregated ATT the
+set excludes zero only under exact linearity ($[-0.044,\ -0.002]$) and admits it
+at the first positive deviation on the grid, $M = 0.005$ ($[-0.067,\ +0.039]$).
+% [2026-09-24] Angka CS(2021) di paragraf ini dan di bawah dicocokkan dengan
+% 2. log/35_honestdid_csdid_nb2005.log (11 Sep; dripw, notyet, long2, kovariat
+% baseline). Versi sebelumnya berasal dari run lama yang tidak ada lagi. Reporting both restriction families
 follows the current difference-in-differences synthesis \citep{roth_et_al2023}. Under the preferred
-specification the same target instead breaks down between $\bar{M} = 0.25$ and
-$\bar{M} = 0.50$, for the reason set out immediately below.
+specification the same target breaks down earlier, between $\bar{M} = 0.45$ and
+$\bar{M} = 0.50$ on a fine grid (Table~\ref{tab:honestpref}). The yardstick is not
+the reason. On the same event-study design with wave rather than province-by-wave
+effects it is $0.0150$, against $0.0118$ here, about two thirds of the effect in
+both, and that version still excludes zero at $\bar{M} = 0.50$
+($[-0.041,\,-0.004]$). What differs is the estimate itself: province-by-wave
+effects shrink it and widen its interval. The counterfactual the pre-trend tests
+favour is therefore paid for in relative-magnitude robustness, and we choose it
+for the counterfactual rather than for the bound.
 
 That advantage, however, belongs to the relative-magnitudes class and does not
 carry over to the other one. Applying the smoothness restriction to the preferred
 specification, rather than to the wave-effects panel, the identified set still
 excludes zero when the counterfactual trend is required to be exactly linear, at
-$[-0.036,\,-0.007]$ on the gate, but admits zero as soon as any curvature is
-permitted: at $M = 0.005$, half a percentage point of departure from a linear
-extrapolation per period, it is $[-0.043,\,0.003]$. The subtype composite behaves
+$[-0.036,\,-0.007]$ on the gate, survives the smallest curvature we allow
+($[-0.039,\,-0.002]$ at $M = 0.0025$), and admits zero by $M = 0.005$, half a
+percentage point of departure from a linear extrapolation per period, where it is
+$[-0.043,\,0.003]$. The subtype composite behaves
 the same way. So on smoothness the preferred specification is no more durable
 than the Callaway--Sant'Anna benchmark whose fragility we reported above, and we
 report that rather than let the relative-magnitudes comparison stand for both
@@ -2665,9 +2681,13 @@ the Sun--Abraham figure is a wave-of-exposure effect estimated without covariate
 never-treated controls, while the CS(2021) benchmark conditions on covariates and uses not-yet-treated controls. Second, $\bar{M}$ is scaled by each estimator's own
 largest pre-treatment deviation, so an estimator with smoother leads mechanically
 reports a larger $\bar{M}$ on identical data. Converting both to absolute permitted
-deviation removes the illusion: the CS(2021) benchmark tolerates up to about $0.009$
-and the Sun--Abraham estimate about $0.009$ to $0.017$, so in outcome units the two
-are close to tied despite reported breakdown values that differ by a factor of two.
+deviation removes the illusion. The CS(2021) wave-of-exposure target has a
+yardstick of $0.0150$ and breaks down between $\bar{M} = 0.5$ and $\bar{M} = 1$ on
+the grid we ran, so it tolerates between $0.0075$ and $0.015$; the Sun--Abraham
+estimate has a yardstick of $0.0258$ and breaks down between $0.45$ and $0.50$, so
+it tolerates between $0.012$ and $0.013$. In outcome units the two overlap, although
+their reported breakdown values do not: the estimator with the noisier leads reports
+the smaller $\bar{M}$.
 $\bar{M}$ is thus not a common yardstick across estimators, and we do not treat the
 Sun--Abraham figure as evidence that its identifying assumption is stronger.
 
@@ -2699,17 +2719,29 @@ Sun--Abraham figure as evidence that its identifying assumption is stronger.
 \end{figure}
 
 A further bound is worth reporting because it is the one place the sensitivity
-analysis does real work rather than restating an insignificant target. On the
-wave-fixed-effects panel, the effect one wave after exposure, $-0.0173$
-($p<0.001$), is the event-study coefficient that survives a simultaneous band
-across the whole path. Applying the same analysis to it gives a breakdown between
-$\bar{M} = 0$ and $\bar{M} = 0.25$ under relative magnitudes, and no margin at
-all under smoothness. The reason is arithmetic rather than estimator choice: on
-that panel the largest deviation between consecutive pre-treatment leads is
-$0.037$, about $2.2$ times the effect being defended, so even a small multiple of
-that yardstick swamps the estimate. Under the preferred specification the same
-yardstick is $0.0118$ (Table~\ref{tab:honestpref}), which is why the
-breakdown there lies between $\bar{M} = 0.25$ and $\bar{M} = 0.50$ instead.
+analysis does real work rather than restating an insignificant target. The effect
+one wave after exposure is the event-study coefficient that survives a
+simultaneous band across the whole path: under the preferred specification it is
+$-0.0201$ ($p = 0.002$) on the subtype composite and $-0.0242$ ($p < 0.001$) on
+the gate. It is also the less durable of the two post-exposure targets. Under
+relative magnitudes its breakdown lies between $\bar{M} = 0.25$ and
+$\bar{M} = 0.30$ on the composite, where the identified set moves from
+$[-0.040,\,-0.001]$ to $[-0.042,\,+0.001]$, and between $\bar{M} = 0.30$ and
+$\bar{M} = 0.35$ on the gate, against $0.45$ to $0.50$ and $0.40$ to $0.45$ for
+the wave of exposure on the same grid. Under smoothness it has no margin: the set
+excludes zero when the counterfactual trend is required to be exactly linear
+($[-0.043,\,-0.008]$ on the composite, $[-0.047,\,-0.011]$ on the gate) and
+admits zero at the first curvature permitted, $M = 0.0025$, where the
+wave-of-exposure target still excludes it. The yardstick is the one
+Table~\ref{tab:honestpref} uses, $0.0118$ on the composite and $0.0137$ on the
+gate, about $0.6$ times the effect defended here, so the fragility does not come
+from a noisy pre-period. It comes from distance: the relative-magnitudes
+restriction lets the permitted violation accumulate over each post-exposure
+period, so a target one wave further from the reference period is bounded more
+loosely.
+% [2026-09-24] Sumber semua angka paragraf ini: 2. log/36b_honestdid_targets_nb2005.log.
+% Versi sebelumnya mengutip lag1 -0,0173 dan yardstick FE-gelombang 0,037 (2,2 x efek),
+% yang tidak dapat direproduksi dari log mana pun.
 
 \begin{table}[htbp]
   \centering
