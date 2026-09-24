@@ -404,9 +404,12 @@ The rest of the paper runs as follows. Section~\ref{sec:theory} sets out the
 conceptual framework and the predictions it generates. Section~\ref{sec:data}
 describes the village census, the crime module and the ShakeMap exposure measure.
 Section~\ref{sec:identification} presents the empirical framework and the
-identification assumptions. Section~\ref{sec:results} reports the level effect,
-the composition of disorder, a first-time margin the design cannot identify, and
-the limits of the evidence. Section~\ref{sec:conclusion} concludes.
+identification assumptions. Section~\ref{sec:results} reports the level effect
+and the threats it has to survive. Section~\ref{sec:mechanism} turns to the
+composition of disorder, the paper's central result.
+Section~\ref{subsec:local} reports a first-time margin the design cannot
+identify, Section~\ref{subsec:takingstock} sets out the limits of the evidence,
+and Section~\ref{sec:conclusion} concludes.
 
 \section{Institutional Background}
 \label{sec:background}
@@ -538,11 +541,15 @@ Section~\ref{sec:mechanism}. Collective violence needs both coordination and
 confrontation, so it should fall. Theft needs neither. It is a stealth act,
 deterred by guardianship rather than prevented by any coordination constraint,
 and an emptied dwelling is a better target rather than a lost one. Both movements
-push it up.
+push it up. What we take to the data, though, is the ordering rather than that
+level. Theft's own level also carries province-wide movements in acquisitive
+crime and in its reporting that the design has to absorb, so the testable
+prediction is that theft does not follow communal violence down, not that it
+rises by any particular amount.
 
 Robbery is the complicated one, and that is precisely its value. Lapsed
 guardianship pushes it up; scarcer encounters push it down. Theory signs only the
-comparison, that robbery must rise by less than theft, and leaves its level to
+comparison, that robbery must sit below theft, and leaves its level to
 the data. Assault is unsigned for the same reason with one more added: its
 encounters are largely among co-resident acquaintances, which dispersal thins far
 less than it thins offender-stranger encounters. We count a null there as
@@ -1597,9 +1604,10 @@ estimate the treated-cohort effect on theft and on \emph{warga}, and form the
 per-event divergence $D_e$, the difference between the two
 (Table~\ref{tab:composition_shocklevel}).
 
-The treated-village-weighted mean divergence is $7.6$ percentage points. And
-unlike the communal decline, it is significant under earthquake-level inference
-(Figure~\ref{fig:composition}, Panel~B). A bootstrap resampling whole shocks
+The treated-village-weighted mean divergence is $7.6$ percentage points, and it
+is significant under earthquake-level inference
+(Figure~\ref{fig:composition}, Panel~B). Unlike the communal decline, it stays
+significant when every earthquake is given equal weight. A bootstrap resampling whole shocks
 returns a 95 percent interval of $[+0.010,\ +0.142]$ ($p = 0.025$), with a
 leave-one-out range of $[+0.057,\ +0.095]$. The divergence is positive in 12 of
 the 19 events, and the equal-event mean is positive and significant in its own
@@ -1847,8 +1855,9 @@ rescues it.
 Three weaknesses recur besides (Table~\ref{tab:convergence}). Conditional
 pre-trends pass only with province-by-wave effects. Treatment comes from 19 to 24
 earthquakes, so village clustering overstates precision. And the
-definition-stable \emph{warga} outcome moves in the same direction but reaches
-only 10 percent on the specification that passes the pre-trend test. Population
+definition-stable \emph{warga} outcome moves in the same direction but does not
+reach conventional significance on the specification that passes the pre-trend
+test ($p = 0.28$; Table~\ref{tab:gate_primary}). Population
 displacement is real, but far too small to carry the result
 (Supplementary Material Section~\ref{app:mech_narrative}).
 
@@ -2268,9 +2277,7 @@ response and manufacture a spurious one: on an identical sample, dating exposure
 by calendar year attenuates the two-wave effect from $-0.022$ to $-0.003$ and
 renders it insignificant, while producing a significant coefficient one lag later
 that the aligned specification shows to be zero
-(Table~\ref{tab:timing_artifact}). We also provide the first village-level
-quasi-experimental estimate of the earthquake--conflict relationship for
-Indonesia.
+(Table~\ref{tab:timing_artifact}).
 
 \paragraph{Resolving a pre-period signal.}
 An earlier calendar-year coding of first exposure produced a marginally significant
@@ -2528,7 +2535,8 @@ outcome, and trimming villages in the top decile of baseline health-centre
 provision leaves every estimate significant, with a largest movement of 10
 percent on inter-village conflict. The imbalance is visible but it is not doing
 the work: remaining level differences are absorbed by village fixed effects, and
-the pre-trend tests of Section~\ref{sec:robustness} address differential trends.
+the pre-trend diagnostics of Appendix~\ref{app:pretrend_families} address
+differential trends.
 
 \section{HonestDiD Sensitivity Bounds}
 \label{app:honestdid}
@@ -2691,13 +2699,17 @@ Sun--Abraham figure as evidence that its identifying assumption is stronger.
 \end{figure}
 
 A further bound is worth reporting because it is the one place the sensitivity
-analysis does real work rather than restating an insignificant target. The effect one wave after exposure, $-0.0173$ ($p<0.001$), is the event-study coefficient
-that survives a simultaneous band across the whole path. Applying the same analysis to it gives a
-breakdown between $\bar{M} = 0$ and $\bar{M} = 0.25$ under relative magnitudes, and
-no margin at all under smoothness. The reason is arithmetic rather than estimator
-choice: the largest deviation between consecutive pre-treatment leads is $0.037$,
-about $2.2$ times the effect being defended, so even a small multiple of that
-yardstick swamps the estimate.
+analysis does real work rather than restating an insignificant target. On the
+wave-fixed-effects panel, the effect one wave after exposure, $-0.0173$
+($p<0.001$), is the event-study coefficient that survives a simultaneous band
+across the whole path. Applying the same analysis to it gives a breakdown between
+$\bar{M} = 0$ and $\bar{M} = 0.25$ under relative magnitudes, and no margin at
+all under smoothness. The reason is arithmetic rather than estimator choice: on
+that panel the largest deviation between consecutive pre-treatment leads is
+$0.037$, about $2.2$ times the effect being defended, so even a small multiple of
+that yardstick swamps the estimate. Under the preferred specification the same
+yardstick is $0.0118$ (Table~\ref{tab:honestpref}), which is why the
+breakdown there lies between $\bar{M} = 0.25$ and $\bar{M} = 0.50$ instead.
 
 \begin{table}[htbp]
   \centering

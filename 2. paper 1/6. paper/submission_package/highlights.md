@@ -8,7 +8,7 @@ Diperbarui 2026-09-22 dari `paper1_journal.tex`. Teks di bawah ini **identik**
 dengan blok Highlights di naskah, jadi keduanya tidak bisa menyimpang. Kalau
 mengubah salah satu, ubah keduanya.
 
-- First damaging shaking cuts reported mass brawls by 1.6 points on a 6.7% base  (77)
+- First damaging shaking cuts reported mass brawls by 1.7 points on a 6.7% base  (77)
 - Theft does not fall with it, and robbery and assault do not follow theft  (72)
 - One reporter and one form: common reporting shifts drop out of the contrast  (75)
 - The pattern fits a loss of organisational capacity, not a change in motive  (74)

@@ -213,8 +213,13 @@ raise communal conflict, or suppress it? The sign itself is still disputed.
 \citet{brancati2007} and \citet{nel_righarts2008} find that disasters raise
 conflict risk. \citet{slettebak2012} finds the opposite. Newer evidence finds
 that disasters can lower conflict where they strike while raising it nearby,
-through spatial displacement \citep{amarasinghe_et_al2025}. The reviews divide
-the same way: \citet{koubi2019} finds no robust general effect, while the
+through spatial displacement \citep{amarasinghe_et_al2025}. Closest to what we
+do, \citet{dejuan2020} estimate a village-level difference-in-differences of the
+$2015$ Nepal earthquake using USGS intensity and find that exposed villages
+record fewer social-conflict events, which they attribute to the distribution of
+government aid. The local decline is therefore not what we add, and the aid
+channel they identify is a rival to ours that our data cannot test directly. The
+reviews divide the same way: \citet{koubi2019} finds no robust general effect, while the
 meta-analysis of \citet{burke_et_al2015}, pooling $55$ studies, finds that
 climatic deviations systematically raise conflict risk.
 
@@ -399,9 +404,12 @@ The rest of the paper runs as follows. Section~\ref{sec:theory} sets out the
 conceptual framework and the predictions it generates. Section~\ref{sec:data}
 describes the village census, the crime module and the ShakeMap exposure measure.
 Section~\ref{sec:identification} presents the empirical framework and the
-identification assumptions. Section~\ref{sec:results} reports the level effect,
-the composition of disorder, a first-time margin the design cannot identify, and
-the limits of the evidence. Section~\ref{sec:conclusion} concludes.
+identification assumptions. Section~\ref{sec:results} reports the level effect
+and the threats it has to survive. Section~\ref{sec:mechanism} turns to the
+composition of disorder, the paper's central result.
+Section~\ref{subsec:local} reports a first-time margin the design cannot
+identify, Section~\ref{subsec:takingstock} sets out the limits of the evidence,
+and Section~\ref{sec:conclusion} concludes.
 
 \section{Institutional Background}
 \label{sec:background}
@@ -533,11 +541,15 @@ Section~\ref{sec:mechanism}. Collective violence needs both coordination and
 confrontation, so it should fall. Theft needs neither. It is a stealth act,
 deterred by guardianship rather than prevented by any coordination constraint,
 and an emptied dwelling is a better target rather than a lost one. Both movements
-push it up.
+push it up. What we take to the data, though, is the ordering rather than that
+level. Theft's own level also carries province-wide movements in acquisitive
+crime and in its reporting that the design has to absorb, so the testable
+prediction is that theft does not follow communal violence down, not that it
+rises by any particular amount.
 
 Robbery is the complicated one, and that is precisely its value. Lapsed
 guardianship pushes it up; scarcer encounters push it down. Theory signs only the
-comparison, that robbery must rise by less than theft, and leaves its level to
+comparison, that robbery must sit below theft, and leaves its level to
 the data. Assault is unsigned for the same reason with one more added: its
 encounters are largely among co-resident acquaintances, which dispersal thins far
 less than it thins offender-stranger encounters. We count a null there as
@@ -632,7 +644,11 @@ composition of crime, not the input measures.
 effect should be larger where pre-treatment polarisation is higher
 (Supplementary Material Section~\ref{subsec:mech_het}). \emph{Fifth}, stronger shaking should have a
 larger effect, which we test with the same-earthquake band comparison rather than
-the threshold ladder (Supplementary Material Section~\ref{subsec:intensity}). At the earthquake level,
+the threshold ladder (Supplementary Material Section~\ref{subsec:intensity}).
+We record here that this is the one prediction the data reject: the response is
+not monotone in intensity, and we withdraw the dose-response reading in
+Supplementary Material Section~\ref{subsec:intensity} rather than leave it
+standing in the framework. At the earthquake level,
 an unweighted event mean should be attenuated relative to one weighted by exposed
 villages (Supplementary Material Section~\ref{subsec:stacked}).
 
@@ -670,8 +686,8 @@ We use seven waves enumerated each May between 2005 and 2024, beginning in 2005
 because that is the first wave whose questionnaire asks specifically about mass
 communal brawls. The window covers six major seismic events of national
 significance, from the 2004--05 Sumatra-Andaman sequence to West Java in 2022.
-The conflict question's wording changes across waves, so we construct a crosswalk
-to harmonise the definitions, with exact wording and coding for each wave in the
+The wording of the conflict \emph{subtype} items changes across waves, so we
+construct a crosswalk to harmonise the definitions, with exact wording and coding for each wave in the
 replication package.
 
 \paragraph{Two questions, two measures, and why the difference matters.} The
@@ -693,8 +709,8 @@ component that moves with treatment.
 
 That choice has consequences for identification (Section~\ref{subsec:preferred},
 Table~\ref{tab:gate_primary}). Under province-by-wave effects, the gate retains
-$94$ percent of its estimate, the composite $68$ percent, and the \emph{warga}
-subtype only $33$. The gate is the measure least dependent on comparisons made
+$106$ percent of its estimate, the composite $80$ percent, and the \emph{warga}
+subtype only $49$. The gate is the measure least dependent on comparisons made
 across provinces, and the only one whose wording does not move. We lead with it,
 report the composite and \emph{warga} beside it, and note where the three
 disagree.
@@ -1168,6 +1184,29 @@ effects alone the same leads are jointly marginal ($p = 0.07$) and reject once
 the binned endpoint is included ($p = 0.005$). That is a further reason to prefer
 the province-by-wave counterfactual, not a reason to doubt it.
 
+That pooled test, however, conceals a decomposition we are obliged to report.
+Estimated cohort by cohort against never-treated villages under the same
+specification, the pre-exposure record is not uniform, and the cohorts differ in
+a way that runs against us. Two cohorts reject: the $1{,}145$ villages first
+exposed in $2011$ (joint leads $p = 0.006$ on the gate, $p = 0.003$ on the
+composite) and the $721$ first exposed in $2021$ ($p = 0.0003$ and $p = 0.001$).
+Three do not: the $668$ exposed in $2008$, the $203$ in $2018$ and the $221$ in
+$2022$ all have flat leads. The difficulty is that the two cohorts whose leads
+reject are the two with significant post-exposure coefficients, and the three
+with clean leads show nothing. For the $2021$ cohort the largest lead,
+$+6.7$ percentage points two waves before exposure, exceeds both post-exposure
+coefficients ($-2.6$ and $-3.3$). Dropping that cohort moves the headline from
+$-1.73$ to $-0.19$ percentage points ($p = 0.69$), and its proportional
+counterpart from $-29$ to $-10$ percent ($p = 0.39$). The pooled test passes
+because the cohorts with flat leads and no effect dilute it, which is the
+low-power problem of \citet{roth2022} in its most concrete form.
+
+Dropping the $2021$ \emph{wave} rather than the $2021$ \emph{cohort} is a
+different exercise and gives a different answer: the estimate is $-1.35$ points
+($p = 0.003$). So the result is not simply an artifact of the pandemic-era
+enumeration; what the $2021$ cohort contributes survives into the $2024$ wave.
+But it is that cohort, and only that cohort, that the headline rests on.
+
 But we will not call that record clean, for two reasons. First, non-rejection buys
 only what the test's power is worth. A linear differential trend of half a
 percentage point per wave escapes this pre-test half the time, and on the gate a
@@ -1206,7 +1245,13 @@ remaining $2{,}136$ treated villages, and the equal-event mean of the other
 sixteen shocks is $+1.05$ points. Two further facts about those three belong with
 the number. They share a first post-exposure wave, $2021$, whose twelve-month
 recall window runs from May $2020$ to April $2021$ and therefore sits inside
-Indonesia's PSBB and PPKM mobility restrictions; the $2018$-onset cohort, measured
+Indonesia's PSBB and PPKM mobility restrictions. The obvious test is foreclosed
+by data availability rather than by design: BPS fielded PODES Updating rounds in
+$2019$ and $2020$ whose questionnaires carry the identical mass-brawl gate
+(items R1101A and r1002a), and the $2019$ recall window would place both $2018$
+earthquakes in a pre-pandemic post-exposure observation, but neither round's
+village microdata is disseminated. We report what the seven released rounds
+allow. the $2018$-onset cohort, measured
 before the pandemic, is positive. And the $2018$ round was enumerated in May
 $2018$, which is before the August Lombok and September Palu earthquakes, so for
 those two the wave we treat as the last pre-exposure observation is the last one
@@ -1559,9 +1604,10 @@ estimate the treated-cohort effect on theft and on \emph{warga}, and form the
 per-event divergence $D_e$, the difference between the two
 (Table~\ref{tab:composition_shocklevel}).
 
-The treated-village-weighted mean divergence is $7.6$ percentage points. And
-unlike the communal decline, it is significant under earthquake-level inference
-(Figure~\ref{fig:composition}, Panel~B). A bootstrap resampling whole shocks
+The treated-village-weighted mean divergence is $7.6$ percentage points, and it
+is significant under earthquake-level inference
+(Figure~\ref{fig:composition}, Panel~B). Unlike the communal decline, it stays
+significant when every earthquake is given equal weight. A bootstrap resampling whole shocks
 returns a 95 percent interval of $[+0.010,\ +0.142]$ ($p = 0.025$), with a
 leave-one-out range of $[+0.057,\ +0.095]$. The divergence is positive in 12 of
 the 19 events, and the equal-event mean is positive and significant in its own
@@ -1809,8 +1855,9 @@ rescues it.
 Three weaknesses recur besides (Table~\ref{tab:convergence}). Conditional
 pre-trends pass only with province-by-wave effects. Treatment comes from 19 to 24
 earthquakes, so village clustering overstates precision. And the
-definition-stable \emph{warga} outcome moves in the same direction but reaches
-only 10 percent on the specification that passes the pre-trend test. Population
+definition-stable \emph{warga} outcome moves in the same direction but does not
+reach conventional significance on the specification that passes the pre-trend
+test ($p = 0.28$; Table~\ref{tab:gate_primary}). Population
 displacement is real, but far too small to carry the result
 (Supplementary Material Section~\ref{app:mech_narrative}).
 
@@ -1820,16 +1867,21 @@ which supply $88.7$ percent of it; without them the weighted mean is $-0.24$
 percentage points and the equal-event mean of the remaining sixteen is positive
 (Section~\ref{subsec:preferred}). We state plainly what that does and does not
 license. It does not license reading the number as the effect of a typical
-earthquake: it is not that, and the equal-event mean already said so. Neither, in
-our view, does it license the opposite conclusion that the result is an artifact
-of three places. Palu and Lombok were the most destructive events in the panel,
-and destruction, not shaking intensity, is what the capacity mechanism actually
-predicts, so these are the shocks where it should bite hardest. The honest
-position is that with three events we cannot separate a genuine effect
-concentrated in catastrophic shocks from reversion in three high-conflict
-footprints that happen to be the catastrophic ones, and that a design with more
-large shocks, or an outcome observed continuously rather than in three-year
-waves, is what would separate them.
+earthquake: it is not that, and the equal-event mean already said so. One defence we
+considered does not survive contact with the data, and we set it out because a
+reader will reach for it. It is tempting to argue that the three shocks are the
+most destructive in the panel and therefore the ones where a capacity mechanism
+should bite hardest. Destruction does not track the estimate. The $2006$
+Yogyakarta earthquake destroyed some $280{,}000$ homes and the $2009$ Padang
+earthquake damaged more than $100{,}000$; Padang is the largest event in the
+set, treating $824$ villages, and its gate estimate is $-0.15$ percentage
+points, while Yogyakarta's is $-1.5$. What separates the three carrying shocks
+from these is not destruction but recency, and with recency comes a post-period
+that begins in the $2021$ enumeration. The honest position is that we cannot
+separate a genuine effect concentrated in three recent catastrophic shocks from
+reversion in three high-conflict footprints, and that neither the destruction
+ordering nor the intensity ladder (Supplementary Material
+Section~\ref{subsec:intensity}) supports the first reading.
 
 So we do not rest the paper on the average level effect. The paper's claim is the
 composition of disorder: the relative movement of four acts, recorded by one
@@ -2225,9 +2277,7 @@ response and manufacture a spurious one: on an identical sample, dating exposure
 by calendar year attenuates the two-wave effect from $-0.022$ to $-0.003$ and
 renders it insignificant, while producing a significant coefficient one lag later
 that the aligned specification shows to be zero
-(Table~\ref{tab:timing_artifact}). We also provide the first village-level
-quasi-experimental estimate of the earthquake--conflict relationship for
-Indonesia.
+(Table~\ref{tab:timing_artifact}).
 
 \paragraph{Resolving a pre-period signal.}
 An earlier calendar-year coding of first exposure produced a marginally significant
@@ -2485,7 +2535,8 @@ outcome, and trimming villages in the top decile of baseline health-centre
 provision leaves every estimate significant, with a largest movement of 10
 percent on inter-village conflict. The imbalance is visible but it is not doing
 the work: remaining level differences are absorbed by village fixed effects, and
-the pre-trend tests of Section~\ref{sec:robustness} address differential trends.
+the pre-trend diagnostics of Appendix~\ref{app:pretrend_families} address
+differential trends.
 
 \section{HonestDiD Sensitivity Bounds}
 \label{app:honestdid}
@@ -2648,13 +2699,17 @@ Sun--Abraham figure as evidence that its identifying assumption is stronger.
 \end{figure}
 
 A further bound is worth reporting because it is the one place the sensitivity
-analysis does real work rather than restating an insignificant target. The effect one wave after exposure, $-0.0173$ ($p<0.001$), is the event-study coefficient
-that survives a simultaneous band across the whole path. Applying the same analysis to it gives a
-breakdown between $\bar{M} = 0$ and $\bar{M} = 0.25$ under relative magnitudes, and
-no margin at all under smoothness. The reason is arithmetic rather than estimator
-choice: the largest deviation between consecutive pre-treatment leads is $0.037$,
-about $2.2$ times the effect being defended, so even a small multiple of that
-yardstick swamps the estimate.
+analysis does real work rather than restating an insignificant target. On the
+wave-fixed-effects panel, the effect one wave after exposure, $-0.0173$
+($p<0.001$), is the event-study coefficient that survives a simultaneous band
+across the whole path. Applying the same analysis to it gives a breakdown between
+$\bar{M} = 0$ and $\bar{M} = 0.25$ under relative magnitudes, and no margin at
+all under smoothness. The reason is arithmetic rather than estimator choice: on
+that panel the largest deviation between consecutive pre-treatment leads is
+$0.037$, about $2.2$ times the effect being defended, so even a small multiple of
+that yardstick swamps the estimate. Under the preferred specification the same
+yardstick is $0.0118$ (Table~\ref{tab:honestpref}), which is why the
+breakdown there lies between $\bar{M} = 0.25$ and $\bar{M} = 0.50$ instead.
 
 \begin{table}[htbp]
   \centering

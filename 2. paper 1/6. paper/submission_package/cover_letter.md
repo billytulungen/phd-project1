@@ -24,7 +24,7 @@ and we argue that a single-outcome design cannot settle it. Combining seven
 waves of Indonesia's village census (PODES, 2005-2024) with USGS ShakeMap
 intensities for the 43,351 villages in the country's official seismic-hazard
 zones, we find that first exposure to damaging shaking lowers the probability a
-village reports a mass brawl by 1.6 percentage points against a 6.7 percent
+village reports a mass brawl by 1.7 percentage points against a 6.7 percent
 pre-exposure mean. That number alone cannot distinguish less fighting from less
 reporting or from better local order. So we use the rest of the same survey
 module: the same village head, on the same form and recall window, also reports
