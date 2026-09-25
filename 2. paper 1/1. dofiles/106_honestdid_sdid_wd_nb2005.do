@@ -18,7 +18,7 @@ capture log close
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
-log using "2. log/106_honestdid_sdid_wd_nb2005.log", replace text
+log using "2. log/106_sdid_part_B_nb2005.log", replace text
 
 import delimited "3. temp/mech_fresh_p2005.csv", clear stringcols(1)
 replace id_parent_2005 = string(real(id_parent_2005), "%010.0f") if !mi(real(id_parent_2005))
@@ -91,25 +91,8 @@ di as text "  RESULT N stacked = " r(N)
 tab stack if post == 1 & wave_num == stack
 
 
-* ── (A) HonestDiD pada desain standar ───────────────────────────────────────
-gen rel = wave_num - stack if g_wave == stack
-gen byte e_m4 = rel <= -4 & !missing(rel)
-gen byte e_m3 = rel == -3
-gen byte e_m2 = rel == -2
-gen byte e_p0 = rel == 0
-gen byte e_p1 = rel == 1
-gen byte e_p2 = rel >= 2 & !missing(rel)
-matrix l0  = (1 \ 0 \ 0)
-matrix lav = (1/3 \ 1/3 \ 1/3)
-foreach y in conflict_gate conflict_any {
-    quietly reghdfe `y' e_m4 e_m3 e_m2 e_p0 e_p1 e_p2, absorb(sv spw) vce(cluster kab_g)
-    di as text _n "  RESULT hd `y' pre: " %7.4f _b[e_m4] " " %7.4f _b[e_m3] " " %7.4f _b[e_m2] "  post: " %7.4f _b[e_p0] " " %7.4f _b[e_p1] " " %7.4f _b[e_p2]
-    di as text "  -- HonestDiD RM `y', target t0 --"
-    capture noisily honestdid, pre(1/3) post(4/6) l_vec(l0) mvec(0(0.1)1) delta(rm)
-    di as text "  -- HonestDiD RM `y', target rata-rata pasca --"
-    capture noisily honestdid, pre(1/3) post(4/6) l_vec(lav) mvec(0(0.1)1) delta(rm)
-}
-
+* [2026-09-26] Bagian (A) HonestDiD sudah dijalankan; hasilnya disimpan di
+* 2. log/106_honestdid_part_A_nb2005.log. Run ini hanya bagian (B).
 * ── (B) Synthetic DiD pada panel desa seimbang ──────────────────────────────
 use `base', clear
 gen byte D = (g_wave >= 3 & wave_num >= g_wave)
@@ -118,9 +101,11 @@ keep if nobs == 7   // sdid mensyaratkan panel seimbang
 quietly levelsof village_code if g_wave >= 3
 di as text "  RESULT sdid desa terpapar = " r(r) "  N = " _N
 foreach y in conflict_gate conflict_any {
-    capture noisily sdid `y' village_code wave_num D, vce(placebo) reps(50) seed(42) method(did)
-    if !_rc di as text "  RESULT did `y' = " %8.4f e(ATT) " (" %6.4f e(se) ")"
-    capture noisily sdid `y' village_code wave_num D, vce(placebo) reps(50) seed(42) method(sdid)
-    if !_rc di as text "  RESULT sdid `y' = " %8.4f e(ATT) " (" %6.4f e(se) ")"
+    * [2026-09-26] reps diturunkan 50 -> 20 dan varian method(did) dibuang:
+    * run pertama tidak menyelesaikan satu replikasi placebo dalam ~40 menit.
+    * [2026-09-26] vce(placebo) reps(20) juga tidak menyelesaikan satu replikasi
+    * dalam ~25 menit; hanya estimasi titik (vce(noinference)).
+    capture noisily sdid `y' village_code wave_num D, vce(noinference) method(sdid)
+    if !_rc di as text "  RESULT sdid `y' = " %8.4f e(ATT)
 }
 log close
