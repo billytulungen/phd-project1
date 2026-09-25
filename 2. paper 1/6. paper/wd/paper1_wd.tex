@@ -58,11 +58,20 @@ conflict. The decision depends on a question the literature has not settled:
 do disasters raise conflict or calm it? Cross-national studies find that
 disasters raise the risk of civil conflict \citep{brancati2007, nel_righarts2008}
 and that they lower it \citep{slettebak2012}, and reviews reach different
-conclusions \citep{burke_et_al2015, koubi2019}. Recent micro-level studies lean
-toward pacification. After the 2015 earthquake in Nepal, exposed villages
-recorded fewer social conflicts \citep{dejuan2020}, and across countries,
-disasters lower conflict where they strike while raising it nearby
-\citep{amarasinghe_et_al2025}.
+conclusions \citep{burke_et_al2015, koubi2019}. A recent systematic review finds
+that 55 percent of studies report more conflict after disasters and 23 percent
+report less \citep{canavan_ide2024}. Micro-level studies disagree as well. After
+the 2015 earthquake in Nepal, exposed villages recorded fewer social conflicts
+\citep{dejuan2020}, and after the 2010 earthquake in Chile, property crime fell
+\citep{garciahombrados2020}; after the 2017 earthquakes in Mexico, assaults rose
+\citep{silveriomurillo_et_al2024}. Across African districts, disasters lower
+conflict where they strike but raise it in neighbouring districts
+\citep{amarasinghe_et_al2025}. Indonesia itself offers both signs. The first
+study of the village census we use found that villages recently struck by a
+natural disaster were more likely to report violent conflict
+\citep{barron_et_al2004, barron_et_al2009}, while the 2004 tsunami is often
+credited with opening the way to peace in Aceh, although negotiations were
+already under way when it struck \citep{kreutz2012, klitzsch2014}.
 
 This paper asks whether earthquakes calm communal conflict in Indonesia, and
 finds that they do not. We combine seven waves of Indonesia's village census,
@@ -107,7 +116,10 @@ earthquakes neither calm nor inflame communal conflict in Indonesian villages.
 Second, it identifies a reason why estimates in this literature can disagree.
 Disasters strike places that differ in where they stand on their conflict
 trajectories, and a design that absorbs only fixed differences between places
-will attribute reversion to the shock. The diagnostic we propose, conditioning
+will attribute reversion to the shock. Existing studies check robustness to a
+single lagged outcome \citep{dejuan2020, amarasinghe_et_al2025}; in our data,
+conditioning on one lagged wave removes only about half of the spurious decline,
+and the full history is needed to remove the rest. The diagnostic we propose, conditioning
 on the history of the outcome and assigning placebo shocks to places with the
 same history, is simple to apply wherever the outcome is observed repeatedly
 before the shock. Third, it carries a practical lesson for evaluating conflict
@@ -153,7 +165,10 @@ The level of such violence has not been stable. Communal violence rose sharply
 after the fall of Suharto in 1998, as the withdrawal of authoritarian security
 exposed communities that had come to rely on the state \citep{tajima2014}. It
 then subsided, unevenly, as the large conflicts of the early 2000s ended and
-local arrangements took their place \citep{barron_et_al2016}. For this paper
+local arrangements took their place \citep{barron_et_al2016}. District
+splitting and decentralisation also reshaped local violence over this period
+\citep{pierskalla_sacks2017, bazzi_gudgeon2021}; our province-by-wave effects
+absorb changes common to a province, but not those specific to a district. For this paper
 the consequence is simple. Many villages in our sample were on a downward
 conflict trajectory over the period we study, and some were further along it
 than others. Any comparison of villages that are shaken with villages that are
@@ -238,6 +253,15 @@ a peak of their conflict history. Pre-trend tests pooled across cohorts have
 little power to detect this when it is concentrated in one cohort
 \citep{roth2022}.
 
+The structure of local conflict makes reversion likely. In Indonesian data,
+detailed histories of violence predict its future better than simple
+persistence \citep{bazzi_et_al2022}, and in India the serial correlation of
+riots reflects persistent local conditions rather than violence that
+perpetuates itself \citep{vannoort_goyal2026}. When conflict combines a
+persistent propensity with transitory episodes, places observed at a peak will
+tend to revert. Level differences between exposed and unexposed places are then
+a warning that their trends may differ as well \citep{kahnlang_lang2020}.
+
 The two explanations make different predictions, and we test three of them.
 First, if the decline reflects pacification, it should persist when exposed
 villages are compared with unexposed villages that had the same history of
@@ -303,7 +327,9 @@ material.
 
 We measure shaking with the Modified Mercalli Intensity (MMI) from USGS
 ShakeMap, which combines instrument readings, felt reports and ground-motion
-models into a fine grid for each earthquake \citep{worden_et_al2018}. For every
+models into a fine grid for each earthquake \citep{worden_et_al2018}. Earlier
+work on the economic effects of Indonesian earthquakes also measures exposure by
+local ground-motion intensity \citep{gignoux_menendez2016}. For every
 event we average intensity over the grid cells inside a village's boundary, and
 we keep the largest value when several events strike in one year. A village is
 exposed when this value reaches MMI VI, the level at which ordinary masonry
@@ -361,7 +387,7 @@ occurred.
 
 Treatment is staggered: villages are first shaken at Modified Mercalli Intensity
 VI or above in different census waves, from 2008 to 2024. We use a stacked
-design \citep{cengiz_et_al2019}. For each cohort $s$ of villages first exposed
+design \citep{cengiz_et_al2019, wing_et_al2024}. For each cohort $s$ of villages first exposed
 in wave $s$, we build one stack that contains those villages and all villages
 never exposed through 2024. Villages exposed before the 2005 wave have no
 pre-exposure observation and are excluded. The stacks are then pooled, and we
@@ -420,10 +446,15 @@ Conditioning on past outcomes is not free of assumptions. Equation~\eqref{eq:sta
 is unbiased if exposed and unexposed villages differ by a fixed amount;
 Equation~\eqref{eq:history} is unbiased if they differ only through their past
 conflict. When neither assumption holds exactly, the two estimates bracket the
-effect under plausible conditions \citep{angrist_pischke2009, ding_li2019}, and
-matching on pre-exposure outcomes can itself introduce bias when the outcome
-process is not stationary \citep{chabeferret2015}. We therefore read the two
-estimates as bounds and do not treat either as the truth.
+effect under plausible conditions \citep{angrist_pischke2009, ding_li2019},
+although the bracketing need not hold when fixed differences and dynamics are
+both present \citep{demetrescu_et_al2025}. Matching on pre-treatment outcomes
+can reduce the bias from differing trends \citep{ryan_et_al2015}, but it can
+also introduce regression to the mean of its own and pull estimates toward zero
+\citep{chabeferret2015, daw_hatfield2018, ryan2018, ham_miratrix2024}. The two
+designs rest on non-nested assumptions \citep{roth_et_al2023}. We therefore read
+the two estimates as bounds, do not treat either as the truth, and return to
+this concern in Section~\ref{sec:robust}.
 
 \subsection{Placebo earthquakes}
 \label{sec:placebo}
@@ -450,7 +481,7 @@ clusters by province (28 clusters). The second clusters exposed villages by the
 earthquake that first shook them and unexposed villages by province, which gives
 84 clusters. To say which effects the data can rule out, and not only which
 they fail to detect, we report 90 percent intervals and read them as two
-one-sided tests of equivalence \citep{lakens2017}.
+one-sided tests of equivalence \citep{abadie2020, lakens2017, hartman_hidalgo2018}.
 
 %==============================================================================
 \section{Results}
@@ -600,7 +631,11 @@ fall slightly and theft rises by 1.5 points, all with wild bootstrap $p$-values
 above 0.4. With the full history, theft rises by 3.4 points on a pre-exposure
 base of 54 percent, but the bootstrap $p$-value is 0.57. We read these estimates
 as the absence of a detectable response, and we do not interpret the pattern
-across acts.
+across acts. They differ from studies that find assaults rising after the 2017
+earthquakes in Mexico \citep{silveriomurillo_et_al2024} and property crime
+falling after the 2010 earthquake in Chile \citep{garciahombrados2020}. Those
+studies measure crime from police records and victimisation surveys in larger
+areas, and we do not attempt to reconcile the estimates directly.
 
 \begin{table}[htbp]
   \centering
@@ -613,6 +648,24 @@ across acts.
 \section{Robustness and alternative explanations}
 \label{sec:robust}
 %==============================================================================
+
+\paragraph{Does conditioning on history manufacture the null?} Conditioning on
+past outcomes can itself pull estimates toward zero when comparison units revert
+\citep{daw_hatfield2018, illenberger_et_al2020, ham_miratrix2024}. Two features
+of our evidence limit this concern. First, the placebo exercise does not
+condition on history in estimation. It shows that the standard design, applied
+to villages selected only for their conflict histories, produces a decline as
+large as the one attributed to earthquakes. The conclusion that the standard
+estimate is not evidence of pacification therefore does not depend on the
+history design. Second, our statement about the size of the true effect does
+depend on it, and we state it as a bound rather than a point: the standard and
+history designs bracket the effect under the conditions discussed in
+Section~\ref{sec:history}, and the equivalence intervals report which effects
+the data rule out under the history design. Sensitivity analysis for bounded
+violations of parallel trends \citep{rambachan_roth2023} and synthetic
+difference-in-differences \citep{arkhangelsky_et_al2021} provide complementary
+checks.
+% TODO: jalankan HonestDiD dan SDiD untuk lampiran sebelum submisi.
 
 \paragraph{The pandemic.} The first post-exposure wave of the 2021 cohort
 covers May 2020 to April 2021, when mobility restrictions limited public
@@ -685,13 +738,26 @@ representative of their region's conflict trajectory. Where both hold, a
 comparison that allows for fixed differences between places but not for their
 recent history will tend to find pacification.
 
+Our results also bear on earlier evidence from Indonesia. Using the 2003 round
+of the same census, \citet{barron_et_al2009} found that villages recently
+struck by a natural disaster were more likely to report violent conflict. That
+cross-sectional association compares villages with different conflict
+propensities; our standard estimate compares the same villages over time but
+not their trajectories. Both comparisons are sensitive to where villages stand
+in their conflict histories, and the sign they deliver depends on how that
+history is handled. The Aceh experience makes a similar point in qualitative
+terms: negotiations were under way before the tsunami, and disasters may
+accelerate conflict trajectories already in motion rather than create them
+\citep{klitzsch2014}.
+
 The diagnostic we use is available wherever conflict is observed several times
 before the shock. Conditioning on the history of the outcome and assigning
 placebo shocks to places with the same history require no data beyond those the
 standard design already uses. Studies that find a local decline after disasters,
-such as \citet{dejuan2020} for the 2015 Nepal earthquake, could apply it
-directly. We do not claim that their estimates reflect reversion; their setting,
-data and proposed mechanism, the distribution of aid, differ from ours.
+such as \citet{dejuan2020} for the 2015 Nepal earthquake and
+\citet{garciahombrados2020} for the 2010 Chile earthquake, could apply it
+directly. We do not claim that their estimates reflect reversion; their
+settings, data and designs differ from ours.
 
 Our findings also leave room for real effects. The Lombok earthquake of 2018 is
 followed by a decline in reported mass brawls that survives the comparison with

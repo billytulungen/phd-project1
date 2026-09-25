@@ -5,13 +5,21 @@ menunggu persetujuan promotor. Naskah lama (`paper1_journal.tex`) tidak diubah.
 
 ## Ketentuan jurnal
 
-- Abstrak paling banyak 250 kata, berdiri sendiri, tanpa rujukan.
-- Kata kunci 3–6.
-- Batas panjang naskah: **BELUM TERVERIFIKASI** (panduan penulis Elsevier tidak
-  bisa diakses otomatis, HTTP 403). Periksa manual di
-  https://www.sciencedirect.com/journal/world-development/publish/guide-for-authors
-  sebelum menulis. Target internal: sekitar 10.000 kata badan teks, 4 tabel,
-  3 gambar, lampiran daring terbatas.
+Dari arsip Guide for Authors WD (Wayback, 27 Feb 2024:
+https://web.archive.org/web/20240227135350/https://www.sciencedirect.com/journal/world-development/publish/guide-for-authors).
+Halaman langsung menolak akses otomatis (HTTP 403), jadi cek ulang sebelum submit.
+
+- Panjang: minimal 4.500 dan maksimal sekitar 10.000 kata, di luar rujukan,
+  catatan akhir, gambar, dan tabel. Draf 2026-09-25: sekitar 5.800 kata.
+- Naskah diserahkan sebagai file **Word yang bisa diedit**, bukan PDF,
+  dianonimkan, spasi ganda. Perlu konversi dari LaTeX sebelum submisi.
+- Abstrak maksimal 300 kata, dengan struktur yang disarankan: kalimat konteks,
+  kalimat rincian, kalimat hasil utama ("Here we show..."), dua kalimat tentang
+  makna dibanding literatur, satu atau dua kalimat konteks luas. Draf: 213 kata,
+  belum mengikuti struktur itu persis.
+- Kata kunci maksimal enam. Highlights 3–5, masing-masing maksimal 125 karakter.
+- Wajib memuat: Abstract, Keywords, Introduction, Materials and Methods,
+  Results, Conclusions.
 
 ## Judul kerja
 
@@ -184,3 +192,13 @@ panjang naskah WD secara manual, lalu mulai menulis.
 3. Menulis Bagian 5 dan 6 lebih dulu (paling bergantung pada angka), lalu 1, 3,
    2, 4, 7, 8, 9, dan abstrak terakhir.
 4. Pembacaan internal dan presentasi di seminar sebelum submisi.
+
+## Tugas menuju submisi (per 2026-09-25)
+
+1. Tinjauan penulis atas draf AI (Bagian 1, 3, 8, 9, abstrak; lihat daftar klaim
+   di catatan sesi).
+2. HonestDiD dan synthetic DiD sebagai pemeriksaan pelengkap (dijanjikan di
+   Bagian 7 sebagai "complementary checks"; belum dijalankan).
+3. Abstrak disesuaikan dengan struktur WD; highlights 3–5.
+4. Lampiran daring ramping.
+5. Konversi ke Word, anonimisasi, paket replikasi (do-file 89–105).
