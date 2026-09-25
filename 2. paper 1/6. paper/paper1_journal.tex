@@ -898,7 +898,12 @@ term, rather than a common wave effect, that lets each province follow its own
 conflict trajectory. $\mathbf{X}_{vt}$ collects the seven PODES 2003 baseline
 characteristics, each interacted with the six post-baseline wave dummies, so
 villages differing in initial infrastructure are permitted to diverge over time.
-Standard errors are clustered at the village \citep{abadie_et_al2023}. The
+Standard errors are clustered at the village. Because earthquakes, not villages,
+assign treatment, the reasoning of \citet{abadie_et_al2023} points to clustering
+at the level of assignment, so village clustering understates uncertainty. We
+therefore read it as a lower bound and report alongside it inference clustered by
+kabupaten and inference that resamples whole earthquakes
+(Section~\ref{subsec:preferred}, Table~\ref{tab:gate_shocklevel}). The
 restriction $g_{v} \neq 2005$ drops the always-treated cohort, which contributes
 no pre-exposure wave, so every identified cohort is first exposed between 2008
 and 2024. Replacing $\lambda_{p(v)t}$ with a common wave effect $\lambda_{t}$
@@ -1543,10 +1548,13 @@ before exposure rather than at the pooled $2.6$ percent, and $2.2$ points agains
 that base is a decline of about a third, which is what the Poisson returns.
 
 All three equality contrasts survive kabupaten clustering. And correcting the
-five per-outcome $p$-values for multiple testing leaves the communal,
+five per-outcome $p$-values for multiple testing, with the five acts of
+Table~\ref{tab:composition_common_nb2005} as the family and the false discovery
+rate of \citet{benjamini_hochberg1995} as the criterion, leaves the communal,
 \emph{warga} and robbery declines and theft's rise significant at 5 percent, with
-assault the single null ($q = 0.864$;
-Table~\ref{tab:composition_common_nb2005}). Supplementary Material Section~\ref{app:comp_assumption}
+assault the single null ($q = 0.864$). The correction covers this family only;
+the moderator and heterogeneity estimates reported later are not adjusted and
+should be read accordingly. Supplementary Material Section~\ref{app:comp_assumption}
 reports the full proportional estimates, the robbery and assault coefficients,
 and the clustered and corrected variants.
 

@@ -174,7 +174,7 @@ file write `fh' "\multicolumn{5}{l}{\textit{Panel A. First exposure interacted w
 file write `fh' "First exposure"
 forvalues k = 1/4 {
     _stars `A_p0`k''
-    file write `fh' " & " %7.4f (`A_b0`k'') "\$^{`r(s)'}\$"
+    file write `fh' " & " %7.4f (`A_b0`k'')
 }
 file write `fh' " \\" _n
 file write `fh' "\quad (villages without 2005 signal)"
@@ -187,7 +187,7 @@ file write `fh' "\addlinespace" _n
 file write `fh' "First exposure \$\times\$ 2005 signal"
 forvalues k = 1/4 {
     _stars `A_pi`k''
-    file write `fh' " & " %7.4f (`A_bi`k'') "\$^{`r(s)'}\$"
+    file write `fh' " & " %7.4f (`A_bi`k'')
 }
 file write `fh' " \\" _n
 file write `fh' " "
@@ -200,7 +200,7 @@ file write `fh' "\addlinespace" _n
 file write `fh' "Implied effect, villages with signal"
 forvalues k = 1/4 {
     _stars `A_p1`k''
-    file write `fh' " & " %7.4f (`A_b1`k'') "\$^{`r(s)'}\$"
+    file write `fh' " & " %7.4f (`A_b1`k'')
 }
 file write `fh' " \\" _n
 file write `fh' " "
@@ -223,7 +223,7 @@ file write `fh' "\multicolumn{5}{l}{\textit{Panel B. Horse race against other 20
 file write `fh' "First exposure \$\times\$ 2005 signal"
 forvalues j = 1/4 {
     _stars `B_ps`j''
-    file write `fh' " & " %7.4f (`B_bs`j'') "\$^{`r(s)'}\$"
+    file write `fh' " & " %7.4f (`B_bs`j'')
 }
 file write `fh' " \\" _n
 file write `fh' " "
@@ -237,7 +237,7 @@ file write `fh' "\quad \$\times\$ paved road"
 forvalues j = 1/4 {
     if `B_hasr`j'' == 1 {
         _stars `B_pr`j''
-        file write `fh' " & " %7.4f (`B_br`j'') "\$^{`r(s)'}\$"
+        file write `fh' " & " %7.4f (`B_br`j'')
     }
     else file write `fh' " & \multicolumn{1}{c}{---}"
 }
@@ -253,7 +253,7 @@ file write `fh' "\quad \$\times\$ police post"
 forvalues j = 1/4 {
     if `B_hasr`j'' == 1 {
         _stars `B_pp`j''
-        file write `fh' " & " %7.4f (`B_bp`j'') "\$^{`r(s)'}\$"
+        file write `fh' " & " %7.4f (`B_bp`j'')
     }
     else file write `fh' " & \multicolumn{1}{c}{---}"
 }
@@ -269,7 +269,7 @@ file write `fh' "\quad \$\times\$ distance to district capital"
 forvalues j = 1/4 {
     if `B_hasr`j'' == 1 {
         _stars `B_pd`j''
-        file write `fh' " & " %7.4f (`B_bd`j'') "\$^{`r(s)'}\$"
+        file write `fh' " & " %7.4f (`B_bd`j'')
     }
     else file write `fh' " & \multicolumn{1}{c}{---}"
 }
@@ -288,7 +288,7 @@ file write `fh' " \\" _n
 file write `fh' "\bottomrule" _n
 
 local sharepct = 100*`share05'
-file write `fh' "\multicolumn{5}{p{0.93\textwidth}}{\footnotesize The moderator is an indicator for mobile-phone signal recorded in the 2005 PODES wave, fixed before any identified cohort is treated and held by " %4.1f (`sharepct') " percent of villages. Because it is pre-determined, the test does not require a parallel trend in the moderator itself. All columns absorb village fixed effects and cluster standard errors at the village. Panel A reports the effect of first exposure among villages without 2005 signal, its interaction with signal, and the implied effect among villages with signal. Panel B re-estimates the province-by-wave columns adding interactions of first exposure with three other 2005 inputs: an indicator for a paved road, an indicator for a village police post, and distance to the district capital standardised to mean zero and unit standard deviation. The signal indicator itself is absorbed by the village fixed effects. Panel B has fewer observations because some villages lack a 2005 value for one of the three added inputs. \$^{*}p<0.1\$, \$^{**}p<0.05\$, \$^{***}p<0.01\$.} \\" _n
+file write `fh' "\multicolumn{5}{p{0.93\textwidth}}{\footnotesize The moderator is an indicator for mobile-phone signal recorded in the 2005 PODES wave, fixed before any identified cohort is treated and held by " %4.1f (`sharepct') " percent of villages. Because it is pre-determined, the test does not require a parallel trend in the moderator itself. All columns absorb village fixed effects and cluster standard errors at the village. Panel A reports the effect of first exposure among villages without 2005 signal, its interaction with signal, and the implied effect among villages with signal. Panel B re-estimates the province-by-wave columns adding interactions of first exposure with three other 2005 inputs: an indicator for a paved road, an indicator for a village police post, and distance to the district capital standardised to mean zero and unit standard deviation. The signal indicator itself is absorbed by the village fixed effects. Panel B has fewer observations because some villages lack a 2005 value for one of the three added inputs.} \\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
 

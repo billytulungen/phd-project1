@@ -121,7 +121,7 @@ foreach y in conflict_any conflict_warga {
         * Tanpa tanda sama dengan, `local row "..." + string(...)` adalah sintaks
         * tidak sah dan seluruh blok penulisan tabel mati rc=198, meninggalkan
         * berkas .tex berukuran nol sementara estimasinya sendiri sudah benar.
-        local row = "`row' & \(" + string(`b', "%7.4f") + "\)\sym{`st'}"
+        local row = "`row' & \(" + string(`b', "%7.4f") + "\)"
         local serow = "`serow' & (\(" + string(`s', "%6.4f") + "\))"
     }
     file write fh "`row' \\" _n
@@ -143,8 +143,7 @@ file write fh " if \emph{that} model is wrong; the doubly robust estimator combi
 file write fh " is consistent if either is correct. Reporting all three follows" _n
 file write fh " \citet{baker_et_al2025}: agreement across the columns means the estimate does not" _n
 file write fh " rest on any one working model. Standard errors are analytical, based on the" _n
-file write fh " Callaway--Sant'Anna influence function and clustered at the village." _n
-file write fh " \sym{*} p\(<\)0.1, \sym{**} p\(<\)0.05, \sym{***} p\(<\)0.01.}\\" _n
+file write fh " Callaway--Sant'Anna influence function and clustered at the village.}\\" _n
 file write fh "\end{tabular}" _n
 file close fh
 di as text _n "  ditulis: 5. output/tables/tab_covariate_estimators_nb2005.tex"

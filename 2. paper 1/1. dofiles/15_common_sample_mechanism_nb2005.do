@@ -381,7 +381,7 @@ if missing(W_fwer[1,4]) {
 
 esttab communal theft robbery assault warga using "5. output/tables/tab_composition_common_nb2005.tex", replace ///
     booktabs label mtitles("Communal" "Theft" "Robbery" "Assault" "Warga") ///
-    keep(D_treat) b(4) se(4) star(* 0.1 ** 0.05 *** 0.01) ///
+    keep(D_treat) b(4) se(4) nostar ///
     stats(`_statlist', fmt(`_statfmt') ///
         labels(`_statlab')) ///
     nonotes addnotes( ///
@@ -403,7 +403,7 @@ esttab communal theft robbery assault warga using "5. output/tables/tab_composit
         "framework signs. Kabupaten-clustered robustness: theft vs.\ communal F=`fmt_Ftck'" ///
         "p=`fmt_ptck'; theft vs.\ warga F=`fmt_Ftwk' p=`fmt_ptwk'; theft vs.\ robbery" ///
         "F=`fmt_Ftrk' p=`fmt_ptrk'. Standard errors clustered at the village level in" ///
-        "parentheses. * p\$<\$0.1, ** p\$<\$0.05, *** p\$<\$0.01")
+        "parentheses.")
 
 capture confirm file "5. output/tables/tab_composition_common_nb2005.tex"
 if _rc {

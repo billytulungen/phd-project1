@@ -7,7 +7,8 @@ R = '/Users/billytulungen/PhD Project/2. paper 1'
 d = pd.read_stata(f'{R}/3. temp/timing_artifact_nb2005.dta')
 d = d.assign(**{c: d[c].str.strip() for c in ['outcome', 'timing', 'term']})
 G = {(r.outcome, r.timing, r.term): r for _, r in d.iterrows()}
-st = lambda p: '^{***}' if p < .01 else '^{**}' if p < .05 else '^{*}' if p < .1 else ''
+# Tanpa bintang signifikansi (pedoman AEA): SE dalam kurung, pembaca menilai sendiri.
+st = lambda p: ''
 LAB = {'lag1': 'Exposure, one wave before', 'lag2': 'Exposure, two waves before',
        'lag3': 'Exposure, three waves before'}
 
@@ -32,8 +33,7 @@ L += [r'\midrule', f'Observations & {n:,} & {n:,} & {n:,} & {n:,} \\\\', r'\bott
       r'window that matches the PODES enumeration month, so that each lag falls entirely before '
       r'the twelve-month conflict reference window. Both timings are estimated on the identical '
       r'sample, so the columns differ only in how exposure is dated. Misalignment does not '
-      r'reverse any sign; it attenuates the response and displaces it by one lag. '
-      r'$^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}\\',
+      r'reverse any sign; it attenuates the response and displaces it by one lag.}\\',
       r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_timing_artifact_nb2005.tex', 'w').write('\n'.join(L) + '\n')
 print('\n'.join(L[6:18]))

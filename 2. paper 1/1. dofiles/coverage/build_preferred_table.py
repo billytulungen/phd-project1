@@ -2,7 +2,8 @@ import pandas as pd
 R='/Users/billytulungen/PhD Project/2. paper 1'
 d=pd.read_csv(f'{R}/3. temp/preferred_nb2005.csv')
 B={(r.outcome.strip(),r.spec.strip()):r for _,r in d.iterrows()}
-st=lambda p:'^{***}' if p<.01 else '^{**}' if p<.05 else '^{*}' if p<.1 else ''
+# Tanpa bintang signifikansi (pedoman AEA): SE dalam kurung, pembaca menilai sendiri.
+st=lambda p:''
 ROWS=[('abs_noctrl','Absorbing exposure, no covariates'),
       ('abs_ctrl','Absorbing exposure, baseline covariates'),
       ('lag0','\\quad Event study: wave of exposure'),
@@ -34,8 +35,7 @@ L+=[r'\midrule',
  r'wave dummies. The two event-study rows come from a single regression that also',
  r'includes leads at $-4$, $-3$ and $-2$ and lags at $+2$, $+3$ and $+4$; the latter',
  r'are jointly indistinguishable from zero (composite $p = 0.37$), so the effect is',
- r'confined to the two waves following exposure. $^{*}p<0.1$, $^{**}p<0.05$,',
- r'$^{***}p<0.01$.}\\',
+ r'confined to the two waves following exposure.}\\',
  r'\end{tabular}']
 open(f'{R}/6. paper/tables/tab_preferred_nb2005.tex','w').write('\n'.join(L)+'\n')
 print('\n'.join(L[5:20]))

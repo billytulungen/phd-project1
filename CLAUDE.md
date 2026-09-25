@@ -38,7 +38,7 @@ Untuk konteks spesifik per paper, lihat CLAUDE.md di folder masing-masing paper.
 - **Main:** `reghdfe` (LPM) `absorb(village_code year_podes)` `vce(cluster village_code)`
 - **Non-linear robustness:** `xtlogit` atau `clogit`
 - **Staggered DiD:** `csdid` + TWFE side by side — selalu keduanya
-- **Significance:** `* p<0.1 ** p<0.05 *** p<0.01`
+- **Significance:** tanpa bintang (pedoman AEA, diputuskan 2026-09-25). Laporkan SE dalam kurung; untuk hasil utama tambahkan CI 95%
 - **Detail specs & esttab format:** lihat `.claude/rules/stata-conventions.md`
 
 ---
