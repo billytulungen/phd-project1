@@ -443,7 +443,7 @@ never exposed through 2024. Villages exposed before the 2005 wave have no
 pre-exposure observation and are excluded. The stacks are then pooled, and we
 estimate
 \begin{equation}
-  y_{vst} = \beta\, D_{vst} + \alpha_{vs} + \lambda_{p(v)st} + \varepsilon_{vst},
+  y_{vst} = \beta^{S} D_{vst} + \alpha_{vs} + \lambda_{p(v)st} + \varepsilon_{vst},
   \label{eq:standard}
 \end{equation}
 where $y_{vst}$ indicates whether village $v$ in stack $s$ reported conflict in
@@ -454,7 +454,10 @@ $\lambda_{p(v)st}$ let each province follow its own conflict trajectory, which
 matters because Indonesia's seismic zones overlap with provinces that were
 already emerging from the violence of the early 2000s. Because each stack
 compares one cohort only with never-exposed villages, no village that is already
-treated serves as a control.
+treated serves as a control. Because the outcomes are binary, Equation~\eqref{eq:standard}
+is a linear probability model, estimated by least squares with the fixed
+effects absorbed; the coefficient $\beta^{S}$ is the change in the probability
+that a village reports conflict, and we test $H_0\colon \beta^{S} = 0$.
 
 We report two outcomes. The \emph{mass-brawl gate} is the census item that asks
 whether any mass brawl occurred in the village, worded identically in every wave
@@ -482,12 +485,13 @@ same history of conflict before exposure. For each stack $s$, let $h(v,s)$ be
 the village's pattern of reported conflict in every wave before wave $s$, and
 estimate
 \begin{equation}
-  y_{vst} = \beta\, D_{vst} + \alpha_{vs} + \lambda_{p(v)st}
+  y_{vst} = \beta^{H} D_{vst} + \alpha_{vs} + \lambda_{p(v)st}
             + \eta_{h(v,s)\,st} + \varepsilon_{vst}.
   \label{eq:history}
 \end{equation}
 The effects $\eta_{h(v,s)st}$ let villages with each history follow their own
-path, within each stack and wave. The number of distinct histories ranges from
+path, within each stack and wave, and $\beta^{H}$ denotes the effect estimated
+under this design. The number of distinct histories ranges from
 two in the 2008 stack, which observes only the 2005 wave before exposure, to
 several dozen in the later stacks. We also report versions that condition only
 on the last one, two or three waves before exposure.
@@ -505,6 +509,17 @@ also introduce regression to the mean of its own and pull estimates toward zero
 designs rest on non-nested assumptions \citep{roth_et_al2023}. We therefore read
 the two estimates as bounds, do not treat either as the truth, and return to
 this concern in Section~\ref{sec:robust}.
+
+Three other threats are more easily dismissed or addressed. Reverse causality
+is ruled out by the nature of the shock: conflict in a village does not change
+where the ground shakes. Measurement error in exposure, which is larger for
+ShakeMap reconstructions before 2013, and in the village head's report of
+conflict are discussed in Section~\ref{sec:data}. Finally, the design assumes
+that an earthquake does not change conflict in the unexposed villages used as
+controls. Because never-exposed villages near an exposed one may share its
+relief, its displaced households or its disputes, we re-estimate both designs
+excluding comparison villages within 25 or 50 kilometres of an exposed village
+of the same cohort (Section~\ref{sec:robust}).
 
 \subsection{Placebo earthquakes}
 \label{sec:placebo}
@@ -567,14 +582,14 @@ power against the reversion that drives the estimate \citep{roth2022}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Conflict and crime before exposure}
+  \caption{Share of village-waves reporting conflict and crime before first exposure, by exposure status}
   \label{tab:desc}
   \input{tables/tab_wd_desc_nb2005.tex}
 \end{table}
 
 \begin{table}[htbp]
   \centering
-  \caption{The standard design, pooled and by cohort}
+  \caption{Linear probability estimates of the effect of first exposure on reported conflict: the standard stacked design, pooled and by cohort}
   \label{tab:standard}
   \input{tables/tab_wd_standard_nb2005.tex}
 \end{table}
@@ -643,7 +658,7 @@ larger than about 1 point.
 
 \begin{table}[htbp]
   \centering
-  \caption{Conditioning on the history of conflict}
+  \caption{Linear probability estimates of the effect of first exposure on reported conflict, conditioning on the history of conflict. Observation counts differ slightly across columns because the history effects create singleton groups, which are dropped}
   \label{tab:history}
   \resizebox{\textwidth}{!}{\input{tables/tab_reversion_main_nb2005.tex}}
 \end{table}
@@ -722,7 +737,7 @@ Appendix~\ref{app:further}.
 
 \begin{table}[htbp]
   \centering
-  \caption{The estimated effect under different comparisons}
+  \caption{The estimated effect of first exposure on reported conflict under different comparisons}
   \label{tab:triangulation}
   \resizebox{\textwidth}{!}{\input{tables/tab_wd_triangulation.tex}}
 \end{table}
@@ -747,7 +762,7 @@ areas, and we do not attempt to reconcile the estimates directly.
 
 \begin{table}[htbp]
   \centering
-  \caption{Four acts of disorder}
+  \caption{Linear probability estimates of the effect of first exposure on four acts of disorder}
   \label{tab:acts}
   \resizebox{\textwidth}{!}{\input{tables/tab_wd_acts_nb2005.tex}}
 \end{table}
@@ -861,6 +876,23 @@ close to zero or slightly positive once history is held fixed ($+0.9$ and
 $+0.5$ points).
 % Sumber: 2. log/108a_timing_district_nb2005.log (B); 108b_local_withinquake_nb2005.log.
 
+\paragraph{Spillovers to comparison villages.} If an earthquake raised or
+lowered conflict in nearby unexposed villages, the comparison would be
+contaminated. Of the never-exposed villages in each stack, 3,818 village-stacks
+lie within 25 kilometres of an exposed village of the same cohort and 9,483
+within 50 kilometres, out of 181,554. Excluding them leaves the standard
+estimate at $-2.1$ and $-1.9$ points on the gate (standard errors 0.8 and 0.8)
+and at $-1.7$ and $-1.6$ points on the composite, and the history estimate at
+$-0.2$ points on the gate in both cases (0.7) and $+0.2$ and $+0.1$ points on
+the composite (0.5). Keeping them and
+estimating their own post-exposure change separately, comparison villages within
+25 kilometres show a change of $-0.5$ points on the gate (0.4) and $+0.2$ points
+on the composite (0.4) relative to more distant ones, and those between 25 and
+50 kilometres $+0.2$ and $+0.5$ points (0.4 and 0.4). We find no evidence that
+spillovers to comparison villages drive either design.
+% Sumber: 2. log/112b_sutva_donut_stacked_nb2005.log; jarak dari
+% 1. dofiles/coverage/112a_donut_distances.py (centroid desa, kohort tumpukan).
+
 \paragraph{The three most destructive earthquakes.} The 2021 cohort consists
 mostly of villages shaken by three earthquakes: Lombok in August 2018 (353
 villages), Palu in September 2018 (252) and Ambon in September 2019 (56).
@@ -892,6 +924,36 @@ Online Appendix~\ref{app:further} reports further checks: the pandemic, the
 functional form, the village panel and reporting, the definition of conflict,
 an independent source of conflict data, and a placebo drawn without the
 province restriction.
+
+\subsection{Limitations}
+\label{sec:limitations}
+% DRAF AI untuk ditinjau penulis (pedoman Bellemare: subbagian keterbatasan).
+
+Our results have three limitations. The first concerns internal validity. The
+standard and history designs rest on different assumptions, and we read them as
+bounds rather than as a point estimate. The history design can itself pull
+estimates toward zero if unexposed villages with the same history revert
+differently from exposed ones, which is why the placebo evidence, which does
+not condition on history in estimation, carries the main weight of the argument.
+Our statement about the size of the true effect, however, depends on the history
+design and should be read as such.
+
+The second concerns external validity. The sample consists of villages in
+Indonesia's medium and high seismic hazard zones, and the effect we bound is
+that of first exposure to damaging shaking on conflict in the same village. It
+says nothing about villages outside those zones, about conflict displaced to
+neighbouring areas, or about large-scale violence between organised groups, and
+the one cohort that drives the standard estimate was shaken by three
+earthquakes in a period when conflict in their provinces was already falling.
+
+The third concerns measurement. The outcome is the village head's report of
+whether any mass brawl occurred in the twelve months before each census, so it
+records occurrence rather than intensity, may understate events that reflect
+poorly on the village, and misses conflict between census windows. Because the
+effect of the shock is indistinguishable from zero, we do not test the channels
+described in Section~\ref{sec:framework}, contact, monitoring and
+reconstruction; our data cannot say whether they are absent or offset one
+another.
 
 %==============================================================================
 \section{Discussion}
@@ -963,6 +1025,16 @@ such villages. Under the history-adjusted design, the data rule out declines in
 communal conflict larger than about 1 percentage point and declines in mass
 brawls larger than about 1.7 points.
 
+The implication for practice is inexpensive to act on. Agencies that monitor
+conflict after disasters, and evaluators who credit a quiet period to relief or
+reconstruction, already collect repeated observations of the places they
+monitor. Comparing affected places with unaffected places that had the same
+recent conflict history, and running placebo shocks on the latter, requires no
+new data and no new survey. The cost of omitting that comparison is not
+negligible: in our data it would have attributed a decline of about a quarter of
+the baseline rate to earthquakes that, on the evidence of comparable villages,
+had no detectable effect.
+
 Two limits remain. The census records whether conflict occurred, not how much,
 and it records conflict every three years, so short-lived effects between waves
 cannot be observed. And one earthquake, Lombok, retains a decline that our data
@@ -977,6 +1049,55 @@ step for this line of research.
 \appendix
 \section{Online Appendix: Further checks}
 \label{app:further}
+
+\paragraph{Variable definitions.} Table~\ref{tab:vardef} defines every variable
+used in the paper and lists the census items from which the outcomes are
+built.
+% Sumber kode item: clean_podes_0024.do (gate, subtipe) dan
+% 1. dofiles/diagnostics/09b_build_mech_fresh_7wave.py (pencurian, perampokan, penganiayaan).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Variable definitions}
+  \label{tab:vardef}
+  \footnotesize
+  \begin{tabular}{p{0.2\textwidth}p{0.74\textwidth}}
+  \toprule
+  Variable & Definition and source \\
+  \midrule
+  Mass-brawl gate & 1 if the village head reports that a mass brawl
+    (\textit{perkelahian massal}) occurred in the village in the twelve months
+    before enumeration, 0 otherwise. PODES items r1202a (2005), r1201a (2008)
+    and r1301a (2011--2024). \\
+  Subtype composite & 1 if the head reports a mass brawl of a communal type:
+    between groups of residents, between villages, or between ethnic groups.
+    In 2005 the census records only the main type, and the composite equals
+    the gate; from 2008 it is the union of the subtype items that follow the
+    gate. \\
+  Theft & 1 if the head reports that theft occurred in the village in the
+    past year. Items r1204ak2 (2005), r1203a01 (2008), r130301k (2011),
+    r1303a01 (2014), r1303a01k3 (2018, 2021), r1303a1k3 (2024). \\
+  Robbery & As theft, for robbery. Items r1204bk2, r1203a02, r130302k,
+    r1303a02, r1303a02k3, r1303a2k3. \\
+  Assault & As theft, for assault. Items r1204dk2, r1203a06, r130304k,
+    r1303a06, r1303a04k3, r1303a4k3. \\
+  Damaging shaking & 1 if the village's intensity from USGS ShakeMap reaches
+    Modified Mercalli Intensity VI for an event; intensity is the mean over the
+    grid cells inside the village boundary, and the maximum over events in a
+    year. \\
+  First exposure $D_{vst}$ & 1 from the first census wave after the village's
+    first damaging shaking onward; the cohort is that wave. Earthquakes are
+    assigned to the first enumeration after them, using the catalogue from
+    1990. \\
+  Fresh exposure & 1 if the village is shaken at MMI VI or above in the
+    interval since the previous enumeration, excluding the recall year; may
+    switch on and off (Section~\ref{sec:robust}). \\
+  Conflict history $h(v,s)$ & The pattern of the outcome in every wave before
+    the cohort's wave; used to define the history effects and the placebo
+    strata. \\
+  \bottomrule
+  \end{tabular}
+\end{table}
 
 \paragraph{Placebo without the province restriction.} Drawing placebo villages
 within cohort and history only, without the province restriction of
