@@ -37,7 +37,10 @@ conflict, the estimated effect is close to zero, and under this design declines
 larger than about 1 to 1.7 percentage points, depending on the measure, can be
 ruled out. Placebo earthquakes assigned to unexposed
 villages with the same conflict histories reproduce the original decline in
-all 1,000 draws. Theft, robbery and assault show no detectable response.
+all 1,000 draws. Theft, robbery and assault show no detectable response. The results show how a
+physically exogenous shock can produce a misleading difference-in-differences
+estimate when the places it strikes happen to be observed at a transitory peak
+of an episodic outcome.
 Evaluations of conflict after disasters should compare affected places with
 places on the same conflict trajectory; otherwise a quiet period after a
 disaster may be read as an effect of the disaster, or of the response to it.
@@ -81,7 +84,10 @@ from 2005 to 2024, with ground-shaking intensities from USGS ShakeMap for the
 villages in the country's official seismic hazard zones. A standard
 difference-in-differences design, which compares villages first shaken at
 damaging intensity with villages never shaken in the same province, finds a
-clear decline: the probability that a village reports a mass brawl falls by 1.9
+clear decline. Because the census records conflict over the twelve months before
+each enumeration, three years apart, our estimates concern conflict in the census
+windows that follow an earthquake rather than in the weeks immediately after it.
+In the standard estimate, the probability that a village reports a mass brawl falls by 1.9
 percentage points, about a quarter of what exposed villages reported before
 they were shaken. The estimate survives clustering by earthquake and the usual
 test for pre-existing trends. Read at face value, it would support the
@@ -109,6 +115,21 @@ is close to zero; under that design, declines larger than about 1 percentage
 point for communal conflict and 1.7 points for mass brawls can be ruled out.
 One earthquake, Lombok in 2018, retains a decline after conditioning on history,
 and we cannot distinguish it from the features of the villages it struck.
+
+The pattern does not depend on one comparison. Confining the comparison to
+villages in the same district already removes most of the decline. Comparing
+villages within the footprint of the same earthquake reproduces the decline
+when history is ignored and removes it when history is held fixed. A synthetic
+difference-in-differences estimator, which reweights villages on their
+pre-exposure paths instead of conditioning on them, finds no decline either.
+
+The problem is not peculiar to earthquakes or conflict. It can arise whenever
+treatment consists of infrequent shocks, the outcome is episodic, and only a
+small set of places is treated in any period. Physical exogeneity of the shock
+ensures that nature does not select places by their outcome, but it does not
+ensure that the few places struck in a given period stand at the same point in
+their outcome process as the places that were not. A conventional pre-trend test
+pooled across cohorts may not detect the difference.
 
 This paper contributes to the study of disasters and conflict in three senses.
 First and foremost, it provides a village-level answer for a country that is
@@ -655,9 +676,9 @@ on the gate and between $-2.2$ and $-1.3$ points on the composite. The estimates
 for real earthquakes, $-1.9$ and $-1.6$ points, sit near the middle of these
 distributions, at the 35th and 64th percentiles. Because some combinations of
 province and history contain too few never-exposed villages, each draw contains
-2,210 placebo villages against 2,995 exposed ones; an earlier version that drew
-within cohort and history only, without the province restriction, gave declines
-of 2.1 and 2.2 points in 100 of 100 draws. A design that finds a decline of this
+2,210 placebo villages against 2,995 exposed ones. Drawing within cohort and
+history only, which yields 2,988 placebo villages, gives declines of 2.1 and 2.2
+points, again in all 1,000 draws (Online Appendix~\ref{app:further}). A design that finds a decline of this
 size where no earthquake occurred provides no credible evidence that the same
 decline, where an earthquake did occur, was caused by it.
 
@@ -671,6 +692,28 @@ decline, where an earthquake did occur, was caused by it.
     earthquakes.}
   \label{fig:placebo}
 \end{figure}
+
+\subsection{Different comparisons, one pattern}
+\label{sec:res_triangulation}
+% Sumber: 1. dofiles/coverage/build_triangulation_table.py (membaca log 103, 106, 107c, 108a, 108b, 110b).
+
+Table~\ref{tab:triangulation} collects the estimates from every comparison we
+make. The decline appears only where the comparison allows exposed villages to
+be on a different conflict trajectory from their controls: across a province,
+or within an earthquake's footprint when history is ignored. It shrinks by half
+to two thirds when the comparison is confined to the same district, and it disappears
+whenever villages are compared with others of the same history, whether across
+the province, within the same earthquake's footprint, or by reweighting on
+pre-exposure paths. The last rows report estimates in samples where no
+earthquake occurred. Placebo earthquakes assigned to villages with the same
+histories produce a decline as large as the real one.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The estimated effect under different comparisons}
+  \label{tab:triangulation}
+  \resizebox{\textwidth}{!}{\input{tables/tab_wd_triangulation.tex}}
+\end{table}
 
 \subsection{Other acts of disorder}
 \label{sec:res_acts}
@@ -769,26 +812,17 @@ to zero ($+1.4$, $0.0$ and $-0.4$ points).
 district-by-wave effects shrinks the standard estimate to $-0.6$ points on the
 gate and $-0.8$ on the composite (standard errors 0.8), neither distinguishable
 from zero, even before conditioning on history. Much of the apparent decline is
-thus shared by unexposed villages in the same district, which is what district
-conflict trajectories would produce. Comparing, within each of 24 earthquakes,
+thus shared by unexposed villages in the same district. The finer geographic
+comparison and the comparison of villages with the same history address two
+forms of the same problem: exposed villages were located in places whose
+conflict was already declining, both relative to other parts of their province
+and relative to villages with different recent histories. Comparing, within each of 24 earthquakes,
 villages shaken at MMI VI or above with villages in the same footprint shaken
 at MMI 4 to 6 gives the same pattern as the main design: a decline of 1.2 points
 on the gate and 1.6 on the composite without history controls, and estimates
 close to zero or slightly positive once history is held fixed ($+0.9$ and
 $+0.5$ points).
 % Sumber: 2. log/108a_timing_district_nb2005.log (B); 108b_local_withinquake_nb2005.log.
-
-\paragraph{The pandemic.} The first post-exposure wave of the 2021 cohort
-covers May 2020 to April 2021, when mobility restrictions limited public
-gatherings across Indonesia. If restrictions bore harder on exposed villages,
-the 2021 wave could show a decline unrelated to the earthquakes. The pandemic
-does not explain the standard estimate: in the 2021 cohort, measured against
-never-exposed villages in the same province, the decline is as large in the
-2024 wave as in the 2021 wave ($-5.5$ and $-4.8$ points on the gate). Once the
-history of conflict is held fixed, the 2021 wave shows no decline ($-0.7$
-points, standard error 0.9), and what remains appears in the 2024 wave
-($-2.1$ points, standard error 1.0).
-% Sumber: 2. log/97_history_matched_g7_nb2005.log (klaster desa).
 
 \paragraph{The three most destructive earthquakes.} The 2021 cohort consists
 mostly of villages shaken by three earthquakes: Lombok in August 2018 (353
@@ -817,42 +851,10 @@ of up to about 2.7 points at the lower end of the 95 percent interval, but they
 provide no evidence of one.
 % Sumber: 2. log/109a_intensity_crosswalk_reporting_nb2005.log, bagian (A).
 
-\paragraph{Functional form.} The decline in the standard design is not an
-artefact of the linear probability model. A conditional logit with village and
-wave effects gives an odds ratio of 0.72 for the gate ($p < 0.001$).
-% Sumber: 2. log/93_clogit_nb2005.log.
-Reversion is a property of the comparison group, not of the functional form,
-so the conditioning on history in Section~\ref{sec:history} applies to either.
-
-\paragraph{The village panel and reporting.} Restricting the sample to villages
-that were never split during the panel, so that no village is built from merged
-successors, gives the same pattern: a decline of 1.5 points on the gate in the
-standard design and $+0.1$ points with the full history held fixed. Two items
-reported by the same village head on the same form, but unrelated to conflict,
-show no sign of degraded reporting after exposure: the probability that the
-head is a woman is unchanged (0.0 points, standard error 0.8), and the head's
-reported age changes by less than half a year ($p = 0.09$).
-% Sumber: 2. log/109a_intensity_crosswalk_reporting_nb2005.log, bagian (B) dan (C).
-
-\paragraph{The definition of conflict.} The subtype composite narrows over the
-panel as the census adds named subtypes, while the gate does not. The two
-outcomes nevertheless give the same answer in every table: a decline of similar
-size in the standard design and none once history is held fixed. The result
-therefore does not depend on the definitional drift of the composite.
-
-\paragraph{An independent source.} We repeat the analysis on the National
-Violence Monitoring System (SNPK), a newspaper-based record of violent incidents,
-aggregated to districts and years between 2005 and 2014 in the 18 provinces with
-constant coverage. The data contain 32 district cohorts first exposed between
-2007 and 2013. The stacked design with province-by-year effects gives $+2.5$
-percentage points on the probability of an identity-based conflict incident
-(standard error 6.2), against a pre-exposure mean of 5.6 percent, and $-4.3$
-points (standard error 6.3) with history controls.
-% Sumber: 2. log/102b_snpk_reversion_0514_nb2005.log.
-These estimates are too imprecise to confirm or reject our findings. We note
-only that the decline an earlier two-way fixed-effects analysis of the same
-data suggested does not appear once exposed districts are compared with
-districts in the same province and year.
+Online Appendix~\ref{app:further} reports further checks: the pandemic, the
+functional form, the village panel and reporting, the definition of conflict,
+an independent source of conflict data, and a placebo drawn without the
+province restriction.
 
 %==============================================================================
 \section{Discussion}
@@ -933,5 +935,70 @@ step for this line of research.
 
 \bibliographystyle{jpe}
 \bibliography{../references,references_wd}
+
+\clearpage
+\appendix
+\section{Online Appendix: Further checks}
+\label{app:further}
+
+\paragraph{Placebo without the province restriction.} Drawing placebo villages
+within cohort and history only, without the province restriction of
+Section~\ref{sec:placebo}, yields 2,988 placebo villages per draw, almost as many
+as the 2,995 exposed villages. Over 1,000 draws the standard design estimates
+declines of 2.1 points on the gate (standard deviation 0.23) and 2.2 points on
+the composite (0.20), negative in every draw. The estimates for real
+earthquakes lie at the 87th and 99.8th percentiles of these distributions: the
+placebo declines are, if anything, larger than the real ones.
+% Sumber: 2. log/109b_placebo1000_nostrata_nb2005.log, 109c_placebo1000ns_summary_nb2005.log.
+
+\paragraph{The pandemic.} The first post-exposure wave of the 2021 cohort
+covers May 2020 to April 2021, when mobility restrictions limited public
+gatherings across Indonesia. If restrictions bore harder on exposed villages,
+the 2021 wave could show a decline unrelated to the earthquakes. The pandemic
+does not explain the standard estimate: in the 2021 cohort, measured against
+never-exposed villages in the same province, the decline is as large in the
+2024 wave as in the 2021 wave ($-5.5$ and $-4.8$ points on the gate). Once the
+history of conflict is held fixed, the 2021 wave shows no decline ($-0.7$
+points, standard error 0.9), and what remains appears in the 2024 wave
+($-2.1$ points, standard error 1.0).
+% Sumber: 2. log/97_history_matched_g7_nb2005.log (klaster desa).
+
+\paragraph{Functional form.} The decline in the standard design is not an
+artefact of the linear probability model. A conditional logit with village and
+wave effects gives an odds ratio of 0.72 for the gate ($p < 0.001$).
+% Sumber: 2. log/93_clogit_nb2005.log.
+Reversion is a property of the comparison group, not of the functional form,
+so the conditioning on history in Section~\ref{sec:history} applies to either.
+
+\paragraph{The village panel and reporting.} Restricting the sample to villages
+that were never split during the panel, so that no village is built from merged
+successors, gives the same pattern: a decline of 1.5 points on the gate in the
+standard design and $+0.1$ points with the full history held fixed. Two items
+reported by the same village head on the same form, but unrelated to conflict,
+show no sign of degraded reporting after exposure: the probability that the
+head is a woman is unchanged (0.0 points, standard error 0.8), and the head's
+reported age changes by less than half a year ($p = 0.09$).
+% Sumber: 2. log/109a_intensity_crosswalk_reporting_nb2005.log, bagian (B) dan (C).
+
+\paragraph{The definition of conflict.} The subtype composite narrows over the
+panel as the census adds named subtypes, while the gate does not. The two
+outcomes nevertheless give the same answer in every table: a decline of similar
+size in the standard design and none once history is held fixed. The result
+therefore does not depend on the definitional drift of the composite.
+
+\paragraph{An independent source.} We repeat the analysis on the National
+Violence Monitoring System (SNPK), a newspaper-based record of violent incidents,
+aggregated to districts and years between 2005 and 2014 in the 18 provinces with
+constant coverage. The data contain 32 district cohorts first exposed between
+2007 and 2013. The stacked design with province-by-year effects gives $+2.5$
+percentage points on the probability of an identity-based conflict incident
+(standard error 6.2), against a pre-exposure mean of 5.6 percent, and $-4.3$
+points (standard error 6.3) with history controls.
+% Sumber: 2. log/102b_snpk_reversion_0514_nb2005.log.
+These estimates are too imprecise to confirm or reject our findings. We note
+only that the decline an earlier two-way fixed-effects analysis of the same
+data suggested does not appear once exposed districts are compared with
+districts in the same province and year.
+
 
 \end{document}

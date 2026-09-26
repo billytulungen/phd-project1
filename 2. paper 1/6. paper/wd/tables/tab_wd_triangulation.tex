@@ -1,0 +1,24 @@
+% DIBANGKITKAN OTOMATIS oleh 1. dofiles/coverage/build_triangulation_table.py dari log kanonis. JANGAN DIEDIT TANGAN.
+\begin{tabular}{lcc}
+\toprule
+Comparison & Mass-brawl gate & Subtype composite \\
+\midrule
+\multicolumn{3}{l}{\textit{Estimated effect of first exposure}} \\
+Standard stacked design (province-by-wave effects) & $-0.0186$ & $-0.0164$ \\
+ & (0.0077) & (0.0071) \\
+District-by-wave effects & $-0.0062$ & $-0.0079$ \\
+ & (0.0083) & (0.0076) \\
+Same-earthquake footprint, MMI VI+ against MMI 4--6 & $-0.0122$ & $-0.0162$ \\
+ & (0.0066) & (0.0061) \\
+Full pre-exposure history held fixed & $0.0002$ & $0.0023$ \\
+ & (0.0059) & (0.0048) \\
+Same-earthquake footprint, full history held fixed & $0.0090$ & $0.0050$ \\
+ & (0.0041) & (0.0033) \\
+Synthetic difference-in-differences & $0.0208$ & $0.0150$ \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Estimates without any earthquake}} \\
+Placebo earthquakes, mean of 1,000 draws & $-0.0175$ & $-0.0173$ \\
+ & [0.0030] & [0.0025] \\
+\bottomrule
+\multicolumn{3}{p{0.9\textwidth}}{\footnotesize Estimated effect of first exposure to MMI VI or above on the probability of reported conflict. Standard errors clustered by district in parentheses. Synthetic difference-in-differences is estimated on the balanced village panel; placebo standard errors could not be computed at reasonable cost. The last rows report estimates for samples in which no earthquake occurred: the mean and, in brackets, the standard deviation across draws of placebo earthquakes assigned to never-exposed villages with the same pre-exposure conflict history (drawn within province, cohort and history), and of simulations that keep each village's actual history and draw later conflict from transition probabilities with no effect of earthquakes.} \\\\
+\end{tabular}
