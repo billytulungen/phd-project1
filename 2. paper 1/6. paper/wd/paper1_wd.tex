@@ -147,6 +147,9 @@ The data have the features that make this concern plausible. Detailed conflict h
 
 Pacification and reversion imply different patterns in the data. If earthquakes reduce conflict, the decline should remain when exposed villages are compared with unexposed villages that had similar conflict histories before treatment. If the decline reflects reversion, it should become smaller as the comparison is more closely aligned on those histories. The same logic motivates a placebo exercise: untreated villages chosen to reproduce the exposed villages' conflict histories should not show a post-treatment decline if pacification is the explanation, but they can if reversion is. Finally, if one treatment cohort drives the result because its conflict was already falling, that decline should be visible before the earthquakes occurred.
 
+The census offers a further check. The same village head reports theft, robbery and assault on the same form and for the same twelve months. These acts differ in what they require of offenders: a mass brawl needs groups to assemble and confront one another, whereas theft needs neither. If earthquakes calm conflict by disrupting the capacity for collective action, mass brawls should fall while theft does not, and the gap between them should survive a credible comparison. If the apparent calm reflects reversion, the gap may appear in the standard design but should not rest on a fall in conflict once histories are aligned. These predictions motivate a comparison across acts; they do not by themselves identify a mechanism.
+% DRAF AI untuk ditinjau penulis (usulan menggabungkan komposisi naskah lama sebagai uji, bukan klaim).
+
 %==============================================================================
 \section{Data}
 \label{sec:data}
@@ -615,28 +618,45 @@ Appendix~\ref{app:further}.
 
 \subsection{Other acts of disorder}
 \label{sec:res_acts}
-% Sumber: 2. log/105_wd_tables_nb2005.log (Tabel 4).
+% Sumber: 2. log/117_composition_designs_nb2005.log; tabel dari do-file yang sama.
+% Sampel bersama lima luaran; kolom jejak gempa karena itu sedikit berbeda dari 108b.
+% DRAF AI untuk ditinjau penulis.
 
-The village census also records theft, robbery and assault, reported by the same
-village head over the same twelve months. None of them responds to exposure in a
-way that survives inference at the level at which earthquakes assign treatment
-(Table~\ref{tab:acts}). Without history controls, robbery and assault fall
-slightly and theft rises by 1.5 points; every wild bootstrap $p$-value is above
-0.4. With the full history, theft rises by 3.4 points on a pre-exposure base of
-54 percent ($p = 0.57$). We read this as no detectable response. The pattern
-across acts is not something we interpret.
+The standard design reproduces the pattern that an account based on lost
+capacity for collective action predicts. Mass brawls fall by 1.9 points, while
+theft, which needs no group to assemble, rises by 1.5 points; the gap between
+the two is 3.4 points (Table~\ref{tab:composition}). Robbery and assault change
+little.
 
-Other studies find assaults rising after the 2017 earthquakes in Mexico
-\citep{silveriomurillo_et_al2024} and property crime falling after the 2010
-earthquake in Chile \citep{garciahombrados2020}. They measure crime from police
-records and victimisation surveys over larger areas, so we do not try to
+The gap survives better comparisons, but its source does not. Once each act is
+compared with villages that had the same history of that act, the mass-brawl
+estimate is zero, and the gap of 3.4 points now comes entirely from theft, which
+rises by 3.4 points on a pre-exposure base of 54 percent. Comparing villages
+within the footprint of the same earthquake gives the same picture: a decline in
+mass brawls without history, none with it, and a gap between theft and mass
+brawls of 2.9 to 3.8 points. In no design does the gap, or the rise in theft,
+survive inference at the level at which earthquakes assign treatment: every
+province-clustered wild bootstrap $p$-value for theft and for the gap lies
+between 0.27 and 0.62. Of the twelve estimates for theft, robbery and assault,
+only one, assault within the same footprint with history held fixed, has a
+bootstrap $p$-value below 0.05; we treat it as a chance result among many tests.
+
+The composition of disorder therefore adds a lesson rather than a mechanism. A
+pattern that looks like the signature of lost collective-action capacity, with
+conflict down and theft not, appears in the standard design because conflict
+reverts. Once the comparison is credible, conflict does not fall, and the
+remaining difference between acts is an imprecise rise in theft that we do not
+interpret. Other studies find assaults rising after the 2017 earthquakes in
+Mexico \citep{silveriomurillo_et_al2024} and property crime falling after the
+2010 earthquake in Chile \citep{garciahombrados2020}; they measure crime from
+police records and victimisation surveys over larger areas, so we do not try to
 reconcile the estimates.
 
 \begin{table}[htbp]
   \centering
-  \caption{Linear probability estimates of the effect of first exposure on four acts of disorder}
-  \label{tab:acts}
-  \resizebox{\textwidth}{!}{\input{tables/tab_wd_acts_nb2005.tex}}
+  \caption{Four acts of disorder under four comparisons}
+  \label{tab:composition}
+  \resizebox{\textwidth}{!}{\input{tables/tab_wd_composition_nb2005.tex}}
 \end{table}
 
 %==============================================================================
@@ -770,7 +790,7 @@ This distinction also helps put earlier evidence from Indonesia in context. Usin
 
 The broader methodological implication is straightforward. An externally generated shock does not, by itself, solve the counterfactual problem. Exogeneity tells us why treatment occurs; difference-in-differences also requires a credible account of how treated units would have evolved without treatment. When the number of treated clusters is small and the outcome combines persistent local differences with transitory episodes, the particular treated units can sit at an unusual point in that process. Standard pre-trend tests may not reveal the problem, especially when it is concentrated in one cohort.
 
-Repeated pre-treatment outcomes provide useful diagnostics in such settings. Looking beyond a single lag can show whether treated places were already moving differently from controls. Placebo treatments assigned to untreated units with similar histories offer a complementary check: if the same design produces an apparent effect where no treatment occurred, the original estimate is difficult to interpret causally. These diagnostics do not replace an argument about treatment assignment. They address a different question: whether the realized treated and control groups provide a credible counterfactual comparison.
+Repeated pre-treatment outcomes provide useful diagnostics in such settings. Looking beyond a single lag can show whether treated places were already moving differently from controls. Placebo treatments assigned to untreated units with similar histories offer a complementary check: if the same design produces an apparent effect where no treatment occurred, the original estimate is difficult to interpret causally. These diagnostics do not replace an argument about treatment assignment. They address a different question: whether the realized treated and control groups provide a credible counterfactual comparison. The same caution applies to evidence on mechanisms. In our data, the contrast between falling conflict and rising theft, which looks like the signature of lost capacity for collective action, also rests on the reverting comparison (Section~\ref{sec:res_acts}).
 
 The same logic may be useful in other disaster settings with repeated pre-treatment outcomes. For example, studies of the 2015 Nepal earthquake \citep{dejuan2020} and the 2010 Chile earthquake \citep{garciahombrados2020} report local declines in conflict or crime after the shock. Our results do not imply that those estimates are driven by reversion; the settings, outcomes, and designs differ. They do suggest a simple diagnostic question: would untreated locations with similar recent outcome histories generate a comparable apparent effect?
 
