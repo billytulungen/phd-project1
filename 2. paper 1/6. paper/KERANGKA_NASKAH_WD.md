@@ -10,12 +10,12 @@ https://web.archive.org/web/20240227135350/https://www.sciencedirect.com/journal
 Halaman langsung menolak akses otomatis (HTTP 403), jadi cek ulang sebelum submit.
 
 - Panjang: minimal 4.500 dan maksimal sekitar 10.000 kata, di luar rujukan,
-  catatan akhir, gambar, dan tabel. Draf 2026-09-25: sekitar 5.800 kata.
+  catatan akhir, gambar, dan tabel. Draf 2026-09-26 (revisi penulis + tambahan Bellemare): sekitar 7.700 kata.
 - Naskah diserahkan sebagai file **Word yang bisa diedit**, bukan PDF,
   dianonimkan, spasi ganda. Perlu konversi dari LaTeX sebelum submisi.
 - Abstrak maksimal 300 kata, dengan struktur yang disarankan: kalimat konteks,
   kalimat rincian, kalimat hasil utama ("Here we show..."), dua kalimat tentang
-  makna dibanding literatur, satu atau dua kalimat konteks luas. Draf: 213 kata,
+  makna dibanding literatur, satu atau dua kalimat konteks luas. Draf revisi penulis: 211 kata,
   belum mengikuti struktur itu persis.
 - Kata kunci maksimal enam. Highlights 3–5, masing-masing maksimal 125 karakter.
 - Wajib memuat: Abstract, Keywords, Introduction, Materials and Methods,
