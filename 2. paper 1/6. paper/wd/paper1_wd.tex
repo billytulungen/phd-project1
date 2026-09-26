@@ -724,18 +724,19 @@ Appendix~\ref{app:further}.
 % Sumber: 2. log/105_wd_tables_nb2005.log (Tabel 4).
 
 The village census also records theft, robbery and assault, reported by the same
-village head over the same twelve months. None of them responds to exposure in
-a way that survives inference at the level at which earthquakes assign
-treatment (Table~\ref{tab:acts}). Without history controls, robbery and assault
-fall slightly and theft rises by 1.5 points, all with wild bootstrap $p$-values
-above 0.4. With the full history, theft rises by 3.4 points on a pre-exposure
-base of 54 percent, but the bootstrap $p$-value is 0.57. We read these estimates
-as the absence of a detectable response, and we do not interpret the pattern
-across acts. They differ from studies that find assaults rising after the 2017
-earthquakes in Mexico \citep{silveriomurillo_et_al2024} and property crime
-falling after the 2010 earthquake in Chile \citep{garciahombrados2020}. Those
-studies measure crime from police records and victimisation surveys in larger
-areas, and we do not attempt to reconcile the estimates directly.
+village head over the same twelve months. None of them responds to exposure in a
+way that survives inference at the level at which earthquakes assign treatment
+(Table~\ref{tab:acts}). Without history controls, robbery and assault fall
+slightly and theft rises by 1.5 points; every wild bootstrap $p$-value is above
+0.4. With the full history, theft rises by 3.4 points on a pre-exposure base of
+54 percent ($p = 0.57$). We read this as no detectable response. The pattern
+across acts is not something we interpret.
+
+Other studies find assaults rising after the 2017 earthquakes in Mexico
+\citep{silveriomurillo_et_al2024} and property crime falling after the 2010
+earthquake in Chile \citep{garciahombrados2020}. They measure crime from police
+records and victimisation surveys over larger areas, so we do not try to
+reconcile the estimates.
 
 \begin{table}[htbp]
   \centering
@@ -792,16 +793,16 @@ rather than conditioning on them, also finds no evidence of pacification.
 % Sumber: 2. log/106_sdid_part_B_nb2005.log (2.339 desa terpapar, panel seimbang).
 
 \paragraph{Timing, repeated shaking and nearby controls.} Three further
-checks, reported in Online Appendix~\ref{app:further}, point the same way. When
-exposed villages are split by the time between the earthquake and the recall
-window, the standard decline is largest where the shock is most distant from
-the window, which is what reversion predicts and pacification does not; with
-the full history held fixed, every group is close to zero. An episodic
+checks, reported in Online Appendix~\ref{app:further}, point the same way.
+First, timing. If earthquakes calmed conflict directly, the decline should be
+largest where the shock fell closest to the recall window. It is largest where
+the shock was most distant, as reversion predicts, and every timing group is
+close to zero once history is held fixed. Second, repeated shaking. An episodic
 treatment that switches on with any damaging shaking between waves
 \citep{dechaisemartin_dhaultfoeuille2026} gives a first-wave decline of 0.8
-points, preceded by a rise of 1.5 to 1.7 points in the wave before the shock.
-And excluding comparison villages within 25 or 50 kilometres of an exposed
-village leaves both designs essentially unchanged.
+points, but reported conflict had risen by 1.5 to 1.7 points in the wave before
+the shock. Third, nearby controls. Dropping comparison villages within 25 or 50
+kilometres of an exposed village leaves both designs essentially unchanged.
 % Sumber: 108a (A), 111, 112b; rincian di Online Appendix.
 
 \paragraph{The three most destructive earthquakes.} The 2021 cohort consists
@@ -839,53 +840,51 @@ drawn without the province restriction.
 % Sumber: 2. log/113_mechanism_channels_stacked_nb2005.log; tabel dari do-file yang sama.
 % DRAF AI untuk ditinjau penulis (Bellemare 2022, bab 2.5.4, tingkat kedua).
 
-The mechanism behind the decline in the standard design is reversion, and
-Sections~\ref{sec:framework} to \ref{sec:res_triangulation} test it directly:
-through the transition rates of conflict, the pre-exposure path of the cohort
-that drives the estimate, the placebo earthquakes and the simulation. A
-separate question is why damaging shaking leaves no detectable net effect on
-conflict. The census does not allow a mediation analysis, but it records
-proxies for the channels of Section~\ref{sec:framework} in most waves, and we
-ask whether first exposure moves them. Table~\ref{tab:channels} estimates the
-standard design with each proxy as the outcome, with and without the proxy's
-own pre-exposure history. The third column states the direction in which each
-proxy should move if its channel operates, and the direction in which that
-channel would move conflict. These regressions are reduced-form responses of the
-proxies, not mediation estimates: they describe what changes after an
-earthquake, not how much each channel contributes to conflict, and we do not use
-the proxies as controls. Two channels of Section~\ref{sec:framework} have no
-proxy that we can verify as comparable across waves, competition over relief
-and the extent of damage to livelihoods, and we do not test them.
+The mechanism behind the decline in the standard design is reversion. Sections~\ref{sec:framework}
+to \ref{sec:res_triangulation} test it directly, through the transition rates of
+conflict, the pre-exposure path of the 2021 cohort, the placebo earthquakes and
+the simulation. That leaves a different question: why does damaging shaking
+have no detectable net effect on conflict?
 
-The shock itself is registered. Villages first shaken at MMI VI or above are
-11 to 12 percentage points more likely to report that an earthquake occurred,
-against a pre-exposure rate of 18 percent. The proxies for the channels that
-would calm conflict, however, barely move. The presence of a police station
-(standard error 0.9 points) and of a community security post (2.1 points) does
-not change detectably, and the number of civil-defence members rises by 0.5
-to 1.0 members on a base of 17 (standard errors 0.6 and 0.7), so we find no
-sign of a lasting increase in monitoring. Paved roads and places of worship,
-proxies for the infrastructure of contact, change by less than 3 points and
-less than one place respectively, and neither change is distinguishable from
-zero once its own history is held fixed. Mutual aid is reported in 97 percent of village-waves before
-exposure and does not change. On the side of opportunity cost, the share of
-villages whose main income source is agriculture is unchanged, and the only
-proxy that moves is the number of residents working abroad, which falls by
-about 8 to 11 percent (5.6 to 7.9 workers on a base of 74, standard errors 2.9
-and 3.7). Fewer residents abroad may mean fewer remittances or more young
-adults at home, both of which could raise the risk of conflict, but a single
-proxy cannot tell these apart.
+The census does not allow a mediation analysis. It does record proxies for most
+of the channels in Section~\ref{sec:framework}, and Table~\ref{tab:channels}
+asks whether first exposure moves them, estimating the standard design with each
+proxy as the outcome, with and without the proxy's own history. The third column
+gives the direction each proxy should move if its channel operates, and the
+direction in which that channel would move conflict. These are reduced-form
+responses of the proxies. They describe what changes after an earthquake; they
+do not measure how much each channel contributes to conflict, and the proxies
+never enter the conflict regressions as controls. Two channels have no proxy we
+can verify as comparable across waves, competition over relief and damage to
+livelihoods, so we leave them untested.
 
-Two readings are consistent with this pattern. The channels through which an
-earthquake could calm conflict may not operate at the three-year horizon that
-the census observes, or may operate only briefly after the shock. And the one
-channel that moves, out-migration, points toward more rather than less conflict
-risk, so it could offset a small pacifying effect that the data cannot detect.
-The proxies are coarse: they record the presence of facilities and
-organisations rather than their activity, and mutual aid is near its ceiling.
-We therefore read the table as showing that the census records no durable
-change in the conditions that would make a village calmer, not as a test of
-each channel.
+The shock itself is registered. Villages first shaken at MMI VI or above are 11
+to 12 percentage points more likely to report that an earthquake occurred,
+against a pre-exposure rate of 18 percent. The proxies for calming channels
+barely move. Police stations and community security posts show no detectable
+change (standard errors 0.9 and 2.1 points). Civil-defence membership rises by
+0.5 to 1.0 members on a base of 17 (standard errors 0.6 and 0.7). We see no sign
+of a lasting increase in monitoring.
+
+Contact looks the same. Paved roads fall by less than 3 points and places of
+worship change by less than one; neither change is distinguishable from zero
+once its own history is held fixed. Mutual aid is reported in 97 percent of
+village-waves before exposure and stays there.
+
+One proxy does move. The number of residents working abroad falls by about 8 to
+11 percent, from a base of 74 (5.6 to 7.9 workers; standard errors 2.9 and 3.7).
+Agriculture as the main income source is unchanged. Fewer residents abroad could
+mean fewer remittances, or more young adults at home. Both would raise the risk
+of conflict, and one proxy cannot separate them.
+
+Two readings fit this pattern. The calming channels may not operate at the
+three-year horizon the census observes, or may operate only briefly after the
+shock. Or out-migration, the one channel that moves and the one that points
+toward more conflict, may offset a calming effect too small for the data
+to detect. The proxies are coarse. They record whether facilities and
+organisations exist, not what they do, and mutual aid sits near its ceiling. What
+the table shows is that the census records no durable change in the conditions
+that would make a village calmer.
 
 \begin{table}[htbp]
   \centering
@@ -898,32 +897,27 @@ each channel.
 \label{sec:limitations}
 % DRAF AI untuk ditinjau penulis (pedoman Bellemare: subbagian keterbatasan).
 
-Our results have three limitations. The first concerns internal validity. The
-standard and history designs rest on different assumptions, and we read them as
-bounds rather than as a point estimate. The history design can itself pull
-estimates toward zero if unexposed villages with the same history revert
-differently from exposed ones, which is why the placebo evidence, which does
-not condition on history in estimation, carries the main weight of the argument.
-Our statement about the size of the true effect, however, depends on the history
-design and should be read as such.
+The main limit on internal validity is that our bound on the true effect depends
+on the history design. The standard and history designs rest on different
+assumptions, and we read them as bounds rather than as a point estimate. The
+history design can itself pull estimates toward zero if unexposed villages with
+the same record revert differently from exposed ones. That is why the placebo
+evidence, which does not condition on history in estimation, carries the main
+weight of the argument that the standard estimate is not credible.
 
-The second concerns external validity. The sample consists of villages in
-Indonesia's medium and high seismic hazard zones, and the effect we bound is
-that of first exposure to damaging shaking on conflict in the same village. It
-says nothing about villages outside those zones, about conflict displaced to
-neighbouring areas, or about large-scale violence between organised groups, and
-the one cohort that drives the standard estimate was shaken by three
-earthquakes at a time when its own conflict was already falling.
+External validity is narrower than the question in the title. We study villages
+in Indonesia's medium and high seismic hazard zones, and the effect we bound is
+that of first exposure on conflict in the same village. The estimates say nothing
+about conflict displaced to neighbouring areas or about violence between
+organised armed groups. The cohort that drives the standard estimate was also
+shaken at a time when its own conflict was already falling.
 
-The third concerns measurement. The outcome is the village head's report of
-whether any mass brawl occurred in the twelve months before each census, so it
-records occurrence rather than intensity, may understate events that reflect
-poorly on the village, and misses conflict between census windows. The
-proxies for the channels in Section~\ref{sec:res_channels} share these limits
-and record the presence of facilities rather than their use, so they cannot
-establish whether a channel is absent or offset by another.
+Measurement is the third limit. The outcome is the village head's yes-or-no
+report of a mass brawl in the twelve months before each census. It misses how
+large a brawl was and anything that happened between census windows, and it may
+understate events that reflect poorly on the village. The channel proxies share
+these limits.
 
-%==============================================================================
 \section{Discussion}
 \label{sec:discussion}
 %==============================================================================
