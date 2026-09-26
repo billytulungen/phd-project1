@@ -706,7 +706,19 @@ whenever villages are compared with others of the same history, whether across
 the province, within the same earthquake's footprint, or by reweighting on
 pre-exposure paths. The last rows report estimates in samples where no
 earthquake occurred. Placebo earthquakes assigned to villages with the same
-histories produce a decline as large as the real one.
+histories produce a decline as large as the real one. So does a simulation in
+which no earthquake has any effect: keeping each village's actual history and
+drawing its later conflict, exposed and unexposed alike, from the transition
+probabilities observed among never-exposed villages, the standard design
+estimates declines of 1.9 points on the gate and 2.0 points on the composite
+over 200 draws. The real estimates lie at the 60th and 87th percentiles of these
+simulated distributions. Transition probabilities of this kind reproduce the
+observed conflict rate of never-exposed villages (3.3 against 3.2 percent on the
+gate). A second variant, which lets exposed villages keep their own, higher
+pre-exposure transition probabilities, is discussed in Online
+Appendix~\ref{app:further}.
+% Sumber: 2. log/110_markov_simulation_nb2005.log, 110b_markov_summary_nb2005.log;
+% tingkat stasioner: 1. dofiles/coverage/markov_stationary.py.
 
 \begin{table}[htbp]
   \centering
@@ -807,6 +819,31 @@ most distant shocks are concentrated in the cohort whose conflict was already
 falling. With the full history held fixed, all three groups show estimates close
 to zero ($+1.4$, $0.0$ and $-0.4$ points).
 % Sumber: 2. log/108a_timing_district_nb2005.log, bagian (A).
+
+\paragraph{Fresh exposure instead of first exposure.} Our treatment switches on
+at a village's first strong shaking and stays on. A different question is what
+happens in the census wave that follows any strong shaking, including repeated
+ones, compared with villages not shaken in that interval. We estimate this
+episodic effect with the estimator of \citet{dechaisemartin_dhaultfoeuille2026},
+which compares villages whose exposure switches with villages whose exposure
+does not, over the waves from 2008, the first for which the inter-wave interval
+is observed. The first-wave effect is a decline of 0.8 points on both the gate
+(standard error 0.4) and the composite (0.4), based on 5,046 switching
+villages, and it does not persist in the two later waves. The placebo for the
+wave before the shock, however, is positive and about twice as large: $+1.7$ points on
+the gate (0.5) and $+1.5$ points on the composite (0.6), with joint placebo
+$p$-values of 0.004 and 0.024. Villages about to be shaken were, on average,
+experiencing a rise in reported conflict, which is the pattern that reversion
+requires. Allowing each province its own trend reduces the first-wave effect to
+$-0.3$ and $-0.4$ points (0.4 and 0.4) and leaves the placebo positive.
+A regression of the same episodic exposure on village and province-by-wave
+effects gives $-0.8$ and $-1.0$ points (0.5 and 0.5); adding the pattern of
+conflict in the two preceding waves halves them, to $-0.4$ and $-0.7$ points.
+None of these estimates is distinguishable from zero, and the placebo evidence
+is inconsistent with reading the small first-wave decline as pacification.
+% Sumber: 2. log/111_dcdh_episodic_history_nb2005.log (dCdH, klaster kabupaten;
+% gelombang 2008-2024 karena interval 2005 tidak teramati). Varian yang mengisi
+% D = 0 di 2005 seperti naskah lama: efek -1,12 (0,40), plasebo +1,15 (0,41).
 
 \paragraph{Finer geographic comparisons.} Replacing province-by-wave effects with
 district-by-wave effects shrinks the standard estimate to $-0.6$ points on the
@@ -950,6 +987,24 @@ the composite (0.20), negative in every draw. The estimates for real
 earthquakes lie at the 87th and 99.8th percentiles of these distributions: the
 placebo declines are, if anything, larger than the real ones.
 % Sumber: 2. log/109b_placebo1000_nostrata_nb2005.log, 109c_placebo1000ns_summary_nb2005.log.
+
+\paragraph{Simulated reversion with group-specific persistence.} The simulation
+in Section~\ref{sec:res_triangulation} draws post-exposure conflict for all
+villages from the transition probabilities of never-exposed villages. A second
+variant lets exposed villages keep the transition probabilities estimated on
+their own pre-exposure waves, which are higher at every history (7.3 against
+2.7 percent after two quiet waves on the gate). Under this variant the standard
+design produces an increase of 3.6 points on the gate and 3.5 points on the
+composite, above every real estimate. We do not treat it as a credible
+no-effect benchmark. The probabilities it uses imply long-run conflict rates of
+9.5 and 8.6 percent for exposed villages, well above the 6.9 and 6.4 percent
+they actually recorded before exposure, so the variant builds a continued rise
+into the counterfactual. It shows, however, that the size of the simulated
+decline depends on how much of the exposed villages' elevated conflict is
+treated as transitory, which is the same dependence that the bracketing argument
+of Section~\ref{sec:history} makes explicit.
+% Sumber: 2. log/110_markov_simulation_nb2005.log, 110b_markov_summary_nb2005.log,
+% 1. dofiles/coverage/markov_stationary.py.
 
 \paragraph{The pandemic.} The first post-exposure wave of the 2021 cohort
 covers May 2020 to April 2021, when mobility restrictions limited public

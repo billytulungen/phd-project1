@@ -74,9 +74,12 @@ LAB = [
     ("local_hist", "Same-earthquake footprint, full history held fixed", "a"),
     ("sdid", "Synthetic difference-in-differences", "n"),
     ("placebo", "Placebo earthquakes, mean of 1,000 draws", "d"),
-    ("markov_a", "Simulated reversion, common transition probabilities", "d"),
-    ("markov_b", "Simulated reversion, group-specific transition probabilities", "d"),
+    ("markov_a", "Simulated reversion, no earthquake effect", "d"),
 ]
+# Varian (b) simulasi Markov (probabilitas transisi per kelompok) tidak masuk
+# tabel: probabilitas pra-paparan desa terpapar menyiratkan tingkat stasioner
+# di atas rerata pra-paparan yang teramati, jadi varian itu membangun kenaikan
+# ke dalam kontrafaktualnya. Dilaporkan di teks (Online Appendix).
 
 
 def cell(v, kind):
@@ -103,7 +106,7 @@ for key, lab, kind in LAB:
     if g2 or a2:
         L.append(f" & {g2} & {a2} \\\\")
 L += [r"\bottomrule",
-      r"\multicolumn{3}{p{0.9\textwidth}}{\footnotesize Estimated effect of first exposure to MMI VI or above on the probability of reported conflict. Standard errors clustered by district in parentheses. Synthetic difference-in-differences is estimated on the balanced village panel; placebo standard errors could not be computed at reasonable cost. The last rows report estimates for samples in which no earthquake occurred: the mean and, in brackets, the standard deviation across draws of placebo earthquakes assigned to never-exposed villages with the same pre-exposure conflict history (drawn within province, cohort and history), and of simulations that keep each village's actual history and draw later conflict from transition probabilities with no effect of earthquakes.} \\\\",
+      r"\multicolumn{3}{p{0.9\textwidth}}{\footnotesize Estimated effect of first exposure to MMI VI or above on the probability of reported conflict. Standard errors clustered by district in parentheses. Synthetic difference-in-differences is estimated on the balanced village panel; placebo standard errors could not be computed at reasonable cost. The last rows report estimates for samples in which no earthquake occurred: the mean and, in brackets, the standard deviation across draws of placebo earthquakes assigned to never-exposed villages with the same pre-exposure conflict history (drawn within province, cohort and history), and of simulations that keep each village's actual history and draw later conflict, for exposed and unexposed villages alike, from the transition probabilities of never-exposed villages, with no effect of earthquakes (200 draws).} \\\\",
       r"\end{tabular}"]
 out = "\n".join(L) + "\n"
 for p in [R / "6. paper/wd/tables/tab_wd_triangulation.tex", R / "5. output/tables/tab_wd_triangulation.tex"]:
