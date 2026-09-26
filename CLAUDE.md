@@ -58,7 +58,8 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 | Paper | Status | Do-files location |
 |-------|--------|-------------------|
 | Paper 1 | Data cleaning | `2. paper 1/1. dofiles/` |
-| Paper 2 | Analysis | `3. paper 2/1. do/` |
+| Paper 2 (Faith after the Shock) | Design | `3. paper 2/1. do/` |
+| Paper 3 (managed retreat, Palu) | First full draft | `8. paper 3 - managed retreat/1. do/` (data build: `1. do/data_build/`) |
 | Replication Podes | In progress | `Replication Podes/` |
 
 ---
