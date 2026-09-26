@@ -197,8 +197,8 @@ panjang naskah WD secara manual, lalu mulai menulis.
 
 1. Tinjauan penulis atas draf AI (Bagian 1, 3, 8, 9, abstrak; lihat daftar klaim
    di catatan sesi).
-2. HonestDiD dan synthetic DiD sebagai pemeriksaan pelengkap (dijanjikan di
-   Bagian 7 sebagai "complementary checks"; belum dijalankan).
+2. SELESAI 2026-09-26: HonestDiD (106 A), SDiD estimasi titik (106 B), common
+   support (107), plasebo 1.000 undian berstrata provinsi (107b/107c).
 3. Abstrak disesuaikan dengan struktur WD; highlights 3–5.
 4. Lampiran daring ramping.
 5. Konversi ke Word, anonimisasi, paket replikasi (do-file 89–105).
