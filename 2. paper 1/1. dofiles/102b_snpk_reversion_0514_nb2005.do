@@ -25,6 +25,11 @@ log using "2. log/102b_snpk_reversion_0514_nb2005.log", replace text
 import delimited "3. temp/snpk_panel_kab_2005_2014.csv", clear
 rename kab2003 parent98
 gen prov98 = floor(parent98/100)
+* 2026-09-27: batasi ke 18 provinsi bercakupan konstan (08_snpk_build.py COVERAGE_PROVS).
+* Sebelumnya kabupaten terpapar di luar cakupan ikut masuk dengan luaran selalu nol.
+quietly levelsof parent98 if !inlist(prov98, 11, 12, 18, 31, 32, 35, 36, 52, 53, 61) & !inlist(prov98, 62, 71, 72, 73, 81, 82, 91, 94)
+di as text "  RESULT kabupaten di luar cakupan dibuang = " r(r)
+keep if inlist(prov98, 11, 12, 18, 31, 32, 35, 36, 52, 53, 61) | inlist(prov98, 62, 71, 72, 73, 81, 82, 91, 94)   // 18 provinsi bercakupan konstan
 drop if g_year < 2007 & !missing(g_year)   // kurang dari 2 tahun pra-periode (termasuk always-treated)
 quietly levelsof parent98
 di as text "  RESULT kabupaten = " r(r)
