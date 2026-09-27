@@ -191,6 +191,7 @@ foreach v of local Y {
 }
 count
 di as text "  RESULT N local = " r(N)
+local Nlocal = strtrim(string(r(N), "%12.0fc"))
 foreach v of local Y {
     cmp_est `v', ab(sv sw)
     post `R' ("local") ("`v'") (r(b)) (r(se)) (r(p))
@@ -243,7 +244,7 @@ foreach v in conflict_gate conflict_any crime_theft crime_robbery crime_assault 
     file write `fh' "`l1' \\" _n "`l2' \\" _n "`l3' \\" _n
 }
 file write `fh' "\bottomrule" _n
-file write `fh' "\multicolumn{6}{p{0.97\textwidth}}{\footnotesize Effect of first exposure to MMI VI or above on the probability that the village head reports each act. Province comparison: stacked design with village-by-stack and province-by-wave-by-stack effects, against never-exposed villages. Same-earthquake footprint: villages shaken at MMI VI or above against villages in the same earthquake's footprint shaken at MMI 4 to 6, with village-by-stack and wave-by-stack effects. Full history adds effects for each outcome's own pre-exposure history by stack and wave. The last row estimates the difference between the theft and mass-brawl effects, with outcome-specific fixed effects and histories. Standard errors clustered by district in parentheses; wild cluster bootstrap p-values clustered by province (Webb weights, 9,999 replications) in brackets.} \\" _n
+file write `fh' "\multicolumn{6}{p{0.97\textwidth}}{\footnotesize Effect of first exposure to MMI VI or above on the probability that the village head reports each act. Province comparison: stacked design with village-by-stack and province-by-wave-by-stack effects, against never-exposed villages. Same-earthquake footprint: villages shaken at MMI VI or above against villages in the same earthquake's footprint shaken at MMI 4 to 6, with village-by-stack and wave-by-stack effects. Full history adds effects for each outcome's own pre-exposure history by stack and wave. The last row estimates the difference between the theft and mass-brawl effects, with outcome-specific fixed effects and histories. Standard errors clustered by district in parentheses; wild cluster bootstrap p-values clustered by province (Webb weights, 9,999 replications) in brackets. All columns use the village-waves with reports on all five acts, so the footprint sample (`Nlocal' observations) is slightly smaller than the one used for conflict alone in the Online Appendix, and its estimates differ slightly from those reported there.} \\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
 log close

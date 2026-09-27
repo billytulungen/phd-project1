@@ -35,7 +35,7 @@ difference-in-differences; regression to the mean; Indonesia
 
 Natural disasters can change the local conditions under which violence occurs. They damage infrastructure, displace households, bring security forces and relief agencies into affected areas, and redirect public and private effort toward recovery. Whether these changes reduce or intensify conflict remains unsettled. Cross-country studies have found both higher \citep{brancati2007, nel_righarts2008} and lower \citep{slettebak2012} risks of civil conflict after disasters, and reviews of the literature reach different conclusions \citep{burke_et_al2015, koubi2019}. A recent systematic review reports that 55 percent of studies find more conflict after disasters and 23 percent find less \citep{canavan_ide2024}. The micro evidence is also mixed. Conflict fell after the 2015 earthquake in Nepal \citep{dejuan2020}, property crime fell after the 2010 earthquake in Chile \citep{garciahombrados2020}, and assaults rose after the 2017 earthquakes in Mexico \citep{silveriomurillo_et_al2024}. Across African districts, disasters reduce conflict where they occur but increase it nearby \citep{amarasinghe_et_al2025}. Indonesia offers examples in both directions: villages recently affected by natural disasters were more likely to report violent conflict in early PODES data \citep{barron_et_al2004,barron_et_al2009}, whereas the 2004 tsunami is often linked to the peace that followed in Aceh, even though negotiations had begun before the disaster \citep{kreutz2012, klitzsch2014}.
 
-We revisit this question using seven waves of Indonesia's village census from 2005 to 2024 and USGS ShakeMap measures of ground shaking. We restrict the analysis to villages in medium- and high-hazard seismic zones, so both exposed and comparison villages come from places with meaningful ex ante earthquake risk. A conventional stacked difference-in-differences design compares villages first exposed to MMI VI or above with villages that remain unexposed in the same province. It yields a sizeable decline: the probability of a reported mass brawl falls by 1.9 percentage points, about one quarter of the pre-exposure mean. The estimate survives clustering at the earthquake level and standard pre-trend diagnostics. Taken at face value, it looks like evidence that earthquakes reduce local conflict.
+We revisit this question using seven waves of Indonesia's village census from 2005 to 2024 and USGS ShakeMap measures of ground shaking. We restrict the analysis to villages in medium- and high-hazard seismic zones, so both exposed and comparison villages come from places with meaningful ex ante earthquake risk. A conventional stacked difference-in-differences design compares villages first exposed to MMI VI or above with villages that remain unexposed in the same province. It yields a sizeable decline: the probability of a reported mass brawl falls by 1.9 percentage points, about one quarter of the pre-exposure mean. The estimate for the mass-brawl measure survives clustering at the earthquake level, and it passes standard pre-trend diagnostics. Taken at face value, it looks like evidence that earthquakes reduce local conflict.
 
 A closer look at the pre-exposure path tells a different story. Villages that were eventually shaken were more conflict-prone than villages that were never exposed, and most of the pooled estimate comes from one treatment cohort. In that cohort, the share of villages reporting a mass brawl had already fallen by about 7 in every 100, relative to comparable unshaken villages, before the earthquakes occurred. This matters because our main outcome is binary and observed only every three years. Mass brawls are episodic: a village that reports one in a given wave will often report none in the next even if nothing else changes. If earthquakes happen to strike villages at such a point in their conflict history, a standard difference-in-differences design can mistake ordinary reversion for a treatment effect.
 
@@ -53,8 +53,10 @@ Section~\ref{sec:framework} sets out why earthquakes might raise or lower
 conflict, explains how reversion can look like pacification, and derives the
 predictions we test. Section~\ref{sec:data} presents the data,
 Section~\ref{sec:strategy} the empirical strategy, and Section~\ref{sec:results}
-the results. Section~\ref{sec:robust} examines alternative explanations,
-Section~\ref{sec:discussion} discusses the implications, and
+the results. Section~\ref{sec:robust} examines alternative explanations.
+Section~\ref{sec:res_channels} asks what the earthquake changes in the village and
+whether its effect differs across places. Section~\ref{sec:discussion} discusses
+the implications and limitations of the findings, and
 Section~\ref{sec:conclusion} concludes the paper.
 
 %==============================================================================
@@ -148,8 +150,11 @@ Philippines drew attacks from insurgents \citep{crost_et_al2014}; rebuilding
 houses after the 2004 tsunami increased violence in Sri Lanka
 \citep{kikuta2019}; and after the 2015 earthquake in Nepal, villages that
 received more government aid saw less of a fall in conflict \citep{dejuan2020}.
-The third is weaker local order. A disaster keeps village heads and police busy
-with the emergency, and it moves displaced families among strangers. It can also
+The third is weaker local order. In Indonesian villages, order rests largely on
+informal arrangements: residents take turns at the night watch,
+\textit{siskamling}, and its guard posts \citep{barker1998}. A disaster keeps
+village heads, police and these watch rotas busy with the emergency, and it moves
+displaced families among strangers. It can also
 undermine the authority of those in power. In imperial China, where earthquakes
 were read as a sign that the ruler had lost the mandate of heaven, even shaking
 too weak to cause damage led to more conflict \citep{bai2023}.
@@ -158,7 +163,10 @@ Conflict could also fall for three reasons. The first is that fighting has to be
 organised. Groups must gather and pick an opponent, even when a rumour, not a
 plan, sets them off \citep{horowitz2001}, and violence only happens when
 offenders and targets meet \citep{cohen_felson1979}. An earthquake breaks the
-roads, meeting places and daily routines that bring rival groups together. The
+roads, meeting places and daily routines that bring rival groups together. In
+Indonesian villages the arrangements that let a village gather a crowd are the
+same ones that staff the night watch, so an earthquake that disrupts one
+disrupts the other. The
 second is the arrival of the state. Police, soldiers and aid agencies move into
 affected areas, which makes it harder to organise violence, and reconstruction
 spending can reduce violence when it restores public services
@@ -168,7 +176,11 @@ in experiments years later \citep{cassar_et_al2017}. In Indonesia, people hit by
 the earthquakes of 2004 to 2007 took part more often in community meetings and
 volunteer work \citep{bai_li2021}. Villages in Nepal hit by the 2015 earthquake
 had fewer social conflicts \citep{dejuan2020}. Communities with stronger social
-ties also recover faster \citep{aldrich2012}.
+ties also recover faster \citep{aldrich2012}, and exposure to wartime violence
+in Sierra Leone was followed by more local collective action
+\citep{bellows_miguel2009}. Greater willingness to act together could calm
+conflict, but it could also make it easier to organise, so this channel does
+not have a single sign.
 
 Theory alone cannot tell us which forces win. \citet{ray_esteban2017} point out
 that economic change often does two things at once: it enlarges the pot that
@@ -338,7 +350,10 @@ Table~\ref{tab:desc} shows that exposed villages were more conflict-prone before
 they were shaken. Before first exposure, 6.9 percent of their village-waves
 reported a mass brawl and 6.4 percent a communal conflict, against 3.2 and 2.6
 percent in never-exposed villages. They also reported robbery and assault more
-often. This difference in levels is absorbed by village fixed effects. What
+often. On other characteristics measured in 2005, exposed and never-exposed villages
+are similar: eight of the nine normalised differences for these characteristics are
+below the usual threshold of 0.25, the exception being the number of health centres (Online Appendix
+Table~\ref{tab:balance}). This difference in levels is absorbed by village fixed effects. What
 matters for identification is whether exposed villages were also on different
 trajectories, which is the question Section~\ref{sec:results} answers. Online
 Appendix~\ref{app:further} repeats the analysis without the restriction to the
@@ -417,9 +432,9 @@ estimate
 \end{equation}
 The effects $\eta_{h(v,s)st}$ let villages with each history follow their own
 path, within each stack and wave, and $\beta^{H}$ denotes the effect estimated
-under this design. The number of distinct histories ranges from
-two in the 2008 stack, which observes only the 2005 wave before exposure, to
-several dozen in the later stacks. We also report versions that condition only
+under this design. The number of distinct histories, counting a missing report as its own
+category, ranges from three in the 2008 stack, which observes only the 2005 wave
+before exposure, to 36 in the 2021 stack (Online Appendix Table~\ref{tab:support}). We also report versions that condition only
 on the last one, two or three waves before exposure.
 
 Conditioning on past outcomes is not free of assumptions. Equation~\eqref{eq:standard}
@@ -437,7 +452,9 @@ the two estimates as bounds, do not treat either as the truth, and return to
 this concern in Section~\ref{sec:robust}.
 
 Three other threats are easier to deal with. Reverse causation is impossible:
-conflict in a village cannot change where the ground shakes. Errors in measuring
+conflict in a village cannot change where the ground shakes. Nor can villages
+change their behaviour in anticipation, because earthquakes cannot be predicted
+at the timescale of the census. Errors in measuring
 shaking, which are larger for ShakeMaps made before 2013, and errors in the
 village head's report of conflict are discussed in Section~\ref{sec:data}.
 Finally, the design assumes that an earthquake does not change conflict in the
@@ -507,8 +524,16 @@ The event study gives no warning (Figure~\ref{fig:es}, grey series). The three
 pre-exposure coefficients on the gate are $-0.3$, $-0.6$ and $+1.1$ points, none
 distinguishable from zero, and the effect appears in the wave of exposure
 ($-1.9$ points) and the wave after ($-2.5$ points). A reader applying the usual
-pre-trend test would accept the design. As we show next, that test has little
-power against the reversion that drives the estimate \citep{roth2022}.
+pre-trend test would accept the design. The interaction-weighted event study of
+\citet{sun_abraham2021}, a common choice for staggered designs, tells the same
+story even more clearly: its pre-exposure coefficients are jointly far from
+significant ($p = 0.90$ on the gate), and the decline is 1.9 points in the wave
+of exposure and 2.6 points in the next (Online Appendix
+Figure~\ref{fig:eventstudy_sa}). As we show next, such tests have little power
+against the reversion that drives the estimate \citep{roth2022}. A steady
+downward trend of about one point per wave would pass this test half the time,
+and on its own would produce estimates of about $-1.2$ and $-2.2$ points in the
+first two waves after exposure (Online Appendix~\ref{app:further}).
 
 \begin{table}[htbp]
   \centering
@@ -541,8 +566,8 @@ often in the 2014 wave than in the 2018 wave, the last observation before the
 earthquakes.
 % Sumber: 2. log/96_g7_composition_pandemic_nb2005.log (gate m2 = 0.0673).
 Most of the decline had therefore occurred before any ground shook. The
-estimated effects in the 2021 and 2024 waves, $-2.6$ and $-3.3$ points, continue
-a fall that was already under way (Figure~\ref{fig:cohort2021}).
+estimated effects in the 2021 and 2024 waves, $-2.6$ and $-3.3$ points relative
+to the 2018 wave, continue a fall that was already under way (Figure~\ref{fig:cohort2021}).
 
 \begin{figure}[htbp]
   \centering
@@ -591,7 +616,9 @@ that had the same record of brawls, the largest fall in communal conflict that
 the data allow is about one village in every 100, or roughly 28 of the 2,995
 exposed villages per census. The standard design had implied about 49. For the
 mass-brawl gate, the limit is 1.7 villages in every 100.
-Table~\ref{tab:history} reports the intervals behind these limits.
+These limits are the lower ends of 90 percent wild bootstrap intervals, which run
+from $-0.9$ to $+1.3$ points for the composite and from $-1.7$ to $+1.6$ points for
+the gate; Table~\ref{tab:history} reports the corresponding 95 percent intervals.
 % Sumber TOST: 2. log/101_placebo_reversion_tost_nb2005.log.
 
 \begin{table}[htbp]
@@ -608,9 +635,9 @@ Table~\ref{tab:history} reports the intervals behind these limits.
     and 95 percent intervals (district clusters) relative to the wave before
     first exposure. The grey series is the standard design; the black series
     adds fixed effects for the village's full pre-exposure history of conflict.
-    Its pre-exposure coefficients are mechanically zero by construction and
-    carry no information about pre-trends; only its post-exposure coefficients
-    are informative.}
+    Its pre-exposure coefficients are held close to zero by construction and
+    carry little information about pre-trends; only its post-exposure
+    coefficients are informative.}
   \label{fig:es}
 \end{figure}
 
@@ -664,7 +691,10 @@ points. The prediction also picks out the cohorts that drive the result
 (Figure~\ref{fig:biasformula}). It expects the largest falls for villages first
 shaken in the 2021 wave (4.2 points on the gate) and for the small 2014 cohort
 (4.4 points); the standard design finds falls of 5.1 and 3.5 points. For the
-other cohorts it expects little or no fall, and the standard design finds none.
+large 2011 cohort it expects a fall of 1.9 points, and the standard design finds
+1.6. For the remaining three cohorts it expects changes of less than about one
+point in either direction, and the standard design finds small rises of 0.5 to
+1.3 points.
 In placebo samples, where no earthquake happened and the whole fall is
 reversion, the formula predicts about four fifths of it. In short, the decline
 the standard design reports is roughly what the earlier record alone would lead
@@ -696,8 +726,9 @@ pre-exposure paths. The last rows report estimates in samples where no
 earthquake occurred. Placebo earthquakes assigned to villages with the same
 histories produce a decline as large as the real one. So does a simulation in
 which no earthquake has any effect: keeping each village's actual history and
-drawing its later conflict, exposed and unexposed alike, from the transition
-probabilities observed among never-exposed villages, the standard design
+drawing its later conflict, exposed and unexposed alike, from the probability
+of a brawl given the two preceding waves, as observed among never-exposed
+villages, the standard design
 estimates declines of 1.9 points on the gate and 2.0 points on the composite
 over 200 draws. The real estimates lie at the 60th and 87th percentiles of these
 simulated distributions. Transition probabilities of this kind reproduce the
@@ -804,7 +835,8 @@ Intensity gives the same pattern without resting on a single event. The
 standard decline is largest among the 763 villages first shaken at MMI VII or
 above ($-4.0$ points on the gate, standard error 1.3) and falls to $-0.9$ points
 (0.9) once the full history is held fixed. A modest decline at the highest
-intensities, of up to about 2.7 points, cannot be ruled out, but the data
+intensities, of up to about 2.7 points (the end of the 95 percent interval), cannot
+be ruled out, but the data
 provide no evidence of one.
 % Sumber: 2. log/109a_intensity_crosswalk_reporting_nb2005.log, bagian (A).
 
@@ -814,11 +846,13 @@ the pandemic, the functional form, the village panel and reporting, the
 definition of conflict, an independent source of conflict data, and a placebo
 drawn without the province restriction.
 
-\subsection{Channels}
+%==============================================================================
+\section{What the earthquake changes}
 \label{sec:res_channels}
+%==============================================================================
 % Sumber: 2. log/113_mechanism_channels_stacked_nb2005.log; tabel dari do-file yang sama.
 
-The evidence above points to reversion as the reason the standard design produces a decline. A separate question is why the earthquake itself appears to have little average effect on conflict. The census cannot identify mediation formally, but it does contain variables related to several of the channels discussed in Section~\ref{sec:channels_theory}. Table~\ref{tab:channels} therefore reports reduced-form estimates for those proxies, with and without conditioning on each proxy's own pre-exposure history. These estimates show whether the proxies move after exposure; they do not measure how much any one channel contributes to conflict. We also do not include the proxies as controls in the conflict regressions. Two potentially important channels, competition over relief and damage to livelihoods, cannot be measured consistently across waves and are left aside.
+The evidence above points to reversion as the reason the standard design produces a decline. A separate question is why the earthquake itself appears to have little average effect on conflict. The census cannot identify mediation formally, but it does contain variables related to several of the channels discussed in Section~\ref{sec:channels_theory}. Table~\ref{tab:channels} therefore reports reduced-form estimates for those proxies, with and without conditioning on each proxy's own pre-exposure history. These estimates show whether the proxies move after exposure; they do not measure how much any one channel contributes to conflict. We also do not include the proxies as controls in the conflict regressions. Two potentially important channels, competition over relief and direct damage to homes and livelihoods, cannot be measured consistently across waves and are left aside.
 
 The first result is reassuring but unsurprising: the shock is recorded in the census. Villages first shaken at MMI VI or above become 11 to 12 percentage points more likely to report that an earthquake occurred, relative to a pre-exposure rate of 18 percent. By contrast, the available proxies for monitoring change little. We find no detectable effect on the presence of police stations or community security posts. Civil-defence membership rises slightly, by roughly 0.5 to 1 member from a pre-exposure mean of 17, but the estimates are imprecise. There is little evidence of a lasting increase in local security capacity at the horizon observed in PODES.
 
@@ -839,8 +873,9 @@ Taken together, the channel results do not point to a single mechanism behind th
 % 126_heterogeneity_channels_nb2005.log (daftar ciri ditetapkan sebelum estimasi,
 % lihat log sesi Tahap 34); sd TKI 72,4 dari data yang sama.
 Which village conditions go with conflict in the first place? Among village-waves
-that no earthquake had touched, mass brawls are reported more often in larger,
-more urban villages, less often in farming villages, and more often in ethnically
+that no earthquake had touched, mass brawls are reported more often in villages
+with more schools and places of worship, paved roads and internet access, less
+often in farming villages, and more often in ethnically
 polarised districts (Online Appendix Table~\ref{tab:correlates}). Within the same
 village over time, brawls are more likely in waves when theft is also reported
 (by 2.6 points) and when a police station appears (by 1.1 points, probably
@@ -864,12 +899,26 @@ the same sign on both outcomes, but its province-clustered bootstrap $p$-values
 are 0.11 and 0.10. Villages that had a police station in 2005, which tend to be
 larger places, show a similar pattern (differences of 1.8 and 1.0 points,
 $p$-values 0.09 and 0.16). The strongest shaking goes with slightly larger
-declines, of about one point on both outcomes, and the farming contrast changes
-sign between outcomes. We read this as suggestive, not conclusive. It fits the
+declines, of about one point on both outcomes. Farming villages show a smaller
+response than other villages on the gate ($-2.1$ points, $p = 0.08$) but not on
+the composite ($-0.3$ points, $p = 0.69$), and without history controls the
+sign of this contrast reverses. We read this as suggestive, not conclusive. It fits the
 idea that relief and reconstruction become something to fight over where groups
 are divided \citep{ray_esteban2017}, while calming forces dominate elsewhere, so
 that the two roughly cancel on average. With sixteen comparisons and $p$-values
 near 0.1, however, it does not establish that account.
+
+The standard design also produces a pattern that looks like strong evidence for
+the organisational channel, and it too does not survive. Mobile phones make it
+easier to call people together \citep{manacorda_tesei2020, enikolopov_et_al2020},
+and in the standard design the decline is concentrated in villages that had a
+mobile signal in 2005: 2.6 points on the gate against 0.5 points where there was
+no signal, a difference with a bootstrap $p$-value of 0.08. Once history is held
+fixed, the difference shrinks to 0.3 points ($p = 0.73$) on the gate and 0.7
+points ($p = 0.43$) on the composite. The apparent link to mobilisation is
+therefore one more pattern that the reverting comparison produces. We did not choose this characteristic before estimation and report
+it as exploratory.
+% Sumber: 2. log/131_signal_moderator_history_nb2005.log (eksploratif, lihat log sesi Tahap 40).
 
 \begin{table}[htbp]
   \centering
@@ -877,15 +926,6 @@ near 0.1, however, it does not establish that account.
   \label{tab:heterogeneity}
   \resizebox{\textwidth}{!}{\input{tables/tab_wd_heterogeneity_nb2005.tex}}
 \end{table}
-
-\subsection{Limitations}
-\label{sec:limitations}
-
-The main limitation for internal validity is that statements about the size of the causal effect rely on the history-adjusted design. The standard and history-adjusted specifications rest on different assumptions, so we treat them as informative bounds rather than as competing estimates of a single known truth. Matching on past outcomes can itself induce reversion bias if exposed and unexposed villages with the same observed history would have evolved differently. For that reason, the placebo exercise is especially important: it shows that the standard estimate can be reproduced without conditioning on history in the estimating equation and without any actual earthquake treatment.
-
-The scope of the estimates is also narrower than the title might suggest. We study villages in Indonesia's medium- and high-hazard seismic zones, and the main estimand concerns the effect of first damaging exposure on conflict reported in the same village. The design does not capture violence displaced to neighbouring areas or conflict involving organised armed groups. The cohort that contributes most to the conventional estimate was also struck after its own conflict had already begun to fall.
-
-Measurement places a further limit on interpretation. PODES records the village head's yes-or-no report of whether a mass brawl occurred during the previous twelve months. It does not measure the size or severity of an episode, and it misses events outside the recall windows between census rounds. Reporting may also be imperfect, particularly for incidents that reflect poorly on the village. The channel variables are subject to similar limitations.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -905,16 +945,76 @@ The results also leave room for effects that differ across places. Our compariso
 
 For policy, the main implication concerns evaluation rather than the immediate allocation of resources after a disaster. A fall in reported conflict may coincide with reconstruction, security deployments, or relief activity, but timing alone does not show that any of these caused the decline. Post-disaster evaluations should compare affected places with locations that were on similar conflict paths before the shock. This matters because rebuilding and peace go together. Reviews of the conflict literature argue that development brings peace only when it tackles poverty and social tension at the same time \citep{rohner_thoenig2021}. Misreading a calm after a disaster could lead governments to think that tensions have eased when they have not. Otherwise, a return toward a village's usual level of violence can be mistaken for evidence that the disaster, or the response to it, produced a lasting calm.
 
+Our results have three limitations. The first concerns internal validity: statements about the size of the causal effect rely on the history-adjusted design. The standard and history-adjusted specifications rest on different assumptions, so we treat them as informative bounds rather than as competing estimates of a single known truth. Matching on past outcomes can itself induce reversion bias if exposed and unexposed villages with the same observed history would have evolved differently. For that reason, the placebo exercise is especially important: it shows that the standard estimate can be reproduced without conditioning on history in the estimating equation and without any actual earthquake treatment.
+
+The second is scope, which is narrower than the title might suggest. We study villages in Indonesia's medium- and high-hazard seismic zones, and the main estimand concerns the effect of first damaging exposure on conflict reported in the same village. The design does not capture violence displaced to neighbouring areas or conflict involving organised armed groups. The cohort that contributes most to the conventional estimate was also struck after its own conflict had already begun to fall.
+
+The third is measurement. PODES records the village head's yes-or-no report of whether a mass brawl occurred during the previous twelve months. It does not measure the size or severity of an episode, and it misses events outside the recall windows between census rounds. Reporting may also be imperfect, particularly for incidents that reflect poorly on the village. The channel variables are subject to similar limitations.
+
 %==============================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 %==============================================================================
 
-A conventional difference-in-differences design suggests that damaging earthquakes substantially reduce communal conflict in Indonesian villages. That conclusion changes once the counterfactual is examined more closely. The decline is concentrated in villages whose conflict was already falling, becomes much smaller under more local comparisons, disappears when villages are aligned on their pre-exposure conflict histories, and can be reproduced by placebo earthquakes assigned to untreated villages with similar histories. Under the history-adjusted design, the data rule out declines larger than about 1 percentage point for communal conflict and 1.7 percentage points for the mass-brawl measure.
+A conventional difference-in-differences design suggests that damaging earthquakes substantially reduce communal conflict in Indonesian villages. That conclusion changes once the counterfactual is examined more closely. The decline is concentrated in villages whose conflict was already falling, shrinks when villages are compared only within their own district, disappears when villages are aligned on their pre-exposure conflict histories, and can be reproduced by placebo earthquakes assigned to untreated villages with similar histories. Under the history-adjusted design, the data rule out declines larger than about 1 percentage point for communal conflict and 1.7 percentage points for the mass-brawl measure.
 
 These results do not show that earthquakes never affect conflict. PODES records whether conflict occurred, not how severe it was, and does so only once every three years. Short-lived responses are therefore largely outside our measurement window. The Lombok earthquake also retains a negative estimate that the available data cannot resolve. Higher-frequency conflict data around major earthquakes would be better suited to separating immediate responses from persistent effects and to studying highly destructive events on their own.
 
 The more general lesson concerns research design. A treatment can be exogenous in the sense that its physical assignment is unrelated to the outcome and still fail to generate a convincing counterfactual in the realized sample. When shocks are infrequent and outcomes are episodic, treated places may simply be observed at an unusual point in their own history. In that setting, a clean-looking event study is not enough; the pre-treatment outcome path is part of the identification problem.
+
+% Pernyataan untuk submisi Elsevier. Diambil dari paper1_journal.tex (naskah lama),
+% ditambah deklarasi AI generatif. Untuk review anonim, bagian ini dipindah ke
+% halaman judul terpisah saat submisi.
+\section*{CRediT authorship contribution statement}
+\noindent\textbf{Billy Thandy Tulungen:} Conceptualization, Methodology, Software,
+Formal analysis, Data curation, Validation, Writing -- original draft, Writing --
+review \& editing, Project administration, Funding acquisition.
+\textbf{Muhammad Halley Yudhistira:} Conceptualization, Investigation, Supervision,
+Writing -- original draft, Writing -- review \& editing.
+\textbf{Jahen Fachrul Rezki:} Conceptualization, Investigation, Supervision,
+Writing -- original draft, Writing -- review \& editing.
+
+\section*{Funding}
+This document is an output from the research initiative ``Reducing Conflict and
+Improving Performance in the Economy'' (ReCIPE), a programme funded by the
+Foreign, Commonwealth \& Development Office (FCDO), contract reference
+ReCIPE\_LOA\_303020\_Tulungen. The views expressed are not necessarily those of
+FCDO. FCDO had no role in study design, in the collection, analysis and
+interpretation of data, in the writing of the report, or in the decision to
+submit the article for publication.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported in
+this paper. Billy Thandy Tulungen is an employee of the Government of North
+Sulawesi Province, one of the administrative units covered by the village census
+data used here. The employer did not review or approve the research question,
+the analysis or the results, and had no role in study design, data analysis or
+the decision to submit.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+% DRAF: penulis wajib meninjau dan menyesuaikan sebelum submisi.
+During the preparation of this work the authors used Claude (Anthropic) to
+assist with coding, checking estimates against logs, and editing and drafting
+parts of the text. After using this tool, the authors reviewed and edited the
+content as needed and take full responsibility for the content of the
+publication.
+
+\section*{Data availability}
+This paper combines confidential BPS microdata (PODES) with public geophysical
+data (USGS ShakeMap and the seismic hazard maps of the national geological
+agency). The confidential microdata cannot be redistributed, and nothing
+containing the BPS village identifier is deposited. The replication package
+provides the code that builds the analysis panel from source, so that a
+researcher with BPS access can rebuild the panel and reproduce every number in
+the paper, together with a data availability and provenance statement.
+
+\section*{Acknowledgements}
+We thank Rizki Nauli Siregar, Milda Irhamni, Yohanna M. L. Gultom, Chaikal
+Nuryakin, I Dewa Gede Karma W., and Saut Aritua H. A. Sagala for comments that
+improved the paper, and BPS-Statistics Indonesia for access to the Village
+Potential Census microdata and to the village-boundary products on which the
+spatial matching depends. All remaining errors are our own.
 
 \bibliographystyle{jpe}
 \bibliography{../references,references_wd}
@@ -983,6 +1083,21 @@ built.
   \end{tabular}
 \end{table}
 
+\paragraph{Balance before exposure.} Table~\ref{tab:balance} compares exposed and
+never-exposed villages in the 2005 wave, before any cohort was exposed. Exposed
+villages are somewhat larger and have more schools and health centres, and they
+reported conflict more often; the normalised differences are below 0.25 except
+for health centres.
+The normalised difference follows \citet{imbens_wooldridge2009}.
+% Sumber: tables/tab_balance_nb2005.tex (1. dofiles/08_balance_boottest_nb2005.do; sampel sama: 2.995 dan 30.259 desa).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Village characteristics in 2005, by eventual exposure}
+  \label{tab:balance}
+  \resizebox{0.9\textwidth}{!}{\input{tables/tab_balance_nb2005.tex}}
+\end{table}
+
 \paragraph{Village panel.} Indonesia's village count grew from about 68,000 to
 84,000 over our period through administrative subdivision. We harmonise every
 wave to 2005 parent boundaries with a chain-linkage crosswalk built from the
@@ -1044,6 +1159,11 @@ fitting a slope. One step of the construction is nonetheless cardinal: averaging
 intensity across the grid cells inside a village treats differences as
 comparable. The resulting error grows with dispersion within a village, which is
 small for village polygons.
+
+\paragraph{Timing of exposure.} Each earthquake is assigned to the first census
+enumerated after it, using its exact date. Coding exposure by calendar year instead would place some
+villages in a cohort one wave too late and create a spurious pre-exposure
+coefficient.
 
 \paragraph{Reconstructed and instrumental ShakeMaps.} ShakeMap products for
 Indonesian events before 2013 are reconstructions from modelled ground motion.
@@ -1178,6 +1298,40 @@ which villages serve as the comparison, which is why we restrict the comparison
 to places that could have been shaken.
 % Sumber: 2. log/128_full_sample_nb2005.log (A: semua desa; B: pembanding hanya luar zona).
 
+\paragraph{Sun and Abraham event study.} Figure~\ref{fig:eventstudy_sa} compares
+the interaction-weighted event study of \citet{sun_abraham2021}, estimated on the
+same sample with village and province-by-wave effects, with the stacked event
+studies of Figure~\ref{fig:es}. The Sun and Abraham leads are small (between
+$+0.2$ and $+0.5$ points on the gate and $+0.4$ and $+0.7$ on the composite) and
+jointly insignificant ($p = 0.90$ and $0.93$), and the post-exposure estimates
+($-1.9$, $-2.6$ and $-1.4$ points on the gate) are close to those of the standard
+stacked design in the first two waves ($-1.9$ and $-2.5$) and larger in the third
+($-0.8$ in the stacked design).
+A clean-looking event study of this kind is what reversion produces when it is
+concentrated in one cohort; only the comparison that holds the conflict history
+fixed removes the decline.
+% Sumber: 2. log/129_eventstudy_sa_nb2005.log; gambar: coverage/130_fig_eventstudy_compare.py.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_wd_eventstudy_sa.pdf}
+  \caption{Event studies of first exposure: Sun and Abraham interaction-weighted
+    estimator and the stacked design without and with the full conflict history.
+    Coefficients relative to the wave before exposure, with 95 percent intervals
+    clustered by district.}
+  \label{fig:eventstudy_sa}
+\end{figure}
+
+\paragraph{Power of the pre-trend test.} Following \citet{roth2022}, we ask how
+large a linear pre-trend the Sun and Abraham event study would miss. With the
+leads grouped so that the pre-exposure periods are evenly spaced, a trend of 1.0
+point per wave on the gate (0.96 on the composite) is detected only half the
+time. If such a trend were present and the test passed, the expected estimates
+would be 1.2 points in the wave of exposure and 2.2 points in the next, in the
+direction of the trend. A downward trend of this size would therefore generate
+most of the standard estimate while passing the pre-trend test.
+% Sumber: 2. log/132_pretrends_power_wd_nb2005.log (paket pretrends).
+
 \paragraph{Correlates of conflict.} Table~\ref{tab:correlates} reports the
 association between each village characteristic and reported conflict on
 village-waves untouched by earthquakes, across villages and within villages over
@@ -1211,7 +1365,8 @@ cohort). If earthquakes calmed conflict directly, the decline should be largest
 closest to the shock. The opposite ordering is what reversion predicts when the
 most distant shocks are concentrated in the cohort whose conflict was already
 falling. With the full history held fixed, all three groups show estimates close
-to zero ($+1.4$, $0.0$ and $-0.4$ points).
+to zero ($+1.4$, $0.0$ and $-0.4$ points). A fourth group of four villages shaken
+more than 24 months before enumeration is too small to report.
 % Sumber: 2. log/108a_timing_district_nb2005.log, bagian (A).
 
 \paragraph{Fresh exposure instead of first exposure.} Our treatment switches on
@@ -1237,9 +1392,9 @@ and leaves the placebo positive.
 A regression of the same episodic exposure on village and province-by-wave
 effects gives $-0.8$ and $-1.0$ points (0.5 and 0.5); adding the pattern of
 conflict in the two preceding waves halves them, to $-0.4$ and $-0.7$ points.
-Only the first-wave estimate without province trends is marginally different
-from zero, and the placebo evidence is inconsistent with reading it as
-pacification.
+The first-wave estimates without province trends and the composite estimate
+from this regression are marginally different from zero, but the placebo
+evidence is inconsistent with reading them as pacification.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{fig_wd_dcdh_episodic.pdf}
@@ -1265,7 +1420,7 @@ forms of the same problem: exposed villages were located in places whose
 conflict was already declining, both relative to other parts of their province
 and relative to villages with different recent histories. Comparing, within each of 24 earthquakes,
 villages shaken at MMI VI or above with villages in the same footprint shaken
-at MMI 4 to 6 gives the same pattern as the main design: a decline of 1.2 points
+between MMI IV and VI gives the same pattern as the main design: a decline of 1.2 points
 on the gate and 1.6 on the composite without history controls, and estimates
 close to zero or slightly positive once history is held fixed ($+0.9$ and
 $+0.5$ points).
@@ -1303,7 +1458,7 @@ conflict history is considered.
 paths of exposed villages \citep{arkhangelsky_et_al2021} on the balanced village panel finds no
 decline: the point estimates are $+2.1$ percentage points for the gate and
 $+1.5$ for the composite. Placebo standard errors could not be computed at
-reasonable cost on 32,000 villages, so we do not interpret the sign of these
+reasonable cost on about 31,000 villages, so we do not interpret the sign of these
 estimates; we note only that a design that reweights on pre-exposure paths,
 rather than conditioning on them, also finds no evidence of pacification.
 % Sumber: 2. log/106_sdid_part_B_nb2005.log (2.339 desa terpapar, panel seimbang).
@@ -1342,10 +1497,17 @@ gatherings across Indonesia. If restrictions bore harder on exposed villages,
 the 2021 wave could show a decline unrelated to the earthquakes. The pandemic
 does not explain the standard estimate: in the 2021 cohort, measured against
 never-exposed villages in the same province, the decline is as large in the
-2024 wave as in the 2021 wave ($-5.5$ and $-4.8$ points on the gate). Once the
+2024 wave as in the 2021 wave ($-5.5$ and $-4.8$ points on the gate). These
+estimates are measured against the average of all waves before exposure, not
+against the 2018 wave alone as in Figure~\ref{fig:cohort2021}, which is why they
+are larger: the 2018 wave already reflects much of the fall. Once the
 history of conflict is held fixed, the 2021 wave shows no decline ($-0.7$
 points, standard error 0.9), and what remains appears in the 2024 wave
-($-2.1$ points, standard error 1.0).
+($-2.1$ points, standard error 1.0, with errors clustered by village; $-1.2$
+points, standard error 0.8, on the composite). A delayed decline of this kind
+in one cohort cannot be ruled out. It is not, however, the immediate fall that
+the standard design attributes to the earthquakes, and it does not appear in the
+pooled history-adjusted estimates.
 % Sumber: 2. log/97_history_matched_g7_nb2005.log (klaster desa).
 
 \paragraph{Functional form.} The decline in the standard design is not an
@@ -1367,8 +1529,8 @@ reported age changes by less than half a year ($p = 0.09$).
 
 \paragraph{The definition of conflict.} The subtype composite narrows over the
 panel as the census adds named subtypes, while the gate does not. The two
-outcomes nevertheless give the same answer in every table: a decline of similar
-size in the standard design and none once history is held fixed. The result
+outcomes nevertheless give the same answer in the main tables: a decline of
+similar size in the standard design and none once history is held fixed. The result
 does not depend on the definitional drift of the composite.
 
 \paragraph{An independent source.} We repeat the analysis on the National
@@ -1381,8 +1543,8 @@ percentage points on the probability of an identity-based conflict incident
 points (standard error 6.3) with history controls.
 % Sumber: 2. log/102b_snpk_reversion_0514_nb2005.log.
 These estimates are too imprecise to confirm or reject our findings. We note
-only that the decline an earlier two-way fixed-effects analysis of the same
-data suggested does not appear once exposed districts are compared with
+only that a two-way fixed-effects regression on the same data suggests a
+decline, which does not appear once exposed districts are compared with
 districts in the same province and year.
 
 
