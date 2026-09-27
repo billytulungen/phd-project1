@@ -1,26 +1,34 @@
 % DIBANGKITKAN OTOMATIS oleh 1. dofiles/105_wd_tables_nb2005.do. JANGAN DIEDIT TANGAN.
 \begin{tabular}{lccc}
 \toprule
- & Exposed villages & Mass-brawl gate & Subtype composite \\
+ & Exposed & Mass-brawl & Subtype \\
+ & villages & gate & composite \\
+ & & (1) & (2) \\
 \midrule
-All cohorts &     2,995 & -0.0186 & -0.0164 \\
- & & (0.0077) & (0.0071) \\
+All cohorts &     2,995 & $-0.019$ & $-0.016$ \\
+ & & (0.008) & (0.007) \\
 \addlinespace
-First exposed in 2008 wave &       668 &  0.0047 & -0.0001 \\
- & & (0.0088) & (0.0088) \\
-First exposed in 2011 wave &     1,145 & -0.0161 & -0.0157 \\
- & & (0.0146) & (0.0140) \\
-First exposed in 2014 wave &        37 & -0.0346 & -0.0331 \\
- & & (0.0192) & (0.0197) \\
-First exposed in 2018 wave &       203 &  0.0133 &  0.0139 \\
- & & (0.0070) & (0.0087) \\
-First exposed in 2021 wave &       721 & -0.0511 & -0.0451 \\
- & & (0.0135) & (0.0121) \\
-First exposed in 2024 wave &       221 &  0.0046 &  0.0133 \\
- & & (0.0243) & (0.0229) \\
+First exposed in 2008 wave &       668 & 0.005 & 0.000 \\
+ & & (0.009) & (0.009) \\
+First exposed in 2011 wave &     1,145 & $-0.016$ & $-0.016$ \\
+ & & (0.015) & (0.014) \\
+First exposed in 2014 wave &        37 & $-0.035$ & $-0.033$ \\
+ & & (0.019) & (0.020) \\
+First exposed in 2018 wave &       203 & 0.013 & 0.014 \\
+ & & (0.007) & (0.009) \\
+First exposed in 2021 wave &       721 & $-0.051$ & $-0.045$ \\
+ & & (0.014) & (0.012) \\
+First exposed in 2024 wave &       221 & 0.005 & 0.013 \\
+ & & (0.024) & (0.023) \\
 \addlinespace
-All cohorts except 2021 &     2,274 & -0.0044 & -0.0039 \\
- & & (0.0079) & (0.0075) \\
+All cohorts except 2021 &     2,274 & $-0.004$ & $-0.004$ \\
+ & & (0.008) & (0.007) \\
+\midrule
+Pre-exposure mean, exposed villages & & 0.069 & 0.064 \\
+Observations (all cohorts) & &    1,279,666 &    1,279,666 \\
+Districts (clusters) & &   330 &   330 \\
+Village-by-stack effects & & Yes & Yes \\
+Province-by-wave-by-stack effects & & Yes & Yes \\
 \bottomrule
-\multicolumn{4}{p{0.85\textwidth}}{\footnotesize Standard design without history controls: stacked difference-in-differences with village-by-stack and province-by-wave-by-stack fixed effects. Standard errors clustered by district in parentheses.} \\
+\multicolumn{4}{p{0.85\textwidth}}{\footnotesize An observation is a village in a census wave within the stack of one cohort of first exposure at MMI VI or above; each stack contains that cohort and all villages never exposed through 2024. Linear probability model of the effect of first exposure on the probability that the village reports each outcome in the preceding twelve months, without controls for the history of conflict. Each row is a separate regression. Standard errors clustered by district in parentheses.} \\
 \end{tabular}

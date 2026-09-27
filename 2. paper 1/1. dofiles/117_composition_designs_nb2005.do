@@ -211,12 +211,13 @@ postclose `R'
 * ── tabel ────────────────────────────────────────────────────────────────────
 use "3. temp/composition_designs.dta", clear
 tempname fh
+do "1. dofiles/auxiliary/wd_tabfmt.do"
 file open `fh' using "5. output/tables/tab_wd_composition_nb2005.tex", write replace text
 file write `fh' "% DIBANGKITKAN OTOMATIS oleh 1. dofiles/117_composition_designs_nb2005.do. JANGAN DIEDIT TANGAN." _n
 file write `fh' "\begin{tabular}{lccccc}" _n "\toprule" _n
 file write `fh' " & Pre-exposure & \multicolumn{2}{c}{Province comparison} & \multicolumn{2}{c}{Same-earthquake footprint} \\" _n
 file write `fh' "\cmidrule(lr){3-4}\cmidrule(lr){5-6}" _n
-file write `fh' "Outcome & mean & No history & Full history & No history & Full history \\" _n "\midrule" _n
+file write `fh' "Outcome & mean & No history & Full history & No history & Full history \\" _n " & & (1) & (2) & (3) & (4) \\" _n "\midrule" _n
 local L_conflict_gate "Mass-brawl gate"
 local L_conflict_any  "Subtype composite"
 local L_crime_theft   "Theft"
@@ -237,14 +238,16 @@ foreach v in conflict_gate conflict_any crime_theft crime_robbery crime_assault 
         local ss = r(mean)
         quietly summarize p if design == "`d'" & outcome == "`v'"
         local pp = r(mean)
-        local l1 "`l1' & `: di %7.4f `bb''"
-        local l2 "`l2' & (`: di %6.4f `ss'')"
+        wdnum `bb'
+        local l1 "`l1' & `r(s)'"
+        wdse `ss'
+        local l2 "`l2' & `r(s)'"
         local l3 "`l3' & [`: di %5.3f `pp'']"
     }
     file write `fh' "`l1' \\" _n "`l2' \\" _n "`l3' \\" _n
 }
 file write `fh' "\bottomrule" _n
-file write `fh' "\multicolumn{6}{p{0.97\textwidth}}{\footnotesize Effect of first exposure to MMI VI or above on the probability that the village head reports each act. Province comparison: stacked design with village-by-stack and province-by-wave-by-stack effects, against never-exposed villages. Same-earthquake footprint: villages shaken at MMI VI or above against villages in the same earthquake's footprint shaken at MMI 4 to 6, with village-by-stack and wave-by-stack effects. Full history adds effects for each outcome's own pre-exposure history by stack and wave. The last row estimates the difference between the theft and mass-brawl effects, with outcome-specific fixed effects and histories. Standard errors clustered by district in parentheses; wild cluster bootstrap p-values clustered by province (Webb weights, 9,999 replications) in brackets. All columns use the village-waves with reports on all five acts, so the footprint sample (`Nlocal' observations) is slightly smaller than the one used for conflict alone in the Online Appendix, and its estimates differ slightly from those reported there.} \\" _n
+file write `fh' "\multicolumn{6}{p{0.97\textwidth}}{\footnotesize Effect of first exposure to MMI VI or above on the probability that the village head reports each act. Province comparison: stacked design with village-by-stack and province-by-wave-by-stack effects, against never-exposed villages. Same-earthquake footprint: villages shaken at MMI VI or above against villages in the same earthquake's footprint shaken at MMI IV to VI, with village-by-stack and wave-by-stack effects. Full history adds effects for each outcome's own pre-exposure history by stack and wave. The last row estimates the difference between the theft and mass-brawl effects, with outcome-specific fixed effects and histories. Standard errors clustered by district in parentheses; wild cluster bootstrap p-values clustered by province (Webb weights, 9,999 replications) in brackets. All columns use the village-waves with reports on all five acts, so the footprint sample (`Nlocal' observations) is slightly smaller than the one used for conflict alone in the Online Appendix, and its estimates differ slightly from those reported there.} \\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
 log close

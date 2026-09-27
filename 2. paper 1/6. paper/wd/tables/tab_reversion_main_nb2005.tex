@@ -4,16 +4,19 @@
 \toprule
  & \multicolumn{3}{c}{Mass-brawl gate} & \multicolumn{3}{c}{Subtype composite} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Pre-exposure conflict history & None & Last two waves & Full path & None & Last two waves & Full path \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
 \midrule
-First exposure & -0.0186 & -0.0038 &  0.0002 & -0.0164 & -0.0015 &  0.0023 \\
-\quad SE, village clusters & (0.0045) & (0.0035) & (0.0031) & (0.0043) & (0.0032) & (0.0028) \\
-\quad SE, district clusters & (0.0077) & (0.0066) & (0.0059) & (0.0071) & (0.0055) & (0.0048) \\
-\quad Wild bootstrap \(p\), province clusters & 0.046 & 0.728 & 0.983 & 0.040 & 0.819 & 0.715 \\
-\quad Wild bootstrap 95\% CI & [-0.034, -0.000] & [-0.025,  0.014] & [-0.020,  0.019] & [-0.028, -0.000] & [-0.015,  0.011] & [-0.011,  0.016] \\
+First exposure & $-0.019$ & $-0.004$ & 0.000 & $-0.016$ & $-0.002$ & 0.002 \\
+  & (0.008) & (0.007) & (0.006) & (0.007) & (0.006) & (0.005) \\
+\quad Wild bootstrap \(p\)  & [0.046] & [0.728] & [0.983] & [0.040] & [0.819] & [0.715] \\
+\quad Wild bootstrap 95\% interval & [$-0.034$, 0.000] & [$-0.025$, 0.014] & [$-0.020$, 0.019] & [$-0.028$, 0.000] & [$-0.015$, 0.011] & [$-0.011$, 0.016] \\
 \addlinespace
+Conflict history held fixed & None & Last two waves & Full & None & Last two waves & Full \\
+Village-by-stack effects & Yes & Yes & Yes & Yes & Yes & Yes \\
+Province-by-wave-by-stack effects & Yes & Yes & Yes & Yes & Yes & Yes \\
 Pre-exposure mean, exposed villages & \multicolumn{3}{c}{0.069} & \multicolumn{3}{c}{0.064} \\
 Observations & 1,279,666 & 1,279,649 & 1,279,434 & 1,279,666 & 1,279,645 & 1,279,431 \\
+Districts (clusters) &  330 &  330 &  330 &  330 &  330 &  330 \\
 \bottomrule
-\multicolumn{7}{p{0.95\textwidth}}{\footnotesize Stacked design: one stack per cohort of first exposure at MMI \(\geq\) VI (2008--2024 waves) with never-exposed villages; village-by-stack and province-by-wave-by-stack fixed effects. Columns add fixed effects for the village's pattern of conflict in pre-exposure waves, interacted with wave and stack: the last two pre-exposure waves, or every pre-exposure wave. Standard errors in parentheses. The wild cluster bootstrap uses province clusters (28), Webb weights and 9,999 replications on the model after partialling out the fixed effects.} \\
+\multicolumn{7}{p{0.95\textwidth}}{\footnotesize An observation is a village in a census wave within the stack of one cohort of first exposure at MMI VI or above (2008 to 2024 waves); each stack contains that cohort and all villages never exposed through 2024. Linear probability model of the effect of first exposure on the probability that the village reports each outcome in the preceding twelve months. Columns 2, 3, 5 and 6 add fixed effects for the village's pattern of reported conflict in the last two, or in every, pre-exposure wave, interacted with stack and wave. Standard errors clustered by district in parentheses. Wild cluster bootstrap p-values and 95 percent intervals use province clusters (28), Webb weights and 9,999 replications after partialling out the fixed effects.} \\
 \end{tabular}

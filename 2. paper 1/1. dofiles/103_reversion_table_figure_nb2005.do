@@ -106,6 +106,7 @@ foreach y in conflict_gate conflict_any {
         local N`c'  = e(N)
         quietly reghdfe `y' post, absorb(`ab') vce(cluster kab_g)
         local sk`c' = _se[post]
+        local nk`c' = e(N_clust)
         capture drop _ry _rp
         quietly reghdfe `y', absorb(`ab') resid(_ry)
         quietly reghdfe post, absorb(`ab') resid(_rp)
@@ -123,40 +124,48 @@ quietly summarize conflict_any if post == 0 & g_wave == stack
 local ma = r(mean)
 di as text "  RESULT pre-exposure mean gate=" %6.4f `mg' " any=" %6.4f `ma'
 
+do "1. dofiles/auxiliary/wd_tabfmt.do"
 tempname fh
 file open `fh' using "5. output/tables/tab_reversion_main_nb2005.tex", write replace text
 file write `fh' "% tab_reversion_main_nb2005.tex" _n "% DIBANGKITKAN OTOMATIS oleh 1. dofiles/103_reversion_table_figure_nb2005.do. JANGAN DIEDIT TANGAN." _n
 file write `fh' "\begin{tabular}{lcccccc}" _n "\toprule" _n
 file write `fh' " & \multicolumn{3}{c}{Mass-brawl gate} & \multicolumn{3}{c}{Subtype composite} \\" _n
 file write `fh' "\cmidrule(lr){2-4}\cmidrule(lr){5-7}" _n
-file write `fh' "Pre-exposure conflict history & None & Last two waves & Full path & None & Last two waves & Full path \\" _n "\midrule" _n
-file write `fh' "First exposure"
+file write `fh' " & (1) & (2) & (3) & (4) & (5) & (6) \\" _n "\midrule" _n
+local lb "First exposure"
+local ls ""
+local lp ""
+local lc "\quad Wild bootstrap 95\% interval"
 forvalues c = 1/6 {
-    file write `fh' " & " %7.4f (`b`c'')
+    wdnum `b`c''
+    local lb "`lb' & `r(s)'"
+    wdse `sk`c''
+    local ls "`ls' & `r(s)'"
+    local lp = "`lp' & [" + strtrim(string(`pw`c'', "%5.3f")) + "]"
+    wdnum `lo`c''
+    local l1 "`r(s)'"
+    wdnum `hi`c''
+    local lc "`lc' & [`l1', `r(s)']"
 }
-file write `fh' " \\" _n "\quad SE, village clusters"
-forvalues c = 1/6 {
-    file write `fh' " & (" %6.4f (`sv`c'') ")"
-}
-file write `fh' " \\" _n "\quad SE, district clusters"
-forvalues c = 1/6 {
-    file write `fh' " & (" %6.4f (`sk`c'') ")"
-}
-file write `fh' " \\" _n "\quad Wild bootstrap \(p\), province clusters"
-forvalues c = 1/6 {
-    file write `fh' " & " %5.3f (`pw`c'')
-}
-file write `fh' " \\" _n "\quad Wild bootstrap 95\% CI"
-forvalues c = 1/6 {
-    file write `fh' " & [" %6.3f (`lo`c'') ", " %6.3f (`hi`c'') "]"
-}
-file write `fh' " \\" _n "\addlinespace" _n "Pre-exposure mean, exposed villages & \multicolumn{3}{c}{" %5.3f (`mg') "} & \multicolumn{3}{c}{" %5.3f (`ma') "} \\" _n
+file write `fh' "`lb' \\" _n " `ls' \\" _n "\quad Wild bootstrap \(p\) `lp' \\" _n "`lc' \\" _n "\addlinespace" _n
+file write `fh' "Conflict history held fixed & None & Last two waves & Full & None & Last two waves & Full \\" _n
+file write `fh' "Village-by-stack effects & Yes & Yes & Yes & Yes & Yes & Yes \\" _n
+file write `fh' "Province-by-wave-by-stack effects & Yes & Yes & Yes & Yes & Yes & Yes \\" _n
+wdnum `mg'
+local m1 "`r(s)'"
+wdnum `ma'
+local m2 "`r(s)'"
+file write `fh' "Pre-exposure mean, exposed villages & \multicolumn{3}{c}{`m1'} & \multicolumn{3}{c}{`m2'} \\" _n
 file write `fh' "Observations"
 forvalues c = 1/6 {
     file write `fh' " & " %9.0fc (`N`c'')
 }
+file write `fh' " \\" _n "Districts (clusters)"
+forvalues c = 1/6 {
+    file write `fh' " & " %4.0f (`nk`c'')
+}
 file write `fh' " \\" _n "\bottomrule" _n
-file write `fh' "\multicolumn{7}{p{0.95\textwidth}}{\footnotesize Stacked design: one stack per cohort of first exposure at MMI \(\geq\) VI (2008--2024 waves) with never-exposed villages; village-by-stack and province-by-wave-by-stack fixed effects. Columns add fixed effects for the village's pattern of conflict in pre-exposure waves, interacted with wave and stack: the last two pre-exposure waves, or every pre-exposure wave. Standard errors in parentheses. The wild cluster bootstrap uses province clusters (28), Webb weights and 9,999 replications on the model after partialling out the fixed effects.} \\" _n
+file write `fh' "\multicolumn{7}{p{0.95\textwidth}}{\footnotesize An observation is a village in a census wave within the stack of one cohort of first exposure at MMI VI or above (2008 to 2024 waves); each stack contains that cohort and all villages never exposed through 2024. Linear probability model of the effect of first exposure on the probability that the village reports each outcome in the preceding twelve months. Columns 2, 3, 5 and 6 add fixed effects for the village's pattern of reported conflict in the last two, or in every, pre-exposure wave, interacted with stack and wave. Standard errors clustered by district in parentheses. Wild cluster bootstrap p-values and 95 percent intervals use province clusters (28), Webb weights and 9,999 replications after partialling out the fixed effects.} \\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
 

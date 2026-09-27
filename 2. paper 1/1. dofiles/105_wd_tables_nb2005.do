@@ -134,6 +134,10 @@ foreach y in conflict_gate conflict_any {
     quietly reghdfe `y' post, absorb(sv spw) vce(cluster kab_g)
     local T_`y'_all  = _b[post]
     local S_`y'_all  = _se[post]
+    local N_`y'_all  = e(N)
+    local C_`y'_all  = e(N_clust)
+    quietly summarize `y' if g_wave > 0 & stack == g_wave & wave_num < stack
+    local M_`y' = r(mean)
     quietly reghdfe `y' post if stack != 7, absorb(sv spw) vce(cluster kab_g)
     local T_`y'_no7  = _b[post]
     local S_`y'_no7  = _se[post]
@@ -149,25 +153,51 @@ forvalues g = 3/8 {
     quietly levelsof village_code if stack == `g' & g_wave == `g'
     local n_`g' = r(r)
 }
-tempname f2
-file open `f2' using "5. output/tables/tab_wd_standard_nb2005.tex", write replace text
-file write `f2' "% DIBANGKITKAN OTOMATIS oleh 1. dofiles/105_wd_tables_nb2005.do. JANGAN DIEDIT TANGAN." _n
-file write `f2' "\begin{tabular}{lccc}" _n "\toprule" _n " & Exposed villages & Mass-brawl gate & Subtype composite \\" _n "\midrule" _n
-file write `f2' "All cohorts & " %9.0fc (`n_3'+`n_4'+`n_5'+`n_6'+`n_7'+`n_8') " & " %7.4f (`T_conflict_gate_all') " & " %7.4f (`T_conflict_any_all') " \\" _n
-file write `f2' " & & (" %6.4f (`S_conflict_gate_all') ") & (" %6.4f (`S_conflict_any_all') ") \\" _n "\addlinespace" _n
+do "1. dofiles/auxiliary/wd_tabfmt.do"
 local W3 "2008"
 local W4 "2011"
 local W5 "2014"
 local W6 "2018"
 local W7 "2021"
 local W8 "2024"
-forvalues g = 3/8 {
-    file write `f2' "First exposed in `W`g'' wave & " %9.0fc (`n_`g'') " & " %7.4f (`T_conflict_gate_`g'') " & " %7.4f (`T_conflict_any_`g'') " \\" _n
-    file write `f2' " & & (" %6.4f (`S_conflict_gate_`g'') ") & (" %6.4f (`S_conflict_any_`g'') ") \\" _n
+tempname f2
+file open `f2' using "5. output/tables/tab_wd_standard_nb2005.tex", write replace text
+file write `f2' "% DIBANGKITKAN OTOMATIS oleh 1. dofiles/105_wd_tables_nb2005.do. JANGAN DIEDIT TANGAN." _n
+file write `f2' "\begin{tabular}{lccc}" _n "\toprule" _n " & Exposed & Mass-brawl & Subtype \\" _n " & villages & gate & composite \\" _n " & & (1) & (2) \\" _n "\midrule" _n
+foreach c in all 3 4 5 6 7 8 no7 {
+    if "`c'" == "all" {
+        local lab "All cohorts"
+        local nn = `n_3' + `n_4' + `n_5' + `n_6' + `n_7' + `n_8'
+    }
+    else if "`c'" == "no7" {
+        local lab "All cohorts except 2021"
+        local nn = `n_3' + `n_4' + `n_5' + `n_6' + `n_8'
+    }
+    else {
+        local lab "First exposed in `W`c'' wave"
+        local nn = `n_`c''
+    }
+    if "`c'" == "no7" file write `f2' "\addlinespace" _n
+    wdnum `T_conflict_gate_`c''
+    local b1 "`r(s)'"
+    wdnum `T_conflict_any_`c''
+    local b2 "`r(s)'"
+    wdse `S_conflict_gate_`c''
+    local s1 "`r(s)'"
+    wdse `S_conflict_any_`c''
+    local s2 "`r(s)'"
+    file write `f2' "`lab' & " %9.0fc (`nn') " & `b1' & `b2' \\" _n " & & `s1' & `s2' \\" _n
+    if "`c'" == "all" file write `f2' "\addlinespace" _n
 }
-file write `f2' "\addlinespace" _n "All cohorts except 2021 & " %9.0fc (`n_3'+`n_4'+`n_5'+`n_6'+`n_8') " & " %7.4f (`T_conflict_gate_no7') " & " %7.4f (`T_conflict_any_no7') " \\" _n
-file write `f2' " & & (" %6.4f (`S_conflict_gate_no7') ") & (" %6.4f (`S_conflict_any_no7') ") \\" _n "\bottomrule" _n
-file write `f2' "\multicolumn{4}{p{0.85\textwidth}}{\footnotesize Standard design without history controls: stacked difference-in-differences with village-by-stack and province-by-wave-by-stack fixed effects. Standard errors clustered by district in parentheses.} \\" _n "\end{tabular}" _n
+wdnum `M_conflict_gate'
+local m1 "`r(s)'"
+wdnum `M_conflict_any'
+local m2 "`r(s)'"
+file write `f2' "\midrule" _n "Pre-exposure mean, exposed villages & & `m1' & `m2' \\" _n
+file write `f2' "Observations (all cohorts) & & " %12.0fc (`N_conflict_gate_all') " & " %12.0fc (`N_conflict_any_all') " \\" _n
+file write `f2' "Districts (clusters) & & " %5.0f (`C_conflict_gate_all') " & " %5.0f (`C_conflict_any_all') " \\" _n
+file write `f2' "Village-by-stack effects & & Yes & Yes \\" _n "Province-by-wave-by-stack effects & & Yes & Yes \\" _n "\bottomrule" _n
+file write `f2' "\multicolumn{4}{p{0.85\textwidth}}{\footnotesize An observation is a village in a census wave within the stack of one cohort of first exposure at MMI VI or above; each stack contains that cohort and all villages never exposed through 2024. Linear probability model of the effect of first exposure on the probability that the village reports each outcome in the preceding twelve months, without controls for the history of conflict. Each row is a separate regression. Standard errors clustered by district in parentheses.} \\" _n "\end{tabular}" _n
 file close `f2'
 
 * ── Tabel 4 ─────────────────────────────────────────────────────────────────

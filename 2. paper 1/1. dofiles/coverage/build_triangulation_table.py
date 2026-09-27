@@ -69,7 +69,7 @@ if mk.exists():
 LAB = [
     ("standard", "Standard stacked design (province-by-wave effects)", "a"),
     ("district", "District-by-wave effects", "a"),
-    ("local", "Same-earthquake footprint, MMI VI+ against MMI 4--6", "a"),
+    ("local", "Same-earthquake footprint, MMI VI or above against MMI IV to VI", "a"),
     ("history", "Full pre-exposure history held fixed", "a"),
     ("local_hist", "Same-earthquake footprint, full history held fixed", "a"),
     ("sdid", "Synthetic difference-in-differences", "n"),
@@ -82,13 +82,21 @@ LAB = [
 # ke dalam kontrafaktualnya. Dilaporkan di teks (Online Appendix).
 
 
+def num(x: float) -> str:
+    """Tiga desimal, minus matematika, tanpa -0.000 (konvensi jurnal)."""
+    r = round(x, 3)
+    if abs(r) < 0.0005:
+        r = 0.0
+    return f"${r:.3f}$" if r < 0 else f"{r:.3f}"
+
+
 def cell(v, kind):
     b, s = v
     if kind == "n" or s is None:
-        return f"${b:.4f}$", ""
+        return num(b), ""
     if kind == "d":
-        return f"${b:.4f}$", f"[{s:.4f}]"
-    return f"${b:.4f}$", f"({s:.4f})"
+        return num(b), f"[{s:.3f}]"
+    return num(b), f"({s:.3f})"
 
 
 L = [r"% DIBANGKITKAN OTOMATIS oleh 1. dofiles/coverage/build_triangulation_table.py dari log kanonis. JANGAN DIEDIT TANGAN.",
@@ -106,7 +114,7 @@ for key, lab, kind in LAB:
     if g2 or a2:
         L.append(f" & {g2} & {a2} \\\\")
 L += [r"\bottomrule",
-      r"\multicolumn{3}{p{0.9\textwidth}}{\footnotesize Estimated effect of first exposure to MMI VI or above on the probability of reported conflict. Standard errors clustered by district in parentheses. Synthetic difference-in-differences is estimated on the balanced village panel; placebo standard errors could not be computed at reasonable cost. The last rows report estimates for samples in which no earthquake occurred: the mean and, in brackets, the standard deviation across draws of placebo earthquakes assigned to never-exposed villages with the same pre-exposure conflict history (drawn within province, cohort and history), and of simulations that keep each village's actual history and draw later conflict, for exposed and unexposed villages alike, from the transition probabilities of never-exposed villages, with no effect of earthquakes (200 draws).} \\\\",
+      r"\multicolumn{3}{p{0.9\textwidth}}{\footnotesize Estimated effect of first exposure to MMI VI or above on the probability of reported conflict. Standard errors clustered by district in parentheses. Synthetic difference-in-differences is estimated on the balanced village panel; placebo standard errors could not be computed at reasonable cost. The last rows report estimates for samples in which no earthquake occurred: the mean and, in brackets, the standard deviation across draws of placebo earthquakes assigned to never-exposed villages with the same pre-exposure conflict history (drawn within province, cohort and history), and of simulations that keep each village's actual history and draw later conflict, for exposed and unexposed villages alike, from the probability of a brawl given the two preceding waves among never-exposed villages, with no effect of earthquakes (200 draws).} \\\\",
       r"\end{tabular}"]
 out = "\n".join(L) + "\n"
 for p in [R / "6. paper/wd/tables/tab_wd_triangulation.tex", R / "5. output/tables/tab_wd_triangulation.tex"]:

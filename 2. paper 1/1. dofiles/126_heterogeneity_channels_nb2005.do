@@ -151,12 +151,13 @@ postclose `R'
 
 use "3. temp/heterogeneity.dta", clear
 tempname fh
+do "1. dofiles/auxiliary/wd_tabfmt.do"
 file open `fh' using "5. output/tables/tab_wd_heterogeneity_nb2005.tex", write replace text
 file write `fh' "% DIBANGKITKAN OTOMATIS oleh 1. dofiles/126_heterogeneity_channels_nb2005.do. JANGAN DIEDIT TANGAN." _n
 file write `fh' "\begin{tabular}{llcccccc}" _n "\toprule" _n
 file write `fh' " & & \multicolumn{3}{c}{No history} & \multicolumn{3}{c}{Full history} \\" _n
 file write `fh' "\cmidrule(lr){3-5}\cmidrule(lr){6-8}" _n
-file write `fh' "Characteristic & Outcome & Without & With & Difference & Without & With & Difference \\" _n "\midrule" _n
+file write `fh' "Characteristic & Outcome & Without & With & Difference & Without & With & Difference \\" _n " & & (1) & (2) & (3) & (4) & (5) & (6) \\" _n "\midrule" _n
 local L_mpolar  "High ethnic polarisation (district)"
 local L_mpolice "Police station in 2005"
 local L_magri   "Farming main income in 2005"
@@ -171,11 +172,13 @@ foreach m in mpolar mpolice magri mmi7 {
         foreach h in none S {
             foreach v in b0 b1 d {
                 quietly summarize `v' if m == "`m'" & y == "`y'" & h == "`h'"
-                local l1 "`l1' & `: di %7.4f r(mean)'"
+                wdnum `r(mean)'
+                local l1 "`l1' & `r(s)'"
             }
             foreach v in s0 s1 sd {
                 quietly summarize `v' if m == "`m'" & y == "`y'" & h == "`h'"
-                local l2 "`l2' & (`: di %6.4f r(mean)')"
+                wdse `r(mean)'
+                local l2 "`l2' & `r(s)'"
             }
             quietly summarize pd if m == "`m'" & y == "`y'" & h == "`h'"
             local l3 "`l3' & & & [`: di %5.3f r(mean)']"

@@ -5,6 +5,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage[round]{natbib}
 \usepackage{setspace}
@@ -33,7 +34,9 @@ difference-in-differences; regression to the mean; Indonesia
 \label{sec:intro}
 %==============================================================================
 
-Natural disasters can change the local conditions under which violence occurs. They damage infrastructure, displace households, bring security forces and relief agencies into affected areas, and redirect public and private effort toward recovery. Whether these changes reduce or intensify conflict remains unsettled. Cross-country studies have found both higher \citep{brancati2007, nel_righarts2008} and lower \citep{slettebak2012} risks of civil conflict after disasters, and reviews of the literature reach different conclusions \citep{burke_et_al2015, koubi2019}. A recent systematic review reports that 55 percent of studies find more conflict after disasters and 23 percent find less \citep{canavan_ide2024}. The micro evidence is also mixed. Conflict fell after the 2015 earthquake in Nepal \citep{dejuan2020}, property crime fell after the 2010 earthquake in Chile \citep{garciahombrados2020}, and assaults rose after the 2017 earthquakes in Mexico \citep{silveriomurillo_et_al2024}. Across African districts, disasters reduce conflict where they occur but increase it nearby \citep{amarasinghe_et_al2025}. Indonesia offers examples in both directions: villages recently affected by natural disasters were more likely to report violent conflict in early PODES data \citep{barron_et_al2004,barron_et_al2009}, whereas the 2004 tsunami is often linked to the peace that followed in Aceh, even though negotiations had begun before the disaster \citep{kreutz2012, klitzsch2014}.
+In December 2004 a tsunami devastated Aceh, and less than a year later the separatist war there ended. The disaster is still often credited with the peace, even though negotiations had begun before it struck \citep{kreutz2012, klitzsch2014}. Disasters change the local conditions under which violence occurs. They damage infrastructure, displace households, bring security forces and relief agencies into affected areas, and redirect public and private effort toward recovery. Some of these changes should make fighting harder; others give people more to fight over.
+
+Do damaging earthquakes calm communal conflict? The evidence is mixed. Cross-country studies have found both higher \citep{brancati2007, nel_righarts2008} and lower \citep{slettebak2012} risks of civil conflict after disasters, and reviews of the literature reach different conclusions \citep{burke_et_al2015, koubi2019}. A recent systematic review reports that 55 percent of studies find more conflict after disasters and 23 percent find less \citep{canavan_ide2024}. The micro evidence is also mixed. Conflict fell after the 2015 earthquake in Nepal \citep{dejuan2020}, property crime fell after the 2010 earthquake in Chile \citep{garciahombrados2020}, and assaults rose after the 2017 earthquakes in Mexico \citep{silveriomurillo_et_al2024}. Across African districts, disasters reduce conflict where they occur but increase it nearby \citep{amarasinghe_et_al2025}. In Indonesia, villages recently affected by natural disasters were more likely to report violent conflict in early PODES data \citep{barron_et_al2004,barron_et_al2009}.
 
 We revisit this question using seven waves of Indonesia's village census from 2005 to 2024 and USGS ShakeMap measures of ground shaking. We restrict the analysis to villages in medium- and high-hazard seismic zones, so both exposed and comparison villages come from places with meaningful ex ante earthquake risk. A conventional stacked difference-in-differences design compares villages first exposed to MMI VI or above with villages that remain unexposed in the same province. It yields a sizeable decline: the probability of a reported mass brawl falls by 1.9 percentage points, about one quarter of the pre-exposure mean. The estimate for the mass-brawl measure survives clustering at the earthquake level, and it passes standard pre-trend diagnostics. Taken at face value, it looks like evidence that earthquakes reduce local conflict.
 
@@ -43,7 +46,7 @@ Several pieces of evidence support this interpretation. When exposed villages ar
 
 Why, then, does the earthquake itself leave so little trace on conflict? Economic theory gives reasons to expect both more and less conflict after a disaster. Lost income makes fighting cheaper and relief creates something to fight over, while the arrival of the state, the disruption of the places where groups meet and shared hardship can make fighting harder \citep{ray_esteban2017}. The census lets us see some of these forces. Police presence, meeting places, mutual aid and farming livelihoods change little after an earthquake; the clearest change is a fall of 8 to 11 percent in the number of residents working abroad. What differs is the setting: conflict tends to rise after earthquakes in ethnically polarised districts and to fall elsewhere, consistent with relief becoming a prize where groups are divided, although this evidence is imprecise.
 
-The paper contributes to three literatures. First, it adds to the economics of disasters and conflict. Using a census that covers villages regardless of media attention or accessibility, we find little evidence that damaging earthquakes either calm or inflame communal conflict on average, and we show why an apparent calm emerges: the villages the earthquakes struck were already returning from a conflict peak. Second, it adds to work on how disasters change local social and economic life \citep{bai_li2021, cassar_et_al2017, dejuan2020}. The forces that would change conflict through the state, through meeting places or through livelihoods barely move at the three-year horizon of the census, and the one that moves, work abroad, has ambiguous implications for conflict. Third, it informs the evaluation of post-disaster recovery and peacebuilding. A decline in violence after a disaster is informative only relative to how violence would otherwise have evolved, and in places that were already calming down it can be mistaken for the fruit of relief or reconstruction.
+The paper makes three contributions. First, it answers the question more credibly than the existing evidence allows. A conventional design applied to the same data would conclude that earthquakes calm conflict. Comparing villages with the same conflict history, and assigning placebo earthquakes to villages that were never shaken, shows instead that the apparent calm is a return to normal in villages that were already coming down from a conflict peak, and that damaging earthquakes have little lasting average effect on communal conflict. Second, it uses a census that covers every village regardless of media attention or accessibility, over two decades and across Indonesia's seismic hazard zones, and follows several kinds of disorder and several local conditions at once. This shows which conditions an earthquake changes (police presence, meeting places and farming livelihoods barely; work abroad clearly), and it shows that a pattern that looks like evidence of disrupted organisation, conflict falling while theft does not, disappears under the proper comparison \citep{bai_li2021, cassar_et_al2017, dejuan2020}. Third, it offers two simple diagnostics for evaluations of disasters and other shocks: placebo treatments assigned to untreated places with the same recent history, and a prediction of the spurious effect from the pre-shock record alone. Both reveal whether an apparent effect could arise even when the shock is physically unrelated to the outcome, because the few places it happens to strike can sit at an unusual point in their own history.
 
 We do not claim that earthquakes never affect conflict, or that estimates from other settings are driven by reversion; their data and designs differ from ours. Our claim is narrower: in this setting, the conventional average decline is not persuasive evidence of a causal pacification effect, and under the history-adjusted design the data rule out declines much larger than about one percentage point for communal conflict.
 
@@ -329,7 +332,10 @@ sample contains 2,995 villages first exposed between the 2008 and 2024 waves,
 in six cohorts, and 30,259 villages never exposed through 2024. We keep
 village-waves for which all five outcomes are observed. In the stacked design
 each never-exposed village appears once per cohort, which gives 1,279,666
-village-wave-stack observations. Figure~\ref{fig:map} shows where these villages
+village-wave-stack observations. Of the exposed villages, 538 in West Sumatra,
+first exposed in the 2008 and 2011 waves, carry no weight in the estimates: the
+province has only five unexposed villages in the hazard zones, and none with
+usable reports before 2014 (Online Appendix~\ref{app:further}). Figure~\ref{fig:map} shows where these villages
 are. In each cohort, the exposed villages sit around a few earthquakes. The
 2021 cohort, which drives the standard estimate, lies around the Lombok and
 Palu earthquakes of 2018 and the Ambon earthquake of 2019.
@@ -432,7 +438,7 @@ can reduce the bias from differing trends \citep{ryan_et_al2015}, but it can
 also introduce regression to the mean of its own and pull estimates toward zero
 \citep{chabeferret2015, daw_hatfield2018, ryan2018, ham_miratrix2024}. The two
 designs rest on non-nested assumptions \citep{roth_et_al2023}. We therefore read
-the two estimates as bounds, do not treat either as the truth, and return to
+the two estimates as bracketing benchmarks rather than formal bounds, do not treat either as the truth, and return to
 this concern in Section~\ref{sec:robust}.
 
 We add no village covariates to either equation. The characteristics that
@@ -504,9 +510,10 @@ pre-exposure means of 6.9 and 6.4 percent, these are declines of about a
 quarter. Put simply, for every 100 exposed villages, about two fewer report a
 mass brawl in a given census than would have if they had followed never-exposed
 villages. Across all 2,995 exposed villages, that is about 56 villages per
-census. Both survive district clustering and the wild bootstrap by province
-($p = 0.046$ and $p = 0.040$). Clustering by earthquake leaves the gate
-estimate significant ($p = 0.044$) and the composite marginal ($p = 0.052$).
+census. Both estimates are statistically significant at the 5 percent level,
+with district clustering and with the wild bootstrap by province. Clustering by
+earthquake leaves the gate estimate significant at that level and the composite
+just outside it ($p = 0.052$).
 Other estimators built for treatments that arrive at different times give
 declines of the same size (Online Appendix Table~\ref{tab:estimators}). Read at face value, this is strong evidence that
 damaging earthquakes calm communal conflict.
@@ -544,8 +551,8 @@ The pooled estimate rests on one cohort. The 721 villages first exposed in the
 2021 wave, shaken by the Lombok and Palu earthquakes of 2018 and the Ambon
 earthquake of 2019, show a decline of 5.1 points in the probability of a mass
 brawl, or about 37 of these 721 villages. The other five cohorts together show a
-decline of 0.4 points, less than half a village in every 100, with a
-standard error of 0.8 (Table~\ref{tab:standard}, last row). Three of them, the
+decline of 0.4 points, less than half a village in every 100, which is small
+and statistically indistinguishable from zero (Table~\ref{tab:standard}, last row). Three of them, the
 2008, 2018 and 2024 cohorts, show small increases.
 
 The conflict path of the 2021 cohort shows why. Relative to never-exposed
@@ -602,8 +609,9 @@ in the standard design.
 These estimates are also fairly precise. Once villages are compared with others
 that had the same record of brawls, the largest fall in communal conflict that
 the data allow is about one village in every 100, or roughly 28 of the 2,995
-exposed villages per census. The standard design had implied about 49. For the
-mass-brawl gate, the limit is 1.7 villages in every 100.
+exposed villages per census, and about 15 percent of the pre-exposure mean. The
+standard design had implied about 49. For the mass-brawl gate, the limit is 1.7
+villages in every 100, about a quarter of its pre-exposure mean.
 These limits are the lower ends of 90 percent wild bootstrap intervals, which run
 from $-0.9$ to $+1.3$ points for the composite and from $-1.7$ to $+1.6$ points for
 the gate; Table~\ref{tab:history} reports the corresponding 95 percent intervals.
@@ -752,9 +760,9 @@ by 3.4 points from a starting level of 54 percent. Comparing villages within the
 same earthquake's footprint gives the same picture: mass brawls fall only when
 history is ignored, and the gap between theft and mass brawls is 2.9 to 3.8
 points. But neither the gap nor the rise in theft holds up once uncertainty is
-measured at the level of provinces: all the bootstrap $p$-values lie between
-0.27 and 0.62. Of the twelve estimates for theft, robbery and assault, only one
-has a $p$-value below 0.05, and with that many tests we treat it as chance.
+measured at the level of provinces: none of these differences is statistically
+significant. Of the twelve estimates for theft, robbery and assault, only one is
+significant at the 5 percent level, and with that many tests we treat it as chance.
 
 So the comparison across acts teaches a lesson rather than revealing a
 mechanism. The pattern that looks like lost capacity to organise, conflict down
@@ -801,7 +809,12 @@ census, and conflict in these villages was already falling before the shock:
 compared with other villages, it was 1.5 to 1.7 points higher two censuses before
 the shock than one census before. Third, nearby villages. Dropping comparison
 villages within 25 or 50 kilometres of an exposed village leaves both designs
-almost unchanged.
+almost unchanged. Conversely, comparing exposed villages only with unexposed
+neighbours, in bands from 10 to 100 kilometres that leave out the closest
+villages, still produces a decline of 1.6 to 1.7 points on the gate when history
+is ignored. Neighbouring villages did not share the fall; it was specific to the
+villages the earthquakes struck. Once history is held fixed, the estimates are
+small and positive, about 0.8 to 0.9 points, and not statistically significant.
 
 \paragraph{The three most destructive earthquakes.} The 2021 cohort consists
 mostly of villages shaken by three earthquakes: Lombok in August 2018 (353
@@ -811,8 +824,8 @@ Estimated separately within that cohort, all three show large declines in the
 standard design: $-4.8$, $-4.9$ and $-12.7$ points on the gate. With the history
 of conflict held fixed, the estimates for Palu and Ambon fall to $+0.6$ and
 $+0.4$ points. Lombok is the exception. Its villages still show a decline of 3.8
-points on the gate (standard error 1.8, clustered by district) and 2.0 points
-on the composite (standard error 1.2).
+points on the gate, statistically significant at the 5 percent level, and 2.0
+points on the composite, significant only at the 10 percent level.
 % Sumber: 2. log/104_history_design_extensions_nb2005.log, blok (D).
 We report this as the one case in our data where a decline outlasts the
 comparison with villages of the same history. A single earthquake cannot
@@ -821,8 +834,9 @@ we do not generalise from it.
 
 Intensity gives the same pattern without resting on a single event. The
 standard decline is largest among the 763 villages first shaken at MMI VII or
-above ($-4.0$ points on the gate, standard error 1.3) and falls to $-0.9$ points
-(0.9) once the full history is held fixed. A modest decline at the highest
+above (4.0 points on the gate, significant at the 1 percent level) and falls to
+0.9 points, no longer statistically significant, once the full history is held
+fixed. A modest decline at the highest
 intensities, of up to about 2.7 points (the end of the 95 percent interval), cannot
 be ruled out, but the data
 provide no evidence of one.
@@ -839,7 +853,34 @@ the province restriction.
 %==============================================================================
 % Sumber: 2. log/113_mechanism_channels_stacked_nb2005.log; tabel dari do-file yang sama.
 
-The evidence above explains why the standard design finds a decline. It does not explain why the earthquake itself leaves so little trace on conflict. The census contains proxies for several of the channels in Section~\ref{sec:channels_theory}, and Table~\ref{tab:channels} reports how they change after exposure, with and without conditioning on each proxy's own pre-exposure history. These are reduced-form estimates: they show whether a proxy moves, not how much it contributes to conflict, and we do not add the proxies as controls in the conflict regressions. Because the earthquake can change them, holding them fixed would remove part of the effect we want to measure and could bias what remains \citep{angrist_pischke2009, cinelli_et_al2024}; we therefore treat each proxy as an outcome of the earthquake and then ask how strongly it goes with conflict. Competition over relief and direct damage to homes and livelihoods cannot be measured consistently across waves and are left aside.
+The evidence above explains why the standard design finds a decline. It does not explain why the earthquake itself leaves so little trace on conflict. The census contains proxies for several of the channels in Section~\ref{sec:channels_theory}, and Table~\ref{tab:channels} reports how they change after exposure, with and without conditioning on each proxy's own pre-exposure history. These are reduced-form estimates: they show whether a proxy moves, not how much it contributes to conflict, and we do not add the proxies as controls in the conflict regressions. Because the earthquake can change them, holding them fixed would remove part of the effect we want to measure and could bias what remains \citep{angrist_pischke2009, cinelli_et_al2024}; we therefore treat each proxy as an outcome of the earthquake and then ask how strongly it goes with conflict. A formal mediation analysis \citep{acharya_et_al2016} would require that nothing else drives both a proxy and conflict, which is implausible for village measures of this kind, so we keep the analysis descriptive. Two channels cannot be tested with the census. It does not record relief consistently across waves, and it counts disaster deaths only in the twelve months before each enumeration, a window that for most exposed villages, including those shaken by the Lombok and Palu earthquakes, begins after the earthquake. Competition over relief and direct damage therefore rest on the literature alone. Table~\ref{tab:channelmap} summarises, for each channel, the prediction, how we test it and what we find.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Channels linking earthquakes to communal conflict: predictions and evidence}
+  \label{tab:channelmap}
+  \footnotesize
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\centering\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}}
+  \toprule
+  Channel & Sign & Literature & Test in this paper & Finding \\
+  \midrule
+  Lost income lowers the cost of fighting & $+$ & \citet{becker1968}; \citet{miguel_et_al2004}; \citet{dube_vargas2013} & Farming as main income; residents working abroad & Farming unchanged; work abroad falls 8 to 11 percent, with ambiguous implications \\
+  \addlinespace
+  Relief becomes a prize & $+$ & \citet{nunn_qian2014}; \citet{crost_et_al2014}; \citet{kikuta2019}; \citet{ray_esteban2017} & Not measured; indirectly, contrast by district ethnic polarisation & Conflict rises in polarised districts and falls elsewhere; difference 2.6 points, $p = 0.11$ \\
+  \addlinespace
+  Weaker local order & $+$ & \citet{barker1998}; \citet{bai2023} & Police stations, security posts, civil-defence members & No detectable change; civil-defence membership up slightly, imprecise \\
+  \addlinespace
+  Direct damage and displacement & $+$ & Section~\ref{sec:channels_theory} & Not testable: deaths recorded only in a recall window that mostly begins after the earthquake & Not tested \\
+  \addlinespace
+  Fighting is harder to organise & $-$ & \citet{horowitz2001}; \citet{cohen_felson1979}; \citet{manacorda_tesei2020} & Roads and places of worship; theft against mass brawls; mobile signal & No lasting change in proxies; theft and signal patterns disappear with the same-history comparison \\
+  \addlinespace
+  Arrival of the state & $-$ & \citet{berman_et_al2011} & Police stations and security posts & No detectable change; short deployments would fall between census waves \\
+  \addlinespace
+  Cooperation after shared hardship & $\pm$ & \citet{cassar_et_al2017}; \citet{bai_li2021}; \citet{aldrich2012} & Mutual aid & Near universal before exposure (97 percent), so uninformative \\
+  \bottomrule
+  \multicolumn{5}{p{0.95\textwidth}}{\footnotesize Sign: predicted effect of the channel on communal conflict. Findings summarise Tables~\ref{tab:channels}, \ref{tab:composition} and \ref{tab:heterogeneity} and Section~\ref{sec:res_channels}, under the comparison that holds each village's conflict history fixed. The census proxies are coarse: they record whether facilities or organisations exist, not how intensively they are used.} \\
+  \end{tabular}
+\end{table}
 
 The first result is reassuring but unsurprising: the shock is recorded in the census. Villages first shaken at MMI VI or above become 11 to 12 percentage points more likely to report that an earthquake occurred, relative to a pre-exposure rate of 18 percent. By contrast, the available proxies for monitoring change little. We find no detectable effect on the presence of police stations or community security posts. Civil-defence membership rises slightly, by roughly 0.5 to 1 member from a pre-exposure mean of 17, but the estimates are imprecise. There is little evidence of a lasting increase in local security capacity at the horizon observed in PODES.
 
@@ -868,9 +909,9 @@ village over time, brawls are more likely in waves when theft is also reported
 (by 2.6 points) and when a police station appears (by 1.1 points, probably
 because police are posted where trouble has occurred), and slightly more likely
 with more places of worship, internet access and residents working abroad. These
-are associations, not effects. But combining them with how much an earthquake
-moves each condition gives a sense of scale: none of these conditions would
-change conflict by more than a tenth of a point. The conditions that go with
+are associations, not effects. Used only as a benchmark of scale, and combined with
+how much an earthquake moves each condition, they suggest that none of these
+movements is large enough to change conflict by more than a tenth of a point. The conditions that go with
 conflict barely move after an earthquake, which is one reason the net effect is
 close to zero.
 
@@ -887,8 +928,9 @@ are 0.11 and 0.10. Villages that had a police station in 2005, which tend to be
 larger places, show a similar pattern (differences of 1.8 and 1.0 points,
 $p$-values 0.09 and 0.16). The strongest shaking goes with slightly larger
 declines, of about one point on both outcomes. Farming villages show a smaller
-response than other villages on the gate ($-2.1$ points, $p = 0.08$) but not on
-the composite ($-0.3$ points, $p = 0.69$), and without history controls the
+response than other villages on the gate (2.1 points, $p = 0.08$) but not on
+the composite, where the difference is small and insignificant, and without
+history controls the
 sign of this contrast reverses. We read this as suggestive, not conclusive. It fits the
 idea that relief and reconstruction become something to fight over where groups
 are divided \citep{ray_esteban2017}, while calming forces dominate elsewhere, so
@@ -901,8 +943,8 @@ easier to call people together \citep{manacorda_tesei2020, enikolopov_et_al2020}
 and in the standard design the decline is concentrated in villages that had a
 mobile signal in 2005: 2.6 points on the gate against 0.5 points where there was
 no signal, a difference with a bootstrap $p$-value of 0.08. Once history is held
-fixed, the difference shrinks to 0.3 points ($p = 0.73$) on the gate and 0.7
-points ($p = 0.43$) on the composite. The apparent link to mobilisation is
+fixed, the difference shrinks to 0.3 points on the gate and 0.7 points on the
+composite, neither of them statistically significant. The apparent link to mobilisation is
 therefore one more pattern that the reverting comparison produces. We did not choose this characteristic before estimation and report
 it as exploratory.
 % Sumber: 2. log/131_signal_moderator_history_nb2005.log (eksploratif, lihat log sesi Tahap 40).
@@ -924,13 +966,13 @@ What does a near-zero average mean in economic terms? The channels in Section~\r
 
 The same reasoning helps put earlier evidence from Indonesia in context. Using the 2003 PODES round, \citet{barron_et_al2009} found a positive cross-sectional association between recent natural disasters and violent conflict. That comparison is sensitive to permanent differences in conflict propensity across villages. Our conventional specification removes those level differences, but it can still compare villages that are at different points in their conflict histories. The two designs face different versions of the same underlying problem: what would conflict have looked like in the affected places without the disaster? The Aceh case makes the timing issue visible in another way. Peace negotiations were already under way before the 2004 tsunami, which makes it difficult to attribute the subsequent political settlement to the disaster alone \citep{klitzsch2014}.
 
-Reaching this answer required care with the comparison. Earthquakes are not aimed at violent villages, but the few villages that one set of earthquakes strikes can happen to be at the tail end of a conflict episode, and a standard comparison then mistakes their return to normal for pacification. The same care matters in other evaluations of disasters, such as those of the 2015 Nepal and 2010 Chile earthquakes \citep{dejuan2020, garciahombrados2020}. We do not claim that those estimates reflect reversion; comparing places with similar recent histories of violence is simply a useful check.
+Reaching this answer required care with the comparison. Earthquakes are not aimed at violent villages, but the few villages that one set of earthquakes strikes can happen to be at the tail end of a conflict episode, and a standard comparison then mistakes their return to normal for pacification. The same care matters in other evaluations of disasters, such as those of the 2015 Nepal and 2010 Chile earthquakes \citep{dejuan2020, garciahombrados2020}. We do not claim that those estimates reflect reversion; comparing places with similar recent histories of violence is simply a useful check. The same comparison also produced patterns that look like mechanisms. In the standard design conflict fell while theft did not, and the fall was larger where mobile phones made it easier to call people together; both patterns disappear once villages with the same conflict history are compared (Sections~\ref{sec:res_acts} and \ref{sec:res_channels}). An apparent mechanism is only as credible as the comparison behind it.
 
 Particularly destructive events may also matter. Lombok is the clearest case in our data: its negative estimate remains after conditioning on conflict history. With a single event, however, we cannot distinguish the effect of the earthquake from other features of the places it struck or from the response that followed.
 
 For policy, the main implication concerns evaluation rather than the immediate allocation of resources after a disaster. A fall in reported conflict may coincide with reconstruction, security deployments, or relief activity, but timing alone does not show that any of these caused the decline. Post-disaster evaluations should compare affected places with locations that were on similar conflict paths before the shock. This matters because rebuilding and peace go together. Reviews of the conflict literature argue that development brings peace only when it tackles poverty and social tension at the same time \citep{rohner_thoenig2021}. Misreading a return toward a village's usual level of violence as a lasting calm could lead governments to think that tensions have eased when they have not.
 
-Our results have three limitations. The first concerns internal validity: our statements about how small the effect can be rely on the history-adjusted design, whose assumptions differ from those of the standard design, so we treat the two as bounds (Section~\ref{sec:robust}). The placebo earthquakes and the prediction from the earlier record, which do not condition on history, carry the main conclusion.
+Our results have three limitations. The first concerns internal validity: our statements about how small the effect can be rely on the history-adjusted design, whose assumptions differ from those of the standard design, so we read the two as bracketing benchmarks rather than formal bounds (Section~\ref{sec:robust}). The placebo earthquakes and the prediction from the earlier record, which do not condition on history, carry the main conclusion.
 
 The second is scope, which is narrower than the title might suggest. We study villages in Indonesia's medium- and high-hazard seismic zones, and the main estimand concerns the effect of first damaging exposure on conflict reported in the same village. The design does not capture violence displaced to neighbouring areas, which may matter given evidence that disasters can shift violence spatially \citep{amarasinghe_et_al2025}, or conflict involving organised armed groups.
 
@@ -943,9 +985,11 @@ The third is measurement. PODES records the village head's yes-or-no report of w
 
 A conventional difference-in-differences design suggests that damaging earthquakes substantially reduce communal conflict in Indonesian villages. That conclusion changes once the counterfactual is examined more closely. The decline is concentrated in villages whose conflict was already falling, shrinks when villages are compared only within their own district, disappears when villages are aligned on their pre-exposure conflict histories, and can be reproduced by placebo earthquakes assigned to untreated villages with similar histories. Under the history-adjusted design, the data rule out declines larger than about 1 percentage point for communal conflict and 1.7 percentage points for the mass-brawl measure.
 
-These results do not show that earthquakes never affect conflict. Because PODES records only whether conflict occurred, once every three years, short-lived responses fall largely outside our measurement window, and the Lombok earthquake retains a negative estimate that the data cannot resolve. Higher-frequency conflict data around major earthquakes would help separate immediate responses from persistent effects and allow highly destructive events to be studied on their own.
+These results do not show that earthquakes never affect conflict. Because PODES records only whether conflict occurred, once every three years, short-lived responses fall largely outside our measurement window, and the Lombok earthquake retains a negative estimate that the data cannot resolve.
 
-For policy, the lesson is about how the success of disaster response is judged. A calm after an earthquake may simply be a village returning to its usual level of violence, and crediting it to relief or reconstruction could lead governments to scale back attention to tensions that have not eased. Where groups are divided, relief itself may become something to fight over, and that is where monitoring of local tensions after a disaster is most likely to be worthwhile.
+For policy, the lesson concerns how the success of disaster response is judged. A calm after an earthquake may simply be a village returning to its usual level of violence, and crediting it to relief or reconstruction could lead governments to relax attention to tensions that have not eased. Checking such claims is cheap, because it needs only the conflict records that village censuses and violence monitoring systems already collect for places that were not struck. The suggestive evidence that conflict rises after earthquakes in ethnically divided districts points to one setting where such monitoring may deserve particular attention, although the estimates are too imprecise to support targeted policy on their own.
+
+Higher-frequency conflict data around major earthquakes would help separate immediate responses from persistent effects, allow highly destructive events such as Lombok to be studied on their own, and test directly whether relief becomes a prize where groups are divided.
 
 % Pernyataan untuk submisi Elsevier. Diambil dari paper1_journal.tex (naskah lama),
 % ditambah deklarasi AI generatif. Untuk review anonim, bagian ini dipindah ke
@@ -1174,7 +1218,7 @@ reconstructed ones.
 
 \begin{table}[htbp]
   \centering
-  \caption{Does ShakeMap exposure predict the village's own report of an earthquake?}
+  \caption{ShakeMap exposure and the village's own report of an earthquake}
   \label{tab:quake_selfreport}
   \resizebox{\textwidth}{!}{\input{tables/tab_quake_selfreport_nb2005.tex}}
 \end{table}
@@ -1494,6 +1538,27 @@ on the composite (0.4) relative to more distant ones, and those between 25 and
 spillovers to comparison villages drive either design.
 % Sumber: 2. log/112b_sutva_donut_stacked_nb2005.log; jarak dari
 % 1. dofiles/coverage/112a_donut_distances.py (centroid desa, kohort tumpukan).
+
+\paragraph{Neighbouring villages as the comparison.} Unexposed villages near
+an exposed one share its local conditions and, possibly, its regional conflict
+path. Table~\ref{tab:nearby} therefore restricts the comparison group to
+never-exposed villages in distance bands around the exposed villages of the same
+cohort. Bands that start at 10 or 25 kilometres leave out the closest villages,
+which may share relief, displaced families or weaker shaking. In every band the
+standard design still finds a decline, of 1.3 to 1.7 points on the gate and 1.4
+to 1.5 points on the composite, so the fall was not shared by neighbouring
+villages. With the full conflict history held fixed, the estimates turn small
+and positive in every band (0.8 to 0.9 points on both outcomes), with
+province-clustered bootstrap $p$-values between 0.06 and 0.42. Nearness alone
+does not produce a credible comparison here; a shared conflict history does.
+% Sumber: 2. log/136_nearby_controls_nb2005.log; tabel dari do-file yang sama.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The effect of first exposure with neighbouring villages as the comparison}
+  \label{tab:nearby}
+  \resizebox{\textwidth}{!}{\input{tables/tab_wd_nearby_nb2005.tex}}
+\end{table}
 
 \paragraph{Sensitivity to departures from parallel trends.} Following
 \citet{rambachan_roth2023}, we ask how large a violation of parallel trends after

@@ -103,6 +103,7 @@ count
 di as text "  RESULT N stacked = " r(N)
 
 tempname fh
+do "1. dofiles/auxiliary/wd_tabfmt.do"
 file open `fh' using "5. output/tables/tab_wd_channels_nb2005.tex", write replace text
 file write `fh' "% DIBANGKITKAN OTOMATIS oleh 1. dofiles/113_mechanism_channels_stacked_nb2005.do. JANGAN DIEDIT TANGAN." _n
 file write `fh' "\begin{tabular}{llccccccc}" _n "\toprule" _n
@@ -150,8 +151,22 @@ foreach v in quake_self police siskam_build n_linmas rd_asph n_worship gotong_an
     di as text "  RESULT chan `v' waves=`nw' premean=" %9.4f `mu' "  none=" %9.4f `b0' " (" %7.4f `s0' ") " %6.1f 100*`b0'/`mu' "%  hist=" %9.4f `b1' " (" %7.4f `s1' ") " %6.1f 100*`b1'/`mu' "%  N=" `n0'
     gettoken ch pr : L_`v', parse("|")
     local pr = subinstr("`pr'", "|", "", 1)
-    file write `fh' "`ch' & `pr' & `S_`v'' & `nw' & " %6.3f (`mu') " & " %7.4f (`b0') " & " %5.1f (100*`b0'/`mu') " & " %7.4f (`b1') " & " %5.1f (100*`b1'/`mu') " \\" _n
-    file write `fh' " & & & & & (" %6.4f (`s0') ") & & (" %6.4f (`s1') ") & \\" _n
+    wdnum `mu'
+    local c1 "`r(s)'"
+    wdnum `b0'
+    local c2 "`r(s)'"
+    wdnum 100*`b0'/`mu' 1
+    local c3 "`r(s)'"
+    wdnum `b1'
+    local c4 "`r(s)'"
+    wdnum 100*`b1'/`mu' 1
+    local c5 "`r(s)'"
+    wdse `s0'
+    local c6 "`r(s)'"
+    wdse `s1'
+    local c7 "`r(s)'"
+    file write `fh' "`ch' & `pr' & `S_`v'' & `nw' & `c1' & `c2' & `c3' & `c4' & `c5' \\" _n
+    file write `fh' " & & & & & `c6' & & `c7' & \\" _n
 }
 file write `fh' "\bottomrule" _n
 file write `fh' "\multicolumn{9}{p{0.97\textwidth}}{\footnotesize Predicted: the change in the proxy if the channel of Section 3 operates, and the direction in which that channel moves conflict. The estimates are reduced-form responses of the proxies, not mediation estimates. Each row is a separate linear regression of the proxy on first exposure to MMI VI or above in the stacked design, with village-by-stack and province-by-wave-by-stack effects. Own history adds effects for the proxy's pre-exposure history by stack and wave: the full pattern of values for binary proxies and the quintile of the pre-exposure mean for counts. Pre-exposure mean among exposed villages. Standard errors clustered by district in parentheses. The earthquake report is asked from 2008; security posts and the main income source are not observed in 2011, and mutual aid not in 2008.} \\" _n
