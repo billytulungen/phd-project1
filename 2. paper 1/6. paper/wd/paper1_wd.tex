@@ -43,7 +43,7 @@ Several pieces of evidence support this interpretation. First, the estimated dec
 
 The broader point is about identification. Physical exogeneity does not guarantee that the treated and control groups in the realized sample are on comparable outcome paths. Earthquake locations are not chosen because of village conflict, but the relatively small set of villages hit in a given period can still be at an unusual point in their conflict process. When outcomes are episodic and treatment affects relatively few clusters, pooled pre-trend tests may give little warning that this has happened. This matters for empirical work that treats natural or otherwise externally generated shocks as compelling quasi-experiments largely because of how treatment is assigned.
 
-The paper makes three contributions. First, it provides village-level evidence on the effect of damaging earthquakes on communal conflict in Indonesia using a census that covers villages regardless of media attention or accessibility. Once pre-exposure trajectories are taken into account, we find little evidence of an average pacifying or conflict-inducing effect. Second, the paper identifies a concrete source of bias in disaster--conflict designs: treated places may differ from controls not only in their average level of conflict, but also in where they happen to be on their conflict path when the shock occurs. In our data, controlling for only one lagged outcome removes about half of the apparent decline; the full pre-treatment history removes the rest. The placebo exercise provides a simple way to assess whether the same problem can generate an apparent effect in untreated places. Third, the results have a practical implication for post-disaster evaluation. A decline in violence after a shock is informative only relative to a credible counterfactual for how violence would otherwise have evolved.
+The paper makes three contributions. First, it provides village-level evidence on the effect of damaging earthquakes on communal conflict in Indonesia using a census that covers villages regardless of media attention or accessibility. Once pre-exposure trajectories are taken into account, we find little evidence of an average pacifying or conflict-inducing effect. Second, the paper identifies a concrete source of bias in disaster--conflict designs: treated places may differ from controls not only in their average level of conflict, but also in where they happen to be on their conflict path when the shock occurs. In our data, controlling for only one lagged outcome removes about half of the apparent decline; the full pre-treatment history removes the rest. We also derive a simple expression that predicts the size of the spurious effect from pre-exposure data alone; in our data it predicts a decline of about 2 points, close to the 1.9 points the standard design reports. The placebo exercise provides a simple way to assess whether the same problem can generate an apparent effect in untreated places. Third, the results have a practical implication for post-disaster evaluation. A decline in violence after a shock is informative only relative to a credible counterfactual for how violence would otherwise have evolved.
 
 We do not claim that earthquakes never affect conflict. Effects may be concentrated in particular disasters, occur over horizons that our three-yearly data do not capture, or shift violence to nearby areas. Lombok in 2018, for example, retains a negative estimate after conditioning on conflict history. Nor do we claim that estimates from other settings are necessarily driven by reversion; their data and designs differ from ours. Our claim is narrower: in this setting, the conventional average decline is not persuasive evidence of a causal pacification effect, and under the history-adjusted design the data rule out declines much larger than about one percentage point for communal conflict.
 
@@ -136,6 +136,31 @@ This is important because the outcome is episodic. PODES records whether any mas
 Recent conflict does not determine where an earthquake strikes. The problem comes instead from the particular set of villages hit at a particular time. Indonesia's seismic zones overlap with provinces that experienced substantial communal violence in the early 2000s, and conflict later declined unevenly within those provinces. Because only a subset of villages is strongly shaken in any period, the treated group can, by chance, contain a disproportionate number of places already moving down from a recent peak. A pooled pre-trend test may have little power to detect this when the imbalance is concentrated in one treatment cohort \citep{roth2022}.
 
 The data have the features that make this concern plausible. Detailed conflict histories are informative about subsequent violence in Indonesia \citep{bazzi_et_al2022}, and evidence from India likewise suggests that serial correlation in riots reflects persistent local conditions rather than a self-perpetuating effect of violence itself \citep{vannoort_goyal2026}. Among never-exposed villages in our sample, 14 percent of those reporting a mass brawl in one wave report one again in the next, compared with 3 percent among villages reporting none. Conflict is persistent, but most episodes do not repeat in the following wave. Villages that are later exposed are more conflict-prone throughout their pre-treatment history: 24 percent of those reporting a brawl in the previous wave report another, compared with 7 percent among those without a brawl. Table~\ref{tab:transition} reports these transition rates.
+
+% DRAF AI untuk ditinjau penulis. Sumber: 1. dofiles/123_bias_formula_nb2005.do.
+These two features determine how large a spurious effect reversion can produce,
+and the size can be computed before looking at any outcome after the shock.
+Suppose that, without earthquakes, reported conflict follows a first-order Markov
+chain whose persistence, $\rho = \Pr(y_t = 1 \mid y_{t-1} = 1) - \Pr(y_t = 1
+\mid y_{t-1} = 0)$, is the same for exposed and unexposed villages in a province.
+Then $E[y_{s+k} \mid y_{s-1}] = \pi + \rho^{k+1}(y_{s-1} - \pi)$, where $\pi$ is
+the long-run conflict rate, and a difference-in-differences comparison of cohort
+$s$ with unexposed villages, with no effect of the earthquake, converges to
+\begin{equation}
+  \tilde{\beta}_s = \bar{\rho}_s\,\Delta_s^{\text{last}} - \Delta_s^{\text{pre}},
+  \qquad \bar{\rho}_s = \frac{1}{K_s}\sum_{k=0}^{K_s-1}\rho^{k+1},
+  \label{eq:bias}
+\end{equation}
+where $\Delta_s^{\text{pre}}$ is the exposed-minus-unexposed difference in the
+conflict rate averaged over the pre-exposure waves, $\Delta_s^{\text{last}}$ is
+the same difference in the last wave before exposure, and $K_s$ is the number of
+waves after it. When conflict is weakly persistent, $\bar{\rho}_s$ is close to
+zero and the spurious effect is close to minus the pre-exposure gap: villages
+that reported more conflict than their neighbours before the shock are predicted
+to lose that excess afterwards. Equation~\eqref{eq:bias} treats the whole gap as
+transitory, which is the assumption of the history design; if the gap were
+permanent, village fixed effects would remove it and the spurious effect would
+be zero. The two cases correspond to the two designs we compare below.
 % Sumber: 2. log/108c_transition_cohort2021_nb2005.log, bagian (A).
 
 \begin{table}[htbp]
@@ -582,6 +607,37 @@ decline, where an earthquake did occur, was caused by it.
   \label{fig:placebo}
 \end{figure}
 
+\subsection{Predicting the spurious effect}
+\label{sec:res_formula}
+% DRAF AI untuk ditinjau penulis. Sumber: 2. log/123_bias_formula_nb2005.log;
+% gambar: 1. dofiles/coverage/124_fig_bias_formula.py (membaca log 123, 98, 103).
+
+Equation~\eqref{eq:bias} uses only data from before exposure, so it predicts the
+spurious effect without looking at any outcome the earthquake could have
+affected. Among never-exposed villages, the persistence $\rho$ is 0.11 for the
+gate and 0.10 for the composite. Combining it with the pre-exposure gaps of each
+cohort, the equation predicts a pooled spurious decline of 2.0 points on the
+gate and 2.1 points on the composite, against standard estimates of 1.9 and 1.6
+points. It also predicts
+which cohorts drive the estimate (Figure~\ref{fig:biasformula}). The largest
+predicted declines are for the 2021 cohort ($-4.2$ points on the gate) and the
+small 2014 cohort ($-4.4$), whose standard estimates are $-5.1$ and $-3.5$; the
+prediction is close to zero or positive for the 2008, 2018 and 2024 cohorts,
+whose estimates are close to zero or positive. The slight over-prediction for the
+composite is what a partly permanent gap would produce. A decline of the size
+the standard design reports is therefore what the pre-exposure data alone lead
+one to expect in the absence of any effect.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_wd_bias_formula.pdf}
+  \caption{The spurious effect predicted by Equation~\eqref{eq:bias} from
+    pre-exposure data only, against the standard-design estimate, by cohort
+    (circles, sized by the number of exposed villages) and pooled (diamond).
+    The dashed line is the 45-degree line.}
+  \label{fig:biasformula}
+\end{figure}
+
 \subsection{Different comparisons, one pattern}
 \label{sec:res_triangulation}
 % Sumber: 1. dofiles/coverage/build_triangulation_table.py (membaca log 103, 106, 107c, 108a, 108b, 110b).
@@ -790,7 +846,7 @@ This distinction also helps put earlier evidence from Indonesia in context. Usin
 
 The broader methodological implication is straightforward. An externally generated shock does not, by itself, solve the counterfactual problem. Exogeneity tells us why treatment occurs; difference-in-differences also requires a credible account of how treated units would have evolved without treatment. When the number of treated clusters is small and the outcome combines persistent local differences with transitory episodes, the particular treated units can sit at an unusual point in that process. Standard pre-trend tests may not reveal the problem, especially when it is concentrated in one cohort.
 
-Repeated pre-treatment outcomes provide useful diagnostics in such settings. Looking beyond a single lag can show whether treated places were already moving differently from controls. Placebo treatments assigned to untreated units with similar histories offer a complementary check: if the same design produces an apparent effect where no treatment occurred, the original estimate is difficult to interpret causally. These diagnostics do not replace an argument about treatment assignment. They address a different question: whether the realized treated and control groups provide a credible counterfactual comparison. The same caution applies to evidence on mechanisms. In our data, the contrast between falling conflict and rising theft, which looks like the signature of lost capacity for collective action, also rests on the reverting comparison (Section~\ref{sec:res_acts}).
+Repeated pre-treatment outcomes provide useful diagnostics in such settings. Looking beyond a single lag can show whether treated places were already moving differently from controls, and Equation~\eqref{eq:bias} turns the pre-treatment gap and the persistence of the outcome into a predicted spurious effect that can be compared with the estimate. Placebo treatments assigned to untreated units with similar histories offer a complementary check: if the same design produces an apparent effect where no treatment occurred, the original estimate is difficult to interpret causally. These diagnostics do not replace an argument about treatment assignment. They address a different question: whether the realized treated and control groups provide a credible counterfactual comparison. The same caution applies to evidence on mechanisms. In our data, the contrast between falling conflict and rising theft, which looks like the signature of lost capacity for collective action, also rests on the reverting comparison (Section~\ref{sec:res_acts}).
 
 The same logic may be useful in other disaster settings with repeated pre-treatment outcomes. For example, studies of the 2015 Nepal earthquake \citep{dejuan2020} and the 2010 Chile earthquake \citep{garciahombrados2020} report local declines in conflict or crime after the shock. Our results do not imply that those estimates are driven by reversion; the settings, outcomes, and designs differ. They do suggest a simple diagnostic question: would untreated locations with similar recent outcome histories generate a comparable apparent effect?
 
