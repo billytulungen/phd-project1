@@ -141,11 +141,13 @@ The data have the features that make this concern plausible. Detailed conflict h
 These two features determine how large a spurious effect reversion can produce,
 and the size can be computed before looking at any outcome after the shock.
 Suppose that, without earthquakes, reported conflict follows a first-order Markov
-chain whose persistence, $\rho = \Pr(y_t = 1 \mid y_{t-1} = 1) - \Pr(y_t = 1
-\mid y_{t-1} = 0)$, is the same for exposed and unexposed villages in a province.
-Then $E[y_{s+k} \mid y_{s-1}] = \pi + \rho^{k+1}(y_{s-1} - \pi)$, where $\pi$ is
-the long-run conflict rate, and a difference-in-differences comparison of cohort
-$s$ with unexposed villages, with no effect of the earthquake, converges to
+chain in which the probability of conflict may vary by province and wave, but its
+persistence, $\rho = \Pr(y_t = 1 \mid y_{t-1} = 1) - \Pr(y_t = 1 \mid y_{t-1} =
+0)$, is the same for exposed and unexposed villages. Then
+$E[y_{s+k} \mid y_{s-1}] = c_{p,s+k} + \rho^{k+1} y_{s-1}$, where $c_{p,s+k}$ is
+common to all villages of province $p$ and is absorbed by province-by-wave
+effects, and a difference-in-differences comparison of cohort $s$ with unexposed
+villages, with no effect of the earthquake, converges to
 \begin{equation}
   \tilde{\beta}_s = \bar{\rho}_s\,\Delta_s^{\text{last}} - \Delta_s^{\text{pre}},
   \qquad \bar{\rho}_s = \frac{1}{K_s}\sum_{k=0}^{K_s-1}\rho^{k+1},
@@ -161,6 +163,7 @@ to lose that excess afterwards. Equation~\eqref{eq:bias} treats the whole gap as
 transitory, which is the assumption of the history design; if the gap were
 permanent, village fixed effects would remove it and the spurious effect would
 be zero. The two cases correspond to the two designs we compare below.
+Online Appendix~\ref{app:formula} gives the derivation.
 % Sumber: 2. log/108c_transition_cohort2021_nb2005.log, bagian (A).
 
 \begin{table}[htbp]
@@ -624,7 +627,14 @@ predicted declines are for the 2021 cohort ($-4.2$ points on the gate) and the
 small 2014 cohort ($-4.4$), whose standard estimates are $-5.1$ and $-3.5$; the
 prediction is close to zero or positive for the 2008, 2018 and 2024 cohorts,
 whose estimates are close to zero or positive. The slight over-prediction for the
-composite is what a partly permanent gap would produce. A decline of the size
+composite is what a partly permanent gap would produce. Two checks support the
+approximation. Allowing persistence to differ by province leaves the pooled
+prediction at $-2.1$ points on both outcomes. And in the placebo samples, where
+by construction no earthquake occurred, the equation predicts an average
+spurious effect of $-1.4$ points against placebo estimates of $-1.7$: it
+captures about four fifths of a decline that is entirely due to reversion
+(Online Appendix~\ref{app:formula}).
+% Sumber validasi: 2. log/125_bias_formula_validation_nb2005.log. A decline of the size
 the standard design reports is therefore what the pre-exposure data alone lead
 one to expect in the absence of any effect.
 
@@ -1022,6 +1032,68 @@ reconstructed ones.
   \label{tab:quake_selfreport}
   \resizebox{\textwidth}{!}{\input{tables/tab_quake_selfreport_nb2005.tex}}
 \end{table}
+
+\section{Online Appendix: The reversion formula}
+\label{app:formula}
+% DRAF AI untuk ditinjau penulis dan promotor. Sumber: 123_bias_formula_nb2005.do,
+% 125_bias_formula_validation_nb2005.do.
+
+\paragraph{Assumptions.} Consider cohort $s$, the villages first exposed in wave
+$s$, and the unexposed villages of the same province $p$. Without the
+earthquake, the conflict indicator of village $i$ follows a first-order Markov
+chain,
+\begin{equation*}
+  \Pr(y_{it} = 1 \mid y_{i,t-1}) = a_{pt} + \rho\, y_{i,t-1},
+\end{equation*}
+where the intercept $a_{pt}$ may vary freely by province and wave and the
+persistence $\rho$ is the same for exposed and unexposed villages. This is the
+assumption under which the history design is unbiased: villages that differ
+only in their past conflict have the same expected future conflict.
+
+\paragraph{Derivation.} Iterating the chain forward from the last wave before
+exposure gives, for $k \geq 0$,
+\begin{equation*}
+  E[y_{i,s+k} \mid y_{i,s-1}] = c_{p,s+k} + \rho^{k+1} y_{i,s-1},
+  \qquad c_{p,s+k} = \sum_{j=0}^{k} \rho^{j} a_{p,s+k-j},
+\end{equation*}
+so the expected post-exposure gap between exposed and unexposed villages in the
+same province and wave is $\rho^{k+1}\Delta_s^{\text{last}}$, where
+$\Delta_s^{\text{last}}$ is their difference in conflict at wave $s-1$; the
+common term $c_{p,s+k}$ cancels. With village and province-by-wave effects and
+equal weight on each wave, the difference-in-differences estimate for cohort $s$
+is the average post-exposure gap minus the average pre-exposure gap
+$\Delta_s^{\text{pre}}$, which gives Equation~\eqref{eq:bias}. For the pooled
+stacked estimate we average the cohort predictions with weights proportional to
+$n_s P_s K_s / (P_s + K_s)$, where $n_s$ is the number of exposed villages and
+$P_s$ and $K_s$ the numbers of pre- and post-exposure waves; this is the weight
+that ordinary least squares with village effects gives a cohort in a balanced
+panel, and it is an approximation when provinces differ in size.
+
+\paragraph{Interpretation.} If instead exposed villages differed from unexposed
+ones by a permanent amount, $y_{it} = \alpha_i + c_{pt} + \varepsilon_{it}$, village
+effects would remove the gap and the spurious effect would be zero. In general
+the gap mixes a permanent and a transitory part, and only the transitory part
+reverts, so Equation~\eqref{eq:bias} bounds the spurious effect under the
+assumption of the history design, as zero bounds it under that of the standard
+design. The equation uses only data from before exposure. When $\rho$ is small,
+as for an episodic outcome observed every three years, it reduces to
+$\tilde{\beta}_s \approx -\Delta_s^{\text{pre}}$; with more frequent observation
+$\rho$ is larger and reversion is slower.
+
+\paragraph{Validation.} Three checks bear on the approximation. First, with
+persistence estimated on never-exposed villages ($\rho = 0.11$ for the gate and
+$0.10$ for the composite), the pooled prediction for the real earthquakes is
+$-2.0$ and $-2.1$ points, against standard estimates of $-1.9$ and $-1.6$.
+Second, estimating persistence separately for each province (mean 0.08 for the
+gate, range $-0.01$ to $0.21$) and computing the gaps within provinces gives
+$-2.1$ points on both outcomes. Third, we apply the equation to 100 placebo
+samples built as in Section~\ref{sec:placebo}, in which no earthquake occurred.
+The equation predicts an average spurious effect of $-1.4$ points on both
+outcomes, against average placebo estimates of $-1.7$; across draws, prediction
+and estimate are positively correlated (0.47 on the gate). The first-order chain
+therefore captures most, but not all, of the reversion: conflict histories that
+matter over more than one wave, which the second-order simulation in
+Section~\ref{sec:res_triangulation} allows for, account for the rest.
 
 \section{Online Appendix: Further checks}
 \label{app:further}
