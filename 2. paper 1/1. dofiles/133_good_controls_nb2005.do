@@ -56,7 +56,6 @@ merge m:1 id_parent_2005 using "3. temp/firstexp_windowed_p2005.dta", ///
 replace g_wave = 0 if missing(g_wave)
 drop if g_wave == 2   // always-treated: tanpa pra-periode
 merge 1:1 id_parent_2005 year_podes using `mech', keep(master match) nogenerate
-drop if missing(conflict_any) | missing(conflict_gate) | missing(crime_theft)   // sampel bersama (sama dengan 101/105)
 gen str2 prov2 = substr(id_parent_2005, 1, 2)
 gen str4 kab4  = substr(id_parent_2005, 1, 4)
 merge m:1 kab4 using `polar', keep(master match) nogenerate
@@ -67,7 +66,8 @@ gen double lhh  = ln(n_hh + 1)
 gen double ltki = ln(n_tki + 1)
 gen double lworship = ln(n_worship + 1)
 
-* nilai 2005 (pra-paparan) disiarkan ke semua gelombang desa
+* nilai 2005 (pra-paparan) disiarkan ke semua gelombang desa, dihitung dari
+* panel lengkap sebelum sampel bersama dibentuk
 local X "lpop lhh any_hh_elec rd_asph internet police pusk_avail n_schl_prm dist_district_cap agri_income lworship ltki"
 foreach v of local X {
     gen double _t = `v' if wave_num == 2
@@ -75,19 +75,22 @@ foreach v of local X {
     drop _t
 }
 gen double b5_polar = eth_polar00
+* nilai kosong: diisi nol plus penanda kosong, keduanya ikut berinteraksi dengan
+* tumpukan x gelombang, sehingga sampel sama dengan desain utama
 local B ""
-foreach v of local X {
-    local B "`B' b5_`v'"
+foreach v in `X' polar {
+    gen byte b5m_`v' = missing(b5_`v')
+    quietly count if b5m_`v' & wave_num == 2
+    di as text "  RESULT kovariat 2005 kosong `v' = " r(N) " desa"
+    replace b5_`v' = 0 if b5m_`v'
+    quietly summarize b5m_`v'
+    if r(max) == 1 local B "`B' b5_`v' b5m_`v'"
+    else {
+        drop b5m_`v'
+        local B "`B' b5_`v'"
+    }
 }
-local B "`B' b5_polar"
-
-* sampel: desa dengan seluruh nilai 2005 teramati
-egen _nmiss = rowmiss(`B')
-bysort village_code: egen _anymiss = max(_nmiss > 0)
-quietly count if _anymiss == 1
-di as text "  RESULT observasi dibuang karena kovariat 2005 hilang = " r(N) " dari " _N
-drop if _anymiss == 1   // kovariat baseline tidak lengkap; estimasi tanpa kontrol diulang pada sampel yang sama
-drop _nmiss _anymiss
+drop if missing(conflict_any) | missing(conflict_gate) | missing(crime_theft)   // sampel bersama (sama dengan 101/105)
 keep village_code wave_num g_wave prov_g kab_g conflict_any conflict_gate `B' `X'
 tempfile base
 save `base'
@@ -222,7 +225,7 @@ foreach y in conflict_gate conflict_any {
 quietly summarize N if spec == "std" & y == "conflict_gate"
 local n1 = string(r(mean), "%12.0fc")
 file write `fh' "Observations & \multicolumn{4}{c}{`n1'} \\" _n "\bottomrule" _n
-file write `fh' "\multicolumn{5}{p{0.95\textwidth}}{\footnotesize Effect of first exposure to MMI VI or above on the probability that the village reports each outcome, in the stacked design with village-by-stack and province-by-wave-by-stack effects; columns 3 and 4 add effects for the village's full pre-exposure conflict history by stack and wave. Columns 2 and 4 let villages with different conditions in 2005, before any cohort was exposed, follow different conflict paths, by interacting each characteristic with stack-by-wave effects: log population, log households, household electricity, paved road, internet, police post, health centre, primary schools, distance to the district capital, farming as the main source of income, log places of worship, log residents working abroad, and district ethnic polarisation. Values measured after exposure are not used, because the earthquake may change them. All columns use the villages with every 2005 characteristic observed. Observation counts vary slightly across columns because singleton groups are dropped; the count shown is for column 1. Standard errors clustered by district in parentheses; wild cluster bootstrap p-values clustered by province (Webb weights, 9,999 replications) in brackets.} \\" _n
+file write `fh' "\multicolumn{5}{p{0.95\textwidth}}{\footnotesize Effect of first exposure to MMI VI or above on the probability that the village reports each outcome, in the stacked design with village-by-stack and province-by-wave-by-stack effects; columns 3 and 4 add effects for the village's full pre-exposure conflict history by stack and wave. Columns 2 and 4 let villages with different conditions in 2005, before any cohort was exposed, follow different conflict paths, by interacting each characteristic with stack-by-wave effects: log population, log households, household electricity, paved road, internet, police post, health centre, primary schools, distance to the district capital, farming as the main source of income, log places of worship, log residents working abroad, and district ethnic polarisation. Values measured after exposure are not used, because the earthquake may change them. Missing 2005 values are set to zero and flagged with an indicator that is interacted in the same way, so all columns use the same sample as the main estimates. Observation counts vary slightly across columns because singleton groups are dropped; the count shown is for column 1. Standard errors clustered by district in parentheses; wild cluster bootstrap p-values clustered by province (Webb weights, 9,999 replications) in brackets.} \\" _n
 file write `fh' "\end{tabular}" _n
 file close `fh'
 log close
