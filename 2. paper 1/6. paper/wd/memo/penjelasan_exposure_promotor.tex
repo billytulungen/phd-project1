@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.6em}
+
+\title{Memahami usulan promotor:\\ ukuran paparan gempa yang menumpuk dan terdiskonto}
+\author{Catatan kerja untuk Billy Thandy Tulungen}
+\date{27 September 2026 (versi 2, setelah telaah ulang)}
+
+\begin{document}
+\maketitle
+
+\section{Desain paper saat ini: ringkasan untuk promotor}
+
+\paragraph{Pertanyaan.} Apakah gempa yang merusak meredakan konflik komunal di desa-desa
+Indonesia? Data: tujuh gelombang Potensi Desa (2005--2024), 43.351 desa di zona rawan
+gempa sedang dan tinggi, dan intensitas guncangan MMI dari USGS ShakeMap. Luaran:
+apakah desa melaporkan perkelahian massal dalam dua belas bulan terakhir.
+
+\paragraph{Desain bertumpuk (\emph{stacked difference-in-differences}).} Desa
+dikelompokkan menurut gelombang saat pertama kali terguncang MMI VI atau lebih (enam
+kohort, 2008--2024; 2.995 desa). Untuk setiap kohort dibuat satu ``tumpukan'' yang
+berisi kohort itu dan semua desa yang tidak pernah terguncang (30.259 desa). Setiap
+kohort hanya dibandingkan dengan desa yang tidak pernah terpapar, di provinsi yang
+sama dan pada gelombang yang sama. Dengan cara ini desa yang sudah terpapar tidak
+pernah menjadi pembanding, sehingga masalah bobot negatif pada regresi
+\emph{two-way fixed effects} biasa untuk perlakuan bergilir tidak muncul
+(Cengiz dkk.\ 2019; Wing dkk.\ 2024).
+
+\paragraph{Temuan utama.}
+\begin{itemize}
+  \item Desain standar menemukan penurunan 1,9 poin persentase, sekitar seperempat
+  dari rata-rata sebelum gempa. Sekilas, gempa tampak meredakan konflik.
+  \item Penurunan itu hampir seluruhnya berasal dari satu kohort (Lombok, Palu, Ambon
+  2018--2019), yang konfliknya sudah turun sebelum gempa terjadi.
+  \item Bila desa terpapar dibandingkan dengan desa tak terpapar yang \emph{riwayat
+  konfliknya sama persis}, penurunan itu hilang ($+0{,}02$ poin).
+  \item Gempa palsu yang diberikan ke desa tak terpapar dengan riwayat yang sama
+  menghasilkan ``penurunan'' yang sama besar, dalam 1.000 dari 1.000 undian.
+  \item Kesimpulan: ketenangan setelah gempa adalah desa yang kembali normal dari
+  puncak konflik, bukan dampak gempa. Rata-rata, gempa hampir tidak berpengaruh
+  jangka panjang pada konflik komunal.
+\end{itemize}
+
+\paragraph{Yang sudah diuji terkait intensitas dan pengulangan (di lampiran).}
+Desa yang pertama terguncang MMI VII ke atas dibandingkan dengan yang lebih lemah;
+dalam jejak gempa yang sama, desa MMI VI+ dibandingkan dengan desa MMI IV--VI;
+paparan berulang dan paparan ``segar'' diuji dengan estimator de Chaisemartin dan
+D'Haultf{\oe}uille. Semuanya memberi pola yang sama. Yang belum ada adalah satu
+ukuran paparan yang utuh untuk intensitas dan akumulasi. Di sinilah usulan promotor
+menambah.
+
+\section{Apa yang dikritik promotor}
+
+Desain paper sekarang memperlakukan gempa seperti sakelar. Sebuah desa dianggap
+\emph{terpapar} sejak pertama kali terguncang pada MMI VI atau lebih, dan status
+itu tidak pernah berubah lagi. Desa lain dianggap \emph{tidak terpapar}. Promotor
+menunjuk tiga asumsi di balik cara ini:
+
+\begin{enumerate}
+  \item \textbf{Margin ekstensif saja.} Yang dibedakan hanya ``kena'' atau ``tidak
+  kena''. Desa yang terguncang MMI VI dan desa yang terguncang MMI VIII diperlakukan
+  sama.
+  \item \textbf{Proses bergilir (\emph{staggered}).} Desa masuk ke kelompok terpapar
+  pada waktu yang berbeda-beda, lalu tetap di sana.
+  \item \textbf{Status perlakuan tidak berubah.} Gempa kedua, ketiga, dan seterusnya
+  tidak dihitung, dan pengaruh gempa dianggap tidak memudar.
+\end{enumerate}
+
+Akibatnya ada dua hal yang tidak tertangkap: \emph{seberapa kuat} guncangan
+(margin intensif) dan \emph{penumpukan} beberapa gempa dari tempat dan waktu yang
+berbeda.
+
+\paragraph{Mana yang sudah dan belum ditangani.} Asumsi bergilir dan status tetap
+memang dipakai, tetapi masalah statistik yang biasanya menyertainya sudah dicegah oleh
+desain bertumpuk (Bagian 1). Kritik tentang intensitas dan akumulasi tetap berlaku
+untuk desain utama: di paper keduanya baru disentuh lewat uji di lampiran.
+
+\paragraph{Contoh.} Desa A terguncang MMI VI sekali pada 2009. Desa B terguncang
+MMI VIII pada 2009 lalu MMI VII lagi pada 2018. Dalam desain sekarang keduanya
+sama: ``terpapar sejak gelombang 2011''. Padahal pengalaman gempa mereka jelas
+berbeda.
+
+\section{Apa usulan promotor}
+
+\paragraph{Rumus seperti tertulis di slide.} Di slide tertulis
+\[
+\text{Gempa}_{it} = \sum_{t'=t-m}^{t} \Big[ e^{-\theta m} \sum_{k=1}^{K}
+\frac{\text{Richter}_{kt}}{d_{ik}^{2}} \Big].
+\]
+Kalau dibaca harfiah, rumus ini tidak menghasilkan akumulasi maupun pemudaran:
+$e^{-\theta m}$ sama untuk semua suku, dan $\text{Richter}_{kt}$ tidak bergantung pada
+$t'$, sehingga hasilnya hanya paparan tahun $t$ dikali sebuah konstanta. Karena teks
+slide jelas berbicara tentang gempa ``sejak $m$ tahun sebelum $t$'' dan tentang
+``discount factor'', maksudnya hampir pasti gempa tiap tahun $t'$ diberi bobot menurut
+umurnya, $e^{-\theta(t-t')}$, dengan magnitudo gempa tahun itu, $\text{Richter}_{kt'}$.
+Dengan penulisan itu, rumus yang kami pakai adalah:
+\[
+\text{Gempa}_{it} \;=\; \sum_{t'=t-m}^{t}\;
+\underbrace{e^{-\theta\,(t-t')}}_{\text{diskonto waktu}}\;
+\sum_{k=1}^{K}\;
+\underbrace{\frac{\text{Richter}_{kt'}}{d_{ik}^{\,2}}}_{\text{kekuatan}\,/\,\text{jarak}^2}
+\]
+
+Cara membacanya, dari dalam ke luar:
+
+\begin{itemize}
+  \item \textbf{Satu gempa $k$ untuk satu desa $i$:} kekuatan gempa (magnitudo)
+  dibagi kuadrat jarak desa ke gempa. Gempa besar yang dekat memberi nilai besar;
+  gempa kecil yang jauh memberi nilai kecil.
+  \item \textbf{Semua gempa dalam satu tahun $t'$:} nilai-nilai itu dijumlahkan,
+  sehingga dua gempa sedang bisa setara dengan satu gempa besar.
+  \item \textbf{Semua tahun dalam jendela $m$ tahun terakhir:} hasil tiap tahun
+  dijumlahkan, tetapi gempa yang lebih lama diberi bobot lebih kecil lewat faktor
+  $e^{-\theta(t-t')}$. Pengaruh gempa dianggap memudar seiring waktu.
+\end{itemize}
+
+Hasilnya satu angka per desa per tahun: makin besar, makin banyak dan makin kuat
+guncangan yang baru-baru ini dialami desa itu. Ukuran ini menangkap kedua hal yang
+hilang tadi, yaitu intensitas dan akumulasi, dan statusnya bisa naik (ada gempa
+baru) maupun turun (gempa lama memudar).
+
+\paragraph{Cara paling sederhana memahaminya: stok yang menyusut.} Kalau jendela
+tidak dipotong, rumus ini sama dengan stok modal yang terdepresiasi:
+\[
+\text{Gempa}_{it} \;=\; e^{-\theta}\,\text{Gempa}_{i,t-1} \;+\; \text{gempa baru di tahun } t .
+\]
+Stok tahun ini adalah stok tahun lalu yang sudah menyusut, ditambah guncangan baru.
+Parameter $\theta$ adalah laju penyusutan. Tidak ada penghitungan ganda: setiap gempa
+masuk tepat sekali, dengan bobot sesuai umurnya.
+
+``Degree'' dalam slide adalah teman penulis yang pernah membuat ukuran market access,
+bukan rujukan literatur. Kaitan dengan literatur market access dibahas di Bagian 4.
+
+\section{Kaitannya dengan literatur market access}
+
+\paragraph{Rumus aslinya.} Ide ini berasal dari ukuran ``potensi pasar'' Harris (1954):
+akses pasar daerah $o$ adalah jumlah besar pasar $N_d$ di daerah lain, dibobot makin
+kecil untuk daerah yang makin jauh. Menurut Donaldson dan Hornbeck (2016), rumus Harris
+setara dengan $\sum_{d} d_{od}^{-1} N_d$: jarak berpangkat $-1$. Donaldson dan Hornbeck
+(2016) menurunkan versi yang berdasar teori perdagangan,
+\[
+MA_o \;\approx\; \sum_{d \neq o} \tau_{od}^{-\theta}\, N_d ,
+\]
+dengan $\tau_{od}$ biaya angkut termurah (bukan jarak) dan $\theta$ elastisitas
+perdagangan, yang mereka \emph{estimasi} sebesar 8,22 (selang 95 persen 3,73--26,83).
+Donaldson (2018) tidak membuat indeks market access, tetapi mengestimasi dua bagiannya
+dari data India kolonial: biaya dagang naik dengan jarak berpangkat 0,169, dan
+elastisitas perdagangan rata-rata 7,80. Bersama-sama, arus dagang turun kira-kira
+menurut jarak berpangkat $-1{,}3$ (hitungan kami dari kedua angka itu).
+
+\paragraph{Padanannya dalam rumus promotor.}
+\begin{center}
+\begin{tabular}{p{0.28\textwidth}p{0.3\textwidth}p{0.3\textwidth}}
+\toprule
+ & Market access & Rumus promotor \\
+\midrule
+Yang dijumlahkan & Besar pasar di daerah lain ($N_d$) & Kekuatan gempa (magnitudo) \\
+Peluruhan jarak & $\tau^{-\theta}$ atau $d^{-1}$; pangkat diestimasi dari data dagang & $d^{-2}$; pangkat ditetapkan \\
+Waktu & Tidak ada (satu titik waktu) & Ada: diskonto umur gempa \\
+Dasar peluruhan & Biaya perdagangan & (Seharusnya) redaman gelombang gempa \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Pelajaran dari literatur.}
+\begin{enumerate}
+  \item \textbf{Tidak ada paper market access yang memakai $d^{-2}$.} Pangkatnya
+  diestimasi atau diambil dari data perdagangan. Jadi ``market access'' di sini
+  adalah analogi, dan pangkat 2 perlu alasan sendiri.
+  \item \textbf{Padanan ``ukuran pasar'' untuk gempa adalah energi yang dilepas,
+  bukan magnitudo.} Energi naik kira-kira $10^{1,5M}$: gempa M7 berenergi sekitar 32
+  kali M6. Dengan magnitudo apa adanya dan jarak kuadrat, gempa M5 pada jarak 10 km
+  memberi nilai 0,025, sedangkan gempa M8 pada 20 km hanya 0,016 (kedalaman 10 km),
+  padahal yang kedua jauh lebih merusak.
+  \item \textbf{Padanan fisik dari ``biaya angkut'' untuk gempa adalah redaman
+  gelombang.} Dalam seismologi, intensitas guncangan kira-kira naik linear dengan
+  magnitudo dan turun linear dengan \emph{logaritma} jarak (Zhao dkk.\ 2006;
+  Worden dkk.\ 2012). Ukuran ShakeMap MMI sudah merupakan hasil hitungan itu. Maka
+  versi MMI adalah ``market access gempa'' yang peluruhannya diambil dari fisika,
+  bukan ditetapkan.
+  \item \textbf{Paper ekonomi tentang gempa memakai intensitas, bukan magnitudo per
+  jarak.} Gignoux dan Menéndez (2016) menghitung percepatan tanah (PGA) dari rumus
+  redaman lalu mengubahnya ke MMI; Kirchberger (2017) memakai MMI ShakeMap dan
+  menulis bahwa intensitas ``lebih berguna'' daripada magnitudo dan kedalaman di
+  episentrum; Bai (2023) memakai hubungan intensitas-jarak dari seismologi.
+  Felbermayr dan Gröschl (2014) memang memakai magnitudo, tetapi untuk perbandingan
+  antarnegara tanpa unsur jarak.
+  \item \textbf{Akumulasi sudah punya preseden.} Bai dan Li (2021, \emph{World
+  Development}) menjumlahkan intensitas beberapa gempa di Indonesia sebagai
+  ``accumulated intensity'' dengan bobot waktu 4/7, 5/7, 6/7, dan 1. Ini rujukan
+  terdekat untuk ide promotor. Sebaliknya, kami tidak menemukan paper ekonomi yang
+  memakai diskonto eksponensial dengan waktu paruh tertentu; Hsiang dan Jina (2014)
+  dan Gignoux dan Menéndez (2016) memakai beberapa lag atau kelompok umur gempa, dan
+  dampak bencana dalam studi-studi itu bertahan 15 sampai 25 tahun.
+  \item \textbf{Ukuran berbasis rumus butuh koreksi paparan yang diharapkan.}
+  Borusyak dan Hull (2023) menunjukkan bahwa perlakuan yang dihitung dari rumus,
+  termasuk market access, bisa bias bila unit dengan paparan tinggi secara struktural
+  (di sini desa dekat zona subduksi) juga berbeda dalam hal lain. Mereka menyarankan
+  mengoreksi dengan paparan \emph{yang diharapkan}, misalnya dari peta bahaya gempa
+  atau dari katalog gempa yang diacak. Paper ini sudah membatasi sampel ke zona rawan
+  sedang dan tinggi, yang sebagian menjawab soal ini.
+\end{enumerate}
+
+\paragraph{Soal estimasi.} DiD dengan perlakuan kontinu butuh asumsi tren paralel
+yang ``kuat'' antardosis, dan regresi TWFE bisa memberi bobot negatif (Callaway,
+Goodman-Bacon dan Sant'Anna 2024). Stok yang memudar berubah hampir setiap tahun untuk
+hampir semua desa, sehingga estimator de Chaisemartin dan D'Haultf{\oe}uille (2026),
+yang membutuhkan kelompok yang perlakuannya tidak berubah, sulit diterapkan langsung.
+
+\section{Contoh angka}
+
+Waktu paruh 6 tahun (bobot gempa turun separuh setiap 6 tahun), jarak dihitung ke
+hiposentrum pada kedalaman 10 km.
+
+\begin{center}
+\begin{tabular}{llcccc}
+\toprule
+Desa & Gempa & Jarak ke & Magnitudo/jarak$^2$ & Bobot & Sumbangan \\
+ & & episentrum & & waktu & \\
+\midrule
+A & M6, 2 tahun lalu & 10 km & 0,03000 & 0,794 & 0,02381 \\
+A & M7, 8 tahun lalu & 30 km & 0,00700 & 0,397 & 0,00278 \\
+\multicolumn{5}{r}{\textbf{Stok desa A}} & \textbf{0,02659} \\
+\addlinespace
+B & M6, 2 tahun lalu & 50 km & 0,00231 & 0,794 & 0,00183 \\
+B & M7, 8 tahun lalu & 80 km & 0,00108 & 0,397 & 0,00043 \\
+\multicolumn{5}{r}{\textbf{Stok desa B}} & \textbf{0,00226} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Desa A, yang lebih dekat ke kedua gempa, punya stok sekitar dua belas kali desa B.
+Gempa lama tetap dihitung, tetapi bobotnya tinggal 0,397 setelah 8 tahun.
+
+\section{Penyesuaian dalam implementasi kami (perlu dikonfirmasi)}
+
+\begin{enumerate}
+  \item \textbf{Diskonto menurut umur gempa}, $e^{-\theta(t-t')}$, seperti dijelaskan
+  di Bagian 3. Umur dihitung dalam tahun (bukan bilangan bulat) sampai bulan Mei
+  pencacahan PODES.
+  \item \textbf{Jarak hiposentral.} Kalau desa tepat di atas episentrum, jarak
+  episentral mendekati nol dan nilai rumus meledak. Kami memakai jarak ke
+  hiposentrum (memperhitungkan kedalaman gempa), sehingga jaraknya tidak pernah nol.
+  \item \textbf{Tanpa radius ``di sekitarnya''.} Semua 10.611 gempa M5 ke atas ikut
+  dihitung, sehingga setiap desa punya stok positif, sekecil apa pun. Pada versi MMI,
+  63 persen desa-gelombang punya stok positif. Radius atau ambang guncangan perlu
+  diputuskan.
+  \item \textbf{Desa yang sudah terpapar sebelum 2005 kami buang}, mengikuti desain
+  utama paper. Untuk ukuran kontinu ini tidak perlu, dan justru merugikan: sekitar
+  separuh variasi stok di dalam desa ada di Aceh dan Sumatera Utara (rumus promotor
+  22 dan 33 persen; versi MMI 31 dan 21 persen). Pada putaran berikutnya desa-desa ini
+  akan disertakan.
+\end{enumerate}
+
+\section{Satu kelemahan rumus, dan versi pembanding}
+
+Magnitudo (skala Richter) bersifat logaritmik. Gempa M7 melepaskan energi sekitar
+32 kali gempa M6, tetapi dalam rumus nilainya hanya $7/6 \approx 1{,}17$ kali. Rumus
+seismologi untuk intensitas guncangan juga tidak berbentuk ``magnitudo dibagi jarak
+kuadrat''; intensitas kira-kira naik linear dengan magnitudo dan turun linear dengan
+logaritma jarak, dan dipengaruhi jenis tanah.
+
+Karena itu kami juga menghitung \textbf{versi MMI}: gempa yang sama, diskonto yang
+sama, tetapi yang dijumlahkan adalah guncangan yang benar-benar dimodelkan USGS
+ShakeMap untuk desa itu (MMI di atas IV). Versi ini sudah memperhitungkan jarak,
+kedalaman, dan jenis tanah. Kelemahannya: sebelum 2013 ShakeMap hanya tersedia untuk
+sebagian gempa. Kedua versi berkorelasi 0,77.
+
+\section{Bagaimana kami menjalankannya}
+
+\begin{itemize}
+  \item Data: 10.611 gempa bermagnitudo 5 ke atas dari katalog USGS (1990--2024),
+  titik pusat 72.744 desa, dan 360.479 pasangan desa-gempa dengan MMI di atas IV.
+  \item Parameter utama: waktu paruh 6 tahun, jendela 10 tahun. Diuji juga waktu paruh
+  3 dan 9 tahun serta seluruh katalog sejak 1990.
+  \item Stok dihitung untuk setiap desa pada setiap gelombang PODES (Mei 2005,
+  2008, \ldots, 2024), lalu distandardisasi (per simpangan baku).
+  \item Regresi: peluang desa melaporkan perkelahian massal pada stok, dengan efek
+  tetap desa dan provinsi$\times$gelombang, sampel yang sama dengan paper. Lalu versi
+  yang juga membandingkan desa dengan riwayat konflik yang sama (seperti desain utama
+  paper), dan uji \emph{lead}: apakah stok gempa \emph{berikutnya} ``memprediksi''
+  konflik sekarang (seharusnya tidak).
+\end{itemize}
+
+\section{Hasil sementara}
+
+Angka dalam poin persentase per satu simpangan baku stok, gelombang 2008--2024;
+dalam kurung siku, $p$ wild bootstrap per provinsi.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & Tanpa riwayat konflik & Riwayat konflik penuh \\
+\midrule
+Rumus promotor, perkelahian massal & $-0{,}51$ \;[0,019] & $-0{,}09$ \;[0,67] \\
+Rumus promotor, konflik komunal & $-0{,}40$ \;[0,038] & $0{,}00$ \;[0,99] \\
+Versi MMI, perkelahian massal & $-0{,}58$ \;[0,014] & $-0{,}50$ \;[0,10] \\
+Versi MMI, konflik komunal & $-0{,}42$ \;[0,105] & $-0{,}27$ \;[0,20] \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Uji \emph{lead} bersih untuk kedua versi: stok gempa berikutnya tidak berhubungan
+dengan konflik sekarang.
+
+\paragraph{Artinya.}
+\begin{itemize}
+  \item Dengan \textbf{rumus promotor}, polanya sama dengan temuan utama paper: ada
+  penurunan kalau riwayat konflik diabaikan, dan penurunan itu hilang begitu desa
+  dibandingkan dengan desa yang riwayat konfliknya sama.
+  \item Dengan \textbf{versi MMI}, tersisa penurunan sekitar 0,5 poin per simpangan
+  baku pada perkelahian massal, tidak signifikan pada 5 persen dengan inferensi per
+  provinsi. Tanpa Nusa Tenggara Barat (Lombok) angkanya turun menjadi $-0{,}36$; tanpa
+  kohort 2021 hampir tidak berubah ($-0{,}53$). Ini lebih lemah daripada nol yang
+  bersih pada desain utama, dan tidak boleh diringkas sebagai ``kesimpulan sama''.
+  \item \textbf{Satu pola mendukung penjelasan reversi.} Makin panjang ``memori''
+  stok, makin besar koefisiennya tanpa riwayat: rumus promotor memberi $-0{,}35$,
+  $-0{,}44$, $-0{,}47$, dan $-0{,}53$ untuk waktu paruh 3, 6, 9 tahun dan seluruh
+  katalog; versi MMI $-0{,}48$, $-0{,}54$, $-0{,}55$, dan $-0{,}64$. Kalau gempa
+  benar-benar menurunkan konflik dan pengaruhnya memudar, efeknya seharusnya paling
+  kuat pada memori pendek. Yang terjadi sebaliknya, sejalan dengan temuan paper bahwa
+  penurunan terbesar ada pada guncangan yang paling lama.
+\end{itemize}
+
+\paragraph{Dua peringatan.} Pertama, mengendalikan pola konflik di semua gelombang
+sebelumnya bisa menjadi \emph{bad control} untuk stok: konflik masa lalu sudah
+dipengaruhi gempa masa lalu yang masih tersimpan di stok. Kedua, uji \emph{lead} yang
+bersih berdaya rendah terhadap reversi, sama seperti event study pada desain biner yang
+juga tampak bersih.
+
+\section{Pilihan untuk paper}
+
+Stok kontinu tidak menyelesaikan masalah reversi; ia mewarisinya. Dengan efek tetap
+desa, perbandingan datang dari perubahan stok di dalam desa, yaitu gempa baru dan
+pemudaran gempa lama. Desa yang baru diguncang adalah desa yang stoknya naik tepat
+ketika konfliknya sedang turun dari puncak, jadi bias yang sama muncul lagi. Selain
+itu, DiD dengan dosis kontinu membutuhkan asumsi tren paralel yang lebih kuat,
+bukan lebih lemah, daripada desain biner, dan satu koefisien pada stok tidak bisa
+memisahkan margin intensif dari akumulasi; keduanya ditentukan oleh bentuk rumus
+yang dipilih ($\theta$, pangkat jarak, ambang).
+
+\begin{enumerate}
+  \item \textbf{Perluasan di bagian robustness (saran sekarang).} Satu paragraf di
+  teks utama tentang intensitas dan akumulasi, tabel di lampiran. Menjawab kritik
+  promotor tanpa mengaburkan argumen inti paper.
+  \item \textbf{Desain utama kedua.} Layak dipertimbangkan setelah analisis lanjutan
+  di Bagian 11 selesai, khususnya bila pemisahan ``arus baru'' dan ``stok lama''
+  memberi hasil yang bersih.
+  \item \textbf{Stok sebagai satu-satunya desain.} Tidak kami sarankan: plasebo dan
+  prediksi bias harus dirumuskan ulang, dan asumsi identifikasinya lebih berat.
+\end{enumerate}
+
+\section{Rencana analisis lanjutan}
+
+\begin{enumerate}
+  \item \textbf{Ukuran utama versi MMI}, rumus magnitudo/jarak$^2$ dilaporkan sebagai
+  spesifikasi promotor. Untuk gempa tanpa ShakeMap, intensitas dapat diprediksi dengan
+  rumus redaman berbasis jarak hiposentral (Allen, Wald dan Worden 2012). Pakai ambang
+  guncangan supaya gempa yang sangat jauh bernilai nol.
+  \item \textbf{Pisahkan arus baru dan stok lama.} Konflik diregresikan pada guncangan
+  baru sejak gelombang sebelumnya dan pada stok lama yang sudah menyusut, dengan
+  kontrol pola riwayat konflik sampai gelombang sebelumnya. Guncangan baru tidak
+  mungkin disebabkan konflik masa lalu, sehingga mengendalikan riwayat tetap sah dan
+  masalah \emph{bad control} hilang.
+  \item \textbf{Jangan tetapkan $\theta$.} Pakai kelompok umur gempa (0--3, 3--6, 6--10,
+  dan lebih dari 10 tahun) sebagai variabel terpisah, dan biarkan data menunjukkan pola
+  pemudarannya, seperti Donaldson dan Hornbeck mengestimasi $\theta$ mereka. Laporkan
+  juga waktu paruh 3, 6, 10 tahun dan tanpa diskonto, serta jendela 10, 15, dan 20
+  tahun.
+  \item \textbf{Plasebo tanggal gempa diacak} (Borusyak dan Hull 2023): lokasi dan
+  jejak guncangan setiap gempa tetap, tanggalnya diacak antarkejadian, stok dihitung
+  ulang 500--1.000 kali. Koefisien sebenarnya dibandingkan dengan sebaran koefisien
+  plasebo, dan stok dikoreksi dengan rata-rata stok plasebo (paparan yang diharapkan).
+  \item \textbf{Plasebo padanan paper}: lintasan stok desa terpapar diberikan kepada
+  desa tak terpapar dengan riwayat konflik yang sama.
+  \item \textbf{Prediksi bias}: konflik yang diprediksi dari riwayat saja diregresikan
+  pada stok, sebagai perluasan rumus bias di lampiran paper untuk ukuran kontinu.
+  \item \textbf{Teknis}: sertakan desa yang terpapar sebelum 2005, dan laporkan
+  simpangan baku stok di dalam desa (rumus promotor 0,0115, dibanding 0,0207 secara
+  keseluruhan).
+\end{enumerate}
+
+\section{Paragraf untuk disampaikan kepada promotor}
+
+\begin{quote}
+Kami membaca rumus Bapak sebagai stok guncangan yang menyusut: setiap gempa di
+sekitar desa menyumbang kekuatan dibagi jarak, sumbangan itu turun dengan faktor
+$e^{-\theta\cdot\text{umur}}$ dan dijumlahkan atas $m$ tahun terakhir, sehingga status
+desa bisa naik saat ada gempa baru dan turun saat gempa lama memudar. Ini seperti
+market access, dengan energi gempa sebagai ``ukuran pasar'' dan redaman gelombang
+sebagai ``biaya jarak'', ditambah penyusutan. Kami menghitung dua versi: persis rumus
+Bapak (M5 ke atas, jarak hiposentral, waktu paruh 6 tahun, jendela 10 tahun) dan versi
+yang mengambil peluruhan jarak dari ShakeMap. Tanpa riwayat konflik, stok yang lebih
+tinggi berhubungan dengan konflik yang lebih rendah. Dengan riwayat konflik, rumus
+Bapak memberi nol, sedangkan versi ShakeMap menyisakan efek kecil yang tidak
+signifikan dan sebagian bergantung pada NTB. Karena stok naik tepat saat desa sedang
+pulih dari puncak konflik, ukuran ini menghadapi masalah reversi yang sama dengan
+desain biner. Karena itu kami merencanakan pemisahan guncangan baru dan stok lama,
+profil umur gempa tanpa $\theta$ yang ditetapkan, dan plasebo dengan tanggal gempa
+yang diacak.
+\end{quote}
+
+\section{Pertanyaan untuk promotor dan Degree}
+
+\begin{enumerate}
+  \item Apakah diskonto yang dimaksud $e^{-\theta(t-t')}$, menurut umur gempa?
+  \item Apakah $\theta$ ditetapkan, atau diestimasi dari data?
+  \item Apakah magnitudo dipakai apa adanya, diubah ke energi, atau diganti intensitas
+  guncangan (MMI)?
+  \item Berapa pangkat jarak, dan apakah perlu radius ``di sekitarnya''? Literatur
+  market access tidak memakai pangkat 2 (Bagian 4).
+  \item Apakah jarak hiposentral dapat diterima?
+  \item Apakah desa yang sudah terpapar sebelum 2005 ikut dimasukkan?
+  \item Apakah ukuran ini cukup sebagai perluasan di bagian robustness, atau diminta
+  menjadi desain utama?
+\end{enumerate}
+
+\section*{Rujukan (diperiksa ke Crossref atau PDF)}
+\small
+\begin{itemize}
+\item Allen, T.\ I., Wald, D.\ J., \& Worden, C.\ B.\ (2012). Intensity attenuation for active crustal regions. \emph{Journal of Seismology}, 16(3), 409--433.
+\item Bai, Y.\ (2023). Shaking legitimacy: The impact of earthquakes on conflict in historical China. \emph{Economic Journal}, 133(652), 1286--1317.
+\item Bai, Y., \& Li, Y.\ (2021). More suffering, more involvement? The causal effects of seismic disasters on social capital. \emph{World Development}, 138, 105221.
+\item Borusyak, K., \& Hull, P.\ (2023). Nonrandom exposure to exogenous shocks. \emph{Econometrica}, 91(6), 2155--2185.
+\item Callaway, B., Goodman-Bacon, A., \& Sant'Anna, P.\ H.\ C.\ (2024). Difference-in-differences with a continuous treatment. NBER Working Paper 32117.
+\item de Chaisemartin, C., \& D'Haultf{\oe}uille, X.\ (2026). Difference-in-differences estimators of intertemporal treatment effects. \emph{Review of Economics and Statistics}, 108(4), 863--880.
+\item Donaldson, D.\ (2018). Railroads of the Raj. \emph{American Economic Review}, 108(4--5), 899--934.
+\item Donaldson, D., \& Hornbeck, R.\ (2016). Railroads and American economic growth: A ``market access'' approach. \emph{Quarterly Journal of Economics}, 131(2), 799--858.
+\item Felbermayr, G., \& Gröschl, J.\ (2014). Naturally negative: The growth effects of natural disasters. \emph{Journal of Development Economics}, 111, 92--106.
+\item Gignoux, J., \& Menéndez, M.\ (2016). Benefit in the wake of disaster: Long-run effects of earthquakes on welfare in rural Indonesia. \emph{Journal of Development Economics}, 118, 26--44.
+\item Harris, C.\ D.\ (1954). The market as a factor in the localization of industry in the United States. \emph{Annals of the Association of American Geographers}, 44(4), 315--348.
+\item Hsiang, S.\ M., \& Jina, A.\ S.\ (2014). The causal effect of environmental catastrophe on long-run economic growth. NBER Working Paper 20352.
+\item Kirchberger, M.\ (2017). Natural disasters and labor markets. \emph{Journal of Development Economics}, 125, 40--58.
+\item Worden, C.\ B., Gerstenberger, M.\ C., Rhoades, D.\ A., \& Wald, D.\ J.\ (2012). Probabilistic relationships between ground-motion parameters and Modified Mercalli intensity in California. \emph{Bulletin of the Seismological Society of America}, 102(1), 204--221.
+\item Zhao, J.\ X., dkk.\ (2006). Attenuation relations of strong ground motion in Japan using site classification based on predominant period. \emph{Bulletin of the Seismological Society of America}, 96(3), 898--913.
+\end{itemize}
+
+\vspace{1em}
+\noindent\small Sumber angka: \texttt{1.\ dofiles/gis/137\_exposure\_stock.py} dan
+\texttt{2.\ log/138\_exposure\_stock\_nb2005.log}.
+
+\end{document}
