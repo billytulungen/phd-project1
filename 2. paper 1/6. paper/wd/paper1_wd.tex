@@ -340,7 +340,9 @@ reported a mass brawl and 6.4 percent a communal conflict, against 3.2 and 2.6
 percent in never-exposed villages. They also reported robbery and assault more
 often. This difference in levels is absorbed by village fixed effects. What
 matters for identification is whether exposed villages were also on different
-trajectories, which is the question Section~\ref{sec:results} answers.
+trajectories, which is the question Section~\ref{sec:results} answers. Online
+Appendix~\ref{app:further} repeats the analysis without the restriction to the
+hazard zones.
 
 
 %==============================================================================
@@ -833,6 +835,49 @@ Taken together, the channel results do not point to a single mechanism behind th
   \resizebox{\textwidth}{!}{\input{tables/tab_wd_channels_nb2005.tex}}
 \end{table}
 
+% DRAF AI untuk ditinjau penulis. Sumber: 2. log/127_conflict_correlates_nb2005.log,
+% 126_heterogeneity_channels_nb2005.log (daftar ciri ditetapkan sebelum estimasi,
+% lihat log sesi Tahap 34); sd TKI 72,4 dari data yang sama.
+Which village conditions go with conflict in the first place? Among village-waves
+that no earthquake had touched, mass brawls are reported more often in larger,
+more urban villages, less often in farming villages, and more often in ethnically
+polarised districts (Online Appendix Table~\ref{tab:correlates}). Within the same
+village over time, brawls are more likely in waves when theft is also reported
+(by 2.6 points) and when a police station appears (by 1.1 points, probably
+because police are posted where trouble has occurred), and slightly more likely
+with more places of worship, internet access and residents working abroad. These
+are associations, not effects. But combining them with how much an earthquake
+moves each condition gives a sense of scale: none of these conditions would
+change conflict by more than a tenth of a point. The conditions that go with
+conflict barely move after an earthquake, which is one reason the net effect is
+close to zero.
+
+The average could still hide effects of opposite sign in different places.
+Before estimating, we chose four characteristics, each linked to a group of
+channels in Section~\ref{sec:channels_theory}, and compared the effect in
+villages with and without each (Table~\ref{tab:heterogeneity}). The clearest
+pattern concerns ethnic divisions. With the full history held fixed,
+earthquakes are followed by more conflict in districts with high ethnic
+polarisation (1.4 points on the gate and 1.3 on the composite) and by less
+elsewhere ($-1.1$ and $-0.6$ points). The difference, 2.6 and 1.9 points, has
+the same sign on both outcomes, but its province-clustered bootstrap $p$-values
+are 0.11 and 0.10. Villages that had a police station in 2005, which tend to be
+larger places, show a similar pattern (differences of 1.8 and 1.0 points,
+$p$-values 0.09 and 0.16). The strongest shaking goes with slightly larger
+declines, of about one point on both outcomes, and the farming contrast changes
+sign between outcomes. We read this as suggestive, not conclusive. It fits the
+idea that relief and reconstruction become something to fight over where groups
+are divided \citep{ray_esteban2017}, while calming forces dominate elsewhere, so
+that the two roughly cancel on average. With sixteen comparisons and $p$-values
+near 0.1, however, it does not establish that account.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Effect of first exposure by village and district characteristics chosen before estimation}
+  \label{tab:heterogeneity}
+  \resizebox{\textwidth}{!}{\input{tables/tab_wd_heterogeneity_nb2005.tex}}
+\end{table}
+
 \subsection{Limitations}
 \label{sec:limitations}
 
@@ -856,7 +901,7 @@ Repeated pre-treatment outcomes provide useful diagnostics in such settings. Loo
 
 The same logic may be useful in other disaster settings with repeated pre-treatment outcomes. For example, studies of the 2015 Nepal earthquake \citep{dejuan2020} and the 2010 Chile earthquake \citep{garciahombrados2020} report local declines in conflict or crime after the shock. Our results do not imply that those estimates are driven by reversion; the settings, outcomes, and designs differ. They do suggest a simple diagnostic question: would untreated locations with similar recent outcome histories generate a comparable apparent effect?
 
-The results also leave room for heterogeneous effects from particularly destructive events. Lombok is the clearest case in our data: its negative estimate remains after conditioning on conflict history. With a single event, however, we cannot distinguish the effect of the earthquake from other features of the places it struck or from the response that followed. Nor can our village-level design detect conflict displaced into nearby areas, which may matter given evidence that disasters can shift violence spatially \citep{amarasinghe_et_al2025}.
+The results also leave room for effects that differ across places. Our comparisons chosen before estimation suggest that conflict may rise after earthquakes where ethnic divisions are deep and fall elsewhere, although the evidence is not strong enough to be sure (Section~\ref{sec:res_channels}). Particularly destructive events may also matter. Lombok is the clearest case in our data: its negative estimate remains after conditioning on conflict history. With a single event, however, we cannot distinguish the effect of the earthquake from other features of the places it struck or from the response that followed. Nor can our village-level design detect conflict displaced into nearby areas, which may matter given evidence that disasters can shift violence spatially \citep{amarasinghe_et_al2025}.
 
 For policy, the main implication concerns evaluation rather than the immediate allocation of resources after a disaster. A fall in reported conflict may coincide with reconstruction, security deployments, or relief activity, but timing alone does not show that any of these caused the decline. Post-disaster evaluations should compare affected places with locations that were on similar conflict paths before the shock. This matters because rebuilding and peace go together. Reviews of the conflict literature argue that development brings peace only when it tackles poverty and social tension at the same time \citep{rohner_thoenig2021}. Misreading a calm after a disaster could lead governments to think that tensions have eased when they have not. Otherwise, a return toward a village's usual level of violence can be mistaken for evidence that the disaster, or the response to it, produced a lasting calm.
 
@@ -1116,6 +1161,33 @@ changes.
   \caption{The standard estimate under estimators for staggered treatment}
   \label{tab:estimators}
   \resizebox{\textwidth}{!}{\input{tables/tab_wd_estimators_nb2005.tex}}
+\end{table}
+
+\paragraph{Villages outside the hazard zones.} The main sample is limited to the
+medium and high seismic hazard zones so that exposed and comparison villages
+could both have been shaken. Dropping this restriction and using every village in
+the panel gives the same pattern: the standard design finds a decline of 1.5
+points on the gate and 1.4 on the composite (standard errors 0.8 and 0.7), and
+with the full history held fixed the estimates are $+0.3$ and $+0.5$ points.
+Using only villages outside the hazard zones as the comparison changes the
+standard result itself: the decline all but disappears ($-0.3$ and $-0.4$
+points, standard errors 1.0), and with the full history the estimates are
+$+2.0$ and $+1.8$ points, with province-clustered bootstrap $p$-values of 0.18
+and 0.24. The size, and even the sign, of the standard estimate thus depends on
+which villages serve as the comparison, which is why we restrict the comparison
+to places that could have been shaken.
+% Sumber: 2. log/128_full_sample_nb2005.log (A: semua desa; B: pembanding hanya luar zona).
+
+\paragraph{Correlates of conflict.} Table~\ref{tab:correlates} reports the
+association between each village characteristic and reported conflict on
+village-waves untouched by earthquakes, across villages and within villages over
+time. Section~\ref{sec:res_channels} uses these associations only to gauge scale.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Village characteristics and reported conflict, before any earthquake}
+  \label{tab:correlates}
+  \resizebox{\textwidth}{!}{\input{tables/tab_wd_correlates_nb2005.tex}}
 \end{table}
 
 \paragraph{Common support.} Table~\ref{tab:support} reports, by cohort, the share of exposed
