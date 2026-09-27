@@ -435,6 +435,18 @@ designs rest on non-nested assumptions \citep{roth_et_al2023}. We therefore read
 the two estimates as bounds, do not treat either as the truth, and return to
 this concern in Section~\ref{sec:robust}.
 
+We add no village covariates to either equation. The characteristics that
+shape both where the ground shakes and how much conflict a place has are
+geographic: closeness to active faults, which the restriction to the hazard
+zones holds roughly constant, and the province, whose own conflict path the
+province-by-wave effects absorb. Other village characteristics do not determine
+where an earthquake strikes, so controlling for them neither removes nor adds
+bias, although it can change precision \citep{cinelli_et_al2024}. Values
+measured after exposure would be bad controls, because the earthquake may
+change them \citep{angrist_pischke2009}. Letting villages with different
+characteristics in 2005 follow different conflict paths leaves the results
+essentially unchanged (Online Appendix~\ref{app:further}).
+
 Three other threats are easier to deal with. Reverse causation is impossible:
 conflict in a village cannot change where the ground shakes. Nor can villages
 change their behaviour in anticipation, because earthquakes cannot be predicted
@@ -1254,6 +1266,73 @@ changes.
   \caption{The standard estimate under estimators for staggered treatment}
   \label{tab:estimators}
   \resizebox{\textwidth}{!}{\input{tables/tab_wd_estimators_nb2005.tex}}
+\end{table}
+
+\paragraph{Village characteristics.} The main estimates include no village
+covariates. Table~\ref{tab:controls} adds thirteen characteristics measured in
+2005, before any cohort was exposed, each interacted with stack-by-wave
+effects so that villages that differed in size, services, livelihoods, work
+abroad or district ethnic polarisation may follow different conflict paths. The
+list follows the village correlates of conflict in \citet{barron_et_al2009}. The
+standard decline shrinks slightly, from 1.9 to 1.5 points on the gate and from
+1.6 to 1.3 points on the composite, and the history-adjusted estimates stay close
+to zero ($-0.05$ and $+0.1$ points). Adding the same characteristics measured in
+the current wave instead, which the earthquake may itself have changed, removes
+most of the standard decline ($-0.1$ and $-0.4$ points); we do not use this
+version, because it holds fixed part of what the earthquake does.
+% Sumber: 2. log/133_good_controls_nb2005.log; tabel dari do-file yang sama.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The effect of first exposure with and without village characteristics measured in 2005}
+  \label{tab:controls}
+  \resizebox{\textwidth}{!}{\input{tables/tab_wd_controls_nb2005.tex}}
+\end{table}
+
+\paragraph{Callaway and Sant'Anna with conflict history.} The estimator of
+\citet{callaway_santanna2021} can condition on pre-exposure covariates, but only
+on covariates common to every cohort. The only conflict history it can hold
+fixed is therefore the report in the 2005 wave, which precedes exposure for every
+cohort (Table~\ref{tab:csdid_history}). Doing so changes the estimate little,
+from $-1.4$ to $-1.0$ points on the gate and from $-1.8$ to $-1.5$ points on the
+composite, and adding the 2005 village characteristics leaves declines of 1.9 and
+2.2 points. This is what reversion predicts. What subsides after exposure is
+conflict reported in the waves just before it, not in 2005: in the 2021 cohort,
+which drives the result, the excess brawls were reported in 2014. In the stacked
+design, holding fixed only the last wave before exposure already halves the
+decline, and the full history removes it (Figure~\ref{fig:historylength}). An
+estimator that can condition only on the distant past cannot make that
+comparison, which is one reason we use the stacked design.
+% Sumber: 2. log/134_csdid_history_nb2005.log; tabel dari do-file yang sama.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The Callaway and Sant'Anna estimate conditioning on pre-exposure covariates}
+  \label{tab:csdid_history}
+  \resizebox{\textwidth}{!}{\input{tables/tab_wd_csdid_history_nb2005.tex}}
+\end{table}
+
+\paragraph{Imputation with the full conflict history.} The imputation estimator
+of \citet{borusyak_et_al2024} can hold the full history fixed when it is applied
+to the stacked data, because each comparison village then carries the history
+that matches each cohort (Table~\ref{tab:bjs_history}). It estimates the fixed
+effects from observations not yet exposed and imputes what exposed villages
+would have reported without the earthquake. Without the conflict history it
+finds declines of 1.3 points on both outcomes; with the full history the
+estimates are $+0.3$ points on both. A second estimator that does not rely on
+least-squares weighting therefore gives the same answer as the main design.
+This exercise also shows that 538 exposed villages in West Sumatra, first
+exposed in the 2008 and 2011 waves, carry no weight in any of our estimates:
+the province has only five unexposed villages in the hazard zones, and they
+have no usable reports before 2014. The stacked least-squares estimates are
+identical to six decimals with and without these villages.
+% Sumber: 2. log/135_bjs_history_nb2005.log; tabel dari do-file yang sama.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The imputation estimate with and without the full conflict history}
+  \label{tab:bjs_history}
+  \resizebox{0.85\textwidth}{!}{\input{tables/tab_wd_bjs_history_nb2005.tex}}
 \end{table}
 
 \paragraph{Villages outside the hazard zones.} The main sample is limited to the
