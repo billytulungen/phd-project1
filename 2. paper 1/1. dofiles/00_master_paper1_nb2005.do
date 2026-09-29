@@ -651,6 +651,11 @@ if `run_fig' {
     // and the sample map PRINTS the village count in its legend -- a stale number
     // baked inside a PDF, invisible to any sweep of main.tex.
     _pystep "B6.3" "`GIS_PYTHON'" "1. dofiles/gis/10_maps_timeline_nb2005.py"    // -> fig_map_sample / fig_map_treated / fig_timeline_cohorts
+    // Registered 2026-09-29 AT BIRTH. Variasi MMI antar-desa bertetangga dalam satu
+    // gempa (Palu 2018): peta regional + isoseismal, zoom Kota Palu, histogram
+    // |dMMI| pasangan bertetangga. Butuh drive BILLY (gpkg + raster ShakeMap), sama
+    // seperti B6.3. Belum di-\includegraphics di naskah mana pun.
+    _pystep "B6.3b" "`GIS_PYTHON'" "1. dofiles/gis/138_fig_event_mmi_palu_nb2005.py" // -> fig_event_mmi_palu_nb2005.pdf/.png
     // Registered 2026-08-09 AT BIRTH, deliberately. Empat diagnostik zz_* yang ada
     // (pretrend_questionnaire_artifact, pretrend_drop_wave2005, sensitivity_on_new_primary,
     // within_event_dose) tidak terdaftar di master mana pun, sehingga lognya berasal
