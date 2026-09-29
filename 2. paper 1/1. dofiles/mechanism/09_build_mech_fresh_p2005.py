@@ -52,6 +52,19 @@ Resulting incidence, all seven waves (matches the 5 previously-built waves to
    2021   0.2931  0.0200   0.0311
    2024   0.3298  0.0121   0.0314
 
+3. [2026-09-29, audit coding mekanisme] Three further fixes, verified against raw
+   files and questionnaires (quality_reports/plans/2026-09-29_mechanism-coding-fixes.md):
+   a. 2011 siskam_build (r1308a "Membangun pos keamanan lingkungan", 1=Ada) and
+      agri_income (r403a, 1=Pertanian) EXIST in podes11.dta but were never loaded,
+      so both looked "missing in 2011". Now loaded.
+   b. Count variables were summed to parents with groupby.sum(), which turns an
+      all-missing parent into 0 (n_linmas 2008: 11.6% zeros vs 3.4% raw). Now
+      sum(min_count=1) for n_linmas and n_tki only (the audited variables).
+   c. n_tki: the TKI gate has "3 = Tidak tahu" in 2014 (r403a) and 2018 (r402a);
+      the old fillna(0) coded "don't know" as zero migrants. Now missing.
+   Binary items (eq1/lt3) are UNCHANGED, so the crime outcomes used in the main
+   analyses are byte-identical to the pre-fix file (checked after rebuild).
+
 Output: 3. temp/mech_fresh_p2005.csv  (id_parent_2005, year_podes, vars)
 
 REGISTER IN MASTER as a _pystep immediately BEFORE B0.0 (M1), which is the
@@ -95,13 +108,14 @@ WAVES = {
          "crime_theft": (["r130301k"], eq1),
          "crime_robbery": (["r130302k"], eq1),
          "crime_assault": (["r130304k"], eq1),
+         "siskam_build": (["r1308a"], eq1), "agri_income": (["r403a"], eq1),
          "quake_self": (["r60104k2"], eq1),
          "quake_deaths": (["r60104k4"], "sum")}),
  2014: dict(files=[f"{B}/PODES 2014/podes14.dta"], key="r101+r102+r103+r104",
    vars={"gotong_any": (["r807a"], eq1), "siskam_build": (["r1304a"], eq1),
          "n_linmas": (["r1305"], cnt), "n_masjid": (["r803a"], cnt),
          "n_worship": (["r803a","r803c","r803d","r803f"], "sum"),
-         "n_tki": (["r403b1","r403b2"], "sum"), "agri_income": (["r404a"], eq1),
+         "n_tki": (["r403b1","r403b2"], "sum"), "tki_gate": (["r403a"], cnt), "agri_income": (["r404a"], eq1),
          "crime_theft": (["r1303a01"], eq1),
          "crime_robbery": (["r1303a02"], eq1),
          "crime_assault": (["r1303a06"], eq1),
@@ -113,7 +127,7 @@ WAVES = {
          "siskam_build": (["r1304a"], eq1), "n_linmas": (["r1305"], cnt),
          "n_masjid": (["r803a"], cnt),
          "n_worship": (["r803a","r803c","r803d","r803f"], "sum"),
-         "n_tki": (["r402b1","r402b2"], "sum"),
+         "n_tki": (["r402b1","r402b2"], "sum"), "tki_gate": (["r402a"], cnt),
          "crime_theft": (["r1303a01k3"], eq1),
          "crime_robbery": (["r1303a02k3"], eq1), "crime_assault": (["r1303a04k3"], eq1), "agri_income": (["r403a"], eq1),
          "quake_self": (["r601dk2"], eq1),
@@ -191,6 +205,10 @@ for year, w in WAVES.items():
         else:
             out[name] = tf(m[cols[0]])
     if "n_tki" in out: out["n_tki"] = out["n_tki"].fillna(0)
+    if "tki_gate" in out:   # [2026-09-29] gate "3 = Tidak tahu" -> jumlah TKI tidak diketahui
+        out.loc[out["tki_gate"] == 3, "n_tki"] = np.nan
+        print(f"[{year}] n_tki 'tidak tahu' -> missing: {(out['tki_gate'] == 3).sum():,}")
+        out = out.drop(columns="tki_gate")
     out["year_podes"] = year
     # map to id_parent_2005
     cwy = cw[cw.year_podes == str(year)][["wave_id", "id_parent_2005"]]
@@ -201,8 +219,15 @@ for year, w in WAVES.items():
 allw = pd.concat(frames, ignore_index=True)
 bins = ["gotong_any", "gotong_high", "siskam_build", "crime_theft", "crime_robbery", "crime_assault", "agri_income", "quake_self", "ew_disaster"]
 cnts = ["n_linmas", "n_masjid", "n_worship", "n_tki", "quake_deaths", "quake_loss"]
-agg = {**{b: "max" for b in bins if b in allw}, **{c: "sum" for c in cnts if c in allw}}
-pan = allw.groupby(["id_parent_2005", "year_podes"], as_index=False).agg(agg)
+g = allw.groupby(["id_parent_2005", "year_podes"])
+pan = g[[b for b in bins if b in allw]].max()
+# [2026-09-29] min_count=1 HANYA untuk variabel yang diaudit (n_linmas, n_tki): parent yang
+# seluruhnya kosong tetap kosong. Variabel hitungan lain (quake_deaths, quake_loss, n_masjid,
+# n_worship) sengaja dibiarkan sum() lama supaya konsumen Paper 1 tidak berubah diam-diam;
+# cacat yang sama pada quake_deaths/quake_loss (gelombang tanpa butir -> 0) dicatat terpisah.
+MC1 = [c for c in ["n_linmas", "n_tki"] if c in allw]
+pan = pan.join(g[MC1].sum(min_count=1))
+pan = pan.join(g[[c for c in cnts if c in allw and c not in MC1]].sum()).reset_index()
 pan.to_csv(f"{T}/mech_fresh_p2005.csv", index=False)
 print(f"\n[save] {T}/mech_fresh_p2005.csv rows={len(pan):,}")
 print(pan.groupby("year_podes").agg(n=("id_parent_2005","count"),

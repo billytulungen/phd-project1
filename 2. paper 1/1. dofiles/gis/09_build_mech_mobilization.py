@@ -112,6 +112,7 @@ def build_key(df, spec):
 
 cw = pd.read_csv(f"{T}/chain_crosswalk_to_2003.csv", dtype=str)
 frames = []
+raw_frames = []   # [2026-09-29] baris desa mentah, untuk keluaran berkunci induk 2005
 for year, w in WAVES.items():
     need = sorted({c for cols, _ in w["vars"].values() for c in cols})
     keycols = w["key"].split("+") if "+" in w["key"] else [w["key"]]
@@ -143,6 +144,7 @@ for year, w in WAVES.items():
             continue
         out[name] = tf(m[cols[0]])
     out["year_podes"] = year
+    raw_frames.append(out.copy())
     cwy = cw[cw.year_podes == str(year)][["wave_id", "id_parent_2003"]]
     out = out.merge(cwy, on="wave_id", how="inner")
     print(f"[{year}] rows={len(m):,} matched->parent={len(out):,}")
@@ -157,3 +159,20 @@ print(f"\n[save] {T}/mech_mobilization_nb2005.csv rows={len(pan):,}")
 print(pan.groupby("year_podes")[bins].mean().round(3).to_string())
 print("\nnonmissing shares by wave:")
 print(pan.groupby("year_podes")[bins].apply(lambda d: d.notna().mean()).round(3).to_string())
+
+# ── [2026-09-29] keluaran kedua: dikunci pada induk 2005 ─────────────────────────
+# Audit coding: B5.7 (09_mech_mobilization_nb2005.do) menggabungkan berkas berkunci
+# induk 2003 di atas ke panel podes_mmi_native_b2005.dta, yang kolom id_parent_2003-nya
+# berisi kode 2005 -> 17,1% baris tak berpasangan dan 841 kode berpotensi salah desa.
+# Berkas ini membangun indikator yang sama langsung ke induk 2005 lewat
+# chain_crosswalk_to_2005 (maks per induk, konvensi panel). Keluaran lama tidak diubah.
+cw5 = pd.read_csv(f"{T}/chain_crosswalk_to_2005.csv", dtype=str)
+raw = pd.concat(raw_frames, ignore_index=True)
+raw["year_podes"] = raw["year_podes"].astype(str)
+raw = raw.merge(cw5[["wave_id", "year_podes", "id_parent_2005"]].drop_duplicates(), on=["wave_id", "year_podes"], how="inner")
+print(f"\n[p2005] baris desa mentah terpetakan ke induk 2005: {len(raw):,}")
+raw["year_podes"] = raw["year_podes"].astype(int)
+pan5 = raw.groupby(["id_parent_2005", "year_podes"], as_index=False).agg({b: "max" for b in bins if b in raw})
+pan5.to_csv(f"{T}/mech_mobilization_p2005.csv", index=False)
+print(f"[save] {T}/mech_mobilization_p2005.csv rows={len(pan5):,}")
+print(pan5.groupby("year_podes")[bins].mean().round(3).to_string())

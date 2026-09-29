@@ -11,6 +11,13 @@
 *   signal_none    UP    villages losing signal entirely
 *   light_street   DOWN  night-time public lighting disrupted
 *                        (2018 item redesign: level break absorbed by wave FE)
+* [2026-09-29, audit coding] KUNCI DIPERBAIKI. Versi lama menggabungkan
+* 3. temp/mech_mobilization_nb2005.csv (dikunci pada induk 2003 ASLI, lewat
+* chain_crosswalk_to_2003) ke podes_mmi_native_b2005.dta, yang kolom
+* id_parent_2003-nya BERISI kode induk 2005 (rename di M1_dropin_2005_inputs.do).
+* Akibatnya 17,1% baris tak berpasangan dan 841 kode berpotensi menunjuk desa lain.
+* Kini memakai 3. temp/mech_mobilization_p2005.csv (produser yang sama, dikunci
+* pada induk 2005 lewat chain_crosswalk_to_2005). Hasil sebelum perbaikan TIDAK SAH.
 * (Brace-free.) Output: 2. log/09_mech_mobilization_nb2005.log
 ********************************************************************************
 version 19
@@ -30,7 +37,10 @@ log using "2. log/09_mech_mobilization_nb2005.log", replace text
 di as text "==== Mobilization-capacity mechanism battery (raw PODES) ===="
 di as text " Date: $S_DATE $S_TIME"
 
-import delimited "3. temp/mech_mobilization_nb2005.csv", clear stringcols(1)
+import delimited "3. temp/mech_mobilization_p2005.csv", clear stringcols(1)
+replace id_parent_2005 = string(real(id_parent_2005), "%010.0f") if !mi(real(id_parent_2005))
+rename id_parent_2005 id_parent_2003   // panel podes_mmi_native_b2005: kolom id_parent_2003 berisi kode 2005
+isid id_parent_2003 year_podes
 tempfile mech
 save `mech'
 
@@ -50,7 +60,10 @@ replace wave_num = 8 if year_podes == 2024
 drop if g_wave == 2
 gen byte D_treat = (wave_num >= g_wave & g_wave > 0)
 
-merge m:1 id_parent_2003 year_podes using `mech', keep(master match) nogenerate
+merge m:1 id_parent_2003 year_podes using `mech', keep(master match)
+count if _merge == 1
+di as text "  RESULT merge mobilisasi: baris panel tanpa pasangan = " r(N) " dari " _N " (" %5.2f 100*r(N)/_N "%)"
+drop _merge
 di as text "  N analysis: " _N
 summarize rd_pass_any rd_pass_allyr signal_strong signal_none light_street
 
