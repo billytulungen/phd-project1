@@ -4,6 +4,11 @@
 > Indonesia's Seismic Zone" sudah tidak dipakai (diganti 2026-07-07). Judul di
 > atas disalin dari `6. paper/paper1_journal.tex`, sumber kebenaran.
 
+> **Struktur berubah 2026-10-01.** Analisis yang dipakai sekarang adalah panel poligon a3
+> (`1. dofiles/a3_*`). Pipeline nb2005, master `00_master_paper1_nb2005.do`, `PIPELINE.md`, dan do-file
+> analisis lama sudah dipindah ke `../2z. paper 1 - tidak dipakai/`. Urutan kerja yang berlaku ada di
+> `00_BACA_DULU.md`. Bagian Status dan pipeline di bawah ini adalah riwayat desain nb2005.
+
 Konteks spesifik Paper 1. Standar umum (econometrics, do-file rules, stack, output) ada di root CLAUDE.md.
 
 ---
