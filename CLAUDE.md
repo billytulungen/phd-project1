@@ -33,11 +33,18 @@ Untuk konteks spesifik per paper, lihat CLAUDE.md di folder masing-masing paper.
 
 ---
 
-## 3. Estimator Defaults (NEVER deviate without instruction)
+## 3. Memilih Spesifikasi Estimasi (diputuskan 2026-10-06)
 
-- **Main:** `reghdfe` (LPM) `absorb(village_code year_podes)` `vce(cluster village_code)`
-- **Non-linear robustness:** `xtlogit` atau `clogit`
-- **Staggered DiD:** `csdid` + TWFE side by side — selalu keduanya
+**Tujuannya mencari kebenaran dan validitas internal, bukan hasil yang signifikan.** Spesifikasi, sampel, dan ukuran ditetapkan karena alasan desain sebelum melihat hasil; tidak ada pencarian spesifikasi sampai hasilnya "bagus". Hasil yang melemahkan klaim (tren sebelum perlakuan gagal, efek bergantung pada satu gempa atau kohort, uji yang nol) dilaporkan dan klaimnya disesuaikan, bukan disembunyikan.
+
+Tidak ada estimator atau spesifikasi yang dipatok. Spesifikasi dipilih karena **menjawab pertanyaan penelitian dan kredibel**, bukan karena kebiasaan atau daftar wajib. Yang dituntut:
+
+- **Desain sesuai struktur perlakuan:** bertahap atau tidak, menyerap atau berulang, biner atau kontinu, dan tingkat variasinya (desa, kabupaten, gempa). Pilih estimator yang asumsinya cocok dengan struktur itu (misalnya TWFE event study, stacked event study, Callaway–Sant'Anna, Sun–Abraham, BJS, dCdH, LP-DiD).
+- **Asumsi identifikasi dinyatakan dan diuji:** tren sebelum perlakuan, plasebo, atau uji lain yang relevan.
+- **Inferensi sesuai tingkat variasi perlakuan:** klaster pada tingkat penugasan perlakuan; bila jumlah unit perlakuan efektif sedikit (misalnya sedikit gempa), pakai inferensi yang sesuai (wild bootstrap, randomization inference, buang-satu).
+- **Ketahanan menjawab ancaman tertentu, bukan dekorasi:** untuk desain bertahap, periksa apakah kesimpulan berubah dengan estimator yang tahan heterogenitas; laporkan di teks utama bila berbeda, cukup di lampiran bila sama.
+- **Pilihan dan alasannya dicatat** di header do-file dan log sesi.
+- **Paper ekonomi, bukan ekonometrika:** metode dijelaskan singkat; pemeriksaan teknis ke lampiran.
 - **Significance:** tanpa bintang (pedoman AEA, diputuskan 2026-09-25). Laporkan SE dalam kurung; untuk hasil utama tambahkan CI 95%
 - **Detail specs & esttab format:** lihat `.claude/rules/stata-conventions.md`
 

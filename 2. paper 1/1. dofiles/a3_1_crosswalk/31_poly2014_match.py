@@ -1,10 +1,14 @@
 """31_poly2014_match.py (2026-09-30)
-Cocokkan desa PODES 2014 (mentah) ke poligon peta desa BPS 2014 (Batas_Desa_Terbaru_2014_BPS.shp, kode ID2013).
-Tingkat: P1 kode sama & nama cocok | P2 garis keturunan BPS 2013_x -> 2014_x (desa_2013_2018, histori 2014-2019)
-& nama cocok | P3 nama persis di kecamatan (kode 7 digit atau nama kec dalam kab), unik | P4 nama mirip >=0,8 di kec, unik |
-P5 desa pemekaran 2013-2014 tanpa poligon sendiri -> poligon INDUK-nya (garis keturunan BPS), ditandai berbagi.
-Satu poligon hanya boleh menjadi poligon 'sendiri' satu desa. Keluaran: 3. temp/trace2005/poly2014_match.parquet
+Match raw PODES 2014 villages to polygons of the BPS 2014 village map (Batas_Desa_Terbaru_2014_BPS.shp, code ID2013).
+Tiers: P1 same code and name matches | P2 BPS lineage 2013_x -> 2014_x (desa_2013_2018, history 2014-2019)
+and name matches | P3 exact name within the subdistrict (7-digit code, or subdistrict name within the district), unique |
+P4 name similarity >=0.8 within the subdistrict, unique |
+P5 village split 2013-2014 without its own polygon -> its parent's polygon (BPS lineage), flagged as shared.
+A polygon can be the own polygon of only one village. Output: 3. temp/trace2005/poly2014_match.parquet
 """
+import os as _os, sys as _sys
+if _os.environ.get('PYTHONHASHSEED') != '0':  # deterministic set/dict order -> reproducible assignment
+    _os.environ['PYTHONHASHSEED'] = '0'; _os.execv(_sys.executable, [_sys.executable] + _sys.argv)
 import pandas as pd, pyogrio, re, difflib
 from collections import defaultdict, Counter
 S = "/Volumes/BILLY/PhD-Archive/paper1-offload/00. rawdata/Map Indonesia (village)/Batas Desa BPS 2014/Batas_Desa_Terbaru_2014_BPS.shp"
@@ -22,7 +26,7 @@ g = pyogrio.read_dataframe(S, read_geometry=False).astype(str)
 g['pid'] = g.index.astype(str); g['code'] = g.ID2013.map(cid); g['n'] = g.DESA.map(n2); g['nk'] = g.KECAMATAN.map(n2)
 N = pd.read_parquet(f"{T}/names_raw.parquet"); R = N[N.wave == '2014'].copy()
 R['n'] = R.nm.map(n2); R['nk'] = R.nm_kec.map(n2)
-print('poligon', len(g), ' kode unik', g.code.nunique(), ' desa PODES 2014', len(R))
+print('polygons', len(g), ' unique codes', g.code.nunique(), ' PODES 2014 villages', len(R))
 match = {}; usedp = set(); tier = Counter()
 def take(i, p, tg): match[i] = (p, tg); usedp.add(p); tier[tg] += 1
 bycode = defaultdict(list)
@@ -32,9 +36,9 @@ rn = dict(zip(R.id, R.n)); rk = dict(zip(R.id, R.nk))
 for i in R.id:
     for q in bycode.get(i, []):
         if q.pid not in usedp and ok(q.n, rn[i]): take(i, q.pid, 'P1'); break
-# P2: garis keturunan 2013 -> 2014
+# P2: lineage 2013 -> 2014
 H = pd.read_excel(f"{C}/village_crosswalk_2013_2018/desa_2013_2018_1.xls", dtype=str)
-lin = defaultdict(set)   # kode 2014 -> kode 2013
+lin = defaultdict(set)   # 2014 code -> 2013 code
 for r in H.itertuples(index=False):
     r = r._asdict(); c13 = {cid(r[c]) for c in ['ID2013_1', 'ID2013_2']} - {''}
     for c in ['ID2014_1', 'ID2014_2']:
@@ -68,7 +72,7 @@ for i in [i for i in R.id if i not in match]:
     pool = {p for key in (i[:7], (i[:4], rk[i])) for p in bykec.get(key, []) if p not in usedp}
     good = [p for p in pool if sim(gp.at[p, 'n'], rn[i]) >= 0.8]
     if len(good) == 1: take(i, good[0], 'P4')
-# P5: pemekaran -> poligon induk (berbagi)
+# P5: village split -> parent polygon (shared)
 share = {}
 for i in [i for i in R.id if i not in match]:
     ps = set()
@@ -79,4 +83,4 @@ tier['tanpa'] = len(R) - len(match) - len(share)
 print(dict(tier))
 out = pd.DataFrame([(i, p, tg) for i, (p, tg) in {**match, **share}.items()], columns=['id2014', 'pid', 'tingkat'])
 out.to_parquet(f"{T}/poly2014_match.parquet")
-print('desa PODES 2014 berpoligon:', len(out), f"({100*len(out)/len(R):.2f}%)", ' poligon terpakai:', out.pid.nunique(), 'dari', len(g))
+print('PODES 2014 villages with a polygon:', len(out), f"({100*len(out)/len(R):.2f}%)", ' polygons used:', out.pid.nunique(), 'of', len(g))

@@ -4,16 +4,16 @@
 * Method: dissolve accurate BPS 2014 shapefile + maximal layered fill
 *         (L0 native id2005 / L1 MFD alt-vintage / L2 peta-2011 / L3 parent-2003),
 *         every fill province-validated. Coverage ~95.9%, GPS province-match ~98.2%.
-* Output: 3. temp/peta_desa_2005.gpkg  (key=id_parent_2005, + `source` column)
+* Output: 4. cleandata/peta_desa_2005.gpkg  (key=id_parent_2005, + `source` column)
 ********************************************************************************
 version 19
 unicode encoding set "utf-8"
 set more off
 capture log close
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise the
+* author's path. Added 2026-08-25 so replicators need not edit hundreds of
+* files. NB: Stata reads environment variables with `: environment NAME`;
+* "$PROJECT_ROOT" would be a Stata global macro, not the environment variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -26,7 +26,7 @@ di _dup(70) "="
 
 * -- Prerequisites -------------------------------------------------------------
 * peta_desa_2003.gpkg (L3 borrow source) + chain crosswalk (L3 mapping)
-capture confirm file "3. temp/peta_desa_2003.gpkg"
+capture confirm file "4. cleandata/peta_desa_2003.gpkg"
 if _rc != 0 {
     di as error "ERROR: peta_desa_2003.gpkg not found. Run 04_build_peta_b2003.do first."
     exit 1
@@ -38,15 +38,15 @@ if _rc != 0 {
 }
 
 * -- Build (skip if already present; delete .gpkg to force rebuild) -------------
-capture confirm file "3. temp/peta_desa_2005.gpkg"
+capture confirm file "4. cleandata/peta_desa_2005.gpkg"
 if _rc == 0 {
-    di "  peta_desa_2005.gpkg already exists — skipping."
-    di "  (delete 3. temp/peta_desa_2005.gpkg to force a rebuild)"
+    di "  peta_desa_2005.gpkg already exists, skipping."
+    di "  (delete 4. cleandata/peta_desa_2005.gpkg to force a rebuild)"
 }
 else {
     di "  Running build_peta_2005_from2014.py..."
     shell bash -c "source '/Users/billytulungen/gis-env/bin/activate' && python3 '1. dofiles/gis/build_peta_2005_from2014.py'"
-    confirm file "3. temp/peta_desa_2005.gpkg"
+    confirm file "4. cleandata/peta_desa_2005.gpkg"
 }
 
 * -- Verify: echo coverage summary lines from the Python log --------------------

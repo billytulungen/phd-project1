@@ -11,7 +11,7 @@
 *   - waves 2021/2024 + any residual: infer via the 2003 parent's unique
 *     id2005 child (~99% of 2003 parents have exactly one id2005 child);
 *     self-map where wave_id is itself a valid id2005.
-* Output: 3. temp/chain_crosswalk_to_2005.csv (wave_id, id_parent_2005,
+* Output: 4. cleandata/chain_crosswalk_to_2005.csv (wave_id, id_parent_2005,
 *   year_podes, anchor_method) + validation to log.
 ********************************************************************************
 version 19
@@ -19,10 +19,10 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise the
+* author's path. Added 2026-08-25 so replicators need not edit hundreds of
+* files. NB: Stata reads environment variables with `: environment NAME`;
+* "$PROJECT_ROOT" would be a Stata global macro, not the environment variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -112,7 +112,7 @@ save `map13to05'
 restore
 
 ********************************************************************************
-* B. DIRECT wave -> id2005 for 2005 (self), 2008 (idpodes), 2011 (idpodes11)
+* B. Direct wave -> id2005 for 2005 (self), 2008 (idpodes), 2011 (idpodes11)
 ********************************************************************************
 di as text _newline "=== B. Direct wave->id2005 (2005/2008/2011) ==="
 * 2005 self
@@ -388,10 +388,34 @@ bysort wave_id year_podes (id_parent_2005): keep if _n==1
 tempfile directmap
 save `directmap'
 
-* universe of wave villages from the verified 2003 crosswalk
+* Universe of wave villages: every PODES village 2005-2024, not only those with a valid 2003 parent.
+* Since build_chain_crosswalk.do drops 2003 parents that are not PODES 2003 villages (Step 5d), taking the
+* universe from the 2003 crosswalk would also drop villages that have a direct MFD map to 2005 or are
+* themselves PODES 2005 villages. The 2003 parent is attached where it exists and left empty otherwise.
 import delimited "3. temp/chain_crosswalk_to_2003.csv", clear varnames(1) stringcols(_all)
 destring year_podes, replace
 keep if year_podes >= 2005
+keep wave_id year_podes id_parent_2003
+duplicates drop wave_id year_podes, force
+tempfile cw03
+save `cw03'
+use "4. cleandata/podes_full_preaggregate.dta", clear
+keep if year_podes >= 2005
+keep id_raw_str year_podes
+capture confirm string variable id_raw_str
+if _rc tostring id_raw_str, replace format("%010.0f") force
+replace id_raw_str = string(real(id_raw_str), "%010.0f") if !mi(real(id_raw_str))
+rename id_raw_str wave_id
+recast int year_podes, force
+drop if strlen(wave_id) != 10
+duplicates drop wave_id year_podes, force
+merge 1:1 wave_id year_podes using `cw03', keepusing(id_parent_2003)
+qui count if _merge == 1
+di as text "  PODES villages 2005-2024 without a PODES 2003 parent (kept in universe): " r(N)
+qui count if _merge == 2
+di as text "  2003-crosswalk rows not in PODES 2005-2024 (kept): " r(N)
+drop _merge
+replace id_parent_2003 = "" if mi(id_parent_2003)
 * attach direct id_parent_2005 where we have it
 merge 1:1 wave_id year_podes using `directmap', keepusing(id_parent_2005 anchor_method) keep(1 3) nogen
 * infer via unique 2003 child for the rest
@@ -404,32 +428,32 @@ merge m:1 wave_id using `d2005', keepusing(id_parent_2005) update replace keep(1
 replace anchor_method = "self_2005" if (mi(anchor_method)|anchor_method=="") & !mi(id_parent_2005)
 
 ********************************************************************************
-* [2026-07-31 FIX] PODES-ROSTER SELF-ANCHOR.
+* [2026-07-31 fix] PODES-roster self-anchor.
 *
 * The self-map above draws its roster from `d2005', which is built from the BPS
 * MFD lineage DBFs. A village that exists in the actual PODES 2005 file but is
 * absent from those DBFs therefore never gets self-mapped, and whatever ancestor
 * the MFD asserts wins instead. The audit of 2026-07-31 found 1,071 such villages
 * (a floor; 1,385 without the same-name filter): they have their own PODES 2005
-* row, 87.4% appear in all seven waves under their own id with the SAME name, and
+* row, 87.4% appear in all seven waves under their own id with the same name, and
 * 0.0% survive as their own unit. 390 are fused into a different 2005 village's
 * cell, raising that cell's conflict rate to 5.61% against 2.49% elsewhere via the
 * (max) collapse, and 688 are orphaned onto a parent with no 2005 anchor row.
 *
-* Rule: a wave_id that appears in the PODES 2005 roster IS a 2005 village and must
+* Rule: a wave_id that appears in the PODES 2005 roster is a 2005 village and must
 * anchor to itself. Observed PODES identity outranks an inferred MFD ancestry.
 * Applied after the MFD self-map and before the fallback, so it overrides
 * direct_mfd and infer_unique_child but never manufactures an anchor.
 ********************************************************************************
-* GUARD: BPS also RECYCLES ids. The same 10-digit code can denote one village in
+* Guard: BPS also recycles ids. The same 10-digit code can denote one village in
 * 2005 and a different one in 2018, and the audit found that 22.9% of flipped ids
-* carry a different village NAME, which is exactly that case. Self-anchoring those
+* carry a different village name, which is exactly that case. Self-anchoring those
 * would be as wrong as the defect being fixed. So the rule is conditioned on name
 * agreement: anchor to self only when the wave's own village name still matches
 * the name that id carried in PODES 2005. Names are normalised (upper-cased,
 * non-alphanumerics stripped) before comparison.
 preserve
-    use "3. temp/podes_full_preaggregate.dta", clear
+    use "4. cleandata/podes_full_preaggregate.dta", clear
     keep if year_podes == 2005
     keep id_raw_str desa
     capture confirm string variable id_raw_str
@@ -446,7 +470,7 @@ restore
 
 * the wave's own name, to compare against the 2005 name for the same id
 preserve
-    use "3. temp/podes_full_preaggregate.dta", clear
+    use "4. cleandata/podes_full_preaggregate.dta", clear
     keep if year_podes >= 2005
     keep id_raw_str year_podes desa
     capture confirm string variable id_raw_str
@@ -481,13 +505,17 @@ di as text "         of the corrected, at a later wave              : " r(N)
 replace anchor_method  = "self_2005_podes" if _name_ok == 1 & id_parent_2005 != wave_id
 replace id_parent_2005 = wave_id            if _name_ok == 1
 drop _in_podes05 _nm05 _nmw _name_ok
-* BASE YEAR: every 2005 wave village IS its own 2005 parent by definition -> self-map
+* Base year: every 2005 wave village is its own 2005 parent by definition -> self-map
 replace id_parent_2005 = wave_id if year_podes==2005
 replace anchor_method  = "self_2005" if year_podes==2005
 * last resort: keep id_parent_2003 (documented) so nothing is dropped
 gen byte unresolved_2005 = mi(id_parent_2005) | id_parent_2005==""
 replace id_parent_2005 = id2003 if unresolved_2005
 replace anchor_method  = "fallback_2003" if unresolved_2005
+* no 2005 anchor and no valid 2003 parent: unmatched, not exported
+qui count if id_parent_2005 == "" | mi(id_parent_2005)
+di as text "  Dropping " r(N) " wave villages with neither a 2005 anchor nor a PODES 2003 parent"
+drop if id_parent_2005 == "" | mi(id_parent_2005)
 rename id2003 id_parent_2003
 
 ********************************************************************************
@@ -516,7 +544,7 @@ restore
 * export
 keep wave_id id_parent_2005 id_parent_2003 year_podes anchor_method
 order wave_id id_parent_2005 id_parent_2003 year_podes anchor_method
-export delimited "3. temp/chain_crosswalk_to_2005.csv", replace
-di as text _newline "  Saved: 3. temp/chain_crosswalk_to_2005.csv"
+export delimited "4. cleandata/chain_crosswalk_to_2005.csv", replace
+di as text _newline "  Saved: 4. cleandata/chain_crosswalk_to_2005.csv"
 di as text "==== DONE $S_DATE $S_TIME ===="
 log close

@@ -1,10 +1,10 @@
 ********************************************************************************
-* wd_tabfmt.do   (baru, 2026-09-27)
-* Program format angka untuk tabel naskah WD, mengikuti konvensi jurnal
-* ekonomi teratas: tiga desimal, tanda minus matematika (LaTeX $-$), tanpa
-* "-0.000". Dipanggil dengan: do "1. dofiles/auxiliary/wd_tabfmt.do"
-*   wdnum x [d]  -> r(s): angka x dengan d desimal (bawaan 3)
-*   wdse  x [d]  -> r(s): "(x)" untuk galat baku
+* wd_tabfmt.do   (new, 2026-09-27)
+* Number-formatting programs for the WD manuscript tables, following top
+* economics journal convention: three decimals, math minus sign (LaTeX $-$),
+* no "-0.000". Load with: do "1. dofiles/auxiliary/wd_tabfmt.do"
+*   wdnum x [d]  -> r(s): x with d decimals (default 3)
+*   wdse  x [d]  -> r(s): "(x)" for standard errors
 * Output: none
 ********************************************************************************
 capture program drop wdnum

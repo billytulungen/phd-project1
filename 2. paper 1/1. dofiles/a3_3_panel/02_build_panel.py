@@ -1,48 +1,55 @@
 """02_build_panel.py (2026-09-30)
-Panel analisis di atas poligon desa 2005 hasil rekonstruksi (crosswalk_trace2005_a3).
-Satuan = unit_id2005. Outcome satuan-gelombang = maksimum atas desa mentah anggota satuan di gelombang itu; bila satu
-anggota saja kosong, outcome satuan kosong.
-Sampel: satuan tertelusur 7 gelombang & berpoligon (panel == True); LENGKAP (34_orphan_parents.py: satu anak/pemekaran
-tak tertelusur -> induk dibuang; poligon bukan peta BPS 2011 & provinsi benar); KRB (in_sample == 1); gate teramati 7 gelombang.
-Nagari Sumbar 2011 hanya punya gate; conflict_any/theft satuan yang memuat nagari 2011 kosong di 2011.
-Keluaran: 4. cleandata/panel_poly2005_a3.dta, 3. temp/trace2005/panel_poly2005_a3_qa.txt
+Analysis panel on the reconstructed 2005 village polygons (crosswalk_trace2005_a3).
+Unit = unit_id2005. Unit-wave outcome = maximum over the unit's raw member villages in that wave; if any one
+member is missing, the unit outcome is missing.
+Sample: units traced in all 7 waves with a polygon (panel == True); complete (34_orphan_parents.py: one untraced
+child/split village -> parent dropped; polygon not from the BPS 2011 map and correct province); KRB (in_sample == 1);
+gate observed in all 7 waves.
+West Sumatra nagari 2011: all outcomes from the nagari and jorong files (01_raw_outcomes.py, since 2026-10-04).
+never_split = 1 if the unit has exactly one raw member village in every wave: the max over several members is
+mechanically higher, so estimates on never-split units check that village splitting does not drive the results.
+Output: 4. cleandata/panel_poly2005_a3.dta, 3. temp/trace2005/panel_poly2005_a3_qa.txt
 """
+import os as _os, sys as _sys
+if _os.environ.get('PYTHONHASHSEED') != '0':  # deterministic set/dict order -> reproducible assignment
+    _os.environ['PYTHONHASHSEED'] = '0'; _os.execv(_sys.executable, [_sys.executable] + _sys.argv)
 import pandas as pd
 R0 = "/Users/billytulungen/PhD Project/2. paper 1"
 T = f"{R0}/3. temp/trace2005"
+CD = f"{R0}/4. cleandata"
 WAVES = ['2005', '2008', '2011', '2014', '2018', '2021', '2024']
 qa = []
 def log(*a):
     s = ' '.join(str(x) for x in a); print(s, flush=True); qa.append(s)
 
-C = pd.read_csv(f"{T}/crosswalk_trace2005_a3.csv", dtype=str)
+C = pd.read_csv(f"{CD}/crosswalk_trace2005_a3.csv", dtype=str)
 O = pd.read_parquet(f"{T}/raw_outcomes.parquet")
-C['k'] = C.id_raw.str.zfill(10)   # 2 kode 2005 Paberiwai tak berpadding di crosswalk; outcome mentah berkunci zfill(10)
+C['k'] = C.id_raw.str.zfill(10)   # 2 Paberiwai 2005 codes are unpadded in the crosswalk; raw outcomes are keyed zfill(10)
 m = C.merge(O.rename(columns={'id': 'k'}), on=['wave', 'k'], how='left', indicator=True)
-log('crosswalk baris', len(C), '| cocok outcome', (m._merge == 'both').sum(), '| tanpa outcome', (m._merge == 'left_only').sum())
-# pengecualian terdokumentasi: 2 desa 2005 Paberiwai berbagi kode mentah 5302030010 di podes05 (outcome tak bisa dipisah);
-# satuannya (0530203010, 0053020309) sudah dibuang sebagai poligon salah provinsi -> outcome dibiarkan kosong
+log('crosswalk rows', len(C), '| with outcome', (m._merge == 'both').sum(), '| without outcome', (m._merge == 'left_only').sum())
+# documented exception: 2 Paberiwai 2005 villages share raw code 5302030010 in podes05 (outcomes cannot be separated);
+# their units (0530203010, 0053020309) are already dropped as wrong-province polygons -> outcome left missing
 assert set(m[m._merge == 'left_only'].unit_id2005) <= {'0530203010', '0053020309'}
-Y = ['gate', 'any', 'theft', 'robbery', 'assault']
+Y = ['gate', 'any', 'warga', 'desa', 'suku', 'vs_security', 'vs_govt', 'students', 'other', 'theft', 'theft_broad', 'robbery', 'assault']
 g = m.groupby(['unit_id2005', 'wave'])
 P = g[Y].max()
 miss = m[Y].isna().groupby([m.unit_id2005, m.wave]).any()
 P = P.mask(miss).reset_index()
 P['n_anggota'] = g.size().values
-log('satuan-gelombang', len(P), '| satuan', P.unit_id2005.nunique())
+log('unit-waves', len(P), '| units', P.unit_id2005.nunique())
 
-S = pd.read_csv(f"{T}/panel_poligon_status_lengkap_a3.csv", dtype=str)
+S = pd.read_csv(f"{CD}/panel_poligon_status_lengkap_a3.csv", dtype=str)
 S['panel_b'] = S.panel.eq('True'); S['lengkap_b'] = S.lengkap.eq('True')
 S['krb'] = pd.to_numeric(S.in_sample, errors='coerce').eq(1)
 u = S.groupby('unit_id2005').agg(panel=('panel_b', 'all'), lengkap=('lengkap_b', 'all'), krb=('krb', 'max'),
                                  n05=('id2005', 'size')).reset_index()
-log('satuan di status:', len(u), '| panel+poligon', u.panel.sum(), '| + lengkap', (u.panel & u.lengkap).sum(),
+log('units in status file:', len(u), '| panel+polygon', u.panel.sum(), '| + complete', (u.panel & u.lengkap).sum(),
     '| + KRB', (u.panel & u.lengkap & u.krb).sum())
 keep = set(u[u.panel & u.lengkap & u.krb].unit_id2005)
 P = P[P.unit_id2005.isin(keep)]
 nw = P.dropna(subset=['gate']).groupby('unit_id2005').wave.nunique()
 bal = set(nw[nw == 7].index)
-log('satuan KRB lengkap:', len(keep), '| gate teramati di 7 gelombang:', len(bal), f'({100*len(bal)/max(len(keep),1):.2f}%)')
+log('complete KRB units:', len(keep), '| gate observed in all 7 waves:', len(bal), f'({100*len(bal)/max(len(keep),1):.2f}%)')
 P = P[P.unit_id2005.isin(bal)].copy()
 assert len(P) == 7 * len(bal)
 P['wave_num'] = P.wave.map({w: i + 2 for i, w in enumerate(WAVES)}).astype(int)
@@ -50,14 +57,17 @@ P['year_podes'] = P.wave.astype(int)
 P['prov2'] = P.unit_id2005.str[:2]
 P['kab4'] = P.unit_id2005.str[:4]
 P = P.merge(u[['unit_id2005', 'n05']], on='unit_id2005', how='left')
-P = P.rename(columns={'unit_id2005': 'id_parent_2005', 'gate': 'conflict_gate', 'any': 'conflict_any', 'theft': 'crime_theft',
+P = P.rename(columns={'unit_id2005': 'id_parent_2005', 'gate': 'conflict_gate', 'any': 'conflict_any', 'warga': 'conflict_warga', 'desa': 'conflict_desa', 'suku': 'conflict_suku', 'vs_security': 'conflict_vs_security', 'vs_govt': 'conflict_vs_govt',
+                      'students': 'conflict_students', 'other': 'conflict_other', 'theft': 'crime_theft', 'theft_broad': 'crime_theft_broad',
                       'robbery': 'crime_robbery', 'assault': 'crime_assault'})
-for v in ['conflict_gate', 'conflict_any', 'crime_theft', 'crime_robbery', 'crime_assault']:
-    log(f'{v}: rerata per gelombang', P.groupby('wave')[v].mean().round(4).to_dict(), '| kosong', int(P[v].isna().sum()))
+P['never_split'] = (P.groupby('id_parent_2005').n_anggota.transform('max') == 1).astype(int)
+log('never-split units:', int(P.drop_duplicates('id_parent_2005').never_split.sum()), 'of', P.id_parent_2005.nunique())
+for v in ['conflict_gate', 'conflict_any', 'conflict_warga', 'conflict_desa', 'conflict_suku', 'conflict_vs_security', 'conflict_vs_govt', 'conflict_students', 'conflict_other', 'crime_theft', 'crime_theft_broad', 'crime_robbery', 'crime_assault']:
+    log(f'{v}: mean by wave', P.groupby('wave')[v].mean().round(4).to_dict(), '| missing', int(P[v].isna().sum()))
 d1 = P.drop_duplicates('id_parent_2005')
-log('desa 2005 tercakup:', int(d1.n05.sum()), '| satuan gabungan (>1 desa 2005):', int((d1.n05 > 1).sum()))
+log('2005 villages covered:', int(d1.n05.sum()), '| merged units (>1 2005 village):', int((d1.n05 > 1).sum()))
 P = P.drop(columns=['wave']).sort_values(['id_parent_2005', 'wave_num'])
 P['n05'] = P.n05.astype(int); P['n_anggota'] = P.n_anggota.astype(int)
 P.to_stata(f"{R0}/4. cleandata/panel_poly2005_a3.dta", write_index=False, version=118)
 open(f"{T}/panel_poly2005_a3_qa.txt", 'w').write('\n'.join(qa) + '\n')
-log('tersimpan: 4. cleandata/panel_poly2005_a3.dta baris', len(P))
+log('saved 4. cleandata/panel_poly2005_a3.dta, rows', len(P))

@@ -5,7 +5,7 @@ KRB spatial overlay at native 2005, 2008, and 2011 village boundaries.
 Mirrors 04b_krb_spatial_join.py but uses native boundary GeoPackages.
 
 Input:
-  - 3. temp/peta_desa_{2005,2008,2011}.gpkg       (built by build_peta_native.py)
+  - 4. cleandata/peta_desa_{2005,2008,2011}.gpkg       (built by build_peta_native.py)
   - KRB vector: 00. INDONESIA_kelas.gpkg
 
 Output:
@@ -36,7 +36,7 @@ warnings.filterwarnings("ignore")
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 ROOT     = Path(os.environ.get("PROJECT_ROOT", "/Users/billytulungen/PhD Project/2. paper 1"))
-ROOT_KRB = Path("/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/kawasan rawan gempa/vector")
+ROOT_KRB = Path(os.environ.get("KRB_ROOT", "/Users/billytulungen/PhD Project/0. dataset/gis/gempa bumi/kawasan rawan gempa/vector"))
 KRB_GPKG = ROOT_KRB / "00. INDONESIA_kelas.gpkg"
 # One fixed log path in mode "w" shared by every anchor meant the b2003 run
 # overwrote the 2008 and 2011 logs, destroying the only evidence those joins
@@ -52,7 +52,7 @@ _ALL_NATIVE_SPECS = [
     {"year": "2011", "layer": "peta_desa_2011", "key": "id_parent_2011"},
 ]
 
-# Optional command-line argument: python script.py 2005  → process only nb2005
+# Optional command-line argument: python script.py 2005  -> process only nb2005
 # Accepts "2005", "2008", "2011", or "nb2005", "nb2008", "nb2011"
 if len(sys.argv) > 1:
     _target = sys.argv[1].replace("nb", "")
@@ -136,7 +136,7 @@ def run_krb_overlay(peta_gpkg: Path, layer: str, key_col: str, year: str) -> pd.
         overlay["frag_area"] = overlay["geometry"].area
         log.info(f"  Overlay fragments: {len(overlay):,}  ({time.time()-t_start:.0f}s)")
     except Exception as e:
-        log.warning(f"  Overlay failed: {e} — falling back to centroid sjoin")
+        log.warning(f"  Overlay failed: {e}; falling back to centroid sjoin")
         peta_cent = peta_utm[[key_col,"prov_kode","kab_kode","geometry"]].copy()
         peta_cent["geometry"] = peta_cent["geometry"].centroid
         joined = gpd.sjoin(
@@ -185,8 +185,8 @@ def run_krb_overlay(peta_gpkg: Path, layer: str, key_col: str, year: str) -> pd.
     result["in_sample"] = (result["krb_kelas_num"].isin([3, 4])).astype(int)
     result.loc[result["krb_kelas_num"].isna(), "in_sample"] = pd.NA
 
-    log.info(f"  Total desa     : {len(result):,}")
-    log.info(f"  Ter-cover KRB  : {(result['no_krb_cover']==0).sum():,}")
+    log.info(f"  Total villages : {len(result):,}")
+    log.info(f"  Covered by KRB : {(result['no_krb_cover']==0).sum():,}")
     log.info(f"  in_sample==1   : {(result['in_sample']==1).sum():,}")
     log.info(f"  in_sample==0   : {(result['in_sample']==0).sum():,}")
     log.info(f"  in_sample NA   : {result['in_sample'].isna().sum():,}")
@@ -199,11 +199,10 @@ for spec in NATIVE_SPECS:
     yr    = spec["year"]
     layer = spec["layer"]
     key   = spec["key"]
-    gpkg  = ROOT / f"3. temp/peta_desa_{yr}.gpkg"
+    gpkg  = ROOT / f"4. cleandata/peta_desa_{yr}.gpkg"
 
-    if not gpkg.exists():
-        log.warning(f"  {gpkg.name} not found — run build_peta_native.py first. Skipping.")
-        continue
+    if not gpkg.exists():   # fail loudly: skipping left stale outputs in 4. cleandata and the master marked the step done
+        raise SystemExit(f"ERROR: {gpkg} not found (symlink to drive BILLY broken or map not built; see build_peta_native.py)")
 
     result = run_krb_overlay(gpkg, layer, key, yr)
 
@@ -216,5 +215,5 @@ for spec in NATIVE_SPECS:
     log.info(f"  Saved: {out_csv}  ({len(result):,} rows)")
 
 log.info("\n" + "=" * 70)
-log.info(f"DONE.  Total time: {(time.time()-t0)/60:.1f} menit")
+log.info(f"DONE.  Total time: {(time.time()-t0)/60:.1f} min")
 log.info("=" * 70)

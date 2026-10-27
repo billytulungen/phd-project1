@@ -1,0 +1,109 @@
+\section{Data construction}
+\label{app:data}
+
+\paragraph{Village panel.} We map every village in each PODES wave to the village of 2005 that contains it, following administrative splits through official crosswalks, name matching within subdistricts and village boundary maps, and merge split villages back into their 2005 parent. The panel keeps the 41,485 units that have a polygon, lie in the medium- or high-hazard seismic zones of the official hazard map, and report the mass-brawl question in all seven waves, giving 290,395 village-waves. A merged unit reports a brawl if any of its member villages does.
+
+\paragraph{Outcome.} The brawl indicator is the answer to the census question on whether any mass brawl occurred in the village during the previous twelve months. Later waves add questions on the type of the brawl; we use the first question because its wording does not change across waves.
+
+\paragraph{Sample.} Of the 41,485 units, 9,081 are excluded from the main sample: the 5,732 units in Aceh and a further 3,349 units outside Aceh that were shaken at MMI VI or above between April 2004 and June 2005 (7,653 such units in all, 4,304 of them in Aceh). This leaves 32,404 units. Of the 5,619 units first shaken at MMI VI or above after July 2005, 3,172 are in the main sample, and 2,878 belong to the eleven episodes that each first shook at least 60 main-sample units (Table~\ref{tab:sample}; Figure~\ref{M-fig:map} maps them).
+
+\begin{table}[htbp]\centering
+\caption{Sample construction}\label{tab:sample}
+\resizebox{0.95\textwidth}{!}{\input{tables/tab_sample_v3}}
+\tabnotes{\textit{Notes:} Village units are 2005 villages, with later splits merged back into their 2005 parent. Units shaken between April 2004 and June 2005 are excluded from the main sample because their first damaging shaking falls inside or just before the 2005 recall window. The Aceh units are analysed separately (Section~\ref{M-sec:robust}).}
+\end{table}
+
+\paragraph{Exposure.} ShakeMap gives MMI on a regular grid for each earthquake. We take the mean over grid cells inside each village polygon. Earthquakes since 1990 enter the catalogue, so that villages shaken before the panel starts are identified.
+
+\paragraph{News-based conflict data.} ACLED events for Indonesia from 2015 onwards \citep{raleigh_et_al2010} are placed in the 2005 village polygon that contains their coordinates; events located only at the province level are dropped, and polygons do not overlap, so no event is counted twice. Riots are ACLED's category for mob violence and violent demonstrations. For the validation, an ACLED event counts if it falls in the twelve calendar months of the village's census recall window. SNPK incidents of the conflict type for 2005--2014 \citep{barron_et_al2016} are mapped to 2005 subdistricts through their subdistrict codes, in the fifteen provinces that SNPK covers in every year; identity conflicts are the ethnic, religious and inter-village incidents among them. Because our subdistrict file records only the calendar year of each incident, the SNPK incident year $t-1$ covers eight (2008 wave, May enumeration) or nine (2011 and 2014, April enumeration) of the twelve months of the recall window of census wave $t$.
+
+\section{Pre-analysis plan, decision rules and deviations}
+\label{app:pap}
+
+The pre-analysis plan (PAP v3) was frozen on 19 October 2026 at 10:05 local time (SHA-256 \texttt{6fcd0d8c66ce2e137af9bbcb4ce3583d90c5c3a781969873d0623b26df998263}). The estimation code checks a checksum of the plan and refuses to run on real data if the plan has changed; before freezing, the same code ran only on placebo data. The plan and its hash were deposited at OSF after the estimates were computed, so the deposit does not by itself date the freeze. The plan discloses every result from earlier designs on the same panel that we had seen, including two-way fixed-effects and heterogeneity-robust estimates from $-0.010$ \citep[the estimator of][]{dechaisemartin_dhaultfoeuille2026} to $-0.017$ for the brawl indicator (Figure~\ref{M-fig:designs} shows two estimates from the same exploratory runs), the concentration of that decline in the 2021 cohort and in villages with a COVID-19 outbreak, the failure of pre-trend tests without that cohort, and an earlier version of the stacked design, whose n-weighted estimate was $-0.0065$ (standard error 0.0052) and whose episode-level estimates we had seen.
+
+Table~\ref{tab:rules} lists the pre-specified decision rules and how the results apply them. After freezing, we made the following changes, all recorded in a dated log: (i) a coding error in the aggregation routine treated coefficients with numerically zero standard errors as identified; corrected, it leaves the within-district specification identified for Cianjur 2022 only, and no other estimate changes; (ii) one robustness check had removed all villages shaken before April 2004 rather than only comparison villages, as the plan specifies; the plan's version is now reported and the other is labelled exploratory; (iii) one pre-specified reporting outcome (residents affected by disasters) had been omitted and was added; (iv) the plan's threshold rule for the no-increase statement was ambiguous about the reference rate in the subsample without the 2018--19 episodes, and we adopted the stricter reading; (v) we added an exploratory placebo version of the pre-trend tests (Table~\ref{tab:ripre}), motivated by the rejection of the district-clustered test for outcomes whose pre-shock path has no plausible link to conflict trends; (vi) the plan's robustness check without post-conflict provinces names Central Sulawesi and Maluku, while the code also dropped North Maluku; no shaken village lies in North Maluku, and its comparison villages belong only to the Ambon and Maluku 2023 stacks, which drop out entirely with Maluku, so the estimate is identical under the plan's definition; (vii) the plan names district agricultural output under the 2000 accounting base as the production outcome, and we also report the 2010-base series, which the plan did not name; (viii) in revision, we added three exploratory analyses: news-based conflict on the five most recent episodes, with riots fixed as the primary outcome before estimation but after the earlier result in item (ix) was known (Section~\ref{M-sec:news}), the validation of the census measure against news-based data (Table~\ref{tab:validation}), and the sensitivity of the bound to departures from parallel trends (Table~\ref{tab:honestdid}); (ix) the plan summarized an earlier analysis of ACLED data as too sparse to inform village fights, but that analysis, which compared villages first shaken in 2016--2024 with never-shaken villages, had found more riots in the first full year after shaking (imputation estimate $+0.0042$, standard error 0.0016, against a mean of 0.0010); we correct the summary here. Before freezing, two departures from the earlier work plan were recorded in the plan itself: an expected-damage index based on fragility curves was replaced by damage items reported in the census, because no verified fragility curves for Indonesian buildings were at hand, and the commodity-price control was added and made primary because its minimum detectable effect was smaller than that of the rainfall control.
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-specified decision rules and their application}\label{tab:rules}
+\begin{tabular}{p{0.45\textwidth}p{0.47\textwidth}}
+\toprule
+Rule & Application \\
+\midrule
+State that earthquakes do not ignite conflict if the upper 95\% placebo bound of $\beta_0$ is below 25\% of the pre-shock rate, and the same holds without the 2018--19 episodes & Not met under the stricter reading: 19\% for all episodes, 32\% of the subsample's own rate without 2018--19 (22\% of the full-sample rate). The bounds are reported instead \\
+If the primary and within-district estimates have opposite signs or exclude each other, report both and make no directional claim & Applied: $-0.0074$ against $+0.012$ (within-district, Cianjur only) \\
+Claim a causal decline only if the placebo $p<0.05$, the within-district estimate agrees, and pre-trends are not rejected & Not met: $p=0.52$ \\
+Claim a contrast between earthquakes and income shocks if at least one positive control has the predicted sign, passes the Holm rule and a clean lead placebo & Not met: export-crop price $p=0.20$ with the opposite sign; rainfall $p=0.56$ \\
+State the asset-versus-income interpretation only if damage reports rise, earthquake effects on agricultural income and district agricultural output (2000 base) include zero, and rainfall lowers district agricultural output & Not met: damage reports rise and the agricultural-income interval includes zero, but district output is higher in the shock year ($+0.073$, SE 0.016) with leads jointly $p<0.001$, and rainfall does not lower it ($-0.004$, $p=0.33$) \\
+Report significantly positive episodes & Bengkulu 2007: $+0.027$ (SE 0.008) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Exploratory placebo-footprint tests of pre-shock coefficients}\label{tab:ripre}
+\resizebox{0.9\textwidth}{!}{\input{tables/tab_ri_pretrend_v3}}
+\tabnotes{\textit{Notes:} Not pre-specified. Real coefficients from Equation~\eqref{M-eq:stack}; placebo distributions from the same 1,000 placebo footprints used for the headline estimate. The joint statistic sums squared coefficients standardized by their placebo standard deviations over all pre-shock bins (13 bins in 8 episodes) and is compared with the same statistic in each draw. $p$-values are two-sided, except for the joint statistic.}
+\end{table}
+
+\section{Placebo-footprint inference and power}
+\label{app:placebo}
+
+For each of 1,000 draws and each stack $s$, we draw a centre at random among the stack's comparison-eligible villages on the island holding most of the real shaken villages: main-sample villages that were not shaken at MMI IV or above by the episode and not at MMI VI or above during the stack's clean window, in any province of that island. The $n_s$ eligible villages nearest the centre become placebo-shaken. The pool and fixed-effect rules are applied to them exactly as to real shaken villages, and the stack-specific event-time coefficients are estimated. Because each stack is balanced, the coefficients equal those from weighted least squares on cell means of the outcome by pool, group and wave; this fast estimator reproduces \texttt{reghdfe} to within $10^{-13}$ on the first draw. The statistic aggregates the stack coefficients with the real weights $w_s$. Its distribution has mean $-0.0033$, standard deviation 0.0068 and 2.5 and 97.5 percentiles of $-0.017$ and $+0.009$; for the equal-weighted average, the standard deviation is 0.014.
+
+\section{Positive controls}
+\label{app:controls}
+
+\paragraph{Commodity prices.} The 2005 census asks for the village's leading commodity as free text when agriculture, mining or manufacturing is the main source of income. We map the text to commodities with fixed rules (for example, any entry containing \textit{sawit} to palm oil and \textit{karet} to rubber) and take, for multi-village units, the commodity of the most populous member. Export tree crops and their Pink Sheet series are rubber (TSR20), palm oil, cocoa, coffee (Robusta) and coconut (coconut oil); rice (Thai 5\%), maize, sugar, tobacco and tea are the other priced commodities. The shock is the log of the mean nominal dollar price over the twelve recall-window months minus its mean across the seven waves; its standard deviation is 0.32. Placebo price paths reshuffle each commodity's seven values across waves.
+
+\paragraph{Rainfall.} We use CHIRPS v2.0 monthly precipitation at 0.05 degrees \citep{funk_et_al2015}, averaged over cells inside each village polygon, or taken from the cell at the village's representative point when no cell centre falls inside it. Wet-season rainfall is the total over the November to April months that fall inside the recall window, expressed as a z-score against the same months in 1982--2004. Rain dependence is the share of rain-fed rice fields and cultivated dry fields in the 2005 total of irrigated rice fields, rain-fed rice fields and cultivated dry fields. Placebo seasons assign to each wave the z-scores of a randomly drawn base year. The minimum detectable effects at 80 percent power are 0.0032 per standard deviation for the export-crop price and 0.0047 per standard deviation for the rainfall interaction.
+
+\section{Additional tables}
+
+\begin{table}[htbp]\centering
+\caption{Pre-specified secondary outcomes}\label{tab:secondary}
+\resizebox{0.9\textwidth}{!}{\input{tables/tab_secondary_v3}}
+\tabnotes{\textit{Notes:} n-weighted coefficients from Equation~\eqref{M-eq:stack} with each outcome in place of the brawl indicator; standard errors clustered by 2005 district. Brawls between villages are recorded from 2008, so only episodes whose last pre-shock wave is 2008 or later enter.}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Rainfall: first stage and symmetric checks}\label{tab:rainother}
+\resizebox{0.9\textwidth}{!}{\input{tables/tab_rain_other_v3}}
+\tabnotes{\textit{Notes:} Village outcomes: main-sample villages, village and province-by-wave fixed effects, wet-season rainfall $z$ in the recall window; standard errors clustered by 2005 district. District agricultural GDP: 2005 districts, district and province-by-year fixed effects, population-weighted district mean of village wet-season $z$ for November to April of each year. NDVI: annual maximum, main-sample agricultural villages, village and province-by-year fixed effects. The provincial-funds response was not predicted.}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{District outcomes: agricultural output and public spending}\label{tab:district}
+\resizebox{\textwidth}{!}{\input{tables/tab_district_v3}}
+\tabnotes{\textit{Notes:} 2005 districts; column headers give the estimation years. Share shaken: population share of the district in villages shaken at MMI VI or above in year $t$ (repeat shocks included), with two leads and three lags; district and island-by-year fixed effects; standard errors clustered by district in parentheses. Agricultural GDP from INDO-DAPOER at constant prices; spending from the district budget realizations published by the Ministry of Finance.}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{News-based conflict in the year after the five most recent episodes (exploratory)}\label{tab:acled}
+\resizebox{\textwidth}{!}{\input{tables/tab_acled_stack_v3}}
+\tabnotes{\textit{Notes:} Not pre-specified. ACLED events placed in 2005 village polygons by their coordinates (events located only at province level dropped). Twelve-month periods relative to the calendar month of the earthquake, which is itself dropped; $k=0$ covers months 1 to 12 after it. Episodes: Lombok 2018, Palu 2018, Ambon 2019, Cianjur 2022 and Maluku 2023 (837 shaken villages), with the shaken, felt and comparison villages, pools and fixed effects of the main design. Coefficients from Equation~\eqref{M-eq:stack} aggregated with Equation~\eqref{M-eq:agg}; standard errors clustered by 2005 district. Placebo: 1,000 placebo footprints drawn with the rule of Section~\ref{M-sec:inference}; the interval inverts the test under a constant effect. Protests: the clustered variance matrix is singular, so only placebo inference is reported. The primary outcome (riots) was fixed before estimation, but after an earlier analysis of the same data had found riots rising (item ix of Appendix~\ref{app:pap}).}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Census brawl reports and news-based conflict (exploratory)}\label{tab:validation}
+\resizebox{\textwidth}{!}{\input{tables/tab_validation_v3}}
+\tabnotes{\textit{Notes:} Not pre-specified. Panel A: all 41,485 panel villages in the 2018, 2021 and 2024 waves; outcome, the village head reports a mass brawl; regressor, at least one ACLED event of the stated type in the village during the same twelve-month recall window. Panel B: 2005 subdistricts in the fifteen SNPK provinces, 2008, 2011 and 2014 waves; outcome, share of villages reporting a brawl, weighted by the number of villages; regressor, at least one SNPK incident of the stated type in the subdistrict in the stated calendar year. Standard errors clustered by 2005 district. Means with and without the event are unconditional.}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Sensitivity of the bound to departures from parallel trends (exploratory)}\label{tab:honestdid}
+\resizebox{0.85\textwidth}{!}{\input{tables/tab_honestdid_v3}}
+\tabnotes{\textit{Notes:} Not pre-specified. Relative-magnitudes bounds of \citet{rambachan_roth2023}: the departure from parallel trends between $k=-1$ and $k=0$ may be up to $\bar{M}$ times the departure between $k=-2$ and $k=-1$. Coefficients are n-weighted averages over the episodes with a $k=-2$ wave, with weights fixed across $k$, from the primary regression with district-clustered standard errors (not placebo inference). Pre-shock rates in shaken villages: 6.8 percent (eight episodes) and 4.6 percent (five episodes).}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Pre-shock coefficients by episode}\label{tab:preepisode}
+\resizebox{0.9\textwidth}{!}{\input{tables/tab_pretrend_episode_v3}}
+\tabnotes{\textit{Notes:} Coefficients from Equation~\eqref{M-eq:stack}, relative to $k=-1$, with standard errors clustered by 2005 district. Placebo $p$: share of the 1,000 placebo footprints of the same episode with a coefficient at least as extreme, two-sided (exploratory); 0.000 means that no draw was as extreme ($p<0.002$). Blank: the episode has fewer pre-shock waves.}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Aceh episodes}\label{tab:aceh}
+\resizebox{0.8\textwidth}{!}{\input{tables/tab_aceh_episode_v3}}
+\tabnotes{\textit{Notes:} Episodes in Aceh that first shook at least 60 villages at MMI VI or above, with a 2008 baseline (Section~\ref{M-sec:robust}). Coefficients from Equation~\eqref{M-eq:stack}, standard errors clustered by 2005 subdistrict because Aceh has too few districts. The n-weighted average is $-0.014$ (Table~\ref{M-tab:h1}). Blank $k=-2$: the episode has a single pre-shock wave.}
+\end{table}

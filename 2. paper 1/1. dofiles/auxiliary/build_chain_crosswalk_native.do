@@ -16,15 +16,15 @@
 *   2008    idpodes         village_crosswalk_1998_2013   (97.8%)
 *   2011    id2011_1        village_crosswalk_2010_2015   (97.8%)
 *
-* CORRECTION 2026-08-11. An earlier version of this header claimed idpodes11 in
-* the 1998-2013 file reaches only 79.6%, which was the measurement WITHOUT the
+* Correction 2026-08-11. An earlier version of this header claimed idpodes11 in
+* the 1998-2013 file reaches only 79.6%, which was the measurement without the
 * `id_podes11 -> idpodes11` rename that line 121 performs (7 of 34 province DBFs
 * use the underscore name, so eight provinces were silently absent). Measured
 * correctly, idpodes11 reaches 97.4%, essentially the same as id2011_1's 97.8%.
 * The CW10 anchor column is retained because it is marginally wider, but the
-* choice is a near-tie, not the four-fifths-versus-all gap once claimed. Note the
-* separate point that WAVE-2011 rows are keyed on idpodes11, not id2011_1: PODES
-* wave ids live in the idpodes11 code space.
+* choice is a near-tie, not the four-fifths-versus-all gap once claimed.
+* Separately, wave-2011 rows are keyed on idpodes11, not id2011_1: PODES wave
+* ids live in the idpodes11 code space.
 *
 * Routing per wave (waves < ANCHOR are not built):
 *   wave == ANCHOR : self-map, then the PODES-roster self-anchor fix
@@ -39,7 +39,7 @@
 * Output: 3. temp/chain_crosswalk_to_<ANCHOR>.csv
 *         (wave_id, id_parent_<ANCHOR>, id_parent_2003, year_podes, anchor_method)
 *
-* NOTE ON WAVE LABELS. chain_crosswalk_to_2003.csv labels the first wave 2003
+* Wave labels: chain_crosswalk_to_2003.csv labels the first wave 2003
 * (the BPS release label). The analysis panel labels it 2002 (the August 2002
 * field year). This file uses the BPS label throughout, matching its input.
 ********************************************************************************
@@ -48,10 +48,10 @@ clear all                        // must precede `unicode encoding set`: with da
 unicode encoding set "utf-8"     // still in memory that command fails with r(4),
 set more off                     // which is how a second call in one session dies
 capture log close
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise the
+* author's path. Added 2026-08-25 so replicators need not edit hundreds of
+* files. NB: Stata reads environment variables with `: environment NAME`;
+* "$PROJECT_ROOT" would be a Stata global macro, not the environment variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -592,7 +592,7 @@ merge m:1 wave_id using `dANCHOR', keepusing(id_parent_`ANCHOR') update replace 
 replace anchor_method = "self_`ANCHOR'" if (mi(anchor_method)|anchor_method=="") & !mi(id_parent_`ANCHOR')
 
 ********************************************************************************
-* D2. PODES-ROSTER SELF-ANCHOR (generalized from the 2026-07-31 fix)
+* D2. PODES-roster self-anchor (generalized from the 2026-07-31 fix)
 *
 * The self-map above draws its roster from the BPS MFD lineage. A village that
 * exists in the actual PODES <ANCHOR> file but is absent from those DBFs never
@@ -601,11 +601,11 @@ replace anchor_method = "self_`ANCHOR'" if (mi(anchor_method)|anchor_method=="")
 * different village's cell and inflating that cell's conflict rate through the
 * (max) collapse.
 *
-* Rule: a wave_id that appears in the PODES <ANCHOR> roster IS an anchor-year
+* Rule: a wave_id that appears in the PODES <ANCHOR> roster is an anchor-year
 * village and must anchor to itself. Observed PODES identity outranks inferred
 * MFD ancestry.
 *
-* GUARD: BPS also RECYCLES ids, so the same code can denote different villages
+* Guard: BPS also recycles ids, so the same code can denote different villages
 * in different years. Self-anchoring those would be as wrong as the defect being
 * fixed. The rule is therefore conditioned on village-name agreement between the
 * wave and the anchor year; names are upper-cased and stripped of separators
@@ -613,13 +613,13 @@ replace anchor_method = "self_`ANCHOR'" if (mi(anchor_method)|anchor_method=="")
 ********************************************************************************
 di as text _newline "=== D2. PODES-roster self-anchor ==="
 
-* podes_full_preaggregate labels the first wave 2003 (BPS release label), NOT
+* podes_full_preaggregate labels the first wave 2003 (BPS release label), not
 * 2002. Mapping the 2003 anchor to 2002 here made the roster empty and silently
 * turned the PODES-roster self-anchor fix into a no-op. Verified 2026-08-11.
 local ROSTER_YR = `ANCHOR'
 
 preserve
-    use "3. temp/podes_full_preaggregate.dta", clear
+    use "4. cleandata/podes_full_preaggregate.dta", clear
     keep if year_podes == `ROSTER_YR'
     keep id_raw_str desa
     capture confirm string variable id_raw_str
@@ -635,7 +635,7 @@ preserve
 restore
 
 preserve
-    use "3. temp/podes_full_preaggregate.dta", clear
+    use "4. cleandata/podes_full_preaggregate.dta", clear
     keep if year_podes >= `ROSTER_YR'
     keep id_raw_str year_podes desa
     capture confirm string variable id_raw_str
@@ -669,7 +669,7 @@ replace anchor_method       = "self_`ANCHOR'_podes" if _name_ok == 1 & id_parent
 replace id_parent_`ANCHOR'  = wave_id                if _name_ok == 1
 drop _in_podesA _nmA _nmw _name_ok
 
-* BASE YEAR: every anchor-wave village IS its own anchor parent by definition
+* Base year: every anchor-wave village is its own anchor parent by definition
 replace id_parent_`ANCHOR' = wave_id      if year_podes == `ANCHOR'
 replace anchor_method      = "self_`ANCHOR'" if year_podes == `ANCHOR'
 

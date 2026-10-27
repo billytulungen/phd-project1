@@ -3,11 +3,11 @@
 * Rebuild 3. temp/crosswalk_flags_nb2005.csv, the input to B4.14
 * (08_crosswalk_robust_nb2005.do).
 *
-* [2026-08-04] That file had NO producer anywhere in the codebase, live or
+* [2026-08-04] That file had no producer anywhere in the codebase, live or
 * archived. It survived only as a leftover in 3. temp/ from some run whose script
 * is gone, and the 2026-07-31 cleanup removed it. Everything it contains is
-* derivable from data that is still here, so it is reconstructed rather than
-* mourned. Reconstructing it also makes the appendix reflect the CORRECTED
+* derivable from data that is still here, so it is reconstructed. Reconstructing
+* it also makes the appendix reflect the corrected
 * crosswalk: the self-anchor fix of 2026-08-01 changed which parents are
 * pemekaran-affected, so a restored copy of the old file would have been wrong.
 *
@@ -17,7 +17,7 @@
 *   any_fallback  = 1 if the parent's crosswalk ever resolved via the weakest
 *                   method, anchor_method == "fallback_2003"
 *
-* The key is written as id_parent_2003, the LEGACY NAME the consumer merges on.
+* The key is written as id_parent_2003, the legacy name the consumer merges on.
 * Output: 3. temp/crosswalk_flags_nb2005.csv
 ********************************************************************************
 version 19
@@ -25,10 +25,10 @@ clear all
 unicode encoding set "utf-8"
 set more off
 capture log close
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise the
+* author's path. Added 2026-08-25 so replicators need not edit hundreds of
+* files. NB: Stata reads environment variables with `: environment NAME`;
+* "$PROJECT_ROOT" would be a Stata global macro, not the environment variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -50,7 +50,7 @@ tempfile split
 save `split'
 
 * ── any_fallback, from the crosswalk's own method label ───────────────────────
-import delimited "3. temp/chain_crosswalk_to_2005.csv", clear ///
+import delimited "4. cleandata/chain_crosswalk_to_2005.csv", clear ///
     stringcols(_all) varnames(1)
 keep id_parent_2005 anchor_method
 gen byte _fb = (anchor_method == "fallback_2003")

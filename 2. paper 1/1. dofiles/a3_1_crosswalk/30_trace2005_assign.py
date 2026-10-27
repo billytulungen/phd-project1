@@ -1,21 +1,27 @@
-"""30_trace2005_assign.py (2026-09-30)  -- versi penugasan (menggantikan union-find 11-19)
-Penelusuran desa survei PODES 2005 (68.637 kode) ke 2008-2024 lewat PASANGAN GELOMBANG BERURUTAN.
-Tiap pasangan (s -> t): tiap desa s mendapat paling banyak SATU penerus (kelanjutan) di t, satu-lawan-satu,
-dengan tingkat bukti berurutan:
-  T1 kode sama & nama cocok | T2 garis keturunan BPS (searah, induk->keturunan) & nama cocok |
-  T3 nama persis di kecamatan (kode 7 digit atau nama kec dalam kab) unik | T4 nama persis unik di keluarga
-  provinsi (>=5 huruf; nama kec mirip >=0,6, atau unik di kedua sisi) | T5 nama mirip >=0,80 di kecamatan, unik |
-  T6 garis keturunan BPS tanpa cocok nama, satu-satunya keturunan tersisa, kab sama/keluarga provinsi |
-  TJ (2008->2011 Sumbar) nama desa = nama jorong 2011 di kecamatan -> nagari induknya.
-Desa s tanpa penerus: GABUNG ke desa s' bila keturunan BPS/jorong-nya adalah penerus s' DAN kabupaten sama.
-Desa t sisa (bukan kelanjutan): ANAK dari desa s yang keturunan BPS-nya memuatnya (kab sama/keluarga prov).
-Masukan: 3. temp/trace2005/names_raw.parquet (10_names_by_wave.py), histori BPS & jorong di BILLY.
-Keluaran: 3. temp/trace2005/assign_links_a3.parquet, raw_to_unit_a3.parquet, trace2005_result_a3.parquet
+"""30_trace2005_assign.py (2026-09-30)  -- assignment version (replaces union-find 11-19)
+Traces PODES 2005 survey villages (68,637 codes) to 2008-2024 through consecutive wave pairs.
+In each pair (s -> t) every village in s gets at most one successor (continuation) in t, one-to-one,
+by evidence tier in order:
+  T1 same code and name matches | T2 BPS lineage (forward, parent->descendant) and name matches |
+  T3 exact name, unique within the subdistrict (7-digit code, or subdistrict name within the district) |
+  T4 exact name, unique within the province family (>=5 letters; subdistrict name similarity >=0.6, or unique
+  on both sides) | T5 name similarity >=0.80 within the subdistrict, unique |
+  T6 BPS lineage without a name match, only remaining descendant, same district/province family |
+  TJ (2008->2011 West Sumatra) village name = 2011 jorong name in the subdistrict -> its parent nagari.
+Village in s without a successor: merged (gabung) into village s' if its BPS/jorong descendant is the successor
+of s' and the district is the same.
+Leftover village in t (not a continuation): child (anak) of the village in s whose BPS descendants include it
+(same district/province family).
+Input: 3. temp/trace2005/names_raw.parquet (10_names_by_wave.py), BPS history and jorong files on BILLY.
+Output: 3. temp/trace2005/assign_links_a3.parquet, raw_to_unit_a3.parquet, trace2005_result_a3.parquet
 """
+import os as _os, sys as _sys
+if _os.environ.get('PYTHONHASHSEED') != '0':  # deterministic set/dict order -> reproducible assignment
+    _os.environ['PYTHONHASHSEED'] = '0'; _os.execv(_sys.executable, [_sys.executable] + _sys.argv)
 import pandas as pd, dbfread, glob, re, difflib
 from collections import defaultdict, Counter
 C = "/Volumes/BILLY/PhD-Archive/paper1-offload/00. rawdata/Crosswalks"
-P11 = "/Volumes/BILLY/PhD-Archive/paper1-offload/00. rawdata/PODES/PODES 2011"
+P11 = "/Users/billytulungen/PhD Project/2. paper 1/00. input/PODES/PODES 2011"
 T = "/Users/billytulungen/PhD Project/2. paper 1/3. temp/trace2005"
 W = ['2005', '2008', '2011', '2014', '2018', '2021', '2024']
 NUM = {'SATU':'1','SATO':'1','DUO':'2','DUA':'2','TIGO':'3','TIGA':'3','AMPEK':'4','EMPAT':'4','LIMO':'5','LIMA':'5','ANAM':'6','ENAM':'6','TUJUAH':'7','TUJUH':'7','SALAPAN':'8','DELAPAN':'8','SAMBILAN':'9','SEMBILAN':'9','I':'1','II':'2','III':'3','IV':'4','V':'5','VI':'6','VII':'7','VIII':'8','IX':'9','X':'10','XI':'11','XII':'12'}
@@ -25,10 +31,10 @@ def _tok(s):
     t = re.sub(PFX, ' ', s).split()
     return t if t else s.split()
 def n2(s):
-    """normalisasi utama: tanpa prefiks administratif, tanpa pemetaan angka"""
+    """main normalisation: drop administrative prefixes, no number mapping"""
     return ''.join(_tok(s))
 def n2num(s):
-    """normalisasi alternatif: angka Romawi/kata -> digit (nagari IV KOTO = AMPEK KOTO)"""
+    """alternative normalisation: Roman/word numerals -> digits (nagari IV KOTO = AMPEK KOTO)"""
     return ''.join(NUM.get(t, t) for t in _tok(s))
 def toks(s): return {t for t in _tok(s) if len(t) >= 4}
 def sim(a, b):
@@ -37,7 +43,7 @@ def sim(a, b):
 def _ok1(a, b):
     return bool(a) and bool(b) and (a == b or (min(len(a), len(b)) >= 4 and (a in b or b in a)) or sim(a, b) >= 0.75)
 def ok(a, b):
-    """a, b = kunci simpul (wave, id) ATAU string nama ternormalisasi"""
+    """a, b = node keys (wave, id) or normalised name strings"""
     if isinstance(a, tuple): return _ok1(nm[a], nm[b]) or _ok1(nmn[a], nmn[b])
     return _ok1(a, b)
 FAM = {'91':'PAPUA','92':'PAPUA','94':'PAPUA','95':'PAPUA','96':'PAPUA','97':'PAPUA','73':'SULSEL','76':'SULSEL','64':'KALTIM','65':'KALTIM',
@@ -46,13 +52,13 @@ fam = lambda i: FAM.get(i[:2], i[:2])
 def cid(x):
     try: return str(int(float(x))).zfill(10)
     except Exception: return ''
-# ---------------- data nama
+# ---------------- name data
 N = pd.read_parquet(f"{T}/names_raw.parquet")
 N['m'] = N.nm.map(n2); N['mn'] = N.nm.map(n2num); N['mk'] = N.nm_kec.map(n2); N['tk'] = N.nm.map(toks)
 nm = {(r.wave, r.id): r.m for r in N.itertuples()}; nmn = {(r.wave, r.id): r.mn for r in N.itertuples()}
 nk = {(r.wave, r.id): r.mk for r in N.itertuples()}; tk = {(r.wave, r.id): r.tk for r in N.itertuples()}
 raw = {w: N[N.wave == w].id.tolist() for w in W}; rs = {w: set(raw[w]) for w in W}
-# ---------------- graf garis keturunan BPS (berarah, vintage berurutan)
+# ---------------- BPS lineage graph (directed, vintages in order)
 ORD = ['2005','2006','SE06','2007','2007_2','2008_1','P08','2008_2','2009_1','2009_2','2010_1','2010_2','P11','2011_1','2011_2','2012_1','2012_2',
        '2013_1','2013_2','2014_1','2014_2','2015_1','2015_2','2016_1','2016_2','2017_1','2017_2','2018_1','2018_2','2019_1','2019_2','2020','2020_1','2020_2',
        '2021_1','2022','2023','M2024']
@@ -92,7 +98,7 @@ ATT = {'2005': ['2005','2006','SE06'], '2008': ['P08','2008_1','2008_2'], '2011'
 def starts(w, i):
     return [(v, i) for v in ATT[w] if (v, i) in hnm and (ok(hnm[(v, i)], nm[(w, i)]) or ok(hnm[(v, i)], nmn[(w, i)]))]
 def desc(w, i, t):
-    """kode mentah t yang merupakan keturunan BPS dari desa mentah (w,i)."""
+    """raw codes in t that are BPS descendants of raw village (w,i)."""
     tgt = set(ATT[t]); out = set(); seen = set(); st = starts(w, i)
     while st:
         x = st.pop()
@@ -102,15 +108,15 @@ def desc(w, i, t):
         if rank[x[0]] >= max(rank[v] for v in tgt): continue
         st.extend(fwd.get(x, ()))
     return out
-print('graf histori: simpul', len(hnm), flush=True)
-# jorong Sumbar 2011
+print('history graph: nodes', len(hnm), flush=True)
+# West Sumatra jorong 2011
 jr = pd.DataFrame(iter(dbfread.DBF(f"{P11}/mfd_podes_jorong2011.dbf", char_decode_errors='ignore'))).astype(str)
 jr['nag'] = jr.KODE_PROV.str.zfill(2) + jr.KODE_KAB.str.zfill(2) + jr.KODE_KEC.str.zfill(3) + jr.KODE_DESA.str.zfill(3)
 jr['nj'] = jr.NAMA_JORON.map(n2); jr['nk'] = jr.NAMA_KEC.map(n2)
 jor = defaultdict(set)
 for r in jr[jr.nag.isin(rs['2011'])].itertuples(): jor[(r.nag[:4], r.nk, r.nj)].add(r.nag); jor[(r.nag[:7], r.nj)].add(r.nag)
-# ---------------- penugasan per pasangan
-links = []   # (s, a, t, b, jenis, tingkat)
+# ---------------- assignment per wave pair
+links = []   # (s, a, t, b, type, tier)
 for s, t in zip(W, W[1:]):
     A = raw[s]; Bset = set(raw[t])
     cont = {}; used = set(); tier = Counter()
@@ -127,7 +133,7 @@ for s, t in zip(W, W[1:]):
         c = [b for b in D[a] if b not in used and ok((t, b), (s, a))]
         if len(c) >= 1:
             c.sort(key=lambda b: -sim(nm[(t, b)], nm[(s, a)])); take(a, c[0], 'T2')
-    # indeks sisa t
+    # index of unassigned t
     def rem_index():
         k7 = defaultdict(list); kn = defaultdict(list); fm = defaultdict(list)
         for b in raw[t]:
@@ -145,7 +151,7 @@ for s, t in zip(W, W[1:]):
             pool = (k7 if len(key) == 2 else kn).get(key, [])
             pool = [b for b in pool if b not in used]
             if len(pool) == 1 and cnt[key] == 1: take(a, pool[0], 'T3'); break
-    # T1b: kode sama, nama kecamatan sama, nama mirip >=0,7 atau berbagi kata >=4 huruf (dijalankan sesudah T3)
+    # T1b: same code, same subdistrict name, name similarity >=0.7 or a shared word of >=4 letters (runs after T3)
     for a in A:
         if a in cont or a not in Bset or a in used: continue
         if sim(nk[(t, a)], nk[(s, a)]) >= 0.8 and (sim(nm[(t, a)], nm[(s, a)]) >= 0.7 or tk[(t, a)] & tk[(s, a)]):
@@ -153,13 +159,17 @@ for s, t in zip(W, W[1:]):
     # T4
     k7, kn, fm = rem_index(); remA = [a for a in A if a not in cont]
     cfa = Counter((fam(a), nm[(s, a)]) for a in remA)
+    kabpair = {(a[:4], b[:4]) for a, b in cont.items() if ctier[a] in ('T1', 'T2') and a[:4] != b[:4]}
     for a in remA:
         n = nm[(s, a)]
         if len(n) < 5: continue
         pool = [b for b in fm.get((fam(a), n), []) if b not in used]
         if len(pool) == 1 and cfa[(fam(a), n)] == 1:
             b = pool[0]
-            if sim(nk[(t, b)], nk[(s, a)]) >= 0.6 or len(n) >= 6: take(a, b, 'T4')
+            # a long unique name is enough within the district; across districts (2026-10-03 review) the district pair
+            # must be backed by T1/T2 links in this wave pair, otherwise far-away namesakes get linked
+            same_kab = b[:4] == a[:4] or (a[:4], b[:4]) in kabpair
+            if sim(nk[(t, b)], nk[(s, a)]) >= 0.6 or (len(n) >= 6 and same_kab): take(a, b, 'T4')
     # T5
     remA = [a for a in A if a not in cont]
     byk = defaultdict(list)
@@ -175,7 +185,7 @@ for s, t in zip(W, W[1:]):
     for a in [a for a in A if a not in cont]:
         c = [b for b in D[a] if b not in used and (b[:4] == a[:4] or fam(b) == fam(a))]
         if len(c) == 1: take(a, c[0], 'T6')
-    # TJ jorong (Sumbar 2008->2011)
+    # TJ jorong (West Sumatra 2008->2011)
     jmap = {}
     if (s, t) == ('2008', '2011'):
         for a in A:
@@ -185,7 +195,7 @@ for s, t in zip(W, W[1:]):
         for a, b in jmap.items():
             if a not in cont and b not in used: take(a, b, 'TJ')
     rev = {b: a for a, b in cont.items()}
-    # gabung
+    # merge (gabung)
     for a in [a for a in A if a not in cont]:
         tg = set(b for b in D[a] if b in rev) | ({jmap[a]} if jmap.get(a) in rev else set())
         tg = [b for b in tg if rev[b][:4] == a[:4]]
@@ -194,7 +204,7 @@ for s, t in zip(W, W[1:]):
             links.append((s, a, t, tg[0], 'gabung', 'G')); tier['gabung'] += 1
         else: tier['hilang'] += 1
     for a, b in cont.items(): links.append((s, a, t, b, 'lanjut', ctier[a]))
-    # anak
+    # child (anak)
     par = defaultdict(set)
     for a in A:
         for b in D[a]:
@@ -209,7 +219,7 @@ for s, t in zip(W, W[1:]):
     print(s, '->', t, dict(tier), flush=True)
 L = pd.DataFrame(links, columns=['s', 'a', 't', 'b', 'jenis', 'tg'])
 L.to_parquet(f"{T}/assign_links_a3.parquet")
-# ---------------- satuan: telusuri dari desa 2005 lewat rantai kelanjutan; anak & gabung ikut satuan
+# ---------------- units: trace from 2005 villages along the continuation chain; children and merges join the unit
 par = {}
 def find(x):
     while par.setdefault(x, x) != x:
@@ -228,6 +238,6 @@ res['semua'] = res[['h' + w for w in W]].all(axis=1)
 res['unit_n05'] = res.groupby('unit').id2005.transform('size')
 res.to_parquet(f"{T}/trace2005_result_a3.parquet")
 pd.DataFrame([(w, i, str(find((w, i)))) for w in W for i in raw[w]], columns=['wave', 'id', 'unit']).to_parquet(f"{T}/raw_to_unit_a3.parquet")
-print('Desa survei 2005:', len(res), ' tertelusur 7 gelombang:', res.semua.sum(), f"({100*res.semua.mean():.2f}%)")
-print('hadir per gelombang:', {w: round(100 * res['h' + w].mean(), 2) for w in W})
-print('ukuran satuan:', res.drop_duplicates('unit').unit_n05.value_counts().sort_index().to_dict())
+print('2005 survey villages:', len(res), ' traced in all 7 waves:', res.semua.sum(), f"({100*res.semua.mean():.2f}%)")
+print('present per wave:', {w: round(100 * res['h' + w].mean(), 2) for w in W})
+print('unit size:', res.drop_duplicates('unit').unit_n05.value_counts().sort_index().to_dict())

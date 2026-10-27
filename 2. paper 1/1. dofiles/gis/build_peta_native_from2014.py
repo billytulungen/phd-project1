@@ -21,7 +21,7 @@ MFD column carrying the anchor identity and which lineage file holds it:
 ("reach" = share of that wave's PODES village codes that both appear in the
 anchor column and chain to a polygon surviving in the 2014 shapefile.)
 
-LAYERS, highest accuracy first:
+Layers, highest accuracy first:
   L0  native anchor   : 2014 polygons dissolved by the anchor MFD column
   L1  MFD alt-vintage : anchor codes missed by L0 are looked up in the other MFD
                         id columns and borrow that row's 2014 polygon. PODES
@@ -41,9 +41,9 @@ Input:
   - 00. rawdata/PODES/PODES 2021/podes21_desa_1.dta          (GPS validation)
   - 3. temp/chain_crosswalk_to_<Y>.csv                        (L2)
   - 3. temp/chain_crosswalk_to_2003.csv                       (L3 mapping)
-  - 3. temp/peta_desa_2003.gpkg                               (L3 geometry)
+  - 4. cleandata/peta_desa_2003.gpkg                               (L3 geometry)
 Output:
-  - 3. temp/peta_desa_<Y>.gpkg   (key = id_parent_<Y>, plus a `source` column)
+  - 4. cleandata/peta_desa_<Y>.gpkg   (key = id_parent_<Y>, plus a `source` column)
 """
 
 import os
@@ -83,8 +83,8 @@ PODESA   = PROJECT_ROOT / f"00. rawdata/PODES/PODES {ANCHOR}/podes{ANCHOR}_iddes
 PODES21  = PROJECT_ROOT / "00. rawdata/PODES/PODES 2021/podes21_desa_1.dta"
 CHAIN_A  = PROJECT_ROOT / f"3. temp/chain_crosswalk_to_{ANCHOR}.csv"
 CHAIN_03 = PROJECT_ROOT / "3. temp/chain_crosswalk_to_2003.csv"
-PETA2003 = PROJECT_ROOT / "3. temp/peta_desa_2003.gpkg"
-OUT_GPKG = PROJECT_ROOT / f"3. temp/peta_desa_{ANCHOR}.gpkg"
+PETA2003 = PROJECT_ROOT / "4. cleandata/peta_desa_2003.gpkg"
+OUT_GPKG = PROJECT_ROOT / f"4. cleandata/peta_desa_{ANCHOR}.gpkg"
 
 CRS = 4326
 KEY = f"id_parent_{ANCHOR}"
@@ -203,7 +203,7 @@ def dissolve_layer(assign: pd.DataFrame, label: str) -> gpd.GeoDataFrame:
     g["source"] = label
     return g
 
-# ══ STEP 3: L0 — native anchor dissolve ═══════════════════════════════════════
+# ══ STEP 3: L0, native anchor dissolve ═══════════════════════════════════════
 log.info(f"\nSTEP 3: L0 native {ANCHOR_COL}")
 lk = mfd_anchor[is_desa(mfd_anchor[ANCHOR_COL])].drop_duplicates("id2013_1")[["id2013_1", ANCHOR_COL]]
 lk = lk.rename(columns={"id2013_1": "id_shp", ANCHOR_COL: KEY})
@@ -212,7 +212,7 @@ covered = set(L0[KEY]) & UA
 log.info(f"  L0 polygons: {len(L0):,}  | covers {len(covered):,} PODES-{ANCHOR} "
          f"({len(covered)/len(UA)*100:.1f}%)")
 
-# ══ STEP 4: L1 — MFD alt-vintage fill (province-validated) ════════════════════
+# ══ STEP 4: L1, MFD alt-vintage fill (province-validated) ════════════════════
 log.info("\nSTEP 4: L1 MFD alt-vintage fill")
 missing = UA - set(L0[KEY])
 rows = []
@@ -221,11 +221,11 @@ for prio, col in enumerate(ALT_COLS):
     m = m[m[col].isin(missing)]
     # Province validation alone is far too weak here. Audited on the 2011 anchor:
     # of 267 L1 fills, only 61.8% carried the same village name as the polygon
-    # they borrowed and 50.6% sat in a different KECAMATAN. BPS resequences codes
+    # they borrowed and 50.6% sat in a different kecamatan. BPS resequences codes
     # between vintages, so the same 10 digits can denote different villages, and a
     # province gate cannot see that. Requiring the kecamatan prefix (first 7
     # digits) to agree removes the resequencing cases while keeping genuine
-    # pemekaran children, which stay inside their parent's kecamatan.
+    # split-off children, which stay inside their parent's kecamatan.
     m = m[m[col].str[:7] == m["id2013_1"].str[:7]]          # kecamatan validation
     m = m.rename(columns={col: KEY, "id2013_1": "id_shp"})
     m["prio"] = prio
@@ -239,9 +239,9 @@ if len(asg):
 else:
     best = asg
 L1 = dissolve_layer(best, "L1_mfd_altvintage")
-log.info(f"  L1 recovered: {len(L1):,} desa (kecamatan-validated)")
+log.info(f"  L1 recovered: {len(L1):,} villages (kecamatan-validated)")
 
-# ══ STEP 5: L2 — chain-crosswalk fill (province-validated) ════════════════════
+# ══ STEP 5: L2, chain-crosswalk fill (province-validated) ════════════════════
 # The chain carries fuzzy and manual tiers the raw MFD columns do not. Route:
 # anchor code <- wave-2014 PODES id (chain) <- id2013_1 (MFD 2010-2015) -> polygon.
 log.info("\nSTEP 5: L2 chain-crosswalk fill")
@@ -261,10 +261,10 @@ if still and CHAIN_A.exists():
     j = j.rename(columns={"id2013_1": "id_shp"})[["id_shp", KEY]].drop_duplicates()
     L2 = dissolve_layer(j, "L2_chain2014")
 elif not CHAIN_A.exists():
-    log.warning(f"  chain crosswalk not found ({CHAIN_A.name}) — L2 skipped")
-log.info(f"  L2 filled: {len(L2):,} desa (province-validated)")
+    log.warning(f"  chain crosswalk not found ({CHAIN_A.name}); L2 skipped")
+log.info(f"  L2 filled: {len(L2):,} villages (province-validated)")
 
-# ══ STEP 6: L3 — parent-2003 polygon borrow ═══════════════════════════════════
+# ══ STEP 6: L3, parent-2003 polygon borrow ═══════════════════════════════════
 log.info("\nSTEP 6: L3 parent-2003 borrow")
 done |= set(L2[KEY]) if len(L2) else set()
 still2 = UA - done
@@ -289,7 +289,7 @@ if still2:
                         "source": "L3_parent2003", "geometry": p03g[par]})
     if rws:
         L3 = gpd.GeoDataFrame(rws, geometry="geometry", crs=f"EPSG:{CRS}")
-log.info(f"  L3 borrowed: {len(L3):,} desa (parent-2003 polygon, province-validated)")
+log.info(f"  L3 borrowed: {len(L3):,} villages (parent-2003 polygon, province-validated)")
 
 # ══ STEP 7: Combine + export ══════════════════════════════════════════════════
 log.info("\nSTEP 7: Combine layers + export")
@@ -338,7 +338,7 @@ except Exception as e:
 
 assert cov / len(UA) >= MIN_COVERAGE, (
     f"Coverage {cov/len(UA):.1%} below the {MIN_COVERAGE:.0%} floor for anchor {ANCHOR} "
-    f"— investigate rather than lowering the floor")
+    f"; investigate rather than lowering the floor")
 peta.to_file(OUT_GPKG, driver="GPKG", layer=f"peta_desa_{ANCHOR}")
 assert OUT_GPKG.exists()
 log.info(f"\n  Saved: {OUT_GPKG.name} ({OUT_GPKG.stat().st_size/1e6:.1f} MB)"

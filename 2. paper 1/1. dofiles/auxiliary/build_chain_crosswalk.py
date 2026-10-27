@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-Build chain crosswalk: All PODES waves → 2003 parent village ID.
+Build chain crosswalk: All PODES waves -> 2003 parent village ID.
 
 Uses BPS Master File Desa (MFD) crosswalk files to trace village codes
 through administrative splits (pemekaran) back to their 2003 parent boundary.
 
 Sources:
-  1. village_crosswalk_1998_2013/*.dbf  → ID2003 ↔ ID2005 ↔ IDPODES(2008) ↔ IDPODES11/ID_PODES11(2011) ↔ ID2013_1
-  2. village_crosswalk_2010_2015/*.dbf  → ID2011_1 ↔ ID2013_1 ↔ IDPODES14(2014) ↔ ID2015_1
-  3. data_histori_2014_2_hingga_2019_2.xlsx → DESA2014_2 → DESA2018_1 (→2018)
-  4. hirarki_desa_2019_2020.dbf → hirarki_desa_2020.dbf → hirarki_desa_2021.dbf  (→2021)
-  5. village_crosswalk_2020_2024/mfd_2021*.csv + mfd_2024*.csv → supplemental 2021→2024 exact match
+  1. village_crosswalk_1998_2013/*.dbf  -> ID2003 <-> ID2005 <-> IDPODES(2008) <-> IDPODES11/ID_PODES11(2011) <-> ID2013_1
+  2. village_crosswalk_2010_2015/*.dbf  -> ID2011_1 <-> ID2013_1 <-> IDPODES14(2014) <-> ID2015_1
+  3. data_histori_2014_2_hingga_2019_2.xlsx -> DESA2014_2 -> DESA2018_1 (->2018)
+  4. hirarki_desa_2019_2020.dbf -> hirarki_desa_2020.dbf -> hirarki_desa_2021.dbf  (->2021)
+  5. village_crosswalk_2020_2024/mfd_2021*.csv + mfd_2024*.csv -> supplemental 2021->2024 exact match
   6. For 2024 remainder: Papua 2023 recode + code match to DESA2021_1
 
 Output: 3. temp/chain_crosswalk_to_2003.csv
@@ -58,7 +58,7 @@ mask = df_98_13['ID2003'].apply(is_village)
 df_98_13 = df_98_13[mask].copy()
 print(f"  Village-level records: {len(df_98_13)}")
 
-# ---- 2005: ID2003 → ID2005 ----
+# ---- 2005: ID2003 -> ID2005 ----
 xw_2005 = df_98_13[['ID2003', 'ID2005']].copy()
 xw_2005 = xw_2005[xw_2005['ID2005'].apply(is_village)]
 xw_2005 = xw_2005.rename(columns={'ID2005': 'wave_id', 'ID2003': 'id_parent_2003'})
@@ -66,7 +66,7 @@ xw_2005['year_podes'] = 2005
 xw_2005 = xw_2005.drop_duplicates(subset='wave_id', keep='first')
 print(f"  2005 mappings: {len(xw_2005)}")
 
-# ---- 2008: ID2003 → IDPODES ----
+# ---- 2008: ID2003 -> IDPODES ----
 xw_2008 = df_98_13[['ID2003', 'IDPODES']].copy()
 xw_2008 = xw_2008[xw_2008['IDPODES'].apply(is_village)]
 xw_2008 = xw_2008.rename(columns={'IDPODES': 'wave_id', 'ID2003': 'id_parent_2003'})
@@ -74,8 +74,8 @@ xw_2008['year_podes'] = 2008
 xw_2008 = xw_2008.drop_duplicates(subset='wave_id', keep='first')
 print(f"  2008 mappings (from 1998-2013): {len(xw_2008)}")
 
-# ---- 2011: ID2003 → PODES 2011 ID ----
-# CRITICAL: Column name varies across province files!
+# ---- 2011: ID2003 -> PODES 2011 ID ----
+# Column name varies across province files:
 #   'IDPODES11' (no underscore): 25 provinces (Java, Kalimantan, Sulawesi, Maluku, Papua, Bali/NTB/NTT)
 #   'ID_PODES11' (with underscore): 9 provinces (mostly Sumatera + DKI Jakarta)
 # Solution: merge both columns into a single working column.
@@ -94,7 +94,7 @@ xw_2011_a['year_podes'] = 2011
 xw_2011_a = xw_2011_a.drop_duplicates(subset='wave_id', keep='first')
 print(f"  2011 mappings (IDPODES11 + ID_PODES11 combined): {len(xw_2011_a)}")
 
-# ---- Build ID2013_1 → ID2003 reverse map (needed for all later chains) ----
+# ---- Build ID2013_1 -> ID2003 reverse map (needed for all later chains) ----
 map_2013_to_2003 = {}
 for _, row in df_98_13.iterrows():
     id03 = str(row['ID2003'])
@@ -103,11 +103,11 @@ for _, row in df_98_13.iterrows():
         if id13 not in map_2013_to_2003:
             map_2013_to_2003[id13] = id03
 
-print(f"  ID2013→ID2003 reverse map: {len(map_2013_to_2003)} entries")
+print(f"  ID2013->ID2003 reverse map: {len(map_2013_to_2003)} entries")
 
 
 # ================================================================
-# STEP 2: Load 2010-2015 crosswalk → supplement 2008/2011, build 2014
+# STEP 2: Load 2010-2015 crosswalk -> supplement 2008/2011, build 2014
 # ================================================================
 print("\n" + "=" * 60)
 print("STEP 2: Loading village_crosswalk_2010_2015...")
@@ -127,18 +127,18 @@ mask_10_15 = df_10_15['ID2013_1'].apply(is_village)
 df_10_15v = df_10_15[mask_10_15].copy()
 print(f"  Village-level records: {len(df_10_15v)}")
 
-# ---- Supplement 2011: ID2011_1 → ID2013_1 → ID2003 ----
+# ---- Supplement 2011: ID2011_1 -> ID2013_1 -> ID2003 ----
 xw_2011_b_rows = []
 for _, row in df_10_15v.iterrows():
     id11 = str(row.get('ID2011_1', ''))
     id13 = str(row.get('ID2013_1', ''))
     if is_village(id11) and is_village(id13):
-        # Chain: 2011 → 2013 → 2003
+        # Chain: 2011 -> 2013 -> 2003
         id03 = map_2013_to_2003.get(id13, id13)  # fallback: assume same as 2013
         xw_2011_b_rows.append({'wave_id': id11, 'id_parent_2003': id03, 'year_podes': 2011})
 
 xw_2011_b = pd.DataFrame(xw_2011_b_rows).drop_duplicates(subset='wave_id', keep='first')
-print(f"  2011 supplement (from 2010-2015 via 2013→2003): {len(xw_2011_b)}")
+print(f"  2011 supplement (from 2010-2015 via 2013->2003): {len(xw_2011_b)}")
 
 # Combine 2011: original + supplement (prioritize original)
 xw_2011_ids = set(xw_2011_a['wave_id'])
@@ -148,9 +148,9 @@ print(f"  2011 COMBINED: {len(xw_2011)} (was {len(xw_2011_a)}, +{len(xw_2011_new
 
 # ---- Supplement 2008: some IDPODES missing in 1998-2013, but 2010-2015 has ID2010_1 ----
 # 2010-2015 file has IDPODES14 but not IDPODES08. However, we can check if 2008 code
-# matches 2011 code (many do) — already captured. Skip 2008 supplement for now.
+# matches 2011 code (many do); already captured. Skip 2008 supplement for now.
 
-# ---- Build 2014: IDPODES14 → ID2013_1 → ID2003 ----
+# ---- Build 2014: IDPODES14 -> ID2013_1 -> ID2003 ----
 map_p14_to_2013 = {}
 for _, row in df_10_15v.iterrows():
     p14 = str(row.get('IDPODES14', ''))
@@ -164,14 +164,14 @@ for p14, id13 in map_p14_to_2013.items():
     xw_2014_rows.append({'wave_id': p14, 'id_parent_2003': id03, 'year_podes': 2014})
 
 xw_2014 = pd.DataFrame(xw_2014_rows).drop_duplicates(subset='wave_id', keep='first')
-print(f"  2014 mappings (PODES14→2013→2003): {len(xw_2014)}")
+print(f"  2014 mappings (PODES14->2013->2003): {len(xw_2014)}")
 
-# Build map for later: PODES14 code → 2003
+# Build map for later: PODES14 code -> 2003
 map_p14_to_2003 = dict(zip(xw_2014['wave_id'], xw_2014['id_parent_2003']))
 
 
 # ================================================================
-# STEP 3: Load 2014-2021 histori → chain to 2003
+# STEP 3: Load 2014-2021 histori -> chain to 2003
 # ================================================================
 print("\n" + "=" * 60)
 print("STEP 3: Loading data_histori_2014_2_hingga_2019_2.xlsx...")
@@ -189,13 +189,13 @@ print("  Loading hirarki_desa files...")
 df_19_20 = pd.DataFrame(list(dbfread.DBF(CROSSWALK_DIR_14_21 + "hirarki_desa_2019_2020.dbf", encoding='latin1')))
 df_20 = pd.DataFrame(list(dbfread.DBF(CROSSWALK_DIR_14_21 + "hirarki_desa_2020.dbf", encoding='latin1')))
 df_21 = pd.DataFrame(list(dbfread.DBF(CROSSWALK_DIR_14_21 + "hirarki_desa_2021.dbf", encoding='latin1')))
-print(f"  hirarki 2019→2020: {len(df_19_20)}")
+print(f"  hirarki 2019->2020: {len(df_19_20)}")
 print(f"  hirarki 2020: {len(df_20)}")
 print(f"  hirarki 2021: {len(df_21)}")
 
 # ---- Build all intermediate maps ----
 
-# DESA2018_1 → DESA2014_2 (from histori)
+# DESA2018_1 -> DESA2014_2 (from histori)
 map_2018_to_2014 = {}
 for _, row in df_histori.iterrows():
     d14 = str(row.get('DESA2014_2', ''))
@@ -203,7 +203,7 @@ for _, row in df_histori.iterrows():
     if is_village(d18) and is_village(d14):
         map_2018_to_2014[d18] = d14
 
-# DESA2018_2 → DESA2018_1 (from histori)
+# DESA2018_2 -> DESA2018_1 (from histori)
 map_18_2_to_18_1 = {}
 for _, row in df_histori.iterrows():
     d18_1 = str(row.get('DESA2018_1', ''))
@@ -211,7 +211,7 @@ for _, row in df_histori.iterrows():
     if is_village(d18_1) and is_village(d18_2):
         map_18_2_to_18_1[d18_2] = d18_1
 
-# DESA2019_2 → DESA2018_2 (from histori, reverse)
+# DESA2019_2 -> DESA2018_2 (from histori, reverse)
 map_19_2_to_18_2 = {}
 for _, row in df_histori.iterrows():
     d18_2 = str(row.get('DESA2018_2', ''))
@@ -219,7 +219,7 @@ for _, row in df_histori.iterrows():
     if is_village(d18_2) and is_village(d19_2):
         map_19_2_to_18_2[d19_2] = d18_2
 
-# DESA2020_1 → DESA2019_2 (from hirarki_desa_2019_2020)
+# DESA2020_1 -> DESA2019_2 (from hirarki_desa_2019_2020)
 map_20_1_to_19_2 = {}
 for _, row in df_19_20.iterrows():
     d19_2 = str(row['DESA2019_2'])
@@ -227,7 +227,7 @@ for _, row in df_19_20.iterrows():
     if is_village(d19_2) and is_village(d20_1):
         map_20_1_to_19_2[d20_1] = d19_2
 
-# DESA2020_2 → DESA2020_1 (from hirarki_desa_2020)
+# DESA2020_2 -> DESA2020_1 (from hirarki_desa_2020)
 map_20_2_to_20_1 = {}
 for _, row in df_20.iterrows():
     d20_1 = str(row['DESA2020_1'])
@@ -235,7 +235,7 @@ for _, row in df_20.iterrows():
     if is_village(d20_1) and is_village(d20_2):
         map_20_2_to_20_1[d20_2] = d20_1
 
-# DESA2021_1 → DESA2020_2 (from hirarki_desa_2021)
+# DESA2021_1 -> DESA2020_2 (from hirarki_desa_2021)
 map_21_1_to_20_2 = {}
 for _, row in df_21.iterrows():
     d20_2 = str(row['DESA2020_2'])
@@ -244,17 +244,17 @@ for _, row in df_21.iterrows():
         map_21_1_to_20_2[d21_1] = d20_2
 
 print(f"  Intermediate maps built:")
-print(f"    2018→2014: {len(map_2018_to_2014)}")
-print(f"    18_2→18_1: {len(map_18_2_to_18_1)}")
-print(f"    19_2→18_2: {len(map_19_2_to_18_2)}")
-print(f"    20_1→19_2: {len(map_20_1_to_19_2)}")
-print(f"    20_2→20_1: {len(map_20_2_to_20_1)}")
-print(f"    21_1→20_2: {len(map_21_1_to_20_2)}")
+print(f"    2018->2014: {len(map_2018_to_2014)}")
+print(f"    18_2->18_1: {len(map_18_2_to_18_1)}")
+print(f"    19_2->18_2: {len(map_19_2_to_18_2)}")
+print(f"    20_1->19_2: {len(map_20_1_to_19_2)}")
+print(f"    20_2->20_1: {len(map_20_2_to_20_1)}")
+print(f"    21_1->20_2: {len(map_21_1_to_20_2)}")
 
-# ---- Build 2018 → 2003 ----
+# ---- Build 2018 -> 2003 ----
 xw_2018_rows = []
 for d18, d14 in map_2018_to_2014.items():
-    # DESA2014_2 ≈ IDPODES14 (same year, semester 2 = end of year = PODES enumeration)
+    # DESA2014_2 ~ IDPODES14 (same year, semester 2 = end of year = PODES enumeration)
     id03 = map_p14_to_2003.get(d14)
     if not id03:
         # Try direct: d14 as 2003 code
@@ -263,11 +263,11 @@ for d18, d14 in map_2018_to_2014.items():
         xw_2018_rows.append({'wave_id': d18, 'id_parent_2003': id03, 'year_podes': 2018})
 
 xw_2018 = pd.DataFrame(xw_2018_rows).drop_duplicates(subset='wave_id', keep='first')
-print(f"\n  2018 mappings (2018→2014→2013→2003): {len(xw_2018)}")
+print(f"\n  2018 mappings (2018->2014->2013->2003): {len(xw_2018)}")
 
-# ---- Build 2021 → 2003 ----
+# ---- Build 2021 -> 2003 ----
 def chain_2021_to_2003(d21_1):
-    """Full chain: DESA2021_1 → 2020_2 → 2020_1 → 2019_2 → 2018_2 → 2018_1 → 2014_2 → 2003"""
+    """Full chain: DESA2021_1 -> 2020_2 -> 2020_1 -> 2019_2 -> 2018_2 -> 2018_1 -> 2014_2 -> 2003"""
     d20_2 = map_21_1_to_20_2.get(d21_1)
     if not d20_2: return None
     d20_1 = map_20_2_to_20_1.get(d20_2)
@@ -292,21 +292,21 @@ for d21 in all_2021_ids:
         xw_2021_rows.append({'wave_id': d21, 'id_parent_2003': id03, 'year_podes': 2021})
 
 xw_2021 = pd.DataFrame(xw_2021_rows).drop_duplicates(subset='wave_id', keep='first')
-print(f"  2021 mappings (full chain 2021→...→2003): {len(xw_2021)} out of {len(all_2021_ids)}")
+print(f"  2021 mappings (full chain 2021->...->2003): {len(xw_2021)} out of {len(all_2021_ids)}")
 
-# ---- Fallback 2021: Tier 2 supplement — coba 2021→2018 direct ----
-# Jika full 7-step chain gagal (link putus di tengah), banyak desa yang
-# sebenarnya STABLE dari 2018→2021 (kode sama) tapi tidak tercakup chain
-# karena hirarki files tidak lengkap.
-# Strategi: anggap DESA2021_1 = DESA2018_1 (stable), lalu chain 2018→2014→2003.
-# Ini valid karena: sebagian besar pemekaran 2018→2021 sudah tercakup hirarki;
-# sisanya yang gagal chain kemungkinan besar adalah desa stable.
-print(f"\n  Fallback 2021: mencoba asumsi DESA2021_1 = DESA2018_1 (stable) ...")
+# ---- Fallback 2021: Tier 2 supplement, try 2021 -> 2018 directly ----
+# When the full 7-step chain fails (a link breaks midway), many villages are
+# in fact stable from 2018 to 2021 (same code) but are missed by the chain
+# because the hirarki files are incomplete.
+# Approach: treat DESA2021_1 = DESA2018_1 (stable), then chain 2018 -> 2014 -> 2003.
+# Valid because most 2018-2021 village splits are already in the hirarki files;
+# the remaining chain failures are most likely stable villages.
+print(f"\n  Fallback 2021: trying the assumption DESA2021_1 = DESA2018_1 (stable) ...")
 xw_2021_resolved_ids = set(xw_2021['wave_id'])
 fallback_2021_rows = []
 for d21 in all_2021_ids:
     if d21 not in xw_2021_resolved_ids:
-        # Tier 2 supplement: asumsikan kode 2021 = kode 2018_1 → chain 2018→2014→2003
+        # Tier 2 supplement: assume 2021 code = 2018_1 code, then chain 2018 -> 2014 -> 2003
         d14 = map_2018_to_2014.get(d21)
         if d14:
             id03 = map_p14_to_2003.get(d14)
@@ -316,17 +316,17 @@ for d21 in all_2021_ids:
                 })
 
 xw_2021_fb = pd.DataFrame(fallback_2021_rows).drop_duplicates(subset='wave_id', keep='first')
-print(f"  Fallback 2021 (via 2018 direct): +{len(xw_2021_fb)} desa recovered")
+print(f"  Fallback 2021 (via 2018 direct): +{len(xw_2021_fb)} villages recovered")
 xw_2021 = pd.concat([xw_2021, xw_2021_fb], ignore_index=True)
 xw_2021 = xw_2021.drop_duplicates(subset='wave_id', keep='first')
-print(f"  2021 FINAL: {len(xw_2021)} mappings (dari {len(all_2021_ids)} total)")
+print(f"  2021 FINAL: {len(xw_2021)} mappings (of {len(all_2021_ids)} total)")
 
 # Build 2021 lookup for 2024 matching
 map_2021_to_2003 = dict(zip(xw_2021['wave_id'], xw_2021['id_parent_2003']))
 
 
 # ================================================================
-# STEP 4: Build 2024 → 2003 (via 2021 + Papua recode)
+# STEP 4: Build 2024 -> 2003 (via 2021 + Papua recode)
 # ================================================================
 print("\n" + "=" * 60)
 print("STEP 4: Building 2024 crosswalk...")
@@ -355,19 +355,19 @@ xw_2024_rows = []
 for _, row in df_2024.iterrows():
     d24 = str(row['wave_id'])
     d24_recoded = papua_recode_2024(d24)
-    # Match to 2021 code (most villages keep same code 2021→2024)
+    # Match to 2021 code (most villages keep same code 2021->2024)
     id03 = map_2021_to_2003.get(d24_recoded)
     if id03:
         xw_2024_rows.append({'wave_id': d24, 'id_parent_2003': id03, 'year_podes': 2024})
 
 xw_2024 = pd.DataFrame(xw_2024_rows).drop_duplicates(subset='wave_id', keep='first')
-print(f"  2024 mappings (2024→2021→...→2003): {len(xw_2024)}")
+print(f"  2024 mappings (2024->2021->...->2003): {len(xw_2024)}")
 
 # ---- Step 4b: Supplement via MFD 2020-2024 snapshots ----
 # The village_crosswalk_2020_2024 folder contains MFD snapshot CSVs (not crosswalks).
 # Strategy: load mfd_2021 as an additional source for map_2021_to_2003 coverage.
 # Any 2021 iddesa in mfd_2021 that already has a 2003 parent in map_2021_to_2003
-# → no new information. Only useful if mfd_2021 has iddesa values NOT covered by
+# -> no new information. Only useful if mfd_2021 has iddesa values NOT covered by
 # the hirarki_desa_2021.dbf chain (e.g., aggregates not in hirarki).
 # MFD CSVs also enable a hop-through-snapshots approach for 2024 stragglers.
 import glob
@@ -379,7 +379,7 @@ try:
         df_mfd21 = pd.read_csv(mfd21_files[0], dtype=str)
         df_mfd24 = pd.read_csv(mfd24_files[0], dtype=str)
 
-        # Normalize: ensure 'iddesa' column and filter to village-level (kddesa != '000')
+        # Normalize: make sure there is an 'iddesa' column and filter to village-level (kddesa != '000')
         for df in [df_mfd21, df_mfd24]:
             if 'iddesa' not in df.columns:
                 # Some CSVs have kdprov+kdkab+kdkec+kddesa instead
@@ -396,7 +396,7 @@ try:
         # Supplement map_2021_to_2003: mfd_2021 villages not yet in map
         mfd21_gap = mfd21_set - set(map_2021_to_2003.keys())
         print(f"  mfd_2021 villages not yet in map_2021_to_2003: {len(mfd21_gap)}")
-        # (These likely need fuzzy matching in Stata — no additional info available here)
+        # (These likely need fuzzy matching in Stata; no additional info available here)
 
         # Supplement xw_2024: 2024 villages still unmatched after Step 4
         resolved_2024 = set(xw_2024['wave_id'])
@@ -413,9 +413,9 @@ try:
         xw_2024 = pd.concat([xw_2024, xw_2024_supp], ignore_index=True).drop_duplicates(subset='wave_id', keep='first')
         print(f"  2024 FINAL (after MFD supplement): {len(xw_2024)} mappings")
     else:
-        print("  MFD 2020-2024 CSVs not found — skipping supplement")
+        print("  MFD 2020-2024 CSVs not found, skipping supplement")
 except Exception as e:
-    print(f"  MFD supplement failed ({e}) — skipping")
+    print(f"  MFD supplement failed ({e}), skipping")
 
 
 # ================================================================
@@ -436,17 +436,17 @@ all_xw['match_method'] = 'chain_bps'
 all_xw = all_xw.drop_duplicates(subset=['wave_id', 'year_podes'], keep='first')
 
 # ================================================================
-# STEP 5b: Direct-match fallback — Tier 1 supplement
-# Untuk stable villages (ID wave = ID 2003) yang tidak ter-cover
-# oleh chain BPS manapun. Ini adalah safety net terakhir di Python
-# sebelum fuzzy matching (Tier 3-5) dilakukan di Stata Stage 1.
+# STEP 5b: Direct-match fallback, Tier 1 supplement
+# For stable villages (wave ID = 2003 ID) not covered by any BPS chain.
+# This is the last safety net in Python before fuzzy matching (Tier 3-5)
+# runs in Stata Stage 1.
 #
-# LOGIKA: Jika suatu desa di wave X punya ID yang SAMA dengan ID
-# di universe 2003, maka ia adalah desa stable (tidak mekar, tidak
-# bergabung, tidak ganti kode). Map langsung: wave_id → id_parent = wave_id.
+# Logic: if a village in wave X has the same ID as a village in the 2003
+# universe, it is stable (no split, no merge, no code change).
+# Map directly: wave_id -> id_parent = wave_id.
 # ================================================================
 print("\n" + "=" * 60)
-print("STEP 5b: Direct-match fallback (Tier 1 supplement — stable villages)...")
+print("STEP 5b: Direct-match fallback (Tier 1 supplement, stable villages)...")
 
 df_2003_ids_set = set(xw_2003['wave_id'])  # universe 2003
 
@@ -457,10 +457,10 @@ for yr in [2005, 2008, 2011, 2014, 2018, 2021, 2024]:
     df_yr['wave_id'] = df_yr[id_col].str.zfill(10)
     df_yr = df_yr[df_yr['wave_id'].apply(is_village)]
 
-    # IDs yang SUDAH ada di crosswalk untuk wave ini
+    # IDs already in the crosswalk for this wave
     cw_yr_ids = set(all_xw[all_xw['year_podes'] == yr]['wave_id'])
 
-    # Stable gap: wave_id = 2003 ID, tapi belum masuk crosswalk wave ini
+    # Stable gap: wave_id = 2003 ID, but not yet in this wave's crosswalk
     stable_gap = df_yr[
         df_yr['wave_id'].isin(df_2003_ids_set) &
         ~df_yr['wave_id'].isin(cw_yr_ids)
@@ -470,41 +470,41 @@ for yr in [2005, 2008, 2011, 2014, 2018, 2021, 2024]:
     stable_gap['match_method']   = 'direct_stable'
 
     all_xw = pd.concat([all_xw, stable_gap], ignore_index=True)
-    print(f"  {yr}: +{len(stable_gap):,} stable villages added (ID sama dengan 2003)")
+    print(f"  {yr}: +{len(stable_gap):,} stable villages added (same ID as 2003)")
 
 all_xw = all_xw.drop_duplicates(subset=['wave_id', 'year_podes'], keep='first')
 
 # ================================================================
 # STEP 5c: Orphaned-parent name-based recovery
 # ----------------------------------------------------------------
-# NOTE (2026-03): Dianalisis dan TIDAK dijalankan.
-# 11,340 orphaned parents terdiri dari:
-#   87.1% → kec tidak ada di 2003 (genuinely new kecamatan, irreparable)
-#   12.6% → kec ada di 2003 tapi nama desa berbeda (desa mekar baru, bukan rename)
-#    0.2% → 26 kasus kec-unique (gain = 0 parents ke n_waves=8 setelah test)
-# Name matching tidak membantu karena desa mekar punya nama baru.
-# Solusi sebenarnya adalah Tipe B aggregation di Stage 2 Stata (collapse to 2003 borders),
-# persis seperti yang dilakukan Cassidy (2024). Ini di-handle di clean_podes_0024.do.
+# NOTE (2026-03): analysed and NOT run.
+# The 11,340 orphaned parents break down as:
+#   87.1% -> subdistrict absent in 2003 (genuinely new kecamatan, irreparable)
+#   12.6% -> subdistrict exists in 2003 but village name differs (new split village, not a rename)
+#    0.2% -> 26 subdistrict-unique cases (gain = 0 parents to n_waves=8 after testing)
+# Name matching does not help because split villages carry new names.
+# The real fix is Tipe B aggregation in Stata Stage 2 (collapse to 2003 borders),
+# as in Cassidy (2024). Handled in clean_podes_0024.do.
 # ================================================================
 
-print(f"\nFinal crosswalk by wave (setelah Step 5b):")
+print(f"\nFinal crosswalk by wave (after Step 5b):")
 summary = all_xw.groupby('year_podes').size()
 print(summary.to_string())
 print(f"\nTotal rows: {len(all_xw)}")
 
 # Save
 outpath = "3. temp/chain_crosswalk_to_2003.csv"
-# Banyak parents di crosswalk memiliki id_parent_2003 yang TIDAK ADA
-# di PODES 2003 CSV ("orphaned parents"). Ini terjadi karena BPS MFD
-# chain menetapkan kode 2003 untuk desa yang sebenarnya baru mekar
-# setelah 2003, atau kode kecamatannya berubah sehingga rantai putus.
+# Many parents in the crosswalk have an id_parent_2003 that does not exist
+# in the PODES 2003 CSV ("orphaned parents"). This happens because the BPS
+# MFD chain assigns a 2003 code to villages that actually split after 2003,
+# or because the subdistrict code changed and the chain broke.
 #
-# Strategi: untuk setiap orphaned parent, ambil wave_id-nya di wave
-# paling awal → cari nm_desa yang paling mirip di kab yang sama di
-# PODES 2003 → jika score >= 0.92, update id_parent_2003.
+# Approach: for each orphaned parent, take its wave_id in the earliest wave
+# -> find the most similar nm_desa in the same district in PODES 2003
+# -> if score >= 0.92, update id_parent_2003.
 #
-# Ini adalah Tier 5 (name-within-kabupaten) versi Python, menjangkau
-# desa-desa yang sudah punya id_parent_2003 (non-null) tapi orphaned.
+# This is a Python version of Tier 5 (name-within-kabupaten), reaching
+# villages that already have a non-null id_parent_2003 but are orphaned.
 # ================================================================
 print("\n" + "=" * 60)
 print("STEP 5c: Orphaned-parent name-based recovery...")
@@ -523,7 +523,7 @@ df03_ref['kab']       = df03_ref['wave_id'].str[:4]
 
 podes2003_ids = set(df03_ref['wave_id'])
 
-# Build lookup: kab_code → list of (wave_id, nm_desa_u, nm_kec_u)
+# Build lookup: kab_code -> list of (wave_id, nm_desa_u, nm_kec_u)
 kab_to_2003 = {}
 for _, r in df03_ref.iterrows():
     kab_to_2003.setdefault(r['kab'], []).append(
@@ -531,9 +531,9 @@ for _, r in df03_ref.iterrows():
 
 # --- Identify orphaned parents ---
 all_orphaned = set(all_xw['id_parent_2003']) - podes2003_ids
-print(f"Orphaned parents sebelum Step 5c: {len(all_orphaned):,}")
+print(f"Orphaned parents before Step 5c: {len(all_orphaned):,}")
 
-# For each orphaned parent: earliest wave occurrence → (wave_id, year)
+# For each orphaned parent: earliest wave occurrence -> (wave_id, year)
 orphan_rows = all_xw[all_xw['id_parent_2003'].isin(all_orphaned)].copy()
 orphan_rows['year_podes_int'] = orphan_rows['year_podes'].astype(int)
 orphan_earliest = (
@@ -544,7 +544,7 @@ orphan_earliest = (
 )
 
 # --- Build name cache for all non-2003 waves ---
-name_cache = {}   # (yr, wave_id) → (nm_desa_u, nm_kec_u, kab)
+name_cache = {}   # (yr, wave_id) -> (nm_desa_u, nm_kec_u, kab)
 for yr in [2005, 2008, 2011, 2014, 2018, 2021, 2024]:
     path = f"00. rawdata/PODES/PODES {yr}/podes{yr}_iddesa_gab.csv"
     df_yr = pd.read_csv(path, dtype=str)
@@ -557,7 +557,7 @@ for yr in [2005, 2008, 2011, 2014, 2018, 2021, 2024]:
             r['wave_id'][:4]
         )
 
-# Tipe A kab recode: new province code → pre-split kab code (for search)
+# Tipe A kab recode: new province code -> pre-split kab code (for search)
 _tipa = {
     '6501':'6407','6502':'6409','6503':'6410','6504':'6411','6571':'6471',
     '9201':'9108','9202':'9107','9203':'9106','9204':'9110','9205':'9109','9271':'9171',
@@ -569,7 +569,7 @@ _tipa = {
 }
 
 # --- Run name matching ---
-orphan_remap   = {}   # orphaned_id → corrected_2003_id
+orphan_remap   = {}   # orphaned_id -> corrected_2003_id
 orphan_scores  = {}   # for diagnostics
 n_no_cache     = 0
 n_no_kab       = 0
@@ -640,7 +640,7 @@ if orphan_remap:
 # two ID-only strategies:
 #
 #   5d-i:  wave_id IS a valid 2003 ID but chain_bps assigned a wrong
-#          (orphaned) parent. Override: wave_id → wave_id (direct).
+#          (orphaned) parent. Override: wave_id -> wave_id (direct).
 #          Cause: .dbf assigned a pre-pemekaran ID2003 for a village
 #          whose actual 2003 code matched the 2005 code (stable village).
 #
@@ -660,15 +660,15 @@ print("STEP 5d: Fixing residual orphaned parents (ID-based, no names)...")
 # valid_2003_set = df_2003_ids_set from Step 5b (universe of 2003 village IDs)
 valid_2003_set = df_2003_ids_set
 
-# Build prov+kec+desa → unique 2003 ID lookup
-# Key = prov([:2]) + kec+desa([4:]) — 8 chars
+# Build prov+kec+desa -> unique 2003 ID lookup
+# Key = prov([:2]) + kec+desa([4:]), 8 chars
 # Only keep entries with exactly ONE match in the 2003 universe.
-_suffix_uniq = {}   # key → id_parent_2003 (only if unique)
+_suffix_uniq = {}   # key -> id_parent_2003 (only if unique)
 _suffix_seen = set()
 for _id03 in valid_2003_set:
     _key = _id03[:2] + _id03[4:]
     if _key in _suffix_seen:
-        _suffix_uniq.pop(_key, None)   # ambiguous — remove
+        _suffix_uniq.pop(_key, None)   # ambiguous, remove
     else:
         _suffix_uniq[_key] = _id03
         _suffix_seen.add(_key)
@@ -681,7 +681,7 @@ for yr in [2005, 2008]:
 
     n_orph = int(mask_both.sum())
     if n_orph == 0:
-        print(f"  {yr}: no orphaned entries remaining — skip")
+        print(f"  {yr}: no orphaned entries remaining, skip")
         continue
 
     # ---- 5d-i: wave_id itself is a valid 2003 ID ----
@@ -704,13 +704,13 @@ for yr in [2005, 2008]:
     else:
         n_5dii = 0
 
-    print(f"  {yr}: {n_orph:,} orphaned → fixed {n_5di:,} direct_override "
+    print(f"  {yr}: {n_orph:,} orphaned -> fixed {n_5di:,} direct_override "
           f"+ {n_5dii:,} suffix_remap  (remaining orphaned: {n_orph-n_5di-n_5dii:,})")
 
 all_xw = all_xw.drop_duplicates(subset=['wave_id', 'year_podes'], keep='first')
 
 # Post-Step 5d: count parents now in valid 2003 set per wave
-print(f"\nAfter Step 5d — orphaned parents remaining per wave:")
+print(f"\nAfter Step 5d, orphaned parents remaining per wave:")
 for yr in [2005, 2008, 2011, 2014, 2018, 2021, 2024]:
     yr_int = int(yr)
     sub = all_xw[all_xw['year_podes'].astype(int) == yr_int]
@@ -721,11 +721,11 @@ for yr in [2005, 2008, 2011, 2014, 2018, 2021, 2024]:
 parent_nw_5c = all_xw.groupby('id_parent_2003')['year_podes'].nunique()
 n8_5c  = (parent_nw_5c == 8).sum()
 n1_5c  = (parent_nw_5c == 1).sum()
-print(f"\nSetelah Step 5c:")
+print(f"\nAfter Step 5c:")
 print(f"  Parents n_waves==8: {n8_5c:,}  (target: ~65,000 = 95%)")
 print(f"  Parents n_waves==1: {n1_5c:,}")
 
-print(f"\nFinal crosswalk by wave (setelah Step 5c):")
+print(f"\nFinal crosswalk by wave (after Step 5c):")
 summary = all_xw.groupby('year_podes').size()
 print(summary.to_string())
 print(f"\nTotal rows: {len(all_xw)}")
@@ -739,7 +739,7 @@ pn = all_xw.groupby('id_parent_2003')['year_podes'].nunique()
 print(f"\n=== BALANCED PANEL DIAGNOSTICS ===")
 print(f"Parents n_waves==8: {(pn==8).sum():,} ({(pn==8).sum()/68816*100:.1f}% of 2003 base)")
 print(f"Parents n_waves==1: {(pn==1).sum():,}")
-print(f"Per-kab merge rate akan dihitung terpisah di diagnostic script.")
+print(f"Per-kab merge rate is computed separately in the diagnostic script.")
 
 
 # ================================================================

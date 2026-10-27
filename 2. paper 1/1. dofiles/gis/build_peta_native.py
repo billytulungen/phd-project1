@@ -9,13 +9,13 @@ Input:
   - 3. temp/chain_crosswalk_to_2003.csv                                  (fallback)
 
 Output:
-  - 3. temp/peta_desa_2011.gpkg   (native 2011 boundaries, key=id_parent_2011)
-  - 3. temp/peta_desa_2008.gpkg   (native 2008 boundaries, key=id_parent_2008)
-  - 3. temp/peta_desa_2005.gpkg   (native 2005 boundaries, key=id_parent_2005)
+  - 4. cleandata/peta_desa_2011.gpkg   (native 2011 boundaries, key=id_parent_2011)
+  - 4. cleandata/peta_desa_2008.gpkg   (native 2008 boundaries, key=id_parent_2008)
+  - 4. cleandata/peta_desa_2005.gpkg   (native 2005 boundaries, key=id_parent_2005)
 
 Notes:
   - The 2011 BPS shapefile KODE2010 column = IDPODES11 native 2011 village codes.
-  - DBF files map IDPODES11 → IDPODES (2008 code) and IDPODES11 → ID2005 (2005 code).
+  - DBF files map IDPODES11 -> IDPODES (2008 code) and IDPODES11 -> ID2005 (2005 code).
   - For 8 provinces where DBF lacks IDPODES11: chain crosswalk fallback is used.
   - 2005/2008 boundaries are obtained by dissolving 2011 polygons by their ancestor code.
 """
@@ -50,7 +50,7 @@ log = logging.getLogger()
 SHP_2011  = ROOT / "00. rawdata/Map Indonesia (village)/Admin_Desa_Indonesia_BPS_2011/Admin_Desa_Indonesia_BPS_2011.shp"
 DBF_DIR   = ROOT / "00. rawdata/Crosswalks/village_crosswalk_1998_2013"
 CHAIN_XW  = ROOT / "3. temp/chain_crosswalk_to_2003.csv"
-OUT_DIR   = ROOT / "3. temp"
+OUT_DIR   = ROOT / "4. cleandata"
 OUT_2011  = OUT_DIR / "peta_desa_2011.gpkg"
 OUT_2008  = OUT_DIR / "peta_desa_2008.gpkg"
 OUT_2005  = OUT_DIR / "peta_desa_2005.gpkg"
@@ -94,15 +94,15 @@ if n_invalid > 0:
 shp_vil = shp_vil.reset_index(drop=True)
 
 # ══════════════════════════════════════════════════════════════════════════════
-# STEP 2: Load DBF files — build KODE2010 → (IDPODES, ID2005) lookup
+# STEP 2: Load DBF files, build KODE2010 -> (IDPODES, ID2005) lookup
 # ══════════════════════════════════════════════════════════════════════════════
 log.info("\nSTEP 2: Load DBF files and build native code lookups")
 
 dbf_files = sorted(DBF_DIR.glob("*.dbf"))
 log.info(f"  DBF files found: {len(dbf_files)}")
 
-rows_podes11 = []   # IDPODES11 → IDPODES, ID2005
-rows_podes   = []   # IDPODES   → ID2005 (for provinces without IDPODES11)
+rows_podes11 = []   # IDPODES11 -> IDPODES, ID2005
+rows_podes   = []   # IDPODES   -> ID2005 (for provinces without IDPODES11)
 
 n_with_podes11 = 0
 n_without_podes11 = 0
@@ -136,63 +136,63 @@ for dbf_path in dbf_files:
             df["ID2005"]    = norm(df["ID2005"])
             df_vil = df[df["IDPODES11"].str[-3:] != "000"].copy()
             df_vil = df_vil[df_vil["IDPODES11"] != "0000000000"].copy()
-            # No IDPODES column — IDPODES = IDPODES11 for this province (no 2008 split)
+            # No IDPODES column: IDPODES = IDPODES11 for this province (no 2008 split)
             df_vil["IDPODES"] = df_vil["IDPODES11"]
             rows_podes11.append(df_vil[["IDPODES11","IDPODES","ID2005"]].dropna())
 
         elif has_podes and has_2005:
-            # Province without IDPODES11 — store IDPODES → ID2005 for fallback
+            # Province without IDPODES11: store IDPODES -> ID2005 for fallback
             n_without_podes11 += 1
             df["IDPODES"] = norm(df["IDPODES"])
             df["ID2005"]  = norm(df["ID2005"])
             df_vil = df[df["IDPODES"].str[-3:] != "000"].copy()
             df_vil = df_vil[df_vil["IDPODES"] != "0000000000"].copy()
             rows_podes.append(df_vil[["IDPODES","ID2005"]].dropna())
-            log.info(f"  {dbf_path.name}: no IDPODES11 (prov {prov}) — using IDPODES→ID2005 fallback")
+            log.info(f"  {dbf_path.name}: no IDPODES11 (prov {prov}); using IDPODES->ID2005 fallback")
 
     except Exception as e:
-        log.warning(f"  {dbf_path.name}: error — {e}")
+        log.warning(f"  {dbf_path.name}: error: {e}")
 
 log.info(f"  DBF files with IDPODES11  : {n_with_podes11}")
 log.info(f"  DBF files without IDPODES11: {n_without_podes11}")
 
-# Build primary lookup: KODE2010 (≈ IDPODES11) → (IDPODES, ID2005)
+# Build primary lookup: KODE2010 (~ IDPODES11) -> (IDPODES, ID2005)
 if rows_podes11:
     lkp11 = pd.concat(rows_podes11, ignore_index=True)
     # Keep first occurrence per IDPODES11 (deduplicate)
     lkp11 = lkp11.drop_duplicates(subset="IDPODES11", keep="first")
-    log.info(f"\n  Primary lookup (IDPODES11→IDPODES,ID2005): {len(lkp11):,} entries")
+    log.info(f"\n  Primary lookup (IDPODES11->IDPODES,ID2005): {len(lkp11):,} entries")
 else:
     lkp11 = pd.DataFrame(columns=["IDPODES11","IDPODES","ID2005"])
 
-# Build fallback: IDPODES → ID2005 (for provinces without IDPODES11)
+# Build fallback: IDPODES -> ID2005 (for provinces without IDPODES11)
 if rows_podes:
     lkp_podes = pd.concat(rows_podes, ignore_index=True)
     lkp_podes = lkp_podes.drop_duplicates(subset="IDPODES", keep="first")
-    log.info(f"  Fallback lookup (IDPODES→ID2005)         : {len(lkp_podes):,} entries")
+    log.info(f"  Fallback lookup (IDPODES->ID2005)         : {len(lkp_podes):,} entries")
 else:
     lkp_podes = pd.DataFrame(columns=["IDPODES","ID2005"])
 
 # ══════════════════════════════════════════════════════════════════════════════
-# STEP 3: Load chain crosswalk — fallback for provinces without IDPODES11
+# STEP 3: Load chain crosswalk, fallback for provinces without IDPODES11
 # ══════════════════════════════════════════════════════════════════════════════
 log.info("\nSTEP 3: Load chain crosswalk for fallback mapping")
 chain = pd.read_csv(CHAIN_XW, dtype=str)
 for col in ["wave_id","id_parent_2003"]:
     chain[col] = chain[col].astype(str).str.strip().str.zfill(10)
 
-# Build: KODE2010-like (chain year=2011) → id_parent_2003
+# Build: KODE2010-like (chain year=2011) -> id_parent_2003
 chain11 = chain[chain["year_podes"] == "2011"][["wave_id","id_parent_2003"]].copy()
 chain11 = chain11.rename(columns={"wave_id":"KODE2010_11","id_parent_2003":"p2003_via_2011"})
 chain11 = chain11.drop_duplicates(subset="KODE2010_11")
 log.info(f"  Chain 2011 entries: {len(chain11):,}")
 
-# Build: chain year=2008 → id_parent_2003 (for IDPODES → id_parent_2003 fallback)
+# Build: chain year=2008 -> id_parent_2003 (for IDPODES -> id_parent_2003 fallback)
 chain08 = chain[chain["year_podes"] == "2008"][["wave_id","id_parent_2003"]].copy()
 chain08 = chain08.rename(columns={"wave_id":"IDPODES_08","id_parent_2003":"p2003_via_2008"})
 chain08 = chain08.drop_duplicates(subset="IDPODES_08")
 
-# Build: chain year=2005 → id_parent_2003 (for ID2005 → id_parent_2003 fallback)
+# Build: chain year=2005 -> id_parent_2003 (for ID2005 -> id_parent_2003 fallback)
 chain05 = chain[chain["year_podes"] == "2005"][["wave_id","id_parent_2003"]].copy()
 chain05 = chain05.rename(columns={"wave_id":"ID2005_05","id_parent_2003":"p2003_via_2005"})
 chain05 = chain05.drop_duplicates(subset="ID2005_05")
@@ -200,7 +200,7 @@ log.info(f"  Chain 2008 entries: {len(chain08):,}")
 log.info(f"  Chain 2005 entries: {len(chain05):,}")
 
 # Build fallback id_parent_2008: for provinces without IDPODES11,
-# use KODE2010 → p2003 (from chain11) → IDPODES (from chain08, first match per p2003)
+# use KODE2010 -> p2003 (from chain11) -> IDPODES (from chain08, first match per p2003)
 # This handles the majority of stable villages (no split between 2008 and 2011)
 p2003_to_idpodes08 = (
     chain08[["IDPODES_08","p2003_via_2008"]]
@@ -218,7 +218,7 @@ p2003_to_id2005 = (
 # ══════════════════════════════════════════════════════════════════════════════
 log.info("\nSTEP 4: Assign native 2008/2005 codes to 2011 shapefile polygons")
 
-# Join primary lookup (DBF-based: KODE2010 → IDPODES + ID2005)
+# Join primary lookup (DBF-based: KODE2010 -> IDPODES + ID2005)
 shp_vil = shp_vil.merge(
     lkp11.rename(columns={"IDPODES11":"KODE2010"}),
     on="KODE2010",
@@ -232,7 +232,7 @@ log.info(f"  Needing fallback            : {n_missing:,}")
 
 # For unmatched polygons: use chain fallback
 if n_missing > 0:
-    # Join chain11 (KODE2010 → p2003)
+    # Join chain11 (KODE2010 -> p2003)
     unmatched_mask = shp_vil["IDPODES"].isna()
     shp_vil.loc[unmatched_mask, "p2003_chain"] = shp_vil.loc[
         unmatched_mask, "KODE2010"
@@ -372,7 +372,7 @@ log.info(f"  peta_desa_2011 polygons   : {len(peta_2011):,}")
 log.info(f"  peta_desa_2008 polygons   : {len(dissolved_2008):,}  (dissolved by IDPODES/2008)")
 log.info(f"  peta_desa_2005 polygons   : {len(dissolved_2005):,}  (dissolved by ID2005/2005)")
 log.info(f"  native_code_lookup.csv    : {len(xw):,} entries")
-log.info(f"  Total time                : {(time.time()-t0)/60:.1f} menit")
+log.info(f"  Total time                : {(time.time()-t0)/60:.1f} min")
 log.info("=" * 70)
 log.info("DONE.")
 

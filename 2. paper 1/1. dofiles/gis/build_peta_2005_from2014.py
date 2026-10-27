@@ -1,34 +1,34 @@
 """
 build_peta_2005_from2014.py
 ===========================
-Bangun peta desa NATIVE 2005 (key=id_parent_2005) dari shapefile BPS 2014 yang
-akurat, dengan LAYERED FILL maksimal + validasi province per layer.
-Menggantikan peta_desa_2005.gpkg lama (basis shapefile 2011, coverage 85%).
+Build the native 2005 village map (key=id_parent_2005) from the accurate BPS 2014
+shapefile, with a maximal layered fill and province validation in every layer.
+Replaces the old peta_desa_2005.gpkg (2011 shapefile base, 85% coverage).
 
-STRATEGI LAYERED (prioritas akurasi tinggi -> rendah):
-  L0  native id2005      : polygon 2014 di-dissolve by ID2005 (leluhur 2005 langsung)
-  L1  MFD alt-vintage    : kode PODES-2005 yg tak match ID2005 dicari di kolom MFD
-                           lain (ID2003/IDPODES11/IDPODES/ID2002) -> pinjam polygon
-                           2014-nya. PODES 2005 iddesa_gab = campuran vintage kode.
-                           Divalidasi: province kode == province polygon.
-  L2  peta 2011 fill     : sisa yg ada di peta 2011 lama -> dipakai, centroid
-                           divalidasi jatuh di province yang benar.
-  L3  parent-2003 borrow : sisa yg chain ke id_parent_2003 -> pinjam polygon
-                           peta_desa_2003 (akurat). Province divalidasi.
+Layers (highest to lowest accuracy):
+  L0  native id2005      : 2014 polygons dissolved by ID2005 (direct 2005 ancestor)
+  L1  MFD alt-vintage    : PODES-2005 codes that do not match ID2005 are looked up in
+                           other MFD columns (ID2003/IDPODES11/IDPODES/ID2002) -> borrow
+                           their 2014 polygon. PODES 2005 iddesa_gab mixes code vintages.
+                           Validated: code province == polygon province.
+  L2  peta 2011 fill     : remaining codes present in the old 2011 map are used if the
+                           centroid falls in the right province.
+  L3  parent-2003 borrow : remaining codes that chain to id_parent_2003 -> borrow the
+                           peta_desa_2003 polygon (accurate). Province-validated.
 
-Coverage: 90.5% (L0) -> ~96.1% (L0+L1+L2+L3). Floor ~3.9% = kode PODES 2005
-yang asing bagi semua master BPS (tanpa nama/GPS -> tak terpulihkan).
+Coverage: 90.5% (L0) -> ~96.1% (L0+L1+L2+L3). Floor ~3.9% = PODES 2005 codes
+unknown to every BPS master file (no name/GPS -> unrecoverable).
 
 Input:
   - 00. rawdata/Map Indonesia (village)/Batas Desa BPS 2014/Batas_Desa_Terbaru_2014_BPS.shp
   - 00. rawdata/Crosswalks/village_crosswalk_1998_2013/*.dbf
   - 00. rawdata/PODES/PODES 2005/podes2005_iddesa_gab.csv
   - 00. rawdata/PODES/PODES 2021/podes21_desa_1.dta   (GPS validation)
-  - 3. temp/peta_desa_2005_OLD_2011shp.gpkg.bak       (L2 source)
-  - 3. temp/peta_desa_2003.gpkg                        (L3 source)
+  - 4. cleandata/peta_desa_2005_OLD_2011shp.gpkg.bak       (L2 source)
+  - 4. cleandata/peta_desa_2003.gpkg                        (L3 source)
   - 3. temp/chain_crosswalk_to_2003.csv                (L3 mapping)
 Output:
-  - 3. temp/peta_desa_2005.gpkg   (key=id_parent_2005, + kolom `source`)
+  - 4. cleandata/peta_desa_2005.gpkg   (key=id_parent_2005, + `source` column)
 """
 
 import os
@@ -59,10 +59,10 @@ SHP_2014 = PROJECT_ROOT / "00. rawdata/Map Indonesia (village)/Batas Desa BPS 20
 DBF_DIR  = PROJECT_ROOT / "00. rawdata/Crosswalks/village_crosswalk_1998_2013"
 PODES05  = PROJECT_ROOT / "00. rawdata/PODES/PODES 2005/podes2005_iddesa_gab.csv"
 PODES21  = PROJECT_ROOT / "00. rawdata/PODES/PODES 2021/podes21_desa_1.dta"
-OLD_2005 = PROJECT_ROOT / "3. temp/peta_desa_2005_OLD_2011shp.gpkg.bak"
-PETA2003 = PROJECT_ROOT / "3. temp/peta_desa_2003.gpkg"
+OLD_2005 = PROJECT_ROOT / "4. cleandata/peta_desa_2005_OLD_2011shp.gpkg.bak"
+PETA2003 = PROJECT_ROOT / "4. cleandata/peta_desa_2003.gpkg"
 CHAIN_XW = PROJECT_ROOT / "3. temp/chain_crosswalk_to_2003.csv"
-OUT_GPKG = PROJECT_ROOT / "3. temp/peta_desa_2005.gpkg"
+OUT_GPKG = PROJECT_ROOT / "4. cleandata/peta_desa_2005.gpkg"
 CRS = 4326
 COLS = ["id_parent_2005", "prov_kode", "kab_kode", "nm_prov", "nm_kab", "nm_kec", "nm_desa", "source", "geometry"]
 
@@ -107,7 +107,7 @@ for c in mfd.columns: mfd[c] = mfd[c].str.strip().str.zfill(10)
 mfd = mfd[is_desa(mfd["id2013_1"])]
 POLY13 = set(shp["id_shp"])
 
-# ══ STEP 3: L0 — native id2005 dissolve ═══════════════════════════════════════
+# ══ STEP 3: L0, native id2005 dissolve ═══════════════════════════════════════
 log.info("\nSTEP 3: L0 native id2005")
 lk05 = mfd[is_desa(mfd["id2005"])].drop_duplicates("id2013_1")[["id2013_1","id2005"]]
 lk05 = lk05.rename(columns={"id2013_1":"id_shp","id2005":"id_parent_2005"})
@@ -120,7 +120,7 @@ L0["source"] = "L0_native_id2005"
 covered = set(L0["id_parent_2005"]) & U05
 log.info(f"  L0 polygons: {len(L0):,}  | covers {len(covered):,} PODES-2005 ({len(covered)/len(U05)*100:.1f}%)")
 
-# ══ STEP 4: L1 — MFD alt-vintage fill (province-validated) ════════════════════
+# ══ STEP 4: L1, MFD alt-vintage fill (province-validated) ════════════════════
 log.info("\nSTEP 4: L1 MFD alt-vintage fill")
 missing = U05 - set(L0["id_parent_2005"])
 assign_rows = []  # id_shp -> id_parent_2005
@@ -143,10 +143,10 @@ L1 = s1.dissolve(by="id_parent_2005", as_index=False,
                  aggfunc={"prov_kode":"first","kab_kode":"first","nm_prov":"first",
                           "nm_kab":"first","nm_kec":"first","nm_desa":"first"})
 L1["source"] = "L1_mfd_altvintage"
-log.info(f"  L1 recovered: {len(L1):,} desa (province-validated)")
+log.info(f"  L1 recovered: {len(L1):,} villages (province-validated)")
 
-# ══ STEP 5: L2 — 2011 map fill (centroid province-validated) ═══════════════════
-# OPTIONAL layer: only runs if the old 2011-based map backup is present.
+# ══ STEP 5: L2, 2011 map fill (centroid province-validated) ═══════════════════
+# Optional layer: only runs if the old 2011-based map backup is present.
 # In practice contributes ~0 (its scrambled attribution fails province-validation),
 # so a fresh clone without the .bak reproduces the same coverage.
 log.info("\nSTEP 5: L2 peta-2011 fill")
@@ -154,7 +154,7 @@ done = set(L0["id_parent_2005"]) | set(L1["id_parent_2005"])
 still = (U05 - done)
 L2 = gpd.GeoDataFrame(columns=COLS, crs=f"EPSG:{CRS}")
 if not OLD_2005.exists():
-    log.info(f"  OLD 2011 map backup not found — L2 skipped (optional layer)")
+    log.info(f"  Old 2011 map backup not found, L2 skipped (optional layer)")
 else:
     old = gpd.read_file(OLD_2005)
     if old.crs is None: old = old.set_crs(f"EPSG:{CRS}")
@@ -172,9 +172,9 @@ else:
             if c not in L2.columns: L2[c] = ""
         L2["prov_kode"] = L2["id_parent_2005"].str[:2]; L2["kab_kode"] = L2["id_parent_2005"].str[:4]
         L2["source"] = "L2_peta2011"
-log.info(f"  L2 filled: {len(L2):,} desa (centroid province-validated)")
+log.info(f"  L2 filled: {len(L2):,} villages (centroid province-validated)")
 
-# ══ STEP 6: L3 — parent-2003 borrow ═══════════════════════════════════════════
+# ══ STEP 6: L3, parent-2003 borrow ═══════════════════════════════════════════
 log.info("\nSTEP 6: L3 parent-2003 borrow")
 done |= set(L2["id_parent_2005"]) if len(L2) else set()
 still2 = U05 - done
@@ -193,7 +193,7 @@ for c in still2:
                      "nm_prov":"", "nm_kab":"", "nm_kec":"", "nm_desa":"",
                      "source":"L3_parent2003", "geometry": p03g[par]})
 L3 = gpd.GeoDataFrame(rows, geometry="geometry", crs=f"EPSG:{CRS}") if rows else gpd.GeoDataFrame(columns=COLS, crs=f"EPSG:{CRS}")
-log.info(f"  L3 borrowed: {len(L3):,} desa (parent-2003 polygon, province-validated)")
+log.info(f"  L3 borrowed: {len(L3):,} villages (parent-2003 polygon, province-validated)")
 
 # ══ STEP 7: Combine + export ══════════════════════════════════════════════════
 log.info("\nSTEP 7: Combine layers + export")
@@ -213,7 +213,7 @@ log.info(f"  PODES-2005 covered    : {cov:,}/{len(U05):,} = {cov/len(U05)*100:.1
 log.info("  Per source:")
 for s, n in peta["source"].value_counts().items():
     log.info(f"    {s:22}: {n:,}")
-log.info(f"  Hard floor (tak terpulihkan): {len(U05)-cov:,} ({(len(U05)-cov)/len(U05)*100:.2f}%)")
+log.info(f"  Hard floor (unrecoverable): {len(U05)-cov:,} ({(len(U05)-cov)/len(U05)*100:.2f}%)")
 
 # GPS province-match validation (PODES 2021)
 try:
@@ -225,11 +225,11 @@ try:
     g = gpd.GeoDataFrame(r21[ok][["prov_pt"]], geometry=[Point(x,y) for x,y in zip(r21[ok].lon,r21[ok].lat)], crs=f"EPSG:{CRS}")
     v = gpd.sjoin(g, peta[["prov_kode","geometry"]], how="left", predicate="within")
     ins = v["prov_kode"].notna()
-    log.info(f"  GPS province-match    : {(v.loc[ins,'prov_kode']==v.loc[ins,'prov_pt']).mean()*100:.1f}% (lama ~83.8%)")
+    log.info(f"  GPS province-match    : {(v.loc[ins,'prov_kode']==v.loc[ins,'prov_pt']).mean()*100:.1f}% (old map ~83.8%)")
 except Exception as e:
     log.warning(f"  GPS validation skipped: {e}")
 
-assert (len(U05)-cov)/len(U05) < 0.06, "Coverage below 94% — investigate"
+assert (len(U05)-cov)/len(U05) < 0.06, "Coverage below 94%, investigate"
 peta.to_file(OUT_GPKG, driver="GPKG", layer="peta_desa_2005")
 assert OUT_GPKG.exists()
 log.info(f"\n  Saved: {OUT_GPKG.name} ({OUT_GPKG.stat().st_size/1e6:.1f} MB)  | {(time.time()-t0)/60:.1f} min")

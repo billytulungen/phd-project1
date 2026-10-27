@@ -1,23 +1,23 @@
 """
 04a_mmi_spatial_join_native.py
 ==============================
-ShakeMap MMI raster → native 2005, 2008, 2011 village boundaries.
+ShakeMap MMI raster -> native 2005, 2008, 2011 village boundaries.
 Mirrors 04a_mmi_spatial_join.py but runs against native GeoPackages.
 
 Input:
-  - 3. temp/peta_desa_{2005,2008,2011}.gpkg   (built by build_peta_native.py)
+  - 4. cleandata/peta_desa_{2005,2008,2011}.gpkg   (built by build_peta_native.py)
   - 00. rawdata/Earthquake/usgs_earthquakes_indonesia.csv
   - ShakeMap rasters (mmi_mean.flt per event folder)
 
-Output (intermediate — aggregated to id_parent_2003 in Stata):
-  - 3. temp/mmi_annual_raster_native_b2005.csv  (id_parent_2005 × year)
-  - 3. temp/mmi_annual_raster_native_b2008.csv  (id_parent_2008 × year)
-  - 3. temp/mmi_annual_raster_native_b2011.csv  (id_parent_2011 × year)
+Output (intermediate, aggregated to id_parent_2003 in Stata):
+  - 4. cleandata/mmi_annual_raster_native_b2005.csv  (id_parent_2005 x year)
+  - 4. cleandata/mmi_annual_raster_native_b2008.csv  (id_parent_2008 x year)
+  - 4. cleandata/mmi_annual_raster_native_b2011.csv  (id_parent_2011 x year)
   Columns: id_parent_YYYY, year, mmi_mean, D_mmi5, D_mmi6, D_mmi7, n_events_with_mmi
 
 Aggregation rule (same as 04a_mmi_spatial_join.py):
-  Step 1: MEAN MMI per village per event (area-weighted zonal statistics on raster pixels)
-  Step 2: MAX across events within each calendar year → mmi_mean
+  Step 1: mean MMI per village per event (area-weighted zonal statistics on raster pixels)
+  Step 2: max across events within each calendar year -> mmi_mean
   D_mmi6 = 1 if mmi_mean >= 6.0
 
 Method: zonal statistics (area-weighted pixel mean via rasterstats).
@@ -52,7 +52,7 @@ MAX_UPSAMPLED_CELLS = 60_000_000
 DROP_AUDIT: dict[str, Any] = {
     "fallback_all_touched": 0,   # fine grid missed it, native all_touched caught it
     "fallback_point": 0,         # both grids missed it, representative point caught it
-    "outside_footprint": 0,      # genuinely no raster coverage — correct to omit
+    "outside_footprint": 0,      # genuinely no raster coverage, correct to omit
     "k_used": {},
 }
 
@@ -89,21 +89,21 @@ _ALL_NATIVE_SPECS = [
     # shapefile dissolved onto id_parent_2003 via the chain crosswalk), so no
     # new boundary build is needed for that anchor.
     {"year": "2003", "bdta": "b2003", "key": "id_parent_2003",
-     "gpkg": ROOT / "3. temp/peta_desa_2003.gpkg", "layer": "peta_desa_2003"},
+     "gpkg": ROOT / "4. cleandata/peta_desa_2003.gpkg", "layer": "peta_desa_2003"},
     {"year": "2005", "bdta": "b2005", "key": "id_parent_2005",
-     "gpkg": ROOT / "3. temp/peta_desa_2005.gpkg", "layer": "peta_desa_2005"},
+     "gpkg": ROOT / "4. cleandata/peta_desa_2005.gpkg", "layer": "peta_desa_2005"},
     {"year": "2008", "bdta": "b2008", "key": "id_parent_2008",
-     "gpkg": ROOT / "3. temp/peta_desa_2008.gpkg", "layer": "peta_desa_2008"},
+     "gpkg": ROOT / "4. cleandata/peta_desa_2008.gpkg", "layer": "peta_desa_2008"},
     {"year": "2011", "bdta": "b2011", "key": "id_parent_2011",
-     "gpkg": ROOT / "3. temp/peta_desa_2011.gpkg", "layer": "peta_desa_2011"},
+     "gpkg": ROOT / "4. cleandata/peta_desa_2011.gpkg", "layer": "peta_desa_2011"},
 ]
 
-# Optional command-line argument: python script.py 2005  → process only nb2005
+# Optional command-line argument: python script.py 2005  -> process only nb2005
 # Accepts "2003", "2005", "2008", "2011", or the same with an "nb" prefix.
 # With no argument every baseline runs, which is rarely what you want: each one
 # is a full raster pass over 2,109 event directories.
 if len(sys.argv) > 1:
-    _target = sys.argv[1].replace("nb", "")  # "nb2005" → "2005"
+    _target = sys.argv[1].replace("nb", "")  # "nb2005" -> "2005"
     NATIVE_SPECS = [s for s in _ALL_NATIVE_SPECS if s["year"] == _target]
     if not NATIVE_SPECS:
         print(f"ERROR: Unknown baseline year '{sys.argv[1]}'. Use 2003, 2005, 2008, or 2011.")
@@ -113,7 +113,7 @@ else:
 
 # [2026-08-01] Extended back to 1990. The panel itself only ever looks up lags
 # from 2002 on, so the extra years add nothing to the annual exposure the
-# regressions read. They matter for COHORT VALIDITY: 12d assigns a village's
+# regressions read. They matter for cohort validity: 12d assigns a village's
 # first-exposure wave with `collapse (min) first_event` over this event set, so a
 # window starting in 2000 silently labels a village first exposed in 2004 even if
 # its true first strong shaking was in 1994. Under Callaway-Sant'Anna the cohort
@@ -142,13 +142,13 @@ logging.basicConfig(
 log = logging.getLogger()
 
 
-# ── EXTERNAL DATA GUARD (drive BILLY) ─────────────────────────────────────────
+# ── External data guard (drive BILLY) ─────────────────────────────────────────
 def require_external(path: Path, what: str) -> None:
     """Fail fast if a source that lives on the external drive BILLY is unreadable.
 
     The ShakeMap raster tree was moved to /Volumes/BILLY/PhD-Archive and only a
     symlink is left at the old location. Without this check an unmounted drive is
-    NOT an error here: the per-event lookup just records has_mi_shp = 0 and the
+    not an error here: the per-event lookup just records has_mi_shp = 0 and the
     run completes, treating every village as never-exposed. That exact failure
     mode already cost this project once (see the decade-folder bug documented at
     the top of this file), which is why it now aborts instead of degrading.
@@ -159,25 +159,25 @@ def require_external(path: Path, what: str) -> None:
     """
     if not path.exists():
         raise SystemExit(
-            f"ERROR: {what} tidak terbaca -- {path}\n"
-            "  External drive BILLY kemungkinan tidak ter-mount, atau symlink putus.\n"
-            "  Mount /Volumes/BILLY lalu jalankan ulang."
+            f"ERROR: {what} is not readable: {path}\n"
+            "  Drive BILLY is probably not mounted, or the symlink is broken.\n"
+            "  Mount /Volumes/BILLY and rerun."
         )
 
 
 require_external(ROOT_GIS, "ShakeMap raster tree")
 require_external(
     ROOT_GIS / "2000an/2004/usp000cnd7/mmi_mean.flt",
-    "sentinel raster ShakeMap (arsip mounted tetapi tidak lengkap?)",
+    "ShakeMap sentinel raster (archive mounted but incomplete?)",
 )
-log.info(f"[guard] sumber eksternal terkonfirmasi: {ROOT_GIS}")
+log.info(f"[guard] external source confirmed: {ROOT_GIS}")
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 def decade_folder(year: int) -> str:
-    """Bucket name used ON DISK by download_shakemap.py:get_decade_folder.
+    """Bucket name used on disk by download_shakemap.py:get_decade_folder.
 
-    It is NOT a true decade: everything before 2010 goes into "2000an". This
+    It is not a true decade: everything before 2010 goes into "2000an". This
     function must mirror the downloader exactly, because the downloader is what
     created the directories.
     """
@@ -191,10 +191,10 @@ def decade_folder(year: int) -> str:
 def find_event_folder(event_id: str, event_year: int) -> Optional[Path]:
     """Locate an event's ShakeMap folder.
 
-    BUG FIX 2026-08-06. This used to compute the bucket arithmetically:
+    Bug fix 2026-08-06. This used to compute the bucket arithmetically:
         decade = f"{(event_year // 10) * 10}an"
     which yields "1990an" for a 1992 event. download_shakemap.py never creates
-    that folder -- it files everything before 2010 under "2000an" -- so the
+    that folder (it files everything before 2010 under "2000an"), so the
     lookup hit a non-existent path, returned None, and the caller recorded the
     event as having no raster. Every earthquake from 1990-1999 was therefore
     dropped in silence: 430 rasters sat on disk unused, including Flores 1992
@@ -233,9 +233,9 @@ def sample_raster_zonal_stats(
     """
     Area-weighted mean MMI across raster pixels intersecting each village polygon.
 
-    [2026-07-31] REWRITTEN. The previous version called zonal_stats with the
+    [2026-07-31] Rewritten. The previous version called zonal_stats with the
     library default all_touched=False and then kept only polygons with count>0.
-    That default counts a pixel only when its CENTRE falls inside the polygon, so
+    That default counts a pixel only when its centre falls inside the polygon, so
     a village smaller than one pixel that happened to contain no pixel centre
     produced no row at all and was silently zero-filled downstream as untreated.
     56.8% of the 72,744 villages are smaller than one 0.025 deg (~2.8 km) pixel,
@@ -246,7 +246,7 @@ def sample_raster_zonal_stats(
     The fix supersamples the raster by an integer factor before the overlay.
     Each original pixel becomes K x K identical sub-pixels, so the count of
     sub-pixel centres inside a polygon is proportional to the pixel's overlap
-    AREA, which makes the mean genuinely area-weighted, and a village far below
+    area, which makes the mean genuinely area-weighted, and a village far below
     one original pixel still captures sub-pixel centres instead of vanishing.
     Simply flipping all_touched=True would have fixed the dropout but replaced a
     downward bias with an upward one, since a village clipping the corner of one
@@ -344,7 +344,7 @@ def sample_raster_zonal_stats(
 
 def aggregate_to_annual(event_rows: list[pd.DataFrame], key_col: str) -> pd.DataFrame:
     """
-    Collapse event-level MMI rows to village × calendar year via max aggregation.
+    Collapse event-level MMI rows to village x calendar year via max aggregation.
     Villages absent in a year have no row (MMI treated as 0 in Stata merge step).
     """
     df = pd.concat(event_rows, ignore_index=True)
@@ -401,12 +401,11 @@ for spec in NATIVE_SPECS:
 
     log.info("")
     log.info("=" * 70)
-    log.info(f"NATIVE {yr}  ({key})  →  mmi_annual_raster_native_{bdta}.csv")
+    log.info(f"NATIVE {yr}  ({key})  ->  mmi_annual_raster_native_{bdta}.csv")
     log.info("=" * 70)
 
-    if not gpkg.exists():
-        log.warning(f"  {gpkg.name} not found — run build_peta_native.py first. Skipping.")
-        continue
+    if not gpkg.exists():   # fail loudly: skipping left stale outputs in 4. cleandata and the master marked the step done
+        raise SystemExit(f"ERROR: {gpkg} not found (symlink to drive BILLY broken or map not built; see build_peta_native.py)")
 
     # Load native village boundaries
     peta = cast(gpd.GeoDataFrame, gpd.read_file(gpkg, layer=layer))
@@ -437,7 +436,7 @@ for spec in NATIVE_SPECS:
     all_event_rows: list[pd.DataFrame] = []
     # Skip reasons are counted separately. Lumping them together (the pre-2026-07-31
     # behaviour) hides the only reason that is a pipeline gap rather than a fact about
-    # USGS: an event whose folder WAS downloaded but holds no mmi_mean.flt, because
+    # USGS: an event whose folder was downloaded but holds no mmi_mean.flt, because
     # USGS published shape.zip/grid.xml for it but no raster.zip. Those events are
     # dropped from exposure entirely and nothing in the log said so.
     skipped_no_folder: list[dict] = []   # event never downloaded (no ShakeMap at USGS)
@@ -510,7 +509,7 @@ for spec in NATIVE_SPECS:
     log.info("  Skip reasons (previously reported as one undifferentiated count):")
     log.info(f"    no event folder  (no ShakeMap published by USGS) : "
              f"{len(skipped_no_folder):,}")
-    log.info(f"    folder but NO mmi_mean.flt  (PIPELINE GAP)       : "
+    log.info(f"    folder but no mmi_mean.flt  (pipeline gap)       : "
              f"{len(skipped_no_raster):,}")
     log.info(f"    raster read but no village overlap               : "
              f"{len(skipped_no_overlap):,}")
@@ -525,16 +524,16 @@ for spec in NATIVE_SPECS:
 
     # ── Aggregate to annual and save ───────────────────────────────────────────
     if not all_event_rows:
-        log.warning(f"  No MMI data processed for native {yr} — check ShakeMap paths.")
+        log.warning(f"  No MMI data processed for native {yr}; check ShakeMap paths.")
         continue
 
     annual = aggregate_to_annual(all_event_rows, key)
 
-    out_csv = ROOT / f"3. temp/mmi_annual_raster_native_{bdta}.csv"
+    out_csv = ROOT / f"4. cleandata/mmi_annual_raster_native_{bdta}.csv"
     annual.to_csv(out_csv, index=False, encoding="utf-8")
 
     elapsed = time.time() - t_spec
-    log.info(f"  Annual rows saved: {len(annual):,} → {out_csv.name}  ({elapsed/60:.1f} min)")
+    log.info(f"  Annual rows saved: {len(annual):,} -> {out_csv.name}  ({elapsed/60:.1f} min)")
 
     # ── Event-level dump (for survey-window-aligned exposure at native bdry) ────
     # Preserves per-event MMI + date so May-to-May windows can be built downstream
@@ -542,10 +541,10 @@ for spec in NATIVE_SPECS:
     ev_level = pd.concat(all_event_rows, ignore_index=True)
     _date_map = eq_df.set_index("id")["event_date"].dt.strftime("%Y-%m-%d").to_dict()
     ev_level["event_date"] = ev_level["event_id"].map(_date_map)
-    ev_out = ROOT / f"3. temp/mmi_event_native_{bdta}.csv"
+    ev_out = ROOT / f"4. cleandata/mmi_event_native_{bdta}.csv"
     ev_level[[key, "event_id", "event_date", "mmi_mean_event"]].to_csv(
         ev_out, index=False, encoding="utf-8")
-    log.info(f"  Event-level rows saved: {len(ev_level):,} → {ev_out.name}")
+    log.info(f"  Event-level rows saved: {len(ev_level):,} -> {ev_out.name}")
 
     # Summary: share treated per year (D_mmi6=1)
     log.info(f"  Year | N villages | D_mmi6=1 | % treated | mean MMI")

@@ -1,27 +1,27 @@
 ********************************************************************************
-* WARNING -- STALE MERGE PATH (flagged 2026-07-25 full-reproduction run)
-* This file produces N=436,198 via an OLDER method that aggregates native
-* children back UP to id_parent_2003. It is NOT the live clean-data path.
-* The LIVE canonical clean data (podes_mmi_native_b2005.dta, N=432,782) is built
+* WARNING: stale merge path (flagged in the 2026-07-25 full-reproduction run).
+* This file produces N=436,198 via an older method that aggregates native
+* children back up to id_parent_2003. It is not the live clean-data path.
+* The live canonical clean data (podes_mmi_native_b2005.dta, N=432,782) is built
 * by the p2005 chain:
 *     12a_collapse_podes_p2005 -> 12b_merge_mmi_p2005 -> M1_dropin_2005_inputs.do
-* This file is called ONLY by 07b_merge_nb2005.do, which is skip-guarded (runs
+* This file is called only by 07b_merge_nb2005.do, which is skip-guarded (runs
 * this only when the output is absent). Verified 2026-07-25 by a fresh from-raw
-* re-run: the 12a->12b->M1 chain reproduces N=432,782 BYTE-IDENTICAL, while this
-* path reproduces the stale N=436,198. Do NOT trust this path's output silently.
+* re-run: the 12a->12b->M1 chain reproduces N=432,782 byte-identical, while this
+* path reproduces the stale N=436,198. Do not rely on this path's output.
 ********************************************************************************
 * 04_mmi_merge_native.do
-* Build podes_mmi_native_b{2005,2008,2011}.dta — same structure as existing
+* Build podes_mmi_native_b{2005,2008,2011}.dta, same structure as existing
 * podes_mmi_b*.dta but with:
 *   (a) in_sample reassigned using native YYYY village boundaries
 *   (b) L1/L2/L3 MMI lags recomputed at native YYYY village boundaries,
 *       then aggregated back to id_parent_2003 (mean across native children)
 *
 * Method:
-*   1. From chain_crosswalk_to_2003.csv (year=YYYY): wave_id → id_parent_2003
+*   1. From chain_crosswalk_to_2003.csv (year=YYYY): wave_id -> id_parent_2003
 *      where wave_id = native YYYY village code (ID2005/IDPODES/IDPODES11)
-*   2. From krb_flag_native_bYYYY.csv: id_parent_YYYY → in_sample (native)
-*   3. Merge on wave_id = id_parent_YYYY → triplets (id_parent_2003, in_sample)
+*   2. From krb_flag_native_bYYYY.csv: id_parent_YYYY -> in_sample (native)
+*   3. Merge on wave_id = id_parent_YYYY -> triplets (id_parent_2003, in_sample)
 *   4. Aggregate KRB to id_parent_2003 (majority: mean in_sample >= 0.5)
 *   4b. From mmi_annual_raster_native_bYYYY.csv: aggregate native MMI to
 *       id_parent_2003 level (mean mmi_mean, max D_mmi6 across native children)
@@ -52,10 +52,10 @@ unicode encoding set "utf-8"
 clear all
 set more off
 capture log close
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise the
+* author's path. Added 2026-08-25 so replicators need not edit hundreds of
+* files. NB: Stata reads environment variables with `: environment NAME`;
+* "$PROJECT_ROOT" would be a Stata global macro, not the environment variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -97,7 +97,7 @@ else {
 foreach bdta of local bases {
     confirm file "4. cleandata/podes_mmi_`bdta'.dta"
     confirm file "4. cleandata/krb_flag_native_`bdta'.csv"
-    confirm file "3. temp/mmi_annual_raster_native_`bdta'.csv"
+    confirm file "4. cleandata/mmi_annual_raster_native_`bdta'.csv"
 }
 confirm file "3. temp/chain_crosswalk_to_2003.csv"
 di "  All input files confirmed."
@@ -118,12 +118,12 @@ forvalues k = 1/`n_bases' {
 
     di ""
     di _dup(70) "="
-    di "BASELINE `yr'  (`bdta' — native `yr' boundaries)"
+    di "BASELINE `yr'  (`bdta', native `yr' boundaries)"
     di _dup(70) "="
 
     * ── Step 1: Import chain crosswalk year=yr ──────────────────────────────
     di ""
-    di "  Step 1: Build native_code → id_parent_2003 mapping (year=`yr')"
+    di "  Step 1: Build native_code -> id_parent_2003 mapping (year=`yr')"
     import delimited "3. temp/chain_crosswalk_to_2003.csv", clear ///
         stringcols(_all) varnames(1)
     keep if year_podes == "`yr'"
@@ -154,9 +154,9 @@ forvalues k = 1/`n_bases' {
     qui count if mi(in_sample)
     di "  in_sample missing: " r(N)
 
-    * ── Step 3: Merge → (id_parent_2003, in_sample_native) ─────────────────
+    * ── Step 3: Merge -> (id_parent_2003, in_sample_native) ─────────────────
     di ""
-    di "  Step 3: Merge chain → native KRB"
+    di "  Step 3: Merge chain -> native KRB"
     merge 1:1 `nkey' using `chain_`yr'', keep(1 3) nogen
     qui count
     di "  Merged triplets (native_code, id_parent_2003, in_sample): " r(N)
@@ -183,17 +183,17 @@ forvalues k = 1/`n_bases' {
     tempfile native_insample_`yr'
     save `native_insample_`yr''
 
-    * ── Step 4b: Build native MMI → id_parent_2003 annual panel ────────────
+    * ── Step 4b: Build native MMI -> id_parent_2003 annual panel ────────────
     di ""
-    di "  Step 4b: Import mmi_annual_raster_native_`bdta'.csv → aggregate to id_parent_2003"
-    import delimited "3. temp/mmi_annual_raster_native_`bdta'.csv", clear ///
+    di "  Step 4b: Import mmi_annual_raster_native_`bdta'.csv -> aggregate to id_parent_2003"
+    import delimited "4. cleandata/mmi_annual_raster_native_`bdta'.csv", clear ///
         stringcols(1) varnames(1)
     capture rename d_mmi5 D_mmi5
     capture rename d_mmi6 D_mmi6
     capture rename d_mmi7 D_mmi7
     destring year mmi_mean D_mmi5 D_mmi6 D_mmi7 n_events_with_mmi, replace force
 
-    * Ensure key is zero-padded string
+    * Zero-pad the key string
     gen str10 `nkey'_pad = string(real(`nkey'), "%010.0f")
     replace `nkey' = `nkey'_pad if !mi(real(`nkey'))
     drop `nkey'_pad
@@ -208,7 +208,7 @@ forvalues k = 1/`n_bases' {
     qui count if !mi(id_parent_2003)
     di "  Matched to id_parent_2003: " r(N)
 
-    * Aggregate to id_parent_2003 × year
+    * Aggregate to id_parent_2003 x year
     * mmi_mean: mean across native children (unweighted; ShakeMap is smooth)
     * D_mmi6  : max  across native children (treated if any child had MMI>=6)
     * n_events: max  across native children
@@ -296,7 +296,7 @@ forvalues k = 1/`n_bases' {
         rename D_mmi7_native    L`lag'_D_mmi7
         rename n_events_native  L`lag'_n_events
 
-        * In coverage but no earthquake → MMI = 0 (no shaking)
+        * In coverage but no earthquake -> MMI = 0 (no shaking)
         replace L`lag'_mmi_mean = 0 if mi(L`lag'_mmi_mean) ///
             & year >= `WINDOW_MIN' & year <= `WINDOW_MAX'
         replace L`lag'_D_mmi5   = 0 if mi(L`lag'_D_mmi5) ///
@@ -318,10 +318,10 @@ forvalues k = 1/`n_bases' {
         drop year
     }
 
-    * ── B3c: Interval Exposure — Definition 1 (native boundaries) ─────────────
+    * ── B3c: Interval exposure, Definition 1 (native boundaries) ─────────────
     * Window rule: year Y in window iff prev_field_year < Y <= field_year - 1
     * Maximum gap 2011-2018 = 7 yrs; expand(7) + keep filter trims correctly.
-    * Uses native_mmi_`yr' tempfile (id_parent_2003 × year with D_mmi6_native).
+    * Uses native_mmi_`yr' tempfile (id_parent_2003 x year with D_mmi6_native).
 
     bysort id_parent_2003 (year_podes): gen int _prev_fy = year_podes[_n-1]
 
@@ -436,7 +436,7 @@ forvalues k = 1/`n_bases' {
 
 di ""
 di _dup(70) "="
-di "SELESAI  $S_DATE  $S_TIME"
+di "DONE  $S_DATE  $S_TIME"
 di "Output files:"
 foreach bdta of local bases {
     di "  4. cleandata/podes_mmi_native_`bdta'.dta"

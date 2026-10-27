@@ -9,6 +9,13 @@
 > analisis lama sudah dipindah ke `../2z. paper 1 - tidak dipakai/`. Urutan kerja yang berlaku ada di
 > `00_BACA_DULU.md`. Bagian Status dan pipeline di bawah ini adalah riwayat desain nb2005.
 
+> **Naskah aktif sejak 2026-10-19: `6. paper/worlddev/main_anon.tex`** (sasaran World Development; versi JDE diarsipkan
+> di `6. paper/jde/`; "Do Earthquakes Ignite Communal Conflict? Evidence from Eleven Indonesian Earthquakes"), dibangun dari desain bertumpuk v3 dan PAP v3 yang dibekukan
+> (`quality_reports/PAP_v3_asset_income_2026-10-19.md`; JANGAN disunting, penyimpangan di `PAP_v3_deviations.md`).
+> Naskah hanya boleh mengklaim apa yang lolos aturan keputusan PAP: batas atas, tanpa klaim arah, tanpa kontras
+> jenis guncangan. Status dan keputusan penulis: `00_BACA_DULU.md` (bagian DESAIN v3) dan
+> `6. paper/jde/CATATAN_PENULIS.md`. Judul di baris pertama berkas ini dan `paper1_journal.tex` adalah riwayat.
+
 Konteks spesifik Paper 1. Standar umum (econometrics, do-file rules, stack, output) ada di root CLAUDE.md.
 
 ---
@@ -33,7 +40,7 @@ Konteks spesifik Paper 1. Standar umum (econometrics, do-file rules, stack, outp
 
 ### Entry Point Kanonik
 
-**Satu-satunya master:** `1. dofiles/00_master_paper1_nb2005.do`
+**Satu-satunya master (sejak 2026-10-02):** `1. dofiles/00_master_paper1.do` (rantai a3). Master nb2005 di bawah ini sudah diarsipkan; teks bagian ini riwayat.
 
 Baseline primer nb2005/p2005. Vintage **b2003 pensiun** (pre-trend gagal; naskah
 tidak menyebutnya). Konsolidasi 2026-07-30 menyisakan **134 script live** dari 422;
@@ -74,7 +81,7 @@ $$y_{v,t} = \beta \, MMI_{v,t-1} + \gamma' X_{v,t-1} + \mu_v + \lambda_t + \vare
   2. Within each year: take **MAXIMUM** across all events → village-year MMI
 - **Continuous treatment:** village-year MMI (mean-then-max)
 - **Dummy treatment:** `D_mmi6 = 1` if MMI ≥ VI ("Strong"), 0 otherwise
-- **Always report both** side by side in main tables
+- Laporkan ukuran yang menjawab pertanyaan; ukuran lain bila membantu tafsiran (root `CLAUDE.md` §3)
 - **Sample restriction:** villages in KRB Medium/High seismic hazard zones (`in_sample == 1`)
 - **Treatment must be lagged:** use `L1_mmi_mean`, `L2_mmi_mean`, `L3_mmi_mean` — never `mmi_mean` directly
 

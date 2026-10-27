@@ -1,0 +1,40 @@
+% Online Appendix (supplementary material) for the World Development submission; anonymized.
+% Compile supplement.tex and main_anon.tex twice each (xr cross-references between the two files).
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[round]{natbib}
+\usepackage{setspace}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\usepackage{threeparttable}
+\usepackage{pdflscape}
+\externaldocument[M-]{main_anon}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\onehalfspacing
+\newcommand{\tabnotes}[1]{\par\medskip\begin{minipage}{\textwidth}\footnotesize\singlespacing #1\end{minipage}}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\numberwithin{equation}{section}
+
+\title{Online Appendix\\[0.5em]\large Do Earthquakes Ignite Communal Conflict? Evidence from Eleven Indonesian Earthquakes}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+\noindent References to sections, equations and figures without a letter refer to the main text.
+
+\appendix
+\input{sections/11_appendix}
+
+\clearpage
+\bibliographystyle{apalike}
+\bibliography{../references,../wd/references_wd,references_v3}
+
+\end{document}

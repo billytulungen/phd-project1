@@ -1,18 +1,18 @@
 ********************************************************************************
 * clean_podes_0024.do
-* Cleans and harmonizes PODES waves 2003–2024 into a balanced village panel
+* Cleans and harmonizes PODES waves 2003-2024 into a balanced village panel
 * Output: 4. cleandata/podes_panel_harmonized.dta
 ********************************************************************************
 
 version 19
-unicode encoding set "utf-8"    // penting untuk nama desa Indonesia
+unicode encoding set "utf-8"    // needed for Indonesian village names
 clear all
 set more off
 capture log close
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -21,7 +21,7 @@ log using "2. log/clean_podes_0024.log", replace text
 * Folder with logfile
 local logdir "2. log"
 
-* Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
+* Folder with auxiliary do-files (path relative to the project root)
 local dodir "1. dofiles/auxiliary"
 
 * Folder with PODES data
@@ -87,13 +87,13 @@ gen n_hh = b4ar3b
 
 * Doctors, midwives, health facilities
 
-//Pastikan semua variabel medis & faskes di-destring terlebih dahulu
+//Destring all medical and health-facility variables first
 cap destring b7r2a b7r2b b7r1ak2 b7r1ak3 b7r1bk2 b7r1bk3 b7r1dk2 b7r1dk3 ///
              b7r1ek2 b7r1ek3 b7r1fk2 b7r1fk3 b7r1hk2 b7r1hk3, replace force
 
 * Doctors & Midwives
 gen n_dr = b7r2a
-gen n_midwife = b7r2b  // Paramedis/bidan di PODES 1993
+gen n_midwife = b7r2b  // paramedics/midwives in PODES 1993
 
 * Hospitals (Rumah Sakit)
 local stem b7r1ak
@@ -125,7 +125,7 @@ gen pusk_supp_avail = (`stem'2 == 1) if !mi(`stem'2)
 gen n_pusk_supp = 0 if `stem'2 == 2
 replace n_pusk_supp = `stem'3 if `stem'2 == 1
 
-* Menggabungkan Puskesmas & Puskesmas Pembantu
+* Combine Puskesmas & Puskesmas Pembantu
 replace pusk_avail = pusk_avail | pusk_supp_avail if !mi(pusk_avail, pusk_supp_avail)
 replace n_puskesmas = n_puskesmas + n_pusk_supp
 drop pusk_supp_avail n_pusk_supp
@@ -142,7 +142,7 @@ gen heal_cntr_avail = pusk_avail | poly_avail if !mi(pusk_avail, poly_avail)
 	
 * Schools
 
-* Wajib: Destring variabel sekolah sebelum operasi matematika
+* Destring school variables before any arithmetic
 cap destring b5r1ak4 b5r1b1k4 b5r1c1k4 b5r1d1k4 ///
              b5r1ak5 b5r1b1k5 b5r1c1k5 b5r1d1k5, replace force
 
@@ -152,7 +152,7 @@ gen n_schl_prm_pub   = b5r1b1k4   // SD Negeri
 gen n_schl_jrsec_pub = b5r1c1k4   // SMP Negeri
 gen n_schl_srsec_pub = b5r1d1k4   // SMA Negeri
 
-* Agregasi SMP dan SMA menjadi Public Secondary Schools
+* Combine SMP and SMA into Public Secondary Schools
 gen n_schl_sec_pub   = n_schl_jrsec_pub + n_schl_srsec_pub
 
 * Private Schools (Sekolah Swasta)
@@ -167,9 +167,9 @@ foreach x in kind prm jrsec srsec sec {
 	gen n_schl_`x' = n_schl_`x'_pub + n_schl_`x'_prv
 }
 
-* Availability of Public Schools (Variabel Dummy: 1 = Ada, 0 = Tidak)
+* Availability of Public Schools (dummy: 1 = present, 0 = absent)
 foreach x in kind_pub prm_pub jrsec_pub srsec_pub sec_pub { 
-	* Tambahkan tanda kurung untuk memastikan output adalah 1 atau 0
+	* Parentheses keep the result 1 or 0
 	gen schl_`x'_avail = (n_schl_`x' > 0) if !mi(n_schl_`x')
 }
 
@@ -177,7 +177,7 @@ foreach x in kind_pub prm_pub jrsec_pub srsec_pub sec_pub {
 * Roads
 
 local v b8a1b
-* Konversi ke numerik karena b8a1b adalah str1 di PODES 1993
+* Convert to numeric because b8a1b is str1 in PODES 1993
 destring `v', replace
 
 gen rd_asph = (`v' == 1) if !mi(`v') 
@@ -1980,7 +1980,7 @@ order id1993 nm1993 id1996 nm1996 area flag status ///
 	  type year pop n_hh n_* share* *_avail rd_* police pubTV ///
 	  n_hh_TV n_hh_TVant news_subscr any_hh_elec
 	  	  
-**# perlu dicek lagi terkait dropnya
+**# check the drops again
 drop b1r1-b144 
 
 foreach v of varlist area-any_hh_elec {
@@ -2334,7 +2334,7 @@ destring bps_1995, replace
 
 preserve
 	tempfile bpscross
-	use "4. cleandata/district_crosswalk", clear
+	use "00. input/district_crosswalk", clear
 	keep bps_1995
 	bys bps_1995: keep if _n == 1
 	save `bpscross'
@@ -3655,7 +3655,7 @@ save `podes1996', replace
 
 /*
 ================================================================================
-PODES 2000 SECTION — COMMENTED OUT
+PODES 2000 SECTION: COMMENTED OUT
 ================================================================================
 Not needed for our 2003-2024 analysis panel. Its tempfiles (podes2000,
 podes2000_prob, podes2000_nonprob) are only used by the legacy harmonization
@@ -4428,7 +4428,7 @@ destring bps_1998, replace
 
 preserve
 	tempfile bpscross98
-	use "4. cleandata/district_crosswalk", clear
+	use "00. input/district_crosswalk", clear
 	keep bps_1998
 	bys bps_1998: keep if _n == 1
 	save `bpscross98'
@@ -5803,15 +5803,15 @@ save `podes1996_nonprob', replace
 clear all
 set more off
 
-* Atur folder utama proyek
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Set the project root folder
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
-* Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
+* Folder with auxiliary do-files (path relative to the project root)
 local dodir "1. dofiles/auxiliary"
 
 * Folder with PODES data
@@ -5911,7 +5911,7 @@ gen pop  = v402a + v402b
 gen n_hh = v402c
 
 * Doctors, Midwives, Health Facilities
-* v703a1 (dr. pria), v703a2 (dr. wanita), v703b1 (bidan), v703b2 (bidan desa)
+* v703a1 (male doctors), v703a2 (female doctors), v703b1 (midwives), v703b2 (village midwives)
 gen n_dr       = v703a1 + v703a2
 gen n_mwiv     = v703b1
 gen n_mwiv_BDD = v703b2
@@ -6045,13 +6045,13 @@ gen rd_light_nongov = v502a == 1 & v502b == 2 ///
 	if !mi(v502a) & v1001b1 != 0
 
 * Electricity
-* Log: v501a (Listrik ada/tidak), v501b1 (KK PLN)
+* Log: v501a (electricity yes/no), v501b1 (PLN households)
 //destring v501a v501b1, replace
 //gen any_hh_elec     = v501a == 1
 //gen n_hh_elec_pln   = v501b1 if v501a == 1
 //replace n_hh_elec_pln = 0 if v501a == 2
 
-* Pastikan variabel komponen listrik menjadi numerik
+* Make the electricity component variables numeric
 destring v501a v501b1 v501b2, replace ignore(" ")
 
 gen n_hh_elec_pln = 0 if v501a == 2
@@ -6529,7 +6529,7 @@ destring bps_2003, replace
 
 preserve
 	tempfile bpscross
-	use "4. cleandata/district_crosswalk", clear
+	use "00. input/district_crosswalk", clear
 	keep bps_1998 bps_1999 bps_2000 bps_2001
 	bys bps_2001: keep if _n == 1
 	save `bpscross'
@@ -7161,59 +7161,59 @@ recode id2002 (1201150005 = 1201130034)
 
 * Communal / intergroup conflict (PODES 2003)
 * LAYOUT AUDIT CONFIRMED (Layout_podes_2003.xls, sheet podes03d, Blok 17):
-*   v1702 = "Kantor Parpol" (1=ada, 2=tidak; 6.04%) — BUKAN konflik
-*   v1703 = "Konflik setahun terakhir" (1=ada 7.08%, 2=tidak 92.92%, 4=1obs error)
-*   v1704a = "Jenis konflik" — values:
-*            1 = Antar warga (3.75%)     ← communal/intergroup
-*            2 = Warga dg aparat (0.51%) ← security
-*            3 = Pelajar/mahasiswa (0.19%)
-*            4 = Antar suku (0.24%)      ← ethnic/communal
-*            5 = Lainnya (2.51%)
-*            0 = Tidak ada konflik (v1703 != 1)
-*   v1704b = "Konflik baru/lama"
-*   v1704c1/c2/c3 = Korban meninggal/luka/material
-*   v1704d = "Penyelesaian damai"
-*   v1704e = "Yang menyelesaikan"
-* Pola identik dengan PODES 2005 (r1203a)
+*   v1702 = "Kantor Parpol" (party office; 1=yes, 2=no; 6.04%), not conflict
+*   v1703 = "Konflik setahun terakhir" (conflict in past year; 1=yes 7.08%, 2=no 92.92%, 4=1 obs error)
+*   v1704a = "Jenis konflik" (conflict type), values:
+*            1 = between residents (3.75%)       communal/intergroup
+*            2 = residents vs officials (0.51%)  security
+*            3 = students (0.19%)
+*            4 = between ethnic groups (0.24%)   ethnic/communal
+*            5 = other (2.51%)
+*            0 = no conflict (v1703 != 1)
+*   v1704b = new/old conflict
+*   v1704c1/c2/c3 = deaths/injuries/material losses
+*   v1704d = settled peacefully
+*   v1704e = who settled it
+* Same pattern as PODES 2005 (r1203a)
 
-* v1703 dan v1704a masih string di podes03.dta — harus destring dulu
+* v1703 and v1704a are still strings in podes03.dta, destring first
 destring v1703 v1704a v1704b v1704d v1704e, replace
 
 * Gate: conflict_intergroup = any conflict (v1703 == 1)
 gen conflict_intergroup = (v1703 == 1) if !mi(v1703)
 replace conflict_intergroup = . if mi(v1703)
 replace conflict_intergroup = . if v1703 == 4   // 1 obs coding error
-la var conflict_intergroup "=1 jika ada konflik massal (v1703==1), PODES 2003"
+la var conflict_intergroup "=1 if mass conflict (v1703==1), PODES 2003"
 
-* Subtypes dari v1704a (hanya diisi jika v1703==1)
-* NB: v1704a = jenis konflik PALING SERING — single-type, bukan multiple response
+* Subtypes from v1704a (filled only if v1703==1)
+* NB: v1704a = most frequent conflict type, single type, not multiple response
 gen conflict_warga = (v1703 == 1 & v1704a == 1) if !mi(v1703)
 replace conflict_warga = . if mi(v1703) | v1703 == 4
-la var conflict_warga "Konflik antar warga (v1704a==1), PODES 2003"
+la var conflict_warga "Conflict between residents (v1704a==1), PODES 2003"
 
 gen conflict_suku = (v1703 == 1 & v1704a == 4) if !mi(v1703)
 replace conflict_suku = . if mi(v1703) | v1703 == 4
-la var conflict_suku "Konflik antar suku/etnis (v1704a==4), PODES 2003"
+la var conflict_suku "Conflict between ethnic groups (v1704a==4), PODES 2003"
 
-* conflict_desa: tidak tersedia di PODES 2003 (tidak ada kategori "antar desa")
+* conflict_desa: not available in PODES 2003 (no "between villages" category)
 gen conflict_desa = .
-la var conflict_desa "Konflik antar desa — tidak tersedia di PODES 2003"
+la var conflict_desa "Conflict between villages, not available in PODES 2003"
 
 * -------------------------------------------------------------------------
-* [2026-08-09] GATE: SENGAJA MISSING di PODES 2003 (year_podes = 2002)
-* v1703 berbunyi "Konflik setahun terakhir", konsep yang LEBIH LUAS daripada
-* "perkelahian massal" yang ditanyakan 2005-2024. Menyamakan keduanya akan
-* menciptakan lompatan definisi persis seperti cacat yang variabel ini
-* dimaksudkan untuk memperbaiki. Panel primer nb2005 mulai 2005, jadi ini
-* tidak membatasi apa pun.
-* Variabel tetap DIBUAT agar daftar keep Stage 1 seragam untuk semua wave.
+* [2026-08-09] GATE: deliberately missing in PODES 2003 (year_podes = 2002)
+* v1703 reads "Konflik setahun terakhir" (conflict in the past year), a broader
+* concept than the "perkelahian massal" (mass brawl) asked in 2005-2024. Equating
+* them would create exactly the definitional jump this variable is meant to
+* fix. The primary nb2005 panel starts in 2005, so this restricts
+* nothing.
+* The variable is still created so the Stage 1 keep list is the same for all waves.
 * -------------------------------------------------------------------------
 gen byte conflict_gate = .
-la var conflict_gate "Gate — TIDAK SEBANDING di PODES 2003 (v1703 = konflik, bukan perkelahian massal)"
+la var conflict_gate "Gate, not comparable in PODES 2003 (v1703 = conflict, not mass brawl)"
 gen byte conflict_noncom = .
-la var conflict_noncom "Non-komunal — tidak dibangun untuk PODES 2003, sengaja missing"
+la var conflict_noncom "Non-communal, not built for PODES 2003, deliberately missing"
 gen byte conflict_gate_only = .
-la var conflict_gate_only "Gate tanpa sub-tipe — tidak dibangun untuk PODES 2003, sengaja missing"
+la var conflict_gate_only "Gate without subtype, not built for PODES 2003, deliberately missing"
 
 * Tidying
 
@@ -7221,8 +7221,8 @@ cap drop __00*
 
 cap format %10.0f id?*
 
-* NB: conflict_* HARUS di-order SEBELUM `type` supaya tidak ikut di-rename
-*     oleh loop `foreach v of varlist type-frac_area_shops { ren `v' `v'_2002 }`
+* NB: conflict_* must be ordered before `type` so they are not renamed
+*     by the loop `foreach v of varlist type-frac_area_shops { ren `v' `v'_2002 }`
 order id* nm* *_id *_id_* kec region desa area_2002 area ///
 	  conflict_intergroup conflict_warga conflict_desa conflict_suku ///
 	  type year pop n_hh n_* share* *avail any_hh* rd_* police pubphn phnstall ///
@@ -7307,15 +7307,15 @@ save `podes2003', replace ///PODES 2003 DONE
 clear all
 set more off
 
-* Atur folder utama proyek
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Set the project root folder
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
-* Folder with auxiliary do-files (menggunakan path relatif dari folder utama)
+* Folder with auxiliary do-files (path relative to the project root)
 local dodir "1. dofiles/auxiliary"
 
 * Folder with PODES data
@@ -7324,7 +7324,7 @@ local PDS "00. rawdata/PODES"
 tempfile mfd
 import dbase "`PDS'/PODES 2005/MFD_PODES06-FIN", clear case(lower)
 
-* Log MFD menunjukkan semua ID adalah string
+* The MFD log shows all IDs are strings
 destring prop kabu keca desa klas prop_old kabu_old keca_old desa_old klas_old, replace
 
 * Koreksi spesifik
@@ -7335,11 +7335,11 @@ ren (prop kabu keca desa nama klas) ///
 ren (prop_old kabu_old keca_old desa_old nama_old klas_old) ///
     (prov_id_2004 region_id_2004 kec_id_2004 desa_id_2004 desa_2004 status_2004)
 
-* --- Extract province/kab/kec names from MFD hierarchy SEBELUM drop header ---
+* --- Extract province/kab/kec names from the MFD hierarchy before dropping headers ---
 * MFD_PODES06-FIN.dbf is hierarchical: prov/kab/kec/desa all in one file.
-* Province rows: region_id==0 & kec_id==0 & desa_id==0 → desa_name = province name
-* Kab rows:      kec_id==0 & desa_id==0 & region_id!=0 → desa_name = kab name
-* Kec rows:      desa_id==0 & kec_id!=0                 → desa_name = kec name
+* Province rows: region_id==0 & kec_id==0 & desa_id==0 -> desa_name = province name
+* Kab rows:      kec_id==0 & desa_id==0 & region_id!=0 -> desa_name = kab name
+* Kec rows:      desa_id==0 & kec_id!=0                 -> desa_name = kec name
 
 preserve
     keep if region_id == 0 & kec_id == 0 & desa_id == 0 & prov_id != 0
@@ -7368,17 +7368,17 @@ preserve
     save `kec_names_05'
 restore
 
-* Menghapus header wilayah (ID=0) dan menangani duplikasi di MFD
+* Drop region headers (ID=0) and handle duplicates in the MFD
 drop if desa_id == 0
 duplicates drop prov_id region_id kec_id desa_id, force
 save `mfd'
 
-** Memproses Data Konten (Menggunakan podes05.dta) **
-* Karena pod06_a.dbf tidak ditemukan, gunakan file .dta utuh
+** Process content data (from podes05.dta) **
+* pod06_a.dbf was not found, so use the full .dta file
 use "`PDS'/PODES 2005/podes05.dta", clear
 
-* Konversi variabel kunci dan variabel krusial dari string ke numerik
-* Log menunjukkan r101b dkk adalah str
+* Convert key and other needed variables from string to numeric
+* The log shows r101b etc. are strings
 foreach v of varlist r101b r102b r103b r104b r101a r102a r103a r104a ///
                     r401a r401b r401c r512dk2 r513d r304a r304b r305 {
     capture destring `v', replace ignore(" ")
@@ -7406,7 +7406,7 @@ merge m:1 prov_id using `prov_names_05', nogenerate keep(1 3)
 merge m:1 prov_id region_id using `kab_names_05', nogenerate keep(1 3)
 merge m:1 prov_id region_id kec_id using `kec_names_05', nogenerate keep(1 3)
 
-* Rename desa_name → desa for consistency with other waves
+* Rename desa_name -> desa for consistency with other waves
 rename desa_name desa
 
 * Standardize geographic names (strupper + trim, ikuti pola 2003/2008)
@@ -7492,7 +7492,7 @@ ren r305 forest
 	la val forest forest	
 
 //drop exp
-* NOTE: desa_name was already renamed → desa and strupper'd/trimmed
+* NOTE: desa_name was already renamed -> desa and strupper'd/trimmed
 *       at the MFD hierarchy merge block above (lines ~7357-7366).
 *       Original code (replace desa_name = strupper...; rename desa_name desa)
 *       is now redundant and removed to avoid "variable not found" error.
@@ -7794,62 +7794,62 @@ ren r711 eth_code_majority
 	
 * Communal / intergroup conflict (PODES 2005)
 * LAYOUT AUDIT CONFIRMED (Layout_Podes_SE_2005.xls, sheet data C, Blok XII):
-*   r1202a = "Pernah terjadi perkelahian massal selama setahun terakhir"
-*            (1=Ya, 2=Tidak; 2.31% rate) — GATE variable
-*   r1203a = "Jenis perkelahian masal PALING SERING terjadi setahun terakhir"
-*            1 = Antar warga (75.34%)        ← communal/intergroup
-*            2 = Warga dg aparat keamanan (3.30%) ← security
-*            3 = Pelajar/mahasiswa (3.55%)
-*            4 = Antar suku (3.61%)           ← ethnic/communal
-*            5 = Perkelahian lainnya (14.20%)
-*   r1202b1 = Korban meninggal; r1202b2 = Korban luka; r1202b3 = Kerugian materi
-*   r1203b = Masalah baru/lama; r1203c = Diselesaikan damai; r1203d = Diselesaikan oleh
-* Pola identik dengan PODES 2003 (v1703)
-* NB: r1203a = jenis PALING SERING — single-type, bukan multiple response
-*     Pakai Opsi B (semua perkelahian massal) sebagai primary definition
+*   r1202a = "Pernah terjadi perkelahian massal selama setahun terakhir" (mass brawl in past year)
+*            (1=yes, 2=no; 2.31% rate), GATE variable
+*   r1203a = "Jenis perkelahian masal PALING SERING terjadi setahun terakhir" (most frequent type)
+*            1 = between residents (75.34%)          communal/intergroup
+*            2 = residents vs security forces (3.30%) security
+*            3 = students (3.55%)
+*            4 = between ethnic groups (3.61%)        ethnic/communal
+*            5 = other brawls (14.20%)
+*   r1202b1 = deaths; r1202b2 = injuries; r1202b3 = material losses
+*   r1203b = new/old issue; r1203c = settled peacefully; r1203d = settled by
+* Same pattern as PODES 2003 (v1703)
+* NB: r1203a = most frequent type, single type, not multiple response
+*     Use Option B (all mass brawls) as the primary definition
 
 * Gate: conflict_intergroup = any mass brawl (r1202a == 1)
 gen conflict_intergroup = (r1202a == 1) if !mi(r1202a)
 replace conflict_intergroup = . if mi(r1202a)
-la var conflict_intergroup "=1 jika ada perkelahian massal (r1202a==1), PODES 2005"
+la var conflict_intergroup "=1 if mass brawl (r1202a==1), PODES 2005"
 
-* Subtypes dari r1203a (hanya diisi jika r1202a==1)
+* Subtypes from r1203a (filled only if r1202a==1)
 gen conflict_warga = (r1202a == 1 & r1203a == 1) if !mi(r1202a)
 replace conflict_warga = . if mi(r1202a)
-la var conflict_warga "Konflik antar warga (r1203a==1), PODES 2005"
+la var conflict_warga "Conflict between residents (r1203a==1), PODES 2005"
 
 gen conflict_suku = (r1202a == 1 & r1203a == 4) if !mi(r1202a)
 replace conflict_suku = . if mi(r1202a)
-la var conflict_suku "Konflik antar suku/etnis (r1203a==4), PODES 2005"
+la var conflict_suku "Conflict between ethnic groups (r1203a==4), PODES 2005"
 
-* conflict_desa: tidak tersedia di PODES 2005 (tidak ada kategori "antar desa")
+* conflict_desa: not available in PODES 2005 (no "between villages" category)
 gen conflict_desa = .
-la var conflict_desa "Konflik antar desa — tidak tersedia di PODES 2005"
+la var conflict_desa "Conflict between villages, not available in PODES 2005"
 
 * -------------------------------------------------------------------------
 * [2026-08-09] GATE (PODES 2005)
-* Di gelombang ini conflict_intergroup MEMANG gate telanjang (r1202a==1),
-* jadi conflict_gate identik dengannya. Justru inilah sumber masalahnya:
-* di 2008+ conflict_intergroup menyempit menjadi sub-tipe komunal saja,
-* sehingga outcome primer luas di gelombang penjangkar dan sempit sesudahnya.
+* In this wave conflict_intergroup really is the bare gate (r1202a==1),
+* so conflict_gate is identical to it. That is the source of the problem:
+* from 2008 conflict_intergroup narrows to the communal subtypes only,
+* so the primary outcome is broad in the anchor wave and narrow afterwards.
 * -------------------------------------------------------------------------
 gen byte conflict_gate = conflict_intergroup
-la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1202a), PODES 2005"
+la var conflict_gate "=1 any mass brawl of any type (gate r1202a), PODES 2005"
 
-* Residual non-komunal SENGAJA missing di 2005, bukan nol.
-* r1203a mencatat jenis PALING SERING (pilihan tunggal), sedangkan 2008+
-* mencatat HITUNGAN untuk setiap jenis. Desa yang mengalami perkelahian
-* komunal dan non-komunal sekaligus hanya tercatat jenis dominannya, jadi
-* residual 2005 tidak sebanding dengan 2008+. Skema kode r1203a juga BELUM
-* TERVERIFIKASI ke kuesioner 2005 (diasumsikan mengikuti seri v1704a 2003).
+* The non-communal residual is deliberately missing in 2005, not zero.
+* r1203a records the most frequent type (single choice), while 2008+
+* records counts for every type. A village with both communal and
+* non-communal brawls records only the dominant type, so the 2005
+* residual is not comparable with 2008+. The r1203a coding is also not
+* verified against the 2005 questionnaire (assumed to follow the 2003 v1704a series).
 gen byte conflict_noncom = .
-la var conflict_noncom "Non-komunal — TIDAK SEBANDING di PODES 2005 (pilihan tunggal), sengaja missing"
+la var conflict_noncom "Non-communal, not comparable in PODES 2005 (single choice), deliberately missing"
 gen byte conflict_gate_only = .
-la var conflict_gate_only "Gate tanpa sub-tipe — TIDAK SEBANDING di PODES 2005, sengaja missing"
+la var conflict_gate_only "Gate without subtype, not comparable in PODES 2005, deliberately missing"
 
-* Tambahan: konflik keamanan (untuk referensi, bukan outcome utama)
+* Also: security conflict (for reference, not a main outcome)
 gen fight_sec = (r1202a == 1 & r1203a == 2) if !mi(r1202a)
-la var fight_sec "Konflik warga vs aparat keamanan (r1203a==2), PODES 2005"
+la var fight_sec "Conflict residents vs security forces (r1203a==2), PODES 2005"
 
 * Police
 
@@ -8063,7 +8063,7 @@ destring bps_2005, replace
 
 preserve
 	tempfile bpscross
-	use "4. cleandata/district_crosswalk", clear
+	use "00. input/district_crosswalk", clear
 	keep bps_1998 bps_1999 bps_2000 bps_2001 bps_2002 bps_2003 bps_2004 bps_2005
 	bys bps_2005: keep if _n == 1
 	save `bpscross'
@@ -9458,8 +9458,8 @@ drop if id2005 == 7304051013
 
 cap format %10.0f id?*
 
-* NB: conflict_* HARUS di-order SEBELUM `area` supaya tidak ikut di-rename
-*     oleh loop `foreach v of varlist area-coastal { ren `v' `v'_2005 }`
+* NB: conflict_* must be ordered before `area` so they are not renamed
+*     by the loop `foreach v of varlist area-coastal { ren `v' `v'_2005 }`
 order id2005 id2004_alt nm2005 nm2004_alt ///
 	  prov_id province region_id region kec_id kec desa_id desa ///
 	  conflict_intergroup conflict_warga conflict_desa conflict_suku ///
@@ -9493,7 +9493,7 @@ gen idusing = _n
 tempfile podes2005
 save `podes2005', replace // Done
 
-if 0 { /* PODES 2005 Nias — NOT USED. Files pds05_n*.dbf not available. Disabled 2026-03. */
+if 0 { /* PODES 2005 Nias: NOT USED. Files pds05_n*.dbf not available. Disabled 2026-03. */
 ********************************************************************************
 **# 2005 Nias
 * 2005 Nias
@@ -9772,7 +9772,7 @@ destring bps_2005, replace
 
 preserve
 	tempfile bpscross
-	use "4. cleandata/district_crosswalk", clear
+	use "00. input/district_crosswalk", clear
 	bys bps_2005: keep if _n == 1
 	save `bpscross'
 restore
@@ -9890,22 +9890,22 @@ gen idusing = _n
 tempfile podes2005nias
 save `podes2005nias', replace
 
-} /* end if 0 — PODES 2005 Nias disabled */
+} /* end if 0: PODES 2005 Nias disabled */
 
 ********************************************************************************
 **# 2008
 * 2008
 ********************************************************************************
-// di file podes08.dta tidak ada data status urban/rural
+// podes08.dta has no urban/rural status
 
 clear all
 set more off
 
 * Set your main project folder directory
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -9914,12 +9914,12 @@ local dodir "1. dofiles/auxiliary"
 
 
 *=============================================================================
-* TAHAP 1: PREPARING MASTER FILE DESA (MFD)
+* STAGE 1: PREPARING THE MASTER VILLAGE FILE (MFD)
 *=============================================================================
 tempfile mfd
 import dbase "`PDS'/PODES 2008/mfd_podes08.dbf", clear case(lower)
 
-* Antisipasi berbagai versi nama variabel BPS agar script tidak error
+* Handle different BPS variable-name versions so the script does not fail
 cap ren namaprop province
 cap ren nm_prov province
 cap ren provinsi province
@@ -9936,20 +9936,20 @@ cap ren namadesa desa
 cap ren nm_desa desa
 
 
-* STANDARDISASI ID: Destring lalu Tostring agar formatnya 100% konsisten
-* Prop & Kab menjadi 2 digit (01, 02..), Kec & Desa menjadi 3 digit (001, 002..)
+* Standardize IDs: destring then tostring so the format is fully consistent
+* Prov & Kab become 2 digits (01, 02..), Kec & Desa 3 digits (001, 002..)
 foreach v of varlist prop kab kec desa {
 	cap destring `v', replace
 }
 tostring prop kab, replace format(%02.0f) 
 tostring kec desa, replace format(%03.0f) 
 
-* Hapus spasi tersembunyi
+* Remove hidden spaces
 foreach v of varlist prop kab kec desa {
 	replace `v' = trim(`v')
 }
 
-* Simpan data MFD yang sudah rapi sementara
+* Save the cleaned MFD temporarily
 save `mfd'
 
 *=============================================================================
@@ -9957,7 +9957,7 @@ save `mfd'
 *=============================================================================
 use "`PDS'/PODES 2008/podes08.dta", clear
 
-* STANDARDISASI ID di data utama (Lakukan hal yang sama persis dengan MFD)
+* Standardize IDs in the main data (exactly as for the MFD)
 foreach v of varlist prop kab kec desa {
 	cap destring `v', replace
 }
@@ -9971,28 +9971,28 @@ foreach v of varlist prop kab kec desa {
 * Eksekusi Merge 1:1
 merge 1:1 prop kab kec desa using `mfd'
 
-* Tampilkan tabel hasil merge di layar (Harus ada angka di _merge==3 / Matched)
+* Show the merge table (there must be counts at _merge==3 / Matched)
 tab _merge
 
-* Hapus data dari MFD yang tidak punya pasangan di data utama
+* Drop MFD records with no match in the main data
 drop if _merge == 2
 drop _merge
 
 *=============================================================================
-* TAHAP 3: FINAL CLEANING & RENAMING
+* STAGE 3: FINAL CLEANING & RENAMING
 *=============================================================================
-* Destring kembali ID wilayah agar siap menjadi panel ID (numerik)
+* Destring region IDs again so they can serve as the panel ID (numeric)
 foreach v of varlist prop kab kec desa {
 	cap destring `v', replace
 }
 
-* 1. Rename ID codes TERLEBIH DAHULU
+* 1. Rename ID codes first
 cap ren prop prov_id
 cap ren kab region_id
 cap ren kec kec_id
 cap ren desa desa_id
 
-* 2. Rename NAMA DAERAH (Sekarang aman karena 'kec' dan 'desa' tidak bentrok dengan ID)
+* 2. Rename area names (safe now because 'kec' and 'desa' no longer clash with the IDs)
 cap ren namaprop province
 cap ren nm_prov province
 
@@ -10005,7 +10005,7 @@ cap ren nm_kec kec
 cap ren namadesa desa
 cap ren nm_desa desa
 
-* 3. Clean string variables (Rapikan Nama Daerah)
+* 3. Clean string variables (tidy area names)
 foreach v in province region kec desa {
 	cap replace `v' = strupper(`v')
 	cap replace `v' = subinstr(`v',"  "," ",.)	
@@ -10197,57 +10197,57 @@ gen share_hh_elec_pln = n_hh_elec_pln/n_hh
 gen share_hh_elec_nonpln = n_hh_elec_nonpln/n_hh
 	la var share_hh_elec_nonpln "Share of households using non-PLN electricity"
 	
-* Communal / intergroup conflict (CONFIRMED dari log: ba=antar warga, bb=antar desa, bf=antar suku)
-* KRITIS: r1201bc_=keamanan dan r1201bd_=pemerintah BUKAN komunal → SKIP
-* Outcome: conflict_intergroup = 1 if ada min 1 kejadian komunal (warga ATAU desa ATAU suku)
+* Communal / intergroup conflict (confirmed from log: ba=between residents, bb=between villages, bf=between ethnic groups)
+* r1201bc_=security forces and r1201bd_=government are not communal, skip
+* Outcome: conflict_intergroup = 1 if at least 1 communal event (residents or villages or ethnic groups)
 destring r1201a r1201ba_ r1201bb_ r1201bf_ r1201bc_ r1201bd_ r1207b_2 r9022_2 r9023_2, replace ignore(" ")
 
 * Component variables
 gen conflict_warga = 0
 replace conflict_warga = 1 if r1201a == 1 & r1201ba_ > 0 & !mi(r1201ba_)
 replace conflict_warga = . if mi(r1201a)
-la var conflict_warga "Conflict antar warga/kelompok masyarakat, PODES 2008 (r1201ba_)"
+la var conflict_warga "Conflict between residents/community groups, PODES 2008 (r1201ba_)"
 
 gen conflict_desa = 0
 replace conflict_desa = 1 if r1201a == 1 & r1201bb_ > 0 & !mi(r1201bb_)
 replace conflict_desa = . if mi(r1201a)
-la var conflict_desa "Conflict antar desa, PODES 2008 (r1201bb_)"
+la var conflict_desa "Conflict between villages, PODES 2008 (r1201bb_)"
 
 gen conflict_suku = 0
 replace conflict_suku = 1 if r1201a == 1 & r1201bf_ > 0 & !mi(r1201bf_)
 replace conflict_suku = . if mi(r1201a)
-la var conflict_suku "Conflict antar suku/etnik, PODES 2008 (r1201bf_)"
+la var conflict_suku "Conflict between ethnic groups, PODES 2008 (r1201bf_)"
 
 * Composite binary outcome (primary)
 gen conflict_intergroup = max(conflict_warga, conflict_desa, conflict_suku)
 replace conflict_intergroup = . if mi(r1201a)
-la var conflict_intergroup "=1 jika ada konflik komunal (warga+desa+suku), 12 bln terakhir, PODES 2008"
+la var conflict_intergroup "=1 if communal conflict (residents+villages+ethnic), past 12 months, PODES 2008"
 
 * -------------------------------------------------------------------------
-* [2026-08-09] GATE + RESIDUAL NON-KOMUNAL
-* conflict_intergroup di atas hanya sub-tipe komunal, sehingga perkelahian
-* massal bertipe non-komunal meninggalkan r1201a==1 tetapi conflict_intergroup==0.
-* Di 2005 conflict_intergroup JUSTRU gate telanjang (r1202a==1), jadi outcome
-* primer luas di gelombang penjangkar dan sempit sesudahnya. conflict_gate
-* memberi outcome yang definition-stable 2005-2024.
+* [2026-08-09] GATE + NON-COMMUNAL RESIDUAL
+* conflict_intergroup above covers only the communal subtypes, so non-communal
+* mass brawls leave r1201a==1 but conflict_intergroup==0.
+* In 2005 conflict_intergroup is the bare gate (r1202a==1), so the primary
+* outcome is broad in the anchor wave and narrow afterwards. conflict_gate
+* gives an outcome with a stable definition 2005-2024.
 * -------------------------------------------------------------------------
 gen byte conflict_gate = (r1201a == 1) if !mi(r1201a)
 quietly count if !mi(conflict_gate)
-assert r(N) > 0   // gate kosong total = r1201a hilang, bukan "tidak ada konflik"
-la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1201a), PODES 2008"
+assert r(N) > 0   // an all-empty gate means r1201a is missing, not "no conflict"
+la var conflict_gate "=1 any mass brawl of any type (gate r1201a), PODES 2008"
 
-* Sub-tipe non-komunal BERNAMA. 2008 hanya punya dua: keamanan + pemerintah.
+* Named non-communal subtypes. 2008 has only two: security forces + government.
 gen byte conflict_noncom = 0 if !mi(r1201a)
 replace conflict_noncom = 1 if r1201a == 1 & ///
     ((r1201bc_ > 0 & !mi(r1201bc_)) | (r1201bd_ > 0 & !mi(r1201bd_)))
-la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah), PODES 2008"
+la var conflict_noncom "=1 named non-communal mass brawl (security/government), PODES 2008"
 
-* Gate positif tetapi NOL sub-tipe apa pun. Kelompok inilah yang tumbuh dari
-* waktu ke waktu dan yang membuat gate != komunal union non-komunal.
+* Gate positive but zero subtypes. This group grows over time
+* and is why gate != communal union non-communal.
 gen byte conflict_gate_only = 0 if !mi(r1201a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
-la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2008"
+la var conflict_gate_only "=1 gate positive with no subtype, PODES 2008"
 
 * Police
 
@@ -10297,7 +10297,7 @@ rename kecamatan kec
 
 cap format %10.0f id?*
 
-* NB: conflict_* HARUS di-order SEBELUM `type` supaya tidak ikut di-rename
+* NB: conflict_* must be ordered before `type` so they are not renamed
 order id* nm* prov_id province region_id region kec_id kec desa_id desa ///
 	  conflict_warga conflict_desa conflict_suku conflict_intergroup ///
 	  type year pop land_area n_hh any_hh* n_* share* *avail rd_* police ///
@@ -10356,10 +10356,10 @@ clear all
 set more off
 
 * Set your main project folder directory
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -10923,10 +10923,10 @@ clear all
 set more off
 
 * Set your main project folder directory
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -11018,8 +11018,8 @@ drop r???
 
 cap format %10.0f id?*
 
-* `year` di-order SEBELUM `area` supaya tidak ikut tertelan rentang posisi
-* `varlist area-n_mwiv_pusk` di bawah (bug yang sama dengan cabang nagari).
+* `year` is ordered before `area` so it is not swallowed by the positional range
+* `varlist area-n_mwiv_pusk` below (same bug as in the nagari branch).
 order id* prov_id region_id kec_id desa_id year area *_avail n_*
 
 foreach v of varlist area-n_mwiv_pusk {
@@ -11040,10 +11040,10 @@ clear all
 set more off
 
 * Set your main project folder directory
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -11153,59 +11153,59 @@ gen share_hh_elec_nonpln = n_hh_elec_nonpln/n_hh
 	la var share_hh_elec_nonpln "Share of households using non-PLN electricity"	
 
 * ------------------------------------------------------------------------------
-* Komunal conflict — jorong 2011 (kuesioner r1101, padanan desa r1301)
-* LAYOUT AUDIT SELESAI 2026-07-27. Sumber: BPS
+* Communal conflict, jorong 2011 (questionnaire r1101, village equivalent r1301)
+* LAYOUT AUDIT DONE 2026-07-27. Source: BPS
 *   "00. rawdata/PODES/PODES 2011/PODES 2011 Jorong/
 *    Layout Podes 2011 desa jorong nagari.xlsx", sheet Jorong2011_d1_d2.
-* Sheet itu memuat kolom padanan desa secara EKSPLISIT, jadi pemetaan di bawah
-* bukan inferensi:
+* That sheet lists the village-equivalent columns explicitly, so the mapping below
+* is not inferred:
 *   r1101a     <-> 1301a     gate "Keberadaan Kejadian perkelahian massal"
-*   r1101bak2  <-> 1301b1k2  antar kelompok warga        -> conflict_warga
-*   r1101bbk2  <-> 1301b2k2  antar warga antar NAGARI    -> conflict_desa
-*   r1101bck2  <-> 1301b3k2  warga vs aparat KEAMANAN    (SKIP — bukan komunal)
-*   r1101bdk2  <-> 1301b4k2  warga vs aparat PEMERINTAH  (SKIP — bukan komunal)
-*   r1101bek2  <-> 1301b5k2  antar pelajar/mahasiswa     (SKIP)
-*   r1101bfk2  <-> 1301b6k2  antar SUKU                  -> conflict_suku
-*   r1101bgk2  <-> 1301b7k2  lainnya                     (SKIP)
-* "1301b2 = antar desa/kelurahan" di kuesioner desa berbunyi "antar nagari" di
-* kuesioner jorong: konsep sama, unit administratif menyesuaikan Sumatera Barat.
-* Cek struktur (audit_r1101_nagari.log): sub-tipe non-missing HANYA saat gate==1
-* (60/60), tidak ada sub-tipe > 0 saat gate != 1, dan tidak ada gate==1 tanpa
-* sub-tipe positif. Jadi max(a,b,f) aman.
+*   r1101bak2  <-> 1301b1k2  between resident groups          -> conflict_warga
+*   r1101bbk2  <-> 1301b2k2  residents of different NAGARI    -> conflict_desa
+*   r1101bck2  <-> 1301b3k2  residents vs security forces     (skip, not communal)
+*   r1101bdk2  <-> 1301b4k2  residents vs government officials (skip, not communal)
+*   r1101bek2  <-> 1301b5k2  between students                 (skip)
+*   r1101bfk2  <-> 1301b6k2  between ethnic groups            -> conflict_suku
+*   r1101bgk2  <-> 1301b7k2  other                            (skip)
+* "1301b2 = antar desa/kelurahan" in the village questionnaire reads "antar nagari" in
+* the jorong questionnaire: same concept, administrative unit adapted to West Sumatra.
+* Structure check (audit_r1101_nagari.log): subtypes are non-missing only when gate==1
+* (60/60), no subtype > 0 when gate != 1, and no gate==1 without a
+* positive subtype. So max(a,b,f) is safe.
 * ------------------------------------------------------------------------------
 
-* Legacy vars — pemetaannya ternyata BENAR (c = aparat keamanan, d = aparat
-* pemerintah); dipertahankan apa adanya.
+* Legacy vars: their mapping turned out to be correct (c = security forces, d = government
+* officials); kept as is.
 gen fight_sec = 0
 replace fight_sec = r1101bck2 if r1101a == 1
 
 gen fight_state = 0
 replace fight_state = r1101bdk2 if r1101a == 1
 
-* Konstruksi identik dengan blok desa 2011 (lihat ~baris 11583 dst)
+* Same construction as the 2011 village block (see ~line 11583 onward)
 gen conflict_warga = 0
 replace conflict_warga = 1 if r1101a == 1 & r1101bak2 > 0 & !mi(r1101bak2)
 replace conflict_warga = . if mi(r1101a)
-la var conflict_warga "Konflik antar warga/kelompok masyarakat, PODES 2011 jorong (r1101bak2)"
+la var conflict_warga "Conflict between residents/community groups, PODES 2011 jorong (r1101bak2)"
 
 gen conflict_desa = 0
 replace conflict_desa = 1 if r1101a == 1 & r1101bbk2 > 0 & !mi(r1101bbk2)
 replace conflict_desa = . if mi(r1101a)
-la var conflict_desa "Konflik antar nagari (padanan antar desa), PODES 2011 jorong (r1101bbk2)"
+la var conflict_desa "Conflict between nagari (village equivalent), PODES 2011 jorong (r1101bbk2)"
 
 gen conflict_suku = 0
 replace conflict_suku = 1 if r1101a == 1 & r1101bfk2 > 0 & !mi(r1101bfk2)
 replace conflict_suku = . if mi(r1101a)
-la var conflict_suku "Konflik antar suku/etnik, PODES 2011 jorong (r1101bfk2)"
+la var conflict_suku "Conflict between ethnic groups, PODES 2011 jorong (r1101bfk2)"
 
 gen conflict_intergroup = max(conflict_warga, conflict_desa, conflict_suku)
 replace conflict_intergroup = . if mi(r1101a)
-la var conflict_intergroup "=1 jika ada konflik komunal (warga+nagari+suku), 12 bln terakhir, PODES 2011 jorong"
+la var conflict_intergroup "=1 if communal conflict (residents+nagari+ethnic), past 12 months, PODES 2011 jorong"
 
-* Gate mentah level jorong, dibawa naik untuk divalidasi terhadap r1101a milik
-* kuesioner NAGARI (dua instrumen berbeda; keduanya harus memberi 0.0617).
+* Raw jorong-level gate, carried up to validate against r1101a from the
+* NAGARI questionnaire (two different instruments; both should give 0.0617).
 gen byte gate_jorong = (r1101a == 1) if !mi(r1101a)
-la var gate_jorong "Gate perkelahian massal level jorong (r1101a), untuk validasi silang"
+la var gate_jorong "Mass brawl gate at jorong level (r1101a), for cross-validation"
 
 * Aggregate up to desa/nagari level
 
@@ -11225,14 +11225,14 @@ foreach v of varlist *_avail any_* fight_* {
 	drop temp
 }
 
-* Konflik: nagari dihitung berkonflik bila SALAH SATU jorong-nya melaporkannya.
-* egen max mengabaikan missing, jadi nagari yang SEMUA jorong-nya missing tetap
-* missing — itu perilaku yang diinginkan.
-* CATATAN KOMPARABILITAS: satu nagari berisi median 5 jorong (mean 5.6, maks 28),
-* sehingga agregasi max menaikkan tingkat konflik nagari ke 6.17% versus 3.23%
-* untuk desa di provinsi lain (~1.9x). Itu perbedaan UNIT OBSERVASI, bukan galat
-* koding; village FE menyerap levelnya. Wajib diberi catatan kaki di tabel
-* deskriptif — lihat quality_reports/2026-07-27_r1101_nagari_layout_audit.md §6.
+* Conflict: a nagari counts as having conflict if any of its jorong reports it.
+* egen max ignores missing, so a nagari whose jorong are all missing stays
+* missing, which is intended.
+* COMPARABILITY: a nagari contains a median of 5 jorong (mean 5.6, max 28),
+* so max aggregation raises the nagari conflict rate to 6.17% versus 3.23%
+* for villages in other provinces (~1.9x). That is a difference in the unit of observation,
+* not a coding error; village FE absorb the level. Needs a footnote in the descriptive
+* tables, see quality_reports/2026-07-27_r1101_nagari_layout_audit.md section 6.
 foreach v of varlist conflict_warga conflict_desa conflict_suku ///
                      conflict_intergroup gate_jorong {
 	by `codes': egen temp = max(`v')
@@ -11242,17 +11242,17 @@ foreach v of varlist conflict_warga conflict_desa conflict_suku ///
 
 by `codes': keep if _n == 1
 
-* Validasi silang dilakukan setelah merge ke kuesioner nagari (lihat blok Nagari).
+* Cross-validation happens after the merge to the nagari questionnaire (see the Nagari block).
 quietly summarize gate_jorong
-di as text "  [jorong->nagari] gate perkelahian massal, agregat max = " %6.4f r(mean) ///
-   "  (n=" r(N) ")  -- harus sama dengan r1101a kuesioner nagari"
+di as text "  [jorong->nagari] mass brawl gate, max aggregate = " %6.4f r(mean) ///
+   "  (n=" r(N) ")  -- should equal r1101a in the nagari questionnaire"
 
 drop joron_id joron
 
 * Tidying
 
-* conflict_* dan gate_jorong di-order EKSPLISIT ke depan supaya tidak pernah
-* masuk rentang posisi `drop r107-r1201bk5` di bawah (varlist a-b terikat urutan).
+* conflict_* and gate_jorong are explicitly ordered first so they never
+* fall in the positional range `drop r107-r1201bk5` below (a-b varlists depend on order).
 order prov_id province region_id region kec_id kec ///
 	  desa_id desa pop n_hh n_* share* *avail any_hh* fight* ///
 	  conflict_warga conflict_desa conflict_suku conflict_intergroup gate_jorong
@@ -11268,10 +11268,10 @@ save `joron2011' //podes jorong 2011 done
 ********************************************************************************
 
 * Set your main project folder directory
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -11491,25 +11491,25 @@ foreach v in id2011_1 id2011_2 id_podes11 id_ppls11 {
 
 cap format %10.0f id?*
 
-* NB: `year` HARUS di-order SEBELUM `type` supaya tidak ikut di-rename oleh
-* `foreach v of varlist type-conflict_intergroup` di bawah (varlist a-b terikat
-* pada URUTAN variabel saat ini, bukan pada nama). Sampai 2026-07-27 `year`
-* berada tepat setelah `type`, jadi ia ikut jadi `year_2011` dan tidak pernah
-* dikembalikan -- akibatnya 657 baris nagari masuk panel dengan year_podes == .
-* dan 465 desa Sumatera Barat kehilangan gelombang 2011. Cabang desa (baris
-* ~11665) sudah benar sejak awal; cabang nagari ini tertinggal.
+* NB: `year` must be ordered before `type` so it is not renamed by
+* `foreach v of varlist type-conflict_intergroup` below (a-b varlists depend
+* on the current variable order, not on names). Until 2026-07-27 `year`
+* sat right after `type`, so it became `year_2011` and was never
+* restored; as a result 657 nagari rows entered the panel with year_podes == .
+* and 465 West Sumatra villages lost the 2011 wave. The village branch (line
+* ~11665) was right from the start; this nagari branch lagged behind.
 order id* nm2011* prov_id province region_id region kec_id kec ///
 	  desa_id desa year type topog slope coastal forest ///
 	  n_* *avail rd_* pubphn phnstall ///
 	  internet TVRI locTV natcomTV forTV mblphn mblphn_strng ///
 	  main_inc* dist_*_cap
 
-* Simpan gate perkelahian massal versi kuesioner NAGARI sebelum blok r11xx
-* dibuang. Ini instrumen yang BERBEDA dari kuesioner jorong (nagari r1101a =
-* "Apakah ada perkelahian massal setahun terakhir?"), jadi perbandingannya
-* merupakan validasi independen, bukan tautologi.
+* Keep the mass brawl gate from the NAGARI questionnaire before the r11xx block
+* is dropped. This is a different instrument from the jorong questionnaire (nagari r1101a =
+* "Apakah ada perkelahian massal setahun terakhir?"), so the comparison
+* is an independent validation, not a tautology.
 gen byte gate_nagari = (r1101a == 1) if !mi(r1101a)
-la var gate_nagari "Gate perkelahian massal, kuesioner NAGARI (r1101a)"
+la var gate_nagari "Mass brawl gate, NAGARI questionnaire (r1101a)"
 
 drop r106-r1203bk5
 
@@ -11523,9 +11523,9 @@ merge 1:1 prov_id region_id kec_id desa_id using `joron2011'
 	di " joron records unmatched to nagari (_merge==2, unexpected)"
 	drop _merge
 
-* ---- VALIDASI SILANG: gate agregat jorong vs gate langsung nagari ----------
-* Dua kuesioner terpisah harus memberi tingkat yang sama (audit 2026-07-27
-* mengukur keduanya 0.0617). Selisih besar = pemetaan atau agregasi salah.
+* ---- CROSS-VALIDATION: aggregated jorong gate vs direct nagari gate ----------
+* The two separate questionnaires should give the same rate (the 2026-07-27 audit
+* measured both at 0.0617). A large gap means wrong mapping or aggregation.
 quietly summarize gate_nagari
 local _gn = r(mean)
 quietly summarize gate_jorong
@@ -11534,29 +11534,29 @@ di as text "  [validasi] gate NAGARI  = " %6.4f `_gn'
 di as text "  [validasi] gate JORONG(max) = " %6.4f `_gj'
 di as text "  [validasi] selisih = " %7.4f `_gn' - `_gj'
 quietly count if !mi(gate_nagari) & !mi(gate_jorong) & gate_nagari != gate_jorong
-di as text "  [validasi] nagari dengan gate berbeda antar instrumen: " r(N)
-* Toleransi longgar: yang dicegah adalah kesalahan pemetaan kolom, bukan
-* ketidaksepakatan responden pada segelintir nagari.
+di as text "  [validation] nagari whose gate differs across instruments: " r(N)
+* Loose tolerance: the aim is to catch column-mapping errors, not
+* respondent disagreement in a handful of nagari.
 assert abs(`_gn' - `_gj') < 0.02
 di as text "  [validasi] LULUS"
 
 * -------------------------------------------------------------------------
-* [2026-08-09] GATE (PODES 2011, cabang NAGARI)
-* gate_nagari dulu dibuang di sini setelah dipakai validasi silang. Sekarang
-* dipertahankan sebagai conflict_gate supaya cabang nagari punya outcome yang
-* sama dengan cabang desa; tanpa ini, 648 baris nagari Sumatera Barat akan
-* missing pada conflict_gate setelah append.
-* gate_jorong TIDAK dipromosikan: ia instrumen validasi pada unit jorong, dan
-* akan all-missing di luar provinsi 13 kalau ikut ter-append.
+* [2026-08-09] GATE (PODES 2011, NAGARI branch)
+* gate_nagari used to be dropped here after the cross-validation. It is now
+* kept as conflict_gate so the nagari branch has the same outcome as the
+* village branch; without it, 648 West Sumatra nagari rows would be
+* missing on conflict_gate after the append.
+* gate_jorong is not promoted: it is a validation instrument at the jorong unit and
+* would be all-missing outside province 13 if appended.
 * -------------------------------------------------------------------------
 gen byte conflict_gate = gate_nagari
-la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1101a nagari), PODES 2011"
+la var conflict_gate "=1 any mass brawl of any type (gate r1101a nagari), PODES 2011"
 
-* Kuesioner nagari tidak memerinci sub-tipe non-komunal, jadi residual missing.
+* The nagari questionnaire does not break out non-communal subtypes, so the residual is missing.
 gen byte conflict_noncom = .
-la var conflict_noncom "Non-komunal — tidak dirinci di kuesioner NAGARI 2011, sengaja missing"
+la var conflict_noncom "Non-communal, not itemized in the 2011 NAGARI questionnaire, deliberately missing"
 gen byte conflict_gate_only = .
-la var conflict_gate_only "Gate tanpa sub-tipe — tidak dirinci di kuesioner NAGARI 2011, sengaja missing"
+la var conflict_gate_only "Gate without subtype, not itemized in the 2011 NAGARI questionnaire, deliberately missing"
 
 drop gate_nagari gate_jorong
 
@@ -11568,10 +11568,10 @@ cap ren conflict_intergroup_2011 conflict_intergroup
 cap ren conflict_warga_2011      conflict_warga
 cap ren conflict_desa_2011       conflict_desa
 cap ren conflict_suku_2011       conflict_suku
-* [2026-08-09] Variabel gate ikut dilindungi. Ditambahkan SETELAH
-* conflict_intergroup, jadi bisa jatuh di dalam maupun di luar varlist range
-* `type-conflict_intergroup` di atas tergantung urutan variabel; `cap ren`
-* menangani kedua kemungkinan tanpa error.
+* [2026-08-09] The gate variable is protected too. It is added after
+* conflict_intergroup, so it can fall inside or outside the varlist range
+* `type-conflict_intergroup` above depending on variable order; `cap ren`
+* handles both cases without an error.
 cap ren conflict_gate_2011       conflict_gate
 cap ren conflict_noncom_2011     conflict_noncom
 cap ren conflict_gate_only_2011  conflict_gate_only
@@ -11592,10 +11592,10 @@ save `nagari2011'  //podes nagari 2011 done
 
 
 * Set your main project folder directory
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -11605,35 +11605,35 @@ local dodir "1. dofiles/auxiliary"
 
 ** Load pre-merged data **
 * podes_desa_2011_d{1/3}.dbf do not exist in raw folder.
-* podes11.dta is the equivalent pre-merged master (mfd + questionnaire d1–d3),
-* 77,961 obs × 589 vars.  Variable names follow 8-char dBASE limit — rename
+* podes11.dta is the equivalent pre-merged master (mfd + questionnaire d1-d3),
+* 77,961 obs x 589 vars.  Variable names follow 8-char dBASE limit: rename
 * the truncated ones to match the downstream code that expects longer names.
 
 use "`PDS'/PODES 2011/podes11", clear
 
-* Fix truncated geographic ID variables (9-char names → 8-char in podes11)
-ren kode_pro  kode_prov   // kode_prov (9) → kode_pro (8) in podes11
-ren kode_des  kode_desa   // kode_desa (9) → kode_des (8) in podes11
+* Fix truncated geographic ID variables (9-char names -> 8-char in podes11)
+ren kode_pro  kode_prov   // kode_prov (9) -> kode_pro (8) in podes11
+ren kode_des  kode_desa   // kode_desa (9) -> kode_des (8) in podes11
 ren nama_pro  nama_prov
 ren nama_des  nama_desa
 
 * Fix truncated conflict count variables
 * r1301b{type}k2 = count of incidents; stored as r1301b{type}k (8 chars) in podes11
-* Layout mapping: b1=warga, b2=desa, b3=aparat keamanan, b4=aparat pemerintah,
-*                 b5=pelajar, b6=antar suku, b7=lainnya
-ren r1301b1k  r1301b1k2   // warga conflict count
-ren r1301b2k  r1301b2k2   // desa  conflict count
-ren r1301b3k  r1301b3k2   // aparat keamanan conflict count (NOT suku!)
-cap ren r1301b4k  r1301b4k2   // aparat pemerintah
-cap ren r1301b5k  r1301b5k2   // pelajar/mahasiswa
-cap ren r1301b6k  r1301b6k2   // antar SUKU — needed for conflict_suku
-cap ren r1301b7k  r1301b7k2   // lainnya
+* Layout mapping: b1=residents, b2=villages, b3=security forces, b4=government officials,
+*                 b5=students, b6=ethnic groups, b7=other
+ren r1301b1k  r1301b1k2   // resident conflict count
+ren r1301b2k  r1301b2k2   // village conflict count
+ren r1301b3k  r1301b3k2   // security-forces conflict count (not suku)
+cap ren r1301b4k  r1301b4k2   // government officials
+cap ren r1301b5k  r1301b5k2   // students
+cap ren r1301b6k  r1301b6k2   // between ethnic groups, needed for conflict_suku
+cap ren r1301b7k  r1301b7k2   // other
 
 * Destring: most vars are already numeric in podes11; r1301a is str1 ("1"/"2")
 foreach v of varlist kode_* r301 r302a r302b r303a r304a-r1501bk5 {
 	cap destring `v', replace
 }
-cap destring r1301a, replace  // str1 in podes11 → must be numeric for r1301a==1
+cap destring r1301a, replace  // str1 in podes11 -> must be numeric for r1301a==1
 
 ** Renaming geographic names/IDs **
 
@@ -11683,9 +11683,9 @@ gen n_hosp_mat = 0
 replace n_hosp_mat = r704bk3 if r704bk2 == 1
 
 * [Verified 2026-07-24 via clean_raw/zz_verify_2011_puskesmas.do] r704dk2 and
-* r704ek2 have 0 missing of 77,961 in the raw 2011 file (flags coded 1=ada/2=tidak).
+* r704ek2 have 0 missing of 77,961 in the raw 2011 file (flags coded 1=yes/2=no).
 * The "=0; replace if ==1" idiom therefore yields GENUINE zeros for no-facility
-* villages, not fabricated zeros from a missing item -- no fake-zero risk here.
+* villages, not fabricated zeros from a missing item, so no fake-zero risk here.
 gen n_puskesmas = 0
 replace n_puskesmas = r704dk3 if r704dk2 == 1
 replace n_puskesmas = n_puskesmas + r704ek3 if r704ek2 == 1
@@ -11822,57 +11822,57 @@ gen share_hh_elec_nonpln = n_hh_elec_nonpln/n_hh
 
 * Communal / intergroup conflict (PODES 2011)
 * LAYOUT AUDIT CONFIRMED (Layout Podes 2011 Desa.xlsx, VARIABEL DESA sheet):
-*   r1301a    = gate: "Kejadian perkelahian massal" (1=Ada, 2=Tidak ada)
-*   r1301b1k2 = antar kelompok warga        ← conflict_warga
-*   r1301b2k2 = antar desa/kelurahan/nagari  ← conflict_desa
-*   r1301b3k2 = dengan aparat KEAMANAN       (SKIP — bukan komunal)
-*   r1301b4k2 = dengan aparat PEMERINTAH     (SKIP — bukan komunal)
-*   r1301b5k2 = pelajar/mahasiswa            (SKIP)
-*   r1301b6k2 = antar SUKU                   ← conflict_suku  *** FIX: was b3k2 ***
-*   r1301b7k2 = lainnya                      (SKIP)
+*   r1301a    = gate: "Kejadian perkelahian massal" (1=yes, 2=no)
+*   r1301b1k2 = between resident groups         -> conflict_warga
+*   r1301b2k2 = between villages/kelurahan/nagari -> conflict_desa
+*   r1301b3k2 = with security forces            (skip, not communal)
+*   r1301b4k2 = with government officials       (skip, not communal)
+*   r1301b5k2 = students                        (skip)
+*   r1301b6k2 = between ethnic groups           -> conflict_suku  FIX: was b3k2
+*   r1301b7k2 = other                           (skip)
 * k2 = count of incidents; vars already destring'd via cap destring above
 
 * Component variables
 gen conflict_warga = 0
 replace conflict_warga = 1 if r1301a == 1 & r1301b1k2 > 0 & !mi(r1301b1k2)
 replace conflict_warga = . if mi(r1301a)
-la var conflict_warga "Konflik antar warga/kelompok masyarakat, PODES 2011 (r1301b1k2)"
+la var conflict_warga "Conflict between residents/community groups, PODES 2011 (r1301b1k2)"
 
 gen conflict_desa = 0
 replace conflict_desa = 1 if r1301a == 1 & r1301b2k2 > 0 & !mi(r1301b2k2)
 replace conflict_desa = . if mi(r1301a)
-la var conflict_desa "Konflik antar desa, PODES 2011 (r1301b2k2)"
+la var conflict_desa "Conflict between villages, PODES 2011 (r1301b2k2)"
 
 gen conflict_suku = 0
 replace conflict_suku = 1 if r1301a == 1 & r1301b6k2 > 0 & !mi(r1301b6k2)
 replace conflict_suku = . if mi(r1301a)
-la var conflict_suku "Konflik antar suku/etnik, PODES 2011 (r1301b6k2) *** FIXED: was b3k2 ***"
+la var conflict_suku "Conflict between ethnic groups, PODES 2011 (r1301b6k2), fixed: was b3k2"
 
 * Composite binary outcome (primary)
 gen conflict_intergroup = max(conflict_warga, conflict_desa, conflict_suku)
 replace conflict_intergroup = . if mi(r1301a)
-la var conflict_intergroup "=1 jika ada konflik komunal (warga+desa+suku), 12 bln terakhir, PODES 2011"
+la var conflict_intergroup "=1 if communal conflict (residents+villages+ethnic), past 12 months, PODES 2011"
 
 * -------------------------------------------------------------------------
-* [2026-08-09] GATE + RESIDUAL NON-KOMUNAL (PODES 2011, cabang DESA)
-* Non-komunal = b3 keamanan, b4 pemerintah, b5 pelajar, b7 lainnya.
-* b4-b7 di-rename dengan `cap ren` di atas, jadi belum tentu ada; loop di
-* bawah melewati yang tidak ada alih-alih gagal.
-* HARUS setelah conflict_intergroup: conflict_gate_only merujuk ke sana.
+* [2026-08-09] GATE + NON-COMMUNAL RESIDUAL (PODES 2011, village branch)
+* Non-communal = b3 security forces, b4 government, b5 students, b7 other.
+* b4-b7 are renamed with `cap ren` above, so they may not exist; the loop
+* below skips missing ones instead of failing.
+* Must come after conflict_intergroup: conflict_gate_only refers to it.
 * -------------------------------------------------------------------------
 gen byte conflict_gate = (r1301a == 1) if !mi(r1301a)
-la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), PODES 2011"
+la var conflict_gate "=1 any mass brawl of any type (gate r1301a), PODES 2011"
 quietly count if !mi(conflict_gate)
-assert r(N) > 0   // gate kosong total = r1301a hilang, bukan "tidak ada konflik"
+assert r(N) > 0   // an all-empty gate means r1301a is missing, not "no conflict"
 
-* [2026-08-09 rev2] Dua perbaikan setelah run pertama:
-*  1. PODES 2014 memakai akhiran `_` (r1301b3_), BUKAN `k2`. Loop versi pertama
-*     mencari nama yang salah, tidak menemukan apa pun, dan conflict_noncom
-*     ter-set 0 di seluruh gelombang itu: nol palsu yang terbaca sebagai
-*     "tidak ada konflik non-komunal". Sekarang kedua konvensi dicoba.
-*  2. Kalau NOL sub-tipe ditemukan, conflict_noncom tetap MISSING, bukan 0.
-*     Ketiadaan data tidak boleh menyamar sebagai ketiadaan konflik. Inilah
-*     yang membuat bug (1) senyap dan hanya ketahuan dari pola angka yang aneh.
+* [2026-08-09 rev2] Two fixes after the first run:
+*  1. PODES 2014 uses the suffix `_` (r1301b3_), not `k2`. The first loop
+*     looked for the wrong names, found nothing, and set conflict_noncom
+*     to 0 for the whole wave: false zeros that read as
+*     "no non-communal conflict". Both conventions are now tried.
+*  2. If zero subtypes are found, conflict_noncom stays missing, not 0.
+*     Missing data must not pass as absence of conflict. This is
+*     what kept bug (1) silent until the odd pattern in the numbers exposed it.
 gen byte conflict_noncom = .
 local _nf = 0
 foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
@@ -11885,14 +11885,14 @@ foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
         local ++_nf
         replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
     }
-    else di as text "  [gate] PODES 2011: `nc' tidak ada, dilewati"
+    else di as text "  [gate] PODES 2011: `nc' not found, skipped"
 }
-la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2011"
+la var conflict_noncom "=1 named non-communal mass brawl (security/government/students/other), PODES 2011"
 
 gen byte conflict_gate_only = 0 if !mi(r1301a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
-la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2011"
+la var conflict_gate_only "=1 gate positive with no subtype, PODES 2011"
 
 * Police
 
@@ -11945,7 +11945,7 @@ recode id2011_1 (9418016006 = 9418011011)
 
 cap format %10.0f id?*
 
-* NB: conflict_* HARUS di-order SEBELUM `type` supaya tidak ikut di-rename
+* NB: conflict_* must be ordered before `type` so they are not renamed
 order id* prov_id province region_id region kec_id kec ///
 	  desa_id desa year ///
 	  conflict_warga conflict_desa conflict_suku conflict_intergroup ///
@@ -11965,12 +11965,12 @@ append using `nagari2011'
 
 * Merge world bank infrastructure dataset 
 
-* `update` dipertahankan: pada run 2026-07-27 ia mengisi 633 sel master yang
-* missing pada baris yang match, jadi ia mengerjakan sesuatu yang nyata.
-* Yang DIBUANG adalah baris using-only: 9 rekaman daftar fasilitas yang tidak
-* punya baris kuesioner PODES 2011 sama sekali (tanpa outcome, tanpa kovariat).
-* Sampai 2026-07-27 baris-baris itu masuk panel sebagai desa fiktif dengan
-* year_podes missing -- sumber terakhir dari phantom wave.
+* `update` is kept: in the 2026-07-27 run it filled 633 master cells that were
+* missing on matched rows, so it does real work.
+* What is dropped are the using-only rows: 9 facility-list records with
+* no PODES 2011 questionnaire row at all (no outcome, no covariates).
+* Until 2026-07-27 those rows entered the panel as fictitious villages with
+* missing year_podes, the last source of the phantom wave.
 merge 1:1 id2011_1 using `podes2011infr', update gen(_minfr)
 count if _minfr == 2
 di " infra-only records dropped (no PODES 2011 village questionnaire): " r(N)
@@ -11989,10 +11989,10 @@ clear all
 set more off
 
 * Set your main project folder directory
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -12230,17 +12230,17 @@ no data on total number of families -> cannot create hh_phn
 
 * Communal / intergroup conflict (PODES 2014)
 * LAYOUT AUDIT CONFIRMED (Layout Data Podes 2014.xlsx):
-*   R1301A     = gate: "Kejadian perkelahian massal" (1=Ada, 2=Tidak ada)
-*   R1301B1_K2 = antar kelompok masyarakat     ← conflict_warga
-*   R1301B2_K2 = antar desa/kelurahan           ← conflict_desa
-*   R1301B3_K2 = dengan aparat KEAMANAN         (SKIP — bukan komunal)
-*   R1301B4_K2 = dengan aparat PEMERINTAH       (SKIP — bukan komunal)
-*   R1301B5_K2 = pelajar/mahasiswa              (SKIP)
-*   R1301B6_K2 = antar SUKU                     ← conflict_suku  *** FIX: was b3_ ***
-*   R1301B7_K2 = lainnya                        (SKIP)
-* Suffix underscore (_) untuk 2014 — sudah di-destring via cap destring di atas
+*   R1301A     = gate: "Kejadian perkelahian massal" (1=yes, 2=no)
+*   R1301B1_K2 = between community groups      -> conflict_warga
+*   R1301B2_K2 = between villages/kelurahan    -> conflict_desa
+*   R1301B3_K2 = with security forces          (skip, not communal)
+*   R1301B4_K2 = with government officials     (skip, not communal)
+*   R1301B5_K2 = students                      (skip)
+*   R1301B6_K2 = between ethnic groups         -> conflict_suku  FIX: was b3_
+*   R1301B7_K2 = other                         (skip)
+* Underscore suffix (_) for 2014; already destringed by cap destring above
 
-* Recode 998/999 (missing data codes) → missing untuk semua conflict sub-type vars
+* Recode 998/999 (missing-data codes) -> missing for all conflict subtype vars
 foreach v of varlist r1301b1_ r1301b2_ r1301b3_ r1301b4_ r1301b5_ r1301b6_ r1301b7_ {
     capture replace `v' = . if `v' >= 998
 }
@@ -12249,40 +12249,40 @@ foreach v of varlist r1301b1_ r1301b2_ r1301b3_ r1301b4_ r1301b5_ r1301b6_ r1301
 gen conflict_warga = 0
 replace conflict_warga = 1 if r1301a == 1 & r1301b1_ > 0 & !mi(r1301b1_)
 replace conflict_warga = . if mi(r1301a)
-la var conflict_warga "Konflik antar warga/kelompok, PODES 2014 (r1301b1_)"
+la var conflict_warga "Conflict between residents/groups, PODES 2014 (r1301b1_)"
 
 gen conflict_desa = 0
 replace conflict_desa = 1 if r1301a == 1 & r1301b2_ > 0 & !mi(r1301b2_)
 replace conflict_desa = . if mi(r1301a)
-la var conflict_desa "Konflik antar desa, PODES 2014 (r1301b2_)"
+la var conflict_desa "Conflict between villages, PODES 2014 (r1301b2_)"
 
 gen conflict_suku = 0
 replace conflict_suku = 1 if r1301a == 1 & r1301b6_ > 0 & !mi(r1301b6_)
 replace conflict_suku = . if mi(r1301a)
-la var conflict_suku "Konflik antar suku/etnik, PODES 2014 (r1301b6_) *** FIXED: was b3_ ***"
+la var conflict_suku "Conflict between ethnic groups, PODES 2014 (r1301b6_), fixed: was b3_"
 
 * Composite binary outcome (primary)
 gen conflict_intergroup = max(conflict_warga, conflict_desa, conflict_suku)
 replace conflict_intergroup = . if mi(r1301a)
-la var conflict_intergroup "=1 jika ada konflik komunal (warga+desa+suku), 12 bln terakhir, PODES 2014"
+la var conflict_intergroup "=1 if communal conflict (residents+villages+ethnic), past 12 months, PODES 2014"
 
 * -------------------------------------------------------------------------
-* [2026-08-09] GATE + RESIDUAL NON-KOMUNAL (PODES 2014)
-* Non-komunal = b3 keamanan, b4 pemerintah, b5 pelajar, b7 lainnya.
+* [2026-08-09] GATE + NON-COMMUNAL RESIDUAL (PODES 2014)
+* Non-communal = b3 security forces, b4 government, b5 students, b7 other.
 * -------------------------------------------------------------------------
 gen byte conflict_gate = (r1301a == 1) if !mi(r1301a)
-la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), PODES 2014"
+la var conflict_gate "=1 any mass brawl of any type (gate r1301a), PODES 2014"
 quietly count if !mi(conflict_gate)
-assert r(N) > 0   // gate kosong total = r1301a hilang, bukan "tidak ada konflik"
+assert r(N) > 0   // an all-empty gate means r1301a is missing, not "no conflict"
 
-* [2026-08-09 rev2] Dua perbaikan setelah run pertama:
-*  1. PODES 2014 memakai akhiran `_` (r1301b3_), BUKAN `k2`. Loop versi pertama
-*     mencari nama yang salah, tidak menemukan apa pun, dan conflict_noncom
-*     ter-set 0 di seluruh gelombang itu: nol palsu yang terbaca sebagai
-*     "tidak ada konflik non-komunal". Sekarang kedua konvensi dicoba.
-*  2. Kalau NOL sub-tipe ditemukan, conflict_noncom tetap MISSING, bukan 0.
-*     Ketiadaan data tidak boleh menyamar sebagai ketiadaan konflik. Inilah
-*     yang membuat bug (1) senyap dan hanya ketahuan dari pola angka yang aneh.
+* [2026-08-09 rev2] Two fixes after the first run:
+*  1. PODES 2014 uses the suffix `_` (r1301b3_), not `k2`. The first loop
+*     looked for the wrong names, found nothing, and set conflict_noncom
+*     to 0 for the whole wave: false zeros that read as
+*     "no non-communal conflict". Both conventions are now tried.
+*  2. If zero subtypes are found, conflict_noncom stays missing, not 0.
+*     Missing data must not pass as absence of conflict. This is
+*     what kept bug (1) silent until the odd pattern in the numbers exposed it.
 gen byte conflict_noncom = .
 local _nf = 0
 foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
@@ -12295,14 +12295,14 @@ foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
         local ++_nf
         replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
     }
-    else di as text "  [gate] PODES 2014: `nc' tidak ada, dilewati"
+    else di as text "  [gate] PODES 2014: `nc' not found, skipped"
 }
-la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2014"
+la var conflict_noncom "=1 named non-communal mass brawl (security/government/students/other), PODES 2014"
 
 gen byte conflict_gate_only = 0 if !mi(r1301a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
-la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2014"
+la var conflict_gate_only "=1 gate positive with no subtype, PODES 2014"
 
 * Police
 
@@ -12351,7 +12351,7 @@ destring bps_2014, replace
 
 cap format %10.0f id?*
 
-* NB: conflict_* HARUS di-order SEBELUM `type` supaya tidak ikut di-rename
+* NB: conflict_* must be ordered before `type` so they are not renamed
 order id* bps_* nm* prov_id province region_id region region_type kec_id kec ///
 	  desa_id desa year ///
 	  conflict_warga conflict_desa conflict_suku conflict_intergroup ///
@@ -12378,10 +12378,10 @@ clear all
 set more off
 
 * Set your main project folder directory
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -12444,7 +12444,7 @@ replace n_hosp_mat = r704bk3 if r704bk2 == 1
 
 * PODES 2018 changed the block-704 column semantics: k2 is the COUNT of facilities
 * (0-7) and k3 is the DISTANCE in km to the nearest one (0.1-99.9), asked only of
-* villages that have none. The 2014 pattern (k2 = ada/tidak flag, k3 = count) was
+* villages that have none. The 2014 pattern (k2 = yes/no flag, k3 = count) was
 * carried over unchanged, so the old code read a distance as a count and gated it
 * on "exactly one facility". Because k3 is missing precisely where that gate fires,
 * every village ended up missing or zero, and collapse (sum) then made the whole
@@ -12579,54 +12579,54 @@ no data on total number of families -> cannot create hh_phn
 
 * Communal / intergroup conflict (PODES 2018)
 * LAYOUT AUDIT CONFIRMED (Layout Podes 2018.xlsx, StrukturDataPodes2018-Desa):
-*   R1301A    = gate: "Kejadian perkelahian massal" (1=Ada, 2=Tidak ada)
-*   R1301B1K2 = antar kelompok masyarakat     ← conflict_warga
-*   R1301B2K2 = antar desa/kelurahan           ← conflict_desa
-*   R1301B3K2 = dengan aparat KEAMANAN         (SKIP — bukan komunal)
-*   R1301B4K2 = dengan aparat PEMERINTAH       (SKIP — bukan komunal)
-*   R1301B5K2 = pelajar/mahasiswa              (SKIP)
-*   R1301B6K2 = antar SUKU                     ← conflict_suku  *** FIX: was b3k2 ***
-*   R1301B7K2 = lainnya                        (SKIP)
+*   R1301A    = gate: "Kejadian perkelahian massal" (1=yes, 2=no)
+*   R1301B1K2 = between community groups      -> conflict_warga
+*   R1301B2K2 = between villages/kelurahan    -> conflict_desa
+*   R1301B3K2 = with security forces          (skip, not communal)
+*   R1301B4K2 = with government officials     (skip, not communal)
+*   R1301B5K2 = students                      (skip)
+*   R1301B6K2 = between ethnic groups         -> conflict_suku  FIX: was b3k2
+*   R1301B7K2 = other                         (skip)
 * k2 = count of incidents
 
 * Component variables
 gen conflict_warga = 0
 replace conflict_warga = 1 if r1301a == 1 & r1301b1k2 > 0 & !mi(r1301b1k2)
 replace conflict_warga = . if mi(r1301a)
-la var conflict_warga "Konflik antar warga/kelompok, PODES 2018 (r1301b1k2)"
+la var conflict_warga "Conflict between residents/groups, PODES 2018 (r1301b1k2)"
 
 gen conflict_desa = 0
 replace conflict_desa = 1 if r1301a == 1 & r1301b2k2 > 0 & !mi(r1301b2k2)
 replace conflict_desa = . if mi(r1301a)
-la var conflict_desa "Konflik antar desa, PODES 2018 (r1301b2k2)"
+la var conflict_desa "Conflict between villages, PODES 2018 (r1301b2k2)"
 
 gen conflict_suku = 0
 replace conflict_suku = 1 if r1301a == 1 & r1301b6k2 > 0 & !mi(r1301b6k2)
 replace conflict_suku = . if mi(r1301a)
-la var conflict_suku "Konflik antar suku/etnik, PODES 2018 (r1301b6k2) *** FIXED: was b3k2 ***"
+la var conflict_suku "Conflict between ethnic groups, PODES 2018 (r1301b6k2), fixed: was b3k2"
 
 * Composite binary outcome (primary)
 gen conflict_intergroup = max(conflict_warga, conflict_desa, conflict_suku)
 replace conflict_intergroup = . if mi(r1301a)
-la var conflict_intergroup "=1 jika ada konflik komunal (warga+desa+suku), 12 bln terakhir, PODES 2018"
+la var conflict_intergroup "=1 if communal conflict (residents+villages+ethnic), past 12 months, PODES 2018"
 
 * -------------------------------------------------------------------------
-* [2026-08-09] GATE + RESIDUAL NON-KOMUNAL (PODES 2018)
-* Non-komunal = b3 keamanan, b4 pemerintah, b5 pelajar, b7 lainnya.
+* [2026-08-09] GATE + NON-COMMUNAL RESIDUAL (PODES 2018)
+* Non-communal = b3 security forces, b4 government, b5 students, b7 other.
 * -------------------------------------------------------------------------
 gen byte conflict_gate = (r1301a == 1) if !mi(r1301a)
-la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), PODES 2018"
+la var conflict_gate "=1 any mass brawl of any type (gate r1301a), PODES 2018"
 quietly count if !mi(conflict_gate)
-assert r(N) > 0   // gate kosong total = r1301a hilang, bukan "tidak ada konflik"
+assert r(N) > 0   // an all-empty gate means r1301a is missing, not "no conflict"
 
-* [2026-08-09 rev2] Dua perbaikan setelah run pertama:
-*  1. PODES 2014 memakai akhiran `_` (r1301b3_), BUKAN `k2`. Loop versi pertama
-*     mencari nama yang salah, tidak menemukan apa pun, dan conflict_noncom
-*     ter-set 0 di seluruh gelombang itu: nol palsu yang terbaca sebagai
-*     "tidak ada konflik non-komunal". Sekarang kedua konvensi dicoba.
-*  2. Kalau NOL sub-tipe ditemukan, conflict_noncom tetap MISSING, bukan 0.
-*     Ketiadaan data tidak boleh menyamar sebagai ketiadaan konflik. Inilah
-*     yang membuat bug (1) senyap dan hanya ketahuan dari pola angka yang aneh.
+* [2026-08-09 rev2] Two fixes after the first run:
+*  1. PODES 2014 uses the suffix `_` (r1301b3_), not `k2`. The first loop
+*     looked for the wrong names, found nothing, and set conflict_noncom
+*     to 0 for the whole wave: false zeros that read as
+*     "no non-communal conflict". Both conventions are now tried.
+*  2. If zero subtypes are found, conflict_noncom stays missing, not 0.
+*     Missing data must not pass as absence of conflict. This is
+*     what kept bug (1) silent until the odd pattern in the numbers exposed it.
 gen byte conflict_noncom = .
 local _nf = 0
 foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
@@ -12639,14 +12639,14 @@ foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
         local ++_nf
         replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
     }
-    else di as text "  [gate] PODES 2018: `nc' tidak ada, dilewati"
+    else di as text "  [gate] PODES 2018: `nc' not found, skipped"
 }
-la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2018"
+la var conflict_noncom "=1 named non-communal mass brawl (security/government/students/other), PODES 2018"
 
 gen byte conflict_gate_only = 0 if !mi(r1301a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
-la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2018"
+la var conflict_gate_only "=1 gate positive with no subtype, PODES 2018"
 
 * Police
 
@@ -12668,7 +12668,7 @@ gen dist_nearest_district_cap = `x' if `x' < 998
 
 gen year = 2018
 
-* For crosswalk — ID construction (untuk matching ke iddesa_gab crosswalk)
+* For crosswalk: ID construction (for matching to the iddesa_gab crosswalk)
 
 gen nm2018_1 = desa
 
@@ -12695,7 +12695,7 @@ drop regstr kecstr desastr
 
 cap format %10.0f id?*
 
-* NB: conflict_* HARUS di-order SEBELUM `type` supaya tidak ikut di-rename
+* NB: conflict_* must be ordered before `type` so they are not renamed
 order id* bps_* nm* prov_id province region_id region kec_id kec ///
 	  desa_id desa year ///
 	  conflict_warga conflict_desa conflict_suku conflict_intergroup ///
@@ -12723,10 +12723,10 @@ clear all
 set more off
 
 * Set your main project folder directory
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -12953,57 +12953,57 @@ no data on total number of families -> cannot create hh_phn
 
 * Communal / intergroup conflict (PODES 2021)
 * CONFIRMED from Kuesioner PODES2021_desa_final.pdf (page 15):
-*   R402 = Pekerja Migran Indonesia (TKI) — NOT conflict!
-*   R1301 = Perkelahian massal — Blok XIII KEAMANAN (same as 2008-2018)
+*   R402 = Pekerja Migran Indonesia (TKI, migrant workers), not conflict
+*   R1301 = Perkelahian massal (mass brawl), Blok XIII KEAMANAN (same as 2008-2018)
 *   r1301a in podes21_desa_4.dta (available after merge)
 * Sub-types (from questionnaire, SAME order as 2008):
-*   b1k2=antar kelompok, b2k2=antar desa, b3k2=dgn keamanan(SKIP),
-*   b4k2=dgn pemerintah(SKIP), b5k2=pelajar(SKIP), b6k2=antar suku, b7k2=lainnya(SKIP)
+*   b1k2=between groups, b2k2=between villages, b3k2=with security forces (skip),
+*   b4k2=with government (skip), b5k2=students (skip), b6k2=between ethnic groups, b7k2=other (skip)
 destring r1301a r1301b1k2 r1301b2k2 r1301b6k2, replace force
 
 * Component variables
 gen conflict_warga = 0
 replace conflict_warga = 1 if r1301a == 1 & r1301b1k2 > 0 & !mi(r1301b1k2)
 replace conflict_warga = . if mi(r1301a)
-la var conflict_warga "Conflict antar kelompok masyarakat, PODES 2021 (r1301b1k2)"
+la var conflict_warga "Conflict between community groups, PODES 2021 (r1301b1k2)"
 
 gen conflict_desa = 0
 replace conflict_desa = 1 if r1301a == 1 & r1301b2k2 > 0 & !mi(r1301b2k2)
 replace conflict_desa = . if mi(r1301a)
-la var conflict_desa "Conflict antar desa/kelurahan, PODES 2021 (r1301b2k2)"
+la var conflict_desa "Conflict between villages/kelurahan, PODES 2021 (r1301b2k2)"
 
 gen conflict_suku = 0
 replace conflict_suku = 1 if r1301a == 1 & r1301b6k2 > 0 & !mi(r1301b6k2)
 replace conflict_suku = . if mi(r1301a)
-la var conflict_suku "Conflict antar suku/etnik, PODES 2021 (r1301b6k2)"
+la var conflict_suku "Conflict between ethnic groups, PODES 2021 (r1301b6k2)"
 
 * Composite binary outcome (primary)
 gen conflict_intergroup = max(conflict_warga, conflict_desa, conflict_suku)
 replace conflict_intergroup = . if mi(r1301a)
-la var conflict_intergroup "=1 jika ada konflik komunal (warga+desa+suku), PODES 2021"
+la var conflict_intergroup "=1 if communal conflict (residents+villages+ethnic), PODES 2021"
 
 * -------------------------------------------------------------------------
-* [2026-08-09] GATE + RESIDUAL NON-KOMUNAL (PODES 2021)
-* Dua hal khusus gelombang ini:
-*  1. r1301a datang dari podes21_desa_4.dta lewat merge; kalau merge gagal,
-*     gate akan all-missing, bukan error. Karena itu ada assert di bawah.
-*  2. destring di :12828 HANYA mencakup sub-tipe komunal (b1,b2,b6), jadi
-*     b3/b4/b5/b7 bisa masih string dan `> 0` akan type-mismatch. Loop
-*     men-destring dulu kalau perlu.
+* [2026-08-09] GATE + NON-COMMUNAL RESIDUAL (PODES 2021)
+* Two things specific to this wave:
+*  1. r1301a comes from podes21_desa_4.dta via a merge; if the merge fails,
+*     the gate is all-missing rather than an error. Hence the assert below.
+*  2. destring at :12828 covers only the communal subtypes (b1,b2,b6), so
+*     b3/b4/b5/b7 may still be strings and `> 0` would type-mismatch. The loop
+*     destrings them first if needed.
 * -------------------------------------------------------------------------
 gen byte conflict_gate = (r1301a == 1) if !mi(r1301a)
-la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), PODES 2021"
+la var conflict_gate "=1 any mass brawl of any type (gate r1301a), PODES 2021"
 quietly count if !mi(conflict_gate)
-assert r(N) > 0   // gate kosong total = merge podes21_desa_4 gagal, bukan "tidak ada konflik"
+assert r(N) > 0   // an all-empty gate means the podes21_desa_4 merge failed, not "no conflict"
 
-* [2026-08-09 rev2] Dua perbaikan setelah run pertama:
-*  1. PODES 2014 memakai akhiran `_` (r1301b3_), BUKAN `k2`. Loop versi pertama
-*     mencari nama yang salah, tidak menemukan apa pun, dan conflict_noncom
-*     ter-set 0 di seluruh gelombang itu: nol palsu yang terbaca sebagai
-*     "tidak ada konflik non-komunal". Sekarang kedua konvensi dicoba.
-*  2. Kalau NOL sub-tipe ditemukan, conflict_noncom tetap MISSING, bukan 0.
-*     Ketiadaan data tidak boleh menyamar sebagai ketiadaan konflik. Inilah
-*     yang membuat bug (1) senyap dan hanya ketahuan dari pola angka yang aneh.
+* [2026-08-09 rev2] Two fixes after the first run:
+*  1. PODES 2014 uses the suffix `_` (r1301b3_), not `k2`. The first loop
+*     looked for the wrong names, found nothing, and set conflict_noncom
+*     to 0 for the whole wave: false zeros that read as
+*     "no non-communal conflict". Both conventions are now tried.
+*  2. If zero subtypes are found, conflict_noncom stays missing, not 0.
+*     Missing data must not pass as absence of conflict. This is
+*     what kept bug (1) silent until the odd pattern in the numbers exposed it.
 gen byte conflict_noncom = .
 local _nf = 0
 foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
@@ -13016,21 +13016,21 @@ foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
         local ++_nf
         replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
     }
-    else di as text "  [gate] PODES 2021: `nc' tidak ada, dilewati"
+    else di as text "  [gate] PODES 2021: `nc' not found, skipped"
 }
-la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2021"
+la var conflict_noncom "=1 named non-communal mass brawl (security/government/students/other), PODES 2021"
 
 gen byte conflict_gate_only = 0 if !mi(r1301a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
-la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2021"
+la var conflict_gate_only "=1 gate positive with no subtype, PODES 2021"
 
-* Police (r1306a mungkin tidak ada di 2021 — perlu konfirmasi variabel yang benar)
+* Police (r1306a may not exist in 2021, the correct variable needs confirming)
 capture local x r1306a
 capture gen police = `x' == 1 if !mi(`x')
-capture la var police "Existence of police station (PODES 2021 — perlu konfirmasi var)"
+capture la var police "Existence of police station (PODES 2021, variable needs confirming)"
 
-* Distance to district capital (perlu konfirmasi var 2021)
+* Distance to district capital (2021 variable needs confirming)
 capture local x r1002bk5
 capture gen dist_district_cap = `x' if `x' < 998
 capture la var dist_district_cap "Distance to district capital (km)"
@@ -13043,7 +13043,7 @@ capture la var dist_nearest_district_cap "Distance to nearest district capital (
 
 gen year = 2021
 
-* For crosswalk — ID construction
+* For crosswalk: ID construction
 
 gen nm2021_1 = desa
 
@@ -13070,7 +13070,7 @@ drop regstr kecstr desastr
 
 cap format %10.0f id?*
 
-* NB: conflict_* HARUS di-order SEBELUM `type` supaya tidak ikut di-rename
+* NB: conflict_* must be ordered before `type` so they are not renamed
 order id* bps_* nm* prov_id province region_id region kec_id kec ///
 	  desa_id desa year ///
 	  conflict_warga conflict_desa conflict_intergroup ///
@@ -13098,26 +13098,26 @@ clear all
 set more off
 
 * Set your main project folder directory
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
 local PDS "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
-* BUG FIX: path was "PODES 2021/podes2024..." → HARUS "PODES 2024/podes2024..."
+* BUG FIX: path was "PODES 2021/podes2024..." -> must be "PODES 2024/podes2024..."
 use "`PDS'/PODES 2024/podes2024_desa_01.dta", clear
 
-* Merge multiple data files (ikuti pola 2021 dengan forvalues)
+* Merge multiple data files (same forvalues pattern as 2021)
 forvalues i = 2/4 {
     capture merge 1:1 r101 r102 r103 r104 using ///
         "`PDS'/PODES 2024/podes2024_desa_0`i'.dta", nogenerate
 }
 
-* Destring semua r-vars (perlu cap karena range belum dikonfirmasi)
+* Destring all r-vars (cap needed because the range is not confirmed)
 foreach v of varlist r101 r102 r103 r104 {
     cap destring `v', replace
 }
@@ -13172,7 +13172,7 @@ foreach v in province region kec desa {
 
 * Health
 * 2024 keeps the 2021 semantics: k2 is the COUNT, k3 is the distance in km.
-gen n_puskesmas = r704ck2 + r704dk2 + r704ek2   // rawat inap + tanpa rawat inap + pustu
+gen n_puskesmas = r704ck2 + r704dk2 + r704ek2   // inpatient + outpatient + auxiliary puskesmas (pustu)
 la var n_puskesmas "# Puskesmas + Pustu"
 
 gen pusk_avail = n_puskesmas > 0 if !mi(n_puskesmas)
@@ -13188,7 +13188,7 @@ gen n_schl_sec = r701fk2 + r701fk3 + r701gk2 + r701gk3 + ///
 la var n_schl_sec "# Secondary schools (SMP/MTs + SMA/MA)"
 
 * Infrastructure
-* r1001b1 (jenis permukaan jalan terluas) is asked only where r1001a is 1 or 3.
+* r1001b1 (widest road surface type) is asked only where r1001a is 1 or 3.
 * 2018/2021 leave the skipped villages missing; 2024 codes them 0. Treating that 0
 * as a category would count water-access-only villages as "not asphalt" in 2024 but
 * drop them in every other wave, so 0 is mapped back to missing for comparability.
@@ -13212,55 +13212,55 @@ la var mblphn_strng "Mobile phone signal (strong)"
 
 * Communal / intergroup conflict (PODES 2024)
 * CONFIRMED from Kuesioner Podes 2024 - Desa.pdf (page 16):
-*   R402 = Pekerja Migran Indonesia (TKI) — NOT conflict!
-*   R1301 = Perkelahian massal — Blok XIII KEAMANAN (same as 2008-2018)
+*   R402 = Pekerja Migran Indonesia (TKI, migrant workers), not conflict
+*   R1301 = Perkelahian massal (mass brawl), Blok XIII KEAMANAN (same as 2008-2018)
 *   r1301a in podes2024_desa_03.dta (available after merge)
 * Sub-types (from questionnaire, SAME order as 2008):
-*   b1k2=antar kelompok, b2k2=antar desa, b3k2=dgn keamanan(SKIP),
-*   b4k2=dgn pemerintah(SKIP), b5k2=pelajar(SKIP), b6k2=antar suku, b7k2=lainnya(SKIP)
+*   b1k2=between groups, b2k2=between villages, b3k2=with security forces (skip),
+*   b4k2=with government (skip), b5k2=students (skip), b6k2=between ethnic groups, b7k2=other (skip)
 destring r1301a r1301b1k2 r1301b2k2 r1301b6k2, replace force
 
 * Component variables
 gen conflict_warga = 0
 replace conflict_warga = 1 if r1301a == 1 & r1301b1k2 > 0 & !mi(r1301b1k2)
 replace conflict_warga = . if mi(r1301a)
-la var conflict_warga "Conflict antar kelompok masyarakat, PODES 2024 (r1301b1k2)"
+la var conflict_warga "Conflict between community groups, PODES 2024 (r1301b1k2)"
 
 gen conflict_desa = 0
 replace conflict_desa = 1 if r1301a == 1 & r1301b2k2 > 0 & !mi(r1301b2k2)
 replace conflict_desa = . if mi(r1301a)
-la var conflict_desa "Conflict antar desa/kelurahan, PODES 2024 (r1301b2k2)"
+la var conflict_desa "Conflict between villages/kelurahan, PODES 2024 (r1301b2k2)"
 
 gen conflict_suku = 0
 replace conflict_suku = 1 if r1301a == 1 & r1301b6k2 > 0 & !mi(r1301b6k2)
 replace conflict_suku = . if mi(r1301a)
-la var conflict_suku "Conflict antar suku/etnik, PODES 2024 (r1301b6k2)"
+la var conflict_suku "Conflict between ethnic groups, PODES 2024 (r1301b6k2)"
 
 * Composite binary outcome (primary)
 gen conflict_intergroup = max(conflict_warga, conflict_desa, conflict_suku)
 replace conflict_intergroup = . if mi(r1301a)
-la var conflict_intergroup "=1 jika ada konflik komunal (warga+desa+suku), PODES 2024"
+la var conflict_intergroup "=1 if communal conflict (residents+villages+ethnic), PODES 2024"
 
 * -------------------------------------------------------------------------
-* [2026-08-09] GATE + RESIDUAL NON-KOMUNAL (PODES 2024)
-* r1301a datang dari podes2024_desa_03.dta lewat `capture merge`, sehingga
-* merge yang gagal TIDAK menghasilkan error dan gate akan all-missing.
-* Assert di bawah mengubah kegagalan senyap itu menjadi kegagalan berisik.
-* Sub-tipe non-komunal di-destring di dalam loop kalau masih string.
+* [2026-08-09] GATE + NON-COMMUNAL RESIDUAL (PODES 2024)
+* r1301a comes from podes2024_desa_03.dta via `capture merge`, so a failed
+* merge produces no error and the gate would be all-missing.
+* The assert below turns that silent failure into a loud one.
+* Non-communal subtypes are destringed inside the loop if still strings.
 * -------------------------------------------------------------------------
 gen byte conflict_gate = (r1301a == 1) if !mi(r1301a)
-la var conflict_gate "=1 ada perkelahian massal APA PUN jenisnya (gate r1301a), PODES 2024"
+la var conflict_gate "=1 any mass brawl of any type (gate r1301a), PODES 2024"
 quietly count if !mi(conflict_gate)
-assert r(N) > 0   // gate kosong total = merge podes2024_desa_03 gagal, bukan "tidak ada konflik"
+assert r(N) > 0   // an all-empty gate means the podes2024_desa_03 merge failed, not "no conflict"
 
-* [2026-08-09 rev2] Dua perbaikan setelah run pertama:
-*  1. PODES 2014 memakai akhiran `_` (r1301b3_), BUKAN `k2`. Loop versi pertama
-*     mencari nama yang salah, tidak menemukan apa pun, dan conflict_noncom
-*     ter-set 0 di seluruh gelombang itu: nol palsu yang terbaca sebagai
-*     "tidak ada konflik non-komunal". Sekarang kedua konvensi dicoba.
-*  2. Kalau NOL sub-tipe ditemukan, conflict_noncom tetap MISSING, bukan 0.
-*     Ketiadaan data tidak boleh menyamar sebagai ketiadaan konflik. Inilah
-*     yang membuat bug (1) senyap dan hanya ketahuan dari pola angka yang aneh.
+* [2026-08-09 rev2] Two fixes after the first run:
+*  1. PODES 2014 uses the suffix `_` (r1301b3_), not `k2`. The first loop
+*     looked for the wrong names, found nothing, and set conflict_noncom
+*     to 0 for the whole wave: false zeros that read as
+*     "no non-communal conflict". Both conventions are now tried.
+*  2. If zero subtypes are found, conflict_noncom stays missing, not 0.
+*     Missing data must not pass as absence of conflict. This is
+*     what kept bug (1) silent until the odd pattern in the numbers exposed it.
 gen byte conflict_noncom = .
 local _nf = 0
 foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
@@ -13273,27 +13273,27 @@ foreach nc in r1301b3k2 r1301b4k2 r1301b5k2 r1301b7k2 ///
         local ++_nf
         replace conflict_noncom = 1 if r1301a == 1 & `nc' > 0 & !mi(`nc')
     }
-    else di as text "  [gate] PODES 2024: `nc' tidak ada, dilewati"
+    else di as text "  [gate] PODES 2024: `nc' not found, skipped"
 }
-la var conflict_noncom "=1 perkelahian massal non-komunal bernama (keamanan/pemerintah/pelajar/lainnya), PODES 2024"
+la var conflict_noncom "=1 named non-communal mass brawl (security/government/students/other), PODES 2024"
 
 gen byte conflict_gate_only = 0 if !mi(r1301a) & !mi(conflict_noncom)
 replace conflict_gate_only = 1 if conflict_gate == 1 & ///
     conflict_intergroup == 0 & conflict_noncom == 0
-la var conflict_gate_only "=1 gate positif tanpa sub-tipe apa pun, PODES 2024"
+la var conflict_gate_only "=1 gate positive with no subtype, PODES 2024"
 
-* Count variables (r1301b*k2 = jumlah kejadian)
+* Count variables (r1301b*k2 = number of incidents)
 gen n_conflict_kelompok = r1301b1k2 if !mi(r1301b1k2)
-la var n_conflict_kelompok "# kejadian konflik antar kelompok (count, r1301b1k2), PODES 2024"
+la var n_conflict_kelompok "# conflict incidents between groups (count, r1301b1k2), PODES 2024"
 gen n_conflict_desa = r1301b2k2 if !mi(r1301b2k2)
-la var n_conflict_desa "# kejadian konflik antar desa (count, r1301b2k2), PODES 2024"
+la var n_conflict_desa "# conflict incidents between villages (count, r1301b2k2), PODES 2024"
 
-* Police — r1306a verified present in Layout_PODES2024_desa.xlsx (2026-07-17);
-* the "perlu konfirmasi" note is resolved and `capture` removed.
+* Police: r1306a verified present in Layout_PODES2024_desa.xlsx (2026-07-17);
+* the "needs confirming" note is resolved and `capture` removed.
 gen police = r1306a == 1 if !mi(r1306a)
 la var police "Existence of police station"
 
-* Distance to district capital — r1002bk5 / r1002dk5 verified present (2026-07-17).
+* Distance to district capital: r1002bk5 / r1002dk5 verified present (2026-07-17).
 gen dist_district_cap = r1002bk5 if r1002bk5 < 998
 la var dist_district_cap "Distance to district capital (km)"
 gen dist_nearest_district_cap = r1002dk5 if r1002dk5 < 998
@@ -13303,7 +13303,7 @@ la var dist_nearest_district_cap "Distance to nearest district capital (km)"
 
 gen year = 2024
 
-* For crosswalk — ID construction
+* For crosswalk: ID construction
 
 gen nm2024_1 = desa
 
@@ -13330,8 +13330,8 @@ drop regstr kecstr desastr
 
 cap format %10.0f id?*
 
-* NB: conflict_* HARUS di-order SEBELUM `type` supaya tidak ikut di-rename
-* NOTE: PODES 2024 is missing r2xx block (pop, n_hh, etc.) — use wildcards/cap
+* NB: conflict_* must be ordered before `type` so they are not renamed
+* NOTE: PODES 2024 lacks the r2xx block (pop, n_hh, etc.), so use wildcards/cap
 *       to avoid "variable not found" for variables that don't exist
 capture {
     order id* bps_* nm* prov_id province region_id region kec_id kec ///
@@ -13348,7 +13348,7 @@ cap order dist_*_cap, last
 
 capture drop r301-r1604d
 
-* Rename suffix — use a flexible approach since some vars may not exist
+* Rename suffix: use a flexible approach since some vars may not exist
 foreach v in type year conflict_warga conflict_desa conflict_intergroup ///
              n_conflict_kelompok n_conflict_desa ///
              pop n_hh n_puskesmas pusk_avail n_posyandu n_schl_prm n_schl_sec ///
@@ -13363,41 +13363,41 @@ save `podes2024', replace  // podes 2024 done
 
 ********************************************************************************
 **# CROSS 2018-2024
-* Build crosswalk: desa_id 2018/2021/2024 → desa_id 2003 (parent baseline)
-* Metode: (1) exact match via iddesa_gab 10-digit ID, (2) fallback reclink2
+* Build crosswalk: desa_id 2018/2021/2024 -> desa_id 2003 (parent baseline)
+* Method: (1) exact match via iddesa_gab 10-digit ID, (2) fallback reclink2
 * Source: podes[year]_iddesa_gab.csv (pre-built by BPS, all waves)
 * Output: 3. temp/crosswalk_all_waves_to_2003.dta
 *
 * NOTES FOR USER:
-*   - C0: Cek master_id_desa_mmi.dta dulu (mungkin crosswalk sudah ada!)
-*   - C1: Exact match rate 2018→2024 sangat tinggi (~99%) karena sedikit pemekaran
-*   - C2: reclink2 untuk yang unmatched (pemekaran) — update standardize_nm setelah inspect
-*   - C3: Papua 2023 recode sebelum match 2024→2003 (prov 91→92, 94→95/96/97)
-*   - Crosswalk ini dibutuhkan oleh 04_mmi_merge.do (GIS Pipeline — peta desa 2011)
+*   - C0: Check master_id_desa_mmi.dta first (the crosswalk may already exist)
+*   - C1: Exact match rate 2018->2024 is very high (~99%) because there are few village splits
+*   - C2: reclink2 for the unmatched (village splits); update standardize_nm after inspecting
+*   - C3: Papua 2023 recode before matching 2024->2003 (prov 91->92, 94->95/96/97)
+*   - This crosswalk is needed by 04_mmi_merge.do (GIS pipeline, 2011 village map)
 ********************************************************************************
 
 ********************************************************************************
-**# C0. Cek master_id_desa_mmi.dta
+**# C0. Check master_id_desa_mmi.dta
 ********************************************************************************
 
-* LANGKAH MANUAL: Jalankan ini dulu untuk cek apakah crosswalk sudah tersedia
+* MANUAL STEP: run this first to check whether a crosswalk already exists
 /*
 use "00. rawdata/Other/master_id_desa_mmi.dta", clear
 describe
 list in 1/5
-* Jika sudah ada kolom id2003/id_2003/kode_desa_2003 → tinggal extend ke 2018-2024
-* Jika belum → lanjut ke C1 di bawah
+* If there is already an id2003/id_2003/kode_desa_2003 column -> just extend to 2018-2024
+* If not -> continue with C1 below
 */
 
 ********************************************************************************
-**# C1. Load 2003 baseline dan build crosswalk per wave
+**# C1. Load 2003 baseline and build crosswalk per wave
 ********************************************************************************
 
 clear all
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
@@ -13417,10 +13417,10 @@ rename nm_desa nm_desa2003
 gen id2003_str = string(id_2003, "%010.0f")
 replace id2003_str = string(id_2003) if strlen(string(id_2003)) == 10
 
-* Ensure uppercase for matching
+* Convert to uppercase for matching
 replace nm_desa2003 = strupper(nm_desa2003)
 
-* Generic merge key — MUST exist in both baseline and wave data for merge to work
+* Generic merge key: MUST exist in both baseline and wave data for merge to work
 * (Stata merge requires key variable in BOTH master and using datasets)
 gen id_str = id2003_str
 
@@ -13435,7 +13435,7 @@ save `baseline2003'
 * 2018: id_prov,nm_prov,id_kab,nm_kab,id_kec,nm_kec,id_desa,nm_desa,iddesa_gab
 * 2021: id_prov,nm_prov,id_kab,nm_kab,id_kec,nm_kec,id_desa,nm_desa,iddesa_gab (same as 2018)
 * 2024: id_prov,id_kab,id_kec,id_desa,nm_prov,nm_kab,nm_kec,nm_desa,iddesa_gab (different order)
-* ALL waves have the same 9 columns but potentially different order → use varnames(1)
+* ALL waves have the same 9 columns but potentially different order -> use varnames(1)
 
 foreach yr in 2018 2021 2024 {
 
@@ -13465,25 +13465,25 @@ foreach yr in 2018 2021 2024 {
     replace nm_desa = strupper(nm_desa)
 
     * ---- Papua 2023 recode (ONLY for 2024 wave) ----
-    * Purpose: Recode new province/kab IDs (2023 pemekaran) → old IDs (for match to 2003 baseline)
-    * New prov 92 (Papua Barat Daya) ← old prov 91 (Papua Barat)
-    * New prov 95/96/97 (Papua Selatan/Tengah/Pegunungan) ← old prov 94 (Papua)
+    * Purpose: recode new province/kab IDs (2023 split) -> old IDs (for matching to the 2003 baseline)
+    * New prov 92 (Papua Barat Daya) <- old prov 91 (Papua Barat)
+    * New prov 95/96/97 (Papua Selatan/Tengah/Pegunungan) <- old prov 94 (Papua)
     * Mapping: substr(id2024_str,1,4) = prov2digit + kab2digit prefix
 
     if "`yr'" == "2024" {
-        *--- Papua Barat Daya (92xx) ← Papua Barat (91xx) ---
+        *--- Papua Barat Daya (92xx) <- Papua Barat (91xx) ---
         replace id2024_str = "9107" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9202"
         replace id2024_str = "9106" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9203"
         replace id2024_str = "9108" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9201"
         replace id2024_str = "9109" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9205"
         replace id2024_str = "9110" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9204"
         replace id2024_str = "9171" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9271"
-        *--- Papua Selatan (95xx) ← Papua (94xx) ---
+        *--- Papua Selatan (95xx) <- Papua (94xx) ---
         replace id2024_str = "9401" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9501"
         replace id2024_str = "9413" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9502"
         replace id2024_str = "9414" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9503"
         replace id2024_str = "9415" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9504"
-        *--- Papua Tengah (96xx) ← Papua (94xx) ---
+        *--- Papua Tengah (96xx) <- Papua (94xx) ---
         replace id2024_str = "9404" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9604"
         replace id2024_str = "9411" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9608"
         replace id2024_str = "9410" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9605"
@@ -13492,7 +13492,7 @@ foreach yr in 2018 2021 2024 {
         replace id2024_str = "9434" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9602"
         replace id2024_str = "9435" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9606"
         replace id2024_str = "9436" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9603"
-        *--- Papua Pegunungan (97xx) ← Papua (94xx) ---
+        *--- Papua Pegunungan (97xx) <- Papua (94xx) ---
         replace id2024_str = "9402" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9702"
         replace id2024_str = "9417" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9708"
         replace id2024_str = "9416" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9707"
@@ -13501,11 +13501,11 @@ foreach yr in 2018 2021 2024 {
         replace id2024_str = "9432" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9706"
         replace id2024_str = "9430" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9703"
         replace id2024_str = "9429" + substr(id2024_str,5,.) if substr(id2024_str,1,4) == "9701"
-        di "Wave 2024: Papua 2023 recode applied (92xx/95xx/96xx/97xx → 91xx/94xx)"
+        di "Wave 2024: Papua 2023 recode applied (92xx/95xx/96xx/97xx -> 91xx/94xx)"
     }
 
     * ---- Step 1: EXACT match via iddesa_gab ----
-    * Create generic merge key (AFTER all recoding — must match baseline's id_str)
+    * Create generic merge key (AFTER all recoding: must match baseline's id_str)
     * Stata merge requires key variable to exist in BOTH master and using datasets
     gen id_str = id`yr'_str
 
@@ -13515,24 +13515,24 @@ foreach yr in 2018 2021 2024 {
 
     rename id2003_str id_parent_2003
     drop id_str
-    la var id_parent_2003 "Desa parent ID (2003 baseline, exact match via iddesa_gab)"
+    la var id_parent_2003 "Parent village ID (2003 baseline, exact match via iddesa_gab)"
 
-    di "Wave `yr' — exact match summary:"
+    di "Wave `yr': exact match summary:"
     count if !mi(id_parent_2003)
     count if mi(id_parent_2003)
 
-    * ---- Step 2: Fallback — reclink2 fuzzy match for UNMATCHED only ----
-    * NOTE: reclink2 SKIPPED for now. The low exact-match rate (~55% for 2018→2003)
-    *   is primarily due to ADMINISTRATIVE CODE CHANGES (kabupaten/kecamatan splits),
-    *   NOT village name changes. Name matching via reclink2 cannot recover these.
+    * ---- Step 2: Fallback, reclink2 fuzzy match for unmatched only ----
+    * NOTE: reclink2 skipped for now. The low exact-match rate (~55% for 2018->2003)
+    *   is mainly due to administrative code changes (kabupaten/kecamatan splits),
+    *   not village name changes. Name matching via reclink2 cannot recover these.
     *   Proper chain-based crosswalk using BPS crosswalk files (village_crosswalk_
     *   2013_2018, hirarki_desa_2021.dbf, MFD CSVs) is needed.
-    *   TODO: Implement chain crosswalk: 2018→2014→2011→...→2003
+    *   TODO: Implement chain crosswalk: 2018->2014->2011->...->2003
     *         using external crosswalk .dbf files in PART 4 or separate do-file.
 
     count if mi(id_parent_2003)
     local n_unmatched = r(N)
-    di "Wave `yr': `n_unmatched' unmatched (exact match only — reclink2 skipped)"
+    di "Wave `yr': `n_unmatched' unmatched (exact match only: reclink2 skipped)"
     di "  NOTE: Unmatched mainly due to admin code changes (kab/kec splits), not name changes."
 
     * ---- Step 3: Summary ----
@@ -13566,28 +13566,28 @@ replace id_parent_2003 = id2003_self_str if year_podes == 2003
 drop id2003_self_str
 
 la var year_podes    "PODES wave year"
-la var id_parent_2003 "Parent desa ID in 2003 baseline (10-digit string)"
+la var id_parent_2003 "Parent village ID in 2003 baseline (10-digit string)"
 
 save "3. temp/crosswalk_2018_2024_to_2003.dta", replace
 
 di ""
 di "============================================"
-di "Crosswalk 2018-2024 → 2003 saved to:"
+di "Crosswalk 2018-2024 -> 2003 saved to:"
 di "  3. temp/crosswalk_2018_2024_to_2003.dta"
 di "============================================"
 
 ********************************************************************************
-**# C2. Extended chain crosswalk for unmatched 2018/2021/2024 → 2003
+**# C2. Extended chain crosswalk for unmatched 2018/2021/2024 -> 2003
 * Method (extended, implemented 2026-04-18):
-*   2018: id2018_str → id2013 (XLS) → id2003 (1998-2013 DBF collection)
-*   2021: id2021_str → desa2020_2 → DESA2014_2 (histori) → id2013_1 (2010-2015 DBF) → id2003
-*   2024: id_2024(numeric) → id2021 → desa2020_2 → DESA2014_2 → id2013_1 → id2003
-* Three new comprehensive bridges built from per-province DBF collections:
-*   xw13to03: 78,723 mappings (id2013 → id2003) from village_crosswalk_1998_2013/
-*   xw19to14: 83,319 mappings (DESA2019_2 → DESA2014_2) from data_histori_2014_2_hingga_2019_2.xlsx
-*   xw14to13: 77,161 mappings (idpodes14 → id2013_1) from village_crosswalk_2010_2015/
+*   2018: id2018_str -> id2013 (XLS) -> id2003 (1998-2013 DBF collection)
+*   2021: id2021_str -> desa2020_2 -> DESA2014_2 (histori) -> id2013_1 (2010-2015 DBF) -> id2003
+*   2024: id_2024(numeric) -> id2021 -> desa2020_2 -> DESA2014_2 -> id2013_1 -> id2003
+* Three new bridges built from per-province DBF collections:
+*   xw13to03: 78,723 mappings (id2013 -> id2003) from village_crosswalk_1998_2013/
+*   xw19to14: 83,319 mappings (DESA2019_2 -> DESA2014_2) from data_histori_2014_2_hingga_2019_2.xlsx
+*   xw14to13: 77,161 mappings (idpodes14 -> id2013_1) from village_crosswalk_2010_2015/
 * Gain: +52,921 total (74-77% match rate, up from 55%)
-* Remaining ~23-25% are genuine post-2003 desa pemekaran (no 2003 ancestor)
+* Remaining ~23-25% are genuine post-2003 village splits (no 2003 ancestor)
 * Output: updates 3. temp/crosswalk_2018_2024_to_2003.dta in place
 ********************************************************************************
 
@@ -13602,7 +13602,7 @@ keep _xw_key
 tempfile base2003_c2
 save `base2003_c2'
 
-* --- C2.1: Bridge 2018→2013 (XLS) ---
+* --- C2.1: Bridge 2018->2013 (XLS) ---
 import excel "`XW'/village_crosswalk_2013_2018/desa_2013_2018_1.xls", firstrow clear
 keep if !mi(ID2018_1) & !mi(ID2013_1)
 gen _xw_key = string(ID2018_1, "%010.0f")
@@ -13612,7 +13612,7 @@ keep _xw_key _xw_val
 tempfile xw18to13
 save `xw18to13'
 
-* --- C2.2: Bridge 2021→2020 ---
+* --- C2.2: Bridge 2021->2020 ---
 import dbase "`XW'/village_crosswalk_2014_2021/hirarki_desa_2021.dbf", clear case(lower)
 gen _xw_key = desa2021_1
 gen _xw_val = desa2020_2
@@ -13621,7 +13621,7 @@ keep _xw_key _xw_val
 tempfile xw21to20
 save `xw21to20'
 
-* --- C2.3: Bridge 2024→2021 ---
+* --- C2.3: Bridge 2024->2021 ---
 import delimited "`XW'/village_crosswalk_2020_2024/mfd_namexw_2024_to_stable_v2.csv", clear varnames(1)
 keep if !mi(id2021)
 gen _xw_key = id2024
@@ -13631,7 +13631,7 @@ keep _xw_key _xw_val
 tempfile xw24to21
 save `xw24to21'
 
-* --- C2.4: Bridge 2013→2003 (1998-2013 per-province DBF collection) ---
+* --- C2.4: Bridge 2013->2003 (1998-2013 per-province DBF collection) ---
 * Each province DBF has columns id2003 and id2013 (and intermediate years)
 * Prov 13 (West Sumatra) uses a different file covering 2005-2013 only
 local prov13to03 "11 12 14 15 16 17 18 19 21 31 32 33 34 35 36 51 52 53 61 62 63 64 65 71 72 73 74 75 76 81 82 91 94"
@@ -13666,7 +13666,7 @@ use `xw13to03', clear
 bys _xw_key: keep if _n == 1
 save `xw13to03', replace
 
-* --- C2.5: Bridge 2019→2014 (data_histori 2014-2019) ---
+* --- C2.5: Bridge 2019->2014 (data_histori 2014-2019) ---
 import excel "`XW'/village_crosswalk_2014_2021/data_histori_2014_2_hingga_2019_2.xlsx", firstrow clear
 keep if !mi(DESA2019_2) & !mi(DESA2014_2)
 gen _xw_key = DESA2019_2
@@ -13676,8 +13676,8 @@ keep _xw_key _xw_val
 tempfile xw19to14
 save `xw19to14'
 
-* --- C2.6: Bridge 2014→2013 (2010-2015 per-province DBF collection) ---
-* Each province DBF has idpodes14 (PODES 2014 code) → id2013_1
+* --- C2.6: Bridge 2014->2013 (2010-2015 per-province DBF collection) ---
+* Each province DBF has idpodes14 (PODES 2014 code) -> id2013_1
 local provlist "11 12 13 14 15 16 17 18 19 21 31 32 33 34 35 36 51 52 53 61 62 63 64 65 71 72 73 74 75 76 81 82 91 94"
 tempfile xw14to13
 local first 1
@@ -13708,7 +13708,7 @@ save `xw14to13', replace
 * --- C2.7: Apply extended chain to saved crosswalk ---
 use "3. temp/crosswalk_2018_2024_to_2003.dta", clear
 
-* ---- WAVE 2018: id2018_str → id2013 (XLS) → id2003 (1998-2013 DBF) ----
+* ---- WAVE 2018: id2018_str -> id2013 (XLS) -> id2003 (1998-2013 DBF) ----
 gen _xw_key = id2018_str if year_podes == 2018 & mi(id_parent_2003)
 merge m:1 _xw_key using `xw18to13', keepusing(_xw_val) keep(1 3) nogen
 drop _xw_key
@@ -13720,7 +13720,7 @@ merge m:1 _xw_key using `base2003_c2', keep(1 3) gen(_m18c)
 replace id_parent_2003 = _xw_key if _m18c == 3 & year_podes == 2018 & mi(id_parent_2003)
 drop _xw_key _m18c
 
-* ---- WAVE 2021: id2021_str → 2020 → 2014 (histori) → 2013 → 2003 ----
+* ---- WAVE 2021: id2021_str -> 2020 -> 2014 (histori) -> 2013 -> 2003 ----
 gen _xw_key = id2021_str if year_podes == 2021 & mi(id_parent_2003)
 merge m:1 _xw_key using `xw21to20', keepusing(_xw_val) keep(1 3) nogen
 drop _xw_key
@@ -13738,7 +13738,7 @@ merge m:1 _xw_key using `base2003_c2', keep(1 3) gen(_m21c)
 replace id_parent_2003 = _xw_key if _m21c == 3 & year_podes == 2021 & mi(id_parent_2003)
 drop _xw_key _m21c
 
-* ---- WAVE 2024: id_2024(numeric, pre-Papua-recode) → 2021 → 2020 → 2014 → 2013 → 2003 ----
+* ---- WAVE 2024: id_2024(numeric, pre-Papua-recode) -> 2021 -> 2020 -> 2014 -> 2013 -> 2003 ----
 * Use id_2024 numeric (before Papua recode) to match mfd_namexw_2024 (new prov codes: 92/95/96/97)
 gen _xw_key = string(id_2024, "%010.0f") if year_podes == 2024 & mi(id_parent_2003) & !mi(id_2024)
 merge m:1 _xw_key using `xw24to21', keepusing(_xw_val) keep(1 3) nogen
@@ -13763,7 +13763,7 @@ drop _xw_key _m24c
 * ---- Summary ----
 di ""
 di "============================================"
-di "C2 Extended Chain — Match rate AFTER chain:"
+di "C2 Extended Chain, match rate after chain:"
 foreach yr in 2018 2021 2024 {
     qui count if year_podes == `yr'
     local tot = r(N)
@@ -13773,15 +13773,15 @@ foreach yr in 2018 2021 2024 {
 }
 di "============================================"
 di "Expected: 2018~74.4%, 2021~76.6%, 2024~77.0%"
-di "Remaining unmatched = genuine post-2003 desa pemekaran"
+di "Remaining unmatched = genuine post-2003 village splits"
 
 save "3. temp/crosswalk_2018_2024_to_2003.dta", replace
 di "Crosswalk updated with extended chain fallback."
 
 * -----------------------------------------------------------------------
-* Drop Nias dari crosswalk_all_waves
-* Alasan: PODES 2005 tidak mencakup Nias (pasca-gempa 2004) sehingga
-*         Nias tidak bisa masuk panel seimbang. Drop di semua wave.
+* Drop Nias from crosswalk_all_waves
+* Reason: PODES 2005 does not cover Nias (after the 2004 earthquake), so
+*         Nias cannot enter the balanced panel. Dropped in all waves.
 * Kab: 1201 (Nias), 1203 (Nias Selatan), 1212 (Nias Utara), 1213 (Nias Barat)
 * -----------------------------------------------------------------------
 use "3. temp/crosswalk_all_waves_to_2003.dta", clear
@@ -13790,34 +13790,34 @@ count
 local n_before = r(N)
 drop if inlist(_kab4, "1201", "1203", "1212", "1213")
 count
-di "Nias drop: " `n_before' " → " r(N) " obs (" `n_before' - r(N) " dropped)"
+di "Nias drop: " `n_before' " -> " r(N) " obs (" `n_before' - r(N) " dropped)"
 drop _kab4
 save "3. temp/crosswalk_all_waves_to_2003.dta", replace
 
 * -----------------------------------------------------------------------
-* Blok D: Quality checks — Buton 2014 + Papua recode verification
+* Blok D, quality checks: Buton 2014 + Papua recode verification
 * -----------------------------------------------------------------------
 
-* D1: Buton 2014 — Cek apakah PODES 2014 pakai kode baru (pemekaran Buton 2014)
+* D1: Buton 2014. Check whether PODES 2014 uses the new codes (Buton split 2014)
 * NOTE: The podes2014 tempfile uses wave-specific variable names (e.g., id_prov_2014).
 *   The original `id2014` variable was only created in the legacy crosswalk section (now commented out).
 *   Instead, check using the 2014 iddesa_gab CSV which has the raw BPS codes.
 capture noisily {
     import delimited "00. rawdata/PODES/PODES 2014/podes2014_iddesa_gab.csv", clear varnames(1)
     gen id_str = string(iddesa_gab, "%010.0f")
-    di "Buton — cek apakah podes2014 sudah pakai kode baru (7415=Buton Selatan, 7414=Buton Tengah):"
-    count if substr(id_str,1,4) == "7415"   // Buton Selatan (baru 2014)
-    count if substr(id_str,1,4) == "7414"   // Buton Tengah  (baru 2014)
-    * Jika 0 → PODES 2014 masih pakai kode lama (7404) → tidak perlu recode untuk 2014
-    * Jika >0 → perlu backward mapping ke crosswalk 2014→2003
+    di "Buton: check whether podes2014 already uses the new codes (7415=Buton Selatan, 7414=Buton Tengah):"
+    count if substr(id_str,1,4) == "7415"   // Buton Selatan (new in 2014)
+    count if substr(id_str,1,4) == "7414"   // Buton Tengah  (new in 2014)
+    * If 0 -> PODES 2014 still uses the old code (7404) -> no recode needed for 2014
+    * If >0 -> needs backward mapping in the 2014->2003 crosswalk
 }
 
 * D2: Papua 2024 recode verification
 use "3. temp/crosswalk_2018_2024_to_2003.dta", clear
 keep if year_podes == 2024
-di "Papua Barat Daya (92xx) → harus 0 setelah recode:"
+di "Papua Barat Daya (92xx) -> must be 0 after recode:"
 count if substr(id2024_str,1,2) == "92"
-di "Papua Selatan/Tengah/Pegunungan (95-97) → harus 0 setelah recode:"
+di "Papua Selatan/Tengah/Pegunungan (95-97) -> must be 0 after recode:"
 count if inlist(substr(id2024_str,1,2),"95","96","97")
 
 
@@ -13835,7 +13835,7 @@ count if inlist(substr(id2024_str,1,2),"95","96","97")
 
 /*
 ================================================================================
-LEGACY CROSSWALK SECTION — COMMENTED OUT
+LEGACY CROSSWALK SECTION: COMMENTED OUT
 ================================================================================
 This entire block (CROSS 1998-2013 + Harmonization 1993-2011 + save podes)
 is DISABLED because:
@@ -15466,7 +15466,7 @@ foreach d in "W A I T A" {
 	replace nm2005 = subinstr(nm2005," ","",.) if nm2005 == "`d'"
 }
 
-* PODES 2005 Nias not used — podes2005combined = podes2005 only
+* PODES 2005 Nias not used: podes2005combined = podes2005 only
 * (Nias section disabled: files pds05_n*.dbf not available)
 
 preserve
@@ -17136,18 +17136,18 @@ gen n_hh_2014 = round(n_hh_2011*exp(3*r(p50)))
 drop hhg_*
 
 ********************************************************************************
-* MERGE RATE — Paper 1 (Cassidy method, diadaptasi untuk 8 wave: 2003-2024)
+* MERGE RATE: Paper 1 (Cassidy method, adapted to 8 waves: 2003-2024)
 *
-* Definisi (paralel dengan Cassidy):
-*   merge_success_p1   = punya pop di semua 5 core wave wide-format (2002-2014)
-*                        Analog: Cassidy merge_success_14 (wave 1999-2014)
-*   merge_rate_p1      = rata-rata merge_success_p1 per kabupaten (bps_2014)
+* Definition (parallel to Cassidy):
+*   merge_success_p1   = has pop in all 5 core wide-format waves (2002-2014)
+*                        Analogue: Cassidy merge_success_14 (waves 1999-2014)
+*   merge_rate_p1      = mean of merge_success_p1 per kabupaten (bps_2014)
 *
-* CATATAN: pop_2018/2021/2024 TIDAK tersedia dalam wide format di tahap ini.
-*   Wave 2018-2024 di-track via podes_panel_unbalanced.dta secara terpisah.
-*   merge_success_p1 karena itu hanya mencakup core waves 2002-2014.
+* NB: pop_2018/2021/2024 are not available in wide format at this stage.
+*   Waves 2018-2024 are tracked separately via podes_panel_unbalanced.dta.
+*   merge_success_p1 therefore covers only the core waves 2002-2014.
 *
-* Exclusion (identik dengan Cassidy): DI Yogyakarta, DKI Jakarta,
+* Exclusion (same as Cassidy): DI Yogyakarta, DKI Jakarta,
 *   Nanggroe Aceh Darussalam, Papua Barat, Papua.
 ********************************************************************************
 
@@ -17156,7 +17156,7 @@ capture drop merge_rate_p1
 capture drop distr_level_p1
 capture drop excluded_p1
 
-* merge_success_p1: ada pop non-missing & non-zero di semua 5 wave
+* merge_success_p1: non-missing and non-zero pop in all 5 waves
 gen merge_success_p1 = ///
     !mi(pop_2002,pop_2005,pop_2008,pop_2011,pop_2014) & ///
     pop_2002 > 0 & pop_2005 > 0 & pop_2008 > 0 & ///
@@ -17165,33 +17165,33 @@ gen merge_success_p1 = ///
 * merge_rate per kabupaten (bps_2014)
 bys bps_2014: egen merge_rate_p1 = mean(merge_success_p1)
 
-* Satu obs per kabupaten untuk summary
+* One obs per kabupaten for the summary
 bys bps_2014: gen distr_level_p1 = (_n == 1)
 
-* Excluded provinces (sama persis dengan Cassidy)
+* Excluded provinces (exactly as in Cassidy)
 gen excluded_p1 = inrange(bps_2014,3400,3499) | ///  // DI Yogyakarta
                   inrange(bps_2014,3100,3199) | ///  // DKI Jakarta
                   inrange(bps_2014,1100,1199) | ///  // Nanggroe Aceh Darussalam
                   inrange(bps_2014,9100,9199) | ///  // Papua Barat
                   inrange(bps_2014,9400,9499)        // Papua
 
-* --- Semua kabupaten ---
+* --- All kabupaten ---
 di ""
-di "=== MERGE RATE — ALL DISTRICTS (Paper 1, core waves 2002-2014) ==="
+di "=== MERGE RATE: ALL DISTRICTS (Paper 1, core waves 2002-2014) ==="
 sum merge_rate_p1 if distr_level_p1, detail
-    // catat mean dan median di sini
+    // record the mean and median here
 
-* --- Analysis sample (tanpa 5 provinsi excluded) ---
+* --- Analysis sample (without the 5 excluded provinces) ---
 di ""
-di "=== MERGE RATE — ANALYSIS SAMPLE (excl. 5 provinces) ==="
+di "=== MERGE RATE: ANALYSIS SAMPLE (excl. 5 provinces) ==="
 sum merge_rate_p1 if distr_level_p1 & !excluded_p1, detail
     // main numbers to report: mean = ?, median = ?
 
-* Distribusi merge rate per kabupaten (analysis sample)
-di "--- Distribusi merge rate per kabupaten ---"
+* Distribution of merge rate per kabupaten (analysis sample)
+di "--- Distribution of merge rate per kabupaten ---"
 tab merge_rate_p1 if distr_level_p1 & !excluded_p1
 
-* Kabupaten dengan merge rate nol atau sangat rendah
+* Kabupaten with a zero or very low merge rate
 list bps_2014 merge_rate_p1 if distr_level_p1 & !excluded_p1 & merge_rate_p1 < .5
 
 drop distr_level_p1
@@ -17328,7 +17328,7 @@ format %12.1f dist_district_cap*
 * For districts created in 1999, distance in 2000 calculated according to old 
 	* (1998/9) borders, not 2000 borders
 
-merge m:1 bps_2014 using "4. cleandata/district_crosswalk", ///
+merge m:1 bps_2014 using "00. input/district_crosswalk", ///
 	keepusing(year_est bps_1996 bps_1997 bps_1998 bps_1999)
 	assert _merge != 1
 	drop if _merge == 2
@@ -17682,31 +17682,31 @@ END OF LEGACY CROSSWALK SECTION (commented out)
 
 
 ********************************************************************************
-**# PART 4: Panel Construction — PODES 2003–2024
+**# PART 4: Panel Construction: PODES 2003-2024
 * Two-stage approach:
-*   Stage 1 — Full pre-aggregate panel (all desa × all waves, pre-collapsed)
-*   Stage 2 — Aggregate children → 2003 parent + balanced panel + lagged covariates
+*   Stage 1: full pre-aggregate panel (all villages x all waves, pre-collapsed)
+*   Stage 2: aggregate children -> 2003 parent + balanced panel + lagged covariates
 *
 * REQUIRES (must run all prior sections first):
-*   Wave tempfiles: podes2003 … podes2024 (from wave sections above)
+*   Wave tempfiles: podes2003 ... podes2024 (from wave sections above)
 *   3. temp/crosswalk_2018_2024_to_2003.dta  (from CROSS 2018-2024 section above)
 *
 * OUTPUT:
-*   3. temp/crosswalk_2005_2014_to_2003.dta   — early-wave crosswalk
-*   3. temp/crosswalk_all_waves_to_2003.dta   — full unified crosswalk
-*   3. temp/podes_full_preaggregate.dta        — Stage 1 panel (all obs)
-*   4. cleandata/podes_panel_unbalanced.dta    — Stage 2 panel (all observable, no lags)
-*   4. cleandata/podes_panel_harmonized.dta    — Stage 2 panel (balanced, with L_* lags)
+*   3. temp/crosswalk_2005_2014_to_2003.dta   (early-wave crosswalk)
+*   3. temp/crosswalk_all_waves_to_2003.dta   (full unified crosswalk)
+*   4. cleandata/podes_full_preaggregate.dta        (Stage 1 panel, all obs)
+*   4. cleandata/podes_panel_unbalanced.dta    (Stage 2 panel, all observable, no lags)
+*   4. cleandata/podes_panel_harmonized.dta    (Stage 2 panel, balanced, with L_* lags)
 *
 * NOTE on master_id_desa_*.dta files:
 *   master_id_desa_mmi.dta  = treatment variable panel (id_desa, tahun, mmi_max, n_event)
-*                             NOT a crosswalk — merge into panel separately via 04_mmi_merge.do
+*                             Not a crosswalk; merged into the panel separately via 04_mmi_merge.do
 *   master_id_desa_acled.dta = robustness outcome panel (id_desa, tahun, conflict_count)
-*                             NOT a crosswalk — merge separately via 03_clean_acled.do
+*                             Not a crosswalk; merged separately via 03_clean_acled.do
 ********************************************************************************
 
 ********************************************************************************
-**# CROSS 2003-2014: Build crosswalk for early waves → 2003 parent ID
+**# CROSS 2003-2014: Build crosswalk for early waves -> 2003 parent ID
 * Complement to CROSS 2018-2024 already built above.
 * Method: (1) exact match via iddesa_gab 10-digit composite; (2) reclink2 fallback
 * Output: 3. temp/crosswalk_2005_2014_to_2003.dta
@@ -17714,39 +17714,39 @@ END OF LEGACY CROSSWALK SECTION (commented out)
 
 clear all
 set more off
-* Akar proyek: hormati variabel lingkungan PROJECT_ROOT bila diset, jika tidak
-* pakai jalur penulis. Ditambahkan 2026-08-25 supaya replikator tidak perlu
-* menyunting ratusan berkas. CATATAN: Stata membaca env lewat sintaks
-* `: environment NAMA`; "$PROJECT_ROOT" adalah makro global Stata, bukan env.
+* Project root: use the PROJECT_ROOT environment variable if set, otherwise
+* the author's path. Added 2026-08-25 so replicators do not have to edit
+* hundreds of files. NB: Stata reads env variables with the syntax
+* `: environment NAME`; "$PROJECT_ROOT" is a Stata global macro, not an env variable.
 local _root : environment PROJECT_ROOT
 if "`_root'" == "" local _root "/Users/billytulungen/PhD Project/2. paper 1"
 cd "`_root'"
 local PDS   "00. rawdata/PODES"
 local dodir "1. dofiles/auxiliary"
 
-* Load 2003 baseline anchor (re-load from CSV — tempfile may be stale if long run)
+* Load 2003 baseline anchor (re-load from CSV: tempfile may be stale if long run)
 import delimited "`PDS'/PODES 2003/podes2003_iddesa_gab.csv", clear varnames(1)
 rename iddesa_gab   id_2003
 rename nm_desa      nm_desa2003
 gen    id2003_str = string(id_2003, "%010.0f")
 replace nm_desa2003 = strupper(nm_desa2003)
-* Generic merge key — MUST exist in both baseline and wave data for merge
+* Generic merge key: MUST exist in both baseline and wave data for merge
 gen id_raw_str = id2003_str
 tempfile baseline2003_p4
 save `baseline2003_p4'
 
-* NOTE: PODES 2005 iddesa_gab CSV has EMPTY name fields (nm_desa = "").
+* NOTE: the PODES 2005 iddesa_gab CSV has empty name fields (nm_desa = "").
 * This means reclink2 fallback will produce 0 useful matches for 2005.
 * Only exact iddesa_gab match is available for 2005 unmatched cases.
-* Consequence: 2005 villages with changed IDs (pemekaran) will remain unmatched
+* Consequence: 2005 villages with changed IDs (village splits) remain unmatched
 *              and be dropped from the balanced panel. This is acceptable given
-*              the very high exact-match rate (~99%) for the 2003→2005 pair.
+*              the very high exact-match rate (~99%) for the 2003->2005 pair.
 
 foreach yr in 2005 2008 2011 2014 {
 
     di ""
     di "============================================"
-    di "PART4: Building crosswalk wave `yr' → 2003"
+    di "PART4: Building crosswalk wave `yr' -> 2003"
     di "============================================"
 
     import delimited "`PDS'/PODES `yr'/podes`yr'_iddesa_gab.csv", ///
@@ -17759,12 +17759,12 @@ foreach yr in 2005 2008 2011 2014 {
         gen id_raw_str = string(id_`yr', "%010.0f")
     }
     else {
-        * String variable — pad to 10 chars with leading zeros
+        * String variable: pad to 10 chars with leading zeros
         gen id_raw_str = string(real(id_`yr'), "%010.0f") if !mi(real(id_`yr'))
         replace id_raw_str = id_`yr' if mi(id_raw_str) & strlen(id_`yr') >= 10
     }
     * nm_desa may be empty for some waves (confirmed empty for 2005)
-    * When all values are empty, Stata imports as byte (numeric) → strupper() fails.
+    * When all values are empty, Stata imports as byte (numeric) -> strupper() fails.
     * Fix: force all name vars to string (cap handles already-string case)
     cap tostring nm_desa, replace force
     cap tostring nm_kec, replace force
@@ -17778,18 +17778,18 @@ foreach yr in 2005 2008 2011 2014 {
     merge m:1 id_raw_str using `baseline2003_p4', ///
         keepusing(id2003_str nm_desa2003) keep(1 3) nogen
     rename id2003_str id_parent_2003
-    la var id_parent_2003 "Parent desa ID in 2003 baseline (exact match via iddesa_gab)"
+    la var id_parent_2003 "Parent village ID in 2003 baseline (exact match via iddesa_gab)"
 
     count if mi(id_parent_2003)
     local n_unm = r(N)
     di "Wave `yr': `n_unm' unmatched after exact match"
 
     * ---- Step 2: reclink2 fallback for unmatched ----
-    * SKIPPED — same as CROSS 2018-2024: unmatched are mainly due to admin code
+    * Skipped, as in CROSS 2018-2024: unmatched cases are mainly due to admin code
     * changes (kabupaten/kecamatan splits), not village name changes.
     * reclink2 name matching is the wrong tool for code-change cases.
     * TODO: Implement chain-based crosswalk using BPS crosswalk .dbf files.
-    di "Wave `yr': `n_unm' remain unmatched (admin code changes — need BPS crosswalk .dbf)"
+    di "Wave `yr': `n_unm' remain unmatched (admin code changes: need BPS crosswalk .dbf)"
 
     gen year_podes = `yr'
     keep id_raw_str nm_desa nm_kec nm_kab id_parent_2003 year_podes
@@ -17803,7 +17803,7 @@ foreach yr in 2008 2011 2014 {
     append using `cw_p4_`yr''
 }
 save "3. temp/crosswalk_2005_2014_to_2003.dta", replace
-di "Crosswalk 2005-2014 → 2003 saved."
+di "Crosswalk 2005-2014 -> 2003 saved."
 
 
 * CROSS COMBINE: Build unified crosswalk_all_waves_to_2003.dta
@@ -17849,36 +17849,37 @@ cap {
     save `cw_exact_early'
 }
 
-* --- Load manual corrections (dari manual_review_all_waves.xlsx, confidence HIGH+MEDIUM) ---
-* Sumber: 10,249 desa unmatched yang berhasil di-resolve via GPS spatial join +
-*         exact name matching + fuzzy matching (FUZZY_PROV_HIGH ke atas)
-* Pipeline: manual_review_all_waves.xlsx → export_manual_corrections.py →
-*           3. temp/manual_corrections_to_2003.csv
-* PENTING: file ini hanya berisi desa yang TIDAK ADA di chain_crosswalk
-*          (sudah diverifikasi: 0 overlap). Tidak akan menimpa chain entries.
+* --- Load manual corrections (from manual_review_all_waves.xlsx, confidence HIGH+MEDIUM) ---
+* Source: 10,249 unmatched villages resolved via GPS spatial join +
+*         exact name matching + fuzzy matching (FUZZY_PROV_HIGH and above)
+* Pipeline: manual_review_all_waves.xlsx -> export_manual_corrections.py ->
+*           00. input/manual_corrections_to_2003.csv
+* NB: this file contains only villages that are not in chain_crosswalk
+*          (verified: 0 overlap). It will not overwrite chain entries.
 cap {
-    import delimited "3. temp/manual_corrections_to_2003.csv", clear varnames(1) ///
-        stringcols(1 2)    // col1=wave_id, col2=id_parent_2003 tetap string; year_podes numeric
+    import delimited "00. input/manual_corrections_to_2003.csv", clear varnames(1) ///
+        stringcols(1 2)    // col1=wave_id, col2=id_parent_2003 stay string; year_podes numeric
     cap rename wave_id id_raw_str
     destring year_podes, replace force
     keep id_raw_str id_parent_2003 year_podes
     drop if mi(id_parent_2003) | id_raw_str == ""
     drop if strlen(id_raw_str) != 10
+    gen str20 match_method = "manual_corrections"   // keep provenance (was relabelled exact_match before 2026-10-03)
     tempfile manual_corr
     save `manual_corr'
     local n_manual = _N
-    di "Manual corrections loaded: `n_manual' desa"
+    di "Manual corrections loaded: `n_manual' villages"
 }
 
-* Combine: chain crosswalk FIRST (prioritas tertinggi), lalu fallback, lalu manual
+* Combine: chain crosswalk first (highest priority), then fallback, then manual
 use `chain_cw', clear
 cap append using `cw_exact_late'
 cap append using `cw_exact_early'
-cap append using `manual_corr'    // ← tambahan: 9,981 desa unmatched yang di-resolve manual
+cap append using `manual_corr'    // added: 9,981 unmatched villages resolved manually
 
 * Deduplicate: keep chain_crosswalk entry when duplicate (it's more reliable)
-* Urutan append: chain_cw → exact_late → exact_early → manual_corr
-* duplicates drop "first" = chain_cw selalu menang jika ada konflik
+* Append order: chain_cw -> exact_late -> exact_early -> manual_corr
+* duplicates drop "first" = chain_cw always wins on conflict
 duplicates drop id_raw_str year_podes, force
 
 * Drop non-village rows (safety filter)
@@ -17889,9 +17890,28 @@ drop if mi(id_parent_2003)
 
 * Fill match_method for fallback/manual entries (chain_cw already has values)
 cap replace match_method = "exact_match" if mi(match_method) | match_method == ""
+
+* Parents must be PODES 2003 villages (added 2026-10-03, same rule as build_chain_crosswalk.do Step 5d):
+* exact-match fallbacks and manual corrections can point at MFD 2003 codes PODES 2003 never used.
+preserve
+    import delimited "00. rawdata/PODES/PODES 2003/podes2003_iddesa_gab.csv", clear varnames(1) stringcols(_all)
+    cap rename iddesa_gab id_parent_2003
+    replace id_parent_2003 = string(real(id_parent_2003), "%010.0f") ///
+        if !mi(real(id_parent_2003)) & strlen(id_parent_2003) < 10
+    keep id_parent_2003
+    duplicates drop
+    tempfile u2003
+    save `u2003'
+restore
+merge m:1 id_parent_2003 using `u2003', keep(1 3) gen(_in2003)
+count if _in2003 == 1 & year_podes != 2003
+di "Crosswalk rows whose parent is not a PODES 2003 village (dropped, left to the name tiers): " r(N)
+cap noisily tab match_method year_podes if _in2003 == 1 & year_podes != 2003
+drop if _in2003 == 1 & year_podes != 2003
+drop _in2003
 cap la var match_method   "Crosswalk method used to assign id_parent_2003"
-la var id_raw_str         "Desa ID (10-digit string) for that specific PODES wave"
-la var id_parent_2003     "Corresponding parent desa ID in PODES 2003 baseline"
+la var id_raw_str         "Village ID (10-digit string) for that specific PODES wave"
+la var id_parent_2003     "Corresponding parent village ID in PODES 2003 baseline"
 la var year_podes         "PODES wave year"
 
 sort year_podes id_raw_str
@@ -17904,11 +17924,11 @@ tab year_podes
 **# STAGE 1: Build full pre-aggregate panel
 * Load each wave tempfile, standardize variable names (strip year suffix),
 * merge crosswalk to get id_parent_2003, append into long format.
-* Output: 3. temp/podes_full_preaggregate.dta
+* Output: 4. cleandata/podes_full_preaggregate.dta
 *
-* NOTE: conflict_intergroup available for all 8 waves (2003–2024).
+* NOTE: conflict_intergroup available for all 8 waves (2003-2024).
 *       conflict_suku available for all waves (via r1301b6k2 in 2021/2024).
-*       conflict_desa missing for 2003/2005 (no "antar desa" category in those years).
+*       conflict_desa missing for 2003/2005 (no "between villages" category in those years).
 ********************************************************************************
 
 use "3. temp/crosswalk_all_waves_to_2003.dta", clear
@@ -17916,16 +17936,16 @@ tempfile full_cw_ref
 save `full_cw_ref'
 
 ********************************************************************************
-* PRE-LOOP: Bangun reference file untuk fuzzy matching (Tier 3–5)
-* Sumber: PODES 2003 tempfile — nama desa/kec/kab sebagai anchor matching
+* PRE-LOOP: Build the reference file for fuzzy matching (Tier 3-5)
+* Source: PODES 2003 tempfile, village/kec/kab names as matching anchors
 * Output: tempfile baseline2003_names
-*   Variabel: id_raw_str_2003 (10-digit), desa, kec, region (semua uppercase)
-* Digunakan oleh reclink2 di Tier 3, 4, 5 dalam loop di bawah.
+*   Variables: id_raw_str_2003 (10-digit), desa, kec, region (all uppercase)
+* Used by reclink2 in Tiers 3, 4, 5 in the loop below.
 ********************************************************************************
 
 use `podes2003', clear
 
-* Strip _2002 suffix (sama dengan special case di dalam loop untuk 2003)
+* Strip _2002 suffix (same as the special case for 2003 inside the loop)
 * pusk_avail added 2026-07-17: the 2003 block DOES build it (n_puskesmas = v701d2 +
 * v701e2, then pusk_avail = n_puskesmas > 0), but it was absent from this list, so
 * pusk_avail_2002 stayed stranded and Stage 1's `cap gen pusk_avail = .` made wave
@@ -17938,7 +17958,7 @@ foreach v in type year pop n_hh n_puskesmas pusk_avail n_schl_prm n_schl_sec ///
     cap rename `v'_2002 `v'
 }
 
-* Generate id_raw_str_2003 (logika sama dengan id_raw_str di Stage 1)
+* Generate id_raw_str_2003 (same logic as id_raw_str in Stage 1)
 gen id_raw_str_2003 = ""
 cap replace id_raw_str_2003 = string(id2003_1, "%010.0f") if id_raw_str_2003 == ""
 cap replace id_raw_str_2003 = string(id2003,   "%010.0f") if id_raw_str_2003 == ""
@@ -17947,7 +17967,7 @@ cap replace id_raw_str_2003 = string(real(id2003), "%010.0f") ///
 cap replace id_raw_str_2003 = id2003 ///
     if id_raw_str_2003 == "" & strlen(id2003) == 10
 
-* Standardize nama variabel geografis (2003 pakai prov, bukan province)
+* Standardize geographic variable names (2003 uses prov, not province)
 cap gen province = ""
 cap gen region   = ""
 cap gen kec      = ""
@@ -17955,23 +17975,23 @@ cap gen desa     = ""
 cap replace province = prov   if province == "" & !mi(prov)
 cap replace region   = regstr if region   == "" & !mi(regstr)
 
-* Uppercase + trim untuk konsistensi matching
+* Uppercase + trim for consistent matching
 foreach v in desa kec region province {
     cap replace `v' = strupper(strtrim(`v'))
 }
 
-* Filter: hanya 10-digit valid, unique per ID
+* Filter: only valid 10-digit, unique per ID
 drop if mi(id_raw_str_2003) | id_raw_str_2003 == ""
 drop if strlen(id_raw_str_2003) != 10
-drop if substr(id_raw_str_2003, 8, 3) == "000"   // kecamatan-aggregate, bukan desa
+drop if substr(id_raw_str_2003, 8, 3) == "000"   // kecamatan aggregate, not a village
 duplicates drop id_raw_str_2003, force
 
 keep id_raw_str_2003 desa kec region province
 tempfile baseline2003_names
 save `baseline2003_names'
-di "Baseline 2003 untuk fuzzy matching: " _N " desa"
+di "Baseline 2003 for fuzzy matching: " _N " villages"
 
-* Kembali ke crosswalk reference agar loop bisa akses `full_cw_ref'
+* Back to the crosswalk reference so the loop can access `full_cw_ref'
 use `full_cw_ref', clear
 
 ********************************************************************************
@@ -17984,7 +18004,7 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     use `podes`yr'', clear
 
     * ---- Strip _`yr' suffix from all renamed analysis vars ----
-    * (vars in type–dist_nearest_district_cap range got _`yr' suffix)
+    * (vars in type-dist_nearest_district_cap range got _`yr' suffix)
     cap ds *_`yr'
     if !_rc {
         local strip_vars_`yr' `r(varlist)'
@@ -17996,7 +18016,7 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     * After loop: type, pop, n_hh, bps, any_hh_elec, rd_asph, internet,
     *   mblphn, police, conflict_*, dist_*_cap all have base names (no suffix).
     *
-    * SPECIAL CASE — PODES 2003:
+    * SPECIAL CASE, PODES 2003:
     *   Cassidy's code suffixes analysis vars with _2002 (crosswalk reference year),
     *   NOT _2003. The generic strip loop above only strips _2003 (which catches
     *   area_2003 etc.), leaving type_2002, pop_2002, year_2002, etc. stranded.
@@ -18027,11 +18047,11 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
         cap replace id_raw_str = string(id`yr'_1, "%010.0f") if id_raw_str == ""
         * Attempt 2: id`yr' as numeric (fallback for numeric ID var)
         cap replace id_raw_str = string(id`yr', "%010.0f") if id_raw_str == ""
-        * Attempt 3: id`yr' is a STRING — convert via real() then pad to 10 digits
+        * Attempt 3: id`yr' is a STRING; convert via real() then pad to 10 digits
         *            (handles 2003/2005 where gen idXXXX = str1 + str2 + ... w/o destring)
         cap replace id_raw_str = string(real(id`yr'), "%010.0f") ///
             if id_raw_str == "" & !mi(real(id`yr'))
-        * Attempt 4: id`yr' is already an exact 10-char string — use directly
+        * Attempt 4: id`yr' is already an exact 10-char string; use directly
         cap replace id_raw_str = id`yr' ///
             if id_raw_str == "" & strlen(id`yr') == 10
     }
@@ -18047,32 +18067,29 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
         assert !mi(year_podes)
     }
 
-    * ---- Tipe A recode: normalisasi kode administratif SEBELUM merge ----
-    * Sesuai crosswalk_protocol.md Bagian 2 & 5:
-    * Desa yang kode kabupaten/provinsinya berubah (bukan desa mekar) → recode ID saja.
-    * Recode ini memastikan id_raw_str pakai kode era-2003 sebelum dicari di crosswalk.
+    * ---- Type A recode: normalize administrative codes before the merge ----
+    * Per crosswalk_protocol.md Parts 2 & 5:
+    * Villages whose kabupaten/province code changed (not split villages) -> recode the ID only.
+    * This recode makes id_raw_str use 2003-era codes before the crosswalk lookup.
 
-    * Kalimantan Utara mekar dari Kaltim (2012) → berlaku PODES 2014, 2018, 2021, 2024
-    if `yr' >= 2014 {
-        foreach pair in "6501 6407" "6502 6409" "6503 6410" "6504 6411" "6571 6471" {
-            local np : word 1 of `pair'
-            local op : word 2 of `pair'
-            replace id_raw_str = "`op'" + substr(id_raw_str, 5, .) ///
-                if substr(id_raw_str, 1, 4) == "`np'"
-        }
-    }
+    * Kalimantan Utara (split from Kaltim in 2012, PODES 2014+): no recode, same as Papua below.
+    * The chain crosswalk keeps the original 65xx IDs (build_chain_crosswalk.do Step 4), so all
+    * 479 Kaltara villages of PODES 2014 match there directly. The old 65xx -> 64xx recode
+    * removed on 2026-10-03 broke that match, and four of its five pairs pointed at the wrong
+    * district (6501 Malinau -> 6407 Bulungan, 6502 -> 6409 PPU, 6504 -> 6411 Mahakam Ulu,
+    * 6571 Tarakan -> 6471 Balikpapan; see quality_reports/2026-10-01_audit_menyeluruh_nb2005.md).
 
-    * Papua new provinces (92/95/96/97) -- JANGAN recode di sini untuk 2024.
-    * ALASAN: crosswalk MFD bridge (build_chain_crosswalk.do Step 4) sudah
-    *   menyimpan wave_id = ID ASLI 2024 (misal: 9201xxxx) dan memetakannya
-    *   langsung ke id_parent_2003 via name-bridge.
-    *   Jika kita recode 9201xxxx -> 9108xxxx di sini, crosswalk tidak akan
-    *   menemukannya (wave_id di crosswalk = 9201xxxx, bukan 9108xxxx).
-    *   Dampak: 4,628 desa Papua baru tidak match -> unmatched sia-sia.
-    * SOLUSI: biarkan ID asli 2024, biarkan crosswalk yang handle via MFD bridge.
-    * (Recode kab-level lama DIHAPUS -- digantikan MFD name-bridge di crosswalk)
+    * Papua new provinces (92/95/96/97): do not recode here for 2024.
+    * Reason: the MFD bridge crosswalk (build_chain_crosswalk.do Step 4) already
+    *   stores wave_id = the original 2024 ID (e.g. 9201xxxx) and maps it
+    *   directly to id_parent_2003 via the name bridge.
+    *   If we recode 9201xxxx -> 9108xxxx here, the crosswalk will not
+    *   find it (wave_id in the crosswalk = 9201xxxx, not 9108xxxx).
+    *   Effect: 4,628 new Papua villages would fail to match for nothing.
+    * Solution: keep the original 2024 ID and let the crosswalk handle it via the MFD bridge.
+    * (The old kab-level recode was removed, replaced by the MFD name bridge in the crosswalk)
 
-    * ---- Match rate tracking: catat total ID valid sebelum merge ----
+    * ---- Match rate tracking: record total valid IDs before the merge ----
     count if strlen(id_raw_str) == 10 & !mi(id_raw_str) & id_raw_str != ""
     local n_total_`yr' = r(N)
 
@@ -18081,14 +18098,14 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
         keepusing(id_parent_2003 match_method) keep(1 3) nogen
     count if mi(id_parent_2003)
     local n_unm_chain = r(N)
-    di "Wave `yr': Tier 1+2 — `n_unm_chain' obs tidak match crosswalk chain"
+    di "Wave `yr': Tier 1+2: `n_unm_chain' obs not matched by the chain crosswalk"
 
-    * ---- PODES 2005 name enrichment dari Cassidy spine ----
-    * Masalah: nm_desa di PODES 2005 CSV semuanya kosong → reclink2 Tier 3-5 tidak jalan.
-    * Solusi: ambil nm2005 dari spine_1998_2024.dta (Cassidy BPS crosswalk) menggunakan
-    *         id2005 (numeric 10-digit) sebagai kunci, lalu isi variabel desa yang kosong.
-    * Ini memungkinkan Tier 3 (reclink desa+kec+kab) berjalan untuk 2005 unmatched.
-    * Note: spine punya nm2005 dari BPS .dbf — bukan dari PODES CSV yang kosong.
+    * ---- PODES 2005 name enrichment from the Cassidy spine ----
+    * Problem: nm_desa in the PODES 2005 CSV is all empty -> reclink2 Tiers 3-5 do not run.
+    * Solution: take nm2005 from spine_1998_2024.dta (Cassidy BPS crosswalk) using
+    *         id2005 (numeric 10-digit) as the key, then fill the empty desa variable.
+    * This lets Tier 3 (reclink desa+kec+kab) run for the 2005 unmatched.
+    * Note: the spine has nm2005 from the BPS .dbf, not from the empty PODES CSV.
     if "`yr'" == "2005" & `n_unm_chain' > 0 {
         cap confirm file "3. temp/spine_1998_2024.dta"
         if _rc == 0 {
@@ -18097,7 +18114,7 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
                 keep id2005 nm2005 nm2008_1
                 drop if mi(id2005)
                 gen id_raw_str = string(id2005, "%010.0f")
-                * Fallback nama: gunakan nm2008_1 jika nm2005 juga kosong
+                * Name fallback: use nm2008_1 if nm2005 is also empty
                 gen nm_spine = strupper(strtrim(nm2005))
                 replace nm_spine = strupper(strtrim(nm2008_1)) ///
                     if (nm_spine == "" | mi(nm_spine)) & !mi(nm2008_1)
@@ -18109,7 +18126,7 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
                 local n_spine = _N
             restore
             di "  2005 spine names loaded: `n_spine' entries"
-            * Update desa (nama desa) dari spine untuk obs yang nama-nya kosong
+            * Update desa (village name) from the spine for obs with an empty name
             merge m:1 id_raw_str using `spine_nm2005', keepusing(nm_spine) nogen
             foreach v in desa {
                 cap confirm variable `v'
@@ -18122,40 +18139,40 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
             drop nm_spine
         }
         else {
-            di as text "  spine_1998_2024.dta tidak ditemukan — 2005 names tetap kosong."
-            di as text "  Jalankan build_crosswalk_cassidy.do terlebih dahulu."
+            di as text "  spine_1998_2024.dta not found; 2005 names stay empty."
+            di as text "  Run build_crosswalk_cassidy.do first."
         }
     }
 
     * ====================================================================
-    * TIER 3–6: Fuzzy fallback sesuai crosswalk_protocol.md
-    * Dijalankan hanya jika ada unmatched DAN bukan wave 2003
-    * (2003 selalu exact match via self-mapping di crosswalk)
+    * TIER 3-6: Fuzzy fallback per crosswalk_protocol.md
+    * Run only if there are unmatched obs and the wave is not 2003
+    * (2003 always matches exactly via self-mapping in the crosswalk)
     *
-    * DEPENDENCY: Tier 3–5 membutuhkan paket reclink2.
-    *   Jika belum tersedia: ssc install reclink2
-    *   Tanpa reclink2, Tier 3–5 di-skip (cap noi reclink2 → _rc≠0 → empty fallback)
+    * DEPENDENCY: Tiers 3-5 need the reclink2 package.
+    *   If not installed: ssc install reclink2
+    *   Without reclink2, Tiers 3-5 are skipped (cap noi reclink2 -> _rc!=0 -> empty fallback)
     * ====================================================================
-    * Tier 3-5 AKTIF: reclink2 fuzzy fallback untuk semua wave dengan unmatched obs.
-    * Untuk PODES 2005 (nama kosong): obs tanpa nm_desa auto-skip ke Tier 6 via guard
-    * `desa != "" & !mi(desa)` di dalam blok Tier 3-5.
-    * DEPENDENCY: ssc install reclink2  (jika belum ada; cap noi → graceful skip)
+    * Tiers 3-5 active: reclink2 fuzzy fallback for every wave with unmatched obs.
+    * For PODES 2005 (empty names): obs without nm_desa skip to Tier 6 via the guard
+    * `desa != "" & !mi(desa)` inside the Tier 3-5 block.
+    * DEPENDENCY: ssc install reclink2  (if missing; cap noi -> graceful skip)
     if `n_unm_chain' > 0 & "`yr'" != "2003" {
 
         di ""
-        di "--- Wave `yr': Menjalankan Tier 3–6 fuzzy matching ---"
+        di "--- Wave `yr': running Tier 3-6 fuzzy matching ---"
 
         * ----------------------------------------------------------------
-        * NAMA KOSONG — PENANGANAN KHUSUS PER WAVE
+        * EMPTY NAMES: SPECIAL HANDLING PER WAVE
         * ----------------------------------------------------------------
-        * PODES 2005: nm_desa, nm_kec, nm_kab, nm_prov SEMUA KOSONG di CSV
-        *   → Tire 3-5 (reclink2 nama) tidak akan bekerja untuk 2005
-        *   → Derive proxy dari kode ID untuk export Tier 6
-        * PODES 2008: nm_desa kadang kosong di sebagian provinsi
-        * Solusi: isi nama yang kosong dari kode ID (digit parsing) sebagai proxy
+        * PODES 2005: nm_desa, nm_kec, nm_kab, nm_prov are all empty in the CSV
+        *   -> Tiers 3-5 (reclink2 on names) will not work for 2005
+        *   -> Derive a proxy from the ID code for the Tier 6 export
+        * PODES 2008: nm_desa sometimes empty in some provinces
+        * Solution: fill empty names from the ID code (digit parsing) as a proxy
         * ----------------------------------------------------------------
 
-        * Pastikan semua nama-var ada sebagai string (cap handles missing var)
+        * Make sure all name vars exist as strings (cap handles a missing var)
         foreach v in desa kec region province {
             cap confirm variable `v'
             if _rc gen str60 `v' = ""
@@ -18163,14 +18180,14 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
             replace `v' = "" if `v' == "."
         }
 
-        * Fallback 1: region (kabupaten) dari province jika kosong
+        * Fallback 1: region (kabupaten) from province if empty
         cap replace region = province if (region == "" | mi(region)) & province != ""
 
-        * Fallback 2: derive proxy DARI KODE jika nama masih kosong
-        * Proxy kecamatan: 7-digit prefix dari id_raw_str
-        * Proxy kabupaten: 4-digit prefix dari id_raw_str
-        * Proxy provinsi:  2-digit prefix dari id_raw_str
-        * Ini kritis untuk PODES 2005 yang semua nama kosong.
+        * Fallback 2: derive a proxy from the code if the name is still empty
+        * Kecamatan proxy: 7-digit prefix of id_raw_str
+        * Kabupaten proxy: 4-digit prefix of id_raw_str
+        * Province proxy:  2-digit prefix of id_raw_str
+        * Needed for PODES 2005, where all names are empty.
         cap replace kec     = "KEC_" + substr(id_raw_str, 1, 7) ///
             if (kec == "" | mi(kec)) & strlen(id_raw_str) == 10
         cap replace region  = "KAB_" + substr(id_raw_str, 1, 4) ///
@@ -18178,27 +18195,27 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
         cap replace province = "PROV_" + substr(id_raw_str, 1, 2) ///
             if (province == "" | mi(province)) & strlen(id_raw_str) == 10
 
-        * Standardize nama untuk matching (uppercase + trim)
+        * Standardize names for matching (uppercase + trim)
         foreach v in desa kec region province {
             replace `v' = strupper(strtrim(`v'))
         }
 
-        * Peringatan jika desa masih kosong (2005: tidak ada solusi via nama)
+        * Warn if desa is still empty (2005: no name-based solution)
         count if (desa == "" | mi(desa)) & mi(id_parent_2003)
         if r(N) > 0 {
-            di as error "PERINGATAN Wave `yr': " r(N) " unmatched desa dengan nm_desa KOSONG"
-            di as error "  → Tier 3-5 tidak dapat dijalankan untuk obs ini (tanpa nama)"
-            di as error "  → Akan masuk Tier 6 sebagai unmatched (proxy kode akan di-export)"
+            di as error "WARNING Wave `yr': " r(N) " unmatched villages with empty nm_desa"
+            di as error "  -> Tiers 3-5 cannot run for these obs (no name)"
+            di as error "  -> They go to Tier 6 as unmatched (code proxy will be exported)"
         }
 
-        * Unique row ID untuk merge hasil reclink2 kembali ke data utama
+        * Unique row ID to merge reclink2 results back into the main data
         gen long _uid = _n
 
         * ----------------------------------------------------------------
-        * TIER 3: reclink2 desa + kec + region (threshold ≥ 0.97)
-        * Paling informatif: tiga level administratif → false positive rendah
-        * SKIP jika desa kosong (terutama PODES 2005) — proxy kode tidak
-        * reliable untuk fuzzy matching nama.
+        * TIER 3: reclink2 desa + kec + region (threshold >= 0.97)
+        * Most informative: three administrative levels -> few false positives
+        * Skip if desa is empty (mainly PODES 2005): a code proxy is not
+        * reliable for fuzzy name matching.
         * ----------------------------------------------------------------
         preserve
             keep if mi(id_parent_2003) & desa != "" & !mi(desa) ///
@@ -18209,17 +18226,17 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
                 minscore(0.97) gen(score_t3)
             if _rc == 0 & _N > 0 {
                 keep if score_t3 >= 0.97
-                * reclink2 may return multiple matches per master obs →
+                * reclink2 may return multiple matches per master obs ->
                 * keep only the best-scoring match per _uid to guarantee 1:1 merge
                 bysort _uid (score_t3): keep if _n == _N
-                * reclink2 naming: U-prefix jika ada naming conflict, tanpa prefix jika tidak
+                * reclink2 naming: U-prefix if there is a naming conflict, no prefix otherwise
                 cap rename Uid_raw_str_2003 id_parent_t3
                 if _rc cap rename id_raw_str_2003 id_parent_t3
                 keep _uid id_parent_t3 score_t3
-                di "Tier 3 wave `yr': " _N " matches (≥0.97)"
+                di "Tier 3 wave `yr': " _N " matches (>=0.97)"
             }
             else {
-                di as text "Tier 3 wave `yr': 0 matches atau reclink2 gagal"
+                di as text "Tier 3 wave `yr': 0 matches or reclink2 failed"
                 clear
                 gen long   _uid         = .
                 gen str12  id_parent_t3 = ""
@@ -18234,16 +18251,16 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
         drop id_parent_t3 score_t3
 
         count if mi(id_parent_2003)
-        di "Wave `yr' setelah Tier 3: " r(N) " masih unmatched"
+        di "Wave `yr' after Tier 3: " r(N) " still unmatched"
 
         * ----------------------------------------------------------------
-        * TIER 4: reclink2 desa + region (threshold ≥ 0.95)
-        * Digunakan jika kecamatan berubah nama/mekar → drop kec dari match
+        * TIER 4: reclink2 desa + region (threshold >= 0.95)
+        * Used if the kecamatan was renamed or split -> drop kec from the match
         * ----------------------------------------------------------------
         count if mi(id_parent_2003)
         if r(N) > 0 {
             preserve
-                * Skip obs tanpa nm_desa — tidak bisa di-fuzzy-match
+                * Skip obs without nm_desa, they cannot be fuzzy-matched
                 keep if mi(id_parent_2003) & desa != "" & !mi(desa) ///
                     & !strmatch(desa, "NAN") & !strmatch(desa, ".")
                 cap noi reclink2 desa region ///
@@ -18257,10 +18274,10 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
                     cap rename Uid_raw_str_2003 id_parent_t4
                     if _rc cap rename id_raw_str_2003 id_parent_t4
                     keep _uid id_parent_t4 score_t4
-                    di "Tier 4 wave `yr': " _N " matches (≥0.95)"
+                    di "Tier 4 wave `yr': " _N " matches (>=0.95)"
                 }
                 else {
-                    di as text "Tier 4 wave `yr': 0 matches atau skipped"
+                    di as text "Tier 4 wave `yr': 0 matches or skipped"
                     clear
                     gen long   _uid         = .
                     gen str12  id_parent_t4 = ""
@@ -18275,20 +18292,20 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
             drop id_parent_t4 score_t4
 
             count if mi(id_parent_2003)
-            di "Wave `yr' setelah Tier 4: " r(N) " masih unmatched"
+            di "Wave `yr' after Tier 4: " r(N) " still unmatched"
         }
 
         * ----------------------------------------------------------------
-        * TIER 5: reclink2 desa saja, dalam kabupaten yang sama (≥ 0.92)
-        * Filter per kabupaten (4-digit prefix) → cegah false positive
-        * lintas kabupaten untuk nama desa yang umum (SUKA MAJU, dll.)
-        * Menggunakan nested preserve/restore + loop per kabupaten.
+        * TIER 5: reclink2 desa only, within the same kabupaten (>= 0.92)
+        * Filter by kabupaten (4-digit prefix) -> prevents cross-kabupaten
+        * false positives for common village names (SUKA MAJU, etc.)
+        * Uses nested preserve/restore + a loop over kabupaten.
         * ----------------------------------------------------------------
         count if mi(id_parent_2003)
         if r(N) > 0 {
 
-            * Inisialisasi tempfile akumulasi hasil Tier 5
-            * Gunakan frame agar tidak menyentuh preserve stack (Stata 19 r(621) fix)
+            * Initialize the tempfile accumulating Tier 5 results
+            * Use a frame so the preserve stack is not touched (Stata 19 r(621) fix)
             tempfile t5_`yr'
             frame create _t5_init_`yr'
             frame change _t5_init_`yr'
@@ -18299,15 +18316,15 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
             frame change default
             frame drop _t5_init_`yr'
 
-            * Daftar kabupaten dari unmatched (4-digit prefix id_raw_str)
-            * levelsof tidak support ekspresi/fungsi langsung -- buat tempvar dulu
+            * List of kabupaten among the unmatched (4-digit prefix of id_raw_str)
+            * levelsof does not take expressions/functions directly, so build a tempvar first
             tempvar kab_t5
             gen str4 `kab_t5' = substr(id_raw_str, 1, 4) if mi(id_parent_2003)
             levelsof `kab_t5', local(kab_list_t5) clean
             drop `kab_t5'
 
             foreach kab of local kab_list_t5 {
-                * Step 1: Build kab-level baseline tempfile via frame — NO nested preserve
+                * Step 1: Build kab-level baseline tempfile via frame, no nested preserve
                 * (Stata does not support nested preserve; use frame to load baseline
                 *  for this kab without touching the preserve stack)
                 cap frame drop _t5_bl
@@ -18328,7 +18345,7 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
                 count if mi(id_parent_2003) & substr(id_raw_str, 1, 4) == "`kab'" ///
                     & desa != "" & !mi(desa) ///
                     & !strmatch(desa, "NAN") & !strmatch(desa, ".")
-                if r(N) == 0 continue   // skip preserve entirely — no data for this kab
+                if r(N) == 0 continue   // skip preserve entirely: no data for this kab
 
                 preserve
                     keep if mi(id_parent_2003) & substr(id_raw_str, 1, 4) == "`kab'" ///
@@ -18345,13 +18362,13 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
                         cap rename Uid_raw_str_2003 id_parent_t5
                         if _rc cap rename id_raw_str_2003 id_parent_t5
                         keep _uid id_parent_t5 score_t5
-                        * Tambahkan ke accumulator
+                        * Add to the accumulator
                         append using `t5_`yr''
                         * Drop cross-kab duplicate: if _uid already in accumulator, keep new
                         bysort _uid (score_t5): keep if _n == _N
                         save `t5_`yr'', replace
                     }
-                restore   // always reached — no conditional restore inside preserve
+                restore   // always reached: no conditional restore inside preserve
             }
 
             merge 1:1 _uid using `t5_`yr'', keepusing(id_parent_t5 score_t5) nogen
@@ -18360,43 +18377,43 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
             drop id_parent_t5 score_t5
 
             count if mi(id_parent_2003)
-            di "Wave `yr' setelah Tier 5: " r(N) " masih unmatched"
+            di "Wave `yr' after Tier 5: " r(N) " still unmatched"
         }
 
-        * Cleanup: drop _uid (tidak masuk ke tempfile akhir)
+        * Cleanup: drop _uid (does not go into the final tempfile)
         drop _uid
 
         * ----------------------------------------------------------------
-        * TIER 6: Export semua yang masih unmatched untuk manual check
+        * TIER 6: Export everything still unmatched for manual checking
         *
-        * CATATAN NAMA KOSONG:
-        *   Beberapa wave (khususnya 2005) tidak memiliki nm_desa/nm_kec/dll
-        *   di CSV → kolom desa/kec/region/province akan berisi proxy kode
-        *   (sudah di-set di atas: "KEC_xxxxxxx", "KAB_xxxx", "PROV_xx")
-        *   atau berisi nilai sebenarnya jika tersedia.
+        * EMPTY NAMES:
+        *   Some waves (especially 2005) have no nm_desa/nm_kec/etc.
+        *   in the CSV -> the desa/kec/region/province columns hold a code proxy
+        *   (set above: "KEC_xxxxxxx", "KAB_xxxx", "PROV_xx")
+        *   or the real value where available.
         *
-        *   Flag tambahan:
-        *     nm_kosong = 1 jika desa asli kosong (proxy kode digunakan)
-        *     → User harus verifikasi ke MFD BPS langsung untuk obs ini
+        *   Extra flag:
+        *     nm_kosong = 1 if the original desa name is empty (code proxy used)
+        *     -> the user must verify these obs directly against the BPS MFD
         * ----------------------------------------------------------------
         count if mi(id_parent_2003)
         if r(N) > 0 {
             preserve
                 keep if mi(id_parent_2003)
 
-                * Tambahkan kolom konteks tambahan untuk membantu review
-                * Kode komponen (selalu tersedia dari id_raw_str)
+                * Add extra context columns to help the review
+                * Component codes (always available from id_raw_str)
                 gen str2  kode_prov = substr(id_raw_str, 1, 2)
                 gen str4  kode_kab  = substr(id_raw_str, 1, 4)
                 gen str7  kode_kec  = substr(id_raw_str, 1, 7)
                 gen str10 kode_desa = id_raw_str
 
-                * Flag obs dengan nama desa kosong (atau hanya berisi proxy kode)
+                * Flag obs with an empty village name (or only a code proxy)
                 gen byte nm_kosong = (desa == "" | mi(desa) | strmatch(desa, "NAN") ///
                     | strmatch(desa, "KEC_*") | strmatch(desa, "."))
-                la var nm_kosong "=1 jika nm_desa asli kosong (proxy kode digunakan)"
+                la var nm_kosong "=1 if the original nm_desa is empty (code proxy used)"
 
-                * Catatan sumber nama kosong per wave
+                * Note on the source of empty names per wave
                 gen str50 catatan_nama = ""
                 replace catatan_nama = "PODES 2005: nm_desa CSV kosong — gunakan kode BPS MFD" ///
                     if year_podes == 2005 & nm_kosong == 1
@@ -18414,22 +18431,22 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
                 local n_t6_nm = r(N)
             restore
             di as error ""
-            di as error "TIER 6 Wave `yr': `n_t6' desa MASIH unmatched"
-            di as error "  → File: 2. log/unmatched_tier6_wave`yr'.xlsx"
-            di as error "  → Desa tanpa nama (nm_kosong=1): `n_t6_nm'"
-            di as error "    (terutama PODES 2005 — verifikasi via kode BPS MFD)"
-            di as error "  → Desa dengan nama tersedia: " (`n_t6' - `n_t6_nm')
-            di as error "    (dapat diverifikasi via nama + peta BPS)"
-            di as error "  → Wajib catat keputusan di: 2. log/crosswalk_decisions.log"
+            di as error "TIER 6 Wave `yr': `n_t6' villages still unmatched"
+            di as error "  -> File: 2. log/unmatched_tier6_wave`yr'.xlsx"
+            di as error "  -> Villages without a name (nm_kosong=1): `n_t6_nm'"
+            di as error "    (mainly PODES 2005, verify via BPS MFD codes)"
+            di as error "  -> Villages with a name available: " (`n_t6' - `n_t6_nm')
+            di as error "    (can be verified via name + BPS map)"
+            di as error "  -> Record the decisions in: 2. log/crosswalk_decisions.log"
         }
         else {
-            di as result "Wave `yr': SEMUA desa berhasil di-match (Tier 1–5). Tier 6 tidak diperlukan."
+            di as result "Wave `yr': all villages matched (Tiers 1-5). Tier 6 not needed."
         }
 
     } // end if n_unm_chain > 0 & yr != 2003
     * ====================================================================
 
-    * ---- Match rate tracking: catat unmatched FINAL setelah semua Tier ----
+    * ---- Match rate tracking: record the final unmatched after all Tiers ----
     count if mi(id_parent_2003)
     local n_unm_`yr'   = r(N)
     local n_match_`yr' = `n_total_`yr'' - `n_unm_`yr''
@@ -18440,17 +18457,17 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
        string(`rate_`yr'', "%6.2f") "%" ///
        "  (unmatched: `n_unm_`yr'')"
 
-    * ---- Ensure core variables exist (silently missing where wave lacks them) ----
-    * Conflict — now generated for all waves (2003/2005: confirmed via layout audit)
+    * ---- Make sure core variables exist (silently missing where wave lacks them) ----
+    * Conflict: now generated for all waves (2003/2005: confirmed via layout audit)
     * cap gen creates as missing ONLY if the wave genuinely lacks the variable
     cap gen conflict_intergroup = .   // fallback: should exist in all waves now
     cap gen conflict_warga      = .
-    cap gen conflict_desa       = .   // not available in 2003/2005 (no "antar desa" category)
-    cap gen conflict_suku       = .   // 2021/2024: not in r402 series → stays missing
-    * [2026-08-09] Gate + residual non-komunal. Sengaja missing di 2003 (v1703
-    * menanyakan "konflik", bukan "perkelahian massal") dan residual sengaja
-    * missing di 2005 (r1203a pilihan tunggal, tidak sebanding dengan hitungan
-    * per jenis 2008+) serta di cabang nagari 2011 (sub-tipe tidak dirinci).
+    cap gen conflict_desa       = .   // not available in 2003/2005 (no "between villages" category)
+    cap gen conflict_suku       = .   // 2021/2024: not in r402 series -> stays missing
+    * [2026-08-09] Gate + non-communal residual. Deliberately missing in 2003 (v1703
+    * asks about "conflict", not "mass brawl"), and the residual is deliberately
+    * missing in 2005 (r1203a is single choice, not comparable with the per-type
+    * counts of 2008+) and in the 2011 nagari branch (subtypes not itemized).
     cap gen conflict_gate       = .
     cap gen conflict_noncom     = .
     cap gen conflict_gate_only  = .
@@ -18460,7 +18477,7 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     cap gen n_hh                      = .
     cap gen n_puskesmas               = .
     * pusk_avail is the only health-infrastructure measure PODES supports in EVERY
-    * wave: 2008 asked ada/tidak but never a count (no r604d_3/e_3 exists), so
+    * wave: 2008 asked yes/no but never a count (no r604d_3/e_3 exists), so
     * n_puskesmas is structurally missing there and its lag would delete wave 2011
     * from any specification that controls for it.
     cap gen pusk_avail                = .
@@ -18480,11 +18497,11 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     cap gen desa_id                   = .
     cap gen bps                       = .   // if rename loop didn't create it (e.g. 2011)
 
-    * Geographic names (may have different var names per wave — standardize)
-    * 2003: prov, region, kec, desa → after suffix strip: prov, region, kec, desa
+    * Geographic names (var names may differ by wave, so standardize)
+    * 2003: prov, region, kec, desa -> after suffix strip: prov, region, kec, desa
     * 2005: province, region, kec, desa
     * 2008+: province, region, kec, desa
-    * Ensure all wave-specific variants exist:
+    * Make sure all wave-specific variants exist:
     cap gen province = ""
     cap gen region   = ""
     cap gen kec      = ""
@@ -18493,19 +18510,19 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
     * If 2003 uses `prov` instead of `province`:
     cap replace province = prov if province == "" & prov != ""
 
-    * ---- [2026-08-09] Penjaga gate ----------------------------------------
-    * conflict_gate wajib punya data di 2005-2024. Kalau all-missing di salah
-    * satu wave, penyebabnya bisa rename bersuffix tahun yang tidak ter-strip,
-    * merge part-file yang gagal (2021 desa_4 / 2024 desa_03, keduanya pakai
-    * `capture`), atau blok wave yang terlewat. Ketiganya gagal SENYAP: hasilnya
-    * hanya kolom kosong yang lolos sampai regresi dan terbaca sebagai
-    * "tidak ada konflik". Cek ini mengubahnya jadi kegagalan berisik, di titik
-    * yang benar, sebelum 2 jam berikutnya terbuang.
+    * ---- [2026-08-09] Gate guard ----------------------------------------
+    * conflict_gate must have data in 2005-2024. If it is all-missing in any
+    * wave, the cause can be a year-suffixed rename that was not stripped,
+    * a failed part-file merge (2021 desa_4 / 2024 desa_03, both use
+    * `capture`), or a skipped wave block. All three fail silently: the result
+    * is just an empty column that survives to the regressions and reads as
+    * "no conflict". This check turns it into a loud failure, at the
+    * right point, before the next 2 hours are wasted.
     if inlist(`yr', 2005, 2008, 2011, 2014, 2018, 2021, 2024) {
         quietly count if !mi(conflict_gate)
         local _ngate = r(N)
         if `_ngate' == 0 {
-            di as error "  [gate] FATAL: conflict_gate all-missing di wave `yr'"
+            di as error "  [gate] FATAL: conflict_gate all-missing in wave `yr'"
             error 9
         }
         quietly summarize conflict_gate, meanonly
@@ -18526,11 +18543,11 @@ foreach yr in 2003 2005 2008 2011 2014 2018 2021 2024 {
 }
 
 * ============================================================
-**# Match Rate Summary -- Stage 1 (semua 8 wave, semua Tier)
-* Disimpan ke: 5. output/tables/matchrate_stage1.csv (.dta)
+**# Match Rate Summary -- Stage 1 (all 8 waves, all Tiers)
+* Saved to: 5. output/tables/matchrate_stage1.csv (.dta)
 * Kolom: wave, total_ids, matched, unmatched, match_pct
-* "matched"   = obs dengan id_parent_2003 non-missing setelah Tier 1-5
-* "unmatched" = Tier 6 + genuinely new villages (tidak ada 2003 parent)
+* "matched"   = obs with non-missing id_parent_2003 after Tiers 1-5
+* "unmatched" = Tier 6 + genuinely new villages (no 2003 parent)
 * ============================================================
 preserve
     clear
@@ -18551,7 +18568,7 @@ preserve
         local ++i
     }
 
-    * Baris TOTAL
+    * TOTAL row
     egen long  tot_ids = total(total_ids)
     egen long  tot_mat = total(matched)
     egen long  tot_unm = total(unmatched)
@@ -18569,13 +18586,13 @@ preserve
     la var unmatched "Unmatched after all tiers (Tier 6 / genuinely new)"
     la var match_pct "Match rate (%)"
 
-    * Simpan permanen (cap mkdir agar tidak error jika folder belum ada)
+    * Save permanently (cap mkdir so it does not fail if the folder does not exist)
     cap mkdir "5. output"
     cap mkdir "5. output/tables"
     save        "5. output/tables/matchrate_stage1.dta", replace
     export delimited "5. output/tables/matchrate_stage1.csv", replace
 
-    * Tampilkan di log
+    * Show in the log
     di ""
     di "================================================================"
     di "MATCH RATE SUMMARY -- Stage 1 (Tier 1-5 combined)"
@@ -18584,7 +18601,7 @@ preserve
     format total_ids matched unmatched %10.0fc
     list wave total_ids matched unmatched match_pct, noobs sep(8) abbrev(12)
     di "================================================================"
-    di "File disimpan: 5. output/tables/matchrate_stage1.csv (.dta)"
+    di "File saved: 5. output/tables/matchrate_stage1.csv (.dta)"
     di "================================================================"
 restore
 
@@ -18604,23 +18621,23 @@ la var region             "Kabupaten/Kota name"
 la var kec                "Kecamatan name"
 la var desa               "Desa/Kelurahan name"
 la var conflict_intergroup "=1 if any communal conflict (all waves 2003-2024)"
-la var conflict_warga     "Conflict antar warga/kelompok masyarakat (all waves)"
-la var conflict_desa      "Conflict antar desa/kelurahan (2008-2024; missing 2003/2005)"
-la var conflict_suku      "Conflict antar suku/etnik (2003-2018; missing 2021/2024)"
+la var conflict_warga     "Conflict between residents/community groups (all waves)"
+la var conflict_desa      "Conflict between villages/kelurahan (2008-2024; missing 2003/2005)"
+la var conflict_suku      "Conflict between ethnic groups (2003-2018; missing 2021/2024)"
 la var pop                "Total population (village)"
 la var n_hh               "Number of households"
 
 sort id_parent_2003 year_podes
-save "3. temp/podes_full_preaggregate.dta", replace
+save "4. cleandata/podes_full_preaggregate.dta", replace
 di "Stage 1 (pre-aggregate) panel saved: N=" _N " total observations"
 tab year_podes
 
 
 ********************************************************************************
-**# STAGE 2: Aggregate children → 2003 parent + balanced panel + lagged covariates
+**# STAGE 2: Aggregate children -> 2003 parent + balanced panel + lagged covariates
 *
 * DROP RULE: Drop entire 2003-parent group if any child has missing conflict_intergroup
-*   OR missing pop in ANY wave. Ensures balanced, fully aggregatable panel.
+*   OR missing pop in ANY wave. This keeps the panel balanced and fully aggregatable.
 *
 * AGGREGATE: (sum) stock vars; (max) binary vars; (min) distance vars.
 *   For binary outcomes: max(child1, child2) = 1 if any child had conflict.
@@ -18628,7 +18645,7 @@ tab year_podes
 * OUTPUT: 4. cleandata/podes_panel_harmonized.dta
 ********************************************************************************
 
-use "3. temp/podes_full_preaggregate.dta", clear
+use "4. cleandata/podes_full_preaggregate.dta", clear
 
 * ---- Step 1: Handle unmatched villages ----
 * For villages WITHOUT crosswalk match (mi(id_parent_2003)):
@@ -18636,20 +18653,20 @@ use "3. temp/podes_full_preaggregate.dta", clear
 *   These villages appear in the UNBALANCED panel but will be excluded
 *   from the BALANCED panel (because they won't have all 8 waves).
 count if mi(id_parent_2003)
-di " villages without crosswalk match → use own id_raw_str as parent"
+di " villages without crosswalk match -> use own id_raw_str as parent"
 replace id_parent_2003 = id_raw_str if mi(id_parent_2003)
 
-* ---- Step 2: Aggregate children → 2003 parent ----
-* Stock/count vars: sum children (e.g., pop of split desa → parent total)
+* ---- Step 2: Aggregate children -> 2003 parent ----
+* Stock/count vars: sum children (e.g., pop of split desa -> parent total)
 * Binary vars: max (1 if any child = 1)
 * String vars: firstnm (take first non-missing; for names)
 * Distance: min (take nearest; for unsplit desas, single value unchanged)
 * Type/prov: firstnm (take parent's value where available)
 
 * NOTE: type (village org. type) and bps (BPS code) are categorical identifiers
-*       → use firstnm (take parent's value), NOT max (max of a code is meaningless)
+*       -> use firstnm (take parent's value), NOT max (max of a code is meaningless)
 gen byte _one = 1   // constant: counts raw villages per parent-wave cell in collapse
-* Ensure match_method exists even if crosswalk was built without it
+* Make sure match_method exists even if crosswalk was built without it
 cap confirm variable match_method
 if _rc gen str20 match_method = ""
 * NOTE on (sum): collapse (sum) returns 0, not missing, for a group whose members
@@ -18675,54 +18692,54 @@ foreach v in pop n_hh n_puskesmas n_schl_prm n_schl_sec {
     drop _nn_`v'
 }
 
-* PODES 2003 was enumerated in August 2002 — use actual field year as panel year.
+* PODES 2003 was enumerated in August 2002: use actual field year as panel year.
 * BPS labels the publication "PODES 2003" but the survey was conducted in 2002.
 replace year_podes = 2002 if year_podes == 2003
 
 gen byte had_pemekaran = (n_raw_villages > 1)
 la var n_raw_villages "Number of raw PODES villages collapsed into this parent-wave cell"
-la var had_pemekaran  "=1 if parent-wave had pemekaran (2+ raw villages aggregated)"
+la var had_pemekaran  "=1 if parent-wave had a village split (2+ raw villages aggregated)"
 la var match_method   "Crosswalk method used to assign id_parent_2003 (from chain crosswalk)"
 
 * ---- Create composite conflict variables ----
 *
-* conflict_intergroup : pertanyaan utama PODES "ada konflik antar kelompok?" (all waves)
-* conflict_warga      : antar warga/kelompok masyarakat (all waves)
-* conflict_desa       : antar desa/kelurahan (2008-2024; missing 2003/2005)
-* conflict_suku       : antar suku/etnis (2003-2018; missing 2021/2024)
+* conflict_intergroup : main PODES question "any conflict between groups?" (all waves)
+* conflict_warga      : between residents/community groups (all waves)
+* conflict_desa       : between villages/kelurahan (2008-2024; missing 2003/2005)
+* conflict_suku       : between ethnic groups (2003-2018; missing 2021/2024)
 *
-* conflict_any        : UNION semua jenis -- =1 jika ADA konflik/perkelahian massal
-*                       apapun jenisnya di wave tsb. Dipakai sebagai outcome utama.
-*                       Missing HANYA jika conflict_intergroup missing (pertanyaan induk).
+* conflict_any        : union of all types, =1 if any conflict/mass brawl
+*                       of any type in that wave. Used as the main outcome.
+*                       Missing only if conflict_intergroup is missing (parent question).
 *
-* conflict            : alias conflict_any untuk kompatibilitas nama di downstream do-files
+* conflict            : alias of conflict_any for name compatibility in downstream do-files
 *
-* LOGIKA max():
-*   max(1, ., .) = 1  (ada konflik di salah satu jenis -> conflict_any = 1)
-*   max(0, 0, .) = 0  (semua yang tersedia = 0 -> conflict_any = 0)
-*   max(., ., .) = .  (semua missing -> conflict_any = .)
+* max() LOGIC:
+*   max(1, ., .) = 1  (conflict in one of the types -> conflict_any = 1)
+*   max(0, 0, .) = 0  (all available = 0 -> conflict_any = 0)
+*   max(., ., .) = .  (all missing -> conflict_any = .)
 * -------------------------------------------------------------------------
 gen conflict_any = max(conflict_intergroup, conflict_warga, ///
                        conflict_desa,       conflict_suku)
 
-* Jika conflict_intergroup missing (pertanyaan induk tidak ditanya),
-* paksa conflict_any missing juga -- bukan inferensi dari sub-tipe saja.
+* If conflict_intergroup is missing (parent question not asked),
+* force conflict_any to missing too, not an inference from subtypes alone.
 replace conflict_any = . if mi(conflict_intergroup)
 
 la var conflict_any ///
     "=1 jika ada konflik/perkelahian massal APAPUN jenisnya (union semua tipe, all waves)"
 
-* Alias untuk downstream do-files (06_analysis_main.do, dst.)
+* Alias for downstream do-files (06_analysis_main.do, etc.)
 gen conflict = conflict_any
-la var conflict "=1 ada konflik komunal/perkelahian massal (alias conflict_any)"
+la var conflict "=1 communal conflict/mass brawl (alias conflict_any)"
 
 * ---- Conflict window dates per PODES wave ----
 * Defines the 12-month reporting window asked in each wave.
 * Required by 04_mmi_merge.do to filter ShakeMap events to the correct window.
 * Sources: CLAUDE.md PODES Wave & Field Month table.
-*   PODES 2003: field Aug 2002 → window 01aug2001–01aug2002
-*   PODES 2005: field Mei 2005 → window 01may2004–01may2005
-*   PODES 2008–2024: field May T → window 01may(T-1)–01may(T)
+*   PODES 2003: field Aug 2002 -> window 01aug2001-01aug2002
+*   PODES 2005: field May 2005 -> window 01may2004-01may2005
+*   PODES 2008-2024: field May T -> window 01may(T-1)-01may(T)
 gen double conflict_start = .
 gen double conflict_end   = .
 replace conflict_start = td(01aug2001) if year_podes == 2002
@@ -18762,9 +18779,9 @@ la var desa_id_2003   "Desa/Kelurahan ID (from 2003 baseline)"
 *   separately in 2005 after the tsunami.  They appear in PODES 2003 and 2008+
 *   via the main file but have NO 2005 row in podes2005combined.
 * Panel behaviour:
-*   Unbalanced panel  → Nias villages present with n_waves = 7 (missing 2005 only).
+*   Unbalanced panel  -> Nias villages present with n_waves = 7 (missing 2005 only).
 *                       Flagged by nias2005_missing = 1.
-*   Balanced panel    → Nias villages EXCLUDED (n_waves < 8 fails balance filter).
+*   Balanced panel    -> Nias villages EXCLUDED (n_waves < 8 fails balance filter).
 *
 bysort id_parent_2003: gen n_waves = _N
 la var n_waves "Number of PODES waves observable for this village (max=8)"
@@ -18786,22 +18803,22 @@ tab n_waves
 bysort id_parent_2003 (year_podes): gen _first = (_n == 1)
 
 count if n_waves == 8 & _first
-di " parent-villages with all 8 waves  → balanced panel"
+di " parent-villages with all 8 waves  -> balanced panel"
 
 count if nias2005_missing == 1 & _first
-di " Nias villages (n_waves=7, no 2005) → in unbalanced only"
+di " Nias villages (n_waves=7, no 2005) -> in unbalanced only"
 
 count if n_waves < 8 & nias2005_missing == 0 & _first
-di " other villages with n_waves < 8   → in unbalanced only (other attrition)"
+di " other villages with n_waves < 8   -> in unbalanced only (other attrition)"
 
 drop _first
 
 * ---- Save UNBALANCED panel ----
-* Full dataset: SEMUA desa, tanpa ada yang di-drop.
-* Termasuk: (1) desa yang tidak punya crosswalk match (id_parent_2003 = own ID),
-*           (2) Nias villages dengan n_waves=7 (no 2005),
-*           (3) desa dengan data incomplete di beberapa wave.
-* Flag variables tersedia: n_waves, nias2005_missing.
+* Full dataset: all villages, none dropped.
+* Includes: (1) villages with no crosswalk match (id_parent_2003 = own ID),
+*           (2) Nias villages with n_waves=7 (no 2005),
+*           (3) villages with incomplete data in some waves.
+* Flag variables available: n_waves, nias2005_missing.
 * Use for: attrition bias tests, robustness vs balanced panel (Appendix).
 sort id_parent_2003 year_podes
 compress
@@ -18824,11 +18841,11 @@ drop _f
 * village's rows, so an unconditional pop requirement empties the whole panel once
 * pop is coded honestly rather than fabricated as zero.
 gen _key_miss = mi(pop) & year_podes <= 2011
-* conflict_intergroup condition starts at 2008 (NOT 2003/2005) because:
-*   - 2003: "konflik" available via different question (already crosswalked)
+* conflict_intergroup condition starts at 2008 (not 2003/2005) because:
+*   - 2003: "konflik" (conflict) available via a different question (already crosswalked)
 *   - 2005: question structure differs; conflict_intergroup may be legitimately
 *           missing in raw data for many villages (not data error).
-*   - 2008+: PODES standardized the "konflik antar kelompok" question → missing
+*   - 2008+: PODES standardized the "konflik antar kelompok" question -> missing
 *            here indicates a data failure, not a structural wave difference.
 replace _key_miss = 1 if mi(conflict_intergroup) & year_podes >= 2008
 bysort id_parent_2003 year_podes: egen _nmiss_cell = sum(_key_miss)
@@ -18857,7 +18874,7 @@ la var village_code    "Sequential village ID (2003 baseline boundary, balanced 
 la var id_parent_2003  "Village ID in PODES 2003 baseline (10-digit string)"
 
 * ---- Step 5: Lagged covariates via Stata 19 frames ----
-* PODES waves are unevenly spaced — cannot use L.var.
+* PODES waves are unevenly spaced: cannot use L.var.
 * Use prev_wave mapping + frame-based merge for explicit lags.
 
 gen prev_wave = .
@@ -18870,7 +18887,7 @@ replace prev_wave = 2014 if year_podes == 2018
 replace prev_wave = 2018 if year_podes == 2021
 replace prev_wave = 2021 if year_podes == 2024
 
-* Actual enumeration year — year_podes already equals field year for all waves
+* Actual enumeration year: year_podes already equals field year for all waves
 * (PODES 2003 wave now stored as year_podes=2002, matching August 2002 enumeration)
 gen int field_year = year_podes
 la var field_year "Actual enumeration year (= year_podes for all waves)"
@@ -18897,7 +18914,7 @@ frame lag_frame {
     rename conflict             L_conflict
 }
 
-* Link and retrieve lags (year_podes == 2002 → prev_wave = . → no match → L_* = .)
+* Link and retrieve lags (year_podes == 2002 -> prev_wave = . -> no match -> L_* = .)
 frlink m:1 village_code prev_wave, frame(lag_frame)
 frget L_pop L_n_hh L_any_hh_elec L_rd_asph L_internet L_mblphn ///
       L_police L_n_puskesmas L_n_schl_prm L_dist_district_cap ///
@@ -18928,7 +18945,7 @@ di "=== FINAL QUALITY CHECKS ==="
 
 * Q1: Panel size
 count
-di "Total obs: " r(N) " (" r(N)/8 " villages × 8 waves)"
+di "Total obs: " r(N) " (" r(N)/8 " villages x 8 waves)"
 
 * Q2: Conflict rates by wave
 di "Conflict_intergroup rates by wave:"
@@ -18961,7 +18978,7 @@ di "================================================================"
 di "PODES PANEL 2003-2024 CONSTRUCTION COMPLETE"
 di "Output (balanced):   4. cleandata/podes_panel_harmonized.dta"
 di "Output (unbalanced): 4. cleandata/podes_panel_unbalanced.dta"
-di "Output (pre-aggr):   3. temp/podes_full_preaggregate.dta"
+di "Output (pre-aggr):   4. cleandata/podes_full_preaggregate.dta"
 di "================================================================"
 
 
@@ -18990,18 +19007,18 @@ foreach base_year in 2005 2008 2011 {
     di ""
     di "=== ROBUSTNESS BASELINE b`base_year': `n_max' waves (starting `base_year') ==="
 
-    use "3. temp/podes_full_preaggregate.dta", clear
+    use "4. cleandata/podes_full_preaggregate.dta", clear
 
     * Filter to waves from base_year onward
     keep if year_podes >= `base_year'
 
     * Handle unmatched villages (same rule as b2003)
     count if mi(id_parent_2003)
-    di " villages without crosswalk match → use own id_raw_str as parent"
+    di " villages without crosswalk match -> use own id_raw_str as parent"
     replace id_parent_2003 = id_raw_str if mi(id_parent_2003)
 
-    * Aggregate children → 2003 parent
-    * NOTE: type and bps are categorical identifiers → firstnm (not max)
+    * Aggregate children -> 2003 parent
+    * NOTE: type and bps are categorical identifiers -> firstnm (not max)
     * See the (sum) note at the b2003 collapse above: all-missing groups would
     * otherwise become fabricated zeros. Same guard applied here.
     collapse ///
@@ -19021,7 +19038,7 @@ foreach base_year in 2005 2008 2011 {
         drop _nn_`v'
     }
 
-    * conflict_any: union semua jenis konflik/perkelahian massal
+    * conflict_any: union of all conflict/mass brawl types
     gen conflict_any = max(conflict_intergroup, conflict_warga, ///
                            conflict_desa,       conflict_suku)
     replace conflict_any = . if mi(conflict_intergroup)
@@ -19029,7 +19046,7 @@ foreach base_year in 2005 2008 2011 {
         "=1 jika ada konflik/perkelahian massal APAPUN jenisnya (union semua tipe)"
 
     gen conflict = conflict_any
-    la var conflict "=1 ada konflik komunal/perkelahian massal (alias conflict_any)"
+    la var conflict "=1 communal conflict/mass brawl (alias conflict_any)"
 
     * Conflict window dates (replace only applies to waves in this baseline)
     gen double conflict_start = .
@@ -19074,7 +19091,7 @@ foreach base_year in 2005 2008 2011 {
 
     * Enforce BALANCED (n_waves == n_max, no missing key vars)
     * conflict_intergroup: only flagged missing for 2008+ because 2003/2005 question
-    * structure differs — missing there is structural, not a data failure.
+    * structure differs: missing there is structural, not a data failure.
     * pop: only required through 2011. BPS stopped disseminating village population
     * after PODES 2011, so missing pop from 2014 on is structural too. _maxmiss below
     * broadcasts one flagged wave to ALL of a village's rows, so requiring pop
@@ -19177,7 +19194,7 @@ foreach base_year in 2005 2008 2011 {
     di ""
     di "b`base_year' quality checks:"
     count
-    di "Total obs: " r(N) " (" r(N)/`n_max' " villages × `n_max' waves)"
+    di "Total obs: " r(N) " (" r(N)/`n_max' " villages x `n_max' waves)"
     tabstat conflict_intergroup, by(year_podes) stat(mean n)
 
     compress
