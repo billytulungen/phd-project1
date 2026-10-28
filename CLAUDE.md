@@ -84,6 +84,8 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 
 ## 7. High-Prestige Journal Writing Standard
 
+**Target publikasi:** semua agen dan sub-agen bekerja dengan standar `.claude/rules/publication-bar.md`: Tier A (top 5), Tier B (top field, default), atau Tier C (Q1 Scopus). Untuk menilai kesiapan dan jurnal sasaran pakai agen `journal-referee`; untuk mengecek pesaing dan kebaruan pakai `contribution-scout`.
+
 Use Marc F. Bellemare's *Doing Economics* (2022), especially chapter 2 on writing papers, as a standing writing standard together with `/econ-write`.
 
 Complement Bellemare with Booth, Colomb, Williams, Bizup & FitzGerald, *The Craft of Research* (4th ed., 2016), full text at `2. paper 1/5. output/drafts/markitdown_literature_broad/181_booth_et_al_2016_the_craft_of_research.md`. Use it especially for: framing the research question and its significance ("I am studying X because I want to find out Y so that Z"); the argument core (claim → reasons → evidence → acknowledgment/response → warrants); and structuring introductions and drafts. Bellemare governs economics-paper conventions; The Craft of Research governs the underlying argument logic and reader-focused writing.
