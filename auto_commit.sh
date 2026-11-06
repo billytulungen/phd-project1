@@ -20,10 +20,9 @@ export PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 # trigger tidak pernah menyala karena file di luar daftar ini.
 PATHS=(
     "1. data management/1. do/"
-    "2. paper 1/1. dofiles/"
-    "2. paper 1/6. paper/"
-    "2. paper 1/CLAUDE.md"
-    "2. paper 1/PIPELINE.md"
+    "15. gempa konflik (gabungan)/2. paper 1/1. dofiles/"
+    "15. gempa konflik (gabungan)/2. paper 1/6. paper/"
+    "15. gempa konflik (gabungan)/2. paper 1/CLAUDE.md"
     "CLAUDE.md"
     ".gitignore"
 )
@@ -34,8 +33,22 @@ ts() { date '+%Y-%m-%d %H:%M:%S'; }
 # Sebelumnya ini mengecek SELURUH tree, sehingga menyala terus-menerus gara-gara
 # noise di luar daftar (dulu: flag dirty submodule yang tak pernah bisa hilang),
 # lalu `git commit` gagal dengan "no changes added to commit".
-if [[ -n $(git status --porcelain -- "${PATHS[@]}" 2>/dev/null) ]]; then
-    git add -- "${PATHS[@]}" 2>/dev/null
+#
+# Path yang sudah tidak ada dan tidak dilacak git dibuang dulu: satu pathspec
+# yang tak cocok membuat `git add` gagal total. Itu yang terjadi setelah
+# "2. paper 1/PIPELINE.md" dipindah ke arsip 2z (1 Okt 2026): tidak ada commit
+# sama sekali sampai 27 Okt, tanpa jejak di log karena stderr dibuang.
+LIVE=()
+for p in "${PATHS[@]}"; do
+    if [[ -e "$p" ]] || [[ -n $(git ls-files -- "$p" 2>/dev/null) ]]; then
+        LIVE+=("$p")
+    fi
+done
+
+if [[ -n $(git status --porcelain -- "${LIVE[@]}" 2>/dev/null) ]]; then
+    if ! git add -- "${LIVE[@]}"; then
+        echo "[$(ts)] ERROR: git add gagal" >&2
+    fi
 
     # Commit hanya kalau benar-benar ada yang ter-stage.
     if ! git diff --cached --quiet; then
