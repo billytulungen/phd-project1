@@ -15,19 +15,24 @@ Rujukan halaman Bellemare di bawah memakai nomor halaman PDF buku ("B hlm"), ata
 
 ## 1. Pertanyaan empiris
 
-Paper ini menjawab satu pertanyaan sempit (B hlm 18, 50 cat. 2). Tujuannya kausal: berapa perubahan konflik komunal desa akibat guncangan gempa yang kuat, dibandingkan keadaan tanpa guncangan itu (Nasrudin slide 12). Kebaruan boleh datang dari pertanyaan, dari strategi empiris, atau dari keduanya (B hlm 19). "Pertama di Indonesia" tidak dipakai sebagai kontribusi.
+Paper ini menjawab satu pertanyaan sempit (B hlm 18, 50 cat. 2): apa yang terjadi pada konflik sesudah sebuah gempa kuat? Tujuannya kausal, yaitu perubahan konflik akibat guncangan dibandingkan keadaan tanpa guncangan itu (Nasrudin slide 12). Kebaruan boleh datang dari pertanyaan, dari strategi empiris, atau dari keduanya (B hlm 19). "Pertama di Indonesia" tidak dipakai sebagai kontribusi.
+
+Keputusan G0 (7 Nov 2026, `quality_reports/keputusan_desain.md`):
+- **Desain utama:** global berbasis grid, dengan luaran kekerasan terorganisasi (UCDP GED). Estimandnya rata-rata per gempa dengan bobot sama. Intensitas guncangan di dalam gempa dipakai sebagai dosis, dan limpahan ke sel tetangga ikut diuji.
+- **Desain pendamping:** desa Indonesia (PODES), dengan luaran konflik komunal yang dilaporkan kepala desa.
+- **Mekanisme:** diuji dengan Susenas yang punya ID desa.
 
 Ketujuh unsur di bawah wajib ditetapkan di PAP sebelum luaran dipasangkan dengan paparan (Nasrudin slide 13). Estimand ditetapkan lebih dulu, baru estimator (slide 15).
 
 | Unsur | Yang harus diputuskan dan dibela |
 |---|---|
-| Unit | Desa dengan garis keturunan administratif yang konsisten antargelombang. Pemekaran dan penggabungan ditangani secara eksplisit. |
+| Unit | Global: sel grid 0,5° × waktu. Indonesia: desa dengan garis keturunan administratif yang konsisten antargelombang, termasuk penanganan pemekaran dan penggabungan. |
 | Populasi | Desa mana yang menjadi sasaran kesimpulan, dan mengapa |
-| Luaran | Butir konflik PODES. Bunyi pertanyaan dan jendela ingatannya dicek per gelombang. |
+| Luaran | Global: kejadian UCDP GED (definisi, presisi lokasi dan waktu). Indonesia: butir konflik PODES, dengan bunyi pertanyaan dan jendela ingatan dicek per gelombang. |
 | Perlakuan | Ukuran guncangan dari ShakeMap: ambang atau dosis, waktu terhadap pencacahan, dan penanganan gempa berulang |
 | Pembanding | Diturunkan dari aturan penugasan (bagian 3), bukan dari kebiasaan |
 | Horizon | Gelombang PODES ke berapa sesudah gempa, dan berapa bulan sejak gempa |
-| Estimand | Ringkasan kuantitatifnya, misalnya ATT per waktu peristiwa. Disebutkan untuk siapa dan pada margin apa. |
+| Estimand | Rata-rata per gempa dengan bobot sama, per waktu peristiwa dan per pita intensitas. Rata-rata per penduduk terpapar menjadi estimand sekunder. |
 
 ## 2. Alur kerja dan gerbang
 
