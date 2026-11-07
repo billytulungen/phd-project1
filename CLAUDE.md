@@ -64,7 +64,7 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 
 | Paper | Status | Do-files location |
 |-------|--------|-------------------|
-| Paper 1 | Data cleaning | `2. paper 1/1. dofiles/` |
+| Paper 1 (earthquakes & communal conflict) | Design | `2. paper 1/1. dofiles/` |
 | Paper 2 (Faith after the Shock) | Design | `3. paper 2/1. do/` |
 | Paper 3 (managed retreat, Palu) | First full draft | `8. paper 3 - managed retreat/1. do/` (data build: `1. do/data_build/`) |
 | Paper 4 (disaster memory & settlement in hazard zones) | Design + data build | `9. paper 4 - hazard settlement/1. do/` (data build: `1. do/data_build/`) |
@@ -88,7 +88,7 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 
 Use Marc F. Bellemare's *Doing Economics* (2022), especially chapter 2 on writing papers, as a standing writing standard together with `/econ-write`.
 
-Complement Bellemare with Booth, Colomb, Williams, Bizup & FitzGerald, *The Craft of Research* (4th ed., 2016), full text at `2. paper 1/5. output/drafts/markitdown_literature_broad/181_booth_et_al_2016_the_craft_of_research.md`. Use it especially for: framing the research question and its significance ("I am studying X because I want to find out Y so that Z"); the argument core (claim → reasons → evidence → acknowledgment/response → warrants); and structuring introductions and drafts. Bellemare governs economics-paper conventions; The Craft of Research governs the underlying argument logic and reader-focused writing.
+Complement Bellemare with Booth, Colomb, Williams, Bizup & FitzGerald, *The Craft of Research* (4th ed., 2016), full text at `5. main literature/_teks_markdown/markitdown_literature_broad/181_booth_et_al_2016_the_craft_of_research.md`. Use it especially for: framing the research question and its significance ("I am studying X because I want to find out Y so that Z"); the argument core (claim → reasons → evidence → acknowledgment/response → warrants); and structuring introductions and drafts. Bellemare governs economics-paper conventions; The Craft of Research governs the underlying argument logic and reader-focused writing.
 
 ### Core Rules
 - Write the paper around **one central research question** and one central contribution. Anything not serving that contribution should be cut, moved to appendix, or framed as robustness.
