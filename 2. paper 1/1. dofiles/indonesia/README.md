@@ -20,7 +20,7 @@ Python `~/gis-env/bin/python3 -I` (3.11; geopandas 1.1.3, rasterio 1.4.4, shapel
 | 01a | `01_crosswalk/01a_graf_garis_keturunan.py` | `00. input/Crosswalks` (riwayat kode desa BPS 1998–2021) | `3. temp/cw/nodes, edges` |
 | 01b | `01b_kunci_podes_vintage.py` | `00. input/PODES` (berkas desa 2000–2024, MFD) | `4. cleandata/podes_keys`, `3. temp/cw/wave_vintage_match.csv` |
 | 01f0 | (di runner) | PDF lampiran B Kepmendagri 050-145/2022 di `00. input/wilayah_ref` | `3. temp/wref/*.txt` |
-| 01c (2 kali), 01f | `01c_satuan_stabil.py`, `01f_uji_induk_kemendagri.py` | 01a, 01b, `Crosswalks/village_crosswalk_2020_2024`, `Kode Relasi BPS Kemendagri` | `4. cleandata/crosswalk_unit, units`, `3. temp/cw/node_unit`, `3. temp/wref/induk_kemendagri_2022` |
+| 01c → 01f → 01c → 01f | `01c_satuan_stabil.py`, `01f_uji_induk_kemendagri.py` (saling membaca; urutan ini mereproduksi arsip) | 01a, 01b, `Crosswalks/village_crosswalk_2020_2024`, `Kode Relasi BPS Kemendagri` | `4. cleandata/crosswalk_unit, units`, `3. temp/cw/node_unit`, `3. temp/wref/induk_kemendagri_2022` |
 | 01d, 01e | QA saja | 01c, crosswalk a3 lama (arsip) | `quality_reports/qa/01d_*, 01e_*` |
 | 02a | `02_podes/02a_bersih_podes.py` (+ `podes2011_nagari.py`) | `00. input/PODES`, 01b | `4. cleandata/podes_desa_gelombang` |
 | 01g | **disalin dari arsip** (lihat di bawah) | | `4. cleandata/crosswalk_unit_2000_2003, podes_satuan_2000_2003` |
@@ -41,4 +41,8 @@ Python `~/gis-env/bin/python3 -I` (3.11; geopandas 1.1.3, rasterio 1.4.4, shapel
 
 ## Waktu jalan dan memori (Mac 8 GB, 7 Nov 2026)
 
-Lihat `2. log/00_jalankan_indonesia.log`. 01a ±6,5 mnt (puncak 3,8 GB). 01c memakai ±13 GB di tahap fallback nama dan butuh ±13 mnt per lintasan karena swap. Proses juga lama keluar sesudah semua keluaran tertulis.
+Lihat `2. log/00_jalankan_indonesia.log` dan tabel waktu di `quality_reports/qa/g1_indonesia_replikasi.md`. Rantai penuh ±45–55 mnt. 01a ±6,5 mnt (puncak 3,8 GB). 01c memakai ±13 GB memori di tahap fallback nama, sehingga tiap lintasan butuh 7–13 mnt karena swap, ditambah beberapa menit untuk keluar sesudah semua keluaran tertulis. Tutup aplikasi lain sebelum menjalankan 01c. 04b ±5,5 mnt.
+
+## Hasil replikasi
+
+34 dari 35 berkas identik sel demi sel dengan arsip, termasuk seluruh keluaran hilir. `crosswalk_induk2003` (tidak dipakai hilir) punya partisi sama tetapi label T berbeda, karena urutan iterasi set di 01i bergantung pada PYTHONHASHSEED.

@@ -56,17 +56,20 @@ run 01a_graf_garis_keturunan  $PY "$C/01_crosswalk/01a_graf_garis_keturunan.py"
 run 01b_kunci_podes_vintage   $PY "$C/01_crosswalk/01b_kunci_podes_vintage.py"
 run 01f0_pdftotext            pdf_ke_teks
 # 01c membaca induk_kemendagri_2022 (01f) bila ada, dan 01f membaca crosswalk_unit (01c). Kolom yang dipakai 01c
-# (note, child_bps, parent_bps) tidak bergantung pada 01c, jadi 01c dijalankan dua kali: tanpa lalu dengan 01f.
+# (note, child_bps, parent_bps) tidak bergantung pada 01c, jadi urutannya 01c -> 01f -> 01c -> 01f.
+# 01c memakai ±13 GB memori (fallback nama); di Mac 8 GB tiap lintasan 7–13 mnt + beberapa menit keluar.
 run 01c_satuan_stabil_awal    bash -c "rm -f '$ROOT/3. temp/wref/induk_kemendagri_2022.parquet'; $PY '$C/01_crosswalk/01c_satuan_stabil.py'"
-run 01f_uji_induk_kemendagri  $PY "$C/01_crosswalk/01f_uji_induk_kemendagri.py"
+run 01f_uji_induk_kemendagri_awal $PY "$C/01_crosswalk/01f_uji_induk_kemendagri.py"
 run 01c_satuan_stabil         $PY "$C/01_crosswalk/01c_satuan_stabil.py"
+# 01f sekali lagi pada 01c final: kolom QA (new_child, new_same) dan QA 01f sama dengan arsip (5 Nov 17:33)
+run 01f_uji_induk_kemendagri  $PY "$C/01_crosswalk/01f_uji_induk_kemendagri.py"
 run 01d_banding_crosswalk_lama $PY "$C/01_crosswalk/01d_banding_crosswalk_lama.py"
 run 01e_sampel_bersilang      $PY "$C/01_crosswalk/01e_sampel_bersilang.py"
 run 02a_bersih_podes          $PY "$C/02_podes/02a_bersih_podes.py"
 run 01g_salin_beku            salin_01g_beku
 run 01h_isi_celah             $PY "$C/01_crosswalk/01h_isi_celah.py"
 run 01h2_kemendagri_mutu      $PY "$C/01_crosswalk/01h2_kemendagri_mutu.py"
-run 01i_dua_versi_induk       $PY "$C/01_crosswalk/01i_dua_versi_induk.py"
+run 01i_dua_versi_induk       env PYTHONHASHSEED=0 $PY "$C/01_crosswalk/01i_dua_versi_induk.py"
 run 01j_crosswalk_analisis    $PY "$C/01_crosswalk/01j_crosswalk_analisis.py"
 run 02c_bersih_podes_tambahan $PY "$C/02_podes/02c_bersih_podes_tambahan.py"
 run 02b_agregasi_satuan       $PY "$C/02_podes/02b_agregasi_satuan.py"
