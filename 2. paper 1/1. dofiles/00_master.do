@@ -57,6 +57,9 @@ log using "2. log/00_master.log", append text
 shell cd /private/tmp && `PY' "`D'/g5_05_eksplorasi_lanjutan.py"
 do "`D'/g5_06_honestdid_halus.do"
 log using "2. log/00_master.log", append text
+* ACLED (exploratory): Indonesia (local file) and global (complete API download of 8 Nov 2026, all countries 1997-2025-11-08; see 0. dataset/konflik/acled_global/README.md)
+shell cd /private/tmp && `PY' "`D'/g5_07_acled_indonesia.py"
+shell cd /private/tmp && `PY' "`D'/g5_08_acled_global.py"
 
 * G6: tables, figures, manuscript
 cd "/Users/billytulungen/PhD Project/2. paper 1"

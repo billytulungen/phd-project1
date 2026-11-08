@@ -337,6 +337,30 @@ def tab_estimators(A: pd.DataFrame) -> None:
                                           "\\bottomrule", "\\end{tabular}"]))
 
 
+def tab_acled(Gl: pd.DataFrame, Id: pd.DataFrame) -> None:
+    """ACLED as outcome (exploratory E27-E34)."""
+    rows = ["\\multicolumn{6}{l}{\\textit{A. Global: 0.5$^\\circ$ cells, 33 sequences covered by ACLED, months 0--35 vs $-36$ to $-1$}} \\\\"]
+    lab = [("E31_ACLED_global_semua", "All events"), ("E32_ACLED_global_kekerasan_politik", "Political violence"),
+           ("E33_ACLED_global_demonstrasi", "Protests and riots"), ("E34_ACLED_global_pra_tren", "Pre-trend placebo, all events")]
+    U = Gl.set_index("estimand")
+    for k, t in lab:
+        r = U.loc[k]
+        rows.append(f"\\quad {t} & {pp(r.estimasi)} & {ci(r.ci_ri_lo, r.ci_ri_hi)} & {ci(r.ci_boot_lo, r.ci_boot_hi)} & "
+                    f"{pp(r.mean_plasebo)} & {int(r.n_urutan)} \\\\")
+    rows += ["\\addlinespace", "\\multicolumn{6}{l}{\\textit{B. Indonesia: village units, 5 episodes, months 0--23 vs $-24$ to $-1$}} \\\\"]
+    lab = [("E27_ACLED_semua", "All events"), ("E28_ACLED_kekerasan_kolektif", "Collective violence"),
+           ("E29_ACLED_protes", "Protests"), ("E30_ACLED_pra_tren", "Pre-trend placebo, all events")]
+    U = Id.set_index("estimand")
+    for k, t in lab:
+        r = U.loc[k]
+        rows.append(f"\\quad {t} & {pp(r.estimasi)} & {ci(r.ci_lo, r.ci_hi)} & [{pp(r.loo_min)}, {pp(r.loo_max)}] & & "
+                    f"{int(r.n_episode)} \\\\")
+    write("tab_acled.tex", "\n".join(["\\begin{tabular}{lccccc}", "\\toprule",
+                                     " & Estimate & 95\\% CI & Bootstrap CI / & Mean of & Sequences / \\\\",
+                                     " & (pp) & (RI) & leave-one-out & placebos (pp) & episodes \\\\", "\\midrule",
+                                     *rows, "\\bottomrule", "\\end{tabular}"]))
+
+
 def fig_event(G: pd.DataFrame) -> None:
     U = G[(G.spesifikasi == "utama") & G.estimand.str.startswith("ES_")].copy()
     U["b"] = U.estimand.str[3:].astype(int)
@@ -415,6 +439,7 @@ def main() -> None:
     tab_explore(pd.concat([pd.read_csv(TB / "g5_02_eksplorasi.csv"), pd.read_csv(TB / "g5_05_eksplorasi_lanjutan.csv"),
                            honest_rows(pd.read_csv(TB / "g5_06_honestdid_halus.csv"))], ignore_index=True))
     tab_estimators(pd.read_csv(TB / "g5_04_estimator_alternatif.csv"))
+    tab_acled(pd.read_csv(TB / "g5_08_acled_global.csv"), pd.read_csv(TB / "g5_07_acled_indonesia.csv"))
     fig_event(G)
     fig_coef(G, I)
     fig_map(pd.read_csv(TB / "g2_03_urutan_global.csv"), per)
