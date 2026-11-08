@@ -6,7 +6,8 @@ Tabel LaTeX dan gambar naskah dari keluaran G2/G4/G5 (tidak ada estimasi baru). 
 
 Input : 5. output/tables/{g2_02_pilihan_daya_global, g2_03_keseimbangan_global, g2_03_urutan_global,
         g2_04_episode_indonesia, g4_01_estimasi_global, g4_01_per_urutan, g4_02_estimasi_indonesia,
-        g4_02_per_episode, g5_01_honestdid}.csv; 4. cleandata/global_atribut_sel.parquet (peta);
+        g4_02_per_episode, g5_01_honestdid, g5_02_eksplorasi, g5_04_estimator_alternatif,
+        g5_05_eksplorasi_lanjutan, g5_06_honestdid_halus}.csv; 4. cleandata/global_atribut_sel.parquet (peta);
         00. input/usgs_comcat_global_m55_1989_2024/aux_naturalearth/ne_50m_admin_0_countries.zip
 Output: 5. output/tables/tab_*.tex, 5. output/figures/fig_*.pdf (disalin ke 6. paper/ oleh 00_master)
 """
@@ -60,7 +61,9 @@ def tab_main(G: pd.DataFrame) -> None:
     rows = []
     for sp, est, text in lab:
         r = G[(G.spesifikasi == sp) & (G.estimand == est)].iloc[0]
-        base = np.nan if est.startswith("R2") else r.dasar_Y1_T   # R2: monthly share, own baseline not in g4_01 output
+        # baseline only where g4_01 computed it for this outcome and sample (main, pre-trend, R3, R6, R7)
+        own = (sp != "utama") or est in ("H1_utama", "PT_pra_tren", "R3_pembanding_jauh")
+        base = r.dasar_Y1_T if own else np.nan
         rows.append(f"{text} & {pp(r.estimasi)} & {ci(r.ci_ri_lo, r.ci_ri_hi)} & {ci(r.ci_boot_lo, r.ci_boot_hi)} & "
                     f"{r.p_ri:.2f} & {int(r.n_urutan)} & {pp(base, 1)} \\\\")
     body = "\n".join([
@@ -108,7 +111,7 @@ def tab_mech(G: pd.DataFrame) -> None:
     write("tab_mekanisme.tex", body)
 
 
-def tab_indonesia(I: pd.DataFrame) -> None:
+def tab_indonesia(I: pd.DataFrame, E26: pd.DataFrame) -> None:
     lab = [("I_H_konflik", "Mass fight reported (primary; 8 episodes)"),
            ("I_PT_pasangan_sebelumnya", "Placebo: preceding wave pair"),
            ("I_F_laporan_gempa", "First stage: earthquake with losses reported"),
@@ -126,7 +129,12 @@ def tab_indonesia(I: pd.DataFrame) -> None:
             rows += ["\\addlinespace", "\\multicolumn{7}{l}{\\textit{Other outcomes}} \\\\"]
         if i == 7:
             rows += ["\\addlinespace", "\\multicolumn{7}{l}{\\textit{Secondary samples and robustness}} \\\\"]
-        r = U.loc[k]
+        r = U.loc[k].copy()
+        if k == "I_PT_pasangan_sebelumnya":   # E26: RI distribution of the placebo statistic itself (log_deviasi)
+            e = E26.set_index("estimand").loc["E26_I_PT_pasangan_sebelumnya_RI_sendiri"]
+            assert abs(e.estimasi - r.estimasi) < 1e-9
+            r["ci_ri_lo"], r["ci_ri_hi"], r["p_ri"] = e.ci_lo, e.ci_hi, e.p_ri
+            text = text + "$^{b}$"
         rows.append(f"{text} & {pp(r.estimasi)} & {ci(r.ci_ri_lo, r.ci_ri_hi)} & {r.p_ri:.2f} & "
                     f"[{pp(r.loo_min)}, {pp(r.loo_max)}] & {int(r.n_episode)} & {pp(r.dasar_pra_T, 1)} \\\\")
     body = "\n".join(["\\begin{tabular}{lcccccc}", "\\toprule",
@@ -229,6 +237,106 @@ def tab_influence(P: pd.DataFrame) -> None:
     log.info(f"LOO range pp: {100 * P.loo.min():.2f} to {100 * P.loo.max():.2f}; share d=0 {np.mean(P.d_H1 == 0):.3f}")
 
 
+def tab_explore(X: pd.DataFrame) -> None:
+    """Exploratory analyses E1-E12 (log_deviasi.md, 8 Nov 2026)."""
+    lab = [("E1_18bln_tanpa_penyesuaian", "E1. Four 18-month windows, unadjusted", "seq"),
+           ("E1_18bln_disesuaikan_tren", "E1. Four 18-month windows, linear pre-trend removed", "seq"),
+           ("E2_uji_gabungan_bin_pra", "E2. Joint test of the five pre-earthquake bins ($\\chi^2_5$)", "chi"),
+           ("E3_RI_tanpa_tumpang_tindih_72bln", "E3. RI with placebo dates $\\geq$ 72 months from actual date", "seq"),
+           ("E4_bootstrap_negara", "E4. Bootstrap over countries (percentile)", "ctry"),
+           ("E5_pembanding_satu_negara", "E5. Felt cells in the same country only", "seq"),
+           ("E6_T_mayoritas_penduduk_VII", "E6. Damaging cells: population majority at MMI $\\geq$ VII", "seq"),
+           ("E7_urutan_100rb_terpapar_VII", "E7. Destructive sequences ($\\geq$ 100,000 exposed to MMI $\\geq$ VII)", "seq"),
+           ("E8_urutan_3_sel_T", "E8. Sequences with $\\geq$ 3 damaging cells", "seq"),
+           ("E10_urutan_jejak_rawan", "E10. Sequences whose footprint had violence in months $-120$ to $-37$", "seq"),
+           ("E11_log_jumlah_kejadian", "E11. Log number of events (log points)", "log"),
+           ("E12_P4_pencurian_minus_penganiayaan", "E12. Indonesia: theft minus assault (P4)", "ep"),
+           ("E23_pembanding_sejarak", "E23. Felt cells no farther from the epicentre than damaging cells", "seq"),
+           ("E24_pembanding_pita_VI", "E24. Comparison: MMI VI cells instead of felt cells", "seq"),
+           ("E25_rm", "E25. HonestDiD $\\Delta^{RM}$: largest $\\bar{M}$ excluding $-$1.9 / $+$1.9 pp per month", "hd"),
+           ("E25_sd", "E25. HonestDiD $\\Delta^{SD}$, $M=0$ (linear trends allowed), pp per month", "hd")]
+    U = X.set_index("estimand")
+    rows = []
+    for k, text, kind in lab:
+        if k not in U.index:
+            continue
+        r = U.loc[k]
+        if kind == "hd":
+            rows.append(f"{text} & {r.estimasi} & {r.catatan} & & \\\\")
+            continue
+        if kind == "chi":
+            rows.append(f"{text} & {r.estimasi:.2f} & & {r.p_ri:.2f} & \\\\")
+        elif kind == "log":
+            rows.append(f"{text} & {r.estimasi:.3f} & [{r.ci_lo:.3f}, {r.ci_hi:.3f}] & {r.p_ri:.2f} & {int(r.n)} \\\\"
+                        .replace("-", "$-$"))
+        else:
+            p = "" if pd.isna(r.p_ri) else f"{r.p_ri:.2f}"
+            unit = {"ctry": " countries", "ep": " episodes"}.get(kind, "")
+            rows.append(f"{text} & {pp(r.estimasi)} & {ci(r.ci_lo, r.ci_hi)} & {p} & {int(r.n)}{unit} \\\\")
+    write("tab_eksplorasi.tex", "\n".join(["\\begin{tabular}{lcccc}", "\\toprule",
+                                            " & Estimate & 95\\% CI & $p$ & Sequences \\\\", "\\midrule", *rows,
+                                            "\\bottomrule", "\\end{tabular}"]))
+
+
+def honest_rows(H: pd.DataFrame) -> pd.DataFrame:
+    """E25 summaries from the fine HonestDiD grid (proportions; monthly baseline 1.92 pp)."""
+    rm = H[(H.jenis == "rm") & H.mbar.notna()].sort_values("mbar")
+    base = 0.0192
+    lo_ok = rm[rm.lb > -base].mbar.max()
+    hi_ok = rm[rm.ub < base].mbar.max()
+    sd0 = H[(H.jenis == "sd") & (H.mbar == 0)].iloc[0]
+    return pd.DataFrame([dict(estimand="E25_rm", estimasi=f"{lo_ok:.2f} / {hi_ok:.2f}", catatan=""),
+                         dict(estimand="E25_sd", estimasi="", catatan=ci(sd0.lb, sd0.ub))])
+
+
+def tab_estimators(A: pd.DataFrame) -> None:
+    """Alternative estimators E13-E22 (log_deviasi.md, 8 Nov 2026)."""
+    U = A.set_index("estimand")
+    groups = [
+        ("\\textit{A. Global, stacked regressions (cell $\\times$ sequence and sequence $\\times$ period fixed effects)}", [
+            ("E13_global_tumpukan_bobot_klaster_urutan", "Equal weight per sequence, cluster by sequence", "pp"),
+            ("E13_global_tumpukan_bobot_klaster_negara", "Equal weight per sequence, cluster by country", "pp"),
+            ("E13_global_wcb_negara", "Equal weight per sequence, wild cluster bootstrap by country", "pp"),
+            ("E14_global_tumpukan_tanpa_bobot", "Each cell weighted equally, cluster by sequence", "pp"),
+            ("E15_global_ppml_jumlah_kejadian", "Poisson (PPML) on event counts, effect in percent", "pct"),
+            ("E16_global_dosis_mmi_per_unit", "Dose: per MMI unit, all footprint cells", "pp")]),
+        ("\\textit{B. Indonesia, stacked episodes (unit $\\times$ episode and episode $\\times$ wave fixed effects)}", [
+            ("E17_indonesia_tumpukan_klaster_episode", "Equal weight per episode, cluster by episode (8)", "pp"),
+            ("E17_indonesia_wcb_episode", "Equal weight per episode, wild cluster bootstrap by episode", "pp"),
+            ("E17_indonesia_tumpukan_klaster_kab", "Equal weight per episode, cluster by district", "pp"),
+            ("E18_indonesia_es_m2", "Event study: two censuses before (reference: one before)", "pp"),
+            ("E18_indonesia_es_p0", "Event study: first census after", "pp"),
+            ("E18_indonesia_es_p1", "Event study: second census after", "pp")]),
+        ("\\textit{C. Indonesia, staggered adoption: villages first shaken at MMI $\\geq$ VII vs never shaken at MMI $\\geq$ VI}", [
+            ("E19_CS_never_simple", "Callaway--Sant'Anna, never-treated controls, average", "pp"),
+            ("E19_CS_notyet_simple", "Callaway--Sant'Anna, not-yet-treated controls, average", "pp"),
+            ("E19_CS_never_ev_Pre_avg", "Callaway--Sant'Anna, average of pre-period coefficients", "pp"),
+            ("E20_BJS_tau0", "Borusyak--Jaravel--Spiess, first census after", "pp"),
+            ("E20_BJS_tau1", "Borusyak--Jaravel--Spiess, second census after", "pp"),
+            ("E20_BJS_rata_rata", "Borusyak--Jaravel--Spiess, average over all post censuses", "pp"),
+            ("E20_BJS_pre1", "Borusyak--Jaravel--Spiess, pre-trend coefficient 1", "pp"),
+            ("E21_dCdH_Effect_1", "de Chaisemartin--D'Haultf\\oe{}uille, first census after", "pp"),
+            ("E21_dCdH_Av_tot_eff", "de Chaisemartin--D'Haultf\\oe{}uille, average total effect", "pp"),
+            ("E21_dCdH_Placebo_1", "de Chaisemartin--D'Haultf\\oe{}uille, placebo 1", "pp"),
+            ("E22_SA_F0", "Sun--Abraham, first census after", "pp"),
+            ("E22_SA_L2", "Sun--Abraham, two censuses before", "pp")])]
+    rows = []
+    for gi, (title, items) in enumerate(groups):
+        rows += (["\\addlinespace"] if gi else []) + [f"\\multicolumn{{4}}{{l}}{{{title}}} \\\\"]
+        for k, text, kind in items:
+            r = U.loc[k]
+            if kind == "pct":
+                est = f"{100 * r.b:.0f}".replace("-", "$-$")
+                cc = f"[{100 * r.lo:.0f}, {100 * r.hi:.0f}]".replace("-", "$-$")
+            else:
+                est, cc = pp(r.b), ci(r.lo, r.hi)
+            p = "" if pd.isna(r.p) else f"{r.p:.2f}"
+            rows.append(f"\\quad {text} & {est} & {cc} & {p} \\\\")
+    write("tab_estimator.tex", "\n".join(["\\begin{tabular}{lccc}", "\\toprule",
+                                          " & Estimate (pp) & 95\\% CI & $p$ \\\\", "\\midrule", *rows,
+                                          "\\bottomrule", "\\end{tabular}"]))
+
+
 def fig_event(G: pd.DataFrame) -> None:
     U = G[(G.spesifikasi == "utama") & G.estimand.str.startswith("ES_")].copy()
     U["b"] = U.estimand.str[3:].astype(int)
@@ -297,13 +405,16 @@ def main() -> None:
     I = pd.read_csv(TB / "g4_02_estimasi_indonesia.csv")
     tab_main(G)
     tab_mech(G)
-    tab_indonesia(I)
+    tab_indonesia(I, pd.read_csv(TB / "g5_05_eksplorasi_lanjutan.csv"))
     tab_sample(pd.read_csv(TB / "g2_03_keseimbangan_global.csv"), pd.read_csv(TB / "g2_03_urutan_global.csv"))
     tab_gate(pd.read_csv(TB / "g2_02_pilihan_daya_global.csv"))
     tab_honest(pd.read_csv(TB / "g5_01_honestdid.csv"))
     tab_episodes(pd.read_csv(TB / "g2_04_episode_indonesia.csv"), pd.read_csv(TB / "g4_02_per_episode.csv"))
     per = pd.read_csv(TB / "g4_01_per_urutan.csv")
     tab_influence(per)
+    tab_explore(pd.concat([pd.read_csv(TB / "g5_02_eksplorasi.csv"), pd.read_csv(TB / "g5_05_eksplorasi_lanjutan.csv"),
+                           honest_rows(pd.read_csv(TB / "g5_06_honestdid_halus.csv"))], ignore_index=True))
+    tab_estimators(pd.read_csv(TB / "g5_04_estimator_alternatif.csv"))
     fig_event(G)
     fig_coef(G, I)
     fig_map(pd.read_csv(TB / "g2_03_urutan_global.csv"), per)

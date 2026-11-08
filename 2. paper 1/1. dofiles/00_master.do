@@ -49,9 +49,19 @@ do "`D'/g5_01_honestdid.do"
 * g5_01 closes all logs; reopen the master log
 log using "2. log/00_master.log", append text
 
+* G5 (exploratory, outside the PAP; logged in quality_reports/log_deviasi.md before running)
+shell cd /private/tmp && `PY' "`D'/g5_02_eksplorasi.py"
+shell cd /private/tmp && `PY' "`D'/g5_03_ekspor_tumpukan.py"
+do "`D'/g5_04_estimator_alternatif.do"
+log using "2. log/00_master.log", append text
+shell cd /private/tmp && `PY' "`D'/g5_05_eksplorasi_lanjutan.py"
+do "`D'/g5_06_honestdid_halus.do"
+log using "2. log/00_master.log", append text
+
 * G6: tables, figures, manuscript
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 shell cd /private/tmp && `PY' "`D'/g6_01_tabel_gambar.py"
+shell cd /private/tmp && `PY' "`D'/g6_02_peta_desa_mmi.py"
 shell bash "/Users/billytulungen/PhD Project/2. paper 1/6. paper/bangun.sh"
 
 display "00_master selesai: $S_DATE $S_TIME"
