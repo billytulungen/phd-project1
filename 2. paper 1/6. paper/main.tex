@@ -11,6 +11,7 @@
 \usepackage{natbib}
 \usepackage{xcolor}
 \usepackage{microtype}
+\usepackage[section]{placeins}
 \newcounter{none}
 \setlength{\emergencystretch}{3em}
 \usepackage[colorlinks=true,citecolor=blue!50!black,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
@@ -32,7 +33,7 @@
 \onehalfspacing
 \bibliographystyle{chicago}
 
-\title{Earthquakes and Organized Violence: Evidence from 172 Damaging Earthquakes\thanks{Faculty of Economics and Business, Universitas Indonesia. The pre-analysis plan, written and hashed before outcomes were linked to earthquake dates, is reproduced in Appendix~\ref{app:pap}. Analyses outside the plan are labelled exploratory and listed in Appendix Table~\ref{tab:explore}. All errors are mine.}}
+\title{Earthquakes and Communal Conflict: Evidence from Indonesian Villages\thanks{Faculty of Economics and Business, Universitas Indonesia. The pre-analysis plan, written and hashed before outcomes were linked to earthquake dates, is reproduced in Appendix~\ref{app:pap}. Analyses outside the plan are labelled exploratory. All errors are mine.}}
 \author{Billy Thandy Tulungen}
 \date{November 2026}
 
@@ -40,86 +41,99 @@
 \maketitle
 
 \begin{abstract}
-\noindent Do earthquakes change the risk of organized violence where they cause damage? I combine modelled shaking intensity from USGS ShakeMaps for 172 earthquake sequences in 47 non-OECD countries (1992--2022) with geocoded UCDP conflict events, and compare grid cells that suffered damaging shaking with cells that only felt the same earthquake. The outcome, comparison groups and inference were fixed in a pre-analysis plan before any outcome was linked to earthquake dates. Damaging shaking changed the probability that a cell experienced organized violence in the following three years by $-0.06$ percentage points (95\% CI $-3.1$ to $3.0$) on a baseline of 10.1 percent. Under parallel trends, this excludes average changes larger than about 30 percent of the baseline; allowing the small pre-earthquake trend to continue widens the interval to $-8.5$ to $2.8$ points. The conclusion holds when intensity is instrumented by distance to the hypocentre, when earthquakes with tsunami potential or overlapping COVID-19 are excluded, when felt cells are matched on conflict history, and with stacked regressions and Poisson models. Tests of timing, spatial displacement and prior conflict are too imprecise to detect the patterns that theories of state capacity, contests over aid and displacement predict, and estimates for the most destructive earthquakes are imprecise. Village census data from Indonesia give $-1.4$ points ($-4.5$ to $1.6$) for reported mass fights.
+\noindent Do strong earthquakes change the risk of communal violence in the villages they damage? I link modelled shaking intensity from USGS ShakeMaps to seven rounds of the Indonesian village census (2005--2024), in which village heads report whether a mass fight occurred in the past year. Within each of eight earthquakes, I compare the change in reported fights between villages that suffered damaging shaking and villages that only felt the same earthquake, with the comparison and inference fixed in a pre-analysis plan. Damaging shaking changed the share of villages reporting a mass fight by $-1.4$ percentage points (95\% CI $-4.5$ to $1.6$) on a baseline of 3.9 percent, which excludes increases larger than about 40 percent of the baseline. The negative point estimate traces to census timing: for five of the eight earthquakes, a twelve-month recall window falls in the COVID-19 period, when reported fights fell nationwide, and the three earthquakes whose windows avoid that period give $0.2$ points ($-3.0$ to $3.4$). Estimates that use only the part of shaking set by distance to the hypocentre, or matched comparison villages, are also close to zero.
 
 \medskip
-\noindent\textit{JEL codes:} D74, O12, Q54. \textit{Keywords:} earthquakes, natural disasters, conflict, organized violence, pre-analysis plan.
+\noindent\textit{JEL codes:} D74, O12, Q54. \textit{Keywords:} earthquakes, natural disasters, communal conflict, village census, Indonesia, pre-analysis plan.
 \end{abstract}
 
 \newpage
 
 \section{Introduction}\label{sec:intro}
 
-A strong earthquake destroys homes, roads and public buildings within seconds, and the recovery that follows brings large inflows of aid and reconstruction spending. Both the destruction and the money have been linked to violence. In Aceh, the 2004 tsunami became a catalyst for the 2005 peace agreement, yet aid for tsunami victims far exceeded aid for conflict victims and former combatants \citep{WaizeneggerHyndman2010}. In Sri Lanka, the rebuilding of homes after the same tsunami raised political violence \citep{Kikuta2019}. In Nepal, the 2015 earthquake lowered social conflict in the most strongly shaken areas, but less so where aid arrived \citep{DeJuanPierskallaSchwarz2020}. Whether, on average, earthquakes make violence more or less likely where they cause damage remains unsettled.
+On 28 September 2018 an earthquake of magnitude 7.5 struck Central Sulawesi. Shaking, a tsunami and liquefaction destroyed whole neighbourhoods of Palu, and the months that followed brought relief, reconstruction and the relocation of residents. Disasters of this kind put large sums of money and scarce goods into communities that have just lost their homes, and the question of who receives them can divide neighbours. They also force people to cooperate. Evidence from other countries points both ways: after the 2015 Nepal earthquake, social conflict fell in the most strongly shaken areas, but less where aid arrived \citep{DeJuanPierskallaSchwarz2020}, while in Sri Lanka the rebuilding of homes after the 2004 tsunami raised political violence \citep{Kikuta2019}.
 
-This paper asks a narrow question: what happens to organized violence in the three years after an earthquake, in the places that suffered damaging shaking, relative to what would have happened without that shaking? The answer matters for theories of conflict, because an earthquake moves several determinants of violence at once. It destroys the capacity of armed groups, lowers the opportunity cost of fighting, creates new prizes in the form of aid and reconstruction, and brings soldiers and relief workers into the affected area. The answer also matters for policy, because governments and donors decide how much security to provide alongside relief.
+This paper asks a narrow question: how does damaging earthquake shaking change the probability that a village experiences a mass fight in the following one to three years, relative to what would have happened without that shaking?
 
-I combine three global data sets. USGS ShakeMaps give the modelled intensity of ground shaking (Modified Mercalli Intensity, MMI) at a resolution of 2.5 arc-minutes for earthquakes of magnitude 5.5 or above. The UCDP Georeferenced Event Dataset records every event of organized violence with at least one death. GHS-POP gives the population of every location. Grouping earthquakes into sequences of main shocks and aftershocks, I obtain 189 sequences between 1992 and 2022 that produced damaging shaking (MMI VII or above) in populated places of non-OECD countries. For 172 of them, in 47 countries, I observe both cells with damaging shaking and cells that felt the same earthquake (MMI IV--V) without damage.
+Indonesia offers three features that make the question answerable. Strong earthquakes are frequent, and within a single earthquake the intensity of shaking falls sharply over tens of kilometres, so neighbouring villages receive very different doses from the same event. Communal violence is local and recurrent: in every census round, between 2 and 4 percent of all villages report a mass fight in the past year. And the village census (Potensi Desa, PODES) asks every village head in the country the same question about mass fights, independently of media coverage. I link USGS ShakeMaps of shaking intensity to seven census rounds between 2005 and 2024, following villages through boundary changes with lineage units defined by their 2005 parent villages.
 
-The design compares, within each earthquake, the change in the probability of organized violence from the three years before to the three years after the main shock between damaging and felt cells, and then averages these within-earthquake contrasts across earthquakes with equal weights. The timing of a strong earthquake cannot be predicted at the scale of months, and within an earthquake the intensity of shaking at a location is set by distance to the rupture, depth and soil. Comparing damaging with felt cells of the same earthquake absorbs shocks that hit the whole footprint of the earthquake, and differencing over time removes fixed differences between places. Inference is at the level of earthquakes: I randomly re-date each earthquake 1,000 times and compare the actual estimate with the distribution of placebo estimates. The outcome, comparison groups and inference were fixed in a pre-analysis plan, written and hashed before any outcome was linked to an actual earthquake date. The primary outcome itself was chosen from twelve candidates by a stopping rule written before their power was computed.
+The design compares, within each earthquake, villages that suffered damaging shaking (Modified Mercalli Intensity VII or above) with villages that felt the same earthquake without damage (MMI IV--V), in the change of reported fights between the census before and the census after the earthquake. It then averages these within-earthquake contrasts across eight earthquakes with equal weights. The month of a strong earthquake cannot be predicted, and within an earthquake the shaking a village receives depends on its distance to the rupture, the depth and the local soil. Comparing villages of the same earthquake removes shocks common to its footprint, and differencing over time removes fixed differences between villages. Inference follows the source of independent variation, which is the earthquake: I reassign each earthquake 1,000 times to a different pair of adjacent censuses and compare the actual estimate with the placebo estimates. The sample, outcome, comparison and inference were fixed in a pre-analysis plan before outcomes were linked to earthquake dates.
 
-Damaging shaking changed the probability that a cell experienced at least one event of organized violence in the following three years by $-0.06$ percentage points, with a 95 percent confidence interval from $-3.1$ to $3.0$ points. Before the earthquakes, 10.1 percent of damaging cells experienced such violence in a three-year window. Under parallel trends, the estimate therefore excludes average increases or decreases larger than about 30 percent of the baseline. The conclusion holds when inference allows for dependence between earthquakes in the same country, which widens the interval to about $\pm 3.8$ points, when placebo dates are kept away from the actual dates, when felt cells are restricted to the same country as the damaging cells, when cells shaken at MMI VI serve as the comparison, when the contrast is estimated as a stacked regression or a Poisson model, when intensity is instrumented by distance to the hypocentre to remove soil amplification and felt reports, when earthquakes with tsunami potential or overlapping COVID-19 are excluded, and when felt cells are matched on their conflict history. The parallel-trends assumption matters, however. Before the earthquakes, violence in damaging cells rose slightly relative to felt cells. The rise is not significant, but extrapolating it linearly moves the estimate to $-2.9$ points, with an interval from $-8.5$ to $2.8$.
+Damaging shaking raised the share of villages reporting an earthquake with losses by 22.5 percentage points, so the census registers the exposure. It changed the share reporting a mass fight in the past year by $-1.44$ points, with a 95 percent confidence interval from $-4.50$ to $1.62$ points, on a pre-earthquake mean of 3.9 percent in damaged villages. The interval excludes increases larger than 1.6 points, or 41 percent of the baseline. Across the 1,395 damaged villages, an increase of that size would amount to about 23 additional villages with a fight.
 
-The mechanism tests are informative only about large responses. If damage first destroys the capacity to fight and reconstruction later creates prizes to fight over, violence should fall in the first six months and rise afterwards. The emergency-phase contrast is $0.11$ points per month ($-0.62$ to $0.84$) on a monthly baseline of 1.9 percent, and the reconstruction-minus-emergency difference is $0.18$ points ($-0.53$ to $0.89$). Felt cells next to the damaged area show no more violence than distant felt cells, and felt cells do not differ from cells outside the footprint. In cells with a history of organized violence, where theory predicts the largest contests over aid and where 46.5 percent of damaging cells had violence before the earthquake, the estimate is $2.8$ points with an interval from $-11.1$ to $16.8$. The Benjamini--Hochberg $q$-values of the five pre-registered mechanism tests are all 0.94.
+The negative point estimate traces to census timing rather than to the shaking. The census records fights in the twelve months before each enumeration, and those windows fall at different distances from each earthquake. For the two earthquakes of 2018 in Lombok and Palu, the census after the earthquake was held in June 2021, so its window covers the COVID-19 period, when the share of villages reporting a fight fell from 4.0 percent in 2018 to 2.1 percent nationwide. For the three earthquakes of 2022--23, the window of the census before the earthquake covers the same period. The three earthquakes whose windows avoid it (Yogyakarta 2006, West Sumatra 2009 and Aceh 2016) give $0.22$ points ($-2.97$ to $3.41$), and excluding the two 2018 earthquakes gives $0.36$ points ($-2.23$ to $2.95$). The same comparison applied to the pair of censuses before each earthquake gives $-1.24$ points, close to the primary estimate.
 
-The average is dominated by moderate earthquakes: the median sequence has two damaging cells. Estimates that put more weight on destructive earthquakes are imprecise and do not agree in sign: weighting by population gives $-1.1$ points ($-9.6$ to $7.5$), the MMI VIII band gives $-0.9$ points, and an exploratory restriction to the 45 sequences in which at least 100,000 people experienced damaging shaking gives $3.9$ points ($-1.8$ to $9.6$). The data therefore cannot exclude sizeable changes in violence, in either direction, after the most destructive earthquakes.
+Three further checks address the remaining threats. ShakeMap intensities include amplification on soft soils and, for recent earthquakes, felt reports; using only the part of intensity set by distance to the hypocentre gives $0.00$ points per MMI unit ($-0.96$ to $0.96$). Matching each damaged village to felt villages of the same province with the same history of fights and similar population gives $-1.39$ points ($-5.83$ to $3.06$). The share of villages with a missing answer does not change differentially. Heterogeneity-robust staggered estimators that compare shaken villages with never-shaken villages across all censuses give average effects between $-0.6$ and $0.3$ points, but their pre-earthquake coefficients show that conflict in villages about to be shaken was already falling.
 
-Global conflict data are compiled from media reports, and an earthquake may change what the media cover. I therefore also estimate an analogous contrast with the Indonesian village census (PODES), in which village heads report whether a mass fight took place in the past year. In eight Indonesian earthquakes, damaging shaking raised the share of villages reporting an earthquake with losses by 22.5 points on average, although not in three of the eight episodes. The same shaking changed the share of villages reporting a mass fight by $-1.4$ points ($-4.5$ to $1.6$) on a baseline of 3.9 percent. The design has far less power than the global one, and its placebo in the preceding census pair is similar in size.
+This paper adds to work on disasters and conflict, in which the sign of the local effect is contested. \citet{DeJuanPierskallaSchwarz2020} find that the Nepal earthquake lowered social conflict, \citet{Kikuta2019} that reconstruction after the Sri Lankan tsunami raised political violence, and \citet{Amarasinghe2026} that disasters in African districts lower local fighting while raising it in neighbouring districts; their estimate for earthquakes in the year of the disaster is a decline of about 63 percent of the mean. Studies of crime find that earthquakes raise assaults and vandalism in Mexico \citep{SilverioMurillo2024} and natural disasters have been linked to crime in Kenya \citep{Kalsi2025}. In Indonesia, village conflict has been related to rainfall shocks and irrigation \citep{GattiBaylisCrost2021} and to competition for transfers \citep{Garg2026}. Relative to this work, the paper measures exposure by modelled shaking within each earthquake rather than by reported damage, which depends on state capacity and on conflict itself; it uses many earthquakes in one country with a single administrative outcome; and it draws inference over earthquakes rather than villages. Under its assumptions, the interval excludes average increases in reported communal fights larger than about 40 percent of the baseline, and it does not exclude declines of the size \citet{Amarasinghe2026} report.
 
-This paper contributes to the literature on natural disasters and conflict, in which the sign of the effect is contested. Cross-country studies find that disasters raise the risk of civil conflict \citep{Brancati2007,NelRigharts2008}, have no effect \citep{BergholtLujala2012}, or lower it \citep{Slettebak2012}, and \citet{Ahlerup2009} finds that moderate earthquakes raise the risk while strong ones lower it. Most of these studies measure disasters by their reported impact, which depends on state capacity and on conflict itself, and they aggregate to countries, where local decreases and nearby increases can cancel. Subnational studies show such spatial patterns: \citet{Amarasinghe2026} find that disasters in African districts lower local fighting and raise it in neighbouring districts, and \citet{TennantGilmore2025} find that tropical cyclones raise local organized violence for two years. Studies of single earthquakes find decreases in Nepal \citep{DeJuanPierskallaSchwarz2020}, while studies with long horizons find increases \citep{MontalvoReynalQuerol2019,Bai2023}. Relative to this work, the paper measures exposure by modelled shaking intensity rather than reported impact, as \citet{TennantGilmore2025} do for cyclones; it identifies the effect within each earthquake, using many earthquakes on several continents; and it draws inference at the level of earthquakes, which, as \citet{Amarasinghe2026} note for their 27 African earthquakes, is where the independent variation lies.
+The paper also shows how the data-generating process of a village census can manufacture an effect. PODES is widely used to study shocks to Indonesian villages \citep{CinqueGehrkeReiners2026,Garg2026}. Its outcomes refer to recall windows that are tied to the enumeration month, and its disaster questions changed their recall period from three years to the calendar years since the previous census. When treatment dates are compared with enumeration dates rather than with recall windows, a common shock such as the pandemic, or a recall period that misses the event, can produce estimates that look like treatment effects.
 
-Few earlier estimates can be expressed in the metric used here; Appendix Table~\ref{tab:benchmark} lists those that can, each relative to its own baseline. The closest in construct is \citet{Amarasinghe2026}, who use the same UCDP outcome for African districts. Their estimate for earthquakes in the year of the disaster, $-0.023$ on a mean of 0.037, is a decline of about 63 percent; under parallel trends, the interval here excludes an average local effect of that size, although their own estimate is imprecise. Their pooled estimates for all disasters, declines of 7 to 15 percent, lie inside the interval, as does the 25 percent rise in rebellions that \citet{Bai2023} finds after minor shaking in imperial China over a much longer horizon. The paper therefore narrows the range of plausible average local effects of earthquakes on organized violence over three years; it does not exclude effects of the size found for disasters in general.
+Section~\ref{sec:background} describes earthquakes, communal violence and the census. Section~\ref{sec:framework} sets out the conceptual framework, Section~\ref{sec:data} the data, Section~\ref{sec:design} the empirical framework and Section~\ref{sec:results} the results. Section~\ref{sec:conclusion} concludes.
 
-The paper also relates to work on how disasters and other income shocks affect cooperation, welfare and crime. Earthquakes have been found to raise prosocial behaviour and participation \citep{CassarHealyKessler2017,BaiLi2021}, to lower reciprocity \citep{FlemingChongBejarano2014}, to raise assaults and vandalism \citep{SilverioMurillo2024}, and to depress welfare in the short run before recovery \citep{GignouxMenendez2016}. \citet{Sarsons2015} shows that rainfall predicts riots in India even where it does not move agricultural income, a caution against reading shock--conflict links as income effects. The estimates here are consistent with offsetting forces, but the data cannot show which forces are at work.
+\section{Background}\label{sec:background}
 
-Section~\ref{sec:framework} sets out the conceptual framework. Section~\ref{sec:data} describes the data, Section~\ref{sec:design} the empirical framework, and Section~\ref{sec:results} the results. Section~\ref{sec:conclusion} concludes.
+\subsection{Earthquakes and communal violence in Indonesia}
+
+Indonesia lies where the Indo-Australian, Eurasian, Pacific and Philippine Sea plates meet, and strong earthquakes strike populated areas several times a decade. Between the 2005 and 2024 censuses, eleven earthquake episodes shook some villages at MMI VII or above, the intensity at which poorly built structures suffer considerable damage, and other villages at MMI IV--V, where shaking is felt without damage.
+
+Communal violence in Indonesia is mostly local: fights between groups of residents, between villages, between residents and security forces, and between students. The census counts these events as mass fights (\textit{perkelahian massal}). In each census round between 2005 and 2024, between 2.1 and 4.0 percent of all village units report at least one mass fight in the past year (Section~\ref{sec:data}).
+
+\subsection{How the census records a fight}
+
+PODES is a census of all villages and urban wards, conducted by Statistics Indonesia (BPS) about three times a decade. An enumerator interviews the village head or village officials and records their answers on a village questionnaire. Two features of this process shape what the outcome measures.
+
+First, the timing. Enumeration took place in April 2005, from 24 April to 24 May 2008, in April 2011, in April 2014, in May 2018, in June 2021 and in May 2024. In every round the mass-fight question refers to ``the past year'', so each census measures fights in the twelve months before its enumeration month. The census therefore observes a village for twelve months out of every 36 to 48.
+
+Second, the recall period of the disaster question changed. In 2005, 2008 and 2011 the questionnaire asks about natural disasters with losses in the past three years. From 2014 it asks for each calendar year since the previous census: 2011--2013 in 2014, 2015--2017 in 2018, 2020 and January--May 2021 in 2021, and 2023 and January--April 2024 in 2024. An earthquake in 2018 or 2022 therefore falls outside the recall period of the next census. The questionnaire wording behind each variable is listed in Table~\ref{tab:vars}.
 
 \section{Conceptual Framework}\label{sec:framework}
 
-Organized violence requires an organized actor, something to fight over, and participants whose time is cheap enough. The state raises the cost of violence through the presence of police and soldiers. A strong earthquake moves all four at once, with different signs and different timing.
+A mass fight requires a dispute, groups willing to fight over it, and participants whose time is cheap enough; the presence of police and village authorities raises its cost. A damaging earthquake moves each of these.
 
 \begin{enumerate}[label=M\arabic*., leftmargin=*]
-\item \textit{Capacity and cooperation.} Destruction lowers the resources and coordination of armed groups, and shared hardship raises the value of cooperation. This channel predicts a fall in violence in damaged places during the emergency phase (prediction P1).
-\item \textit{Contests over prizes.} Aid and reconstruction create rents that groups can capture. This channel predicts that violence in damaged places rises during reconstruction relative to the emergency phase (P2), and more so where organized actors already existed before the earthquake.
-\item \textit{Policing and displacement.} Soldiers and relief workers concentrate in damaged areas, which may push violence to nearby areas. This channel predicts a rise in violence in felt places adjacent to damaged places during the emergency phase (P3).
-\item \textit{Opportunity cost.} Lost income lowers the cost of taking part in violence and crime. In the Indonesian data, this channel predicts that theft rises relative to assault (P4).
+\item \textit{Cooperation.} Shared hardship raises the value of cooperation and the cost of conflict with neighbours, which lowers fights in damaged villages.
+\item \textit{Contests over prizes.} Relief goods, reconstruction grants and relocation land are scarce and allocated locally, which creates disputes over who receives them and raises fights in damaged villages.
+\item \textit{Opportunity cost.} Lost income lowers the cost of taking part in violence and crime. This channel predicts that property crime rises relative to violent crime (prediction P4).
+\item \textit{Displacement and policing.} Displaced people and security forces move to nearby areas, which may raise or lower fights in felt villages close to the damaged area.
 \end{enumerate}
 
-\noindent Shaking that is felt but does not damage buildings (MMI IV--V) should not set the damage-based channels in motion. Felt cells should therefore not differ from cells outside the footprint (P5).
+\noindent Shaking that is felt but does not damage buildings should not set the damage-based channels in motion, so felt villages should not differ from villages just outside the felt area (prediction P5); a difference would also indicate spillovers that contaminate the comparison.
 
-The net effect on violence in damaged places is ambiguous in sign, and the framework does not predict it. What the framework does predict is a pattern over time, space and prior conflict that differs across mechanisms. I specified one moderator in advance: contests over prizes require organized actors, so the reconstruction-phase rise should be larger in cells with organized violence before the earthquake. Measures of trust and of aid received per household are not available on a comparable basis across countries and years, so those channels are not tested.
+The net effect on fights in damaged villages is ambiguous in sign, and the framework does not predict it. The census observes each village once every three years with a twelve-month recall, so the timing patterns that distinguish cooperation in the emergency phase from contests during reconstruction cannot be measured, and aid received per village is not observed. The paper therefore estimates the net effect and tests P4 and P5.
 
-\section{Data}\label{sec:data}
+\section{Data and Descriptive Statistics}\label{sec:data}
 
-\subsection{Earthquakes and shaking intensity}
+\subsection{Villages}
 
-The exposure data are USGS ShakeMaps \citep{Wald1999} for all earthquakes of magnitude 5.5 or above between 1989 and 2024 whose catalogue maximum intensity is MMI VI or above, 2,390 earthquakes in all. A ShakeMap combines the earthquake source, ground-motion models, site amplification and, where available, recorded ground motion and felt reports into a grid of modelled shaking intensity. For earthquakes before the real-time system, the USGS reconstructed ShakeMaps in its ShakeMap Atlas \citep{Allen2008}. I sample each grid at 2.5 arc-minutes over land, and summarise it for each $0.5^\circ \times 0.5^\circ$ cell of the PRIO-GRID system \citep{TollefsenStrandBuhaug2012} as the maximum intensity among the 144 land pixels of the cell.
+The unit of observation is a village lineage unit. Villages split and merge over time, so I follow 68,992 stable units built from official BPS code histories and Ministry of Home Affairs records, each defined by its 2005 parent villages. In a name-based acceptance test on 46,669 villages of 2024 traced back to 2005, this crosswalk passes for 98.9 percent, against 89.0 to 98.2 percent for five alternative crosswalks built from the same sources, and it links 99.1 percent of 2005 villages. In each later round, between 98.1 and 99.0 percent of the villages with census data are assigned to a lineage unit (2008: 99.0; 2011: 98.3; 2014: 98.1; 2018: 98.5; 2021: 98.5; 2024: 98.4 percent), and between 68,115 and 68,810 of the 68,992 units appear in each round. The mass-fight answer is missing for 0.8 percent of units in 2008 and for none in other rounds; missing answers stay missing and are never set to zero. In 2011, West Sumatra enumerated nagari and their constituent jorong instead of villages; the nagari answers are mapped to the lineage units, and a robustness check excludes the West Sumatra earthquake.
 
-Aftershocks and foreshocks are grouped with their main shock using the space-time windows of \citet{GardnerKnopoff1974}. The exposure of a cell to a sequence is its maximum intensity across the member earthquakes, and the date of a sequence is the month of its main shock. The intensity bands follow the definitions of the MMI scale. Cells in which some part reaches MMI VII or above, where poorly built structures suffer considerable damage, are the \textit{damaging} cells. Cells whose maximum is MMI IV or V, where shaking is felt but causes no damage, are the \textit{felt} cells. Because a damaging cell covers about 3,000 square kilometres, part of its population may have experienced lower intensities; an exploratory check restricts damaging cells to those in which most of the population experienced MMI VII or above. Population in each cell comes from GHS-POP for 2005 \citep{Schiavina2023}, and country borders from Natural Earth.
-
-The analysis sample consists of earthquake sequences with at least one populated damaging cell in a country outside the current OECD membership, and with a main shock between January 1992 and December 2022, so that three years before and after fall within the conflict data. There are 189 such sequences, of which 172 have both damaging and felt cells after the cleaning rule described below. Figure~\ref{fig:map} shows their location. The 172 sequences lie in 47 countries, assigning each sequence to the country of its most populous damaging cell; Iran, China and Indonesia account for 62 of them. The median main-shock magnitude is 6.6 and the range 5.5 to 9.1. The median sequence has two damaging cells, and 39 percent have one. In 154 sequences the ShakeMap comes from the Atlas, and in 18 from the real-time system.
-
-\begin{figure}[t]
+\begin{table}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{fig_peta_urutan.pdf}
-\caption{Location of the 172 earthquake sequences in the analysis}
-\label{fig:map}
-\begin{minipage}{\textwidth}\footnotesize
-\textit{Notes:} Epicentres of the main shocks of the 172 sequences with both damaging (MMI $\geq$ VII) and felt (MMI IV--V) cells after the cleaning rule in Section~\ref{sec:design}. Marker size increases with the number of damaging cells.
+\caption{Variables and questionnaire wording}
+\label{tab:vars}
+\small
+\begin{tabular}{p{3.3cm}p{8.6cm}p{2.6cm}}
+\toprule
+Variable & Question (translated) & Item, rounds \\
+\midrule
+Mass fight & ``Did a mass fight occur [in the village] during the past year?'' Yes/no. & R1202a (2005), R1201a (2008), R1301a (2011--2024) \\
+\addlinespace
+Mass fight with deaths & Number of deaths from mass fights (2005, 2008); deaths reported by type of fight (2011--2024); coded 1 if any. & Same block \\
+\addlinespace
+Earthquake with losses & ``Natural disasters with losses in the past three years: earthquake'' (2005--2011). From 2014, occurrence and number of events per calendar year: 2011--13 (2014), 2015--17 (2018), 2020 and Jan--May 2021 (2021), 2023 and Jan--Apr 2024 (2024). & R513d (2005, 2008), R601 (2011--2024) \\
+\addlinespace
+Theft, assault & ``Crimes that occurred [in the village] during the past year'': theft; assault. Yes/no for each. & Crime block, all rounds \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+\textit{Notes:} Village questionnaires of PODES 2005 (fielded as part of the 2006 Economic Census), 2008, 2011, 2014, 2018, 2021 and 2024. All variables are reported by the village head or village officials to a BPS enumerator.
 \end{minipage}
-\end{figure}
+\end{table}
 
-\subsection{Organized violence}
+\subsection{Shaking intensity and earthquake episodes}
 
-The outcome data are version 26.1 of the UCDP Georeferenced Event Dataset \citep{SundbergMelander2013,Hogbladh2026}, which records 417,968 events of state-based, non-state and one-sided violence with at least one death between 1989 and 2025. Every event is assigned to a PRIO-GRID cell and a month. UCDP codes how precisely each event is located: 70.8 percent of events are located within 25 kilometres of a known place, and the rest are known only at the level of a district, a province or a country and are placed at a representative point \citep{Hogbladh2026}. The primary outcome uses all events. A robustness check restricts the outcome to events located within 25 kilometres.
-
-The primary outcome, denoted $Y^1$, is an indicator that a cell had at least one event of organized violence in the 36 months from the month of the main shock, minus the same indicator for the 36 months before it. It measures the extensive margin: a cell with violence both before and after the earthquake contributes zero whether violence grew or shrank. Secondary outcomes measure the share of months with violence and, in an exploratory check, the log number of events. I chose $Y^1$ by a rule written before computing its power (Appendix~\ref{app:gate}). Its minimum detectable effect, computed from placebo dates only, is 4.4 percentage points, or 41 percent of its baseline in the placebo calculation.
-
-\subsection{Indonesian village census}
-
-The companion design uses the Indonesian village census (Potensi Desa, PODES) for 2005, 2008, 2011, 2014, 2018, 2021 and 2024, collected between April and June of each year. In every wave the village head reports whether a mass fight took place in the village during the past year, whether there was theft or assault, and whether the village suffered an earthquake with losses in a recent recall period. Villages split and merge over time, so I follow stable lineage units built from official BPS code histories and Ministry of Home Affairs records, with each unit defined by its 2005 parent villages. In a name-based acceptance test on 46,669 villages of 2024 traced back to 2005, this crosswalk passes for 98.9 percent, against 89.0 to 98.2 percent for five alternative crosswalks built from the same sources, and it links 99.1 percent of 2005 villages. Village conflict data from PODES have been used to study other shocks \citep{CinqueGehrkeReiners2026,Garg2026}. Intensity for each unit comes from the same ShakeMaps, and earthquakes within 60 days and 100 kilometres of each other are grouped into episodes. PODES is a census of all villages, and its reports come from the village administration rather than the media.
-
-Eleven episodes between the 2005 and 2024 censuses produced both damaging and felt villages. The primary Indonesian sample contains the eight episodes with at least ten damaging villages and at least six months between the earthquake and the next census, a rule fixed before outcomes were linked to the earthquakes. These are the earthquakes of Yogyakarta (2006), West Sumatra (2009), Aceh (2016), Lombok and Central Sulawesi (2018), West Java (2022), Maluku and offshore Sumatra (2023). After removing villages shaken by other episodes, the estimation sample contains 1,395 damaging villages (Appendix Table~\ref{tab:episodes}). Figure~\ref{fig:villagemap} overlays the ShakeMap intensities on the village units.
+The exposure data are USGS ShakeMaps \citep{Wald1999} for earthquakes affecting Indonesia between 1990 and 2024. A ShakeMap combines the earthquake source, ground-motion models, site amplification and, where available, recorded ground motion and felt reports into a grid of modelled intensity; for earthquakes before the real-time system, I use the reconstructed maps of the ShakeMap Atlas \citep{Allen2008}. The intensity of a unit is the maximum over the grid points inside its boundaries. Earthquakes within 60 days and 100 kilometres of each other form one episode, whose intensity at a unit is the maximum over its member earthquakes. Damaging villages are units shaken at MMI VII or above; felt villages are units shaken at MMI IV--V; villages at MMI VI are left out of the main comparison. Figure~\ref{fig:villagemap} overlays the intensities on the village units.
 
 \begin{figure}[t]
 \centering
@@ -131,158 +145,155 @@ Eleven episodes between the 2005 and 2024 censuses produced both damaging and fe
 \end{minipage}
 \end{figure}
 
+\subsection{Sample and timing}
+
+An episode enters the sample if it started between the 2005 and 2024 enumerations, not within 61 days after the start of an enumeration (when it is unclear which census came first), and if it shook at least one unit at MMI VII or above and one at MMI IV--V. Eleven episodes qualify. The primary sample, fixed in the pre-analysis plan, contains the eight with at least ten damaging villages and at least six months between the earthquake and the next enumeration. A unit is removed from an episode if another episode shook it at MMI VI or above between 36 months before the recall window of the census before and the enumeration after. The primary sample contains 1,395 damaging and 12,586 felt villages (Appendix Table~\ref{tab:episodes}).
+
+Table~\ref{tab:timeline} and Figure~\ref{fig:timeline} place the recall windows on the time axis of each earthquake. The window of the census before ends between 3 and 32 months before the earthquake, and the window of the census after covers months 0 to 34 after it. For Lombok and Palu (2018), the window after runs from June 2020 to June 2021. For West Java, Maluku and offshore Sumatra (2022--23), the window before runs over the same months. Only Yogyakarta (2006), West Sumatra (2009) and Aceh (2016) have both windows outside the COVID-19 period. Five of the eight earthquakes fall inside the recall period of the disaster question of the next census; Lombok, Palu and West Java do not.
+
+\begin{table}[!htbp]
+\centering
+\caption{Census timing relative to each earthquake}
+\label{tab:timeline}
+\small
+\resizebox{\textwidth}{!}{\input{tables/tab_id_linimasa.tex}}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+\textit{Notes:} Recall windows of the mass-fight question (the twelve months before the first day of enumeration) in months relative to the start of the episode. ``Quake inside disaster recall'': the start of the episode lies in the recall period of the disaster question of the census after (three years before enumeration in 2008 and 2011; calendar years 2015--17 in 2018, 2020 to May 2021 in 2021, 2023 to April 2024 in 2024). COVID-19 period: March 2020 to December 2021. Province: modal province of damaging villages. Enumeration months: April 2005, 24 April--24 May 2008, April 2011, April 2014, May 2018, June 2021, May 2024.
+\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_id_linimasa.pdf}
+\caption{Recall windows of the mass-fight question around each earthquake}
+\label{fig:timeline}
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Notes:} Eight primary episodes. Grey and blue bars: the twelve months covered by the mass-fight question of the census before and after the earthquake; shaded band: March 2020 to December 2021. Month 0 is the start of the episode.
+\end{minipage}
+\end{figure}
+
+\subsection{Descriptive statistics}
+
+Before the earthquakes, 3.9 percent of damaging villages and 4.5 percent of felt villages reported a mass fight in the past year, and 15.3 percent of both groups had reported one in an earlier census (Table~\ref{tab:balance}). Damaging villages lie, by construction, much closer to the hypocentre (60 against 193 kilometres), they are more often coastal (37.5 against 24.1 percent, a standardized difference of 0.57) and they are slightly more populous. The design relies on parallel changes within episodes rather than on equal levels, but coastal location matters for the tsunami of Palu and is addressed below. Before the earthquakes, 27.3 percent of damaging villages reported an earthquake with losses in the recall period of the census before.
+
+\begin{table}[!htbp]
+\centering
+\caption{Damaging and felt villages before the earthquakes}
+\label{tab:balance}
+\small
+\input{tables/tab_id_keseimbangan.tex}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+\textit{Notes:} Means over the eight primary episodes with equal weights, using villages in the estimation sample. Standardized difference: difference in means divided by the square root of the average of the two within-episode variances, averaged over episodes. ``Any earlier wave'' uses censuses from 2005 up to the one before the census before; it is undefined for Yogyakarta 2006. Population from the 2005 census.
+\end{minipage}
+\end{table}
+
 \section{Empirical Framework}\label{sec:design}
 
-\subsection{Assignment and comparison}
+\subsection{Estimand and estimator}
 
-Two features of earthquakes make a within-earthquake comparison credible. First, the month in which a strong earthquake strikes a given fault cannot be predicted. Second, for a given earthquake, the intensity of shaking at a location depends on its distance to the rupture, the depth of the earthquake and the local soil, none of which the inhabitants choose in response to recent conflict. The location of earthquakes is not random: faults run through mountains and borderlands whose conflict levels differ from those of other places. The design therefore never compares places that are shaken with places that are not. It compares cells shaken at different intensities by the same earthquake, and it compares each cell with itself before and after the earthquake.
-
-For earthquake sequence $s$ and cell $i$ in its footprint, let $\Delta Y_{is}$ be the change in the outcome from the 36 months before to the 36 months after the main shock. Let $\mathcal{T}_s$ be the damaging cells and $\mathcal{C}_s$ the felt cells of sequence $s$, after removing any cell that another sequence shook at MMI VI or above within 36 months. The estimand is
+For village $i$ and episode $e$, let $w_e$ be the last census enumerated before the episode and $w_e+1$ the next one, and let $\Delta Y_{ie} = Y_{i,w_e+1} - Y_{i,w_e}$ be the change in the indicator for a reported mass fight. Let $\mathcal{T}_e$ be the damaging villages and $\mathcal{C}_e$ the felt villages of episode $e$ after the contamination rule. The estimand is
 \begin{equation}\label{eq:tau}
-\tau = \frac{1}{S}\sum_{s=1}^{S}\left(\frac{1}{|\mathcal{T}_s|}\sum_{i\in\mathcal{T}_s}\Delta Y_{is} - \frac{1}{|\mathcal{C}_s|}\sum_{i\in\mathcal{C}_s}\Delta Y_{is}\right),
+\tau = \frac{1}{E}\sum_{e=1}^{E}\tau_e, \qquad \tau_e = \frac{1}{|\mathcal{T}_e|}\sum_{i\in\mathcal{T}_e}\Delta Y_{ie} - \frac{1}{|\mathcal{C}_e|}\sum_{i\in\mathcal{C}_e}\Delta Y_{ie},
 \end{equation}
-the average across the $S=172$ sequences, with equal weights, of the difference in the change between damaging and felt cells. It answers the question: on average across earthquakes that caused damaging shaking, how did that shaking change the risk of organized violence relative to felt shaking? A population-weighted version is reported as a robustness check.
+the average over the $E=8$ primary episodes, with equal weights, of the difference in the change between damaging and felt villages. Each $\tau_e$ equals the ordinary least squares coefficient $\tau_e$ in the linear probability model
+\begin{equation}\label{eq:reg}
+\Delta Y_{ie} = \alpha_e + \tau_e D_{ie} + \varepsilon_{ie}, \qquad i \in \mathcal{T}_e \cup \mathcal{C}_e,
+\end{equation}
+where $D_{ie}=1$ for damaging villages. The null hypothesis is $\tau = 0$. The estimand answers the question: on average across Indonesian earthquakes that caused damaging shaking, how did that shaking change the probability of a reported mass fight in the twelve months before the next census, relative to felt shaking?
 
-The identifying assumption is that, without the earthquake, the outcome in damaging cells would have changed by the same amount as in felt cells of the same earthquake. Two observable implications can be checked. The difference between damaging and felt cells should not change in the three years before the earthquake. And the estimator should be centred on zero when earthquakes are assigned to random dates. Shocks that come with the earthquake and decline with distance from the epicentre, such as tsunamis, landslides and the arrival of relief, are part of what the estimand measures.
+\subsection{Identification}
 
-Felt cells serve as the comparison because they lie in the footprint of the same earthquake, are observed over the same months, and are not damaged. They are, however, farther from the epicentre (394 against 100 kilometres on average) and can lie across a border. Three threats to this comparison are tested. If violence is displaced from damaged areas, felt cells adjacent to damaging cells are affected; I compare adjacent with distant felt cells (P3) and re-estimate $\tau$ using only distant felt cells. If felt shaking itself changes violence, felt cells differ from cells just outside the footprint; I compare the two (P5). And if national shocks differ across a border, the comparison is contaminated; an exploratory check keeps only felt cells in the country of the damaging cells.
+The identifying assumption is that, without the earthquake, the share of damaging villages reporting a fight would have changed between the two censuses by as much as the share of felt villages of the same earthquake. Two facts make this plausible. The month in which a strong earthquake strikes cannot be predicted, so the timing of the shock relative to the census is unrelated to recent conflict. And within an earthquake, the intensity a village receives depends on its distance to the rupture, the depth and the soil, which residents do not choose in response to recent conflict. The location of earthquakes is not random, since faults run through particular regions, so the design never compares shaken with unshaken places. Shocks that come with the earthquake and decline with distance, such as tsunamis, landslides and the arrival of relief, are part of what $\tau$ measures.
 
-Appendix Table~\ref{tab:balance} compares the groups on characteristics that do not depend on the outcome. Damaging cells are, by construction, much closer to the epicentre and are somewhat more populous (a standardized difference of 0.13 in log population). Land share and latitude are balanced. The design relies on parallel changes within earthquakes rather than on equal levels.
+Reverse causality is not a concern for the shaking itself, but conflict could affect how earthquake damage is reported; the design therefore uses modelled intensity rather than reported damage as the treatment, and uses reported damage only to check that the census registers the exposure.
+
+Unobserved heterogeneity enters if damaging and felt villages follow different conflict paths for reasons unrelated to the earthquake. Damaging villages are closer to the epicentre, more often coastal and somewhat larger, and their conflict level may revert toward the mean. Differencing removes fixed differences. Differential trends are examined in four ways: the same comparison in the pair of censuses before the actual pair, a stacked event study, comparison villages matched on province, prior fights and population, and comparison villages restricted to the same province. If damaging villages were on a declining path, $\tau$ is biased downward.
+
+Measurement error affects both the treatment and the outcome. ShakeMap intensity is modelled, not measured. It amplifies shaking on soft soils, which are common on coasts and in valleys, and for recent earthquakes it draws on felt reports, which scale with population. I therefore also estimate
+\begin{equation}\label{eq:iv}
+\Delta Y_{ie} = \alpha_e + \beta\, \mathrm{MMI}_{ie} + u_{ie}, \qquad \mathrm{MMI}_{ie} = \gamma_e + \pi \ln d_{ie} + v_{ie},
+\end{equation}
+by two-stage least squares over all villages of the eight episodes from MMI IV upwards, where $d_{ie}$ is the hypocentral distance from the village to the main shock of the episode, which the rupture location determines. The binary treatment cannot have classical measurement error, so misclassification does not imply attenuation toward zero. On the outcome side, the village head may report differently after a disaster, the answer may be missing more often where the village office was destroyed, and the recall window may sit at a different distance from the earthquake in different episodes. I test whether missing answers change differentially, use deaths in fights as a less discretionary outcome, and examine census timing directly.
+
+Coincident shocks can bias the estimate if they reach damaging and felt villages differently. The COVID-19 period, the tsunami that followed the Palu earthquake and the change of questionnaire in West Sumatra in 2011 are three such shocks. I re-estimate $\tau$ on the episodes whose recall windows avoid the COVID-19 period, without the 2018 episodes, without the coastal villages of Palu and without West Sumatra.
+
+The stable unit treatment value assumption fails if the earthquake changes conflict in felt villages, for example through displaced people, aid distribution or police deployment. Prediction P5 tests this by comparing felt villages with villages shaken below MMI IV. Spillovers across periods are limited by removing villages that another episode shook within the window.
 
 \subsection{Inference}
 
-The effective number of independent shocks is the number of earthquake sequences, not the number of cells. I therefore draw inference by randomization over earthquake dates. In each of 1,000 draws, every sequence in the sample is assigned a main-shock month drawn at random between January 1992 and December 2022, while other earthquakes stay at their actual dates and continue to remove the cells they shake from the sample. The estimator is recomputed for each draw. The 95 percent interval is the estimate plus or minus 1.96 times the standard deviation of the placebo estimates, and the $p$-value is the share of placebo estimates at least as far from the placebo mean as the actual estimate. I also report percentile intervals from 2,000 bootstrap resamples of sequences and, as exploratory checks, a bootstrap that resamples countries and a randomization that keeps placebo dates at least six years from the actual date.
+The number of independent shocks is the number of episodes, not the number of villages. I draw inference by randomization over census pairs: in each of 1,000 draws, each episode is assigned to a randomly chosen pair of adjacent censuses other than its actual pair, the contamination rule is reapplied, and $\tau$ is recomputed. The 95 percent interval is the estimate plus or minus 1.96 times the standard deviation of the placebo estimates, and the $p$-value is the share of placebo estimates at least as far from their mean as the actual estimate. The minimum detectable effect of this design, computed from placebo pairs before the plan was frozen, is 69 percent of the baseline. As alternatives, I cluster standard errors by district (154 clusters) and use a wild cluster bootstrap over the eight episodes. No sampling weights are used, because PODES covers every village.
 
-For the mechanism tests, I report \citet{BenjaminiHochberg1995} $q$-values over the five pre-registered predictions. For the dynamics, I estimate the contrast in six-month bins relative to the six months before the earthquake, and I assess sensitivity to violations of parallel trends with the relative-magnitude bounds of \citet{RambachanRoth2023}. The Indonesian design uses the analogous contrast, with the change measured between the census before and the census after each episode; its outcome refers to the twelve months before a census held 12 to 34 months after the earthquake. Its randomization inference assigns each episode to a different pair of adjacent censuses.
+\section{Results and Discussion}\label{sec:results}
 
-\section{Results}\label{sec:results}
+\subsection{First stage: does the census register the earthquake?}
 
-\subsection{Damaging shaking and organized violence}
-
-Table~\ref{tab:main} reports the main estimate. Across 172 sequences, damaging shaking changed the probability that a cell experienced at least one event of organized violence in the following three years by $-0.06$ percentage points relative to felt shaking. The randomization interval runs from $-3.11$ to $2.98$ points, and the bootstrap interval from $-2.77$ to $2.80$. Before the earthquakes, 10.1 percent of damaging cells had such violence in a three-year window, so under parallel trends the interval excludes changes larger than about 30 percent of the baseline in either direction.
+Damaging shaking raised the share of villages reporting an earthquake with losses by 22.5 points (9.1 to 35.9) on a pre-earthquake mean of 27.3 percent (Table~\ref{tab:main}). The response follows the recall period of the questionnaire. For the five episodes whose earthquake falls inside the disaster recall period of the next census, the first stage is 32.0 points (15.2 to 48.7). For Lombok and Palu, whose earthquakes the 2021 questionnaire does not cover, it is $-4.4$ and $-15.9$ points (Appendix Table~\ref{tab:episodes}). Two episodes do not fit the rule: West Sumatra 2009, inside the recall period, shows no first stage, which coincides with the 2011 nagari questionnaire, and West Java 2022, outside it, shows 40.5 points.
 
 \begin{table}[t]
 \centering
-\caption{Damaging shaking and organized violence: main estimate and robustness}
+\caption{Damaging shaking and reported mass fights: within-earthquake difference in differences}
 \label{tab:main}
-\small
-\resizebox{\textwidth}{!}{\input{tables/tab_utama.tex}}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} Equal-weight average across earthquake sequences of the within-sequence difference between damaging (MMI $\geq$ VII) and felt (MMI IV--V) cells in the change of an indicator for at least one UCDP GED event in the 36 months after versus before the main shock (outcome $Y^1$, equation~\ref{eq:tau}). Estimates in percentage points. RI: randomization inference over 1,000 placebo main-shock dates; the interval is the estimate $\pm 1.96$ times the standard deviation of placebo estimates. Bootstrap: 2,000 resamples of sequences, percentile interval. Pre-period mean: share of damaging cells with an event in the 36 months before the main shock (for R6 and R7, in their own samples). The pre-trend row compares months $-18$ to $-1$ with months $-36$ to $-19$. The pre-period mean is shown only where it was computed for the row's own outcome and sample. Sample: 172 sequences in 47 non-OECD countries, 1992--2022, with 679 damaging and 11,888 felt cells, except R6 and R7. $^{a}$Change in the share of months with an event, months 0--36 versus $-36$ to $-1$, in percentage points per month.
-\end{minipage}
-\end{table}
-
-The estimate does not hinge on a single earthquake: removing each sequence in turn yields estimates between $-0.71$ and $0.48$ points (Appendix Table~\ref{tab:influence}). Its structure is worth stating. The outcome is rare and many earthquakes damage only one or two cells, so for 88 of the 172 sequences the within-earthquake contrast is exactly zero, and most of the remaining contrasts come from sequences with one or two damaging cells. The randomization distribution reflects this structure, because it is computed from the same sequences.
-
-The pre-trend placebo, which compares the 18 months before the earthquake with the 18 months before those, is $1.41$ points ($-1.24$ to $4.06$). This test can detect a pre-trend of about 3.8 points with 80 percent power \citep{Roth2022}, so it rules out only large violations. Figure~\ref{fig:event} shows the dynamics in six-month bins relative to the last six months before the earthquake. The five earlier pre-earthquake bins lie 0.2 to 0.5 points per month below the reference bin; a joint test does not reject that they are zero ($\chi^2_5 = 1.47$, $p = 0.92$). After the earthquake, the contrast stays close to the reference bin. Measured against the whole pre-period instead, the post-earthquake contrast is $0.25$ points per month ($-0.34$ to $0.85$), or $-18$ to $+44$ percent of the monthly baseline of 1.9 percent.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig_studi_peristiwa.pdf}
-\caption{Organized violence around earthquakes, damaging versus felt cells}
-\label{fig:event}
-\begin{minipage}{\textwidth}\footnotesize
-\textit{Notes:} Each point is the equal-weight average across 172 sequences of the difference between damaging and felt cells in the share of months with at least one UCDP GED event in a six-month bin, relative to months $-6$ to $-1$. Bars are 95 percent randomization-inference intervals (1,000 placebo dates).
-\end{minipage}
-\end{figure}
-
-Two sensitivity analyses address violations of parallel trends. The pre-registered one applies the relative-magnitude bounds of \citet{RambachanRoth2023} to the average of the six post-earthquake bins in Figure~\ref{fig:event}. Without violations, its interval is $-0.83$ to $0.59$ points per month; if post-earthquake violations can be as large as half the largest change between consecutive pre-earthquake bins ($\bar{M}=0.5$), it is $-2.68$ to $1.63$ points per month (Appendix Table~\ref{tab:honest}). On a finer grid, a decline as large as the monthly baseline of 1.9 points is excluded only for $\bar{M} \leq 0.30$, and an increase of that size only for $\bar{M} \leq 0.55$. A smoothness restriction that allows the pre-earthquake trend to continue linearly gives an interval of $-0.59$ to $0.76$ points per month (Appendix Table~\ref{tab:explore}). The second, exploratory, analysis targets $Y^1$ directly. It splits the six years around each earthquake into four 18-month windows, measures the outcome as an indicator of any event per window, and subtracts the change that a linear continuation of the pre-earthquake trend would produce. Without the adjustment the estimate is $-0.06$ points ($-2.21$ to $2.10$); with it, $-2.87$ points ($-8.54$ to $2.80$). The two sensitivity analyses agree that the exclusion of large increases is more robust than the exclusion of large decreases, but both show that the bound depends on how far parallel trends are allowed to fail.
-
-The robustness checks in Table~\ref{tab:main} and the exploratory checks in Appendix Table~\ref{tab:explore} each address one threat. Restricting the outcome to events located within 25 kilometres (R1), to guard against coarse locations, gives $-0.64$ points, and the monthly indicator for these events (R2) gives $0.19$ points per month. Comparing damaging cells only with felt cells that do not border them (R3) gives $0.28$ points, and comparing them only with felt cells in the same country gives $-0.64$ points ($-3.75$ to $2.47$). Felt cells lie farther from the epicentre than damaging cells; using cells shaken at MMI VI, which lie closer, as the comparison gives $0.63$ points ($-2.93$ to $4.20$). A comparison restricted to felt cells no farther from the epicentre than the damaging cells is possible for only 19 sequences and is uninformative ($2.24$ points, $-9.04$ to $13.53$). Weighting cells and earthquakes by population (R4) gives $-1.06$ points with a much wider interval, because a handful of densely populated earthquakes dominate. The 154 sequences with Atlas ShakeMaps give $-0.41$ points; the 18 with real-time ShakeMaps give $2.89$ points with an interval from $-6.5$ to $12.3$. Aggregating to $1^\circ$ cells gives $1.14$ points, and adding the earthquakes in OECD countries gives $1.61$ points ($-0.60$ to $3.82$) across 285 sequences. Resampling countries rather than sequences widens the interval to $-3.82$ to $3.79$ points, and keeping placebo dates at least six years from the actual dates leaves it at $-3.11$ to $2.98$. The log number of events changes by $0.016$ log points ($-0.031$ to $0.063$). Figure~\ref{fig:coef} expresses the main estimates relative to their baselines.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{fig_koefisien.pdf}
-\caption{Estimates relative to the pre-period mean}
-\label{fig:coef}
-\begin{minipage}{\textwidth}\footnotesize
-\textit{Notes:} Estimates from Tables~\ref{tab:main} and~\ref{tab:indonesia} divided by the pre-period mean of the outcome in damaging cells (or villages), with 95 percent randomization-inference intervals.
-\end{minipage}
-\end{figure}
-
-The equal-weight estimand gives a moderate earthquake with one damaging cell the same weight as a catastrophe. Two pre-registered checks put more weight on destructive events: population weighting ($-1.06$ points, $-9.63$ to $7.51$) and the MMI VIII band ($-0.92$ points, $-6.21$ to $4.36$). Three exploratory checks do the same. Restricting damaging cells to those in which most of the population experienced MMI VII or above gives $2.71$ points ($-2.21$ to $7.63$, 66 sequences). Restricting to sequences with at least three damaging cells gives $0.63$ points ($-2.60$ to $3.86$, 71 sequences). Restricting to the 45 sequences in which at least 100,000 people experienced damaging shaking gives $3.87$ points ($-1.83$ to $9.58$). None of the five estimates is distinguishable from zero; the two pre-registered ones are negative and the three exploratory ones positive. The data cannot exclude changes of several points, in either direction, after the most destructive earthquakes.
-
-\subsection{Other estimators}
-
-Appendix Table~\ref{tab:estimators} re-estimates the main contrast with regression estimators. Stacking each earthquake's damaging and felt cells in a panel with cell-by-sequence and sequence-by-period fixed effects, and weighting each sequence equally, reproduces the estimate of $-0.06$ points; clustering by country and a wild cluster bootstrap over the 47 countries give intervals of $-3.81$ to $3.68$ and $-4.04$ to $3.66$ points. Weighting every cell equally, which shifts weight to earthquakes with many damaging cells, gives $-0.66$ points ($-3.16$ to $1.84$). A Poisson model of event counts, which uses only the 72 sequences with events in their damaging or felt cells, gives a change of $-45$ percent with an interval from $-78$ to $+34$ percent. Treating intensity as a continuous dose across all footprint cells gives $-0.26$ points per MMI unit ($-0.79$ to $0.26$). These estimators answer slightly different questions, but none departs from the main conclusion.
-
-\subsection{Isolating the effect of shaking}
-
-Four threats could make the contrast between damaging and felt cells reflect something other than the shaking itself. Appendix Table~\ref{tab:isolation} addresses each with an exploratory analysis written to the deviation log before it was run.
-
-The first threat is that modelled intensity is itself endogenous. ShakeMaps amplify shaking on soft soils, which are common in valleys and cities, and real-time maps draw on felt reports, which scale with population and media presence. I therefore use only the part of intensity that is due to distance from the hypocentre, which is set by where the rupture occurred. Within each earthquake, log hypocentral distance strongly predicts cell intensity (first-stage $F$ above 1,900). The two-stage least squares estimate is $-0.27$ points per MMI unit ($-0.95$ to $0.40$), and contrasting cells that distance alone predicts to be damaging with cells it predicts to be felt gives $0.79$ points ($-2.91$ to $4.50$).
-
-The second threat is that other shocks arrive with the earthquake. Excluding the sequences that the USGS catalogue flags as large oceanic events, which carry tsunami potential, gives $-1.11$ points ($-4.33$ to $2.10$). Excluding sequences whose six-year window overlaps the COVID-19 period of 2020--21 gives $-1.34$ points ($-4.71$ to $2.04$).
-
-The third threat is that damaging and felt cells follow different conflict paths for reasons unrelated to the earthquake. Comparing each damaging cell only with up to three felt cells of the same earthquake and country that share its pre-earthquake conflict history and are closest in population gives $-1.01$ points ($-4.44$ to $2.42$).
-
-The fourth threat is that the earthquake changes how violence is reported rather than how much of it occurs. Among events recorded before and after the earthquakes, the number of sources per event and the share of events with a precise location do not rise in damaging relative to felt cells.
-
-Every estimate stays within the interval of the main result. The same strategies applied to Indonesian villages give $0.00$ points per MMI unit for the distance-instrumented estimate ($-0.96$ to $0.96$; first-stage $F$ above 500), and $0.36$ points ($-2.23$ to $2.95$) once the two 2018 episodes, whose post-earthquake census took place in 2021, are excluded. The negative Indonesian point estimate in Table~\ref{tab:indonesia} therefore reflects the timing of those two censuses rather than the shaking.
-
-\subsection{A broader event measure}
-
-UCDP records only lethal organized violence. ACLED \citep{Raleigh2010} also records battles, violence against civilians, riots and protests without deaths, but its coverage begins in 1997 for Africa and between 2010 and 2021 for other regions. I re-estimate the main contrast with ACLED events for the 33 sequences in 19 countries whose three-year windows lie inside ACLED coverage (Appendix Table~\ref{tab:acled}); these analyses are exploratory. ACLED records far more events: before the earthquakes, 50.8 percent of damaging cells in these sequences had at least one ACLED event in a three-year window. Damaging shaking changed this probability by $4.0$ points ($-3.1$ to $11.2$), or 8 percent of the baseline. For political violence the estimate is $1.2$ points ($-6.3$ to $8.7$), and for protests and riots $-0.8$ points ($-10.2$ to $8.6$). Two features call for caution. The pre-trend placebo for all events is $5.3$ points, larger than the estimate itself, and under random dates the all-event estimator is centred at $-3.1$ points rather than zero, which indicates that ACLED's expanding coverage differs between damaging and felt cells.
-
-In Indonesia, where ACLED records hundreds to thousands of events a year against fewer than a hundred in UCDP, I assign ACLED events to village units and compare damaging with felt villages over the 24 months before and after the five earthquakes whose windows lie inside ACLED coverage. The estimate for all events is $0.15$ points ($-0.98$ to $1.29$) on a baseline of 1.6 percent, with similar estimates for collective violence and protests, but the pre-trend placebo rejects ($-1.22$ points, $-1.96$ to $-0.49$). Neither the global nor the Indonesian ACLED analysis reveals a response that UCDP misses, but neither can bound such a response tightly.
-
-\subsection{Mechanisms}
-
-Table~\ref{tab:mech} reports the tests of the mechanisms. Panel A shows the timing. If damage first destroyed the capacity to fight (P1), violence would fall in the six months after the earthquake. The emergency-phase contrast is $0.11$ points per month, with an interval of $-0.62$ to $0.84$ on a monthly baseline of 1.9 percent, which excludes a fall of more than a third of the baseline. If contests over reconstruction rents later raised violence (P2), the reconstruction-phase contrast would exceed the emergency-phase contrast. The difference is $0.18$ points ($-0.53$ to $0.89$).
-
-\begin{table}[t]
-\centering
-\caption{Mechanisms: timing, space, prior violence, dose and type of violence}
-\label{tab:mech}
-\small
-\resizebox{\textwidth}{!}{\input{tables/tab_mekanisme.tex}}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} Panels A and B (except where noted) use the monthly indicator of at least one UCDP GED event, averaged over the window, minus its average over months $-36$ to $-1$; monthly pre-period mean in damaging cells 1.9 percent. Other rows use outcome $Y^1$ of Table~\ref{tab:main}. Adjacent felt cells share an edge or corner with a damaging cell of the same sequence; ring cells are land cells adjacent to the footprint but shaken below MMI IV. Conflict-prone cells had at least one event in months $-120$ to $-37$; 46.5 percent of conflict-prone damaging cells had an event in the 36 months before the earthquake. The difference rows use only the 21 sequences with conflict-prone and other cells in both groups. BH $q$: Benjamini--Hochberg $q$-values over the five pre-registered mechanism tests. Inference as in Table~\ref{tab:main}.
-\end{minipage}
-\end{table}
-
-Panel B shows the spatial tests. Felt cells adjacent to the damaged area do not see more violence in the emergency phase than felt cells farther away ($-0.05$ points per month, $-0.68$ to $0.57$), so there is no sign that violence was displaced to the surroundings (P3). Felt cells do not differ from unshaken cells just outside the footprint ($0.23$ points, $-0.92$ to $1.38$), as the damage-based channels predict (P5). This test also supports the use of felt cells as the comparison group.
-
-Panel C turns to prior violence. In the 37 sequences with conflict-prone damaging and felt cells, the estimate is $2.82$ points ($-11.11$ to $16.75$) on a baseline of 46.5 percent, so effects between $-24$ and $+36$ percent of the baseline cannot be excluded. In other cells it is $-0.14$ points. Only 21 sequences have both kinds of cells in both groups; among them, the reconstruction-minus-emergency difference is 1.60 points per month larger in conflict-prone cells, the sign that contests over prizes predict, with an interval from $-2.63$ to $5.83$. Restricting to the 94 sequences whose footprint had organized violence before the earthquake gives $-1.22$ points ($-6.52$ to $4.08$). The Benjamini--Hochberg $q$-values of the five pre-registered mechanism tests are all 0.94.
-
-Panels D and E are descriptive. Bands of increasing intensity do not show a dose--response pattern: MMI VI, VII and VIII or above give $-0.23$, $0.32$ and $-0.92$ points. Estimates for state-based, non-state and one-sided violence are $1.07$, $1.02$ and $-0.90$ points, all with intervals that include zero.
-
-\subsection{Communal violence in Indonesian villages}
-
-Table~\ref{tab:indonesia} reports the companion design. Across the eight primary episodes, damaging shaking raised the share of villages reporting an earthquake with losses by 22.5 points (9.1 to 35.9) on a pre-wave mean of 27.3 percent. The first stage is not uniform: it is close to zero or negative for West Sumatra (2009), Lombok and Central Sulawesi (2018) (Appendix Table~\ref{tab:episodes}). For the 2018 episodes, the 2021 questionnaire records earthquakes in 2020 and early 2021, which appears to leave the 2018 events outside its recall window.
-
-\begin{table}[t]
-\centering
-\caption{Indonesian villages: earthquakes, communal violence and crime}
-\label{tab:indonesia}
 \small
 \resizebox{\textwidth}{!}{\input{tables/tab_indonesia.tex}}
 \begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} Equal-weight average across episodes of the difference between damaging (MMI $\geq$ VII) and felt (MMI IV--V) villages in the change of the outcome between the PODES census before and the census after the episode. Primary sample: eight episodes with at least ten damaging villages and at least six months between the earthquake and the next census; 1,395 damaging villages after removing villages shaken by other episodes. RI: 1,000 random assignments of each episode to another pair of adjacent censuses. Leave-one-out: range of estimates dropping one episode at a time. The placebo row uses the pair of censuses immediately before the actual pair; $^{b}$its interval and $p$-value come from the randomization distribution of the placebo statistic itself (exploratory correction; the pre-registered code used the distribution of the primary estimate). The ten-village rule was applied before removing villages shaken by other episodes; offshore Sumatra (2023) retains 7 damaging villages.
+\textit{Notes:} Equal-weight average across episodes of the difference between damaging (MMI $\geq$ VII) and felt (MMI IV--V) villages in the change of the outcome between the census before and the census after the episode (equation~\ref{eq:tau}). Estimates in percentage points. RI: 1,000 random assignments of each episode to another pair of adjacent censuses; the interval is the estimate $\pm 1.96$ times the standard deviation of the placebo estimates. Leave-one-out: range of estimates dropping one episode at a time. Primary sample: eight episodes with at least ten damaging villages and at least six months between the earthquake and the next census; 1,395 damaging and 12,586 felt villages. P5 compares felt villages with villages shaken below MMI IV. The placebo row uses the pair of censuses immediately before the actual pair; $^{b}$its interval and $p$-value come from the randomization distribution of the placebo statistic itself (exploratory correction; the pre-registered code used the distribution of the primary estimate). The ten-village rule was applied before removing villages shaken by other episodes; offshore Sumatra (2023) retains 7 damaging villages.
 \end{minipage}
 \end{table}
 
-Damaging shaking changed the share of villages reporting a mass fight in the past year by $-1.44$ points ($-4.50$ to $1.62$) on a pre-wave mean of 3.9 percent. The negative point estimate comes from the two 2018 episodes, whose post-earthquake census is the 2021 census ($-6.5$ and $-7.2$ points); the other six episodes average $+0.4$ points. The placebo that applies the same comparison to the preceding pair of censuses gives $-1.24$ points, so the design cannot separate the estimate from pre-existing differences. For the opportunity-cost channel (P4), theft changes by $-0.52$ points on a mean of 44.8 percent and assault by $-1.53$ points on a mean of 7.6 percent; theft therefore rises relative to assault by 1.0 point, the predicted sign, but the interval of this difference runs from $-7.0$ to $9.0$ points. Fights with deaths, comparison villages within the same province, and the exclusion of West Sumatra, where the 2011 census changed its enumeration unit, all give estimates within the main interval.
+\subsection{Damaging shaking and mass fights}
 
-The stacked-regression version of this contrast, with unit-by-episode and episode-by-census fixed effects, reproduces the estimate; a wild cluster bootstrap over the eight episodes gives an interval of $-4.50$ to $1.16$ points (Appendix Table~\ref{tab:estimators}). In a stacked event study, damaging villages had $1.68$ points ($-1.28$ to $4.64$) more conflict, relative to felt villages, two censuses before the earthquake than in the census just before it, so their conflict was already falling before the earthquake; the placebo in the preceding census pair points the same way.
+Damaging shaking changed the share of villages reporting a mass fight in the past year by $-1.44$ points, with a randomization interval from $-4.50$ to $1.62$ points and a $p$-value of 0.41 (Table~\ref{tab:main}). Before the earthquakes, 3.9 percent of damaging villages reported a fight. The interval excludes increases larger than 41 percent of the baseline; it cannot exclude declines of the size of the baseline. Dropping one episode at a time gives estimates between $-1.93$ and $-0.62$ points. Using all eleven episodes and weighting them by their number of damaging villages gives $-1.12$ points ($-4.43$ to $2.19$), and fights with deaths change by $-0.42$ points on a mean of 0.4 percent.
 
-A more conventional design compares villages first shaken at MMI VII or above with villages never shaken at MMI VI or above, using all censuses from 2005 to 2024 and estimators robust to heterogeneous effects across cohorts (Appendix Table~\ref{tab:estimators}, Panel C). This design uses unshaken villages elsewhere as controls and so relies on the location of earthquakes being unrelated to conflict trends. Averaged over all post-earthquake censuses, the estimates are close to zero: $0.26$ points ($-0.77$ to $1.29$) with the estimator of \citet{CallawaySantAnna2021}, $-0.56$ points ($-1.62$ to $0.50$) with that of \citet{BorusyakJaravelSpiess2024}, and $-0.21$ points ($-1.32$ to $0.91$) with that of \citet{deChaisemartinDHaultfoeuille2022}. In the first census after the earthquake, these estimators and that of \citet{SunAbraham2021} show declines of 1.1 to 1.8 points. The pre-earthquake coefficients, however, show that conflict in villages about to be shaken was already falling relative to unshaken villages by a similar amount: the first placebo of \citet{deChaisemartinDHaultfoeuille2022}, which compares the census two periods before the switch with the census just before it, is $2.93$ points ($1.37$ to $4.49$), and the Sun--Abraham coefficient two censuses before, relative to the census just before, is $2.88$ points ($1.43$ to $4.34$). The decline after the earthquake therefore continues a pre-existing trend and cannot be read as an effect of the earthquake. The within-earthquake design, which compares villages of the same episode, shows the same pre-earthquake pattern in weaker form.
+The estimate comes from the two 2018 episodes, Lombok ($-6.5$ points) and Palu ($-7.2$ points); the other six average $+0.4$ points. The same comparison in the preceding pair of censuses, before any of these earthquakes, gives $-1.24$ points ($-4.61$ to $2.12$). The negative estimate is therefore no larger than the difference that already separated damaging and felt villages before the earthquakes.
 
-Restricting the global design to the 19 sequences centred in Indonesia gives $-3.43$ points ($-10.44$ to $3.59$) on a baseline of 5.5 percent (Appendix Table~\ref{tab:explore}). Eleven of the 19 contrasts are exactly zero, and the estimate rests largely on the 2004 Aceh tsunami and the 2005 Nias earthquake: without them it is $-0.85$ points. The decline after the Aceh tsunami coincides with the 2005 peace agreement between the government and the Free Aceh Movement, which the tsunami helped to bring about \citep{WaizeneggerHyndman2010}, so the two cannot be separated with these data.
+\subsection{What the estimate does and does not reflect}
 
-The Indonesian design has little power. Its minimum detectable effect, computed from placebo census pairs before the plan was frozen, is 69 percent of the baseline, against 41 percent in the global design. Its outcome also differs in construct and timing from the global one. It does not show a rise in reported communal fights: under its assumptions, the interval excludes rises larger than 1.6 points, or 41 percent of the baseline. It cannot, on its own, establish whether media reporting biases the global estimate.
+Table~\ref{tab:threats} collects the analyses that address each threat in Section~\ref{sec:design}. All except the primary estimate and the placebo are exploratory and were written to a deviation log before they were run.
+
+\begin{table}[t]
+\centering
+\caption{Threats to identification: within-earthquake estimates under alternative samples, comparisons and measures}
+\label{tab:threats}
+\small
+\resizebox{\textwidth}{!}{\input{tables/tab_id_ancaman.tex}}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+\textit{Notes:} Estimates in percentage points; outcome: change in the indicator for a reported mass fight unless stated. Intervals from randomization inference over 1,000 placebo census pairs, as in Table~\ref{tab:main}, except where noted. $^{c}$Stacked regression of the indicator on damaging-by-census-relative-to-earthquake dummies with unit-by-episode and episode-by-census fixed effects; standard errors clustered by district. $^{d}$Coefficient per MMI unit; villages from MMI IV upwards in the eight episodes (15,892 villages); first-stage coefficient on log hypocentral distance $-2.09$, $F = 529$ with district clusters and 334 with episode clusters; interval from district-clustered standard errors. Matching: up to three felt villages per damaging village, same episode and province, same indicator of a fight in any census before the census before, nearest log population. Change in missing answers: indicator for a missing mass-fight answer. First stage inside recall: outcome is a reported earthquake with losses; episodes whose start lies inside the disaster recall period of the census after.
+\end{minipage}
+\end{table}
+
+Differential trends. Matching each damaging village to felt villages of the same province with the same history of fights and similar population gives $-1.39$ points ($-5.83$ to $3.06$). Restricting felt villages to the same province gives $-0.74$ points. In the stacked event study, damaging villages had 1.68 points ($-1.28$ to $4.64$) more conflict, relative to felt villages, two censuses before the earthquake than in the census just before it. These estimates and the placebo point the same way: if anything, conflict in damaging villages was already falling before the earthquakes, which would bias the primary estimate downward.
+
+Census timing and coincident shocks. Nationwide, the share of villages reporting a mass fight rose from 2.4 percent in 2005 to 4.0 percent in 2018, fell to 2.1 percent in 2021 and stood at 2.8 percent in 2024. A national dip cancels in a within-earthquake comparison only if damaging and felt villages share it. The two 2018 episodes measure the post-earthquake period in June 2020 to June 2021; the three episodes of 2022--23 measure the pre-earthquake period in the same months. Restricting the sample to the three episodes whose recall windows avoid the pandemic gives $0.22$ points ($-2.97$ to $3.41$); excluding the 2018 episodes gives $0.36$ points ($-2.23$ to $2.95$). Removing the coastal villages of Palu, which the tsunami struck, leaves the estimate at $-1.57$ points, so the tsunami does not drive the negative sign. Excluding West Sumatra, where the 2011 questionnaire changed, gives $-1.93$ points.
+
+Measurement. Using only the variation in intensity that distance to the hypocentre predicts, the two-stage least squares estimate is $0.00$ points per MMI unit ($-0.96$ to $0.96$), with a first-stage $F$ statistic above 500. Missing answers do not change differentially: the contrast is $-0.14$ points ($-0.51$ to $0.23$), and no damaging village has a missing answer in the census after. Fights with deaths, which leave less room for the respondent's judgement, change by $-0.42$ points ($-1.46$ to $0.63$).
+
+Spillovers. Felt villages do not differ from villages shaken below MMI IV ($-0.14$ points, $-1.14$ to $0.86$), as prediction P5 requires; there is no sign that the earthquake displaced fights into the felt area.
+
+\subsection{Other estimators}
+
+Appendix Table~\ref{tab:estimators} re-estimates the contrast with regression estimators. A stacked regression with unit-by-episode and episode-by-census fixed effects reproduces the estimate; a wild cluster bootstrap over the eight episodes gives an interval of $-4.50$ to $1.16$ points. A different design compares villages first shaken at MMI VII or above with villages never shaken at MMI VI or above, using all censuses from 2005 to 2024 and estimators robust to heterogeneous effects across cohorts. This design uses unshaken villages elsewhere as controls and so relies on earthquake locations being unrelated to conflict trends. Averaged over all post-earthquake censuses, the estimates are close to zero: $0.26$ points ($-0.77$ to $1.29$) with the estimator of \citet{CallawaySantAnna2021}, $-0.56$ points ($-1.62$ to $0.50$) with that of \citet{BorusyakJaravelSpiess2024}, and $-0.21$ points ($-1.32$ to $0.91$) with that of \citet{deChaisemartinDHaultfoeuille2022}. In the first census after the earthquake these estimators and that of \citet{SunAbraham2021} show declines of 1.1 to 1.8 points, but the pre-earthquake coefficients show a decline of similar size before the earthquake: the first placebo of \citet{deChaisemartinDHaultfoeuille2022}, which compares the census two periods before the switch with the census just before it, is $2.93$ points ($1.37$ to $4.49$), meaning that conflict was already falling. The post-earthquake decline continues a pre-existing trend.
+
+\subsection{Mechanisms}
+
+The opportunity-cost channel (P4) predicts that property crime rises relative to violent crime. Reported theft changes by $-0.52$ points on a mean of 44.8 percent and assault by $-1.53$ points on a mean of 7.6 percent (Table~\ref{tab:main}). Theft therefore rises relative to assault by 1.0 point, the predicted sign, but the interval of this difference runs from $-7.0$ to $9.0$ points, so the channel is not established. Prediction P5 holds, as reported above. The census cannot separate cooperation from contests over aid, because both operate within the twelve months it observes and aid received is not recorded.
+
+\subsection{A media-based event measure}
+
+ACLED \citep{Raleigh2010} records riots, protests and violence against civilians in Indonesia from 2015 with exact dates, which allows a monthly comparison of damaging and felt villages over the 24 months before and after the five earthquakes whose windows lie inside its coverage (Appendix Table~\ref{tab:acled}). The estimate for all events is $0.15$ points ($-0.98$ to $1.29$) on a baseline of 1.6 percent, with similar estimates for collective violence and protests. The pre-trend placebo, which compares months $-12$ to $-1$ with months $-24$ to $-13$, rejects ($-1.22$ points, $-1.96$ to $-0.49$), so this measure cannot bound the effect tightly either, but it shows no rise in recorded events.
 
 \subsection{Limitations}
 
-Five limitations bound the interpretation. First, internal validity rests on parallel changes within earthquakes. The pre-trend tests do not reject this assumption, but they have limited power, and a linear continuation of the small pre-earthquake trend widens the interval toward large decreases. Second, the estimand is an equal-weight average dominated by moderate earthquakes, measured on the extensive margin of lethal organized violence over three years. It cannot detect effects that spread evenly over a country, such as changes in national politics, or effects that appear after a decade, as in \citet{Bai2023}, and it is imprecise for the most destructive earthquakes and for places already in conflict. Third, the main outcome covers organized violence with at least one death, compiled from media reports; ACLED adds riots and protests without deaths, but only for recent earthquakes and with coverage that changes over time, and the Indonesian census covers them only coarsely. Fourth, the sample excludes countries in the current OECD membership, including Chile, Colombia, Mexico and Turkey, and most ShakeMaps come from the Atlas of reconstructed maps. Fifth, the pre-analysis plan was frozen and hashed in the project files before estimation but was not deposited with a third-party registry, and earlier versions of this project analysed PODES with village-panel designs that used unshaken villages as controls; the Indonesian companion design was specified anew but is not blind to those earlier results.
+Five limitations bound the interpretation. First, the design has eight earthquakes and little power: its minimum detectable effect is 69 percent of the baseline, and the interval cannot exclude declines of the size of the baseline. Second, the census observes each village for twelve months out of every three or four years. It cannot detect short-lived responses that end before the recall window of the census after, and it cannot measure the timing that would distinguish mechanisms. Third, the outcome is a yes-or-no report by the village head. It does not count fights, and its meaning may differ between a remote village and an urban ward. Fourth, the pandemic overlaps the windows of five of the eight earthquakes; the three earthquakes unaffected by it give an estimate close to zero but with an interval of $\pm 3.2$ points. Fifth, the pre-analysis plan was frozen and hashed in the project files before estimation but was not deposited with a third-party registry. Its primary hypothesis was a cross-country design (Appendix~\ref{app:global}), with the Indonesian design as a companion of low power, and earlier versions of this project analysed PODES with panel designs that used unshaken villages as controls. The Indonesian design was specified anew but is not blind to those earlier results.
 
-\section{Conclusion}\label{sec:conclusion}
+\section{Summary and Concluding Remarks}\label{sec:conclusion}
 
-Across 172 earthquakes in 47 non-OECD countries, damaging shaking changed the probability of organized violence over the following three years by $-0.06$ percentage points, with a confidence interval from $-3.1$ to $3.0$ points on a baseline of 10.1 percent. On average, local organized violence did not move by more than about 30 percent of its baseline, provided that damaging and felt cells would otherwise have followed parallel paths. The patterns that theories of state capacity, contests over aid and displacement predict are not detected, although the tests could only have detected large responses, and Indonesian village reports do not show a rise in communal fights.
+Across eight Indonesian earthquakes between 2006 and 2023, villages that suffered damaging shaking did not report more mass fights in the census after the earthquake than villages that felt the same earthquake. The primary estimate is $-1.4$ points with an interval from $-4.5$ to $1.6$ points on a baseline of 3.9 percent. The negative sign is most plausibly due to census timing: the two 2018 earthquakes are measured in the pandemic year, when reported fights fell nationwide, and the placebo in the preceding census pair is of similar size. The cleanest estimates, from the earthquakes whose recall windows avoid the pandemic and from the part of shaking that distance alone determines, are close to zero.
 
-These estimates are consistent with smaller average local effects of earthquakes on organized violence than some earlier estimates imply; the paper does not test why estimates differ. They do not show that earthquakes never matter for conflict. The most destructive earthquakes, places already in conflict, national politics and longer horizons remain open, and for the first two the point estimates here are positive but imprecise. For governments and donors, the evidence offers no support for planning relief on the expectation that the average damaged area will see a surge in organized violence, and no basis for ruling out such a surge after a catastrophe.
+The evidence is limited to the net effect over one to three years on the extensive margin of reported fights, in a design with eight earthquakes. It does not exclude moderate declines, effects that fade within a year, or effects that appear only in the most destructive disasters.
 
-Two extensions would sharpen the answer. Data on aid received by place would allow the contest-over-prizes channel to be tested directly rather than through its timing. And event data that record non-lethal collective violence would show whether earthquakes change the lower end of the distribution of violence, which UCDP does not cover.
+For disaster agencies, the interval offers no support for planning relief on the expectation that damaged villages will see a surge in communal fights in the years after an earthquake: an increase larger than about 23 villages with a fight among the 1,395 damaged villages in this sample is excluded under the design's assumptions. It also offers no basis for expecting the shared hardship of a disaster to make fights rarer. For researchers who use village censuses, the results show that the timing of recall windows relative to the event, and changes in recall periods across rounds, need to be built into the design before treatment effects are estimated.
+
+Two extensions would sharpen the answer. Census rounds fielded closer to the earthquakes, such as the intermediate PODES updates of 2019 and 2020, would measure the Lombok and Palu earthquakes before the pandemic. And data on aid received by village would allow the contest-over-prizes channel to be tested directly rather than inferred from the net effect.
 
 \section*{Declaration of generative AI use}
 
@@ -295,129 +306,49 @@ During the preparation of this work the author used Claude (Anthropic) to write 
 \renewcommand{\thetable}{A\arabic{table}}
 \setcounter{table}{0}
 
-\section{Choice of the primary outcome}\label{app:gate}
-
-Before the pre-analysis plan was frozen, I computed the minimum detectable effect (MDE) of twelve candidate specifications from placebo dates only. Following a stopping rule written and hashed before the computation, the selected specification is the highest-ranked candidate whose MDE is at most 50 percent of its baseline (the pre-period mean in damaging cells) and whose mean placebo estimate is within 0.25 standard errors of zero. Candidates were ranked by how closely they answer the question: the full population before conflict-prone cells, finer units before coarser ones, and indicators before counts. The candidate ranked first, the monthly indicator restricted to precisely located events, met the power criterion but not the bias criterion, so the rule selected the second. Under the baseline definition used in the first round of power calculations (all footprint cells and months), the MDE of the selected outcome is 65.8 percent rather than 41 percent. If no candidate had passed, the plan would have registered the first candidate and framed the paper as a bounded null.
-
-\begin{table}[h]
-\centering
-\caption{Candidate specifications and the stopping rule}
-\label{tab:gate}
-\small
-\resizebox{\textwidth}{!}{\input{tables/tab_gerbang.tex}}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} MDE $= 2.80 \times$ the standard deviation of the estimator over 1,000 placebo main-shock dates. Baseline: pre-period mean of the outcome in damaging cells under placebo dates, equal weight across sequences (10.6 percent for the selected outcome; 10.1 percent at the actual dates). ``Prone'' restricts to cells with an event in months $-120$ to $-37$. Sequences: average number contributing per placebo draw.
-\end{minipage}
-\end{table}
-
 \section{Additional results}
 
 \begin{table}[h]
 \centering
-\caption{Exploratory analyses outside the pre-analysis plan}
-\label{tab:explore}
-\small
-\resizebox{\textwidth}{!}{\input{tables/tab_eksplorasi.tex}}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} All analyses were written to the deviation log before they were run and are reported in full. Outcome $Y^1$ and RI inference as in Table~\ref{tab:main} unless noted. Trend-adjusted: four 18-month windows; the estimate subtracts twice the change between the two pre-earthquake windows. Population majority at MMI VII: damaging cells in which at least half of the 2005 population experienced MMI VII or above. Destructive sequences: at least 100,000 people in damaging cells experienced MMI VII or above. Log events: $\log(1+\text{events})$ after minus before, in log points. P4 difference: theft minus assault, Indonesian primary episodes, RI over census pairs.
-\end{minipage}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{Alternative estimators}
-\label{tab:estimators}
-\small
-\resizebox{\textwidth}{!}{\input{tables/tab_estimator.tex}}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} Exploratory analyses, written to the deviation log before they were run. Panel A: the two-period stacked panel of damaging (MMI $\geq$ VII) and felt (MMI IV--V) cells, outcome as in Table~\ref{tab:main}; the equal-weight version reproduces equation~\ref{eq:tau}; the wild cluster bootstrap (Webb weights, 9,999 replications) is run on the equivalent first-difference regression; the Poisson model uses event counts in the 36-month windows and drops cells without events in both windows; the dose row uses all footprint cells including MMI VI. Panel B: the eight primary episodes; event study on up to four censuses per episode, villages clean over the whole window. Panel C: lineage units first shaken at MMI $\geq$ VII between the 2005 and 2024 censuses (cohorts by first post-earthquake census) against units never shaken at MMI $\geq$ VI in 2002--2024; units shaken before the 2005 census or only at MMI VI are excluded; outcome: mass fight reported; standard errors clustered by district (2005 boundaries).
-\end{minipage}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{Isolating the effect of shaking}
-\label{tab:isolation}
-\small
-\resizebox{\textwidth}{!}{\input{tables/tab_isolasi.tex}}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} Exploratory analyses, written to the deviation log before they were run. Outcome $Y^1$ (Panel A) or a reported mass fight (Panel B) unless noted. 2SLS: change in the outcome regressed on cell or village MMI, instrumented by log hypocentral distance to the main shock, with earthquake fixed effects and equal weights per earthquake; standard errors clustered by sequence (Panel A) or district (Panel B). Distance-predicted contrast: MMI predicted from log hypocentral distance by a regression within each sequence; damaging if the prediction is at least VII, felt if between IV and VI. Tsunami potential: the USGS ComCat flag for large events in oceanic regions, which does not indicate that a tsunami occurred. Matched comparison: up to three felt units per damaging unit in the same earthquake and country (province in Panel B), with the same conflict history before the pre-period and the closest population. Reporting tests: within-sequence difference in the change from before to after the earthquake between events in damaging and felt cells, in the 19 sequences with events in all four groups; bootstrap intervals. Other inference by randomization as in Tables~\ref{tab:main} and~\ref{tab:indonesia}.
-\end{minipage}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{ACLED events as outcome}
-\label{tab:acled}
-\small
-\resizebox{\textwidth}{!}{\input{tables/tab_acled.tex}}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} Exploratory analyses, written to the deviation log before they were run. ACLED events with location precision 1--2, from the complete ACLED event file for all countries, January 1997 to 8 November 2025 (2,831,851 events, retrieved on 8 November 2026). Panel A: contrast as in Table~\ref{tab:main} with an indicator for at least one ACLED event; cells are kept only if their country is covered by ACLED over the whole window, and sequences only if the country of their most populous damaging cell is covered at the actual date; randomization inference draws placebo dates within each sequence's covered months; the last column reports the mean of the 1,000 placebo estimates; pre-period mean of damaging cells for all events 50.8 percent. Political violence: battles, explosions and remote violence, violence against civilians. Panel B: village lineage units (Figure~\ref{fig:villagemap}); events assigned to exactly one unit by point in polygon; five episodes with complete 24-month windows in 2015--2025 (Lombok and Central Sulawesi 2018, West Java 2022, Maluku and offshore Sumatra 2023); collective violence: riots, violence against civilians, battles, explosions; pre-period mean of damaging villages 1.6 percent; inference by randomization over episode dates and leave-one-episode-out ranges.
-\end{minipage}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{Effect sizes in the closest studies, relative to their baselines}
-\label{tab:benchmark}
-\small
-\resizebox{\textwidth}{!}{\input{tab_tolok_ukur.tex}}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} Relative effect: estimate divided by the sample mean of the outcome reported in the study \citep[mean 0.0367 in][]{Amarasinghe2026}, the percentage reported by the study \citep{Bai2023}, or $\exp(b)-1$ for a negative-binomial coefficient \citep{Brancati2007}. The comparison with the $\pm$30 percent bound of this paper is approximate: units, horizons and constructs differ, and this paper's bound holds under parallel trends. Studies whose baseline could not be verified from their published text are omitted.
-\end{minipage}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{Balance on characteristics that do not depend on the outcome}
-\label{tab:balance}
-\small
-\input{tables/tab_keseimbangan.tex}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} Means across all cells in each group, and equal-weight average across sequences of the within-sequence difference, after the cleaning rule. Standardized difference: within-sequence difference divided by the pooled standard deviation.
-\end{minipage}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{Sensitivity to violations of parallel trends}
-\label{tab:honest}
-\small
-\input{tables/tab_honestdid.tex}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} Average of the six post-earthquake bins in Figure~\ref{fig:event}, in percentage points per month. Relative-magnitude bounds of \citet{RambachanRoth2023}: post-earthquake violations of parallel trends are at most $\bar{M}$ times the largest violation between consecutive pre-earthquake bins. Covariance from 2,000 bootstrap resamples of sequences. The target differs from $Y^1$; Appendix Table~\ref{tab:explore} reports a trend-adjusted version of $Y^1$.
-\end{minipage}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{Most influential earthquake sequences}
-\label{tab:influence}
-\small
-\input{tables/tab_pengaruh.tex}
-\begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} The five sequences whose removal changes the main estimate the most. $d_s$ is the within-sequence contrast in equation~\ref{eq:tau}.
-\end{minipage}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{Indonesian earthquake episodes}
+\caption{Earthquake episodes between the 2005 and 2024 censuses}
 \label{tab:episodes}
 \small
 \resizebox{\textwidth}{!}{\input{tables/tab_episode.tex}}
 \begin{minipage}{\textwidth}\footnotesize\smallskip
-\textit{Notes:} Episodes between the 2005 and 2024 PODES censuses with damaging and felt villages. Province: most common province among damaging villages. Horizon: months from the earthquake to the first day of the next census. Damaging and felt villages: before removing villages shaken by other episodes. First stage and mass fight: within-episode difference, damaging minus felt villages, in the change of the share reporting an earthquake with losses and a mass fight in the past year.
+\textit{Notes:} All eleven episodes with at least one damaging (MMI $\geq$ VII) and one felt (MMI IV--V) village. Horizon: months from the start of the episode to the first day of the next enumeration. Damaging and felt villages before the contamination rule. First stage and mass fight: within-episode difference between damaging and felt villages in the change of the indicator, after the contamination rule, in percentage points.
 \end{minipage}
 \end{table}
 
-\clearpage
+\begin{table}[h]
+\centering
+\caption{Regression and staggered-adoption estimators}
+\label{tab:estimators}
+\small
+\resizebox{\textwidth}{!}{\input{tables/tab_id_estimator.tex}}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+\textit{Notes:} Outcome: indicator for a reported mass fight, in percentage points. Panel A: stacked panel of the eight primary episodes (pre and post census per episode, or all censuses for the event study), damaging and felt villages, with unit-by-episode and episode-by-census fixed effects; equal weight per episode except in the event study. The wild cluster bootstrap uses Webb weights over the eight episodes on the first-differenced form. Panel B: all village units, 2005--2024 censuses; treated units are first shaken at MMI $\geq$ VII between two censuses; controls are never shaken at MMI $\geq$ VI; standard errors clustered by district. The placebo of de Chaisemartin and D'Haultf\oe{}uille is measured backward from the census before the switch, so a positive value means the outcome was falling before the earthquake. All analyses in this table are exploratory.
+\end{minipage}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{ACLED events in damaging and felt villages}
+\label{tab:acled}
+\small
+\input{tables/tab_id_acled.tex}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+\textit{Notes:} ACLED events with location precision 1--2 assigned to village units; indicator for at least one event in months 0--23 minus months $-24$ to $-1$; five episodes with complete windows inside 2015--2025. Pre-trend placebo: months $-12$ to $-1$ versus $-24$ to $-13$. Randomization inference over 1,000 placebo dates. Exploratory.
+\end{minipage}
+\end{table}
+
+\section{The cross-country design in the pre-analysis plan}\label{app:global}
+
+The pre-analysis plan registered a second, cross-country design as its primary hypothesis. It compares $0.5^\circ$ grid cells with damaging and felt shaking within 172 earthquake sequences in 47 non-OECD countries (1992--2022), with organized violence from the UCDP Georeferenced Event Dataset \citep{SundbergMelander2013} as the outcome. Its primary estimate is $-0.06$ percentage points (95\% CI $-3.11$ to $2.98$) on a baseline of 10.1 percent. That design measures lethal organized violence recorded by the media rather than communal fights reported by village heads, and it is reported in full in a companion paper.
+
 \section{Pre-analysis plan}\label{app:pap}
 
-The plan below is reproduced verbatim from the file whose SHA-256 hash was recorded when it was frozen. Section numbers refer to the plan itself.
+The plan below was frozen on 8 November 2026 before outcomes were linked to actual earthquake dates; its SHA-256 hash and the hashes of the code frozen with it are recorded in the replication package. Section 4 of the plan specifies the Indonesian design analysed in this paper.
 
-\begingroup\small\sloppy
 \input{pap_v1_lampiran.tex}
-\endgroup
 
 \end{document}

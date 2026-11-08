@@ -63,11 +63,14 @@ shell cd /private/tmp && `PY' "`D'/g5_08_acled_global.py"
 shell cd /private/tmp && `PY' "`D'/g5_09_global_indonesia.py"
 shell cd /private/tmp && `PY' "`D'/g5_10_isolasi_global.py"
 shell cd /private/tmp && `PY' "`D'/g5_11_isolasi_indonesia.py"
+* census timing and recall windows (data-generating process, E48-E52)
+shell cd /private/tmp && `PY' "`D'/g5_12_dgp_indonesia.py"
 
 * G6: tables, figures, manuscript
 cd "/Users/billytulungen/PhD Project/2. paper 1"
 shell cd /private/tmp && `PY' "`D'/g6_01_tabel_gambar.py"
 shell cd /private/tmp && `PY' "`D'/g6_02_peta_desa_mmi.py"
+shell cd /private/tmp && `PY' "`D'/g6_03_tabel_indonesia.py"
 shell bash "/Users/billytulungen/PhD Project/2. paper 1/6. paper/bangun.sh"
 
 display "00_master selesai: $S_DATE $S_TIME"
