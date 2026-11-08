@@ -253,6 +253,8 @@ def tab_explore(X: pd.DataFrame) -> None:
            ("E12_P4_pencurian_minus_penganiayaan", "E12. Indonesia: theft minus assault (P4)", "ep"),
            ("E23_pembanding_sejarak", "E23. Felt cells no farther from the epicentre than damaging cells", "seq"),
            ("E24_pembanding_pita_VI", "E24. Comparison: MMI VI cells instead of felt cells", "seq"),
+           ("E35_H1_indonesia", "E35. Global design, Indonesian sequences only (Indonesian cells)", "seq"),
+           ("E37_pratren_indonesia", "E37. Same, pre-trend placebo", "seq"),
            ("E25_rm", "E25. HonestDiD $\\Delta^{RM}$: largest $\\bar{M}$ excluding $-$1.9 / $+$1.9 pp per month", "hd"),
            ("E25_sd", "E25. HonestDiD $\\Delta^{SD}$, $M=0$ (linear trends allowed), pp per month", "hd")]
     U = X.set_index("estimand")
@@ -361,6 +363,37 @@ def tab_acled(Gl: pd.DataFrame, Id: pd.DataFrame) -> None:
                                      *rows, "\\bottomrule", "\\end{tabular}"]))
 
 
+def tab_isolation(Gl: pd.DataFrame, Id: pd.DataFrame) -> None:
+    """Isolating the effect of shaking (exploratory E38-E47)."""
+    U, V = Gl.set_index("estimand"), Id.set_index("estimand")
+    rows = ["\\multicolumn{4}{l}{\\textit{A. Global design}} \\\\"]
+    lab = [("E38_2SLS_per_MMI", "Threat 1. 2SLS per MMI unit, instrument: log hypocentral distance", "iv"),
+           ("E39_bentuk_tereduksi_jarak", "Threat 1. Damaging vs felt as predicted from distance alone", "c"),
+           ("E40_tanpa_tsunami", "Threat 2. Excluding sequences flagged for tsunami potential", "c"),
+           ("E41_tanpa_covid", "Threat 2. Excluding sequences whose window overlaps 2020--21", "c"),
+           ("E42_indonesia_tanpa_aceh_nias", "Threat 2. Indonesian sequences, excluding Aceh 2004 and Nias 2005", "c"),
+           ("E43_pembanding_dicocokkan", "Threat 3. Matched felt cells (country, conflict history, population)", "c"),
+           ("E44_pelaporan_src", "Threat 4. Change in sources per event (number)", "rep"),
+           ("E44_pelaporan_prec", "Threat 4. Change in share of precisely located events", "rep")]
+    for k, t, kind in lab:
+        r = U.loc[k]
+        est = f"{r.estimasi:.2f}".replace("-", "$-$") if kind == "rep" and "src" in k else pp(r.estimasi)
+        cc = (f"[{r.ci_lo:.2f}, {r.ci_hi:.2f}]".replace("-", "$-$") if kind == "rep" and "src" in k
+              else ci(r.ci_lo, r.ci_hi))
+        rows.append(f"\\quad {t} & {est} & {cc} & {int(r.n)} \\\\")
+    rows += ["\\addlinespace", "\\multicolumn{4}{l}{\\textit{B. Indonesian villages (PODES)}} \\\\"]
+    lab = [("E45_2SLS_per_MMI_desa", "Threat 1. 2SLS per MMI unit, instrument: log hypocentral distance"),
+           ("E46_tanpa_lombok_palu", "Threat 2. Excluding Lombok and Palu 2018 (post census in 2021)"),
+           ("E46_tanpa_desa_pesisir_palu", "Threat 2. Excluding coastal villages of Palu 2018 (tsunami)"),
+           ("E47_pembanding_dicocokkan", "Threat 3. Matched felt villages (province, fight history, population)")]
+    for k, t in lab:
+        r = V.loc[k]
+        rows.append(f"\\quad {t} & {pp(r.estimasi)} & {ci(r.ci_lo, r.ci_hi)} & {int(r.n)} \\\\")
+    write("tab_isolasi.tex", "\n".join(["\\begin{tabular}{lccc}", "\\toprule",
+                                       " & Estimate & 95\\% CI & Sequences / episodes \\\\", " & (pp) & & (villages for 2SLS) \\\\",
+                                       "\\midrule", *rows, "\\bottomrule", "\\end{tabular}"]))
+
+
 def fig_event(G: pd.DataFrame) -> None:
     U = G[(G.spesifikasi == "utama") & G.estimand.str.startswith("ES_")].copy()
     U["b"] = U.estimand.str[3:].astype(int)
@@ -436,10 +469,13 @@ def main() -> None:
     tab_episodes(pd.read_csv(TB / "g2_04_episode_indonesia.csv"), pd.read_csv(TB / "g4_02_per_episode.csv"))
     per = pd.read_csv(TB / "g4_01_per_urutan.csv")
     tab_influence(per)
-    tab_explore(pd.concat([pd.read_csv(TB / "g5_02_eksplorasi.csv"), pd.read_csv(TB / "g5_05_eksplorasi_lanjutan.csv"),
+    g9 = pd.read_csv(TB / "g5_09_global_indonesia.csv").rename(columns={"ci_ri_lo": "ci_lo", "ci_ri_hi": "ci_hi",
+                                                                        "n_urutan": "n"})
+    tab_explore(pd.concat([pd.read_csv(TB / "g5_02_eksplorasi.csv"), pd.read_csv(TB / "g5_05_eksplorasi_lanjutan.csv"), g9,
                            honest_rows(pd.read_csv(TB / "g5_06_honestdid_halus.csv"))], ignore_index=True))
     tab_estimators(pd.read_csv(TB / "g5_04_estimator_alternatif.csv"))
     tab_acled(pd.read_csv(TB / "g5_08_acled_global.csv"), pd.read_csv(TB / "g5_07_acled_indonesia.csv"))
+    tab_isolation(pd.read_csv(TB / "g5_10_isolasi_global.csv"), pd.read_csv(TB / "g5_11_isolasi_indonesia.csv"))
     fig_event(G)
     fig_coef(G, I)
     fig_map(pd.read_csv(TB / "g2_03_urutan_global.csv"), per)
