@@ -7,8 +7,8 @@ gelombang plasebo, kecuali disebut lain.
 
 Input : 5. output/tables/{g4_02_estimasi_indonesia, g5_04_estimator_alternatif, g5_05_eksplorasi_lanjutan,
         g5_07_acled_indonesia, g5_11_isolasi_indonesia, g5_12_dgp_linimasa, g5_12_dgp_indonesia,
-        g5_12_keseimbangan}.csv
-Output: 5. output/tables/tab_id_{linimasa,keseimbangan,ancaman,estimator,acled}.tex,
+        g5_12_keseimbangan, g5_13_wasit_indonesia, g5_13_per_episode, g5_13_bantuan, g5_13_covid}.csv
+Output: 5. output/tables/tab_id_{linimasa,keseimbangan,ancaman,estimator,acled,per_episode,tren,mekanisme}.tex,
         5. output/figures/fig_id_linimasa.pdf
 """
 import logging
@@ -108,16 +108,19 @@ def tab_balance(B: pd.DataFrame) -> None:
         *rows, "\\bottomrule", "\\end{tabular}"]))
 
 
-def tab_threats(I, X5, X11, X12, A) -> None:
+def tab_threats(I, X5, X11, X12, A, X13, CV) -> None:
     U = {**{k: ("ri", r) for k, r in I.set_index("estimand").iterrows()},
          **{k: ("x", r) for k, r in X5.set_index("estimand").iterrows()},
          **{k: ("x", r) for k, r in X11.set_index("estimand").iterrows()},
          **{k: ("x", r) for k, r in X12.set_index("estimand").iterrows()},
+         **{k: ("x", r) for k, r in X13.set_index("estimand").iterrows()},
+         **{k: ("x", r) for k, r in CV.set_index("estimand").iterrows()},
          **{k: ("a", r) for k, r in A.set_index("estimand").iterrows()}}
     groups = [
         ("A. Reference", [("I_H_konflik", "Primary estimate (pre-registered)")]),
         ("B. Unobserved differences between damaging and felt villages", [
             ("E26_I_PT_pasangan_sebelumnya_RI_sendiri", "Placebo: same comparison in the preceding census pair"),
+            ("E54a_estimasi_minus_plasebo", "Primary minus placebo, episodes with a preceding pair$^{e}$"),
             ("E18_indonesia_es_m2", "Stacked event study: two censuses before, relative to one before$^{c}$"),
             ("E47_pembanding_dicocokkan", "Felt villages matched on province, fight history and population"),
             ("I_R_provinsi_sama", "Felt villages in the same province only")]),
@@ -125,12 +128,15 @@ def tab_threats(I, X5, X11, X12, A) -> None:
             ("E50_tanpa_covid", "Episodes whose recall windows avoid COVID-19 (Yogyakarta, West Sumatra, Aceh)"),
             ("E46_tanpa_lombok_palu", "Excluding Lombok and Palu 2018"),
             ("E46_tanpa_desa_pesisir_palu", "Excluding coastal villages of Palu 2018 (tsunami)"),
-            ("I_R_tanpa_padang", "Excluding West Sumatra 2009 (2011 nagari questionnaire)")]),
+            ("I_R_tanpa_padang", "Excluding West Sumatra 2009 (2011 nagari questionnaire)"),
+            ("E57_pasangan_2018_2021", "Census pair 2018--2021 on other earthquakes' villages$^{f}$"),
+            ("E57_pasangan_2021_2024", "Census pair 2021--2024 on other earthquakes' villages$^{f}$")]),
         ("D. Measurement of exposure and outcome", [
             ("E45_2SLS_per_MMI_desa", "2SLS per MMI unit, instrument: log hypocentral distance$^{d}$"),
             ("E49_kontras_conf_kosong", "Change in missing mass-fight answers"),
             ("E51_tahap_pertama_gempa_dalam_ingatan", "First stage, episodes inside the disaster recall window"),
-            ("I_R_kematian", "Mass fight with deaths")]),
+            ("I_R_kematian", "Mass fight with deaths"),
+            ("E53_satu_desa_pra_sesudah", "Units with one member village in both censuses")]),
         ("E. Spillovers", [("I_P5_terasa_vs_luar", "Felt villages vs villages outside the felt area")])]
     rows = []
     for gi, (title, items) in enumerate(groups):
@@ -199,14 +205,86 @@ def tab_acled(Id: pd.DataFrame) -> None:
                                        "\\midrule", *rows, "\\bottomrule", "\\end{tabular}"]))
 
 
+def tab_per_episode(PE: pd.DataFrame) -> None:
+    rows = []
+    for _, r in PE.iterrows():
+        rows.append(f"{PROV.get(r.provinsi, r.provinsi)} {str(r.tanggal)[:4]} & {r.pasangan.replace('-', '--')} & "
+                    f"{int(r.n_T):,} & {int(r.n_C):,} & {pp(r.dY_T)} & {pp(r.dY_C)} & {pp(r.kontras)} & "
+                    f"{pp(r.plasebo_sebelumnya)} & {pp(r.tahap_pertama)} & [{pp(r.nonaktual_min)}, "
+                    f"{pp(r.nonaktual_maks)}] & {int(r.peringkat_aktual)} of {int(r.n_pasangan_nonaktual) + 1} \\\\")
+    write("tab_id_per_episode.tex", "\n".join([
+        "\\begin{tabular}{llrrrrrrrcc}", "\\toprule",
+        "Earthquake & Census & Damaging & Felt & $\\Delta$ fight & $\\Delta$ fight & Contrast & Placebo & First & "
+        "Other pairs & Rank of \\\\",
+        " & pair & villages & villages & damaging & felt & & & stage & (min, max) & actual \\\\", "\\midrule", *rows,
+        "\\bottomrule", "\\end{tabular}"]))
+
+
+def tab_trend(X13: pd.DataFrame, base: float) -> None:
+    U = X13.set_index("estimand")
+    rows = []
+    for M in ("0", "0.5", "1", "1.5", "2"):
+        r = U.loc[f"E54b_magnitudo_relatif_M{M}"]
+        rows.append(f"{M} & [{pp(r.loo_min)}, {pp(r.loo_max)}] & {ci(r.ci_lo, r.ci_hi)} & "
+                    f"{round(100 * r.ci_hi / base):d}\\% \\\\")
+    write("tab_id_tren.tex", "\n".join([
+        "\\begin{tabular}{cccc}", "\\toprule",
+        "$M$ & Identified set (pp) & 95\\% CI (pp) & Upper bound \\\\",
+        " & & & relative to baseline \\\\", "\\midrule", *rows, "\\bottomrule", "\\end{tabular}"]))
+
+
+def tab_mechanisms(AD: pd.DataFrame, X13: pd.DataFrame) -> None:
+    lab = {"aid_comm": "Aid from residents", "aid_vgov": "Aid from village government",
+           "aid_kab": "Aid from district government", "aid_prov": "Aid from provincial government",
+           "aid_center": "Aid from central government", "aid_nongov": "Aid from non-government sources",
+           "dis_any": "Any disaster with losses (past 3 years)", "aid_worst_eq": "Worst disaster was an earthquake"}
+    A = AD[(AD.bagian == "E56a") & (AD.ukuran == "level_sesudah")]
+    rows = ["\\multicolumn{5}{l}{\\textit{A. Disaster relief reported in the census after (share of villages)}} \\\\",
+            " & \\multicolumn{2}{c}{Yogyakarta 2006 (2008)} & \\multicolumn{2}{c}{West Sumatra 2009 (2011)} \\\\",
+            " & Damaging & Felt & Damaging & Felt \\\\"]
+    for k, t in lab.items():
+        a = A[(A.butir == k) & (A.ep == 64)]
+        b = A[(A.butir == k) & (A.ep == 84)]
+        f = lambda d, c: num(d[c].iat[0], 2) if len(d) else ""  # noqa: E731
+        rows.append(f"\\quad {t} & {f(a, 'rata_T')} & {f(a, 'rata_C')} & {f(b, 'rata_T')} & {f(b, 'rata_C')} \\\\")
+    B = AD[AD.bagian == "E56b"]
+    rows += ["\\addlinespace",
+             "\\multicolumn{5}{l}{\\textit{B. Change in mass fights, damaging villages by government aid, relative to "
+             "felt villages (pp)}} \\\\",
+             " & \\multicolumn{2}{c}{Yogyakarta 2006} & \\multicolumn{2}{c}{West Sumatra 2009} \\\\",
+             " & Estimate & Villages & Estimate & Villages \\\\"]
+    for k, t in (("T_bantuan_pemerintah_vs_C", "Damaging, with government aid"),
+                 ("T_tanpa_bantuan_pemerintah_vs_C", "Damaging, without government aid")):
+        a, b = B[(B.ukuran == k) & (B.ep == 64)].iloc[0], B[(B.ukuran == k) & (B.ep == 84)].iloc[0]
+        g = lambda r: f"{pp(r.beda)} {ci(r.ci_lo, r.ci_hi)}" if pd.notna(r.beda) else "--"  # noqa: E731
+        rows.append(f"\\quad {t} & {g(a)} & {int(a.n_T)} & {g(b)} & {int(b.n_T)} \\\\")
+    U = X13.set_index("estimand")
+    rows += ["\\addlinespace",
+             "\\multicolumn{5}{l}{\\textit{C. Change in mass fights by reported cause, damaging vs felt (pp), seven "
+             "episodes with a census before from 2008}} \\\\",
+             " & Estimate & 95\\% CI (RI) & $p$ (RI) & \\\\"]
+    for c, t in (("prop", "Property"), ("power", "Power"), ("love", "Romance"), ("ideo", "Ideology or belief"),
+                 ("crowd", "Crowds or sport"), ("oth", "Other")):
+        r = U.loc[f"E56c_sebab_{c}"]
+        rows.append(f"\\quad {t} & {pp(r.estimasi)} & {ci(r.ci_lo, r.ci_hi)} & {r.p_ri:.2f} & \\\\")
+    write("tab_id_mekanisme.tex", "\n".join(["\\begin{tabular}{lcccc}", "\\toprule", *rows, "\\bottomrule",
+                                             "\\end{tabular}"]))
+
+
 def main() -> None:
     L = pd.read_csv(TB / "g5_12_dgp_linimasa.csv")
     tab_timeline(L)
     fig_timeline(L)
     tab_balance(pd.read_csv(TB / "g5_12_keseimbangan.csv"))
     A = pd.read_csv(TB / "g5_04_estimator_alternatif.csv")
+    X13 = pd.read_csv(TB / "g5_13_wasit_indonesia.csv")
     tab_threats(pd.read_csv(TB / "g4_02_estimasi_indonesia.csv"), pd.read_csv(TB / "g5_05_eksplorasi_lanjutan.csv"),
-                pd.read_csv(TB / "g5_11_isolasi_indonesia.csv"), pd.read_csv(TB / "g5_12_dgp_indonesia.csv"), A)
+                pd.read_csv(TB / "g5_11_isolasi_indonesia.csv"), pd.read_csv(TB / "g5_12_dgp_indonesia.csv"), A,
+                X13, pd.read_csv(TB / "g5_13_covid.csv"))
+    tab_per_episode(pd.read_csv(TB / "g5_13_per_episode.csv"))
+    I = pd.read_csv(TB / "g4_02_estimasi_indonesia.csv").set_index("estimand")
+    tab_trend(X13, float(I.loc["I_H_konflik", "dasar_pra_T"]))         # pre-earthquake mean, damaging villages
+    tab_mechanisms(pd.read_csv(TB / "g5_13_bantuan.csv"), X13)
     tab_estimators(A)
     tab_acled(pd.read_csv(TB / "g5_07_acled_indonesia.csv"))
 

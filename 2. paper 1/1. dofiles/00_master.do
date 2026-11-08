@@ -65,6 +65,7 @@ shell cd /private/tmp && `PY' "`D'/g5_10_isolasi_global.py"
 shell cd /private/tmp && `PY' "`D'/g5_11_isolasi_indonesia.py"
 * census timing and recall windows (data-generating process, E48-E52)
 shell cd /private/tmp && `PY' "`D'/g5_12_dgp_indonesia.py"
+shell cd /private/tmp && `PY' "`D'/g5_13_wasit_indonesia.py"
 
 * G6: tables, figures, manuscript
 cd "/Users/billytulungen/PhD Project/2. paper 1"
