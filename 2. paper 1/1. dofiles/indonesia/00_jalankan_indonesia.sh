@@ -14,7 +14,7 @@
 set -euo pipefail
 ROOT="/Users/billytulungen/PhD Project/2. paper 1"
 C="$ROOT/1. dofiles/indonesia"
-ARS="/Users/billytulungen/GDrive/01. Arsip/PhD Project/15. gempa konflik (gabungan)/12. paper 1 baru"
+ARS="$ROOT/00. input/hulu_crosswalk_beku/12. paper 1 baru"   # 8 Nov 2026: salinan beku (SHA-256 identik dengan arsip)
 PY="$HOME/gis-env/bin/python3 -I"
 L="$ROOT/2. log/00_jalankan_indonesia.log"
 MULAI="${1:-}"

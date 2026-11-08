@@ -51,7 +51,7 @@ PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
 CD = PROJECT_ROOT / "4. cleandata"
 QA = PROJECT_ROOT / "quality_reports" / "qa" / "01i_dua_versi_qa.md"
 PODES = Path("/Users/billytulungen/PhD Project/2. paper 1/00. input/PODES")
-ARS = Path("/Users/billytulungen/GDrive/01. Arsip/PhD Project/15. gempa konflik (gabungan)")  # G1 7 Nov 2026: hulu dari proyek 13, 14, dan a3 dibaca dari arsip (hanya baca)
+ARS = Path("/Users/billytulungen/PhD Project/2. paper 1/00. input/hulu_crosswalk_beku")  # 8 Nov 2026: salinan beku (SHA-256 identik) masukan hulu proyek 13, 14, Cassidy, a3; dulu dibaca dari arsip Drive
 CAS = ARS / "14. gempa konflik/3. temp/cassidy_repro"
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(message)s", datefmt="%H:%M:%S",
                     handlers=[logging.FileHandler(PROJECT_ROOT / "2. log" / "01i_dua_versi_induk.log", mode="w"),

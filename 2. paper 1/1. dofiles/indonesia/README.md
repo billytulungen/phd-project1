@@ -36,7 +36,7 @@ Python `~/gis-env/bin/python3 -I` (3.11; geopandas 1.1.3, rasterio 1.4.4, shapel
 
 ## Dua masukan yang belum dibangun dari data mentah
 
-1. **Suara crosswalk lain di 01h, 01h2, 01i.** Skrip membaca berkas proyek 14 (`panel_units`, `lineage_members_v1`, `relasi`, `kepmendagri2025_desa`, `village_locations`), Cassidy repro (`cassidy_links_ids.dta`, `podes{w}_village.dta`), proyek 13 (`lineage.parquet`), dan a3 (`crosswalk_trace2005_a3.csv`, `chain_crosswalk_to_2005.csv`). Semuanya dibaca langsung dari arsip (konstanta `ARS`), tidak disalin. Rantai pembuat proyek 13, 14, dan Cassidy bisa dibangun dari `0. dataset`. Rantai a3 butuh drive BILLY.
+1. **Suara crosswalk lain di 01h, 01h2, 01i.** Skrip membaca berkas proyek 14 (`panel_units`, `lineage_members_v1`, `relasi`, `kepmendagri2025_desa`, `village_locations`), Cassidy repro (`cassidy_links_ids.dta`, `podes{w}_village.dta`), proyek 13 (`lineage.parquet`), dan a3 (`crosswalk_trace2005_a3.csv`, `chain_crosswalk_to_2005.csv`). Sejak 8 Nov 2026 dibaca dari salinan beku `00. input/hulu_crosswalk_beku` (SHA-256 identik dengan arsip; keputusan 13). Rantai pembuat proyek 13, 14, dan Cassidy bisa dibangun dari `0. dataset`. Rantai a3 butuh drive BILLY.
 2. **01g (tautan PODES 2000/2003).** CW2 di arsip memakai keluaran 01g tanggal 28 Okt 2026, dibuat sebelum `podes05_gab` (5 Nov). Jalan ulang 01g pada 5 Nov dua kali kehabisan memori. Runner menyalin kedua berkas 28 Okt dari arsip (2,8 MB dan 0,6 MB). Skrip 01g ikut dipindah tetapi tidak dijalankan.
 
 ## Waktu jalan dan memori (Mac 8 GB, 7 Nov 2026)

@@ -1,0 +1,428 @@
+\subsection*{Pre-Analysis Plan v1: Earthquakes and
+Conflict}
+
+Paper 1 of the dissertation of Billy Thandy Tulungen, Faculty of
+Economics and Business, Universitas Indonesia. Frozen 8 November 2026.
+The SHA-256 of this file is recorded in \texttt{PAP\_v1.sha256}, written
+at freezing. Freezing was done by Claude under the author's written
+delegation of 8 November 2026 (``lanjut saja sampai jadi full paper.
+tidak perlu ijin saya'').
+
+No outcome has been paired with actual earthquake dates or actual PODES
+wave pairs before freezing. All power and design work used placebo dates
+or placebo wave pairs. The estimation code was written and tested on a
+placebo assignment before freezing. It refuses actual dates unless this
+file matches its recorded hash.
+
+\subsubsection*{1. Question}
+
+What happens to organized and communal violence after a strong
+earthquake, relative to what would have happened without it? How does
+the response vary with shaking intensity, time since the quake,
+distance, and type of violence?
+
+The conceptual framework (\texttt{kerangka\_konseptual.md}) does not
+sign the average effect. It lists four mechanisms, each with a testable
+prediction:
+
+\begin{itemize}
+\tightlist
+\item
+  M1, capacity and cooperation → P1;
+\item
+  M2, contest over aid and reconstruction rents → P2;
+\item
+  M3, policing and displacement → P3;
+\item
+  M4, opportunity cost → P4.
+\end{itemize}
+
+It also lists a damage-channel placebo (P5) and one moderator, prior
+organized violence.
+
+\subsubsection*{2. Data}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Exposure.} USGS ShakeMap grids (ComCat) for all M ≥ 5.5
+  earthquakes from 1989 to 2024 whose catalogue MMI is ≥ 6, sampled at
+  2.5′ and summarised per PRIO-GRID 0.5° cell (\texttt{g1\_01},
+  \texttt{g1\_02}). Sequences are formed with Gardner--Knopoff (1974)
+  windows. A cell's exposure in a sequence is its maximum MMI over
+  member events.
+\item
+  \textbf{Global outcome.} UCDP GED 26.1 events, 1989--2025, mapped to
+  cells and months (\texttt{g1\_03}). Cell attributes are GHS-POP 2005
+  population and Natural Earth 50m countries (\texttt{g1\_04}).
+\item
+  \textbf{Indonesian outcome.} PODES village census waves 2005, 2008,
+  2011, 2014, 2018, 2021 and 2024 (fieldwork April--June), harmonized to
+  stable village lineage units (2005 parents). The exposure for these
+  units comes from the same ShakeMaps, aggregated into earthquake
+  episodes (\texttt{1.\ dofiles/indonesia/}).
+\end{itemize}
+
+\subsubsection*{3. Global design (main)}
+
+\paragraph{3.1 Sample}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Eligible sequences.} A sequence is eligible if:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    its footprint has at least one populated cell with MMI ≥ 7 in a
+    non-OECD country;
+  \item
+    its main shock falls between January 1992 and December 2022.
+  \end{itemize}
+
+  There are 189 eligible sequences; 172 have both T and C cells after
+  cleaning.
+\item
+  \textbf{Cells.} Footprint cells in non-OECD countries are classed by
+  band:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    T: MMI ≥ 7, split into VII (7--8) and VIII (≥ 8);
+  \item
+    VI: 6 ≤ MMI \textless{} 7;
+  \item
+    C: 4 ≤ MMI \textless{} 6.
+  \end{itemize}
+\item
+  \textbf{Outer ring cells (R).} Land cells in non-OECD countries that
+  are queen-adjacent to the sequence footprint but not in it.
+\item
+  \textbf{Neighbour cells.} C cells adjacent to a T cell of the same
+  sequence. All other C cells are ``far''.
+\item
+  \textbf{Contamination.} A cell is dropped from sequence s if another
+  sequence shook it at MMI ≥ 6 within ±36 months of s.
+\end{itemize}
+
+\paragraph{3.2 Primary outcome and estimand
+(H1)}
+
+Let Y¹ be the indicator that a cell has at least one UCDP GED event (any
+location precision, any violence type) in months 0--35 after the main
+shock, minus the same indicator for months −36 to −1.
+
+For sequence s, d\_s is the mean of Y¹ over T cells minus its mean over
+C cells. The primary estimand is τ = (1/S) Σ\_s d\_s, over the sequences
+that have both T and C cells.
+
+H1 is two-sided: τ = 0. The primary outcome was selected by the stopping
+rule in \texttt{aturan\_berhenti\_daya\_global.md} (frozen before
+computation). Its placebo MDE is 4.4 percentage points on a pre-period T
+mean of 10.6\%.
+
+\paragraph{3.3 Mechanism estimands}
+
+These use the monthly indicator of at least one event (any precision),
+averaged over the window, minus the mean over months −36 to −1:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{P1 (emergency).} Window 0--6 months, T vs C. Prediction:
+  negative.
+\item
+  \textbf{P2 (reconstruction).} Window 7--36 months, T vs C. The P2 test
+  is the per-sequence difference between the reconstruction and
+  emergency contrasts. Prediction: positive.
+\item
+  \textbf{P3 (displacement).} Emergency window, neighbour C vs far C.
+  Prediction: positive. The Y¹ version is reported as well.
+\item
+  \textbf{P5 (felt-shaking placebo).} Y¹, C vs R. Prediction: zero. The
+  emergency-window version is reported as well.
+\item
+  \textbf{Moderator.} A cell is conflict-prone if it had at least one
+  GED event (any precision) in months −120 to −37 (truncated at January
+  1989). The moderator estimands are:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    the difference in the T − C contrast in Y¹ between prone and
+    non-prone cells;
+  \item
+    the same difference for the P2 contrast (prediction: positive).
+  \end{itemize}
+\item
+  \textbf{P4} cannot be tested with GED. It is tested in Indonesia
+  (section 4).
+\end{itemize}
+
+The mechanism family \{P1, P2 difference, P3 emergency, P5 Y¹, moderator
+P2\} is reported with Benjamini--Hochberg q-values over its five
+randomization-inference p-values.
+
+\paragraph{3.4 Descriptive estimands}
+
+These are reported but carry no confirmatory weight:
+
+\begin{itemize}
+\tightlist
+\item
+  the monthly-indicator contrast pooled over months 0--36;
+\item
+  dose bands VI, VII and VIII, each against C, on Y¹;
+\item
+  Y¹ by violence type: state-based, non-state, one-sided.
+\end{itemize}
+
+\paragraph{3.5 Robustness, each tied to a
+threat}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Code
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Threat addressed
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R1 & Y¹ restricted to events located within 25 km & Coarse location
+precision \\
+R2 & Monthly indicator within 25 km, pooled 0--36 & The round-1 outcome,
+for continuity \\
+R3 & Far C cells only as comparison & Spillovers into the comparison
+group \\
+R4 & Population-weighted (cells by population, sequences by T
+population) & Secondary estimand; per-person interpretation \\
+R5 & Separate estimates by ShakeMap era (Atlas vs real-time) & Exposure
+measurement and reporting \\
+R6 & 1° cells & Unit size and spatial misallocation \\
+R7 & All countries, including OECD & Population definition \\
+R8 & Leave-one-sequence-out range, and the five most influential
+sequences & Dependence on single events \\
+\end{longtable}
+}
+
+\subsubsection*{4. Indonesian village design
+(companion)}
+
+\paragraph{4.1 Sample}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Episodes.} Episodes from \texttt{04d} with start dates between
+  the 2005 and 2024 fieldwork. Episodes starting within 61 days after
+  the first day of any wave's fieldwork are excluded (ambiguous timing).
+  An episode must have at least one T unit (MMI ≥ 7) and one C unit (4 ≤
+  MMI \textless{} 6). This leaves 11 episodes.
+\item
+  \textbf{Pairs.} The pre wave is the last wave whose fieldwork began
+  before the episode; the post wave is the next one.
+\item
+  \textbf{Primary episodes.} Episodes with at least 10 T units and a
+  horizon (months from the quake to the post fieldwork) of at least 6
+  months. This leaves 8 episodes. The restriction was chosen before
+  freezing, using placebo power:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    equal-weight MDE over all 11 episodes: 265\% of the baseline;
+  \item
+    over the restricted set: 69\%;
+  \item
+    a horizon under 6 months leaves the post wave's 12-month recall
+    mostly before the quake.
+  \end{itemize}
+\item
+  \textbf{Contamination.} A unit is dropped from an episode if another
+  episode shook it at MMI ≥ 6 between 36 months before the pre-wave
+  recall window and the post-wave fieldwork.
+\end{itemize}
+
+\paragraph{4.2 Outcome and estimand}
+
+The outcome is the change between the pre and post waves in
+\texttt{conf\_any}: the village reports a mass fight in the past year.
+The estimand is the equal-weight average over primary episodes of the
+mean change for T units minus the mean change for C units.
+
+\paragraph{4.3 Other estimands}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{First stage.} \texttt{eq\_rep\_any}: the village reports an
+  earthquake with losses in the past 3 years. T − C. Prediction:
+  positive.
+\item
+  \textbf{P4.} \texttt{crime\_theft} and \texttt{crime\_assault}, T − C.
+  Prediction: theft rises relative to assault, and \texttt{conf\_any}
+  does not rise in the emergency phase. (Most horizons exceed 12 months,
+  so the PODES recall covers the reconstruction phase. This limits the
+  phase reading.)
+\item
+  \textbf{P5.} \texttt{conf\_any}, C vs R (MMI \textless{} 4 within the
+  ShakeMap extent).
+\item
+  \textbf{Secondary.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    all 11 episodes, equal weights;
+  \item
+    all 11 episodes, weighted by the number of T units;
+  \item
+    deaths in conflict (\texttt{conf\_death\_any}).
+  \end{itemize}
+\item
+  \textbf{Robustness.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    comparison units in provinces that contain T units of the same
+    episode;
+  \item
+    excluding Padang 2009, because of the 2011 nagari enumeration break
+    in West Sumatra.
+  \end{itemize}
+\item
+  \textbf{Placebo in time.} The same contrast over the wave pair
+  immediately before the actual pair.
+\end{itemize}
+
+\subsubsection*{5. Inference}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Randomization inference (primary).}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Global: 1,000 placebo assignments. Each eligible sequence gets a
+    main-shock month drawn uniformly from 1992-01 to 2022-12.
+    Non-eligible sequences stay at their dates as contaminants only.
+    Contamination is recomputed for every draw.
+  \item
+    Indonesia: 1,000 placebo assignments of a random adjacent wave pair
+    other than the actual one.
+  \item
+    The reported p-value is the share of placebo estimates whose
+    distance from the placebo mean is at least the distance of the
+    actual estimate.
+  \item
+    The 95\% interval is the estimate ± 1.96 × the placebo standard
+    deviation.
+  \item
+    Seeds: 20261107 (global) and 20261108 (Indonesia).
+  \end{itemize}
+\item
+  \textbf{Sequence bootstrap (global).} 2,000 resamples of sequences,
+  percentile 95\% interval, seed 20261109. This is reported alongside
+  the RI interval. Where the two disagree on whether zero is excluded,
+  the paper says so and treats the result as fragile.
+\item
+  \textbf{Event study.} Six-month bins from −36 to +35 months, relative
+  to the bin {[}−6, −1{]}, T vs C, on the monthly indicator.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Pre-trend test: Y¹-type contrast {[}−18, −1{]} vs {[}−36, −19{]},
+    with its MDE reported.
+  \item
+    HonestDiD (Rambachan and Roth 2023) on the average of the six post
+    bins: relative magnitudes, $\bar{M}$ ∈ \{0, 0.5, 1, 1.5, 2\}, covariance
+    from the sequence bootstrap. The breakdown $\bar{M}$ is reported.
+  \end{itemize}
+\item
+  \textbf{Magnitudes.} Every estimate is reported in outcome units
+  (percentage points) and relative to the pre-period mean of the outcome
+  among T cells, with sequences weighted equally. Stars are not used.
+\end{enumerate}
+
+\subsubsection*{6. Interpretation rules (fixed in
+advance)}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  H1 is the only confirmatory test. If its 95\% RI interval includes
+  zero, the paper reports a bounded null: ``the estimate is b, 95\% CI
+  {[}l, u{]}'', along with the effects the interval rules out relative
+  to the baseline. It does not report ``no effect''.
+\item
+  A mechanism is described as supported only if:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    its sign matches the prediction;
+  \item
+    its BH q-value is below 0.10;
+  \item
+    the bootstrap interval agrees.
+  \end{itemize}
+
+  Otherwise it is described as not established. Mechanisms count as
+  distinguished only when the timing and spatial tests separate them.
+\item
+  If the pre-trend test or the event-study pre-period bins reject at
+  5\%, the main text leads with the HonestDiD intervals.
+\item
+  If H1 depends on a single sequence (the leave-one-out range crosses
+  zero when the most influential sequence is dropped), the paper says so
+  in the abstract.
+\item
+  The Indonesian design is described as a companion with low power. Its
+  role is to check whether the global result reflects media reporting,
+  using administrative reports. Its estimates are reported as bounds.
+\end{enumerate}
+
+\subsubsection*{7. Code frozen with this plan
+(SHA-256)}
+
+Recorded in \texttt{PAP\_v1\_kode.sha256}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{global\_desain.py}
+\item
+  \texttt{indonesia\_desain.py}
+\item
+  \texttt{g4\_01\_estimasi\_global.py}
+\item
+  \texttt{g4\_02\_estimasi\_indonesia.py}
+\item
+  \texttt{g5\_01\_honestdid.do}
+\end{itemize}
+
+Any later change to these files is a deviation and is logged in
+\texttt{log\_deviasi.md} before it is run.
+
+\subsubsection*{8. Deviations}
+
+Any analysis not listed here is written to \texttt{log\_deviasi.md}
+before it is run, labelled exploratory, and reported whatever its
+result.

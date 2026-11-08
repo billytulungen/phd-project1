@@ -1,0 +1,314 @@
+"""
+g6_01_tabel_gambar.py
+---------------------
+Tabel LaTeX dan gambar naskah dari keluaran G2/G4/G5 (tidak ada estimasi baru). Angka dalam poin persen (pp) =
+100 x estimasi. Interval 95%: inferensi randomisasi (RI) dan bootstrap urutan, sesuai PAP v1 bagian 5.
+
+Input : 5. output/tables/{g2_02_pilihan_daya_global, g2_03_keseimbangan_global, g2_03_urutan_global,
+        g2_04_episode_indonesia, g4_01_estimasi_global, g4_01_per_urutan, g4_02_estimasi_indonesia,
+        g4_02_per_episode, g5_01_honestdid}.csv; 4. cleandata/global_atribut_sel.parquet (peta);
+        00. input/usgs_comcat_global_m55_1989_2024/aux_naturalearth/ne_50m_admin_0_countries.zip
+Output: 5. output/tables/tab_*.tex, 5. output/figures/fig_*.pdf (disalin ke 6. paper/ oleh 00_master)
+"""
+import logging
+import sys
+from pathlib import Path
+
+import geopandas as gpd
+import matplotlib
+import numpy as np
+import pandas as pd
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+PR = Path("/Users/billytulungen/PhD Project/2. paper 1")
+TB, FG = PR / "5. output" / "tables", PR / "5. output" / "figures"
+NE = PR / "00. input" / "usgs_comcat_global_m55_1989_2024" / "aux_naturalearth" / "ne_50m_admin_0_countries.zip"
+logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(message)s", datefmt="%H:%M:%S",
+                    handlers=[logging.FileHandler(PR / "2. log" / "g6_01_tabel_gambar.log", mode="w"),
+                              logging.StreamHandler(sys.stdout)])
+log = logging.getLogger("g6_01")
+plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
+INK, MUTED, ACC = "#2b3a4a", "#8a97a6", "#3d6f8e"
+
+
+def pp(x: float, d: int = 2) -> str:
+    return "" if pd.isna(x) else f"{100 * x:.{d}f}".replace("-", "$-$")
+
+
+def ci(lo: float, hi: float, d: int = 2) -> str:
+    return f"[{pp(lo, d)}, {pp(hi, d)}]"
+
+
+def write(name: str, body: str) -> None:
+    (TB / name).write_text(body)
+    log.info(f"wrote {name}")
+
+
+def tab_main(G: pd.DataFrame) -> None:
+    lab = [("utama", "H1_utama", "Main estimate (H1)"),
+           ("utama", "PT_pra_tren", "Pre-trend placebo: months $[-18,-1]$ vs $[-36,-19]$"),
+           ("utama", "R1_lp12_Y1", "R1. Events located within 25 km"),
+           ("utama", "R2_lp12_bulanan_0_36", "R2. Monthly indicator, located within 25 km, months 0--36$^{a}$"),
+           ("utama", "R3_pembanding_jauh", "R3. Comparison: felt cells not adjacent to damaging cells"),
+           ("utama", "R4_bobot_penduduk", "R4. Population-weighted cells and sequences"),
+           ("utama", "R5_era_atlas", "R5a. ShakeMap Atlas era sequences"),
+           ("utama", "R5_era_realtime", "R5b. ShakeMap real-time era sequences"),
+           ("R6_sel_1_derajat", "H1_utama", "R6. 1$^\\circ$ cells"),
+           ("R7_semua_negara", "H1_utama", "R7. All countries, including OECD")]
+    rows = []
+    for sp, est, text in lab:
+        r = G[(G.spesifikasi == sp) & (G.estimand == est)].iloc[0]
+        base = np.nan if est.startswith("R2") else r.dasar_Y1_T   # R2: monthly share, own baseline not in g4_01 output
+        rows.append(f"{text} & {pp(r.estimasi)} & {ci(r.ci_ri_lo, r.ci_ri_hi)} & {ci(r.ci_boot_lo, r.ci_boot_hi)} & "
+                    f"{r.p_ri:.2f} & {int(r.n_urutan)} & {pp(base, 1)} \\\\")
+    body = "\n".join([
+        "\\begin{tabular}{lcccccc}", "\\toprule",
+        " & Estimate & 95\\% CI & 95\\% CI & RI & Sequences & Pre-period \\\\",
+        " & (pp) & (RI) & (bootstrap) & $p$-value &  & mean (\\%) \\\\", "\\midrule",
+        rows[0], rows[1], "\\addlinespace", "\\multicolumn{7}{l}{\\textit{Robustness}} \\\\", *rows[2:],
+        "\\bottomrule", "\\end{tabular}"])
+    write("tab_utama.tex", body)
+
+
+def tab_mech(G: pd.DataFrame) -> None:
+    lab = [("P1_darurat", "P1. Emergency phase, months 0--6 (pred.\\ $<0$)", "m"),
+           ("P2_rekonstruksi", "Reconstruction phase, months 7--36", "m"),
+           ("P2_selisih_rek_dar", "P2. Reconstruction minus emergency (pred.\\ $>0$)", "m"),
+           ("S_gabung_bulanan_0_36", "Pooled months 0--36 (descriptive)", "m"),
+           ("P3_tetangga_darurat", "P3. Adjacent vs far felt cells, months 0--6 (pred.\\ $>0$)", "m"),
+           ("P3_tetangga_Y1", "Adjacent vs far felt cells, H1 outcome", "y"),
+           ("P5_terasa_vs_luar_Y1", "P5. Felt vs unshaken ring cells, H1 outcome (pred.\\ $=0$)", "y"),
+           ("P5_terasa_vs_luar_darurat", "Felt vs unshaken ring cells, months 0--6", "m"),
+           ("M_rawan_Y1", "Conflict-prone cells, H1 outcome", "y"),
+           ("M_tidak_rawan_Y1", "Other cells, H1 outcome", "y"),
+           ("M_selisih_Y1", "Difference, prone minus other", "y"),
+           ("M_selisih_P2", "Moderator of P2: difference, prone minus other (pred.\\ $>0$)", "m"),
+           ("D_VI_vs_C", "Band VI (6--7) vs felt", "y"), ("D_VII_vs_C", "Band VII (7--8) vs felt", "y"),
+           ("D_VIII_vs_C", "Band VIII+ ($\\geq 8$) vs felt", "y"),
+           ("J_state_based", "State-based violence", "y"), ("J_non_state", "Non-state violence", "y"),
+           ("J_one_sided", "One-sided violence", "y")]
+    U = G[G.spesifikasi == "utama"].set_index("estimand")
+    groups = {0: "\\textit{A. Timing (monthly indicator)}", 4: "\\textit{B. Space}",
+              8: "\\textit{C. Prior organized violence}", 12: "\\textit{D. Dose (H1 outcome)}",
+              15: "\\textit{E. Type of violence (H1 outcome)}"}
+    rows = []
+    for i, (k, text, kind) in enumerate(lab):
+        if i in groups:
+            rows += (["\\addlinespace"] if i else []) + [f"\\multicolumn{{7}}{{l}}{{{groups[i]}}} \\\\"]
+        r = U.loc[k]
+        q = "" if pd.isna(r.q_bh_mekanisme) else f"{r.q_bh_mekanisme:.2f}"
+        rows.append(f"{text} & {pp(r.estimasi)} & {ci(r.ci_ri_lo, r.ci_ri_hi)} & {ci(r.ci_boot_lo, r.ci_boot_hi)} & "
+                    f"{r.p_ri:.2f} & {q} & {int(r.n_urutan)} \\\\")
+    body = "\n".join(["\\begin{tabular}{lcccccc}", "\\toprule",
+                      " & Estimate & 95\\% CI & 95\\% CI & RI & BH & Sequences \\\\",
+                      " & (pp) & (RI) & (bootstrap) & $p$ & $q$ &  \\\\", "\\midrule", *rows,
+                      "\\bottomrule", "\\end{tabular}"])
+    write("tab_mekanisme.tex", body)
+
+
+def tab_indonesia(I: pd.DataFrame) -> None:
+    lab = [("I_H_konflik", "Mass fight reported (primary; 8 episodes)"),
+           ("I_PT_pasangan_sebelumnya", "Placebo: preceding wave pair"),
+           ("I_F_laporan_gempa", "First stage: earthquake with losses reported"),
+           ("I_P4_pencurian", "P4. Theft reported"), ("I_P4_penganiayaan", "P4. Assault reported"),
+           ("I_P5_terasa_vs_luar", "P5. Felt vs unshaken villages, mass fight"),
+           ("I_R_kematian", "Mass fight with deaths"),
+           ("I_S_semua_episode", "All 11 episodes, equal weights"),
+           ("I_S_bobot_desa_T", "All 11 episodes, weighted by damaged villages"),
+           ("I_R_provinsi_sama", "Comparison villages in the same province"),
+           ("I_R_tanpa_padang", "Excluding Padang 2009")]
+    U = I.set_index("estimand")
+    rows = []
+    for i, (k, text) in enumerate(lab):
+        if i == 2:
+            rows += ["\\addlinespace", "\\multicolumn{7}{l}{\\textit{Other outcomes}} \\\\"]
+        if i == 7:
+            rows += ["\\addlinespace", "\\multicolumn{7}{l}{\\textit{Secondary samples and robustness}} \\\\"]
+        r = U.loc[k]
+        rows.append(f"{text} & {pp(r.estimasi)} & {ci(r.ci_ri_lo, r.ci_ri_hi)} & {r.p_ri:.2f} & "
+                    f"[{pp(r.loo_min)}, {pp(r.loo_max)}] & {int(r.n_episode)} & {pp(r.dasar_pra_T, 1)} \\\\")
+    body = "\n".join(["\\begin{tabular}{lcccccc}", "\\toprule",
+                      " & Estimate & 95\\% CI & RI & Leave-one-out & Episodes & Pre-wave \\\\",
+                      " & (pp) & (RI) & $p$ & range (pp) &  & mean (\\%) \\\\", "\\midrule", *rows,
+                      "\\bottomrule", "\\end{tabular}"])
+    write("tab_indonesia.tex", body)
+
+
+def tab_sample(B: pd.DataFrame, Q: pd.DataFrame) -> None:
+    rows = []
+    names = {"log(1 + penduduk 2005)": "log(1 + population, 2005)", "porsi daratan": "Land share",
+             "|lintang|": "Absolute latitude", "jarak ke episentrum (km)": "Distance to epicentre (km)"}
+    pairs = {"T - C": "Damaging vs felt", "C - R": "Felt vs unshaken ring", "C tetangga - C jauh": "Adjacent vs far felt"}
+    for kk, lab in pairs.items():
+        rows.append(f"\\multicolumn{{5}}{{l}}{{\\textit{{{lab}}}}} \\\\")
+        for _, r in B[B.kontras == kk].iterrows():
+            rows.append(f"\\quad {names[r.kovariat]} & {r.rata_A:.2f} & {r.rata_B:.2f} & "
+                        f"{r.selisih_dalam_urutan:.2f} & {r.selisih_baku:.2f} \\\\".replace("-", "$-$"))
+    body = "\n".join(["\\begin{tabular}{lcccc}", "\\toprule",
+                      " & Mean, first & Mean, second & Within-sequence & Standardized \\\\",
+                      " & group & group & difference & difference \\\\", "\\midrule", *rows,
+                      "\\bottomrule", "\\end{tabular}"])
+    write("tab_keseimbangan.tex", body)
+
+
+def tab_gate(P: pd.DataFrame) -> None:
+    g = P[P.estimand == "gabung"].copy()
+    pref = [("0.5", "semua", "ind_lp12"), ("0.5", "semua", "any36_all"), ("1", "semua", "ind_lp12"),
+            ("1", "semua", "any36_all"), ("0.5", "semua", "count_lp12"), ("1", "semua", "count_lp12"),
+            ("0.5", "rawan", "ind_lp12"), ("0.5", "rawan", "any36_all"), ("1", "rawan", "ind_lp12"),
+            ("1", "rawan", "any36_all"), ("0.5", "rawan", "count_lp12"), ("1", "rawan", "count_lp12")]
+    yl = {"ind_lp12": "Monthly indicator, $\\leq$25 km", "any36_all": "Any event in 36 months",
+          "count_lp12": "Monthly count, $\\leq$25 km"}
+    rows = []
+    g["unit"] = g.unit.astype(str)
+    for i, (u, s, y) in enumerate(pref, 1):
+        r = g[(g.unit.astype(float).astype(str) == str(float(u))) & (g.sampel == s) & (g.luaran == y)].iloc[0]
+        ok = (r.mde_pct_dasar <= 50) and (r.bias_per_se <= 0.25)
+        rows.append(f"{i} & {u}$^\\circ$ & {'All' if s == 'semua' else 'Prone'} & {yl[y]} & "
+                    f"{r.n_urutan_rata2:.0f} & {r.mde_pct_dasar:.1f} & {r.bias_per_se:.3f} & "
+                    f"{'Yes' if ok else 'No'}{' (selected)' if i == 2 else ''} \\\\")
+    body = "\n".join(["\\begin{tabular}{clllcccc}", "\\toprule",
+                      "Rank & Unit & Cells & Outcome & Sequences & MDE (\\% of & $|$Placebo mean$|$ & Passes \\\\",
+                      " & & & & & baseline) & / SE & \\\\", "\\midrule", *rows, "\\bottomrule", "\\end{tabular}"])
+    write("tab_gerbang.tex", body)
+
+
+def tab_honest(H: pd.DataFrame) -> None:
+    rows = []
+    for _, r in H.iterrows():
+        m = "Original" if pd.isna(r.mbar) else f"{r.mbar:.1f}"
+        rows.append(f"{m} & {ci(r.lb, r.ub)} \\\\")
+    write("tab_honestdid.tex", "\n".join(["\\begin{tabular}{cc}", "\\toprule",
+                                          "$\\bar{M}$ & 95\\% robust CI (pp) \\\\", "\\midrule", *rows,
+                                          "\\bottomrule", "\\end{tabular}"]))
+
+
+PROV = {"ID11": "Aceh", "ID12": "North Sumatra", "ID13": "West Sumatra", "ID32": "West Java",
+        "ID34": "Yogyakarta", "ID35": "East Java", "ID52": "West Nusa Tenggara", "ID72": "Central Sulawesi",
+        "ID81": "Maluku", "ID94": "Papua"}
+
+
+def tab_episodes(E: pd.DataFrame, PE: pd.DataFrame) -> None:
+    sys.path.insert(0, str(PR / "1. dofiles"))
+    import indonesia_desain as idd
+    S = idd.bangun()
+    R = S.rows
+    prov = R[R.band == "T"].groupby("e").adm1.agg(lambda x: x.mode().iat[0])
+    S.eps["prov"] = prov.reindex(range(len(S.eps))).map(PROV).to_numpy()
+    E = E.merge(PE[["ep", "d_konflik", "d_laporan_gempa", "n_T_bersih"]], on="ep").merge(S.eps[["ep", "prov"]], on="ep")
+    rows = []
+    for _, r in E.iterrows():
+        prim = "Yes" if (r["T"] >= 10 and r.horizon_bln >= 6) else "No"
+        rows.append(f"{pd.Timestamp(r.start):%Y-%m-%d} & {r.prov} & {r.mag:.1f} & {r.pra}--{r.sesudah} & {r.horizon_bln:.1f} & "
+                    f"{int(r['T'])} & {int(r.C)} & {prim} & {pp(r.d_laporan_gempa, 1)} & {pp(r.d_konflik, 1)} \\\\")
+    write("tab_episode.tex", "\n".join([
+        "\\begin{tabular}{llcccccccc}", "\\toprule",
+        "Start & Province & $M$ & Waves & Horizon & Damaging & Felt & Primary & First stage & Mass fight \\\\",
+        " & (damaging villages) & & & (months) & villages & villages & & (pp) & (pp) \\\\", "\\midrule", *rows,
+        "\\bottomrule", "\\end{tabular}"]))
+
+
+def tab_influence(P: pd.DataFrame) -> None:
+    P = P[P.d_H1.notna()].copy()
+    m, n = P.d_H1.mean(), len(P)
+    P["loo"] = (m * n - P.d_H1) / (n - 1)
+    P["infl"] = (P.loo - m).abs()
+    rows = []
+    for _, r in P.sort_values("infl", ascending=False).head(5).iterrows():
+        country = str(r.place).split(",")[-1].strip()
+        dfmt = f"{r.d_H1:.2f}".replace("-", "$-$")
+        rows.append(f"{pd.Timestamp(r.time):%Y-%m} & {country} & {r.mag:.1f} & {int(r.n_T)} & {dfmt} & "
+                    f"{pp(r.loo)} \\\\")
+    write("tab_pengaruh.tex", "\n".join([
+        "\\begin{tabular}{llcccc}", "\\toprule",
+        "Date & Country & $M$ & Damaging & Sequence & Estimate without \\\\",
+        " & & & cells & contrast $d_s$ & this sequence (pp) \\\\", "\\midrule", *rows,
+        "\\bottomrule", "\\end{tabular}"]))
+    log.info(f"LOO range pp: {100 * P.loo.min():.2f} to {100 * P.loo.max():.2f}; share d=0 {np.mean(P.d_H1 == 0):.3f}")
+
+
+def fig_event(G: pd.DataFrame) -> None:
+    U = G[(G.spesifikasi == "utama") & G.estimand.str.startswith("ES_")].copy()
+    U["b"] = U.estimand.str[3:].astype(int)
+    U = pd.concat([U, pd.DataFrame([dict(b=-1, estimasi=0.0, ci_ri_lo=0.0, ci_ri_hi=0.0)])]).sort_values("b")
+    x = U.b * 6 + 2.5
+    fig, ax = plt.subplots(figsize=(6.2, 3.2))
+    ax.axhline(0, color=MUTED, lw=0.8)
+    ax.axvline(-0.5, color=MUTED, lw=0.8, ls="--")
+    ax.errorbar(x, 100 * U.estimasi, yerr=[100 * (U.estimasi - U.ci_ri_lo), 100 * (U.ci_ri_hi - U.estimasi)],
+                fmt="o", color=INK, ecolor=ACC, elinewidth=1.2, capsize=2, ms=4)
+    ax.set_xlabel("Months since main shock (6-month bins; reference: months $-6$ to $-1$)")
+    ax.set_ylabel("Damaging minus felt cells (pp)")
+    ax.set_xticks(range(-36, 37, 6))
+    fig.tight_layout()
+    fig.savefig(FG / "fig_studi_peristiwa.pdf")
+    plt.close(fig)
+
+
+def fig_coef(G: pd.DataFrame, I: pd.DataFrame) -> None:
+    items = [("utama", "H1_utama", "H1: damaging vs felt (global)"),
+             ("utama", "R1_lp12_Y1", "R1: located within 25 km"),
+             ("utama", "R2_lp12_bulanan_0_36", "R2. Monthly indicator, located within 25 km, months 0--36$^{a}$"),
+           ("utama", "R3_pembanding_jauh", "R3: far felt cells only"),
+             ("utama", "R4_bobot_penduduk", "R4: population-weighted"),
+             ("utama", "R5_era_atlas", "R5a: Atlas era"),
+             ("R6_sel_1_derajat", "H1_utama", "R6: 1-degree cells"),
+             ("R7_semua_negara", "H1_utama", "R7: all countries")]
+    rows = []
+    for sp, k, lab in items:
+        r = G[(G.spesifikasi == sp) & (G.estimand == k)].iloc[0]
+        rows.append((lab, r.estimasi / r.dasar_Y1_T, r.ci_ri_lo / r.dasar_Y1_T, r.ci_ri_hi / r.dasar_Y1_T))
+    r = I.set_index("estimand").loc["I_H_konflik"]
+    rows.append(("Indonesia: mass fight (PODES)", r.estimasi / r.dasar_pra_T, r.ci_ri_lo / r.dasar_pra_T,
+                 r.ci_ri_hi / r.dasar_pra_T))
+    fig, ax = plt.subplots(figsize=(6.2, 3.4))
+    y = np.arange(len(rows))[::-1]
+    ax.axvline(0, color=MUTED, lw=0.8)
+    for yi, (lab, e, lo, hi) in zip(y, rows):
+        ax.plot([100 * lo, 100 * hi], [yi, yi], color=ACC, lw=1.4)
+        ax.plot(100 * e, yi, "o", color=INK, ms=4)
+    ax.set_yticks(y)
+    ax.set_yticklabels([r[0] for r in rows])
+    ax.set_xlabel("Effect relative to the pre-period mean (%), with 95% RI interval")
+    fig.tight_layout()
+    fig.savefig(FG / "fig_koefisien.pdf")
+    plt.close(fig)
+
+
+def fig_map(Q: pd.DataFrame, per: pd.DataFrame) -> None:
+    w = gpd.read_file(f"zip://{NE}")
+    Q = Q.merge(per[["seq_id", "d_H1"]], on="seq_id")
+    use = Q[Q.d_H1.notna()]
+    fig, ax = plt.subplots(figsize=(7, 3.6))
+    w.plot(ax=ax, color="#e6eaee", edgecolor="#c5ccd3", lw=0.3)
+    ax.scatter(use.lon, use.lat, s=6 + 3 * np.sqrt(use.n_T), color=ACC, alpha=0.75, edgecolor=INK, lw=0.3)
+    ax.set_xlim(-180, 180)
+    ax.set_ylim(-60, 80)
+    ax.set_axis_off()
+    fig.tight_layout()
+    fig.savefig(FG / "fig_peta_urutan.pdf")
+    plt.close(fig)
+
+
+def main() -> None:
+    G = pd.read_csv(TB / "g4_01_estimasi_global.csv")
+    I = pd.read_csv(TB / "g4_02_estimasi_indonesia.csv")
+    tab_main(G)
+    tab_mech(G)
+    tab_indonesia(I)
+    tab_sample(pd.read_csv(TB / "g2_03_keseimbangan_global.csv"), pd.read_csv(TB / "g2_03_urutan_global.csv"))
+    tab_gate(pd.read_csv(TB / "g2_02_pilihan_daya_global.csv"))
+    tab_honest(pd.read_csv(TB / "g5_01_honestdid.csv"))
+    tab_episodes(pd.read_csv(TB / "g2_04_episode_indonesia.csv"), pd.read_csv(TB / "g4_02_per_episode.csv"))
+    per = pd.read_csv(TB / "g4_01_per_urutan.csv")
+    tab_influence(per)
+    fig_event(G)
+    fig_coef(G, I)
+    fig_map(pd.read_csv(TB / "g2_03_urutan_global.csv"), per)
+    log.info("done")
+
+
+if __name__ == "__main__":
+    main()

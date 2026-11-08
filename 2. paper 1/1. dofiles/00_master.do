@@ -1,0 +1,58 @@
+********************************************************************************
+* 00_master.do
+* Master replikasi Paper 1 (Earthquakes and Conflict): menjalankan seluruh rantai
+* dari data mentah (00. input) sampai naskah PDF (6. paper/main.pdf).
+* Output: semua berkas di 4. cleandata, 5. output, 6. paper
+*
+* Python: ~/gis-env (3.11), dijalankan dengan -I dan PYTHONHASHSEED=0.
+* Stata 19 (StataNow MP) untuk HonestDiD (paket honestdid).
+* Tahap:
+*   BUILD = 1 : G1, bangun data dari mentah (unduh ShakeMap butuh internet;
+*               rantai desa Indonesia +-50 menit, butuh memori besar)
+*   BUILD = 0 : mulai dari 4. cleandata yang sudah ada (bawaan)
+* Estimasi G4 hanya berjalan bila PAP_v1.md cocok dengan hash bekunya.
+********************************************************************************
+version 19
+unicode encoding set "utf-8"
+clear all
+set more off
+capture log close
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+log using "2. log/00_master.log", replace text
+
+local BUILD = 0
+local PY "env PYTHONHASHSEED=0 /Users/billytulungen/gis-env/bin/python -I"
+local D "/Users/billytulungen/PhD Project/2. paper 1/1. dofiles"
+
+if `BUILD' == 1 {
+    * G1 global: ShakeMap grids (network), exposure, outcome, cell attributes
+    shell cd /private/tmp && `PY' "`D'/g1_01_unduh_grid_mmi.py"
+    shell cd /private/tmp && `PY' "`D'/g1_02_paparan_global.py"
+    shell cd /private/tmp && `PY' "`D'/g1_03_luaran_global.py"
+    shell cd /private/tmp && `PY' "`D'/g1_04_atribut_sel_global.py"
+    * G1 Indonesia: crosswalk, PODES, maps, village exposure
+    shell bash "`D'/indonesia/00_jalankan_indonesia.sh"
+}
+
+* G2: design gates (placebo dates/pairs only) and balance
+shell cd /private/tmp && `PY' "`D'/g2_01_gerbang_daya_global.py"
+shell cd /private/tmp && `PY' "`D'/g2_02_pilihan_daya_global.py"
+shell cd /private/tmp && `PY' "`D'/g2_03_keseimbangan_global.py"
+shell cd /private/tmp && `PY' "`D'/g2_04_gerbang_indonesia.py"
+
+* G4: estimation on actual dates (asserts the frozen PAP hash)
+shell cd /private/tmp && `PY' "`D'/g4_01_estimasi_global.py" aktual
+shell cd /private/tmp && `PY' "`D'/g4_02_estimasi_indonesia.py" aktual
+
+* G5: HonestDiD
+do "`D'/g5_01_honestdid.do"
+* g5_01 closes all logs; reopen the master log
+log using "2. log/00_master.log", append text
+
+* G6: tables, figures, manuscript
+cd "/Users/billytulungen/PhD Project/2. paper 1"
+shell cd /private/tmp && `PY' "`D'/g6_01_tabel_gambar.py"
+shell bash "/Users/billytulungen/PhD Project/2. paper 1/6. paper/bangun.sh"
+
+display "00_master selesai: $S_DATE $S_TIME"
+log close

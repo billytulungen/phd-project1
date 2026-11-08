@@ -64,7 +64,7 @@ Stata → putdocx → 5. output/drafts/*.docx      (advisor review only)
 
 | Paper | Status | Do-files location |
 |-------|--------|-------------------|
-| Paper 1 (earthquakes & communal conflict) | Design | `2. paper 1/1. dofiles/` |
+| Paper 1 (earthquakes & conflict) | First full draft (8 Nov 2026; PAP v1 frozen) | `2. paper 1/1. dofiles/` |
 | Paper 2 (Faith after the Shock) | Design | `3. paper 2/1. do/` |
 | Paper 3 (managed retreat, Palu) | First full draft | `8. paper 3 - managed retreat/1. do/` (data build: `1. do/data_build/`) |
 | Paper 4 (disaster memory & settlement in hazard zones) | Design + data build | `9. paper 4 - hazard settlement/1. do/` (data build: `1. do/data_build/`) |

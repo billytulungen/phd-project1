@@ -50,7 +50,7 @@ from rapidfuzz import fuzz
 
 PROJECT_ROOT = Path("/Users/billytulungen/PhD Project/2. paper 1")
 PP = PROJECT_ROOT.parent
-ARS = Path("/Users/billytulungen/GDrive/01. Arsip/PhD Project/15. gempa konflik (gabungan)")  # G1 7 Nov 2026: hulu dari proyek 13, 14, dan a3 dibaca dari arsip (hanya baca)
+ARS = Path("/Users/billytulungen/PhD Project/2. paper 1/00. input/hulu_crosswalk_beku")  # 8 Nov 2026: salinan beku (SHA-256 identik) masukan hulu proyek 13, 14, Cassidy, a3; dulu dibaca dari arsip Drive
 P14 = ARS / "14. gempa konflik"
 CD = PROJECT_ROOT / "4. cleandata"
 TMP = PROJECT_ROOT / "3. temp" / "cw"
