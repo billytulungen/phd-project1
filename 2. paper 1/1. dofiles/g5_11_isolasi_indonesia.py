@@ -27,7 +27,7 @@ CD = PR / "4. cleandata"
 K, SEED = 1000, 20261108
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(message)s", datefmt="%H:%M:%S",
                     handlers=[logging.FileHandler(PR / "2. log" / "g5_11_isolasi_indonesia.log", mode="w"),
-                              logging.StreamHandler(sys.stdout)])
+                              logging.StreamHandler(sys.stdout)], force=True)   # replaces g5_10's handlers set at import
 log = logging.getLogger("g5_11")
 
 

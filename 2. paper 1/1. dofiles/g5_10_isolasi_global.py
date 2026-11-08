@@ -30,7 +30,7 @@ K, SEED, B = 1000, 20261107, 2000
 COVID0, COVID1 = (pd.Period("2020-03", "M") - gd.M0).n, (pd.Period("2021-12", "M") - gd.M0).n
 ACEH_NIAS = {"official20041226005853450_30", "official20050328160936530_30"}
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s  %(message)s", datefmt="%H:%M:%S",
-                    handlers=[logging.FileHandler(PR / "2. log" / "g5_10_isolasi_global.log", mode="w"),
+                    handlers=[logging.FileHandler(PR / "2. log" / "g5_10_isolasi_global.log", mode="w", delay=True),
                               logging.StreamHandler(sys.stdout)])
 log = logging.getLogger("g5_10")
 
