@@ -72,7 +72,7 @@ def main() -> None:
         ax.set_title(f"{'BCD'[k]}. {title}", fontsize=7.5, loc="left")
     fig.legend(handles=[Patch(color=c, label=f"MMI {lab}") for c, lab in zip(COLORS, LABELS)], loc="lower center",
                ncol=5, fontsize=7, frameon=False)
-    fig.savefig(FG / "fig_peta_desa_mmi.pdf", dpi=300)
+    fig.savefig(FG / "fig_peta_desa_mmi.pdf", dpi=300, metadata={"CreationDate": None})
     fig.savefig(FG / "fig_peta_desa_mmi.png", dpi=110)
     plt.close(fig)
     log.info("saved fig_peta_desa_mmi.pdf")

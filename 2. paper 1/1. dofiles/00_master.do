@@ -45,6 +45,7 @@ shell cd /private/tmp && `PY' "`D'/g4_01_estimasi_global.py" aktual
 shell cd /private/tmp && `PY' "`D'/g4_02_estimasi_indonesia.py" aktual
 
 * G5: HonestDiD
+clear   // unicode encoding set in the called do-file needs empty memory
 do "`D'/g5_01_honestdid.do"
 * g5_01 closes all logs; reopen the master log
 log using "2. log/00_master.log", append text
@@ -52,9 +53,11 @@ log using "2. log/00_master.log", append text
 * G5 (exploratory, outside the PAP; logged in quality_reports/log_deviasi.md before running)
 shell cd /private/tmp && `PY' "`D'/g5_02_eksplorasi.py"
 shell cd /private/tmp && `PY' "`D'/g5_03_ekspor_tumpukan.py"
+clear   // unicode encoding set in the called do-file needs empty memory
 do "`D'/g5_04_estimator_alternatif.do"
 log using "2. log/00_master.log", append text
 shell cd /private/tmp && `PY' "`D'/g5_05_eksplorasi_lanjutan.py"
+clear   // unicode encoding set in the called do-file needs empty memory
 do "`D'/g5_06_honestdid_halus.do"
 log using "2. log/00_master.log", append text
 * ACLED (exploratory): Indonesia (local file) and global (complete API download of 8 Nov 2026, all countries 1997-2025-11-08; see 0. dataset/konflik/acled_global/README.md)
@@ -67,6 +70,8 @@ shell cd /private/tmp && `PY' "`D'/g5_11_isolasi_indonesia.py"
 shell cd /private/tmp && `PY' "`D'/g5_12_dgp_indonesia.py"
 shell cd /private/tmp && `PY' "`D'/g5_13_wasit_indonesia.py"
 shell cd /private/tmp && `PY' "`D'/g5_14_wasit_sisa.py"
+shell cd /private/tmp && `PY' "`D'/g5_15_artefak.py"
+shell cd /private/tmp && `PY' "`D'/g5_16_komposisi.py"
 
 * G6: tables, figures, manuscript
 cd "/Users/billytulungen/PhD Project/2. paper 1"

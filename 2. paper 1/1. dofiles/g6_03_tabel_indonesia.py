@@ -102,7 +102,7 @@ def fig_timeline(L: pd.DataFrame) -> None:
                        Patch(color=WARM, alpha=0.35, label="COVID-19 period (Mar 2020 to Dec 2021)")],
               frameon=False, fontsize=7, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3)
     fig.tight_layout()
-    fig.savefig(FG / "fig_id_linimasa.pdf")
+    fig.savefig(FG / "fig_id_linimasa.pdf", metadata={"CreationDate": None})
     plt.close(fig)
     log.info("wrote fig_id_linimasa.pdf")
 
@@ -261,6 +261,37 @@ def tab_trend(X13: pd.DataFrame, base: float) -> None:
         " & & & relative to baseline \\\\", "\\midrule", *rows, "\\bottomrule", "\\end{tabular}"]))
 
 
+def tab_reversal(X15: pd.DataFrame, C15: pd.DataFrame) -> None:
+    """E59: placebo-pair contrasts, reversal of pre-wave gaps, 2011-2014 wording change (g5_15)."""
+    U = X15.set_index("estimand")
+    lab = [("E59a_plasebo_sebelum_gempa", "Census pairs before the earthquake"),
+           ("E59a_plasebo_semua", "All census pairs except the actual one"),
+           ("E59b_kemiringan_kontras_atas_beda_pra", "Slope on the gap in the census before$^{a}$"),
+           ("E59b_ref_kontras_utama", "Primary estimate"),
+           ("E59b_kontras_strata_pra", "Same report in the census before$^{b}$"),
+           ("E59c_perubahan_kata_2011_2014", "Wording change: 2011--2014 minus other pairs$^{c}$")]
+    rows = []
+    for k, text in lab:
+        r = U.loc[k]
+        if k.startswith("E59b_kemiringan"):
+            est, cc = num(r.estimasi, 2), f"[{num(r.ci_lo, 2)}, {num(r.ci_hi, 2)}]"
+        else:
+            est, cc = pp(r.estimasi), (ci(r.ci_lo, r.ci_hi) if pd.notna(r.ci_lo) else "")
+        cells = int(r.n_sel) if k.startswith("E59a") or k.startswith("E59b_kemiringan") else ""
+        rows.append(f"{text} & {est} & {cc} & {fp(r.p)} & {int(r.n_episode)} & {cells} \\\\")
+    write("tab_id_pembalikan.tex", "\n".join([
+        "\\begin{tabular}{lccccc}", "\\toprule",
+        " & Estimate & 95\\% CI & $p$ & Episodes & Census \\\\", " & & & & & pairs \\\\", "\\midrule", *rows,
+        "\\bottomrule", "\\end{tabular}"]))
+    A = C15[C15.posisi == "aktual"]
+    rows = [f"{EPNAME[int(r.ep)]} & {r.pasangan.replace('-', '--')} & {pp(r.beda_level_pra)} & {pp(r.kontras)} & "
+            f"{pp(r.kontras_strata_pra)} \\\\" for _, r in A.iterrows()]
+    write("tab_id_pembalikan_ep.tex", "\n".join([
+        "\\begin{tabular}{llccc}", "\\toprule",
+        "Earthquake & Census & Gap in the & Contrast & Contrast, same \\\\",
+        " & pair & census before & & report before \\\\", "\\midrule", *rows, "\\bottomrule", "\\end{tabular}"]))
+
+
 def tab_mechanisms(AD: pd.DataFrame, X13: pd.DataFrame) -> None:
     lab = {"aid_comm": "Aid from residents", "aid_vgov": "Aid from village government",
            "aid_kab": "Aid from district government", "aid_prov": "Aid from provincial government",
@@ -316,6 +347,7 @@ def main() -> None:
     tab_mechanisms(pd.read_csv(TB / "g5_13_bantuan.csv"), X13)
     tab_estimators(A, X14)
     tab_acled(pd.read_csv(TB / "g5_07_acled_indonesia.csv"))
+    tab_reversal(pd.read_csv(TB / "g5_15_artefak.csv"), pd.read_csv(TB / "g5_15_artefak_sel.csv"))
 
 
 if __name__ == "__main__":

@@ -111,7 +111,7 @@ def tab_mech(G: pd.DataFrame) -> None:
     write("tab_mekanisme.tex", body)
 
 
-def tab_indonesia(I: pd.DataFrame, E26: pd.DataFrame) -> None:
+def tab_indonesia(I: pd.DataFrame, E26: pd.DataFrame, felt_base: float) -> None:
     lab = [("I_H_konflik", "Mass fight reported (primary; 8 episodes)"),
            ("I_PT_pasangan_sebelumnya", "Placebo: preceding wave pair"),
            ("I_F_laporan_gempa", "First stage: earthquake with losses reported"),
@@ -135,6 +135,8 @@ def tab_indonesia(I: pd.DataFrame, E26: pd.DataFrame) -> None:
             assert abs(e.estimasi - r.estimasi) < 1e-9
             r["ci_ri_lo"], r["ci_ri_hi"], r["p_ri"] = e.ci_lo, e.ci_hi, e.p_ri
             text = text + "$^{b}$"
+        if k == "I_P5_terasa_vs_luar":   # P5 compares felt villages: report their pre-wave mean (g5_12 balance)
+            r["dasar_pra_T"] = felt_base
         pv = "$<$0.001" if r.p_ri < 0.001 else (f"{r.p_ri:.3f}" if r.p_ri < 0.01 else f"{r.p_ri:.2f}")   # 3 decimals below 0.01 (never print 0.00)
         rows.append(f"{text} & {pp(r.estimasi)} & {ci(r.ci_ri_lo, r.ci_ri_hi)} & {pv} & "
                     f"[{pp(r.loo_min)}, {pp(r.loo_max)}] & {int(r.n_episode)} & {pp(r.dasar_pra_T, 1)} \\\\")
@@ -409,7 +411,7 @@ def fig_event(G: pd.DataFrame) -> None:
     ax.set_ylabel("Damaging minus felt cells (pp)")
     ax.set_xticks(range(-36, 37, 6))
     fig.tight_layout()
-    fig.savefig(FG / "fig_studi_peristiwa.pdf")
+    fig.savefig(FG / "fig_studi_peristiwa.pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -439,7 +441,7 @@ def fig_coef(G: pd.DataFrame, I: pd.DataFrame) -> None:
     ax.set_yticklabels([r[0] for r in rows])
     ax.set_xlabel("Effect relative to the pre-period mean (%), with 95% RI interval")
     fig.tight_layout()
-    fig.savefig(FG / "fig_koefisien.pdf")
+    fig.savefig(FG / "fig_koefisien.pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -454,7 +456,7 @@ def fig_map(Q: pd.DataFrame, per: pd.DataFrame) -> None:
     ax.set_ylim(-60, 80)
     ax.set_axis_off()
     fig.tight_layout()
-    fig.savefig(FG / "fig_peta_urutan.pdf")
+    fig.savefig(FG / "fig_peta_urutan.pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -463,7 +465,9 @@ def main() -> None:
     I = pd.read_csv(TB / "g4_02_estimasi_indonesia.csv")
     tab_main(G)
     tab_mech(G)
-    tab_indonesia(I, pd.read_csv(TB / "g5_05_eksplorasi_lanjutan.csv"))
+    bal = pd.read_csv(TB / "g5_12_keseimbangan.csv").set_index("variabel")
+    tab_indonesia(I, pd.read_csv(TB / "g5_05_eksplorasi_lanjutan.csv"),
+                  float(bal.loc["Mass fight in the pre-wave year", "rata_C"]))
     tab_sample(pd.read_csv(TB / "g2_03_keseimbangan_global.csv"), pd.read_csv(TB / "g2_03_urutan_global.csv"))
     tab_gate(pd.read_csv(TB / "g2_02_pilihan_daya_global.csv"))
     tab_honest(pd.read_csv(TB / "g5_01_honestdid.csv"))

@@ -46,27 +46,34 @@ def main() -> None:
     T, C = (R.band == "T").to_numpy(), (R.band == "C").to_numpy()
     rng = np.random.default_rng(SEED)
     cols = ["conf_any", "crime_theft", "crime_assault", "eq_rep_any"]
-    draws = {c: [] for c in cols}
-    base = {c: [] for c in cols}
-    neps = []
+    # episode sets: all eligible; >= 10 T units (the set used before the PAP was frozen); >= 10 T units and
+    # horizon >= 6 months (the PAP's primary set). Same placebo draws for every set.
+    nT = ep["T"].to_numpy()
+    SETS = {"semua_layak": np.ones(len(ep), bool), "T_min10": nT >= 10,
+            "T_min10_horizon_min6": (nT >= 10) & (ep.horizon_bln.to_numpy() >= 6.0)}
+    draws = {(h, c): [] for h in SETS for c in cols}
+    base = {(h, c): [] for h in SETS for c in cols}
+    neps = {h: [] for h in SETS}
     for _ in range(K):
         p = idd.Pasangan(S, idd.undi_plasebo(S, rng))
         for c in cols:
             dv = p.kontras(p.delta(c), T, C)
-            draws[c].append(np.nanmean(dv) if (~np.isnan(dv)).any() else np.nan)
             pre = S.Y[c][p.u, p.jr]
-            b = p.kontras(pre, T, np.zeros(len(T), bool))   # NaN; use direct mean below
             ok = T & p.keep & ~np.isnan(pre)
             per = pd.Series(pre[ok]).groupby(p.e[ok]).mean()
-            base[c].append(per.mean())
-            del b
-        neps.append(int((~np.isnan(p.kontras(p.delta("conf_any"), T, C))).sum()))
+            for h, M in SETS.items():
+                dh = np.where(M, dv, np.nan)
+                draws[(h, c)].append(np.nanmean(dh) if (~np.isnan(dh)).any() else np.nan)
+                base[(h, c)].append(per[per.index.isin(np.where(M)[0])].mean())
+        live = ~np.isnan(p.kontras(p.delta("conf_any"), T, C))
+        for h, M in SETS.items():
+            neps[h].append(int((live & M).sum()))
     rows = []
-    for c in cols:
-        d = np.array(draws[c], float)
+    for h, c in draws:
+        d = np.array(draws[(h, c)], float)
         se = np.nanstd(d, ddof=1)
-        bb = float(np.nanmean(base[c]))
-        rows.append(dict(luaran=c, n_episode_layak=len(ep), n_episode_rata2=round(np.mean(neps), 1),
+        bb = float(np.nanmean(base[(h, c)]))
+        rows.append(dict(himpunan=h, luaran=c, n_episode_layak=int(SETS[h].sum()), n_episode_rata2=round(np.mean(neps[h]), 1),
                          mean_plasebo=round(float(np.nanmean(d)), 5), se=round(se, 5), mde=round(Z * se, 5),
                          dasar_pra_T=round(bb, 4), mde_pct_dasar=round(100 * Z * se / bb, 1),
                          bias_per_se=round(abs(np.nanmean(d)) / se, 3)))
