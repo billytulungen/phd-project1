@@ -121,7 +121,7 @@ def tab_indonesia(I: pd.DataFrame, E26: pd.DataFrame) -> None:
            ("I_S_semua_episode", "All 11 episodes, equal weights"),
            ("I_S_bobot_desa_T", "All 11 episodes, weighted by damaged villages"),
            ("I_R_provinsi_sama", "Comparison villages in the same province"),
-           ("I_R_tanpa_padang", "Excluding Padang 2009")]
+           ("I_R_tanpa_padang", "Excluding West Sumatra 2009")]
     U = I.set_index("estimand")
     rows = []
     for i, (k, text) in enumerate(lab):
@@ -135,7 +135,8 @@ def tab_indonesia(I: pd.DataFrame, E26: pd.DataFrame) -> None:
             assert abs(e.estimasi - r.estimasi) < 1e-9
             r["ci_ri_lo"], r["ci_ri_hi"], r["p_ri"] = e.ci_lo, e.ci_hi, e.p_ri
             text = text + "$^{b}$"
-        rows.append(f"{text} & {pp(r.estimasi)} & {ci(r.ci_ri_lo, r.ci_ri_hi)} & {r.p_ri:.2f} & "
+        pv = f"{r.p_ri:.3f}" if r.p_ri < 0.01 else f"{r.p_ri:.2f}"   # 3 decimals below 0.01 (never print 0.00)
+        rows.append(f"{text} & {pp(r.estimasi)} & {ci(r.ci_ri_lo, r.ci_ri_hi)} & {pv} & "
                     f"[{pp(r.loo_min)}, {pp(r.loo_max)}] & {int(r.n_episode)} & {pp(r.dasar_pra_T, 1)} \\\\")
     body = "\n".join(["\\begin{tabular}{lcccccc}", "\\toprule",
                       " & Estimate & 95\\% CI & RI & Leave-one-out & Episodes & Pre-wave \\\\",
