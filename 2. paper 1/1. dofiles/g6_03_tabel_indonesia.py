@@ -292,6 +292,30 @@ def tab_reversal(X15: pd.DataFrame, C15: pd.DataFrame) -> None:
         " & pair & census before & & report before \\\\", "\\midrule", *rows, "\\bottomrule", "\\end{tabular}"]))
 
 
+def tab_validation(V: pd.DataFrame) -> None:
+    """E61: census mass-fight reports against news-based conflict records (g5_17)."""
+    U = V.set_index(["sumber", "x", "fe"])
+    spec = [("SNPK", "x_any", "At least one conflict incident"), ("SNPK", "x_log", "log(1 + conflict incidents)"),
+            ("ACLED", "x_any", "At least one event"), ("ACLED", "x_viol", "At least one violent event")]
+    fe = {"SNPK": ("prov_x_wave", "kec_plus_prov_x_wave"), "ACLED": ("prov_x_wave", "unit_plus_prov_x_wave")}
+    rows, cur = [], None
+    for src, x, text in spec:
+        if src != cur:
+            head = ("Panel A. SNPK, subdistrict $\\times$ census (2008, 2011, 2014)" if src == "SNPK"
+                    else "Panel B. ACLED, village unit $\\times$ census (2018, 2021, 2024)")
+            rows += (["\\addlinespace"] if cur else []) + [f"\\multicolumn{{3}}{{l}}{{\\textit{{{head}}}}} \\\\"]
+            cur = src
+        a, b = U.loc[(src, x, fe[src][0])], U.loc[(src, x, fe[src][1])]
+        rows.append(f"\\quad {text} & {pp(a.b)} ({pp(a.se)}) & {pp(b.b)} ({pp(b.se)}) \\\\")
+        if x in ("x_log", "x_viol"):
+            rows.append(f"\\quad Mean of outcome (\\%); observations; districts & \\multicolumn{{2}}{{c}}"
+                        f"{{{pp(a.mean_y)}; {int(a.N):,}; {int(a.ncl)}}} \\\\")
+    write("tab_id_validasi.tex", "\n".join([
+        "\\begin{tabular}{lcc}", "\\toprule",
+        " & Across units & Within units \\\\", " & (province $\\times$ census FE) & (+ unit FE) \\\\",
+        "\\midrule", *rows, "\\bottomrule", "\\end{tabular}"]))
+
+
 def tab_mechanisms(AD: pd.DataFrame, X13: pd.DataFrame) -> None:
     lab = {"aid_comm": "Aid from residents", "aid_vgov": "Aid from village government",
            "aid_kab": "Aid from district government", "aid_prov": "Aid from provincial government",
@@ -348,6 +372,7 @@ def main() -> None:
     tab_estimators(A, X14)
     tab_acled(pd.read_csv(TB / "g5_07_acled_indonesia.csv"))
     tab_reversal(pd.read_csv(TB / "g5_15_artefak.csv"), pd.read_csv(TB / "g5_15_artefak_sel.csv"))
+    tab_validation(pd.read_csv(TB / "g5_17_validasi.csv"))
 
 
 if __name__ == "__main__":

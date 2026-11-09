@@ -72,6 +72,7 @@ shell cd /private/tmp && `PY' "`D'/g5_13_wasit_indonesia.py"
 shell cd /private/tmp && `PY' "`D'/g5_14_wasit_sisa.py"
 shell cd /private/tmp && `PY' "`D'/g5_15_artefak.py"
 shell cd /private/tmp && `PY' "`D'/g5_16_komposisi.py"
+shell cd /private/tmp && `PY' "`D'/g5_17_validasi.py"
 
 * G6: tables, figures, manuscript
 cd "/Users/billytulungen/PhD Project/2. paper 1"
