@@ -156,6 +156,9 @@ def main() -> None:
     # E58b context: coastal shares of T and C rows in the primary sample
     s = p0.keep & main_ep[p0.e]
     log.info(f"coastal share, primary sample: T {coastal[s & T].mean():.4f}, C {coastal[s & C].mean():.4f}")
+    nc = A["E58b_bukan_pesisir"]
+    log.info("E58b non-coastal contrast by episode (pp): "
+             + " ".join(f"{ep[i]}:{100 * nc[i]:.2f}" for i in np.where(main_ep)[0]))
     # E58e missing conf_any in 2008 (wave index 1)
     for epn in (64, 84):
         e_ = int(np.where(ep == epn)[0][0])

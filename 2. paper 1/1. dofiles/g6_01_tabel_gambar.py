@@ -135,7 +135,7 @@ def tab_indonesia(I: pd.DataFrame, E26: pd.DataFrame) -> None:
             assert abs(e.estimasi - r.estimasi) < 1e-9
             r["ci_ri_lo"], r["ci_ri_hi"], r["p_ri"] = e.ci_lo, e.ci_hi, e.p_ri
             text = text + "$^{b}$"
-        pv = f"{r.p_ri:.3f}" if r.p_ri < 0.01 else f"{r.p_ri:.2f}"   # 3 decimals below 0.01 (never print 0.00)
+        pv = "$<$0.001" if r.p_ri < 0.001 else (f"{r.p_ri:.3f}" if r.p_ri < 0.01 else f"{r.p_ri:.2f}")   # 3 decimals below 0.01 (never print 0.00)
         rows.append(f"{text} & {pp(r.estimasi)} & {ci(r.ci_ri_lo, r.ci_ri_hi)} & {pv} & "
                     f"[{pp(r.loo_min)}, {pp(r.loo_max)}] & {int(r.n_episode)} & {pp(r.dasar_pra_T, 1)} \\\\")
     body = "\n".join(["\\begin{tabular}{lcccccc}", "\\toprule",

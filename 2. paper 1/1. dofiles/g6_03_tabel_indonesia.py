@@ -47,7 +47,9 @@ def pp(x: float, d: int = 2) -> str:
 
 def fp(p: float) -> str:
     """p-value: two decimals, three below 0.01."""
-    return "" if pd.isna(p) else (f"{p:.3f}" if p < 0.01 else f"{p:.2f}")
+    if pd.isna(p):
+        return ""
+    return "$<$0.001" if p < 0.001 else (f"{p:.3f}" if p < 0.01 else f"{p:.2f}")
 
 
 def ci(lo: float, hi: float, d: int = 2) -> str:
