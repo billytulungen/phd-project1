@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{booktabs,array,longtable}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{graphicx}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\1}{\mathbf{1}}
+\input{angka_d8}
+
+\title{Satu Data, Sebelas Estimator\\[0.3em]\large Perbandingan estimator \emph{difference-in-differences} untuk gempa dan konflik desa (analisis D8, D8b, D8c, Paper 1 v3)}
+\author{Disusun untuk Billy Thandy Tulungen}
+\date{14 November 2026}
+
+\begin{document}
+\maketitle
+
+\input{ringkasan}
+
+\section{Data yang sama untuk semua estimator}\label{sec:data}
+
+Semua estimator dijalankan pada panel paparan yang sama dengan analisis D3: \dvsatuan{} satuan desa (garis keturunan 2005) $\times$ tujuh gelombang PODES, 2005--2024. Notasinya:
+\begin{itemize}
+\item $i$ adalah satuan dan $t=1,\dots,7$ urutan gelombang;
+\item $p(i)$ adalah provinsi satuan;
+\item $Y_{it}\in\{0,1\}$ bernilai 1 bila kepala desa melaporkan perkelahian massal dalam 12 bulan sebelum pencacahan.
+\end{itemize}
+Perlakuan dimulai pada gelombang pertama yang ``melihat'' guncangan MMI $\ge$ VI. Gelombang ini disebut $G_i$; $G_i=0$ untuk satuan yang tidak pernah terguncang $\ge$ VI selama panel. PAP v3 memakai ambang $\ge$ VII dan menempatkan $\ge$ VI sebagai uji ketahanan. Ambang VI dipakai di sini sebagai hasil utama atas permintaan Billy, dicatat sebagai deviasi D8c sebelum dijalankan. Hasil pada ambang VII dilaporkan di Bagian~\ref{sec:vii} dan~\ref{sec:indonesia}. Aturan penempatan guncangan terhadap tanggal pencacahan sama persis dengan D3: guncangan yang memotong jendela ingatan atau berjarak $\le 61$ hari dari awal pencacahan dibuang, begitu pula guncangan pra-panel. Jadi
+\[
+D_{it}=\1\{G_i>0,\ t\ge G_i\},\qquad e=t-G_i,
+\]
+dengan $e$ disebut waktu peristiwa. $e=0$ adalah gelombang pertama yang melihat guncangan, dan $e=-1$ gelombang terakhir sebelumnya.
+
+Ada dua definisi paparan:
+\begin{itemize}
+\item \textbf{Paparan pertama (FE)}: satuan disensor sejak gelombang yang melihat guncangan $\ge$ VI berikutnya.
+\item \textbf{Menyerap (AB)}: guncangan sesudahnya diabaikan.
+\end{itemize}
+Pada ambang VI, 8.902 satuan di seluruh Indonesia dibuang karena sudah terguncang $\ge$ VI antara April 2001 dan awal pencacahan 2005, termasuk oleh gempa Aceh 2004 dan Nias 2005. Bersama satuan yang guncangannya memotong jendela ingatan atau berwaktu ambigu, jumlah yang dibuang 9.866 satuan (Tabel~\ref{tab:kohort_vi}).
+
+\textbf{Populasi: kawasan rawan gempa.} Hasil utama dokumen ini dihitung pada satuan di kawasan rawan gempa (KRB, peta PVMBG) kelas sedang atau tinggi. Kelas KRB diberikan per desa (\texttt{krb\_majority}, 1--4; 0 berarti tanpa data dan diperlakukan kosong). Sebuah satuan masuk bila sekurang-kurangnya separuh desa anggotanya yang berkelas berada di kelas 3 atau 4. Pencocokan kode desa ke satuan sama dengan d01, dan indikator kelas tinggi d01 tereproduksi persis. Populasi ini berisi \dvsatuanK{} satuan.
+
+Hampir semua satuan terguncang berada di KRB sedang/tinggi. Pada ambang VI, 3.043 dari 3.195 satuan terguncang masuk; yang keluar 78 satuan di zona rendah dan 74 tanpa kelas. Pada ambang VII tidak ada satu pun satuan terguncang di kelas rendah, dan yang keluar hanya 37 satuan tanpa kelas. Jadi pembatasan ini terutama membuang pembanding. Yang keluar adalah 21.785 satuan di zona rendah dan 1.152 satuan tanpa kelas. Dari satuan zona rendah, 8.657 berada di Jawa Tengah dan Jawa Timur, dan sekitar seperempat di Kalimantan. PAP v3 memakai KRB sebagai moderator, bukan pembatas sampel, sehingga hasil pada seluruh Indonesia juga dihitung dan dilaporkan di Bagian~\ref{sec:indonesia}.
+
+\begin{table}[h]\centering\small
+\caption{Kohort perlakuan (satuan per gelombang pertama yang melihat guncangan $\ge$ VI), seluruh Indonesia dan KRB sedang/tinggi}\label{tab:kohort_vi}
+\input{tab_kohort_vi}
+\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Kohort perlakuan pada ambang PAP (guncangan $\ge$ VII), seluruh Indonesia dan KRB sedang/tinggi}\label{tab:kohort}
+\input{tab_kohort}
+\end{table}
+
+Ada dua struktur pembanding, dan perbedaan keduanya adalah inti analisis ini:
+\begin{itemize}
+\item \textbf{N (nasional)}: efek tetap satuan dan gelombang. Kontrafaktual satuan terguncang dibangun dari perubahan rata-rata semua satuan yang belum atau tidak pernah terguncang di seluruh Indonesia.
+\item \textbf{P (provinsi)}: efek tetap satuan dan provinsi $\times$ gelombang. Kontrafaktualnya hanya dari satuan di provinsi yang sama pada gelombang yang sama. Kejutan provinsi yang menimpa semua desa sekaligus, seperti pilkada, kebijakan keamanan, atau perubahan petugas PODES, terserap.
+\end{itemize}
+
+\section{Sebelas estimator: pembanding apa, bobot apa}\label{sec:estimator}
+
+Semua estimator DiD modern bisa dibaca sebagai rata-rata tertimbang dari perbandingan $2\times 2$ \citep{baker2026}. Estimator yang satu berbeda dari yang lain hanya dalam dua hal:
+\begin{itemize}
+\item satuan mana yang dipakai sebagai pembanding;
+\item bobot yang diberikan pada tiap perbandingan.
+\end{itemize}
+Parameter dasarnya adalah efek kohort $g$ pada gelombang $t$,
+\[
+ATT(g,t)=E\left[Y_{it}(g)-Y_{it}(0)\mid G_i=g\right].
+\]
+Di sini $Y_{it}(0)$ adalah luaran tanpa guncangan, yang tidak teramati bagi satuan terguncang. Asumsi tren paralel menentukan siapa yang boleh mewakili $Y_{it}(0)$. \citet{baker2026} membedakan tiga varian:
+\begin{itemize}
+\item \textbf{PT-GT-NEV}: tren paralel terhadap satuan yang tidak pernah terguncang;
+\item \textbf{PT-GT-NYT}: tren paralel terhadap satuan yang belum terguncang;
+\item \textbf{PT-GT-ALL}: tren paralel di semua periode dan kohort, termasuk periode jauh sebelum guncangan. Asumsi ini paling kuat.
+\end{itemize}
+
+\subsection{TWFE statis dan studi peristiwa}
+
+Regresi efek tetap dua arah klasik adalah
+\begin{align}
+Y_{it}&=\alpha_i+\lambda_t+\beta D_{it}+\varepsilon_{it}, \label{eq:twfe}\\
+Y_{it}&=\alpha_i+\lambda_t+\sum_{e\neq -1}\beta_e\,\1\{t-G_i=e\}+\varepsilon_{it}. \label{eq:twfees}
+\end{align}
+Pada versi P, $\lambda_t$ diganti $\lambda_{p(i)t}$. \citet{goodmanbacon2021} menunjukkan bahwa $\hat\beta$ pada \eqref{eq:twfe} adalah rata-rata tertimbang semua DiD $2\times2$ yang bisa dibentuk dari data. Termasuk di dalamnya perbandingan ``terlarang'', yaitu kohort yang terguncang belakangan dibandingkan dengan kohort yang sudah terguncang lebih dulu, yang dipakai sebagai pembanding. Bila efek berubah menurut waktu, perbandingan ini mencemari $\hat\beta$. Bobot $ATT(g,t)$ di dalamnya bahkan bisa negatif \citep{dechaisemartin2020}. Pada \eqref{eq:twfees}, koefisien $\beta_e$ bisa tercemar efek pada waktu peristiwa lain \citep{sun2021}. Karena itu TWFE di sini berfungsi sebagai rujukan untuk diperiksa, bukan sebagai estimator yang dipegang.
+
+\subsection{Sun dan Abraham (2021)}
+
+Estimator \emph{interaction-weighted} memperbolehkan setiap kohort punya jalur efeknya sendiri:
+\[
+Y_{it}=\alpha_i+\lambda_t+\sum_{g}\sum_{e\neq-1}\delta_{g,e}\,\1\{G_i=g\}\1\{t-g=e\}+\varepsilon_{it},
+\]
+dengan pembanding satuan yang tidak pernah terguncang. Setelah itu koefisiennya dirata-ratakan menurut pangsa kohort pada tiap $e$:
+\[
+\hat\beta^{IW}_e=\sum_g \widehat{\Pr}(G_i=g\mid e)\,\hat\delta_{g,e}.
+\]
+Asumsinya PT-GT-NEV. Teorinya dibangun untuk panel seimbang; panel paparan pertama tidak seimbang karena sensor.
+
+\subsection{Callaway dan Sant'Anna (2021)}
+
+Setiap $ATT(g,t)$ diestimasi sebagai DiD $2\times2$ dengan acuan gelombang $g-1$:
+\[
+\widehat{ATT}(g,t)=\left[\bar Y_{t}-\bar Y_{g-1}\right]_{G=g}-\left[\bar Y_{t}-\bar Y_{g-1}\right]_{\mathcal C},
+\]
+dengan $\mathcal C$ satuan yang tidak pernah terguncang (\emph{never}) atau yang belum terguncang pada $t$ (\emph{not yet}). Efek pada waktu peristiwa $e$ adalah rata-rata $ATT(g,g+e)$ dengan bobot ukuran kohort. Lead dihitung dengan opsi \texttt{long2}: $ATT(g,g+e)$ untuk $e<-1$ memakai $Y_{g+e}-Y_{g-1}$. Dengan begitu tandanya sama dengan koefisien studi peristiwa biasa. Paket \texttt{csdid} tidak menyediakan pembanding per provinsi. Versi provinsinya adalah dCdH dengan \texttt{trends\_nonparam(prov)} di bawah, yang aljabarnya sama untuk perlakuan biner yang menyerap.
+
+\subsection{de Chaisemartin dan D'Haultf{\oe}uille}
+
+Untuk perlakuan biner yang menyerap, $\texttt{did\_multiplegt\_dyn}$ \citep{dechaisemartin2024} menghitung
+\[
+\widehat{DID}_\ell=\sum_g \frac{N_g}{N}\Big\{\left[\bar Y_{F_g-1+\ell}-\bar Y_{F_g-1}\right]_{g}-\left[\bar Y_{F_g-1+\ell}-\bar Y_{F_g-1}\right]_{\text{belum berpindah}}\Big\}.
+\]
+Rumus ini sama dengan Callaway--Sant'Anna \emph{not yet}. Versi P membatasi pembanding pada provinsi yang sama. Plasebo $\ell$ adalah selisih yang sama tetapi mundur dari $F_g-1$. Plasebo pertama sama dengan lead $e=-2$. Plasebo kedua hanya memakai satuan yang efek ke-2-nya teramati, sehingga komposisinya bisa berbeda dari lead $e=-3$ estimator lain.
+
+\subsection{Imputasi: Borusyak, Jaravel dan Spiess (2024), Gardner (2022), Wooldridge (2025)}
+
+Langkah pertama mengestimasi $\alpha_i+\lambda_t$, atau $\alpha_i+\lambda_{p(i)t}$, hanya dari observasi yang belum terguncang ($D_{it}=0$). Hasilnya dipakai untuk mengimputasi $\hat Y_{it}(0)$ bagi observasi terguncang. Efeknya
+\[
+\hat\tau_{it}=Y_{it}-\hat Y_{it}(0),
+\]
+lalu dirata-ratakan per waktu peristiwa. Tiga estimator memberikan angka titik yang identik:
+\begin{itemize}
+\item \citet{borusyak2024}, lewat \texttt{did\_imputation};
+\item estimator dua tahap \citet{gardner2022}, yang di sini ditulis manual;
+\item regresi TWFE ``diperluas'' \citet{wooldridge2025}, yang memberi setiap sel kohort $\times$ gelombang terguncang dummy sendiri.
+\end{itemize}
+Asumsinya PT-GT-ALL: tren paralel berlaku di \emph{semua} gelombang sebelum guncangan, bukan hanya di $g-1$. Akibatnya, tren yang menyimpang jauh sebelum gempa ikut masuk ke kontrafaktual. Uji pra-tren BJS memakai acuan yang lain, yaitu semua periode tak terperlakukan yang lebih awal, sehingga lead BJS tidak setara dengan lead estimator lain.
+
+\subsection{Stacked DiD \citep{cengiz2019,wing2024}}
+
+Untuk setiap kohort $g$ dibentuk satu ``sub-eksperimen'':
+\begin{itemize}
+\item satuan kohort $g$;
+\item pembanding bersih, yaitu satuan yang tidak pernah terguncang atau baru terguncang sesudah $g+2$;
+\item jendela gelombang $[g-3,\,g+2]$.
+\end{itemize}
+Sub-eksperimen ditumpuk dan diestimasi dengan efek tetap sub-eksperimen $\times$ satuan dan sub-eksperimen $\times$ gelombang (N), atau sub-eksperimen $\times$ provinsi $\times$ gelombang (P). Pembanding diberi bobot $Q_a=(N^D_a/N^D)/(N^C_a/N^C)$ \citep{wing2024}. Dengan bobot ini rata-rata gabungannya adalah ATT dengan bobot jumlah satuan terguncang per kohort, bukan bobot varians regresi.
+
+\subsection{LP-DiD \citep{dube2025}}
+
+Untuk setiap horizon $h$, LP-DiD meregresikan
+\[
+Y_{i,t+h}-Y_{i,t-1}=\beta_h\,\Delta D_{it}+\delta^h_t+u^h_{it}
+\]
+hanya pada satuan yang baru terguncang ($\Delta D_{it}=1$) dan pembanding bersih ($D_{i,t+h}=0$). Opsi \texttt{rw} menimbang ulang regresi agar memberi ATT dengan bobot sama per observasi terguncang. Hasilnya sama dengan Callaway--Sant'Anna \emph{not yet}. Versi P menambahkan efek tetap provinsi $\times$ gelombang.
+
+\subsection{Diagnostik TWFE}
+
+Dua diagnostik dihitung untuk memeriksa TWFE:
+\begin{itemize}
+\item \texttt{twowayfeweights} \citep{dechaisemartin2020} menghitung bobot setiap $ATT(g,t)$ di dalam $\hat\beta$ TWFE, termasuk yang negatif.
+\item \texttt{bacondecomp} \citep{goodmanbacon2021} memecah $\hat\beta$ pada panel seimbang menjadi perbandingan ``tidak pernah lawan bertahap'', ``awal lawan akhir'', dan ``akhir lawan awal''.
+\end{itemize}
+
+\section{Inferensi}\label{sec:inferensi}
+
+Setiap perintah melaporkan galat baku klaster kabupaten 2005. Klaster ini terlalu halus. Guncangan ditugaskan per gempa, dan satu gempa mengguncang banyak kabupaten sekaligus, sehingga yang benar-benar independen adalah gempanya. Karena itu inferensi yang dipegang adalah jackknife buang-satu-gempa. Seluruh analisis dijalankan ulang sekali untuk setiap gempa yang mengguncang satuan di populasi, setiap kali tanpa satuan yang guncangan penentunya berasal dari gempa itu. Pada KRB dengan ambang VI ada 41 gempa per definisi paparan (\dvreplikatKV{} run); pada ambang VII \dvreplikatK{} run untuk kedua definisi bersama. Galat bakunya
+\[
+\widehat{SE}_{CV3}=\sqrt{\tfrac{E-1}{E}\sum_{e}\big(\hat\theta_{-e}-\bar{\hat\theta}_{-\cdot}\big)^2},
+\]
+dihitung atas gempa yang benar-benar menyumbang pada estimand itu ($|\hat\theta_{-e}-\hat\theta|>10^{-8}$). Nilai kritisnya $t(E^\ast-1)$, dengan $E^\ast$ jumlah gempa yang menyumbang sekurang-kurangnya 20 satuan terguncang yang luarannya teramati di gelombang $G_i-1$ dan $G_i$. Nilainya $E^\ast=\dvEstarKV$ di KRB pada ambang VI, $\dvEstarK$ di KRB pada ambang VII (Maluku 2023 hanya punya 18 satuan seperti itu), dan $\dvEstar$ di seluruh Indonesia pada ambang VII. Estimator Gardner yang ditulis manual tidak punya galat baku analitik; inferensinya hanya jackknife.
+
+\input{hasil}
+
+\bibliographystyle{plainnat}
+\bibliography{pustaka}
+\end{document}

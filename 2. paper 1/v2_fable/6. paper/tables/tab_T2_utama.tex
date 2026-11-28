@@ -1,0 +1,44 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{threeparttable}
+\caption{Effect of damaging shaking (MMI $\geq$ VII against IV--V) on the probability that a village unit reports a mass fight: first-difference linear probability model by episode, seven earthquake episodes, village census 2005--2024}
+\label{tab:T2}
+\begin{tabular}{p{4.5cm}rrrrllrlr}
+\toprule
+& Estimate & Baseline & Placebo & $p$ & 95\% interval & Interval, \% & CV3 & LOO range & $E$ \\
+& (pp) & (pp) & SD (pp) & & (pp) & of baseline & SE (pp) & (pp) & \\
+\midrule
+\multicolumn{10}{l}{\textit{Panel A. Estimands}} \\
+\multicolumn{10}{l}{Primary estimand (the one confirmatory test)} \\
+(1) $\tau$, eq.~(\ref{eq:tau}): first difference & $-$0.47 & 3.57 & 1.74 & 0.775 & [$-$3.79; 2.68] & [$-$106; 75] & 1.95 & [$-$2.08; 0.68] & 7 \\
+\addlinespace
+\multicolumn{10}{l}{Pre-specified secondary estimands (reported to interpret $\tau$; not confirmatory)} \\
+(2) $\tau^{A}$, eq.~(\ref{eq:ancova}): conditional estimator & $-$1.38 & 3.57 & 1.00 & 0.304 & [$-$2.95; 0.83] & [$-$83; 23] & 1.15 & [$-$2.04; $-$0.40] & 7 \\
+(3) Baseline = mean of all pre-waves & $-$0.18 & 3.57 & 1.37 & 0.818 & [$-$2.99; 2.34] & [$-$84; 65] & 2.48 & [$-$2.17; 1.47] & 7 \\
+(4) Inverse-variance episode weights & $-$0.67 & 3.57 & 0.78 & 0.437 & [$-$2.03; 0.62] & [$-$57; 17] & 0.91 & [$-$1.48; $-$0.11] & 7 \\
+(5) Treated-unit episode weights & 0.91 & 3.57 & 3.21 & 0.974 & [$-$5.57; 6.42] & [$-$156; 180] & 3.98 & [$-$2.82; 2.43] & 7 \\
+(6) Treated at MMI $\geq$ VI, eleven episodes & 0.43 & 2.27 & 1.45 & 0.781 & [$-$2.37; 3.20] & [$-$104; 141] & 1.43 & [$-$0.59; 0.90] & 11 \\
+(7) Earlier specification, eight episodes & $-$1.42 & 3.91 & 1.45 & 0.359 & [$-$4.13; 1.38] & [$-$106; 35] & 1.26 & [$-$1.91; $-$0.60] & 8 \\
+\addlinespace
+\multicolumn{10}{l}{\textit{Panel B. Inference procedures for $\tau$}} \\
+\multicolumn{10}{l}{Pre-specified} \\
+Placebo-in-time (primary, as row 1) & $-$0.47 & 3.57 & & 0.775 & [$-$3.79; 2.68] & [$-$106; 75] & & & 7 \\
+Normal, $\pm 1.96$ placebo SD & $-$0.47 & 3.57 & & -- & [$-$3.89; 2.94] & [$-$109; 82] & & & 7 \\
+Jackknife over episodes (CV3), $t_6$ & $-$0.47 & 3.57 & & -- & [$-$5.25; 4.31] & [$-$147; 120] & & & 7 \\
+Restricted wild cluster bootstrap & $-$0.47 & 3.57 & & 0.825 & [$-$4.73; 4.46] & [$-$132; 125] & & & 7 \\
+\addlinespace
+\multicolumn{10}{l}{Exploratory (requested in review; not in the plan)} \\
+Placebo-in-time, interval not centred & $-$0.47 & 3.57 & & 0.808 & [$-$3.71; 2.76] & [$-$104; 77] & & & 7 \\
+Placebo-in-time, 25,600 combinations & $-$0.47 & 3.57 & & 0.785 & [$-$3.79; 2.76] & [$-$106; 77] & & & 7 \\
+Pre-earthquake pairs only, centred & $-$0.57 & 4.17 & & 0.410 & [$-$4.46; 1.60] & [$-$107; 38] & & & 6 \\
+Pre-earthquake pairs only, not centred & $-$0.57 & 4.17 & & 0.812 & [$-$3.60; 2.46] & [$-$86; 59] & & & 6 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Sample as in the notes to Table~\ref{tab:T1}. Each estimate is a mean over episodes, with equal weights except in rows (4) and (5), of a treated minus comparison contrast, in percentage points; no covariates. Baseline = treated pre-wave mean of the outcome. Row (1): OLS coefficient on treatment in the linear probability model on the first difference, eq.~(\ref{eq:lpm}). Row (2): post-wave difference in levels within strata of the pre-wave report, weighted by the treated share of each stratum. Row (3): change from the mean of all pre-waves. Rows (4) and (5): row (1) with other episode weights; under treated-unit weights the inverse Herfindahl of treated-unit shares is 3.59 effective episodes, against seven under equal weights. Row (6): treated threshold lowered to VI and four further episodes added (3,582 treated, 9,713 comparison units). Row (7): the specification of the earlier analysis (adds North Sumatra 2023; comparison units from the whole footprint; maximum over member villages; contamination window of 1,080 days; 1,389 treated, 12,534 comparison units). Rows (1), (2), (4) and (5) use the 1,382 treated and 6,069 comparison units of Table~\ref{tab:T1}. Inference is at the episode level, the level of treatment assignment, by placebo-in-time randomization: every episode is re-assigned to an eligible placebo pair of adjacent census waves (2,000 draws, seed 20261111), the contamination rule is re-applied and the estimand recomputed. Eight of the 30 eligible placebo pairs of the seven episodes lie after the episode's earthquake (Appendix Table~\ref{tab:A6}). The two-sided $p$-value is the share of draws at least as far from the placebo mean as the estimate; the 95\% interval is the estimate less the placebo mean, plus or minus the 0.95 quantile of the absolute centred placebo deviations. CV3 is the delete-one-episode jackknife standard error. LOO range = range of the estimate when each episode is dropped in turn. Panel B: the wild cluster bootstrap (Webb weights, 9,999 draws, seven episode clusters) is run on the stacked regression with weights that reproduce row (1). The enumeration row replaces the 2,000 draws by all combinations of eligible placebo pairs. The last two rows keep only placebo pairs that lie entirely before the episode's earthquake: Yogyakarta has none and drops, and West Sumatra has one, so six episodes and 1,200 combinations remain, with a placebo mean of 0.86 points. The $p$-values of the two rows that are not centred compare the estimate with the placebo distribution as it is.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

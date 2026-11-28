@@ -1,0 +1,46 @@
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Handling the sources of bias step by step: recentred estimates of the effect of first shaking at MMI $\geq$ VI on mass-fight reporting, overlap rule}
+\label{tab:T7}
+\begin{tabular}{lccc}
+\toprule
+ & (1) & (2) & (3) \\
+ & Same-province & + Same pre-shock & + 2005 village \\
+ & comparison & conflict level & characteristics \\
+\midrule
+First wave after the earthquake ($\ell = 0$) & $-$0.46 & $-$0.58 & 0.04 \\
+ & [$-$2.18; 1.26] & [$-$2.22; 1.05] & [$-$1.67; 1.74] \\
+\quad $p$, randomization inference & 0.52 & 0.42 & 0.96 \\
+\quad $p$, all 1,000 redraws & 0.43 & 0.29 & 0.98 \\
+\quad Same sign without any one earthquake & no & yes & no \\
+\addlinespace
+Second wave after the earthquake ($\ell = 1$) & $-$1.81 & $-$1.98 & $-$1.45 \\
+ & [$-$3.81; 0.19] & [$-$3.88; $-$0.09] & [$-$3.42; 0.51] \\
+\quad $p$, randomization inference & 0.07 & 0.04 & 0.14 \\
+\quad $p$, all 1,000 redraws & 0.04 & 0.03 & 0.07 \\
+\quad Same sign without any one earthquake & yes & yes & yes \\
+\addlinespace
+Average of $\ell = 0, 1$ (ATT) & $-$1.06 & $-$1.21 & $-$0.63 \\
+ & [$-$2.66; 0.54] & [$-$2.71; 0.29] & [$-$2.23; 0.98] \\
+\quad $p$, randomization inference & 0.16 & 0.09 & 0.36 \\
+\quad $p$, all 1,000 redraws & 0.09 & 0.05 & 0.24 \\
+\quad Same sign without any one earthquake & yes & yes & yes \\
+\addlinespace
+Placebo: wave pair before the earthquake & 1.90 & $-$0.47 & 0.81 \\
+ & [0.16; 3.65] & [$-$2.10; 1.17] & [$-$0.67; 2.29] \\
+\quad $p$, randomization inference & 0.03 & 0.52 & 0.22 \\
+\quad $p$, all 1,000 redraws & 0.03 & 0.33 & 0.14 \\
+\addlinespace
+Location bias removed by recentering, $\ell = 1$ & 0.03 & 0.05 & $-$0.01 \\
+Switching units, $\ell = 0$ & 2,433 & 2,419 & 2,419 \\
+Pre-wave mean of switching units (percent) & 6.04 & 6.03 & 6.03 \\
+Comparison cells dropped by the overlap rule & 1 & 8 & 8 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Percentage points. All columns use the same 45,980 village units (the 46,882 units of the main population with all thirteen 2005 covariates observed). Estimator: $\mathrm{DID}_\ell$ of \citet{deChaisemartinDHaultfoeuille2022} for units first shaken at MMI $\geq$ VI against units not yet shaken in the same comparison cell. Column (1): cell = province. Column (2): cell = province $\times$ whether the unit reported a mass fight two waves before its first shaking. Column (3): column (2) plus an outcome-regression adjustment within cell for the 2005 covariates (multi-ethnic composition, sea border, agriculture as the main sector, urban status, ward status, health centre, market, number of primary schools, log population, number of member villages, reports of mass fights, theft and assault). Every estimate is recentred \citep{BorusyakHull2023}: the mean of the same statistic over 1,000 redraws of the earthquake dates (footprints fixed) is subtracted. Intervals are the recentred estimate $\pm\, t_{16}$ times the standard deviation of the redraws, and $p$-values are the share of redraws at least as far from their mean; both use the 285 redraws whose number of switching units is within 25 percent of the observed 3,043; the row ``all 1,000 redraws'' gives the $p$-value from every redraw. The overlap rule drops comparison cells with fewer than 30 not-yet-shaken units. Column (3) is the main estimate, fixed in the deviation log before it was computed (Appendix~\ref{app:v4}). \end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[indonesian]{babel}
+\usepackage{booktabs,array,graphicx,xcolor}
+\sloppy
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\input{angka}
+
+\title{Panel desa seimbang PODES 2005--2024 dengan crosswalk Cassidy:\\ atrisi, aturan konflik, dan kelompok perlakuan}
+\author{Billy Thandy Tulungen}
+\date{16 November 2026}
+
+\begin{document}
+\maketitle
+
+Laporan ini merangkum empat hitungan pada data PODES Paper 1: atrisi desa sejak 2005 dengan crosswalk Cassidy, Merdikawati dan Velayudhan (2026), panel seimbang 2005--2024 tanpa Nias, aturan agregasi konflik ``ada bila salah satu desa melaporkan'', dan jumlah satuan perlakuan dan kontrol per gelombang. Semua angka berasal dari dua skrip yang dijalankan pada 16 November 2026: \texttt{1. dofiles/p01\_panel\_seimbang\_2005\_2024.py} dan \texttt{1. dofiles/p02\_laporan\_panel\_seimbang.py}, dengan log di \texttt{2. log/}. Tidak ada luaran yang dibandingkan antara perlakuan dan kontrol di sini, jadi laporan ini murni deskriptif dan tidak menyentuh PAP yang sudah dibekukan.
+
+\section{Satuan dan crosswalk}
+
+Crosswalk yang dipakai adalah \texttt{crosswalk\_cassidy\_v3}, yaitu kode Cassidy et al.\ yang dijalankan ulang pada berkas PODES kita (hash dicek terhadap \texttt{CROSSWALK\_v3.txt}). Satuan analisis adalah \emph{unit}: kelompok desa terkecil yang wilayah gabungannya bisa diikuti melewati setiap pemekaran dan penggabungan dari 2005 sampai 2024. Desa yang dimekarkan tetap berada di satuan induknya, sehingga satu satuan bisa berisi lebih dari satu desa di gelombang akhir. Crosswalk memuat \nSatuanTotal{} satuan.
+
+\section{Atrisi sejak 2005}
+
+Basisnya adalah \nBase{} desa PODES 2005. Sebuah desa basis dihitung atrisi bila satuannya tidak teramati di sedikitnya satu gelombang antara 2008 dan 2024. Dengan definisi itu atrisi kumulatifnya \nAtrisi{} desa (\pAtrisi), dan \nTertaut{} desa bisa diikuti tanpa putus sampai 2024. Satu desa tidak punya satuan karena dibuang oleh kode Cassidy sendiri; desa ini dihitung atrisi di setiap gelombang. Sebanyak \nHanyaDuaRibuLima{} desa hanya muncul di 2005 dan tidak pernah tertaut lagi.
+
+\begin{table}[h]
+\centering\small
+\caption{Atrisi desa basis PODES 2005 per gelombang}
+\input{tab_atrisi}
+\par\smallskip
+\parbox{0.92\linewidth}{\footnotesize Basis \nBase{} desa. ``Tak teramati'' menghitung desa basis yang satuannya tidak punya rekaman di gelombang itu saja. ``Kumulatif'' menghitung desa yang pernah tak teramati di sedikitnya satu gelombang sejak 2008 sampai gelombang itu. Atrisi kumulatif bisa naik walaupun atrisi per gelombang tetap, karena sebagian desa hilang di satu gelombang lalu tertaut lagi. Baris 2005 menunjukkan desa basis yang punya satuan.}
+\end{table}
+
+Sebagai pembanding, crosswalk lama CW2 menghasilkan atrisi 0,45\% (317 desa), dan uji nama desa Cassidy lolos semua ambang (lulus 99,68\%, terpisah 0,32\%, tergabung 0,25\%; laporan A4, 13 November).
+
+\section{Panel seimbang tanpa Nias}
+
+Aturannya ditetapkan sebelum luaran dibaca: satuan masuk panel bila memegang rekaman PODES kita di ketujuh gelombang (2005, 2008, 2011, 2014, 2018, 2021, 2024). Hasilnya \nSatuanSeimbang{} satuan, atau \nBarisSeimbang{} baris satuan-gelombang. Pada 2024 satuan-satuan ini memuat \nDesaDuaEmpatSeimbang{} dari \nDesaDuaEmpat{} desa.
+
+Nias tidak masuk karena PODES 2005 Nias (656 desa, dicacah BPS terpisah sesudah gempa Maret 2005) tidak ada di data kita. Desa Nias tetap tertaut dari 2008 sampai 2024; hanya jangkar 2005-nya yang tidak ada. Skrip memeriksa bahwa tidak satu pun kode kabupaten Nias (1201, 1214, 1224, 1225, 1278) lolos ke panel. Pada 2024 ada \nNiasDuaEmpat{} desa Nias. Dari \nTanpaLimaLainLengkap{} desa 2024 yang tertaut lengkap 2008--2024 tetapi tidak punya rekaman 2005, \nTanpaLimaNiasLengkap{} adalah desa Nias.
+
+\begin{table}[h]
+\centering\small
+\caption{Desa per gelombang yang berada di satuan seimbang}
+\input{tab_tertaut}
+\par\smallskip
+\parbox{0.92\linewidth}{\footnotesize ``Di satuan seimbang'' menghitung desa yang satuannya teramati di ketujuh gelombang. Persentase 2005 tinggi karena basisnya desa 2005 itu sendiri; di gelombang sesudahnya selisih terutama datang dari satuan tanpa rekaman 2005, bukan dari tautan yang gagal.}
+\end{table}
+
+Berkasnya ada di \texttt{4. cleandata/}: \texttt{p01\_panel\_seimbang\_2005\_2024} (satuan $\times$ gelombang, dengan semua variabel dari \texttt{d01\_panel\_satuan\_v3}) dan \texttt{p01\_kunci\_desa\_seimbang\_2005\_2024} (kunci desa--satuan untuk menempel data lain, misalnya Susenas), masing-masing dalam format \texttt{.dta} dan \texttt{.parquet}. Checksum tercatat di \texttt{P01\_PANEL\_SEIMBANG.txt}. Berkas ini bukan sampel PAP v3, yang memasukkan Nias mulai 2008 dan tidak mensyaratkan panel seimbang.
+
+\section{Konflik: ada bila salah satu desa melaporkan}
+
+Untuk delapan butir konflik (konflik apa pun, korban meninggal, korban luka, konflik dengan aparat, dan sebab konflik) satuan diberi nilai 1 bila sedikitnya satu desa anggotanya melaporkan konflik. Versi ketat (akhiran \texttt{\_ada}) memberi nilai 0 hanya bila semua desa anggota menjawab dan semuanya menjawab tidak; selain itu kosong, karena desa yang tidak menjawab bisa saja berkonflik. Versi longgar (akhiran \texttt{\_ada\_lg}) memberi nilai 0 asalkan sedikitnya satu desa menjawab dan semua jawabannya tidak. Kolom pangsa lama (rata-rata anggota) tetap disimpan.
+
+\begin{table}[h]
+\centering\small
+\caption{Konflik apa pun di satuan seimbang, aturan ``salah satu desa''}
+\resizebox{\linewidth}{!}{\input{tab_konflik}}
+\par\smallskip
+\parbox{0.92\linewidth}{\footnotesize Persentase satuan yang melaporkan konflik. ``Pangsa lama'' adalah rata-rata pangsa desa anggota yang melaporkan konflik. Kosong ketat dan longgar dihitung dalam satuan. Kolom terakhir menghitung satuan yang berisi lebih dari satu desa.}
+\end{table}
+
+Aturan baru selalu memberi angka sedikit lebih tinggi daripada pangsa lama, dan selisihnya membesar di gelombang akhir karena makin banyak satuan beranggota lebih dari satu desa. Ini efek mekanis: satuan yang desanya dimekarkan punya lebih banyak desa yang bisa melaporkan konflik. Bila panel ini dipakai untuk estimasi, jumlah desa anggota perlu dikendalikan, atau hasilnya dibandingkan dengan satuan berdesa tunggal. Pemeriksaan di skrip menunjukkan bahwa untuk satuan berdesa tunggal aturan baru identik dengan pangsa lama, dan untuk satuan yang semua anggotanya menjawab aturan baru sama dengan ``pangsa lebih dari nol''. Satuan yang konfliknya terisi di ketujuh gelombang ada \nLengkapKonflik.
+
+Beberapa butir kosong seluruhnya di gelombang awal karena pertanyaannya belum ada: konflik dengan aparat dan sebab tanah atau kekuasaan baru ditanyakan mulai 2008, dan sebab kebijakan mulai 2011.
+
+\section{Perlakuan dan kontrol per gelombang}
+
+Definisi perlakuan mengikuti spesifikasi utama A1: guncangan pertama MMI $\geq$ VI sejak pencacahan 2005, dengan status yang menetap sesudahnya (desain paparan pertama di \texttt{d10\_panel\_paparan\_v3\_vi.dta}), pada populasi satuan di kawasan rawan gempa (KRB) kelas sedang dan tinggi. Gelombang yang ``melihat'' sebuah guncangan adalah gelombang pertama yang pencacahannya dimulai sesudah guncangan itu.
+
+Desain paparan pertama mengeluarkan \nDropFeKrb{} satuan KRB dari panel seimbang. Satuan ini terguncang $\geq$ VII antara April 2001 dan pencacahan 2005 (Aceh 2004, Nias 2005), atau guncangan pertamanya terlalu dekat dengan tanggal pencacahan sehingga gelombangnya ambigu. Selain itu \nSeimbangTakDiPaparan{} satuan seimbang tidak ada di panel paparan dan \nKrbKosong{} satuan tidak punya kelas KRB. Yang tersisa \nSatuanKrb{} satuan KRB.
+
+\begin{table}[h]
+\centering\small
+\caption{Satuan perlakuan dan kontrol per gelombang, KRB sedang/tinggi}
+\resizebox{\linewidth}{!}{\input{tab_tc_krb}}
+\par\smallskip
+\parbox{0.92\linewidth}{\footnotesize Dalam satuan, kecuali dua kolom terakhir yang menjumlahkan desa anggota. ``Perlakuan'' kumulatif; ``Baru'' adalah satuan yang pertama kali terguncang di antara gelombang sebelumnya dan gelombang itu. ``Kontrol belum'' akan terguncang di gelombang berikutnya; ``Kontrol tidak pernah'' tidak terguncang sampai 2024. ``Kosong'' berisi satuan yang luarannya kosong (terutama 2008) atau sudah disensor karena terguncang lagi sesudah guncangan pertama.}
+\end{table}
+
+Kohort terbesar adalah 2011 (\nBaruKrbB{} satuan, terutama gempa Sumatera Barat 2009, yang juga mengguncang Riau, ditambah gempa Gorontalo 2008) dan 2021 (\nBaruKrbE{} satuan, terutama Lombok dan Palu 2018). Kohort 2014 hanya \nBaruKrbC{} satuan. Pada 2024 ada \nTKrb{} satuan perlakuan dan \nCnKrb{} satuan yang tidak pernah terguncang. Perlakuan tersebar di \nProvPerlakuan{} dari \nProv{} provinsi (Lampiran, Tabel~\ref{tab:prov}).
+
+Tanpa batasan KRB, panel memuat \nSatuanSemua{} satuan, dengan \nTSemua{} satuan perlakuan dan \nCnSemua{} satuan tidak pernah terguncang pada 2024.
+
+\begin{table}[h]
+\centering\small
+\caption{Satuan perlakuan dan kontrol per gelombang, semua satuan}
+\resizebox{\linewidth}{!}{\input{tab_tc_semua}}
+\par\smallskip
+\parbox{0.92\linewidth}{\footnotesize Definisi kolom sama dengan tabel sebelumnya.}
+\end{table}
+
+Jumlah ini adalah kelompok perlakuan dan kontrol, belum sampel estimasi. Estimator utama (D22) membandingkan satuan di dalam sel provinsi $\times$ gelombang dengan aturan minimal 30 pembanding, sehingga kontrol yang benar-benar dipakai lebih sedikit. Tabel provinsi di lampiran memperlihatkan alasannya: perlakuan terkumpul di beberapa provinsi, dan di Sumatera Barat hampir semua satuan KRB terguncang (hanya 11 yang tidak pernah).
+
+\appendix
+\section{Lampiran: perlakuan per provinsi}
+
+\begin{table}[h]
+\centering\small
+\caption{Satuan KRB sedang/tinggi per provinsi: status 2024 dan kohort guncangan pertama}\label{tab:prov}
+\resizebox{\linewidth}{!}{\input{tab_provinsi}}
+\par\smallskip
+\parbox{0.92\linewidth}{\footnotesize Provinsi menurut kode 2005 satuan. ``Perlakuan 2024'' dan ``Tidak pernah'' adalah status pada gelombang 2024; satuan yang disensor atau luarannya kosong pada 2024 tidak masuk kedua kolom itu, sehingga jumlah kohort bisa melebihi perlakuan 2024. Kolom tahun adalah ukuran kohort (satuan yang pertama kali terguncang menurut gelombang yang melihatnya).}
+\end{table}
+
+\end{document}

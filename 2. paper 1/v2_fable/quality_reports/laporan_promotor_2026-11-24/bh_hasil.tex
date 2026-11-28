@@ -1,0 +1,95 @@
+\section{Hasil pemeriksaan}
+
+Semua uji di bawah ditetapkan di log deviasi (D126, D126a) sebelum dijalankan, dan semuanya dilaporkan. Uji memakai indeks 3 (utama) dan indeks 5 (guncangan MMI~V ke atas), Model 1 (stok kumulatif), sampel \utPop{} satuan desa KRB tinggi. Tarikan dasar memakai aliran acak yang sama dengan RI di laporan, sehingga $p$ RI laporan terulang tepat.
+
+\subsection{Asumsi 2: apakah proses S3 cocok dengan data?}
+
+BH (2023, \S3.5) mengusulkan dua uji sederhana. Bila prosesnya benar, sejarah gempa yang terjadi hanyalah satu tarikan dari proses itu, jadi ringkasan apa pun dari sejarah itu harus tampak biasa di antara tarikan. Uji pertama ($r=1$) memeriksa rata-rata stok. Uji kedua ($r=\mu$) memeriksa apakah instrumen yang di-\emph{recenter} tidak berkorelasi dengan $\mu$, yang memang harus dihilangkannya.
+
+\begin{table}[H]\centering
+\caption{Uji spesifikasi proses penugasan}\label{tab:proses}
+\input{tab_bh_proses}
+\end{table}
+
+Rata-rata stok seluruh periode masih wajar ($p$ RI \rSatuPTiga{} untuk indeks 3, \rSatuPLima{} untuk indeks 5). Masalahnya ada pada urutan waktu. Pada sensus 2011, rata-rata stok indeks 3 yang terjadi \rDuaSatuObsTiga, sedangkan rata-rata atas tarikan \rDuaSatuMuTiga: jauh di ekor sebaran ($p$ RI \rDuaSatuPTiga; 2014 $p$ \rDuaEmpatPTiga). Setelah FE spesifikasi 2, instrumen yang di-\emph{recenter} juga berkorelasi negatif dengan $\mu$ ($p$ RI \rMuPTiga{} untuk indeks 3, \rMuPLima{} untuk indeks 5). Menurut BH, hasil seperti ini menandakan proses penugasan yang tidak sepenuhnya benar.
+
+Sumbernya terlihat di Tabel~\ref{tab:rangkaian} di bawah. Sejarah yang benar-benar terjadi menumpuk rangkaian besar zona Sunda di awal periode, 2004--2010. Proses S3 memperlakukan setiap rangkaian sebagai guncangan yang berdiri sendiri. Akibatnya rangkaian besar tersebar acak sepanjang 1990--2024, dan tarikan jarang menghasilkan penumpukan seperti yang terjadi. Dengan kata lain, S3 tidak mempertahankan kecenderungan gempa besar untuk datang berkelompok dalam waktu.
+
+Laju rangkaian sendiri tidak berubah antarperiode. Jumlah kepala rangkaian 1990-an \katObs{} dari \katN{}, harapannya \katExp{} ($p$ \katP; Tabel~\ref{tab:katalog}). Per zona ada perbedaan (Halmahera, Filipina, Papua Nugini), dan magnitudo kepala 1990-an sedikit berbeda dari 2000-an, mungkin karena jenis magnitudo katalog lama. Uji Mantel (\rj{mantel67}{Mantel 1967}) tidak menemukan keterkaitan ruang--waktu di antara kepala rangkaian secara keseluruhan ($p$ \mantelP; Tabel~\ref{tab:mantel}). Uji ini didominasi ribuan rangkaian kecil ($M_w$ sekitar 5,2), jadi tidak peka terhadap pengelompokan segelintir gempa besar.
+
+\begin{table}[H]\centering
+\caption{Laju dan magnitudo kepala rangkaian, 1990-an dan 2000--2024}\label{tab:katalog}
+\input{tab_bh_katalog}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Uji ruang--waktu Mantel di dalam zona}\label{tab:mantel}
+\input{tab_bh_mantel}
+\end{table}
+
+Apa akibatnya? Karena indeks linear dalam bobot setiap rangkaian, $\mu$ hanya bergantung pada sebaran tanggal \emph{masing-masing} rangkaian. Kalau setiap rangkaian tetap bisa jatuh kapan saja di zonanya, $\mu$ tetap benar walaupun rangkaian besar datang berkelompok. Yang terganggu adalah sebaran bersama: RI di bawah S3 menganggap rangkaian saling bebas, sehingga sebaran nolnya mungkin terlalu sempit dan $p$ RI terlalu kecil. Pengelompokan itu juga menghasilkan korelasi instrumen dengan $\mu$ di dalam sampel, yang menggeser estimasi \emph{recentered} relatif terhadap estimasi kontrol $\mu$ (bagian~\ref{sec:ganda}).
+
+\subsection{Asumsi 1: keseimbangan dan \emph{exclusion}}
+
+Bagian \emph{as-good-as-random} dapat diuji sebagian. Paparan dari gempa \emph{sesudah} awal pencacahan 2011, setelah di-\emph{recenter}, seharusnya tidak berkaitan dengan ciri desa yang sudah ada pada 2011. Tabel~\ref{tab:seimbang} memuat ujinya.
+
+\begin{table}[H]\centering
+\caption{Uji keseimbangan: paparan pasca-2011 pada ciri desa 2011}\label{tab:seimbang}
+\input{tab_bh_seimbang}
+\end{table}
+
+Secara gabungan, ciri 2011 tidak memprediksi paparan yang di-\emph{recenter} untuk indeks 3 ($p$ RI \balPTiga). Untuk indeks 5, $p$ gabungannya \balPLima. Satu ciri patut dicatat: desa yang melaporkan perkelahian massal pada 2011 menerima guncangan pasca-2011 sedikit lebih banyak daripada harapan (indeks 3: koefisien \balKonBTiga, $p$ RI \balKonPTiga). Konflik desa cenderung kembali ke rata-rata: desa yang berkonflik pada 2011 lebih jarang berkonflik sesudahnya. Jadi ketidakseimbangan kecil ini dapat menarik koefisien ke arah negatif. Ini cocok dengan uji D123 di laporan: setelah FE konflik 2011 $\times$ gelombang, koefisien indeks 3 turun menjadi \tdKonf.
+
+Tabel ini juga menunjukkan mengapa SE klaster tidak dapat dipakai di sini. Dengan SE klaster kabupaten, hampir semua ciri tampak ``tidak seimbang'' ($p$ klaster sangat kecil), padahal menurut RI tidak. Gempa mengguncang desa-desa yang berdekatan sekaligus, sehingga ketergantungan antardesa jauh melampaui batas kabupaten. Pola yang sama muncul pada estimasi utama: untuk indeks 5, $p$ klaster \emph{recentered} \rfKlasPLima, sedangkan $p$ RI \rfPLima.
+
+Bagian \emph{exclusion} tidak dapat diuji. Gempa dapat memengaruhi konflik lewat jalur yang tidak sebanding dengan PGA ramalan, misalnya tsunami, bantuan, dan relokasi. Bila jalur itu berkorelasi dengan stok, koefisien menangkap gabungannya. Jadi tafsirannya adalah dampak gempa sebagaimana diringkas indeks, bukan dampak guncangan tanah murni. Hal yang sama berlaku untuk sensus 2021. Asumsi 1 menjamin bahwa guncangan COVID-19 tidak berkaitan dengan waktu gempa \emph{dalam harapan}. Dengan sedikit guncangan efektif (di bawah), kebetulan tetap mungkin, dan RI hanya menangani kebetulan itu di bawah hipotesis efek nol.
+
+\subsection{Asumsi 3: berapa banyak guncangan yang sebenarnya?}
+
+Instrumen yang di-\emph{recenter} dapat dipecah eksak menjadi sumbangan setiap rangkaian. Tabel~\ref{tab:rangkaian} menunjukkan bahwa walaupun \seqNTiga{} rangkaian menyumbang ke indeks 3, jumlah rangkaian \emph{efektif} hanya \effNTiga, dan \seqHalfTiga{} rangkaian sudah menyumbang separuh variasi pengidentifikasi (dalam nilai mutlak). Sekitar \seqNegTiga\% pangsa bertanda negatif: rangkaian 1990-an yang ``seharusnya bisa'' jatuh di periode sampel memberi sumbangan berlawanan. Untuk indeks 5, rangkaian efektifnya \effNLima. Sumbangan ke koefisien juga tidak sebanding dengan sumbangan ke variasi. Rangkaian \topRfLabTiga{} (gempa Palu, 28 September 2018) hanya memegang \topRfSTiga\% variasi indeks 3, tetapi menyumbang \topRfBTiga{} dari koefisien \rfExTiga{} (dengan $\mu$ eksak). Untuk indeks 5, rangkaian yang sama memegang \topRfSLima\% variasi dan menyumbang \topRfBLima{} dari \rfExLima. Asumsi 3 lemah. Argumen konsistensi sampel besar tidak meyakinkan dengan sekitar sepuluh guncangan efektif, jadi inferensi harus memakai RI, sesuai anjuran BH untuk keadaan guncangan sedikit.
+
+\begin{table}[H]\centering
+\caption{Sumbangan rangkaian gempa ke instrumen dan ke koefisien}\label{tab:rangkaian}
+\input{tab_bh_rangkaian}
+\end{table}
+
+\subsection{Relevansi dan selang kepercayaan IV}
+
+Relevansi tidak menjadi masalah: koefisien tahap pertama \utPi, $F$ \utF. Tabel~\ref{tab:ci} memuat selang IV yang benar menurut BH, yaitu himpunan semua nilai $b$ yang tidak ditolak oleh uji RI dengan statistik kovarians. Untuk indeks 3 spesifikasi 2, himpunannya [\ciLoTiga; \ciHiTiga]; tanpa 2021 [\ciNoLoTiga; \ciNoHiTiga], yang mencakup nol. Pita yang dipakai di laporan ($b$ $\pm$ kuantil 95\% koefisien nol) hanyalah pendekatan, dan sebaiknya diganti himpunan ini.
+
+\begin{table}[H]\centering
+\caption{Reduced form, IV, dan himpunan kepercayaan RI}\label{tab:ci}
+\input{tab_bh_ci}
+\end{table}
+
+Dua statistik RI memberi $p$ yang berbeda. Laporan memakai koefisien reduced form sebagai statistik (setiap tarikan dibagi variasinya sendiri). BH memakai kovarians. Pada $b=0$, statistik kovarians memberi $p$ \ivPnolTiga{} untuk indeks 3 (statistik koefisien \rfPTiga), dan \ivPnolLima{} untuk indeks 5 (statistik koefisien \rfPLima). Kedua statistik sah bila Asumsi 2 benar. Statistik kovarians ikut membesar bersama skala variasi instrumen, sedangkan statistik koefisien menormalkannya dengan variasi setiap tarikan. Untuk indeks 5, skala instrumen yang terjadi berada pada persentil \zPctLima{} di antara tarikan (Tabel~\ref{tab:tambahan}), jadi hampir tidak ada sejarah pengganti yang sevariatif sejarah sebenarnya, dan statistik kovarians mudah menolak hanya karena skala. Untuk indeks 3 persentilnya \zPctTiga, tidak ekstrem, sehingga skala hanya menjelaskan sebagian perbedaannya. Karena keganjilan skala ini berasal dari penumpukan rangkaian besar yang tidak ditangkap S3, $p$ statistik koefisien yang lebih besar adalah pilihan yang lebih hati-hati.
+
+\subsection{Bobot estimand}
+
+Dengan efek yang berbeda antardesa, koefisien adalah rata-rata berbobot efek desa-gelombang. Tabel~\ref{tab:bobot} memuat bobot \emph{ex ante} yang dihitung dari tarikan.
+
+\begin{table}[H]\centering
+\caption{Bobot estimand per gelombang dan provinsi}\label{tab:bobot}
+\input{tab_bh_bobot}
+\end{table}
+
+Hanya \wNegTiga\% bobot \emph{ex ante} indeks 3 yang negatif (\wNegLima\% untuk indeks 5), sedangkan \emph{ex post} \wNegPostTiga\%. Ini sesuai dengan \rj{bh24}{Borusyak dan Hull (2024)}: dalam desain berbasis penugasan, bobot dalam sampel boleh negatif tetapi bobot harapannya hampir cembung. Yang lebih penting untuk tafsiran adalah sebaran bobotnya: \wProvTiga. Lima provinsi memegang 80\% bobot. Jadi estimand terutama menggambarkan desa di Aceh dan beberapa provinsi timur, bukan seluruh kawasan rawan gempa. Sensus 2021 memegang \wTwentyOneTiga\% bobot.
+
+\subsection{Ketahanan ganda: proses lain dan kontrol $\mu$}
+\label{sec:ganda}
+
+Tiga proses penugasan alternatif ditetapkan sebelum dihitung. P1 hanya menukar tanggal di antara rangkaian sejak 2000, sehingga katalog 1990-an yang mungkin kurang lengkap tidak dipakai. P2 menukar di dalam zona dan jenis sumber. P3 menukar lintas semua zona. Tabel~\ref{tab:alternatif} memuat estimasinya, masing-masing dengan RI dari prosesnya sendiri.
+
+\begin{table}[H]\centering
+\caption{Proses penugasan alternatif dan kontrol $\mu$}\label{tab:alternatif}
+\input{tab_bh_alternatif}
+\end{table}
+
+Untuk indeks 3, versi \emph{recentered} stabil antarproses (\altMinTiga{} sampai \altMaxTiga, $p$ RI paling besar \altPmaxTiga), dan semua himpunan IV tidak mencakup nol. Versi kontrol $\mu$, yang dianjurkan BH untuk eksperimen alami, memberi koefisien lebih besar: \ctlZeroTiga{} dengan $\mu$ dasar, dan \ctlFourTiga{} bila keempat $\mu$ dikontrol sekaligus. Untuk indeks 5, versi \emph{recentered} tidak bermakna di proses mana pun, tetapi kontrol $\mu$ bermakna (\ctlZeroLima; keempat $\mu$ \ctlFourLima).
+
+Selisih antara kedua versi berasal dari korelasi instrumen dengan $\mu$ di dalam sampel (uji $r=\mu$ di atas). Desa dengan paparan harapan yang tumbuh lebih cepat cenderung mengalami penurunan konflik lebih besar (koefisien $\mu$ di Stata \stMuTiga, $p$ klaster \stMuPTiga). \emph{Recentering} saja tidak membuang korelasi kebetulan itu, sedangkan kontrol $\mu$ membuangnya. Tetapi kontrol $\mu$ tidak menyelesaikan masalah 2021: tanpa 2021, versi kontrol $\mu$ indeks 3 adalah \ctlNoTiga{} ($p$ RI \ctlNoPTiga) dan versi \emph{recentered} \rfNoTiga{} (Tabel~\ref{tab:tambahan}).
+
+\begin{table}[H]\centering
+\caption{Skala instrumen, dan estimasi dengan serta tanpa 2021}\label{tab:tambahan}
+\input{tab_bh_tambahan}
+\end{table}

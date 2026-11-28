@@ -1,0 +1,44 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Pre-trend diagnostics and sensitivity to violations of parallel trends: leads of the stacked event study and robust intervals, six episodes with pre-waves}
+\label{tab:T3}
+\begin{tabular}{lrlrrrr}
+\toprule
+\multicolumn{7}{l}{\textit{Panel A. Leads of the stacked event study, eq.~(4): $\bar\beta_k$, equal weights over episodes with the lead}} \\
+Lead & Estimate (pp) & 95\% interval & $p$ & Placebo SD & CV3 SE & $E$ \\
+\midrule
+$k = -5$ & $-$2.16 & [$-$13.57; 2.70] & 0.237 & 5.03 & 1.26 & 4 \\
+$k = -4$ & $-$1.31 & [$-$12.68; 11.23] & 0.851 & 5.31 & 1.11 & 5 \\
+$k = -3$ & $-$0.31 & [$-$6.69; 4.91] & 0.759 & 2.98 & 0.80 & 5 \\
+$k = -2$ & 0.55 & [$-$2.43; 3.72] & 0.697 & 1.59 & 2.64 & 6 \\
+$k = 0$, same six episodes & $-$0.57 & [$-$4.27; 3.51] & 0.878 & 2.07 & 2.31 & 6 \\
+\addlinespace
+\multicolumn{7}{l}{Joint Wald test $H_0$: $\bar\beta_{-4} = \bar\beta_{-3} = \bar\beta_{-2} = 0$ (placebo covariance, 1,865 draws): $W = 0.594$, $p = 0.898$} \\
+\multicolumn{7}{l}{Power against a linear differential trend that biases $\tau$ by 2.28 pp (64\% of the 3.57 baseline): 0.34; $E[\hat\tau \mid \text{pass}] = 2.92$ pp} \\
+\multicolumn{7}{l}{Power against a linear differential trend that biases $\tau$ by 4.55 pp (127\% of the 3.57 baseline): 0.92; $E[\hat\tau \mid \text{pass}] = 6.88$ pp} \\
+\addlinespace
+\multicolumn{7}{l}{\textit{Panel B. Robust 95\% intervals for $\tau$ on the six episodes with leads (estimate $-$0.57 pp; less its placebo mean, $-$0.33 pp)}} \\
+ & \multicolumn{2}{l}{Placebo covariance} & \multicolumn{3}{l}{Jackknife covariance} & \\
+\midrule
+Relative magnitudes, $\bar M = 0$ & \multicolumn{2}{l}{[$-$4.47; 3.81]} & \multicolumn{3}{l}{[$-$4.92; 4.27]} & \\
+Relative magnitudes, $\bar M = 0.5$ & \multicolumn{2}{l}{[$-$6.88; 6.26]} & \multicolumn{3}{l}{[$-$6.83; 5.28]} & \\
+Relative magnitudes, $\bar M = 1$ & \multicolumn{2}{l}{[$-$10.83; 10.30]} & \multicolumn{3}{l}{[$-$9.56; 6.94]} & \\
+Relative magnitudes, $\bar M = 1.5$ & \multicolumn{2}{l}{[$-$14.96; 14.48]} & \multicolumn{3}{l}{[$-$12.36; 8.75]} & \\
+Relative magnitudes, $\bar M = 2$ & \multicolumn{2}{l}{[$-$19.18; 18.79]} & \multicolumn{3}{l}{[$-$15.16; 10.56]} & \\
+Smoothness, $M = 0$ pp per wave$^2$ & \multicolumn{2}{l}{[$-$6.19; 5.26]} & \multicolumn{3}{l}{[$-$2.65; 2.76]} & \\
+Smoothness, $M = 0.5$ pp per wave$^2$ & \multicolumn{2}{l}{[$-$6.26; 5.50]} & \multicolumn{3}{l}{[$-$2.83; 3.02]} & \\
+Smoothness, $M = 1$ pp per wave$^2$ & \multicolumn{2}{l}{[$-$6.41; 6.10]} & \multicolumn{3}{l}{[$-$3.27; 3.54]} & \\
+Smoothness, $M = 2$ pp per wave$^2$ & \multicolumn{2}{l}{[$-$6.81; 7.56]} & \multicolumn{3}{l}{[$-$4.27; 4.70]} & \\
+Breakdown $\bar M$: interval contains 0 & \multicolumn{2}{l}{0} & \multicolumn{3}{l}{0} & \\
+Breakdown $\bar M$: interval contains $+$100\% of baseline (4.17 pp) & \multicolumn{2}{l}{0.2} & \multicolumn{3}{l}{0} & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Sample as in the notes to Table~\ref{tab:T1}; inference as in the notes to Table~\ref{tab:T2}. Panel A: $\bar\beta_k$ is the equal-weight mean over episodes of the treated minus comparison difference in $Y_{w^- + k + 1} - Y_{w^-}$, so $k = -1$ is the reference and $k = 0$ the post-wave; Yogyakarta has no lead, West Sumatra one; per-episode leads are in Appendix Table~\ref{tab:A5}. A lead wave is dropped for a unit that another episode shook at MMI $\geq$ VI in that wave's window, and leads never cross the main shock. The Wald statistic uses the covariance of the lead vector across placebo draws that contain all three leads and is centred on the placebo mean; power is for a linear trend $\delta_k = \gamma(k+1)$ at the 5\% level \citep{Roth2022}, with the expected estimate conditional on passing; the two trends are 50 and 100 percent of the placebo-pair baseline of 4.55 percent. Panel B: \citet{RambachanRoth2023} intervals computed on the coefficients less their placebo means; relative magnitudes bound the post-earthquake violation by $\bar M$ times the largest pre-period change, smoothness bounds the change in slope by $M$. The breakdown value is the smallest grid value (step 0.1) at which the interval contains the stated point; 0 means the $\bar M = 0$ interval already contains it.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

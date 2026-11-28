@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\input{angka_a1}
+
+\title{Spesifikasi Utama Baru: KRB 3--4, Guncangan $\geq$ VI, Pembanding Provinsi\\[0.3em]\large Hasil, pra-tren, keseimbangan, dan overlap (amandemen A1 dan diagnostik D9, Paper 1 v3)}
+\author{Disusun untuk Billy Thandy Tulungen}
+\date{14 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Ringkasan}
+
+Spesifikasi utama yang diminta sudah dijalankan: populasinya satuan desa di kawasan rawan gempa kelas 3 dan 4, perlakuannya gelombang PODES pertama yang melihat guncangan MMI $\geq$ VI, dan pembandingnya satuan di provinsi yang sama pada gelombang yang sama (efek tetap provinsi $\times$ gelombang). Penaksir utamanya de Chaisemartin--D'Haultf{\oe}uille (dCdH) dengan pembanding di dalam provinsi. Penaksir ini identik dengan Callaway--Sant'Anna \emph{not yet treated} di dalam provinsi dan dengan LP-DiD.
+
+Pra-tren tidak signifikan. Kedua plasebo dekat nol, dan uji gabungannya memberi $p=\aAjfeNol$. Keseimbangan kovariat 2005 di dalam provinsi juga baik: tidak ada selisih yang melewati 0,25 simpangan baku, dan uji gabungannya $p=\aBjp$.
+
+Namun estimasi pada semua sel ($\aAfeNollNol$ pp pada $\ell=0$) ditopang satu sel yang tidak punya pembanding layak. Sel itu adalah Sumatera Barat kohort 2011, yaitu gempa September 2009: \aSBn{} satuan terguncang dibandingkan dengan hanya \aSBc{} satuan pembanding. Sel ini memegang \aSBw\% bobot dCdH. Bila sel dengan kurang dari 30 pembanding dikeluarkan, dan aturan ini hanya membuang sel itu, estimasinya berbalik menjadi $\aAfeTigaNollNol$ pp $\aAfeTigaNollNolci$ pada $\ell=0$ dan $\aAfeTigaNollSatu$ pp $\aAfeTigaNollSatuci$ pada $\ell=1$. Kedua selang memuat nol.
+
+Lolos uji pra-tren di sini tidak banyak berarti. Tren linear yang menghasilkan bias sekitar \aPfeTigaNoldLimaNol{} pp pada $\ell=0$ hanya akan tertangkap separuh kali, dan bias sebesar itu lebih besar daripada estimasinya sendiri. Kesimpulannya tetap: tidak ada bukti bahwa gempa mengubah konflik. Pada spesifikasi dengan overlap, selang $\aAfeTigaNollNolci$ pada gelombang pertama sesudah gempa menyingkirkan kenaikan yang lebih besar dari batas atasnya, \emph{dengan syarat} tren paralel di dalam provinsi berlaku.
+
+\section{Spesifikasi}
+
+Populasinya satuan CAS26-R (garis keturunan desa 2005) yang sekurang-kurangnya separuh desa anggotanya berada di kelas KRB PVMBG 3 (sedang) atau 4 (tinggi). Ini sama dengan populasi D8b dan D8c. Perlakuan $G_i$ adalah gelombang pertama yang melihat guncangan $\geq$ VI, dengan aturan penempatan terhadap tanggal pencacahan yang sama seperti D3. Ada dua definisi paparan. Pada paparan pertama, yang menjadi hasil utama, satuan disensor sejak guncangan $\geq$ VI berikutnya, sehingga estimandnya efek satu guncangan. Paparan menyerap dilaporkan di sampingnya. Satuan yang sudah terguncang sebelum gelombang 2005 dikeluarkan sejak d10, jadi tidak ada satuan yang terguncang tanpa gelombang pra (Tabel~\ref{tab:alur}).
+
+Penaksirnya
+\[
+\widehat{\mathrm{DID}}_\ell=\frac{1}{N_\ell}\sum_{i\,\text{berpindah}}\Big[(Y_{i,F_i-1+\ell}-Y_{i,F_i-1})-\overline{(Y_{c,F_i-1+\ell}-Y_{c,F_i-1})}_{c\in C_{i\ell}}\Big],
+\]
+dengan $F_i=G_i$ gelombang perpindahan. $C_{i\ell}$ adalah satuan di provinsi yang sama yang belum terguncang pada $F_i-1+\ell$ dan luarannya teramati. Plasebo $e=-2,-3$ memakai rumus yang sama ke belakang dari $F_i-1$. Inferensinya jackknife buang-satu-gempa (CV3), dengan nilai kritis $t(E^*-1)$ dan $E^*=17$ gempa yang menyumbang sekurang-kurangnya 20 satuan terguncang teramati. Penaksir Python dicek terhadap \texttt{did\_multiplegt\_dyn} pada spesifikasi yang sama; selisihnya di bawah $10^{-7}$.
+
+Spesifikasi ini dipilih sesudah hasil D8c terlihat, dan dicatat di log deviasi sebagai amandemen A1 sebelum diagnostik di bawah dijalankan. Naskah harus menyebutnya begitu. PAP v3 (ambang VII, desain episodik, seluruh Indonesia) tetap dilaporkan.
+
+\begin{table}[h]\centering\small
+\caption{Alur sampel, paparan pertama}\label{tab:alur}
+\input{tab_alur}
+\end{table}
+
+\section{Hasil utama}
+
+\begin{table}[h]\centering\footnotesize
+\caption{Efek guncangan $\geq$ VI pada laporan perkelahian massal (pp), dCdH dengan pembanding provinsi yang sama, KRB 3--4}\label{tab:utama}
+\input{tab_utama}
+\par\smallskip\parbox{0.97\linewidth}{\scriptsize Catatan: selang 95\% dari jackknife buang-satu-gempa, $t(16)$. Kolom kanan mengeluarkan kelompok berpindah (provinsi $\times$ kohort) yang pembandingnya kurang dari 30 satuan teramati. Aturan 10 dan 50 memberi hasil yang sama dengan kolom kiri dan kanan berturut-turut (\texttt{d24\_utama\_v3.csv}). Uji gabungan plasebo: Wald $F(2,16)$ dengan kovarians jackknife.}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.82\linewidth]{d27_studi_peristiwa_utama_v3.pdf}
+\caption{Studi peristiwa spesifikasi utama, paparan pertama. Selang 95\% CV3.}\label{fig:es}
+\end{figure}
+
+Dengan semua sel, estimasinya positif: $\aAfeNollNol$ pp $\aAfeNollNolci$ pada gelombang pertama sesudah gempa dan $\aAfeNollSatu$ pp $\aAfeNollSatuci$ pada gelombang kedua. Tandanya tidak stabil: membuang satu gempa saja bisa membalik tanda $\ell=1$. Dengan aturan overlap, kedua estimasi negatif dan lebih presisi, dan tandanya stabil gempa mana pun yang dibuang. Plasebo $e=-2$ menjadi $\aAfeTigaNolkmDua$ pp ($p=\aAfeTigaNolkmDuap$). Artinya, satuan terguncang sudah sedikit turun relatif terhadap pembandingnya sebelum gempa, sama seperti pola pada pembanding nasional di D8c.
+
+\section{Mengapa satu sel menentukan tanda}
+
+Tabel~\ref{tab:overlap} memuat semua kelompok berpindah dengan sekurang-kurangnya 20 satuan. Sumatera Barat kohort 2011 adalah satu-satunya kelompok besar yang pembandingnya hampir habis, karena hampir seluruh satuan KRB di provinsi itu terguncang gempa 2009. Di \aSBc{} satuan pembanding, laporan perkelahian turun dari \aSByCNol\% ke \aSByCSatu\%. Di satuan terguncang, laporannya naik dari \aSByTNol\% ke \aSByTSatu\%. Kontrasnya $\aSBk$ pp.
+
+dCdH memberi setiap satuan berpindah bobot yang sama, sehingga sel ini memegang \aSBw\% bobot. TWFE dengan efek tetap provinsi $\times$ gelombang memberi bobot sebanding dengan varians perlakuan di dalam sel provinsi--gelombang. Karena hampir semua satuan di sel itu terguncang, bobot TWFE-nya hanya \aSBtw\%. Inilah sebab estimator terbelah pada pembanding provinsi di D8c.
+
+Sebelas satuan tidak bisa menjadi kontrafaktual bagi \aSBn{} satuan. Turunnya laporan dari seperlima ke kurang dari sepersepuluh di sebelas desa itu sendiri sudah cukup untuk menentukan tanda estimasi nasional. Aturan overlap tidak memilih hasil; aturan ini menegakkan syarat positivitas yang dibutuhkan perbandingan di dalam provinsi. Meski begitu, aturan ini dibuat sesudah sel Sumatera Barat diketahui dari D8c, jadi harus dilaporkan sebagai aturan yang diinformasikan hasil, dengan hasil semua sel di sampingnya.
+
+\begin{landscape}
+\begin{table}\centering\scriptsize
+\caption{Overlap: kelompok berpindah (provinsi $\times$ kohort) pada sampel $\ell=0$, paparan pertama}\label{tab:overlap}
+\input{tab_overlap}
+\par\smallskip\parbox{0.95\linewidth}{\scriptsize Catatan: T = terguncang, C = pembanding. $\Delta Y$ = perubahan pangsa satuan yang melaporkan perkelahian massal (pp) dari $F-1$ ke $F$. Kontras = $\Delta Y$ terguncang $-$ $\Delta Y$ pembanding. Bobot dCdH = pangsa satuan berpindah. Bobot TWFE = jumlah bobot FWL satuan terguncang pada sel itu dalam TWFE statis dengan efek tetap satuan dan provinsi $\times$ gelombang (semua gelombang sesudah perlakuan). Ada \aNsel{} sel seluruhnya.}
+\end{table}
+\end{landscape}
+
+\section{Pra-tren dan daya ujinya}
+
+Uji pra-tren tidak menolak pada semua varian: plasebo tunggal $p\geq0{,}30$, uji gabungan $p=\aAjfeNol$ (semua sel) dan $p=\aAjfeTigaNol$ (overlap). Tetapi uji ini lemah. Tabel~\ref{tab:daya} memberi kemiringan tren linear yang akan tertangkap dengan peluang 50\% dan 80\% (Roth 2022, paket \texttt{pretrends}). Pada spesifikasi overlap, tren yang lolos separuh kali sudah menghasilkan bias \aPfeTigaNoldLimaNol{} pp pada $\ell=0$, empat kali estimasinya.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Daya uji pra-tren terhadap pelanggaran tren linear (pp)}\label{tab:daya}
+\input{tab_daya}
+\end{table}
+
+HonestDiD (Tabel~\ref{tab:honestdid}) memberi gambaran yang sama. Dengan batasan \emph{relative magnitudes}, selang pada spesifikasi overlap sudah memuat nol pada $\bar M=0$, dan melebar cepat. Satu baris perlu dibaca hati-hati. Pada semua sel, batasan \emph{smoothness} dengan $M=0$ (tren linear diekstrapolasi tepat) memberi $\aHsdNollNol$ pada $\ell=0$, yang tidak memuat nol. Selang ini sempit karena kovarians jackknife semua-sel didominasi replikat tanpa gempa Sumatera Barat. Replikat itu menggeser plasebo $e=-2$ dan efek $\ell=0$ ke arah berlawanan (korelasi $\aHkor$), sehingga ekstrapolasi linear tampak sangat presisi. Pada spesifikasi overlap, baris yang sama memberi $\aHsdTigaNollNol$. Hasil semua-sel itu karena itu tidak dibaca sebagai bukti efek.
+
+\begin{table}[h]\centering\footnotesize
+\caption{HonestDiD, paparan pertama (pp; selang 95\%, nilai kritis normal)}\label{tab:honestdid}
+\input{tab_honestdid}
+\end{table}
+
+\section{Keseimbangan}
+
+Tabel~\ref{tab:seimbang2005} membandingkan satuan yang terguncang sesudah 2005 dengan satuan yang tidak pernah terguncang, memakai karakteristik PODES 2005. Tanpa memperhitungkan provinsi, satuan terguncang lebih besar dan lebih ramai (jumlah SD, penduduk, pasar, $|nd|$ sampai \aBndmaks). Selisih itu hampir seluruhnya antarprovinsi. Di dalam provinsi, $|nd|$ terbesar \aBndprovmaks, dan uji gabungan 13 kovariat memberi $F=\aBjF$, $p=\aBjp$. Selisih terbesar adalah pencurian dan penduduk (sekitar 0,15 SD), dan kawasan perkotaan (0,19 SD).
+
+\begin{table}[h]\centering\scriptsize
+\caption{Keseimbangan kovariat PODES 2005, terguncang sesudah 2005 vs tidak pernah terguncang, KRB 3--4}\label{tab:seimbang2005}
+\input{tab_seimbang_2005}
+\par\smallskip\parbox{0.97\linewidth}{\scriptsize Catatan: $nd$ = selisih rata-rata dibagi akar rata-rata varians kedua kelompok. Selisih di dalam provinsi dari OLS kovariat pada status terguncang dengan efek tetap provinsi; SE klaster kabupaten.}
+\end{table}
+
+Tabel~\ref{tab:seimbangdcdh} memakai perbandingan yang sama persis dengan penaksir: satuan berpindah dibandingkan dengan pembanding provinsi yang sama, pada gelombang tepat sebelum guncangan ($F-1$), dan pada perubahan dari $F-2$ ke $F-1$. Pada semua sel, satuan terguncang lebih sedikit yang bertumpu pada pertanian dan lebih banyak yang berstatus kelurahan, masing-masing sekitar 0,2 SD ($p<0{,}05$). Keduanya hilang dengan aturan overlap, karena keduanya berasal dari sel Sumatera Barat. Tidak ada kovariat yang tren pra-perlakuannya berbeda secara bermakna. Variabel perkotaan dan penduduk tidak tersedia di semua gelombang, sehingga $N$-nya lebih kecil. Jumlah desa anggota hampir konstan, sehingga $nd$-nya besar meski selisihnya kecil.
+
+\begin{table}[h]\centering\scriptsize
+\caption{Keseimbangan dengan perbandingan dCdH (satuan berpindah vs pembanding provinsi yang sama), paparan pertama; $nd$ dalam SD 2005, $p$ dari CV3}\label{tab:seimbangdcdh}
+\input{tab_seimbang_dcdh}
+\end{table}
+
+\section{Tren bersyarat kovariat}
+
+Tabel~\ref{tab:bersyarat} menambahkan kovariat 2005 $\times$ gelombang ke TWFE studi peristiwa dan Sun--Abraham dengan efek tetap provinsi $\times$ gelombang. Tambahan ini mengizinkan tren berbeda menurut karakteristik awal. Ketiga kolom memakai sampel yang sama, yaitu \aCN{} observasi dengan kovariat 2005 lengkap.
+
+\begin{table}[h]\centering\scriptsize
+\caption{Tren bersyarat: estimasi (pp) dan selang 95\% CV3, paparan pertama}\label{tab:bersyarat}
+\input{tab_bersyarat}
+\end{table}
+
+\input{teks_bersyarat}
+
+\section{Atrisi}
+
+Luaran yang kosong hanya 0,3\% dari satuan-gelombang KRB. Tabel~\ref{tab:atrisi} menjalankan penaksir utama dengan luaran diganti indikator luaran kosong. Tidak ada perubahan kekosongan yang terkait guncangan.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Atrisi: dCdH pembanding provinsi dengan luaran = luaran kosong (pp), paparan pertama}\label{tab:atrisi}
+\input{tab_atrisi}
+\end{table}
+
+\section{Artinya bagi Paper 1}
+
+\begin{enumerate}
+\item Uji yang diminta lolos: pra-tren tidak signifikan dan keseimbangan di dalam provinsi baik. Keduanya tidak cukup untuk klaim kausal, karena uji pra-tren hanya mampu menangkap tren yang lebih besar daripada efek yang dicari.
+\item Tanda estimasi pada semua sel ditentukan satu sel tanpa pembanding. Klaim yang bertahan adalah estimasi dengan overlap: $\aAfeTigaNollNol$ pp $\aAfeTigaNollNolci$ pada $\ell=0$, dengan dasar sekitar 5,5\%. Ini hasil nol berbatas, bukan bukti tidak ada efek.
+\item Naskah perlu memutuskan kolom mana yang utama. Rekomendasi saya: kolom overlap sebagai utama, dengan alasan positivitas, dan kolom semua sel di sampingnya, keduanya disertai catatan bahwa aturannya dibuat sesudah D8c.
+\end{enumerate}
+
+\section*{Pustaka}
+ Roth, J. (2022). Pretest with caution: Event-study estimates after testing for parallel trends. \emph{American Economic Review: Insights}, 4(3), 305--322.
+
+\end{document}

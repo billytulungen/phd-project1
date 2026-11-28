@@ -1,0 +1,39 @@
+\begin{sidewaystable}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{First stage and validation: village-reported earthquake losses by ShakeMap intensity band, four episodes observed in the post wave's disaster questionnaire}
+\label{tab:A2}
+\begin{tabular}{llrrrlr}
+\toprule
+\multicolumn{7}{l}{\textit{Panel A. Pooled over the observed episodes (equal weights)}} \\
+Contrast & Outcome & Estimate (pp) & Comparison mean & CV3 SE & CV3 95\% $t$ interval & $E$ \\
+\midrule
+VI $\leq$ MMI $<$ VII vs IV--V & Earthquake with losses reported, post wave & 33.97 & 20.35 & 9.91 & [2.43; 65.50] & 4 \\
+VII $\leq$ MMI $<$ VIII vs IV--V & Earthquake with losses reported, post wave & 47.48 & 20.35 & 8.46 & [20.56; 74.39] & 4 \\
+MMI $\geq$ VIII vs IV--V & Earthquake with losses reported, post wave & 86.29 & 13.71 & -- & -- & 2 \\
+MMI $\geq$ VII (treated) vs IV--V & Earthquake with losses reported, post wave & 50.56 & 20.35 & 9.44 & [20.50; 80.61] & 4 \\
+IV--V (comparison) vs $<$ IV & Earthquake with losses reported, post wave & 14.26 & 20.35 & 10.38 & [$-$18.76; 47.28] & 4 \\
+MMI $\geq$ VII vs IV--V & Earthquake deaths reported, post wave & 24.44 & 1.80 & 15.35 & [$-$24.42; 73.29] & 4 \\
+MMI $\geq$ VIII vs IV--V & Earthquake deaths reported, post wave & 33.92 & 0.04 & -- & -- & 2 \\
+IV--V (comparison) vs $<$ IV & $\Delta$ mass fight (placebo dose, pp) & $-$0.84 & 4.97 & 1.18 & placebo [$-$3.39; 1.67], $p$ = 0.486 & 7 \\
+\addlinespace
+\multicolumn{7}{l}{\textit{Panel B. By episode: share reporting an earthquake with losses, band minus comparison (pp)}} \\
+Episode & Post wave & VI & VII & VIII+ & $\geq$ VII & \\
+\midrule
+Yogyakarta 2006 & 2008 & 53.4 & 53.8 & -- & 53.8 & \\
+West Sumatra 2009 & 2011 & 8.0 & 50.7 & 95.4 & 59.5 & \\
+Pidie Jaya 2016 & 2018 & 44.5 & 62.3 & 77.2 & 65.8 & \\
+Lombok 2018 & 2021 & \multicolumn{4}{l}{not observed: shock outside the post wave's disaster window} & \\
+Palu 2018 & 2021 & \multicolumn{4}{l}{not observed: shock outside the post wave's disaster window} & \\
+Cianjur 2022 & 2024 & \multicolumn{4}{l}{not observed: shock outside the post wave's disaster window} & \\
+Maluku 2023 & 2024 & 29.9 & 23.2 & -- & 23.2 & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Sample as in the notes to Table~\ref{tab:T1}. First stage: the post-wave share of units whose head reports an earthquake with losses (level, not change, because the disaster recall window differs across waves), band minus the same-province comparison, for the four episodes whose main shock falls inside the post wave's disaster window (Yogyakarta 2006 in PODES 2008, West Sumatra 2009 in 2011, Pidie Jaya 2016 in 2018, Maluku 2023 in 2024). A placebo distribution cannot be formed for these contrasts because placebo pairs never contain the shock in their disaster window; the reported uncertainty is the delete-one-episode jackknife (CV3) with a $t_3$ interval. Bands with fewer than ten units in an episode are left blank. Comparison mean = post-wave mean among same-province IV--V units. The last row of Panel A is the placebo dose contrast on the main outcome (felt against barely felt units), with the placebo-in-time interval of Table~\ref{tab:T2}.
+\end{tablenotes}
+\end{threeparttable}
+\end{sidewaystable}

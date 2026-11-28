@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,float,makecell,tabularx}
+\usepackage[table]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\sloppy
+\input{../laporan_promotor_2026-11-24b/angka}
+\input{../laporan_promotor_2026-11-24b/angka_bh}
+\input{angka_iv}
+\newcommand{\rj}[2]{\hyperlink{#1}{#2}}
+\newcommand{\pustaka}[1]{\hypertarget{#1}{}}
+
+\title{IV yang dipakai Paper 1:\\ \emph{recentered IV} Borusyak--Hull}
+\author{Billy Thandy Tulungen}
+\date{25 November 2026}
+
+\begin{document}
+\maketitle
+
+\textit{Cara baca:} catatan ini menjelaskan estimator IV dalam laporan promotor 24 November 2026 (versi b). Koefisien dalam poin persen perkelahian massal per SD stok paparan, indeks 3 (PGA yang diramalkan GMPE pada batuan referensi, tanpa ambang). Bintang pada versi \emph{recentered}, IV, dan kontrol $\mu$ berasal dari $p$ \emph{randomization inference} (RI); pada TWFE biasa dari SE klaster kabupaten. $^{*}$ $p<0{,}10$, $^{**}$ $p<0{,}05$, $^{***}$ $p<0{,}01$.
+
+\section*{Ringkasan}
+
+IV yang dipakai Paper 1 adalah \emph{recentered IV} dari \rj{bh23}{Borusyak dan Hull (2023, \S3.2)}. Instrumennya bukan variabel dari luar, misalnya curah hujan atau jarak ke sesar. Instrumennya adalah stok paparan gempa itu sendiri setelah dikurangi paparan harapannya, yaitu rata-rata stok atas 2.000 sejarah gempa pengganti. Karena perlakuan dan instrumen berasal dari rumus yang sama, IV ini tidak menambah sumber identifikasi baru. Ia hanya menyatakan hasil \emph{reduced form} dalam satuan paparan aktual: \rfKrb{} dibagi tahap pertama \piKrb{} menghasilkan \ivKrb. Asumsinya sama dengan asumsi versi \emph{recentered}, dan inferensinya memakai RI. Pada populasi KRB Tinggi hasilnya bermakna. Pada populasi dari peta hazard Kementerian PU 2010, yang ditetapkan sebelum gempa yang dipakai, hasilnya tidak bertahan (bagian~\ref{sec:populasi}).
+
+\section{Masalah yang dijawab}
+
+Gempa tidak disebabkan oleh konflik desa, tetapi indeks paparan bukan gempa itu sendiri. Indeks adalah gabungan gempa dan letak desa terhadap sumber gempa, dan letak desa tidak acak. Desa di pesisir barat Sumatra hampir selalu menerima guncangan lebih banyak daripada desa di Jawa bagian tengah, berapa kali pun sejarah gempa diulang. Kalau ciri yang membuat desa sering terpapar juga berkaitan dengan tren konflik, regresi konflik pada indeks paparan bias.
+
+Borusyak dan Hull (2023) menulis masalah ini dengan model $y_i=\beta x_i+\varepsilon_i$ dan instrumen kandidat $z_i=f_i(g;w)$. Di sini $g$ adalah guncangan yang dianggap acak, $w$ semua hal lain yang masuk ke rumus, dan $f_i$ rumusnya. Mereka menunjukkan bahwa seluruh bias berjalan lewat satu besaran, paparan harapan $\mu_i=E[f_i(g;w)\mid w]$:
+\[
+E\Big[\tfrac1N\textstyle\sum_i z_i\varepsilon_i\Big]=E\Big[\tfrac1N\textstyle\sum_i \mu_i\varepsilon_i\Big]
+\qquad\text{(persamaan 4 makalah itu).}
+\]
+Karena itu cukup mengurangkan $\mu_i$. Instrumen $\tilde z_i=z_i-\mu_i$ memenuhi $E[\frac1N\sum_i\tilde z_i\varepsilon_i]=0$ (persamaan 5), asalkan guncangan acak dan sebarannya diketahui. Dalam kasus kita $x_i=z_i$: perlakuan sama dengan rumusnya. Makalah itu secara eksplisit mengizinkan kasus ini.
+
+\section{Membangun instrumen}
+
+Guncangan $g$ dalam desain kita adalah tanggal mulai setiap rangkaian gempa: gempa utama beserta gempa pendahulu dan susulannya menurut jendela \rj{gk74}{Gardner dan Knopoff (1974)}. Lokasi, magnitudo, kedalaman, jenis sumber, titik desa, dan kondisi tanah dipegang tetap. Sejarah pengganti dibuat dengan menukar tanggal mulai rangkaian secara acak di antara rangkaian dalam zona tektonik Slab2 yang sama (\rj{hayes18}{Hayes et al., 2018}), memakai rangkaian sejak 1990. Untuk setiap sejarah pengganti $b$, stok dihitung ulang dengan rumus yang sama, lalu
+\[
+\mu_{it}=\frac{1}{2000}\sum_{b=1}^{2000}G^{(b)}_{it},\qquad
+Z_{it}=\frac{G_{it}-\mu_{it}}{\sigma_G},\qquad X_{it}=\frac{G_{it}}{\sigma_G},
+\]
+dengan $\sigma_G$ SD stok aktual atas seluruh satuan-gelombang. Karena stok linear dalam bobot waktu setiap gempa, $\mu_{it}$ juga dapat dihitung eksak. Hasil eksak berkorelasi \muKorTiga{} dengan rata-rata 2.000 tarikan.
+
+\section{Persamaan IV}
+
+Dengan $\alpha_i$ \emph{fixed effects} satuan desa dan $\delta_{p(i)t}$ \emph{fixed effects} provinsi $\times$ gelombang (spesifikasi 2):
+\begin{align}
+\text{tahap pertama:}\quad & X_{it}=\alpha_i+\delta_{p(i)t}+\pi\,Z_{it}+v_{it},\\
+\text{tahap kedua:}\quad & y_{it}=\alpha_i+\delta_{p(i)t}+\beta\,\widehat X_{it}+\varepsilon_{it},\\
+\text{\emph{reduced form}:}\quad & y_{it}=\alpha_i+\delta_{p(i)t}+\rho\,Z_{it}+u_{it}.
+\end{align}
+Modelnya tepat teridentifikasi: satu perlakuan, satu instrumen. Di Stata ini setara dengan \texttt{ivreghdfe y (x = z), absorb(uid prov\#wave)}, dan hasilnya sudah dicocokkan dengan kode Python kita: \emph{reduced form} \stRfTiga, IV \stIvTiga. Cara memasukkan FE mengikuti \rj{bh25}{Borusyak dan Hull (2025, Lampiran D.2)}: instrumen di-\emph{recenter} lebih dulu, lalu diresidualisasi terhadap FE, dan langkah kedua itu otomatis terjadi bila FE dimasukkan dalam estimasi.
+
+\paragraph{Hubungan IV dan \emph{reduced form}.} Dalam model tepat teridentifikasi dengan FE yang sama, $\hat\beta_{IV}=\hat\rho/\hat\pi$ adalah identitas, bukan pendekatan: \stRfTiga{} $/$ \piCek{} $=$ \stIvTiga. Jadi IV tidak memuat informasi tambahan tentang ada tidaknya efek. Gunanya hanya membaca koefisien per SD stok \emph{aktual}, bukan per SD stok yang di-\emph{recenter}.
+
+\paragraph{Mengapa tahap pertama tidak sama dengan 1.} Karena $X_{it}=Z_{it}+\mu_{it}/\sigma_G$, kemiringan tahap pertama setelah FE adalah
+\[
+\hat\pi=1+\frac{\sum_{it}(M Z)_{it}(M\mu/\sigma_G)_{it}}{\sum_{it}(M Z)_{it}^2}
+=1+\frac{\text{\kovZmu}}{\text{\sumZz}}=\text{\piCek},
+\]
+dengan $M$ proyeksi FE. Bila desainnya benar, instrumen tidak berkorelasi dengan $\mu$ dalam harapan, sehingga $\hat\pi$ mendekati 1. Penyimpangan ke \piCek{} berasal dari korelasi negatif instrumen dengan $\mu$ di dalam sampel. Menurut RI, korelasi sebesar itu jarang terjadi di bawah proses pengacakan kita ($p$ \rMuPTiga). Penyebabnya rangkaian gempa besar zona Sunda 2004--2010 yang datang berkelompok, sesuatu yang tidak dihasilkan oleh penukaran tanggal secara acak. Jadi $F$ tahap pertama \utF{} menunjukkan relevansi, bukan eksogenitas, dan nilai $\hat\pi$ itu sendiri menyimpan tanda bahwa proses pengacakan belum sepenuhnya cocok dengan data.
+
+\section{Asumsi}
+
+IV ini memakai asumsi yang sama dengan versi \emph{recentered} (Borusyak dan Hull 2023, \S3; uraian panjangnya di \rj{bh21}{Borusyak dan Hull 2021}). Pertama, eksogenitas guncangan: tanggal mulai rangkaian, dengan letak dan ciri gempa dipegang tetap, tidak berkaitan dengan faktor tak teramati yang memengaruhi konflik, dan gempa memengaruhi konflik hanya lewat indeks (\emph{exclusion}). Kedua, proses pengacakan diketahui: penukaran tanggal di dalam zona menghasilkan sejarah yang sama mungkinnya dengan sejarah sebenarnya. Ketiga, ketergantungan lemah: banyak guncangan yang saling terpisah. Bila efeknya berbeda antardesa, IV ini mengukur rata-rata berbobot efek desa--gelombang dengan bobot yang sebanding dengan variansi instrumen atas tarikan, dengan syarat monotonisitas tahap pertama (\S3.6); syarat itu terpenuhi dengan sendirinya karena $X=Z+\mu/\sigma_G$.
+
+Pemeriksaan di bagian 10 laporan versi b menunjukkan: relevansi terpenuhi; keseimbangan pada ciri desa 2011 sebagian besar terpenuhi; proses pengacakan tidak sepenuhnya cocok; jumlah rangkaian efektif hanya \effNTiga; dan \emph{exclusion} tidak dapat diuji, sehingga koefisien dibaca sebagai dampak gempa sebagaimana diringkas indeks.
+
+\section{Inferensi dengan RI}
+
+Karena desa-desa yang berdekatan menerima gempa yang sama, SE klaster tidak memadai. Inferensinya memakai RI dengan 2.000 sejarah pengganti yang sama. Uji efek nol untuk IV sama dengan uji \emph{reduced form}: di bawah hipotesis efek nol, luaran tidak bergantung pada gempa, jadi cukup dilihat seberapa sering sejarah pengganti menghasilkan koefisien sebesar yang teramati ($p$ RI \rfPTiga).
+
+Selang kepercayaan IV diperoleh dengan membalik uji, seperti dianjurkan Borusyak dan Hull (2023, Lemma 2). Untuk setiap nilai efek $b$, statistik $T(b)=\sum_{it}(MZ)_{it}\big(y_{it}-bX_{it}\big)$ dibandingkan dengan sebarannya atas sejarah pengganti. Semua $b$ yang tidak ditolak pada 5\% membentuk himpunan kepercayaan: [\ciLoTiga; \ciHiTiga]. Tanpa sensus 2021 himpunannya [\ciNoLoTiga; \ciNoHiTiga], yang mencakup nol. Selang ini hanya sahih untuk efek yang sama di semua desa, dan hanya bila proses pengacakannya benar. Statistik kovarians $T(0)$ memberi $p$ \ivPnolTiga, lebih kecil daripada statistik koefisien (\rfPTiga), karena skala instrumen yang terjadi tidak biasa. Laporan memakai statistik koefisien sebagai $p$ utama karena lebih hati-hati.
+
+\section{Alternatif dari makalah yang sama: kontrol $\mu$}
+
+Borusyak dan Hull (2023, \S3.2) memberi cara kedua yang juga sahih: perlakuan asli diregresikan dengan $\mu$ sebagai kontrol, tanpa IV,
+\[
+y_{it}=\alpha_i+\delta_{p(i)t}+\beta\,X_{it}+\gamma\,\mu_{it}/\sigma_G+\varepsilon_{it}.
+\]
+Untuk eksperimen alami, ketika proses pengacakan adalah anggapan peneliti dan bukan undian sungguhan, mereka menganjurkan cara ini (\S5). Beberapa $\mu$ dari beberapa proses pengacakan bahkan dapat dikontrol sekaligus, dan biasnya hilang bila salah satu proses itu benar. Hasilnya \ctlZeroTiga{} dengan proses dasar dan \ctlFourTiga{} dengan empat proses sekaligus; tanpa 2021, \ctlNoTiga. Selisih dengan IV berasal dari korelasi instrumen dengan $\mu$ di dalam sampel tadi: \emph{recentering} tidak membuang korelasi kebetulan itu, kontrol $\mu$ membuangnya.
+
+\section{Status dalam rencana Paper 1}
+
+PAP v5 yang dibekukan 22 November menetapkan regresi \emph{recentered} (\emph{reduced form}) dengan RI, untuk luaran di luar PODES; IV tidak ada di sana. Untuk luaran PODES, IV ditambahkan sebagai pendamping eksploratif di D118 dan D120. Estimasi utama bertanda $\bigstar$ di laporan tetap \emph{reduced form}, \rfKrb. Versi kontrol $\mu$ dilaporkan di bagian 10 laporan versi b dan menunggu keputusan apakah dijadikan pendamping resmi.
+
+\section{Hasil menurut populasi}
+\label{sec:populasi}
+
+Tabel~\ref{tab:populasi} memuat ketiga bentuk estimasi pada tiga populasi. KRB Tinggi adalah sampel laporan. Peta hazard Kementerian PU 2010 (\rj{pu10}{Tim Revisi Peta Gempa Indonesia, 2010}; PGA batuan, 10\% dalam 50 tahun) disusun dari katalog sampai 2009, jadi kelasnya ditetapkan sebelum sensus 2011; ambang 0,40 $g$ adalah pilihan utama yang ditetapkan sebelum hasilnya dilihat (D131).
+
+\begin{table}[H]
+\centering
+\caption{TWFE biasa, \emph{reduced form}, dan IV menurut populasi (indeks 3, Model 1)}
+\label{tab:populasi}
+\input{tab_iv_populasi}
+\par\smallskip\parbox{0.96\linewidth}{\footnotesize Poin persen per SD stok di populasi masing-masing. Spek 2: FE satuan dan provinsi $\times$ gelombang; spek 1: FE satuan dan gelombang. TWFE biasa: bintang dari SE klaster kabupaten. \emph{Reduced form} dan IV: bintang dan $p$ dari RI (2.000 sejarah pengganti, statistik koefisien); IV $=$ \emph{reduced form} $/\,\hat\pi$. Sumber: q06 (KRB Tinggi) dan q15 (peta PU 2010).}
+\end{table}
+
+Pada spesifikasi 2, estimasi bermakna hanya pada populasi KRB Tinggi. Pada populasi peta PU 2010 ambang 0,40 $g$, \emph{reduced form} menjadi \rfPuempat{} ($p$ RI \pPuempat), dan pada ambang 0,25 $g$ \rfPudua{} ($p$ RI \pPudua). Hanya spesifikasi 1 pada ambang 0,25 $g$ yang bermakna (\rfSPudua, $p$ RI \pSPudua). Arah semua estimasi tetap negatif. Pilihan IV tidak mengubah gambaran ini, karena IV hanya membagi \emph{reduced form} dengan $\hat\pi$ yang hampir sama di ketiga populasi.
+
+\section{Saran}
+
+Pertama, pakai satu estimasi utama, \emph{reduced form} atau IV, karena keduanya membawa informasi yang sama; IV lebih mudah dibaca karena satuannya stok aktual. Kedua, laporkan versi kontrol $\mu$ berdampingan sebagai pemeriksaan sesuai anjuran Borusyak dan Hull untuk eksperimen alami. Ketiga, inferensi memakai RI dengan selang kepercayaan hasil inversi uji, bukan SE klaster. Keempat, dan paling menentukan: populasi analisis. Klaim efek negatif belum dapat dipertahankan sebelum diputuskan populasi mana yang ditetapkan sebelum gempa yang dipakai, karena pada populasi peta PU 2010 estimasinya tidak bertahan. Keputusan ini adalah amendemen PAP dan berada pada Bapak.
+
+\section*{Rujukan}
+\small
+\pustaka{bh23}Borusyak, K., dan Hull, P. (2023). Nonrandom exposure to exogenous shocks. \emph{Econometrica}, 91(6), 2155--2185. doi:10.3982/ECTA19367.
+
+\pustaka{bh21}Borusyak, K., dan Hull, P. (2021). Non-random exposure to exogenous shocks: Theory and applications. NBER Working Paper 27845, revisi Desember 2021.
+
+\pustaka{bh25}Borusyak, K., dan Hull, P. (2025). Optimal formula instruments. NBER Working Paper 33594.
+
+\pustaka{gk74}Gardner, J.~K., dan Knopoff, L. (1974). Is the sequence of earthquakes in Southern California, with aftershocks removed, Poissonian? \emph{Bulletin of the Seismological Society of America}, 64(5), 1363--1367.
+
+\pustaka{hayes18}Hayes, G.~P., et al. (2018). Slab2, a comprehensive subduction zone geometry model. \emph{Science}, 362(6410), 58--61.
+
+\pustaka{pu10}Tim Revisi Peta Gempa Indonesia (2010). \emph{Peta Hazard Gempa Indonesia 2010 sebagai Acuan Dasar Perencanaan dan Perancangan Infrastruktur Tahan Gempa}. Jakarta: Kementerian Pekerjaan Umum.
+
+\end{document}

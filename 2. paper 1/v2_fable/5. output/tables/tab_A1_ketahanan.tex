@@ -1,0 +1,48 @@
+\begin{sidewaystable}[htbp]
+\centering
+\scriptsize
+\begin{threeparttable}
+\caption{Robustness of the effect of damaging shaking on mass-fight reporting: one change per row, first-difference linear probability model, village census 2005--2024}
+\label{tab:A1}
+\begin{tabular}{lp{8.6cm}rrlrlr}
+\toprule
+Code & Change & Estimate (pp) & Baseline & 95\% interval & $p$ & LOO range & $E$ \\
+\midrule
+ & Main estimate $\tau$ (Table~\ref{tab:T2}, row 1) & $-$0.47 & 3.57 & [$-$3.79; 2.68] & 0.775 & [$-$2.08; 0.68] & 7 \\
+R1 & Without West Sumatra 2009 (nagari form 2011; assault wording) & $-$2.08 & 3.59 & [$-$5.32; 1.26] & 0.271 & [$-$2.59; $-$1.02] & 6 \\
+R2 & Without urban wards (kelurahan) in T and C & 0.03 & 3.57 & [$-$3.51; 3.44] & 0.985 & [$-$1.52; 0.97] & 7 \\
+R3 & Only episodes with both windows outside Mar 2020--Dec 2021 (Yogyakarta, W. Sumatra, Pidie Jaya) & 2.62 & 1.40 & [$-$2.93; 7.72] & 0.271 & [$-$0.65; 4.63] & 3 \\
+R3 & Direct COVID test: T $-$ C on the 2018$\to$2021 pair, episodes whose actual pair differs & 0.36 & 1.83 & [$-$2.95; 3.52] & 0.887 & [$-$0.80; 2.49] & 4 \\
+R3 & Direct COVID test: T $-$ C on the 2021$\to$2024 pair, episodes whose actual pair differs & 1.93 & 1.40 & [$-$1.39; 5.08] & 0.300 & [0.98; 2.91] & 3 \\
+R4 & Treated threshold MMI $\geq$ VI (C IV--V) & 1.02 & 3.57 & [$-$2.05; 4.17] & 0.521 & [$-$0.59; 1.89] & 7 \\
+R4 & Treated threshold MMI $\geq$ 7.5 & $-$0.92 & 4.53 & [$-$6.98; 4.08] & 0.643 & [$-$3.36; 1.60] & 5 \\
+R4 & MMI $\geq$ VI with the VI-only expansion episodes (11 episodes) & 0.43 & 2.27 & [$-$2.37; 3.20] & 0.781 & [$-$0.59; 0.90] & 11 \\
+R5 & Certain classification: T if MMI $-$ SD $\geq$ 7, C if MMI $+$ SD $<$ 6 & $-$5.11 & 4.80 & [$-$11.90; $-$0.09] & 0.049 & [$-$7.76; 1.25] & 4 \\
+R5 & Alternative ShakeMap version (episodes with one) & $-$3.40 & 4.23 & [$-$8.36; 0.37] & 0.074 & [$-$4.41; $-$2.23] & 5 \\
+R5 & Point MMI at the unit centroid instead of the area mean & $-$0.91 & 3.57 & [$-$4.66; 2.36] & 0.509 & [$-$2.14; 0.21] & 7 \\
+R6 & Without the two largest episodes (W. Sumatra, Pidie Jaya) & $-$2.21 & 4.16 & [$-$6.01; 1.71] & 0.333 & [$-$2.89; $-$0.92] & 5 \\
+R6 & Inverse-variance episode weights & $-$0.67 & 3.57 & [$-$2.03; 0.62] & 0.437 & [$-$1.48; $-$0.11] & 7 \\
+R6 & Treated-unit-count episode weights & 0.91 & 3.57 & [$-$5.57; 6.42] & 0.974 & [$-$2.82; 2.43] & 7 \\
+R7 & Second-best crosswalk (cumulative attrition 1.64\%) & $-$0.51 & 3.57 & [$-$3.60; 2.65] & 0.803 & [$-$2.06; 0.64] & 7 \\
+--- & Alternative crosswalk: \citet{CassidyMerdikawatiVelayudhan2026} lineage (exploratory) & $-$0.23 & 3.11 & [$-$2.97; 2.93] & 0.991 & [$-$1.79; 0.88] & 7 \\
+R7 & Maximum over member villages (earlier aggregation rule) & $-$0.73 & 4.47 & [$-$5.34; 4.28] & 0.854 & [$-$1.99; 0.41] & 7 \\
+R7 & Mean over members that answered (lenient) & $-$0.47 & 3.57 & [$-$3.81; 2.68] & 0.772 & [$-$2.08; 0.68] & 7 \\
+R7 & Only single-village units in both waves & $-$2.20 & 3.57 & [$-$7.43; 5.11] & 0.754 & [$-$2.90; $-$0.90] & 7 \\
+R7 & Earlier specification on the second-best crosswalk (8 episodes) & $-$1.46 & 3.91 & [$-$4.10; 1.30] & 0.343 & [$-$1.94; $-$0.65] & 8 \\
+R8 & Comparison units from the whole footprint (no province restriction) & $-$1.44 & 3.57 & [$-$4.33; 1.52] & 0.397 & [$-$2.01; $-$0.54] & 7 \\
+R8 & Matched comparison (province, prior conflict, log population; 3 nearest) & $-$1.93 & 3.57 & [$-$4.91; 3.61] & 0.792 & [$-$3.37; $-$0.70] & 7 \\
+R8 & Contrast within coastal strata & $-$0.33 & 3.57 & [$-$3.72; 2.65] & 0.784 & [$-$1.91; 0.87] & 7 \\
+R9 & Contamination window 24 months & $-$0.53 & 3.57 & [$-$3.82; 2.40] & 0.694 & [$-$2.08; 0.61] & 7 \\
+R9 & Contamination window 48 months & $-$0.47 & 3.57 & [$-$4.26; 2.39] & 0.621 & [$-$2.08; 0.68] & 7 \\
+R10 & Outcome: item non-response (missing mass-fight answer) & $-$0.25 & 0.20 & [$-$0.64; 0.04] & 0.091 & [$-$0.30; $-$0.07] & 7 \\
+R10 & Outcome: death in a mass fight & $-$0.53 & 0.33 & [$-$1.63; 0.36] & 0.251 & [$-$0.62; $-$0.32] & 7 \\
+R11 & Baseline = mean of all available pre waves & $-$0.18 & 3.57 & [$-$2.99; 2.34] & 0.818 & [$-$2.17; 1.47] & 7 \\
+R12 & Robust intervals with the jackknife covariance & \multicolumn{6}{l}{see Table~\ref{tab:T3}, Panel B} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Sample as in the notes to Table~\ref{tab:T1}; inference as in the notes to Table~\ref{tab:T2}. Each row changes one element of the main specification and answers one threat; codes follow item 12 of the pre-analysis plan (Appendix~\ref{app:pap}); the sample is the one defined by the row. The direct COVID tests hold the wave pair fixed and use the treated and comparison units of episodes whose actual pair is a different one; their $p$-values are taken against the placebo distribution of $\tau$. Baseline = treated pre-wave mean of the row's outcome. The certain-classification row keeps four episodes with at least one certain treated and comparison unit; the alternative-ShakeMap row keeps the five episodes whose member events have a second published grid. The alternative-crosswalk row is not in the plan: it recomputes units, exposure, episodes and the placebo distribution on a village lineage released after the plan was frozen (Appendix~\ref{app:cas26}).
+\end{tablenotes}
+\end{threeparttable}
+\end{sidewaystable}

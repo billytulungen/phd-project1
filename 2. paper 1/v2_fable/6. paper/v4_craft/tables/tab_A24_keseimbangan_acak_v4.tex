@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Balance of 2005 village characteristics against redrawn earthquake dates: villages actually shaken and villages that earthquakes at other dates would have shaken}
+\label{tab:A24}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{(1) Within province} & \multicolumn{4}{c}{(2) Within comparison cells of the main estimator} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Variable (2005) & Observed & Redraws & Imbalance & $p$ & Observed & Redraws & Imbalance & $p$ \\
+\midrule
+Mass fight reported & 0.06 & $-$0.01 & 0.07 & 0.036 & 0.02 & $-$0.01 & 0.03 & 0.196 \\
+Theft reported & 0.29 & $-$0.08 & 0.37 & 0.006 & 0.17 & $-$0.07 & 0.23 & $<$0.004 \\
+Assault reported & 0.17 & $-$0.03 & 0.20 & 0.001 & 0.08 & $-$0.04 & 0.12 & 0.004 \\
+Multi-ethnic & 0.02 & $-$0.03 & 0.05 & 0.611 & $-$0.04 & $-$0.06 & 0.02 & 0.898 \\
+Borders the sea & $-$0.31 & 0.11 & $-$0.42 & 0.024 & $-$0.08 & 0.17 & $-$0.25 & 0.042 \\
+Agriculture main income source & $-$0.06 & 0.03 & $-$0.08 & 0.726 & $-$0.09 & $-$0.05 & $-$0.04 & 0.667 \\
+Urban ward (kelurahan) & 0.05 & $-$0.03 & 0.08 & 0.619 & 0.05 & 0.03 & 0.02 & 0.712 \\
+Urban classification & 0.23 & $-$0.01 & 0.24 & 0.163 & 0.22 & 0.08 & 0.14 & 0.165 \\
+Health centre & 0.03 & 0.00 & 0.04 & 0.410 & 0.04 & 0.01 & 0.03 & 0.158 \\
+Market & 0.05 & 0.01 & 0.04 & 0.434 & 0.07 & 0.03 & 0.04 & 0.281 \\
+Primary schools (number) & 0.23 & $-$0.04 & 0.27 & 0.066 & 0.22 & 0.03 & 0.19 & 0.060 \\
+Log population & 0.31 & $-$0.09 & 0.40 & 0.075 & 0.19 & $-$0.04 & 0.23 & 0.039 \\
+Member villages & 0.04 & 0.02 & 0.02 & 0.940 & $-$0.01 & $-$0.02 & 0.01 & 0.737 \\
+\midrule
+Joint test, $\sum z^2$ & 40.0 & & & 0.015 & 35.8 & & & 0.035 \\
+Number of redraws & \multicolumn{4}{c}{1,000} & \multicolumn{4}{c}{285 (switchers within $\pm$25\% of observed)} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Units in hazard classes 3--4. All statistics are in standard deviations of the characteristic. Redraws: the 1,000 redraws of earthquake dates of Section~\ref{sec:handling}, which keep each earthquake's footprint and move its date; each redraw is evaluated on its own assignment. Column (1): within-province slope of the characteristic on recentred exposure, $\mathbf 1[G_i > 0] - \mu_i$, on the 37,296 units that are not excluded for an earthquake close to an enumeration. Column (2): mean of the characteristic among shaken villages minus that among the comparison villages of their cell (province $\times$ mass-fight report two waves before the shock) and cohort, weighted by shaken villages per cell, in the first-wave sample of the main estimator (overlap rule, 45,980 units with all characteristics). Imbalance: observed minus mean over redraws. $p$: share of redraws whose absolute deviation from the redraw mean is at least the observed one. Joint test: sum over the thirteen characteristics of the squared standardized deviations, compared with the same sum in each redraw. The main estimator adjusts for all thirteen characteristics.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

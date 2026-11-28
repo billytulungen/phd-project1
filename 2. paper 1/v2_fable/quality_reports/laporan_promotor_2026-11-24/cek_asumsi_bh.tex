@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,graphicx,float,makecell,tabularx}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\sloppy
+\input{angka}
+\input{angka_bh}
+\newcommand{\rj}[2]{\hyperlink{#1}{#2}}
+\newcommand{\pustaka}[1]{\hypertarget{#1}{}}
+
+\title{Apakah asumsi Borusyak--Hull terpenuhi?\\ Pemeriksaan untuk indeks paparan gempa 3 dan 5}
+\author{Billy Thandy Tulungen}
+\date{24 November 2026}
+
+\begin{document}
+\maketitle
+
+\textit{Cara baca:} catatan ini pendamping laporan promotor 24 November 2026. Bintang pada versi \emph{recentered}, IV, dan kontrol $\mu$ berasal dari $p$ \emph{randomization inference} (RI); pada TWFE biasa dari SE klaster kabupaten. $^{*}$ $p<0{,}10$, $^{**}$ $p<0{,}05$, $^{***}$ $p<0{,}01$. Koefisien dalam poin persen perkelahian massal per SD stok paparan.
+
+\input{bh_ringkasan}
+
+\section{Apa yang dituntut Borusyak dan Hull}
+
+\rj{bh23}{Borusyak dan Hull (2023)} membahas perlakuan atau instrumen yang dihitung dari guncangan eksogen dengan sebuah rumus yang diketahui. Dalam notasi mereka, model kausalnya $y_i=\beta x_i+\varepsilon_i$, dan instrumen kandidatnya $z_i=f_i(g;w)$. Di sini $g$ adalah vektor guncangan, $w$ semua hal lain yang masuk ke rumus, dan $f_i$ rumusnya. Rumus boleh sama dengan perlakuan itu sendiri ($x_i=z_i$). Itulah kasus kita: stok paparan $G_{it}$ adalah rumus dari waktu, lokasi, dan ukuran gempa.
+
+Masalah yang mereka tunjukkan adalah ini. Walaupun guncangan $g$ acak, rumusnya tidak acak, karena desa tidak sama-sama terpapar. Desa dekat zona penunjaman akan selalu menerima stok yang lebih besar, berapa kali pun sejarah gempa diulang. Kalau ciri yang membuat desa terpapar juga berkaitan dengan konflik, OLS bias. Mereka membuktikan bahwa seluruh bias itu lewat satu besaran, \emph{paparan harapan} $\mu_i=E[f_i(g;w)\mid w]$, yaitu rata-rata rumus atas semua sejarah guncangan yang mungkin terjadi (persamaan 4 di makalah). Karena itu cukup mengurangkan $\mu_i$ (\emph{recentering}), $\tilde z_i=z_i-\mu_i$, atau memasukkan $\mu_i$ sebagai kontrol.
+
+Asumsinya ada tiga, ditambah syarat relevansi.
+
+\paragraph{Asumsi 1, eksogenitas guncangan: $g\perp\!\!\!\perp\varepsilon\mid w$.} Asumsi ini menggabungkan dua syarat (BH 2023, hlm.~11). Syarat pertama adalah \emph{exclusion}: guncangan memengaruhi luaran hanya lewat perlakuan yang dimodelkan. Syarat kedua adalah penugasan \emph{as-good-as-random}: dengan $w$ tetap, guncangan tidak berkaitan dengan faktor tak teramati yang memengaruhi luaran. Asumsi ini tidak meminta tren paralel. $E[\varepsilon_i\mid w]$ boleh berbeda antardesa.
+
+\paragraph{Asumsi 2, proses penugasan diketahui: $G(g\mid w)$ diketahui.} Untuk menghitung $\mu_i$, peneliti harus menetapkan sebaran guncangan pengganti yang ``sama mungkinnya'' terjadi. Pada data observasional, cara yang lazim adalah permutasi: bila guncangan dapat dipertukarkan (\emph{exchangeable}) di dalam kelompok tertentu, semua permutasi di dalam kelompok itu sama mungkin, dan $\mu_i$ adalah rata-rata rumus atas permutasi (BH 2023, hlm.~14). BH menekankan bahwa pada data observasional asumsi ini harus diperkuat dengan uji empiris (\rj{bh21}{Borusyak dan Hull 2021}, hlm.~16).
+
+\paragraph{Asumsi 3, ketergantungan lemah.} Untuk konsistensi, instrumen yang di-\emph{recenter} harus bervariasi kaya antardesa sehingga sebagian besar pasangan desa hampir tidak berkovarians atas tarikan guncangan. Dalam praktik ini berarti guncangannya harus banyak dan paparannya tidak terpusat pada segelintir guncangan (Proposisi 3--4 dan 6). Kalau syarat ini lemah, estimatornya tetap terpusat dengan benar, tetapi inferensi asimtotik tidak dapat diandalkan. BH menyebut RI paling berguna justru ketika guncangannya sedikit dan paparannya terkonsentrasi (\rj{bh21}{2021}, hlm.~18).
+
+\paragraph{Relevansi, inferensi, dan efek heterogen.} Instrumen yang di-\emph{recenter} harus memprediksi perlakuan. Inferensinya memakai RI: guncangan ditarik ulang dari proses yang sama, statistik uji dihitung ulang, dan selang kepercayaan didapat dengan membalik uji. Statistik yang mereka anjurkan adalah kovarians sampel $T(b)=\frac1N\sum_i\tilde z_i(y_i-bx_i)$, karena estimator IV yang di-\emph{recenter} adalah estimator Hodges--Lehmann untuk statistik ini (Lemma 2). Selang RI sah di sampel berhingga, tetapi hanya untuk efek konstan (hipotesis tajam). Dengan efek heterogen, IV yang di-\emph{recenter} mengidentifikasi rata-rata berbobot cembung dengan syarat monotonisitas tahap pertama, dengan bobot sebanding dengan variansi bersyarat instrumen atas tarikan (BH 2023, \S3.6). \rj{bh24}{Borusyak dan Hull (2024)} menunjukkan bahwa pada spesifikasi berbasis desain seperti ini, bobot \emph{ex ante} cembung walaupun bobot \emph{ex post} dalam sampel bisa negatif. Bila ada \emph{fixed effects}, instrumen di-\emph{recenter} lebih dulu, lalu diresidualisasi terhadap FE. Residualisasi itu otomatis terjadi bila FE dimasukkan dalam estimasi (\rj{bh25}{Borusyak dan Hull 2025}, Lampiran D.2).
+
+\paragraph{\emph{Recentering} atau kontrol $\mu$?} Keduanya mengidentifikasi $\beta$ bila Asumsi 1--2 benar. Pada eksperimen alami, ketika proses penugasan adalah asumsi peneliti dan bukan protokol undian, BH menganjurkan mengontrol $\mu$ kandidat, bahkan beberapa $\mu$ dari beberapa proses sekaligus. Cara ini punya sifat \emph{double robustness}: bias hilang bila salah satu proses benar, atau bila memang tidak ada bias sejak awal (BH 2023, hlm.~25).
+
+\section{Perintah Stata, R, dan Python}
+
+Tidak ada perintah siap pakai untuk \emph{recentering} umum di Stata, R, maupun Python. Paket yang ada untuk desain \emph{shift-share} linear: \texttt{ssaggregate} di Stata dari \rj{bhj22}{Borusyak, Hull, dan Jaravel (2022)}, dan fungsi \texttt{ssb\_recenter} dalam paket R \texttt{ssBartik}, yang hanya menerima desain \emph{shares} $\times$ \emph{shocks}. Indeks gempa kita adalah rumus nonlinear (GMPE, jarak, peluruhan waktu), sehingga tidak masuk ke paket-paket itu. Paket replikasi BH (2023) tersedia di Zenodo (doi 10.5281/zenodo.8286785) sebagai satu arsip; halaman arsipnya tidak menyebut bahasa pemrogramannya. Presentasi \rj{hull24}{Hull (2024)} di Stata Economics Symposium juga tidak menunjukkan perintah khusus; resepnya: tarik ulang guncangan dari proses penugasan, hitung ulang rumus, rata-ratakan.
+
+Jadi pelaksanaannya selalu dua langkah. Langkah pertama, $\mu$ dihitung dengan simulasi dalam bahasa apa pun. Kita memakai Python karena rumusnya memakai OpenQuake. Langkah kedua, instrumen $\tilde z=G-\mu$ dimasukkan ke perintah IV biasa: di Stata \texttt{ivreghdfe y (x = z), absorb(\ldots) cluster(\ldots)}, di R \texttt{fixest::feols(y \textasciitilde{} 1 | fe | x \textasciitilde{} z)}, di Python dengan pustaka IV mana pun yang menyerap FE. RI tidak ada di perintah-perintah itu dan harus ditulis sendiri sebagai \emph{loop} atas tarikan guncangan.
+
+Untuk memastikan kode Python kita benar, data yang sama dijalankan dengan \texttt{reghdfe} dan \texttt{ivreghdfe} di StataNow 19.5 (Tabel~\ref{tab:stata}). Hasilnya sama sampai empat desimal: reduced form indeks 3 spek 2 \stRfTiga, IV \stIvTiga, $F$ Kleibergen--Paap \stFTiga.
+
+\begin{table}[H]\centering
+\caption{Pemeriksaan silang dengan Stata}\label{tab:stata}
+\input{tab_bh_stata}
+\end{table}
+
+\section{Pemetaan desain kita ke kerangka BH}
+
+Guncangan $g$ adalah \emph{tanggal mulai} setiap rangkaian gempa Gardner--Knopoff (gempa utama beserta susulannya). Lokasi, magnitudo, kedalaman, mekanisme, GMPE, titik desa, dan Vs30 masuk ke $w$, jadi semuanya dianggap tetap. Rumus $f$ adalah indeks: jumlah PGA ramalan dari setiap gempa sejak 2000 yang sudah terjadi sebelum sensus, dengan bobot peluruhan waktu paruh enam tahun. Proses penugasan (S3) menukar tanggal mulai rangkaian secara acak di antara rangkaian dalam zona Slab2 yang sama, 1990 sampai awal pencacahan 2024. Jarak waktu gempa susulan terhadap gempa utamanya tidak berubah. Dengan kata lain, desainnya mengatakan: \emph{di mana} gempa terjadi ditentukan geologi dan tidak acak, tetapi \emph{kapan} sebuah rangkaian terjadi, dibandingkan rangkaian lain di zona yang sama, seacak undian. Pembanding yang dipakai adalah desa yang menerima guncangan lebih banyak atau lebih sedikit daripada yang diharapkan dari letaknya.
+
+Karena $x=z$, ada dua estimator yang setara: \emph{reduced form} (luaran pada $\tilde z$) dan IV ($G$ diinstrumen oleh $\tilde z$). Satu catatan teknis: indeks adalah $G=K\,W(t)$, dengan $K$ matriks sumbangan PGA setiap gempa ke setiap desa dan $W(t)$ bobot waktu yang bergantung pada tanggal gempa. Karena linear dalam $W$, $\mu=K\,E[W(t^*)]$ dapat dihitung \emph{eksak} tanpa simulasi. $\mu$ eksak itu berkorelasi \muKorTiga{} dengan $\mu$ simulasi 2.000 tarikan di laporan (selisih RMS \muRmsTiga{} SD), jadi galat simulasi dapat diabaikan. Paparan harapan menjelaskan \muVarTiga\% variansi stok indeks 3 (korelasi $G$ dengan $\mu$ \muKorGTiga). Artinya, sebagian besar perbedaan stok antardesa ditentukan oleh letak, bukan oleh nasib waktu gempa.
+
+\input{bh_hasil}
+
+\section*{Rujukan}
+\small
+\pustaka{bh21}Borusyak, K., dan Hull, P. (2021). Non-random exposure to exogenous shocks: theory and applications. NBER Working Paper 27845, revisi Desember 2021.
+
+\pustaka{bh23}Borusyak, K., dan Hull, P. (2023). Nonrandom exposure to exogenous shocks. \emph{Econometrica}, 91(6), 2155--2185. doi:10.3982/ECTA19367.
+
+\pustaka{bh24}Borusyak, K., dan Hull, P. (2024). Negative weights are no concern in design-based specifications. \emph{AEA Papers and Proceedings}, 114, 597--600. doi:10.1257/pandp.20241046.
+
+\pustaka{bh25}Borusyak, K., dan Hull, P. (2025). Optimal formula instruments. NBER Working Paper 33594.
+
+\pustaka{bhj22}Borusyak, K., Hull, P., dan Jaravel, X. (2022). Quasi-experimental shift-share research designs. \emph{Review of Economic Studies}, 89(1), 181--213.
+
+\pustaka{gk74}Gardner, J.~K., dan Knopoff, L. (1974). Is the sequence of earthquakes in Southern California, with aftershocks removed, Poissonian? \emph{Bulletin of the Seismological Society of America}, 64(5), 1363--1367.
+
+\pustaka{hull24}Hull, P. (2024). Causal inference with formula instruments. Presentasi, Stata Economics Symposium, November 2024.
+
+\pustaka{mantel67}Mantel, N. (1967). The detection of disease clustering and a generalized regression approach. \emph{Cancer Research}, 27(2), 209--220.
+
+\end{document}

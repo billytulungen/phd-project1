@@ -1,0 +1,774 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{pifont}
+\usepackage{booktabs,array,graphicx,float,makecell,tabularx}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\sloppy
+\input{angka}
+\input{angka2}
+
+\title{Paparan gempa kumulatif dan perkelahian massal di desa:\\ indeks paparan, desain, dan hasil eksploratif, PODES 2011--2024}
+\author{Billy Thandy Tulungen}
+\date{23 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Ringkasan}
+
+\textit{Catatan cara baca:} di seluruh laporan, koefisien diberi bintang menurut $p$ \emph{randomization inference}: $^{*}$ $p<0{,}10$, $^{**}$ $p<0{,}05$, $^{***}$ $p<0{,}01$; koefisien tanpa bintang tidak signifikan pada 10\%.
+
+Laporan ini mengusulkan cara mengukur paparan gempa desa yang menangkap tiga hal sekaligus: gempa yang berulang (stok), jarak desa ke gempa, dan kedalaman gempa. Paparan diukur sebagai stok guncangan: setiap gempa menambah stok desa sebesar guncangan yang diperkirakan di desa itu, dan tambahan itu memudar setengahnya setiap enam tahun. Guncangan diukur dengan MMI (\emph{Modified Mercalli Intensity}, skala kuat guncangan yang dirasakan, I--XII) yang diperkirakan dari magnitudo gempa dan jarak ke sumber gempa di dalam bumi, memakai rumus seismologi Allen, Wald dan Worden (2012). Bahannya hanya katalog gempa dan letak desa, sehingga tidak ada bagian indeks yang dapat dipengaruhi keadaan desa; yang dianggap acak hanyalah waktu gempa (bagian~\ref{sec:desain}). Data konfliknya PODES 2011--2024 untuk \nSatuanBd{} desa di kawasan rawan gempa tertinggi.
+
+Dalam regresi TWFE (\emph{two-way fixed effects}, membandingkan setiap desa dengan dirinya sendiri dari sensus ke sensus, dengan pengaruh tiap tahun sensus dikeluarkan), satu SD (\emph{standard deviation}) indeks berhubungan dengan \alB{} poin persen perkelahian massal, atau \alPct\% lebih rendah dari rata-rata \rataY\%. Ketidakpastiannya masih besar: \emph{confidence set} (rentang efek yang tidak ditolak data) dari \emph{randomization inference} (RI, inferensi dengan mengacak ulang tanggal gempa) [\alLo; \alHi] memuat nol ($p={}$\alP). Bila desa hanya dibandingkan dengan desa lain di provinsi yang sama, spesifikasi yang saya usulkan sebagai utama, koefisiennya hampir sama (\alProvB) tetapi lebih tidak pasti ($p$ RI \alProvP, \emph{confidence set} [\alProvLo; \alProvHi]); efek terkecil yang dapat dideteksi (MDE) \gMde\% dari rata-rata. Kelima ukuran paparan lain yang dibandingkan memberi arah yang sama. Hasil ini konsisten dengan turunnya perkelahian massal sesudah guncangan, tetapi belum dapat dibaca sebagai efek kausal. \emph{Placebo test} dengan gempa sesudah sensus memberi \alProvPlB{} untuk stok total ($p$ RI \alProvPlP): tidak menolak nol, tetapi uji ekuivalensi yang diusulkan sebagai gerbang belum dihitung untuk stok total, dan untuk guncangan baru gerbang itu gagal.
+
+Sesuai arahan Bapak, perlakuan utama tetap indeks kumulatif ini, yang menangkap besar guncangan, akumulasi dari banyak gempa di berbagai tempat, dan akumulasi menurut waktu. Untuk melihat dinamikanya, indeks dipecah persis menjadi guncangan baru sejak sensus sebelumnya yang diberi bobot umur ($N$) dan sisa stok gempa lama yang meluruh ($L$), sehingga indeks $=N+L$ (bagian~\ref{sec:rencana}). Hasil eksploratif pada spesifikasi provinsi (bagian~\ref{sec:hasilfs}): satu SD guncangan baru berhubungan dengan \nB{} poin persen (\nPct\% dari rata-rata, $p$ RI \nP), stok lama dengan \lB{} ($p$ RI \lP). Per satuan indeks yang sama, angka titik guncangan baru (\nUnit) lebih besar daripada stok lama (\lUnit), tetapi kesamaan keduanya belum diuji dan ketidakpastian stok lama masih sangat lebar. Pertanyaan apakah desa yang pernah terguncang bereaksi lain terhadap gempa berikutnya belum dapat dijawab: interaksi guncangan baru dengan stok lama \nlB{} ($p$ RI \nlP), dan pada bentuk $F$, $S$ yang dipakai untuk uji tambahan \bTiga{} ($p$ RI \bTigaP), bertumpu pada sekitar empat rangkaian gempa. Uji ukuran pada model $F$, $S$, dan interaksinya memperlihatkan bahwa bila tanggal gempa diacak, RI menolak hipotesis nol yang benar pada laju nominal 5\%, sedangkan \emph{standard error} yang di-\emph{cluster} per kabupaten menolak \ukTLo--\ukTHi\%; kesimpulan karena itu memakai RI.
+
+Pembacaan ulang rumus Allen et al.\ (2012) memperlihatkan dua masalah pengukuran yang perlu diperbaiki sebelum rencana analisis dikunci (bagian~\ref{sec:domain}). Pertama, rumus itu disusun untuk gempa kerak dangkal bermagnitudo 5,0--7,9 sampai jarak 300~km, padahal \domMbesar\% nilai indeks berasal dari tiga gempa di atas $M$7,9 dan \domMenengah\% dari gempa sedalam 20--70~km; untuk gempa $M\ge7{,}5$ rumus itu menaksir guncangan sekitar satu tingkat MMI lebih tinggi daripada ShakeMap pada jarak 200--500~km. Kedua, katalog gempa diunduh dalam kotak koordinat yang tidak memuat gempa $M$8,6 dan $M$8,2 di Samudra Hindia pada 11 April 2012, padahal menurut ShakeMap keduanya mengguncang \lkSatuan{} desa sampel (\lkPct\%) sampai MMI~V atau lebih. Usul saya: katalog diperluas, dan indeks gabungan (MMI ShakeMap untuk gempa yang punya peta, rumus Allen untuk gempa lain) disiapkan sebagai kandidat ukuran utama. Di bagian~\ref{sec:arahan} saya memohon arahan Bapak sebelum rencana analisis dikunci.
+
+\section{Pertanyaan dan mengapa paparan diukur sebagai stok}
+
+Pertanyaan penelitian ini: apakah guncangan gempa, termasuk gempa yang berulang, mengubah konflik di desa? Banyak desa di Indonesia terguncang lebih dari sekali dalam beberapa tahun, dan pengaruh sebuah gempa mungkin tidak hilang dalam satu tahun. Ukuran ``pernah terguncang atau tidak'' tidak dapat membedakan desa yang terguncang sekali dari desa yang terguncang berkali-kali, juga tidak membedakan guncangan kuat dari guncangan lemah. Karena itu paparan diukur sebagai stok: seluruh guncangan yang pernah diterima desa, dengan guncangan lama berbobot lebih kecil. Stok ini menangkap tiga hal yang Bapak tekankan: gempa berulang (setiap gempa menambah stok), jarak, dan kedalaman (keduanya menentukan berapa besar tambahan itu).
+
+Gagasan Bapak serupa dengan logika \emph{market access} dalam ekonomi perdagangan (Donaldson dan Hornbeck, 2016): satu lokasi menerima pengaruh dari banyak sumber, dan bobot setiap sumber bergantung pada jaraknya. Dalam indeks ini bobot jarak tidak dipinjam dari model perdagangan, tetapi dari persamaan seismologi yang meramalkan kuat guncangan dari magnitudo dan jarak ke sumber gempa. Ada empat sifat yang dijaga: besar guncangan (desa yang terguncang MMI~VII berbeda dari desa yang terguncang MMI~V), akumulasi menurut tempat (satu desa dapat terguncang oleh beberapa gempa dengan episentrum berbeda), akumulasi menurut waktu (gempa lama tetap dihitung dengan bobot yang makin kecil), dan gempa berulang.
+
+Karena itu \emph{estimand} utama adalah perubahan peluang perkelahian massal bila stok paparan kumulatif naik satu SD. Dua pertanyaan pendukung dijawab dengan memecah stok itu: apakah pengaruhnya datang dari guncangan baru atau dari warisan gempa lama, dan apakah desa yang pernah terguncang bereaksi lain terhadap gempa berikutnya. Koefisien stok hanya dapat dibaca sebagai satu efek untuk semua sejarah gempa bila sejarah itu memang dapat diringkas oleh indeks; asumsi ini diuji, bukan diandaikan (bagian~\ref{sec:rencana}).
+
+\section{Data}
+
+\paragraph{Konflik.} Data konflik berasal dari Potensi Desa (PODES) 2011, 2014, 2018, 2021, dan 2024. \emph{Outcome} $y_{it}$ bernilai 100 bila kepala desa di satuan $i$ melaporkan terjadi perkelahian massal dalam satu tahun terakhir sebelum pencacahan sensus $t$, dan 0 bila tidak; rata-ratanya \rataY\%. Jadi setiap sensus hanya merekam konflik dalam 12 bulan, bukan sepanjang selang antarsensus yang tiga sampai empat tahun. Satuan adalah desa dengan garis keturunan wilayah yang dibuat konsisten dari 2005 sampai 2024, sehingga desa yang mekar tetap dapat diikuti. Sampelnya \nSatuanBd{} satuan di \nKab{} kabupaten yang berada di Kawasan Rawan Bencana gempa kelas tertinggi menurut PVMBG dan teramati di ketujuh sensus 2005--2024. Jadi daftar satuan masih disusun dengan PODES 2005 dan 2008, tetapi \emph{outcome} dan regresi hanya memakai lima sensus 2011--2024, karena analisis lanjutan akan menautkan desa ke Susenas berkode desa.
+
+\paragraph{Waktu pencacahan.} Periode pencacahan PODES: April 2011, April 2014, 2--31 Mei 2018, 2--30 Juni 2021, dan 2--31 Mei 2024. Untuk April 2011 dan 2014 dokumen hanya menyebut bulan, sehingga tanggal 1 April dipakai sebagai andaian; tanggal 2018 dan 2021 masih perlu dicocokkan dengan dokumen resmi BPS. Data tidak memuat tanggal wawancara setiap desa, sehingga tanggal pastinya dapat berbeda antardesa di dalam periode itu. Batas waktu indeks adalah awal periode pencacahan, dan semua angka di laporan ini dihitung dengan batas itu. Ada tiga akibatnya. Pertama, jendela ``setahun terakhir'' setiap desa berakhir pada tanggal wawancaranya, yang bisa sampai sebulan sesudah awal periode. Kedua, gempa yang terjadi selama periode pencacahan tidak dapat ditempatkan dengan pasti sebelum atau sesudah wawancara: pada April 2011 ada tiga gempa $M\ge6$ (termasuk $M$6,7 di selatan Jawa pada 3 April dan $M$6,1 di Sulawesi Tenggara pada 24 April), pada Juni 2021 satu gempa $M$6,2, dan pada Mei 2024 satu gempa $M$6,1 (5 Mei, 154~km dari Fakfak). Ketiga, selang antarsensus berbeda, dari 2,9 sampai 4,1 tahun (2014--2018 paling panjang), sehingga guncangan baru $F$ mencakup periode yang tidak sama panjang. Untuk itu dikunci tiga \emph{sensitivity test}: memakai akhir periode pencacahan sebagai batas; membuang desa-sensus yang terkena guncangan MMI~$\ge$~V dari gempa selama periode pencacahan; dan $F$ yang dipecah menurut jendela 12 bulan sebelum pencacahan.
+
+\paragraph{Butir perkelahian massal di kuesioner.} Butir yang dipakai adalah Rincian 1301a, ``Kejadian perkelahian massal di desa/kelurahan selama setahun terakhir'' (Ada/Tidak ada), dengan bunyi yang sama di kuesioner PODES 2014, 2018, 2021, dan 2024; kuesioner 2011 berbunyi ``Kejadian perkelahian massal selama setahun terakhir'', tanpa frasa ``di desa/kelurahan'', tetapi pedoman pencacahnya menyatakan cakupan yang sama. Pedoman pencacah PODES 2011 menjelaskan bahwa yang dicatat adalah perkelahian massal antarwarga, pelajar, suku, atau lainnya yang terjadi di desa itu, walaupun pelaku dan korbannya bukan warga desa itu. Bila jawabannya ``ada'', Rincian 1301b mencatat jumlah kejadian menurut tujuh jenis (bunyi 2014--2024; nama jenis di 2011 sedikit berbeda): antar kelompok masyarakat, kelompok masyarakat antar desa/kelurahan, dengan aparat keamanan, dengan aparat pemerintah, pelajar/mahasiswa, antar suku, dan lainnya. Jadi \emph{outcome} mencakup perkelahian pelajar. Tabel~\ref{tab:jenisperkelahian} memperlihatkan bahwa perkelahian yang melibatkan pelajar naik dari 8\% desa yang melapor pada 2011 menjadi 28\% pada 2024, dan yang hanya berupa perkelahian pelajar naik dari 4\% menjadi 23\%. Perubahan komposisi ini terjadi di seluruh Indonesia dan sebagian diserap \emph{fixed effects} gelombang, tetapi \emph{outcome} tanpa desa yang hanya melaporkan perkelahian pelajar, dan \emph{outcome} perkelahian antar kelompok, antar desa, dan antar suku saja, akan dilaporkan sebagai \emph{sensitivity test}.
+
+\begin{table}[H]
+\centering
+\caption{Jenis perkelahian massal yang dilaporkan kepala desa, PODES 2011--2024}
+\label{tab:jenisperkelahian}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tab_jenis_perkelahian}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Semua desa di Indonesia yang mengisi Rincian 1301a, bukan hanya sampel KRB~4. ``\% desa'': pangsa desa yang melaporkan perkelahian massal dalam setahun terakhir. ``Dengan aparat'': dengan aparat keamanan atau aparat pemerintah. Satu desa dapat melaporkan lebih dari satu jenis. Desa yang melapor tetapi rincian jenisnya kosong dihitung tidak melaporkan jenis itu.
+\end{minipage}
+\end{table}
+
+\paragraph{Kelas KRB.} Kawasan Rawan Bencana (KRB) gempa berasal dari peta Badan Geologi (PVMBG) per provinsi. Legenda peta (misalnya peta Sulawesi Tengah, 2012) membagi wilayah ke dalam empat kelas menurut intensitas guncangan yang berpotensi terjadi: tinggi (kelas 4, lebih dari MMI~VIII, PGA atau \emph{peak ground acceleration}, yaitu percepatan tanah puncak, dapat lebih dari 0,45~$g$), menengah (kelas 3, MMI~VII--VIII), rendah (kelas 2, MMI~V--VII), dan sangat rendah (kelas 1, kurang dari MMI~V). Menurut keterangan peta, kelas itu dihitung dengan simulasi probabilitas seismik untuk periode ulang 500 tahun pada grid berjarak sekitar 1,1~km, dengan memperhitungkan sumber gempa, penguatan guncangan oleh batuan setempat, dan sejarah kegempaan, lalu percepatan tanah diubah ke MMI. Karena itu kelas tinggi cenderung berada di dataran aluvial dan pantai. Peta itu diubah ke raster berukuran sel 0,01° (sekitar 1,1~km) dan ditumpangkan pada poligon desa. Untuk setiap desa dihitung rata-rata kelas (bisa berkoma), kelas tertinggi, dan kelas mayoritas, yaitu kelas yang menutupi bagian terbesar wilayah desa. Yang dipakai adalah kelas mayoritas, sehingga setiap desa punya satu kelas bulat; 79\% desa hanya berisi satu kelas. Satuan (desa dengan garis keturunan wilayah 2005--2024, yang dapat terdiri atas beberapa desa sekarang) masuk sampel bila sedikitnya separuh desa anggotanya berkelas mayoritas 4. Seluruh \nSatuanBd{} satuan dalam sampel memenuhi syarat itu. Kelas KRB hanya dipakai untuk memilih sampel, tidak masuk ke indeks.
+
+\paragraph{Gempa dan data pembentuk indeks.} Tabel~\ref{tab:data} mendaftar data yang diperlukan, isinya, satuannya, sumbernya, dan alasannya. Indeks itu sendiri hanya memerlukan dua data: katalog gempa dan titik desa. Data lain dipakai untuk membentuk katalog gempa \emph{counterfactual} (bagian~\ref{sec:desain}) atau sebagai pembanding.
+
+{\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{6.8cm}}
+\caption{Data yang dipakai, satuan, sumber, dan alasannya}\label{tab:data}\\
+\toprule
+Data & Isi dan sumber & Satuan & Mengapa diperlukan \\
+\midrule
+\endfirsthead
+\toprule
+Data & Isi dan sumber & Satuan & Mengapa diperlukan \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{l}{\textit{Untuk membentuk indeks}} \\
+Katalog gempa & Waktu, episentrum, kedalaman, dan magnitudo setiap gempa. USGS ComCat, diunduh 2 November 2026 (UTC). Indeks memakai gempa $M\ge5$ sejak 1 Januari 2000 (\nGempa{} gempa sampai sensus 2024). & Waktu: tanggal dan jam UTC; episentrum: derajat lintang dan bujur; kedalaman: km; magnitudo: tanpa satuan (skala logaritmik) & Satu-satunya bahan indeks yang berubah menurut waktu, sehingga seluruh variasi paparan berasal dari sini. Katalog disusun dengan cara yang sama untuk seluruh wilayah, sehingga tercatat atau tidaknya sebuah gempa tidak bergantung pada keadaan desa. Di atas $M5$ katalog global sudah lengkap (Woessner dan Wiemer, 2005). \\
+\addlinespace
+Titik desa & Satu titik di dalam poligon setiap satuan. Peta batas desa 2020 (HDX); sebagian dari peta desa BPS 2014 atau titik pusat kecamatan. & Derajat lintang dan bujur & Jarak setiap gempa ke setiap desa diukur ke titik ini. Letak desa tidak berubah menurut waktu. \\
+\addlinespace
+Rumus Allen & Koefisien rumus MMI dari magnitudo dan \emph{hypocentral distance} (jarak lurus dari desa ke sumber gempa di dalam bumi). Allen et al.\ (2012), kode resmi OpenQuake. & MMI: tingkat I--XII, tanpa satuan & Mengubah magnitudo, jarak, dan kedalaman menjadi guncangan di desa (bagian~\ref{sec:indeks}). \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Untuk katalog gempa \emph{counterfactual}}} \\
+Geometri lempeng & Kedalaman permukaan lempeng yang menunjam. USGS Slab2 (Hayes et al., 2018). & km & Membagi Indonesia ke dalam zona lempeng; tanggal gempa diacak di dalam zona yang sama. Juga dipakai untuk menggolongkan jenis gempa (bagian~\ref{sec:jenis}). \\
+\addlinespace
+Rangkaian gempa & Jendela waktu dan jarak gempa susulan. Gardner dan Knopoff (1974), kode resmi OpenQuake. & Hari dan km & Gempa utama dan susulannya diperlakukan sebagai satu rangkaian: tanggal diacak per rangkaian, dan gempa berulang dibedakan dari gempa susulan. \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Hanya pembanding}} \\
+Peta guncangan & MMI rata-rata per satuan per gempa. USGS ShakeMap. & MMI, tanpa satuan & Mengecek seberapa dekat indeks dengan guncangan yang dipetakan USGS (bagian~\ref{sec:mengapa}). \\
+PGA & Percepatan tanah puncak dari persamaan Zhao et al.\ (2006), dengan kondisi tanah Vs30 USGS (kecepatan gelombang geser di 30~m teratas, ukuran keras-lunaknya tanah). & $g$ (9,81 m/s$^2$); Vs30 dalam m/s & Indeks pembanding (bagian~\ref{sec:mengapa}). \\
+\addlinespace
+\multicolumn{4}{l}{\textit{\emph{Outcome}}} \\
+PODES & Laporan perkelahian massal oleh kepala desa, 2011--2024. BPS. & 0 atau 100 per satuan per sensus & Mengukur perkelahian massal yang dilaporkan kepala desa; butir ini mencakup perkelahian pelajar (Tabel~\ref{tab:jenisperkelahian}). \\
+\end{longtable}
+}
+
+\section{Tiga jenis gempa di Indonesia}
+\label{sec:jenis}
+
+Lapisan batuan paling luar bumi disebut kerak bumi. Kerak bersama batuan di bawahnya membentuk lempeng-lempeng yang bergerak perlahan. Di barat dan selatan Indonesia, lempeng samudra Indo-Australia menunjam, yaitu masuk miring ke bawah lempeng tempat Sumatra dan Jawa berada (Hayes et al., 2018). Menurut tempat batuan patah atau bergeser, gempa dibagi menjadi tiga jenis (Gambar~\ref{fig:penampang}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_penampang}
+\caption{Skema penampang zona penunjaman dan tiga jenis gempa (bukan skala)}
+\label{fig:penampang}
+\end{figure}
+
+\emph{Gempa kerak dangkal} terjadi di dalam kerak lempeng bagian atas, tempat pulau-pulau berada, pada patahan batuan yang disebut sesar. Sesar seperti ini banyak terdapat di darat atau dekat pantai. Sumbernya dekat permukaan (median \medKerak~km), dan sering berada di dekat permukiman, sehingga gempa dengan magnitudo sedang pun dapat merusak berat di wilayah yang sempit; contohnya Yogyakarta 2006, Lombok 2018, Palu 2018, dan Cianjur 2022. \emph{Gempa antarmuka} (\emph{megathrust}) terjadi tepat di bidang pertemuan kedua lempeng, umumnya di bawah laut di barat Sumatra dan selatan Jawa (median \medAntar~km). Bidang ini sangat luas, sehingga gempa terbesar terjadi di sini, seperti Aceh 2004 dan Nias 2005, dan dapat memicu tsunami. \emph{Gempa di dalam lempeng} (\emph{intraslab}) terjadi di dalam lempeng samudra yang sudah menunjam jauh ke bawah pulau, sehingga dalam (median \medIntra~km). Guncangannya di permukaan lebih lemah untuk magnitudo yang sama, tetapi terasa luas; contohnya Padang 2009 pada kedalaman 81~km.
+
+Penggolongan memakai aturan USGS STREC (Garcia et al., 2012): kedalaman gempa dibandingkan dengan kedalaman permukaan lempeng di bawah episentrumnya menurut Slab2. Untuk \nTanpaSlab{} gempa di luar cakupan Slab2, termasuk Palu 2018, dipakai batas sederhana 40~km yang belum saya temukan sumbernya. Tabel~\ref{tab:jenis} dan \ref{tab:contohgempa} meringkas jenis gempa di katalog.
+
+\begin{table}[H]
+\centering
+\caption{Jenis gempa $M\ge5$, 1 Januari 2000 sampai awal sensus 2024}
+\label{tab:jenis}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tab_jenis}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Contoh gempa yang dikenal luas menurut katalog dan penggolongan yang dipakai}
+\label{tab:contohgempa}
+\footnotesize
+\input{tab_contoh_gempa}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Magnitudo dan kedalaman (km) dari USGS ComCat; bila ada beberapa kejadian pada hari yang sama, yang ditampilkan yang terbesar. $^\ast$Di luar cakupan Slab2, digolongkan dengan batas 40~km.
+\end{minipage}
+\end{table}
+
+\section{Indeks paparan: stok, jarak, dan kedalaman}
+\label{sec:indeks}
+
+\paragraph{Magnitudo dan MMI.} Magnitudo mengukur besarnya gempa di sumbernya; naik satu unit berarti energi yang dilepas sekitar 32 kali lipat. MMI mengukur seberapa kuat guncangan dirasakan di suatu tempat: satu gempa punya satu magnitudo, tetapi MMI-nya berbeda di setiap desa (Tabel~\ref{tab:mmi}).
+
+\begin{table}[H]
+\centering
+\caption{Skala MMI (ringkasan dari USGS)}
+\label{tab:mmi}
+\footnotesize
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Tingkat & Yang dirasakan dan dampaknya \\
+\midrule
+I--III & Tidak terasa sampai terasa lemah oleh sebagian orang di dalam rumah \\
+IV & Terasa di dalam rumah oleh banyak orang; piring dan jendela bergetar \\
+V & Terasa oleh hampir semua orang; banyak yang terbangun; sebagian piring pecah, benda yang tidak stabil terguling \\
+VI & Terasa oleh semua orang, banyak yang ketakutan; perabot berat dapat bergeser; kerusakan ringan \\
+VII & Kerusakan kecil pada bangunan yang dirancang baik, sedang pada bangunan biasa, cukup berat pada bangunan yang buruk \\
+VIII & Kerusakan cukup berat pada bangunan biasa, sebagian runtuh \\
+IX--X & Kerusakan berat bahkan pada bangunan yang dirancang baik, sampai sebagian besar bangunan hancur \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Langkah 1: jarak ke sumber gempa.} Untuk setiap pasangan desa $i$ dan gempa $q$,
+\[
+R_{iq}=\sqrt{\text{jarak episentrum}_{iq}^2+\text{kedalaman}_q^2}\quad(\text{km}).
+\]
+Jarak episentrum adalah jarak di permukaan dari titik desa ke titik di atas sumber gempa. $R_{iq}$ disebut \emph{hypocentral distance}: jarak lurus dari desa ke sumber gempa di dalam bumi. Di sinilah jarak dan kedalaman masuk.
+
+\paragraph{Langkah 2: MMI perkiraan (Allen et al., 2012).}
+\[
+\text{MMI}_{iq}=\text{\cNol}+\text{\cSatu}\,M_q\;\text{\cDua}\,\ln\!\sqrt{R_{iq}^2+R_m^2}\;+\;S(R_{iq}),\qquad R_m=\text{\mSatu}+\text{\mDua}\,e^{M_q-5}.
+\]
+Rumus seperti ini disebut \emph{intensity prediction equation} (IPE). Allen et al.\ (2012) menyusun versi \emph{hypocentral distance} ini dari 14.317 pengamatan intensitas gempa di seluruh dunia (hlm.~419); pada data versi jarak ke patahan, sekitar 55\% pengamatan berasal dari Amerika Serikat dan tidak ada yang dari Indonesia (hlm.~412--413), khusus untuk gempa kerak dangkal yang kedalamannya kurang dari sekitar 20~km, bermagnitudo momen 5,0--7,9, dan untuk jarak sampai 300~km. Indeks ini memakainya juga di luar rentang itu, terutama untuk gempa Aceh $M$9,1 (2004), Nias $M$8,6 (2005), dan gempa antarmuka sedalam 20--70~km; bagian~\ref{sec:domain} mengukur seberapa besar bagian indeks yang terkena dan apa akibatnya. Artinya bagian demi bagian: naik satu unit magnitudo menaikkan MMI sekitar 1,4 tingkat; setiap kali jarak menjadi dua kali lipat, MMI turun sekitar \turunLipat{} tingkat; $R_m$ (sekitar \rmLima~km untuk $M$5 dan \rmTujuh~km untuk $M$7) mencegah guncangan menjadi tak terhingga di dekat sumber, karena gempa besar bersumber dari patahan yang panjang; dan $S(R)=\text{\cEmpat}\ln(R/50)$ untuk $R>50$~km adalah koreksi kecil di jarak jauh. Magnitudo boleh masuk secara linear di sini karena MMI dan magnitudo sama-sama skala logaritmik. Kolom ``Tingkat'' di kedua tabel adalah bagian bulat MMI perkiraan. Tabel~\ref{tab:jarak} dan \ref{tab:dalam} memperlihatkan bahwa desa yang lebih jauh dan gempa yang lebih dalam selalu memberi MMI yang lebih rendah. Untuk kedalaman, sifat ini mengikuti bentuk rumus: kedalaman hanya masuk lewat \emph{hypocentral distance}, dan rumus ini tidak diuji pada gempa sedalam puluhan kilometer.
+
+\begin{table}[H]
+\centering
+\caption{Gempa $M$6 sedalam 10~km: pengaruh jarak}
+\label{tab:jarak}
+\footnotesize
+\input{tab_contoh_jarak}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Gempa $M$6,5 dengan episentrum 20~km dari desa: pengaruh kedalaman}
+\label{tab:dalam}
+\footnotesize
+\input{tab_contoh_dalam}
+\end{table}
+
+\paragraph{Langkah 3: stok yang memudar dan menguat lagi.} Setiap gempa menambah stok desa sebesar MMI perkiraannya dikurangi 5, bila MMI itu V atau lebih (guncangan yang terasa oleh hampir semua orang); bila kurang dari V, tambahannya nol. Tambahan itu memudar secara eksponensial, tinggal setengahnya setiap 6 tahun (\emph{half-life} 6 tahun; $(\tfrac12)^{a/6}=e^{-\theta a}$ dengan $\theta=\ln2/6$ per tahun):
+\[
+\text{Indeks}_{it}=\sum_{q:\ \text{1 Jan 2000}\le\tau_q<s_t}\left(\tfrac12\right)^{(s_t-\tau_q)/6}\times\max\big(0,\ \text{MMI}_{iq}-5\big),
+\]
+dengan $\tau_q$ tanggal gempa dan $s_t$ tanggal awal sensus $t$, keduanya dalam tahun. Satuan indeks adalah poin MMI di atas tingkat V, berbobot umur. Gempa susulan masing-masing ikut menambah. Gambar~\ref{fig:stok} memberi contoh satu desa rekaan yang terkena tiga gempa rekaan (Tabel~\ref{tab:stokgempa}): indeks turun dari 2011 ke 2018 karena tidak ada gempa baru, naik lagi pada 2021 karena gempa C, lalu memudar. Regresi hanya memakai nilai pada tanggal sensus (titik merah).
+
+\begin{table}[H]
+\centering
+\caption{Contoh: tiga gempa rekaan yang mengenai satu desa}
+\label{tab:stokgempa}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tab_stok_gempa}
+\vspace{4pt}
+
+\input{tab_stok_nilai}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Angka rekaan. Waktu dalam tahun desimal; jarak dan kedalaman dalam km; tambahan = MMI $-$ 5 (poin MMI). Nilai indeks dihitung pada tanggal awal sensus PODES (1 April 2011, 1 April 2014, 2 Mei 2018, 2 Juni 2021, 2 Mei 2024).
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_stok}
+\caption{Contoh indeks satu desa (poin MMI di atas V, berbobot umur)}
+\label{fig:stok}
+\end{figure}
+
+\paragraph{Guncangan baru dan stok lama.} Karena indeks adalah jumlah berbobot, ia dapat dipecah persis menurut waktu. Tulis $G_{it}$ untuk indeks pada sensus $t$, $E_t$ untuk tanggal awal sensus itu, dan $\Delta_t=E_t-E_{t-1}$ untuk selang antarsensus (tahun). Maka
+\[
+G_{it}=\underbrace{e^{-\theta\Delta_t}\,G_{i,t-1}}_{L_{it}:\ \text{stok lama yang meluruh}}\;+\;\underbrace{\sum_{q:\,E_{t-1}\le\tau_q<E_t}e^{-\theta(E_t-\tau_q)}\max\big(0,\ \text{MMI}_{iq}-5\big)}_{N_{it}:\ \text{guncangan baru berbobot umur}}.
+\]
+$L_{it}$ adalah sisa stok dari sensus sebelumnya sesudah meluruh selama $\Delta_t$, dan $N_{it}$ adalah sumbangan gempa yang terjadi di antara dua sensus. Pemecahan ini dipakai untuk uji dinamika di bagian~\ref{sec:rencana}. Sebagai deskripsi, stok juga dapat dipecah menurut rangkaian gempa (gempa utama bersama gempa susulannya): $z^{\max}_{it}$ adalah sumbangan rangkaian yang, sesudah peluruhan, paling besar pada sensus $t$, dan $z^{\text{ulang}}_{it}$ sumbangan semua rangkaian lain.
+
+\section{Enam indeks yang dibandingkan}
+\label{sec:limaindeks}
+
+Keenam indeks punya kerangka yang sama: untuk setiap desa $i$ dan sensus $t$, sumbangan setiap gempa $q$ sebelum sensus dikalikan bobot umur yang memudar, lalu dijumlahkan. Yang berbeda adalah ukuran sumbangan setiap gempa. Dalam rumus di bawah, $a_{iqt}$ adalah umur gempa pada awal sensus (tahun), $M_q$ magnitudo, $R_{iq}$ \emph{hypocentral distance} (km), dan $\mathbf{1}\{\cdot\}$ bernilai 1 bila syaratnya terpenuhi dan 0 bila tidak. Semua indeks memakai peluruhan eksponensial yang sama: $e^{-\theta a}=(\tfrac12)^{a/6}$ dengan $\theta=\ln2/6\approx0{,}1155$ per tahun, sehingga bobot sebuah gempa tinggal setengah sesudah 6 tahun. Indeks promotor menulis laju yang sama per bulan ($\theta=\ln2/72$), menghitung umur dalam blok bulanan, dan membuang gempa yang lebih tua dari 15 tahun; indeks lain memakai umur kontinu tanpa batas umur. Indeks utama ditandai biru.
+
+\begingroup
+\renewcommand{\arraystretch}{1.6}
+\begin{center}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+Indeks & Rumus & Peran \\
+\midrule
+1. MMI ShakeMap & $\displaystyle\sum_q e^{-\theta a_{iqt}}\,\max\big(0,\ \text{MMI}^{\text{ShakeMap}}_{iq}-5\big)$, hanya untuk gempa yang punya peta ShakeMap & Pembanding \\
+2. Promotor, tanpa kedalaman & $\displaystyle\sum_{m=0}^{180} e^{-\theta m}\sum_{q\in\text{bulan } m}\frac{M_q}{\max(\text{jarak episentrum}_{iq},\,10)^2}\,\mathbf{1}\{\text{jarak episentrum}_{iq}\le100\text{ km}\}$, $\theta=\ln2/72$ per bulan & Pembanding \\
+3. Promotor, dengan kedalaman & Sama dengan nomor 2, tetapi jaraknya \emph{hypocentral distance} $R_{iq}$: $\dfrac{M_q}{R_{iq}^2}$ & Pembanding \\
+4. PGA Zhao & $\displaystyle\sum_q e^{-\theta a_{iqt}}\,\text{PGA}^{\text{Zhao}}_{iq}\,\mathbf{1}\{\text{MMI}_{iq}\ge\text{V}\}$, PGA dari magnitudo, jarak ke patahan, kedalaman, jenis gempa, dan Vs30 & Pembanding \\
+\rowcolor{blue!10} 5. \textbf{Allen, ambang V} & $\displaystyle\sum_q e^{-\theta a_{iqt}}\,\max\Big(0,\ \text{MMI}^{\text{Allen}}\big(M_q,R_{iq}\big)-5\Big)$ & \textbf{Utama} \\
+6. Allen, ambang VI & $\displaystyle\sum_q e^{-\theta a_{iqt}}\,\Big(\text{MMI}^{\text{Allen}}\big(M_q,R_{iq}\big)-5\Big)\,\mathbf{1}\big\{\text{MMI}^{\text{Allen}}_{iq}\ge\text{VI}\big\}$ & \emph{Sensitivity test} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\endgroup
+
+Tabel~\ref{tab:tanda} menandai sifat setiap indeks. Tanda \ding{51} berarti sifat itu terpenuhi, \ding{55} berarti tidak, dan ``sebagian'' berarti terpenuhi dengan catatan.
+
+\newcommand{\ya}{\ding{51}}
+\newcommand{\tidak}{\ding{55}}
+\begin{table}[H]
+\centering
+\caption{Sifat keenam indeks}
+\label{tab:tanda}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}cccc>{\columncolor{blue!10}}cc}
+\toprule
+Sifat & \makecell{1. MMI\\ShakeMap} & \makecell{2. Promotor\\tanpa\\kedalaman} & \makecell{3. Promotor\\dengan\\kedalaman} & \makecell{4. PGA\\Zhao} & \makecell{5. \textbf{Allen V}\\\textbf{(utama)}} & \makecell{6. Allen\\VI} \\
+\midrule
+Gempa berulang menambah stok & \ya & \ya & \ya & \ya & \ya & \ya \\
+Guncangan lama memudar & \ya & \ya$^a$ & \ya$^a$ & \ya & \ya & \ya \\
+Desa yang lebih jauh mendapat guncangan lebih lemah & \ya & \ya & \ya & \ya & \ya & \ya \\
+Gempa yang lebih dalam mendapat guncangan lebih lemah & \ya & \tidak$^i$ & \ya & sebagian$^b$ & \ya$^j$ & \ya$^j$ \\
+Magnitudo dihitung dalam skala yang benar & \ya & \tidak$^c$ & \tidak$^c$ & \ya & \ya & \ya \\
+Hanya dari katalog dan letak desa (eksogen) & \tidak$^d$ & \ya & \ya & \ya$^e$ & \ya & \ya \\
+Mencakup semua gempa $M\ge5$ & \tidak$^f$ & \ya$^k$ & \ya$^k$ & \ya$^k$ & \ya$^k$ & \ya$^k$ \\
+Rumusnya berasal dari literatur & \ya & \tidak$^g$ & \tidak$^g$ & \ya & \ya$^h$ & \ya$^h$ \\
+Nilainya berbeda untuk setiap desa & \ya & \ya & \ya & \ya & \ya & \ya \\
+\addlinespace
+Korelasi stok dengan stok ShakeMap & 1 & \korTkShake & \stProm & \stUsulan & \stAllen & -- \\
+Desa-sensus dengan indeks $>0$ & \cakShake\% & 98\% & 98\% & \cakUsulan\% & \cakAllen\% & 55\% \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} $^a$Dalam blok bulanan, dan gempa lebih tua dari 15 tahun tidak dihitung. $^b$Dalam penerapan proyek ini, gempa yang lebih dalam dapat memberi guncangan lebih kuat pada jarak episentrum yang sama, untuk ketiga jenis gempa (bagian~\ref{sec:mengapa}). $^c$Magnitudo masuk secara linear, padahal magnitudo adalah skala logaritmik; urutan guncangan dapat terbalik (Tabel~\ref{tab:peringkat}). $^d$ShakeMap memakai rekaman stasiun dan laporan warga. $^e$Memakai Vs30, sifat tanah yang tetap. $^f$Hanya \smN{} dari \nGempa{} gempa sejak 2000 punya peta yang tertaut ke katalog. $^g$Magnitudo linear dan radius 100~km tidak punya sumber. $^h$Disusun untuk gempa kerak dangkal $M$5,0--7,9 sampai 300~km; di luar itu ekstrapolasi (bagian~\ref{sec:domain}). $^i$Jarak episentrum tidak memuat kedalaman; batas bawah 10~km mencegah nilai meledak untuk desa yang sangat dekat episentrum. $^j$Akibat bentuk rumus (kedalaman hanya masuk lewat \emph{hypocentral distance}), bukan hasil pengujian pada gempa dalam. $^k$Semua gempa di dalam kotak unduhan katalog (lintang $-12$ sampai 7, bujur 94 sampai 142); gempa $M$8,6 dan $M$8,2 tanggal 11 April 2012 berada di luar kotak itu (bagian~\ref{sec:domain}). Korelasi dan cakupan: 17.505 desa, sensus 2011--2024.
+\end{minipage}
+\end{table}
+
+\section{Mengapa indeks ini, dan bukan yang lain}
+\label{sec:mengapa}
+
+\paragraph{Rumus $M/r^2$.} Rumus promotor menjumlahkan magnitudo dibagi kuadrat \emph{hypocentral distance} untuk gempa dalam radius 100~km, dengan bobot umur yang memudar (blok bulanan, \emph{half-life} 6 tahun, paling lama 15 tahun). Masalahnya, magnitudo adalah skala logaritmik: gempa $M$7 melepas energi sekitar 1.000 kali gempa $M$5, tetapi dalam $M/r^2$ hanya dihitung $7/5=1{,}4$ kali, sedangkan jarak dihitung penuh dan dikuadratkan. Akibatnya gempa kecil yang dekat dapat mendapat bobot lebih besar daripada gempa besar yang mengguncang lebih kuat. Tabel~\ref{tab:peringkat} memberi contoh: gempa A ($M$5, episentrum 20~km) mendapat bobot \pkRasio{} kali gempa B ($M$7, episentrum 60~km), padahal menurut rumus Allen gempa B memberi MMI \pkMmiB{} dan gempa A hanya \pkMmiA. Indeks Allen menghitung gempa B dan tidak menghitung gempa A.
+
+\begin{table}[H]
+\centering
+\caption{Contoh dua gempa: indeks promotor dan indeks Allen}
+\label{tab:peringkat}
+\resizebox{\linewidth}{!}{\input{tab_peringkat}}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Gempa rekaan, kedalaman 10~km, terjadi pada waktu yang sama sehingga bobot umurnya sama.
+\end{minipage}
+\end{table}
+
+\paragraph{Peta ShakeMap.} USGS menerbitkan peta guncangan ShakeMap, tetapi bila dicocokkan dengan nomor identitas gempa di katalog, hanya \smN{} dari \nGempa{} gempa sejak 2000 (\smPct\%) yang punya peta. Dari \katEnamN{} gempa $M$6 ke atas, \smEnamN{} (\smEnamPct\%) punya peta, tetapi dari \katKecil{} gempa $M$5,0--5,4 hanya \smKecil{} (\smKecilPct\%) (Tabel~\ref{tab:shakemap}). Bila hanya ShakeMap yang dipakai, gempa sedang yang berulang dianggap tidak pernah ada. Selain itu ShakeMap menggabungkan rumus dengan rekaman stasiun dan laporan warga yang kerapatannya berbeda antarwilayah dan antarwaktu, dan \smOtomatisPct\% peta dalam data ini berstatus otomatis, belum ditinjau ulang.
+
+\begin{table}[H]
+\centering
+\caption{Gempa di katalog dan peta ShakeMap, sejak 1 Januari 2000}
+\label{tab:shakemap}
+\footnotesize
+\input{tab_shakemap}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Gempa katalog USGS ComCat $M\ge5$, 1 Januari 2000 sampai awal sensus 2024, yang punya peta ShakeMap dengan nomor identitas yang sama. Pencocokan hanya lewat nomor identitas, sehingga angka ini batas bawah.
+\end{minipage}
+\end{table}
+
+\paragraph{PGA dari persamaan Zhao.} Indeks berbasis PGA (\emph{peak ground acceleration}, percepatan tanah puncak) dari persamaan Zhao et al.\ (2006) juga sudah dicoba. Persamaan itu punya suku baku yang menaikkan guncangan untuk gempa yang lebih dalam pada jarak sumber yang sama. Dalam penerapan di proyek ini, jarak untuk gempa kerak dihitung ke bidang patahan dari jarak episentrum saja, tanpa kedalaman, sehingga gempa kerak yang lebih dalam justru tampak mengguncang lebih kuat; pada kisi pengecekan hal ini terjadi pada \moUsulan\% langkah kedalaman untuk gempa kerak, \moPgaAntar\% untuk gempa antarmuka, dan \moPgaIntra\% untuk gempa \emph{intraslab}. Untuk gempa kerak, hal ini akibat cara penerapan di proyek ini, bukan sifat rumus Zhao. Untuk gempa \emph{intraslab}, kenaikan karena kedalaman adalah bagian dari rumus yang disusun dari rekaman guncangan. Jadi syarat ``kedalaman selalu melemahkan guncangan'' tidak dapat dipakai sebagai ukuran mutu tunggal: pada rumus Allen sifat itu otomatis, dan rumus Allen tidak diuji pada gempa sedalam itu.
+
+\paragraph{Pembandingan tanpa data konflik.} Tabel~\ref{tab:validasi} membandingkan ketiga kandidat dengan peta ShakeMap. Hanya versi Allen yang membuat kedalaman selalu melemahkan guncangan, sebagai akibat bentuk rumusnya. Di tingkat stok, yang dipakai dalam regresi, versi Allen sama dekatnya atau sedikit lebih dekat ke ShakeMap (korelasi \stAllen) dibandingkan PGA (\stUsulan), dan jauh lebih dekat daripada indeks promotor (\stProm). Kelemahannya, untuk setiap pasangan desa--gempa versi Allen menaksir rata-rata \biasAllen{} poin MMI lebih tinggi daripada ShakeMap, terutama untuk gempa antarmuka (\biasAllenAntar), sehingga lebih banyak desa yang punya indeks di atas nol (\cakAllen\% desa-sensus, dibandingkan \cakShake\% menurut ShakeMap). Untuk setiap pasangan, versi Allen juga kurang tepat daripada PGA: selisih absolut rata-rata dengan ShakeMap \maeAllen{} lawan \maePga{} poin MMI, dan ketepatannya mengenali guncangan MMI~$\ge$~V (skor F1) \fAllen{} lawan \fPga; dari pasangan yang diperkirakan Allen mencapai V, hanya \presAllen{} yang juga V menurut ShakeMap. MDE indeks Allen juga lebih besar (\mdeAllenTotal\% dan \mdeAllenTotalProv\% dari rata-rata, lawan \mdePgaSatu\% dan \mdePgaDua\% untuk PGA). Jadi Allen dipilih karena paling dekat ke ShakeMap di tingkat stok dan rumusnya sederhana serta terbuka, dengan harga ketepatan per pasangan yang lebih rendah dan \emph{statistical power} yang lebih kecil. Bagian~\ref{sec:domain} memperlihatkan bahwa keunggulan itu tidak berlaku untuk gempa terbesar, yang justru menyumbang bagian besar indeks. ShakeMap untuk banyak gempa Indonesia sendiri sebagian besar hasil model, sehingga pembandingan ini mengukur kecocokan, bukan kebenaran lapangan.
+
+\begin{table}[H]
+\centering
+\caption{Pembandingan kandidat indeks dengan ShakeMap, tanpa data konflik}
+\label{tab:validasi}
+\resizebox{\linewidth}{!}{\input{tab_validasi}}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Kolom 1: pangsa langkah pada kisi (magnitudo 5--8, jarak dan kedalaman 0--200~km) yang guncangannya naik bila kedalaman bertambah 5~km, untuk gempa kerak (Allen: semua jenis). Kolom 2: korelasi stok pada lima sensus 2011--2024 di \nSatuanBd{} desa. Kolom 3 dan 4: \nPasangan{} pasangan desa--gempa dari \nGempaVal{} gempa sejak 2000 yang punya ShakeMap; selisih = perkiraan dikurangi ShakeMap (poin MMI). Kolom 5: pangsa desa-sensus 2011--2024 dengan indeks lebih dari nol.
+\end{minipage}
+\end{table}
+
+\section{Batas berlakunya rumus Allen dan cakupan katalog}
+\label{sec:domain}
+
+\paragraph{Yang dikatakan makalah aslinya.} Allen et al.\ (2012) menyusun rumus ini untuk gempa kerak dangkal yang kedalamannya kurang dari sekitar 20~km (hlm.~411), bermagnitudo momen 5,0--7,9, dan untuk jarak sampai 300~km (hlm.~409, 430). Ada lima hal lain dari makalah itu yang penting untuk indeks ini. Pertama, versi \emph{hypocentral distance} menggambarkan guncangan rata-rata tanpa memperhitungkan panjang dan arah patahan (hlm.~416), dan ketidakpastiannya lebih besar daripada versi yang memakai jarak ke bidang patahan, karena untuk gempa besar anggapan titik sumber tidak lagi tepat (hlm.~429). Kedua, rumus ini sengaja dibatasi sehingga MMI median tidak melampaui sekitar 8,3, juga untuk gempa terbesar (hlm.~418). Ketiga, ramalannya adalah median; galatnya sekitar 1,2 tingkat MMI di dekat sumber dan 0,8 tingkat pada jarak 100~km, mengikuti $\sigma=0{,}82+0{,}37/[1+(R/22{,}9)^2]$ (Tabel~3, hlm.~426). Keempat, ramalan median berlaku untuk tanah dengan Vs30 sekitar 400~m/detik; di tanah lunak guncangan dapat lebih tinggi (hlm.~420). Kelima, penulis memusatkan perhatian pada intensitas sekitar VI ke atas, yang mungkin menimbulkan korban (hlm.~411), menulis bahwa intensitas di atas V lebih mungkin menimbulkan korban dan kerusakan (hlm.~430), dan menarik garis 5,5 sebagai batas bawah munculnya kerusakan (keterangan Gambar~7, hlm.~417). Ambang V pada indeks sejalan dengan penekanan itu, tetapi berada di batas bawahnya; karena itu ambang VI menjadi \emph{sensitivity test}. Batas atas magnitudo juga tidak sepenuhnya konsisten di makalah itu: hlm.~412 menulis ``$M_W$ 5,0--7,9 \emph{and above}'', sedangkan abstrak dan kesimpulan menulis 5,0--7,9.
+
+\paragraph{Seberapa besar indeks yang berada di luar rentang itu.} Tabel~\ref{tab:domain} memecah nilai indeks pada setiap sensus menurut rentang magnitudo dan jarak, serta menurut kedalaman gempa. Atas seluruh desa-sensus, \domMbesar\% nilai indeks berasal dari tiga gempa di atas $M$7,9 (\domMbesarSatu\% pada 2011, turun ke \domMbesarEmpat\% pada 2024 karena meluruh), dan hanya \domDalam\% berasal dari pasangan desa--gempa di dalam rentang magnitudo dan jarak rumus. Menurut kedalaman, hanya \domDangkal\% berasal dari gempa sedangkal wilayah asli rumus ($\le20$~km); \domMenengah\% berasal dari gempa sedalam 20--70~km, kebanyakan gempa antarmuka di zona penunjaman.
+
+\begin{table}[H]
+\centering
+\caption{Pangsa nilai indeks Allen menurut rentang berlakunya rumus dan kedalaman gempa (\%)}
+\label{tab:domain}
+\footnotesize
+\input{tab_domain}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} \nSatuanBd{} desa, indeks pada tanggal awal setiap sensus. ``Semua'': pangsa atas seluruh desa-sensus 2011--2024. $R$: \emph{hypocentral distance}. Dihitung ulang dari katalog ComCat $M\ge5$ sejak 2000; indeks 2011 hasil hitung ulang sama dengan indeks utama (selisih terbesar $4\times10^{-15}$).
+\end{minipage}
+\end{table}
+
+\paragraph{Apa akibatnya.} Untuk gempa besar, rumus Allen menaksir guncangan lebih tinggi daripada ShakeMap, dan selisihnya membesar dengan jarak (Tabel~\ref{tab:shakemapallen}). Pada jarak 200--500~km, selisih rata-rata \domSelLo--\domSelHi{} tingkat MMI. Untuk gempa $M$7,5--7,9 pada jarak 200--300~km, Allen menandai \domTigaAl\% pasangan desa--gempa mencapai MMI~V, sedangkan ShakeMap hanya \domTigaSm\%. Bila diperpanjang begitu saja, rumus ini memberi MMI~V sampai sekitar 1.500~km untuk gempa $M$9,1. Karena gempa Aceh 2004 dan Nias 2005 adalah penyumbang terbesar variasi stok lama, ini bukan masalah pinggiran. Varian yang memotong magnitudo pada 7,9 dan membuang pasangan berjarak lebih dari 300~km berkorelasi \capKor{} dengan indeks utama di dalam desa (sesudah rata-rata setiap desa dikeluarkan), dengan rata-rata \capRasio\% indeks utama. Pemotongan itu bukan perbaikan yang memadai: untuk patahan sepanjang lebih dari 1.000~km, titik sumber dengan $M$7,9 dapat meremehkan guncangan di ujung patahan yang jauh dari episentrum.
+
+\begin{table}[H]
+\centering
+\caption{MMI ShakeMap dan MMI Allen untuk gempa $M\ge7{,}5$ sejak 2000, desa sampel}
+\label{tab:shakemapallen}
+\footnotesize
+\input{tab_shakemap_allen}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Pasangan desa--gempa yang punya nilai ShakeMap. Selisih = Allen dikurangi ShakeMap. ShakeMap untuk gempa lama di Indonesia sebagian juga hasil model, tetapi memakai bentuk patahan dan data yang tersedia, sehingga untuk gempa besar lebih dapat dipercaya daripada rumus titik sumber.
+\end{minipage}
+\end{table}
+
+\paragraph{Gempa yang tidak masuk katalog.} Katalog ComCat diunduh dalam kotak lintang $-12$ sampai 7 dan bujur 94 sampai 142. Gempa $M$8,6 dan $M$8,2 tanggal 11 April 2012 di Samudra Hindia (bujur 93,1 dan 92,5) berada di luar kotak itu, sehingga tidak masuk indeks. Menurut ShakeMap, keduanya mengguncang \lkSatuan{} desa sampel (\lkPct\%) sampai MMI~V atau lebih, dengan MMI tertinggi \lkMaks; jumlah itu \lkDosis\% dari seluruh guncangan di atas V menurut ShakeMap sejak 2000. Gempa itu terjadi di antara sensus 2011 dan 2014, sehingga guncangan baru untuk 2014 di Aceh dan Sumatra Utara tercatat terlalu rendah, dan stok 2018--2024 di sana juga terlalu rendah karena sisa guncangan itu tidak ikut meluruh ke sensus berikutnya. Di antara gempa yang punya peta ShakeMap, tidak ada gempa lain di luar kotak yang mengguncang desa sampel sampai MMI~V; gempa di luar kotak tanpa peta ShakeMap belum diperiksa.
+
+\paragraph{Usul perbaikan.} Keempat langkah berikut tidak memakai data konflik:
+\begin{enumerate}
+\item Katalog diunduh ulang dengan kotak yang diperluas sekitar 5° ke setiap arah, lalu indeks dibangun ulang. Ini perbaikan data, bukan pilihan spesifikasi, sehingga dilakukan sebelum rencana analisis dikunci.
+\item Indeks gabungan: MMI ShakeMap untuk gempa yang punya peta (\smEnamPct\% gempa $M\ge6$), rumus Allen untuk gempa lain. Untuk gempa besar, ShakeMap memakai bentuk patahan, sehingga ia memperbaiki tepat bagian indeks yang paling bermasalah. Saya mengusulkan indeks ini sebagai kandidat ukuran utama; keputusannya saya serahkan kepada Bapak (bagian~\ref{sec:arahan}).
+\item Varian \emph{expected exceedance}: setiap gempa menyumbang nilai harapan $\max(0,\text{MMI}-5)$ dengan memperhitungkan galat ramalan $\sigma$ Allen, sehingga desa dengan median sedikit di bawah V tetap mendapat sumbangan kecil. Misalnya, median 4,5 dengan $\sigma=0{,}85$ memberi sumbangan harapan 0,15, bukan nol. Varian ini berkorelasi \excKor{} dengan indeks utama di dalam desa, dengan rata-rata \excRasio{} kali indeks utama; ia menjadi \emph{sensitivity test}.
+\item Varian terpotong di atas menjadi \emph{sensitivity test}.
+\end{enumerate}
+
+\section{Dasar literatur setiap angka}
+
+\begin{table}[H]
+\centering
+\caption{Dasar setiap angka dalam indeks dan desain}
+\label{tab:dasar}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}}
+\toprule
+Angka atau pilihan & Dasar & Status \\
+\midrule
+$M\ge5$ & Di atas ambang ini katalog global lengkap (Woessner dan Wiemer, 2005) & Didukung (kelengkapan katalog), bukan ambang kerusakan \\
+Rumus MMI & Allen et al.\ (2012), versi \emph{hypocentral distance}, koefisien dari kode resmi OpenQuake & Didukung untuk gempa kerak dangkal $M$5,0--7,9 sampai 300~km; di luar itu ekstrapolasi (bagian~\ref{sec:domain}) \\
+Kotak katalog & Lintang $-12$ sampai 7, bujur 94 sampai 142 (unduhan ComCat) & Pilihan saya; perlu diperluas \\
+\emph{Hypocentral distance} & Dipakai bila bentuk patahan tidak diketahui (Allen et al., 2012) & Didukung \\
+Ambang MMI V & USGS: tingkat V terasa oleh hampir semua orang & Konvensi \\
+Ambang MMI VI (\emph{sensitivity test}) & USGS: tingkat VI, kerusakan ringan & Konvensi \\
+\emph{Half-life} 6 tahun & Tidak saya temukan studi yang menaksir \emph{half-life} pengaruh gempa. Literatur melaporkan berapa lama efek bencana bertahan, 2--12 tahun (Gignoux dan Menéndez, 2016; Gallagher, 2014), yang bukan besaran yang sama & Asumsi; diuji dengan \emph{half-life} lain \\
+Tanpa batas umur & Tidak ditemukan sumber untuk umur potong; gempa lama hanya kehilangan bobot lewat peluruhan & Pilihan desain \\
+Gempa sejak 2000 & Memberi riwayat 11 tahun sebelum sensus 2011 & Alasan desain, bukan seismologi \\
+Rangkaian gempa & Gardner dan Knopoff (1974); katalog hasil pemilahan ini belum tentu memenuhi asumsi acak sempurna (Luen dan Stark, 2012) & Didukung, dengan catatan \\
+Pengacakan di zona lempeng & Geometri dari Slab2 (Hayes et al., 2018); pemakaiannya sebagai zona pengacakan adalah pilihan saya & Asumsi \\
+\emph{Recentering} & Borusyak dan Hull (2023) & Metode didukung \\
+2.000 dan 5.000 tarikan & Jumlah katalog \emph{counterfactual} untuk paparan harapan dan untuk inferensi & Konvensi \\
+MDE $=2{,}8\times$ SD & Uji dua sisi 5\%, \emph{power} 80\% ($1{,}96+0{,}84$) & Konvensi statistik \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Indeks di data}
+
+Gambar~\ref{fig:peta} memperlihatkan indeks setiap desa pada kelima sensus. Desa di barat Sumatra gelap pada 2011 karena rangkaian gempa besar 2004--2010, lalu memudar; desa di Sulawesi Tengah dan Lombok menguat lagi sesudah gempa 2018. Dari seluruh desa-sensus, \dPos\% punya indeks di atas nol, dan \dPangsaUlang\% dari nilai indeks berasal dari gempa berulang ($z^{\text{ulang}}$). Indeks dibentuk dari \dGempa{} gempa dalam \dRangkaian{} rangkaian.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_peta_allen}
+\caption{Indeks paparan gempa versi Allen per desa, 2011--2024}
+\label{fig:peta}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} \nSatuanBd{} desa KRB kelas tertinggi; warna menurut indeks dalam satuan SD (skala log), abu-abu untuk nol. Lingkaran merah: gempa $M\ge6$ sejak sensus sebelumnya.
+\end{minipage}
+\end{figure}
+
+Satu hal penting untuk tafsir. Variasi indeks yang dipakai regresi adalah perubahan indeks setiap desa dari sensus ke sensus. Pada panel 2011--2024, \dPraTotal\% variasi itu berasal dari rangkaian gempa yang terjadi sebelum sensus 2011, terutama Aceh 2004, Nias 2005, dan gempa-gempa Sumatra 2008--2010, yang stoknya meluruh selama panel. Untuk komponen gempa berulang angkanya \dPraUlang\%. Jadi pada panel ini, ``gempa berulang'' sebagian besar berarti desa-desa di Sumatra yang dulu terguncang berkali-kali, bukan gempa berulang yang baru terjadi; hanya \dNaikUlang\% desa yang stok gempa berulangnya naik di dalam panel. Variasi indeks total itu setara dengan sekitar \dEfTotal{} rangkaian gempa yang saling bebas, bukan ribuan desa. Dengan \emph{fixed effects} provinsi $\times$ gelombang (spesifikasi 2), pangsa dari rangkaian sebelum 2011 turun menjadi \dPraTotalProv\% untuk indeks total dan \dPraUlangProv\% untuk gempa berulang, setara sekitar \dEfTotalProv{} rangkaian; penyumbang terbesarnya gempa Pidie Jaya, Aceh, Desember 2016 (\dBesarProvPct\%), sehingga sebagian variasi itu tetap berasal dari dalam Aceh.
+
+Pemecahan $G=N+L$ menjelaskan dari mana variasi itu datang. Dari sensus ke sensus,
+\[
+G_{it}-G_{i,t-1}=N_{it}-\big(1-e^{-\theta\Delta_t}\big)\,G_{i,t-1},
+\]
+yaitu lonjakan karena gempa baru dikurangi peluruhan stok lama. Dengan \emph{fixed effects} desa, perbedaan tingkat stok antardesa yang tetap terserap seluruhnya. Jadi ``efek paparan kumulatif'' dalam desain ini adalah respons terhadap naik-turunnya stok sebuah desa, bukan perbandingan desa berstok tinggi dengan desa berstok rendah. Bagian peluruhan itulah yang berasal dari gempa Sumatra sebelum 2011, dan bagian itu pula yang paling terkena masalah pengukuran di bagian~\ref{sec:domain}.
+
+\section{Desain kausal}
+\label{sec:desain}
+
+\paragraph{Masalahnya.} Perbandingan sederhana antara desa yang sering terguncang dan desa yang jarang terguncang tidak memberi efek gempa, karena keduanya berbeda sejak awal. Letak gempa ditentukan oleh sesar dan zona penunjaman; desa dekat sumber gempa bisa berbeda dalam hal yang ikut memengaruhi konflik. Selisih yang teramati sama dengan efek gempa ditambah bias seleksi. Yang dapat dianggap acak hanyalah kapan gempa terjadi.
+
+\paragraph{Yang dilakukan.} Ada empat langkah. Pertama, \emph{fixed effects} desa: setiap desa dibandingkan dengan dirinya sendiri dari sensus ke sensus, sehingga perbedaan tetap antardesa tidak ikut. Kedua, \emph{recentering} (Borusyak dan Hull, 2023): tanggal rangkaian gempa diacak ulang 2.000 kali di dalam zona lempeng yang sama, indeks setiap desa dihitung untuk setiap katalog \emph{counterfactual} itu, dan rata-ratanya, yaitu paparan yang diharapkan dari letak desa, dikurangkan dari indeks aktual. Yang tersisa adalah bagian paparan yang berasal dari waktu gempa. Ketiga, \emph{fixed effects} provinsi $\times$ gelombang pada spesifikasi (2): desa hanya dibandingkan dengan desa lain di provinsi yang sama pada sensus yang sama, sehingga tren provinsi, misalnya proses damai di Aceh, tidak ikut. Keempat, \emph{placebo test}: gempa yang terjadi sesudah sebuah sensus tidak mungkin memengaruhi laporan sensus itu, sehingga koefisiennya seharusnya nol.
+
+\paragraph{Mengapa desain ini mengisolasi efek gempa.} Argumennya enam langkah, masing-masing dengan asumsi yang menopangnya.
+
+\emph{Langkah 0: pembanding yang setara, yaitu sesama desa KRB kelas 4.} Sampel dibatasi pada desa di Kawasan Rawan Bencana gempa kelas tertinggi, yaitu desa yang menurut peta Badan Geologi sama-sama berpotensi terguncang lebih dari MMI~VIII. Dengan begitu desa yang terguncang tidak dibandingkan dengan seluruh desa di Indonesia, yang sebagian besar jauh dari sumber gempa dan berbeda dalam banyak hal, tetapi dengan desa yang menghadapi bahaya gempa yang sama tingginya dan terutama berbeda dalam kapan dan seberapa kuat gempa benar-benar datang. \emph{Counterfactual} desa yang terguncang, yaitu apa yang terjadi pada desa itu seandainya gempa tidak datang, karena itu didekati oleh desa sesama KRB~4 yang kebetulan belum atau lebih jarang terguncang. Pembatasan ini tidak menghapus semua perbedaan: di dalam KRB~4 pun paparan yang diharapkan masih berbeda antardesa, dan perbedaan itu ditangani pada langkah 3. Harganya, hasilnya berlaku untuk desa berbahaya gempa tinggi, bukan untuk seluruh desa Indonesia.
+
+\emph{Langkah 1: indeks hanya berubah karena gempa.} Bahan indeks hanya waktu, letak, kedalaman, dan magnitudo gempa, ditambah letak desa yang tetap. Tidak ada unsur yang berasal dari keadaan desa, sehingga perubahan indeks sebuah desa dari sensus ke sensus hanya bisa terjadi karena ada gempa baru atau karena guncangan lama memudar. Konflik di desa juga tidak dapat menyebabkan gempa, sehingga tidak ada kausalitas terbalik pada paparan.
+
+\emph{Langkah 2: perbedaan tetap antardesa dikeluarkan.} Desa di dekat sesar mungkin sejak awal berbeda dari desa lain, misalnya dalam komposisi etnis, kepadatan, atau sejarah konflik. Dengan \emph{fixed effects} desa, setiap desa hanya dibandingkan dengan dirinya sendiri, sehingga semua perbedaan yang tetap sepanjang 2011--2024 tidak ikut memengaruhi koefisien.
+
+\emph{Langkah 3: paparan yang dapat diramalkan dari letak dikeluarkan.} Letak desa menentukan berapa banyak gempa yang dapat diharapkan, dan desa yang sering terguncang mungkin juga punya tren konflik yang berbeda. Karena itu indeks setiap desa dikurangi paparan yang diharapkan dari letaknya, yaitu rata-rata indeks desa itu bila tanggal rangkaian gempa diacak ulang 2.000 kali di dalam zona lempeng yang sama (Borusyak dan Hull, 2023). Yang tersisa hanya bagian paparan yang ditentukan oleh \emph{kapan} gempa kebetulan terjadi. Inilah asumsi utama desain ini: di dalam sebuah zona lempeng, tanggal awal rangkaian gempa dapat dipertukarkan, yaitu tidak dapat diramalkan dan tidak bergantung pada keadaan desa. Asumsi ini tidak terbukti; pengecekan di bagian~\ref{sec:rencana} menemukan bahwa di zona Sumatra--Jawa rangkaian gempa lebih mengelompok daripada pola acak. Bila asumsi itu benar, paparan yang tersisa rata-rata tidak berkorelasi dengan apa yang akan terjadi pada konflik desa tanpa gempa, dan koefisiennya dapat dibaca sebagai efek gempa, dengan dua syarat tambahan: bentuk indeks (\emph{half-life} dan cara penjumlahan) tepat, dan efeknya serupa antardesa. Dengan hanya sekitar 10--15 rangkaian gempa efektif, keseimbangan itu berlaku rata-rata atas banyak pengacakan, bukan pada satu sejarah gempa yang benar-benar terjadi.
+
+\emph{Langkah 4: guncangan bersama di provinsi dikeluarkan.} Peristiwa yang mengenai seluruh provinsi pada waktu yang sama, seperti pemilu, COVID-19 pada 2021, atau proses damai Aceh, dapat bertepatan dengan gempa besar. \emph{Fixed effects} provinsi $\times$ gelombang membandingkan desa hanya dengan desa lain di provinsi yang sama pada sensus yang sama, sehingga peristiwa semacam itu tidak ikut.
+
+\emph{Langkah 5: inferensi mengikuti cara gempa ``ditugaskan''.} Karena yang acak adalah waktu gempa, ketidakpastian diukur dengan mengulang seluruh perhitungan pada 5.000 katalog gempa \emph{counterfactual} (\emph{randomization inference}). Ini sekaligus memperhitungkan bahwa satu gempa mengenai banyak desa.
+
+\paragraph{Apa yang dimaksud ``efek gempa''.} Koefisien mengukur efek total guncangan, termasuk semua yang terjadi karena guncangan itu: kerusakan, bantuan, pengungsian, rekonstruksi, dan tsunami bila ada. Desain ini tidak memisahkan jalur-jalur itu; jalur dampak diuji kemudian dengan Susenas.
+
+\begin{table}[H]
+\centering
+\caption{Ancaman terhadap isolasi efek gempa dan cara menanganinya}
+\label{tab:ancaman}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+Ancaman & Cara menangani & Dapat diuji? \\
+\midrule
+Desa berbahaya rendah tidak setara dengan desa berbahaya tinggi & Sampel hanya desa KRB kelas 4 & Tidak perlu: dibatasi \\
+Desa dekat sesar berbeda sejak awal & \emph{Fixed effects} desa & Tidak perlu: dikeluarkan \\
+Desa yang sering terguncang punya tren konflik sendiri & \emph{Recentering} dengan paparan harapan; \emph{placebo test} gempa sesudah sensus & Sebagian: \emph{placebo} \\
+Peristiwa provinsi bertepatan dengan gempa (COVID-19, proses damai Aceh) & \emph{Fixed effects} provinsi $\times$ gelombang; tanpa Aceh; tanpa 2021 & Ya: \emph{sensitivity test} \\
+Waktu rangkaian gempa tidak benar-benar acak (gempa memicu gempa lain) & Pengacakan per rangkaian, bukan per gempa; skema pengacakan lain; uji Poisson per zona & Sebagian \\
+Satu gempa besar mendominasi & Membuang satu per satu rangkaian terbesar & Ya \\
+Guncangan diukur dengan \emph{measurement error} & Rumus dari literatur; dibandingkan dengan ShakeMap & Sebagian \\
+Cara kepala desa melapor berubah sesudah gempa & Tidak dapat dipisahkan dari perubahan konflik & Tidak \\
+Desa tetangga ikut terpengaruh & Paparan dihitung per desa; limpahan belum diuji & Belum \\
+Satuan yang hilang karena gempa tidak masuk panel seimbang & Belum ditangani & Belum \\
+\emph{Measurement error} pada gempa terbesar (Allen di luar rentangnya; menaksir terlalu tinggi gempa antarmuka di Sumatra) & Indeks gabungan ShakeMap--Allen; varian terpotong; tanpa Sumatra; indeks PGA & Ya: \emph{sensitivity test} \\
+Gempa di luar kotak katalog (2012) tidak terhitung & Katalog diperluas sebelum rencana dikunci & Ya: diperbaiki \\
+Pilihan skema pengacakan & Tiga skema dilaporkan & Ya \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Satu catatan jujur: sampai sekarang isolasi itu belum terbukti. Kedua belas koefisien \emph{placebo} di Tabel~\ref{tab:banding} negatif, walaupun tidak ada yang $p$ RI-nya di bawah 0,10. Pola itu sesuai dengan kemungkinan bahwa desa yang akan terguncang sudah berbeda trennya, sesuatu yang belum dikeluarkan sepenuhnya oleh langkah 2--4. Karena itu \emph{placebo test} dijadikan gerbang sebelum hasil apa pun dibaca sebagai efek gempa.
+
+\paragraph{Ketidakpastian.} \emph{Standard error} biasa yang di-\emph{cluster} per kabupaten menganggap setiap kabupaten pengamatan yang saling bebas, padahal satu gempa besar mengguncang banyak kabupaten sekaligus. Karena itu ukuran utama adalah \emph{randomization inference} (RI): koefisien teramati dibandingkan dengan sebaran koefisien dari 5.000 katalog gempa \emph{counterfactual}. $p$ RI adalah pangsa katalog \emph{counterfactual} yang memberi koefisien sejauh itu dari nol atau lebih jauh; \emph{confidence set} RI adalah rentang efek yang tidak ditolak dengan cara itu. MDE (\emph{minimum detectable effect}) adalah efek terkecil yang masih dapat dideteksi desain ini, dan \emph{statistical power} adalah peluang desain ini mendeteksi efek bila efek itu memang ada. \emph{Confidence interval} biasa dihitung dari \emph{standard error} \emph{cluster} kabupaten. Uji ukuran pada bagian~\ref{sec:hasilfs} (Tabel~\ref{tab:ukuran}) mendukung pilihan ini: bila tanggal gempa benar-benar acak dan efeknya nol, RI menolak hipotesis nol pada \ukRiLo--\ukRiHi\% pengulangan untuk taraf 5\%, sedangkan \emph{standard error} \emph{cluster} kabupaten menolak \ukTLo--\ukTHi\%.
+
+\section{Perbandingan hasil regresi}
+
+Tabel~\ref{tab:banding} membandingkan enam ukuran paparan pada sampel dan spesifikasi yang sama. Modelnya $y_{it}=\alpha_i+\lambda_t+\beta\,\tilde x_{it}+\varepsilon_{it}$, dengan $\tilde x_{it}$ indeks \emph{recentered} dibagi SD-nya; pada spesifikasi (2) $\lambda_t$ diganti dengan \emph{fixed effects} provinsi $\times$ gelombang. Karena setiap indeks dibagi SD-nya sendiri, yang dapat dibandingkan adalah arah dan ketepatannya, bukan besarnya.
+
+\begin{table}[H]
+\centering
+\caption{TWFE perkelahian massal pada enam ukuran paparan, PODES 2011--2024}
+\label{tab:banding}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tab_banding}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} \nSatuanBd{} desa, \nKab{} kabupaten, 5 sensus; rata-rata $y$ \rataY\%. Koefisien dalam poin persen (pp) per SD indeks \emph{recentered}. CI \emph{cluster} kab.: \emph{confidence interval} dengan \emph{standard error} yang di-\emph{cluster} per kabupaten. \emph{Confidence set} dan $p$ RI dari 5.000 katalog gempa \emph{counterfactual}; batas \emph{confidence set} dibulatkan ke arah luar. \emph{Placebo}: komponen gempa sesudah sensus $t$ sampai sensus berikutnya dimasukkan bersama stok, sensus 2024 dibuang. MDE dalam \% rata-rata. Replikasi dengan \texttt{reghdfe} memberi koefisien yang sama. Bintang menurut $p$ RI: $^{*}$ $p<0{,}10$, $^{**}$ $p<0{,}05$, $^{***}$ $p<0{,}01$.
+\end{minipage}
+\end{table}
+
+Ada empat hasil. Pertama, kedua belas koefisien negatif. Kedua, dengan indeks Allen (ambang V) dan spesifikasi (1), satu SD indeks berhubungan dengan \alB{} poin persen perkelahian massal (\alPct\% dari rata-rata). CI \emph{cluster} [\alKabLo; \alKabHi] tidak memuat nol, tetapi \emph{confidence set} RI [\alLo; \alHi] memuatnya ($p$ RI \alP). Dengan \emph{fixed effects} provinsi $\times$ gelombang koefisiennya hampir sama (\alProvB), tetapi lebih tidak pasti ($p$ RI \alProvP). Dengan ambang VI, $p$ RI \alViP{} pada spesifikasi (1) dan \alViProvP{} pada spesifikasi (2); ambang VI adalah \emph{sensitivity test}, bukan ukuran utama. Ketiga, kedua belas koefisien \emph{placebo} juga negatif, walaupun tidak ada yang $p$ RI-nya di bawah 0,10 (terkecil \plMinP). Uji ini lemah, sehingga tidak menolak bukan berarti lolos. Keempat, untuk indeks Allen, MDE (\mdeAllenTotal\% dan \mdeAllenTotalProv\% dari rata-rata) lebih besar daripada estimasinya, sehingga desain ini belum cukup kuat untuk membedakan efek sebesar itu dari nol.
+
+\paragraph{Peran kedalaman pada indeks promotor.} Membuang kedalaman hampir tidak mengubah besar koefisien: \promTkB{} tanpa kedalaman dan \promB{} dengan kedalaman pada spesifikasi (1), \promTkProvB{} dan \promProvB{} pada spesifikasi (2). Versi tanpa kedalaman tampak lebih ``signifikan'' ($p$ RI \promTkP{} dan \promTkProvP, dibandingkan \promP{} dan \promProvP), karena sebaran koefisien di katalog \emph{counterfactual} lebih sempit. Tetapi versi itu ukuran guncangan yang lebih buruk: korelasinya dengan stok ShakeMap \korTkShake, lebih rendah daripada versi dengan kedalaman (\stProm) dan indeks Allen (\stAllen). Ukuran paparan karena itu dipilih menurut ketepatannya mengukur guncangan, bukan menurut $p$ yang paling kecil.
+
+Kesimpulan saya: hubungan negatif antara paparan gempa dan perkelahian massal muncul dengan keenam ukuran paparan, tetapi belum dapat dibaca sebagai efek kausal, dan mengganti indeks tidak mengubah kesimpulan itu.
+
+Pemecahan menurut rangkaian ($z^{\max}$ dan $z^{\text{ulang}}$) punya MDE lebih besar lagi (Tabel~\ref{tab:mde}): sekitar separuh rata-rata atau lebih. Karena itu uji gempa berulang memakai pemecahan menurut waktu (bagian~\ref{sec:rencana} dan \ref{sec:hasilfs}).
+
+\begin{table}[H]
+\centering
+\caption{MDE indeks Allen, PODES 2011--2024}
+\label{tab:mde}
+\footnotesize
+\input{tab_mde_allen}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} MDE $=2{,}8\times$ SD sebaran koefisien dari 5.000 katalog \emph{counterfactual}; rata-rata $y$ \rataY\%.
+\end{minipage}
+\end{table}
+
+\section{Posisi terhadap literatur}
+
+Saya menelusuri paper terdekat (OpenAlex, NBER, SSRN, RePEc, dan pustaka proyek; 23 November 2026). Hasilnya: ukuran paparan ini baru sebagian, dan pertanyaannya masih terbuka dengan batas yang jelas.
+
+\paragraph{Yang sudah ada.} Bagian pengukuran gempa di lima paper terdekat saya baca langsung dari teksnya (Tabel~\ref{tab:pesaingukur}). Hanya satu yang memakai ukuran kumulatif: Bai (2023, \emph{Economic Journal}) menghitung, untuk setiap sel grid 2,5° di Tiongkok 1300--1838, pangsa luas sel yang terkena guncangan ringan (MMI~IV--V) dan berat (MMI~VI ke atas) setiap tahun, lalu merata-ratakannya atas 25 tahun ke belakang dengan bobot sama. Satu guncangan ringan dalam 25 tahun itu menaikkan peluang konflik 0,7 poin persen (20\% dari rata-rata). Ukuran itu tidak memakai kedalaman, tidak memudar (gempa 24 tahun lalu berbobot sama dengan gempa tahun lalu, lalu hilang sama sekali pada tahun ke-26), dan mengukur guncangan sebagai luas wilayah dalam lingkaran berjari-jari tetap, bukan intensitas di titik lokasi. Paper lain tidak membentuk stok. Belloc et al.\ (2016, \emph{Quarterly Journal of Economics}) memakai \emph{dummy} (variabel bernilai 0 atau 1) gempa untuk tahun ini dan 20 tahun sebelumnya, yang dijumlahkan per lima tahun. Gignoux dan Menéndez (2016, \emph{Journal of Development Economics}) menghitung guncangan di kecamatan IFLS Indonesia dari katalog dengan PGA Zhao et al.\ yang diubah ke MMI, sehingga jarak dan kedalaman ikut masuk, tetapi memakai \emph{dummy} tingkat guncangan per jendela waktu (0--1, 2--5, 6--12 tahun). Huang et al.\ (2024, \emph{World Development}) memakai \emph{dummy} gempa dalam 3 tahun terakhir dan sejak 1990, serta jumlah gempa dan magnitudo maksimum. Buonanno et al.\ (2023, \emph{European Journal of Political Economy}) memakai \emph{dummy} pernah ada episentrum dalam radius 5~km, dipisah menurut zaman gempa, untuk satu potong lintang tahun 2011.
+
+\begin{table}[H]
+\centering
+\caption{Cara paper terdekat mengukur paparan gempa, dibandingkan indeks ini}
+\label{tab:pesaingukur}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}cc}
+\toprule
+Paper & Ukuran guncangan & Gempa masa lalu digabung dengan & Kedalaman & Memudar \\
+\midrule
+Bai (2023) & Pangsa luas grid 2,5° dalam lingkaran MMI~IV--V dan MMI~VI+ dari episentrum & Rata-rata 25 tahun, bobot sama & \ding{55} & \ding{55} \\
+Belloc et al.\ (2016) & \emph{Dummy} kota terkena gempa (intensitas tercatat atau diimputasi) & \emph{Dummy} tahun ke-0 sampai ke-20 & \ding{55} & \ding{55} \\
+Gignoux dan Menéndez (2016) & MMI dari PGA Zhao et al.\ di kecamatan & \emph{Dummy} per jendela 0--1, 2--5, 6--12 tahun & \ding{51} & \ding{55} \\
+Huang et al.\ (2024) & \emph{Dummy} prefektur terkena gempa $M\ge4{,}5$ & \emph{Dummy} 0--3 tahun dan 4+ tahun; jumlah gempa & \ding{55} & \ding{55} \\
+Buonanno et al.\ (2023) & \emph{Dummy} episentrum dalam 5~km dari batas kota & Pernah atau tidak (potong lintang) & \ding{55} & \ding{55} \\
+\rowcolor{blue!10} Indeks ini & MMI perkiraan di titik desa dari magnitudo dan \emph{hypocentral distance} (Allen et al., 2012) & Jumlah berbobot $e^{-\theta a}$, tanpa batas umur & \ding{51} & \ding{51} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Jadi stok paparan gempa yang memudar, dihitung dari intensitas guncangan di titik desa dengan jarak dan kedalaman, tidak saya temukan di literatur ekonomi yang ditelusuri; yang paling dekat adalah rata-rata 25 tahun Bai (2023). Perbedaannya nyata, tetapi seorang \emph{referee} dapat menganggapnya penyempurnaan cara mengukur, bukan gagasan yang sama sekali baru. Karena itu klaim kontribusinya tetap sebaiknya diletakkan pada pertanyaan yang dapat dijawab dengan ukuran ini.
+
+\paragraph{Yang tidak ditemukan.} Tidak ada paper ekonomi yang ditemukan yang memisahkan paparan gempa menurut rangkaian, atau yang membandingkan respons terhadap gempa baru di desa dengan dan tanpa riwayat gempa. Tidak ada pula panel PODES tentang gempa dan perkelahian massal. \emph{Recentering} untuk gempa juga tidak ditemukan, tetapi Borusyak dan Hull (2023) sendiri menyebut guncangan seismik sebagai contoh penerapan, sehingga itu penerapan, bukan sumbangan metode.
+
+\paragraph{Pertanyaan yang lebih luas sudah ramai dan hasilnya terbelah.} Brancati (2007) menemukan gempa menaikkan konflik di tingkat negara; De Juan et al.\ (2020) menemukan konflik sosial turun di desa-desa Nepal sesudah gempa 2015; Bai (2023) menemukan kenaikan. Barron et al.\ (2009) memakai PODES 2003 dan menemukan asosiasi positif antara bencana alam dan konflik berkekerasan; paper ini harus menjawabnya langsung karena memakai sumber \emph{outcome} yang sama.
+
+\paragraph{Akibatnya untuk kontribusi.} Indeks saja tidak cukup sebagai kontribusi utama untuk jurnal \emph{top field} (jurnal terbaik di satu bidang ekonomi, seperti \emph{Journal of Development Economics}), karena bahannya sudah ada di jurnal yang sama. Kontribusi yang dapat dipertahankan adalah pertanyaan ekonominya: bagaimana paparan gempa yang menumpuk dari banyak gempa di berbagai tempat dan waktu mengubah perkelahian massal, dan apakah pengaruh itu datang dari guncangan baru atau dari warisan gempa lama. Indeks, dengan stok, jarak, dan kedalamannya, menjadi alat ukur yang memungkinkan pertanyaan itu dijawab, dan katalog \emph{counterfactual} menjadi alat identifikasinya. Pertanyaan apakah komunitas yang pernah terguncang bereaksi lain terhadap gempa berikutnya tetap diajukan, tetapi sebagai pertanyaan pendukung, karena dengan data ini ia bertumpu pada sedikit rangkaian gempa. Agar layak untuk \emph{Journal of Development Economics}, estimasinya perlu cukup tepat untuk menyingkirkan efek yang secara ekonomi penting, misalnya sekitar 20\% dari rata-rata seperti temuan Bai (2023), walaupun ukurannya tidak sebanding langsung, dan perlu bukti mekanisme dari Susenas. Bila hasilnya tetap lebar tanpa mekanisme, sasaran yang wajar adalah jurnal seperti \emph{World Development}.
+
+\section{Rencana uji: stok kumulatif, dinamika, dan gempa berulang}
+\label{sec:rencana}
+
+\paragraph{Masalah pemecahan yang lama.} Pemecahan stok menjadi rangkaian terbesar ($z^{\max}$) dan sisanya ($z^{\text{ulang}}$) punya tiga kelemahan. Pertama, \dPraUlang\% variasinya berasal dari peluruhan stok gempa Sumatra sebelum 2011, bukan dari gempa yang datang lagi di dalam panel. Kedua, karena $z^{\max}$ adalah rangkaian yang \emph{sesudah peluruhan} paling besar, rangkaian yang menjadi ``terbesar'' bisa berganti dari sensus ke sensus, sehingga $z^{\text{ulang}}$ dapat berubah tanpa ada gempa baru. Ketiga, MDE-nya \mdeAllenUlang--\mdeAllenUlangProv\% dari rata-rata.
+
+\paragraph{Usulan: stok kumulatif sebagai uji utama, dipecah persis menurut waktu.} Ada tiga persamaan, dengan \emph{fixed effects} desa $\alpha_i$ dan provinsi $\times$ gelombang $\delta_{p(i)t}$; tanda gelombang di atas variabel berarti sudah di-\emph{recenter} dengan paparan harapan dari katalog \emph{counterfactual} lalu dibagi SD-nya.
+\begin{align}
+\text{Utama:}\quad & y_{it}=\alpha_i+\delta_{p(i)t}+\beta\,\tilde G_{it}+\varepsilon_{it}\label{eq:utama}\\
+\text{Dinamika:}\quad & y_{it}=\alpha_i+\delta_{p(i)t}+\gamma_N\tilde N_{it}+\gamma_L\tilde L_{it}+\varepsilon_{it}\label{eq:dinamika}\\
+\text{Gempa berulang:}\quad & y_{it}=\alpha_i+\delta_{p(i)t}+\gamma_N\tilde N_{it}+\gamma_L\tilde L_{it}+\gamma_{NL}\tilde H_{it}+\varepsilon_{it}\label{eq:berulang}
+\end{align}
+dengan $H_{it}=(N_{it}-\mu^N_{it})(L_{it}-\mu^L_{it})$.
+$G$, $N$, dan $L$ didefinisikan di bagian~\ref{sec:indeks}, dengan $G=N+L$. Persamaan~(\ref{eq:utama}) menjawab pertanyaan utama. Persamaan~(\ref{eq:dinamika}) menanyakan apakah pengaruh itu datang dari guncangan baru atau dari warisan gempa lama. Persamaan~(\ref{eq:berulang}) menanyakan apakah respons terhadap guncangan baru berbeda menurut riwayat desa: $\gamma_N$ adalah respons terhadap guncangan baru pada desa yang stok lamanya sama dengan harapannya ($L=\mu^L$), dan $\gamma_{NL}$ perubahan respons itu bila stok lama lebih tinggi. Interaksi dibentuk dari selisih terhadap harapan, lalu di-\emph{recenter} dengan rata-rata $H$ atas katalog \emph{counterfactual}, sehingga $\gamma_N$ tidak dievaluasi pada stok lama nol, keadaan yang hanya ada pada \sNolPct\% desa-sensus yang terkena guncangan baru.
+
+\paragraph{Uji bentuk indeks.} Model stok punya larangan yang dapat diuji. Bila indeks memang meringkas sejarah gempa dengan benar, satu satuan guncangan baru dan satu satuan stok lama harus punya pengaruh yang sama, karena keduanya hanya bagian dari indeks yang sama. Dalam satuan indeks (poin MMI di atas V, berbobot umur), hipotesisnya
+\[
+H_0:\ \frac{\gamma_N}{\mathrm{SD}(N)}=\frac{\gamma_L}{\mathrm{SD}(L)}.
+\]
+Bila guncangan baru jauh lebih berpengaruh per satuan, itu tanda bahwa pengaruh gempa memudar lebih cepat daripada \emph{half-life} 6 tahun, atau bahwa guncangan baru dan stok lama bekerja lewat jalur yang berbeda. Uji ini menyatukan dua pertanyaan: apakah indeks cukup meringkas sejarah gempa, dan apakah \emph{half-life}-nya masuk akal. Uji ini belum dijalankan; angka titiknya ada di bagian~\ref{sec:hasilfs}.
+
+\paragraph{Bentuk lain yang juga dilaporkan.} Pertama, versi tanpa peluruhan di dalam selang: $F_{it}$ adalah jumlah $\max(0,\text{MMI}-5)$ dari gempa sejak sensus sebelumnya tanpa bobot umur, dan $S_{i,t-1}$ adalah indeks pada sensus sebelumnya; versi ini memberi tafsiran yang sama dengan persamaan~(\ref{eq:berulang}). Kedua, $F_{it}$ dipecah menjadi gempa dalam 12 bulan sebelum pencacahan dan gempa yang lebih awal, karena perkelahian massal hanya ditanyakan untuk satu tahun terakhir; pemecahan ini menguji kesesuaian waktu guncangan dengan jendela ingatan kepala desa. Semua persamaan ini sudah diregresikan secara eksploratif sebelum rencana analisis dikunci (bagian~\ref{sec:hasilfs}), sehingga tidak dapat lagi disebut uji yang dikunci sebelum hasilnya terlihat. Yang dapat dikunci adalah aturan bacanya, gerbang \emph{placebo}, dan daftar \emph{sensitivity test}; uji yang benar-benar konfirmatori hanya mungkin dengan data yang belum dilihat, misalnya PODES berikutnya.
+
+\paragraph{Hasil pengecekan sebelum rencana dikunci (tanpa data konflik).} Kelima pengecekan sudah dijalankan; hasilnya di Tabel~\ref{tab:cekpap}.
+
+\begin{table}[H]
+\centering
+\caption{Lima pengecekan sebelum rencana analisis dikunci}
+\label{tab:cekpap}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+Pengecekan & Hasil & Akibatnya \\
+\midrule
+1. Guncangan baru, stok lama, dan interaksinya & Guncangan baru ada pada \fPosPct\% desa-sensus (2011: 60\%; 2014--2024: 12--23\%), dari 367 gempa dalam 203 rangkaian; 95\% desa yang terkena guncangan baru sudah punya stok lama. Dengan interaksi terpusat, MDE pada spesifikasi (2): guncangan baru \bSatuMde\%, stok lama \bDuaMde\%, interaksi \bTigaMde\% dari rata-rata (per SD $F$ $\times$ SD $S$). Variasi yang mengidentifikasi guncangan baru setara \lsEfSatu{} rangkaian yang saling bebas, dengan penyumbang terbesar gempa Desember 2016 (\lsDesSatu\%) dan Palu 2018 (\lsPaluSatu\%). Variasi interaksi setara hanya \lsEfTigaBaru{} rangkaian gempa baru dan \lsEfTigaLama{} rangkaian stok lama: gempa Sumatra $M$7,8 April 2010 menyumbang \lsAprTiga\%, dan stok lamanya terutama Aceh 2004 (\lsAcehTiga\%) dan Nias 2005 (\lsNiasTiga\%). & Interaksi pada praktiknya bertumpu pada desa Sumatra yang terguncang 2004--2005 lalu terguncang lagi 2008--2010. Terlalu rapuh untuk menjadi uji utama. \\
+2. Kelengkapan katalog dan jenis magnitudo & Magnitudo terkecil yang tercatat lengkap paling tinggi 4,7 di semua zona 2000--2024 (4,8--5,0 pada 1990-an). 40\% gempa memakai mb, terutama $M$5,0--5,4 (52\%), tidak ada pada $M\ge7$. Stok yang hanya memakai gempa Mw berkorelasi 0,99 dengan stok utama. & Ambang $M\ge5$ aman sejak 2000; campuran mb dan Mw hampir tidak mengubah indeks. \\
+3. Skema pengacakan & Tiga skema pengacakan memberi indeks \emph{recentered} yang berkorelasi 0,99; di antara ketiganya skema utama memberi ketidakpastian paling kecil. Di zona Sumatra--Jawa, jumlah rangkaian per tahun lebih mengelompok daripada pola acak (indeks dispersi 1,78, $p=0{,}024$), dan jarak waktu antarrangkaian tidak mengikuti pola acak; uji jarak waktu itu juga menolak di zona luar lempeng (antara lain Sulawesi Tengah) dan Cotabato. Paparan harapan skema utama, setelah perbedaan tetap antardesa dikeluarkan, berkorelasi negatif dengan dua skema lain ($-$0,43 sampai $-$0,51). & Asumsi bahwa waktu gempa acak paling diragukan justru di zona yang menyumbang variasi terbanyak; harus dinyatakan dan diuji dengan \emph{sensitivity test}. \\
+4. Stok sejak 1990 vs 2000 & Korelasi 0,998; MDE sama. Gempa 1990-an menyumbang 4\% stok 2011, tetapi 11\% desa berstok positif hanya karena gempa 1990-an. & Indeks disebut ``stok sejak 2000''; stok sejak 1990 menjadi \emph{sensitivity test}. \\
+5. Titik desa berbobot penduduk & Dengan peta penduduk GHS-POP 2005, titik bergeser median 0,6~km (90\% kurang dari 3,2~km); korelasi stok 0,999; stok 2011 berubah lebih dari 10\% pada 3\% desa. & Letak titik desa hampir tidak berpengaruh. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Akibat untuk uji utama.} Sesuai arahan Bapak, uji utama adalah $\beta$ pada stok kumulatif, persamaan~(\ref{eq:utama}). MDE-nya \gMdes\% dari rata-rata pada spesifikasi (1) dan \gMde\% pada spesifikasi (2); jadi desain ini hanya dapat membedakan dari nol efek yang besar. Uji dinamika, persamaan~(\ref{eq:dinamika}), menjadi uji pendukung pertama: variasi guncangan baru datang dari sekitar \lsEfSatu{} rangkaian di berbagai wilayah dan kelima sensus (MDE \nMde\% dari rata-rata), sedangkan variasi stok lama terutama dari Sumatra sebelum 2011 (MDE \lMde\%). Uji gempa berulang, persamaan~(\ref{eq:berulang}), menjadi uji pendukung kedua, tafsirnya terbatas pada pengalaman Sumatra, dan selalu dilaporkan bersama hasil tanpa rangkaian April 2010 dan tanpa Sumatra. Ketiganya sudah dijalankan secara eksploratif, dan koefisien serupa dengan indeks promotor sudah terlihat sebelumnya ($-$0,57 pada laporan 17 November). Di antara tiga skema awal, skema utama memberi ketidakpastian paling kecil; dengan dua skema lain MDE indeks total menjadi \skSatuA--\skDuaA\% (spesifikasi 1) dan \skSatuB--\skDuaB\% (spesifikasi 2), dan pilihan skema ini ikut dilaporkan sebagai \emph{sensitivity test}, bersama skema geser melingkar di bagian~\ref{sec:hasilfs}.
+
+\paragraph{\emph{Sensitivity test} yang akan dikunci.} Semua dilaporkan apa pun hasilnya: batas waktu pada tanggal akhir pencacahan; tanpa desa-sensus yang terkena guncangan MMI~$\ge$~V dari gempa selama bulan pencacahan; \emph{outcome} tanpa desa yang hanya melaporkan perkelahian pelajar; \emph{outcome} perkelahian antar kelompok, antar desa, dan antar suku saja; tanpa Aceh; tanpa Sumatra; tanpa rangkaian gempa April 2010; rumus Allen dibatasi pada rentang berlakunya ($M$ dipotong pada 7,9 dan jarak pada 300~km) serta tanpa rangkaian Aceh 2004 dan Nias 2005; tanpa gelombang 2021 (masa COVID); membuang satu per satu rangkaian gempa terbesar; ambang MMI~VI; \emph{half-life} 2, 3, 9, dan 12 tahun; guncangan maksimum dan jumlah episode guncangan $\ge$~V sebagai ukuran pengganti stok, karena menjumlahkan guncangan dari beberapa gempa tidak sama dengan satu guncangan yang lebih besar; stok sejak 1990; hanya gempa dengan magnitudo Mw; indeks gabungan ShakeMap--Allen bila tidak dipilih sebagai ukuran utama; varian \emph{expected exceedance}; skema pengacakan lain, termasuk geser melingkar per zona; dan, bila datanya tersedia, desa yang terkena tsunami dipisahkan, karena tsunami adalah jalur dampak yang berbeda dari guncangan.
+
+\paragraph{Gerbang.} \emph{Placebo test} dengan gempa sesudah sensus menjadi gerbang, dengan aturan yang ditetapkan sebelum estimasi. Usul saya: lolos hanya bila $p$ RI \emph{placebo} paling kecil 0,10 \emph{dan} \emph{confidence set} RI \emph{placebo} menyingkirkan efek sebesar batas yang ditetapkan sebelumnya dan bermakna secara substantif, misalnya 10\% dari rata-rata perkelahian massal (uji ekuivalensi), bukan batas yang bergantung pada koefisien utama yang sudah terlihat; bila tidak, koefisien tidak ditafsirkan sebagai efek gempa. Syarat kedua perlu karena uji \emph{placebo} sendirian lemah: kedua belas \emph{placebo} di Tabel~\ref{tab:banding} negatif, sebesar \plRasioLo--\plRasioHi\% dari koefisien utama, tetapi tidak ada yang $p$ RI-nya di bawah 0,10.
+
+\section{Hasil eksploratif: stok kumulatif, guncangan baru, dan stok lama}
+\label{sec:hasilfs}
+
+Persamaan di bagian~\ref{sec:rencana} dijalankan pada \nSatuanBd{} desa, PODES 2011--2024, dengan indeks Allen dan \fsJadwal{} (Tabel~\ref{tab:fs}). Ini analisis eksploratif: dijalankan sesudah banyak spesifikasi lain terlihat, sehingga hasilnya tidak boleh dibaca sebagai uji yang dikunci.
+
+\paragraph{Persamaan yang diestimasi.} Untuk desa $i$ dan sensus $t\in\{2011,2014,2018,2021,2024\}$ dengan tanggal awal pencacahan $E_t$ (untuk $t=2011$, sensus sebelumnya adalah PODES 2008 dengan $E_{t-1}$ = 24 April 2008), $y_{it}$ bernilai 100 bila kepala desa melaporkan perkelahian massal dalam setahun terakhir dan 0 bila tidak. $G_{it}$, $N_{it}$, dan $L_{it}$ seperti di bagian~\ref{sec:indeks}. Versi tanpa peluruhan di dalam selang memakai
+\[
+F_{it}=\sum_{q:\,E_{t-1}\le\tau_q<E_t}\max\big(0,\ \text{MMI}_{iq}-5\big),\qquad S_{i,t-1}=G_{i,t-1}.
+\]
+$F$ juga dipecah menjadi gempa dalam 12 bulan sebelum pencacahan, $F^{12}_{it}$, dan sisanya, $F^{\text{awal}}_{it}=F_{it}-F^{12}_{it}$. Setiap regresor $X$ di-\emph{recenter} dengan rata-ratanya atas 2.000 katalog \emph{counterfactual} ($\mu^X_{it}$) lalu dibagi SD-nya: $\tilde X=(X-\mu^X)/\mathrm{SD}(X)$. Interaksi dibentuk dari selisih terhadap harapan, $H=(F-\mu^F)(S-\mu^S)$, dan di-\emph{recenter} dengan rata-rata hasil kali yang sama atas katalog \emph{counterfactual}, $\tilde H=\big(H-\mathrm{E}^*[H]\big)/[\mathrm{SD}(F)\,\mathrm{SD}(S)]$; untuk $N$ dan $L$ caranya sama. \emph{Fixed effects}-nya $\Gamma_{it}=\alpha_i+\lambda_t$ pada spesifikasi (1) dan $\Gamma_{it}=\alpha_i+\delta_{p(i)t}$ pada spesifikasi (2). Persamaan setiap blok Tabel~\ref{tab:fs}:
+\begin{align}
+\text{Stok total:}\quad & y_{it}=\Gamma_{it}+\beta\,\tilde G_{it}+\varepsilon_{it}\\
+\text{Pemecahan persis:}\quad & y_{it}=\Gamma_{it}+\gamma_N\tilde N_{it}+\gamma_L\tilde L_{it}+\varepsilon_{it}\\
+\text{Dengan interaksi:}\quad & y_{it}=\Gamma_{it}+\gamma_N\tilde N_{it}+\gamma_L\tilde L_{it}+\gamma_{NL}\tilde H^{NL}_{it}+\varepsilon_{it}\\
+F,\ S,\ H:\quad & y_{it}=\Gamma_{it}+\beta_1\tilde F_{it}+\beta_2\tilde S_{i,t-1}+\beta_3\tilde H_{it}+\varepsilon_{it}\label{eq:fsh}\\
+F\text{ dipecah:}\quad & y_{it}=\Gamma_{it}+\phi_1\tilde F^{12}_{it}+\phi_2\tilde F^{\text{awal}}_{it}+\beta_2\tilde S_{i,t-1}+\varepsilon_{it}
+\end{align}
+Efek marginal guncangan baru pada riwayat tertentu adalah $\beta_1+\beta_3\,(S-\mu^S)/\mathrm{SD}(S)$, dievaluasi pada persentil ke-10, ke-50, dan ke-90 dari $S-\mu^S$ di antara desa-sensus yang terkena guncangan baru. Dua baris bertanda $\dagger$ berasal dari model dengan interaksi bentuk lama ($F\cdot S$ yang di-\emph{recenter} tanpa selisih terhadap harapan); keduanya belum diulang dengan bentuk yang benar.
+
+\begin{table}[H]
+\centering
+\caption{Stok kumulatif dan pemecahannya: TWFE perkelahian massal, PODES 2011--2024}
+\label{tab:fs}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tab_fs}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Koefisien dalam poin persen per SD regresor \emph{recentered}; interaksi per SD $\times$ SD. Spesifikasi (1): \emph{fixed effects} desa dan gelombang; spesifikasi (2): \emph{fixed effects} desa dan provinsi $\times$ gelombang. $p$ dan \emph{confidence set} dari \emph{randomization inference} dengan 5.000 katalog \emph{counterfactual}, koefisien lain ditahan pada estimasinya (cara yang mengestimasi ulang koefisien lain memberi $p$ yang berbeda paling banyak 0,013). $^\dagger$Interaksi bentuk lama. Tanpa satuan Sumatra: \fsNsum{} desa, rata-rata \fsRataSum\% sebagai dasar persen. \emph{Placebo}: guncangan dari gempa sesudah pencacahan sampai pencacahan berikutnya, gelombang 2024 dibuang. Replikasi dengan \texttt{reghdfe} memberi koefisien yang sama. Bintang menurut $p$ RI: $^{*}$ $p<0{,}10$, $^{**}$ $p<0{,}05$, $^{***}$ $p<0{,}01$.
+\end{minipage}
+\end{table}
+
+Hasil utama, semuanya pada spesifikasi (2) kecuali disebut lain:
+\begin{enumerate}
+\item \textbf{Stok kumulatif.} Satu SD stok berhubungan dengan \gB{} poin persen perkelahian massal (\gPct\% dari rata-rata; $p$ RI \gP, \emph{confidence set} [\gLo; \gHi]). Pada spesifikasi (1) koefisiennya \gBs{} ($p$ RI \gPs). Arahnya negatif, tetapi rentang ketidakpastiannya masih memuat nol dan efek positif yang cukup besar.
+\item \textbf{Guncangan baru dan stok lama.} Pada pemecahan persis, satu SD guncangan baru berhubungan dengan \nB{} poin persen (\nPct\% dari rata-rata; $p$ RI \nP, \emph{confidence set} [\nLo; \nHi]) dan satu SD stok lama dengan \lB{} ($p$ RI \lP, \emph{confidence set} [\lLo; \lHi]). Per satuan indeks yang sama, koefisiennya \nUnit{} untuk guncangan baru, \lUnit{} untuk stok lama, dan \gUnit{} untuk stok total (spesifikasi 1: \nUnitS, \lUnitS, dan \gUnitS). Bila dibaca apa adanya, guncangan baru lebih berpengaruh per satuan daripada stok lama. Ada dua penjelasan yang belum dapat dipisahkan: pengaruh gempa memudar lebih cepat daripada \emph{half-life} 6 tahun, atau stok lama diukur dengan galat yang lebih besar, karena variasinya terutama berasal dari gempa Aceh 2004 dan Nias 2005, tempat rumus Allen dipakai di luar rentangnya dan menaksir guncangan terlalu tinggi pada jarak jauh (bagian~\ref{sec:domain}); galat semacam itu cenderung mengecilkan koefisien stok lama. Selain itu \emph{confidence set} stok lama per satuan kira-kira [\lUnitLo; \lUnitHi], sehingga kesamaan keduanya belum dapat ditolak; uji resminya belum dijalankan.
+\item \textbf{Respons terhadap guncangan baru menurut riwayat desa.} Pada desa yang stok lamanya sama dengan harapannya, satu SD guncangan baru berhubungan dengan \bSatu{} poin persen (\bSatuPct\% dari rata-rata; $p$ RI \bSatuP, \emph{confidence set} [\bSatuLo; \bSatuHi]). Bentuk interaksi lama memberi \bLama{} ($p$ RI \bLamaP), tetapi angka itu adalah respons pada stok lama nol, keadaan yang hanya ada pada \sNolPct\% desa-sensus yang terkena guncangan baru. Angka titik efek marginalnya mengecil seiring riwayat, tetapi hanya karena interaksinya positif, dan interaksi itu jauh dari teridentifikasi: \meBawahB{} ($p$ RI \meBawahP) pada desa dengan riwayat di bawah harapan (persentil ke-10), \meTengahB{} ($p$ RI \meTengahP) pada median, dan \meAtasB{} ($p$ RI \meAtasP) pada persentil ke-90. Median desa yang terkena guncangan baru punya riwayat di atas harapan; hanya \sBawahPct\% yang di bawahnya. Interaksinya positif kecil, \bTiga{} ($p$ RI \bTigaP, \emph{confidence set} [\bTigaLo; \bTigaHi]), sehingga data ini belum dapat menunjukkan bahwa desa yang pernah terguncang bereaksi lain. Pada pemecahan persis, interaksi guncangan baru dengan stok lama sejalan: \nlB{} ($p$ RI \nlP, \emph{confidence set} [\nlLo; \nlHi]). Uji ukuran, buang-satu-rangkaian, dan skema geser melingkar di bawah dijalankan pada bentuk $F$, $S$, dan interaksinya, persamaan~(\ref{eq:fsh}).
+\item \textbf{Waktu.} Bila $F$ dipecah, gempa dalam 12 bulan sebelum pencacahan memberi \fDuaBelasB{} ($p$ RI \fDuaBelasP) dan gempa yang lebih awal \fOldB{} ($p$ RI \fOldP). Selisih keduanya tidak diuji, dan keduanya diukur per SD regresor yang berbeda, sehingga data ini belum dapat menunjukkan kapan sesudah gempa hubungan itu muncul.
+\item \textbf{\emph{Placebo test} belum bersih.} Guncangan dari gempa sesudah pencacahan memberi \fsPl{} ($p$ RI \fsPlP), searah dengan guncangan baru. Menurut gerbang yang diusulkan, \emph{confidence set placebo} harus menyingkirkan efek sebesar batas tetap, misalnya 10\% dari rata-rata (sekitar 0,35~pp); \emph{confidence set} [\fsPlLo; \fsPlHi] masih memuatnya, sehingga gerbang itu gagal. Angka ini berasal dari model dengan interaksi bentuk lama dan harus diulang.
+\end{enumerate}
+
+\paragraph{Apakah inferensinya dapat dipercaya?} Dalam model dengan beberapa regresor, RI untuk satu koefisien menahan koefisien lain pada estimasinya. Ukuran uji ini diperiksa dengan simulasi (Tabel~\ref{tab:ukuran}). Pada simulasi berbasis desain, paparan teramati diganti satu katalog \emph{counterfactual} sehingga efek sebenarnya nol, lalu ketiga cara inferensi dijalankan (\ukRepDua{} pengulangan). RI menolak pada \ukRiLo--\ukRiHi\% pengulangan untuk taraf 5\%, sesuai yang seharusnya, baik koefisien lain ditahan pada estimasinya maupun diestimasi ulang. Uji $t$ dengan \emph{standard error} \emph{cluster} kabupaten menolak \ukTLo--\ukTHi\%, terlalu sering, karena satu gempa mengguncang banyak kabupaten sekaligus. Pada simulasi kedua, paparan teramati tetap dan galatnya diacak per kabupaten (\ukRepSatu{} pengulangan); di sini RI sangat konservatif (menolak paling banyak \ukSatuRiHi\%), dan uji $t$ \emph{cluster} kabupaten menolak 1,7--8,4\%. Simulasi ini baru dijalankan untuk model $F$, $S$, dan interaksinya. Jadi RI menjadi dasar kesimpulan, dan \emph{confidence interval} dari \emph{standard error} \emph{cluster} kabupaten hanya pelengkap.
+
+\begin{table}[H]
+\centering
+\caption{Ukuran uji: pangsa pengulangan yang menolak hipotesis nol yang benar pada taraf 5\% (\%)}
+\label{tab:ukuran}
+\footnotesize
+\input{tab_ukuran}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Model dengan $F$, $S$, dan interaksi terpusat, persamaan~(\ref{eq:fsh}). Angka sebelum garis miring: spesifikasi (1); sesudahnya: spesifikasi (2). Laju yang benar adalah 5\%; \emph{standard error} Monte Carlo sekitar 1,1 poin persen untuk simulasi berbasis desain dan 0,7 untuk simulasi kedua. Pada hipotesis $\beta_1=0$, koefisien lain ditetapkan pada estimasinya; sebaliknya untuk $\beta_3=0$.
+\end{minipage}
+\end{table}
+
+\paragraph{Apakah hasilnya bergantung pada satu gempa?} Ke-\lsN{} rangkaian yang masing-masing menyumbang sedikitnya 1\% variasi dibuang satu per satu dari katalog, lalu persamaan~(\ref{eq:fsh}) diestimasi ulang. Koefisien guncangan baru berkisar dari \lsBsatuMin{} (tanpa \lsBsatuMinLab) sampai \lsBsatuMax{} (tanpa \lsBsatuMaxLab), dengan $p$ RI \lsPsatuMin--\lsPsatuMax{} (1.000 katalog). Interaksi berkisar dari \lsBtigaMin{} (tanpa \lsBtigaMinLab) sampai \lsBtigaMax{} (tanpa \lsBtigaMaxLab), dengan $p$ RI \lsPtigaMin--\lsPtigaMax. Jadi koefisien guncangan baru tidak bergantung pada satu rangkaian, tetapi tidak satu pun versi menolak nol pada 5\%.
+
+\paragraph{Apakah hasilnya bergantung pada cara mengacak tanggal gempa?} Skema utama mengacak tanggal awal setiap rangkaian di dalam zona lempeng secara terpisah, padahal di zona Sumatra--Jawa rangkaian gempa mengelompok menurut waktu. Skema geser melingkar menggeser semua rangkaian di satu zona bersama-sama dengan satu jarak waktu acak, dengan ujung periode disambung ke awalnya, sehingga jarak waktu antarrangkaian di zona itu tetap. Dengan skema ini koefisien stok total dan guncangan baru turun 10--23\%, dan sebaran nolnya lebih sempit kecuali untuk stok total pada spesifikasi (1) (Tabel~\ref{tab:skema4}): guncangan baru menjadi \sfB{} ($p$ RI \sfP), stok total \sfGB{} ($p$ RI \sfGP). Pada spesifikasi (1), interaksi menjadi \sfTigaSB{} ($p$ RI \sfTigaSP, \emph{confidence set} [\sfTigaSLo; \sfTigaSHi]), satu-satunya versi yang \emph{confidence set}-nya tidak memuat nol. Sebaran yang lebih sempit sebagian karena skema ini hanya punya tujuh jarak acak (satu per zona), sehingga ukuran ujinya perlu diperiksa sebelum $p$ ini dipakai.
+
+\begin{table}[H]
+\centering
+\caption{Skema pengacakan utama dan skema geser melingkar per zona}
+\label{tab:skema4}
+\footnotesize
+\input{tab_skema4}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} \emph{Recentering} dan RI dihitung ulang di bawah setiap skema (2.000 dan 5.000 katalog). MDE dalam \% rata-rata. Ukuran uji di bawah skema geser melingkar belum diperiksa. Bintang menurut $p$ RI: $^{*}$ $p<0{,}10$, $^{**}$ $p<0{,}05$, $^{***}$ $p<0{,}01$.
+\end{minipage}
+\end{table}
+
+Kesimpulan bagian ini: arah hubungan negatif konsisten di semua bentuk, terutama untuk guncangan baru, tetapi tidak ada yang dapat dibaca sebagai efek kausal sebelum \emph{placebo test} lolos dan pengukuran di bagian~\ref{sec:domain} diperbaiki. Pertanyaan gempa berulang belum dapat dijawab dengan data ini; satu-satunya versi yang menolak nol berasal dari skema geser melingkar, yang ukuran ujinya belum diperiksa.
+
+\section{Rencana uji mekanisme dengan Susenas 2011--2025}
+\label{sec:susenas}
+
+Susenas dipakai untuk menguji jalur yang dapat menjelaskan turunnya perkelahian massal sesudah guncangan baru. Tabel~\ref{tab:susenastahun} meringkas survei, waktu pencacahan, dan ketersediaan kode desa di berkas yang dimiliki proyek. Pemetaan lengkap, termasuk nomor butir dan bunyi pertanyaan, ada di catatan kerja saya. Bagian ini rencana; belum ada regresi Susenas dengan indeks Allen.
+
+\begin{table}[H]
+\centering
+\caption{Susenas 2011--2025: survei, waktu pencacahan, dan kode desa}
+\label{tab:susenastahun}
+\footnotesize
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.8cm}r>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+Tahun & Survei & Waktu pencacahan & Rumah tangga & Kode desa \\
+\midrule
+2011 & Kor + konsumsi, triwulanan & Mar, Jun, Sep, Des & -- & Belum dimiliki \\
+2012--2014 & Kor + konsumsi, triwulanan; MSBP 2012; Hansos 2014 & Empat triwulan digabung, tanpa penanda triwulan & 284--286 ribu & Ada (Kor) \\
+2015--2023 & Kor + konsumsi/perumahan Maret; modul September (MSBP 2015, 2018, 2021; Hansos 2017, 2020; MKP 2019, 2022) & Maret; modul September & 286--342 ribu & Ada (Kor); modul belum dimiliki \\
+2024 & Kor + konsumsi; MSBP September & 19 Februari--9 Maret 2024; MSBP 20--30 September 2024 & 343 ribu & Ada (Kor) \\
+2025 & Kor + konsumsi; modul gabungan September & 8--27 Februari 2025; 6--16 September 2025 & 343 ribu & Ada (Kor) \\
+\bottomrule
+\end{tabularx}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Jumlah rumah tangga dari berkas yang dipakai membangun panel desa proyek. Jadwal 2024 dan 2025 dari kerangka acuan kerja BPS daerah yang mengutip jadwal BPS Pusat; tanggal persis Kor 2015--2023 hanya tercatat ``Maret''. Modul MSBP, Hansos, dan MKP berkode kabupaten atau desa ada di Lab DepIE atau harus diminta ke BPS.
+\end{minipage}
+\end{table}
+
+\paragraph{Waktu.} Ada tiga hal yang menentukan desain. Pertama, berkas 2012--2014 tidak memuat triwulan, sehingga tanggal acuan setiap rumah tangga tidak pasti dalam rentang sekitar sembilan bulan. Kedua, pencacahan 2024 dan 2025 dimajukan ke Februari, sehingga batas paparan harus mengikuti tanggal itu, bukan 1 Maret. Ketiga, Kor 2018, 2021, dan 2024 dicacah dua sampai tiga bulan sebelum PODES pada tahun yang sama, sehingga guncangan baru dan stok lama yang sama persis dengan regresi PODES dapat dipakai pada tahun-tahun itu. Hampir semua gempa besar sesudah 2014 terjadi lebih dari 12 bulan sebelum PODES berikutnya (Pidie Jaya 17 bulan, Lombok 34, Palu 32, Cianjur 17), sehingga putaran Susenas satu sampai tiga tahun sesudah gempa perlu dipakai, bukan hanya putaran pertama.
+
+\paragraph{Uji yang diusulkan, berurutan.}
+\begin{enumerate}
+\item \textbf{Pasar kerja dan konstruksi.} Pangsa bekerja, pertanian, dan konstruksi, dengan guncangan baru dipecah menurut jarak waktu. Rekonstruksi meramalkan kerja dan konstruksi naik 13--36 bulan sesudah gempa; kehilangan pendapatan meramalkan kerja turun 0--12 bulan sesudahnya. Pemecahan menurut jarak waktu dapat membedakan kedua jalur itu, walaupun di PODES waktunya belum dapat dipastikan. Dapat dikerjakan dengan data yang ada.
+\item \textbf{Bantuan pemerintah daerah} sebagai \emph{outcome} tersendiri, terpisah dari bantuan sosial pusat. Data 2018--2020 dan 2024--2025 ada; 2021--2023 perlu Lab DepIE. Daya rendah karena penerimanya hanya 4--6\% rumah tangga.
+\item \textbf{Sekolah.} Partisipasi sekolah umur 13--18 tahun, dipasangkan dengan perkelahian pelajar dan bukan pelajar di PODES. Layak bila blok pendidikan ada di berkas 2012--2023; belum dicek.
+\item \textbf{Komposisi penduduk.} Pangsa laki-laki 15--29 tahun, ukuran rumah tangga, dan migrasi, untuk menguji apakah konflik turun karena orangnya pergi.
+\item \textbf{Solidaritas.} Gotong royong, kegiatan sosial, dan toleransi dari MSBP 2015, 2018, dan 2021: satu-satunya uji langsung jalur solidaritas, tetapi perlu modul berkode desa dari BPS atau Lab DepIE dan bertumpu pada satu episode (Lombok).
+\end{enumerate}
+Pengeluaran, bantuan sosial pusat, migrasi, dan korban kejahatan sudah diuji di PAP~v5 dengan indeks promotor, dan hasilnya tidak cukup tepat untuk klaim apa pun; uji itu akan diulang dengan guncangan baru dan stok lama. Semua uji Susenas berstatus eksploratif sampai dicantumkan di rencana analisis yang dikunci.
+
+\section{Keterbatasan}
+
+Rumus Allen disusun untuk gempa kerak dangkal $M$5,0--7,9 sampai jarak 300~km, padahal \domMbesar\% nilai indeks berasal dari tiga gempa di atas $M$7,9 dan \domMenengah\% dari gempa sedalam 20--70~km; untuk gempa besar ia menaksir guncangan sekitar satu tingkat MMI lebih tinggi daripada ShakeMap pada jarak 200--500~km (bagian~\ref{sec:domain}). Katalog yang dipakai belum memuat dua gempa besar April 2012 di luar kotak unduhan. Sifat bahwa gempa yang lebih dalam selalu mengguncang lebih lemah adalah akibat bentuk rumus, bukan hasil pengujian. Penjumlahan poin MMI antargempa dan antar-gempa susulan adalah pilihan bentuk: MMI juga skala logaritmik, sehingga dua guncangan tingkat VI tidak sama dengan satu guncangan yang lebih besar. Hasilnya adalah MMI median yang diperkirakan; guncangan sebenarnya di satu desa bisa lebih tinggi atau lebih rendah sekitar satu tingkat MMI. Sekitar 40\% gempa di katalog memakai magnitudo mb, sedangkan rumus ini mengandaikan magnitudo momen (Mw). \emph{Half-life} 6 tahun adalah asumsi; angka titik guncangan baru per satuan yang lebih besar daripada stok lama dapat berarti pengaruh gempa memudar lebih cepat, atau stok lama diukur dengan galat yang lebih besar. Dengan \emph{fixed effects} desa, perbedaan tingkat paparan kumulatif antardesa terserap; yang teridentifikasi adalah respons terhadap naik-turunnya stok, dan \dPraTotalProv--\dPraTotal\% variasi pada panel 2011--2024 berasal dari rangkaian gempa sebelum 2011, terutama di Sumatra. Peta KRB disusun antara lain dari sejarah kegempaan; karena kelasnya tetap sepanjang panel, perbedaan itu diserap \emph{fixed effects} desa, tetapi pemilihan sampel tetap bergantung pada peta itu. Panel seimbang hanya memuat satuan yang teramati di semua sensus, sehingga satuan yang hilang karena gempa atau tsunami tidak ikut. Laporan perkelahian massal berasal dari kepala desa, sehingga perubahan cara melapor sesudah gempa tidak dapat dipisahkan dari perubahan konflik. Butir perkelahian massal juga mencakup perkelahian pelajar, yang pangsanya naik tajam sampai 2024 (Tabel~\ref{tab:jenisperkelahian}), sehingga \emph{outcome} ini disebut perkelahian massal, bukan konflik komunal secara umum.
+
+\section{Arahan yang saya mohonkan}
+\label{sec:arahan}
+
+Sebelum rencana analisis (\emph{pre-analysis plan}) dikunci, saya memohon arahan Bapak untuk delapan hal berikut.
+
+\begin{enumerate}
+\item \textbf{Ukuran paparan.}
+  \begin{enumerate}
+  \item Stok kumulatif sebagai perlakuan utama, dengan ambang MMI~V dan \emph{half-life} 6 tahun.
+  \item Katalog gempa diunduh ulang dengan kotak yang diperluas, lalu indeks dibangun ulang, sebelum rencana dikunci.
+  \item Indeks gabungan (MMI ShakeMap untuk gempa yang punya peta, rumus Allen untuk gempa lain) sebagai ukuran utama, menggantikan rumus Allen saja; atau, bila Bapak memilih tetap Allen, indeks gabungan menjadi \emph{sensitivity test} pertama.
+  \item MMI ShakeMap, PGA Zhao, dan indeks promotor (dengan dan tanpa kedalaman) dilaporkan sebagai pembanding di setiap tabel.
+  \item Ambang MMI~VI, varian terpotong, dan varian \emph{expected exceedance} sebagai \emph{sensitivity test}.
+  \end{enumerate}
+\item \textbf{\emph{Half-life}.}
+  \begin{enumerate}
+  \item 6 tahun sebagai asumsi, dinyatakan terbuka.
+  \item 2, 3, 9, dan 12 tahun sebagai \emph{sensitivity test} yang dikunci.
+  \item Uji kesamaan pengaruh guncangan baru dan stok lama per satuan (bagian~\ref{sec:rencana}) dikunci sebagai uji bentuk indeks.
+  \end{enumerate}
+\item \textbf{Spesifikasi utama.}
+  \begin{enumerate}
+  \item Spesifikasi (2): \emph{fixed effects} desa dan provinsi $\times$ gelombang, karena membandingkan desa dengan desa lain di provinsi yang sama pada sensus yang sama.
+  \item Spesifikasi (1) dilaporkan di sampingnya.
+  \end{enumerate}
+\item \textbf{Urutan uji.}
+  \begin{enumerate}
+  \item Uji utama: koefisien stok kumulatif, persamaan~(\ref{eq:utama}).
+  \item Uji pendukung pertama: guncangan baru dan stok lama dari pemecahan persis, persamaan~(\ref{eq:dinamika}).
+  \item Uji pendukung kedua: gempa berulang, dengan interaksi yang dipusatkan pada stok harapan, persamaan~(\ref{eq:berulang}); selalu dilaporkan bersama hasil tanpa rangkaian April 2010 dan tanpa Sumatra.
+  \item Pemecahan menurut jendela 12 bulan sebelum pencacahan sebagai uji kesesuaian waktu.
+  \end{enumerate}
+\item \textbf{Inferensi.}
+  \begin{enumerate}
+  \item RI sebagai dasar kesimpulan, karena ukurannya tepat pada simulasi berbasis desain (sejauh ini diperiksa untuk model $F$, $S$, dan interaksinya; pemeriksaan yang sama diulang untuk stok total dan pemecahan persis); \emph{confidence interval} dari \emph{standard error} \emph{cluster} kabupaten hanya pelengkap.
+  \item Skema pengacakan utama tetap, dengan skema lain, termasuk geser melingkar per zona, sebagai \emph{sensitivity test}; ukuran uji skema geser melingkar diperiksa lebih dulu.
+  \end{enumerate}
+\item \textbf{Gerbang \emph{placebo test}.}
+  \begin{enumerate}
+  \item Lolos bila $p$ RI \emph{placebo} paling kecil 0,10.
+  \item Dan \emph{confidence set} RI \emph{placebo} menyingkirkan efek sebesar batas tetap yang ditetapkan lebih dulu, misalnya 10\% dari rata-rata.
+  \item \emph{Placebo} dijalankan dengan setiap persamaan uji, termasuk bentuk interaksi yang sudah diperbaiki.
+  \item Bila tidak lolos, koefisien tidak ditafsirkan sebagai efek gempa.
+  \end{enumerate}
+\item \textbf{Daftar \emph{sensitivity test}} di bagian~\ref{sec:rencana} dikunci bersama rencana, termasuk:
+  \begin{enumerate}
+  \item tanpa Aceh, tanpa Sumatra, dan tanpa rangkaian April 2010;
+  \item rumus Allen dibatasi pada rentang berlakunya, serta tanpa rangkaian Aceh 2004 dan Nias 2005;
+  \item stok sejak 1990 dan hanya gempa bermagnitudo Mw;
+  \item batas waktu pada tanggal akhir pencacahan, dan tanpa desa-sensus yang terguncang selama bulan pencacahan;
+  \item \emph{outcome} tanpa perkelahian yang hanya melibatkan pelajar, dan perkelahian antar kelompok, antar desa, dan antar suku saja.
+  \end{enumerate}
+\item \textbf{PODES 2005 dan 2008.} Apakah kedua sensus itu boleh dipakai hanya untuk uji tren sebelum guncangan, tanpa masuk estimasi utama, mengingat panel utama 2011--2024 dipilih untuk penautan dengan Susenas.
+\end{enumerate}
+
+Sesudah arahan Bapak, rencana analisis dikunci dengan \emph{hash} SHA-256, estimasi dijalankan persis seperti tertulis, dan hasilnya dilaporkan apa pun arahnya. Hasil yang sudah terlihat sebelum penguncian dicatat sebagai eksploratif.
+
+\section*{Rujukan}
+\small
+\begin{description}\itemsep0pt
+\item Allen, T.~I., Wald, D.~J., dan Worden, C.~B. (2012). Intensity attenuation for active crustal regions. \emph{Journal of Seismology}, 16(3), 409--433. \href{https://doi.org/10.1007/s10950-012-9278-7}{doi:10.1007/s10950-012-9278-7}
+\item Bai, Y. (2023). Shaking legitimacy: The impact of earthquakes on conflict in historical China. \emph{Economic Journal}, 133(652), 1286--1317. \href{https://doi.org/10.1093/ej/uead004}{doi:10.1093/ej/uead004}
+\item Barron, P., Kaiser, K., dan Pradhan, M. (2009). Understanding variations in local conflict: Evidence and implications from Indonesia. \emph{World Development}, 37(3), 698--713. \href{https://doi.org/10.1016/j.worlddev.2008.08.007}{doi:10.1016/j.worlddev.2008.08.007}
+\item Belloc, M., Drago, F., dan Galbiati, R. (2016). Earthquakes, religion, and transition to self-government in Italian cities. \emph{Quarterly Journal of Economics}, 131(4), 1875--1926. \href{https://doi.org/10.1093/qje/qjw020}{doi:10.1093/qje/qjw020}
+\item Borusyak, K., dan Hull, P. (2023). Nonrandom exposure to exogenous shocks. \emph{Econometrica}, 91(6), 2155--2185. \href{https://doi.org/10.3982/ECTA19367}{doi:10.3982/ECTA19367}
+\item Brancati, D. (2007). Political aftershocks: The impact of earthquakes on intrastate conflict. \emph{Journal of Conflict Resolution}, 51(5), 715--743. \href{https://doi.org/10.1177/0022002707305234}{doi:10.1177/0022002707305234}
+\item Buonanno, P., Plevani, G., dan Puca, M. (2023). Earthquake hazard and civic capital. \emph{European Journal of Political Economy}, 78, 102367. \href{https://doi.org/10.1016/j.ejpoleco.2023.102367}{doi:10.1016/j.ejpoleco.2023.102367}
+\item De Juan, A., Pierskalla, J., dan Schwarz, E. (2020). Natural disasters, aid distribution, and social conflict: Micro-level evidence from the 2015 earthquake in Nepal. \emph{World Development}, 126, 104715. \href{https://doi.org/10.1016/j.worlddev.2019.104715}{doi:10.1016/j.worlddev.2019.104715}
+\item Donaldson, D., dan Hornbeck, R. (2016). Railroads and American economic growth: A ``market access'' approach. \emph{Quarterly Journal of Economics}, 131(2), 799--858. \href{https://doi.org/10.1093/qje/qjw002}{doi:10.1093/qje/qjw002}
+\item Gallagher, J. (2014). Learning about an infrequent event: Evidence from flood insurance take-up in the United States. \emph{American Economic Journal: Applied Economics}, 6(3), 206--233. \href{https://doi.org/10.1257/app.6.3.206}{doi:10.1257/app.6.3.206}
+\item Garcia, D., Wald, D.~J., dan Hearne, M.~G. (2012). A global earthquake discrimination scheme to optimize ground-motion prediction equation selection. \emph{Bulletin of the Seismological Society of America}, 102(1), 185--203. \href{https://doi.org/10.1785/0120110124}{doi:10.1785/0120110124}
+\item Gardner, J.~K., dan Knopoff, L. (1974). Is the sequence of earthquakes in Southern California, with aftershocks removed, Poissonian? \emph{Bulletin of the Seismological Society of America}, 64(5), 1363--1367. \href{https://doi.org/10.1785/BSSA0640051363}{doi:10.1785/BSSA0640051363}
+\item Gignoux, J., dan Menéndez, M. (2016). Benefit in the wake of disaster: Long-run effects of earthquakes on welfare in rural Indonesia. \emph{Journal of Development Economics}, 118, 26--44. \href{https://doi.org/10.1016/j.jdeveco.2015.08.004}{doi:10.1016/j.jdeveco.2015.08.004}
+\item Hayes, G.~P., et al. (2018). Slab2, a comprehensive subduction zone geometry model. \emph{Science}, 362(6410), 58--61. \href{https://doi.org/10.1126/science.aat4723}{doi:10.1126/science.aat4723}
+\item Huang, L., Liu, Q., dan Tang, Y. (2024). Long-term economic impact of disasters: Evidence from multiple earthquakes in China. \emph{World Development}, 174, 106446. \href{https://doi.org/10.1016/j.worlddev.2023.106446}{doi:10.1016/j.worlddev.2023.106446}
+\item Luen, B., dan Stark, P.~B. (2012). Poisson tests of declustered catalogues. \emph{Geophysical Journal International}, 189(1), 691--700. \href{https://doi.org/10.1111/j.1365-246X.2012.05400.x}{doi:10.1111/j.1365-246X.2012.05400.x}
+\item USGS. The Modified Mercalli Intensity Scale. U.S. Geological Survey, Earthquake Hazards Program.
+\item Woessner, J., dan Wiemer, S. (2005). Assessing the quality of earthquake catalogues: Estimating the magnitude of completeness and its uncertainty. \emph{Bulletin of the Seismological Society of America}, 95(2), 684--698. \href{https://doi.org/10.1785/0120040007}{doi:10.1785/0120040007}
+\item Zhao, J.~X., et al. (2006). Attenuation relations of strong ground motion in Japan using site classification based on predominant period. \emph{Bulletin of the Seismological Society of America}, 96(3), 898--913. \href{https://doi.org/10.1785/0120050122}{doi:10.1785/0120050122}
+\end{description}
+
+\end{document}

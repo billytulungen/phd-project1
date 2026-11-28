@@ -1,0 +1,196 @@
+\section{Hasil: KRB sedang/tinggi, guncangan $\ge$ VI}\label{sec:hasil}
+
+\subsection{Efek per estimator}
+
+Tabel~\ref{tab:utama_ab} dan~\ref{tab:utama_fe} memuat efek pada gelombang pertama ($\ell=0$), kedua ($\ell=1$), dan ketiga ($\ell=2$) yang melihat guncangan, beserta selang 95\% jackknife gempa. Satuannya poin persen peluang desa melaporkan perkelahian massal. Rata-rata dasar satuan terguncang pada gelombang terakhir sebelum gempa adalah 5,5\%. Gambar~\ref{fig:es} menampilkan studi peristiwa semua estimator yang punya lead sebanding.
+
+\begin{table}[htbp]\centering\scriptsize
+\caption{Paparan menyerap, KRB sedang/tinggi, guncangan $\ge$ VI: efek per estimator (pp), selang 95\% jackknife buang-satu-gempa, $t(E^\ast-1)$}\label{tab:utama_ab}
+\resizebox{\linewidth}{!}{\input{tab_utama_ab_krb_vi}}
+\par\smallskip\parbox{0.97\linewidth}{\footnotesize Catatan: N = efek tetap satuan dan gelombang; P = efek tetap satuan dan provinsi $\times$ gelombang. Baris TWFE statis berisi satu koefisien untuk seluruh periode pasca, dicetak di kolom $\ell=0$. Callaway--Sant'Anna tidak punya versi P; padanannya adalah dCdH P.}
+\end{table}
+
+\begin{table}[htbp]\centering\scriptsize
+\caption{Paparan pertama, KRB sedang/tinggi, guncangan $\ge$ VI: efek per estimator (pp), selang 95\% jackknife buang-satu-gempa}\label{tab:utama_fe}
+\resizebox{\linewidth}{!}{\input{tab_utama_fe_krb_vi}}
+\par\smallskip\parbox{0.97\linewidth}{\footnotesize Catatan: sama dengan Tabel~\ref{tab:utama_ab}.}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{d22_studi_peristiwa_estimator_v3_krb_vi.pdf}
+\caption{Studi peristiwa per estimator, KRB sedang/tinggi, guncangan $\ge$ VI. Titik kosong pada $-1$ adalah gelombang acuan. Selang 95\% jackknife buang-satu-gempa. BJS tidak punya lead yang sebanding dan hanya ditampilkan untuk $\ell\ge0$.}\label{fig:es}
+\end{figure}
+
+Pada ambang VI kedua definisi paparan punya kohort yang sama (Tabel~\ref{tab:kohort_vi}). Bedanya hanya pada gelombang sesudah guncangan $\ge$ VI berikutnya, yang disensor pada paparan pertama dan dipertahankan pada paparan menyerap. Karena itu angka $\ell=0$ kedua definisi praktis sama, dan perbedaannya baru muncul di $\ell\ge1$.
+
+\textbf{Pembanding nasional.} Semua estimator negatif di $\ell=0$ dan $\ell=1$, dan semua selang memuat nol.
+\begin{itemize}
+\item Di $\ell=0$ rentangnya sempit: $-1{,}04$ sampai $-1{,}07$ pp, sekitar seperlima dari rata-rata dasar.
+\item Di $\ell=1$: $-1{,}43$ (Sun--Abraham, paparan pertama) sampai $-1{,}68$ pp (imputasi, menyerap). dCdH memberi $-1{,}58$ $[-3{,}38;\,0{,}23]$ untuk paparan menyerap.
+\item Di $\ell=2$ efeknya kembali ke sekitar nol ($-0{,}25$ sampai $+0{,}74$ pp).
+\item Tandanya tetap negatif di $\ell=0$ dan $\ell=1$ gempa mana pun yang dibuang. Tanpa Palu, $\ell=1$ menjadi $-0{,}92$ sampai $-1{,}13$ pp; tanpa Sumatera Barat 2009, $-1{,}82$ sampai $-2{,}02$ pp.
+\end{itemize}
+
+\textbf{Pembanding provinsi.} Estimator terbelah menjadi dua kelompok.
+\begin{itemize}
+\item dCdH, LP-DiD, BJS, dan Gardner positif: $+2{,}63$ sampai $+2{,}94$ pp di $\ell=0$ dan $+2{,}90$ sampai $+3{,}86$ pp di $\ell=1$. Selangnya lebar, misalnya BJS menyerap $\ell=1$: $[-5{,}9;\,13{,}6]$.
+\item TWFE studi peristiwa, Sun--Abraham, Wooldridge, dan stacked negatif: $-0{,}19$ sampai $-0{,}82$ pp di $\ell=0$ dan $-1{,}37$ sampai $-2{,}20$ pp di $\ell=1$.
+\end{itemize}
+Bagian~\ref{sec:sumbar} menjelaskan sebabnya.
+
+\subsection{Pra-tren}
+
+\begin{table}[h]\centering\scriptsize
+\caption{Lead studi peristiwa, KRB sedang/tinggi, guncangan $\ge$ VI (pp): $e=-2$ dan $e=-3$ terhadap $e=-1$; SE klaster kabupaten dan SE jackknife gempa}\label{tab:lead}
+\resizebox{\linewidth}{!}{\input{tab_lead_krb_vi}}
+\par\smallskip\parbox{0.97\linewidth}{\footnotesize Catatan: BJS memakai acuan lain (semua periode tak terperlakukan sebelumnya); baris BJS memuat pre2 dan pre1, bukan $e=-3$ dan $e=-2$.}
+\end{table}
+
+Dengan pembanding nasional, lead $e=-2$ bernilai $+1{,}50$ sampai $+1{,}72$ pp pada semua estimator (Tabel~\ref{tab:lead}). Dua gelombang sebelum gempa, desa terguncang lebih tinggi daripada pembandingnya, relatif terhadap gelombang terakhir sebelum gempa. Jadi desa terguncang sudah turun sebelum gempa, dan lajunya per gelombang sebanding dengan efek yang diestimasi sesudah gempa. Dengan galat baku klaster kabupaten (0,58--0,73), lead ini tampak berbeda dari nol. Dengan jackknife gempa, SE-nya 1,02--1,11 dan $p$ 0,11--0,18. Lead $e=-3$ bertanda sebaliknya ($-0{,}28$ sampai $-0{,}70$ pp). Dengan pembanding provinsi, lead $e=-2$ bernilai $+0{,}15$ sampai $+1{,}67$ pp.
+
+Semua \dvselKV{} sel lolos syarat pra-tren ($p$ terkecil 0,11). Tetapi uji itu tidak punya daya. MDE pra-tren, yaitu tren yang bisa dideteksi dengan daya 80\%, adalah 3,0--6,3 pp untuk pembanding nasional dan 4,4--8,0 pp untuk pembanding provinsi. Efek terbesar dengan pembanding nasional hanya 1,68 pp.
+
+\subsection{Mengapa estimator berbeda}\label{sec:beda}
+
+\textbf{Identitas.} Tabel~\ref{tab:setara} membandingkan pasangan estimator yang secara aljabar seharusnya sama.
+\begin{itemize}
+\item Callaway--Sant'Anna \emph{not yet}, dCdH, dan LP-DiD dengan penimbangan ulang adalah estimator yang sama: DiD $2\times2$ dari $g-1$ ke $g+\ell$ melawan satuan yang belum terguncang, dirata-ratakan dengan bobot jumlah satuan. Selisihnya paling besar $1{,}6\times10^{-7}$ pp. Versi provinsi LP-DiD juga sama dengan dCdH yang pembandingnya dibatasi per provinsi.
+\item Lead $e=-3$ dCdH berbeda 0,06--0,38 pp dari Callaway--Sant'Anna. dCdH hanya menghitung plasebo ke-2 untuk satuan yang efek ke-2-nya teramati, sehingga komposisinya berbeda.
+\item BJS dan Gardner identik sampai $2\times10^{-4}$ pp.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\caption{Kesetaraan aljabar, selisih absolut terbesar (pp), KRB, guncangan $\ge$ VI}\label{tab:setara}
+\input{tab_kesetaraan_krb_vi}
+\end{table}
+
+\textbf{Wooldridge bukan BJS di data ini.} ETWFE dengan satu dummy per sel kohort $\times$ gelombang setara dengan imputasi hanya bila dua syarat terpenuhi:
+\begin{itemize}
+\item panelnya seimbang;
+\item dummy perlakuan jenuh pada tingkat efek tetap.
+\end{itemize}
+Pada pembanding nasional selisihnya kecil: paling besar 0,11 pp, karena panel tidak seimbang. Pada pembanding provinsi, dummy kohort $\times$ gelombang memaksa efek sama di semua provinsi dalam satu kohort, sedangkan imputasi membiarkan efek berbeda per satuan. Selisihnya 3,5 pp di $\ell=0$ dan sampai 8,0 pp di $\ell=2$. Secara teori, versi Wooldridge yang jenuh, dengan sel kohort $\times$ provinsi $\times$ gelombang, setara dengan BJS \citep{wooldridge2025}. Versi itu tidak dijalankan di sini.
+
+\textbf{Imputasi nasional tidak menyimpang.} Pada ambang VII, keluarga imputasi dengan pembanding nasional lebih negatif daripada estimator lain, karena asumsi tren paralelnya memakai semua gelombang sebelum gempa (Bagian~\ref{sec:vii}). Pada ambang VI selisih itu hampir hilang: $-1{,}04$ lawan $-1{,}05$ sampai $-1{,}07$ di $\ell=0$, dan $-1{,}59$ sampai $-1{,}68$ lawan $-1{,}43$ sampai $-1{,}62$ di $\ell=1$. Lead $e=-2$ dan $e=-3$ bertanda berlawanan, sehingga rata-rata pra-periode yang dipakai imputasi tidak jauh dari nilai di $g-1$.
+
+\textbf{Sumatera Barat dan pembanding provinsi.}\label{sec:sumbar} Datanya:
+\begin{itemize}
+\item Gempa Sumatera Barat 2009 mengguncang 599 satuan KRB di provinsi itu yang luarannya teramati di 2008 dan 2011, yaitu 20\% dari 3.034 satuan terguncang yang masuk $\ell=0$.
+\item Di provinsi itu hanya 11 satuan KRB yang belum atau tidak pernah terguncang dan luarannya teramati di kedua gelombang.
+\item Antara 2008 dan 2011, laporan perkelahian di 11 desa pembanding turun dari 21,2\% ke 7,6\%, sedangkan di desa terguncang naik dari 3,1\% ke 5,0\%.
+\end{itemize}
+Kontrasnya $+15{,}5$ pp. dCdH, LP-DiD, dan imputasi menghitung DiD per satuan atau per sel terguncang, lalu merata-ratakannya dengan bobot jumlah satuan. Kohort ini karena itu masuk dengan bobot seperlima dan membawa kontras $+15{,}5$ pp ke rata-rata. TWFE, Sun--Abraham, Wooldridge, dan stacked memasang koefisien per waktu peristiwa (atau per kohort $\times$ waktu peristiwa) di dalam regresi berefek tetap provinsi $\times$ gelombang. Dalam regresi itu, sel provinsi--gelombang yang hampir seluruhnya terguncang hanya menyumbang sedikit variasi.
+
+Membuang Sumatera Barat 2009 menghapus hampir seluruh perbedaan. Di $\ell=0$, semua sel pembanding provinsi berada antara $-0{,}73$ dan $+0{,}01$ pp. Di $\ell=1$, paparan pertama memberi $-1{,}21$ sampai $-2{,}04$ pp. Paparan menyerap memberi $-0{,}31$ sampai $-1{,}68$ pp, kecuali dCdH dan LP-DiD ($+0{,}53$).
+
+Penurunan dari 21,2\% di 11 desa adalah pola regresi ke rata-rata. Desa yang konfliknya tinggi pada satu gelombang cenderung lebih rendah pada gelombang berikutnya. Pola ini bukan informasi tentang gempa.
+
+\subsection{Diagnostik TWFE}
+
+\begin{table}[h]\centering\small
+\caption{Bobot $ATT(g,t)$ di dalam $\hat\beta$ TWFE (\texttt{twowayfeweights}, feTR), KRB, guncangan $\ge$ VI}\label{tab:bobot}
+\resizebox{\linewidth}{!}{\input{tab_bobot_krb_vi}}
+\par\smallskip\parbox{0.97\linewidth}{\footnotesize Catatan: $\underline{\sigma}$ = simpangan baku minimum efek antarsel yang membuat $\hat\beta$ TWFE sejalan dengan ATT rata-rata nol \citep{dechaisemartin2020}.}
+\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Dekomposisi Goodman-Bacon, panel seimbang, efek tetap satuan dan gelombang, KRB, guncangan $\ge$ VI}\label{tab:bacon}
+\input{tab_bacon_krb_vi}
+\end{table}
+
+Dengan pembanding nasional, tidak ada sel $ATT(g,t)$ yang berbobot negatif (Tabel~\ref{tab:bobot}). Pembanding yang tidak pernah terguncang berjumlah 34.253 satuan, sedangkan satuan terguncang 3.043. Dengan pembanding provinsi ada sel berbobot negatif, tetapi jumlah bobotnya kecil: $-0{,}001$ (paparan pertama) dan $-0{,}039$ (menyerap). Dekomposisi Goodman-Bacon (Tabel~\ref{tab:bacon}) mengatakan hal yang sama: 97\% bobot TWFE berasal dari perbandingan ``tidak pernah lawan bertahap'', dan perbandingan terlarang (kohort akhir melawan kohort yang sudah terguncang) hanya berbobot 1,6--1,8\%.
+
+Masalah TWFE yang terkenal karena itu hampir tidak berperan di sini. TWFE statis ($-1{,}20$ pp, menyerap, nasional) berbeda dari estimator modern karena membandingkan rata-rata semua periode pasca dengan rata-rata semua periode pra, dan karena menimbang menurut varians. Nilai $\underline{\sigma}$ 1,0--2,0 pp berarti $\hat\beta$ TWFE tetap sejalan dengan efek rata-rata nol bila efek antarsel berbeda dengan simpangan baku sebesar itu.
+
+\subsection{Aturan baca}
+
+Aturan baca dipatok sebelum run (log deviasi D8) dan sama dengan D4. Sebuah sel dihitung sebagai bukti efek kausal bila keempat syarat ini terpenuhi:
+\begin{enumerate}
+\item uji pra-tren tidak menolak ($p>0{,}10$);
+\item uji itu cukup kuat untuk melihat tren sebesar efek (MDE pra-tren $\le|$efek$|$);
+\item efek tetap berbeda dari nol sesudah koreksi uji berganda BH $q=0{,}10$;
+\item tandanya tidak berubah ketika gempa mana pun dibuang.
+\end{enumerate}
+Hasil pada \dvselKV{} sel:
+\begin{itemize}
+\item $p<0{,}05$: \dvpnolKV;
+\item lolos BH: \dvbhKV;
+\item lolos syarat pra-tren: \dvpraKV;
+\item lolos syarat daya: \dvdayaKV;
+\item tanda stabil: \dvtandaKV;
+\item lolos keempat syarat: \dvlolosKV.
+\end{itemize}
+Tabel lengkapnya ada di Lampiran~\ref{sec:lampiran}.
+
+Kelompok sel yang paling dekat dengan bacaan kausal adalah pembanding nasional. Di sana kesebelas estimator sepakat, tandanya stabil, dan uji pra-trennya tidak menolak. Dua syarat gagal. Efeknya tidak berbeda dari nol sesudah koreksi uji berganda ($q$ terkecil 0,39). MDE pra-trennya (3,0--6,3 pp) juga jauh di atas efeknya, padahal lead $e=-2$ sudah menunjukkan penurunan sebelum gempa yang besarnya sebanding dengan efek.
+
+\section{Ambang PAP: guncangan $\ge$ VII}\label{sec:vii}
+
+PAP v3 memakai ambang VII. Pada ambang ini hanya enam gempa yang menyumbang sekurang-kurangnya 20 satuan terguncang di KRB, dan kohortnya jauh lebih kecil (Tabel~\ref{tab:kohort}). Tabel~\ref{tab:utama_ab_vii} dan~\ref{tab:utama_fe_vii} memuat angkanya.
+\begin{itemize}
+\item Paparan menyerap, pembanding provinsi: $-1{,}23$ (BJS) sampai $-1{,}65$ pp (TWFE studi peristiwa); dCdH $-1{,}35$ $[-4{,}43;\,1{,}74]$. Tandanya stabil, tetapi tanpa Palu estimasinya hanya $-0{,}33$ sampai $-0{,}43$ pp.
+\item Paparan menyerap, pembanding nasional: $-0{,}95$ sampai $-0{,}99$ pp untuk estimator berbasis $g-1$, dan $-1{,}72$ $[-6{,}21;\,2{,}76]$ untuk imputasi. Imputasi lebih negatif karena lead $e=-2$ nasional pada ambang ini 2,4--3,0 pp. Uji pra-tren BJS menolak lemah ($p=0{,}06$).
+\item Paparan pertama, pembanding provinsi: terbelah lagi karena Sumatera Barat, yang pada ambang ini punya 431 satuan terguncang dan 12 pembanding. Konflik di 12 pembanding itu turun dari 19,4\% ke 6,9\%. dCdH, LP-DiD, Sun--Abraham, dan imputasi memberi $+2{,}9$ sampai $+3{,}7$ pp, sedangkan TWFE studi peristiwa dan stacked memberi $-1{,}75$ dan $-1{,}60$.
+\end{itemize}
+Aturan baca: dari \dvselK{} sel, $p<0{,}05$ \dvpnolK, lolos BH \dvbhK, lolos pra-tren \dvpraK, lolos daya \dvdayaK, tanda stabil \dvtandaK, lolos semua \dvlolosK. MDE pra-trennya 2,6--10,8 pp.
+
+Dibandingkan ambang VII, ambang VI membawa tiga perubahan. Jumlah gempa efektif naik dari enam ke 17, sehingga hasil nasional tidak lagi bergantung pada Palu. Lead $e=-2$ nasional mengecil dari 2,4--3,0 ke 1,5--1,7 pp. Sebaliknya, ketergantungan pembanding provinsi pada Sumatera Barat kini muncul di kedua definisi paparan. Kesimpulannya tidak berubah: tidak ada sel yang lolos.
+
+\begin{table}[htbp]\centering\scriptsize
+\caption{Paparan menyerap, KRB, guncangan $\ge$ VII: efek per estimator (pp), selang 95\% jackknife buang-satu-gempa}\label{tab:utama_ab_vii}
+\resizebox{\linewidth}{!}{\input{tab_utama_ab_krb}}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\caption{Paparan pertama, KRB, guncangan $\ge$ VII: efek per estimator (pp), selang 95\% jackknife buang-satu-gempa}\label{tab:utama_fe_vii}
+\resizebox{\linewidth}{!}{\input{tab_utama_fe_krb}}
+\end{table}
+
+\section{Seluruh Indonesia, guncangan $\ge$ VII}\label{sec:indonesia}
+
+Pada seluruh Indonesia (\dvsatuan{} satuan, termasuk zona KRB rendah dan tanpa kelas) dengan ambang VII, gambarnya sama dengan KRB pada ambang yang sama. Tabel~\ref{tab:utama_ab_id} dan~\ref{tab:utama_fe_id} memuat angkanya.
+\begin{itemize}
+\item Paparan menyerap, pembanding provinsi: $-1{,}17$ (BJS) sampai $-1{,}58$ (TWFE studi peristiwa).
+\item Paparan menyerap, pembanding nasional: $-0{,}85$ sampai $-0{,}88$ untuk estimator berbasis $g-1$, dan $-1{,}61$ untuk imputasi.
+\item Paparan pertama, pembanding provinsi: tetap terbelah, tetapi lebih lemah ($+1{,}4$ sampai $+1{,}75$ lawan $-1{,}5$ sampai $-1{,}7$). Di seluruh Indonesia Sumatera Barat punya 21 pembanding, yang konfliknya turun dari 11,1\% ke 4,0\%.
+\end{itemize}
+Aturan baca: dari \dvsel{} sel, $p<0{,}05$ \dvpnol, lolos BH \dvbh, lolos pra-tren \dvpra, lolos daya \dvdaya, lolos semua \dvlolos. Uji pra-tren BJS nasional menolak lebih tegas ($p=0{,}02$ menyerap, $0{,}09$ paparan pertama).
+
+\begin{table}[htbp]\centering\scriptsize
+\caption{Paparan menyerap, seluruh Indonesia, guncangan $\ge$ VII: efek per estimator (pp), selang 95\% jackknife buang-satu-gempa}\label{tab:utama_ab_id}
+\resizebox{\linewidth}{!}{\input{tab_utama_ab}}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\caption{Paparan pertama, seluruh Indonesia, guncangan $\ge$ VII: efek per estimator (pp), selang 95\% jackknife buang-satu-gempa}\label{tab:utama_fe_id}
+\resizebox{\linewidth}{!}{\input{tab_utama_fe}}
+\end{table}
+
+\section{Artinya bagi Paper 1}
+
+Bagian ini menjawab pertanyaan yang diajukan: apakah ada estimator yang membuat hasilnya kausal? Jawabannya tidak, pada ambang VI maupun VII, dan alasannya bukan pilihan estimator. Untuk perlakuan yang menyerap dengan pembanding yang tidak pernah terguncang sebanyak ini, estimator modern dan TWFE hampir sama. Estimator berbeda karena asumsi tren paralel dan cara menimbang pembanding:
+\begin{itemize}
+\item tren paralel di semua periode (imputasi);
+\item tren paralel hanya dari $g-1$ (Callaway--Sant'Anna, dCdH, LP-DiD);
+\item penimbangan varians di dalam regresi (TWFE, Sun--Abraham, Wooldridge, stacked).
+\end{itemize}
+Perbedaannya tidak berasal dari ``bobot negatif''.
+
+Ambang VI memperbaiki satu hal: dengan 17 gempa efektif, hasil nasional tidak lagi ditentukan oleh satu gempa. Yang tetap membatasi adalah datanya:
+\begin{itemize}
+\item desa terguncang sudah turun relatif terhadap pembandingnya sebelum gempa, dengan laju yang sebanding dengan efek;
+\item uji pra-tren tidak punya daya terhadap tren sebesar itu;
+\item pembanding provinsi untuk Sumatera Barat hanya belasan desa, dan perubahan konflik mereka ditentukan regresi ke rata-rata.
+\end{itemize}
+Estimator lain tidak bisa mengatasi keterbatasan ini. Yang bisa membantu adalah uji kepekaan terhadap pelanggaran tren (HonestDiD dengan batas tren yang diambil dari lead), luaran bertanggal yang memberi lebih banyak periode sebelum gempa, atau pembanding yang ditentukan oleh penugasan, bukan oleh pilihan peneliti.
+
+Ambang VI belum menjadi spesifikasi utama Paper 1. PAP v3 memakai VII, sehingga memakai VI sebagai ambang utama memerlukan amandemen PAP yang dicatat dan diberi alasan desain. Untuk naskah, analisis ini bisa masuk lampiran sebagai satu tabel: estimator $\times$ pembanding pada paparan menyerap, KRB, $\ell=0$ dan $\ell=1$, untuk kedua ambang, dengan selang jackknife gempa.
+
+\appendix
+\section{Aturan baca per sel}\label{sec:lampiran}
+
+\subsection{KRB, guncangan $\ge$ VI}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\input{tab_aturan_krb_vi}}
+
+\subsection{KRB, guncangan $\ge$ VII}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\input{tab_aturan_krb}}

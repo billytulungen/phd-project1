@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{What the main estimate rules out: power, equivalence bounds and sensitivity to violations of parallel trends}
+\label{tab:A18}
+\begin{tabular}{lccc}
+\toprule
+ & $\ell = 0$ & $\ell = 1$ & ATT \\
+\midrule
+Recentred estimate & 0.04 & $-$1.45 & $-$0.63 \\
+ & [$-$1.67; 1.74] & [$-$3.42; 0.51] & [$-$2.23; 0.98] \\
+Minimum detectable effect (80\% power, 5\% size) & 2.40 & 2.77 & 2.26 \\
+\quad as percent of the baseline & 40 & 46 & 37 \\
+Equivalence: effects larger in absolute value are rejected & 1.44 & 3.07 & 1.95 \\
+\quad as percent of the baseline & 24 & 51 & 32 \\
+\addlinespace
+Linear pre-trend extrapolated through the placebo & 0.85 & 0.17 & \\
+ & [$-$1.83; 3.53] & [$-$3.94; 4.27] & \\
+Post-shock violation up to $\bar M = 0.5$ times the placebo & [$-$2.81; 2.89] & [$-$4.56; 1.66] & \\
+Post-shock violation up to $\bar M = 1$ times the placebo & [$-$3.95; 4.03] & [$-$5.71; 2.80] & \\
+Post-shock violation up to $\bar M = 2$ times the placebo & [$-$6.24; 6.32] & [$-$8.00; 5.09] & \\
+\addlinespace
+Placebo (wave pair before the shock) & \multicolumn{3}{l}{0.81 [$-$0.67; 2.29]} \\
+\quad Pre-trend violations rejected by equivalence test & \multicolumn{3}{l}{larger than 2.03} \\
+\quad Linear trend per wave detected with probability 0.5; 0.8 & \multicolumn{3}{l}{1.22; 1.81} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Percentage points; baseline 6.03 percent. Main estimator of Table~\ref{tab:T7}, column (3), overlap rule. All quantities use the 285 redraws of earthquake dates whose number of switching units is within 25 percent of the observed number, with $t_{16}$ critical values. Minimum detectable effect: $(t_{0.975} + t_{0.80})$ times the standard deviation of the redraws. Equivalence: two one-sided tests at 5 percent \citep{HartmanHidalgo2018}; the entry is the smallest bound $\varepsilon$ for which an effect $|\theta| \geq \varepsilon$ is rejected. Linear pre-trend: the placebo contrast (shaken minus comparison change from two waves to one wave before the shock, with a positive sign meaning that shaken units were falling) is extrapolated linearly, so $\ell$ is corrected by $(\ell + 1)$ times the placebo; the interval comes from the same redraws. $\bar M$ rows: descriptive bounds in the spirit of \citet{RambachanRoth2023} with one pre-period, which widen the interval by $\bar M$ times the largest absolute placebo inside its 95 percent interval. Placebo power: probability that a two-sided 10 percent test of the placebo rejects under a linear differential trend of the stated size per wave \citep{Roth2022}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

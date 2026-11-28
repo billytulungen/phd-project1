@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{booktabs,array}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{graphicx}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\input{angka_d3}
+\input{angka_kisi}
+
+\title{Definisi Paparan Gempa dan Difference-in-Differences\\[0.3em]\large Penjelasan analisis D3--D5, Paper 1 (v3)}
+\author{Disusun untuk Billy Thandy Tulungen}
+\date{13 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Ringkasan}
+
+Analisis ini menanyakan satu hal: apakah jawaban Paper 1 berubah bila paparan gempa didefinisikan dengan cara lain. Empat definisi diuji, yaitu paparan pertama, paparan menyerap, paparan tidak menyerap, dan paparan episodik. Masing-masing diestimasi dengan penaksir \emph{difference-in-differences} (DiD) yang asumsinya cocok dengan struktur perlakuannya. Sesudah itu dijalankan kisi \kisisel{} sel spesifikasi: tiga definisi bertahap, tiga ambang intensitas, sepuluh cara memilih pembanding, dua horizon, ditambah sel episodik. Tujuannya mencari apakah ada spesifikasi yang tren paralelnya meyakinkan \emph{dan} efeknya berbeda dari nol.
+
+Hasilnya tidak ada. Dari \kisiselestimasi{} sel yang bisa diestimasi, \kisipnollima{} sel punya $p<0{,}05$, padahal secara kebetulan saja diharapkan sekitar \kisiharap{} sel. Karena beberapa definisi kebetulan berimpit, sel uniknya sekitar 130, dengan 3 sel $p<0{,}05$ lawan 6,6 yang diharapkan. Tidak ada yang bertahan sesudah koreksi uji berganda. Tidak ada pula sel yang uji pra-trennya cukup kuat untuk melihat tren sebesar efek yang diklaim. Sel yang paling ``tampak kausal'' (Bagian~\ref{sec:kandidat}) memang punya pra-tren yang tidak signifikan dan efek yang signifikan, tetapi plasebonya menunjukkan desa terguncang sudah menurun sebelum gempa, searah dengan efeknya dan lebih besar. Bacaan Paper 1 tetap: efek gempa merusak terhadap laporan perkelahian massal terbatas, dan tandanya tidak dapat ditentukan.
+
+Kode diperiksa dua kali. Pemeriksaan pertama adalah rekonstruksi independen oleh agen terpisah dari data beku. Pemeriksaan kedua menyamakan penaksir tulis-tangan dengan perintah Stata \path{did_multiplegt_dyn} sampai $10^{-7}$ poin persen. Satu kesalahan material ditemukan dan sudah diperbaiki (Bagian~\ref{sec:audit}).
+
+\section{Masalah waktu: PODES dan gempa}\label{sec:waktu}
+
+PODES tidak mencatat kapan perkelahian terjadi. Kepala desa ditanya apakah dalam setahun terakhir ada perkelahian massal. Karena itu luaran gelombang $w$ mengukur jendela 12 bulan sebelum awal pencacahan $w$. Untuk tiap gempa harus ditentukan gelombang mana yang pertama ``melihat'' gempa itu, dan berapa bulan sesudah gempa jendela gelombang itu dibuka.
+
+Aturannya sebagai berikut. Gelombang yang melihat gempa $s$ adalah gelombang pertama yang awal pencacahannya jatuh sesudah tanggal gempa utama. Jarak $h$ adalah bulan dari gempa utama ke awal jendela 12 bulan gelombang itu. Gempa disebut \emph{memotong jendela} bila kejadian terakhir episodenya jatuh di dalam jendela, sehingga sebagian jendela masih sebelum gempa. Gempa disebut \emph{ambigu} bila awal, gempa utama, atau akhir episodenya berjarak $\le 61$ hari dari awal pencacahan mana pun. Batas 61 hari dipakai karena pencacahan berlangsung sekitar sebulan dan tanggal wawancara per desa tidak tersedia.
+
+\begin{table}[h]
+\centering\small
+\caption{Gempa dengan desa terguncang MMI $\geq$ VII sesudah pencacahan 2005, ditempatkan terhadap jadwal PODES}\label{tab:waktu}
+\resizebox{\linewidth}{!}{\input{tab_waktu}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Catatan: ``Jendela dibuka'' = bulan dari gempa utama ke awal jendela ingatan 12 bulan gelombang yang pertama melihat gempa. Label konfigurasi beku untuk episode 94 (``Jawa Tengah 2011'') keliru: pusat gempanya $122{,}7^\circ$ BT, $4{,}65^\circ$ LS, dan keempat desanya di Sulawesi Tenggara. Episode 150 berpusat di Mentawai; 15 dari 18 desanya di Sumatera Utara.}
+\end{table}
+
+Ada tiga akibat dari tabel ini.
+
+Pertama, untuk semua gempa yang dipakai, jendela ingatan dibuka 0,3 sampai 22 bulan sesudah gempa. Tidak ada gempa merusak di dalam panel yang jatuh di dalam jendela ingatan gelombang berikutnya. Efek pada tahun gempa itu sendiri (bulan 0--12) karena itu tidak teridentifikasi dengan PODES. Definisi ``gempa di dalam jendela'' (NA-R) tidak bisa diestimasi sama sekali: semua perpindahan statusnya hanya terjadi di gelombang 2005, yang dibuang sebagai pra-panel.
+
+Kedua, horizon berbeda antargempa. Pidie Jaya, Cianjur, dan Maluku diukur 3,7--5,3 bulan sesudah gempa, sedangkan Lombok dan Palu sekitar 20 bulan sesudahnya. Estimasi gabungan adalah rata-rata atas horizon yang berbeda-beda ini.
+
+Ketiga, gempa Nias (28 Maret 2005) jatuh empat hari sebelum pencacahan 2005. Hari pertama pencacahan 2005 belum terverifikasi dari dokumen BPS primer. Semua desa yang terguncang $\geq$ VII antara April 2001 dan 61 hari sesudah pencacahan 2005 dibuang dari desain bertahap, termasuk Aceh 2004 dan Nias 2005, sehingga hasil tidak bergantung pada tanggal itu.
+
+\section{Empat definisi paparan}\label{sec:definisi}
+
+Notasi: $i$ desa (satuan garis keturunan 2005), $t=1,\dots,7$ urutan gelombang 2005--2024 (bukan tahun kalender; jarak antargelombang tidak sama), $Y_{it}$ laporan perkelahian massal, $M_{is}$ intensitas MMI gempa $s$ di desa $i$, $g(s)$ gelombang yang pertama melihat $s$, dan $\bar m$ ambang perlakuan (utama VII).
+
+\subsection*{Paparan pertama (FE)}
+Perlakuan dimulai pada gelombang yang melihat guncangan $\geq$ VI pertama desa itu sejak 2005, asalkan guncangan pertama itu $\geq \bar m$:
+\begin{equation}
+D^{FE}_{it} = \mathbf{1}\{t \ge G_i\},\qquad G_i = g(s_i^{(1)}) \text{ bila } M_{i s_i^{(1)}} \ge \bar m .
+\end{equation}
+Desa yang guncangan pertamanya di bawah ambang (misalnya MMI VI) disensor sejak gelombang itu, sehingga tidak lagi menjadi pembanding. Desa diperlakukan disensor sejak gelombang yang melihat guncangan $\geq$ VI berikutnya. Estimandnya adalah efek gempa merusak \emph{pertama} $\ell$ gelombang kemudian, tanpa campuran gempa susulan. Dari keempat definisi, inilah yang paling bersih secara konsep. Kelemahannya, pembanding hanya desa yang belum pernah diguncang $\geq$ VI. Di provinsi yang hampir seluruhnya terguncang, pembandingnya menjadi sedikit dan khas.
+
+\subsection*{Paparan menyerap (AB)}
+\begin{equation}
+D^{AB}_{it} = \mathbf{1}\{t \ge G_i\},\qquad G_i = \min\{ g(s) : M_{is} \ge \bar m\}.
+\end{equation}
+Sekali terguncang merusak, desa dianggap terpapar selamanya. Gempa lain sesudahnya dan guncangan pita VI tidak mengubah status. Inilah desain bertahap baku. Estimandnya mencakup efek gempa susulan, dan pembandingnya bisa memuat desa yang ikut diguncang VI oleh gempa yang sama.
+
+\subsection*{Paparan tidak menyerap (NA)}
+\begin{equation}
+D^{NA}_{it} = \mathbf{1}\{\exists s: M_{is}\ge \bar m,\ \text{awal pencacahan } t-1 \le \text{tanggal } s < \text{awal pencacahan } t\}.
+\end{equation}
+Desa ``menyala'' hanya pada gelombang pertama sesudah gempa, lalu ``padam'' bila tidak ada gempa baru. Estimandnya adalah efek dinamis dari nyala pertama, termasuk lintasan sesudahnya. Dalam data ini hanya dua desa yang menyala dua kali, sehingga sesudah koreksi (Bagian~\ref{sec:audit}) hasil NA identik dengan AB.
+
+\subsection*{Paparan episodik (EP)}
+Setiap episode gempa $e$ diperlakukan sebagai eksperimen tersendiri, seperti di desain utama PAP v3. Desa T ($\geq$ VII) dibandingkan dengan desa C (IV--V) di provinsi yang sama, lalu hasil ketujuh episode ditumpuk:
+\begin{equation}
+\beta_{e,k} = \big[\bar Y_{T,w_e^-+1+k} - \bar Y_{T,w_e^-}\big] - \big[\bar Y_{C,w_e^-+1+k} - \bar Y_{C,w_e^-}\big],\qquad \beta_k=\tfrac{1}{E}\textstyle\sum_e \beta_{e,k}.
+\end{equation}
+$k=0$ adalah $\tau$ PAP. Yang baru di sini adalah $k=+1$ (gelombang kedua sesudah gempa) dan lead $k=-2$. Desa dibuang dari $k=+1$ bila gempa lain mengguncangnya $\geq$ VI sejak 36 bulan sebelum jendela pra sampai pencacahan gelombang $k=+1$.
+
+\section{Penaksir DiD dan alasannya}\label{sec:penaksir}
+
+Untuk desain bertahap, regresi TWFE biasa bisa memakai desa yang sudah diperlakukan sebagai pembanding, sehingga efek yang heterogen tercampur dengan bobot negatif. Karena itu dipakai tiga penaksir yang tahan heterogenitas. Ketiganya membandingkan desa yang baru diperlakukan dengan desa yang \emph{belum} diperlakukan.
+
+\textbf{de Chaisemartin--D'Haultf{\oe}uille} \citep{dechaisemartin2024}. Untuk desa yang pertama berpindah status pada $F_i$,
+\begin{equation}
+\mathrm{DID}_\ell = \frac{1}{N_\ell}\sum_{i:\,\text{berpindah}} \Big[(Y_{i,F_i-1+\ell}-Y_{i,F_i-1}) - \overline{(Y_{c,F_i-1+\ell}-Y_{c,F_i-1})}_{c\in\mathcal C_{i\ell}}\Big],
+\end{equation}
+dengan $\mathcal C_{i\ell}$ desa berstatus awal sama yang belum berpindah sampai $F_i-1+\ell$. Dengan opsi \texttt{trends\_nonparam(provinsi)}, pembanding diambil dari provinsi yang sama, paling dekat dengan desain PAP. Penaksir ini satu-satunya yang dibangun untuk perlakuan tidak menyerap. Plasebonya diukur \emph{mundur}:
+\begin{equation}
+\mathrm{Plasebo}_\ell = \frac{1}{N}\sum_i \Big[(Y_{i,F_i-1-\ell}-Y_{i,F_i-1}) - \overline{(Y_{c,F_i-1-\ell}-Y_{c,F_i-1})}\Big].
+\end{equation}
+Nilai positif berarti desa terguncang \emph{sudah menurun} relatif terhadap pembanding sebelum gempa.
+
+\textbf{Callaway--Sant'Anna} \citep{callaway2021} menghitung ATT$(g,t)$ per kohort dengan pembanding belum diperlakukan. Tanpa kovariat, ATT pada $\ell=0$ identik dengan $\mathrm{DID}_1$ dCdH tanpa sel; angkanya memang sama sampai desimal terakhir. Tanda pra-periodenya (\texttt{Tm}) berlawanan dengan plasebo dCdH karena diukur maju.
+
+\textbf{Borusyak--Jaravel--Spiess} \citep{borusyak2024} memperkirakan $Y(0)$ dari observasi yang belum diperlakukan (efek tetap desa dan gelombang, atau desa dan provinsi$\times$gelombang), lalu merata-ratakan selisih $Y-\hat Y(0)$. Penaksir ini efisien bila tren paralel berlaku di \emph{semua} periode pra, dan karena itu lebih rentan bila asumsi itu gagal jauh sebelum gempa.
+
+\section{Inferensi: berapa banyak gempa yang sebenarnya ada?}\label{sec:inferensi}
+
+Ada 69.819 desa, tetapi penugasan perlakuan terjadi di tingkat gempa. Desa-desa yang diguncang satu gempa tidak independen: guncangan, bantuan, dan liputannya sama. Hanya tujuh gempa yang menyumbang $\geq 20$ desa diperlakukan pada ambang VII. Galat baku klaster kabupaten (0,4--1,1 poin pada $\ell=0$) memperlakukan 400-an kabupaten seolah independen, sehingga terlalu sempit.
+
+Inferensi utama karena itu memakai jackknife buang-satu-gempa (CV3; \citealp{mackinnon2023}). Untuk setiap gempa $e$ yang menyumbang pada estimand tertentu, semua desa yang perlakuannya berasal dari $e$ dibuang, estimasinya diulang, lalu
+\begin{equation}
+\widehat{\mathrm{SE}}_{CV3} = \Big[\tfrac{E-1}{E}\textstyle\sum_e(\hat\theta_{(-e)}-\bar\theta)^2\Big]^{1/2},
+\end{equation}
+dengan selang $t(E^*-1)$, di mana $E^*$ = jumlah gempa yang menyumbang $\ge 20$ desa diperlakukan.
+
+\section{Hasil empat definisi}\label{sec:d3}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Efek pada gelombang pertama yang melihat gempa ($\ell=0$), ambang VII, poin persen}\label{tab:d3}
+\resizebox{\linewidth}{!}{\input{tab_d3}}
+\par\smallskip\parbox{0.97\linewidth}{\footnotesize Catatan: Dasar (rata-rata luaran desa diperlakukan pada gelombang sebelum gempa): FE \dasarFE\%, AB \dasarAB\%, NA \dasarNA\%. Selang tanpa label = jackknife buang-satu-gempa (CV3), $t(E^*-1)$; ``klaster kab.'' = galat baku klaster kabupaten, terlalu sempit untuk inferensi (Bagian~\ref{sec:inferensi}). Plasebo 1 dCdH dan lead EP diukur mundur: positif = desa terguncang sudah menurun sebelum gempa. NA identik dengan AB sesudah koreksi kode.}
+\end{table}
+
+Tabel~\ref{tab:d3} memuat tiga pelajaran.
+
+\emph{Tanda bergantung pada satu gempa, dan gempanya berbeda menurut definisi.} Paparan pertama positif karena Sumatera Barat 2009. Pada definisi ini pembanding di Sumatera Barat hanya 21 desa yang belum pernah diguncang $\geq$ VI. Rata-rata konfliknya 11,1\% pada 2008 dan turun 7,1 poin pada 2011, gambaran klasik regresi ke rata-rata. Masalah 20 desa pembanding yang sama sudah tercatat di PAP. Tanpa Sumatera Barat, paparan pertama menjadi negatif. Paparan menyerap tetap negatif ketika gempa mana pun dibuang, tetapi besarnya ditopang Palu: tanpa Palu, estimasinya $-0{,}26$. Di sini pembanding Sumatera Barat menjadi 301 desa, termasuk desa yang diguncang VI oleh gempa yang sama. Desa-desa itu sebagian ikut terpapar, sehingga kontrasnya condong ke nol.
+
+\emph{Pembanding nasional: plasebo besar.} Dengan seluruh Indonesia sebagai pembanding, plasebo 1 bernilai 2,5--3 poin. Dengan galat baku klaster kabupaten (sekitar 0,7) angka itu signifikan, tetapi dengan jackknife tingkat gempa, yang merupakan inferensi utama analisis ini, uji pra-tren gabungannya tidak menolak ($p$ 0,50--0,58). Jadi data tidak membuktikan pelanggaran tren, tetapi plasebo sebesar itu, lebih besar dari estimasi sesudah gempa, membuat estimasi nasional ($-0{,}8$ sampai $-1{,}6$) sulit dibaca sebagai efek gempa. Pembanding provinsi yang sama memperkecil plasebo ini, tetapi tidak menghilangkannya.
+
+\emph{Galat baku klaster kabupaten menyesatkan.} Estimasi BJS dengan efek tetap desa dan gelombang ($-1{,}5$) tampak sangat signifikan dengan galat baku kabupaten. Namun penaksir yang sama dengan efek tetap provinsi$\times$gelombang membalik tanda pada paparan pertama, dan pada estimator imputasi tipe PAP, galat baku jackknife atas episode (1,6--1,8 poin) sekitar empat kali galat baku kabupaten spesifikasi efek tetap desa dan gelombang.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Desain episodik per episode (poin persen); jendela = bulan dari gempa ke awal jendela ingatan}\label{tab:ep}
+\resizebox{\linewidth}{!}{\input{tab_ep}}
+\end{table}
+
+Horizon kedua ($k=+1$, jendela dibuka 42--57 bulan sesudah gempa) juga tidak mengubah apa pun. Rata-ratanya positif tetapi selangnya lebar, dan $k=+1$ Pidie Jaya jatuh pada pencacahan 2021, masa COVID-19.
+
+\section{Kisi spesifikasi: mencari spesifikasi yang kausal}\label{sec:kisi}
+
+Pertanyaannya: adakah spesifikasi yang tren paralelnya meyakinkan dan efeknya nyata? Untuk menjawabnya tanpa terjebak positif palsu, seluruh kisi dan aturan bacanya ditulis di log deviasi \emph{sebelum} dijalankan. Bila puluhan spesifikasi dicoba lalu yang ``terbaik'' dipilih, beberapa sel pasti signifikan secara kebetulan. Dengan $\alpha=5\%$, kira-kira satu dari dua puluh.
+
+\textbf{Dimensi kisi.} Definisi (FE, AB, NA) $\times$ ambang (VI, VII, VIII) $\times$ pembanding $\times$ horizon ($\ell=0,1$), ditambah sel episodik. Pembanding:
+\begin{itemize}\setlength\itemsep{0pt}
+\item C1 provinsi sama; C2 nasional;
+\item C3 kabupaten sama, untuk tren lokal;
+\item C4 provinsi $\times$ status konflik 2005, dan C5 provinsi $\times$ luaran tepat sebelum gempa, keduanya untuk regresi ke rata-rata;
+\item C6 hanya desa yang suatu saat diperlakukan, untuk seleksi lokasi;
+\item C7 jejak gempa (desa yang pernah merasakan MMI $\geq$ IV);
+\item C8 provinsi $\times$ zona rawan gempa tinggi;
+\item C9 provinsi $\times$ pesisir $\times$ perkotaan;
+\item C10 desa dalam 50 km dari desa terguncang.
+\end{itemize}
+
+\textbf{Aturan baca.} Sebuah sel dihitung sebagai bukti kausal hanya bila keempat syarat ini terpenuhi:
+\begin{enumerate}\setlength\itemsep{0pt}
+\item uji bersama plasebo 1--2 tidak menolak tren paralel ($p>0{,}10$);
+\item uji koefisien plasebo pertama cukup kuat untuk mendeteksi pelanggaran sebesar efeknya, yaitu MDE pra-tren $\le |\text{efek}|$;
+\item efeknya tetap berbeda dari nol sesudah koreksi Benjamini--Hochberg atas semua sel \citep{benjamini1995};
+\item tandanya tidak berbalik ketika satu gempa dibuang.
+\end{enumerate}
+Syarat kedua penting. Uji pra-tren yang ``tidak signifikan'' hanya bermakna bila uji itu mampu melihat tren yang relevan \citep{roth2022}. Dengan tujuh gempa, uji pra-tren pada ambang VII hanya bisa mendeteksi tren sekitar 7--11 poin, dua sampai tiga kali rata-rata dasarnya. Uji yang selemah itu hampir selalu ``lolos''.
+
+\textbf{Hasil.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Sel yang dijalankan: \kisisel{}, dengan \kisiselestimasi{} di antaranya bisa diestimasi.
+\item $p<0{,}05$: \kisipnollima{} sel, padahal kebetulan saja diharapkan sekitar \kisiharap{}.
+\item Lolos koreksi uji berganda: \kisibh{}.
+\item Lolos uji pra-tren: \kisipre{} sel.
+\item Uji pra-trennya cukup kuat: \kisidaya{}.
+\item Memenuhi keempat syarat: \kisisemua{}.
+\end{itemize}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Semua sel dengan $p<0{,}10$ (dari \kisisel{} sel)}\label{tab:teratas}
+\resizebox{\linewidth}{!}{\input{tab_kisi_teratas}}
+\par\smallskip\parbox{0.97\linewidth}{\footnotesize Catatan: $p$ BH = $p$ terkoreksi Benjamini--Hochberg atas semua sel; MDE pra = pelanggaran terkecil pada koefisien plasebo pertama yang dapat dideteksi uji koefisien itu (daya 80\%). NA ambang VII identik dengan AB ambang VII.}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Paparan menyerap, ambang VII, $\ell=0$: semua varian pembanding}\label{tab:pembanding}
+\resizebox{\linewidth}{!}{\input{tab_pembanding_ab7}}
+\end{table}
+
+Tabel~\ref{tab:pembanding} memperlihatkan pola yang konsisten. Untuk paparan menyerap ambang VII, semua varian pembanding memberi titik negatif antara $-0{,}85$ dan $-1{,}85$ poin, kecuali C6 yang hanya memakai desa yang kelak terguncang. Selangnya hampir selalu memuat nol, dan plasebo 1 selalu positif (1,05--2,98 poin). Pada paparan pertama dengan ambang yang sama, estimasinya tersebar dari $-5{,}63$ sampai $+1{,}89$. Artinya desa terguncang sudah menurun sebelum gempa, kira-kira sebesar ``efek''-nya.
+
+\section{Kandidat terkuat dan mengapa belum kausal}\label{sec:kandidat}
+
+Sel yang paling meyakinkan adalah paparan menyerap, ambang VII, dengan pembanding desa seprovinsi yang tingkat konfliknya sama tepat sebelum gempa (C5). Hasilnya $-1{,}08$ poin dengan selang $[-1{,}92;\,-0{,}24]$. Plasebo pertamanya $+1{,}55$, dan uji gabungan kedua plasebo tidak signifikan ($p=0{,}84$). Bila tiap gempa dibuang bergantian, estimasinya tetap di antara $-0{,}95$ dan $-1{,}41$. Sekitar tiga perempat efeknya ($-0{,}79$ dari $-1{,}08$) berasal dari 1.474 desa yang tidak berkonflik tepat sebelum gempa: desa terguncang lebih jarang \emph{memulai} perkelahian baru ($-0{,}82$ poin) dibanding desa seprovinsi yang sama-sama tanpa konflik.
+
+Sel ini tetap belum bisa disebut kausal, karena tiga alasan.
+
+\begin{enumerate}
+\item \emph{Plasebonya searah dan lebih besar dari efeknya.} Plasebo 1 bernilai $+1{,}55$. Dengan tingkat konflik yang sama di gelombang tepat sebelum gempa, desa terguncang ternyata punya konflik lebih tinggi satu gelombang sebelumnya. Desa-desa itu sudah berada di lintasan menurun. Bila penurunan berlanjut dengan laju yang sama, lintasan itu saja sudah menghasilkan $-1{,}08$ tanpa peran gempa. Ini persis masalah yang dibahas \citet{daw2018}: mencocokkan pada luaran pra-periode bisa menghasilkan ``efek'' dari regresi ke rata-rata. Dalam kerangka \citet{rambachan2023}, cukup tren pra yang berlanjut dengan besar yang sama untuk menghapus efek ini.
+\item \emph{Plasebonya ``tidak signifikan'' hanya karena galatnya besar.} Uji itu baru bisa mendeteksi tren sekitar 11 poin. Tanpa Palu, plasebo itu berbalik menjadi $-1{,}13$, tanpa Sumatera Barat menjadi $+3{,}46$. Tren pra-gempa tidak diketahui, bukan terbukti nol.
+\item \emph{Sel ini satu dari \kisiselestimasi{}.} Sesudah koreksi uji berganda, $p$-nya menjadi sekitar 0,8. Pembanding yang bersaing secara wajar dengan C5 (C4, C7, C8, C9) memberi titik serupa, tetapi selangnya memuat nol.
+\end{enumerate}
+
+Yang bisa dikatakan jujur: pada ambang VII, titik estimasi untuk hampir semua pembanding yang masuk akal berada di sekitar $-1$ sampai $-2$ poin. Namun desa terguncang sudah menurun sebelum gempa dengan besar yang mirip, dan data PODES dengan tujuh gempa tidak dapat memisahkan kedua hal itu.
+
+\section{Daya uji pra-tren: paket \texttt{pretrends} \citep{roth2022}}\label{sec:roth}
+
+Paket \texttt{pretrends} menjawab dua pertanyaan. Pertama, tren linear sebesar apa yang akan lolos dari uji pra-tren? Kedua, bila tren seperti itu memang ada, berapa nilai harapan estimasi sesudah gempa \emph{dengan syarat} uji pra-tren lolos? Paket ini menganggap uji lolos bila tidak ada satu pun koefisien pra-periode yang signifikan secara individual ($|t|\le 1{,}96$). Inputnya koefisien studi peristiwa dan kovarians jackknife-nya. Untuk desain utama, input diambil dari keluaran beku PAP v3. Untuk sel kisi, input dihitung dari penaksir dCdH yang sama dengan kisi. Paket dipasang dari kode sumber di GitHub, sesudah kodenya dibaca, lalu divalidasi pada contoh README-nya: hasilnya cocok sampai empat desimal.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Tren linear yang lolos uji pra-tren dan nilai harapan estimasi sesudah lolos (poin persen)}\label{tab:roth}
+\resizebox{\linewidth}{!}{\input{tab_pretrends}}
+\par\smallskip\parbox{0.97\linewidth}{\footnotesize Catatan: tren hipotetis linear dalam waktu peristiwa (gelombang), menurun, dengan acuan $t=-1$. ``Terdeteksi 50\%/80\%'' = tren yang ditangkap uji pra-tren dengan peluang itu; ``lewat plasebo teramati'' = tren yang tepat melewati koefisien $t=-2$. Tren di $t=0$ = bias yang ditimbulkan tren itu pada estimasi pertama sesudah gempa; $E[\hat\beta_0\mid$lolos$]$ = nilai harapan estimasi bila uji pra-tren lolos; LR = seberapa lebih mungkin koefisien pra-periode teramati di bawah tren itu dibanding di bawah tren paralel. Pada L3, tren yang melewati koefisien $t=-2$ ditolak oleh koefisien $t=-4$ dan $t=-3$ (LR $\approx 0$), sehingga nilai harapannya tidak terdefinisi.}
+\end{table}
+
+Ada empat hal yang terlihat di Tabel~\ref{tab:roth}.
+
+\emph{Sel terkuat dapat dijelaskan seluruhnya oleh tren.} Tren yang melewati plasebo sel C5 (turun 1,55 poin per gelombang) hanya terdeteksi dengan peluang 0,16. Bila tren itu ada dan uji lolos, estimasi yang diharapkan adalah $-1{,}53$ poin, lebih negatif dari estimasi aktual $-1{,}08$. Data pra-periode juga sama mungkinnya di bawah tren itu dan di bawah tren paralel (LR 1,07). Jadi estimasi $-1{,}08$ tidak memberi bukti apa pun melampaui tren yang sudah berjalan.
+
+\emph{Pembanding provinsi sama: kesimpulan serupa.} Tren yang melewati plasebonya (turun 1,25) memberi harapan $-1{,}07$, hampir sama dengan estimasi $-1{,}24$.
+
+\emph{Desain utama L1: uji pra-tren hampir buta.} Uji itu baru menangkap separuh waktu tren sebesar 4,22 poin per gelombang, di atas rata-rata dasarnya (3,62\%). Cek silang dengan simulasi PAP cocok: terhadap tren yang membiaskan $\tau$ sebesar dasar, paket memberi daya 0,39, simulasi PAP 0,40.
+
+\emph{Arah distorsi sesudah lolos uji tidak diketahui.} Dengan kovarians jackknife, lead dan kontras sesudah gempa berkorelasi negatif antarepisode. Episode dengan lead positif cenderung punya kontras negatif: Palu $+11{,}75$ lalu $-6{,}91$, Lombok $+3{,}65$ lalu $-4{,}09$, Sumatera Barat $-2{,}56$ lalu $+9{,}14$. Inilah jejak tren per episode yang berlanjut. Di bawah kovarians ini, lolos uji pra-tren menarik estimasi ke arah nol. Simulasi PAP, yang memakai model tingkat acak independen, memberi arah sebaliknya. Dengan enam episode, arah distorsi ini tidak dapat dipastikan.
+
+\section{Pemeriksaan kode}\label{sec:audit}
+
+Kode diperiksa dengan dua cara yang saling bebas.
+
+\textbf{Rekonstruksi independen.} Agen terpisah membangun ulang paparan dan angka kunci dari data beku tanpa memakai skrip analisis. Hasilnya cocok persis untuk tabel waktu, ukuran kohort, kontras $2\times2$ provinsi dan nasional, desain episodik ($\tau=-0{,}2307$), rumus CV3, dan pemetaan koefisien.
+
+\textbf{Penaksir tulis-tangan lawan Stata.} Penaksir dCdH yang dipakai untuk kisi (Python) mereproduksi \texttt{did\_multiplegt\_dyn} untuk 30 angka (efek 1--3 dan plasebo 1--2, tiga definisi, dua pembanding). Selisih maksimumnya kurang dari $2\times10^{-7}$ poin. Kontras $2\times2$ per kohort yang dihitung manual juga mereproduksi angka Stata.
+
+\textbf{Kesalahan yang ditemukan dan diperbaiki.}
+\begin{enumerate}
+\item \emph{Material.} Pada definisi tidak menyerap, gempa Nias (ambigu, empat hari sebelum pencacahan 2005) hanya mengosongkan luaran 2005. Akibatnya 2.860 desa yang baru terguncang $\geq$ VII masuk sebagai pembanding mulai 2008, termasuk 1.028 desa Aceh yang menjadi pembanding Pidie Jaya. Estimasi NA bergeser dari $-1{,}34$ ke $-1{,}24$ sesudah diperbaiki.
+\item Selang CV3 versi pertama tidak konsisten antara CSV dan catatan. Replikat jackknife dari gempa yang tidak menyumbang pada estimand tertentu juga ikut dihitung, sehingga selangnya terlalu sempit. Sekarang SE dihitung hanya atas gempa yang menyumbang, dengan $t(E^*-1)$.
+\item Label pra-periode mencampur plasebo dCdH (mundur) dan \texttt{Tm} csdid (maju), padahal tandanya berlawanan. Label kini dibedakan per penaksir.
+\item Dua penyimpangan kecil pada FE: guncangan pertama pita VI yang ambigu disensor alih-alih dibuang, dan guncangan VI dalam 61 hari sesudah pencacahan 2005 terlewat. Efeknya kurang dari 0,001 poin.
+\item Pada keluaran Stata pertama, baris-baris NA-R (12 baris) berisi hasil basi dari estimasi sebelumnya, karena \texttt{did\_multiplegt\_dyn} gagal tanpa kode galat. Baris itu dibuang dengan asersi.
+\end{enumerate}
+Semua koreksi dicatat di log deviasi sebelum dijalankan ulang.
+
+\section{Kesimpulan dan langkah yang bisa memberi bukti lebih kuat}
+
+Tidak ada definisi paparan, ambang, atau pembanding yang memberi efek kausal yang dapat dipertahankan. Pola yang paling konsisten adalah titik negatif sekitar 1--2 poin pada paparan menyerap ambang VII. Namun desa terguncang sudah menurun sebelum gempa dengan besar yang serupa. Dengan tujuh gempa, uji pra-tren tidak cukup kuat untuk memisahkan efek dari lanjutan tren. Bacaan Paper 1 tetap: efeknya terbatas, tandanya tak tentu.
+
+Jalan menuju jawaban yang lebih tajam bukan memilih spesifikasi, melainkan menambah informasi:
+\begin{itemize}\setlength\itemsep{0pt}
+\item lebih banyak gempa, yaitu desain global berbasis grid sesuai keputusan G0;
+\item luaran dengan tanggal kejadian (SNPK atau ACLED bulanan), supaya tren pra dapat diukur dengan banyak titik dan efek tahun gempa teridentifikasi;
+\item batas sensitivitas HonestDiD \citep{rambachan2023} untuk sel C5, yang menyatakan seberapa besar pelanggaran tren yang masih memungkinkan efek negatif.
+\end{itemize}
+
+\section*{Berkas}
+Semua jalur relatif terhadap folder \texttt{2. paper 1/v2\_fable}.
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item Rancangan dan log: \path{quality_reports/plans/2026-11-13_paparan_alternatif_did.md}; \path{quality_reports/log_deviasi_v3.md} (D3, D4, D5, koreksi).
+\item Kode (folder \texttt{1. dofiles}): \path{d10_paparan_alternatif_v3.py}, \path{d11_did_paparan_v3.do}, \path{d11b_na_arah_v3.do}, \path{d12_ringkas_paparan_v3.py}, \path{d13_dcdh.py}, \path{d13_kisi_spesifikasi_v3.py}, \path{d14_varian_pembanding_v3.py}, \path{d15_tabel_penjelasan_v3.py}, \path{d17_input_pretrends_v3.py}, \path{d17_pretrends_v3.R}.
+\item Keluaran (folder \texttt{5. output/tables}): \path{d12_ringkasan_paparan_v3.csv}, \path{d13_kisi_v3.csv}, \path{d14_gabungan_v3.csv} (semua sel).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{pustaka}
+\end{document}

@@ -1,0 +1,160 @@
+\section{Apakah asumsi Borusyak--Hull terpenuhi?}
+\label{sec:asumsi}
+
+Bagian ini memeriksa setiap asumsi desain dengan uji yang diusulkan Borusyak dan Hull (2023) sendiri, ditambah dua pemeriksaan khusus kasus gempa. Semua uji dicatat di log deviasi (D126, D126a, D127) sebelum dijalankan, dan semuanya dilaporkan. Uji memakai indeks 3 (utama) dan indeks 5, Model 1, spesifikasi 2 kecuali disebut lain. Tarikan dasar memakai aliran acak yang sama dengan RI laporan, sehingga $p$ RI laporan terulang tepat. Kode Python juga diperiksa silang dengan \texttt{reghdfe} dan \texttt{ivreghdfe} di Stata, dan hasilnya sama sampai empat desimal: reduced form \stRfTiga, IV \stIvTiga{} (Lampiran~\ref{lamp:stata}). Tidak ada perintah Stata, R, atau Python yang siap pakai untuk \emph{recentering} umum. Paket yang ada (\texttt{ssaggregate} di Stata, \texttt{ssBartik} di R) hanya untuk \emph{shift-share} linear, jadi paparan harapan selalu dihitung sendiri lalu dimasukkan ke perintah IV biasa.
+
+\paragraph{Apa yang dituntut.} Ada tiga asumsi. Asumsi 1, eksogenitas guncangan, menggabungkan dua syarat: guncangan memengaruhi konflik hanya lewat indeks (\emph{exclusion}), dan waktu rangkaian gempa tidak berkaitan dengan faktor tak teramati setelah letak dan ciri gempa dipegang tetap (\emph{as-good-as-random}). Asumsi 2 menuntut proses pengacakan yang benar, yaitu sebaran sejarah gempa pengganti yang sama mungkinnya dengan sejarah sebenarnya. Asumsi 3, ketergantungan lemah, menuntut banyak guncangan yang saling terpisah. Bila asumsi 3 lemah, estimator tetap terpusat dengan benar, tetapi inferensi harus memakai RI.
+
+\begin{table}[H]
+\centering
+\caption{Status asumsi Borusyak--Hull untuk indeks 3 (dan 5)}
+\label{tab:bhstatus}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}}
+\toprule
+Asumsi & Uji dan hasil & Status \\
+\midrule
+Relevansi & Tahap pertama \utPi, $F$ \utF. Kemiringan di bawah 1 mencerminkan korelasi instrumen dengan $\mu$ di dalam sampel (lihat Asumsi 2). & Terpenuhi \\
+\addlinespace
+1a. Waktu gempa seacak undian & Ciri desa 2011 tidak memprediksi paparan pasca-2011 yang di-\emph{recenter} ($p$ RI gabungan \balPTiga; indeks 5 \balPLima). Desa berkonflik 2011 sedikit lebih terpapar daripada harapan ($p$ RI \balKonPTiga). & Sebagian besar terpenuhi; uji perlu versi permutasi bersyarat \\
+\addlinespace
+1b. \emph{Exclusion} & Tidak dapat diuji; jalur tsunami, bantuan, dan relokasi ikut terbawa. & Asumsi; menentukan tafsiran \\
+\addlinespace
+2. Proses pengacakan & Rata-rata stok seluruh periode wajar ($p$ \rSatuPTiga), tetapi stok 2011 jauh di atas harapan ($p$ \rDuaSatuPTiga) dan instrumen berkorelasi dengan $\mu$ setelah FE ($p$ \rMuPTiga). & Tidak sepenuhnya terpenuhi \\
+\addlinespace
+3. Ketergantungan lemah & Rangkaian efektif \effNTiga{} (indeks 5 \effNLima); \seqHalfTiga{} rangkaian memegang separuh variasi. & Lemah; RI wajib \\
+\addlinespace
+Bobot efek heterogen & Bobot \emph{ex ante} negatif \wNegTiga\%; lima provinsi memegang 80\% bobot, Aceh terbesar. & Hampir cembung; estimand terpusat \\
+\addlinespace
+Sampel predetermined & Lembar peta KRB disusun \krbThnMin--\krbThnMax{} dengan katalog dan sejarah gempa sampai tahun itu; tahun belum diketahui untuk \krbThnUnk\% sampel. & Tidak untuk gempa 2000 sampai tahun peta; ya untuk gempa sesudahnya \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Apakah \emph{recentering} masih perlu setelah \emph{fixed effects}?} Gambar~\ref{fig:aktualharapan} menunjukkan $R^2$ pooled \rDuaPool, tetapi yang relevan untuk model kita adalah variasi sesudah FE. Tabel~\ref{tab:rdua} memperlihatkan bahwa FE satuan dan provinsi $\times$ gelombang sudah menyerap sebagian besar perbedaan letak: hanya \sisaFeDua\% variansi stok indeks 3 yang tersisa. Di dalam sisa itu, paparan harapan masih menjelaskan \rDuaFeDua{} variasi, dan kemiringannya negatif (\miringFeDua). Penyebabnya, sejarah gempa yang terjadi menumpuk rangkaian besar di awal periode, sedangkan paparan harapan tumbuh merata. Jadi \emph{recentering} tetap mengubah variasi yang dipakai, dan perbedaan antara TWFE biasa (\utBiasa) dan versi \emph{recentered} (\utB) berasal dari sini.
+
+\begin{table}[H]
+\centering
+\caption{Seberapa jauh paparan harapan menjelaskan paparan aktual, sebelum dan sesudah FE}
+\label{tab:rdua}
+\input{tab_q11_r2}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Regresi stok aktual pada paparan harapan (2.000 katalog), \utPop{} satuan $\times$ 5 sensus. Variansi $G$ tersisa: bagian variansi pooled yang tidak terserap FE. Antar-satuan: rata-rata lima sensus setiap satuan.
+\end{minipage}
+\end{table}
+
+\subsection{Asumsi 2: apakah proses pengacakan cocok dengan data?}
+
+Bila prosesnya benar, sejarah gempa yang terjadi hanyalah satu tarikan dari proses itu, sehingga ringkasan apa pun dari sejarah itu harus tampak biasa di antara tarikan (BH 2023, \S3.5). Uji pertama memeriksa rata-rata stok. Uji kedua memeriksa apakah instrumen yang di-\emph{recenter} tidak berkorelasi dengan $\mu$.
+
+\begin{table}[H]
+\centering
+\caption{Uji spesifikasi proses pengacakan}
+\label{tab:bhproses}
+\input{tab_bh_proses}
+\end{table}
+
+Rata-rata stok seluruh periode masih wajar ($p$ RI \rSatuPTiga{} untuk indeks 3, \rSatuPLima{} untuk indeks 5). Masalahnya ada pada urutan waktu. Pada sensus 2011, rata-rata stok indeks 3 yang terjadi \rDuaSatuObsTiga, sedangkan rata-rata tarikan \rDuaSatuMuTiga{} ($p$ RI \rDuaSatuPTiga; 2014 $p$ \rDuaEmpatPTiga). Setelah FE, instrumen berkorelasi negatif dengan $\mu$ ($p$ RI \rMuPTiga). Korelasi inilah yang membuat kemiringan tahap pertama \utPi{} dan bukan 1. Dengan desain yang benar, kemiringan itu sama dengan 1 ditambah kovarians instrumen dan $\mu$ dibagi variansi instrumen, dan nilai yang terjadi menyimpang dari 1 karena kovarians itu.
+
+Sumbernya terlihat di Tabel~\ref{tab:bhrangkaian}. Sejarah sebenarnya menumpuk rangkaian besar zona Sunda pada 2004--2010 (Aceh 2004, Nias 2005, Simeulue 2008). Proses pengacakan kita memperlakukan setiap rangkaian sebagai guncangan yang berdiri sendiri, sehingga rangkaian besar tersebar acak sepanjang 1990--2024 dan tarikan jarang menghasilkan penumpukan seperti itu. Laju rangkaian secara keseluruhan tidak berubah antarperiode (\katObs{} kepala rangkaian 1990-an dari \katN, harapan \katExp, $p$ \katP), dan uji ruang--waktu Mantel tidak menemukan pengelompokan di antara ribuan rangkaian kecil ($p$ \mantelP; Lampiran~\ref{lamp:katalog}). Jadi masalahnya terbatas pada segelintir gempa besar yang datang berkelompok.
+
+Karena indeks linear dalam bobot waktu setiap rangkaian, paparan harapan hanya bergantung pada sebaran tanggal masing-masing rangkaian, dan dapat dihitung eksak tanpa simulasi. Paparan harapan eksak berkorelasi \muKorTiga{} dengan paparan harapan 2.000 tarikan yang dipakai laporan. Kalau setiap rangkaian tetap bisa jatuh kapan saja di zonanya, paparan harapan tetap benar walaupun rangkaian besar datang berkelompok. Yang terganggu adalah sebaran nol RI: ia menganggap rangkaian saling bebas, sehingga mungkin terlalu sempit dan $p$ RI terlalu kecil.
+
+\subsection{Asumsi 1: keseimbangan dan \emph{exclusion}}
+
+Paparan dari gempa \emph{sesudah} awal pencacahan 2011, setelah di-\emph{recenter}, seharusnya tidak berkaitan dengan ciri desa 2011 (Tabel~\ref{tab:bhseimbang}).
+
+\begin{table}[H]
+\centering
+\caption{Uji keseimbangan: paparan pasca-2011 pada ciri desa 2011}
+\label{tab:bhseimbang}
+\input{tab_bh_seimbang}
+\end{table}
+
+Secara gabungan ciri 2011 tidak memprediksi paparan yang di-\emph{recenter} ($p$ RI \balPTiga{} untuk indeks 3, \balPLima{} untuk indeks 5). Satu ciri patut dicatat. Desa yang melaporkan perkelahian massal pada 2011 menerima guncangan pasca-2011 sedikit lebih banyak daripada harapan (koefisien \balKonBTiga, $p$ RI \balKonPTiga). Konflik desa cenderung kembali ke rata-rata, jadi ketidakseimbangan ini dapat menarik koefisien ke arah negatif. Ini cocok dengan uji di bagian~\ref{sec:2021}: dengan FE konflik 2011 $\times$ gelombang, koefisien turun menjadi \tdKonf.
+
+Uji ini punya keterbatasan. Paparan harapannya dihitung dari proses yang juga mengacak rangkaian sebelum 2011, padahal ciri 2011 bisa sudah terpengaruh gempa 2000--2011 (misalnya penduduk Aceh sesudah 2004). Versi yang lebih bersih hanya mengacak rangkaian sesudah awal pencacahan 2011 dan membiarkan sejarah sebelumnya tetap. Uji itu belum dijalankan.
+
+Tabel yang sama memperlihatkan mengapa SE klaster tidak dapat dipakai. Dengan SE klaster kabupaten hampir semua ciri tampak tidak seimbang, padahal menurut RI tidak. Gempa mengguncang desa-desa yang berdekatan sekaligus, sehingga ketergantungan antardesa melampaui batas kabupaten. Pada estimasi utama, indeks 5 memberi $p$ klaster \rfKlasPLima{} tetapi $p$ RI \rfPLima.
+
+Bagian \emph{exclusion} tidak dapat diuji. Gempa dapat memengaruhi konflik lewat jalur yang tidak sebanding dengan PGA ramalan, misalnya tsunami, bantuan, dan relokasi. Koefisien karena itu dibaca sebagai dampak gempa sebagaimana diringkas indeks, bukan dampak guncangan tanah murni. Asumsi 1 menjamin bahwa guncangan COVID-19 tidak berkaitan dengan waktu gempa dalam harapan, tetapi dengan sedikit guncangan efektif, kebetulan tetap mungkin.
+
+\subsection{Asumsi 3: berapa banyak guncangan yang sebenarnya?}
+
+Instrumen yang di-\emph{recenter} dapat dipecah eksak menjadi sumbangan setiap rangkaian (Tabel~\ref{tab:bhrangkaian}). Walaupun \seqNTiga{} rangkaian menyumbang ke indeks 3, jumlah rangkaian efektifnya hanya \effNTiga, dan \seqHalfTiga{} rangkaian sudah memegang separuh variasi pengidentifikasi. Sumbangan ke koefisien juga tidak sebanding dengan sumbangan ke variasi. Gempa Palu, 28 September 2018 ($M_w$ 7,5), hanya memegang \topRfSTiga\% variasi indeks 3, tetapi menyumbang \topRfBTiga{} dari koefisien \rfExTiga{} (dengan paparan harapan eksak). Ini cocok dengan bagian~\ref{sec:ketahanan}: tanpa rangkaian Palu, indeks utama menjadi \paluB{} ($p$ RI \paluP), paling lemah di antara sepuluh rangkaian yang dibuang.
+
+\begin{table}[H]
+\centering
+\caption{Sumbangan rangkaian gempa ke instrumen dan ke koefisien}
+\label{tab:bhrangkaian}
+\input{tab_bh_rangkaian}
+\end{table}
+
+\subsection{Selang kepercayaan IV dan pilihan statistik RI}
+
+Selang IV yang benar menurut Borusyak dan Hull adalah himpunan semua nilai $b$ yang tidak ditolak uji RI dengan statistik $T(b)=\sum_i\tilde z_i(y_i-bx_i)$ setelah FE. Untuk indeks 3 himpunannya [\ciLoTiga; \ciHiTiga]; tanpa 2021 [\ciNoLoTiga; \ciNoHiTiga], yang mencakup nol (Tabel~\ref{tab:bhci}). Pita $b\pm$ kuantil yang dipakai laporan sebelumnya hanyalah pendekatan dan diganti himpunan ini.
+
+\begin{table}[H]
+\centering
+\caption{Reduced form, IV, dan himpunan kepercayaan RI}
+\label{tab:bhci}
+\input{tab_bh_ci}
+\end{table}
+
+Dua statistik RI memberi $p$ yang berbeda. Statistik koefisien yang dipakai laporan menormalkan setiap tarikan dengan variasinya sendiri; statistik kovarians anjuran Borusyak dan Hull tidak. Pada $b=0$, statistik kovarians memberi $p$ \ivPnolTiga{} untuk indeks 3 (statistik koefisien \rfPTiga) dan \ivPnolLima{} untuk indeks 5 (statistik koefisien \rfPLima). Skala instrumen indeks 5 yang terjadi berada pada persentil \zPctLima{} di antara tarikan (indeks 3: \zPctTiga; Lampiran~\ref{lamp:katalog}). Jadi statistik kovarians mudah menolak hanya karena skala. Karena keganjilan skala ini berasal dari penumpukan rangkaian besar yang tidak ditangkap proses pengacakan, $p$ statistik koefisien yang lebih besar dipakai sebagai $p$ utama. Rumus $p$ dengan koreksi $(1+k)/(B+1)$ tidak mengubah bintang mana pun; indeks 2 tepat di batas 10\%.
+
+\subsection{Bobot estimand}
+
+Dengan efek yang berbeda antardesa, koefisien adalah rata-rata berbobot efek desa--gelombang. Bobotnya dapat dihitung dari tarikan (Tabel~\ref{tab:bhbobot}). Hanya \wNegTiga\% bobot \emph{ex ante} yang negatif (\emph{ex post} \wNegPostTiga\%), sesuai Borusyak dan Hull (2024): bobot dalam sampel boleh negatif, tetapi bobot harapannya hampir cembung. Sebaran bobotnya: \wProvTiga. Lima provinsi memegang 80\% bobot, dan sensus 2021 \wTwentyOneTiga\%. Estimand terutama menggambarkan desa di Aceh dan beberapa provinsi timur.
+
+\begin{table}[H]
+\centering
+\caption{Bobot estimand per gelombang dan provinsi}
+\label{tab:bhbobot}
+\input{tab_bh_bobot}
+\end{table}
+
+\subsection{Ketahanan ganda: proses lain dan kontrol paparan harapan}
+
+Tiga proses pengacakan alternatif ditetapkan sebelum dihitung. P1 hanya menukar tanggal di antara rangkaian sejak 2000, sehingga katalog 1990-an yang mungkin kurang lengkap tidak dipakai. P2 menukar di dalam zona dan jenis sumber. P3 menukar lintas semua zona. Borusyak dan Hull (2023, \S5) juga menganjurkan, untuk eksperimen alami, mengontrol paparan harapan alih-alih (atau selain) mengurangkannya, dan mengontrol beberapa paparan harapan sekaligus: bias hilang bila salah satu proses benar.
+
+\begin{table}[H]
+\centering
+\caption{Proses pengacakan alternatif dan kontrol paparan harapan}
+\label{tab:bhalternatif}
+\input{tab_bh_alternatif}
+\end{table}
+
+Untuk indeks 3, versi \emph{recentered} stabil antarproses (\altMinTiga{} sampai \altMaxTiga, $p$ RI paling besar \altPmaxTiga), dan semua himpunan IV tidak mencakup nol. Versi kontrol paparan harapan memberi koefisien lebih besar: \ctlZeroTiga{} dengan proses dasar, dan \ctlFourTiga{} bila keempatnya dikontrol sekaligus. Untuk indeks 5, versi \emph{recentered} tidak bermakna di proses mana pun, tetapi versi kontrol bermakna (\ctlZeroLima; keempatnya \ctlFourLima). Selisih kedua versi berasal dari korelasi instrumen dengan $\mu$ di dalam sampel: \emph{recentering} tidak membuang korelasi kebetulan itu, kontrol membuangnya. Karena ketiga estimator berbeda dalam cara menangani $\mu$, selisih TWFE biasa dan IV tidak dapat dibaca sebagai besarnya bias TWFE.
+
+Kontrol paparan harapan tidak menyelesaikan masalah 2021. Tanpa 2021, versi kontrol indeks 3 menjadi \ctlNoTiga{} ($p$ RI \ctlNoPTiga) dan versi \emph{recentered} \rfNoTiga.
+
+\subsection{Sampel KRB Tinggi}
+
+PVMBG membagi kawasan rawan gempa menjadi empat kelas menurut intensitas guncangan yang berpotensi terjadi (Tabel~\ref{tab:krb}). ``KRB kelas 4'' di laporan ini adalah kode raster untuk kelas Tinggi, kawasan yang berpotensi terlanda guncangan di atas MMI~VIII. Raster nasional yang dipakai adalah rasterisasi peta vektor PVMBG: pada \krbSampel{} poligon acak, kelas raster sama dengan kelas vektor untuk \krbSetuju\% luas.
+
+Pembatasan ke KRB Tinggi menentukan estimand, yaitu efek untuk desa berisiko tinggi. Dalam kerangka Borusyak--Hull, pembatasan itu tidak diperlukan untuk menghilangkan bias, karena satuan tanpa variasi paparan otomatis berbobot nol. Tetapi pembatasan hanya aman bila kelas KRB ditetapkan sebelum gempa yang dipakai, atau tidak dipengaruhi gempa itu.
+
+Berkas digital peta yang kita pakai dibuat \krbCrea{} dan terakhir diubah \krbMod, tetapi tanggal itu adalah tanggal kompilasi berkas, bukan tanggal penyusunan peta. Tahun penyusunan tercetak di lembar peta setiap provinsi (Tabel~\ref{tab:krbtahun}). Lembar-lembar itu disusun \krbThnMin--\krbThnMax; untuk \krbThnUnk\% satuan sampel tahunnya belum diketahui. Menurut keterangan di lembar peta, peta disusun dari tiga parameter: sumber gempa, amplifikasi batuan, dan kegempaan (katalog dan periode ulang). Lembar Sulawesi dan Papua menyebut analisis bahaya probabilistik dengan periode ulang 500 tahun, dan daftar gempa merusak di setiap lembar berjalan sampai tahun penyusunannya; lembar Aceh (\krbAcehThn) memuat gempa 2004, 2008, dan 2013.
+
+Jadi untuk gempa 2000 sampai tahun peta, kelas KRB dapat ikut ditentukan oleh guncangan yang benar-benar terjadi, dan pembatasan sampel dapat menjadi seleksi pada perlakuan. Ini mengenai rangkaian yang paling banyak memegang variasi pengidentifikasi (Aceh 2004, Nias 2005, Simeulue 2008), yang semuanya terjadi sebelum lembar peta Aceh dan Sumatera Utara disusun. Untuk gempa sesudah tahun peta, termasuk Pidie Jaya 2016, Lombok 2018, dan Palu 2018 (lembar Sulawesi Tengah \krbSultengThn), kelas KRB sudah ditetapkan lebih dulu. Uji yang tepat adalah apakah status KRB Tinggi memprediksi paparan yang di-\emph{recenter} dari gempa sebelum tahun peta, tetapi tidak dari gempa sesudahnya (bagian~\ref{sec:arahan}). Sebaliknya, pembentukan panel seimbang hampir tidak menyeleksi: hanya \panTinggiTak{} dari \panTinggi{} satuan KRB Tinggi yang tidak seimbang.
+
+\begin{table}[H]
+\centering
+\caption{Tahun penyusunan lembar peta KRB PVMBG}
+\label{tab:krbtahun}
+\input{tab_q11b_tahun}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Tahun dibaca dari blok penyusun di citra lembar peta PVMBG setiap provinsi (provinsi Kalimantan dengan OCR); hanya provinsi yang punya satuan sampel. Tidak diketahui: tahun tidak tercetak di bagian lembar yang terbaca, atau citra lembarnya tidak ada.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Kelas kawasan rawan bencana gempa PVMBG}
+\label{tab:krb}
+\input{tab_q11_krb}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Kelas dan definisi dari atribut peta vektor PVMBG (KELAS, NAMOBJ). Kolom terakhir: pangsa luas \krbSampel{} poligon acak (seed 2) yang kelas mayoritas rasternya sama dengan kelas vektornya.
+\end{minipage}
+\end{table}

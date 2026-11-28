@@ -1,0 +1,42 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Province $\times$ cohort cells of the staggered specification: switching and comparison units, mass-fight reporting and weights}
+\label{tab:A14}
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & & & \multicolumn{2}{c}{Pre-wave mean (\%)} & Contrast & \multicolumn{2}{c}{Weight} \\
+\cmidrule(lr){5-6}\cmidrule(lr){8-9}
+Province & Cohort & Switchers & Comparison & Switchers & Comparison & (pp) & $\mathrm{DID}_0$ & TWFE \\
+\midrule
+West Sumatra & 2008 & 168 & 610 & 5.4 & 4.6 & $-$2.4 & 0.055 & 0.028 \\
+Central Java & 2008 & 126 & 2,996 & 1.6 & 2.8 & $-$0.4 & 0.042 & 0.045 \\
+Yogyakarta & 2008 & 186 & 191 & 5.9 & 3.1 & $-$0.6 & 0.061 & 0.035 \\
+West Sumatra & 2011 & 599 & 11 & 3.1 & 21.2 & 15.4 & 0.197 & 0.007 \\
+Riau & 2011 & 264 & 953 & 7.0 & 2.7 & $-$1.9 & 0.087 & 0.127 \\
+West Java & 2011 & 85 & 5,676 & 4.7 & 4.6 & $-$2.3 & 0.028 & 0.049 \\
+North Sulawesi & 2011 & 45 & 1,146 & 3.0 & 3.4 & $-$2.8 & 0.015 & 0.021 \\
+Central Sulawesi & 2011 & 100 & 1,277 & 3.0 & 3.3 & $-$1.0 & 0.033 & 0.051 \\
+Gorontalo & 2011 & 79 & 363 & 0.0 & 2.8 & 4.1 & 0.026 & 0.040 \\
+West Papua & 2011 & 76 & 544 & 2.6 & 2.5 & 2.2 & 0.025 & 0.040 \\
+Aceh & 2018 & 120 & 1,307 & 0.0 & 0.3 & 0.4 & 0.040 & 0.081 \\
+West Papua & 2018 & 20 & 529 & 18.2 & 3.2 & 4.9 & 0.007 & 0.013 \\
+Papua & 2018 & 25 & 857 & 4.0 & 5.0 & 3.4 & 0.008 & 0.017 \\
+West Nusa Tenggara & 2021 & 368 & 422 & 5.2 & 10.0 & 2.2 & 0.121 & 0.121 \\
+Central Sulawesi & 2021 & 324 & 942 & 7.9 & 3.0 & $-$3.0 & 0.107 & 0.144 \\
+West Sulawesi & 2021 & 25 & 394 & 1.3 & 2.2 & 0.6 & 0.008 & 0.014 \\
+Maluku & 2021 & 68 & 557 & 35.3 & 19.0 & $-$12.1 & 0.022 & 0.033 \\
+North Maluku & 2021 & 24 & 234 & 20.8 & 16.0 & $-$2.7 & 0.008 & 0.013 \\
+West Java & 2024 & 150 & 5,542 & 2.0 & 2.7 & $-$1.1 & 0.049 & 0.054 \\
+Maluku & 2024 & 105 & 452 & 10.5 & 12.4 & 4.5 & 0.035 & 0.029 \\
+16 cells with fewer than 20 switchers & & 77 & & & & & 0.025 & 0.037 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Notes:} First-exposure design, $\ell = 0$ sample (outcome observed in the pre-wave and in the first wave after the earthquake). Cohort: the first census wave that sees the shaking. Comparison: units of the same province not yet shaken at MMI $\geq$ VI with the outcome observed in both waves. Contrast: change among switchers minus change among comparison units. Weights: share of switchers (the weight of the cell in $\mathrm{DID}_0$) and the implicit weight of the cell's treated observations in a static two-way fixed effects regression with unit and province $\times$ wave effects.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

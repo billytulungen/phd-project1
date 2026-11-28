@@ -1,0 +1,47 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{threeparttable}
+\caption{Pre-period diagnostics for the effect of damaging shaking on mass-fight reporting: leads, pre-trend tests, their power, and sensitivity intervals}
+\label{tab:T3}
+\begin{tabular}{p{5.6cm}rrlrlrr}
+\toprule
+& Estimate & CV3 SE & 95\% interval & $p$ & LOO range & $E$ & Baseline \\
+& (pp) & (pp) & $t_{E-1}$ (pp) & & (pp) & & (pp) \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel A. Leads, equal-weight means over the episodes that have them, eq.~(\ref{eq:es})}} \\
+$\bar\beta_{-5}$: 4 waves before the pre-wave & $-$1.00 & (1.87) & [$-$6.96; 4.97] & 0.632 & [$-$2.62; 0.14] & 4 & 4.41 \\
+$\bar\beta_{-4}$: 3 waves before the pre-wave & $-$0.72 & (0.51) & [$-$2.12; 0.69] & 0.229 & [$-$1.02; $-$0.34] & 5 & 3.68 \\
+$\bar\beta_{-3}$: 2 waves before the pre-wave & 0.85 & (0.52) & [$-$0.60; 2.30] & 0.180 & [0.56; 1.30] & 5 & 3.68 \\
+$\bar\beta_{-2}$: 1 wave before the pre-wave & 1.84 & (2.15) & [$-$3.69; 7.37] & 0.431 & [$-$0.14; 2.72] & 6 & 3.62 \\
+$\tau^{L1}$: post-wave contrast, six episodes with a lead & $-$0.29 & (2.24) & [$-$6.05; 5.48] & 0.903 & [$-$2.17; 1.04] & 6 & 3.62 \\
+$\tau^{L3}$: post-wave contrast, five episodes with three leads & $-$2.17 & (1.49) & [$-$6.30; 1.96] & 0.218 & [$-$2.98; $-$0.99] & 5 & 3.68 \\
+\addlinespace
+\multicolumn{8}{l}{\textit{Panel B. Pre-trend tests (jackknife covariance over episodes)}} \\
+\multicolumn{8}{l}{T1: $\bar\beta_{-2} = 0$ on L1 (six episodes): $t^2 = 0.73$, $p = 0.431$ from $t_5$ (0.392 from $\chi^2_1$)} \\
+\multicolumn{8}{l}{T3: $\bar\beta_{-4} = \bar\beta_{-3} = \bar\beta_{-2} = 0$ on L3 (five episodes): Hotelling $T^2 = 7.00$, $p = 0.492$ from $F_{3,2}$ (0.072 from $\chi^2_3$)} \\
+\addlinespace
+\multicolumn{8}{l}{\textit{Panel C. Power of the two tests against a linear differential trend (simulation calibrated to placebo cells)}} \\
+\multicolumn{8}{l}{\begin{tabular}{@{}llrrrrr@{}}Model of the level gap & Trend, bias in $\tau$ & T1 & T3 & Either & $\mathrm{E}[\hat\tau \mid$ pass both$]$ \\
+independent across waves & 0\% of baseline = 0.00 pp & 0.03 & 0.02 & 0.05 & 0.0 pp \\
+independent across waves & 50\% of baseline = 1.55 pp & 0.11 & 0.28 & 0.36 & 1.7 pp \\
+independent across waves & 100\% of baseline = 3.11 pp & 0.32 & 0.64 & 0.75 & 3.5 pp \\
+persistent (independent contrasts) & 0\% of baseline = 0.00 pp & 0.03 & 0.03 & 0.05 & 0.0 pp \\
+persistent (independent contrasts) & 50\% of baseline = 1.55 pp & 0.11 & 0.11 & 0.21 & 1.6 pp \\
+persistent (independent contrasts) & 100\% of baseline = 3.11 pp & 0.32 & 0.31 & 0.52 & 3.1 pp \\
+\end{tabular}} \\
+\addlinespace
+\multicolumn{8}{l}{\textit{Panel D. Sensitivity to violations of parallel trends (relative magnitudes; descriptive)}} \\
+\multicolumn{8}{l}{\begin{tabular}{@{}lllll@{}}& $\bar M = 0$ & $\bar M = 0.5$ & $\bar M = 1$ & $\bar M = 2$ \\
+L1: six episodes, one lead & [$-$4.75; 4.18] & [$-$6.58; 4.59] & [$-$9.18; 4.92] & [$-$14.53; 8.19] \\
+L3: five episodes, three leads & [$-$5.13; 0.79] & [$-$7.97; 1.49] & [$-$11.35; 2.52] & [$-$18.10; 9.15] \\
+\end{tabular}} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Sample as in the notes to Table~\ref{tab:T1}; inference as in the notes to Table~\ref{tab:T2}. Each lead is the treated minus comparison difference in $Y_{w^- + k + 1} - Y_{w^-}$ on the units that pass the lead rule and are observed in both waves, so each lead has its own sample (Appendix Table~\ref{tab:A5}). L1 is the set of six episodes with a lead at $k = -2$; L3 the five with leads at $k = -4, -3, -2$. Panel C: 20,000 replications per row; the baseline is 3.11 percent; `Either' is the probability that T1 or T3 rejects at 5 percent. Panel D: \citet{RambachanRoth2023} 95 percent intervals for $\tau^{L1}$ and $\tau^{L3}$ when the post-earthquake violation is at most $\bar M$ times the largest change between consecutive pre-period coefficients, with uncentred coefficients and the jackknife covariance. Their coverage guarantee is asymptotic in the number of clusters; with five or six episodes they are a descriptive sensitivity analysis. The interval contains zero from $\bar M = 0$ on both sets and contains an increase equal to the set's baseline (3.62 and 3.68 percent) from $\bar M = 0$ on L1 and $\bar M = 1.2$ on L3.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

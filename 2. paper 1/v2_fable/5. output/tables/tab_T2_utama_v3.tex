@@ -1,0 +1,40 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{threeparttable}
+\caption{Effect of damaging shaking (MMI $\geq$ VII against IV--V) on the probability that a village unit reports a mass fight: first-difference linear probability model by episode, seven earthquake episodes, village census 2005--2024}
+\label{tab:T2}
+\begin{tabular}{p{4.2cm}rrlrlllr}
+\toprule
+& Estimate & CV3 SE & 95\% interval & $p$ & Interval, \% & LOO range & $E$ & Baseline \\
+& (pp) & (pp) & (pp) & & of baseline & (pp) & & (pp) \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel A. Estimands, with jackknife (CV3) inference over episodes}} \\
+\multicolumn{9}{l}{Primary estimand (the one confirmatory test)} \\
+(1) $\tau$, eq.~(\ref{eq:tau}): first difference & $-$0.23 & (1.90) & [$-$4.87; 4.41] & 0.907 & [$-$157; 142] & [$-$1.79; 0.88] & 7 & 3.11 \\
+\addlinespace
+\multicolumn{9}{l}{Pre-specified secondary estimands (not confirmatory)} \\
+(2) $\tau^{A}$, eq.~(\ref{eq:ancova}): post-wave level given the pre-wave report & $-$1.69 & (1.40) & [$-$5.12; 1.75] & 0.274 & [$-$165; 56] & [$-$2.38; $-$0.41] & 7 & 3.11 \\
+(3) Earlier specification, eight episodes & $-$1.23 & (1.22) & [$-$4.10; 1.65] & 0.347 & [$-$131; 53] & [$-$1.77; $-$0.49] & 8 & 3.13 \\
+(4) $\tau$ with treated-unit episode weights & 1.01 & (3.97) & [$-$8.71; 10.73] & 0.808 & [$-$280; 345] & [$-$2.71; 2.54] & 7 & 3.11 \\
+\addlinespace
+\multicolumn{9}{l}{\textit{Panel B. Inference procedures for $\tau$ (row 1)}} \\
+Jackknife over episodes (CV3), $t_6$ (primary) & $-$0.23 & (1.90) & [$-$4.87; 4.41] & 0.907 & [$-$157; 142] & & 7 & \\
+Wild cluster bootstrap (WCR-C), Webb weights & $-$0.23 & & [$-$4.38; 4.55] & 0.903 & [$-$141; 146] & & 7 & \\
+Wild cluster bootstrap (WCR-C), Rademacher, 128 sign vectors & $-$0.23 & & [$-$4.18; 4.65] & 0.891 & [$-$135; 150] & & 7 & \\
+\addlinespace
+\multicolumn{9}{l}{\textit{Panel C. Placebo-in-time reference distribution (25,600 assignments; not a basis for claims)}} \\
+& Placebo & Placebo & Inverted 95\% & Centred & \multicolumn{2}{l}{Measured coverage of a nominal} & & \\
+& mean (pp) & SD (pp) & interval (pp) & $p$ & \multicolumn{2}{l}{95\% interval: reference; CV3 $t_6$} & $E$ & \\
+\cmidrule(lr){2-7}
+$\tau$ & $-$0.20 & 1.57 & [$-$2.98; 2.92] & 0.987 & 0.77 & 0.95 & 7 & \\
+$\tau^{A}$ & $-$0.40 & 0.92 & [$-$3.02; 0.45] & 0.166 & 0.70 & 1.00 & 7 & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Sample: units are villages of the 2005 census frame grouped with their successors under the crosswalk method of \citet{CassidyMerdikawatiVelayudhan2026}, in the footprint of the seven earthquake episodes of 2005--2024 with at least ten treated units. Treated: area-weighted ShakeMap MMI $\geq$ VII; comparison: IV $\leq$ MMI $<$ VI in a province that holds a treated unit; units at VI $\leq$ MMI $<$ VII are excluded, as are Jakarta and units shaken at MMI $\geq$ VI by another episode between 36 months before the pre-wave's recall window and the post-wave enumeration. Outcome: share of member villages whose head reports at least one mass fight in the 12 months before enumeration. Episodes are weighted equally. Inference is at the episode level, the level of treatment assignment. CV3 SE = delete-one-episode jackknife standard error; the 95\% interval is the estimate $\pm\, t_{0.975,E-1}$ times that standard error and the $p$-value is two-sided from $t_{E-1}$, with $E$ the number of contributing episodes. LOO range = range of the estimate when each episode is dropped in turn. Baseline = pre-wave mean of the outcome among treated units, equal-weight mean over the episodes of the row. Row (2) compares post-wave levels of treated and comparison units within strata of the pre-wave report; it retains most of the persistent level difference between the two groups (Appendix Table~\ref{tab:A7}): less its placebo mean per episode it is $-$1.28 points, and the means over episodes of the smaller and of the larger of $\tau_e$ and $\tau^A_e$ are $-$3.12 and 1.20. Row (3) uses comparison units from the whole footprint, the maximum over member villages and the episode rules of the earlier analysis (Appendix~\ref{app:informed}). Under treated-unit weights the inverse Herfindahl index of treated shares is 3.6 episodes. Panel B: the wild cluster bootstrap is the restricted bootstrap on the stacked regression~(\ref{eq:lpm}) with episode clusters, 9,999 Webb draws (seed 20261111) or all 128 Rademacher sign vectors. Panel C: each episode is assigned to every eligible placebo pair of adjacent census waves and the estimand recomputed on all 25,600 combinations; the interval inverts the centred test under a constant shift. Coverage is measured by treating each combination of placebo pairs in turn as the actual one; the placebo cells are few and dependent, so the coverage figures are imprecise (Appendix Table~\ref{tab:A9}).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

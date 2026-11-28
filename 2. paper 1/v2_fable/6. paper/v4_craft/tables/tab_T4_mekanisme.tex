@@ -1,0 +1,35 @@
+\begin{sidewaystable}[htbp]
+\centering
+\scriptsize
+\begin{threeparttable}
+\caption{Mechanism tests: treated minus comparison contrasts on crime composition, fight causes, displacement, cohesion and aid, seven episodes}
+\label{tab:T4}
+\begin{tabular}{llcrrlrrr}
+\toprule
+\multicolumn{9}{l}{\textit{Panel A. Pre-specified mechanism family (Benjamini--Hochberg, $q < 0.10$)}} \\
+Code & Mechanism and outcome & Pred. & Estimate (pp) & Baseline & 95\% interval & $p$ & BH $q$ & LOO range \\
+\midrule
+M-A & Opportunity cost: $\Delta$(theft) $-$ $\Delta$(assault) & + & 8.43 & 43.82 & [0.11; 14.97] & 0.046 & 0.138 & [5.47; 11.26] \\
+M-B & Contest over aid: fight with property or policy cause & + & 0.59 & 0.12 & [$-$0.57; 2.05] & 0.290 & 0.416 & [$-$0.09; 0.82] \\
+M-C & Displacement: $\Delta$ fights, near vs far comparison units & + & $-$2.19 & 5.91 & [$-$6.77; 2.97] & 0.416 & 0.416 & [$-$3.71; 0.31] \\
+\addlinespace
+\multicolumn{9}{l}{\textit{Panel B. Descriptive mechanism outcomes (no confirmatory $p$-value; placebo-in-time interval shown where defined)}} \\
+Code & Outcome & Pred. & Estimate & Baseline & 95\% interval & $p$ & CV3 SE & $E$ \\
+\midrule
+M-D & Cohesion: $\Delta$ village meetings per village (count, 2018+) & + & $-$0.21 & 6.27 & [$-$4.05; 3.75]\tnote{a} & 0.954 & 0.42 & 4 \\
+M-B$'$ & Aid received from central government, post wave (level, pp) & + & 60.77 & 14.75 & [45.40; 70.43] & $<$0.001\tnote{b} & -- & 2 \\
+M-B$'$ & Aid received from district government, post wave (level, pp) & + & 50.79 & 30.33 & [33.68; 79.02] & $<$0.001\tnote{b} & -- & 2 \\
+M-B$''$ & $\Delta$ fight between residents and government officers (pp) & + & 0.01 & 0.00 & [$-$0.20; 0.31] & 0.678 & 0.24 & 5 \\
+M-A$'$ & $\Delta$ theft reported (pp) & + & 6.07 & 43.82 & [$-$3.59; 12.95] & 0.285 & 4.22 & 7 \\
+M-A$'$ & $\Delta$ assault reported (pp) &  & $-$2.36 & 7.72 & [$-$7.92; 2.20] & 0.276 & 0.85 & 7 \\
+M-A$'$ & $\Delta$(theft) $-$ $\Delta$(mass fight) (pp) & + & 6.58 & 43.82 & [$-$3.48; 14.05] & 0.251 & 4.58 & 7 \\
+H & Phase: window starts $\leq$ 12 months after the shock (pp) & $-$ & 1.73 & 1.61 & [$-$1.27; 5.18] & 0.258 & 1.89 & 5 \\
+H & Phase: window starts $>$ 18 months after the shock (Lombok, Palu) (pp) & + & $-$5.99 & 8.47 & [$-$14.95; 1.31] & 0.066 & -- & 2 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Sample as in the notes to Table~\ref{tab:T1}; inference as in the notes to Table~\ref{tab:T2}. Each row is the treated minus comparison contrast of eq.~(\ref{eq:tau}) on the stated outcome. Panel A: M-A uses the change in the share of villages reporting theft minus the change for assault (assault wording changed in 2011, which the West Sumatra 2008$\to$2011 pair spans); M-B uses the indicator of a fight whose main cause is property or policy dissatisfaction (policy code only in pairs with both waves $\geq$ 2011; episodes with pre wave $\geq$ 2008); M-C contrasts changes among comparison units in the same province with comparison units in other provinces of the footprint (episodes with $\geq$ 10 far units: West Sumatra, Lombok, Palu; 64 distinct placebo values). Baseline = treated pre-wave mean of the outcome's base item (theft for M-A; the near-comparison mean for M-C). BH $q$ = Benjamini--Hochberg adjusted $p$ within the three-test family; a mechanism is counted as supported only if $q < 0.10$, the sign matches the prediction, and the leave-one-out range keeps the sign. Panel B: M-D is in meetings per village (PODES 2018+, four episodes); aid rows are post-wave levels for Yogyakarta and West Sumatra (post waves 2008 and 2011) with the comparison post mean as baseline; H splits $\tau_e$ by the delay from shock to the post recall window. \item[a] The placebo distribution for M-D is formed from placebo pairs of episodes other than the four M-D episodes (71 distinct values) and is shown only as a complement; the CV3 SE over four episodes is the reported uncertainty. \item[b] The aid rows rest on two episodes whose placebo pairs are limited to the two waves that record aid by source; the $p$-value is the share of those placebo draws beyond the estimate and is not a test at the level of seven episodes.
+\end{tablenotes}
+\end{threeparttable}
+\end{sidewaystable}

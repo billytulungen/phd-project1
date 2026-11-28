@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{threeparttable}
+\caption{Main estimator in the standard form of a staggered first-switch design}
+\label{tab:A28}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{3.8cm}cccccc}
+\toprule
+ & Placebo & First wave & Second wave & Average & \multicolumn{2}{c}{Shaken units} \\
+\cmidrule(lr){6-7}
+ & & & & & First wave & Second wave \\
+\midrule
+(1) Main estimate: censored at a second shaking & 0.81 & 0.04 & $-$1.45 & $-$0.63 & 2,419 & 1,975 \\
+ & [$-$0.67; 2.29] & [$-$1.67; 1.74] & [$-$3.42; 0.51] & [$-$2.23; 0.98] & & \\
+\addlinespace
+(2) No censoring at a second shaking & 0.81 & 0.03 & $-$1.43 & $-$0.65 & 2,419 & 2,154 \\
+ & [$-$0.66; 2.28] & [$-$1.66; 1.73] & [$-$3.24; 0.38] & [$-$2.22; 0.92] & & \\
+\addlinespace
+(3) Units shaken at VI or above before April 2001 dropped & 1.12 & $-$0.14 & $-$1.48 & $-$0.74 & 2,286 & 1,853 \\
+ & [$-$1.01; 3.26] & [$-$2.27; 1.99] & [$-$4.15; 1.20] & [$-$2.79; 1.32] & & \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Main estimator of Table~\ref{tab:T7}, column (3), recentred on the redraws of earthquake dates; percentage points with 95 percent intervals from the 285 conditional redraws ($t_{16}$). Shaking at VI or above between two waves is a binary treatment that switches on and off at staggered dates; the estimator compares first-time switchers with not-yet-switchers that share the same initial status. Row (2): shaken units stay in the panel after a second shaking, so that the effect at each horizon includes any later shaking, as in the default of \texttt{did\_multiplegt\_dyn}. Row (3): the 3,002 units of the hazard zones shaken at MMI VI or above between 1990 and March 2001, before the window that the main sample excludes, are dropped in the observed data and in every redraw. Written to the deviation log before they were run.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

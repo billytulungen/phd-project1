@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath}
+\usepackage{booktabs,array,graphicx,float,xcolor,makecell}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\sloppy
+\input{angka}
+
+\title{Paparan gempa dengan indeks promotor dan laporan perkelahian massal di desa:\\ hasil regresi panel (TWFE)}
+\author{Billy Thandy Tulungen}
+\date{17 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Ringkasan}
+
+Laporan ini memakai rumus paparan gempa yang Bapak usulkan dengan dua tambahan yang hanya memakai data katalog gempa: jarak diukur ke sumber gempa di dalam bumi, sehingga kedalaman ikut terhitung, dan hanya gempa yang episentrumnya berada dalam 100~km dari desa yang dihitung. Dengan indeks ini, desa yang paparan gempanya lebih tinggi lebih jarang melaporkan perkelahian massal: pada panel 2011--2024, satu simpangan baku (SD) indeks berhubungan dengan \ciSebelas{} poin persen, atau \pctSebelas\% dari rata-rata dasar \rerataY\%. Penurunan terpusat pada gelombang pertama sesudah gempa (\dlNol), dan gempa yang baru terjadi sesudah sensus (plasebo) tidak berhubungan dengan laporan sensus itu. Bila inferensi dilakukan di tingkat gempa, hubungan ini berada di batas signifikansi ($p={}$\pSebelas). Dalam radius 100~km, jumlah gempa dan suku Richter$/d^2$ sama-sama berhubungan negatif dan tidak dapat dipisahkan dengan presisi. Bagian~\ref{sec:catatan} menguraikan mengapa hasil ini belum dapat dibaca sebagai efek kausal.
+
+\section{Data dan sampel}
+
+Data konflik berasal dari PODES 2005, 2008, 2011, 2014, 2018, 2021, dan 2024. Luaran $y_{it}$ bernilai 100 bila ada desa anggota satuan $i$ yang melaporkan perkelahian massal pada gelombang $t$, dan 0 bila tidak. Satuan adalah desa dengan garis keturunan wilayah yang konsisten 2005--2024. Sampel dibatasi pada 17.505 satuan yang sebagian besar desanya berada di Kawasan Rawan Bencana gempa kelas tinggi (PVMBG: potensi guncangan di atas MMI~VIII) dan teramati di semua gelombang. Tiga panel dipakai, dengan baseline 2005, 2008, dan 2011. Panel 2011--2024 dijadikan acuan karena definisi butir konflik PODES berubah antara 2008 dan 2011 dan gelombang 2005 tercampur rangkaian gempa Aceh--Nias.
+
+\section{Indeks paparan}
+
+\paragraph{Mengapa indeks.} Paparan gempa sebuah desa ditentukan oleh empat hal sekaligus: berapa banyak gempa yang dialaminya dari waktu ke waktu (akumulasi), seberapa kuat setiap gempa di sumbernya (magnitudo), seberapa jauh desa dari sumber itu (jarak), dan seberapa dalam sumbernya (kedalaman). Ukuran biner ``terkena atau tidak terkena'' membuang ketiga yang terakhir dan menyamakan desa yang sekali terguncang dengan desa yang berulang kali terguncang. Indeks Bapak menggabungkan keempatnya dalam satu angka per desa dan per gelombang: magnitudo di pembilang, jarak di penyebut, akumulasi lewat penjumlahan atas waktu dengan bobot yang memudar menurut umur gempa. Laporan ini menambahkan kedalaman lewat jarak yang diukur ke sumber gempa di dalam bumi, karena gempa yang sama kuatnya mengguncang permukaan jauh lebih lemah bila sumbernya dalam, dan membatasi jarak pada 100~km.
+
+Rumus pada slide Bapak adalah
+\[
+\text{Gempa}_{it}=\sum_{t'=t-m}^{t}\Big[e^{-\theta m}\sum_{k=1}^{K}\frac{\text{Richter}_{kt}}{d_{ik}^{2}}\Big].
+\]
+Slide menyebut bahwa desa terpapar gempa ``tidak hanya di tahun itu tapi sejak $m$ tahun sebelum tahun $t$''. Agar penjumlahan atas $t'$ benar-benar mengakumulasi gempa dari waktu yang berbeda, laporan ini memakai diskonto menurut umur gempa dan magnitudo menurut waktu terjadinya, dengan satuan waktu bulan:
+\[
+\text{Gempa}_{it}=\sum_{t'=t-180}^{t} e^{-\theta (t-t')}\sum_{k\in K_{t'}}\frac{\text{Richter}_{k}}{d_{ik}^{2}}\,\mathbf{1}\{e_{ik}\le 100\ \text{km}\},\qquad \theta=\frac{\ln 2}{72}.
+\]
+$t'$ adalah bulan, dihitung mundur dari awal pencacahan gelombang $t$; $K_{t'}$ adalah gempa yang terjadi pada bulan $t'$. Bobot gempa tinggal setengah setelah 72 bulan (enam tahun), dan gempa lebih tua dari 15 tahun tidak dihitung. Kedua angka ini tidak ada di slide dan merupakan pilihan saya. Richter$_k$ adalah magnitudo gempa $k$ dalam katalog USGS ComCat (\nGempa{} gempa $M\ge5$ sejak 1 Januari 2000; jendela 15 tahun gelombang 2011 dan 2014 karena itu sedikit terpotong di awal). Semua gempa di Indonesia ikut dihitung, tanpa radius.
+
+Bila rumus slide dibaca persis, isi kurung tidak bergantung pada $t'$, sehingga rumus itu sama dengan $(m+1)e^{-\theta m}\sum_k \text{Richter}_{kt}/d_{ik}^2$: hanya gempa tahun $t$ yang masuk, dan faktor $(m+1)e^{-\theta m}$ hilang bila paparan dinyatakan per SD. Versi itu (gempa 12 bulan sebelum pencacahan, jarak minimal 10~km) memberi $\hat\beta={}$\harfiahLantai{} per SD, dengan plasebo \harfiahPlaseboLantai{}.
+
+\paragraph{Jarak.} $d_{ik}$ adalah jarak hiposentral dalam km, $d_{ik}=\sqrt{e_{ik}^2+h_k^2}$: $e_{ik}$ jarak lingkaran besar di permukaan dari episentrum gempa $k$ (ComCat) ke titik desa $i$, dan $h_k$ kedalaman gempa. Titik desa adalah titik representatif poligon satuan, titik yang dijamin berada di dalam poligon, dari peta batas desa HDX 2020; \nTitikBps{} satuan memakai peta desa BPS 2014 dan \nTitikKec{} satuan tanpa poligon memakai titik pusat kecamatan. Median luas satuan \luasMedian~km$^2$.
+
+Jarak hiposentral dipakai karena tiga alasan. Pertama, rumus slide tidak menentukan jenis jarak, dan persamaan prediksi intensitas guncangan memakai jarak ke sumber gempa (Allen, Wald dan Worden, 2012). Kedua, kedalaman menentukan guncangan: median kedalaman gempa dalam katalog \kedalamanMedian~km dan \porsiDalam\% lebih dalam dari 70~km; untuk gempa M6--7 dalam 50~km dari desa, 17\% desa terguncang setara MMI~VI atau lebih bila gempanya dangkal ($\le$35~km), tetapi hanya 3--4\% bila gempanya lebih dalam. Ketiga, jarak ke sumber tidak pernah lebih kecil dari kedalaman gempa, sehingga indeks tidak meledak. Dengan jarak episentral tanpa batas bawah, ada desa yang hanya berjarak 0,1~km dari episentrum; nilai indeks tertinggi menjadi \maksMedianEpi{} kali median dan 1\% satuan-gelombang teratas menyumbang \porsiSatuPersenEpi\% total indeks. Dengan jarak hiposentral, nilai tertinggi hanya \maksMedianHipo{} kali median. Satu SD indeks sama dengan \sdIndeks.
+
+\paragraph{Batas jarak: radius 100~km.} Tanpa batas, setiap gempa di Indonesia ikut terhitung untuk setiap desa, termasuk gempa ribuan kilometer jauhnya. Indeks karena itu hanya menghitung gempa yang episentrumnya berada dalam 100~km dari titik desa ($e_{ik}$ adalah jarak episentral). Radius ini angka tetap yang ditentukan sebelum analisis dari literatur seismologi, sehingga indeks tetap hanya memakai data katalog. Seismologi tidak memberi satu radius untuk semua gempa: jangkauan guncangan yang mulai merusak (MMI~VI) membesar dengan magnitudo. Menurut persamaan intensitas Allen, Wald dan Worden (2012), untuk gempa dangkal jangkauan itu sekitar 25~km untuk M6, 44~km untuk M6,5, 76~km untuk M7, dan 132~km untuk M7,5. Data ShakeMap USGS untuk gempa di Indonesia memberi angka serupa: 90\% desa yang terguncang setara MMI~VI atau lebih berada dalam 30~km dari episentrum untuk M6--6,5, 45~km untuk M6,5--7, dan 76~km untuk M7--7,5. Sumber gempa sendiri juga berukuran: panjang patahan sekitar 13~km untuk M6, 49~km untuk M7, dan 97~km untuk M7,5 (Wells dan Coppersmith, 1994). Dalam katalog yang dipakai, 98,98\% gempa bermagnitudo di bawah 7 dan 99,62\% di bawah 7,5. Radius 100~km karena itu mencakup jangkauan guncangan merusak bagi hampir semua gempa dalam katalog; radius 50~km mencakupnya bagi gempa di bawah M6,5 (97\% gempa). Angka 100~km juga dipakai Bentzen (2019, \emph{Economic Journal}), yang menganggap sebuah distrik terkena gempa bila gempa $M\ge6$ terjadi dalam 100~km dari batas distrik; di sini radius diukur dari titik desa dan dipakai untuk paparan kontinu, bukan biner. Radius 50~km dan radius lain dilaporkan sebagai kepekaan (Tabel~\ref{tab:radius}). Dengan batas ini, \pctNolUtama\% satuan-gelombang tidak memiliki satu pun gempa dalam 100~km selama 15 tahun terakhir dan bernilai nol.
+
+\paragraph{Eksogenitas.} Semua bahan indeks berasal dari katalog gempa (magnitudo, lokasi episentrum, kedalaman, dan waktu) dan dari letak desa yang tetap; batas jarak adalah angka tetap. Tidak ada ukuran intensitas, kondisi tanah, rekaman alat, atau laporan warga yang dipakai, sehingga tidak ada bagian indeks yang dapat dipengaruhi oleh keadaan desa, misalnya kepadatan penduduk atau banyaknya laporan guncangan dari warga. Karena itu laporan ini tidak memakai ukuran intensitas guncangan seperti MMI ShakeMap, yang memakai laporan warga dan rekaman stasiun yang lebih rapat di wilayah padat, atau percepatan tanah yang diprediksi dengan kondisi tanah setempat. Eksogen tidak sama dengan teridentifikasi: letak gempa ditentukan sesar, sehingga desa dekat sesar lebih sering terpapar. Variasi yang dipakai karena itu adalah waktu gempa, dengan paparan yang diharapkan dari letak desa dikurangi lewat 2.000 sejarah gempa tandingan.
+
+Gambar~\ref{fig:ilustrasi} meringkas bagaimana keempat unsur masuk ke indeks.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_ilustrasi}
+\caption{Ilustrasi indeks paparan gempa untuk satu desa}
+\label{fig:ilustrasi}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Lima gempa A--E adalah contoh, bukan data. (a) Gempa A dan D berada dalam 100~km dari desa dan dihitung; gempa B, C, dan E berada di luar radius dan bernilai nol, termasuk gempa C yang terkuat. (b) Kedalaman memperjauh jarak dari sumber ke desa: gempa D berjarak 74~km di permukaan tetapi 141~km dari sumbernya. (c) Sumbangan setiap gempa dalam radius adalah Richter$/d^2$ dikali bobot umurnya; karena jarak dikuadratkan, gempa A yang dangkal dan dekat menyumbang jauh lebih banyak daripada gempa D yang dalam.
+\end{minipage}
+\end{figure}
+
+Gambar~\ref{fig:peta} memperlihatkan indeks untuk setiap desa pada kelima gelombang. Desa yang baru diguncang gempa besar menjadi gelap pada gelombang sesudahnya, lalu memudar pada gelombang-gelombang berikutnya bila tidak ada gempa baru, karena bobot setiap gempa berkurang setengahnya setiap enam tahun. Tanpa gempa baru, indeks tinggal sekitar 71\% dari nilainya tiga tahun sebelumnya. Rata-rata indeks turun dari \petaRerataAwal{} SD pada 2011 menjadi \petaRerataAkhir{} SD pada 2024.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_peta}
+\caption{Indeks paparan gempa per desa, 2011--2024}
+\label{fig:peta}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} 17.505 satuan KRB tinggi; warna menurut indeks dalam satuan SD panel 2011--2024 (skala log), abu-abu muda untuk satuan bernilai nol (tidak ada gempa dalam 100~km selama 15 tahun); abu-abu pucat di latar adalah satuan KRB 3--4 lain. Lingkaran merah: gempa $M\ge6$ sejak pencacahan sebelumnya, besar lingkaran menurut magnitudo. Panel kanan bawah: sebaran indeks per gelombang.
+\end{minipage}
+\end{figure}
+
+\section{Model}
+
+Regresi panel dengan paparan kontinu:
+\[
+y_{it}=\alpha_i+\lambda_t+\beta\,\frac{\text{Gempa}_{it}}{\mathrm{SD}(\text{Gempa})}+\varepsilon_{it},
+\]
+dengan efek tetap desa $\alpha_i$ dan gelombang $\lambda_t$; versi kedua mengganti $\lambda_t$ dengan efek tetap provinsi $\times$ gelombang. Untuk melihat waktu efek, indeks dipecah menjadi komponen gempa baru (gempa sejak awal pencacahan sebelumnya) dan dimasukkan sebagai \emph{distributed lag}: komponen baru gelombang berikutnya (gempa yang terjadi sesudah sensus $t$, sebagai plasebo), gelombang ini, satu gelombang lalu, dan dua gelombang lalu. Gempa yang terjadi sesudah sensus tidak mungkin memengaruhi laporan sensus itu, sehingga koefisiennya seharusnya nol bila tidak ada faktor lain yang bergerak bersama paparan. Galat baku diklaster per kabupaten (230 klaster); interval 95\%.
+
+\section{Hasil}
+
+\paragraph{Efek statis.} Tabel~\ref{tab:statis} menunjukkan koefisien negatif di ketiga baseline: \ciSebelas{} pada panel 2011--2024, \ciDelapan{} pada panel 2008, dan \ciLima{} pada panel 2005; dengan efek tetap provinsi $\times$ gelombang, panel 2011 memberi \ciPSebelas. Kolom terakhir menambahkan 13 karakteristik desa 2005 serta laporan perkelahian massal 2005 dan 2008, masing-masing dikalikan efek tetap gelombang. Pada panel 2011 koefisien mengecil menjadi \xSebelas{} dan tetap negatif; pada panel 2008 dan 2005 menjadi \xDelapan{} dan \xLima, dengan interval yang memuat nol.
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{TWFE kontinu: perubahan laporan perkelahian massal (poin persen) per 1 SD indeks promotor}
+\label{tab:statis}
+\input{tab_statis}
+\par\smallskip
+\parbox{0.95\linewidth}{\scriptsize 17.505 satuan KRB tinggi (panel 2008 dan 2005: 17.408 satuan dengan luaran lengkap). Indeks dengan jarak hiposentral dan waktu bulanan. Interval 95\%, galat baku klaster kabupaten. Kolom terakhir: satuan dengan karakteristik 2005 lengkap.}
+\end{table}
+
+\paragraph{Waktu efek dan plasebo.} Pada panel 2011--2024 (Tabel~\ref{tab:dl} dan Gambar~\ref{fig:dl}), koefisien plasebo kecil, \dlPlasebo. Penurunan muncul pada gelombang pertama sesudah gempa, \dlNol, hampir hilang satu gelombang kemudian (\dlSatu), dan masih sedikit negatif dua gelombang kemudian (\dlDua), dengan interval yang menyentuh nol. Penurunan pada gelombang pertama muncul juga pada baseline 2008 dan 2005.
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\caption{Distributed lag: per 1 SD komponen gempa baru}
+\label{tab:dl}
+\input{tab_dl}
+\par\smallskip
+\parbox{0.95\linewidth}{\scriptsize Gelombang yang memiliki semua lead dan lag (2011--2021), sama untuk ketiga baseline. Interval 95\%, klaster kabupaten.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_dl}
+\caption{Panel 2011--2024: koefisien distributed lag dan plasebo (interval 95\%, klaster kabupaten)}
+\label{fig:dl}
+\end{figure}
+
+\paragraph{Inferensi di tingkat gempa.} Paparan desa-desa yang berdekatan berasal dari gempa yang sama, sehingga klaster kabupaten dapat terlalu optimistis. Sebagai uji yang lebih ketat, indeks dihitung ulang untuk 2.000 sejarah gempa tandingan: tanggal mulai setiap rangkaian gempa (gempa utama beserta susulannya) diacak di dalam zona tektonik yang sama, lalu regresi yang sama diulang. Hasil teramati dibandingkan dengan sebaran 2.000 hasil itu (Tabel~\ref{tab:ri}). Rata-rata hasil sejarah tandingan hampir nol, sehingga letak desa hampir tidak membiaskan estimasi. Pada panel 2011--2024 estimasi terekentering adalah \rcSebelas{} dengan $p={}$\pSebelas{} (efek tetap provinsi $\times$ gelombang: $p={}$\pPSebelas); pada panel 2008 $p={}$\pDelapan{} dan pada panel 2005 $p={}$\pLima. Plasebo panel 2011 jauh dari signifikan ($p={}$\pPlasebo{} dan \pPlaseboP). Dengan inferensi di tingkat gempa, hubungan negatif ini berada di batas signifikansi 5\%, bukan di bawahnya.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Inferensi pengacakan tanggal rangkaian gempa (2.000 sejarah tandingan), per 1 SD indeks}
+\label{tab:ri}
+\input{tab_ri}
+\par\smallskip
+\parbox{0.95\linewidth}{\scriptsize Terekentering = estimasi dikurangi rata-rata sejarah tandingan. Interval: $\pm t_{16}\times$ SD sejarah tandingan (aproksimasi). $p$ dua sisi.}
+\end{table}
+
+\section{Definisi jarak, radius, dan frekuensi gempa}
+\label{sec:jarak}
+
+\paragraph{Definisi jarak dan batas jarak.} Tabel~\ref{tab:jarak} membandingkan empat versi indeks pada panel 2011--2024. Tanpa batas jarak, jarak hiposentral memberi \jarakHipo{} ($p={}$\pJarakHipo{} pada uji pengacakan gempa) dan jarak episentral minimal 10~km memberi \jarakLantai{} ($p={}$\pJarakLantai). Membatasi pada gempa dalam 100~km sedikit memperkecil hubungan. Jarak episentral tanpa batas bawah memberi nol, \jarakEpi, karena indeks dikuasai segelintir desa yang hampir tepat di atas episentrum (nilai tertinggi \maksMedianEpi{} kali median).
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Indeks promotor dengan empat versi jarak dan batas jarak, panel 2011--2024, per 1 SD indeks (poin persen)}
+\label{tab:jarak}
+\resizebox{\linewidth}{!}{\input{tab_jarak}}
+\par\smallskip
+\parbox{0.95\linewidth}{\scriptsize Interval 95\%, klaster kabupaten. $p$ pengacakan: 2.000 sejarah gempa tandingan seperti Tabel~\ref{tab:ri}. Tiga baris pertama memakai gempa sejak 2000; baris terakhir memakai gempa sejak 1990.}
+\end{table}
+
+\paragraph{Dengan dan tanpa kedalaman.} Indeks di Tabel~\ref{tab:statis} sudah memasukkan kedalaman lewat jarak hiposentral. Tabel~\ref{tab:kedalamanbanding} membandingkannya dengan indeks yang sama tetapi memakai jarak episentral di permukaan, sehingga kedalaman diabaikan; radius 100~km, gempa sejak 2000, dan akumulasi bulanan tidak berubah. Tanpa kedalaman, jarak dapat mendekati nol bila episentrum hampir tepat di titik desa, sehingga nilai indeks tertinggi menjadi \maksEpiTanpa{} kali median dan 1\% satuan-gelombang teratas menyumbang \porsiEpiTanpa\% total indeks; koefisiennya \epiTanpa{} ($p={}$\pEpiTanpa). Bila jarak episentral dibatasi minimal 10~km, koefisiennya \epiLantai{} ($p={}$\pEpiLantai), dekat dengan versi berkedalaman. Jarak hiposentral mencapai hal yang sama tanpa angka batas buatan, karena jarak ke sumber gempa tidak pernah lebih kecil dari kedalamannya (nilai tertinggi hanya \maksHipo{} kali median), dan sekaligus memperlemah gempa yang dalam.
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Indeks promotor dengan dan tanpa kedalaman, panel 2011--2024, per 1 SD indeks (poin persen)}
+\label{tab:kedalamanbanding}
+\resizebox{\linewidth}{!}{\input{tab_kedalaman_banding}}
+\par\smallskip
+\parbox{0.95\linewidth}{\scriptsize Semua versi: rumus promotor, gempa $M\ge5$ sejak 2000 dengan episentrum dalam 100~km, akumulasi bulanan dengan waktu paruh 6 tahun dan jendela 15 tahun. Jarak hiposentral $=\sqrt{e^2+h^2}$; jarak episentral $=e$. Interval 95\%, klaster kabupaten; $p$ pengacakan: 2.000 sejarah gempa tandingan seperti Tabel~\ref{tab:ri}. Gelombang pertama dan plasebo: distributed lag komponen gempa baru, efek tetap desa dan gelombang.}
+\end{table}
+
+\paragraph{Radius.} Slide Bapak menggambarkan desa yang terpapar beberapa titik gempa di sekitarnya. Tabel~\ref{tab:radius} menghitung ulang indeks dengan radius 25 sampai 200~km dan tanpa batas. Radius yang sempit menghasilkan pembanding tanpa gempa: pada 50~km, \pTanpaGempaLimapuluh\% satuan-gelombang tidak memiliki gempa sama sekali. Koefisien mengecil ketika radius menyempit, dan dengan inferensi di tingkat gempa tidak ada radius yang memberi $p$ di bawah 0,05; pada radius 25 dan 50~km $p$ di atas 0,10.
+
+Literatur tidak memberi satu radius baku. Studi ekonomi memakai radius tetap yang dipilih peneliti, misalnya 100~km dari batas distrik untuk gempa $M\ge6$ (Bentzen, 2019) atau 15~km dengan uji 30 dan 50~km (Keefer, Neumayer dan Plümper, 2011). Menurut data ShakeMap USGS untuk gempa di Indonesia, 90\% desa yang terguncang setara MMI~VI atau lebih berada dalam 30~km dari episentrum untuk gempa M6--6,5, 45~km untuk M6,5--7, 76~km untuk M7--7,5, dan 163~km untuk M7,5--8. Radius yang sesuai seismologi karena itu bergantung pada magnitudo.
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Indeks promotor dengan gempa dalam radius $R$ dari desa, panel 2011--2024, per 1 SD indeks (poin persen)}
+\label{tab:radius}
+\input{tab_radius}
+\par\smallskip
+\parbox{0.95\linewidth}{\scriptsize Radius diukur dengan jarak episentral; suku indeks memakai jarak hiposentral. Interval 95\%, klaster kabupaten. Kolom terakhir menambahkan karakteristik awal $\times$ efek tetap gelombang seperti Tabel~\ref{tab:statis}.}
+\end{table}
+
+\paragraph{Frekuensi atau kekuatan.} Indeks menggabungkan berapa kali gempa terjadi dan seberapa kuat serta dekat setiap gempa. Untuk memisahkan keduanya, jumlah gempa dalam radius (berbobot umur yang sama) dimasukkan bersama indeks Richter$/d^2$ (Tabel~\ref{tab:frek}). Dalam 100~km, jumlah gempa saja berhubungan dengan \frekSeratus{} poin persen per SD. Bila keduanya dimasukkan bersama, koefisien frekuensi \frekBersama{} (galat baku \seFrekBersama) dan koefisien Richter$/d^2$ \promBersama{} (galat baku \sePromBersama): keduanya negatif dan tidak dapat dipisahkan dengan presisi. Sampai radius 100~km koefisien frekuensi lebih besar; pada 150 dan 200~km keadaannya terbalik. Koefisien frekuensi belum diuji di tingkat gempa, dan gempa susulan masih dihitung terpisah sehingga frekuensi sebagian mencerminkan panjang rangkaian susulan.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Frekuensi gempa dan indeks $\text{Richter}/d^2$ dalam radius $R$, panel 2011--2024, per 1 SD masing-masing (poin persen)}
+\label{tab:frek}
+\input{tab_frek}
+\par\smallskip
+\parbox{0.95\linewidth}{\scriptsize Frekuensi = jumlah gempa $M\ge5$ dalam radius $R$ selama 15 tahun terakhir, dengan bobot umur yang sama dengan indeks. Efek tetap desa dan gelombang; galat baku klaster kabupaten dalam kurung.}
+\end{table}
+
+\section{Catatan untuk tafsiran}
+\label{sec:catatan}
+
+\paragraph{Pembanding yang tidak terpapar.} Dengan radius 100~km, hanya \pctNolUtama\% satuan-gelombang bernilai nol. Koefisien karena itu membandingkan desa yang lebih sering atau lebih kuat terguncang dengan desa yang lebih jarang terguncang, bukan desa terguncang dengan desa yang tidak pernah terguncang.
+
+\paragraph{Indeks juga bergerak karena gempa lama memudar.} Pada \porsiTurun\% satuan-gelombang, indeks turun dari gelombang sebelumnya walaupun ada gempa baru, karena rata-rata tambahan dari gempa baru (\rataBaru) lebih kecil dari rata-rata pengurangan karena gempa lama memudar atau keluar dari jendela 15 tahun (\rataPeluruhan{}). Koefisien statis karena itu mencampur efek gempa baru dengan pola paparan yang sudah ditentukan oleh sejarah gempa desa. Distributed lag di atas, yang hanya memakai komponen gempa baru, menghindari masalah ini.
+
+\paragraph{Keterbandingan desa.} Pada versi indeks sebelumnya (jarak episentral minimal 10~km), tingkat paparan setelah dikurangi rata-rata sejarah tandingan tidak berhubungan dengan karakteristik desa 2005 (uji gabungan $p={}$\pTingkatLama{}), tetapi lintasannya berbeda: paparan naik relatif lebih banyak di desa yang lebih besar, lebih kota, dan lebih banyak melaporkan kejahatan dan konflik pada awal periode ($p<0{,}001$). Karena TWFE membandingkan perubahan, perbedaan lintasan ini relevan. Kolom terakhir Tabel~\ref{tab:statis} mengendalikannya: koefisien panel 2011 tetap negatif, sedangkan pada panel 2008 dan 2005 interval memuat nol.
+
+\paragraph{Efek yang berbeda antardesa.} Dekomposisi de Chaisemartin dan D'Haultf{\oe}uille (2020) menunjukkan bahwa koefisien TWFE panel 2011 adalah rata-rata berbobot efek di \nSel{} sel desa--gelombang, dengan \nNegatif{} bobot negatif (jumlah \sumNegatif). Bila efek gempa berbeda antardesa dengan simpangan baku sekitar \sigmaNol{} poin per SD, koefisien sebesar ini dapat muncul walaupun efek rata-ratanya nol, dan dengan simpangan baku \sigmaBalik{} walaupun semua efek berlawanan tanda. Uji pengacakan tidak bergantung pada bobot ini: uji itu menguji apakah gempa sama sekali tidak berpengaruh, tetapi tanda dan besar efek rata-rata hanya dapat dibaca dari $\beta$ bila efeknya kurang lebih sama di semua desa.
+
+\paragraph{Bentuk fungsional.} Magnitudo adalah logaritma energi gempa (Hanks dan Kanamori, 1979), sehingga Richter$/d^2$ memberi bobot yang kecil pada magnitudo: dari M5 ke M8 nilainya hanya naik 1,6 kali. Pada data ShakeMap, korelasi peringkat antara Richter$/d^2$ dan intensitas guncangan yang dialami desa adalah 0,44, sedangkan bentuk logaritmik persamaan intensitas ($0{,}79M-0{,}89\ln d$) mencapai 0,85.
+
+\vfill
+{\scriptsize Skrip dan log: \texttt{2. paper 1/v2\_fable/1. dofiles/p29\_indeks\_promotor\_tahunan.py} (\texttt{P29\_BLOK=bulan}, \texttt{P29\_JARAK=hipo}, \texttt{P29\_RAD=r100}), \texttt{p29\_bobot.do}, \texttt{p27\_promotor\_harfiah.py}, \texttt{p25\_keterbandingan\_promotor.py}, \texttt{p33\_radius\_seismologi.py}, \texttt{p34\_radius\_kedalaman.py}, \texttt{p37\_ilustrasi\_paparan.py}, \texttt{p38\_peta\_paparan.py}, \texttt{p24\_laporan\_promotor.py}; log deviasi D56--D77.}
+\end{document}

@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{threeparttable}
+\caption{Mechanisms: contrasts between treated and comparison village units on other census items, seven earthquake episodes}
+\label{tab:T4}
+\begin{tabular}{p{4.9cm}rrlrrrlrr}
+\toprule
+& Estimate & CV3 SE & 95\% interval & $p$ & BH $q$ & WCR-C & LOO range & $E$ & Baseline \\
+& (pp) & (pp) & $t_{E-1}$ (pp) & CV3 & & $p$ & (pp) & & (pp) \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel A. Mechanism tests (one Benjamini--Hochberg family)}} \\
+M-A: change in theft minus change in assault (predicted $+$) & 8.80 & (4.14) & [$-$1.32; 18.92] & 0.077 & 0.232 & 0.069 & [5.89; 11.68] & 7 & 43.64 \\
+M-B: fight caused by property or policy (predicted $+$) & 0.25 & (0.34) & [$-$0.61; 1.11] & 0.488 & 0.488 & 0.581 & [$-$0.04; 0.40] & 6 & 0.11 \\
+M-C: same-province felt minus other-province felt (predicted $+$) & $-$2.32 & (2.43) & [$-$12.77; 8.14] & 0.441 & 0.488 & 0.618 & [$-$3.86; 0.08] & 3 & 5.97 \\
+\addlinespace
+\multicolumn{9}{l}{\textit{Panel B. Descriptive complements (no confirmatory $p$-value)}} \\
+Change in theft reports & 6.36 & (4.17) & [$-$3.83; 16.56] & & & & [3.31; 8.78] & 7 & 43.64 \\
+Change in assault reports & $-$2.44 & (0.88) & [$-$4.59; $-$0.28] & & & & [$-$2.89; $-$1.87] & 7 & 7.54 \\
+Change in theft minus change in mass fights & 6.63 & (4.49) & [$-$4.36; 17.62] & & & & [3.62; 8.86] & 7 & 43.64 \\
+Central-government disaster aid received, post-wave level & 61.18 & -- & -- & & & & [51.89; 70.46] & 2 & 14.77 \\
+District-government disaster aid received, post-wave level & 51.56 & -- & -- & & & & [48.25; 54.88] & 2 & 29.72 \\
+Fight between residents and government officers & 0.01 & (0.24) & [$-$0.64; 0.66] & & & & [$-$0.21; 0.13] & 5 & 0.00 \\
+M-D: village meetings per year (number, not pp) & $-$0.20 & (0.47) & [$-$1.70; 1.30] & & & & [$-$0.60; 0.10] & 4 & 6.23 \\
+Felt (IV--V) minus barely felt ($<$ IV) units, mass fights & $-$0.96 & (1.12) & [$-$3.71; 1.79] & & & & [$-$1.34; 0.12] & 7 & 5.10 \\
+Phase: post-window opens within 12 months (five episodes) & 1.88 & (1.86) & [$-$3.28; 7.04] & & & & [0.06; 2.69] & 5 & 1.12 \\
+Phase: post-window opens after 18 months (Lombok, Palu) & $-$5.50 & -- & -- & & & & [$-$6.91; $-$4.09] & 2 & 8.08 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Sample as in the notes to Table~\ref{tab:T1}; inference as in the notes to Table~\ref{tab:T2}. Each row applies the contrast of equation~(\ref{eq:tau}) to another census item. BH $q$ = Benjamini--Hochberg adjusted $p$-value within the three-test family; a mechanism counts as supported only if $q < 0.10$, the sign matches the prediction and the LOO range keeps the sign. WCR-C $p$ = restricted wild cluster bootstrap with Webb weights. M-B uses the six episodes whose pre-wave is 2008 or later; the policy code exists from 2011. M-C uses the three episodes with at least ten felt units in other provinces. Aid rows are post-wave levels for Yogyakarta and West Sumatra, the two episodes whose post-wave records aid by source; with two episodes no standard error is computed. Baselines: theft for M-A and the theft rows, the row's own outcome otherwise; for aid rows and the felt-versus-barely-felt row, the mean of the reference group. The meetings item exists from 2018 (four episodes).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

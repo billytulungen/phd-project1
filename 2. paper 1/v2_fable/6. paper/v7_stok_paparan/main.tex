@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,makecell}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{natbib}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em}
+\usepackage[colorlinks=true,citecolor=blue!50!black,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\graphicspath{{figures/}}
+\onehalfspacing
+\bibliographystyle{chicago}
+\input{tables/angka_v7}
+\newcommand{\fittab}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{#1}}}
+\newcommand{\tabnotes}[1]{\par\vspace{3pt}\begin{minipage}{\linewidth}\footnotesize\setstretch{1.0}\textit{Notes:} #1\end{minipage}}
+
+\title{Earthquakes and Communal Conflict:\\ Evidence from Recurrent Shaking in Indonesian Villages\thanks{Faculty of Economics and Business, Universitas Indonesia. The exposure index starts from a formula proposed by the author's doctoral supervisor (promotor), \textit{[name and title to be supplied by the author]}: magnitude over squared distance, summed over earthquakes, with a weight that declines with time. The later stages of the index and all errors are the author's. Appendix~\ref{app:status} lists which analyses were pre-registered and which were not.}}
+\author{Billy Thandy Tulungen}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Villages on active plate boundaries are shaken again and again, yet studies of disasters and conflict usually examine one earthquake at a time. We measure each Indonesian village's exposure as a stock of predicted ground shaking that jumps with every earthquake and fades with time, and ask how that stock changes mass fights reported in the village census of 2011 to 2024. Where earthquakes strike is not random, but when they strike within a tectonic zone plausibly is; we subtract the exposure each village could expect from its location alone over 2,000 reshuffled earthquake histories. In \NUnits{} high-hazard villages, a one-standard-deviation larger stock lowers the probability of a reported mass fight by \MainAbs{} percentage points, \MainPct{} percent of the mean. The estimate rests on about ten effective earthquake sequences, loses significance without the census taken during COVID-19 or in populations defined by an earlier hazard map, and is not reproduced in news-based conflict records.
+
+\medskip
+\noindent\textit{JEL codes:} D74, O12, Q54. \textit{Keywords:} earthquakes, natural disasters, communal conflict, exposure, recentering, Indonesia.
+\end{abstract}
+
+\newpage
+
+\section{Introduction}\label{sec:intro}
+
+For a village on the Sunda arc, an earthquake is a condition, not an event. Between January 2000 and the village census of 2024, \NQuakes{} earthquakes of magnitude 5 or larger in and around Indonesia shook at least one of the villages in the country's high seismic hazard zone. Most of them are only felt; a few destroy houses and bring relief and reconstruction. Together they form a history of shaking that rises with each new earthquake and fades as the last one recedes.
+
+Whether such a history sets neighbours against one another, or binds them together, matters for how governments respond to disasters. Cross-country studies first found that earthquakes and other disasters raise the risk of civil conflict \citep{Brancati2007,NelRigharts2008}; later work found null and negative associations \citep{BergholtLujala2012,Slettebak2012,TominagaLee2026}. Within countries the evidence is as divided. Disputes over relief and reconstruction follow some disasters \citep{PathakSchundeln2022,Kikuta2019}, while shared hardship is followed by more participation in community life and less social conflict after others \citep{BaiLi2021,DeJuanPierskallaSchwarz2020}. Almost all of this evidence treats a disaster as a single event, whereas the communities most exposed to earthquakes live with them repeatedly.
+
+This paper asks how recurrent earthquake shaking changes communal conflict in Indonesian villages. We answer it with three ingredients. The first is a measure of exposure that has the structure the question requires: for each village and census, a stock that adds the ground shaking of every earthquake since 2000, with a weight that halves every six years. The shaking of each earthquake at each village is predicted from the catalogue alone by the ground-motion equations that seismologists use for hazard maps, which translate magnitude, the distance to the rupture, focal depth and the type of source into peak ground acceleration. The stock is built in stages from the supervisor's original formula, magnitude over squared distance, so that the contribution of each added element (depth, then the physics of attenuation) can be seen.
+
+The second ingredient is a design that separates the part of exposure that comes from location from the part that comes from timing. Villages near a subduction zone are shaken more often, and they differ from other villages in ways that may move conflict. Following \citet{BorusyakHull2023}, we treat the location, size and depth of every earthquake sequence as given and its starting date as random within its tectonic zone. Reshuffling those dates 2,000 times gives the exposure each village could expect from its location alone, and subtracting it leaves the part that is due to when earthquakes happened to strike. We use the recentred stock as the regressor and as an instrument for the realised stock, with village and province-by-wave fixed effects, and base inference on the same 2,000 counterfactual histories.
+
+The third ingredient is the outcome. In every wave of the village census (PODES), the head of each of Indonesia's villages reports whether a mass fight occurred in the village during the past year. We follow \NUnits{} village units in the high seismic hazard zone through the five waves from 2011 to 2024, holding their boundaries fixed at 2011.
+
+A one-standard-deviation larger recentred stock lowers the probability that a village reports a mass fight by \MainAbs{} percentage points (randomization-inference $p=\MainP$), \MainPct{} percent of the mean of \YBar{} percent. The instrumental-variable estimate is \IvB{} points, with a 95 percent randomization-inference confidence set from \IvLo{} to \IvHi. Moving a village from the 10th to the 90th percentile of the recentred stock, \PNinetyTen{} standard deviations, lowers the probability by \MoveB{} points. All ten exposure measures we construct, from the supervisor's formula to shaking maps, give negative coefficients, ranging from \RecMin{} to \RecMax{}. Moving from the supervisor's formula to predicted acceleration raises the correlation with the U.S.\ Geological Survey's shaking maps from \KorPromSM{} to \KorBaseSM{} and the estimate from \PromB{} to \MainB; measures taken from the shaking maps themselves give \SmMmiB{} to \SmPgaB{} and are not distinguishable from zero. The estimate is stable across alternative assignment processes (\AltMin{} to \AltMax), and earthquakes that occur after a census give a smaller coefficient of the same sign that we cannot distinguish from zero (\PlacB, $p=\PlacP$). The point estimates for shocks since the previous census and for the older stock are both negative; whether earlier exposure changes the response to new shocks cannot be determined (interaction \InterB, $p=\InterP$).
+
+Three findings limit how far the estimate can be read as the effect of shaking everywhere and always. First, only about \EffSeq{} earthquake sequences carry the identifying variation, and nearly half of the weight of the estimand lies in Aceh. Second, the estimate depends on the census whose recall window falls in the COVID-19 pandemic: without it, the coefficient is \NoTwentyOneB{} ($p=\NoTwentyOneP$), and the confidence set includes zero. Third, a test that was registered before any other conflict record was matched to exposure, in newspaper-based incident data for \KzN{} subdistricts, gives \KzB{} points with a confidence set from \KzLo{} to \KzHi{} on a mean of \KzMean{} percent. In populations defined by the 2010 national hazard map instead of the geological agency's later map, the estimate is \PuFortyB{} ($p=\PuFortyP$; \PuFortyN{} units). We report these results in the main text because a reader needs them to judge the claim.
+
+The paper contributes in two ways. On disasters and conflict, it studies repeated exposure, which shapes the lives of the communities most at risk, and it separates the effect of when shaking arrives from that of where villages lie. Existing studies of earthquakes assign the modelled intensity of one event \citep{Kirchberger2017}, compute ground motion from a catalogue for a household survey \citep{GignouxMenendez2016}, or accumulate the intensity of a few events \citep{BaiLi2021}. Studies of storms build exposure from wind-field models over many events \citep{Strobl2011,HsiangJina2014}. We carry the market-access logic of \citet{DonaldsonHornbeck2016} and the recentering of \citet{BorusyakHull2023} to natural hazards, where the counterfactual histories are generated by seismology, not by the researcher's guess.
+
+On measurement, the paper shows what the choice of exposure measure does to the answer. The supervisor's formula weights magnitude linearly, so that an earthquake of magnitude 7 counts only 1.4 times one of magnitude 5, and it ignores depth and the extent of the rupture. Replacing it with predicted ground acceleration more than doubles the estimated effect per standard deviation and sharpens it, while measures that count only shaking strong enough to be felt everywhere (intensity V or above) give smaller, less precise estimates. Per unit of acceleration, the slopes for weak and strong shaking are similar (\WeakG{} and \StrongG{} percentage points per $g$), although a test of equality has little power.
+
+Section~\ref{sec:background} gives the seismic and institutional background and Section~\ref{sec:framework} the conceptual framework. Section~\ref{sec:data} describes the data, Section~\ref{sec:index} builds the exposure stock, and Section~\ref{sec:empirical} sets out the design. Section~\ref{sec:results} reports the results and their limitations, and Section~\ref{sec:conclusion} concludes.
+
+\section{Background}\label{sec:background}
+
+\subsection{Earthquakes in Indonesia}
+
+Indonesia lies where the Indo-Australian, Eurasian, Pacific and Philippine Sea plates meet. Three kinds of earthquake shake its villages (Appendix Figure~\ref{fig:section}). Shallow crustal earthquakes occur on faults in the upper plate, near the surface and often near settlements, as in Yogyakarta in 2006 and Palu in 2018. Interface (megathrust) earthquakes occur on the contact between the plates, mostly offshore, and include the largest events, such as Aceh in 2004 and Nias in 2005. Intraslab earthquakes occur within the subducted plate beneath the islands, at depth, as in Padang in 2009 at 81 kilometres. The three types radiate shaking differently, so seismology uses different equations for each.
+
+Shaking is described by peak ground acceleration (PGA), in units of the acceleration of gravity $g$, or by intensity on the Modified Mercalli scale (MMI). Most people feel shaking at intensity IV to V, which corresponds to roughly 0.03 to 0.06~$g$; slight damage begins at VI and moderate damage to ordinary buildings at VII \citep{WordenEtAl2012}. Large earthquakes come in sequences: a main shock is followed by aftershocks for weeks or months, and the 2004--2010 period saw an unusual cluster of great earthquakes on the Sunda megathrust.
+
+\subsection{Communal conflict and the village census}
+
+Communal conflict in Indonesia is mostly local: fights between groups of residents, between neighbouring villages or between groups of youths, disputes over land and other resources, and violence by crowds against suspected offenders \citep{BarronKaiserPradhan2009,BarronJaffreyVarshney2016}. The village census (\textit{Potensi Desa}, PODES) of Statistics Indonesia (BPS) covers every village (\textit{desa}) and urban ward (\textit{kelurahan}) about every three years. An enumerator interviews the village head or village officials, and one question asks whether a mass fight (\textit{perkelahian massal}) occurred in the village during the past year.
+
+Two institutional facts matter for the reading of results. First, disaster response is organised by provincial and district disaster agencies under Law 24/2007, so villages in one province share much of the institutional response; the main specification compares villages within province and wave. Second, the recall window of the 2021 census, from mid-2020 to mid-2021, lies inside the COVID-19 pandemic, when restrictions on movement and gathering applied across the country. The share of high-hazard villages reporting a mass fight fell from \YWaveEight{} percent in 2018 to \YWaveTwentyOne{} percent in 2021.
+
+\section{Conceptual Framework}\label{sec:framework}
+
+A communal fight needs something to fight over, participants whose time and risk are cheap enough, and groups able to mobilise; local institutions and the state raise its cost. An earthquake moves each of these. Damage lowers incomes and the opportunity cost of fighting at first, while reconstruction raises the demand for labour later \citep{DalBoDalBo2011,DubeVargas2013,Kirchberger2017}. Relief and reconstruction resources create prizes whose allocation can be contested \citep{PathakSchundeln2022,Kikuta2019}. Shared hardship can instead raise cooperation and participation in community life \citep{BaiLi2021,DeJuanPierskallaSchwarz2020}, and the presence of disaster agencies and security forces after a large earthquake raises the cost of violence. The framework does not predict the sign of the net effect.
+
+Recurrence adds a dimension that a single-event design leaves out. Each of these responses follows an earthquake and fades as it recedes: incomes recover, reconstruction money is spent, and the salience of a disaster declines \citep{Gallagher2014}. A village's state at a census is therefore a sum over past earthquakes in which each counts in proportion to how strongly it shook the village and how recently. This is the structure of the exposure stock, and its decay rate is an assumption about recovery and memory, not a seismological quantity.
+
+The framework gives three testable predictions.
+
+\textit{Prediction 1 (net effect).} If shaking changes communal conflict, the coefficient on the recentred stock differs from zero. The hypothesis is two-sided.
+
+\textit{Prediction 2 (timing).} If the effect works through responses that fade, it is present for shocks since the previous census and smaller for older ones. Earthquakes after the census cannot affect it.
+
+\textit{Prediction 3 (recurrence).} If repeated exposure builds either resilience or accumulated vulnerability, the response to new shocks depends on the older stock. Resilience predicts a smaller response in villages with a larger older stock, vulnerability a larger one.
+
+The data on intermediate outcomes do not allow us to separate the channels; we do not decompose the effect into them.
+
+\section{Data}\label{sec:data}
+
+\subsection{Village units and the outcome}
+
+Villages split, merge and are renumbered between census waves. We follow them with the crosswalk method of \citet{CassidyMerdikawatiVelayudhan2026}, re-run on our PODES files and restricted to the links between 2011 and 2024. A unit is the smallest group of villages whose combined territory can be traced from 2011 to 2024: villages that split after 2011 return to their 2011 parent, and villages of 2011 that later merge form one unit. This gives \NAllUnits{} units, of which \NBal{} have a record in all five waves and only \NMulti{} contain more than one village of 2011. Locations come from the BPS village map of 2011; \PolyShare{} percent of the \NVil{} villages of 2011 receive a polygon, and each unit is located by a representative point of its polygons.\footnote{The attribute table of the 2011 map is not aligned with its geometry. Each polygon was relinked to its village code through the identical polygon of the 2014 map, requiring the same code and name.}
+
+The outcome equals 100 if the village head reports at least one mass fight during the twelve months before enumeration, and 0 otherwise; for multi-village units it equals 100 if any member reports one. The item records whether a fight occurred, not how many or how severe, and it relies on the memory and judgement of one respondent. No answers are missing in the estimation sample.
+
+\subsection{Population}
+
+The population is the units whose territory lies mostly in the high class (potential shaking above intensity VIII) of the national seismic hazard map of the Indonesian geological agency (PVMBG). It contains \NUnits{} balanced units in \NDist{} districts. The mean of the outcome is \YBar{} percent; by wave it is \YWaveOne, \YWaveFour, \YWaveEight, \YWaveTwentyOne{} and \YWaveTwentyFour{} percent from 2011 to 2024.
+
+The restriction defines the estimand as the effect for villages at high seismic risk. It is not needed to remove bias, since in the recentred design a village whose exposure never departs from its expectation has no weight. It is safe only if the hazard class was fixed before the earthquakes used. The provincial sheets of the hazard map were compiled between \KrbMin{} and \KrbMax, with the catalogue of the time (the year is unknown for \KrbUnk{} percent of the sample), so for earthquakes between 2000 and the compilation year the class may itself reflect realised shaking. Section~\ref{sec:threats} reports the estimate for populations defined by the 2010 national hazard map of the Ministry of Public Works, which predates the outcome panel but not the 2004--2010 sequences.
+
+\subsection{The earthquake catalogue}
+
+Earthquakes come from the Comprehensive Catalog (ComCat) of the U.S.\ Geological Survey: all events of magnitude 5 or larger in the Indonesian region since 1 January 2000, with origin time, epicentre, depth and magnitude. Magnitudes reported on the body-wave or surface-wave scale are converted to moment magnitude with the global relations of \citet{Scordilis2006}. Earthquakes are grouped into sequences of main shocks and aftershocks with the space--time windows of \citet{GardnerKnopoff1974}, and each is assigned to a tectonic zone of the Slab2 subduction model \citep{HayesEtAl2018} or to a residual zone. The type of source (crustal, interface or intraslab) follows from the depth of the event relative to the slab surface beneath it.
+
+Two sources enter only the validation of the index: the ShakeMap grids of the U.S.\ Geological Survey for Indonesian earthquakes, averaged over village polygons \citep{Wald1999,WaldEtAl2022}, and the intensities and accelerations recorded at stations and reported by the public.
+
+\section{The Exposure Stock}\label{sec:index}
+
+\subsection{A common frame}
+
+Every measure gives a contribution $c_{iq}\ge0$ of earthquake $q$ to village $i$. The stock at census $t$, enumerated from date $s_t$, sums the contributions of all earthquakes since 1 January 2000 that occurred before $s_t$, each weighted by its age:
+\begin{equation}
+G_{it}=\sum_{q:\,\tau_q<s_t} w(s_t-\tau_q)\,c_{iq},\qquad w(a)=2^{-a/6},
+\label{eq:stock}
+\end{equation}
+with age $a$ in years. A new earthquake raises the stock at once by its full contribution; thereafter its weight halves every six years, so that an earthquake keeps about 71 percent of its weight at the next census and half after two. The stock splits into new shocks since the previous census, $N_{it}=\sum_{q:\,s_{t-1}\le\tau_q<s_t}w(s_t-\tau_q)c_{iq}$, and the older stock $L_{it}=G_{it}-N_{it}$.
+
+\subsection{From the supervisor's formula to ground motion}
+
+The measures differ only in $c_{iq}$, and we build them in stages (Table~\ref{tab:indices} in the Appendix).
+
+\textit{Stage 1: magnitude over squared distance.} The supervisor's formula is $c^{(1)}_{iq}=M_q/\max(\Delta_{iq},10)^2$ for epicentres within $\Delta_{iq}\le100$ kilometres, with catalogue magnitudes. It already has the four elements the question needs: the size of the earthquake, attenuation with distance, decay with time and accumulation over earthquakes. Its weaknesses are that magnitude, a logarithmic measure, enters linearly, and that a village almost on an epicentre receives a very large value whatever the depth.
+
+\textit{Stage 2: focal depth.} Replacing epicentral by hypocentral distance gives $c^{(2)}_{iq}=M_q/(\Delta_{iq}^2+h_q^2)$, so that deep earthquakes count less.
+
+\textit{Stage 3: predicted ground acceleration.} The main measure replaces magnitude over squared distance with the peak ground acceleration that ground-motion prediction equations assign to the village:
+\begin{equation}
+c^{(3)}_{iq}=\widehat{\text{PGA}}_{iq}=\exp\Big(\tfrac13\textstyle\sum_{j=1}^{3}\ln\widehat{\text{PGA}}^{(j)}_{iq}\big(M_q,\,R^{\text{rup}}_{iq},\,h_q,\,\text{type}_q,\,V_{S30}=760\big)\Big).
+\label{eq:pga}
+\end{equation}
+For each type of source, three published equations are averaged in logs. For crustal earthquakes these are the NGA-West2 equations of \citet{BooreEtAl2014}, \citet{CampbellBozorgnia2014} and \citet{ChiouYoungs2014}. For subduction earthquakes they are the NGA-Sub equations of \citet{AbrahamsonGulerce2020} and \citet{KuehnEtAl2020} and the equation of \citet{ZhaoEtAl2006}, which distinguish interface and intraslab events. Each earthquake is given a planar rupture whose size follows from its magnitude \citep{WellsCoppersmith1994,StrasserArangoBommer2010}, so that distance is measured to the rupture, not to a point. All villages are placed on the same reference rock ($V_{S30}=760$ m/s), so that soil, which may be related to river plains, fertility and population density, does not enter exposure. Pairs are included up to 300 kilometres, the range of validity stated by the authors of the equations, without any threshold of intensity. We fixed this measure as the main one before its estimates were computed, because it is a continuous physical quantity, does not depend on an intensity threshold and is the closest physical counterpart of the supervisor's formula.
+
+\textit{Stage 4 and comparisons.} Stage 4 converts predicted acceleration on local soil to intensity \citep{WordenEtAl2012} and counts only the part above intensity V. Six further measures change one element at a time: stage 3 restricted to felt shaking, on local soil \citep{HeathEtAl2020}, or with the equation of \citet{ZhaoEtAl2006} alone; intensity from the prediction equation of \citet{AllenWaldWorden2012}; and the acceleration and intensity of the ShakeMap grids. ShakeMaps combine prediction equations with station recordings and felt reports where these exist, and their coverage by stations differs across regions; they serve as an external benchmark, not as a treatment.
+
+\subsection{Validation}
+
+The stock is judged by how well it measures shaking, without using conflict data. Against \VObs{} observed intensities from \VEq{} earthquakes, the ground-motion equations predict intensity with a mean absolute error of \VMaeP{} units, against \VMaeA{} for the intensity prediction equation (Appendix Table~\ref{tab:validation}). Against \VPgaN{} station recordings of acceleration, which are mostly very weak, the equations overpredict on average by a factor of \VPgaFactor; for the \VPgaStrongN{} recordings above 0.02~$g$ the error is far smaller. Across village-waves, the main stock correlates \KorBaseSM{} with the same stock built from ShakeMap acceleration, against \KorPromSM{} for the supervisor's formula and \KorPromHSM{} once depth is added. Because pairs up to 300 kilometres enter, every village-wave has a positive stock, and \ShareWeak{} percent of the summed acceleration comes from pairs below intensity V. The main stock therefore measures how often a village is shaken weakly as well as how hard it has been shaken.
+
+\section{Empirical Framework}\label{sec:empirical}
+
+\subsection{Why location must be separated from timing}
+
+Earthquakes are not caused by village conflict, but the exposure stock is not the earthquake itself; it combines earthquakes with the location of the village relative to their sources, and location is not random. Even within the high-hazard zone, villages on the west coast of Sumatra receive more shaking than villages in Central Java in every period, and they differ in topography, density, economy and history of conflict. Village fixed effects remove fixed differences but not differences in trends. A regression of conflict on the stock could therefore pick up ``villages located where earthquakes are frequent'' and not ``villages that happened to be shaken''. \citet{BorusyakHull2023} show that this omitted-variable bias arises whenever a treatment combines exogenous shocks with non-random exposure, and that it does not vanish when the shocks themselves are random.
+
+\subsection{Counterfactual histories and expected exposure}
+
+The randomness we rely on is the timing of earthquakes. Each sequence keeps its location, magnitudes, depths, source types and the time offsets of its members, and its starting date is permuted among the starting dates of the sequences of the same tectonic zone since 1990. A counterfactual history is one such permutation, and we draw 2,000. For each, the stock of equation~\eqref{eq:stock} is recomputed exactly as for the realised history, and the expected exposure is
+\begin{equation}
+\mu_{it}=\frac{1}{2000}\sum_{b=1}^{2000}G^{(b)}_{it}.
+\end{equation}
+It is the exposure village $i$ could expect at census $t$ from its location alone. In levels it explains \RTwoPool{} of the variance of the realised stock (Figure~\ref{fig:expected}). The recentred stock $\tilde G_{it}=(G_{it}-\mu_{it})/\text{SD}(G)$ measures exposure above or below expectation, the part due to when earthquakes struck. The same is done for $N_{it}$ and $L_{it}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{fig_v7_aktual_harapan}
+\caption{Realised and expected exposure stock}
+\label{fig:expected}
+\tabnotes{Each point is a village unit in one census wave (\NUnits{} units $\times$ 5 waves). Expected exposure is the mean stock over 2,000 counterfactual earthquake histories in which the starting dates of sequences are permuted within tectonic zones. The dashed line is $G=\mu$. Only the vertical distance from this line identifies the effect in the recentred design. No outcome data enter this figure.}
+\end{figure}
+
+\subsection{Specifications}
+
+The main specification is
+\begin{equation}
+y_{it}=\alpha_i+\delta_{p(i)t}+\beta\,\tilde G_{it}+\varepsilon_{it},
+\label{eq:main}
+\end{equation}
+where $y_{it}$ is the mass-fight indicator times 100, $\alpha_i$ are village-unit fixed effects and $\delta_{p(i)t}$ province-by-wave fixed effects, estimated by ordinary least squares (a linear probability model). Province-by-wave effects absorb national shocks such as the pandemic, as well as provincial differences in disaster response. The recentred IV estimator instruments $G_{it}/\text{SD}(G)$ with $\tilde G_{it}$. Under the design its first-stage slope is one in expectation, and with heterogeneous effects it identifies a weighted average of village effects whose ex ante weights are non-negative under first-stage monotonicity \citep{BorusyakHull2023,BorusyakHull2024}; in our sample \WNeg{} percent of the ex ante weight is negative. As an alternative that \citet{BorusyakHull2023} recommend for natural experiments, we also control for $\mu_{it}$ instead of subtracting it. Dynamics are studied by replacing $\tilde G_{it}$ with $\tilde N_{it}$ and $\tilde L_{it}$ and their recentred product $\tilde H_{it}$, and by splitting the stock by the age of the earthquake.
+
+\subsection{Identifying assumption}
+
+The estimand $\beta$ is the change in the probability of a reported mass fight, in percentage points, when the stock rises by one standard deviation for reasons of timing alone, averaged over villages with weights that the design determines. It is identified if, within each tectonic zone, any assignment of the realised starting dates to the realised sequences was as likely as the one observed, and if earthquakes affect conflict only through the stock. The first condition is weaker than assuming that locations are random, but it is an assumption. It does not reproduce the clustering of large sequences in time, it may depend on how zones are drawn, and it says nothing about shocks that coincide with particular earthquakes, such as the pandemic. The second, the exclusion restriction, cannot be tested: tsunamis, aid and relocation travel with shaking and are part of what $\beta$ measures. We read $\beta$ as the effect of earthquakes as summarised by the stock, not as the effect of ground acceleration alone.
+
+Two diagnostics speak to the first condition. If it holds, characteristics of villages in 2011 should not predict recentred exposure from later earthquakes, and earthquakes after a census should not predict its outcome. A third asks whether the counterfactual histories resemble the realised one.
+
+\subsection{Inference}
+
+Villages close to one another receive the same earthquakes, so the number of independent shocks is far smaller than the number of villages, and standard errors clustered by district understate uncertainty \citep{AdaoKolesarMorales2019}. We report them, but base inference on randomization over the same 2,000 counterfactual histories: the $p$-value is the share of histories that give a coefficient at least as large in absolute value as the realised one, and the 95 percent confidence set of the IV estimate collects every effect not rejected at 5 percent. These tests are exact in finite samples if sequence start dates are exchangeable within zones, whatever the dependence across villages \citep{BorusyakHull2023,Young2019}. Section~\ref{sec:threats} shows that the realised clustering of great earthquakes in 2004--2010 is not reproduced by the permutations, so the $p$-values and confidence sets are approximate and may be too narrow.
+
+\section{Results and Discussion}\label{sec:results}
+
+\subsection{Main estimates}
+
+Table~\ref{tab:main} reports the main estimates. The plain two-way fixed-effects regression of the mass-fight indicator on the stock gives \TwB{} percentage points per standard deviation (column 2). Recentring moves it to \MainB{} (column 4, randomization-inference $p=\MainP$), \MainPct{} percent of the mean. The fixed effects already absorb all but \ResidVar{} percent of the variance of the stock, but within that remainder expected exposure still explains a share of \RTwoFe, so recentring changes which variation identifies the effect even though it changes the estimate little. The IV estimate is \IvB{} with a first stage of \IvPi{} and a 95 percent confidence set from \IvLo{} to \IvHi, which excludes effects smaller in magnitude than \IvHiPct{} percent of the mean and larger than \IvLoPct{} percent. Controlling for expected exposure instead of subtracting it gives a larger estimate, \CtlB{} ($p=\CtlP$).
+
+\begin{table}[htbp]
+\centering
+\caption{Exposure stock and reported mass fights: linear probability models, high-hazard villages, 2011--2024}
+\label{tab:main}
+\small
+\fittab{tables/tab_v7_utama}
+\tabnotes{Outcome: 100 if the village head reports a mass fight in the past year. Regressor: predicted peak ground acceleration stock (equation~\ref{eq:stock} with \ref{eq:pga}), per standard deviation (\SdG~$g$). All columns include village-unit fixed effects and wave effects; even columns replace wave effects with province-by-wave effects. Recentred: the stock minus expected exposure over 2,000 counterfactual histories. IV: the stock instrumented with the recentred stock. Control for $\mu$: the stock with expected exposure as a control. Standard errors clustered by district in parentheses. Randomization-inference $p$-values and confidence sets (by test inversion) use the 2,000 counterfactual histories.}
+\end{table}
+
+\subsection{From the supervisor's formula to ground motion}
+
+Table~\ref{tab:ladder} and Figure~\ref{fig:ladder} follow the estimate along the stages of the index and across the comparison measures. All \NIdxNeg{} coefficients are negative. The supervisor's formula gives \PromB{} ($p=\PromP$) and the version with depth \PromHB{} ($p=\PromHP$). The ground-acceleration stock gives roughly twice as large an estimate per standard deviation, and its correlation with ShakeMap acceleration is higher. The same holds on local soil and with a single equation. The measures that count only shaking above intensity V, whether predicted (\MmiB, \FeltB) or taken from ShakeMaps (\SmMmiB), give smaller coefficients that are not distinguishable from zero at conventional levels.
+
+Splitting the main stock into the parts from pairs below and above intensity V gives slopes per unit of acceleration of \WeakG{} and \StrongG{} percentage points per $g$ ($p=\StrongWeakP$ for equality). The test has little power, and the data cannot say whether weak and strong shaking matter equally per unit; what they show is that weak shaking supplies most of the variance of the stock, which the felt-only measure discards.
+
+\begin{table}[htbp]
+\centering
+\caption{Ten exposure measures and reported mass fights}
+\label{tab:ladder}
+\small
+\fittab{tables/tab_v7_tangga}
+\tabnotes{Coefficients per standard deviation of each stock, in percentage points. (1): village and wave effects; (2): village and province-by-wave effects. Randomization-inference $p$-values in brackets. IV: recentred instrument. Correlation with ShakeMap PGA stock across village-waves. \NUnits{} units, \NDist{} districts.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{fig_v7_tangga}
+\caption{Estimates for ten exposure measures (recentred, province-by-wave effects)}
+\label{fig:ladder}
+\tabnotes{Points are recentred estimates per standard deviation of each stock. Bars span $\pm$ the 95th percentile of the absolute coefficient over the 2,000 counterfactual histories. The black point is the main measure.}
+\end{figure}
+
+\subsection{Timing and recurrence}
+
+Table~\ref{tab:dynamics} speaks to Predictions 2 and 3. The coefficient on shocks since the previous census is \NewB{} points per standard deviation ($p=\NewP$), and that on the older stock \OldB{} ($p=\OldP$). Because the two components have different scales, this comparison does not test Prediction 2. When the stock is split by the age of the earthquake without decay, the coefficients are \AgeA{} for earthquakes in the year before enumeration, \AgeB{} for one to three years, \AgeC{} for three to six years and an imprecise \AgeD{} for older ones ($p=\AgeDP$). The data do not show the fading that Prediction 2 expects. The census item asks about the last twelve months, so the absence of a response to the most recent earthquakes is consistent with a process that takes time, such as recovery and reconstruction, but the pattern cannot separate such a process from slower regional trends. Earthquakes after the census, added to the main model, give \PlacB{} ($p=\PlacP$): smaller than the main coefficient and not distinguishable from zero, but of the same sign, so the test does not exclude a pre-trend of about a quarter of the estimate.
+
+The interaction between new shocks and the older stock is \InterB{} ($p=\InterP$). The data cannot tell whether the response to a new earthquake depends on earlier exposure, and so cannot distinguish resilience from accumulated vulnerability.
+
+\begin{table}[htbp]
+\centering
+\caption{Timing, recurrence and placebo (recentred, province-by-wave effects)}
+\label{tab:dynamics}
+\small
+\fittab{tables/tab_v7_dinamika}
+\tabnotes{Each panel is a separate regression of equation~\eqref{eq:main} with the stock replaced as described. Panel A: new shocks since the previous enumeration, the older stock and their product, each recentred by its own expectation over the counterfactual histories. Panel B: undecayed stocks of earthquakes by age at enumeration, entered jointly. Panel C: shocks between census $t$ and $t+1$ added to the main model, waves 2011--2021. Coefficients per standard deviation; standard errors clustered by district; randomization-inference $p$-values.}
+\end{table}
+
+\subsection{Threats to identification}\label{sec:threats}
+
+Table~\ref{tab:threats} gathers the evidence on the assumptions of the design.
+
+\textit{The pandemic census.} Dropping any of the waves 2011, 2014, 2018 or 2024 leaves the coefficient between \LwMin{} and \LwMax{}. Dropping 2021 lowers it to \NoTwentyOneB{} ($p=\NoTwentyOneP$), and the confidence set of the IV estimate becomes [\NoTwentyOneIvLo, \NoTwentyOneIvHi]. Allowing a separate slope in 2021 gives \IntBase{} in the other waves ($p=\IntBaseP$) and an additional \IntTwentyOne{} in 2021 ($p=\IntTwentyOneP$). Province-by-wave effects absorb any national effect of the pandemic, so the concern is that villages with more recent shaking responded differently to it, for instance because the 2018 earthquakes in Palu and Lombok brought agencies, aid or restrictions that were still in place. Excluding fights among students, the type most affected by school closures, gives \StudB. The design cannot separate a larger effect of shaking in 2021 from an interaction of shaking with the pandemic.
+
+\textit{Reversion to the mean.} Villages that reported a mass fight in 2011 received slightly more shaking than expected afterwards (balance $p=\BalConfP$, joint $p=\BalP$ over six characteristics). Because conflict reverts to the mean, this could push the estimate toward a negative value. Controlling for the 2011 report interacted with wave gives \ConfElevenB{} ($p=\ConfElevenP$).
+
+\textit{Few shocks.} The recentred stock can be decomposed exactly into the contributions of individual sequences. Although \SeqAll{} sequences contribute, the effective number is \EffSeq, and \SeqHalf{} sequences hold half of the identifying variation. Dropping each of the ten largest in turn leaves the estimate between \SeqMin{} and \SeqMax. The 2018 Palu sequence holds \PaluVar{} percent of the variation but contributes \PaluRf{} to the coefficient; without it, the estimate is \PaluB{} ($p=\PaluP$). Comparing villages only within districts and waves, which absorbs most of the variation because one earthquake shakes a district almost uniformly, gives \DistWaveB{} ($p=\DistWaveP$). Only \WNeg{} percent of the ex ante weights are negative, but \WAceh{} percent of the weight lies in Aceh and \WTwentyOne{} percent in the 2021 wave.
+
+\textit{The assignment process.} The average stock over all waves is in line with the counterfactual histories ($p=\ProcAllP$), but the stock in 2011 lies far above them ($p=\ProcElevenP$), and after the fixed effects the recentred stock is correlated with expected exposure ($p=\ProcMuP$). The source is the cluster of great Sunda earthquakes of 2004 to 2010, which independent permutation of sequences rarely reproduces. Expected exposure remains correct as long as each sequence could have fallen at any date in its zone, but the randomization distribution treats sequences as independent and may be too narrow. The estimate is stable under three alternative processes fixed in advance: permuting only sequences since 2000, permuting within zone and source type, and permuting across all zones (\AltMin{} to \AltMax, largest $p=\AltPMax$). Controlling for all four expected exposures at once gives \CtlFourB{} ($p=\CtlFourP$).
+
+\textit{The hazard map.} The high class of the geological agency's map was compiled between \KrbMin{} and \KrbMax{}, after several of the sequences that carry the variation. With populations defined by the 2010 national hazard map, units whose 500-year rock acceleration is at least 0.40~$g$ give \PuFortyB{} ($p=\PuFortyP$; \PuFortyN{} units) and those at 0.25~$g$ or more give \PuTwentyFiveB{} ($p=\PuTwentyFiveP$; \PuTwentyFiveN{} units); with wave instead of province-by-wave effects, the latter gives \PuTwentyFiveOneB{} ($p=\PuTwentyFiveOneP$). The estimate for the geological agency's population therefore does not carry over to populations defined before the panel. One reading is that the effect is concentrated where the agency drew its high class; another is that the class, drawn after the 2004--2010 earthquakes, selects villages whose conflict trends differ.
+
+\begin{table}[htbp]
+\centering
+\caption{Threats to identification (recentred, province-by-wave effects)}
+\label{tab:threats}
+\small
+\fittab{tables/tab_v7_ancaman}
+\tabnotes{Coefficient on the recentred stock per standard deviation, in percentage points. Panel A: dropping one wave, interacting the stock with the 2021 wave, and adding 2011 characteristics interacted with wave; the district-by-wave row replaces province-by-wave effects. Panel B: dropping one of the ten sequences with the largest share of new shaking, from the stock, from expected exposure and from every counterfactual history; alternative processes recompute expected exposure and the randomization distribution. Panel C: pairs within the stated distance only. Panel D: populations defined by the 2010 national hazard map of the Ministry of Public Works (rock, 10 percent probability of exceedance in 50 years). Standard errors clustered by district; randomization-inference $p$-values over 2,000 histories.}
+\end{table}
+
+\subsection{A registered test in news-based records}
+
+Before any other record of conflict was matched to exposure, we registered one primary outcome, one specification and the rule by which the result would be read (Appendix~\ref{app:status}). The outcome is communal conflict (disputes over resources, identity-based clashes and vigilante violence) coded from local newspapers by the National Violence Monitoring System (SNPK) for 1998 to 2014, aggregated to \KzN{} subdistricts with at least one village in the medium or high hazard class (\KzNObs{} subdistrict-years). The registered measure is the supervisor's formula with depth (stage 2), computed by month, and the outcome equals 100 if at least one communal incident is recorded in a calendar year. The estimate is \KzB{} percentage points per standard deviation, with a randomization-inference confidence set from \KzLo{} to \KzHi{} ($p=\KzP$) on a mean of \KzMean{} percent. It excludes declines larger than \KzLoPct{} percent of the mean.
+
+The two records differ in who reports, at what level, in which years and in what counts as a conflict. The village census asks one respondent about fights in the village during 2010--2024; SNPK codes newspaper reports of incidents in a subdistrict during 1998--2014. The registered test used stage 2 of the index, whose estimate in the census is about half that of stage 3. We list these differences instead of choosing among them. The registered point estimate is positive and its confidence set, from \KzLoPct{} percent below to \KzHiPct{} percent above the mean, excludes a decline of the relative size found in the census.
+
+\subsection{Limitations}\label{sec:limitations}
+
+Internal validity rests on the exchangeability of sequence timing within tectonic zones. The data reject one implication of that assumption, the absence of temporal clustering among great earthquakes, and randomization-inference $p$-values may therefore be too small. The estimate depends on the 2021 census and on the population defined by the geological agency's map, and a registered test in another record does not reproduce it. With about \EffSeq{} effective sequences, it rests on few independent shocks, and the 2018 Palu sequence contributes a quarter of it.
+
+External validity is limited by the weights of the design: nearly half lies in Aceh, so the estimate describes villages that lived through the Sunda megathrust sequences more than the average Indonesian village. The exposure measure predicts shaking on reference rock from the catalogue alone; it overpredicts weak shaking, ignores soil, directivity and secondary hazards, and is an index of exposure rather than of damage. The outcome is a binary report by one respondent, which may change after a disaster if heads recall or classify events differently; the design cannot separate a change in conflict from a change in reporting.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Indonesian villages in the high seismic hazard zone that received more earthquake shaking than their location would lead one to expect reported fewer mass fights in the following years. Measured as a stock of predicted ground acceleration that rises with each earthquake and whose weight halves every six years, one standard deviation of unexpected shaking goes with a decline of about a third of the mean probability of a reported fight, and the decline is most precisely estimated for earthquakes one to six years before the census. The data cannot tell whether earlier exposure changes how a village responds to a new earthquake.
+
+The design identifies this as a causal effect if the timing of earthquake sequences within tectonic zones is as good as random. That reading is fragile in three specific ways: few sequences carry it, it depends on the census taken during the pandemic, and it is not reproduced in populations defined by the 2010 hazard map or in a registered test in news-based records. Read together, none of the estimates indicates that recurrent shaking raises communal conflict in these villages by more than a small amount. They are consistent with a decline in village-level fights that the news-based records do not detect; those records exclude a decline in subdistrict-level incidents of more than \KzLoPct{} percent of the mean.
+
+Two next steps follow. First, the next wave of the village census will add a recall window after the pandemic and after the 2022 Cianjur earthquake, which will show whether the estimate survives without the 2021 wave carrying it. Second, a permutation scheme that preserves the clustering of great earthquakes, for example by shifting the whole history of a zone in time, would give inference that does not rest on independence across sequences.
+
+\section*{Data availability}
+
+The village census (PODES) microdata are licensed from Statistics Indonesia (BPS) and cannot be redistributed. The earthquake catalogue, ShakeMap grids and station data are public from the U.S.\ Geological Survey, the Slab2 model from \citet{HayesEtAl2018}, the ground-motion equations from their authors through OpenQuake, the seismic hazard map from the Indonesian geological agency, and the SNPK database from its public release. \textit{[Location of the replication package to be added by the author.]}
+
+\section*{Declaration of generative AI use}
+
+During the preparation of this work the author used an AI assistant to write and run analysis code, to draft and edit text, and to check reported numbers against the analysis outputs. The author reviewed and edited the content and takes full responsibility for it. \textit{[Draft wording; to be confirmed by the author.]}
+
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{appendix}
+
+\end{document}

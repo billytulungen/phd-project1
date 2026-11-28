@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Alternative estimators of the effect of damaging shaking on mass-fight reporting}
+\label{tab:A8}
+\begin{tabular}{p{7.6cm}lrrrr}
+\toprule
+Estimator & Weights & Estimate & Jackknife & Clusters & Coefficient \\
+& & (pp) & SE (pp) & & at $e=-2$ (pp) \\
+\midrule
+Equation~(\ref{eq:tau}): pairwise first difference, same-province comparison & equal episodes & $-$0.23 & (1.90) & 7 & -- \\
+Stacked difference-in-differences, corrective weights of \citet{WingFreedmanHollingsworth2024} & treated units & 1.01 & (3.97) & 7 & -- \\
+Stacked event study, balanced window $(-2,-1,0)$, equal episode weights & equal episodes & $-$0.26 & (2.22) & 6 & 1.84 \\
+Stacked event study, balanced window $(-2,-1,0)$, corrective weights & treated units & 1.13 & (4.03) & 6 & 0.86 \\
+Slope on MMI within episode, bands IV and above (pp per MMI unit) & equal episodes & 0.02 & (0.82) & 7 & -- \\
+Slope on MMI, pooled with episode effects (pp per MMI unit) & $1/n_e$ & $-$0.11 & (0.94) & 7 & -- \\
+Slope on MMI within episode, treated and comparison units (pp per MMI unit) & equal episodes & $-$0.06 & (0.63) & 7 & -- \\
+\citet{CallawaySantAnna2021}-type $ATT(g,g)$; not yet shaken at $\geq$ VII, all Indonesia & cohort size & $-$0.85 & (1.81) & 6 & 2.93 \\
+\citet{CallawaySantAnna2021}-type $ATT(g,g)$; not yet shaken at $\geq$ VI, all Indonesia & cohort size & $-$0.83 & (1.81) & 6 & 2.95 \\
+\citet{CallawaySantAnna2021}-type $ATT(g,g)$; not yet shaken at $\geq$ VI, same province & cohort size & 2.12 & (4.30) & 6 & 1.11 \\
+\citet{BorusyakJaravelSpiess2024}-type imputation; unit and wave effects & treated units & $-$1.61 & (1.75) & 6 & -- \\
+\citet{BorusyakJaravelSpiess2024}-type imputation; unit and province-by-wave effects & treated units & $-$1.17 & (1.62) & 6 & -- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Descriptive and pre-specified; none of these rows replaces the estimand of equation~(\ref{eq:tau}). Jackknife standard errors are over episodes or treatment cohorts. The staggered rows define treatment as the first shaking at MMI $\geq$ VII after the 2005 enumeration, use all units in the panel without the contamination and recall-window rules, and are written by hand without covariates, hence `type'; cohorts are census waves. The coefficient at $e = -2$ is the same contrast one wave pair earlier, where the estimator provides it.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

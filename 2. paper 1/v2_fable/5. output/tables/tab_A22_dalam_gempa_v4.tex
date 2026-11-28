@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{A counterfactual from the same earthquake: strongly shaken against felt villages of the same earthquake and province}
+\label{tab:A22}
+\begin{tabular}{p{5.0cm}lllrrrr}
+\toprule
+Comparison & Placebo ($k=-2$) & $\ell = 0$ & $\ell = 1$ & Treated & Comparison & Earthquakes & $E^*$ \\
+\midrule
+Strong ($\geq$ 6.5) against felt (4.5--5.5), adjusted (fixed in advance) & 6.62 [$-$5.99; 19.24] & 3.16 [$-$2.46; 8.78] & 2.90 [$-$4.22; 10.01] & 1,203 & 5,230 & 19 & 9 \\
+Strong ($\geq$ 6.5) against felt (4.5--5.5), unadjusted & 2.46 [$-$2.12; 7.05] & $-$0.85 [$-$3.52; 1.83] & $-$1.32 [$-$3.73; 1.08] & 1,203 & 5,230 & 19 & 9 \\
+Placebo contour: 5.0--5.5 against 4.0--4.5, adjusted & 0.30 [$-$1.09; 1.70] & $-$0.50 [$-$2.00; 0.99] & $-$0.77 [$-$3.85; 2.31] & 3,016 & 9,327 & 36 & 21 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Notes:} Percentage points, 95 percent intervals from the delete-one-earthquake jackknife with $t_{E^*-1}$, $E^*$ = earthquakes with at least 20 treated villages. Within each defining earthquake, province and cohort, villages first shaken by that earthquake at MMI $\geq$ 6.5 are compared with villages that felt it at 4.5 to 5.5 and were not yet shaken at VI or above by the contrast wave; villages between 5.5 and 6.5 are left out because modelled intensity is least certain there; cells need at least 10 comparison villages. Adjustment: outcome regression on the thirteen 2005 characteristics, coefficients per earthquake among comparison villages with cell effects. Weights: treated villages. Counts refer to the first wave after the earthquake. Placebo contour: villages that felt the earthquake at 5.0 to 5.5 against 4.0 to 4.5, both never shaken at VI or above by the contrast wave. Written to the deviation log before it was run (D34); it does not replace the main estimate.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

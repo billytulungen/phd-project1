@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Designs adopted from related work: synthetic difference-in-differences, risk strata and intensity within earthquake}
+\label{tab:A23}
+\begin{tabular}{p{5.2cm}lllrr}
+\toprule
+Design & Placebo & $\ell = 0$ & $\ell = 1$ & Treated ($\ell=0$) & $E^*$ \\
+\midrule
+\multicolumn{6}{l}{\textit{A. Synthetic difference-in-differences by cohort (percentage points)}} \\
+Cohort 2011 & -- & 0.65 [$-$1.41; 2.72] & $-$0.97 [$-$6.08; 4.15] & 1,240 & 5 \\
+Cohort 2018 & $-$0.83 [$-$7.54; 5.88] & 3.04 [$-$26.34; 32.42] & 2.70 [$-$16.61; 22.00] & 182 & 3 \\
+Cohort 2021 & $-$2.78 [$-$10.66; 5.09] & $-$3.98 [$-$8.49; 0.54] & $-$3.83 [$-$7.63; $-$0.03] & 803 & 4 \\
+Cohort 2024 & 2.87 [$-$11.61; 17.36] & 1.73 [$-$18.14; 21.60] & -- & 267 & 3 \\
+Pooled over cohorts & $-$1.29 [$-$5.94; 3.36] & $-$0.55 [$-$2.97; 1.87] & $-$1.69 [$-$3.55; 0.18] & 2,492 & 15 \\
+\addlinespace
+\multicolumn{6}{l}{\textit{B. Main estimator with cells split by expected shaking (percentage points)}} \\
+Province $\times$ report two waves before $\times$ stratum of expected shaking & $-$2.10 [$-$6.98; 2.77] & $-$0.29 [$-$5.82; 5.25] & $-$0.19 [$-$7.18; 6.80] & 577 & 17 \\
+\addlinespace
+\multicolumn{6}{l}{\textit{C. Slope of the outcome change on MMI within earthquake (points per MMI unit)}} \\
+Adjusted for 2005 characteristics & 0.35 [$-$0.86; 1.57] & 0.19 [$-$0.53; 0.90] & $-$0.83 [$-$1.96; 0.30] & 12,242 & 36 \\
+Unadjusted & $-$0.12 [$-$1.32; 1.09] & $-$0.20 [$-$0.90; 0.50] & $-$0.84 [$-$1.65; $-$0.03] & 12,242 & 36 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Notes:} 95 percent intervals from the delete-one-earthquake jackknife with $t_{E^*-1}$. Panel A: synthetic difference-in-differences \citep{ArkhangelskyEtAl2021}, one cohort at a time, with all earlier waves as pre-periods; donors are villages of the cohort's provinces not yet shaken at VI or above by the post wave; no covariates; the placebo treats the wave before the earthquake as post-period, using the waves before it (available for cohorts with at least two earlier waves); the 2008 cohort has one pre-period and the 2014 cohort 19 villages, so neither is estimated. Panel B: cells of Table~\ref{tab:T7}, column (3), split by the probability of being shaken under redrawn earthquake dates (zero, up to the median, above the median), in the spirit of \citet{Bentzen2019}; few cells keep 30 comparison villages. Panel C: within earthquake, province and cohort, villages at MMI 4.5 to 8.5 (first shaken by the earthquake, or not yet shaken at VI or above), slope of the outcome change on MMI, in the spirit of \citet{HanaokaShigeokaWatanabe2018}; treated column gives villages. All rows were written to the deviation log before they were run (D35); none replaces the main estimate.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,80 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Diagnostics recommended for difference-in-differences designs (exploratory)}
+\label{tab:A11}
+\begin{tabular}{llrll}
+\multicolumn{5}{l}{\textit{Panel A. Event study with pointwise and uniform 95 percent bands (pp)}} \\
+\toprule
+Set & Coefficient & Estimate & Pointwise & Uniform \\
+\midrule
+L1 & $k=-2$ & 1.84 & [$-$3.69; 7.37] & [$-$4.40; 8.09] \\
+L1 & $\tau$ & $-$0.29 & [$-$6.05; 5.48] & [$-$6.79; 6.22] \\
+L3 & $k=-4$ & $-$0.72 & [$-$2.12; 0.69] & [$-$2.58; 1.15] \\
+L3 & $k=-3$ & 0.85 & [$-$0.60; 2.30] & [$-$1.08; 2.78] \\
+L3 & $k=-2$ & 2.72 & [$-$3.95; 9.40] & [$-$6.16; 11.60] \\
+L3 & $\tau$ & $-$2.17 & [$-$6.30; 1.96] & [$-$7.66; 3.32] \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrrr}
+\multicolumn{4}{l}{\textit{Panel B. Smallest pre-trend violation that the data exclude (equivalence bound, pp)}} \\
+\toprule
+Pre-period coefficient & Estimate & SE & Bound $\theta^*$ \\
+\midrule
+L1, lead $k=-2$ & 1.84 & 2.15 & 6.18 \\
+L3, lead $k=-4$ & $-$0.72 & 0.51 & 1.80 \\
+L3, lead $k=-3$ & 0.85 & 0.52 & 1.96 \\
+L3, lead $k=-2$ & 2.72 & 2.40 & 7.85 \\
+Table A10, same province, placebo & 1.25 & 2.38 & 5.88 \\
+Table A10, province $\times$ outcome, placebo & 1.55 & 3.35 & 8.06 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrlr}
+\multicolumn{4}{l}{\textit{Panel C. Normalized difference, treated minus comparison, in pre-period changes}} \\
+\toprule
+Variable & Mean over episodes & Range & Episodes with $|\cdot| > 0.25$ \\
+\midrule
+Mass fight & $-$0.04 & [$-$0.30; 0.09] & 1 \\
+Theft & 0.04 & [$-$0.42; 0.32] & 2 \\
+Assault & 0.15 & [$-$0.06; 0.59] & 1 \\
+Health centre & $-$0.04 & [$-$0.25; 0.15] & 1 \\
+Market & 0.06 & [$-$0.14; 0.36] & 2 \\
+Multi-ethnic & 0.12 & [$-$0.09; 0.46] & 1 \\
+Agriculture main sector & $-$0.00 & [$-$0.25; 0.40] & 2 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrlll}
+\multicolumn{5}{l}{\textit{Panel D. Doubly robust difference-in-differences with 2005 covariates (pp)}} \\
+\toprule
+Specification & Episodes & Estimate & 95\% interval & Leave-one-out range \\
+\midrule
+No covariates (same sample) & 7 & $-$0.29 & [$-$4.81; 4.23] & [$-$1.79; 0.81] \\
+2005 covariates & 7 & $-$1.13 & [$-$5.21; 2.95] & [$-$2.58; $-$0.36] \\
+2005 covariates + high-hazard zone$^d$ & 7 & $-$15.27 & [$-$45.74; 15.19] & [$-$18.16; $-$2.90] \\
+2005 covariates + pre-wave outcome$^c$ & 7 & $-$0.05 & [$-$5.02; 4.92] & [$-$1.75; 1.25] \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrl}
+\multicolumn{3}{l}{\textit{Panel E. First and second post-wave on the same five episodes (pp)}} \\
+\toprule
+Contrast & Estimate & 95\% interval \\
+\midrule
+First post-wave ($k=0$) & $-$0.63 & [$-$8.18; 6.92] \\
+Second post-wave ($k=+1$) & 1.20 & [$-$5.23; 7.63] \\
+Difference & 1.83 & [$-$1.52; 5.18] \\
+\bottomrule
+\end{tabular}
+\medskip
+\begin{minipage}{\textwidth}\scriptsize
+\textit{Notes:} Exploratory analyses outside the pre-analysis plan, written to the deviation log before they were run. Intervals are delete-one-episode jackknife intervals with a $t_{E-1}$ distribution. Panel A: L1 and L3 are the fixed episode sets of Section~\ref{sec:pretrends}, with the frozen jackknife covariance; the uniform band uses the 95th percentile of the maximum absolute $t$-statistic across the coefficients of the set, simulated from a multivariate $t$ distribution with $E-1$ degrees of freedom (critical values 2.90 on L1 and 3.69, against pointwise values of 2.57 and 2.78). Panel B: following \citet{BilinskiHatfield2026}, $\theta^* = |\hat b| + t_{0.95,E-1}\,\mathrm{SE}$ is the smallest bound $\theta$ for which the 90 percent interval of the coefficient lies inside $(-\theta, \theta)$; the data establish that the pre-period violation is smaller than $\theta^*$ and no smaller bound. Panel C: units passing the lead rule, the six episodes with a wave before the pre-wave; normalized difference = difference in means divided by $\sqrt{(s_T^2 + s_C^2)/2}$. Panel D: estimator of \citet{SantAnnaZhao2020} (\texttt{drdid}, inverse probability weighted doubly robust) episode by episode on the sample of equation~(\ref{eq:tau}) with complete 2005 covariates (coastal, agriculture, multi-ethnic, urban ward, urban, health centre, market, number of primary schools, log population); covariates without variation in either arm of an episode are dropped for that episode. In the logit propensity model on the 2005 covariates no comparison unit has a propensity above 0.995 (0 of 6088), but the largest propensity among treated units is 1.00 in West Sumatra and 0.98 and 0.99 in Palu and Lombok, so strong overlap fails for some treated units there. $^d$Adding the hazard zone breaks overlap in West Sumatra, whose episode estimate becomes $-$89.5 points on 20 comparison units; the row is reported for completeness and is not interpretable. $^c$Conditioning on a pre-period outcome can produce an apparent effect through regression to the mean \citep{DawHatfield2018}. Panel E: episodic contrasts of equation~(\ref{eq:es}) at $k = 0$ and $k = +1$ on the five episodes with a second post-wave.
+\end{minipage}
+\end{table}

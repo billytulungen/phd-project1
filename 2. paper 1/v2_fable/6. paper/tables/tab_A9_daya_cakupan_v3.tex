@@ -1,0 +1,46 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Power and coverage: minimum detectable effects and measured coverage of the interval procedures}
+\label{tab:A9}
+\begin{tabular}{p{3.9cm}rrrrrrr}
+\toprule
+& $E$ & RMS CV3 SE & Factor & MDE & Placebo & MDE, \% of & Realised \\
+& & (pp) & $t_{.975}+t_{.80}$ & (pp) & baseline (pp) & placebo baseline & CV3 SE (pp) \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel A. Minimum detectable effects at 80 percent power and 5 percent size, from placebo assignments}} \\
+$\tau$, seven episodes & 7 & 1.63 & 3.353 & 5.45 & 4.54 & 120 & 1.90 \\
+$\tau^A$ & 7 & 2.53 & 3.353 & 8.50 & 4.54 & 187 & 1.40 \\
+$\tau$ on L1 (six episodes) & 6 & 1.80 & 3.490 & 6.29 & 4.70 & 134 & 2.24 \\
+$\tau$ on L3 (five episodes) & 5 & 1.87 & 3.717 & 6.96 & 4.78 & 146 & 1.49 \\
+$\tau$, treated-unit weights & 7 & 3.26 & 3.353 & 10.92 & 4.54 & 240 & 3.97 \\
+Earlier specification & 8 & 1.45 & 3.261 & 4.73 & 4.37 & 108 & 1.22 \\
+Dose VI & 7 & 1.59 & 3.353 & 5.35 & 4.54 & 118 & 2.35 \\
+Dose VII & 7 & 1.40 & 3.353 & 4.70 & 4.54 & 103 & 1.70 \\
+Dose VIII+ & 3 & 5.52 & 5.363 & 29.59 & 5.00 & 592 & 5.92 \\
+M-A & 7 & 4.00 & 3.353 & 13.41 & 44.51 & 30 & 4.14 \\
+M-B & 6 & 0.65 & 3.490 & 2.27 & 0.28 & 805 & 0.34 \\
+M-C & 3 & 2.40 & 5.363 & 12.89 & 4.84 & 266 & 2.43 \\
+Felt minus barely felt & 7 & 1.19 & 3.353 & 4.00 & 4.84 & 83 & 1.12 \\
+Prior fight, difference & 6 & 8.91 & 3.490 & 31.10 & 4.48 & 694 & 1.61 \\
+Multi-ethnic, difference & 7 & 3.69 & 3.353 & 12.37 & 4.55 & 272 & 4.52 \\
+Matched comparison & 7 & 2.75 & 3.353 & 9.22 & 4.54 & 203 & 1.75 \\
+Baseline = mean of pre-waves & 7 & 1.67 & 3.353 & 5.60 & 4.54 & 123 & 2.30 \\
+Second-best crosswalk & 7 & 1.76 & 3.353 & 5.90 & 4.55 & 130 & 1.95 \\
+\addlinespace
+\multicolumn{8}{l}{\textit{Panel B. Measured coverage of nominal 95 percent intervals on placebo assignments}} \\
+& & Reference & $\pm 1.96$ SD & CV3 $t_6$ & \multicolumn{3}{l}{Mean width (pp): reference; CV3} \\
+$\tau$, adjacent cell dropped & & 0.768 & 0.851 & 0.947 & \multicolumn{3}{l}{4.98; 7.59} \\
+$\tau$, adjacent cell kept & & 0.804 & 0.898 & 0.947 & \multicolumn{3}{l}{5.48; 7.59} \\
+$\tau^A$, adjacent cell dropped & & 0.697 & 0.855 & 1.000 & \multicolumn{3}{l}{2.73; 12.25} \\
+$\tau^A$, adjacent cell kept & & 0.809 & 0.910 & 1.000 & \multicolumn{3}{l}{3.26; 12.25} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Panel A: every combination of one eligible placebo pair per episode is treated as if it were the actual assignment and its CV3 standard error computed; the minimum detectable effect is $(t_{0.975,E-1} + t_{0.80,E-1})$ times the root mean square of those standard errors. It was computed before the actual pairs were estimated. $E$ is the modal number of contributing episodes. The placebo baseline is the pre-wave mean of treated units in placebo pairs. The last column is the standard error on the actual pairs; for $\tau$ the factor times that standard error is 6.36 points. Panel B: each of the 25,600 combinations of placebo pairs is treated in turn as the actual assignment, and the interval is formed from the remaining placebo cells; `adjacent cell dropped' removes the cells that overlap the pseudo-actual pair. The 30 cells are dependent, so these figures are imprecise; a calibrated simulation gives 0.84--0.89 for the reference interval and 0.967--0.977 for CV3.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

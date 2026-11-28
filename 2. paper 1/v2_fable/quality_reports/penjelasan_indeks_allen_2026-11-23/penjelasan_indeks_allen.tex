@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath}
+\usepackage{booktabs,array,graphicx,float,xcolor,makecell,tabularx}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\sloppy
+\input{angka}
+
+\title{Indeks paparan gempa versi Allen:\\ penjelasan lengkap}
+\author{Billy Thandy Tulungen}
+\date{23 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Ringkasan}
+
+Indeks paparan gempa mengukur seberapa sering dan seberapa kuat sebuah desa terguncang gempa, dengan guncangan lama yang memudar dan guncangan baru yang menambah lagi. Versi Allen mengukur guncangan setiap gempa di setiap desa dengan MMI (\emph{Modified Mercalli Intensity}, skala seberapa kuat guncangan dirasakan, dari I sampai XII) yang diperkirakan dari dua hal saja: magnitudo gempa dan jarak dari desa ke sumber gempa di dalam bumi. Rumusnya berasal dari Allen, Wald dan Worden (2012). Karena jarak itu memuat kedalaman, desa yang lebih jauh atau gempa yang lebih dalam selalu memberi guncangan yang lebih lemah. Bahan indeks hanya katalog gempa dan letak desa, sehingga indeks ini eksogen. Dokumen ini menjelaskan jenis-jenis gempa di Indonesia, skala MMI, rumus Allen langkah demi langkah, cara indeks dibentuk, dan seberapa dekat indeks ini dengan peta guncangan USGS. Tidak ada data konflik yang dipakai di dokumen ini.
+
+\section{Tiga jenis gempa di Indonesia}
+
+Lapisan batuan paling luar bumi disebut kerak bumi. Kerak bersama batuan di bawahnya membentuk lempeng-lempeng besar yang bergerak perlahan. Di barat dan selatan Indonesia, lempeng samudra Indo-Australia bergerak ke arah utara dan menunjam, yaitu masuk miring ke bawah lempeng tempat Sumatra dan Jawa berada. Geometri permukaan lempeng yang menunjam ini dipetakan oleh USGS dalam model Slab2 (Hayes et al., 2018). Gempa terjadi ketika batuan yang tertekan tiba-tiba patah atau bergeser. Menurut tempat patahan itu terjadi, gempa dibagi menjadi tiga jenis (Gambar~\ref{fig:penampang}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_penampang}
+\caption{Skema penampang zona penunjaman dan tiga jenis gempa}
+\label{fig:penampang}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Skema, bukan skala. Bintang menandai tempat terjadinya masing-masing jenis gempa. Panah menunjukkan arah lempeng samudra yang menunjam.
+\end{minipage}
+\end{figure}
+
+\paragraph{1. Gempa kerak dangkal.} Gempa ini terjadi di dalam kerak lempeng bagian atas, yaitu lempeng tempat pulau-pulau berada, pada patahan batuan yang disebut sesar. Sesar seperti ini banyak terdapat di darat atau dekat pantai, misalnya sesar yang memicu gempa Palu 2018. Kata ``dangkal'' berarti sumbernya dekat permukaan: median kedalaman gempa jenis ini dalam katalog adalah \medKerak~km. Karena dekat permukaan dan sering berada di darat dekat permukiman, gempa kerak dangkal dengan magnitudo sedang pun bisa merusak berat di wilayah yang sempit. Contohnya gempa Yogyakarta 2006 ($M$6,3), Lombok 2018, Palu 2018, dan Cianjur 2022 ($M$5,6).
+
+\paragraph{2. Gempa antarmuka (\emph{megathrust}).} Gempa ini terjadi tepat di bidang pertemuan kedua lempeng, tempat lempeng samudra bergesekan dengan lempeng di atasnya. Bidang pertemuan ini sangat luas, sehingga gempa terbesar terjadi di sini, seperti Aceh 2004 ($M$9,1) dan Nias 2005 ($M$8,6). Sumbernya umumnya di bawah laut di sebelah barat Sumatra dan selatan Jawa, dengan median kedalaman \medAntar~km. Gempa jenis ini dapat memicu tsunami, seperti di Aceh 2004, Pangandaran 2006, dan Mentawai 2010.
+
+\paragraph{3. Gempa di dalam lempeng (\emph{intraslab}).} Gempa ini terjadi di dalam lempeng samudra yang sudah menunjam jauh ke bawah pulau. Karena lempeng itu sudah tenggelam dalam, gempanya juga dalam: median \medIntra~km, dan ada yang lebih dari 600~km. Pada magnitudo yang sama, guncangan di permukaan lebih lemah karena sumbernya jauh, tetapi terasa di wilayah yang luas. Contohnya gempa Padang 2009 ($M$7,6) pada kedalaman 81~km.
+
+\paragraph{Cara menggolongkan.} Setiap gempa digolongkan dengan aturan resmi USGS STREC (Garcia et al., 2012). Kedalaman gempa dibandingkan dengan kedalaman permukaan lempeng yang menunjam tepat di bawah episentrumnya, menurut Slab2. Bila gempa berada dalam 20~km dari permukaan lempeng itu, dan tidak lebih dalam dari batas antarmuka untuk zona tersebut, gempa itu antarmuka. Bila gempa berada di dalam atau di bawah lempeng (lebih dalam dari permukaan lempeng dikurangi 10~km), gempa itu \emph{intraslab}. Bila gempa jauh di atas permukaan lempeng, gempa itu kerak dangkal. Untuk \nTanpaSlab{} gempa yang berada di luar cakupan Slab2, termasuk gempa Palu 2018 dan Mamuju--Majene 2021, aturannya lebih sederhana: kerak dangkal bila kedalamannya paling banyak 40~km, \emph{intraslab} bila lebih dalam. Batas 40~km ini belum saya temukan sumbernya.
+
+\begin{table}[H]
+\centering
+\caption{Jenis gempa $M\ge5$ di Indonesia, 1 Januari 2000 sampai awal sensus PODES 2024}
+\label{tab:jenis}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tab_jenis}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Katalog USGS ComCat; kedalaman dalam km. Kuartil 1 dan 3: seperempat gempa lebih dangkal dari kuartil 1, dan seperempat lebih dalam dari kuartil 3.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Contoh gempa yang dikenal luas, menurut katalog dan penggolongan yang dipakai}
+\label{tab:contohgempa}
+\small
+\input{tab_contoh_gempa}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Magnitudo dan kedalaman dari USGS ComCat; untuk gempa dengan beberapa kejadian pada hari yang sama, yang ditampilkan adalah yang terbesar. $^\ast$Di luar cakupan Slab2, digolongkan dengan batas 40~km.
+\end{minipage}
+\end{table}
+
+Dalam versi Allen, jenis gempa tidak masuk ke rumus: yang masuk hanya magnitudo dan jarak ke sumber. Jenis gempa tetap penting karena dua hal. Rumus Allen disusun untuk gempa kerak di wilayah tektonik aktif, sehingga pemakaiannya untuk gempa antarmuka dan \emph{intraslab} adalah asumsi (bagian~\ref{sec:validasi} menguji seberapa cocok). Jenis gempa juga dipakai untuk membagi Indonesia ke dalam zona lempeng, tempat tanggal gempa diacak (bagian~\ref{sec:eksogen}).
+
+\section{Magnitudo dan skala MMI}
+
+\paragraph{Magnitudo} mengukur besarnya gempa di sumbernya. Magnitudo tidak bersatuan dan berskala logaritmik: naik satu unit berarti energi yang dilepas sekitar 32 kali lipat. Katalog mencatat beberapa jenis magnitudo. Dari \nGempa{} gempa sejak 2000, sekitar 60\% memakai magnitudo momen (Mw), yang dihitung dari luas patahan dan pergeserannya, dan sekitar 40\% memakai mb, yang dihitung dari gelombang badan dan cenderung lebih kecil daripada Mw untuk gempa besar. Rumus Allen mengandaikan Mw.
+
+\paragraph{MMI} mengukur seberapa kuat guncangan dirasakan di suatu tempat. Satu gempa punya satu magnitudo, tetapi MMI-nya berbeda di setiap tempat: tinggi dekat sumber dan rendah di tempat yang jauh. Tabel~\ref{tab:mmi} meringkas arti setiap tingkat menurut USGS. Indeks hanya menghitung guncangan tingkat V ke atas, yaitu guncangan yang terasa oleh hampir semua orang.
+
+\begin{table}[H]
+\centering
+\caption{Skala MMI (ringkasan dari USGS)}
+\label{tab:mmi}
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Tingkat & Yang dirasakan dan dampaknya \\
+\midrule
+I--III & Tidak terasa sampai terasa lemah oleh sebagian orang di dalam rumah \\
+IV & Terasa di dalam rumah oleh banyak orang; piring dan jendela bergetar \\
+V & Terasa oleh hampir semua orang; banyak yang terbangun; sebagian piring pecah, benda yang tidak stabil terguling \\
+VI & Terasa oleh semua orang, banyak yang ketakutan; perabot berat dapat bergeser; kerusakan ringan \\
+VII & Kerusakan kecil pada bangunan yang dirancang baik, sedang pada bangunan biasa, cukup berat pada bangunan yang buruk \\
+VIII & Kerusakan cukup berat pada bangunan biasa, sebagian runtuh; berat pada bangunan yang buruk \\
+IX--X & Kerusakan berat bahkan pada bangunan yang dirancang baik, sampai sebagian besar bangunan hancur \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Rumus Allen langkah demi langkah}
+
+Allen, Wald dan Worden (2012) menyusun rumus yang memperkirakan MMI di suatu tempat dari magnitudo gempa dan jarak tempat itu ke sumber gempa. Rumus semacam ini disebut \emph{intensity prediction equation} (IPE). Rumus ini berlaku untuk gempa $M$5,0--7,9 dan jarak sampai 300~km. Ada versi yang memakai jarak ke bidang patahan dan versi yang memakai jarak ke titik sumber gempa. Yang dipakai di sini versi kedua, karena katalog hanya mencatat titik sumber, bukan bentuk patahan. Koefisiennya diambil dari kode resmi OpenQuake dan sudah dicocokkan dengan sumber yang tersimpan di proyek.
+
+\paragraph{Langkah 1: jarak ke sumber gempa.} Untuk setiap pasangan desa dan gempa,
+\[
+R=\sqrt{\text{jarak episentrum}^2+\text{kedalaman}^2}\quad\text{(km)}.
+\]
+Jarak episentrum adalah jarak di permukaan dari titik desa ke titik di atas sumber gempa. $R$ disebut \emph{hypocentral distance}: jarak lurus dari desa ke sumber gempa di dalam bumi. Di sinilah jarak dan kedalaman masuk. Gempa yang lebih dalam selalu memberi $R$ yang lebih besar.
+
+\paragraph{Langkah 2: MMI perkiraan.}
+\[
+\text{MMI}=\text{\cNol}+\text{\cSatu}\,M\;\text{\cDua}\,\ln\!\sqrt{R^2+R_m^2}\;+\;S(R).
+\]
+Setiap bagian punya arti sederhana:
+\begin{description}\itemsep2pt
+\item[\cSatu$\,M$.] Magnitudo menaikkan MMI. Naik satu unit magnitudo menaikkan MMI sekitar 1,4 tingkat. Magnitudo boleh masuk secara linear di sini karena MMI dan magnitudo sama-sama skala logaritmik. Contohnya, pada jarak 30~km gempa $M$6 memberi MMI \exMEnam{} dan gempa $M$7 memberi \exMTujuh.
+\item[\cDua$\,\ln(\cdot)$.] Jarak menurunkan MMI. Setiap kali jarak menjadi dua kali lipat, MMI turun sekitar \turunLipat{} tingkat.
+\item[$R_m=\text{\mSatu}+\text{\mDua}\,e^{M-5}$.] Batas di dekat sumber. Gempa besar bersumber dari patahan yang panjang, sehingga desa yang sangat dekat tidak mendapat guncangan tak terhingga. $R_m$ sekitar \rmLima~km untuk gempa $M$5 dan \rmTujuh~km untuk gempa $M$7.
+\item[$S(R)$.] Koreksi kecil untuk jarak lebih dari 50~km: $S=\cEmpat\,\ln(R/50)$. Penurunan MMI sedikit melambat di jarak jauh. Untuk $R\le50$~km, $S=0$.
+\end{description}
+
+\paragraph{Langkah 3: contoh.} Tabel~\ref{tab:jarak} dan \ref{tab:dalam} memperlihatkan pengaruh jarak dan kedalaman. Desa yang lebih jauh dan gempa yang lebih dalam selalu memberi MMI yang lebih rendah. Gempa $M$6,5 yang sama memberi MMI \exDalamSepuluh{} bila sedalam 10~km dan hanya \exDalamSeratus{} bila sedalam 100~km. Pada kedalaman 100~km gempa itu tidak masuk indeks.
+
+\begin{table}[H]
+\centering
+\caption{Gempa $M$6 sedalam 10~km: pengaruh jarak}
+\label{tab:jarak}
+\footnotesize
+\input{tab_contoh_jarak}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Gempa $M$6,5 dengan episentrum 20~km dari desa: pengaruh kedalaman}
+\label{tab:dalam}
+\footnotesize
+\input{tab_contoh_dalam}
+\end{table}
+
+\section{Dari MMI ke indeks}
+
+Setiap gempa menambah stok paparan desa sebesar MMI perkiraannya dikurangi 5, bila MMI itu V atau lebih; bila kurang dari V, tambahannya nol. Tambahan itu kemudian memudar setengahnya setiap 6 tahun (\emph{half-life} 6 tahun). Untuk desa $i$ pada sensus $t$:
+\[
+\text{Indeks}_{it}=\sum_{\text{gempa } q \text{ sebelum sensus } t}\left(\tfrac12\right)^{\text{umur}_q/6}\times\max\big(0,\ \text{MMI}_{iq}-5\big).
+\]
+Umur gempa dihitung dalam tahun dari tanggal gempa sampai tanggal awal sensus. Gempa yang dihitung adalah gempa $M\ge5$ sejak 1 Januari 2000. Satuan indeks adalah poin MMI di atas tingkat V, berbobot umur. Gempa susulan masing-masing ikut menambah.
+
+Tabel~\ref{tab:stokgempa} dan Gambar~\ref{fig:stok} memberi contoh satu desa rekaan yang terkena tiga gempa rekaan. Indeks turun dari 2011 ke 2018 karena tidak ada gempa baru, naik lagi pada 2021 karena gempa C, lalu memudar lagi. Regresi hanya ``melihat'' nilai indeks pada tanggal sensus (titik merah).
+
+\begin{table}[H]
+\centering
+\caption{Contoh: tiga gempa rekaan yang mengenai satu desa}
+\label{tab:stokgempa}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tab_stok_gempa}
+\vspace{4pt}
+
+\input{tab_stok_nilai}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Angka rekaan, bukan data. Tambahan = MMI $-$ 5. Nilai indeks dihitung pada tanggal awal sensus PODES (1 April 2011, 1 April 2014, 1 Mei 2018, 1 Juni 2021, 2 Mei 2024).
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_stok}
+\caption{Contoh indeks satu desa}
+\label{fig:stok}
+\end{figure}
+
+\section{Spasial dan eksogen}
+\label{sec:eksogen}
+
+\paragraph{Spasial.} Indeks dihitung untuk setiap desa dari titik desa itu sendiri, sehingga satu gempa yang sama memberi tambahan yang berbeda pada setiap desa menurut jaraknya (Tabel~\ref{tab:jarak}). Setiap desa punya garis seperti Gambar~\ref{fig:stok}, dan garis-garis itu berbeda satu sama lain.
+
+\paragraph{Eksogen.} Bahan indeks hanya dua: katalog gempa (waktu, episentrum, kedalaman, magnitudo) dari jaringan seismograf USGS, dan titik desa yang tidak berubah menurut waktu. Tidak ada bahan dari penduduk, bangunan, laporan warga, kondisi tanah, atau data PODES. MMI di indeks adalah MMI perkiraan dari rumus, bukan MMI dari laporan warga.
+
+\paragraph{Eksogen belum tentu cukup.} Letak gempa ditentukan oleh sesar dan zona penunjaman. Desa yang dekat dengan sumber gempa memang selalu lebih sering terguncang, dan desa-desa itu bisa berbeda dari desa lain dalam hal yang ikut memengaruhi konflik. Yang bisa dianggap acak hanyalah kapan gempa terjadi. Karena itu indeks setiap desa dibandingkan dengan paparan yang diharapkan dari letaknya: tanggal gempa diacak ulang 2.000 kali di dalam zona lempeng yang sama, dengan gempa utama dan gempa susulannya tetap bersama, lalu dihitung rata-rata indeks desa itu. Selisih antara indeks aktual dan rata-rata itu (\emph{recentering}, Borusyak dan Hull, 2023) yang dipakai dalam regresi, bersama \emph{fixed effects} desa yang membandingkan setiap desa dengan dirinya sendiri dari sensus ke sensus.
+
+\section{Mengapa tidak langsung memakai PGA atau MMI dari USGS}
+
+USGS memang menerbitkan PGA dan MMI di setiap tempat dalam peta ShakeMap, dan data proyek sudah memuat MMI ShakeMap untuk setiap desa. Ada dua alasan peta itu tidak dipakai sebagai indeks utama.
+
+\paragraph{Tidak semua gempa punya peta.} Bila dicocokkan dengan nomor identitas gempa di katalog, dari \nGempa{} gempa $M\ge5$ sejak 2000 hanya \smN{} (\smPct\%) yang punya peta ShakeMap (Tabel~\ref{tab:shakemap}). Dari \katEnamN{} gempa $M$6 ke atas, \smEnamN{} (\smEnamPct\%) punya peta, tetapi dari \katKecil{} gempa $M$5,0--5,4 hanya \smKecil{} (\smKecilPct\%). Bila hanya ShakeMap yang dipakai, gempa sedang yang berulang di sekitar sebuah desa dianggap tidak pernah ada, padahal justru gempa berulang itulah yang ingin ditangkap indeks.
+
+\begin{table}[H]
+\centering
+\caption{Gempa di katalog dan peta ShakeMap, sejak 1 Januari 2000}
+\label{tab:shakemap}
+\small
+\input{tab_shakemap}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Gempa katalog USGS ComCat $M\ge5$, 1 Januari 2000 sampai awal sensus 2024, yang punya peta ShakeMap dengan nomor identitas yang sama. Pencocokan hanya lewat nomor identitas, sehingga angka ini batas bawah.
+\end{minipage}
+\end{table}
+
+\paragraph{Cara pembuatan peta tidak seragam.} ShakeMap menggabungkan perkiraan dari rumus dengan rekaman stasiun dan laporan warga bila tersedia. Banyaknya stasiun dan laporan warga bisa berbeda antarwilayah dan bertambah dari waktu ke waktu, misalnya lebih banyak di wilayah padat. Selain itu, \smOtomatisPct\% peta dalam data ini berstatus otomatis, belum ditinjau ulang oleh USGS. Indeks yang dihitung sendiri dari katalog memakai cara yang sama untuk setiap gempa, setiap desa, dan setiap tahun. ShakeMap tetap dipakai sebagai pembanding (bagian~\ref{sec:validasi}).
+
+\paragraph{Di mana jarak dalam indeks PGA.} Pada indeks PGA, rumus indeksnya hanya menulis PGA, sehingga jarak tidak terlihat:
+\[
+\text{Indeks}_{it}=\sum_{q}\left(\tfrac12\right)^{\text{umur}_q/6}\times\text{PGA}_{iq}\times\mathbf{1}\{\text{MMI}_{iq}\ge\text{V}\}.
+\]
+Jarak sebenarnya ada di dalam $\text{PGA}_{iq}$, yang dihitung dari magnitudo, jarak, kedalaman, jenis gempa, dan kondisi tanah dengan persamaan Zhao et al.\ (2006). Pada versi Allen, jarak tertulis langsung di rumus:
+\[
+\text{Indeks}_{it}=\sum_{q}\left(\tfrac12\right)^{\text{umur}_q/6}\times\max\Big(0,\ \text{MMI}\big(M_q,\ R_{iq}\big)-5\Big),
+\]
+dengan
+\[
+R_{iq}=\sqrt{\text{jarak episentrum}_{iq}^2+\text{kedalaman}_q^2}.
+\]
+
+\section{Seberapa dekat dengan peta guncangan USGS}
+\label{sec:validasi}
+
+Untuk sebagian gempa, USGS menerbitkan peta guncangan ShakeMap, yang memberi MMI di setiap tempat. Indeks versi Allen dibandingkan dengan peta itu, bersama dua alternatif berbasis PGA (\emph{peak ground acceleration}, percepatan tanah puncak) dari persamaan Zhao et al.\ (2006). Pembandingan ini tidak memakai data konflik sama sekali. ShakeMap untuk banyak gempa di Indonesia sendiri sebagian besar dihitung dari model, sehingga pembandingan ini mengukur kecocokan, bukan kebenaran lapangan.
+
+\begin{table}[H]
+\centering
+\caption{Pembandingan tanpa data konflik}
+\label{tab:validasi}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tab_validasi}}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Catatan:} Kolom 1: pangsa langkah pada kisi (magnitudo 5--8, jarak episentrum dan kedalaman 0--200~km) yang guncangannya naik bila kedalaman bertambah 5~km, untuk gempa kerak; untuk Allen, semua jenis gempa. Kolom 2: korelasi stok pada lima sensus 2011--2024 di 17.505 desa KRB~4. Kolom 3 dan 4: \nPasangan{} pasangan desa--gempa dari \nGempaVal{} gempa sejak 2000 yang punya ShakeMap; selisih rata-rata = perkiraan dikurangi ShakeMap. Kolom 5: pangsa desa-gelombang 2011--2024 dengan stok lebih dari nol.
+\end{minipage}
+\end{table}
+
+Ada empat hal yang terlihat. Pertama, hanya versi Allen yang membuat kedalaman selalu melemahkan guncangan. Pada PGA Zhao versi sekarang, \moUsulan\% langkah kedalaman untuk gempa kerak justru menaikkan guncangan, dan mengganti jaraknya dengan \emph{hypocentral distance} hanya menurunkannya ke \moOpsiSatu\%. Sebabnya, persamaan Zhao punya suku yang menaikkan percepatan tanah untuk gempa yang lebih dalam. Kedua, di tingkat stok, yang dipakai dalam regresi, versi Allen sama dekatnya atau sedikit lebih dekat ke ShakeMap (korelasi \stAllen) dibandingkan PGA versi sekarang (\stUsulan), dan jauh lebih dekat daripada indeks promotor (\stProm). Ketiga, di tingkat pasangan desa--gempa, versi Allen menaksir terlalu tinggi: rata-rata \biasAllen{} poin MMI lebih tinggi daripada ShakeMap, terutama untuk gempa antarmuka (\biasAllenAntar) dan kerak dangkal (\biasAllenKerak), sedangkan untuk gempa \emph{intraslab} sedikit lebih rendah (\biasAllenIntra). Akibatnya versi Allen menghitung \nAllenV{} pasangan sebagai MMI~$\ge$~V, sedangkan ShakeMap hanya \nSmV. Keempat, karena itu lebih banyak desa yang punya indeks di atas nol: \cakAllen\% desa-gelombang, dibandingkan \cakShake\% menurut ShakeMap. Banyak tambahan itu kecil, karena berasal dari gempa yang jauh.
+
+\section{Keterbatasan dan keputusan}
+
+Versi Allen memenuhi syarat yang Bapak tetapkan: jarak dan kedalaman selalu melemahkan guncangan, gempa berulang terakumulasi, guncangan memudar dengan waktu, nilainya berbeda untuk setiap desa, dan bahannya eksogen. Rumusnya juga paling mudah dijelaskan. Keterbatasannya ada tiga. Rumus ini disusun untuk gempa kerak, dan menaksir terlalu tinggi untuk gempa antarmuka, yang banyak terjadi di barat Sumatra dan selatan Jawa. Hasilnya adalah MMI rata-rata yang diperkirakan; guncangan sebenarnya di satu desa bisa lebih tinggi atau lebih rendah. Sekitar 40\% gempa di katalog memakai magnitudo mb, sedangkan rumus ini mengandaikan Mw.
+
+Usul saya: versi Allen dipakai sebagai indeks utama, dengan ambang MMI~VI sebagai uji kepekaan untuk mengurangi pengaruh penaksiran yang terlalu tinggi, dan PGA Zhao serta indeks promotor dilaporkan sebagai pembanding. Pilihan ini didasarkan pada syarat Bapak dan pembandingan di atas, bukan pada hasil regresi konflik.
+
+\section*{Rujukan}
+\small
+\begin{description}\itemsep0pt
+\item Allen, T.~I., Wald, D.~J., dan Worden, C.~B. (2012). Intensity attenuation for active crustal regions. \emph{Journal of Seismology}, 16(3), 409--433. \href{https://doi.org/10.1007/s10950-012-9278-7}{doi:10.1007/s10950-012-9278-7}
+\item Borusyak, K., dan Hull, P. (2023). Nonrandom exposure to exogenous shocks. \emph{Econometrica}, 91(6), 2155--2185. \href{https://doi.org/10.3982/ECTA19367}{doi:10.3982/ECTA19367}
+\item Garcia, D., Wald, D.~J., dan Hearne, M.~G. (2012). A global earthquake discrimination scheme to optimize ground-motion prediction equation selection. \emph{Bulletin of the Seismological Society of America}, 102(1), 185--203. \href{https://doi.org/10.1785/0120110124}{doi:10.1785/0120110124}
+\item Hayes, G.~P., et al. (2018). Slab2, a comprehensive subduction zone geometry model. \emph{Science}, 362(6410), 58--61. \href{https://doi.org/10.1126/science.aat4723}{doi:10.1126/science.aat4723}
+\item USGS. The Modified Mercalli Intensity Scale. U.S. Geological Survey, Earthquake Hazards Program.
+\item Zhao, J.~X., et al. (2006). Attenuation relations of strong ground motion in Japan using site classification based on predominant period. \emph{Bulletin of the Seismological Society of America}, 96(3), 898--913. \href{https://doi.org/10.1785/0120050122}{doi:10.1785/0120050122}
+\end{description}
+
+\end{document}

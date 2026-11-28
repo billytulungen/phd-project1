@@ -1,0 +1,48 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Doubly robust version of the main estimator: estimates and balance of 2005 village characteristics after reweighting comparison villages}
+\label{tab:A25}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{l}{\textit{Panel A. Recentred estimates, percentage points}} \\
+ & \multicolumn{2}{c}{(1) Outcome regression} & \multicolumn{2}{c}{(2) Inverse probability} & \multicolumn{2}{c}{(3) Doubly robust} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & Estimate & 95\% CI & Estimate & 95\% CI & Estimate & 95\% CI \\
+\midrule
+Placebo & 0.81 & [$-$0.67; 2.29] & 0.80 & [$-$0.63; 2.24] & 0.53 & [$-$0.92; 1.98] \\
+First wave & 0.04 & [$-$1.67; 1.74] & $-$0.18 & [$-$1.99; 1.62] & $-$0.15 & [$-$1.95; 1.64] \\
+Second wave & $-$1.45 & [$-$3.42; 0.51] & $-$1.45 & [$-$3.45; 0.56] & $-$1.50 & [$-$3.50; 0.50] \\
+Average of both waves & $-$0.63 & [$-$2.23; 0.98] & $-$0.75 & [$-$2.41; 0.92] & $-$0.75 & [$-$2.41; 0.90] \\
+First wave, jackknife CI & & & & & & [$-$2.07; 1.59] \\
+Shaken villages (first wave / placebo) & \multicolumn{6}{c}{2,419 / 1,920} \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B. Balance in the first-wave sample, standard deviations of the characteristic}} \\
+ & \multicolumn{3}{c}{Before weighting} & \multicolumn{3}{c}{After weighting} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Variable (2005) & Gap & Imbalance & $p$ & Gap & Imbalance & $p$ \\
+\midrule
+Mass fight reported & 0.02 & 0.03 & 0.196 & 0.02 & 0.01 & 0.182 \\
+Theft reported & 0.17 & 0.23 & $<$0.004 & 0.00 & 0.01 & 0.719 \\
+Assault reported & 0.08 & 0.12 & 0.004 & $-$0.05 & $-$0.04 & 0.021 \\
+Multi-ethnic & $-$0.04 & 0.02 & 0.898 & $-$0.03 & $-$0.01 & 0.677 \\
+Borders the sea & $-$0.08 & $-$0.25 & 0.042 & $-$0.05 & $-$0.05 & 0.375 \\
+Agriculture main income & $-$0.09 & $-$0.04 & 0.667 & 0.00 & 0.03 & 0.382 \\
+Urban ward (kelurahan) & 0.05 & 0.02 & 0.712 & $-$0.01 & $-$0.05 & 0.119 \\
+Urban classification & 0.22 & 0.14 & 0.165 & $-$0.01 & $-$0.03 & 0.386 \\
+Health centre & 0.04 & 0.03 & 0.158 & 0.02 & 0.02 & 0.196 \\
+Market & 0.07 & 0.04 & 0.281 & $-$0.03 & $-$0.01 & 0.747 \\
+Primary schools (number) & 0.22 & 0.19 & 0.060 & $-$0.01 & $-$0.01 & 0.586 \\
+Log population & 0.19 & 0.23 & 0.039 & 0.00 & $-$0.01 & 0.800 \\
+Member villages & $-$0.01 & 0.01 & 0.737 & 0.01 & 0.00 & 0.972 \\
+Joint test, $\sum z^2$ & 35.8 & & 0.035 & 7.8 & & 0.365 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Units in hazard classes 3--4 with all thirteen 2005 characteristics (45,980), comparison cells province $\times$ mass-fight report two waves before the shock, overlap rule. Column (1) is the main estimator of Table~\ref{tab:T7}, column (3). Placebo: change from two waves to one wave before the shock. Column (2), inverse probability weighting, weights each comparison village by the odds $\hat p/(1-\hat p)$ of a logit of being shaken on cell indicators and the thirteen characteristics, fitted by cohort and horizon; weights are normalized within each cell to its number of shaken villages, and comparison villages with $\hat p \geq 0.995$ receive weight zero. Column (3) applies these weights to the residuals of the outcome regression of column (1) \citep{SantAnnaZhao2020}. Jackknife CI: the doubly robust estimate without recentring, leaving out one earthquake at a time ($t_{16}$). Estimates are recentred on the 285 redraws of earthquake dates whose number of shaken villages lies within 25 percent of the observed one; intervals are the recentred estimate $\pm\, t_{0.975,16}$ times the standard deviation over these redraws. Panel B: Gap, mean of the characteristic among shaken villages minus the (weighted) mean among comparison villages of their cell and cohort, weighted by shaken villages per cell; Imbalance, gap minus its mean over the redraws; $p$, share of redraws at least as far from their mean; joint test as in Table~\ref{tab:A24}. The before-weighting columns repeat column (2) of Table~\ref{tab:A24}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

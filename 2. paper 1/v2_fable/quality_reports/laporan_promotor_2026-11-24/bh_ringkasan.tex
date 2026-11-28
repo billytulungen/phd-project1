@@ -1,0 +1,34 @@
+\section*{Ringkasan}
+
+Desain laporan memakai \emph{recentering} \rj{bh23}{Borusyak dan Hull (2023)}: stok paparan gempa dikurangi paparan harapannya, yaitu rata-rata stok atas 2.000 sejarah gempa pengganti yang dibuat dengan menukar waktu rangkaian gempa di dalam zona tektonik yang sama. Catatan ini memeriksa setiap asumsi desain itu dengan uji yang diusulkan BH sendiri, ditambah dua pemeriksaan untuk kasus gempa. Tabel~\ref{tab:status} merangkum hasilnya.
+
+\begin{table}[H]\centering\small
+\caption{Status asumsi Borusyak--Hull untuk indeks 3 (dan 5)}\label{tab:status}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+Asumsi & Uji dan hasil & Status \\
+\midrule
+Relevansi & Tahap pertama \utPi, $F$ \utF. & Terpenuhi \\
+\addlinespace
+1a. Penugasan seacak undian & Ciri desa 2011 tidak memprediksi paparan pasca-2011 yang di-\emph{recenter} ($p$ RI gabungan \balPTiga; indeks 5: \balPLima). Konflik 2011 sedikit lebih terpapar daripada harapan ($p$ RI \balKonPTiga). & Sebagian besar terpenuhi; satu ketidakseimbangan yang arahnya menguntungkan hasil negatif \\
+\addlinespace
+1b. \emph{Exclusion} & Tidak dapat diuji. Jalur tsunami, bantuan, dan relokasi ikut terbawa. & Asumsi; menentukan tafsiran \\
+\addlinespace
+2. Proses penugasan diketahui & Rata-rata stok seluruh periode wajar ($p$ \rSatuPTiga), tetapi stok 2011 jauh di atas harapan ($p$ \rDuaSatuPTiga) dan instrumen berkorelasi dengan $\mu$ setelah FE ($p$ \rMuPTiga). Rangkaian besar Sunda 2004--2010 datang berkelompok; S3 menganggap rangkaian saling bebas. & Tidak sepenuhnya terpenuhi \\
+\addlinespace
+3. Ketergantungan lemah & Rangkaian efektif \effNTiga{} (indeks 5: \effNLima); \seqHalfTiga{} rangkaian = separuh variasi. & Lemah; inferensi harus RI \\
+\addlinespace
+Bobot efek heterogen & Bobot \emph{ex ante} negatif \wNegTiga\%; Aceh dan empat provinsi lain memegang 80\% bobot. & Hampir cembung; estimand terpusat di Aceh \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ada tiga kesimpulan.
+
+Pertama, arah hasil tahan terhadap cara menghitung paparan harapan. Indeks 3 tetap negatif dan bermakna di semua proses penugasan alternatif (\altMinTiga{} sampai \altMaxTiga), dan versi kontrol $\mu$ yang dianjurkan BH untuk eksperimen alami memberi koefisien lebih besar (\ctlZeroTiga). Kode kita sudah diperiksa silang dengan \texttt{ivreghdfe} di Stata dan hasilnya sama.
+
+Kedua, presisinya kemungkinan dilebih-lebihkan. Proses S3 tidak menangkap kecenderungan gempa besar datang berkelompok, sehingga sebaran nol RI mungkin terlalu sempit. Dua statistik RI memberi $p$ yang berbeda jauh. Untuk indeks 5, $p$ statistik koefisien \rfPLima{} dan statistik kovarians \ivPnolLima; skala instrumen yang terjadi berada pada persentil \zPctLima{} sebaran tarikan. SE klaster kabupaten jelas tidak sah di sini. Klaim yang aman adalah arah dan besaran kasar, dengan selang yang lebar.
+
+Ketiga, kedua masalah lama tetap ada setelah pemeriksaan ini. Tanpa sensus 2021 hasilnya melemah di semua versi: versi \emph{recentered} indeks 3 menjadi \rfNoTiga{} ($p$ RI \rfNoPTiga), versi kontrol $\mu$ \ctlNoTiga{} ($p$ RI \ctlNoPTiga), dan himpunan IV mencakup nol. Selain itu, estimand terutama mencerminkan desa di Aceh.
+
+\paragraph{Usulan.} (1) Laporkan $p$ RI statistik koefisien sebagai $p$ utama, dan ganti pita pendekatan di laporan dengan himpunan RI hasil inversi uji. (2) Uji satu proses penugasan yang mempertahankan pengelompokan waktu gempa besar, misalnya menggeser seluruh sejarah satu zona secara melingkar dalam waktu, lalu bandingkan sebaran nolnya. Usulan ini belum dijalankan dan perlu dicatat dulu di log deviasi. (3) Putuskan bersama promotor apakah versi kontrol $\mu$ (anjuran BH untuk eksperimen alami) menjadi pendamping estimasi \emph{recentered}. (4) Pertahankan uji konflik 2011 $\times$ gelombang sebagai uji ketahanan utama, karena ketidakseimbangan konflik 2011 adalah satu-satunya yang mendekati bermakna.

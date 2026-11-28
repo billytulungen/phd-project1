@@ -1,0 +1,27 @@
+\section*{Ringkasan}
+
+Analisis ini menjalankan sebelas estimator \emph{difference-in-differences} pada data yang sama. Pertanyaannya: apakah jawaban Paper 1 bergantung pada pilihan estimator?
+
+Estimatornya:
+\begin{itemize}
+\item TWFE statis dan studi peristiwa;
+\item Sun--Abraham;
+\item Callaway--Sant'Anna, dengan pembanding belum dan tidak pernah terguncang;
+\item de Chaisemartin--D'Haultf{\oe}uille;
+\item tiga versi imputasi, yaitu Borusyak--Jaravel--Spiess, Gardner, dan Wooldridge;
+\item stacked DiD;
+\item LP-DiD.
+\end{itemize}
+Masing-masing dijalankan dengan dua pembanding: nasional (efek tetap gelombang) dan provinsi yang sama (efek tetap provinsi $\times$ gelombang). Ada dua definisi paparan, yaitu paparan pertama dan menyerap. Populasinya satuan di kawasan rawan gempa (KRB) sedang/tinggi, dan perlakuannya guncangan MMI $\ge$ VI. PAP v3 memakai ambang $\ge$ VII; hasil pada ambang itu, dan pada seluruh Indonesia, dilaporkan sebagai pembanding di bagian akhir. Inferensinya jackknife buang-satu-gempa, karena gempalah unit penugasannya. Pada ambang VI ada 41 gempa yang mengguncang satuan KRB, dan 17 di antaranya menyumbang sekurang-kurangnya 20 satuan terguncang yang teramati. Pada ambang VII jumlahnya hanya enam.
+
+Ada empat hasil.
+
+\textbf{Pertama, tidak ada estimator yang memberi bukti efek.} Dari \dvselKV{} sel (estimator $\times$ pembanding $\times$ paparan $\times$ horizon $\ell\in\{0,1\}$), tidak ada yang punya $p<0{,}05$. Nilai $p$ terkecil 0,07, padahal secara kebetulan saja diharapkan sekitar \dvharapKV{} sel di bawah 0,05. Sesudah koreksi uji berganda, $q$ terkecil 0,39. Tidak ada sel yang lolos aturan baca yang dipatok sebelum run.
+
+\textbf{Kedua, dengan pembanding nasional semua estimator sepakat, tetapi pra-trennya sebesar efeknya.} Kesebelas estimator memberi $-1{,}04$ sampai $-1{,}07$ pp pada gelombang pertama sesudah gempa, dan $-1{,}43$ sampai $-1{,}68$ pp pada gelombang kedua, misalnya dCdH $-1{,}58$ $[-3{,}38;\,0{,}23]$. Rata-rata dasar satuan terguncang 5,5\%, jadi efek di gelombang kedua sekitar seperempat sampai sepertiga dari dasar. Tandanya tetap negatif gempa mana pun yang dibuang, termasuk Palu. Namun dua gelombang sebelum gempa, desa terguncang sudah 1,5--1,7 pp lebih tinggi daripada pembandingnya, relatif terhadap gelombang terakhir sebelum gempa. Artinya desa terguncang sudah turun sebelum gempa, dengan laju yang kira-kira sama dengan efek yang diestimasi sesudahnya. Uji pra-tren tidak menolak ($p\ge0{,}11$), tetapi MDE-nya 3,0--6,3 pp, dua sampai enam kali efeknya.
+
+\textbf{Ketiga, dengan pembanding provinsi estimator terbelah karena satu provinsi.} dCdH, LP-DiD, dan keluarga imputasi BJS--Gardner memberi $+2{,}6$ sampai $+3{,}9$ pp. TWFE, Sun--Abraham, Wooldridge, dan stacked memberi $-0{,}2$ sampai $-2{,}2$ pp. Sebabnya Sumatera Barat 2009. Gempa itu mengguncang 599 satuan KRB di provinsinya, seperlima dari semua satuan terguncang, sedangkan pembanding yang luarannya teramati di provinsi itu hanya 11 desa. Laporan perkelahian di 11 desa itu turun dari 21,2\% ke 7,6\%, sedangkan di desa terguncang naik dari 3,1\% ke 5,0\%. Estimator yang menghitung DiD per satuan membawa kontras $+15{,}5$ pp itu dengan bobot penuh. Tanpa Sumatera Barat 2009, semua sel pembanding provinsi di $\ell=0$ berada antara $-0{,}73$ dan $+0{,}01$ pp.
+
+\textbf{Keempat, sebagian besar perbedaan antarestimator adalah identitas aljabar.} Callaway--Sant'Anna \emph{not yet}, dCdH, dan LP-DiD identik sampai $2\times10^{-7}$ pp; BJS dan Gardner sampai $2\times10^{-4}$ pp. TWFE pembanding nasional tidak punya bobot negatif, dan 97\% perbandingannya adalah ``tidak pernah lawan bertahap''.
+
+Bacaan Paper 1 karena itu tidak berubah oleh ambang VI. Estimasi titiknya negatif dan lebih stabil daripada pada ambang VII, karena tidak lagi bergantung pada Palu. Tetapi PODES tidak bisa memisahkan efek gempa dari penurunan yang sudah berjalan sebelum gempa, dan selang semua estimator memuat nol.

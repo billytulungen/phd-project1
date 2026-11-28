@@ -1,0 +1,49 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{threeparttable}
+\caption{Alternative exposure definitions and comparison groups (exploratory): effect of damaging shaking on mass-fight reporting at the first wave that sees the earthquake}
+\label{tab:A10}
+\begin{tabular}{llrlr}
+\multicolumn{5}{l}{\textit{Panel A. Four exposure definitions, threshold MMI $\geq$ VII}} \\
+\toprule
+Exposure definition & Estimator, comparison & Estimate (pp) & 95\% interval & Placebo, one wave earlier \\
+\midrule
+Episodic (equation~(\ref{eq:tau})) & stacked first differences & $-$0.23 & [$-$4.87; 4.41] & 1.84 \\
+First exposure & dCdH, same province & 1.75 & [$-$7.41; 10.91] & 1.11 \\
+Absorbing & dCdH, same province & $-$1.24 & [$-$4.21; 1.73] & 1.25 \\
+Non-absorbing & dCdH, same province & $-$1.24 & as absorbing$^a$ & 1.25 \\
+First exposure & dCdH = CS, all Indonesia & $-$0.92 & cluster$^b$ [$-$2.04; 0.21] & 2.53 (0.68)$^b$ \\
+Absorbing & dCdH = CS, all Indonesia & $-$0.85 & cluster$^b$ [$-$1.86; 0.16] & 2.98 (0.71)$^b$ \\
+First exposure & BJS, unit and wave & $-$1.53 & cluster$^b$ [$-$2.43; $-$0.64] & -- \\
+First exposure & BJS, unit and prov.$\times$wave & 1.75 & cluster$^b$ [$-$0.40; 3.90] & -- \\
+Absorbing & BJS, unit and wave & $-$1.61 & cluster$^b$ [$-$2.44; $-$0.78] & -- \\
+Absorbing & BJS, unit and prov.$\times$wave & $-$1.17 & cluster$^b$ [$-$2.46; 0.12] & -- \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrlrrrrr}
+\multicolumn{8}{l}{\textit{Panel B. Absorbing exposure at MMI $\geq$ VII, dCdH estimator, ten comparison groups}} \\
+\toprule
+Comparison group & Estimate & 95\% interval & $p$ & Placebo & $p$ pre-trend & Pre-trend MDE & Switchers \\
+\midrule
+Same province & $-$1.24 & [$-$4.21; 1.73] & 0.35 & 1.25 & 0.79 & 7.9 & 1531 \\
+All Indonesia & $-$0.85 & [$-$5.20; 3.50] & 0.65 & 2.98 & 0.50 & 8.2 & 1531 \\
+Same district & $-$1.33 & [$-$4.16; 1.51] & 0.30 & 1.05 & 0.50 & 7.7 & 1300 \\
+Province $\times$ conflict in 2005 & $-$1.47 & [$-$4.35; 1.41] & 0.26 & 1.76 & 0.59 & 7.2 & 1530 \\
+Province $\times$ outcome, last pre-wave & $-$1.08 & [$-$1.92; $-$0.24] & 0.02 & 1.55 & 0.84 & 11.2 & 1531 \\
+Eventually shaken units only & 1.83 & [$-$7.12; 10.77] & 0.64 & 1.70 & 0.54 & 8.7 & 559 \\
+Units ever felt at MMI $\geq$ IV & $-$1.23 & [$-$4.19; 1.73] & 0.35 & 1.23 & 0.80 & 7.9 & 1531 \\
+Province $\times$ high-hazard zone & $-$1.45 & [$-$4.87; 1.97] & 0.34 & 1.46 & 0.68 & 7.2 & 1531 \\
+Province $\times$ coastal $\times$ urban & $-$1.01 & [$-$3.79; 1.77] & 0.41 & 1.82 & 0.69 & 8.3 & 1524 \\
+Within 50 km of a shaken unit & $-$1.85 & [$-$5.46; 1.77] & 0.26 & 1.40 & 0.16 & 6.9 & 1531 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Exploratory analyses outside the pre-analysis plan, written to the deviation log before they were run (Appendix~\ref{app:exposure}). dCdH = estimator of \citet{deChaisemartinDHaultfoeuille2022}; CS = \citet{CallawaySantAnna2021} with not-yet-shaken comparisons; BJS = imputation estimator of \citet{BorusyakJaravelSpiess2024}, which assumes parallel trends in every pre-period as well (PT-GT-ALL in \citet{BakerEtAl2026}); the national placebo coefficients (2.5--3.0 points) sit uneasily with that assumption, although they do not reject it with inference at the level of earthquakes (Panel B, $p$ pre-trend). Intervals without a label are jackknife intervals over earthquakes (all treated units of one earthquake removed at a time, earthquakes that contribute to the estimate only) with a $t$ distribution on $E^*-1$ degrees of freedom, $E^*$ being the seven earthquakes that contribute at least 20 treated units. Placebos are backward differences, so a positive value means treated units were already falling relative to comparison units before the earthquake. Pre-trend MDE: the smallest violation in the first placebo coefficient that a test of that coefficient detects with 80 percent power. Baseline (treated units, wave before the earthquake): 3.30 percent (first exposure), 3.37 percent (absorbing). $^a$Only two units are shaken twice, so the non-absorbing estimate equals the absorbing one. $^b$Standard errors clustered by district; they treat districts shaken by the same earthquake as independent and are too narrow for inference. Full grid (three definitions, three thresholds, ten comparison groups, two horizons, and episodic cells): 180 estimable cells; $p<0.05$ in 4 (about 9 expected by chance); Benjamini--Hochberg $q<0.10$ in 0; pre-trend test able to detect a trend as large as the estimate in 0.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

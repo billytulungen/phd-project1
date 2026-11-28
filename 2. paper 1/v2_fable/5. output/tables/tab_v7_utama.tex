@@ -1,0 +1,18 @@
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{Plain TWFE} & \multicolumn{2}{c}{Recentred} & \multicolumn{2}{c}{Recentred IV} & \multicolumn{2}{c}{Control for $\mu$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\midrule
+Exposure stock (per SD) & $-$1.30 & $-$1.30 & $-$1.09 & $-$1.13 & $-$1.16 & $-$1.23 & $-$1.42 & $-$1.59 \\
+ & (0.40) & (0.53) & (0.37) & (0.48) & (0.38) & (0.51) &  &  \\
+Randomization-inference $p$ &  &  & 0.013 & 0.030 & 0.013 & 0.030 & 0.002 & 0.005 \\
+95\% RI confidence set &  &  &  &  & [$-$2.03, $-$0.56] & [$-$2.85, $-$0.36] &  &  \\
+\addlinespace
+First stage & & & & & 0.941 & 0.924 & & \\
+Province $\times$ wave effects & No & Yes & No & Yes & No & Yes & No & Yes \\
+Village units & \multicolumn{8}{c}{18,819} \\
+Districts (clusters) & \multicolumn{8}{c}{256} \\
+Mean of outcome (\%) & \multicolumn{8}{c}{3.26} \\
+\bottomrule
+\end{tabular}

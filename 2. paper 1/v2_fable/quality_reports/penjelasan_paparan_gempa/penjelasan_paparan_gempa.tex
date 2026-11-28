@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\sloppy
+\frenchspacing
+\input{angka}
+
+\title{Paparan gempa per desa dari katalog:\\ jarak, kedalaman, jenis gempa, tanah, dan jumlah gempa}
+\author{Billy Thandy Tulungen}
+\date{16 November 2026; dikoreksi 17 November 2026}
+
+\begin{document}
+\maketitle
+
+\section{Tujuan}
+
+Dokumen ini merumuskan ukuran paparan gempa per desa untuk Paper 1, disebut \emph{paparan v4.1}. Rumusan ini sengaja dibuat terpisah dari pilihan estimator: yang dibahas di sini hanya apa yang diukur dan bagaimana menghitungnya. Ukuran ini meneruskan usulan promotor (``ide exposure 3''): paparan desa adalah jumlah pengaruh semua gempa di sekitarnya, dibobot menurut kekuatan dan jarak, dengan bobot yang memudar menurut umur gempa, seperti \emph{market access} (akses pasar) dalam ekonomi regional. Bedanya, pengaruh satu gempa terhadap satu desa tidak lagi ditulis sebagai magnitudo dibagi jarak kuadrat, tetapi dihitung sebagai percepatan tanah puncak (\emph{peak ground acceleration}, PGA) yang diprediksi model seismologi. Model itu memperhitungkan magnitudo, jarak ke bidang patahan, kedalaman, jenis gempa, dan kondisi tanah di desa.
+
+Semua masukan berasal dari katalog gempa USGS dan data geofisika terbuka. ShakeMap (peta guncangan USGS) tidak dipakai untuk membangun paparan, sehingga ShakeMap bisa dipakai sebagai pembanding untuk menguji ketepatannya (Bagian~\ref{sec:validasi}).
+
+\section{Dari usulan promotor ke paparan v4.1}
+
+Rumus promotor, dengan indeks waktu yang dibetulkan, adalah
+\begin{equation}
+\text{Gempa}_{it}=\sum_{k} e^{-\theta\,a_{kt}}\,\frac{M_k}{d_{ik}^{2}},
+\label{eq:promotor}
+\end{equation}
+dengan $M_k$ magnitudo gempa $k$, $d_{ik}$ jarak dari desa $i$ ke episentrum, dan $a_{kt}$ umur gempa saat PODES gelombang $t$ dicacah. Bentuk ini benar dalam maksudnya, tetapi punya tiga kelemahan yang terlihat di data. Magnitudo adalah skala logaritma, sehingga menjumlahkannya secara linear membuat gempa besar terlalu ringan; dalam data kita gempa M\,$\geq$\,6 hanya menyumbang sekitar 10\% nilai indeks. Jarak kuadrat tidak mengenal kedalaman, sehingga gempa sedalam 150~km dihitung sama dengan gempa dangkal di titik yang sama. Jenis gempa dan tanah setempat tidak masuk sama sekali. Akibatnya korelasi urutan indeks~\eqref{eq:promotor} dengan MMI ShakeMap hanya sekitar 0,53.
+
+Paparan v4.1 mempertahankan struktur~\eqref{eq:promotor}, yaitu penjumlahan atas gempa dengan bobot waktu, dan mengganti suku $M_k/d_{ik}^2$ dengan guncangan tanah yang diprediksi, $\widehat{\text{PGA}}_{ik}$; rumus lengkapnya adalah persamaan~\eqref{eq:gempa} di Bagian~3. Tabel~\ref{tab:peta} memetakan setiap unsur rumus promotor ke rumusan baru.
+
+\begin{table}[h]
+\centering\small
+\caption{Unsur rumus promotor dan rumusan paparan v4.1}
+\label{tab:peta}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}}
+\toprule
+Unsur promotor & Masalah & Paparan v4.1 \\
+\midrule
+$\sum_{t'=t-m}^{t}$, $\sum_k$ & Dengan $e^{-\theta m}$ dan $\text{Richter}_{kt}$ yang tetap, hasilnya hanya gempa tahun $t$ dikali $(m+1)$: tidak ada akumulasi & Penjumlahan atas semua gempa dalam jendela $m$ tahun sebelum pencacahan; setiap gempa menambah satu suku \\
+$e^{-\theta m}$ & Semua gempa didiskonto sama & $e^{-\theta a_{kt}}$ menurut umur gempa; $\theta=\ln 2/T_{1/2}$ dengan waktu paruh $T_{1/2}$ \\
+$\text{Richter}_{kt}$ & Skala logaritma dijumlah linear & Magnitudo masuk lewat persamaan guncangan, dengan saturasi untuk gempa besar \\
+$d_{ik}^{2}$ & Tanpa kedalaman; meledak bila $d\to 0$ & Jarak ke bidang patahan, jarak hiposentral untuk gempa dalam, suku kedalaman fokus, pelemahan berbeda per jenis gempa \\
+(tidak ada) & Tanah setempat & Kelas tanah dari Vs30 \\
+Satuan hasil & Tidak punya arti fisik & PGA (g), besaran fisik yang sah dijumlahkan \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Rumus paparan v4.1}
+
+Untuk setiap pasangan desa $i$ dan gempa $k$, model seismologi memberi PGA median $\widehat{\text{PGA}}_{ik}$ (dalam satuan percepatan gravitasi, g) dan intensitas Mercalli yang setara, $\widehat{I}_{ik}$. Paparan gempa desa $i$ pada gelombang PODES $t$ adalah
+\begin{equation}
+\boxed{\;\text{Gempa}_{it}=\sum_{k\,:\,0<a_{kt}\le m} e^{-\theta\,a_{kt}}\;\widehat{\text{PGA}}_{ik}\;\mathbf 1\{\widehat I_{ik}\ge 5\},\qquad \theta=\frac{\ln 2}{6},\quad m=15.\;}
+\label{eq:gempa}
+\end{equation}
+Penjumlahan meliputi semua gempa $k$ (M\,$\geq$\,5, sejak 1 Januari 1990) yang terjadi dalam $m$ tahun sebelum tanggal mulai pencacahan PODES gelombang $t$; $a_{kt}$ adalah umur gempa itu dalam tahun pada tanggal tersebut. Faktor diskonto $e^{-\theta a_{kt}}$ membuat gempa berumur enam tahun dihitung setengah. Waktu paruh enam tahun adalah andaian tentang berapa lama dampak sosial-ekonomi gempa bertahan, bukan parameter seismologi; nilainya berasal dari pra-spesifikasi 27 September dan kepekaannya diuji. Inilah satu-satunya ukuran perlakuan; satuannya g.
+
+\subsection*{Arti setiap unsur}
+
+Tabel~\ref{tab:arti} menjelaskan setiap unsur persamaan~\eqref{eq:gempa}. Bagian atas adalah unsur penjumlahan dan waktu. Bagian bawah adalah bahan yang menentukan $\widehat{\text{PGA}}_{ik}$, yaitu besarnya guncangan satu gempa di satu desa, yang rinciannya ada di Bagian~\ref{sec:komponen}.
+
+\begin{table}[H]
+\centering\footnotesize\renewcommand{\arraystretch}{1.05}
+\caption{Arti setiap unsur paparan gempa $\text{Gempa}_{it}$}
+\label{tab:arti}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\toprule
+Unsur & Arti & Nilai atau sumber \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Paparan dan penjumlahan}}\\
+$\text{Gempa}_{it}$ & Paparan gempa desa $i$ pada gelombang PODES $t$: total guncangan tanah yang dialami desa dari semua gempa dalam jendela waktu, dengan gempa lama dibobot lebih kecil & Satuan g (percepatan gravitasi); nol bila tidak ada gempa yang mengguncang desa pada MMI V atau lebih \\
+$i$ & Satuan desa (desa dengan garis keturunan wilayah yang konsisten 2005--2024) & \nSatuan{} satuan KRB tinggi \\
+$t$ & Gelombang PODES; waktu acuannya tanggal mulai pencacahan, bukan tahun edisi & 2005, 2008, 2011, 2014, 2018, 2021, 2024 \\
+$k$ & Satu gempa dalam katalog & USGS ComCat, M\,$\geq$\,5, sejak 1990; \nGempaSatu{} gempa \\
+$\sum_k$ & Penjumlahan atas semua gempa: setiap gempa yang mengguncang desa menambah satu suku. Inilah yang menangkap akumulasi, yaitu berapa kali desa terkena gempa & -- \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Waktu}}\\
+$a_{kt}$ & Umur gempa $k$ (dalam tahun) pada tanggal mulai pencacahan gelombang $t$. Gempa yang terjadi sesudah tanggal itu tidak dihitung untuk gelombang $t$ & Dihitung dari tanggal gempa \\
+$m$ & Panjang jendela waktu: gempa yang lebih tua dari $m$ tahun tidak dihitung & 15 tahun \\
+$e^{-\theta a_{kt}}$ & Faktor diskonto: dampak gempa dianggap memudar menurut umurnya. Gempa baru berbobot 1, gempa berumur $T_{1/2}$ tahun berbobot $\tfrac12$ & -- \\
+$\theta$ & Laju memudar, $\theta=\ln 2/T_{1/2}$ & $T_{1/2}=6$ tahun, $\theta\approx0{,}116$ per tahun \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Guncangan satu gempa di satu desa}}\\
+$\widehat{\text{PGA}}_{ik}$ & Percepatan tanah puncak median di desa $i$ akibat gempa $k$, diprediksi dengan persamaan guncangan. Inilah yang menangkap margin intensif: guncangan lebih keras, nilai lebih besar & Zhao et al.\ (2006); satuan g \\
+\quad $M_k$ & Magnitudo momen gempa: besarnya energi di sumber & Katalog USGS \\
+\quad $R_{ik}$ & Jarak dari desa ke bidang patahan (gempa kerak dan antarmuka) atau ke pusat gempa (intraslab). Makin jauh, makin lemah & Tabel ps2ff; jarak hiposentral \\
+\quad $h_k$ & Kedalaman pusat gempa. Masuk lewat jarak dan lewat suku kedalaman fokus & Katalog USGS \\
+\quad Jenis gempa & Kerak dangkal, antarmuka subduksi, atau dalam lempeng (intraslab); masing-masing melemah dengan cara berbeda & STREC + Slab2 \\
+\quad Vs30$_i$ & Kecepatan gelombang geser di 30 m teratas tanah desa; tanah lunak (Vs30 kecil) memperkuat guncangan & Peta Vs30 USGS \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Ambang}}\\
+$\widehat{I}_{ik}$ & Intensitas Mercalli yang setara dengan $\widehat{\text{PGA}}_{ik}$: ukuran guncangan menurut yang dirasakan dan kerusakannya & Worden et al.\ (2012) \\
+$\mathbf 1\{\widehat I_{ik}\ge 5\}$ & Bernilai 1 bila guncangan minimal MMI V (dirasakan hampir semua orang; sebagian piring atau kaca pecah, benda yang tidak stabil terguling), 0 bila lebih lemah. Guncangan ringan dari gempa jauh tidak ikut dijumlahkan & Ambang MMI V \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Contoh.} Misalkan pada pencacahan PODES 2018 sebuah desa pernah diguncang dua gempa dalam 15 tahun terakhir: gempa berumur 2 tahun dengan $\widehat{\text{PGA}}=0{,}20$~g, dan gempa berumur 9 tahun dengan $\widehat{\text{PGA}}=0{,}15$~g. Keduanya di atas MMI V. Paparannya
+\[
+\text{Gempa}_{i,2018}=2^{-2/6}(0{,}20)+2^{-9/6}(0{,}15)=0{,}79\times0{,}20+0{,}35\times0{,}15\approx 0{,}21\ \text{g}.
+\]
+Gempa yang lebih baru dan lebih keras menyumbang lebih banyak, dan gempa ketiga yang hanya terasa ringan (di bawah MMI V) tidak menambah apa pun. Angka dalam contoh ini ilustrasi, bukan data desa tertentu.
+
+\paragraph{Bagian letak dan bagian nasib.} Untuk estimasi, $\text{Gempa}_{it}$ dipecah menjadi $\mu_{it}$, yaitu paparan yang wajar bagi desa itu karena letaknya, dihitung dari 2.000 sejarah gempa tandingan (Bagian~\ref{sec:bh}), dan $\text{Gempa}^{*}_{it}=\text{Gempa}_{it}-\mu_{it}$, yaitu bagian yang berasal dari waktu terjadinya gempa.
+
+Persamaan~\eqref{eq:gempa} menangkap keempat hal yang diminta promotor sekaligus. Margin intensif masuk lewat $\widehat{\text{PGA}}_{ik}$: guncangan 0,25~g dihitung dua setengah kali guncangan 0,1~g. Akumulasi masuk lewat penjumlahan atas $k$: desa yang diguncang tiga kali mendapat tiga suku. Jarak, kedalaman, jenis gempa, dan tanah masuk lewat cara $\widehat{\text{PGA}}_{ik}$ dihitung (Bagian~\ref{sec:komponen}). Aspek waktu masuk lewat diskonto.
+
+Dua besaran lain dihitung dari bahan yang sama, tetapi bukan perlakuan tambahan. Pertama, $\text{Gempa}_{it}$ dengan $\theta=0$ dan seluruh gempa sejak 1990 (tanpa pemudaran), yaitu kasus khusus persamaan~\eqref{eq:gempa} untuk menguji kepekaan terhadap pilihan waktu paruh. Kedua, jumlah gempa yang mengguncang desa pada MMI~VI atau lebih dalam $m$ tahun,
+\[
+N_{it}=\sum_{k\,:\,0<a_{kt}\le m}\mathbf 1\{\widehat I_{ik}\ge 6\},
+\]
+yang hanya dipakai untuk mendeskripsikan seberapa sering desa terguncang kuat.
+
+Ambang MMI V berarti gempa yang hanya terasa ringan tidak ikut dijumlahkan. Tanpa ambang itu, ribuan gempa kecil yang jauh akan menumpuk dan mendominasi jumlah, persis masalah pada rumus~\eqref{eq:promotor}.
+
+PGA dipakai sebagai satuan penjumlahan karena PGA adalah besaran fisik (percepatan), sehingga menjumlahkan PGA dari dua gempa punya arti sebagai \emph{dosis} guncangan. Hasil penjumlahannya bukan percepatan yang pernah terjadi pada satu waktu, melainkan indeks dosis guncangan prediksi kumulatif (\emph{cumulative predicted ground-shaking exposure}). Penjumlahan linear mengandaikan dua guncangan 0,1~g setara satu guncangan 0,2~g; andaian ini sederhana dan bisa diuji dengan varian yang memakai PGA maksimum atau jumlah guncangan di atas ambang. MMI adalah skala urutan; dua guncangan MMI VI tidak sama dengan satu guncangan MMI XII.
+
+\section{Komponen perhitungan guncangan}\label{sec:komponen}
+
+\subsection{Katalog gempa}
+
+Gempa diambil dari katalog USGS ComCat untuk kotak 12\textdegree LS--7\textdegree LU dan 94\textdegree--142\textdegree BT, magnitudo $\geq$\,5, tipe \texttt{earthquake} (tipe ComCat ini memisahkan gempa dari ledakan dan longsor, tetapi dapat memuat sebagian gempa vulkanik), 1 Januari 1990 sampai awal pencacahan PODES 2024. Jumlahnya \nGempaSatu{} gempa. Awal 1990 dipilih supaya jendela 15 tahun terisi penuh untuk setiap gelombang: gelombang paling awal, PODES 2005, dicacah mulai April 2005, sehingga jendelanya berawal April 1990. Versi sebelumnya (v4) memakai gempa sejak 2000, sehingga jendela PODES 2005 hanya terisi lima tahun; akibatnya rata-rata paparan PODES 2005 terlalu rendah \naikDuaRibuLima\% (\rerataDuaRibuLimaLama{} lawan \rerataDuaRibuLimaBaru{}~g) dan PODES 2008 \naikDuaRibuDelapan\%, sedangkan mulai PODES 2018 kedua versi identik. Setiap berkas katalog dicek dengan checksum SHA-256 dari manifes unduhan.
+
+\subsection{Jenis gempa}
+
+Indonesia punya tiga jenis gempa dengan pelemahan guncangan yang berbeda: gempa \emph{kerak dangkal} di dalam lempeng atas, gempa \emph{antarmuka} di bidang kontak dua lempeng pada zona subduksi, dan gempa \emph{intraslab} di dalam lempeng yang menunjam. Gempa intraslab biasanya dalam. Terhadap jarak ke sumbernya, guncangannya justru melemah lebih cepat daripada gempa kerak dan antarmuka (koefisien $S_{SL}$ negatif dalam Zhao et al.\ 2006). Karena sumbernya jauh di bawah permukaan, jarak ke sumber berubah lambat ketika desa makin jauh dari episentrum, sehingga di permukaan guncangannya menurun lambat menurut jarak episentral dan tersebar ke wilayah yang luas.
+
+Klasifikasi mengikuti aturan STREC, program USGS untuk memilih persamaan guncangan menurut rezim tektonik. Untuk setiap gempa, kedalaman permukaan lempeng di bawah episentrum, $z^{\text{slab}}_k$, dibaca dari model geometri lempeng Slab2 (zona Sumatra--Jawa, Sulawesi, Halmahera, Solomon, Papua Nugini, Filipina, Cotabato, dan Manila). Dengan kedalaman gempa $h_k$:
+\begin{align*}
+\text{antarmuka} &: |h_k - z^{\text{slab}}_k| \le 20\text{ km} \ \text{dan}\ h_k \le h^{\max}_{\text{zona}},\\
+\text{intraslab} &: \text{bukan antarmuka dan}\ h_k \ge z^{\text{slab}}_k - 10\text{ km},\\
+\text{kerak} &: \text{selain itu (di atas lempeng)}.
+\end{align*}
+Bila episentrum berada di atas lebih dari satu model lempeng, dipakai lempeng yang permukaannya paling dekat dengan kedalaman gempa. Ambang 20~km dan 10~km diambil dari berkas konfigurasi STREC, dan kedalaman maksimum antarmuka $h^{\max}$ dari tabel STREC per zona (misalnya 53~km untuk Sumatra--Jawa, 44~km untuk Sulawesi). Gempa di luar cakupan Slab2 digolongkan kerak bila kedalamannya paling dalam 40~km, dan intraslab bila lebih dalam.
+
+Dari \nGempaSatu{} gempa sejak 1990, hasil klasifikasinya \nAntarmukaSatu{} gempa antarmuka, \nIntraslabSatu{} intraslab, dan \nKerakSatu{} kerak.
+
+\subsection{Jarak dan kedalaman}
+
+Persamaan guncangan memakai jarak terdekat ke bidang patahan ($R_{\text{rup}}$), bukan jarak ke episentrum. Untuk gempa besar, bidang patahan bisa sepanjang puluhan sampai ratusan kilometer, sehingga desa yang jauh dari episentrum bisa dekat dengan patahan. Katalog hanya memberi titik episentrum, sehingga $R_{\text{rup}}$ ditaksir dengan tabel \emph{ps2ff} (Thompson dan Worden 2018), yang dipakai ShakeMap untuk gempa tanpa model patahan. Tabel itu memberi rasio rata-rata $R_{\text{rup}}/R_{\text{epi}}$ menurut magnitudo dan jarak episentral, dengan ukuran patahan dari hubungan Wells--Coppersmith, mekanisme tidak diketahui, dan lapisan seismogenik 0--20~km. Rasio dibaca dengan interpolasi linear pada log jarak dan magnitudo. Untuk tiap jenis gempa:
+\begin{align*}
+\text{kerak}&: R_{ik} = \rho(M_k, R^{\text{epi}}_{ik})\,R^{\text{epi}}_{ik},\\
+\text{antarmuka}&: R_{ik} = \sqrt{\big(\rho(M_k, R^{\text{epi}}_{ik})\,R^{\text{epi}}_{ik}\big)^2 + \max(0,\,h_k-20)^2},\\
+\text{intraslab}&: R_{ik} = \sqrt{(R^{\text{epi}}_{ik})^2 + h_k^2}.
+\end{align*}
+Suku tambahan untuk gempa antarmuka memperhitungkan bahwa gempa itu lebih dalam dari lapisan 0--20~km yang diasumsikan tabel. Untuk gempa intraslab dipakai jarak hiposentral karena gempanya dalam dan patahannya relatif kecil dibanding kedalamannya.
+
+Kedalaman masuk tiga kali: lewat jarak di atas, lewat suku kedalaman fokus dalam persamaan guncangan, dan lewat klasifikasi jenis gempa.
+
+\subsection{Persamaan guncangan}
+
+PGA median dihitung dengan persamaan Zhao et al.\ (2006), yang punya bentuk dasar sama untuk ketiga jenis gempa dan suku tambahan untuk antarmuka dan intraslab. Dengan $y$ dalam cm/s$^2$:
+\begin{equation}
+\begin{aligned}
+\ln y_{ik} ={}& a M_k + b R_{ik} - \ln\!\big(R_{ik} + c\,e^{d M_k}\big) + e\,(h_k - 15)\,\mathbf 1\{h_k\ge 15\}\\
+&+ S_{\kappa(i)} + \underbrace{S_S + S_{SL}\ln R_{ik} + P_S(M_k-6{,}5) + Q_S(M_k-6{,}5)^2 + W_S}_{\text{hanya intraslab}}.
+\end{aligned}
+\label{eq:zhao}
+\end{equation}
+Suku pertama adalah pengaruh magnitudo. Suku kedua dan ketiga adalah pelemahan terhadap jarak: $bR$ untuk penyerapan energi oleh batuan, dan $-\ln(R + c\,e^{dM})$ untuk penyebaran geometris dengan saturasi dekat sumber, artinya gempa besar tidak memberi guncangan tak terhingga di dekat patahannya. Suku keempat menaikkan guncangan untuk gempa yang lebih dalam dari 15~km (kedalaman dibatasi 125~km). $S_{\kappa(i)}$ adalah suku kelas tanah desa $i$. Untuk gempa antarmuka, suku tambahan PGA dalam Zhao et al.\ bernilai nol, sehingga perbedaannya dari gempa kerak datang dari jarak dan kedalaman. Suku sesar naik ($F_R$) tidak dipakai karena katalog tidak memuat mekanisme sesar.
+
+Koefisien PGA dibaca langsung oleh skrip dari kode sumber OpenQuake (kelas \texttt{ZhaoEtAl2006Asc}, \texttt{SInter}, \texttt{SSlab}), yang disimpan beserta checksum di \texttt{0. dataset/gempa/gmpe\_sumber}. Hasilnya dikonversi ke g dengan PGA$\,=y\cdot 0{,}01/9{,}80665$.
+
+\begin{table}[h]
+\centering\small
+\caption{Koefisien PGA Zhao et al.\ (2006) yang dipakai}
+\input{tab_koefisien}
+\end{table}
+
+\subsection{Kondisi tanah}
+
+Tanah lunak memperkuat guncangan dibanding batuan keras. Kondisi tanah diukur dengan Vs30, yaitu kecepatan rata-rata gelombang geser di 30~meter teratas, dari peta Vs30 global USGS yang dibaca di titik setiap satuan desa. Vs30 dipetakan ke kelas tanah Zhao seperti di OpenQuake: batuan keras ($>$1.100 m/s), batuan ($>$600), tanah keras ($>$300), tanah sedang ($>$200), dan tanah lunak ($\le$200). Median Vs30 untuk \nSatuan{} satuan KRB tinggi adalah \vsMedian{} m/s (kuartil \vsQsatu{} dan \vsQtiga{}). Sebanyak \kelasSatu{} satuan berada di batuan, \kelasDua{} di tanah keras, \kelasTiga{} di tanah sedang, dan \kelasEmpat{} di tanah lunak.
+
+\subsection{Dari PGA ke intensitas}
+
+Intensitas Mercalli yang setara dihitung dari PGA dengan persamaan Worden et al.\ (2012), konstanta yang sama dengan yang dipakai ShakeMap. Dengan $L=\log_{10}(\text{PGA dalam cm/s}^2)$:
+\[
+\widehat I =
+\begin{cases}
+\gmLowCsatu + \gmLowCdua\,L, & L < \gmLowT,\\
+\gmCsatu + \gmCdua\,L, & \gmLowT \le L < \gmTsatu,\\
+\gmCtiga + \gmCempat\,L, & L \ge \gmTsatu.
+\end{cases}
+\]
+Intensitas ini dipakai untuk dua hal: ambang dalam~\eqref{eq:gempa} dan dalam $N_{it}$, dan validasi terhadap ShakeMap.
+
+Gambar~\ref{fig:atenuasi} memperlihatkan hasil gabungan untuk gempa M\,6,5 dan M\,7,5 di tanah keras. Pada jarak dekat, gempa intraslab sedalam 100~km memberi guncangan lebih lemah daripada gempa dangkal. Pada jarak jauh, guncangannya melemah lebih lambat.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig_atenuasi}
+\caption{PGA median dan MMI menurut jarak episentral, jenis gempa, dan kedalaman (Vs30 370 m/s). Garis titik-titik: MMI V dan VI.}
+\label{fig:atenuasi}
+\end{figure}
+
+\section{Bagian ``nasib'' dan bagian ``letak''}\label{sec:bh}
+
+Desa di dekat zona subduksi selalu mendapat paparan tinggi, dalam sejarah gempa mana pun. Borusyak dan Hull (2023) menunjukkan bahwa ukuran berbentuk \emph{market access} seperti ini bisa bias walaupun waktu gempanya acak, karena letak desa tidak acak. Koreksinya adalah memisahkan paparan yang diharapkan dari letak desa dari paparan yang terjadi karena nasib.
+
+Paparan yang diharapkan dihitung dengan mengacak waktu gempa: lokasi, kedalaman, magnitudo, dan jenis setiap gempa tetap, tetapi tanggalnya dipertukarkan, sehingga terbentuk sejarah gempa tandingan dan paparannya. Dari $R=2.000$ sejarah tandingan,
+\[
+\mu_{it} = \frac{1}{R}\sum_{r=1}^{R} \text{Gempa}^{(r)}_{it},\qquad
+\text{Gempa}^{*}_{it}=\text{Gempa}_{it}-\mu_{it}.
+\]
+$\mu_{it}$ adalah paparan yang wajar bagi desa itu karena letaknya, dan $\text{Gempa}^{*}_{it}$ adalah bagian yang berasal dari waktu gempa.
+
+Pertanyaannya adalah tanggal mana yang wajar dipertukarkan. Gempa tidak terjadi sendiri-sendiri: gempa susulan mengikuti gempa utamanya dalam hitungan hari sampai tahun, dan laju kegempaan berbeda antarzona tektonik. Bila setiap tanggal diacak secara bebas, rangkaian susulan sebuah gempa besar tersebar ke tahun-tahun lain, dan sejarah tandingan menjadi tidak masuk akal secara geofisika. Karena itu dipakai tiga skema pengacakan:
+\begin{enumerate}
+\item \emph{S1, global}: tanggal semua gempa dipertukarkan tanpa batasan.
+\item \emph{S2, dalam zona}: tanggal hanya dipertukarkan di antara gempa dalam zona tektonik yang sama (zona Slab2; gempa di luar slab menjadi satu zona).
+\item \emph{S3, rangkaian dalam zona}: gempa dikelompokkan menjadi rangkaian (gempa utama dan susulannya) dengan jendela jarak dan waktu Gardner dan Knopoff (1974), seperti di OpenQuake. Tanggal gempa utama dipertukarkan di antara rangkaian dalam zona yang sama, dan setiap gempa susulan ikut berpindah bersama gempa utamanya dengan selang waktu aslinya.
+\end{enumerate}
+Pengelompokan menghasilkan \nRangkaian{} rangkaian dari \nGempaSatu{} gempa; \nDalamRangkaian{} gempa berada dalam rangkaian yang berisi lebih dari satu gempa. Rangkaian terbesar adalah gempa Nias Maret 2005 (M\,8,6) dengan \nRangkaianNias{} gempa.
+
+S3 adalah skema utama karena paling sesuai dengan cara gempa terjadi. Hasilnya: korelasi $\text{Gempa}_{it}$ dengan $\mu_{it}$ adalah \korSkemaSatu{} (S1), \korSkemaDua{} (S2), dan \korSkemaTiga{} (S3). Jadi sekitar 60--70\% variasi paparan ditentukan letak desa, dan inilah alasan pemisahan ini perlu. Bagian nasib $\text{Gempa}^{*}_{it}$ hampir tidak berubah antarskema: korelasinya \korAntarSkemaMin{} sampai \korAntarSkemaMax. Kesimpulan tentang bagian nasib dengan demikian tidak bergantung pada pilihan skema yang wajar. Pengacakan yang sama bisa dipakai untuk inferensi randomisasi, apa pun estimator yang nanti dipakai.
+
+\section{Validasi terhadap ShakeMap}
+\label{sec:validasi}
+
+Model guncangan v4 dan v4.1 sama persis; yang berbeda hanya awal katalog. Karena itu validasi berikut, yang memakai gempa sejak 2000 yang punya ShakeMap, berlaku untuk keduanya, dan di bagian ini model itu disebut v4. ShakeMap USGS menggabungkan persamaan guncangan dengan rekaman stasiun dan laporan warga, sehingga merupakan pembanding terbaik yang tersedia. Batasnya, untuk banyak gempa Indonesia rekaman stasiun dan laporan warga sedikit, sehingga ShakeMap-nya sebagian besar juga berasal dari persamaan guncangan. Validasi ini karena itu lebih tepat dibaca sebagai kesesuaian dengan cara USGS menaksir guncangan daripada dengan guncangan yang terukur. Validasi memakai \nValidasi{} pasangan satuan--gempa dari \nGempaValidasi{} gempa yang punya ShakeMap dan mengenai satuan KRB tinggi. Paparan v4 dibandingkan dengan kernel v3 (persamaan intensitas sederhana yang koefisiennya dikalibrasi pada ShakeMap Indonesia) dan dengan persamaan intensitas Allen et al.\ (2012). Perbandingan ini sedikit menguntungkan v3: koefisien v3 diestimasi dari pasangan ShakeMap yang sama, termasuk gempa sejak 2012, sedangkan v4 dan Allen sama sekali tidak memakai ShakeMap.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Ketepatan intensitas prediksi terhadap MMI ShakeMap}
+\label{tab:validasi}
+\input{tab_validasi}
+\par\smallskip
+\parbox{0.95\linewidth}{\scriptsize Spearman: korelasi urutan. MAE dan bias relevan: rata-rata galat absolut dan galat bertanda (prediksi dikurangi ShakeMap, dalam satuan MMI) pada pasangan yang ShakeMap atau prediksinya $\ge$ V. F1: ketepatan mendeteksi guncangan $\ge$ VI, gabungan presisi dan kelengkapan (1 = sempurna). Koefisien v3 diestimasi dari pasangan ShakeMap ini (semua tahun), sehingga hasil v3 bukan uji luar sampel; v4 dan Allen tidak memakai ShakeMap sama sekali.}
+\end{table}
+
+Hasilnya tidak seragam, sehingga keunggulan v4 harus dinyatakan per ukuran. Dalam mengurutkan desa menurut guncangannya, v4 secara keseluruhan sedikit lebih baik: korelasi urutan \rhoVempat{} (v3 \rhoVtiga, Allen \rhoAllen). Pengecualiannya gempa antarmuka, tempat v3 dan Allen mengurutkan lebih baik (Tabel~\ref{tab:validasi}). Dalam mendeteksi guncangan $\geq$\,VI, v4 jelas lebih baik: F1 \fsatuVempat{} (v3 \fsatuVtiga, Allen \fsatuAllen), dan \fsatuUjiVempat{} pada gempa sejak 2012 (v3 \fsatuUjiVtiga, Allen \fsatuUjiAllen). Perbedaan terbesar ada pada gempa intraslab: v3, yang tidak membedakan jenis gempa, tidak menangkap satu pun guncangan kuatnya (F1 \fsatuSlabVtiga), sedangkan v4 mencapai \fsatuSlabVempat. Gambar~\ref{fig:validasi} memperlihatkan sebabnya: v3 jenuh di sekitar MMI~6, sedangkan v4 mengikuti ShakeMap sampai intensitas tertinggi.
+
+Dalam besaran galat, v4 tidak lebih baik. Rata-rata galat absolut pada pasangan relevan adalah \maeRelVempat{} MMI untuk v4 dan \maeRelVtiga{} untuk v3 (Allen \maeRelAllen). Untuk gempa antarmuka sejak 2012, F1 v4 hanya \fsatuUjiAntarVempat{} (v3 \fsatuUjiAntarVtiga): v4 menandai \nPalsuUjiAntarVempat{} pasangan sebagai $\geq$\,VI yang menurut ShakeMap tidak, dari hanya \nBenarUjiAntarVempat{} yang benar. Dua catatan membatasi perbandingan ini. Koefisien v3 diestimasi dari ShakeMap yang sama, sehingga angka v3 bukan uji luar sampel. Sel antarmuka sejak 2012 juga kecil. Kesimpulan yang bisa dipertahankan: v4 lebih baik dalam membedakan desa yang terguncang kuat dari yang tidak, terutama untuk gempa intraslab, tetapi tidak lebih presisi dalam besaran intensitas, dan cenderung berlebih untuk gempa antarmuka.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig_validasi}
+\caption{Rata-rata MMI prediksi menurut kelas MMI ShakeMap, per jenis gempa. Garis titik-titik: prediksi sempurna.}
+\label{fig:validasi}
+\end{figure}
+
+Kelemahan v4 ada pada gempa antarmuka. Guncangannya cenderung diprediksi terlalu tinggi: bias pada pasangan relevan +\biasAntarmuka{} MMI, dan +\biasAntarmukaUji{} pada gempa sejak 2012. Penyebab yang mungkin adalah koreksi kedalaman jarak yang sederhana, atau suku antarmuka Zhao yang bernilai nol untuk PGA. Uji ketahanan yang wajar adalah mengganti persamaan untuk gempa antarmuka dengan persamaan khusus subduksi, misalnya BC~Hydro.
+
+\section{Gambaran paparan}
+
+Dengan katalog sejak 1990, sebanyak \nPasanganLimaSatu{} pasangan satuan--gempa mencapai MMI prediksi $\geq$\,V, dan \nPasanganEnamSatu{} mencapai $\geq$\,VI. PGA pada pasangan $\geq$\,V itu bermedian \pgaMedianSatu{}~g, dengan persentil ke-90 \pgaPsembilanSatu{}~g. Jumlah guncangan $\geq$\,VI dalam 15 tahun terakhir pada PODES 2005 adalah nol untuk \frekLimaNol{} satuan, satu kali untuk \frekLimaSatu{}, dua kali untuk \frekLimaDua{}, dan tiga kali atau lebih untuk \frekLimaTiga{}; pada PODES 2024 berturut-turut \frekDuaEmpatNol, \frekDuaEmpatSatu, \frekDuaEmpatDua, dan \frekDuaEmpatTiga. Jendela PODES 2005 (1990--2005) memuat rangkaian Aceh 2004 dan Nias 2005, sehingga paparan berulang paling sering pada gelombang itu.
+
+\section{Keterbatasan}
+
+Prediksi guncangan dari katalog adalah median: guncangan sebenarnya di satu desa bisa jauh di atas atau di bawahnya. Galat ini berbeda dari galat ukur klasik. Guncangan sebenarnya sama dengan median prediksi dikali faktor acak yang tidak bergantung pada magnitudo, jarak, dan tanah yang dipakai untuk memprediksinya (galat tipe Berkson). Dalam model linear, galat seperti ini tidak mengecilkan estimasi efek; akibatnya hanya presisi yang berkurang. Ada tiga konsekuensi yang perlu diingat. Pertama, efek yang diestimasi adalah efek per satuan PGA median, sedangkan rata-rata guncangan sebenarnya kira-kira $e^{\sigma^2/2}$, yaitu 1,2 sampai 1,3 kali median (simpangan logaritmik Zhao 0,60 di dalam satu gempa dan sekitar 0,68 secara total). Kedua, ambang MMI~V diterapkan pada nilai median, sehingga pasangan di sekitar ambang bisa salah golong; galat penggolongan ini tidak bertipe Berkson. Ketiga, galat antardesa untuk satu gempa saling berkorelasi secara spasial, sehingga inferensi perlu dilakukan pada tingkat gempa atau dengan pengacakan, bukan per desa.
+
+Mekanisme sesar tidak diketahui dari katalog, sehingga suku sesar naik diabaikan. Rasio ps2ff mengasumsikan lapisan seismogenik 0--20~km dan arah patahan acak, yang kurang tepat untuk gempa antarmuka raksasa. Kelas tanah dari peta Vs30 global adalah taksiran berbasis topografi, bukan pengukuran. Gempa sebelum 1990 tidak dihitung; ini tidak memotong jendela 15 tahun, tetapi versi tanpa pemudaran tidak memuat sejarah sebelum 1990.
+
+\section{Pilihan rumusan yang masih terbuka}
+
+Beberapa bagian rumusan adalah pilihan, bukan hasil seismologi, dan perlu ditetapkan sebelum paparan dipakai untuk mengestimasi efek:
+\begin{enumerate}
+\item \emph{Ambang guncangan}. Saat ini MMI V. Ambang VI berarti hanya guncangan yang mulai merusak yang dihitung; ambang IV berarti guncangan yang terasa jelas ikut dihitung.
+\item \emph{Waktu paruh dan jendela}. Saat ini 6 tahun dan 15 tahun, dari pra-spesifikasi 27 September; kepekaan 3 dan 10 tahun. Versi tanpa pemudaran adalah kasus $\theta=0$.
+\item \emph{Satuan penjumlahan}. PGA (g) dipilih karena besaran fisik. Alternatifnya MMI di atas ambang, $\max(0,\widehat I-5)$, yang lebih dekat ke kerusakan tetapi bukan besaran yang bisa dijumlahkan.
+\item \emph{Awal katalog}. Sudah diputuskan: 1990, sehingga jendela 15 tahun penuh untuk semua gelombang.
+\item \emph{Persamaan guncangan untuk gempa antarmuka}. Zhao et al.\ (2006) memprediksi terlalu tinggi; persamaan khusus subduksi (misalnya BC~Hydro) bisa diuji.
+\end{enumerate}
+Setiap pilihan sebaiknya dinilai dengan kriteria yang tidak memakai luaran konflik, misalnya kesesuaian dengan ShakeMap atau dengan laporan kejadian gempa di PODES.
+
+\section{Berkas dan replikasi}
+
+{\raggedright
+Persamaan guncangan dan validasi dibangun oleh skrip \texttt{1. dofiles/p12\_paparan\_gmpe.py}; paparan v4.1 (katalog sejak 1990, rangkaian gempa, tiga skema pengacakan) oleh \texttt{p14\_paparan\_v41.py}. Jalur di bawah relatif terhadap folder \texttt{2. paper 1/v2\_fable}, kecuali \texttt{0. dataset} yang berada langsung di folder \texttt{PhD Project}.
+
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}@{}}
+\toprule
+Isi & Berkas \\
+\midrule
+Klasifikasi jenis gempa, rangkaian dan zona & \texttt{4. cleandata/p12\_gempa\_rezim.csv}, \texttt{p14\_gempa\_rangkaian.csv} \\
+$\text{Gempa}_{it}$ dan $\mu_{it}$ (skema S1--S3), \nSatuan{} satuan KRB tinggi & \texttt{4. cleandata/p14\_paparan\_v41.parquet} (kolom \texttt{Gempa}, \texttt{mu\_S1}, \texttt{mu\_S2}, \texttt{mu\_S3}, \texttt{N15}) \\
+Matriks PGA satuan $\times$ gempa untuk inferensi randomisasi & \texttt{4. cleandata/p15\_kernel\_v41.npz} (\texttt{p15\_kernel\_v41.py}) \\
+Paparan v4.1, versi MMI ShakeMap, dan rumus promotor dengan aturan yang sama untuk 46.882 satuan KRB 3--4, beserta komponen dan $\mu$ & \texttt{4. cleandata/p17\_perlakuan\_tiga\_v4.parquet}, \texttt{p17\_kernel\_tiga\_v4.npz} (\texttt{p17\_perlakuan\_tiga\_v4.py}) \\
+Validasi terhadap ShakeMap & \texttt{5. output/tables/p12\_validasi.csv} \\
+Perbandingan skema pengacakan & \texttt{5. output/tables/p14\_skema\_bh.csv} \\
+Angka, tabel, gambar dokumen ini & \texttt{1. dofiles/p13\_laporan\_paparan.py} \\
+Masukan seismologi & \texttt{0. dataset/gempa} (katalog, Slab2, STREC, ps2ff, Vs30, kode sumber koefisien; dengan checksum) \\
+\bottomrule
+\end{tabular}
+\par}
+
+\section*{Rujukan}
+
+\begin{small}
+Allen, T.\,I., Wald, D.\,J., dan Worden, C.\,B. (2012). Intensity attenuation for active crustal regions. \emph{Journal of Seismology}, 16, 409--433.
+
+Borusyak, K., dan Hull, P. (2023). Nonrandom exposure to exogenous shocks. \emph{Econometrica}, 91(6), 2155--2185.
+
+Donaldson, D., dan Hornbeck, R. (2016). Railroads and American economic growth: A ``market access'' approach. \emph{Quarterly Journal of Economics}, 131(2), 799--858.
+
+Hayes, G.\,P., Moore, G.\,L., Portner, D.\,E., et al.\ (2018). Slab2, a comprehensive subduction zone geometry model. \emph{Science}, 362(6410), 58--61.
+
+Thompson, E.\,M., dan Worden, C.\,B. (2018). Estimating rupture distances without a rupture. \emph{Bulletin of the Seismological Society of America}, 108(1), 371--379.
+
+Wald, D.\,J., Quitoriano, V., Heaton, T.\,H., dan Kanamori, H. (1999). Relationships between peak ground acceleration, peak ground velocity, and Modified Mercalli Intensity in California. \emph{Earthquake Spectra}, 15(3), 557--564.
+
+Worden, C.\,B., Gerstenberger, M.\,C., Rhoades, D.\,A., dan Wald, D.\,J. (2012). Probabilistic relationships between ground-motion parameters and Modified Mercalli intensity in California. \emph{Bulletin of the Seismological Society of America}, 102(1), 204--221.
+
+Zhao, J.\,X., Zhang, J., Asano, A., et al.\ (2006). Attenuation relations of strong ground motion in Japan using site classification based on predominant period. \emph{Bulletin of the Seismological Society of America}, 96(3), 898--913.
+\end{small}
+
+\end{document}

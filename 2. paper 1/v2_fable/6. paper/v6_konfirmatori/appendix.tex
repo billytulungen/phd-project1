@@ -1,0 +1,480 @@
+% appendix.tex: input by main.tex after \appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+
+\section{Data}\label{app:data}
+
+\subsection{Census items and enumeration dates}
+
+Table~\ref{tab:wording} gives the wording of the census items used, and the first day of enumeration of each wave, on which every census window in the paper is anchored. Fieldwork lasts about a month and the files carry no interview date for each village, so a window can shift by up to a month across villages.
+
+\begin{table}[htbp]
+\centering
+\caption{Census items and enumeration dates, PODES 2005--2024}
+\label{tab:wording}
+\footnotesize
+\begin{tabular}{p{0.9cm}p{2.5cm}p{6.0cm}p{4.0cm}}
+\toprule
+Wave & First day of enumeration & Mass-fight item (original; translation) & Recall period of the earthquake-disaster item \\
+\midrule
+2005 & 1 April 2005 & \textit{Apakah pernah terjadi perkelahian massal selama setahun terakhir} (Has a mass fight occurred during the past year); yes or no & past three years \\
+2008 & 24 April 2008 & Same wording & past three years \\
+2011 & 1 April 2011 & \textit{Kejadian perkelahian massal selama setahun terakhir} (Occurrence of a mass fight during the past year); occurred or did not occur & June 2008 to enumeration \\
+2014 & 1 April 2014 & \textit{Kejadian perkelahian massal di desa/kelurahan selama setahun terakhir} (Occurrence of a mass fight in the village or ward during the past year) & calendar years 2011 to 2013 \\
+2018 & 1 May 2018 & Same as 2014 & calendar years 2015 to 2017 \\
+2021 & 1 June 2021 & Same as 2014 & 2020 and January to May 2021 \\
+2024 & 2 May 2024 & Same as 2014 & 2023 and January to April 2024 \\
+\bottomrule
+\end{tabular}
+\tabnotes{Wording transcribed from the village questionnaires of each wave. All items are answered by the village head or village officials to a BPS enumerator. For 2005 the month of enumeration is documented and the day is assumed. The pre-panel characteristics of 2005 (population, urban status, urban ward status, coastal location, agriculture as main source of income, health centre, market, number of primary schools, more than one ethnic group, theft and assault in the past year) come from the 2005 questionnaire.}
+\end{table}
+
+\subsection{Villages over time}
+
+Table~\ref{tab:A3} documents the attrition of the 2005 census frame under the crosswalk used here and under two alternatives. The partition into units obtained by running the method of \citet{CassidyMerdikawatiVelayudhan2026} on our census files equals that of the authors' published lineage. Of the \NBalanced{} units observed in all seven waves, \NHigh{} have a majority of member villages in the high class of the seismic hazard map; the mass-fight item is answered in every wave from 2011 to 2024 for all of them. Complete pre-panel characteristics, which include the mass-fight reports of 2005 and 2008, are available for \NUnits{}.
+
+\input{tables/tab_A3_atrisi_crosswalk_v3}
+
+\subsection{Conflict incidents and household outcomes}
+
+Table~\ref{tab:snpk} shows the coverage of the SNPK database by year: the number of subdistricts in monitored provinces, the share of them with at least one incident of each kind, and the share of all incidents in the year that carry a subdistrict code. The steps in 2005, 2012 and 2014 are extensions of the monitoring to further provinces. The estimation sample of the registered test is the subset of these subdistricts that contain a hazard-zone village and are observed in at least two years. Table~\ref{tab:samples} lists, for every outcome of the registered plan, the source, the years in which the outcome is observed and the size of the main estimation sample.
+
+\begin{table}[htbp]
+\centering
+\caption{SNPK: subdistricts covered and incidence of conflict by year}
+\label{tab:snpk}
+\small
+\fittab{tables/tab_v6_A_snpk}
+\tabnotes{All subdistricts of the provinces monitored in each year, whether or not they contain a hazard-zone village. Communal conflict: incidents of resource, identity or vigilante conflict. Any violent conflict adds conflicts over governance, elections, separatism and other disputes. Last column: share of all incidents recorded in the year, of any category, that can be assigned to a subdistrict. No exposure data enter this table.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Outcomes of the registered plan: sources, years and main estimation samples}
+\label{tab:samples}
+\footnotesize
+\fittab{tables/tab_v6_A_sampel}
+\tabnotes{Units: subdistricts for the monitoring sources and villages for the household survey. Household outcomes are observed only in the years in which the questionnaire carries the item and only in the villages where the survey sampled households; the main samples are the high-hazard villages with complete pre-panel characteristics observed in at least two years. The two disaster reports are cross-sections. Districts are the clusters of the standard errors.}
+\end{table}
+
+
+\section{The earthquake catalogue}\label{app:catalogue}
+
+Table~\ref{tab:catalogue} describes the catalogue by magnitude class and shows how much of the summed index, and of the summed sibling, each class supplies. Table~\ref{tab:completeness} reports the magnitude of completeness by five-year period, estimated by maximum curvature of the frequency--magnitude distribution with the usual correction of 0.2, together with the $b$-value above magnitude 5 and the share of events on the body-wave scale. Table~\ref{tab:coverage} shows how much of the damaging footprint of earthquakes of each magnitude class the 100-kilometre radius contains, using the shaking maps as a benchmark.
+
+\begin{table}[htbp]
+\centering
+\caption{Earthquakes of magnitude 5 or larger, January 2000 to the 2024 enumeration, by magnitude class}
+\label{tab:catalogue}
+\small
+\fittab{tables/tab_v5_A_katalog}
+\tabnotes{Enter the index: earthquakes with an epicentre within 100 kilometres of at least one sample village and a positive weight in at least one wave from 2011 to 2024. Share of the summed exposure: contribution of the class to the sum of the measure over the \NUnits{} villages and five waves. The earthquakes group into \NSeq{} sequences, of which \NSeqEnter{} contain an earthquake that enters the index, in \NZones{} tectonic zones. Among all earthquakes, \ShareShallow{} percent are at most 35 kilometres deep and \ShareDeep{} percent deeper than 70 kilometres.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Completeness of the catalogue by period}
+\label{tab:completeness}
+\small
+\fittab{tables/tab_v5_A_kelengkapan}
+\tabnotes{Events in the Indonesian region of the USGS Comprehensive Catalog. The index uses events from 2000; the periods before are shown because counterfactual catalogues draw dates from 1990. Share on the $m_b$ scale: among events of magnitude 4.5 or larger.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Share of village--earthquake pairs with ShakeMap intensity VI or above that lie within a given epicentral distance}
+\label{tab:coverage}
+\small
+\fittab{tables/tab_v5_A_cakupan}
+\tabnotes{Pairs of a village unit and an earthquake with area-mean ShakeMap intensity of VI or above, all Indonesian units, by magnitude class of the earthquake. The shaking maps are used here as a benchmark for the choice of radius and do not enter the index.}
+\end{table}
+
+\section{The index: elements, versions and assignment}\label{app:index}
+
+\subsection{Element by element}
+
+Table~\ref{tab:elements} compares versions of the index that differ in one element. The upper block uses the \NUnits{} villages of the main estimates; the lower block, on the denominator, comes from the earlier computation on all \AllN{} balanced high-hazard villages. With epicentral distance and no lower bound the measure is dominated by a handful of villages that lie almost on an epicentre. A lower bound of 10 kilometres removes most of that concentration with an arbitrary constant; hypocentral distance removes it with the depth of each earthquake.
+
+\begin{table}[htbp]
+\centering
+\caption{Versions of the index that differ in one element}
+\label{tab:elements}
+\small
+\fittab{tables/tab_v5_A_unsur}
+\tabnotes{Correlations are with the exposure index of equation~\eqref{eq:index} over village-waves, 2011--2024; within village: after village and wave effects are removed. Max / median: largest value over the median of positive values (upper block) or over the median (lower block). Top 1\% share: share of the summed measure held by the top 1 percent of village-waves. Fell: share of village-waves with a lower value than in the previous wave. No outcome data enter this table.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_v5_dalam_desa.pdf}
+\caption{Sources of change in the index within villages}
+\label{fig:within}
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Notes:} Panel (a): mean index and mean new component by wave, in units of the panel standard deviation. Panel (b): distribution of the change in the index from the previous wave of the panel over village-waves from 2014 to 2024. Most changes are small declines produced by decay; increases come from new earthquakes.
+\end{minipage}
+\end{figure}
+
+\subsection{Versions examined before the index was fixed}
+
+The index of equation~\eqref{eq:index} is the last of \HistN{} versions for which the unconditional regression of mass-fight reports on exposure was estimated, each at the request of the supervisor or the author and each logged before it was run. Table~\ref{tab:history} lists them with their estimates. The randomization-inference $p$-values range from \HistPMin{} to \HistPMax. The versions with epicentral distance and no lower bound give estimates near zero for the mechanical reason shown in Table~\ref{tab:elements}; among the others the estimate is negative throughout, between \HistBMax{} and \HistBMin{} points per standard deviation. The final version was chosen on grounds that do not involve the outcome (hypocentral distance for the reasons of Section~\ref{sec:index}, a fixed radius from seismology, a starting year for which the catalogue is complete), but it was chosen with these estimates in view, and the reader should weigh the $p$-values of the paper accordingly.
+
+\begin{table}[htbp]
+\centering
+\caption{Versions of the exposure measure examined, in order: unconditional estimates, 2011--2024}
+\label{tab:history}
+\footnotesize
+\fittab{tables/tab_v5_A_riwayat}
+\tabnotes{Ordinary least squares with village and wave effects and no further controls, all \AllN{} balanced high-hazard villages, percentage points per standard deviation of each version. All versions use a half-life of six years and a window of fifteen years. Recentred: estimate minus the mean over 2,000 counterfactual catalogues. RI $p$: two-sided randomization-inference $p$-value from the same catalogues. Annual blocks measure the age of an earthquake in years, monthly blocks in months.}
+\end{table}
+
+\subsection{Radius and the count of earthquakes}
+
+Table~\ref{tab:radius} varies the radius in the unconditional specification and compares the index with a plain count of earthquakes of magnitude 5 or larger within the radius, weighted by age as in the index. At 25 kilometres more than half of the village-waves have no earthquake and the estimate is smaller and less precise; from 75 kilometres upward the estimates are similar. The count alone gives estimates at least as large as the index, and with both in the regression neither is estimated precisely.
+
+\begin{table}[htbp]
+\centering
+\caption{Radius of the index and the count of earthquakes: unconditional estimates, 2011--2024}
+\label{tab:radius}
+\footnotesize
+\fittab{tables/tab_v5_A_radius}
+\tabnotes{Ordinary least squares with village and wave effects and no further controls, all \AllN{} balanced high-hazard villages, percentage points per standard deviation of each regressor; index not recentred in the point estimates. Zero: share of village-waves with no earthquake within the radius. Count: number of earthquakes of magnitude 5 or larger within the radius in the window, with the age weights of the index. Standard errors clustered by district in parentheses. RI $p$: randomization-inference $p$-value of the recentred estimate over 2,000 counterfactual catalogues; placebo: of the coefficient on the lead component.}
+\end{table}
+
+\subsection{Counterfactual catalogues}
+
+A counterfactual catalogue is generated in four steps. (1) Earthquakes of magnitude 5 or larger since 1990 are grouped into sequences with the windows of \citet{GardnerKnopoff1974}; the first event of a sequence is its head, and every member keeps its time offset from the head. (2) Each head is assigned to a tectonic zone: one of the Slab2 subduction zones \citep{HayesEtAl2018} or a residual zone. (3) Within each zone the dates of the heads are permuted at random among the heads. (4) Every earthquake receives the permuted date of its head plus its own offset; its location, depth and magnitude are unchanged, and it receives weight zero in the index if its new date falls before 1 January 2000, as an observed earthquake before that date would.
+
+Expected exposure $\mu_{it}$ is the mean of the index over 2,000 such catalogues (seed 20261210). Randomization inference uses 5,000 further catalogues (seed 20261212) for the estimates of Tables~\ref{tab:main}, \ref{tab:dl}, \ref{tab:alt} and~\ref{tab:halflife} and for every estimate of the registered plan, and 2,000 (seed 20261213) for the power calculation of Table~\ref{tab:power}. For the registered plan the same permutations are applied at the reference dates of each source, and the exposure of a subdistrict under a counterfactual catalogue is the mean over its hazard-zone villages. For the conditional $p$-values, each catalogue is described by the correlations of the village exposure slopes with the mass-fight reports of 2005 and 2008 and with log population; the 10 percent of catalogues with the smallest Mahalanobis distance from the realised vector form the reference set.
+
+
+\FloatBarrier
+\section{The village census: additional results}\label{app:robust}
+
+This appendix reports the timing regression and the robustness checks of the exploratory village-census analysis of Section~\ref{sec:results}. The timing of the association is examined with the new component $b_{it}$ of the index, recentred and scaled like the index:
+\begin{equation}\label{eq:dl}
+y_{it}=\alpha_i+\lambda_t+\pi_{+1}\,\tilde b_{i,t+1}+\pi_{0}\,\tilde b_{it}+\pi_{1}\,\tilde b_{i,t-1}+\pi_{2}\,\tilde b_{i,t-2}+C_i'\gamma_t+\varepsilon_{it},
+\end{equation}
+estimated on the waves from 2011 to 2021, for which lead and lags exist. The coefficient $\pi_{+1}$ on earthquakes that strike after the census is the placebo of Prediction 3.
+
+\subsection{Timing and placebo}\label{app:timing}
+
+Table~\ref{tab:dl} and Figure~\ref{fig:dl} report equation~\eqref{eq:dl}. Earthquakes that strike after a census are unrelated to the reports given in it: the placebo coefficient is \PlacB{} points (standard error \PlacSE, $p = \PlacP$). Earthquakes since the previous census go with \LzeroB{} points per standard deviation of the new component ($p = \LzeroP$; conditional $p = \LzeroPc$), and those of one and two census intervals earlier with \LoneB{} and \LtwoB. The pattern agrees with Prediction 2, a response that appears in the wave after new earthquakes and fades. It also indicates what the static coefficient mixes: most movements of the index are declines produced by decay, and the dynamic estimates suggest that those declines carry little of the association. The placebo is informative only up to its precision. Its standard error is about half the size of the conditional estimate, so it would not detect a pre-existing difference of a few tenths of a point.
+
+\begin{table}[htbp]
+\centering
+\caption{Village census: mass-fight reports and the new component of the index at lead and lags, 2011--2021}
+\label{tab:dl}
+\small
+\fittab{tables/tab_v5_dinamika}
+\tabnotes{Ordinary least squares estimates of equation~\eqref{eq:dl} on the waves 2011 to 2021, \NUnits{} villages. Each regressor is the recentred new component of the index of the wave indicated, divided by the standard deviation of the new component. All specifications include village effects and $C$ interacted with wave. Standard errors clustered by district in parentheses. RI $p$: randomization-inference $p$-value over 5,000 counterfactual catalogues; cond.: over the 500 closest to the realised imbalance.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_v5_dl.pdf}
+\caption{Mass-fight reports and earthquakes after and before the census}
+\label{fig:dl}
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Notes:} Coefficients of equation~\eqref{eq:dl} from Table~\ref{tab:dl}, with bars of 1.96 district-clustered standard errors. The bars are shown for comparison across coefficients; the randomization-inference $p$-values of Table~\ref{tab:dl} are the basis of inference.
+\end{minipage}
+\end{figure}
+
+\subsection{Robustness}
+
+Each check answers a named threat. All were specified and logged before they were run, and none can replace the conditional specification of column (2) of Table~\ref{tab:main}.
+
+\textit{Is the estimate an artefact of the within transformation?} With recurring, serially correlated exposure, the within estimator weights long-run differences in exposure heavily, while first differences use only changes between adjacent waves. Panel B of Table~\ref{tab:alt} reports the first-difference estimator of equation~\eqref{eq:twfe}, with period effects and $C_i$ interacted with period. The estimate is \FdB{} points (standard error \FdSE; $p = \FdP$; conditional $p = \FdPc$; set \FdLo{} to \FdHi), against \MainB{} for the within estimator. Without the 2021 wave it is \FdNoCovB{} ($p = \FdNoCovP$). The two estimators agree, so the result does not hinge on how the within transformation weights long differences.
+
+\textit{Does the crude functional form drive the result?} Panel C replaces the index with the intensity-based sibling. Per standard deviation of that measure the estimate is \SibB{} points (\SibPct{} percent of the mean; $p = \SibP$; conditional $p = \SibPc$; set \SibLo{} to \SibHi), and \SibNoCovB{} without the 2021 wave ($p = \SibNoCovP$). The measure that follows the shaking maps more closely gives a slightly larger and slightly more precise estimate, as attenuation from a cruder measure would imply, and the same dependence on 2021. Two results for the sibling are sharper than for the index. Without $C_i$ its set excludes zero (\SibUncLo{} to \SibUncHi; $p = \SibUncP$); that is the specification in which the exposure paths of the index fail the balance test, and the balance of the sibling's paths was not on the list of checks fixed in advance and is not examined. In the timing regression the coefficient on earthquakes since the previous census is \SibLzeroB{} ($p = \SibLzeroP$; conditional $p = \SibLzeroPc$), with a placebo of \SibPlacB{} ($p = \SibPlacP$; Appendix Table~\ref{tab:dlapp}).
+
+\textit{Does the assumed decay drive the result?} Table~\ref{tab:halflife} re-estimates the four columns of Table~\ref{tab:main} for half-lives of three and twelve years, for no decay, and for a ten-year window. In the conditional column the estimates range from \VarBMin{} to \VarBMax{} points per standard deviation of each version, with $p$-values between \VarPMin{} and \VarPMax. All are negative. The versions that give more weight to recent earthquakes are the more precise (half-life of three years: \HlThreeB, $p = \HlThreeP$), and the version without decay, which treats an earthquake of fourteen years ago like one of last year, is the smallest and least precise (\NoDecayB, $p = \NoDecayP$). The ordering agrees with the timing estimates of Table~\ref{tab:dl}. With a half-life of three years and no $C_i$ the upper end of the set lies at zero ($p = \HlThreeUncP$). Without the 2021 wave every version lies between \AltNoCovMax{} and \AltNoCovMin{} points, with $p$-values from \AltNoCovPMin{} to \AltNoCovPMax. Figure~\ref{fig:sens} collects the estimates of this subsection with their randomization-inference sets.
+
+\textit{Do heterogeneous effects make the sign uninterpretable?} In the decomposition of \citet{deChaisemartinDHaultfoeuille2020} for the conditional specification, \WNegShare{} percent of the \WAll{} village-waves with positive exposure receive a negative weight, and the negative weights sum to \WNegSum{} (Appendix Table~\ref{tab:weights}). Negative weights are expected with a continuous exposure that almost every village-wave has. They imply that $\beta$ has the sign of the average effect only if effects are not too heterogeneous: a standard deviation of effects across village-waves of \WSigZero{} points per standard deviation of exposure would be compatible with an average effect of zero, and one of \WSigOpp{} with effects of the opposite sign everywhere. The randomization test of the sharp null of no effect for any village does not depend on these weights, but the magnitude of $\beta$ does.
+
+\textit{Does one earthquake sequence or one region carry the estimate?} In the unconditional specification on all \AllN{} balanced villages, dropping in turn each of the five sequences that contribute most to the index (the largest, Pidie Jaya 2016, supplies \LooShare{} percent of it) leaves the estimate between \LooMin{} and \LooMax, and dropping Aceh gives \AcehB{} (Appendix Tables~\ref{tab:loo} and~\ref{tab:panels}). Adding the waves of 2008 and 2005 as outcome waves gives \BeightB{} and \BfiveB.
+
+\textit{Does the radius drive the result?} For radii from 25 to 200 kilometres, the unconditional estimate runs from \RadTwentyfiveB{} ($p = \RadTwentyfiveP$) to \RadTwohundredB{} ($p = \RadTwohundredP$), growing with the radius (Appendix Table~\ref{tab:radius}). A plain age-weighted count of earthquakes within 100 kilometres gives \FreqB{} points per standard deviation; with the count and the index together the coefficients are \FreqJointB{} (standard error \FreqJointSE) and \IdxJointB{} (\IdxJointSE), which is consistent with the index and the count carrying largely the same variation.
+
+\begin{table}[htbp]
+\centering
+\caption{Village census: first differences and the intensity-based sibling}
+\label{tab:alt}
+\footnotesize
+\fittab{tables/tab_v5_alternatif}
+\tabnotes{Columns as in Table~\ref{tab:main}; \NUnits{} villages throughout. Panel A reproduces Table~\ref{tab:main}. Panel B: ordinary least squares on first differences between adjacent waves, with period effects and, where indicated, $C$ interacted with period; column (4) differences the waves 2011, 2014, 2018 and 2024; the province-by-wave version was not specified for first differences. Panel C: equation~\eqref{eq:twfe} with the sibling index, which replaces magnitude over squared distance with predicted intensity above IV \citep{AllenWaldWorden2012}, recentred on its own expectation and divided by its own standard deviation. Standard errors clustered by district in parentheses; randomization inference as in Table~\ref{tab:main}.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Village census: sensitivity of the estimates to the half-life and the window of the index}
+\label{tab:halflife}
+\footnotesize
+\fittab{tables/tab_v5_kepekaan}
+\tabnotes{Each block re-estimates the four columns of Table~\ref{tab:main} with a version of the index that differs only in the half-life of the weight or in the length of the window. Each version is recentred on its own expectation over 2,000 counterfactual catalogues and divided by its own standard deviation. Within corr.: correlation with the index after village and wave effects are removed. Standard errors clustered by district in parentheses; randomization inference over 5,000 counterfactual catalogues. \NUnits{} villages.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_v5_kepekaan.pdf}
+\caption{Estimates across estimators and versions of the index}
+\label{fig:sens}
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Notes:} Points are estimates of column (2) of Table~\ref{tab:main} unless stated; bars are randomization-inference 95 percent sets. Each measure is scaled by its own standard deviation, so magnitudes are comparable only as effects of one standard deviation of each measure.
+\end{minipage}
+\end{figure}
+
+\subsection{Power}
+
+Table~\ref{tab:power} reports the power of the conditional design. Over counterfactual catalogues the coefficient has a standard deviation of \NullSD, larger than the district-clustered standard error of \MainSE, and the 5 percent critical value is \CritRI{} in absolute value. The smallest effect detected with probability 0.8 is \Mde{} points per standard deviation of exposure, \MdePct{} percent of the outcome mean. Against an effect equal to the conditional estimate the power is \PowMain, and against an effect of one point it is \PowOne.
+
+The power calculation of this table uses 2,000 counterfactual catalogues. The calculation made for the registered plan, with the 5,000 catalogues used for the estimates, gives a minimum detectable effect of \DpMde{} points (\DpMdePct{} percent of the mean) for the same specification, and that figure is the one quoted in the main text beside the registered test.
+
+\begin{table}[htbp]
+\centering
+\caption{Village census: power of the randomization test in the conditional specification}
+\label{tab:power}
+\small
+\fittab{tables/tab_v5_daya}
+\tabnotes{Specification of column (2), and of column (4), of Table~\ref{tab:main}. The distribution of the coefficient under the sharp null is taken from 2,000 counterfactual catalogues. Minimum detectable effect: smallest constant effect for which the two-sided 5 percent randomization test rejects with probability 0.8. Estimates in percentage points per standard deviation of the index.}
+\end{table}
+
+
+\subsection{Further tables}
+
+Tables~\ref{tab:panels} to~\ref{tab:weights} report the unconditional and extended specifications by panel and sample, the estimates that leave out one earthquake sequence, the timing regression for the unconditional specification and the sibling, and the weights of the two-way fixed effects coefficient.
+
+\begin{table}[htbp]
+\centering
+\caption{Unconditional and extended specifications by panel and sample: mass-fight reports and the recentred index}
+\label{tab:panels}
+\footnotesize
+\fittab{tables/tab_v5_A_panel}
+\tabnotes{Ordinary least squares, percentage points per standard deviation of the index, index recentred. Every specification includes village effects. The 15 characteristics are those of Table~\ref{tab:balance} other than the change in reports. Standard errors clustered by district. Randomization inference over 2,000 counterfactual catalogues, 95 percent sets by test inversion. Outcome mean in percent. Panel B drops the villages of Aceh and recomputes expected exposure and the reference distribution on the remaining sample.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Leaving out one earthquake sequence: unconditional estimates, 2011--2024}
+\label{tab:loo}
+\small
+\fittab{tables/tab_v5_A_buangsatu}
+\tabnotes{Each row removes one sequence from the observed and the counterfactual catalogues and re-estimates the unconditional specification with village and wave effects on all \AllN{} balanced high-hazard villages. The five sequences are those with the largest share of the summed index over the panel. Standard errors clustered by district; randomization inference over 500 counterfactual catalogues.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Timing: unconditional specification, headline specification and the intensity-based sibling}
+\label{tab:dlapp}
+\small
+\fittab{tables/tab_v5_A_dl}
+\tabnotes{Ordinary least squares estimates of equation~\eqref{eq:dl}, waves 2011 to 2021, village and wave effects. First pair of columns: all \AllN{} balanced high-hazard villages, no $C$, 2,000 counterfactual catalogues. Second and third pairs: \NUnits{} villages, $C$ interacted with wave, 5,000 counterfactual catalogues. Each regressor is recentred and divided by the standard deviation of the new component of the measure. Standard errors clustered by district in parentheses.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Weights of the two-way fixed effects coefficient on village-wave effects}
+\label{tab:weights}
+\small
+\fittab{tables/tab_v5_bobot}
+\tabnotes{Decomposition of \citet{deChaisemartinDHaultfoeuille2020} for the regression of mass-fight reports on the index per standard deviation with village and wave effects, computed with the authors' \texttt{twowayfeweights} command (weights on the effects of village-waves with positive exposure). The index is not recentred here, because the decomposition is defined for a non-negative treatment; recentring moves the coefficient on all balanced villages from \AllRaw{} to \AllB. The last two rows give the smallest standard deviation of village-wave effects per unit of exposure under which the coefficient is compatible with an average effect of zero, and with effects of the opposite sign in every village-wave.}
+\end{table}
+
+
+\FloatBarrier
+\section{The registered test: additional results}\label{app:primary}
+
+\subsection{Balance}
+
+Table~\ref{tab:balkec} reports the balance test for the two subdistrict samples. For each subdistrict, the slope of recentred exposure on the year is related to the subdistrict means of ten village characteristics from the 2005 census; the joint $R^2$ is the statistic of the registered rule. The lower block reports the correlations of the slope with the three characteristics that define the conditional reference set, which exist for the subdistricts that contain villages of the census panel. In the SNPK sample the joint test does not reject ($p = \KzBalP$), and two of the three correlations of the lower block have $p$-values of \KzImbKlimaP{} and \KzImbPopP. In the ACLED sample the joint test rejects ($p = \AcBalP$) and all three correlations of the lower block differ from their counterfactual distribution. Table~\ref{tab:baljoint} gives the joint statistic for every estimation sample of the plan.
+
+\begin{table}[htbp]
+\centering
+\caption{Balance of subdistrict exposure paths on characteristics of 2005}
+\label{tab:balkec}
+\small
+\fittab{tables/tab_v6_A_keseimbangan}
+\tabnotes{Upper block: correlation of each subdistrict's slope of recentred exposure on the year with the subdistrict mean of each characteristic, and the joint $R^2$ from the regression of the slope on all ten. Lower block: correlation of the slope with the subdistrict means of the mass-fight reports of 2005 and 2008 and of log population, for subdistricts with villages of the census panel. RI $p$: randomization-inference $p$-value over 5,000 counterfactual catalogues (two-sided; one-sided for the $R^2$).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Joint balance test in every estimation sample of the registered plan}
+\label{tab:baljoint}
+\small
+\fittab{tables/tab_v6_A_keseimbangan_gab}
+\tabnotes{Joint $R^2$ of the unit's slope of recentred exposure on ten characteristics of 2005, and its randomization-inference $p$-value over 5,000 counterfactual catalogues. For the household samples and the village census, exposure paths are net of $C$ interacted with period. The last row reproduces the test of Table~\ref{tab:balance} within the registered code.}
+\end{table}
+
+\subsection{All registered columns for the conflict outcomes}
+
+Tables~\ref{tab:konflik} and~\ref{tab:konfliklain} report every registered column for the six subdistrict-level conflict outcomes. The plan specified the village-level estimates of Table~\ref{tab:konfliklain} as descriptive, because only \SnpkLinkUnit{} percent of the SNPK communal incidents can be assigned to a village and because the village-level ACLED outcomes are too rare for the design. For SNPK communal conflict at the village level the estimate is \KzUnitB{} points on a mean of \KzUnitMean{} percent.
+
+\begin{table}[htbp]
+\centering
+\caption{Conflict outcomes at the subdistrict level: main column and registered sensitivity analyses}
+\label{tab:konflik}
+\scriptsize
+\fittab{tables/tab_v6_A_konflik}
+\tabnotes{Ordinary least squares estimates of equation~\eqref{eq:kec}, percentage points per standard deviation of the recentred index; district-clustered standard errors in parentheses. Columns: main specification; province-by-year effects; subdistricts with at least 80 percent of villages in the hazard zone; the SNPK conflict rate of 1998--2000 interacted with year (SNPK only); the years 2020--2022 dropped (ACLED only). Mean: outcome mean in percent; units: subdistricts. Randomization inference over 5,000 counterfactual catalogues. The exposure paths of the ACLED sample fail the balance test (Table~\ref{tab:balkec}).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Conflict outcomes: counts, and village-level estimates}
+\label{tab:konfliklain}
+\scriptsize
+\fittab{tables/tab_v6_A_konflik_lain}
+\tabnotes{First column: equation~\eqref{eq:kec} with the logarithm of one plus the number of incidents as the outcome; mean of that outcome. Second column: the indicator outcome at the level of the village unit, with village and year effects and the village index; for SNPK only incidents that name a village can be assigned. District-clustered standard errors in parentheses; randomization inference over 5,000 counterfactual catalogues.}
+\end{table}
+
+\FloatBarrier
+\section{Secondary outcomes: additional results}\label{app:secondary}
+
+Tables~\ref{tab:susa} to~\ref{tab:susc} report every registered column for the household outcomes, and Table~\ref{tab:dlall} the timing regression for every panel outcome of the plan. The column without the conditioning set uses all hazard-zone villages observed in at least two years; the weighted column weights each village-year by the number of households sampled. For the two disaster reports the randomization-inference set of the main and weighted columns reached the edge of the grid over which the test was inverted, twelve standard deviations of the null distribution on either side of the estimate; with province effects and the conditioning set in a single cross-section the inversion does not produce a bounded set, and the sets are not reported. Their $p$-values for the hypothesis of no effect, on which the validation rule rests, do not depend on the inversion.
+
+The timing regressions give the placebo $p$-values of Table~\ref{tab:families}. For ACLED the placebo of the year 2023 uses earthquakes up to April 2024 only, because the catalogue ends at the 2024 census; the plan dropped the year 2024 from the timing regression and did not provide for 2023.
+
+\begin{table}[htbp]
+\centering
+\caption{Household outcomes, registered columns: crime, income and migration}
+\label{tab:susa}
+\scriptsize
+\fittab{tables/tab_v6_A_susenas_a}
+\tabnotes{Ordinary least squares with village and year effects, per standard deviation of the recentred index; outcomes in percent (log expenditure: estimates multiplied by 100, mean of the log). Main: high-hazard villages with $C$ interacted with year. No $C$: all hazard-zone villages. Province $\times$ year: main sample with province-by-year effects. Without 2020--2022: main sample without those years; identical to the main column where the item is not observed in those years. Weighted: by the number of sampled households. Sibling: main specification with the intensity-based sibling, registered for expenditure and any assistance. District-clustered standard errors in parentheses; randomization inference over 5,000 counterfactual catalogues. Units: villages.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Household outcomes, registered columns: social assistance}
+\label{tab:susb}
+\scriptsize
+\fittab{tables/tab_v6_A_susenas_b}
+\tabnotes{As Table~\ref{tab:susa}.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Household outcomes, registered columns: disaster reports and housing}
+\label{tab:susc}
+\scriptsize
+\fittab{tables/tab_v6_A_susenas_c}
+\tabnotes{As Table~\ref{tab:susa}. The two disaster reports are cross-sections for 2017 with province effects, regressed on the index component from earthquakes in the twelve months before March 2017; province-by-year effects and the column without 2020--2022 do not apply, and units are villages. n.i.: set not informative (see text).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Timing for every panel outcome of the registered plan: coefficients by date of the earthquakes relative to the outcome period}
+\label{tab:dlall}
+\scriptsize
+\fittab{tables/tab_v6_A_dl}
+\tabnotes{Estimates of equation~\eqref{eq:kecdl} for the conflict outcomes and of its analogue with village and year effects and $C$ interacted with year for the household outcomes, main samples, last year of each source dropped. After: earthquakes in the twelve months after the outcome period (placebo). During: earthquakes in the outcome year; not defined for the household survey, whose reference date is the start of enumeration. Other columns: earthquakes in the months before the reference date indicated, and older earthquakes of the window. Each component is recentred and divided by its own standard deviation. RI $p$: two-sided, 5,000 counterfactual catalogues. Household outcomes in percent.}
+\end{table}
+
+\FloatBarrier
+\section{Pre-analysis plans, hashes and deviations}\label{app:prereg}
+
+The project has had two registered designs. The second, the plan behind the registered test of the main text, is described first. The plans are written in Indonesian; this appendix gives their content in English, and the plan files, hash records and the deviation log accompany the replication package.
+
+\subsection{The plan for the registered test (plan version 5)}
+
+\textit{Freezing.} The plan was frozen by the author on 22 November 2026. The SHA-256 hash of the plan file is \texttt{\PapFiveHashA}\allowbreak\texttt{\PapFiveHashB}. It was recorded before the estimation code was written, and the table-generating script of this paper verifies the plan file against it. The record of plan and hashes is local to the project and is released with the replication package. The hash of the estimation code was recorded before each of its two runs (first sixteen characters \texttt{\CodeHashOne} and \texttt{\CodeHashTwo}).
+
+\textit{What had been seen.} The plan opens with a list: all village-census results with the index (Section~\ref{sec:results} and Appendix~\ref{app:robust}); the earlier estimates that related the two monitoring sources to intensity-based shaking (Table~\ref{tab:mmi}); the distributions of the new outcomes by year, without exposure; and the power calculation, which used counterfactual catalogues only. The household survey had not been related to any measure of exposure. The plan states that the monitoring outcomes are new to the index and not new to earthquakes.
+
+\textit{Question.} Whether the association between the index and communal conflict seen in the village census appears in conflict records from other sources, through which household-level channels exposure operates, and whether households report the shocks that the index measures.
+
+\textit{Exposure.} The index of equation~\eqref{eq:index} with every element as in the census analysis; expected exposure from 2,000 counterfactual catalogues; the recentred index divided by the standard deviation of the index in each estimation sample; the intensity-based sibling as a secondary measure for three outcomes. Reference dates: 1 January for the monitoring sources and 1 March for the household survey, with the mean of four quarterly dates for 2012 to 2014. The catalogue ends at the 2024 census and is not extended; the 2025 household round is not used.
+
+\textit{Primary outcome.} One: the SNPK indicator of at least one communal incident in a subdistrict-year, \KzYears, tested alone. The plan gives three reasons that do not involve results: the construct is the closest to the census item; \SnpkLinkKec{} percent of communal incidents can be assigned to a subdistrict against \SnpkLinkUnit{} percent to a village; and the minimum detectable effect is \KzMdePct{} percent of the mean, against \DpMdePct{} percent for the census specification.
+
+\textit{Secondary families.} Family K: any violent conflict in SNPK, four ACLED outcomes, and crime victimisation in the household survey. Family M1: log expenditure per capita, employment, agricultural employment, food share. Family M2: any social assistance and three programmes. Family M3: in-migration, for 2012 to 2021 only, because the item was renumbered in 2022. Family V: the two household disaster reports of 2017 and three housing characteristics. The plan labels ACLED mob violence as underpowered whatever its result.
+
+\textit{Samples.} Subdistricts with at least one hazard-zone village, observed in at least two years, with exposure equal to the mean index of those villages. For the household outcomes, hazard-zone villages observed in at least two years; main column on the villages with complete pre-panel characteristics, with $C$ interacted with year.
+
+\textit{Specifications.} Equations~\eqref{eq:kec} and~\eqref{eq:kecdl} for the conflict outcomes and equation~\eqref{eq:twfe} with year effects for the household outcomes; ordinary least squares without weights; standard errors clustered by district. Indicators multiplied by 100.
+
+\textit{Inference.} Randomization inference over 5,000 counterfactual catalogues, the same draws as for the census analysis; two-sided $p$-values; 95 percent sets by test inversion under a constant effect; a conditional version on the tenth of catalogues closest in imbalance; the step-down correction of \citet{WestfallYoung1993} within each secondary family.
+
+\textit{Balance.} The joint $R^2$ of the exposure slope on ten characteristics of 2005, computed and printed before any coefficient on an outcome.
+
+\textit{Reading rules.} The four rules of Section~\ref{sec:status} for the primary outcome; a causal label only under rule 1 or 2, and only from the main column; the wording ``estimate not precise enough for a causal claim'' with the excluded range otherwise. A channel is called consistent with the data only with a corrected $p<0.05$ and a placebo $p\geq 0.10$. The index is called validated by households only if the coefficient on the disaster report is positive with $p<0.05$; a null is to be reported with the remark that the item covers all natural disasters. The statement that a result does not depend on the pandemic years is allowed only if the estimate without 2020 to 2022 has the same sign and lies inside the set of the main column.
+
+\textit{Sensitivity analyses.} Eight, all to be reported and no others: province-by-year effects; without 2020 to 2022; subdistricts with at least 80 percent of villages in the hazard zone; the SNPK conflict rate of 1998 to 2000 interacted with year; household outcomes without $C$ on all hazard-zone villages; household outcomes weighted by sampled households; the logarithm of one plus the count for conflict; and the sibling index for three outcomes. Village-level estimates for the monitoring sources are descriptive.
+
+\textit{Code.} The estimation script verifies the hash of the plan and stops if it differs, recomputes the index and reproduces the census estimate of column (2) of Table~\ref{tab:main} as a binding check, and stops if any check fails. A trial run on a small number of catalogues printed sample sizes and balance diagnostics only.
+
+\subsection{Outcome of the registered rules}
+
+For the primary outcome, rules 1 and 2 are not met and rule 4 is not triggered; the label is ``estimate not precise enough for a causal claim'', and the set excludes an effect of \KzPodesSizePct{} percent of the mean. No household outcome meets the rule for a channel. The household disaster report does not meet the validation rule ($p = \VhP$). For ACLED mob violence the estimate without 2020 to 2022 changes sign (\AcMobNoCovB{} against \AcMobB{} points), so the statement about the pandemic years is not made for it; for all other outcomes with those years in their sample, the estimate without them has the same sign and lies inside the main set.
+
+\subsection{Deviations}
+
+Four departures from the plan or events during its execution are recorded in the deviation log, each entered before the action it describes.
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textit{First run stopped.} The first full run of the estimation code stopped at a binding consistency check: the standard deviation of the null distribution differed from the power calculation by a relative \CekNullDiff, against a tolerance of $10^{-8}$. The run stopped before the balance diagnostics and before any coefficient on a new outcome was computed, printed or written. The difference is rounding between two algebraically equivalent projections. The tolerance of that check was set to $10^{-6}$ and the comparison of coefficients on counterfactual catalogues was extended from one design to 28; nothing in the specifications, samples, draws or estimates changed. The log of the stopped run is kept. Table~\ref{tab:checks} lists the \CekN{} checks of the second run.
+\item \textit{Balance in the ACLED sample.} The plan binds rule 4 to the primary outcome. The balance test fails in the ACLED sample, and this paper does not read the ACLED estimates as effects of the index, which goes beyond the plan.
+\item \textit{Sets for the household disaster reports.} The inversion did not yield bounded sets for the two cross-sectional outcomes (Appendix~\ref{app:secondary}); the sets are not reported.
+\item \textit{Partial placebo year.} The placebo component of the ACLED year 2023 covers four months of 2024.
+\end{enumerate}
+
+All \AllEstN{} estimates produced by the run are printed in this paper: Tables~\ref{tab:kzero}, \ref{tab:families}, \ref{tab:konflik}, \ref{tab:konfliklain} and \ref{tab:susa} to~\ref{tab:susc}.
+
+\begin{table}[htbp]
+\centering
+\caption{Binding consistency checks of the registered run}
+\label{tab:checks}
+\scriptsize
+\fittab{tables/tab_v6_A_cek}
+\tabnotes{Each check compares a quantity computed by the registered estimation code with the same quantity from an earlier, independent script. Largest difference: absolute unless marked relative. The run stops if a difference exceeds the tolerance.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Earlier estimates relating the two monitoring sources to intensity-based shaking, disclosed in the plan}
+\label{tab:mmi}
+\small
+\fittab{tables/tab_v6_A_mmi}
+\tabnotes{Estimates in percentage points from two earlier designs of this project, both with shaking defined from ShakeMap intensity and both seen before the plan for the registered test was written. Monthly event studies: difference-in-differences around the month of a first shaking at intensity VI or above, by earthquake episode. Third row: an earlier episode-level design with ACLED events of any type. Intervals and $p$-values as computed in those designs.}
+\end{table}
+
+\subsection{The first registered design (plan version 4)}
+
+Before the index was built, the paper followed a pre-analysis plan with a different exposure measure. Its fourth version was frozen on 15 November 2026 (SHA-256 of the plan: \texttt{548f1983906cd40cb98895812d083763}\allowbreak\texttt{4392ee0f9db442d438c63fcccdecc56a}), after three earlier versions and after many results had been seen, which the plan itself lists. Its elements were the following.
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Population: the \NZoneUnits{} village units that lie mostly in the medium and high classes of the seismic hazard map.
+\item Treatment: the first census wave whose enumeration starts after a village's first shaking at ShakeMap intensity VI or above since the 2005 enumeration, with rules that drop villages whose shaking cuts a recall window.
+\item Comparison: villages of the same province not yet shaken, in the same wave.
+\item Estimator: the difference-in-differences estimator of \citet{deChaisemartinDHaultfoeuille2022} for the first and second wave after first shaking, and their average.
+\item Inference: leave-one-earthquake-out jackknife over earthquakes, and recentring on redrawn earthquake dates \citep{BorusyakHull2023} with randomization inference.
+\item Main column: an overlap rule that drops province-by-cohort cells with fewer than 30 comparison villages.
+\item Interpretation rule: an effect is called causal only if the recentred 95 percent set excludes zero, the recentred placebo is not different from zero, an equivalence bound on the placebo is smaller than the estimate, and the sign survives the removal of any earthquake; otherwise the estimate is reported with the range it excludes.
+\end{itemize}
+
+The plan's own diagnostics showed that villages shaken in the panel had reported more mass fights two waves before the shaking than their comparisons and were reverting. A final specification, logged before it was run with the rule that no further specification of this design would follow, combined comparison within cells of province and prior report, regression adjustment for thirteen characteristics of 2005, and recentring on redrawn dates. Table~\ref{tab:pap4} reports it. In the pre-specified main column the average effect over the first two waves is \PapAtt{} percentage points (95 percent set \PapLo{} to \PapHi; $p = \PapP$), on a pre-shaking rate of about 6 percent among \PapN{} switching villages; the first wave gives \PapZeroB{} and the second \PapOneB, with a placebo of \PapPlacB{} ($p = \PapPlacP$). Under the plan's rule this is a bounded estimate that contains zero. In the column with all cells the placebo fails ($p = \PapAllPlacP$) and the estimates cannot be interpreted.
+
+\begin{table}[htbp]
+\centering
+\caption{The first registered design: first shaking at intensity VI or above and mass-fight reports}
+\label{tab:pap4}
+\small
+\fittab{tables/tab_v5_A_pap4}
+\tabnotes{Difference-in-differences estimates of the effect of first shaking at ShakeMap intensity VI or above on the mass-fight report (percentage points), comparison within province and prior report, adjusted for thirteen characteristics of 2005, recentred on redrawn earthquake dates. Sets and $p$-values from randomization inference over the \PapDraws{} redraws, out of 1,000, whose number of switching villages is within 25 percent of the realised number. This analysis uses a different exposure measure and a different population from the main text.}
+\end{table}
+
+\subsection{From the first design to the index}
+
+The index entered the project on 16 November 2026, after the results of the first design were known, when the supervisor proposed measuring exposure as an accumulation of magnitude over squared distance. Everything from that point is exploratory with respect to the census outcome. The sequence was as follows; each step was entered in the deviation log before it was run.
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textit{Versions of the measure} (Table~\ref{tab:history}). Annual and monthly accumulation, epicentral and hypocentral distance, radii from 25 to 200 kilometres and a magnitude-dependent radius, catalogues starting in 1990 and 2000. Alongside these, measures built from shaking maps and from predicted ground motion with local soil conditions were estimated and then set aside, because they are not catalogue-only.
+\item \textit{Weights and comparability.} The decomposition of the two-way fixed effects coefficient was computed (Table~\ref{tab:weights}), and levels of recentred exposure were found balanced on 2005 characteristics while exposure paths were not.
+\item \textit{Recentring and balance of paths.} Full recentring of the final index left the estimate unchanged (\AllB{} against \AllRaw{} unrecentred; randomization-inference $p = \AllP$) and the balance test on pre-panel conflict failed. A rule fixed in advance then barred a causal label. The conjecture that Aceh explained the imbalance was examined and rejected.
+\item \textit{Conditional specification.} The conditioning set of the main text was specified, with a rule stated before estimation: the estimate could be called conditionally causal, as an exploratory label, only if the placebo and the joint balance test after conditioning each had a randomization-inference $p$-value of at least 0.10. The rule was met.
+\item \textit{Power and validation.} The power calculation and the validation against shaking maps and village heads' reports were specified together and run without the conflict outcome, apart from the power calculation, which reuses the conditional specification.
+\item \textit{The checks of Appendix~\ref{app:robust}.} First differences, the weights for the conditional specification, the sibling index, and the half-life and window versions were specified as a closed list before they were run.
+\item \textit{The registered test.} The panels of conflict incidents and household outcomes were built without opening any exposure file, the power calculation was made from counterfactual catalogues, and the plan described above was frozen.
+\end{enumerate}

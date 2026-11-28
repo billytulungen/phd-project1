@@ -1,0 +1,39 @@
+\section{Additional Tables and Figures}\label{app:tables}
+
+\setcounter{table}{0}\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{figure}{0}\renewcommand{\thefigure}{A\arabic{figure}}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{fig_penampang}
+\caption{Schematic cross-section of a subduction zone and the three types of earthquake (not to scale)}
+\label{fig:section}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Ten exposure measures: coverage and agreement with shaking maps}
+\label{tab:indices}
+\small
+\fittab{tables/tab_v7_indeks}
+\tabnotes{Index 1: $M_q/\max(\Delta,10)^2$ for epicentral distance $\Delta\le100$ km, catalogue magnitudes, monthly decay with a six-year half-life. Index 2: $M_q/(\Delta^2+h^2)$. Index 3: predicted peak ground acceleration (equation~\ref{eq:pga}), reference rock, pairs up to 300 km, no threshold. Index 4: predicted intensity on local soil above V. Indices 5--8 change one element of index 3 or use an intensity prediction equation; 9--10 are taken from ShakeMap grids. Earthquakes: earthquakes since 2000 that contribute to at least one unit. Correlations across \NUnits{} units $\times$ 5 waves. No outcome data enter this table.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Predicted against observed intensity, earthquakes of magnitude 5 or larger since 2000}
+\label{tab:validation}
+\small
+\fittab{tables/tab_v7_validasi}
+\tabnotes{Observed intensities from ShakeMap station lists and ``Did You Feel It?'' reports of the U.S.\ Geological Survey, hypocentral distance up to 300 km, intensity III or above. Ground-motion equations: the ensemble of equation~\eqref{eq:pga} on local soil, converted to intensity with \citet{WordenEtAl2012}.}
+\end{table}
+
+\section{Analysis Status}\label{app:status}
+
+The project registered pre-analysis plans before the analyses reported here; the plans, their SHA-256 hashes and a dated log of every deviation are part of the replication package. Their status is as follows.
+
+\begin{itemize}
+\item The test in news-based records (Section~\ref{sec:results}) is the primary outcome of the fifth plan, frozen on 22 November 2026 before any conflict record other than the census was matched to the index. Its specification, sample and reading rule were fixed in that plan.
+\item The village-census estimates with the ground-acceleration stock, units anchored in 2011, the recentred IV and all other tables of Section~\ref{sec:results} are exploratory. The main measure (index 3) and the main specification (village and province-by-wave effects, recentred) were fixed before their estimates were computed, but after estimates for other measures of exposure in the same census had been seen. The tests in Table~\ref{tab:threats} were logged before they were run, and all are reported.
+\item The populations defined by the 2010 hazard map were added after the main estimate had been seen, in response to the concern that the geological agency's map postdates part of the panel. The 0.40~$g$ threshold was fixed before its results, as the analogue of the agency's high class.
+\end{itemize}

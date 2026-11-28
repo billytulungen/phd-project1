@@ -1,0 +1,51 @@
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Staggered difference-in-differences estimates of the effect of first shaking at MMI $\geq$ VI on mass-fight reporting: units in medium and high seismic hazard zones, same-province comparison}
+\label{tab:T6}
+\begin{tabular}{lcc}
+\toprule
+ & (1) & (2) \\
+ & Overlap rule & All cells \\
+\midrule
+\multicolumn{3}{l}{\textit{Panel A. First exposure (main)}} \\
+First wave after the earthquake ($\ell = 0$) & $-$0.52 & 2.63 \\
+ & (0.96) & (2.77) \\
+ & [$-$2.56; 1.51] & [$-$3.25; 8.51] \\
+\quad $p$, jackknife; $p$, randomized timing & 0.59; 0.61 & 0.36; 0.23 \\
+Second wave after the earthquake ($\ell = 1$) & $-$1.77 & 2.90 \\
+ & (1.11) & (4.25) \\
+ & [$-$4.13; 0.59] & [$-$6.11; 11.91] \\
+\quad $p$, jackknife; $p$, randomized timing & 0.13; 0.30 & 0.50; 0.41 \\
+One wave pair before the earthquake (placebo) & 1.74 & 0.15 \\
+ & (1.64) & (2.69) \\
+ & [$-$1.73; 5.21] & [$-$5.56; 5.85] \\
+\quad $p$, jackknife & 0.30 & 0.96 \\
+Joint test of two placebos, $p$ & 0.56 & 0.96 \\
+Switching units, $\ell = 0$ & 2,435 & 3,034 \\
+Pre-wave mean of switching units (percent) & 6.04 & 5.47 \\
+Province $\times$ cohort cells dropped & 1 & 0 \\
+Earthquakes: contributing; with $\geq$ 20 units ($E^*$) & 40; 17 & 40; 17 \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Panel B. Absorbing exposure}} \\
+First wave after the earthquake ($\ell = 0$) & $-$0.52 & 2.63 \\
+ & (0.96) & (2.77) \\
+ & [$-$2.56; 1.51] & [$-$3.25; 8.51] \\
+\quad $p$, jackknife & 0.59 & 0.36 \\
+Second wave after the earthquake ($\ell = 1$) & $-$0.21 & 3.83 \\
+ & (1.96) & (3.65) \\
+ & [$-$4.37; 3.95] & [$-$3.92; 11.57] \\
+\quad $p$, jackknife & 0.92 & 0.31 \\
+One wave pair before the earthquake (placebo) & 1.74 & 0.15 \\
+ & (1.64) & (2.69) \\
+ & [$-$1.73; 5.21] & [$-$5.56; 5.85] \\
+\quad $p$, jackknife & 0.30 & 0.96 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Percentage points. Estimator: $\mathrm{DID}_\ell$ of \citet{deChaisemartinDHaultfoeuille2022} for units that switch from never shaken at MMI $\geq$ VI to shaken, against units of the same province not yet shaken in the same pair of census waves; no covariates. Outcome: share of the unit's villages whose head reports a mass fight in the last twelve months. Population: 46,882 village units mostly in hazard classes 3--4 of the national seismic hazard map. Panel A censors a unit from the wave that sees its next shaking at MMI $\geq$ VI; Panel B does not. The overlap rule drops switcher cells (province $\times$ cohort) with fewer than 30 observed comparison units; it drops one cell, West Sumatra in the 2011 wave (599 switching and 11 comparison units). Standard errors in parentheses are delete-one-earthquake jackknife (CV3); intervals are 95 percent from $t_{E^*-1}$. Randomized timing: share of 2,000 permutations of cohort waves across earthquakes with a statistic at least as large in absolute value. The specification was chosen after estimates on these data had been seen (Appendix~\ref{app:staggered}).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
