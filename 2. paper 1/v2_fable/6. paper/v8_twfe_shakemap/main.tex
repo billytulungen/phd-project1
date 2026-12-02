@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,makecell,tabularx}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em}
+\usepackage[colorlinks=true,citecolor=blue!50!black,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\onehalfspacing
+% CMOS 18 author-date (D174): et al. for more than two authors in text; up to six names in the list, else three + et al.;
+% no place of publication; no comma between name and year.
+\usepackage[authordate,backend=biber,natbib,noibid,hyperref=true,maxcitenames=2,mincitenames=1,maxbibnames=6,minbibnames=3]{biblatex-chicago}
+\AtEveryBibitem{\clearlist{location}\clearlist{address}}
+\addbibresource{references.bib}
+% CMOS 9.64: abbreviate page ranges in the reference list (715--43, 1345--74)
+\setcounter{mincomprange}{100}\setcounter{maxcomprange}{100000}\setcounter{mincompwidth}{10}
+\DeclareFieldFormat[article,incollection,inproceedings,inbook]{pages}{\mkcomprange{#1}}
+\input{tables/angka_v8}
+\newcommand{\fittab}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{#1}}}
+\newcommand{\tabnotes}[1]{\par\vspace{3pt}\begin{minipage}{\linewidth}\footnotesize\setstretch{1.0}\textit{Notes:} #1\end{minipage}}
+
+\title{Earthquakes and Communal Conflict:\\ Evidence from Indonesian Villages\thanks{Faculty of Economics and Business, Universitas Indonesia. Draft v8, revised 2 December 2026. The project pre-registered earlier designs of this study; the analyses reported here depart from those plans and are exploratory. The plans, their hashes, and a dated log of every deviation are part of the replication package.}}
+\author{Billy Thandy Tulungen}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+\noindent Fewer fights after a disaster can look like a sign that neighbors are getting along better. In Indonesian villages, they appear instead to go together with a weaker capacity to bring many people together. Combining five village censuses from 2011 to 2024 with U.S. Geological Survey estimates of local shaking, we find that in areas of high seismic hazard a one-standard-deviation increase in accumulated shaking is associated with a \VMainAbs{}-percentage-point lower probability that a village reports a mass fight, about a third of the mean. Fights between villages fall the most, and so does participation by most residents in routine community activities, while help from at least some neighbors does not fall. Household survey data show higher spending and more crime victimization where shaking has accumulated, which argues against lower incomes or less crime as explanations. The pattern is consistent with earthquakes making it harder to mobilize many people at once, although the data cannot establish that this explains the decline in fights.
+
+\medskip
+\noindent\textit{JEL codes:} D74, O12, Q54. \textit{Keywords:} earthquakes, natural disasters, communal conflict, collective action, Indonesia.
+\end{abstract}
+
+\newpage
+
+\section{Introduction}\label{sec:intro}
+
+Between 2000 and 2024, the U.S. Geological Survey mapped the ground shaking of \VSmEvents{} earthquakes that reached Indonesian villages. In each village census, about \VYBar{} percent of the village units in the country's areas of high seismic hazard report a mass fight in the previous year. After an earthquake, a few neighbors may still be able to help a family in trouble. Bringing most of a village together for a shared task takes more coordination. So does rallying residents for a fight with a neighboring village. If repeated earthquakes make it harder to bring people together, a village might see fewer fights even as it struggles to organize the work of recovery.
+
+We ask whether Indonesian villages report more or fewer communal fights as earthquake shaking accumulates. In \VNUnits{} village units in areas of high seismic hazard, a one-standard-deviation increase in accumulated shaking is associated with a \VMainAbs{}-percentage-point lower probability of a reported mass fight. That difference is about a third of the average rate of \VYBar{} percent, or about \VFightUnits{} fewer units reporting a fight in each census. The share of units reporting a fight fell by \VYDecline{} points between 2011 and 2024, so a one-standard-deviation difference in exposure corresponds to a difference about \VMainOfDecline{} percent as large as that fall. The association is clearest for fights between villages.
+
+We track the same village territories through five rounds of Indonesia's village census (PODES) between 2011 and 2024. Village officials report whether a mass fight took place in the previous year and identify the parties involved. We use maps from the U.S. Geological Survey to estimate how strongly each earthquake shook each village. The exposure measure adds up the shaking from recorded events, gives more weight to recent events, and halves each event's weight every 72 months. We estimate how reported fights vary as exposure changes within the same village unit, accounting for changes shared by villages in the same province and census wave.
+
+The cooperation data show what else changes alongside fights. Where accumulated shaking is greater, fewer villages report that most residents take part in routine community activities such as community work and festivities. Help for residents facing an illness, death, or other misfortune shows a different pattern. The estimate is slightly positive for help by at least some residents and negative for help involving most residents. Reported theft, which can occur without broad coordination, has an imprecise estimate. Household survey data argue against two alternative explanations. Per standard deviation of accumulated shaking, per-capita household spending is about \VSusLexpPct{} percent higher, so lower incomes are unlikely to explain the decline, and the share of households with a member who was a victim of crime is about \VSusKorbanRel{} percent higher relative to its mean, so a general fall in crime is unlikely to explain it either. Repeated shaking thus appears to disrupt activities that depend on mobilizing many people. The data do not establish that this disruption explains the decline in fights.
+
+Disaster recovery can change both what people have to fight over and how readily they can organize. After the 2015 Nepal earthquake, \citet{DeJuanPierskallaSchwarz2020} show how the distribution of aid shaped local disputes. In Chile, \citet{GarciaHombrados2020} asks whether changes in social cohesion explain why property crime fell after the 2010 earthquake. In Indonesia, \citet{BarronKaiserPradhan2009} use PODES to map the correlates of local conflict. We add to this work in three ways. First, we follow the same communities through repeated earthquakes rather than a single event, with exposure measured as modeled local shaking accumulated over time. Second, we separate two measures of cooperation that the literature often combines: whether help is available and how widely residents take part. Third, we link households in the national socioeconomic survey to the same village units, which gives an independent source on spending, work, and crime against which the village officials' reports can be checked.
+
+Section~\ref{sec:background} describes earthquakes and conflict in Indonesia, and Section~\ref{sec:framework} explains why aid, solidarity, and the ability to organize yield different predictions. Sections~\ref{sec:data} and~\ref{sec:empirical} describe how we measure cumulative shaking and compare villages over time. Section~\ref{sec:results} reports the main estimate, its sensitivity to the places used to estimate it, the outcomes that move with it, and the limitations of the evidence. Section~\ref{sec:conclusion} concludes.
+
+\section{Background}\label{sec:background}
+
+\subsection{Earthquakes in Indonesia}
+
+Indonesia lies where the Indo-Australian, Eurasian, Pacific and Philippine Sea plates meet. Shallow crustal earthquakes occur on faults in the upper plate, often near settlements, as in Yogyakarta in 2006, Lombok in 2018 and Palu in 2018. Interface (megathrust) earthquakes occur on the contact between the plates, mostly offshore, and include the largest events, such as Aceh in 2004 and Nias in 2005. Intraslab earthquakes occur within the subducted plate at depth, as in Padang in 2009. Shaking is described by peak ground acceleration (PGA), in units of the acceleration of gravity $g$, or by intensity on the Modified Mercalli scale (MMI). Most people feel shaking at intensity IV to V. The ShakeMap scale associates light potential damage with intensity VI and moderate potential damage with VII \citep{Wald1999}.
+
+\subsection{Communal conflict and the village census}
+
+Local conflict in Indonesia includes fights between groups of residents or neighboring villages, disputes over land and resources, and crowd violence against suspected offenders \citep{BarronKaiserPradhan2009,BarronJaffreyVarshney2016}. The village census (\textit{Potensi Desa}, PODES) of Statistics Indonesia (BPS) covers every village (\textit{desa}) and urban ward (\textit{kelurahan}) about every three years. An enumerator interviews the village head or village officials, and one question asks whether a mass fight (\textit{perkelahian massal}) occurred in the village during the past year. Follow-up items record the parties involved.
+
+The five censuses span substantial changes in reported conflict. In the \VFortyPopN{} village units in the high-hazard population, the share reporting a mass fight was \VYWaveOne, \VYWaveFour, \VYWaveEight, \VYWaveTwentyOne{} and \VYWaveTwentyFour{} percent in 2011, 2014, 2018, 2021 and 2024, respectively. The 2021 census covers a year affected by the COVID-19 pandemic.
+
+\section{Conceptual Framework}\label{sec:framework}
+
+A dispute can escalate when something valuable is at stake and residents can organize to act on it. The value may lie in land, resources, or access to aid. The costs include what people give up by taking part and the work of bringing them together \citep{Olson1965,DalBoDalBo2011,DubeVargas2013}. An earthquake can change both sides of that calculation. Income losses may reduce what people forgo by fighting, and reconstruction aid may create new stakes. Damage to meeting places or the displacement of households may make it harder to organize \citep{Brancati2007,DeJuanPierskallaSchwarz2020}.
+
+The ability to organize matters for both fights and everyday cooperation. A village can draw on its leaders and networks to settle a dispute or to mobilize residents when a dispute escalates \citep{BarronKaiserPradhan2009}. If shaking strains those networks, we would expect to see fewer fights between villages and less participation in activities that usually involve most residents. Help carried out by a few households could continue. Theft can also occur without broad participation. If competing demands on residents' time are the main reason, the association should be stronger for more recent shaking.
+
+How much a weaker ability to organize reduces conflict should depend on how the population is divided. In the contest model of \citet{EstebanMayoralRay2012}, members of each group spend time, effort, and risk to win a contested prize, and the weight they place on fellow members measures how well the group overcomes free riding. Conflict depends on this group cohesion through a weighted sum of ethnic polarization and fractionalization. Fractionalization carries more weight when the prize is private and divisible, and polarization when it is public. Local fights in Indonesia often concern land and natural resources \citep{BarronKaiserPradhan2009}, which are closer to private prizes, and more fractionalized districts report more conflict \citep{BazziGudgeon2021}. If shaking reduces fights by weakening the ability to mobilize, the decline should therefore be larger in more fractionalized districts. It should be larger in more polarized districts to the extent that the stakes are public.
+
+Shared hardship also gives residents reasons to help one another. Evidence from the same earthquake in Chile illustrates why the measure of cooperation matters. \citet{FlemingChongBejarano2014} found lower reciprocity, while \citet{CaloBlanco2017} found higher measured social cohesion. \citet{BaiLi2021} found higher social engagement after seismic disasters in China. In our setting, solidarity could raise the availability of help even if damage and displacement make larger activities harder to organize. Government support could also affect disputes through aid, security, or other changes in local services.
+
+These explanations can all produce fewer fights, but they leave different fingerprints on the other outcomes, and that is what lets the data discriminate among them. A weaker capacity to organize should take broad turnout down with the fights, while help from a few neighbors and theft, which need little coordination, should hold up. Solidarity born of shared hardship should raise help. Lower incomes would make fighting cheaper, so fights and theft should rise and household spending should fall. A reconstruction boom would work the other way: by raising the value of residents' time it would also reduce fights and broad turnout, but employment, construction work, and spending should rise, most of all soon after the shaking; relief that creates something to fight over should raise disputes where aid arrives. A stronger state would appear as more aid, preparedness, and security alongside fewer fights. And if village officials simply report less after a disaster, every incident they record should fall together. We set out these comparisons after observing the main estimate and use them to read the related outcomes.
+
+\section{Data}\label{sec:data}
+
+We link reports of fights, crime, and cooperation from the village census to independent estimates of local shaking. This requires following the same village territories as administrative boundaries change and estimating each territory's exposure at the time of each census.
+
+\subsection{Village units and the outcome}
+
+Villages split, merge and are renumbered between census waves. We follow them with the crosswalk method of \citet{CassidyMerdikawatiVelayudhan2026}, re-run on our PODES files and restricted to the links between 2011 and 2024. A unit is the smallest group of villages whose territory can be traced from 2011 to 2024; villages that split after 2011 return to their 2011 parent. The village codes of the 2011 census coincide with those of the 2010 Population Census, so the units are, with few exceptions, the villages of the 2010 census frame. Locations come from the BPS village map of 2011.
+
+The outcome is 100 when any village in a unit reports a mass fight in the year before enumeration and 0 otherwise. One respondent reports on each village. The item measures whether a fight occurred at least once and leaves its frequency and severity unobserved.
+
+\subsection{Population}
+
+We define the populations with the national seismic hazard map that the Ministry of Public Works issued in July 2010 as the reference for the design of earthquake-resistant infrastructure, \textit{Peta Hazard Gempa Indonesia 2010} \citep{KemenPU2010}. We use its map of peak ground acceleration on reference rock with a 10 percent probability of being exceeded in 50 years, which we digitized; Appendix~\ref{app:hazard} describes the map, how it was constructed, and the digitization. The map was issued before the first census in our panel and uses earthquakes only up to 2009, so it fixes sample membership before the outcome panel, although it incorporates information from earlier earthquakes.
+
+Figure~\ref{fig:map} maps the populations and the shaking stock; Appendix Figures~\ref{fig:zoompop}--\ref{fig:waves} show them by region and by census. The main population includes units where at least half of the geolocated member villages, a majority rule we chose, fall in areas with a reference-rock peak ground acceleration of at least 0.40~$g$ at a 10 percent probability of exceedance over 50 years. Of \VFortyPopN{} units observed in every wave, \VNUnits{} in \VNKec{} subdistricts and \VNDist{} districts match all their 2011 members to population counts in the 2010 census. Unmatched units are concentrated in Papua. We also estimate the models for the wider area at or above 0.25~$g$ (\VTwentyFiveN{} matched units) and all located units (\VAllN{} matched units).
+
+The two thresholds are the lowest class bounds of the map that correspond to intensity VII and to intensity VIII on the Modified Mercalli scale. \citet{JaiswalEtAl2015} define high earthquake hazard as intensity VII or more, and \citet{Wald1999} associate intensity VIII with severe shaking; Appendix~\ref{app:hazard} gives the conversion and its limits.
+
+\subsection{Earthquakes and the exposure stock}
+
+We match USGS ShakeMaps to earthquakes of magnitude 5 or higher in the regional catalog from January 2000 onward \citep{Wald1999,WaldEtAl2022}. ShakeMaps combine ground-motion models with station recordings and felt reports where available. Maps for earthquakes before 2013 are retrospective reconstructions from the ShakeMap Atlas that rarely include station records, so earlier shaking is measured with more error (Appendix Table~\ref{tab:shakemap}). Of \VSmEvents{} ShakeMap events with grid values assigned to Indonesian villages, \VSmMatched{} are matched to the catalog; Appendix~\ref{app:hazard} gives the matching rules and the reasons for the cutoffs. We take each village's value as the area-weighted mean of the grid over its polygon, and the grid value at a single point where the polygon is too small or missing (Appendix~\ref{app:hazard}).
+
+For each matched earthquake $q$, the main measure subtracts five from each village's Modified Mercalli intensity and sets negative values to zero, to focus on stronger shaking. Light damage becomes possible around intensity VI on the ShakeMap scale \citep{Wald1999}, a cutoff also used by \citet{GarciaHombrados2020}. We then average those values within unit $i$ using area weights, with equal weights if a member's area is missing. The alternative measure averages peak ground acceleration in $g$ using the same weights. Let $c_{iq}$ denote the resulting earthquake contribution. The stock at census $t$, whose enumeration begins on date $s_t$, is
+\begin{equation}
+G_{it}=\sum_{q:\,\tau_q<s_t} 2^{-a_{qt}/72}\,c_{iq},
+\label{eq:stock}
+\end{equation}
+Here $\tau_q$ is the earthquake date and $a_{qt}$ is the age of earthquake $q$ at the start of census $t$, measured in months (the number of days between $\tau_q$ and $s_t$ divided by the average length of a month), so the weight of an earthquake halves every 72 months. The stock includes matched events before enumeration and gives older earthquakes less weight. Appendix~\ref{app:hazard} explains the index, its decay, and what one standard deviation of the stock means in units of intensity (Figure~\ref{fig:decay}). We choose a half-life of 72 months, within the range of persistence that the literature documents after disasters (Appendix~\ref{app:hazard}). We decompose $G_{it}$ into the contribution from earthquakes since the previous census began, $N_{it}$, and the older contribution, $L_{it}=G_{it}-N_{it}$. For 2011, the preceding census is the 2008 wave. Both components use the same age weights. New shaking predicts the earthquake losses and deaths that villages report in the census disaster module; the full stock, which includes older shaking, has a weaker association with reported losses in the high-hazard zone (Appendix Table~\ref{tab:firststage}).
+
+\subsection{Other census items}
+
+PODES records fight types and whether the village reported individual crimes, including theft, assault, and murder, over the same recall period. From 2018 onward, it also records how widely residents participate in public activities, such as community work and festivities, and in helping residents affected by misfortune, such as a death, illness, or accident. Each item distinguishes reported participation by most residents, participation by a minority, and the absence of an established practice. We code majority participation for both items and any participation for help.\footnote{Items R809A--B in the \href{https://silastik.bps.go.id/v3/index.php/mikrodata/detail/MGRFMmJoOFduTlNoa2RNMkNlb3pvUT09}{2018 BPS dictionary} and R808A--B in 2021 and the \href{https://silastik.bps.go.id/v3/index.php/mikrodata/detail/bjlIdjVWZnA2dkxmaVkxdTdpR0VEZz09}{2024 BPS dictionary}.} The census separately records the number of village deliberations and the presence of organized patrols, security posts, and evacuation routes. For outcomes other than the main mass-fight indicator, we average over member villages with a valid response. We use the disaster modules for reports of earthquake losses and deaths and the 2011 wave for sources of aid after disasters.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_v8_peta.pdf}
+\caption{Hazard populations and accumulated earthquake shaking, Indonesian villages}
+\label{fig:map}
+\tabnotes{Village polygons of the 2011 BPS village map. Panel A: villages whose units belong to the estimation samples of Table~\ref{tab:main} in the zone where the 2010 hazard map places rock acceleration (10 percent in 50 years) at 0.40~$g$ or more, and in the zone from 0.25 to 0.40~$g$; other villages in grey. Panel B: mean over the five censuses 2011--2024 of the unit's stock of ShakeMap intensity above V (equation~\eqref{eq:stock}), units of the 0.25~$g$ sample; log color scale, units with a zero stock in pale yellow.}
+\end{figure}
+
+\subsection{Descriptive statistics and balance}
+
+Table~\ref{tab:desc} describes the estimation samples. In the high-hazard zone, \VYBar{} percent of unit-waves report a mass fight and the mean share of member villages reporting theft is \VTheftDesc{} percent. The intensity stock has mean \VGMean{} and standard deviation \VGSd. It equals zero in \VGZeroPct{} percent of unit-waves. New shaking since the previous census equals zero in \VNZeroPct{} percent. In 2010, the average unit had \VPopMean{} residents.
+
+Appendix Table~\ref{tab:balance} compares baseline characteristics with the mean shaking stock over 2011--2024 within provinces. Of the \VBalNAll{} coefficients, \VBalNSig{} have nominal $p$-values below 0.05, more than the one in twenty expected by chance. More exposed units lie in districts with lower measured ethnic fractionalization and had fewer village councils in 2003. The corresponding estimates for reported conflict in 2003 and population in 2010 are imprecise. Both imbalanced characteristics are fixed over the panel, so the unit fixed effects absorb their levels. They can still bias the estimate if conflict trends differ with them, and these cross-sectional comparisons leave such differential trends open.
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive statistics of the estimation samples, unit-waves 2011--2024}
+\label{tab:desc}
+\small
+\fittab{tables/tab_v8_deskriptif}
+\tabnotes{Units of the 2010 census frame whose villages are all matched to 2010 Population Census counts. Binary items are 100 if the village (or, for units of several villages, any member for mass fights and the mean over members otherwise) reports the event. Stocks as in equation~\eqref{eq:stock}; new shaking and older stock sum to the stock. Population is measured once per unit.}
+\end{table}
+
+\section{Empirical Framework}\label{sec:empirical}
+
+We compare changes in exposure and reported fights within the same village units. The comparison accounts for changes shared by villages in the same province and census.
+
+\subsection{Specification}
+
+The main specification is
+\begin{equation}
+y_{it}=\alpha_i+\lambda_{p(i)t}+\beta\,\frac{G_{it}}{\text{SD}(G)}+\sum_{w\neq 2011}\gamma_w\,\mathbf{1}[t=w]\ln P_{i}^{2010}+\varepsilon_{it},
+\label{eq:main}
+\end{equation}
+The outcome $y_{it}$ is the mass-fight indicator multiplied by 100, so equation~\eqref{eq:main} is a linear probability model, which we estimate by ordinary least squares. The model includes a fixed effect $\alpha_i$ for each village unit and a fixed effect $\lambda_{p(i)t}$ for each province and wave. The interaction of $\ln P_i^{2010}$ with census-wave indicators allows the change in conflict to vary with baseline population. Population in 2010 predates the outcome panel and may already reflect earlier earthquakes. We therefore report estimates with and without the population interactions. Observations are unweighted, and the panel is balanced over the five census waves. We compute $\text{SD}(G)$ over all unit-waves in each matched population for each exposure measure. For other outcomes, we retain that scale and estimate the fixed effects using the unit-waves that report the item.
+
+Appendix Figures~\ref{fig:var} and~\ref{fig:varzoom} map the variation in the stock that remains after these fixed effects and controls. Appendix Figure~\ref{fig:lombok} shows how the stock of each village on the island of Lombok evolves from year to year, rising with the earthquakes of 2018 and decaying afterward.
+
+\subsection{Identifying assumption and threats}
+
+The coefficient $\beta$ gives the difference in reported fight probability, in percentage points, associated with a one-standard-deviation difference in the stock after accounting for the fixed effects and population interactions. We test the null hypothesis $\beta=0$. A causal interpretation requires the remaining variation in the stock to be unrelated to changes in conflict that would have occurred in the absence of the recorded shaking. Earthquake timing is geophysical, while exposure also depends on settlement location. Unit fixed effects absorb persistent differences in those locations. Province-by-wave effects absorb province-wide changes in a given census. Conflict may still evolve differently across locations within a province.
+
+The counterfactual for a unit is the path of reported conflict it would have followed with a smaller stock of shaking. The comparison infers that path from units in the same province and census that accumulated less shaking. Restricting the sample to the high-hazard zone of the 2010 map makes these comparison units places that the map rated as likely as the exposed units to experience strong shaking. Within the zone, which units were struck between 2000 and 2024, and when, depends on where and when earthquakes occurred. The map still separates the zone into \VHzNClass{} classes of rock acceleration, from 0.40~$g$ to 0.60~$g$ or more, so in a robustness check we also compare units only with units of the same hazard class (Section~\ref{sec:robust}). The identifying assumption is that, within a province, more and less exposed units of the zone would have followed the same trend in reported conflict.
+
+A small number of large earthquakes can provide the variation that determines an estimate, and conflicts may already be changing in the places they strike. We examine this possibility with province exclusions and a lead of shaking. In addition, the outcome reflects what officials observe, recall, and classify. We compare mass fights with other incidents reported by the same officials. Shaking also coincides with events such as tsunamis and with responses such as relocation and aid, so the coefficient can incorporate their contributions. Spillovers are possible when violence involves neighboring villages or when displaced households move across unit boundaries.
+
+Reverse causality does not apply to the shaking itself, since reported fights cannot change when or where the ground shakes. It can enter through the outcome, if officials in damaged villages report incidents differently. Measurement error can arise from incomplete ShakeMap coverage or from differences in the quality of the ground-motion estimates. If these errors in the stock are unrelated to changes in conflict, they bias $\beta$ toward zero. Errors in reported fights that are unrelated to shaking add noise but no bias in a linear model. Reporting that changes with shaking has no known sign, which is why we compare fights with other incidents reported by the same officials.
+
+\subsection{Inference}
+
+We base inference on standard errors clustered by district and also report standard errors clustered by subdistrict. The district-clustered standard errors are robust to heteroskedasticity and to arbitrary correlation of the errors across units and census waves within a district. Linear-model tests use a $t$ distribution with one fewer degree of freedom than the number of clusters. The Poisson and logit tests use the normal approximation. District clustering can account for common shocks within a district. A single earthquake can shake several districts.
+
+\section{Results and Discussion}\label{sec:results}
+
+\subsection{Main estimates}
+
+In the high-hazard zone, a one-standard-deviation increase in the stock of intensity above V is associated with a \VMainAbs{}-percentage-point lower probability of a reported mass fight (Table~\ref{tab:main}, Panel A, column 3), \VMainSW. The estimate is \VMainPct{} percent of the mean. The $R^2$ of the model is \VMainRTwo, almost all of it from the fixed effects. With wave effects and island-by-wave effects the estimates are \VFortyMmiWaveB{} and \VFortyMmiIslandB{} points, respectively. The estimates using peak ground acceleration range from \VFortyPgaProvB{} to \VFortyPgaIslandB{} points (Panel B).
+
+With province-by-wave effects, the estimate is \VTwentyFiveMmiProvB{} points in the wider hazard zone, \VTwentyFiveMmiProvSW, and \VAllMmiProvB{} points across all located units, \VAllMmiProvSW{} (Appendix Table~\ref{tab:all}). The standard deviation of the stock is \VSdMmi{} in the high-hazard zone and \VSdMmiTf{} in the wider zone, so the coefficients are in different units.
+
+Figure~\ref{fig:binscatter} shows the relationship behind the main estimate. After the fixed effects and population controls, most groups of unit-waves with above-average exposure report fights less often than the mean, and most groups with below-average exposure report them more often. The groups at the two ends of the exposure distribution lie farthest from the mean and contribute most to the slope.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fig_v8_binscatter.pdf}
+\caption{Accumulated shaking and reported mass fights, hazard $\geq$ 0.40~$g$}
+\label{fig:binscatter}
+\tabnotes{Binned scatter plot. Both the mass-fight indicator (percent) and the stock of intensity above V (per standard deviation) are residuals after unit and province-by-wave fixed effects and the logarithm of 2010 population interacted with wave, as in Table~\ref{tab:main}, column 3. Unit-waves are divided into 20 groups of equal size by residual exposure; each point is the group mean, with the sample mean of the outcome added to the residual outcome. The line is the regression of the residual outcome on residual exposure, with slope equal to the coefficient in Table~\ref{tab:main}, column 3. \VNUnits{} units, five censuses.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Earthquake shaking stock and reported mass fights: linear probability models, units of the 2010 census frame, 2011--2024}
+\label{tab:main}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\fittab{tables/tab_v8_utama}
+\tabnotes{Outcome: 100 if the village head reports a mass fight in the past year. Regressor: stock of ShakeMap shaking (equation~\eqref{eq:stock}), per standard deviation over unit-waves of each estimation sample; Panel A intensity above V, Panel B peak ground acceleration in $g$. Populations: units with 2010 hazard-map rock acceleration (10 percent in 50 years) of at least 0.40~$g$ or 0.25~$g$; estimation samples are the units whose villages are all matched to 2010 Population Census counts. All columns include unit fixed effects, the stated fixed effects and the logarithm of 2010 population interacted with wave dummies. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets; 95 percent confidence interval with district clusters. $R^2$: unadjusted, including the fixed effects. Root MSE: residual standard deviation, in percentage points, with degrees of freedom net of the fixed effects and controls. Balanced panel of five censuses. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\end{table}
+
+\subsection{Robustness}\label{sec:robust}
+
+The estimates are similar when we omit the population controls or rebuild units from the 2005 village lineage (Appendix Table~\ref{tab:robust}). The Poisson and conditional logit models also yield negative estimates. The Poisson estimate corresponds to a \VPoisPct{} percent lower conditional mean, and the conditional logit gives an odds ratio of \VClogitOR. District-by-wave effects leave \VFortyDistVar{} percent of the exposure variation available after unit and wave effects alone and produce a less precise estimate. Comparing units within the same class of the 2010 hazard map changes the estimate little. With hazard-class-by-wave effects added to the main specification, the estimate is \VHzB{} points, \VHzSW. With effects for each province, hazard class, and wave, which leave \VHzCellShare{} percent of the exposure variation, it is \VHzCellB{} points, \VHzCellSW. In the wider hazard zone, the corresponding estimate with hazard-class-by-wave effects is \VHzTfB{} points. The estimate changes little as observed controls are added, and following \citet{Oster2019}, selection on unobserved factors would have to be \VOsterDelta{} times as strong as selection on the observed controls to bring it to zero when the maximum attainable $R^2$ is 1.3 times that of the controlled regression (Appendix Table~\ref{tab:oster}). With a maximum $R^2$ of one, the corresponding ratio is \VOsterDeltaOne.
+
+The result is more sensitive to which places enter the comparison. Appendix Figure~\ref{fig:loo} excludes each of the \VLooNProv{} provinces in turn. In \VLooNRest{} cases the estimate stays between \VLooRestMin{} and \VLooRestMax{} points. Excluding the remaining province brings it to \VLooFarB{} points (95 percent interval [\VLooFarLo, \VLooFarHi]), so the estimate is sensitive to a single province. Excluding the 2021 census gives an estimate of \VNoTwentyOneB{} points.
+
+We also add shaking that occurs after each census and before the next one. The coefficient on this future shaking is imprecise in the high-hazard zone and is negative and more precisely estimated when we use acceleration in the wider zone (\VLeadTfNineB{} points). These comparisons leave open whether conflict was already declining in places that later experienced more shaking.
+
+\subsection{Fights, cooperation, and the ability to organize}
+
+If shaking weakens the capacity to organize, the decline in fights should come with a decline in other activities that need many people, but not in those that need only a few. Table~\ref{tab:mech} applies the same regression to the outcomes for which these predictions differ, from the census and, as an independent view, from households; Appendix Table~\ref{tab:mechall} reports every other item the census records.
+
+\paragraph{Fights that draw in more than one village.}
+Fights between villages are \VVilAbs{} percentage points less common per standard deviation of accumulated shaking. That estimate is \VDiffVilGrpAbs{} points more negative than the estimate for fights between groups of residents on the common sample. Fights between villages can require coordination across a wider set of participants, which makes the difference consistent with greater difficulty organizing.
+
+\paragraph{Routine activities and help for a neighbor.}
+The share of villages reporting that most residents take part in routine community activities is \VGotAbs{} points lower. The census separately asks how many residents usually help people experiencing misfortune. Help by at least some residents has an estimate of \VHelpB{} points, while help by most residents has an estimate of \VHelpMostB{} points. The two help estimates have limited precision after adjusting for multiple comparisons within the outcome family using subdistrict-clustered inference. A village can keep helping a family in need even if fewer residents join in.
+
+\paragraph{Crime and reporting.}
+If village officials simply reported less after earthquakes, theft, which they record in the same interview, should fall along with fights. The estimate for theft is instead positive, \VTheftB{} points (95 percent interval [\VTheftLo, \VTheftHi]), although it is imprecise and so is its difference from the fight estimate. Reporting may also change differently across offenses.
+
+\paragraph{Household spending, work, and crime.}
+Households provide a check that does not rely on village officials. The national socioeconomic survey (Susenas) records the village of each sampled household, which lets us link households to \VSusNUnits{} of our units and estimate equation~\eqref{eq:main} on unit-year means for 2012--2025, with the stock evaluated at each survey's reference date (Appendix Table~\ref{tab:susenas}). Per standard deviation of the stock, per-capita household expenditure is about \VSusLexpPct{} percent higher, \VSusLexpSW. The share of adults in employment is \VSusKerjaB{} points lower on a mean of \VSusKerjaMean{} percent, \VSusKerjaSW. Higher spending is difficult to reconcile with lower incomes reducing what residents give up by fighting, although it fits a reconstruction boom that raises the value of residents' time. The share of workers in construction, a proxy for reconstruction work, has an estimate of \VSusKonsB{} points on a mean of \VSusKonsMean{} percent. The share of households with a member who was a victim of crime is \VSusKorbanB{} points higher, about \VSusKorbanRel{} percent of its mean. Households report more crime at higher exposure while village officials report fewer fights, so a general decline in crime is an unlikely explanation for the fall in fights. Receipt of social assistance, housing quality, and migration show no clear association with the stock.
+
+\paragraph{Recovery and relief.}
+In 2011, the only census with sources of aid, more recent shaking is associated with a \VAidKabB{}-point increase in the share of villages reporting aid from district government (Appendix Table~\ref{tab:aid}). The single wave of aid data leaves open whether relief fueled disputes or helped settle them in subsequent years. The estimate for security patrols in the high-hazard zone is imprecise (Appendix Table~\ref{tab:mechall}). Recent and older shaking have similar associations with mass fights (\VTimYNB{} and \VTimYLB{} points; Appendix Table~\ref{tab:timing}), and the difference is too imprecise to tell whether the association weakens as communities recover.
+
+Put together, the outcomes form one pattern: fewer fights, especially between villages; less broad turnout; help from a few that persists; higher household spending; and more crime against households. That pattern matches the predictions of a weaker capacity to mobilize more closely than those of lower incomes or less reporting. Solidarity can explain why help from a few holds up, but not why broad turnout falls. A reconstruction boom fits the higher spending, but the share of adults in employment falls, the construction share does not rise, and recent shaking is not more strongly associated with fewer fights than older shaking. These patterns weigh against a broad labor boom without ruling out longer working hours for those already employed, which these outcomes do not measure. It does not rule out a role for aid, which we observe only in 2011.
+
+\begin{table}[htbp]
+\centering
+\caption{Earthquake shaking, collective activity, and household outcomes: linear models, units of Table~\ref{tab:main}}
+\label{tab:mech}
+\small
+\fittab{tables/tab_v8_mekanisme_fokus}
+\tabnotes{Each row is a separate regression of equation~\eqref{eq:main} with the stated outcome on the stock of intensity above V per standard deviation, with unit and province-by-wave (Panel B: province-by-year) fixed effects and the population controls of Table~\ref{tab:main}. Panel A: PODES items, 100 for binary items, unit means over villages that answered, estimated on the unit-waves where the item is observed. Panel B: unit-year means of Susenas households (Appendix Table~\ref{tab:susenas}), with the stock evaluated at the survey dates and scaled by its standard deviation over the unit-years used; expenditure in log points. The rows are the outcomes for which the framework (Section~\ref{sec:framework}) makes a prediction; every other census and survey item is reported in Appendix Tables~\ref{tab:mechall} and~\ref{tab:susenas}. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\end{table}
+
+
+
+\subsection{Heterogeneity}
+
+The framework predicts a larger decline in fights in more fractionalized districts if shaking weakens the ability to organize (Section~\ref{sec:framework}). Table~\ref{tab:het} interacts shaking with characteristics measured before or at the start of the panel. The ethnic fractionalization index comes from the 2000 Population Census as harmonized to 2010 district boundaries by \citet{BazziGudgeon2021}. In the high-hazard zone, the shaking coefficient is \VFracLo{} points at the 25th percentile of district fractionalization and \VFracHi{} at the 75th; the interaction is \VFracSW. In an exploratory median split, the implied declines are \VFracRelLo{} and \VFracRelHi{} percent of the respective group means (the difference is \VFracRelSW; Appendix Table~\ref{tab:prop}). These differences are consistent with the prediction. District fractionalization describes the composition of the district and does not measure who participated in village fights.
+
+The interaction with polarization is \VPolSW, which fits contests over private rather than public stakes but cannot establish that the stakes are private. The estimate is also more negative in units with stronger mobile signal at baseline; the framework makes no prediction for signal, and we report it as exploratory. When we include all interactions together on the \VJointN{} units with complete data, the estimate for fractionalization remains negative and becomes less precise, and the estimate for signal moves toward zero (Appendix Table~\ref{tab:appendix}). Fractionalization is available for \VFracN{} of \VNUnits{} units. The interactions are exploratory comparisons across several moderators, and sample composition varies with coverage. The median-split contrast is imprecise after adjusting for multiple comparisons with subdistrict-clustered inference.
+
+\begin{table}[htbp]
+\centering
+\caption{Heterogeneity in the association with mass fights: linear probability models, province-by-wave effects, units of Table~\ref{tab:main}}
+\label{tab:het}
+\small
+\fittab{tables/tab_v8_heterogen}
+\tabnotes{Each row is a separate regression of the mass-fight indicator on the stock of intensity above V (per standard deviation), its interaction with the moderator standardized over the estimation sample, unit and province-by-wave fixed effects and the population controls of Table~\ref{tab:main}, on the units of Table~\ref{tab:main} with the moderator observed. Interaction: coefficient on the product. At P25 and P75: coefficient on the stock at the 25th and 75th percentiles of the moderator (values in raw units below). Fractionalization and polarization: district indices from the 2000 Population Census on 2010 district boundaries. Strong signal: share of member villages with strong mobile signal in 2011. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\end{table}
+
+\subsection{Limitations}\label{sec:limits}
+
+Three limitations bound the internal validity of these estimates. First, the association is sensitive to which provinces enter the comparison (Appendix Figure~\ref{fig:loo}). Second, the placebo with later shaking does not rule out that conflict was already falling in places that later experienced more shaking. Third, district fractionalization and village councils in 2003 are imbalanced across exposure, and conflict may have trended differently along these characteristics within provinces.
+
+External validity is limited in two ways. The estimates describe village units in Indonesia's high-hazard zone between 2011 and 2024 and weight each unit equally. They do not describe the effect of a single large earthquake on the villages it strikes.
+
+The main variables are proxies. The outcome records whether one respondent reports at least one mass fight, not how many fights occurred or how severe they were. The exposure is modeled shaking, not observed damage. The cooperation items begin in 2018, so the comparison of fights and cooperation covers three censuses. The comparisons among explanations in Section~\ref{sec:framework} were specified after the main estimate was observed, and the evidence on them is descriptive. In particular, the data cannot exclude that reconstruction raised the value of time for residents who were already working.
+
+\FloatBarrier
+\section{Conclusion}\label{sec:conclusion}
+
+Fewer fights can coexist with smaller turnouts for community activities. That is the pattern we find in Indonesian villages as earthquake shaking accumulates. Fights between villages are less common, and fewer villages report participation by most residents in routine activities. The estimates for help suggest that residents can continue to help one another in smaller numbers.
+
+The distinction matters for understanding what recovery involves. Rebuilding a house and restoring the ability to organize a group are different tasks, and a count of fights alone tells us little about the second.
+
+At the main estimate, a one-standard-deviation increase in accumulated shaking across the \VNUnits{} high-hazard units corresponds to about \VFightUnits{} fewer units reporting a fight in a census. We lack data on the cost of a fight or the value of the community activities that decline, so we cannot set the two against each other in money. The pattern does suggest that fewer reported fights after earthquakes should not be read as evidence of stronger cohesion. Recovery programs that rely on villages to supply collective labor may find lower participation where shaking has accumulated, and the households that depend most on broad village effort would bear that cost. Because PODES already records how widely residents take part in community activities, monitoring participation after a disaster would require no new survey.
+
+Our estimates leave open whether changes in the ability to organize account for the decline in fights. A longer record of conflict before major earthquakes and household data on who participates in collective activities would help resolve that question.
+
+\begin{samepage}
+\section*{Data availability}
+
+The village census (PODES) microdata are licensed from Statistics Indonesia (BPS) and cannot be redistributed. The U.S.\ Geological Survey publishes the earthquake catalog and ShakeMap grids. The Ministry of Public Works publishes the 2010 seismic hazard map. Village counts from the 2010 Population Census come from the authors of \citet{CassidyMerdikawatiVelayudhan2026}. \textit{[Location of the replication package to be added by the author.]}
+
+\end{samepage}
+
+\section*{Declaration of generative AI use}
+
+During the preparation of this work the author used an AI assistant to write and run analysis code, to draft and edit text, and to check reported numbers against the analysis outputs. The author reviewed and edited the content and takes full responsibility for it. \textit{[Draft wording; to be confirmed by the author.]}
+
+\printbibliography[title={References}]
+
+\clearpage
+\appendix
+\input{appendix}
+
+\end{document}

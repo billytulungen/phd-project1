@@ -1,0 +1,546 @@
+% =====================================================================
+%  Presentasi Paper 1 (draf v8): Earthquakes and Communal Conflict
+%  Billy Thandy Tulungen
+%  Struktur mengikuti Bellemare (2022), Doing Economics, bab 3 "Giving Talks" (seminar undangan):
+%  judul, pendahuluan, kerangka teori, data, kerangka empiris, hasil, ringkasan dan penutup, lampiran.
+%  Disusun untuk seminar sekitar 30 menit (slide isi <= menit); lampiran untuk pertanyaan.
+%  Bangun: zsh bangun.sh. Semua angka adalah makro dari 1. dofiles/r06_naskah_v8.py (D209, D210).
+% =====================================================================
+\documentclass[11pt,aspectratio=169,xcolor=table]{beamer}
+\usetheme{metropolis}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs,array,graphicx,xcolor,amssymb}
+\usepackage{appendixnumberbeamer}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\graphicspath{{gambar/}}
+\input{angka_v8}
+
+\definecolor{tinta}{HTML}{16222E}
+\definecolor{kertas}{HTML}{F6F5F1}
+\definecolor{bata}{HTML}{A6442E}
+\definecolor{laut}{HTML}{2A5D7C}
+\definecolor{redup}{HTML}{56606B}
+\definecolor{garis}{HTML}{D8D5CC}
+\setbeamercolor{normal text}{fg=tinta, bg=kertas}
+\setbeamercolor{alerted text}{fg=bata}
+\setbeamercolor{example text}{fg=laut}
+\setbeamercolor{frametitle}{bg=tinta, fg=kertas}
+\setbeamercolor{progress bar}{fg=bata}
+\setbeamercolor{title separator}{fg=bata}
+\setbeamercolor{progress bar in section page}{fg=bata}
+\setbeamercolor{block title}{bg=garis!60, fg=tinta}
+\setbeamercolor{block body}{bg=garis!25}
+\metroset{block=fill, sectionpage=none, numbering=fraction}
+
+\newcommand{\sumber}[1]{\vfill{\scriptsize\color{redup}#1}}
+\newcommand{\angka}[2]{{\fontsize{28}{30}\selectfont\color{bata}#1}\\[0.3em]{\small #2}}
+\newcommand{\angkak}[2]{{\fontsize{20}{22}\selectfont\color{bata}#1}\\[0.3em]{\small #2}}
+\newcommand{\ya}{\textcolor{laut}{\checkmark}}
+\newcommand{\tidak}{\textcolor{bata}{$\times$}}
+\newcommand{\kabur}{\textcolor{redup}{?}}
+
+\title{Gempa dan Konflik Komunal}
+\subtitle{Bukti dari desa-desa di Indonesia}
+\author{Billy Thandy Tulungen}
+\institute{\footnotesize Bab 1 disertasi $\cdot$ FEB Universitas Indonesia}
+\date{\footnotesize Desember 2026, draf v8}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{Pendahuluan}
+
+\begin{frame}{Desa yang terus diguncang, konflik yang terus turun}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\small
+\begin{tabular}{lc}
+\toprule
+Sensus & Melapor perkelahian (\%) \\
+\midrule
+2011 & \VYWaveOne \\
+2014 & \VYWaveFour \\
+2018 & \VYWaveEight \\
+2021 & \VYWaveTwentyOne \\
+2024 & \VYWaveTwentyFour \\
+\bottomrule
+\end{tabular}
+\sumber{\VFortyPopN{} satuan desa di zona bahaya gempa tertinggi; PODES.}
+\end{column}
+\begin{column}{0.52\textwidth}
+\begin{itemize}
+\item Antara 2000 dan 2024, USGS memetakan guncangan \VSmEvents{} gempa yang mencapai desa-desa Indonesia.
+\item Di zona bahaya tertinggi, laporan perkelahian massal turun \VYDecline{} poin antara 2011 dan 2024.
+\item Apakah guncangan yang berulang membuat warga lebih rukun, atau membuat mereka makin sulit dikumpulkan?
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Pertanyaan penelitian}
+\begin{center}
+\Large Ketika guncangan gempa menumpuk, apakah desa melaporkan lebih banyak atau lebih sedikit perkelahian
+massal, dan apa lagi yang ikut berubah?
+\end{center}
+\vspace{0.8em}
+\begin{itemize}
+\item Perkelahian massal adalah aksi kolektif, sehingga ia bergantung pada kemampuan warga untuk berkumpul.
+\item Gempa bisa menambah alasan untuk berkelahi, misalnya rebutan bantuan, sekaligus mengurangi kemampuan untuk berkumpul.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Pratinjau hasil}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}\centering
+\angka{$-$\VMainAbs{} pp}{peluang melapor perkelahian,\\per SD stok guncangan}
+\end{column}
+\begin{column}{0.32\textwidth}\centering
+\angka{\VMainPct\%}{dari rata-rata \VYBar\%}
+\end{column}
+\begin{column}{0.32\textwidth}\centering
+\angka{$\approx$\VFightUnits}{satuan lebih sedikit melapor\\per sensus}
+\end{column}
+\end{columns}
+\vspace{0.8em}
+\begin{itemize}
+\item Perkelahian antardesa dan partisipasi kebanyakan warga dalam kegiatan bersama turun, sedangkan bantuan dari sebagian
+warga tidak turun.
+\item Rumah tangga melaporkan pengeluaran lebih tinggi dan lebih banyak korban kejahatan, sehingga pendapatan atau
+kejahatan yang turun tidak menjelaskan pola ini.
+\item Hasilnya kokoh terhadap spesifikasi, tetapi peka terhadap satu provinsi.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Literatur terdekat}
+\small
+\begin{itemize}
+\item \textbf{Bencana dan konflik lintas negara tidak sepakat arahnya.} Gempa menaikkan peluang konflik dalam negara
+(Brancati 2007); bencana iklim menurunkan risiko perang saudara (Slettebak 2012) atau tidak berpengaruh (Bergholt dan
+Lujala 2012); rekonstruksi bisa memicu kekerasan (Kikuta 2019).
+\item \textbf{Bantuan dan sengketa lokal.} Pembagian bantuan sesudah gempa Nepal membentuk sengketa lokal (De Juan dkk.\ 2020).
+\item \textbf{Kohesi sesudah bencana.} Resiprositas turun (Fleming dkk.\ 2014) sementara kohesi terukur naik
+(Calo-Blanco dkk.\ 2017) sesudah gempa Chile; kohesi dan kejahatan properti (García Hombrados 2020).
+\item \textbf{Konflik lokal di Indonesia.} Korelat konflik desa dengan PODES (Barron dkk.\ 2009); batas politik dan
+keberagaman etnis membentuk konflik (Bazzi dan Gudgeon 2021).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Nilai tambah}
+\begin{enumerate}
+\item \textbf{Guncangan berulang, bukan satu peristiwa.} Desa yang sama diikuti melalui lima sensus, dengan paparan
+berupa stok guncangan lokal yang meluruh.
+\item \textbf{Dua ukuran kerja sama dipisahkan.} Kami membedakan apakah bantuan tersedia dari seberapa luas warga ikut serta.
+\item \textbf{Sumber independen.} Rumah tangga Susenas ditautkan ke satuan desa yang sama, sehingga laporan aparat desa bisa
+diperiksa silang.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Peta jalan}
+\begin{enumerate}
+\item Kerangka teori: mengapa guncangan bisa menurunkan perkelahian.
+\item Data: PODES, ShakeMap USGS, peta bahaya gempa 2010, dan Susenas.
+\item Kerangka empiris: estimasi dan identifikasi.
+\item Hasil: validasi paparan, hasil utama, ketahanan, mekanisme, dan heterogenitas.
+\item Ringkasan dan penutup.
+\end{enumerate}
+\end{frame}
+
+% =====================================================================
+\section{Kerangka teori}
+
+\begin{frame}{Kerangka: konflik sebagai kontes antarkelompok}
+\begin{itemize}
+\item \textbf{Primitif.} Warga tergabung dalam kelompok desa yang memperebutkan hadiah, seperti tanah dan sumber daya
+alam; setiap anggota menyumbang waktu, tenaga, dan risiko.
+\item \textbf{Asumsi.} Kohesi kelompok, yaitu kemampuan mengatasi \textit{free-rider}, menentukan berapa banyak sumber daya
+yang terkumpul (Esteban, Mayoral, dan Ray 2012; Olson 1965).
+\item \textbf{Hasil.} Jika guncangan melemahkan kemampuan mengorganisasi banyak orang, maka perkelahian antardesa dan
+kegiatan yang melibatkan kebanyakan warga turun, sedangkan bantuan oleh segelintir warga tidak turun.
+\item \textbf{Heterogenitas.} Karena hadiahnya lebih dekat ke barang privat, penurunan seharusnya lebih besar di tempat
+yang fraksionalisasi etnisnya tinggi.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Penjelasan pesaing dan prediksi pembedanya}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{L{3.6cm}L{9.3cm}}
+\toprule
+Penjelasan & Yang seharusnya terlihat di data \\
+\midrule
+Kapasitas aksi kolektif melemah & Antardesa dan partisipasi luas turun; bantuan oleh segelintir warga dan pencurian tidak turun \\
+Solidaritas sesudah musibah & Bantuan naik \\
+Pendapatan turun & Perkelahian dan pencurian naik; pengeluaran rumah tangga turun \\
+Penyerapan tenaga kerja oleh rekonstruksi & Perkelahian turun; pekerjaan, pekerjaan konstruksi, dan pengeluaran naik \\
+Perebutan bantuan, kehadiran negara & Bantuan naik; sengketa naik atau turun di tempat bantuan datang \\
+Pelaporan menurun & Semua kejadian yang dicatat aparat desa turun bersama-sama \\
+\bottomrule
+\end{tabular}
+\sumber{Perbandingan disusun sesudah estimasi utama terlihat; statusnya eksploratif.}
+\end{frame}
+
+% =====================================================================
+\section{Data}
+
+\begin{frame}{Sumber data}
+\begin{itemize}
+\item \textbf{PODES (BPS).} Sensus seluruh desa dan kelurahan Indonesia sekitar tiap tiga tahun untuk mendata fasilitas dan
+potensi wilayah; kepala desa atau aparat desa menjawab, termasuk apakah ada perkelahian massal dalam setahun terakhir.
+\item \textbf{ShakeMap (USGS).} Peta guncangan modelan untuk setiap gempa, yang menggabungkan model gerakan tanah dengan
+rekaman stasiun dan laporan warga bila tersedia.
+\item \textbf{Peta Hazard Gempa Indonesia 2010 (Kementerian PU).} Peta acuan desain tahan gempa yang kami digitasi untuk
+menentukan populasi.
+\item \textbf{Susenas Kor (BPS).} Survei rumah tangga nasional; berkas ber-ID desa 2012--2025 untuk pengeluaran, pekerjaan,
+dan korban kejahatan.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Satuan, sampel, dan periode}
+\begin{itemize}
+\item \textbf{Satuan.} Gugus desa terkecil yang wilayahnya bisa dilacak 2011--2024 (crosswalk Cassidy dkk.\ 2026); praktis
+desa kerangka Sensus Penduduk 2010.
+\item \textbf{Populasi.} Satuan yang sedikitnya separuh desanya berada di zona PGA batuan $\geq$ 0,40~$g$ (utama) atau
+$\geq$ 0,25~$g$ (pendamping), peluang terlampaui 10\% dalam 50 tahun.
+\item \textbf{Sampel akhir.} \VNUnits{} dari \VFortyPopN{} satuan yang cocok dengan penduduk SP2010, dalam \VNKec{}
+kecamatan dan \VNDist{} kabupaten; satuan yang tidak cocok terkonsentrasi di Papua.
+\item \textbf{Panel.} Lima sensus (2011, 2014, 2018, 2021, 2024), seimbang dan tanpa atrisi; luaran biner dikali 100, stok
+dibagi simpangan bakunya.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mengukur paparan: stok guncangan}
+\[
+G_{it}=\sum_{q:\,\tau_q<s_t} 2^{-a_{qt}/72}\,c_{iq},\qquad c_{iq}=\overline{\max(0,\text{MMI}_{iq}-5)}
+\]
+\begin{itemize}
+\item Setiap gempa M $\geq$ 5 sejak 2000 menyumbang intensitas di atas V, dirata-ratakan atas luas desa; kerusakan ringan
+mulai sekitar intensitas VI (Wald dkk.\ 1999).
+\item Bobot gempa meluruh setengahnya tiap 72 bulan, dihitung dari umur gempa pada tanggal mulai tiap sensus.
+\item Ambang 0,25 dan 0,40~$g$ adalah batas kelas peta terendah yang setara intensitas VII (\VWordenTwentyFive) dan VIII
+(\VWordenForty) menurut konversi Worden dkk.\ (2012).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Di mana guncangan menumpuk}
+\centering
+\includegraphics[height=0.70\textheight]{fig_v8_peta.pdf}
+\sumber{Panel A: populasi bahaya. Panel B: rata-rata stok intensitas di atas V, 2011--2024.}
+\end{frame}
+
+\begin{frame}{Variasi antardesa dan perkembangannya: Pulau Lombok}
+\centering
+\includegraphics[height=0.66\textheight]{fig_q55_lombok_slide.pdf}
+\sumber{Stok per desa pada 1 Januari. Gempa Juli--Agustus 2018 menaikkan stok seluruh pulau, terkuat di utara dan timur; lalu meluruh setengahnya tiap 72 bulan. Semua tahun: lampiran naskah.}
+\end{frame}
+
+\begin{frame}{Statistik deskriptif (zona $\geq$ 0,40~$g$)}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\footnotesize
+\begin{tabular}{lc}
+\toprule
+Variabel & Nilai \\
+\midrule
+Perkelahian massal (\%) & \VYBar \\
+Pangsa desa melapor pencurian (\%) & \VTheftDesc \\
+Stok intensitas: rata-rata & \VGMean \\
+Stok intensitas: simpangan baku & \VGSd \\
+Stok bernilai nol (\% satuan-gelombang) & \VGZeroPct \\
+Guncangan baru bernilai nol (\%) & \VNZeroPct \\
+Penduduk 2010 (rata-rata per satuan) & \VPopMean \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{itemize}\small
+\item Perkelahian massal adalah kejadian yang jarang: sekitar satu dari dua puluh lima satuan per sensus.
+\item Paparan sangat tidak merata; sebagian besar satuan tidak mengalami guncangan baru di antara dua sensus.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Keseimbangan dan batas validitas eksternal}
+\begin{itemize}
+\item Dari \VBalNAll{} ciri sebelum panel, \VBalNSig{} berbeda nyata pada 5\% menurut paparan, lebih dari satu dari dua puluh
+yang wajar karena kebetulan.
+\item Satuan yang lebih terpapar berada di kabupaten yang fraksionalisasi etnisnya lebih rendah dan lebih jarang memiliki
+dewan desa pada 2003.
+\item Efek tetap satuan menyerap tingkat ciri-ciri itu; yang tersisa adalah risiko tren yang berbeda menurut ciri tersebut.
+\item Hasil berlaku untuk desa di zona bahaya tinggi 2011--2024 dengan bobot sama, bukan untuk dampak satu gempa besar.
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Kerangka empiris}
+
+\begin{frame}{Estimasi}
+\[
+y_{it}=\alpha_i+\lambda_{p(i)t}+\beta\,\frac{G_{it}}{\text{SD}(G)}+\sum_{w\neq 2011}\gamma_w\,\mathbf{1}[t=w]\ln P_{i}^{2010}+\varepsilon_{it}
+\]
+\begin{itemize}
+\item $y_{it}$ bernilai 100 bila satuan $i$ melaporkan perkelahian massal pada sensus $t$; $p(i)$ adalah provinsinya.
+\item Model probabilitas linier yang diestimasi dengan OLS, dengan efek tetap satuan $\alpha_i$ dan provinsi $\times$
+gelombang $\lambda_{p(i)t}$.
+\item Penduduk 2010 berinteraksi dengan gelombang agar perubahan konflik boleh berbeda menurut ukuran desa.
+\item Galat baku diklaster per kabupaten; $\beta$ adalah selisih peluang dalam poin persentase per SD stok.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Identifikasi}
+\begin{itemize}
+\item \textbf{Variasi yang dipakai:} perubahan stok guncangan di dalam satuan yang sama, dibandingkan dengan satuan lain di
+provinsi dan sensus yang sama.
+\item \textbf{Asumsi:} tanpa guncangan yang tercatat, konflik di satuan yang lebih terpapar akan berubah sama dengan satuan
+lain di provinsinya.
+\item \textbf{Mengapa masuk akal:} waktu gempa ditentukan proses geofisik, dan lokasi yang permanen diserap efek tetap satuan.
+\item \textbf{Ancaman:} tren yang berbeda di dalam provinsi, pelaporan yang berubah sesudah bencana, dan segelintir gempa
+besar yang mendominasi variasi.
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Hasil}
+
+\begin{frame}{Sebelum hasil: apakah paparan dan desainnya bekerja?}
+\begin{itemize}
+\item \textbf{Sensus mencatat gempanya.} Guncangan baru menaikkan laporan gempa dengan kerugian sebesar \VFsNB{} poin dan
+korban jiwa sebesar \VDeathNB{} poin.
+\item \textbf{Stok penuh lebih lemah} untuk laporan kerugian (\VFsGB), karena jendela ingatan modul bencana hanya mencakup
+gempa baru.
+\item \textbf{Plasebo guncangan sesudah sensus:} tidak nyata di zona 0,40~$g$ (\VLeadB), tetapi negatif dengan PGA di zona
+0,25~$g$ (\VLeadTfNineB). Tren yang sudah menurun belum bisa disingkirkan sepenuhnya.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Hasil utama}
+\small
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & Gelombang & Pulau $\times$ gelombang & Provinsi $\times$ gelombang \\
+\midrule
+\multicolumn{4}{l}{\textit{Zona $\geq$ 0,40~$g$ (\VNUnits{} satuan)}} \\
+Intensitas di atas V & \VFortyMmiWaveB & \VFortyMmiIslandB & \alert{\VFortyMmiProvB} \\
+PGA & \VFortyPgaWaveB & \VFortyPgaIslandB & \VFortyPgaProvB \\
+\multicolumn{4}{l}{\textit{Zona $\geq$ 0,25~$g$ (\VTwentyFiveN{} satuan)}} \\
+Intensitas di atas V & \VTwentyFiveMmiWaveB & \VTwentyFiveMmiIslandB & \VTwentyFiveMmiProvB \\
+PGA & \VTwentyFivePgaWaveB & \VTwentyFivePgaIslandB & \VTwentyFivePgaProvB \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Di sel utama, satu SD stok berasosiasi dengan peluang \VMainAbs{} poin lebih rendah (SE kabupaten \VMainSeD), atau
+\VMainPct\% dari rata-rata.
+\item Tandanya negatif di \VNegCells{} dari \VAllCells{} kombinasi populasi, indeks, dan efek tetap.
+\end{itemize}
+\sumber{Poin persentase per SD stok; kontrol penduduk tidak ditampilkan (lihat lampiran untuk tabel lengkap).}
+\end{frame}
+
+\begin{frame}{Bentuk hubungannya}
+\centering
+\includegraphics[height=0.64\textheight]{fig_v8_binscatter.pdf}
+\sumber{Residual sesudah efek tetap dan kontrol; 20 kelompok berukuran sama. Kelompok di kedua ujung paparan paling
+menentukan kemiringan.}
+\end{frame}
+
+\begin{frame}{Ketahanan}
+\begin{itemize}
+\item Hasil bertahan tanpa kontrol penduduk dan dengan satuan dari silsilah desa 2005 (\VFortyBasisB).
+\item Model nonlinier memberi arah yang sama: Poisson \VPoisPct\% lebih rendah, rasio odds logit bersyarat \VClogitOR.
+\item Seleksi atas faktor tak teramati harus \VOsterDelta{} kali seleksi atas faktor teramati untuk menghapus estimasi
+(Oster 2019, $R_{\max}=1{,}3\tilde R^2$).
+\item Efek tetap kabupaten $\times$ gelombang hanya menyisakan \VFortyDistVar\% variasi paparan, sehingga estimasinya
+(\VFortyDistB) tidak presisi.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kepekaan terhadap tempat}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}\centering
+\includegraphics[height=0.74\textheight]{fig_v8_buang_provinsi.pdf}
+\end{column}
+\begin{column}{0.43\textwidth}
+\begin{itemize}\small
+\item Membuang \VLooNRest{} provinsi bergiliran memberi \VLooRestMin{} sampai \VLooRestMax.
+\item Membuang satu provinsi sisanya memberi \VLooFarB{} [\VLooFarLo; \VLooFarHi].
+\item Tanpa sensus 2021 (pandemi): \VNoTwentyOneB.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Mekanisme: yang turun adalah kegiatan yang butuh banyak orang}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}\centering
+\angkak{$-$\VVilAbs{} pp}{perkelahian antardesa\\(rata-rata \VVilMean\%)}
+\end{column}
+\begin{column}{0.32\textwidth}\centering
+\angkak{$-$\VGotAbs{} pp}{kegiatan bersama oleh\\kebanyakan warga (\VGotMean\%)}
+\end{column}
+\begin{column}{0.32\textwidth}\centering
+\angkak{+\VHelpB{} pp}{bantuan musibah oleh\\sebagian warga}
+\end{column}
+\end{columns}
+\vspace{0.6em}
+\begin{itemize}\small
+\item Perkelahian antardesa turun \VDiffVilGrpAbs{} poin lebih banyak daripada perkelahian antarkelompok warga.
+\item Bantuan oleh kebanyakan warga turun (\VHelpMostB), sedangkan bantuan oleh sebagian warga naik.
+\item Pencurian, yang tidak butuh banyak orang, tidak turun (\VTheftB).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mekanisme: pemeriksaan dari rumah tangga (Susenas)}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}\centering
+\angkak{+\VSusLexpPct\%}{pengeluaran per kapita}
+\end{column}
+\begin{column}{0.32\textwidth}\centering
+\angkak{$-$\VSusKerjaB{} pp}{dewasa yang bekerja\\(rata-rata \VSusKerjaMean\%)}
+\end{column}
+\begin{column}{0.32\textwidth}\centering
+\angkak{+\VSusKorbanRel\%}{rumah tangga korban\\kejahatan, relatif}
+\end{column}
+\end{columns}
+\vspace{0.6em}
+\begin{itemize}\small
+\item Pengeluaran yang naik tidak cocok dengan cerita bahwa pendapatan turun sehingga berkelahi menjadi lebih murah.
+\item Korban kejahatan yang naik menunjukkan bahwa kejahatan secara umum tidak menurun.
+\item Pekerjaan yang turun dan pekerjaan konstruksi yang tidak naik kurang mendukung cerita penyerapan tenaga kerja.
+\end{itemize}
+\sumber{Susenas Kor 2012--2025 ber-ID desa, \VSusNUnits{} satuan; stok dihitung pada tanggal survei.}
+\end{frame}
+
+\begin{frame}{Mekanisme: prediksi dibandingkan data}
+\footnotesize\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{L{3.2cm}L{8.2cm}C{1.0cm}}
+\toprule
+Penjelasan & Yang terlihat & Cocok \\
+\midrule
+Kapasitas aksi kolektif & Antardesa $-$\VVilAbs; partisipasi luas $-$\VGotAbs; bantuan sebagian +\VHelpB & \ya \\
+Solidaritas & Bantuan sebagian naik, tetapi partisipasi luas turun & \kabur \\
+Pendapatan turun & Pengeluaran +\VSusLexpPct\% & \tidak \\
+Penyerapan tenaga kerja & Bekerja $-$\VSusKerjaB{} pp; konstruksi tidak berubah & \tidak \\
+Bantuan dan negara & Bantuan kabupaten +\VAidKabB{} poin, hanya 2011 & \kabur \\
+Pelaporan menurun & Pencurian +\VTheftB; korban rumah tangga +\VSusKorbanB{} pp & \tidak \\
+\bottomrule
+\end{tabular}
+\sumber{Bukti berupa perbandingan luaran sesudah guncangan yang sama, bukan mediasi; jam kerja belum diukur.}
+\end{frame}
+
+\begin{frame}{Heterogenitas: penurunan lebih besar di kabupaten yang lebih beragam}
+\begin{itemize}
+\item Koefisien stok \VFracLo{} pada persentil ke-25 fraksionalisasi etnis kabupaten, dan \VFracHi{} pada persentil ke-75.
+\item Relatif terhadap rata-rata kelompok, penurunannya \VFracRelLo\% di bawah median dan \VFracRelHi\% di atas median.
+\item Interaksi dengan polarisasi tidak nyata, sejalan dengan perebutan barang privat seperti tanah.
+\item Prediksi ini disusun sesudah hasil terlihat, dan fraksionalisasi tidak seimbang terhadap paparan.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Keterbatasan}
+\begin{itemize}
+\item \textbf{Validitas internal.} Hasil peka terhadap satu provinsi, dan tren yang sudah menurun belum tersingkir.
+\item \textbf{Ukuran.} Satu responden per desa melaporkan ada atau tidaknya perkelahian, bukan jumlah atau keparahannya;
+guncangan dimodelkan, bukan kerusakan yang diukur.
+\item \textbf{Waktu.} Sekitar 9\% variasi berasal dari gempa di dalam tahun ingatan, sehingga urutan gempa dan perkelahian
+tidak selalu jelas.
+\item \textbf{Mekanisme.} Butir partisipasi hanya ada 2018--2024, dan buktinya deskriptif.
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Penutup}
+
+\begin{frame}{Ringkasan}
+\begin{itemize}
+\item \textbf{Pertanyaan:} apakah guncangan gempa yang menumpuk mengubah laporan perkelahian massal di desa?
+\item \textbf{Desain:} lima sensus desa, stok guncangan ShakeMap yang meluruh, perbandingan di dalam satuan dan provinsi.
+\item \textbf{Hasil:} satu SD stok berasosiasi dengan peluang \VMainAbs{} poin lebih rendah (\VMainPct\% dari rata-rata),
+kokoh terhadap spesifikasi tetapi peka terhadap tempat.
+\item \textbf{Mekanisme:} perkelahian dan partisipasi luas turun bersama, bantuan oleh segelintir warga bertahan.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kesimpulan dan langkah berikutnya}
+\begin{itemize}
+\item Turunnya laporan perkelahian sesudah gempa jangan dibaca sebagai kohesi yang lebih kuat; ia bisa menandakan warga
+yang makin sulit dikumpulkan.
+\item Program pemulihan yang mengandalkan gotong royong bisa menghadapi partisipasi yang lebih rendah, dan PODES sudah
+mencatat partisipasi itu tanpa perlu survei baru.
+\item \textbf{Berikutnya:} stok yang dihitung pada awal jendela ingatan, jam kerja Susenas, inferensi untuk sedikit
+guncangan efektif, dan paket replikasi.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[standout]
+Terima kasih
+\end{frame}
+
+% =====================================================================
+\appendix
+
+\begin{frame}{Lampiran A1: hasil utama lengkap, intensitas di atas V}
+\centering
+\resizebox*{!}{0.80\textheight}{\input{tab_utama_A}}
+\sumber{SE kecamatan dalam kurung biasa, SE kabupaten dalam kurung siku; kontrol ln penduduk 2010 $\times$ gelombang.}
+\end{frame}
+
+\begin{frame}{Lampiran A2: hasil utama lengkap, PGA}
+\centering
+\resizebox*{!}{0.80\textheight}{\input{tab_utama_B}}
+\sumber{SE kecamatan dalam kurung biasa, SE kabupaten dalam kurung siku; kontrol ln penduduk 2010 $\times$ gelombang.}
+\end{frame}
+
+\begin{frame}{Lampiran B: variabel dan sumber}
+\footnotesize
+\begin{tabular}{L{2.8cm}L{6.9cm}L{2.8cm}}
+\toprule
+Variabel & Definisi & Sumber \\
+\midrule
+Perkelahian massal & 100 bila ada desa anggota melaporkan perkelahian massal dalam setahun terakhir & PODES R1301A \\
+Jenis perkelahian & 100 bila jumlah perkelahian jenis itu lebih dari nol & PODES R1301B \\
+Partisipasi dan bantuan & Kebanyakan atau sebagian warga ikut kegiatan bersama dan membantu warga yang tertimpa musibah
+& PODES R809/R808 (2018--2024) \\
+Stok guncangan & Jumlah intensitas di atas V (atau PGA) gempa sejak 2000, bobot meluruh 72 bulan & USGS ShakeMap \\
+Penduduk 2010 & Log penduduk SP2010 atas desa anggota & SP2010 \\
+Fraksionalisasi & Indeks etnis kabupaten dari SP2000 & Bazzi dan Gudgeon (2021) \\
+Luaran rumah tangga & Pengeluaran per kapita, pangsa bekerja, korban kejahatan & Susenas Kor \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Lampiran C: stabilitas koefisien (Oster 2019)}
+\begin{itemize}
+\item Efek tetap satuan dan gelombang ada di kedua regresi; kontrol yang ditambah adalah provinsi $\times$ gelombang dan
+penduduk.
+\item $\delta$ untuk $\beta=0$ sebesar \VOsterDelta, dengan rentang \VOsterDeltaMin--\VOsterDeltaMax{} di semua set kontrol
+dan indeks.
+\item Koefisien terkoreksi pada $\delta=1$ sebesar \VOsterBeta.
+\item Dengan $R_{\max}=1$, $\delta$ hanya \VOsterDeltaOne.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Pertanyaan yang sering muncul (1)}
+\begin{itemize}
+\item \textbf{Mengapa TWFE biasa?} Paparannya stok kontinu yang naik dan meluruh, bukan perlakuan biner yang diadopsi
+bertahap; perbandingannya dilakukan di dalam satuan dan provinsi.
+\item \textbf{Mengapa waktu paruh 72 bulan?} Ini pilihan kami, di dalam rentang persistensi dampak bencana di literatur:
+preferensi dan kepercayaan berubah sampai empat atau lima tahun (Cassar dkk.\ 2017).
+\item \textbf{Apakah gempa baru lebih penting?} Guncangan baru (\VTimYNB) dan stok lama (\VTimYLB) tidak berbeda
+($p\VTimYEqP$); asosiasinya tidak meluruh.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Pertanyaan yang sering muncul (2)}
+\begin{itemize}
+\item \textbf{Bukankah ini hanya soal pelaporan?} Pencurian dalam wawancara yang sama tidak turun, dan rumah tangga di
+Susenas melaporkan lebih banyak korban kejahatan.
+\item \textbf{Bagaimana dengan COVID-19?} Tanpa sensus 2021 estimasinya \VNoTwentyOneB{} ($p\VNoTwentyOnePD$).
+\item \textbf{Bagaimana dengan bantuan?} Pada 2011 guncangan baru berasosiasi dengan bantuan pemerintah kabupaten
+(+\VAidKabB{} poin dari \VAidKabMean\%), tetapi satu gelombang tidak cukup untuk melihat dampaknya pada sengketa.
+\end{itemize}
+\end{frame}
+
+\end{document}
