@@ -1,0 +1,21 @@
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Hazard $\geq$ 0.40 $g$} & \multicolumn{2}{c}{Hazard $\geq$ 0.25 $g$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Intensity & PGA & Intensity & PGA \\
+\midrule
+Coefficient (Table~\ref{tab:main}) & $-$1.52 & $-$1.46 & $-$0.52 & $-$0.51 \\[3pt]
+\multicolumn{5}{l}{\textit{Panel A. Standard error [$p$-value], district clusters}} \\
+Cluster-robust (CR1), $t(G-1)$ & 0.66 [0.022] & 0.72 [0.045] & 0.28 [0.060] & 0.29 [0.075] \\
+Jackknife (CV3), $t(G-1)$ & 0.82 [0.065] & 0.88 [0.101] & 0.30 [0.087] & 0.31 [0.105] \\
+Wild cluster bootstrap, WCR-C: $p$ & 0.032 & 0.046 & 0.065 & 0.079 \\
+Wild cluster bootstrap, WCR-S: $p$ & 0.032 & 0.045 & 0.066 & 0.081 \\[3pt]
+\multicolumn{5}{l}{\textit{Panel B. Where the identifying variation lies}} \\
+Districts & 127 & 127 & 275 & 275 \\
+Districts with a positive stock & 106 & 127 & 223 & 275 \\
+Effective number of districts & 21 & 23 & 33 & 29 \\
+Districts holding half of the exposure variation & 8 & 9 & 13 & 12 \\
+Share of exposure variation, largest province & 0.37 & 0.36 & 0.24 & 0.19 \\
+Coefficient range, one district excluded & $-$1.77 to $-$0.92 & $-$1.73 to $-$0.86 & $-$0.60 to $-$0.31 & $-$0.58 to $-$0.30 \\
+\bottomrule
+\end{tabular}

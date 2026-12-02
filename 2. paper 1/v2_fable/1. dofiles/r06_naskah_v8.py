@@ -132,7 +132,7 @@ def main_table(POPS_T, NAME_T):
         L.append("Stock (per SD) & " + " & ".join(fs(r.b, r.p_t_kab) for r in R) + " \\\\")
         L.append(" & " + " & ".join(f"({f(r.se_kec)})" for r in R) + " \\\\")
         L.append(" & " + " & ".join(f"[{f(r.se_kab)}]" for r in R) + " \\\\")
-        L.append("95\\% CI (district) & " + " & ".join(f"{f(r.ci_bawah, 1)}, {f(r.ci_atas, 1)}" for r in R) + " \\\\")
+        L.append("95\\% CI (district) & " + " & ".join(f"{f(r.ci_bawah, 2)}, {f(r.ci_atas, 2)}" for r in R) + " \\\\")
         L.append("SD of stock & " + " & ".join(f(r.sd_g, 3) for r in R) + " \\\\")
         FR = [cell(FIT, populasi=p, indeks=k, spek=s) for p, s in cols]                   # D191: fit statistics (q52)
         L.append("R$^2$ & " + " & ".join(f(r.r2, 3) for r in FR) + " \\\\")
@@ -186,6 +186,10 @@ Q48B = pd.read_csv(TAB / "q48/q48_buang.csv")
 Q48L = pd.read_csv(TAB / "q48/q48_lead.csv")
 Q44 = pd.read_csv(TAB / "q44/q44_hasil.csv")
 Q58 = pd.read_csv(TAB / "q58/q58_hasil.csv")        # D217: hazard-class x wave fixed effects
+Q61 = pd.read_csv(TAB / "q61/q61_hasil.csv")        # D221: urban x wave fixed effects
+Q62 = pd.read_csv(TAB / "q62/q62_hasil.csv")        # D222: half-life of the stock
+assert all(abs(cell(Q61, populasi=p, indeks=k, spek="F2").b - cell(MC, populasi=p, indeks=k, spek=2).b) < 1e-9 for p, k in rob_cols)
+assert all(abs(cell(Q62, populasi=p, indeks=k, waktu_paruh_bln=72).b - cell(MC, populasi=p, indeks=k, spek=2).b) < 1e-9 for p, k in rob_cols)
 assert all(abs(cell(Q58, populasi=p, indeks=k, spek="F2").b - cell(MC, populasi=p, indeks=k, spek=2).b) < 1e-9 for p, k in rob_cols)
 assert all(abs(cell(Q48B, populasi=p, indeks=k, uji="utama").b - cell(MC, populasi=p, indeks=k, spek=2).b) < 1e-9 for p, k in rob_cols)
 
@@ -213,6 +217,8 @@ PANELS = [
         ("District $\\times$ wave instead of province $\\times$ wave", lambda p, k: cell(Q40, sampel="sp2010", populasi=p, indeks=k, spek=4, kontrol_pend2010=True)),
         ("Hazard class $\\times$ wave added", lambda p, k: cell(Q58, populasi=p, indeks=k, spek="Hb")),
         ("Province $\\times$ hazard class $\\times$ wave", lambda p, k: cell(Q58, populasi=p, indeks=k, spek="Hc")),
+        ("Urban $\\times$ wave added", lambda p, k: cell(Q61, populasi=p, indeks=k, spek="Ka")),
+        ("Province $\\times$ urban $\\times$ wave", lambda p, k: cell(Q61, populasi=p, indeks=k, spek="Kb")),
         ("Units anchored in 2005 villages", lambda p, k: cell(B05, populasi=p, indeks=k, spek=2))]),
     ("Panel B. Census period", [                      # D192: province exclusions moved to the leave-one-province-out figure (q53)
         ("Without the 2021 census", lambda p, k: cell(Q48B, populasi=p, indeks=k, uji="tanpa_2021"))]),
@@ -220,8 +226,11 @@ PANELS = [
         ("Shaking before the next census (placebo)", lambda p, k: cell(Q48L, populasi=p, indeks=k, koef="lead_N_t+1")),
         ("Stock, same regression", lambda p, k: cell(Q48L, populasi=p, indeks=k, koef="G_t"))]),
     ("Panel D. Functional form", [
-        ("Poisson, unit fixed effects (log points)", lambda p, k: q44r("PPML", p, k)),
+        ("Poisson (log points)", lambda p, k: q44r("PPML", p, k)),
         ("Conditional logit (log odds)", lambda p, k: q44r("CLOGIT", p, k))]),
+    ("Panel E. Half-life of the stock", [
+        ("36 months", lambda p, k: cell(Q62, populasi=p, indeks=k, waktu_paruh_bln=36)),
+        ("144 months", lambda p, k: cell(Q62, populasi=p, indeks=k, waktu_paruh_bln=144))]),
 ]
 L = ["\\begin{tabular}{lcccc}", "\\toprule",
      " & \\multicolumn{2}{c}{" + POPLAB["PU040"] + "} & \\multicolumn{2}{c}{" + POPLAB["PU025"] + "} \\\\",
@@ -232,7 +241,9 @@ for pan, rows in PANELS:
         R = [fn(p, k) for p, k in rob_cols]
         L.append(lab + " & " + " & ".join(fs(r.b, pkab(r)) for r in R) + " \\\\")
         L.append(" & " + " & ".join(f"({f(r.se_kec)}) [{f(r.se_kab)}]" for r in R) + " \\\\")
-        if lab.startswith("District") or "azard class" in lab:
+        if lab.startswith("Main specification"):
+            L.append("\\quad Share of exposure variance left & " + " & ".join(f(cell(Q40, sampel="sp2010", populasi=p, indeks=k, spek=2, kontrol_pend2010=True).pangsa_var_sisa, 2) for p, k in rob_cols) + " \\\\")
+        if lab.startswith("District") or "azard class" in lab or "rban" in lab:
             L.append("\\quad Share of exposure variance left & " + " & ".join(f(fn(p, k).pangsa_var_sisa, 2) for p, k in rob_cols) + " \\\\")
         if lab.startswith("Stock, same") or lab.startswith("Shaking before"):
             if lab.startswith("Stock, same"):
@@ -551,6 +562,82 @@ r = cell(Q58, populasi="PU040", indeks="MMI_SM", spek="Hc")
 mac("VHzCellB", f(r.b)); mac("VHzCellPD", fpm(r.p_kab)); mac("VHzCellShare", f(100 * r.pangsa_var_sisa, 0))
 r = cell(Q58, populasi="PU040", indeks="PGA_SM", spek="Hb"); mac("VHzNineB", f(r.b))
 r = cell(Q58, populasi="PU025", indeks="MMI_SM", spek="Hb"); mac("VHzTfB", f(r.b)); mac("VHzTfPD", fpm(r.p_kab))
+# D219: inference with few effective shocks (q59, q59b)
+Q59 = pd.read_csv(TAB / "q59/q59_hasil.csv"); Q59B = pd.read_csv(TAB / "q59/q59b_boottest.csv"); Q59L = pd.read_csv(TAB / "q59/q59_leverage.csv")
+assert all(abs(cell(Q59, populasi=p, indeks=k).b - cell(MC, populasi=p, indeks=k, spek=2).b) < 1e-7 for p, k in rob_cols)
+assert all(abs(cell(Q59B, populasi=p, indeks=k).b - cell(MC, populasi=p, indeks=k, spek=2).b) < 1e-6 for p, k in rob_cols)
+r = cell(Q59, populasi="PU040", indeks="MMI_SM"); rb = cell(Q59B, populasi="PU040", indeks="MMI_SM")
+mac("VCvThreeSe", f(r.se_cv3)); mac("VCvThreePD", fpm(r.p_cv3)); mac("VWcrCPD", fpm(rb.p_wcr_c)); mac("VWcrSPD", fpm(rb.p_wcr_s))
+mac("VGStar", f(r.G_star, 0)); mac("VNKab", fi(r.G_kab))
+mac("VLevHalf", {6: "six", 7: "seven", 8: "eight", 9: "nine"}.get(int(r.n_kab_lev50), str(int(r.n_kab_lev50))))
+mac("VLevTop", f(100 * Q59L.query("populasi == 'PU040' and indeks == 'MMI_SM'").pangsa.max(), 0))
+mac("VJkMin", f(r.b_jk_min)); mac("VJkMax", f(r.b_jk_max))
+L = ["\\begin{tabular}{lcccc}", "\\toprule",
+     " & \\multicolumn{2}{c}{" + POPLAB["PU040"] + "} & \\multicolumn{2}{c}{" + POPLAB["PU025"] + "} \\\\",
+     "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}", " & Intensity & PGA & Intensity & PGA \\\\", "\\midrule"]
+RR = [(cell(Q59, populasi=p, indeks=k), cell(Q59B, populasi=p, indeks=k),
+       Q59L[(Q59L.populasi == p) & (Q59L.indeks == k)].pangsa.max()) for p, k in rob_cols]
+L.append("Coefficient (Table~\\ref{tab:main}) & " + " & ".join(f(a.b) for a, _, _ in RR) + " \\\\[3pt]")
+L.append("\\multicolumn{5}{l}{\\textit{Panel A. Standard error [$p$-value], district clusters}} \\\\")
+L.append("Cluster-robust (CR1), $t(G-1)$ & " + " & ".join(f"{f(a.se_cr1)} [{f(a.p_cr1, 3)}]" for a, _, _ in RR) + " \\\\")
+L.append("Jackknife (CV3), $t(G-1)$ & " + " & ".join(f"{f(a.se_cv3)} [{f(a.p_cv3, 3)}]" for a, _, _ in RR) + " \\\\")
+L.append("Wild cluster bootstrap, WCR-C: $p$ & " + " & ".join(f(b.p_wcr_c, 3) for _, b, _ in RR) + " \\\\")
+L.append("Wild cluster bootstrap, WCR-S: $p$ & " + " & ".join(f(b.p_wcr_s, 3) for _, b, _ in RR) + " \\\\[3pt]")
+L.append("\\multicolumn{5}{l}{\\textit{Panel B. Where the identifying variation lies}} \\\\")
+L.append("Districts & " + " & ".join(fi(a.G_kab) for a, _, _ in RR) + " \\\\")
+L.append("Districts with a positive stock & " + " & ".join(fi(a.n_kab_stok_pos) for a, _, _ in RR) + " \\\\")
+L.append("Effective number of districts & " + " & ".join(f(a.G_star, 0) for a, _, _ in RR) + " \\\\")
+L.append("Districts holding half of the exposure variation & " + " & ".join(fi(a.n_kab_lev50) for a, _, _ in RR) + " \\\\")
+L.append("Share of exposure variation, largest province & " + " & ".join(f(c_, 2) for _, _, c_ in RR) + " \\\\")
+L.append("Coefficient range, one district excluded & " + " & ".join(f"{f(a.b_jk_min)} to {f(a.b_jk_max)}" for a, _, _ in RR) + " \\\\")
+L += ["\\bottomrule", "\\end{tabular}"]
+write("inferensi", L)
+
+# D220: mechanism outcomes without the province that supplies most of the variation (q60)
+Q60 = pd.read_csv(TAB / "q60/q60_hasil.csv")
+MT = [("Mass fight between groups of residents", "konflik_grp", 1, 2), ("Mass fight between villages", "konflik_vil", 1, 2),
+      ("Theft", "kej_theft", 1, 2), ("Community activities, most residents", "gotong_umum_mayoritas", 1, 2),
+      ("Help in misfortune, any residents", "gotong_musibah_ada", 1, 2), ("Help in misfortune, most residents", "gotong_musibah_mayoritas", 1, 2),
+      ("Log per-capita expenditure (Susenas)", "lexp", 1, 3), ("Adults employed, \\% (Susenas)", "kerja_share", 100, 2),
+      ("Household with a crime victim, \\% (Susenas)", "korban_any", 100, 2)]
+L = ["\\begin{tabular}{lcccccc}", "\\toprule", " & \\multicolumn{2}{c}{All units} & \\multicolumn{4}{c}{Excluding one province} \\\\",
+     "\\cmidrule(lr){2-3}\\cmidrule(lr){4-7}", "Outcome & Coef. & SE & Coef. & SE & Mean & Units \\\\", "\\midrule"]
+for lab, o, sc, d in MT:
+    a = cell(Q60, populasi="PU040", luaran=o, uji="penuh")
+    b = cell(Q60, populasi="PU040", luaran=o, uji="tanpa_prov72")
+    L.append(f"{lab} & {fs(a.b * sc, a.p_kab, d)} & [{f(a.se_kab * sc, d)}] & {fs(b.b * sc, b.p_kab, d)} & [{f(b.se_kab * sc, d)}] & "
+             f"{f(b.rata * sc, d)} & {fi(b.n_satuan)} \\\\")
+L += ["\\bottomrule", "\\end{tabular}"]
+write("mek_tanpa", L)
+
+
+def _q60(o, uji="tanpa_prov72"):
+    return cell(Q60, populasi="PU040", luaran=o, uji=uji)
+
+
+r = _q60("konflik_vil"); mac("VNpVilB", f(r.b)); mac("VNpVilPD", fpm(r.p_kab))
+r = _q60("gotong_umum_mayoritas"); mac("VNpGotB", f(r.b)); mac("VNpGotPD", fpm(r.p_kab))
+r = _q60("gotong_musibah_ada"); mac("VNpHelpB", f(r.b)); mac("VNpHelpPD", fpm(r.p_kab))
+r = _q60("lexp"); mac("VNpLexpPct", f(100 * r.b, 1)); mac("VNpLexpPD", fpm(r.p_kab))
+r = _q60("korban_any"); mac("VNpKorbanB", f(100 * r.b)); mac("VNpKorbanPD", fpm(r.p_kab))
+
+# D221 / D222 macros
+r = cell(Q61, populasi="PU040", indeks="MMI_SM", spek="Ka"); mac("VUrbB", f(r.b)); mac("VUrbPD", fpm(r.p_kab))
+r = cell(Q61, populasi="PU040", indeks="MMI_SM", spek="Kb"); mac("VUrbCellB", f(r.b)); mac("VUrbCellPD", fpm(r.p_kab))
+_k = pd.read_csv(TAB / "q61/q61_kelas.csv")
+mac("VNUrban", fi(_k[(_k.populasi == "PU040") & (_k.kota == 1)].n_satuan.iloc[0]))
+r = cell(Q62, populasi="PU040", indeks="MMI_SM", waktu_paruh_bln=36); mac("VHlShortB", f(r.b)); mac("VHlShortPD", fpm(r.p_kab))
+r = cell(Q62, populasi="PU040", indeks="MMI_SM", waktu_paruh_bln=144); mac("VHlLongB", f(r.b)); mac("VHlLongPD", fpm(r.p_kab))
+
+# D218 macros for the revised text
+mac("VMainVar", f(100 * cell(Q40, sampel="sp2010", populasi="PU040", indeks="MMI_SM", spek=2, kontrol_pend2010=True).pangsa_var_sisa, 0))
+r = cell(Q48L, populasi="PU025", indeks="PGA_SM", koef="G_t"); mac("VLeadTfNineGB", f(r.b))
+r = cell(pd.read_csv(TAB / "q50/q50_hasil.csv"), populasi="PU025", luaran="konstruksi_share", indeks="MMI_SM", uji="utama")
+mac("VSusKonsTfB", f(100 * r.b)); mac("VSusKonsTfMean", f(100 * r.rata, 2)); mac("VSusKonsTfPD", fpm(r.p_kab))
+r = cell(Q46, populasi="PU040", luaran="gotong_musibah_ada", indeks="MMI_SM", spek="F2"); mac("VHelpMean", f(r.rata, 1))
+mac("VNClustPois", fi(cell(Q44, model="PPML", pu=1, indeks="MMI_SM", klaster="kab").n_klaster))
+_w = pd.read_csv(TAB / "q51/q51_ringkas.csv")
+mac("VWinShare", f(100 * _w[(_w.populasi == "PU040") & (_w.indeks == "MMI_SM") & (_w.wave.astype(str) == "all")].cov_share_W_in_resid.iloc[0], 0))
 mac("VHzNClass", {2: "two", 3: "three", 4: "four", 5: "five"}[int(pd.read_csv(TAB / "q58/q58_kelas.csv").query("populasi == 'PU040'").shape[0])])
 
 # descriptive statistics (Data section)
@@ -725,18 +812,18 @@ FA = [("Mass fight between groups of residents", "konflik_grp"), ("Mass fight be
       ("Help in misfortune, most residents", "gotong_musibah_mayoritas")]
 FB = [("Log per-capita expenditure", "lexp", 1, 3), ("Adults employed (\\%)", "kerja_share", 100, 2),
       ("Household with a crime victim (\\%)", "korban_any", 100, 2)]
-L = ["\\begin{tabular}{lccccccc}", "\\toprule",
-     " & \\multicolumn{3}{c}{" + POPLAB["PU040"] + "} & \\multicolumn{3}{c}{" + POPLAB["PU025"] + "} & \\\\",
-     "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}", "Outcome & Coef. & SE & Mean & Coef. & SE & Mean & Years \\\\", "\\midrule",
-     "\\multicolumn{8}{l}{\\textit{Panel A. Village census (PODES), reported by village officials}} \\\\"]
+L = ["\\begin{tabular}{lccccccccc}", "\\toprule",
+     " & \\multicolumn{4}{c}{" + POPLAB["PU040"] + "} & \\multicolumn{4}{c}{" + POPLAB["PU025"] + "} & \\\\",
+     "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}", "Outcome & Coef. & SE & Mean & $N$ & Coef. & SE & Mean & $N$ & Years \\\\", "\\midrule",
+     "\\multicolumn{10}{l}{\\textit{Panel A. Village census (PODES), reported by village officials}} \\\\"]
 for lab, o in FA:
     R = [cell(Q46, populasi=p, luaran=o, indeks="MMI_SM", spek="F2") for p in ("PU040", "PU025")]
-    L.append(lab + " & " + " & ".join(f"{fs(r.b, r.p_kab)} & ({f(r.se_kec)}) [{f(r.se_kab)}] & {f(r.rata, 2)}" for r in R)
+    L.append(lab + " & " + " & ".join(f"{fs(r.b, r.p_kab)} & ({f(r.se_kec)}) [{f(r.se_kab)}] & {f(r.rata, 2)} & {fi(r.n_obs)}" for r in R)
              + f" & {R[0].gelombang.split('-')[0]}--{R[0].gelombang.split('-')[-1]} \\\\")
-L.append("\\multicolumn{8}{l}{\\textit{Panel B. Household survey (Susenas), reported by households}} \\\\")
+L.append("\\multicolumn{10}{l}{\\textit{Panel B. Household survey (Susenas), reported by households}} \\\\")
 for lab, o, sc, d in FB:
     R = [cell(SU2, populasi=p, luaran=o) for p in ("PU040", "PU025")]
-    L.append(lab + " & " + " & ".join(f"{fs(r.b * sc, r.p_kab, d)} & ({f(r.se_kec * sc, d)}) [{f(r.se_kab * sc, d)}] & {f(r.rata * sc, d)}" for r in R)
+    L.append(lab + " & " + " & ".join(f"{fs(r.b * sc, r.p_kab, d)} & ({f(r.se_kec * sc, d)}) [{f(r.se_kab * sc, d)}] & {f(r.rata * sc, d)} & {fi(r.n_obs)}" for r in R)
              + f" & {SUY[o].split(' ')[0]} \\\\")
 L += ["\\bottomrule", "\\end{tabular}"]
 write("mekanisme_fokus", L)
