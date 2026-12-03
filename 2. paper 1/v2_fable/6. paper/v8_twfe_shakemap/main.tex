@@ -23,7 +23,7 @@
 \setcounter{mincomprange}{100}\setcounter{maxcomprange}{100000}\setcounter{mincompwidth}{10}
 \DeclareFieldFormat[article,incollection,inproceedings,inbook]{pages}{\mkcomprange{#1}}
 \input{tables/angka_v8}
-\newcommand{\fittab}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{#1}}}
+\newcommand{\fittab}[1]{\setbox0\hbox{\input{#1}}\typeout{FITTAB #1: \the\wd0\space of \the\linewidth}\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{#1}}}
 \newcommand{\tabnotes}[1]{\par\vspace{3pt}\begin{minipage}{\linewidth}\footnotesize\setstretch{1.0}\textit{Notes:} #1\end{minipage}}
 
 \title{Earthquakes and Communal Conflict:\\ Evidence from Indonesian Villages\thanks{Faculty of Economics and Business, Universitas Indonesia. Draft v8, revised 2 December 2026. The project pre-registered earlier designs of this study; the analyses reported here depart from those plans and are exploratory. The plans, their hashes, and a dated log of every deviation are part of the replication package.}}
@@ -228,9 +228,9 @@ All of these outcomes share the variation that identifies the main estimate. Exc
 \centering
 \caption{Earthquake shaking, collective activity, and household outcomes: linear models, units of Table~\ref{tab:main}}
 \label{tab:mech}
-\small
+\small\setlength{\tabcolsep}{4pt}
 \fittab{tables/tab_v8_mekanisme_fokus}
-\tabnotes{Each row is a separate regression of equation~\eqref{eq:main} with the stated outcome on the stock of intensity above V per standard deviation, with unit and province-by-wave (Panel B: province-by-year) fixed effects and the population controls of Table~\ref{tab:main}. Panel A: PODES items, 100 for binary items, unit means over villages that answered, estimated on the unit-waves where the item is observed. Panel B: unit-year means of Susenas households (Appendix Table~\ref{tab:susenas}), with the stock evaluated at the survey dates and scaled by its standard deviation over the unit-years used; expenditure in log points. The rows are the outcomes for which the framework (Section~\ref{sec:framework}) makes a prediction; every other census and survey item is reported in Appendix Tables~\ref{tab:mechall} and~\ref{tab:susenas}. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\tabnotes{Each row is a separate regression of equation~\eqref{eq:main} with the stated outcome on the stock of intensity above V per standard deviation, with unit and province-by-wave (Panel B: province-by-year) fixed effects and the population controls of Table~\ref{tab:main}. Panel A: PODES items, 100 for binary items, unit means over villages that answered, estimated on the unit-waves where the item is observed. Panel B: unit-year means of Susenas households (Appendix Table~\ref{tab:susenas}), with the stock evaluated at the survey dates and scaled by its standard deviation over the unit-years used; expenditure in log points. The rows are the outcomes for which the framework (Section~\ref{sec:framework}) makes a prediction; every other census and survey item is reported in Appendix Tables~\ref{tab:mechall} and~\ref{tab:susenas}. $N$: unit-waves (Panel A) or unit-years (Panel B) used in each regression. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
 \end{table}
 
 

@@ -12,7 +12,7 @@ E & Heterogeneity and Balance \\
 F & Appendix Figures and Tables \\
 \end{tabular}
 
-\clearpage
+\bigskip
 \section{The Hazard Map and the Exposure Measure}\label{app:hazard}
 
 \subsection{The 2010 seismic hazard map}
@@ -252,6 +252,7 @@ Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN
 \centering
 \caption{Inference with district clusters and the concentration of identifying variation: main specification}
 \label{tab:inference}
+\setlength{\tabcolsep}{4pt}
 \footnotesize
 \fittab{tables/tab_v8_inferensi}
 \tabnotes{This table asks whether district-clustered standard errors overstate precision when a few districts carry most of the identifying variation. Main specification of Table~\ref{tab:main}, column 3 (high-hazard zone) and column 6 (wider zone), for both exposure measures. Panel A: standard errors and $p$-values with district clusters. CR1: conventional cluster-robust variance. CV3: jackknife variance from re-estimating the model with each district dropped \citep{MacKinnonNielsenWebb2023}. WCR-C and WCR-S: restricted wild cluster bootstrap with Webb weights and 9,999 replications, the second with jackknifed scores in the bootstrap data-generating process. Panel B: districts with a positive stock in any census; effective number of districts as in \citet{CarterSchnepelSteigerwald2017}, from each district's share of the residualized exposure sum of squares; share of that sum of squares held by the province with the largest share; range of the coefficient when one district at a time is excluded.}
@@ -261,6 +262,7 @@ Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN
 \centering
 \caption{Coefficient stability: shaking stock and reported mass fights, hazard $\geq$ 0.40~$g$}
 \label{tab:oster}
+\setlength{\tabcolsep}{4pt}
 \small
 \fittab{tables/tab_v8_oster}
 \tabnotes{This table asks how strong selection on unobserved factors related to shaking would have to be to explain the estimate. Bias-adjusted estimates of \citet{Oster2019}. Both regressions include unit and wave fixed effects; the controlled regression adds the stated controls interacted with wave (row 1 is Table~\ref{tab:main}, column 3). Row 2 adds eleven village characteristics from the 2003 census and row 3 adds district ethnic fractionalization and polarization, on the units with these characteristics observed; both regressions use the same units. Coefficients per standard deviation of the stock; $R^2$ within units. $\delta$: ratio of selection on unobserved to selection on observed factors at which the bias-adjusted coefficient is zero; $\beta^{*}$: bias-adjusted coefficient when the ratio is one; $R_{\max}$: maximum attainable $R^2$.}
@@ -278,6 +280,7 @@ Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN
 \centering
 \caption{New shaking and the older stock: linear probability models, province-by-wave effects, 2011--2024}
 \label{tab:timing}
+\setlength{\tabcolsep}{4pt}
 \small
 \fittab{tables/tab_v8_waktu}
 \tabnotes{This table asks whether recent and older shaking have different associations with reported fights. New shaking: earthquakes between the previous census and this one; older stock: the rest of the stock, with weights halving every 72 months. Both per standard deviation of the stock, entered jointly; intensity above V. Unit and province-by-wave fixed effects and the population controls of Table~\ref{tab:main}, on the units of Table~\ref{tab:main}. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets; the test of equality uses district clusters. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
@@ -296,6 +299,7 @@ Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN
 \centering
 \caption{Earthquake shaking and the census record of earthquakes: linear probability models, 2011--2024}
 \label{tab:firststage}
+\setlength{\tabcolsep}{4pt}
 \small
 \fittab{tables/tab_v8_tahap1}
 \tabnotes{This table checks that the stock measures shaking that villages experienced, using the census's own record of earthquakes. Outcomes: 100 if an earthquake with losses (columns 1, 4) or an earthquake death (2, 5) is reported in the disaster recall window of the census, and the inverse hyperbolic sine of the number of earthquakes reported (3, 6); unit means over villages that answered. Panel A: the stock alone; Panel B: new shaking since the previous census and the older stock, entered jointly, both per standard deviation of the stock. Intensity above V; unit and province-by-wave fixed effects and the population controls of Table~\ref{tab:main}, on the units of Table~\ref{tab:main}. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
@@ -305,6 +309,7 @@ Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN
 \centering
 \caption{Earthquake shaking and all comparable census items: linear probability models, province-by-wave effects, units of Table~\ref{tab:main}}
 \label{tab:mechall}
+\setlength{\tabcolsep}{4pt}
 \small
 \fittab{tables/tab_v8_mekanisme}
 \tabnotes{This table reports every comparable census item, so that the outcomes in Table~\ref{tab:mech} are not a selected subset. Each row is a separate regression of equation~\eqref{eq:main}, with the stated outcome (100 for binary items; unit means over villages that answered) on the stock of intensity above V per standard deviation, on the units and with the population controls of Table~\ref{tab:main}. Unit and province-by-wave fixed effects, estimated on the unit-waves where the item is observed. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Waves: first and last census in which the item is asked in comparable form. All fight types and crimes recorded in comparable form are shown. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
@@ -314,6 +319,7 @@ Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN
 \centering
 \caption{Earthquake shaking and household outcomes in Susenas: linear models, hazard $\geq$ 0.40~$g$, 2012--2025}
 \label{tab:susenas}
+\setlength{\tabcolsep}{4pt}
 \small
 \fittab{tables/tab_v8_susenas}
 \tabnotes{This table reports every household outcome built from Susenas, so that the outcomes in Table~\ref{tab:mech} are not a selected subset. Each row is a separate regression of equation~\eqref{eq:main} on unit-year means of the stated household outcome from the core module of the national socioeconomic survey (Susenas): the March round in 2015--2025 and the full-year sample of four pooled quarterly rounds in 2012--2014, with unit and province-by-year fixed effects and the logarithm of 2010 population interacted with year. Households are linked to the units of Table~\ref{tab:main} through the village identifier of the survey files obtained from BPS; unit-year means weight households by the survey weights. The stock of intensity above V is evaluated on 1 March (2015--2025) or averaged over the first days of March, June, September and December (2012--2014), and scaled by its standard deviation over the unit-years used. Units observed in only one year are dropped. Shares and indicators in percent; expenditure in log points. Construction: main job in construction, from 2017, when the industry code lists identify construction. Years: first and last survey year with the item (number of years). Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
@@ -332,6 +338,7 @@ Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN
 \centering
 \caption{Earthquake shaking and aid after disasters: linear probability models, 2011 census cross-section}
 \label{tab:aid}
+\setlength{\tabcolsep}{4pt}
 \small
 \fittab{tables/tab_v8_bantuan}
 \tabnotes{This table asks whether aid followed shaking, using the only census that records its sources. Outcomes: 100 if the village reports a disaster with losses in the past three years (column 1), aid from the stated source after a disaster (2--7), and an earthquake as the worst disaster (8); unit means over villages that answered. Regressors: shaking between the 2008 and 2011 censuses and the older stock, per standard deviation of the stock; intensity above V. Province fixed effects and the logarithm of 2010 population; units of Table~\ref{tab:main}. Aid indicators and the worst-disaster indicator are zero for villages reporting no disaster. Column 8 excludes units with no valid responses to the worst-disaster item. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
@@ -341,6 +348,7 @@ Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN
 \centering
 \caption{Balance: characteristics measured before the panel and the mean shaking stock, OLS within provinces}
 \label{tab:balance}
+\setlength{\tabcolsep}{4pt}
 \small
 \fittab{tables/tab_v8_seimbang}
 \tabnotes{This table shows how units with more and less shaking differed before the panel. Each cell is a separate cross-section regression of the characteristic on the unit's mean stock of intensity above V over 2011--2024 (per standard deviation of the stock), with province fixed effects; units of Table~\ref{tab:main} with the characteristic observed. Characteristics from 2003 are means over the 2003 villages of the unit's parent units in the 2003 crosswalk; fractionalization and polarization are district indices from the 2000 Population Census on 2010 boundaries. Standard errors clustered by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
@@ -359,6 +367,7 @@ Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN
 \centering
 \caption{Heterogeneity relative to group means, hazard $\geq$ 0.40~$g$}
 \label{tab:prop}
+\setlength{\tabcolsep}{4pt}
 \small
 \fittab{tables/tab_v8_proporsional}
 \tabnotes{This table expresses the heterogeneity relative to each group's mean outcome. Units split at the median of fractionalization and polarization and at 0.5 for village shares from the 2003 census. One regression per moderator of the mass-fight indicator on the stock (intensity above V, per standard deviation) and its interaction with the high group, with unit and province-by-wave effects and the population controls. Coefficient / mean: the coefficient in each group divided by the group's mean outcome (fractions). Difference: high minus low, with a delta-method standard error that treats the means as fixed. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}

@@ -819,24 +819,26 @@ write("susenas", L)
 # ── D205: focused mechanism table for the main text (outcomes tied to the framework's predictions, any sign) ──────
 SU2 = pd.read_csv(TAB / "q50/q50_hasil.csv")
 SU2 = SU2[(SU2.indeks == "MMI_SM") & (SU2.uji == "utama")]
-FA = [("Mass fight between groups of residents", "konflik_grp"), ("Mass fight between villages", "konflik_vil"), ("Theft", "kej_theft"),
+FA = [("Fight between groups of residents", "konflik_grp"), ("Fight between villages", "konflik_vil"), ("Theft", "kej_theft"),
       ("Community activities, most residents", "gotong_umum_mayoritas"), ("Help in misfortune, any residents", "gotong_musibah_ada"),
       ("Help in misfortune, most residents", "gotong_musibah_mayoritas")]
 FB = [("Log per-capita expenditure", "lexp", 1, 3), ("Adults employed (\\%)", "kerja_share", 100, 2),
       ("Household with a crime victim (\\%)", "korban_any", 100, 2)]
-L = ["\\begin{tabular}{lccccccccc}", "\\toprule",
-     " & \\multicolumn{4}{c}{" + POPLAB["PU040"] + "} & \\multicolumn{4}{c}{" + POPLAB["PU025"] + "} & \\\\",
-     "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}", "Outcome & Coef. & SE & Mean & $N$ & Coef. & SE & Mean & $N$ & Years \\\\", "\\midrule",
-     "\\multicolumn{10}{l}{\\textit{Panel A. Village census (PODES), reported by village officials}} \\\\"]
+L = ["\\begin{tabular}{lccccccc}", "\\toprule",
+     " & \\multicolumn{3}{c}{" + POPLAB["PU040"] + "} & \\multicolumn{3}{c}{" + POPLAB["PU025"] + "} & \\\\",
+     "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}", "Outcome & Coef. & Mean & $N$ & Coef. & Mean & $N$ & Years \\\\", "\\midrule",
+     "\\multicolumn{8}{l}{\\textit{Panel A. Village census (PODES), reported by village officials}} \\\\"]
 for lab, o in FA:
     R = [cell(Q46, populasi=p, luaran=o, indeks="MMI_SM", spek="F2") for p in ("PU040", "PU025")]
-    L.append(lab + " & " + " & ".join(f"{fs(r.b, r.p_kab)} & ({f(r.se_kec)}) [{f(r.se_kab)}] & {f(r.rata, 2)} & {fi(r.n_obs)}" for r in R)
+    L.append(lab + " & " + " & ".join(f"{fs(r.b, r.p_kab)} & {f(r.rata, 2)} & {fi(r.n_obs)}" for r in R)
              + f" & {R[0].gelombang.split('-')[0]}--{R[0].gelombang.split('-')[-1]} \\\\")
-L.append("\\multicolumn{10}{l}{\\textit{Panel B. Household survey (Susenas), reported by households}} \\\\")
+    L.append(" & " + " & ".join(f"({f(r.se_kec)}) [{f(r.se_kab)}] & & " for r in R) + " \\\\[2pt]")
+L.append("\\multicolumn{8}{l}{\\textit{Panel B. Household survey (Susenas), reported by households}} \\\\")
 for lab, o, sc, d in FB:
     R = [cell(SU2, populasi=p, luaran=o) for p in ("PU040", "PU025")]
-    L.append(lab + " & " + " & ".join(f"{fs(r.b * sc, r.p_kab, d)} & ({f(r.se_kec * sc, d)}) [{f(r.se_kab * sc, d)}] & {f(r.rata * sc, d)} & {fi(r.n_obs)}" for r in R)
+    L.append(lab + " & " + " & ".join(f"{fs(r.b * sc, r.p_kab, d)} & {f(r.rata * sc, d)} & {fi(r.n_obs)}" for r in R)
              + f" & {SUY[o].split(' ')[0]} \\\\")
+    L.append(" & " + " & ".join(f"({f(r.se_kec * sc, d)}) [{f(r.se_kab * sc, d)}] & & " for r in R) + " \\\\[2pt]")
 L += ["\\bottomrule", "\\end{tabular}"]
 write("mekanisme_fokus", L)
 # ── macros ────────────────────────────────────────────────────────────────────────────────────────────────────
