@@ -775,6 +775,18 @@ write("oster", L)
 _o1 = OS[(OS.idx == "gs10") & (OS.set == "A") & (OS.rmaxrule == "one")].iloc[0]
 MAC["VOsterDelta"] = f(_g.delta_b0); MAC["VOsterBeta"] = f(_g.beta_d1); MAC["VOsterDeltaOne"] = f(_o1.delta_b0, 2)
 MAC["VOsterDeltaMin"] = f(OS[OS.rmaxrule == "oster"].delta_b0.min()); MAC["VOsterDeltaMax"] = f(OS[OS.rmaxrule == "oster"].delta_b0.max())
+# D224: Oster details for the appendix (q54c set A index 10; fine delta grid q54d)
+MAC["VOsterBShort"] = f(_g.b_short); MAC["VOsterRShort"] = f(_g.r_short, 4); MAC["VOsterRLong"] = f(_g.r_long, 4)
+MAC["VOsterRmax"] = f(_g.rmax, 4); MAC["VOsterRmaxRatio"] = f(1 / _g.r_long, 0)
+_k = pd.read_csv(TAB / "q54/q54d_kisi.csv").sort_values("delta").reset_index(drop=True)
+assert abs(_k.loc[(_k.delta - 1).abs() < 1e-9, "beta"].iloc[0] - _g.beta_d1) < 1e-6
+_j = int(_k.beta.diff().abs().idxmax()) - 1                    # last grid point before the discontinuity
+MAC["VOsterJumpLo"] = f(_k.delta[_j]); MAC["VOsterJumpHi"] = f(_k.delta[_j + 1]); MAC["VOsterBJump"] = f(_k.beta[_j])
+assert (_k.beta[: _j + 1] <= _g.b_long + 1e-9).all()           # before the discontinuity the adjusted coefficient only moves away from zero
+# D224: back-of-envelope for units not matched to the 2010 census (Nian 2023 style)
+_npop, _nm = cell(Q40, sampel="sp2010", populasi="PU040", indeks="MMI_SM", spek=2, kontrol_pend2010=True).n_satuan, None
+MAC["VMatchShare"] = f(100 * _npop / float(MAC["VFortyPopN"].replace(",", "")), 0)
+MAC["VMatchB"] = f(_g.b_long * _npop / float(MAC["VFortyPopN"].replace(",", "")))
 
 # ── D195: Susenas household outcomes (q50, D186 stages A and B) ────────────────────────────────────────────────
 SU = pd.read_csv(TAB / "q50/q50_hasil.csv")

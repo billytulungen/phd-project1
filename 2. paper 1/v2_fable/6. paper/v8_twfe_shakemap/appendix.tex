@@ -1,71 +1,150 @@
-\section{Additional Results}\label{app:tables}
+\section*{Online Appendix}
+\addcontentsline{toc}{section}{Online Appendix}
 
+\noindent\textbf{Contents}\\[0.3em]
+\begin{tabular}{@{}ll@{}}
+A & The Hazard Map and the Exposure Measure \\
+B & Identification Checks \\
+C & Data Issues \\
+D & Mechanisms \\
+E & Heterogeneity and Balance \\
+F & Appendix Figures and Tables \\
+\end{tabular}
+
+\clearpage
+\section{The Hazard Map and the Exposure Measure}\label{app:hazard}
+
+\subsection{The 2010 seismic hazard map}
+
+After the large earthquakes of 2004 to 2009, the Ministry of Public Works formed a team of seismologists, geologists, and engineers from universities and government agencies to revise the hazard map of the 2002 national building code. In July 2010 the ministry issued the revised map, \textit{Peta Hazard Gempa Indonesia 2010}, as the reference for the design of earthquake-resistant infrastructure \citep{KemenPU2010}. The map comes from a probabilistic seismic hazard analysis that combines active faults, subduction zones, and background seismicity, calibrated on a catalog of earthquakes of magnitude 5 or larger from 1900 to 2009 \citep{KemenPU2010,IrsyamEtAl2010}.
+
+The ministry's document presents maps of peak ground acceleration and of spectral acceleration at periods of 0.2 and 1.0 seconds on reference rock for three probabilities of exceedance: 10 percent in 50 years, 10 percent in 100 years, and 2 percent in 50 years \citep{KemenPU2010}. We use its Figure~3, peak ground acceleration with a 10 percent probability of being exceeded in 50 years. The figure shows acceleration in ten classes bounded at 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50 and 0.60~$g$.
+
+The ministry published the map as an image rather than a grid, so we digitized it. We georeferenced the published figure, about 2 kilometers per pixel, to the coastline, where coastline points of the image lie on average \VDigCoastKm{} kilometers from the coastline of the BPS village map, and assigned each pixel to its legend class by color. We then computed the share of each village's area in each class and assigned the village to the class with the largest share, with ties going to the higher class. A second rendering of the same map, in the revision team's summary of July 2010 \citep{IrsyamEtAl2010}, places \VDigAgreeForty{} percent of villages on the same side of 0.40~$g$ and \VDigAgreeTwentyFive{} percent on the same side of 0.25~$g$. A unit belongs to a population when at least half of its classified member villages are assigned to a class whose lower bound is at or above the threshold.
+
+\subsection{The two hazard thresholds}
+
+Because the map reports acceleration in classes, a population can only be defined at a class bound. With the conversion of \citet{WordenEtAl2012}, 0.25~$g$ corresponds to Modified Mercalli intensity \VWordenTwentyFive, and it is the lowest bound at intensity VII or above, since 0.20~$g$ corresponds to \VWordenTwenty. Intensity VII or more with a 10 percent probability of exceedance in 50 years is the definition of high earthquake hazard in \citet{JaiswalEtAl2015}, who obtain intensity from acceleration with the same conversion. An acceleration of 0.40~$g$ corresponds to intensity \VWordenForty{} and is the lowest bound in the band of intensity VIII on the ShakeMap scale, severe shaking with moderate to heavy potential damage \citep{Wald1999}, since 0.30~$g$ corresponds to \VWordenThirty. \citet{Orderud2025} treats shaking at this level as a severe earthquake impact in an economic study of the 2010 Haiti earthquake. A 10 percent probability of exceedance in 50 years, a return period of about 475 years, is the level that \citet{JaiswalEtAl2015} describe as moderately frequent shaking, and it is one of the standard probability levels of the Indonesian hazard maps \citep{IrsyamEtAl2020}. Both conversions were estimated from recorded ground motion, whereas the hazard map gives acceleration on reference rock, so the correspondence is approximate, and the exposures used in the regressions measure modeled local shaking during specific earthquakes rather than hazard.
+
+\subsection{Earthquakes, matching, and the half-life}
+
+The stock uses earthquakes of magnitude 5 or higher in the regional catalog from January 2000 onward. The magnitude cutoff follows the economics literature, because smaller earthquakes are not recorded consistently over time \citep{Bentzen2019}; ShakeMaps are produced systematically only from magnitude 5.4 \citep{WaldEtAl2022}, so the stock omits the smallest of these events. The stock starts in 2000. ShakeMaps exist for earlier earthquakes \citep{AllenWaldWorden2012}, but with a 72-month half-life an earthquake from before 2000 would carry less than a third of its weight by the first census in 2011. Of \VSmEvents{} ShakeMap events with grid values assigned to Indonesian villages, \VSmMatched{} match by event identifier or, failing that, by origin time within 120 seconds and epicenter within 100 kilometers, tolerances that absorb differences between agencies' location solutions. A half-life of 72 months places appreciable weight on earlier events over a horizon comparable to those studied in the literature. Effects on preferences and trust are still visible four to five years after a disaster \citep{CassarHealyKessler2017,HanaokaShigeokaWatanabe2018}, welfare in Indonesia recovers after two to five years with gains after six to twelve \citep{GignouxMenendez2016}, and effects on conflict can last much longer \citep{MontalvoReynalQuerol2019}.
+
+\subsection{The exposure index and its decay}
+
+\textit{Contribution of one earthquake.} For earthquake $q$ and village $v$, the main measure is $\max(0,\text{MMI}_{vq}-5)$, the number of intensity units above V. Intensity V is felt by nearly everyone, and light damage becomes possible around intensity VI \citep{Wald1999}. An earthquake that leaves a village at intensity V or below therefore contributes nothing, and one that reaches intensity VII contributes 2. The contribution of a unit, $c_{iq}$, is the area-weighted mean over its member villages. The alternative measure uses peak ground acceleration in $g$, without a threshold.
+
+\textit{Decay.} The stock weights each earthquake by $\omega(a)=2^{-a/72}$, where $a$ is its age in months on the first day of enumeration of the census. The weight halves every 72 months, a decline of about \VDecayYr{} percent per year: an earthquake that is 12 months old carries a weight of \VWTwelve, one that is 36 months old \VWThirtySix, one that is 72 months old \VWSeventyTwo, and one that is 144 months old \VWOneFortyFour{} (Figure~\ref{fig:decay}, Panel A). Earthquakes after the first day of enumeration do not enter that census's stock. Exponential decay keeps the index additive across earthquakes and lets the influence of an earthquake fade gradually rather than end at an arbitrary cutoff.
+
+\textit{Stock at each census.} The stock of equation~\eqref{eq:stock} rises when an earthquake shakes a unit, declines between earthquakes, and adds up repeated earthquakes. Panel B of Figure~\ref{fig:decay} shows the mean village stock on the island of Lombok. It is zero until the earthquakes of July and August 2018, which occurred after the 2018 enumeration had begun and therefore enter the stock from the 2021 census onward, and it then declines by half every 72 months. The new shaking $N_{it}$ sums earthquakes since the first day of enumeration of the previous census, with the same weights, and the older stock is $L_{it}=G_{it}-N_{it}$.
+
+\textit{Scale.} The regressions divide the stock by its standard deviation over the unit-waves of each estimation sample, which is \VSdThree{} in the main sample. One standard deviation is therefore the contribution of an earthquake that has just shaken every village of a unit at intensity \VSdEqNow, or of one that shook it at intensity \VSdEqSix{} 72 months before enumeration. The main estimate refers to differences in the stock of this size.
+
+\subsection{Constructing village shaking}
+
+\textit{ShakeMap grids.} For each matched earthquake we use the USGS ShakeMap grids of mean Modified Mercalli intensity and peak ground acceleration, with a median grid spacing of about \VSmResKm{} kilometers. ShakeMaps estimate shaking at every grid point from a ground-motion model and update it with station recordings and felt reports where these exist \citep{WaldEtAl2022}. The stock uses \VSmUsedPre{} ShakeMaps for earthquakes between 2000 and 2012 and \VSmUsedPost{} for earthquakes between 2013 and 2024 (Table~\ref{tab:shakemap}).
+
+\textit{Two vintages of maps.} The maps differ by period. Every map for 2000--2012 comes from the ShakeMap Atlas \citep{Allen2008}, produced retrospectively a median of \VSmLagPre{} years after the earthquake, and \VSmStaPre{} percent of them carry station records. Since 2013, \VSmAtlasPost{} percent of the maps come from the Atlas, the median map was produced about \VSmLagPostWk{} weeks after the earthquake, and \VSmStaPost{} percent carry station records. Shaking before 2013 therefore rests more heavily on ground-motion models and is measured with more error. Coverage also rises over time: among earthquakes of magnitude 6.0--6.9 in the catalog, \VSmSixPre{} percent before 2013 and \VSmSixPost{} percent afterward have a ShakeMap that reaches Indonesian villages, and the corresponding shares for magnitude 5.0--5.9 are \VSmFivePre{} and \VSmFivePost{} percent. The catalog covers a wide region, so these shares understate coverage among earthquakes that reach villages. Because each earthquake's weight halves every 72 months, maps from before 2013 carry less weight at later censuses, and errors in them that are unrelated to conflict bias the estimates toward zero.
+
+\textit{From grids to villages and units.} For each earthquake, we split every grid cell into sub-cells no wider than 1/600 of a degree (about 185 meters) and draw the village polygons of the 2011 BPS map on these sub-cells. A village's value is the mean of the grid values over the sub-cells whose centers fall inside the village, which weights each grid cell by the share of the village's area that it covers. Peak ground acceleration is averaged in the same way, in percent of $g$. \VSmPoly{} percent of village values are polygon averages. The rest are the grid value at a single point, for villages too small to contain a sub-cell center and for villages located only by the centroid of their subdistrict. The main measure subtracts five from intensity and sets negative values to zero; the alternative uses peak ground acceleration in $g$. A unit's contribution from an earthquake is the area-weighted mean over its member villages, with equal weights where an area is missing.
+
+\textit{Timing.} The age of each earthquake is measured in months up to the first day of enumeration of each census, taken from the BPS schedule. The recall window of the conflict item covers the twelve months before enumeration, so earthquakes within that window enter the stock even though a reported fight may have preceded them; these earthquakes account for about \VWinShare{} percent of the residual variation in the stock used by the main regression.
+
+\textit{Validation.} New shaking predicts the earthquake losses and deaths that villages themselves report in the census (Table~\ref{tab:firststage}), and Figure~\ref{fig:lombok} shows the village stock year by year for one island.
+
+
+\clearpage
+\section{Identification Checks}\label{app:ident}
+
+Each subsection below takes one threat to the interpretation of the main estimate, describes the check, and reports what it shows. Unless stated otherwise, the checks use the high-hazard zone, intensity above V, and the main specification of Table~\ref{tab:main}, column 3.
+
+\subsection{The comparison group within the hazard zone}\label{app:comparison}
+
+Units in the high-hazard zone are not equally hazardous: the 2010 map divides the zone into \VHzNClass{} classes of rock acceleration, and because the map draws partly on earthquakes up to 2009, hazard class and exposure are related. If conflict trended differently across hazard classes, the main estimate could reflect those trends. We assign each unit the highest class lower bound reached by at least half of its villages and add hazard-class-by-wave effects. The estimate is \VHzB{} points, \VHzSW{} (Table~\ref{tab:robust}, Panel A). These effects absorb little of the exposure variation, \VHzShare{} percent of which remains against \VMainVar{} percent without them, so the check rules out only trends that differ by hazard class. Replacing province-by-wave effects with province-by-hazard-class-by-wave effects, which compares units only within the same province and hazard class, leaves \VHzCellShare{} percent of the variation and gives \VHzCellB{} points, \VHzCellSW. In the wider zone the estimate with hazard-class-by-wave effects is \VHzTfB{} points, \VHzTfSW.
+
+\subsection{Places that carry the estimate and inference}\label{app:places}
+
+The stock varies most where large earthquakes struck, so a few places can determine the estimate. Excluding each of the \VLooNProv{} provinces in turn (Figure~\ref{fig:loo}) leaves the estimate between \VLooRestMin{} and \VLooRestMax{} points in \VLooNRest{} cases. Excluding the remaining province brings it to \VLooFarB{} points (95 percent interval [\VLooFarLo, \VLooFarHi]). That province holds \VLevTop{} percent of the residualized exposure variation, and \VLevHalf{} of the \VNKab{} districts hold half of it (Table~\ref{tab:inference}, Panel B). No single district drives the estimate: excluding one district at a time gives estimates between \VJkMin{} and \VJkMax{} points.
+
+Because the identifying variation is concentrated, conventional district-clustered standard errors may overstate precision. The effective number of clusters in the sense of \citet{CarterSchnepelSteigerwald2017} is about \VGStar. A jackknife (CV3) standard error, which re-estimates the model with each district dropped, is \VCvThreeSe{} ($p\VCvThreePD$), and the restricted wild cluster bootstrap gives $p\VWcrCPD$ (WCR-C) and $p\VWcrSPD$ (WCR-S) \citep{MacKinnonNielsenWebb2023}. We read the estimate as significant at the 10 percent level under the most conservative of these procedures.
+
+\subsection{Earlier trends}\label{app:trends}
+
+If conflict was already falling where shaking later accumulated, the stock would pick up that decline. For the censuses of 2011 to 2021, we add the shaking that occurs between each census and the next one (Table~\ref{tab:robust}, Panel C). In the high-hazard zone its coefficient is \VLeadB{} points with a 95 percent interval of [\VLeadLo, \VLeadHi], against \VLeadGB{} points for the stock in the same regression; the interval does not exclude a prior decline as large as the main estimate. With acceleration in the wider zone the coefficient on later shaking is \VLeadTfNineB{} points, \VLeadTfNineSW, and larger in absolute value than the coefficient on the stock (\VLeadTfNineGB). The placebo fails in that column, and the data do not rule out earlier declines.
+
+\subsection{The pandemic census}\label{app:covid}
+
+The 2021 census covers a year of restrictions on gatherings, which were stricter in towns than in rural villages and could lower both fights and turnout. Excluding the 2021 census gives \VNoTwentyOneB{} points, \VNoTwentyOneSW. Adding urban-by-wave effects, where a unit is urban when at least half of its 2011 villages are urban wards (\VNUrban{} units), gives \VUrbB{} points, \VUrbSW, and province-by-urban-by-wave effects give \VUrbCellB{} points, \VUrbCellSW{} (Table~\ref{tab:robust}, Panel A).
+
+\subsection{Selection on unobservables}\label{app:oster}
+
+Unobserved factors could explain both where shaking accumulated and the decline in reported fights. Following \citet{Oster2019}, we ask how strong such selection would have to be to explain the estimate away, assuming that it is proportional to selection on the observed controls. The bias-adjusted coefficient is
+\begin{equation}
+\beta^{*}\approx\tilde\beta-\delta\,\bigl[\dot\beta-\tilde\beta\bigr]\,\frac{R_{\max}-\tilde R}{\tilde R-\dot R},
+\label{eq:oster}
+\end{equation}
+where $\dot\beta$ and $\dot R$ come from the regression without controls, $\tilde\beta$ and $\tilde R$ from the regression with controls, $\delta$ is the strength of selection on unobserved factors relative to observed ones, and $R_{\max}$ is the $R^2$ of a hypothetical regression that includes both. Equation~\eqref{eq:oster} is the approximation that conveys the logic; we compute $\beta^{*}$ and $\delta$ with the exact expressions of \citet{Oster2019}, which also use the change in the residual variance of the stock when the controls are added.
+
+We treat the regression with only unit and wave effects as the regression without controls and the main specification, which adds province-by-wave effects and the population interactions, as the regression with controls. Both include unit effects, so the $R^2$ is measured within units. Rows 2 and 3 of Table~\ref{tab:oster} add eleven village characteristics from the 2003 census and district ethnic diversity. Following \citet{Oster2019}, who derives the value from randomized studies, we set $R_{\max}=1.3\tilde R$, and we also report $R_{\max}=1$.
+
+Adding the controls moves the estimate from \VOsterBShort{} to \VMainB{} points, slightly away from zero, while the within-unit $R^2$ rises from \VOsterRShort{} to \VOsterRLong. Selection on observed factors therefore does not shrink the estimate. With $R_{\max}=1.3\tilde R$, the bias-adjusted coefficient at $\delta=1$ is \VOsterBeta{} points, and selection on unobserved factors would have to be \VOsterDelta{} times as strong as selection on observed factors to bring the coefficient to zero; across the three sets of controls and both exposure measures, this ratio ranges from \VOsterDeltaMin{} to \VOsterDeltaMax. Figure~\ref{fig:osterdelta} traces $\beta^{*}$ as $\delta$ rises. Up to $\delta=\VOsterJumpLo$ the adjusted coefficient moves away from zero, to \VOsterBJump{} points; between \VOsterJumpLo{} and \VOsterJumpHi{} the exact formula has a discontinuity, after which the coefficient crosses zero at $\delta=\VOsterDelta$. With $R_{\max}=1$, the ratio is \VOsterDeltaOne. That benchmark assumes unobserved factors could explain all remaining variation in reported fights, about \VOsterRmaxRatio{} times the within-unit $R^2$ of the controlled regression, which \citet{Oster2019} regards as too demanding for most applications.
+
+\subsection{Functional form, controls, and timing}\label{app:form}
+
+The outcome is binary and rare, so a linear model can extrapolate beyond the unit interval. The Poisson pseudo-maximum likelihood estimate corresponds to a \VPoisPct{} percent lower conditional mean, and the conditional logit gives an odds ratio of \VClogitOR{} (Table~\ref{tab:robust}, Panel D); both models drop units whose outcome never varies and keep \VNClustPois{} of the \VNKab{} districts. The estimates are similar without the population controls. Rebuilding the stock with a half-life of 36 or 144 months instead of 72 gives \VHlShortB{} and \VHlLongB{} points per standard deviation of the corresponding stock (Panel E). New shaking since the previous census and the older stock have similar associations with reported fights (\VTimYNB{} and \VTimYLB{} points, $p\VTimYEqP$ for equality; Table~\ref{tab:timing}).
+
+\clearpage
+\section{Data Issues}\label{app:data}
+
+\subsection{Village units and lineage}\label{app:units}
+
+Village boundaries change between censuses as villages split and merge. The units are the smallest clusters of villages whose territory can be followed from 2011 to 2024. Rebuilding the units from the 2005 village lineage, which follows villages further back but drops units that cannot be traced, gives \VFortyBasisB{} points on \VFortyBasisN{} units (Table~\ref{tab:robust}, Panel A).
+
+\subsection{Units not matched to the 2010 census}\label{app:unmatched}
+
+Of the \VFortyPopN{} units in the high-hazard zone, \VNUnits{} match all their 2011 villages to counts of the 2010 Population Census and form the estimation sample; the unmatched units are concentrated in Papua. If the association were zero in the unmatched units, the average over the whole zone would be \VMatchShare{} percent of the main estimate, or \VMatchB{} points. Estimating the model on all units of the zone without the population controls, which needs no census match, gives estimates of similar size (Table~\ref{tab:robust}, Panel A, row 3).
+
+\subsection{Does the census record the earthquakes?}\label{app:firststage}
+
+If the stock measured shaking that villages did not experience, it would be weakly related to the census's own record of disasters. New shaking since the previous census raises the share of villages reporting an earthquake with losses by \VFsNB{} points and an earthquake death by \VDeathNB{} points (Table~\ref{tab:firststage}). The full stock has a weaker association with reported losses (\VFsGB{} points), as expected given that the disaster module asks only about recent events.
+
+\subsection{All located units}\label{app:allunits}
+
+Across all units of the 2010 census frame with a location, regardless of seismic hazard, the estimate is \VAllMmiProvB{} points, \VAllMmiProvSW{} (Table~\ref{tab:all}). The standard deviation of the stock is computed over this sample, so the coefficient is not directly comparable with the main estimate.
+
+\clearpage
+\section{Mechanisms}\label{app:mech}
+
+\subsection{All census items}\label{app:mechall}
+
+Table~\ref{tab:mech} reports the outcomes for which the framework makes a prediction. Table~\ref{tab:mechall} reports every fight type, crime, and other village item that the census asks in comparable form, so that the reader can see the outcomes not selected for the main text.
+
+\subsection{Household outcomes}\label{app:susenas}
+
+Table~\ref{tab:susenas} reports every household outcome we built from Susenas, including those with no prediction in the framework.
+
+\subsection{Mechanism outcomes without the province that carries the estimate}\label{app:mechnoprov}
+
+All outcomes share the variation that identifies the main estimate, and most of that variation comes from one province (Appendix~\ref{app:places}). Table~\ref{tab:mechnoprov} re-estimates the outcomes of Table~\ref{tab:mech} without that province. The estimate for fights between villages falls to \VNpVilB{} points. Participation by most residents in routine activities keeps a similar estimate (\VNpGotB{} points, $p\VNpGotPD$), help by at least some residents rises to \VNpHelpB{} points, \VNpHelpSW, household spending is about \VNpLexpPct{} percent higher, and the share of households with a crime victim is \VNpKorbanB{} points higher. Outside that province, broad turnout and help move as in the full sample while fights do not, which weakens the link between the two.
+
+\subsection{Aid after disasters}\label{app:aid}
+
+The 2011 census is the only wave that records sources of aid after a disaster. Table~\ref{tab:aid} relates aid to recent shaking and the older stock in that cross-section, with province effects. More recent shaking is associated with a \VAidKabB{}-point higher share of villages reporting aid from district government.
+
+\clearpage
+\section{Heterogeneity and Balance}\label{app:het}
+
+\subsection{Balance}\label{app:balance}
+
+Table~\ref{tab:balance} relates characteristics measured before the panel to the unit's mean stock within provinces. \VBalNSig{} of \VBalNAll{} characteristics differ at the 5 percent level. More exposed units lie in less ethnically fractionalized districts and less often had a village council in 2003. Unit effects absorb the levels of these characteristics; the remaining risk is that conflict trended differently along them.
+
+\subsection{Moderators together and relative to group means}\label{app:moderators}
+
+Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN{} units with every moderator observed. Table~\ref{tab:prop} splits units at the median of each moderator and expresses the coefficient in each group relative to the group's mean outcome. Both are exploratory: the moderators were chosen after the main estimate was observed, and fractionalization is imbalanced across exposure.
+
+\clearpage
+\section{Appendix Figures and Tables}\label{app:exhibits}
 \setcounter{table}{0}\renewcommand{\thetable}{A\arabic{table}}\setcounter{figure}{0}\renewcommand{\thefigure}{A\arabic{figure}}
-
-\begin{table}[htbp]
-\centering
-\caption{Sensitivity of the mass-fight estimates to specification and sample}
-\label{tab:robust}
-\footnotesize
-\renewcommand{\arraystretch}{0.90}
-\fittab{tables/tab_v8_ketahanan}
-\tabnotes{The table shows coefficients per standard deviation of the shaking stock. Table~\ref{tab:main} defines outcomes, populations, and controls. Models use unit and province-by-wave effects and the population controls except where indicated. Panel A: row 1 is Table~\ref{tab:main}, column 3; rows 2--3 drop the population controls, row 3 on all units of the population; row 4 uses district-by-wave effects; row 5 adds hazard-class-by-wave effects and row 6 replaces province-by-wave effects with province-by-hazard-class-by-wave effects, where a unit's hazard class is the highest lower class bound of the 2010 hazard map (0.40, 0.50, or 0.60~$g$, and also 0.25 or 0.30~$g$ in the wider zone) reached by at least half of its villages; row 7 adds urban-by-wave effects and row 8 replaces province-by-wave effects with province-by-urban-by-wave effects, where a unit is urban when at least half of its 2011 villages are urban wards (\textit{kelurahan}; \VNUrban{} units in the high-hazard zone); row 9 uses units of the 2005 village lineage, without population controls. Share of exposure variance left: sum of squares of the exposure residual after the stated fixed effects and controls, relative to unit and wave effects alone. Panel B: without the 2021 census. Exclusions of single provinces are in Figure~\ref{fig:loo}. Panel C: censuses 2011--2021 with shaking between the census and the next one added as a placebo regressor. Panel D reports Poisson pseudo-maximum likelihood and conditional logit, with unit and province-by-wave effects. Both models omit separated observations and keep \VNClustPois{} of the \VNKab{} districts in the high-hazard zone. Conditional logit uses units whose outcomes vary. Panel E rebuilds the stock with half-lives of 36 and 144 months and scales each by its own standard deviation. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Inference with district clusters and the concentration of identifying variation: main specification}
-\label{tab:inference}
-\footnotesize
-\fittab{tables/tab_v8_inferensi}
-\tabnotes{Main specification of Table~\ref{tab:main}, column 3 (high-hazard zone) and column 6 (wider zone), for both exposure measures. Panel A: standard errors and $p$-values with district clusters. CR1: conventional cluster-robust variance. CV3: jackknife variance from re-estimating the model with each district dropped \citep{MacKinnonNielsenWebb2023}. WCR-C and WCR-S: restricted wild cluster bootstrap with Webb weights and 9,999 replications, the second with jackknifed scores in the bootstrap data-generating process. Panel B: districts with a positive stock in any census; effective number of districts as in \citet{CarterSchnepelSteigerwald2017}, from each district's share of the residualized exposure sum of squares; share of that sum of squares held by the province with the largest share; range of the coefficient when one district at a time is excluded.}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Outcomes of Table~\ref{tab:mech} with and without the province that supplies most of the identifying variation, hazard $\geq$ 0.40~$g$}
-\label{tab:mechnoprov}
-\footnotesize
-\fittab{tables/tab_v8_mek_tanpa}
-\tabnotes{Each cell is a separate regression of equation~\eqref{eq:main}, as in Table~\ref{tab:mech}, Panel A (census items, unit-waves) and Panel B (Susenas, unit-years; employment and victimization in percentage points). The stock is scaled by its standard deviation in the full sample. ``Excluding one province'': the province that holds the largest share of the exposure variation (Appendix Table~\ref{tab:inference}) and whose exclusion brings the main estimate close to zero (Figure~\ref{fig:loo}). Mean and units refer to the sample without that province. Standard errors clustered by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Earthquake shaking stock and reported mass fights, all located units: linear probability models, 2011--2024}
-\label{tab:all}
-\small
-\fittab{tables/tab_v8_utama_semua}
-\tabnotes{As Table~\ref{tab:main}, on all units of the 2010 census frame with a location whose villages are all matched to 2010 Population Census counts, regardless of seismic hazard. The standard deviation of the stock is computed over this sample, so the coefficients are not directly comparable with those of Table~\ref{tab:main}. Standard errors clustered by subdistrict in parentheses and by district in brackets; 95 percent confidence interval with district clusters. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Earthquake shaking and the census record of earthquakes: linear probability models, 2011--2024}
-\label{tab:firststage}
-\small
-\fittab{tables/tab_v8_tahap1}
-\tabnotes{Outcomes: 100 if an earthquake with losses (columns 1, 4) or an earthquake death (2, 5) is reported in the disaster recall window of the census, and the inverse hyperbolic sine of the number of earthquakes reported (3, 6); unit means over villages that answered. Panel A: the stock alone; Panel B: new shaking since the previous census and the older stock, entered jointly, both per standard deviation of the stock. Intensity above V; unit and province-by-wave fixed effects and the population controls of Table~\ref{tab:main}, on the units of Table~\ref{tab:main}. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Earthquake shaking and aid after disasters: linear probability models, 2011 census cross-section}
-\label{tab:aid}
-\small
-\fittab{tables/tab_v8_bantuan}
-\tabnotes{Outcomes: 100 if the village reports a disaster with losses in the past three years (column 1), aid from the stated source after a disaster (2--7), and an earthquake as the worst disaster (8); unit means over villages that answered. Regressors: shaking between the 2008 and 2011 censuses and the older stock, per standard deviation of the stock; intensity above V. Province fixed effects and the logarithm of 2010 population; units of Table~\ref{tab:main}. Aid indicators and the worst-disaster indicator are zero for villages reporting no disaster. Column 8 excludes units with no valid responses to the worst-disaster item. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{New shaking and the older stock: linear probability models, province-by-wave effects, 2011--2024}
-\label{tab:timing}
-\small
-\fittab{tables/tab_v8_waktu}
-\tabnotes{New shaking: earthquakes between the previous census and this one; older stock: the rest of the stock, with weights halving every 72 months. Both per standard deviation of the stock, entered jointly; intensity above V. Unit and province-by-wave fixed effects and the population controls of Table~\ref{tab:main}, on the units of Table~\ref{tab:main}. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets; the test of equality uses district clusters. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
-\end{table}
-
 
 \begin{figure}[htbp]
 \centering
@@ -114,25 +193,93 @@
 \label{fig:lombok}
 \tabnotes{Village polygons of the 2011 BPS village map for the districts of Lombok (West Nusa Tenggara), all villages regardless of sample. Each panel shows the village stock of ShakeMap intensity above V (equation~\eqref{eq:stock}) evaluated on 1 January of the stated year, with weights halving every 72 months; common log color scale, pale yellow for a zero stock.}
 \end{figure}
-\clearpage
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_v8_peluruhan.pdf}
+\caption{Decay of earthquake weights and an example of the stock}
+\label{fig:decay}
+\tabnotes{Panel A: weight of an earthquake in the stock, $2^{-a/72}$, by its age $a$ in months at the first day of enumeration. Panel B: mean over the villages of Lombok (West Nusa Tenggara) of the village stock of intensity above V on 1 January of each year; dashed lines mark the first day of enumeration of each census.}
+\end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption{Joint moderator model: linear probability model, hazard $\geq$ 0.40~$g$}
-\label{tab:appendix}
+\caption{ShakeMap coverage and provenance, earthquakes of 2000--2024}
+\label{tab:shakemap}
 \small
-\fittab{tables/tab_v8_lampiran}
-\tabnotes{One regression of the mass-fight indicator on the stock of intensity above V (per standard deviation) and its interactions with all moderators, each standardized over the estimation sample; units with every moderator observed; unit and province-by-wave fixed effects and the population controls of Table~\ref{tab:main}. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\fittab{tables/tab_v8_shakemap}
+\tabnotes{Catalog: harmonized moment-magnitude catalog of the study region, earthquakes from January 2000 to December 2024. ShakeMaps reaching villages: matched ShakeMaps with grid values over Indonesian villages, which enter the stock. Atlas: retrospective ShakeMap Atlas \citep{Allen2008}. Years from earthquake to map: time between the earthquake and the release of the ShakeMap version used. Station records: the ShakeMap's station list is not empty, for maps with an event detail file (\VSmStaNPre{} of \VSmUsedPre{} before 2013, \VSmStaNPost{} of \VSmUsedPost{} after). Village values: share of village-earthquake values computed as polygon averages rather than at the village point. Grid spacing from the GeoTIFF headers.}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Balance: characteristics measured before the panel and the mean shaking stock, OLS within provinces}
-\label{tab:balance}
+\caption{Sensitivity of the mass-fight estimates to specification and sample}
+\label{tab:robust}
+\footnotesize
+\renewcommand{\arraystretch}{0.90}
+\fittab{tables/tab_v8_ketahanan}
+\tabnotes{The table shows coefficients per standard deviation of the shaking stock. Table~\ref{tab:main} defines outcomes, populations, and controls. Models use unit and province-by-wave effects and the population controls except where indicated. Panel A: row 1 is Table~\ref{tab:main}, column 3; rows 2--3 drop the population controls, row 3 on all units of the population; row 4 uses district-by-wave effects; row 5 adds hazard-class-by-wave effects and row 6 replaces province-by-wave effects with province-by-hazard-class-by-wave effects, where a unit's hazard class is the highest lower class bound of the 2010 hazard map (0.40, 0.50, or 0.60~$g$, and also 0.25 or 0.30~$g$ in the wider zone) reached by at least half of its villages; row 7 adds urban-by-wave effects and row 8 replaces province-by-wave effects with province-by-urban-by-wave effects, where a unit is urban when at least half of its 2011 villages are urban wards (\textit{kelurahan}; \VNUrban{} units in the high-hazard zone); row 9 uses units of the 2005 village lineage, without population controls. Share of exposure variance left: sum of squares of the exposure residual after the stated fixed effects and controls, relative to unit and wave effects alone. Panel B: without the 2021 census. Exclusions of single provinces are in Figure~\ref{fig:loo}. Panel C: censuses 2011--2021 with shaking between the census and the next one added as a placebo regressor. Panel D reports Poisson pseudo-maximum likelihood and conditional logit, with unit and province-by-wave effects. Both models omit separated observations and keep \VNClustPois{} of the \VNKab{} districts in the high-hazard zone. Conditional logit uses units whose outcomes vary. Panel E rebuilds the stock with half-lives of 36 and 144 months and scales each by its own standard deviation. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fig_v8_buang_provinsi.pdf}
+\caption{The main estimate excluding one province at a time, hazard $\geq$ 0.40~$g$}
+\label{fig:loo}
+\tabnotes{Each row re-estimates Table~\ref{tab:main}, column 3, without the stated province (number of excluded units in parentheses), keeping the standard deviation of the stock from the full sample. Points: coefficient per standard deviation of the stock of intensity above V; bars: 95 percent confidence intervals with standard errors clustered by district. Dashed line: full-sample estimate.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Inference with district clusters and the concentration of identifying variation: main specification}
+\label{tab:inference}
+\footnotesize
+\fittab{tables/tab_v8_inferensi}
+\tabnotes{Main specification of Table~\ref{tab:main}, column 3 (high-hazard zone) and column 6 (wider zone), for both exposure measures. Panel A: standard errors and $p$-values with district clusters. CR1: conventional cluster-robust variance. CV3: jackknife variance from re-estimating the model with each district dropped \citep{MacKinnonNielsenWebb2023}. WCR-C and WCR-S: restricted wild cluster bootstrap with Webb weights and 9,999 replications, the second with jackknifed scores in the bootstrap data-generating process. Panel B: districts with a positive stock in any census; effective number of districts as in \citet{CarterSchnepelSteigerwald2017}, from each district's share of the residualized exposure sum of squares; share of that sum of squares held by the province with the largest share; range of the coefficient when one district at a time is excluded.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Coefficient stability: shaking stock and reported mass fights, hazard $\geq$ 0.40~$g$}
+\label{tab:oster}
 \small
-\fittab{tables/tab_v8_seimbang}
-\tabnotes{Each cell is a separate cross-section regression of the characteristic on the unit's mean stock of intensity above V over 2011--2024 (per standard deviation of the stock), with province fixed effects; units of Table~\ref{tab:main} with the characteristic observed. Characteristics from 2003 are means over the 2003 villages of the unit's parent units in the 2003 crosswalk; fractionalization and polarization are district indices from the 2000 Population Census on 2010 boundaries. Standard errors clustered by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\fittab{tables/tab_v8_oster}
+\tabnotes{Bias-adjusted estimates of \citet{Oster2019}. Both regressions include unit and wave fixed effects; the controlled regression adds the stated controls interacted with wave (row 1 is Table~\ref{tab:main}, column 3). Row 2 adds eleven village characteristics from the 2003 census and row 3 adds district ethnic fractionalization and polarization, on the units with these characteristics observed; both regressions use the same units. Coefficients per standard deviation of the stock; $R^2$ within units. $\delta$: ratio of selection on unobserved to selection on observed factors at which the bias-adjusted coefficient is zero; $\beta^{*}$: bias-adjusted coefficient when the ratio is one; $R_{\max}$: maximum attainable $R^2$.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig_v8_oster.pdf}
+\caption{Bias-adjusted coefficient by the strength of selection on unobservables, hazard $\geq$ 0.40~$g$}
+\label{fig:osterdelta}
+\tabnotes{Bias-adjusted coefficient $\beta^{*}$ of \citet{Oster2019} for the main specification (Table~\ref{tab:oster}, Panel A, row 1), computed with the exact expressions for $\delta$ from 0 to 2.5 in steps of 0.05, with $R_{\max}=1.3\tilde R$. The regression without controls has unit and wave effects; the regression with controls adds province-by-wave effects and the population interactions. The two branches on either side of the discontinuity of the exact formula (dotted line) are drawn separately. Points: $\delta=1$ and the value of $\delta$ at which $\beta^{*}=0$.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{New shaking and the older stock: linear probability models, province-by-wave effects, 2011--2024}
+\label{tab:timing}
+\small
+\fittab{tables/tab_v8_waktu}
+\tabnotes{New shaking: earthquakes between the previous census and this one; older stock: the rest of the stock, with weights halving every 72 months. Both per standard deviation of the stock, entered jointly; intensity above V. Unit and province-by-wave fixed effects and the population controls of Table~\ref{tab:main}, on the units of Table~\ref{tab:main}. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets; the test of equality uses district clusters. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Earthquake shaking stock and reported mass fights, all located units: linear probability models, 2011--2024}
+\label{tab:all}
+\small
+\fittab{tables/tab_v8_utama_semua}
+\tabnotes{As Table~\ref{tab:main}, on all units of the 2010 census frame with a location whose villages are all matched to 2010 Population Census counts, regardless of seismic hazard. The standard deviation of the stock is computed over this sample, so the coefficients are not directly comparable with those of Table~\ref{tab:main}. Standard errors clustered by subdistrict in parentheses and by district in brackets; 95 percent confidence interval with district clusters. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Earthquake shaking and the census record of earthquakes: linear probability models, 2011--2024}
+\label{tab:firststage}
+\small
+\fittab{tables/tab_v8_tahap1}
+\tabnotes{Outcomes: 100 if an earthquake with losses (columns 1, 4) or an earthquake death (2, 5) is reported in the disaster recall window of the census, and the inverse hyperbolic sine of the number of earthquakes reported (3, 6); unit means over villages that answered. Panel A: the stock alone; Panel B: new shaking since the previous census and the older stock, entered jointly, both per standard deviation of the stock. Intensity above V; unit and province-by-wave fixed effects and the population controls of Table~\ref{tab:main}, on the units of Table~\ref{tab:main}. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
 \end{table}
 
 \begin{table}[htbp]
@@ -155,20 +302,39 @@
 
 \begin{table}[htbp]
 \centering
-\caption{Coefficient stability: shaking stock and reported mass fights, hazard $\geq$ 0.40~$g$}
-\label{tab:oster}
-\small
-\fittab{tables/tab_v8_oster}
-\tabnotes{Bias-adjusted estimates of \citet{Oster2019}. Both regressions include unit and wave fixed effects; the controlled regression adds the stated controls interacted with wave (row 1 is Table~\ref{tab:main}, column 3). Row 2 adds eleven village characteristics from the 2003 census and row 3 adds district ethnic fractionalization and polarization, on the units with these characteristics observed; both regressions use the same units. Coefficients per standard deviation of the stock; $R^2$ within units. $\delta$: ratio of selection on unobserved to selection on observed factors at which the bias-adjusted coefficient is zero; $\beta^{*}$: bias-adjusted coefficient when the ratio is one; $R_{\max}$: maximum attainable $R^2$.}
+\caption{Outcomes of Table~\ref{tab:mech} with and without the province that supplies most of the identifying variation, hazard $\geq$ 0.40~$g$}
+\label{tab:mechnoprov}
+\footnotesize
+\fittab{tables/tab_v8_mek_tanpa}
+\tabnotes{Each cell is a separate regression of equation~\eqref{eq:main}, as in Table~\ref{tab:mech}, Panel A (census items, unit-waves) and Panel B (Susenas, unit-years; employment and victimization in percentage points). The stock is scaled by its standard deviation in the full sample. ``Excluding one province'': the province that holds the largest share of the exposure variation (Appendix Table~\ref{tab:inference}) and whose exclusion brings the main estimate close to zero (Figure~\ref{fig:loo}). Mean and units refer to the sample without that province. Standard errors clustered by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{table}[htbp]
 \centering
-\includegraphics[width=0.8\linewidth]{figures/fig_v8_buang_provinsi.pdf}
-\caption{The main estimate excluding one province at a time, hazard $\geq$ 0.40~$g$}
-\label{fig:loo}
-\tabnotes{Each row re-estimates Table~\ref{tab:main}, column 3, without the stated province (number of excluded units in parentheses), keeping the standard deviation of the stock from the full sample. Points: coefficient per standard deviation of the stock of intensity above V; bars: 95 percent confidence intervals with standard errors clustered by district. Dashed line: full-sample estimate.}
-\end{figure}
+\caption{Earthquake shaking and aid after disasters: linear probability models, 2011 census cross-section}
+\label{tab:aid}
+\small
+\fittab{tables/tab_v8_bantuan}
+\tabnotes{Outcomes: 100 if the village reports a disaster with losses in the past three years (column 1), aid from the stated source after a disaster (2--7), and an earthquake as the worst disaster (8); unit means over villages that answered. Regressors: shaking between the 2008 and 2011 censuses and the older stock, per standard deviation of the stock; intensity above V. Province fixed effects and the logarithm of 2010 population; units of Table~\ref{tab:main}. Aid indicators and the worst-disaster indicator are zero for villages reporting no disaster. Column 8 excludes units with no valid responses to the worst-disaster item. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Balance: characteristics measured before the panel and the mean shaking stock, OLS within provinces}
+\label{tab:balance}
+\small
+\fittab{tables/tab_v8_seimbang}
+\tabnotes{Each cell is a separate cross-section regression of the characteristic on the unit's mean stock of intensity above V over 2011--2024 (per standard deviation of the stock), with province fixed effects; units of Table~\ref{tab:main} with the characteristic observed. Characteristics from 2003 are means over the 2003 villages of the unit's parent units in the 2003 crosswalk; fractionalization and polarization are district indices from the 2000 Population Census on 2010 boundaries. Standard errors clustered by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Joint moderator model: linear probability model, hazard $\geq$ 0.40~$g$}
+\label{tab:appendix}
+\small
+\fittab{tables/tab_v8_lampiran}
+\tabnotes{One regression of the mass-fight indicator on the stock of intensity above V (per standard deviation) and its interactions with all moderators, each standardized over the estimation sample; units with every moderator observed; unit and province-by-wave fixed effects and the population controls of Table~\ref{tab:main}. Ordinary least squares. Standard errors clustered by subdistrict in parentheses and by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\end{table}
 
 \begin{table}[htbp]
 \centering
@@ -177,64 +343,5 @@
 \small
 \fittab{tables/tab_v8_proporsional}
 \tabnotes{Units split at the median of fractionalization and polarization and at 0.5 for village shares from the 2003 census. One regression per moderator of the mass-fight indicator on the stock (intensity above V, per standard deviation) and its interaction with the high group, with unit and province-by-wave effects and the population controls. Coefficient / mean: the coefficient in each group divided by the group's mean outcome (fractions). Difference: high minus low, with a delta-method standard error that treats the means as fixed. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
-\end{table}
-
-\clearpage
-\section{The Hazard Map and the Exposure Measure}\label{app:hazard}
-\setcounter{table}{0}\renewcommand{\thetable}{B\arabic{table}}\setcounter{figure}{0}\renewcommand{\thefigure}{B\arabic{figure}}
-
-\subsection*{The 2010 seismic hazard map}
-
-After the large earthquakes of 2004 to 2009, the Ministry of Public Works formed a team of seismologists, geologists, and engineers from universities and government agencies to revise the hazard map of the 2002 national building code. In July 2010 the ministry issued the revised map, \textit{Peta Hazard Gempa Indonesia 2010}, as the reference for the design of earthquake-resistant infrastructure \citep{KemenPU2010}. The map comes from a probabilistic seismic hazard analysis that combines active faults, subduction zones, and background seismicity, calibrated on a catalog of earthquakes of magnitude 5 or larger from 1900 to 2009 \citep{KemenPU2010,IrsyamEtAl2010}.
-
-The ministry's document presents maps of peak ground acceleration and of spectral acceleration at periods of 0.2 and 1.0 seconds on reference rock for three probabilities of exceedance: 10 percent in 50 years, 10 percent in 100 years, and 2 percent in 50 years \citep{KemenPU2010}. We use its Figure~3, peak ground acceleration with a 10 percent probability of being exceeded in 50 years. The figure shows acceleration in ten classes bounded at 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50 and 0.60~$g$.
-
-The ministry published the map as an image rather than a grid, so we digitized it. We georeferenced the published figure, about 2 kilometers per pixel, to the coastline, where coastline points of the image lie on average \VDigCoastKm{} kilometers from the coastline of the BPS village map, and assigned each pixel to its legend class by color. We then computed the share of each village's area in each class and assigned the village to the class with the largest share, with ties going to the higher class. A second rendering of the same map, in the revision team's summary of July 2010 \citep{IrsyamEtAl2010}, places \VDigAgreeForty{} percent of villages on the same side of 0.40~$g$ and \VDigAgreeTwentyFive{} percent on the same side of 0.25~$g$. A unit belongs to a population when at least half of its classified member villages are assigned to a class whose lower bound is at or above the threshold.
-
-\subsection*{The two hazard thresholds}
-
-Because the map reports acceleration in classes, a population can only be defined at a class bound. With the conversion of \citet{WordenEtAl2012}, 0.25~$g$ corresponds to Modified Mercalli intensity \VWordenTwentyFive, and it is the lowest bound at intensity VII or above, since 0.20~$g$ corresponds to \VWordenTwenty. Intensity VII or more with a 10 percent probability of exceedance in 50 years is the definition of high earthquake hazard in \citet{JaiswalEtAl2015}, who obtain intensity from acceleration with the same conversion. An acceleration of 0.40~$g$ corresponds to intensity \VWordenForty{} and is the lowest bound in the band of intensity VIII on the ShakeMap scale, severe shaking with moderate to heavy potential damage \citep{Wald1999}, since 0.30~$g$ corresponds to \VWordenThirty. \citet{Orderud2025} treats shaking at this level as a severe earthquake impact in an economic study of the 2010 Haiti earthquake. A 10 percent probability of exceedance in 50 years, a return period of about 475 years, is the level that \citet{JaiswalEtAl2015} describe as moderately frequent shaking, and it is one of the standard probability levels of the Indonesian hazard maps \citep{IrsyamEtAl2020}. Both conversions were estimated from recorded ground motion, whereas the hazard map gives acceleration on reference rock, so the correspondence is approximate, and the exposures used in the regressions measure modeled local shaking during specific earthquakes rather than hazard.
-
-\subsection*{Earthquakes, matching, and the half-life}
-
-The stock uses earthquakes of magnitude 5 or higher in the regional catalog from January 2000 onward. The magnitude cutoff follows the economics literature, because smaller earthquakes are not recorded consistently over time \citep{Bentzen2019}; ShakeMaps are produced systematically only from magnitude 5.4 \citep{WaldEtAl2022}, so the stock omits the smallest of these events. The stock starts in 2000. ShakeMaps exist for earlier earthquakes \citep{AllenWaldWorden2012}, but with a 72-month half-life an earthquake from before 2000 would carry less than a third of its weight by the first census in 2011. Of \VSmEvents{} ShakeMap events with grid values assigned to Indonesian villages, \VSmMatched{} match by event identifier or, failing that, by origin time within 120 seconds and epicenter within 100 kilometers, tolerances that absorb differences between agencies' location solutions. A half-life of 72 months places appreciable weight on earlier events over a horizon comparable to those studied in the literature. Effects on preferences and trust are still visible four to five years after a disaster \citep{CassarHealyKessler2017,HanaokaShigeokaWatanabe2018}, welfare in Indonesia recovers after two to five years with gains after six to twelve \citep{GignouxMenendez2016}, and effects on conflict can last much longer \citep{MontalvoReynalQuerol2019}.
-
-\subsection*{The exposure index and its decay}
-
-\textit{Contribution of one earthquake.} For earthquake $q$ and village $v$, the main measure is $\max(0,\text{MMI}_{vq}-5)$, the number of intensity units above V. Intensity V is felt by nearly everyone, and light damage becomes possible around intensity VI \citep{Wald1999}. An earthquake that leaves a village at intensity V or below therefore contributes nothing, and one that reaches intensity VII contributes 2. The contribution of a unit, $c_{iq}$, is the area-weighted mean over its member villages. The alternative measure uses peak ground acceleration in $g$, without a threshold.
-
-\textit{Decay.} The stock weights each earthquake by $\omega(a)=2^{-a/72}$, where $a$ is its age in months on the first day of enumeration of the census. The weight halves every 72 months, a decline of about \VDecayYr{} percent per year: an earthquake that is 12 months old carries a weight of \VWTwelve, one that is 36 months old \VWThirtySix, one that is 72 months old \VWSeventyTwo, and one that is 144 months old \VWOneFortyFour{} (Figure~\ref{fig:decay}, Panel A). Earthquakes after the first day of enumeration do not enter that census's stock. Exponential decay keeps the index additive across earthquakes and lets the influence of an earthquake fade gradually rather than end at an arbitrary cutoff.
-
-\textit{Stock at each census.} The stock of equation~\eqref{eq:stock} rises when an earthquake shakes a unit, declines between earthquakes, and adds up repeated earthquakes. Panel B of Figure~\ref{fig:decay} shows the mean village stock on the island of Lombok. It is zero until the earthquakes of July and August 2018, which occurred after the 2018 enumeration had begun and therefore enter the stock from the 2021 census onward, and it then declines by half every 72 months. The new shaking $N_{it}$ sums earthquakes since the first day of enumeration of the previous census, with the same weights, and the older stock is $L_{it}=G_{it}-N_{it}$.
-
-\textit{Scale.} The regressions divide the stock by its standard deviation over the unit-waves of each estimation sample, which is \VSdThree{} in the main sample. One standard deviation is therefore the contribution of an earthquake that has just shaken every village of a unit at intensity \VSdEqNow, or of one that shook it at intensity \VSdEqSix{} 72 months before enumeration. The main estimate refers to differences in the stock of this size.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_v8_peluruhan.pdf}
-\caption{Decay of earthquake weights and an example of the stock}
-\label{fig:decay}
-\tabnotes{Panel A: weight of an earthquake in the stock, $2^{-a/72}$, by its age $a$ in months at the first day of enumeration. Panel B: mean over the villages of Lombok (West Nusa Tenggara) of the village stock of intensity above V on 1 January of each year; dashed lines mark the first day of enumeration of each census.}
-\end{figure}
-
-\subsection*{Constructing village shaking}
-
-\textit{ShakeMap grids.} For each matched earthquake we use the USGS ShakeMap grids of mean Modified Mercalli intensity and peak ground acceleration, with a median grid spacing of about \VSmResKm{} kilometers. ShakeMaps estimate shaking at every grid point from a ground-motion model and update it with station recordings and felt reports where these exist \citep{WaldEtAl2022}. The stock uses \VSmUsedPre{} ShakeMaps for earthquakes between 2000 and 2012 and \VSmUsedPost{} for earthquakes between 2013 and 2024 (Table~\ref{tab:shakemap}).
-
-\textit{Two vintages of maps.} The maps differ by period. Every map for 2000--2012 comes from the ShakeMap Atlas \citep{Allen2008}, produced retrospectively a median of \VSmLagPre{} years after the earthquake, and \VSmStaPre{} percent of them carry station records. Since 2013, \VSmAtlasPost{} percent of the maps come from the Atlas, the median map was produced about \VSmLagPostWk{} weeks after the earthquake, and \VSmStaPost{} percent carry station records. Shaking before 2013 therefore rests more heavily on ground-motion models and is measured with more error. Coverage also rises over time: among earthquakes of magnitude 6.0--6.9 in the catalog, \VSmSixPre{} percent before 2013 and \VSmSixPost{} percent afterward have a ShakeMap that reaches Indonesian villages, and the corresponding shares for magnitude 5.0--5.9 are \VSmFivePre{} and \VSmFivePost{} percent. The catalog covers a wide region, so these shares understate coverage among earthquakes that reach villages. Because each earthquake's weight halves every 72 months, maps from before 2013 carry less weight at later censuses, and errors in them that are unrelated to conflict bias the estimates toward zero.
-
-\textit{From grids to villages and units.} For each earthquake, we split every grid cell into sub-cells no wider than 1/600 of a degree (about 185 meters) and draw the village polygons of the 2011 BPS map on these sub-cells. A village's value is the mean of the grid values over the sub-cells whose centers fall inside the village, which weights each grid cell by the share of the village's area that it covers. Peak ground acceleration is averaged in the same way, in percent of $g$. \VSmPoly{} percent of village values are polygon averages. The rest are the grid value at a single point, for villages too small to contain a sub-cell center and for villages located only by the centroid of their subdistrict. The main measure subtracts five from intensity and sets negative values to zero; the alternative uses peak ground acceleration in $g$. A unit's contribution from an earthquake is the area-weighted mean over its member villages, with equal weights where an area is missing.
-
-\textit{Timing.} The age of each earthquake is measured in months up to the first day of enumeration of each census, taken from the BPS schedule. The recall window of the conflict item covers the twelve months before enumeration, so earthquakes within that window enter the stock even though a reported fight may have preceded them; these earthquakes account for about \VWinShare{} percent of the residual variation in the stock used by the main regression.
-
-\textit{Validation.} New shaking predicts the earthquake losses and deaths that villages themselves report in the census (Table~\ref{tab:firststage}), and Figure~\ref{fig:lombok} shows the village stock year by year for one island.
-
-\begin{table}[htbp]
-\centering
-\caption{ShakeMap coverage and provenance, earthquakes of 2000--2024}
-\label{tab:shakemap}
-\small
-\fittab{tables/tab_v8_shakemap}
-\tabnotes{Catalog: harmonized moment-magnitude catalog of the study region, earthquakes from January 2000 to December 2024. ShakeMaps reaching villages: matched ShakeMaps with grid values over Indonesian villages, which enter the stock. Atlas: retrospective ShakeMap Atlas \citep{Allen2008}. Years from earthquake to map: time between the earthquake and the release of the ShakeMap version used. Station records: the ShakeMap's station list is not empty, for maps with an event detail file (\VSmStaNPre{} of \VSmUsedPre{} before 2013, \VSmStaNPost{} of \VSmUsedPost{} after). Village values: share of village-earthquake values computed as polygon averages rather than at the village point. Grid spacing from the GeoTIFF headers.}
 \end{table}
 
