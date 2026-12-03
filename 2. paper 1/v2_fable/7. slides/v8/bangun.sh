@@ -9,6 +9,7 @@ mkdir -p gambar
 cp "$OUT/tables/angka_v8.tex" "$OUT/tables/tab_v8_utama.tex" .
 cp "$OUT/figures/"fig_v8_peta.pdf "$OUT/figures/"fig_v8_binscatter.pdf "$OUT/figures/"fig_v8_buang_provinsi.pdf gambar/
 cp "$OUT/figures/q55/fig_q55_lombok_slide.pdf" gambar/    # D212
+cp "$OUT/figures/fig_v8_peluruhan.pdf" "$OUT/figures/slide/"fig_slide_*.pdf gambar/   # D223
 /Users/billytulungen/gis-env/bin/python3 -I pecah_tabel.py
 "$TEX/pdflatex" -interaction=nonstopmode slides_paper1_v8.tex > build.log 2>&1 || true
 "$TEX/pdflatex" -interaction=nonstopmode slides_paper1_v8.tex >> build.log 2>&1 || true
