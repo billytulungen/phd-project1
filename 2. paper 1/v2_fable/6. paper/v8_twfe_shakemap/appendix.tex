@@ -141,6 +141,22 @@ where $h_{iy}$ is the survey-weighted mean of a household outcome in unit $i$ an
 
 All outcomes share the variation that identifies the main estimate, and most of that variation comes from one province (Appendix~\ref{app:places}). Table~\ref{tab:mechnoprov} re-estimates the outcomes of Table~\ref{tab:mech} without that province. The estimate for fights between villages falls to \VNpVilB{} points. Participation by most residents in routine activities keeps a similar estimate (\VNpGotB{} points, $p\VNpGotPD$), help by at least some residents rises to \VNpHelpB{} points, \VNpHelpSW, household spending is about \VNpLexpPct{} percent higher, and the share of households with a crime victim is \VNpKorbanB{} points higher. Outside that province, broad turnout and help move as in the full sample while fights do not, which weakens the link between the two.
 
+\subsection{Satellite outcomes}\label{app:satellite}
+
+Census items arrive every three to four years and Susenas observes a sample of households. Satellite products observe every village every year, which allows a closer look at what changes after shaking and when. The unit is the 2011 village: the \VSatNVil{} villages of the high-hazard zone with a mapped boundary. Building counts and heights come from the Open Buildings 2.5D Temporal maps, derived from Sentinel-2 imagery at an effective resolution of 4 meters for 2016--2023 \citep{SirkoEtAl2023}; the count is the sum of fractional building counts and the height is weighted by the count. Night-time light is the masked average radiance of the annual VIIRS composites for 2013--2021, at about 500 meters \citep{ElvidgeEtAl2021}. Land cover is the share of impervious surface, cropland and forest in the annual 30-meter maps of \citet{ZhangEtAl2024GLC} for 2012--2022, and tree-cover loss is the share of land that lost tree cover in the year, from \citet{HansenEtAl2013} for 2012--2025. A village-year is left missing when fewer than 90 percent of the village's pixels are valid; the building maps have no valid pixels for \VSatObNever{} villages, which drop from the building regressions. We estimate
+\begin{equation}
+y_{vt}=\alpha_v+\lambda_{p(v)t}+\beta\,\frac{G_{vt}}{\text{SD}(G)}+\varepsilon_{vt},
+\label{eq:sat}
+\end{equation}
+where $G_{vt}$ is the village's stock on 1 January of year $t$, so that earthquakes during the year do not enter, $\alpha_v$ are village effects and $\lambda_{p(v)t}$ province-by-year effects. To trace timing we replace the stock with the shaking of each of the six preceding years and the older stock, and add the shaking of the next two years:
+\begin{equation}
+y_{vt}=\alpha_v+\lambda_{p(v)t}+\sum_{k=0}^{5}\beta_k\,\frac{S_{v,t-k}}{\text{SD}(G)}+\beta_L\,\frac{G_{v,t-5}}{\text{SD}(G)}+\sum_{j=1}^{2}\gamma_j\,\frac{S_{v,t+j}}{\text{SD}(G)}+\varepsilon_{vt},
+\label{eq:satlag}
+\end{equation}
+where $S_{v,y}$ is the shaking of earthquakes during year $y$ without decay. Shaking that has not yet occurred cannot affect the outcome, so $\gamma_1=\gamma_2=0$ is a test of the identifying assumption.
+
+Night-time light is \VSatNtlB{} asinh units higher per standard deviation of the stock, on a mean of \VSatNtlMean, \VSatNtlSW{} (Table~\ref{tab:satellite}), and future shaking does not predict it ($p\VSatNtlLeadPD$). The rise begins in the year of the earthquake (\VSatNtlZero), peaks one year later at \VSatNtlPeak{} and is \VSatNtlFive{} after five years (Figure~\ref{fig:satlag}). The number of buildings does not fall in any year after shaking; its estimate is \VSatCntB{} ($p\VSatCntPD$), so the maps show no sign of villages emptying out. Tree-cover loss has an estimate of \VSatLossB{} points, \VSatLossSW, and cropland and forest shares show no consistent movement with intensity. Mean building height is \VSatHgtB{} meters lower on a mean of \VSatHgtMean, but the two future years of shaking predict it jointly ($p\VSatHgtLeadPD$), and impervious surface fails the lead test of equation~\eqref{eq:sat} ($p\VSatImpLeadPD$), so neither is read as a response to shaking. Without the province that carries the main estimate, the estimate for night-time light is \VSatNtlNoB{} ($p\VSatNtlNoPD$). In the province where fights fell, activity rose for a few years after shaking and settlements did not empty out; the satellite data say nothing directly about the capacity to organize.
+
 \subsection{Aid after disasters}\label{app:aid}
 
 The 2011 census is the only wave that records sources of aid after a disaster, so aid can only be studied in a cross-section. We estimate
@@ -333,6 +349,32 @@ Table~\ref{tab:appendix} enters all moderators in one regression on the \VJointN
 \fittab{tables/tab_v8_mek_tanpa}
 \tabnotes{This table asks whether the mechanism outcomes, like the main estimate, depend on one province. Each cell is a separate regression of equation~\eqref{eq:main}, as in Table~\ref{tab:mech}, Panel A (census items, unit-waves) and Panel B (Susenas, unit-years; employment and victimization in percentage points). The stock is scaled by its standard deviation in the full sample. ``Excluding one province'': the province that holds the largest share of the exposure variation (Appendix Table~\ref{tab:inference}) and whose exclusion brings the main estimate close to zero (Figure~\ref{fig:loo}). Mean and units refer to the sample without that province. Standard errors clustered by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
 \end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Earthquake shaking and satellite outcomes: village-year fixed-effects regressions, hazard $\geq$ 0.40~$g$}
+\label{tab:satellite}
+\setlength{\tabcolsep}{4pt}
+\small
+\fittab{tables/tab_v8_satelit}
+\tabnotes{This table asks which satellite-observed outcomes move with accumulated shaking and whether shaking that has not yet occurred predicts them. Each cell is a separate regression of equation~\eqref{eq:sat} on 2011 villages of the high-hazard zone with a mapped boundary, with village and province-by-year fixed effects. Stock on 1 January of the year, per standard deviation over the village-year panel; intensity above V or PGA. ``Excl.'': without the province that supplies most of the identifying variation (Appendix~\ref{app:mechnoprov}). Leads, intensity, all villages: ``Sum'' is the $p$-value of the shaking from earthquakes in the next two years added to equation~\eqref{eq:sat}; ``Separate'' is the joint test $\gamma_1=\gamma_2=0$ in equation~\eqref{eq:satlag}. Buildings: Open Buildings 2.5D Temporal; night lights: VIIRS annual composites; impervious surface, cropland, forest: GLC\_FCS30D; tree-cover loss: \citet{HansenEtAl2013}. Asinh: inverse hyperbolic sine. Village-years with fewer than 90 percent valid pixels are missing. Ordinary least squares. Standard errors clustered by district in brackets. Significance: $^{*}$ $p<0.10$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, with district clusters.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_v8_satelit_lag_gs10.pdf}
+\caption{Satellite outcomes by years since shaking, intensity above V, hazard $\geq$ 0.40~$g$}
+\label{fig:satlag}
+\tabnotes{This figure traces when the satellite outcomes move relative to shaking. Coefficients $\gamma_2,\gamma_1$ (years $-2$, $-1$), $\beta_0,\dots,\beta_5$ (years 0--5) and $\beta_L$ (6+) of equation~\eqref{eq:satlag}, per standard deviation of the stock, with 95 percent intervals from district-clustered standard errors. Filled circles: all villages; open squares: without the province that supplies most of the identifying variation. Years up to 2022, so that both future years are observed.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_v8_satelit_lag_gs9.pdf}
+\caption{Satellite outcomes by years since shaking, PGA, hazard $\geq$ 0.40~$g$}
+\label{fig:satlag9}
+\tabnotes{As Figure~\ref{fig:satlag}, with shaking measured by peak ground acceleration.}
+\end{figure}
 
 \begin{table}[htbp]
 \centering

@@ -17,6 +17,7 @@ cp "$OUT/figures/"fig_v8_peta*.pdf "$OUT/figures/"fig_v8_binscatter.pdf "$OUT/fi
 cp "$OUT/figures/q55/fig_q55_lombok.pdf" figures/          # D212
 cp "$OUT/figures/fig_v8_peluruhan.pdf" figures/            # D215
 cp "$OUT/figures/fig_v8_oster.pdf" figures/                # D224
+cp "$OUT/figures/"fig_v8_satelit_lag_gs{10,9}.pdf figures/   # D227
 "$TEX/pdflatex" -interaction=nonstopmode main.tex > build.log 2>&1 || true
 "$BIBER" main >> build.log 2>&1 || true
 "$TEX/pdflatex" -interaction=nonstopmode main.tex >> build.log 2>&1 || true

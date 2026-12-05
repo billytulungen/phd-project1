@@ -629,6 +629,53 @@ mac("VNUrban", fi(_k[(_k.populasi == "PU040") & (_k.kota == 1)].n_satuan.iloc[0]
 r = cell(Q62, populasi="PU040", indeks="MMI_SM", waktu_paruh_bln=36); mac("VHlShortB", f(r.b)); mac("VHlShortPD", fpm(r.p_kab))
 r = cell(Q62, populasi="PU040", indeks="MMI_SM", waktu_paruh_bln=144); mac("VHlLongB", f(r.b)); mac("VHlLongPD", fpm(r.p_kab))
 
+# D226 / D227: satellite outcomes, village x year panel (q64c stock model, q64d distributed lags)
+Q64 = pd.read_csv(TAB / "q64/q64c_twfe.csv")
+Q64D = pd.read_csv(TAB / "q64/q64d_lag.csv")
+SATL = [("Buildings, asinh count", "ob_lcnt", 3), ("Mean building height, m", "ob_hgt", 3),
+        ("Night lights, asinh radiance", "vnl_lrad", 3), ("Impervious surface, \\%", "glc_imp", 3),
+        ("Cropland, \\%", "glc_crop", 2), ("Forest, \\%", "glc_for", 2), ("Tree-cover loss, \\% of land", "gfc_loss", 2)]
+
+
+def _s64(y, idx="MMI_SM", samp="all", lead=False):
+    return cell(Q64, y=y, idx=idx, sampel=samp, lead=lead)
+
+
+def _d64(y, term, idx="MMI_SM", samp="all"):
+    return cell(Q64D, y=y, idx=idx, sampel=samp, term=term)
+
+
+L = ["\\begin{tabular}{lcccccccc}", "\\toprule",
+     " & & & \\multicolumn{2}{c}{Intensity} & \\multicolumn{2}{c}{PGA} & \\multicolumn{2}{c}{Leads, $p$} \\\\",
+     "\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}",
+     "Outcome & Years & Mean & All & Excl. & All & Excl. & Sum & Separate \\\\", "\\midrule"]
+for lab, y, d in SATL:
+    cs_ = [_s64(y, i, s) for i in ("MMI_SM", "PGA_SM") for s in ("all", "no72")]
+    a0 = cs_[0]
+    L.append(f"{lab} & {a0.tahun.replace('-', '--')} & {f(a0.mean_y, d)} & " + " & ".join(fs(c.b, c.p_kab, d) for c in cs_)
+             + f" & {fp(_s64(y, lead=True).p_theta_kab)} & {fp(_d64(y, 'S0').p_lead)} \\\\")
+    L.append(" & & & " + " & ".join(f"[{f(c.se_kab, d)}]" for c in cs_) + " & & \\\\")
+n0 = _s64("vnl_lrad")
+L += ["\\midrule", f"Villages (all / excl.) & \\multicolumn{{8}}{{l}}{{{fi(n0.n_desa)} / {fi(_s64('vnl_lrad', samp='no72').n_desa)}; "
+      f"districts {fi(n0.G_kab)} / {fi(_s64('vnl_lrad', samp='no72').G_kab)}}} \\\\", "\\bottomrule", "\\end{tabular}"]
+write("satelit", L)
+r = _s64("vnl_lrad"); mac("VSatNtlB", f(r.b, 3)); mac("VSatNtlPD", fpm(r.p_kab)); mac("VSatNtlMean", f(r.mean_y, 2))
+r = _s64("vnl_lrad", samp="no72"); mac("VSatNtlNoB", f(r.b, 3)); mac("VSatNtlNoPD", fpm(r.p_kab))
+mac("VSatNtlLeadPD", fpm(_d64("vnl_lrad", "S0").p_lead))
+_nt = {t: _d64("vnl_lrad", t).b for t in ("S0", "S1", "S2", "S3", "S4", "S5", "L")}
+mac("VSatNtlPeak", f(max(_nt.values()), 3)); mac("VSatNtlFive", f(_nt["S5"], 3)); mac("VSatNtlZero", f(_nt["S0"], 3))
+assert max(_nt, key=_nt.get) == "S1", "peak lag of night lights moved: rewrite the text"
+r = _s64("ob_lcnt"); mac("VSatCntB", f(r.b, 3)); mac("VSatCntPD", fpm(r.p_kab))
+mac("VSatCntLeadPD", fpm(_d64("ob_lcnt", "S0").p_lead))
+mac("VSatCntMax", f(max(_d64("ob_lcnt", t).b for t in ("S0", "S1", "S2", "S3", "S4")), 3))
+r = _s64("ob_hgt"); mac("VSatHgtB", f(r.b, 3)); mac("VSatHgtPD", fpm(r.p_kab)); mac("VSatHgtMean", f(r.mean_y, 2))
+mac("VSatHgtLeadSumPD", fpm(_s64("ob_hgt", lead=True).p_theta_kab)); mac("VSatHgtLeadPD", fpm(_d64("ob_hgt", "S0").p_lead))
+mac("VSatHgtNoB", f(_s64("ob_hgt", samp="no72").b, 3)); mac("VSatHgtNoPD", fpm(_s64("ob_hgt", samp="no72").p_kab))
+mac("VSatImpLeadPD", fpm(_s64("glc_imp", lead=True).p_theta_kab))
+r = _s64("gfc_loss"); mac("VSatLossB", f(r.b, 2)); mac("VSatLossPD", fpm(r.p_kab))
+mac("VSatNVil", fi(n0.n_desa)); mac("VSatNKab", fi(n0.G_kab))
+mac("VSatObVil", fi(_s64("ob_lcnt").n_desa)); mac("VSatObNever", fi(n0.n_desa - _s64("ob_lcnt").n_desa))
+
 # D218 macros for the revised text
 mac("VMainVar", f(100 * cell(Q40, sampel="sp2010", populasi="PU040", indeks="MMI_SM", spek=2, kontrol_pend2010=True).pangsa_var_sisa, 0))
 r = cell(Q48L, populasi="PU025", indeks="PGA_SM", koef="G_t"); mac("VLeadTfNineGB", f(r.b))
